@@ -12,9 +12,9 @@ public final class j9d {
     public wh8 d;
     public final u55 a = new u55();
     public final t55 b = new t55();
-    public final b57 e = new b57(new gic((byte) 17));
-    public final b57 f = new b57(new gic((byte) 18));
-    public final b57 g = new b57(new gic((byte) 19));
+    public final b57 e = new b57(new xhc((byte) 18));
+    public final b57 f = new b57(new xhc((byte) 19));
+    public final b57 g = new b57(new xhc((byte) 20));
 
     public final int a(p55 p55Var) {
         if (p55Var instanceof u55) {

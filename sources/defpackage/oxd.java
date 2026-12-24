@@ -13,7 +13,7 @@ public final class oxd extends gtd {
 
     @Override
     public final Object get(int i) {
-        cmf.a(i, this.r ? 1 : 0);
+        dmf.a(i, this.r ? 1 : 0);
         Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
         obj.getClass();
         return obj;

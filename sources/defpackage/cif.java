@@ -1,17 +1,28 @@
 package defpackage;
-public final class cif implements m08 {
-    public static final cif a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+import org.xmlpull.v1.XmlPullParser;
+public abstract class cif {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -37,7 +37,7 @@ public final class q93 extends ah0 {
         long j = da3Var.f;
         Uri normalizeScheme = uri.normalizeScheme();
         String scheme = normalizeScheme.getScheme();
-        uaf.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        vaf.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
         String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
         String str = spc.a;
         String[] split = schemeSpecificPart.split(",", -1);

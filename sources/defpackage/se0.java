@@ -23,7 +23,7 @@ public final class se0 extends FrameLayout {
         re0Var.setContentDescription(wi6.M0(2131754916, null));
         re0Var.setFocusable(true);
         re0Var.setOnClickListener(new f20((byte) 1));
-        addView(re0Var, n6f.e(36, 36, 17));
+        addView(re0Var, o6f.e(36, 36, 17));
         int v02 = p0c.v0(null, p0c.c6, false);
         int M = bm.M(36.0f);
         int i = p0c.X5;

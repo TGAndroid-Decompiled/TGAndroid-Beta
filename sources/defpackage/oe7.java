@@ -32,14 +32,14 @@ public final class oe7 extends LinearLayout {
                 i5.addView(this.a[i6]);
                 i4.addView(i5);
                 i4.addView(this.b[i6]);
-                i2.addView(i4, n6f.l(1.0f, -1, -2));
+                i2.addView(i4, o6f.l(1.0f, -1, -2));
             }
             if (i == 0) {
                 f = 16.0f;
             } else {
                 f = 0.0f;
             }
-            addView(i2, n6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
+            addView(i2, o6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
         }
     }
 

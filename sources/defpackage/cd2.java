@@ -21,7 +21,7 @@ public final class cd2 extends FrameLayout implements h0c {
         k9a k9aVar = new k9a(this, context);
         this.a = k9aVar;
         k9aVar.setWillNotDraw(false);
-        addView(k9aVar, n6f.e(36, 36, 17));
+        addView(k9aVar, o6f.e(36, 36, 17));
         RadialProgressView radialProgressView = new RadialProgressView(context, k0cVar);
         this.b = radialProgressView;
         radialProgressView.setSize(bm.M(28.0f));
@@ -31,7 +31,7 @@ public final class cd2 extends FrameLayout implements h0c {
             i = p0c.Tc;
         }
         radialProgressView.setProgressColor(p0c.u0(i, k0cVar));
-        k9aVar.addView(radialProgressView, n6f.e(32, 32, 17));
+        k9aVar.addView(radialProgressView, o6f.e(32, 32, 17));
     }
 
     @Override

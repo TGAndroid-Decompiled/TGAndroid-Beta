@@ -51,7 +51,7 @@ public abstract class bg1 extends FrameLayout implements h0c {
         xxaVar.setTextSize(16);
         r1c.W(xxaVar, p0c.A6, k0cVar);
         xxaVar.setEllipsizeByGradient(true);
-        addView(xxaVar, n6f.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
+        addView(xxaVar, o6f.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
         ImageView imageView = new ImageView(getContext());
         this.d = imageView;
         nk2 nk2Var = new nk2(bm.M(7.0f), bm.M(1.35f), p0c.u0(p0c.h6, k0cVar));
@@ -61,13 +61,13 @@ public abstract class bg1 extends FrameLayout implements h0c {
         imageView.setAlpha(0.0f);
         imageView.setVisibility(0);
         nk2Var.setBounds(0, 0, bm.M(14.0f), bm.M(14.0f));
-        addView(imageView, n6f.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
         jo joVar = new jo(getContext(), false, true, true);
         this.f = joVar;
         joVar.setTextColor(p0c.u0(p0c.t6, k0cVar));
         joVar.b(0.4f, 120L, a73.g);
         joVar.setTextSize(bm.M(13.0f));
-        addView(joVar, n6f.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
+        addView(joVar, o6f.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
         Drawable[] drawableArr = {context.getDrawable(2131232219).mutate(), context.getDrawable(2131232220).mutate()};
         this.h = drawableArr;
         Drawable drawable = drawableArr[0];

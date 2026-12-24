@@ -56,7 +56,7 @@ public final class ub3 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        xxaVar.setLayoutParams(n6f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        xxaVar.setLayoutParams(o6f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
         boolean z2 = wi6.a0;
         int i5 = (z2 ? 3 : 5) | 16;
         if (z2) {
@@ -69,7 +69,7 @@ public final class ub3 extends FrameLayout {
         } else {
             f4 = 21.0f;
         }
-        xxaVar2.setLayoutParams(n6f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        xxaVar2.setLayoutParams(o6f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
         r1c.h(p0c.b5, k0cVar, this);
     }
 

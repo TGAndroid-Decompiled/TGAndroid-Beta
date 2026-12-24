@@ -1,19 +1,141 @@
 package defpackage;
-public final class pff {
-    public static final ql6 k = new ql6("ApplicationAnalyticsSession", null);
-    public static long l = System.currentTimeMillis();
-    public final upd a;
-    public String b;
-    public String c;
-    public long d = l;
-    public int e = 1;
-    public String f;
-    public int g;
-    public String h;
-    public boolean i;
-    public int j;
 
-    public pff(upd updVar) {
-        this.a = updVar;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class pff extends c4 {
+    public static final Parcelable.Creator<pff> CREATOR = new fjf((byte) 0);
+    public final int a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String h;
+    public final byte n;
+    public final byte r;
+    public final byte s;
+    public final byte w;
+    public final String x;
+
+    public pff(int i, String str, String str2, String str3, String str4, String str5, String str6, byte b, byte b2, byte b3, byte b4, String str7) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.h = str6;
+        this.n = b;
+        this.r = b2;
+        this.s = b3;
+        this.w = b4;
+        this.x = str7;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || pff.class != obj.getClass()) {
+            return false;
+        }
+        pff pffVar = (pff) obj;
+        if (this.a != pffVar.a || this.n != pffVar.n || this.r != pffVar.r || this.s != pffVar.s || this.w != pffVar.w || !this.b.equals(pffVar.b)) {
+            return false;
+        }
+        String str = pffVar.c;
+        String str2 = this.c;
+        if (str2 == null ? str != null : !str2.equals(str)) {
+            return false;
+        }
+        if (!this.d.equals(pffVar.d) || !this.e.equals(pffVar.e) || !this.f.equals(pffVar.f)) {
+            return false;
+        }
+        String str3 = pffVar.h;
+        String str4 = this.h;
+        if (str4 == null ? str3 != null : !str4.equals(str3)) {
+            return false;
+        }
+        String str5 = pffVar.x;
+        String str6 = this.x;
+        if (str6 != null) {
+            return str6.equals(str5);
+        }
+        if (str5 == null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2;
+        int h = xu2.h((this.a + 31) * 31, 31, this.b);
+        int i3 = 0;
+        String str = this.c;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int h2 = xu2.h(xu2.h(xu2.h((h + i) * 31, 31, this.d), 31, this.e), 31, this.f);
+        String str2 = this.h;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i4 = (((((((((h2 + i2) * 31) + this.n) * 31) + this.r) * 31) + this.s) * 31) + this.w) * 31;
+        String str3 = this.x;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        }
+        return i4 + i3;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("AncsNotificationParcelable{, id=");
+        sb.append(this.a);
+        sb.append(", appId='");
+        sb.append(this.b);
+        sb.append("', dateTime='");
+        sb.append(this.c);
+        sb.append("', eventId=");
+        sb.append((int) this.n);
+        sb.append(", eventFlags=");
+        xu2.v(sb, this.r, ", categoryId=", this.s, ", categoryCount=");
+        sb.append((int) this.w);
+        sb.append(", packageName='");
+        sb.append(this.x);
+        sb.append("'}");
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        String str = this.b;
+        vcf.l(parcel, 3, str);
+        vcf.l(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.l(parcel, 6, this.e);
+        vcf.l(parcel, 7, this.f);
+        String str2 = this.h;
+        if (str2 != null) {
+            str = str2;
+        }
+        vcf.l(parcel, 8, str);
+        vcf.q(parcel, 9, 4);
+        parcel.writeInt(this.n);
+        vcf.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        vcf.q(parcel, 11, 4);
+        parcel.writeInt(this.s);
+        vcf.q(parcel, 12, 4);
+        parcel.writeInt(this.w);
+        vcf.l(parcel, 13, this.x);
+        vcf.s(parcel, r);
     }
 }

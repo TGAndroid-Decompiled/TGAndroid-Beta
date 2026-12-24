@@ -25,7 +25,7 @@ public final class bnd implements xo {
             return false;
         }
         bnd bndVar = (bnd) obj;
-        if (o9f.a(null, null) && this.a == bndVar.a && o9f.a(this.b, bndVar.b)) {
+        if (p9f.a(null, null) && this.a == bndVar.a && p9f.a(this.b, bndVar.b)) {
             return true;
         }
         return false;

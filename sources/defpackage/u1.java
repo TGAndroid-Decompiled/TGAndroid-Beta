@@ -30,12 +30,12 @@ public class u1 extends LinearLayout {
                 textView2.setTextSize(1, 14.0f);
                 r1c.X(textView2, i, null);
                 textView2.setText(bm.W2(wi6.M0(2131754942, null)));
-                addView(textView2, n6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
+                addView(textView2, o6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
                 TextView textView3 = new TextView(context);
                 textView3.setTextSize(1, 14.0f);
                 r1c.X(textView3, i, null);
                 textView3.setText(bm.W2(wi6.M0(2131754941, null)));
-                addView(textView3, n6f.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
+                addView(textView3, o6f.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
                 return;
         }
     }

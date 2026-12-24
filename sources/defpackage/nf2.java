@@ -23,27 +23,27 @@ public final class nf2 extends FrameLayout implements h0c {
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.e(52, 46, 51));
+        addView(imageView, o6f.e(52, 46, 51));
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
         xxaVar.setTextSize(14);
         xxaVar.setTypeface(bm.o());
-        addView(xxaVar, n6f.d(-1, 18.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 18.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
         xxa xxaVar2 = new xxa(context);
         this.d = xxaVar2;
         xxaVar2.setTextSize(14);
         xw7.i(xxaVar2);
-        addView(xxaVar2, n6f.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
+        addView(xxaVar2, o6f.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
         xxa xxaVar3 = new xxa(context);
         this.e = xxaVar3;
         xxaVar3.setTextSize(14);
         xxaVar3.l(wi6.M0(2131743749, null), false);
         xxaVar3.setAlpha(0.0f);
-        addView(xxaVar3, n6f.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
+        addView(xxaVar3, o6f.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
         mf2 mf2Var = new mf2(this, context, new d1b());
         this.f = mf2Var;
         mf2Var.setRoundRadius(bm.M(6.0f));
-        addView(mf2Var, n6f.d(34, 34.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
+        addView(mf2Var, o6f.d(34, 34.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
         updateColors();
     }
 

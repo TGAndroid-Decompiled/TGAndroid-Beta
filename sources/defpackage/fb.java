@@ -30,11 +30,11 @@ public final class fb extends FrameLayout implements h0c {
         super(context);
         this.w = new Paint(1);
         this.a = k0cVar;
-        bdf.b(this, 0.03f, 1.25f);
+        cdf.b(this, 0.03f, 1.25f);
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(6.0f));
-        addView(mf0Var, n6f.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        addView(mf0Var, o6f.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(1);
@@ -44,14 +44,14 @@ public final class fb extends FrameLayout implements h0c {
         textView.setMaxLines(1);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, n6f.r(-1, -2, 51));
+        linearLayout.addView(textView, o6f.r(-1, -2, 51));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setMaxLines(1);
         textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, n6f.t(-1, -2, 51, 0, 3, 0, 0));
-        FrameLayout.LayoutParams d = n6f.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
+        linearLayout.addView(textView2, o6f.t(-1, -2, 51, 0, 3, 0, 0));
+        FrameLayout.LayoutParams d = o6f.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
         this.d = d;
         addView(linearLayout, d);
         TextView textView3 = new TextView(context);
@@ -61,18 +61,18 @@ public final class fb extends FrameLayout implements h0c {
         textView3.setEllipsize(truncateAt);
         textView3.setGravity(5);
         textView3.setTextAlignment(6);
-        addView(textView3, n6f.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
+        addView(textView3, o6f.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.n = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131230878);
-        addView(imageView, n6f.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
+        addView(imageView, o6f.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
         cb cbVar = new cb(this, getContext(), k0cVar, (byte) 0);
         this.r = cbVar;
         cbVar.b(-1, p0c.X5, p0c.e7);
         cbVar.setDrawUnchecked(false);
         cbVar.setDrawBackgroundAsArc(3);
-        addView(cbVar, n6f.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
+        addView(cbVar, o6f.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
     }
 
     @Override

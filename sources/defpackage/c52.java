@@ -35,7 +35,7 @@ public final class c52 extends i22 {
             imageView.setVisibility(8);
         }
         n54Var.R2 = true;
-        addView(n54Var, n6f.c(-1.0f, -1));
+        addView(n54Var, o6f.c(-1.0f, -1));
         HorizontalScrollView w = n54Var.w(z2 ? 1 : 0);
         this.M = w;
         bi9 v = n54Var.v(z2 ? 1 : 0);

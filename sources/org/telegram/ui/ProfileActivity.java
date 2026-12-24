@@ -995,7 +995,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
                     this.P6 = p0c.s(tL_emojiStatusCollectible.center_color | (-16777216), p0c.p1(0.5f, tL_emojiStatusCollectible.pattern_color | (-16777216)));
                     this.O6.setPadding(bm.M(4.0f), 0, bm.M(4.0f), bm.M(2.0f));
                     this.O6.k(p0c.p1(0.5f, tL_emojiStatusCollectible.text_color | (-16777216)));
-                    this.Z.addView(this.O6, n6f.c(24.0f, -1));
+                    this.Z.addView(this.O6, o6f.c(24.0f, -1));
                     this.O6.w(9.33f);
                     in5 in5Var2 = this.O6;
                     Typeface o = bm.o();
@@ -1482,7 +1482,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
                 if (view == null) {
                     a = 1.0f;
                 } else {
-                    a = t7f.a((-top) / bm.M(12.0f), 0.0f, 1.0f);
+                    a = u7f.a((-top) / bm.M(12.0f), 0.0f, 1.0f);
                 }
                 if (this.V5 != a) {
                     this.V5 = a;
@@ -1626,7 +1626,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
                         M2 = bm.M(16.0f);
                     }
                     dj2Var2.setPadding(M, 0, M2, 0);
-                    linearLayout.addView(dj2VarArr[0], n6f.o(-1, -2));
+                    linearLayout.addView(dj2VarArr[0], o6f.o(-1, -2));
                     dj2VarArr[0].setOnClickListener(new df(dj2VarArr, (byte) 4));
                     alertDialog$Builder.n(linearLayout);
                 }
@@ -2305,7 +2305,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.K5 = view3;
         view3.setBackground(baseSimpleGlass.b(view3));
         v19 v19Var = this.t5;
-        v19Var.addView(this.K5, v19Var.indexOfChild(this.Z), n6f.e(-1, 0, 48));
+        v19Var.addView(this.K5, v19Var.indexOfChild(this.Z), o6f.e(-1, 0, 48));
         this.glassEngine.b(this.a);
         this.O.setPagesGlassEngine(this.glassEngine);
         this.O.setOnTopPanelShiftChanged(new ed6(this, (byte) 23));
@@ -2500,10 +2500,10 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             limitPreviewView.setHideNegativeValues(z);
             limitPreviewView.setStarRating(userFull.stars_rating);
             limitPreviewView.setTranslationY(-bm.M(14.0f));
-            linearLayout.addView(limitPreviewView, n6f.t(-1, -2, 17, 0, 20, 0, 10));
+            linearLayout.addView(limitPreviewView, o6f.t(-1, -2, 17, 0, 20, 0, 10));
             if (userFull.stars_my_pending_rating != null) {
                 FrameLayout frameLayout = new FrameLayout(parentActivity);
-                linearLayout.addView(frameLayout, n6f.t(-1, -2, 17, 40, -12, 40, 20));
+                linearLayout.addView(frameLayout, o6f.t(-1, -2, 17, 40, -12, 40, 20));
                 int i2 = 2;
                 ud6[] ud6VarArr = new ud6[2];
                 int i3 = 0;
@@ -2516,7 +2516,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
                     ud6VarArr[i3].setTextSize(1, 12.0f);
                     r1c.X(ud6VarArr[i3], p0c.s6, null);
                     r1c.G(ud6VarArr[i3], p0c.Rc, null);
-                    frameLayout.addView(ud6VarArr[i3], n6f.e(-1, -1, 119));
+                    frameLayout.addView(ud6VarArr[i3], o6f.e(-1, -1, 119));
                     ud6 ud6Var = ud6VarArr[i3];
                     if (i3 == 0) {
                         f = 1.0f;
@@ -2698,7 +2698,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             textView.setTextSize(1, 20.0f);
             int i6 = p0c.A6;
             r1c.X(textView, i6, this.A0);
-            linearLayout.addView(textView, n6f.t(-1, -2, 17, 20, 0, 20, 6));
+            linearLayout.addView(textView, o6f.t(-1, -2, 17, 20, 0, 20, 6));
             TextView textView2 = new TextView(parentActivity);
             textView2.setGravity(17);
             if (userFull.id == znc.h(this.currentAccount).e()) {
@@ -2710,7 +2710,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             }
             textView2.setTextSize(i, 14.0f);
             r1c.X(textView2, i6, this.A0);
-            linearLayout.addView(textView2, n6f.t(-1, -2, 17, 20, 0, 20, 12));
+            linearLayout.addView(textView2, o6f.t(-1, -2, 17, 20, 0, 20, 12));
             mv8 mv8Var = new mv8(parentActivity, this.A0);
             mv8Var.a.l(wi6.M0(2131744647, null), false);
             String M0 = wi6.M0(2131744682, null);
@@ -2722,7 +2722,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             k0c k0cVar = this.A0;
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
             r1c.s(imageView, i6, k0cVar, mode);
-            linearLayout.addView(mv8Var, n6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            linearLayout.addView(mv8Var, o6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
             mv8 mv8Var2 = new mv8(parentActivity, this.A0);
             mv8Var2.a.l(wi6.M0(2131744646, null), false);
             mv8Var2.b.setText(wi6.V(null, null, 2131744677, U1(wi6.M0(2131744682, null), i7, this.A0)));
@@ -2730,7 +2730,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             ImageView imageView2 = mv8Var2.c;
             imageView2.setImageResource(2131231903);
             r1c.s(imageView2, i6, this.A0, mode);
-            linearLayout.addView(mv8Var2, n6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            linearLayout.addView(mv8Var2, o6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
             mv8 mv8Var3 = new mv8(parentActivity, this.A0);
             mv8Var3.a.l(wi6.M0(2131744645, null), false);
             String M02 = wi6.M0(2131744680, null);
@@ -2754,11 +2754,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             ImageView imageView3 = mv8Var3.c;
             imageView3.setImageResource(2131231887);
             r1c.s(imageView3, i6, this.A0, mode);
-            linearLayout.addView(mv8Var3, n6f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
+            linearLayout.addView(mv8Var3, o6f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
             l61 l61Var = new l61(this.A0, parentActivity, true);
             l61Var.setOnClickListener(new i00(ey0Var, (byte) 1));
             l61Var.i(o6b.k2(wi6.M0(2131743365, null)), false, true);
-            linearLayout.addView(l61Var, n6f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
+            linearLayout.addView(l61Var, o6f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
             ry0 ry0Var2 = ry0Var;
             ry0Var2.N = linearLayout;
             ry0Var2.show();
@@ -2857,7 +2857,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         Point point = bm.q;
         int min = (int) Math.min(bm.M(324.0f), point.x * 0.95f);
         int centerX = rect.centerX();
-        int b = t7f.b(centerX - (min / 2), 0, point.x - min);
+        int b = u7f.b(centerX - (min / 2), 0, point.x - min);
         Activity parentActivity = getParentActivity();
         Integer valueOf = Integer.valueOf(Math.max(0, centerX - b));
         if (this.F2 == null) {
@@ -2909,7 +2909,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             }
             g39 g39Var2 = new g39(this, this.z2);
             this.N6 = g39Var2;
-            ((FrameLayout) this.fragmentView).addView(g39Var2, n6f.e(-1, -1, 55));
+            ((FrameLayout) this.fragmentView).addView(g39Var2, o6f.e(-1, -1, 55));
         }
     }
 
@@ -5836,9 +5836,9 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         if (!this.q1 && !this.G1) {
             int c2 = c2();
             if (c2 > 0) {
-                a = t7f.a(1.0f - (this.Q1 / c2), 0.0f, 1.0f);
+                a = u7f.a(1.0f - (this.Q1 / c2), 0.0f, 1.0f);
             } else {
-                a = t7f.a((this.d2 - 0.6f) / 0.4f, 0.0f, 1.0f);
+                a = u7f.a((this.d2 - 0.6f) / 0.4f, 0.0f, 1.0f);
             }
             f = a;
         }

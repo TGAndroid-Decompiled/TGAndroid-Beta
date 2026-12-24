@@ -184,7 +184,7 @@ public final class g37 extends dq {
         if (!context.getResources().getBoolean(2131034115)) {
             a = -1;
         } else {
-            a = c8f.a(context);
+            a = d8f.a(context);
         }
         if (context.getResources().getBoolean(2131034115)) {
             i = -2;
@@ -357,7 +357,7 @@ public final class g37 extends dq {
         setContentView(2131492922);
         View decorView = getWindow().getDecorView();
         Context context = this.E;
-        if (d8f.h(context)) {
+        if (e8f.h(context)) {
             i = 2131099761;
         } else {
             i = 2131099760;

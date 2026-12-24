@@ -21,11 +21,11 @@ public abstract class y27 extends cj9 {
         this.x = mediaRouteVolumeSlider;
         Context context = g37Var.E;
         Drawable a = q5e.a(context, 2131232008);
-        if (d8f.h(context)) {
+        if (e8f.h(context)) {
             a.setTint(context.getColor(2131099765));
         }
         imageButton.setImageDrawable(a);
-        if (d8f.h(context)) {
+        if (e8f.h(context)) {
             color = context.getColor(2131099757);
             color2 = context.getColor(2131099755);
         } else {

@@ -15,8 +15,8 @@ public final class mc3 {
         } else {
             z = true;
         }
-        uaf.f(z);
-        uaf.f(!TextUtils.isEmpty(str));
+        vaf.f(z);
+        vaf.f(!TextUtils.isEmpty(str));
         this.a = str;
         is4Var.getClass();
         this.b = is4Var;

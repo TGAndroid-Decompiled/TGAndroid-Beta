@@ -160,7 +160,7 @@ public class k6b extends FrameLayout {
             if (i6 > 0) {
                 this.d[i6].getImageReceiver().s1 = (short) 1;
             }
-            this.b.addView(this.d[i6], n6f.e(-1, -1, 119));
+            this.b.addView(this.d[i6], o6f.e(-1, -1, 119));
             mf0 mf0Var = this.d[i6];
             if (i6 == 0) {
                 f4 = 1.0f;
@@ -179,7 +179,7 @@ public class k6b extends FrameLayout {
         TextView textView = new TextView(context);
         this.w = textView;
         textView.setOnClickListener(new g6b(this, (byte) 0));
-        bdf.b(textView, 0.05f, 1.25f);
+        cdf.b(textView, 0.05f, 1.25f);
         textView.setTextSize(1, 13.0f);
         textView.setGravity(17);
         textView.setIncludeFontPadding(false);
@@ -196,7 +196,7 @@ public class k6b extends FrameLayout {
         textView2.setScaleY(0.4f);
         textView2.setVisibility(8);
         textView2.setGravity(17);
-        bdf.a(textView2);
+        cdf.a(textView2);
         d1c d1cVar = new d1c((byte) 17, context, this);
         this.I = d1cVar;
         d1cVar.setOrientation(0);
@@ -224,10 +224,10 @@ public class k6b extends FrameLayout {
                 this.J[i7].setOnClickListener(onClickListener4);
             }
             this.J[i7].setBackground(p0c.X(0, 285212671, 16, 16));
-            bdf.b(this.J[i7], 0.075f, 1.5f);
+            cdf.b(this.J[i7], 0.075f, 1.5f);
             d1c d1cVar2 = this.I;
             l99[] l99VarArr2 = this.J;
-            d1cVar2.addView(l99VarArr2[i7], n6f.q(0, 56, 1.0f, 119, 0, 0, i7 != l99VarArr2.length + (-1) ? 11 : 0, 0));
+            d1cVar2.addView(l99VarArr2[i7], o6f.q(0, 56, 1.0f, 119, 0, 0, i7 != l99VarArr2.length + (-1) ? 11 : 0, 0));
             i7++;
             i2 = i;
             i3 = 2;
@@ -236,9 +236,9 @@ public class k6b extends FrameLayout {
         this.K = l99Var;
         l99Var.a(2131231098, wi6.M0(2131742579, null), false);
         l99Var.setBackground(p0c.X(0, 285212671, 16, 16));
-        bdf.b(l99Var, 0.075f, 1.5f);
+        cdf.b(l99Var, 0.075f, 1.5f);
         l99Var.setVisibility(8);
-        this.I.addView(l99Var, i2, n6f.q(0, 56, 1.0f, 119, 0, 0, 11, 0));
+        this.I.addView(l99Var, i2, o6f.q(0, 56, 1.0f, 119, 0, 0, 11, 0));
         this.y = new FrameLayout(context);
         int i8 = 0;
         while (true) {
@@ -251,11 +251,11 @@ public class k6b extends FrameLayout {
             if (i8 == 2) {
                 FrameLayout frameLayout = new FrameLayout(context);
                 this.L = frameLayout;
-                this.f[i8].addView(frameLayout, n6f.r(-1, 144, 119));
+                this.f[i8].addView(frameLayout, o6f.r(-1, 144, 119));
                 mf0 mf0Var2 = new mf0(context);
                 this.M = mf0Var2;
                 mf0Var2.setRoundRadius(bm.M(41.0f));
-                frameLayout.addView(mf0Var2, n6f.d(82, 82.0f, 49, 0.0f, 2.0f, 0.0f, 0.0f));
+                frameLayout.addView(mf0Var2, o6f.d(82, 82.0f, 49, 0.0f, 2.0f, 0.0f, 0.0f));
                 this.r[i8] = new ud6(context, null);
                 this.r[i8].setTextColor(-1);
                 this.r[i8].setTextSize(1, 20.0f);
@@ -265,7 +265,7 @@ public class k6b extends FrameLayout {
                 TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
                 ud6Var2.setEllipsize(truncateAt);
                 this.r[i8].setGravity(17);
-                frameLayout.addView(this.r[i8], n6f.d(-1, -2.0f, 49, 16.0f, 95.33f, 16.0f, 0.0f));
+                frameLayout.addView(this.r[i8], o6f.d(-1, -2.0f, 49, 16.0f, 95.33f, 16.0f, 0.0f));
                 this.E[i8] = new ud6(context, null);
                 this.E[i8].setTextColor(p0c.u0(p0c.d5, k0cVar));
                 this.E[i8].setTextSize(1, 14.0f);
@@ -275,14 +275,14 @@ public class k6b extends FrameLayout {
                 this.E[i8].setSingleLine();
                 this.E[i8].setGravity(17);
                 this.E[i8].setEllipsize(truncateAt);
-                frameLayout.addView(this.E[i8], n6f.d(-1, -2.0f, 49, 16.0f, 122.0f, 16.0f, 0.0f));
+                frameLayout.addView(this.E[i8], o6f.d(-1, -2.0f, 49, 16.0f, 122.0f, 16.0f, 0.0f));
             } else if (i8 == 4) {
                 n5b n5bVar = new n5b(context, k0cVar);
                 this.N = n5bVar;
-                this.f[i8].addView(n5bVar, n6f.o(-1, -2));
+                this.f[i8].addView(n5bVar, o6f.o(-1, -2));
                 View view = this.f[i8];
                 FrameLayout.LayoutParams[] layoutParamsArr = this.h;
-                ViewGroup.LayoutParams d = n6f.d(-1, -2.0f, 119, 0.0f, 0.0f, 0.0f, 0.0f);
+                ViewGroup.LayoutParams d = o6f.d(-1, -2.0f, 119, 0.0f, 0.0f, 0.0f, 0.0f);
                 layoutParamsArr[i8] = d;
                 addView(view, d);
                 i8++;
@@ -297,10 +297,10 @@ public class k6b extends FrameLayout {
                 this.r[i8].setTextSize(1, 20.0f);
                 this.r[i8].setTypeface(bm.o());
                 this.r[i8].setGravity(17);
-                this.f[i8].addView(this.r[i8], n6f.t(-1, -2, 17, 24, i8 == 3 ? 10 : 0, 24, 0));
+                this.f[i8].addView(this.r[i8], o6f.t(-1, -2, 17, 24, i8 == 3 ? 10 : 0, 24, 0));
                 if (i8 == 0) {
-                    this.f[i8].addView(this.s, n6f.t(-2, -2, 17, 0, 4, 0, 4));
-                    this.f[i8].addView(this.w, n6f.n(19.33f, -2, 17, 0, 6, 0, 2));
+                    this.f[i8].addView(this.s, o6f.t(-2, -2, 17, 0, 4, 0, 4));
+                    this.f[i8].addView(this.w, o6f.n(19.33f, -2, 17, 0, 6, 0, 2));
                     this.E[i8] = new ud6(context, null);
                     ud6[] ud6VarArr2 = this.E;
                     if (i8 == 3) {
@@ -313,12 +313,12 @@ public class k6b extends FrameLayout {
                     r1c.G(this.E[i8], p0c.Rc, k0cVar);
                     this.E[i8].setLineSpacing(bm.M(2.0f), 1.0f);
                     this.E[i8].setDisablePaddingsOffsetY(true);
-                    this.y.addView(this.E[i8], n6f.e(-2, -2, 17));
-                    this.y.addView(this.Q, n6f.d(-2, 20.33f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+                    this.y.addView(this.E[i8], o6f.e(-2, -2, 17));
+                    this.y.addView(this.Q, o6f.d(-2, 20.33f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
                     LinearLayout linearLayout = this.f[i8];
                     FrameLayout frameLayout2 = this.y;
                     LinearLayout.LayoutParams[] layoutParamsArr2 = this.F;
-                    LinearLayout.LayoutParams t = n6f.t(-1, -2, 17, 24, 0, 24, i8 == 3 ? 6 : 0);
+                    LinearLayout.LayoutParams t = o6f.t(-1, -2, 17, 24, 0, 24, i8 == 3 ? 6 : 0);
                     layoutParamsArr2[i8] = t;
                     linearLayout.addView(frameLayout2, t);
                 } else {
@@ -337,7 +337,7 @@ public class k6b extends FrameLayout {
                     LinearLayout linearLayout2 = this.f[i8];
                     ud6 ud6Var3 = this.E[i8];
                     LinearLayout.LayoutParams[] layoutParamsArr3 = this.F;
-                    LinearLayout.LayoutParams t2 = n6f.t(-1, -2, 17, 24, 0, 24, i8 == 3 ? 6 : 0);
+                    LinearLayout.LayoutParams t2 = o6f.t(-1, -2, 17, 24, 0, 24, i8 == 3 ? 6 : 0);
                     layoutParamsArr3[i8] = t2;
                     linearLayout2.addView(ud6Var3, t2);
                 }
@@ -354,28 +354,28 @@ public class k6b extends FrameLayout {
                 if (i8 == 0) {
                     this.H = this.G[i8].getTextPaint();
                 }
-                this.f[i8].addView(this.G[i8], n6f.t(-1, -2, 17, 24, 8, 24, 0));
+                this.f[i8].addView(this.G[i8], o6f.t(-1, -2, 17, 24, 8, 24, 0));
             }
             if (i8 == 0) {
-                this.f[i8].addView(this.I, n6f.t(-1, -2, 7, 0, 15, 0, 0));
+                this.f[i8].addView(this.I, o6f.t(-1, -2, 7, 0, 15, 0, 0));
             }
             View view2 = this.f[i8];
             FrameLayout.LayoutParams[] layoutParamsArr4 = this.h;
-            ViewGroup.LayoutParams d2 = n6f.d(-1, -2.0f, 119, 16.0f, i8 == 2 ? 32.0f : 170.0f, 16.0f, 0.0f);
+            ViewGroup.LayoutParams d2 = o6f.d(-1, -2.0f, 119, 16.0f, i8 == 2 ? 32.0f : 170.0f, 16.0f, 0.0f);
             layoutParamsArr4[i8] = d2;
             addView(view2, d2);
             i8++;
         }
-        addView(this.b, n6f.d(160, 160.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        addView(this.b, o6f.d(160, 160.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
         d6b d6bVar = new d6b(context);
         this.c = d6bVar;
-        addView(d6bVar, n6f.d(-1, 160.0f, 55, 0.0f, 8.0f, 0.0f, 0.0f));
+        addView(d6bVar, o6f.d(-1, 160.0f, 55, 0.0f, 8.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.R = imageView;
         imageView.setBackground(p0c.I(bm.M(f2), 620756991));
         imageView.setImageResource(2131232110);
-        bdf.a(imageView);
-        addView(imageView, n6f.d(28, 28.0f, 53, 0.0f, 12.0f, 12.0f, 0.0f));
+        cdf.a(imageView);
+        addView(imageView, o6f.d(28, 28.0f, 53, 0.0f, 12.0f, 12.0f, 0.0f));
         imageView.setOnClickListener(new xn3(runnable, (byte) 11));
         imageView.setVisibility(8);
         ImageView imageView2 = new ImageView(context);
@@ -384,9 +384,9 @@ public class k6b extends FrameLayout {
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView2.setScaleType(scaleType);
         imageView2.setBackground(p0c.d0(553648127, 1, -1));
-        bdf.a(imageView2);
+        cdf.a(imageView2);
         if (v2bVar != null) {
-            addView(imageView2, n6f.d(42, 42.0f, 53, 0.0f, 5.0f, 47.0f, 0.0f));
+            addView(imageView2, o6f.d(42, 42.0f, 53, 0.0f, 5.0f, 47.0f, 0.0f));
             imageView2.setOnClickListener(v2bVar);
         }
         imageView2.setVisibility(8);
@@ -396,8 +396,8 @@ public class k6b extends FrameLayout {
         imageView3.setImageResource(2131231761);
         imageView3.setScaleType(scaleType);
         imageView3.setBackground(p0c.d0(553648127, 1, -1));
-        bdf.a(imageView3);
-        addView(imageView3, n6f.d(42, 42.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
+        cdf.a(imageView3);
+        addView(imageView3, o6f.d(42, 42.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
         imageView3.setOnClickListener(onClickListener);
         imageView3.setVisibility(8);
         v35 v35Var = new v35(context);
@@ -412,7 +412,7 @@ public class k6b extends FrameLayout {
         x35Var.g();
         v35Var.setScaleX(1.2f);
         v35Var.setScaleY(1.2f);
-        addView(v35Var, n6f.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(v35Var, o6f.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         v35Var.setVisibility(8);
     }
 

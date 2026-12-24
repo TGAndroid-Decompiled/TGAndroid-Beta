@@ -21,11 +21,11 @@ public final class wv extends HorizontalScrollView implements h0c, ax {
         this.a = up5Var;
         FrameLayout frameLayout = new FrameLayout(activity);
         this.b = frameLayout;
-        addView(frameLayout, n6f.c(-2.0f, -2));
+        addView(frameLayout, o6f.c(-2.0f, -2));
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, n6f.c(-2.0f, -2));
+        frameLayout.addView(imageView, o6f.c(-2.0f, -2));
         updateColors();
     }
 

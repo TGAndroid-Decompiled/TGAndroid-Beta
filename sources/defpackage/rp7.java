@@ -10,7 +10,7 @@ public final class rp7 implements nn7 {
         } else {
             z = false;
         }
-        uaf.e("Invalid latitude or longitude", z);
+        vaf.e("Invalid latitude or longitude", z);
         this.a = f;
         this.b = f2;
     }

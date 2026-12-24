@@ -138,7 +138,7 @@ public final class o78 extends View {
         canvas.restore();
         float f8 = (f2 - f3) / (f4 - f3);
         float f9 = M2 * 1.5f;
-        a(a73Var.getInterpolation(this.r) * bm.M(32.0f), t7f.a(ho4.z(1.0f, f8, rectF.height(), rectF.top), rectF.top + f7, rectF.bottom - Math.min(f9, f7)), bm.V1(bm.M(12.0f), bm.V1(Math.min(f9, f7), f7, f8), this.r), canvas, false);
+        a(a73Var.getInterpolation(this.r) * bm.M(32.0f), u7f.a(ho4.z(1.0f, f8, rectF.height(), rectF.top), rectF.top + f7, rectF.bottom - Math.min(f9, f7)), bm.V1(bm.M(12.0f), bm.V1(Math.min(f9, f7), f7, f8), this.r), canvas, false);
         if (this.K && this.r != 0.0f && this.w && this.F != null) {
             ml9 ml9Var = this.F;
             float f10 = ml9Var.c.g.a;

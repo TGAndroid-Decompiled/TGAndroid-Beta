@@ -63,7 +63,7 @@ public final class xy5 extends AbstractList implements RandomAccess, Serializabl
 
     @Override
     public final Object get(int i) {
-        uaf.j(i, size());
+        vaf.j(i, size());
         return Integer.valueOf(this.a[this.b + i]);
     }
 
@@ -133,7 +133,7 @@ public final class xy5 extends AbstractList implements RandomAccess, Serializabl
     @Override
     public final Object set(int i, Object obj) {
         Integer num = (Integer) obj;
-        uaf.j(i, size());
+        vaf.j(i, size());
         int i2 = this.b + i;
         int[] iArr = this.a;
         int i3 = iArr[i2];
@@ -149,7 +149,7 @@ public final class xy5 extends AbstractList implements RandomAccess, Serializabl
 
     @Override
     public final List subList(int i, int i2) {
-        uaf.n(i, i2, size());
+        vaf.n(i, i2, size());
         if (i == i2) {
             return Collections.EMPTY_LIST;
         }

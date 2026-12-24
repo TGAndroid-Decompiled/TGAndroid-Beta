@@ -39,14 +39,14 @@ public final class wt4 extends FrameLayout implements nb4, h0c {
         ?? imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, n6f.c(-1.0f, -1));
+        addView((View) imageView, o6f.c(-1.0f, -1));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.d = radialProgressView;
         radialProgressView.setSize(bm.M(18.0f));
         radialProgressView.setStrokeWidth(2.0f);
-        addView(radialProgressView, n6f.c(-1.0f, -1));
+        addView(radialProgressView, o6f.c(-1.0f, -1));
         d(radialProgressView, 0.0f);
-        bdf.a(this);
+        cdf.a(this);
         if (!z) {
             setOutlineProvider(svc.a);
             setTranslationZ(bm.O(0.5f));
@@ -76,7 +76,7 @@ public final class wt4 extends FrameLayout implements nb4, h0c {
         } else {
             i = 5;
         }
-        return n6f.d(48, 48.0f, i | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+        return o6f.d(48, 48.0f, i | 80, 20.0f, 0.0f, 20.0f, 14.0f);
     }
 
     public static FrameLayout.LayoutParams c() {
@@ -86,7 +86,7 @@ public final class wt4 extends FrameLayout implements nb4, h0c {
         } else {
             i = 5;
         }
-        return n6f.d(48, 48.0f, i | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+        return o6f.d(48, 48.0f, i | 80, 20.0f, 0.0f, 20.0f, 14.0f);
     }
 
     public static void d(View view, float f) {

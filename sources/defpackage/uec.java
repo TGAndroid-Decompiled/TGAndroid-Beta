@@ -76,10 +76,10 @@ public final class uec extends h2 {
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
         if (e() == 1) {
-            this.e = cwe.b(p4f.h(byteBuffer));
-            this.f = cwe.b(p4f.h(byteBuffer));
-            this.h = p4f.g(byteBuffer);
-            p4f.g(byteBuffer);
+            this.e = cwe.b(q4f.h(byteBuffer));
+            this.f = cwe.b(q4f.h(byteBuffer));
+            this.h = q4f.g(byteBuffer);
+            q4f.g(byteBuffer);
             long j = byteBuffer.getLong();
             this.n = j;
             if (j < -1) {
@@ -87,21 +87,21 @@ public final class uec extends h2 {
                 return;
             }
         } else {
-            this.e = cwe.b(p4f.g(byteBuffer));
-            this.f = cwe.b(p4f.g(byteBuffer));
-            this.h = p4f.g(byteBuffer);
-            p4f.g(byteBuffer);
-            this.n = p4f.g(byteBuffer);
+            this.e = cwe.b(q4f.g(byteBuffer));
+            this.f = cwe.b(q4f.g(byteBuffer));
+            this.h = q4f.g(byteBuffer);
+            q4f.g(byteBuffer);
+            this.n = q4f.g(byteBuffer);
         }
-        p4f.g(byteBuffer);
-        p4f.g(byteBuffer);
-        this.r = p4f.f(byteBuffer);
-        this.s = p4f.f(byteBuffer);
-        this.w = p4f.e(byteBuffer);
-        p4f.f(byteBuffer);
+        q4f.g(byteBuffer);
+        q4f.g(byteBuffer);
+        this.r = q4f.f(byteBuffer);
+        this.s = q4f.f(byteBuffer);
+        this.w = q4f.e(byteBuffer);
+        q4f.f(byteBuffer);
         this.x = mt6.a(byteBuffer);
-        this.y = p4f.d(byteBuffer);
-        this.E = p4f.d(byteBuffer);
+        this.y = q4f.d(byteBuffer);
+        this.E = q4f.d(byteBuffer);
     }
 
     @Override
@@ -127,13 +127,13 @@ public final class uec extends h2 {
         }
         byteBuffer.putInt(0);
         byteBuffer.putInt(0);
-        r4f.d(this.r, byteBuffer);
-        r4f.d(this.s, byteBuffer);
-        r4f.c(byteBuffer, this.w);
-        r4f.d(0, byteBuffer);
+        s4f.d(this.r, byteBuffer);
+        s4f.d(this.s, byteBuffer);
+        s4f.c(byteBuffer, this.w);
+        s4f.d(0, byteBuffer);
         this.x.b(byteBuffer);
-        r4f.b(byteBuffer, this.y);
-        r4f.b(byteBuffer, this.E);
+        s4f.b(byteBuffer, this.y);
+        s4f.b(byteBuffer, this.E);
     }
 
     @Override

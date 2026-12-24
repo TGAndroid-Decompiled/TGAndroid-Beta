@@ -128,7 +128,7 @@ public abstract class bod extends hid implements IInterface {
                 ege egeVar = (ege) h0e.a(parcel, ege.CREATOR);
                 throw m0c.m(parcel);
             case 40:
-                isf isfVar = (isf) h0e.a(parcel, isf.CREATOR);
+                jsf jsfVar = (jsf) h0e.a(parcel, jsf.CREATOR);
                 throw m0c.m(parcel);
         }
         parcel2.writeNoException();

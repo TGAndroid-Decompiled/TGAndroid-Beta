@@ -79,7 +79,7 @@ public final class m6 implements Runnable {
             num2 = num;
         }
         if (actionBarLayout.I != null && num != null && num2 != null) {
-            int f3 = fp2.f(t7f.a(actionBarLayout.L0 * 4.0f, 0.0f, 1.0f), num.intValue(), num2.intValue());
+            int f3 = fp2.f(u7f.a(actionBarLayout.L0 * 4.0f, 0.0f, 1.0f), num.intValue(), num2.intValue());
             l6 l6Var = actionBarLayout.H;
             if (l6Var != null && l6Var.sheetsStack != null) {
                 for (int i = 0; i < actionBarLayout.H.sheetsStack.size(); i++) {
@@ -101,7 +101,7 @@ public final class m6 implements Runnable {
             interpolation = actionBarLayout.M.getInterpolation(actionBarLayout.L0);
         }
         if (z2) {
-            float a = t7f.a(interpolation, 0.0f, 1.0f);
+            float a = u7f.a(interpolation, 0.0f, 1.0f);
             actionBarLayout.s.setAlpha(a);
             b bVar = actionBarLayout.s;
             if (z3) {
@@ -125,7 +125,7 @@ public final class m6 implements Runnable {
             }
         } else {
             float f7 = 1.0f - interpolation;
-            float a2 = t7f.a(f7, 0.0f, 1.0f);
+            float a2 = u7f.a(f7, 0.0f, 1.0f);
             actionBarLayout.w.setAlpha(a2);
             b bVar2 = actionBarLayout.w;
             if (z3) {

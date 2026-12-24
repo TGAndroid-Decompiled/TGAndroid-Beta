@@ -27,7 +27,7 @@ public class p74 extends DialogFragment {
             AlertDialog alertDialog2 = this.c;
             if (alertDialog2 == null) {
                 Activity activity = getActivity();
-                raf.h(activity);
+                saf.h(activity);
                 AlertDialog create = new AlertDialog.Builder(activity).create();
                 this.c = create;
                 return create;

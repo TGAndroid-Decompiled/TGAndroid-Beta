@@ -37,13 +37,13 @@ public final class gwb extends LinearLayout {
         ha1Var.P(cx8.d(null, i, j, p0c.I.o()));
         sta staVar = new sta(context, i);
         this.c = staVar;
-        ha1Var.addView(staVar, n6f.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
+        ha1Var.addView(staVar, o6f.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
         this.d = new ad0((k0c) null);
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.setRoundRadius(bm.M(21.0f));
-        ha1Var.addView(mf0Var, n6f.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
-        addView(ha1Var, n6f.r(-1, -2, 7));
+        ha1Var.addView(mf0Var, o6f.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
+        addView(ha1Var, o6f.r(-1, -2, 7));
         ms8 ms8Var = new ms8(context, 0, null, k0cVar);
         this.f = ms8Var;
         EditTextBoldCursor textView = ms8Var.getTextView();
@@ -53,8 +53,8 @@ public final class gwb extends LinearLayout {
         ms8Var.setTextRight(114);
         ImageView k = ho4.k(context, 2131231797);
         r1c.s(k, p0c.s6, k0cVar, PorterDuff.Mode.SRC_IN);
-        ms8Var.addView(k, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
-        bdf.a(k);
+        ms8Var.addView(k, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
+        cdf.a(k);
         k.setOnClickListener(new k(textView, (byte) 3));
         jo joVar = new jo(context, false, true, false);
         this.h = joVar;
@@ -65,9 +65,9 @@ public final class gwb extends LinearLayout {
         joVar.setGravity(17);
         joVar.setAllowCancel(true);
         joVar.setScaleProperty(0.6f);
-        ms8Var.addView(joVar, n6f.d(56, 50.0f, 117, 0.0f, 0.0f, 44.0f, 0.0f));
+        ms8Var.addView(joVar, o6f.d(56, 50.0f, 117, 0.0f, 0.0f, 44.0f, 0.0f));
         textView.addTextChangedListener(new fn6(this, (byte) 19));
-        addView(ms8Var, n6f.r(-1, -2, 7));
+        addView(ms8Var, o6f.r(-1, -2, 7));
         staVar.setDelegate(new awb(this, textView, (byte) 0));
     }
 
@@ -88,9 +88,9 @@ public final class gwb extends LinearLayout {
         g.N = i3;
         LinearLayout linearLayout = new LinearLayout(context);
         int i4 = p0c.A6;
-        TextView b = sef.b(context, 20.0f, i4, true, null);
+        TextView b = tef.b(context, 20.0f, i4, true, null);
         b.setText(wi6.M0(2131748296, null));
-        linearLayout.addView(b, n6f.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
+        linearLayout.addView(b, o6f.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231277);
@@ -100,8 +100,8 @@ public final class gwb extends LinearLayout {
         n1c M = r1c.M(i5);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, M, k0cVar);
-        linearLayout.addView(imageView, n6f.t(32, 32, 21, 0, 0, 10, 0));
-        i3.addView(linearLayout, n6f.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
+        linearLayout.addView(imageView, o6f.t(32, 32, 21, 0, 0, 10, 0));
+        i3.addView(linearLayout, o6f.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
         final l61 i6 = m0c.i(24, k0cVar, context, true);
         if (TextUtils.isEmpty(str) && !z) {
             z3 = false;
@@ -145,7 +145,7 @@ public final class gwb extends LinearLayout {
                 i6.i(wi6.M0(i7, null), true, true);
             }
         });
-        i3.addView(gwbVar, n6f.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
+        i3.addView(gwbVar, o6f.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
         wxb wxbVar = new wxb(22, k0cVar, context);
         if (moc.D(user)) {
             a0 = wi6.M0(2131748298, null);
@@ -153,8 +153,8 @@ public final class gwb extends LinearLayout {
             a0 = wi6.a0(null, null, 2131748297, moc.r(user));
         }
         wxbVar.setText(a0);
-        i3.addView(wxbVar, n6f.t(-1, -2, 7, 0, 0, 0, 0));
-        i3.addView(i6, n6f.t(-1, 48, 7, 14, 19, 14, 12));
+        i3.addView(wxbVar, o6f.t(-1, -2, 7, 0, 0, 0, 0));
+        i3.addView(i6, o6f.t(-1, 48, 7, 14, 19, 14, 12));
         g.O0 = true;
         g.q0(p0c.U6);
         if (TextUtils.isEmpty(str) && !z && !z2) {

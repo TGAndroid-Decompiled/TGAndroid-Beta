@@ -40,7 +40,7 @@ public final class jv extends FrameLayout implements pyb {
         gv gvVar = new gv(this);
         this.b = gvVar;
         cvVar.setAdapter(gvVar);
-        addView(cvVar, n6f.c(-2.0f, -1));
+        addView(cvVar, o6f.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 

@@ -23,7 +23,7 @@ public final class ba3 extends InputStream {
 
     @Override
     public final int read(byte[] bArr, int i, int i2) {
-        uaf.p(!this.e);
+        vaf.p(!this.e);
         boolean z = this.d;
         x93 x93Var = this.a;
         if (!z) {

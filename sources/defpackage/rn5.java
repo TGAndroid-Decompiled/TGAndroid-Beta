@@ -38,7 +38,7 @@ public final class rn5 {
         lv5 c4 = de3Var.c(3);
         c4.getClass();
         this.g = c4;
-        uaf.p(!c.isEmpty());
+        vaf.p(!c.isEmpty());
         no5 no5Var = (no5) c.get(0);
         no5Var.getClass();
         this.h = new HashSet(no5Var.a());

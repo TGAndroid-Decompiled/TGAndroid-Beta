@@ -199,10 +199,10 @@ public abstract class ad1 extends FrameLayout {
         } else {
             i2 = 80;
         }
-        addView(uc1Var, n6f.d(-1, -2.0f, i2 | 7, 12.0f, 8.0f, b() + 12, 8.0f));
+        addView(uc1Var, o6f.d(-1, -2.0f, i2 | 7, 12.0f, 8.0f, b() + 12, 8.0f));
         xc1 xc1Var = new xc1(context);
         this.r = xc1Var;
-        bdf.b(xc1Var, 0.05f, 1.25f);
+        cdf.b(xc1Var, 0.05f, 1.25f);
         Drawable mutate = context.getResources().getDrawable(2131231510).mutate();
         this.h = mutate;
         r1c.x(this, mutate, p0c.O5, null, PorterDuff.Mode.SRC_IN);
@@ -223,7 +223,7 @@ public abstract class ad1 extends FrameLayout {
         } else {
             i3 = 80;
         }
-        addView(xc1Var, n6f.d(44, 44.0f, i3 | 5, 8.0f, 8.0f, 8.0f, 8.0f));
+        addView(xc1Var, o6f.d(44, 44.0f, i3 | 5, 8.0f, 8.0f, 8.0f, 8.0f));
         jo joVar = new jo(context, false, true, true);
         this.w = joVar;
         joVar.setGravity(17);
@@ -239,7 +239,7 @@ public abstract class ad1 extends FrameLayout {
         } else {
             i4 = 80;
         }
-        frameLayout3.addView(joVar, n6f.e(52, 16, i4 | 5));
+        frameLayout3.addView(joVar, o6f.e(52, 16, i4 | 5));
         if (z) {
             i5 = 48;
         } else {
@@ -257,7 +257,7 @@ public abstract class ad1 extends FrameLayout {
         } else {
             i7 = 50;
         }
-        addView(frameLayout3, n6f.d(52, 16.0f, i9, 0.0f, f2, 0.0f, i7));
+        addView(frameLayout3, o6f.d(52, 16.0f, i9, 0.0f, f2, 0.0f, i7));
         paint2.setShader(linearGradient);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }

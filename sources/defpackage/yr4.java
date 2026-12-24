@@ -42,7 +42,7 @@ public abstract class yr4 {
         int i2;
         Typeface b2;
         up6 up6Var = a;
-        cgf.a("getFontSync");
+        dgf.a("getFontSync");
         try {
             Typeface typeface = (Typeface) up6Var.a(str);
             if (typeface != null) {
@@ -86,14 +86,14 @@ public abstract class yr4 {
                         xr4Var = new xr4(i2);
                     } else {
                         if (list2.size() > 1 && Build.VERSION.SDK_INT >= 29) {
-                            ogf ogfVar = okc.a;
-                            cgf.a("TypefaceCompat.createFromFontInfoWithFallback");
+                            pgf pgfVar = okc.a;
+                            dgf.a("TypefaceCompat.createFromFontInfoWithFallback");
                             b2 = okc.a.c(context, list2, i);
                             Trace.endSection();
                         } else {
                             es4[] es4VarArr2 = (es4[]) list2.get(0);
-                            ogf ogfVar2 = okc.a;
-                            cgf.a("TypefaceCompat.createFromFontInfo");
+                            pgf pgfVar2 = okc.a;
+                            dgf.a("TypefaceCompat.createFromFontInfo");
                             b2 = okc.a.b(context, es4VarArr2, i);
                             Trace.endSection();
                         }

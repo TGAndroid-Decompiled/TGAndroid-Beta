@@ -34,7 +34,7 @@ public final class yd6 implements nja {
     }
 
     @Override
-    public final gdf e() {
+    public final hdf e() {
         return zpb.d;
     }
 

@@ -66,7 +66,7 @@ public final class qh implements qz7, ku5, r01, vm7, bk, qh9, gf6, yj6, mh9, mq3
         try {
             try {
                 y96Var2 = (y96) ((cf6) obj).get();
-                uaf.l(y96Var2, "LibraryResult must not be null");
+                vaf.l(y96Var2, "LibraryResult must not be null");
             } catch (InterruptedException e) {
                 e = e;
                 rtd.g("MediaSessionStub", "Library operation failed", e);

@@ -33,7 +33,7 @@ public final class j08 {
         int i = iArr[(iArr.length - 1) & b];
         while (i != -1) {
             long j = this.e[i];
-            if (((int) (j >>> 32)) == b && n9f.a(obj, this.a[i])) {
+            if (((int) (j >>> 32)) == b && o9f.a(obj, this.a[i])) {
                 return i;
             }
             i = (int) j;
@@ -48,7 +48,7 @@ public final class j08 {
         } else {
             z = false;
         }
-        uaf.e("Initial capacity must be non-negative", z);
+        vaf.e("Initial capacity must be non-negative", z);
         int max = Math.max(i, 2);
         int highestOneBit = Integer.highestOneBit(max);
         if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
@@ -84,7 +84,7 @@ public final class j08 {
                 while (true) {
                     long j2 = jArr[i3];
                     j = 4294967295L;
-                    if (((int) (j2 >>> 32)) == b && n9f.a(obj, objArr[i3])) {
+                    if (((int) (j2 >>> 32)) == b && o9f.a(obj, objArr[i3])) {
                         int i4 = iArr[i3];
                         iArr[i3] = i;
                         return;

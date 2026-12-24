@@ -1,34 +1,17 @@
 package defpackage;
-public final class lhf implements x79 {
-    public final byte a;
-    public final fic b;
+public final class lhf implements m08 {
+    public static final lhf a = new Object();
 
-    public lhf(fic ficVar, byte b) {
-        this.a = b;
-        this.b = ficVar;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
     }
 
     @Override
-    public final Object get() {
-        byte b = this.a;
-        fic ficVar = this.b;
-        switch (b) {
-            case 0:
-                return ficVar.a("FIREBASE_ML_SDK", new m64("json"), kif.y);
-            case 1:
-                return ficVar.a("FIREBASE_ML_SDK", new m64("proto"), mo7.x);
-            case 2:
-                return ficVar.a("FIREBASE_ML_SDK", new m64("json"), gxf.y);
-            case 3:
-                return ficVar.a("FIREBASE_ML_SDK", new m64("proto"), klf.E);
-            case 4:
-                return ficVar.a("FIREBASE_ML_SDK", new m64("json"), nm5.E);
-            case 5:
-                return ficVar.a("FIREBASE_ML_SDK", new m64("proto"), bm2.E);
-            case 6:
-                return ficVar.a("FIREBASE_ML_SDK", new m64("json"), gpe.y);
-            default:
-                return ficVar.a("FIREBASE_ML_SDK", new m64("proto"), mo7.E);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

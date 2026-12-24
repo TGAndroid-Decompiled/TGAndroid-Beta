@@ -31,7 +31,7 @@ public abstract class a extends Application {
     public static boolean G = false;
     public static volatile long H = 0;
     public static b I = null;
-    public static kif J = null;
+    public static lif J = null;
     public static ue3 K = null;
     public static a a = null;
     public static volatile Context b = null;
@@ -155,14 +155,14 @@ public abstract class a extends Application {
     }
 
     public static IMapsProvider j() {
-        kif kifVar = J;
-        if (kifVar == null) {
+        lif lifVar = J;
+        if (lifVar == null) {
             a.getClass();
-            kif kifVar2 = new kif((byte) 20);
-            J = kifVar2;
-            return kifVar2;
+            lif lifVar2 = new lif((byte) 20);
+            J = lifVar2;
+            return lifVar2;
         }
-        return kifVar;
+        return lifVar;
     }
 
     public static PushListenerController.IPushListenerServiceProvider k() {
@@ -294,7 +294,7 @@ public abstract class a extends Application {
                 e5.printStackTrace();
             }
             hqa.s();
-            ndf.a = b.getSharedPreferences("webview_bots", 0);
+            odf.a = b.getSharedPreferences("webview_bots", 0);
             for (int i = 0; i < 4; i++) {
                 znc.h(i).r();
                 pk7.u1(i);
@@ -455,12 +455,12 @@ public abstract class a extends Application {
             int i3 = 0;
             while (true) {
                 if (i3 < length) {
-                    if (m6f.a(values[i3])) {
+                    if (n6f.a(values[i3])) {
                         break;
                     }
                     i3++;
                 } else {
-                    m6f.b(k96.DEFAULT);
+                    n6f.b(k96.DEFAULT);
                     break;
                 }
             }

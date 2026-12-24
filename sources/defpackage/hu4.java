@@ -777,7 +777,7 @@ public abstract class hu4 {
                             throw null;
                         }
                     } else {
-                        gic.e();
+                        xhc.e();
                         return;
                     }
                 }
@@ -793,7 +793,7 @@ public abstract class hu4 {
                             throw null;
                         }
                     } else {
-                        gic.e();
+                        xhc.e();
                         return;
                     }
                 }
@@ -854,7 +854,7 @@ public abstract class hu4 {
         }
         if (z9 && arrayList3.size() > 0) {
             arrayList3.get(0).getClass();
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -2012,7 +2012,7 @@ public abstract class hu4 {
             if (((HashMap) ue3Var.b).remove(au4Var) == null) {
                 ((Runnable) ue3Var.c).run();
             } else {
-                gic.e();
+                xhc.e();
             }
         }
         this.w = null;

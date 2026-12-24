@@ -21,20 +21,20 @@ public final class g7d extends LinearLayout implements h0c {
         setPadding(bm.M(20.0f), 0, bm.M(13.0f), 0);
         LinearLayout i = nu9.i(context, 1);
         i.setPadding(0, bm.M(10.0f), 0, bm.M(10.0f));
-        addView(i, n6f.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
+        addView(i, o6f.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 15.0f);
         textView.setTypeface(bm.r1("fonts/rmono.ttf"));
-        TextView j = nu9.j(i, textView, n6f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        TextView j = nu9.j(i, textView, o6f.t(-1, -2, 55, 0, 0, 0, 2), context);
         this.c = j;
         j.setTextSize(1, 14.0f);
-        i.addView(j, n6f.t(-1, -2, 55, 0, 0, 0, 0));
+        i.addView(j, o6f.t(-1, -2, 55, 0, 0, 0, 0));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131230878);
-        addView(imageView, n6f.t(21, 21, 21, 9, 0, 0, 0));
+        addView(imageView, o6f.t(21, 21, 21, 9, 0, 0, 0));
         updateColors();
     }
 

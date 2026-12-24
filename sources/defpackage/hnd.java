@@ -13,7 +13,7 @@ public final class hnd extends ind {
 
     @Override
     public final Object get(int i) {
-        iif.a(i, this.s);
+        jif.a(i, this.s);
         return this.w.get(i + this.r);
     }
 
@@ -39,7 +39,7 @@ public final class hnd extends ind {
 
     @Override
     public final ind subList(int i, int i2) {
-        iif.b(i, i2, this.s);
+        jif.b(i, i2, this.s);
         int i3 = this.r;
         return this.w.subList(i + i3, i2 + i3);
     }

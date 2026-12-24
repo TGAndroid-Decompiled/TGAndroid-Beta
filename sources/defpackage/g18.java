@@ -39,7 +39,7 @@ public final class g18 {
         byteBuffer.putInt(0);
         byteBuffer.putInt(i);
         byteBuffer.putInt(0);
-        byteBuffer.put(wgf.a(i2));
+        byteBuffer.put(xgf.a(i2));
     }
 
     public final int a(int i) {

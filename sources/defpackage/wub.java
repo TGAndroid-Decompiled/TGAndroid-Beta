@@ -83,7 +83,7 @@ public final class wub extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        frameLayout.addView(mf0Var, n6f.d(24, 24.0f, i, f, 0.0f, f2, 0.0f));
+        frameLayout.addView(mf0Var, o6f.d(24, 24.0f, i, f, 0.0f, f2, 0.0f));
         boolean z3 = wi6.a0;
         if (z3) {
             i2 = 5;
@@ -101,7 +101,7 @@ public final class wub extends FrameLayout {
         } else {
             f4 = 0.0f;
         }
-        frameLayout.addView(b6, n6f.d(-2, -2.0f, i4, f3, 0.0f, f4, 0.0f));
+        frameLayout.addView(b6, o6f.d(-2, -2.0f, i4, f3, 0.0f, f4, 0.0f));
         if (wi6.a0) {
             f5 = 1.0f;
         } else {
@@ -133,7 +133,7 @@ public final class wub extends FrameLayout {
         } else {
             f7 = 0.0f;
         }
-        frameLayout2.addView(mf0Var2, n6f.d(24, 24.0f, i3, f6, 0.0f, f7, 0.0f));
+        frameLayout2.addView(mf0Var2, o6f.d(24, 24.0f, i3, f6, 0.0f, f7, 0.0f));
         boolean z5 = wi6.a0;
         int i5 = (z5 ? 5 : 3) | 16;
         if (z5) {
@@ -146,7 +146,7 @@ public final class wub extends FrameLayout {
         } else {
             f9 = 0.0f;
         }
-        frameLayout2.addView(b7, n6f.d(-2, -2.0f, i5, f8, 0.0f, f9, 0.0f));
+        frameLayout2.addView(b7, o6f.d(-2, -2.0f, i5, f8, 0.0f, f9, 0.0f));
         if (wi6.a0) {
             f10 = 1.0f;
         } else {
@@ -200,7 +200,7 @@ public final class wub extends FrameLayout {
             z = true;
             uubVar.setColumnShrinkable(1, true);
         }
-        addView(uubVar, n6f.c(-2.0f, -1));
+        addView(uubVar, o6f.c(-2.0f, -1));
         uubVar.setOutlineProvider(new sj((byte) 18));
         uubVar.setClipToOutline(z);
         setPaddingRelative(bm.M(14.0f), bm.M(18.0f), bm.M(14.0f), 0);

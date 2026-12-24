@@ -54,7 +54,7 @@ public final class kv8 extends LinearLayout {
         textView.setGravity(1);
         int i3 = p0c.d5;
         xu2.s(textView, i3, lv8Var.H0, 1, 20.0f);
-        addView(textView, n6f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
         ud6 ud6Var = new ud6(context, null);
         this.c = ud6Var;
         ud6Var.setGravity(1);
@@ -63,7 +63,7 @@ public final class kv8 extends LinearLayout {
         if (!lv8Var.u1) {
             ud6Var.setLines(2);
         }
-        addView(ud6Var, n6f.t(-1, -2, 1, 21, 10, 21, 16));
+        addView(ud6Var, o6f.t(-1, -2, 1, 21, 10, 21, 16));
         setImportantForAccessibility(2);
         setClipChildren(false);
     }

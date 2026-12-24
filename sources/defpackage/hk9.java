@@ -12,7 +12,7 @@ public final class hk9 extends lv5 {
     @Override
     public final Object get(int i) {
         ik9 ik9Var = this.c;
-        uaf.j(i, ik9Var.h);
+        vaf.j(i, ik9Var.h);
         Object[] objArr = ik9Var.e;
         int i2 = i << 1;
         boolean z = ik9Var.f;

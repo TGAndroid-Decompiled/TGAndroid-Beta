@@ -39,17 +39,17 @@ public final class n4d extends FrameLayout implements h0c {
             textView.setTextSize(1, 14.0f);
             textView.setText(charSequenceArr[i2]);
             textView.setOnClickListener(new ue(this, wxcVar, i2, (byte) 21));
-            bdf.a(textView);
+            cdf.a(textView);
             x0 x0Var2 = this.b;
             if (i2 == 0) {
                 i = 0;
             } else {
                 i = 3;
             }
-            x0Var2.addView(textView, n6f.q(-2, -2, 0.0f, 19, i, 0, 0, 0));
+            x0Var2.addView(textView, o6f.q(-2, -2, 0.0f, 19, i, 0, 0, 0));
             this.c[i2] = textView;
         }
-        addView(this.b, n6f.e(-2, -2, 17));
+        addView(this.b, o6f.e(-2, -2, 17));
         updateColors();
     }
 

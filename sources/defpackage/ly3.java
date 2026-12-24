@@ -64,7 +64,14 @@ public final class ly3 extends ry0 {
 
     public ly3(Activity activity, String str, String str2, String str3, String str4, int i, int i2, int i3) {
         super(activity, false);
+        boolean z;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
         float f;
+        boolean z2;
+        int i8;
         byte b;
         this.u1 = new int[2];
         this.B1 = -2;
@@ -78,7 +85,11 @@ public final class ly3 extends ry0 {
             this.o1 = activity;
         }
         this.A1 = str4;
-        boolean z = str2 != null && str2.length() > 0;
+        if (str2 != null && str2.length() > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
         this.z1 = z;
         this.y1 = str3;
         this.w1 = i;
@@ -94,7 +105,7 @@ public final class ly3 extends ry0 {
         frameLayout.setBackgroundColor(-16777216);
         frameLayout.setFitsSystemWindows(true);
         frameLayout.setOnTouchListener(new s52((byte) 5));
-        this.c.addView(frameLayout, n6f.c(-1.0f, -1));
+        this.c.addView(frameLayout, o6f.c(-1.0f, -1));
         frameLayout.setVisibility(4);
         kd kdVar = new kd((byte) 17, activity, this);
         this.r1 = kdVar;
@@ -109,20 +120,40 @@ public final class ly3 extends ry0 {
         CookieManager.getInstance().setAcceptThirdPartyCookies(hy3Var, true);
         hy3Var.setWebChromeClient(new ov(this, (byte) 1));
         hy3Var.setWebViewClient(new pv(this, (byte) 1));
-        kdVar.addView(hy3Var, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
+        if (z) {
+            i4 = 22;
+        } else {
+            i4 = 0;
+        }
+        kdVar.addView(hy3Var, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i4 + 84));
         tcd tcdVar = new tcd(activity, true, new iy3(this));
         this.i1 = tcdVar;
         tcdVar.setVisibility(4);
-        kdVar.addView(tcdVar, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 74));
+        if (z) {
+            i5 = 22;
+        } else {
+            i5 = 0;
+        }
+        kdVar.addView(tcdVar, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i5 + 74));
         View view = new View(activity);
         this.m1 = view;
         view.setBackgroundColor(-16777216);
         view.setVisibility(4);
-        kdVar.addView(view, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
+        if (z) {
+            i6 = 22;
+        } else {
+            i6 = 0;
+        }
+        kdVar.addView(view, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i6 + 84));
         RadialProgressView radialProgressView = new RadialProgressView(activity, null);
         this.n1 = radialProgressView;
         radialProgressView.setVisibility(4);
-        kdVar.addView(radialProgressView, n6f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, ((z ? 22 : 0) + 84) / 2));
+        if (z) {
+            i7 = 22;
+        } else {
+            i7 = 0;
+        }
+        kdVar.addView(radialProgressView, o6f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, (i7 + 84) / 2));
         if (z) {
             TextView textView = new TextView(activity);
             f = 18.0f;
@@ -133,7 +164,7 @@ public final class ly3 extends ry0 {
             textView.setTypeface(bm.o());
             textView.setEllipsize(TextUtils.TruncateAt.END);
             textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-            kdVar.addView(textView, n6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
+            kdVar.addView(textView, o6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
         } else {
             f = 18.0f;
         }
@@ -145,34 +176,34 @@ public final class ly3 extends ry0 {
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView2.setEllipsize(truncateAt);
         textView2.setPadding(bm.M(f), 0, bm.M(f), 0);
-        kdVar.addView(textView2, n6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 57.0f));
+        kdVar.addView(textView2, o6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 57.0f));
         View view2 = new View(activity);
         r1c.h(p0c.E5, null, view2);
         kdVar.addView(view2, new FrameLayout.LayoutParams(-1, 1, 83));
         ((FrameLayout.LayoutParams) view2.getLayoutParams()).bottomMargin = bm.M(48.0f);
         FrameLayout frameLayout2 = new FrameLayout(activity);
         r1c.h(p0c.b5, null, frameLayout2);
-        kdVar.addView(frameLayout2, n6f.e(-1, 48, 83));
+        kdVar.addView(frameLayout2, o6f.e(-1, 48, 83));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        frameLayout2.addView(linearLayout, n6f.e(-2, -1, 53));
+        frameLayout2.addView(linearLayout, o6f.e(-2, -1, 53));
         TextView textView3 = new TextView(activity);
         textView3.setTextSize(1, 14.0f);
-        int i4 = p0c.i5;
-        r1c.X(textView3, i4, null);
+        int i9 = p0c.i5;
+        r1c.X(textView3, i9, null);
         textView3.setGravity(17);
         textView3.setSingleLine(true);
         textView3.setEllipsize(truncateAt);
-        int i5 = p0c.C5;
-        tx9 d0 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
-        n1c M = r1c.M(i5);
+        int i10 = p0c.C5;
+        tx9 d0 = p0c.d0(p0c.v0(null, i10, false), 0, -1);
+        n1c M = r1c.M(i10);
         textView3.setBackground(d0);
         r1c.j(textView3, d0, null, M, null);
         textView3.setPadding(bm.M(f), 0, bm.M(f), 0);
         textView3.setText(wi6.M0(2131751997, null).toUpperCase());
         textView3.setTypeface(bm.o());
-        frameLayout2.addView(textView3, n6f.r(-2, -1, 51));
+        frameLayout2.addView(textView3, o6f.r(-2, -1, 51));
         textView3.setOnClickListener(new View.OnClickListener(this) {
             public final ly3 b;
 
@@ -229,7 +260,7 @@ public final class ly3 extends ry0 {
         LinearLayout linearLayout2 = new LinearLayout(activity);
         this.p1 = linearLayout2;
         linearLayout2.setVisibility(4);
-        frameLayout2.addView(linearLayout2, n6f.e(-2, -1, 17));
+        frameLayout2.addView(linearLayout2, o6f.e(-2, -1, 17));
         ImageView imageView = new ImageView(activity);
         this.s1 = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -239,12 +270,12 @@ public final class ly3 extends ry0 {
         imageView.setEnabled(false);
         imageView.setAlpha(0.5f);
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        r1c.s(imageView, i4, null, mode);
-        tx9 d02 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
-        n1c M2 = r1c.M(i5);
+        r1c.s(imageView, i9, null, mode);
+        tx9 d02 = p0c.d0(p0c.v0(null, i10, false), 0, -1);
+        n1c M2 = r1c.M(i10);
         imageView.setBackground(d02);
         r1c.j(imageView, d02, null, M2, null);
-        linearLayout2.addView(imageView, n6f.d(48, 48.0f, 51, 0.0f, 0.0f, 4.0f, 0.0f));
+        linearLayout2.addView(imageView, o6f.d(48, 48.0f, 51, 0.0f, 0.0f, 4.0f, 0.0f));
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final ly3 b;
 
@@ -355,43 +386,43 @@ public final class ly3 extends ry0 {
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(2131232117);
         imageView2.setContentDescription(wi6.M0(2131751718, null));
-        r1c.s(imageView2, i4, null, mode);
-        tx9 d03 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
-        n1c M3 = r1c.M(i5);
+        r1c.s(imageView2, i9, null, mode);
+        tx9 d03 = p0c.d0(p0c.v0(null, i10, false), 0, -1);
+        n1c M3 = r1c.M(i10);
         imageView2.setBackground(d03);
         r1c.j(imageView2, d03, null, M3, null);
-        linearLayout2.addView(imageView2, n6f.e(48, 48, 51));
+        linearLayout2.addView(imageView2, o6f.e(48, 48, 51));
         imageView2.setOnClickListener(onClickListener);
         TextView textView4 = new TextView(activity);
         this.q1 = textView4;
         textView4.setTextSize(1, 14.0f);
-        r1c.X(textView4, i4, null);
+        r1c.X(textView4, i9, null);
         textView4.setGravity(17);
         textView4.setSingleLine(true);
         textView4.setEllipsize(truncateAt);
-        tx9 d04 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
-        n1c M4 = r1c.M(i5);
+        tx9 d04 = p0c.d0(p0c.v0(null, i10, false), 0, -1);
+        n1c M4 = r1c.M(i10);
         textView4.setBackground(d04);
         r1c.j(textView4, d04, null, M4, null);
         textView4.setPadding(bm.M(f), 0, bm.M(f), 0);
         textView4.setText(wi6.M0(2131751723, null).toUpperCase());
         textView4.setTypeface(bm.o());
-        linearLayout.addView(textView4, n6f.e(-2, -1, 51));
+        linearLayout.addView(textView4, o6f.e(-2, -1, 51));
         textView4.setOnClickListener(onClickListener);
         TextView textView5 = new TextView(activity);
         textView5.setTextSize(1, 14.0f);
-        r1c.X(textView5, i4, null);
+        r1c.X(textView5, i9, null);
         textView5.setGravity(17);
         textView5.setSingleLine(true);
         textView5.setEllipsize(truncateAt);
-        tx9 d05 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
-        n1c M5 = r1c.M(i5);
+        tx9 d05 = p0c.d0(p0c.v0(null, i10, false), 0, -1);
+        n1c M5 = r1c.M(i10);
         textView5.setBackground(d05);
         r1c.j(textView5, d05, null, M5, null);
         textView5.setPadding(bm.M(f), 0, bm.M(f), 0);
         textView5.setText(wi6.M0(2131747391, null).toUpperCase());
         textView5.setTypeface(bm.o());
-        linearLayout.addView(textView5, n6f.e(-2, -1, 51));
+        linearLayout.addView(textView5, o6f.e(-2, -1, 51));
         textView5.setOnClickListener(new View.OnClickListener(this) {
             public final ly3 b;
 
@@ -445,8 +476,17 @@ public final class ly3 extends ry0 {
                 }
             }
         });
-        boolean z2 = tcd.a(str4) || tcd.a(str3);
-        tcdVar.setVisibility(z2 ? 0 : 4);
+        if (!tcd.a(str4) && !tcd.a(str3)) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (z2) {
+            i8 = 0;
+        } else {
+            i8 = 4;
+        }
+        tcdVar.setVisibility(i8);
         if (z2) {
             pcd pcdVar = tcdVar.g0;
             pcdVar.setVisibility(4);
@@ -583,7 +623,7 @@ public final class ly3 extends ry0 {
             } else {
                 i = 0;
             }
-            kdVar.addView(hy3Var, 0, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i + 84));
+            kdVar.addView(hy3Var, 0, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i + 84));
             this.d0 = true;
             show();
             z0();

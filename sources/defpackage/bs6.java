@@ -625,7 +625,7 @@ public final class bs6 implements f9a {
         m.append(concat);
         String sb = m.toString();
         ((String) this.f).getClass();
-        String str4 = sb + "\nJSON input: " + ((Object) c5f.b(i, str3));
+        String str4 = sb + "\nJSON input: " + ((Object) d5f.b(i, str3));
         if (i >= 0) {
             str4 = "Unexpected JSON token at offset " + i + ": " + str4;
         }
@@ -872,7 +872,7 @@ public final class bs6 implements f9a {
 
     public bs6(nl9[] nl9VarArr, aa4[] aa4VarArr, dfc dfcVar, xy4 xy4Var) {
         this.a = (byte) 1;
-        uaf.f(nl9VarArr.length == aa4VarArr.length);
+        vaf.f(nl9VarArr.length == aa4VarArr.length);
         this.c = nl9VarArr;
         this.d = (aa4[]) aa4VarArr.clone();
         this.e = dfcVar;

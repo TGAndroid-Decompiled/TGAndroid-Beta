@@ -59,7 +59,7 @@ public final class nb extends FrameLayout implements h0c {
         } else {
             f2 = 0.0f;
         }
-        addView(mf0Var, n6f.d(48, 48.0f, i8, f, 6.0f, f2, 6.0f));
+        addView(mf0Var, o6f.d(48, 48.0f, i8, f, 6.0f, f2, 6.0f));
         if (z) {
             yi2 yi2Var = new yi2(21, null, context);
             this.r = yi2Var;
@@ -83,7 +83,7 @@ public final class nb extends FrameLayout implements h0c {
             } else {
                 f9 = 0.0f;
             }
-            addView(yi2Var, n6f.d(24, 24.0f, i9, f8, 32.0f, f9, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, i9, f8, 32.0f, f9, 0.0f));
         }
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
@@ -113,7 +113,7 @@ public final class nb extends FrameLayout implements h0c {
         } else {
             f4 = 62;
         }
-        addView(xxaVar, n6f.d(-1, 20.0f, i10, f10, 9.5f, f4, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, i10, f10, 9.5f, f4, 0.0f));
         xxa xxaVar2 = new xxa(context);
         this.c = xxaVar2;
         xxaVar2.setTextSize(14);
@@ -138,7 +138,7 @@ public final class nb extends FrameLayout implements h0c {
         } else {
             f5 = i + 73;
         }
-        addView(xxaVar2, n6f.d(-1, 20.0f, i12, f5, 32.5f, z5 ? i + 73 : 62, 6.0f));
+        addView(xxaVar2, o6f.d(-1, 20.0f, i12, f5, 32.5f, z5 ? i + 73 : 62, 6.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -162,7 +162,7 @@ public final class nb extends FrameLayout implements h0c {
         } else {
             f7 = 7.0f;
         }
-        addView(imageView, n6f.d(48, 48.0f, i14, f6, 6.0f, f7, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, i14, f6, 6.0f, f7, 0.0f));
     }
 
     public final void a(TLRPC.Chat chat, boolean z) {

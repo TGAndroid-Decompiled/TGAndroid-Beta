@@ -97,7 +97,7 @@ public final class uj2 extends rk9 {
             zj2Var = xj2.l;
         }
         u07 u07Var = new u07(new MediaInfo(xj2.i(h, zj2Var.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, zj2Var.a, zj2Var.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         sk9 sk9Var = this.a;
         if (!sk9Var.w()) {
             sk9.t();

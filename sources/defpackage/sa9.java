@@ -249,7 +249,7 @@ public class sa9 extends e {
                 viewGroup.removeView(a45Var.m2);
                 lab labVar2 = new lab(a45Var.getContext(), 250, 2);
                 a45Var.m2 = labVar2;
-                viewGroup.addView(labVar2, indexOfChild, n6f.c(-1.0f, -1));
+                viewGroup.addView(labVar2, indexOfChild, o6f.c(-1.0f, -1));
             }
             ud6 ud6Var = a45Var.n2;
             if (ud6Var != null) {
@@ -279,7 +279,7 @@ public class sa9 extends e {
             ka9Var.setButtonLabel(wi6.M0(2131746062, null));
             ka9 ka9Var2 = this.G;
             ka9Var2.setOnGallery(new d09(this, ka9Var2, (byte) 22));
-            this.f.addView(this.G, n6f.c(-1.0f, -1));
+            this.f.addView(this.G, o6f.c(-1.0f, -1));
         }
     }
 
@@ -310,7 +310,7 @@ public class sa9 extends e {
                 this.d.setOnPicksChanged(new oa9(this, (byte) 1));
                 this.y.setOutlineProvider(this.h.getOutlineProvider());
                 this.y.setClipToOutline(true);
-                this.f.addView(this.h, n6f.e(-1, -1, 48));
+                this.f.addView(this.h, o6f.e(-1, -1, 48));
                 c0();
                 this.f.post(new oa9(this, (byte) 2));
             } else {
@@ -323,7 +323,7 @@ public class sa9 extends e {
         int i4 = layoutParams.leftMargin;
         int i5 = layoutParams.rightMargin;
         if (this.y.getParent() == null) {
-            this.f.addView(this.y, n6f.e(-1, -1, 48));
+            this.f.addView(this.y, o6f.e(-1, -1, 48));
         }
         FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.y.getLayoutParams();
         if (layoutParams2.height != i3 || layoutParams2.leftMargin != i4 || layoutParams2.rightMargin != i5) {

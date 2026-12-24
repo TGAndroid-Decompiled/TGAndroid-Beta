@@ -391,7 +391,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 if (l21.a) {
                     zf4.d("Bluetooth SCO state updated: " + intExtra);
                 }
-                if (intExtra == 0 && VoIPService.this.isBtHeadsetConnected && (Build.VERSION.SDK_INT < 31 ? !VoIPService.this.btAdapter.isEnabled() || !haf.d("android.permission.BLUETOOTH_CONNECT") || VoIPService.this.btAdapter.getProfileConnectionState(1) != 2 : VoipAudioManager.get().findBluetoothDevice() == null)) {
+                if (intExtra == 0 && VoIPService.this.isBtHeadsetConnected && (Build.VERSION.SDK_INT < 31 ? !VoIPService.this.btAdapter.isEnabled() || !iaf.d("android.permission.BLUETOOTH_CONNECT") || VoIPService.this.btAdapter.getProfileConnectionState(1) != 2 : VoipAudioManager.get().findBluetoothDevice() == null)) {
                     VoIPService.this.updateBluetoothHeadsetState(false);
                     return;
                 }
@@ -899,7 +899,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 zf4.l("Call " + this.privateCall.id + " was discarded before the service started, stopping");
             }
             stopSelf();
-        } else if (aif.b() && !aif.a() && ((KeyguardManager) getSystemService("keyguard")).inKeyguardRestrictedInputMode()) {
+        } else if (bif.b() && !bif.a() && ((KeyguardManager) getSystemService("keyguard")).inKeyguardRestrictedInputMode()) {
             if (l21.a) {
                 zf4.d("MIUI: no permission to show when locked but the screen is locked. ¯\\_(ツ)_/¯");
             }
@@ -1158,7 +1158,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                     }
                 } else {
                     MediaRouter.RouteInfo selectedRoute = mediaRouter.getSelectedRoute(1);
-                    if (haf.d("android.permission.BLUETOOTH_CONNECT") && selectedRoute.getDeviceType() == 3) {
+                    if (iaf.d("android.permission.BLUETOOTH_CONNECT") && selectedRoute.getDeviceType() == 3) {
                         if (this.btAdapter.getProfileConnectionState(1) == 2) {
                             z = true;
                         } else {
@@ -5949,9 +5949,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             if (this.joinConference != null) {
                 if (!pk7.e1().getBoolean("callmiconstart", true)) {
                     this.micMute = true;
-                } else if (!haf.d("android.permission.RECORD_AUDIO")) {
+                } else if (!iaf.d("android.permission.RECORD_AUDIO")) {
                     this.micMute = true;
-                    haf.e(new String[]{"android.permission.RECORD_AUDIO"}, new b82(new wxc(this, (byte) 1), (byte) 3));
+                    iaf.e(new String[]{"android.permission.RECORD_AUDIO"}, new b82(new wxc(this, (byte) 1), (byte) 3));
                 }
                 startConferenceGroupCall(false, 0, null, false);
                 if (!this.isBtHeadsetConnected && !this.isHeadsetPlugged) {

@@ -31,7 +31,7 @@ public final class hlb extends ry0 implements tw7 {
         this.l1 = glbVar;
         bi9Var.setAdapter(glbVar);
         bi9Var.setLayoutManager(new cc6());
-        this.b.addView(bi9Var, n6f.e(-1, -1, 119));
+        this.b.addView(bi9Var, o6f.e(-1, -1, 119));
         bi9Var.setOnItemClickListener(new ph9() {
             @Override
             public final void e(int i4, View view) {
@@ -69,7 +69,7 @@ public final class hlb extends ry0 implements tw7 {
             i2 = 2131743996;
         }
         textView.setText(wi6.M0(i2, null));
-        this.b.addView(textView, n6f.c(-2.0f, -1));
+        this.b.addView(textView, o6f.c(-2.0f, -1));
     }
 
     @Override

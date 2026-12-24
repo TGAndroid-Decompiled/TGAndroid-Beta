@@ -1088,7 +1088,7 @@ public final class kj4 extends e {
         this.a.setLayoutManager(new cc6(1, false));
         this.a.setVerticalScrollBarEnabled(false);
         this.a.setSectionsDrawBackground(true);
-        ha1Var.addView(this.a, n6f.c(-1.0f, -1));
+        ha1Var.addView(this.a, o6f.c(-1.0f, -1));
         cv cvVar2 = this.a;
         hj4 hj4Var = new hj4(this, context);
         this.b = hj4Var;

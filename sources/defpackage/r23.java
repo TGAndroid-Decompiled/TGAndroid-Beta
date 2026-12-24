@@ -70,7 +70,7 @@ public final class r23 {
             cub.b(xu2.m("Missing required properties:", sb));
             return null;
         }
-        hed.f("Null frames");
+        hed.e("Null frames");
         return null;
     }
 
@@ -125,7 +125,7 @@ public final class r23 {
             cub.b(xu2.m("Missing required properties:", sb));
             return null;
         }
-        hed.f("Null name");
+        hed.e("Null name");
         return null;
     }
 

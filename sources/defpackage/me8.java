@@ -59,13 +59,13 @@ public class me8 extends FrameLayout implements h0c {
         nt1Var.setTextSize(20);
         nt1Var.setTypeface(bm.o());
         nt1Var.setWidthWrapContent(true);
-        addView(nt1Var, n6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.33f));
+        addView(nt1Var, o6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.33f));
         xxa xxaVar = new xxa(context);
         this.h = xxaVar;
         xxaVar.setTextSize(14);
         xxaVar.setTextColor(-2130706433);
         xxaVar.setGravity(1);
-        addView(xxaVar, n6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 20.66f));
+        addView(xxaVar, o6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 20.66f));
         imageReceiver.o0(bm.M(96.0f));
         if (z) {
             TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-j));

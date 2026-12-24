@@ -10,7 +10,7 @@ public final class pr6 implements rb7 {
                 return rb7Var.a(cls);
             }
         }
-        gic.g("No factory is available for message type: ".concat(cls.getName()));
+        xhc.g("No factory is available for message type: ".concat(cls.getName()));
         return null;
     }
 

@@ -1,7 +1,7 @@
 package defpackage;
-public final class vke extends p6f {
+public final class vke extends q6f {
     private static final vke zzi;
-    private static volatile fff zzj;
+    private static volatile gff zzj;
     private int zzc;
     private int zzd;
     private long zze;
@@ -10,42 +10,42 @@ public final class vke extends p6f {
     private long zzh;
 
     static {
-        ?? p6fVar = new p6f();
-        zzi = p6fVar;
-        p6f.g(vke.class, p6fVar);
+        ?? q6fVar = new q6f();
+        zzi = q6fVar;
+        q6f.g(vke.class, q6fVar);
     }
 
     public static uke j() {
-        return (uke) ((l6f) zzi.d(5));
+        return (uke) ((m6f) zzi.d(5));
     }
 
     @Override
     public final Object d(int i) {
-        fff fffVar;
+        gff gffVar;
         switch (ple.a[i - 1]) {
             case 1:
-                return new p6f();
+                return new q6f();
             case 2:
-                return new l6f(zzi);
+                return new m6f(zzi);
             case 3:
-                return new uff(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", fme.g, "zze", "zzf", "zzh", "zzg"});
+                return new vff(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", fme.g, "zze", "zzf", "zzh", "zzg"});
             case 4:
                 return zzi;
             case 5:
-                fff fffVar2 = zzj;
-                if (fffVar2 == null) {
+                gff gffVar2 = zzj;
+                if (gffVar2 == null) {
                     synchronized (vke.class) {
-                        fff fffVar3 = zzj;
-                        fffVar = fffVar3;
-                        if (fffVar3 == null) {
+                        gff gffVar3 = zzj;
+                        gffVar = gffVar3;
+                        if (gffVar3 == null) {
                             ?? obj = new Object();
                             zzj = obj;
-                            fffVar = obj;
+                            gffVar = obj;
                         }
                     }
-                    return fffVar;
+                    return gffVar;
                 }
-                return fffVar2;
+                return gffVar2;
             case 6:
                 return (byte) 1;
             case 7:

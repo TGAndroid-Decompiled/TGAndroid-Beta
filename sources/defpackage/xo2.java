@@ -51,7 +51,7 @@ public final class xo2 extends View {
     public final void b(float f) {
         int argb;
         float M = bm.M(6.0f);
-        float a = t7f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float a = u7f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         byte b = this.c;
         dp2 dp2Var = this.e;
         if (b != 1) {

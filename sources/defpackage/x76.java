@@ -52,7 +52,7 @@ public final class x76 implements Runnable {
                 boolean z3 = this.r;
                 sdd b = sdd.b(i, j, j, null, null, 3, 0, 0L, botApp, z, str2, user, 0, z2, z3);
                 if (launchActivity.P() == null || launchActivity.P().l(b) == null) {
-                    ndf.c(launchActivity.P, user.id);
+                    odf.c(launchActivity.P, user.id);
                     by0 by0Var = new by0(launchActivity, eVar.getResourceProvider());
                     tx0 tx0Var = by0Var.E;
                     if (tx0Var != null) {

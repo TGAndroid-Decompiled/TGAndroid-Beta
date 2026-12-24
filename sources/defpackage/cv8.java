@@ -72,15 +72,15 @@ public class cv8 extends FrameLayout implements rh6 {
         imageView.setVisibility(8);
         bv8 bv8Var = new bv8(this, context);
         this.y = bv8Var;
-        bv8Var.addView(i2, n6f.e(-2, -2, 17));
+        bv8Var.addView(i2, o6f.e(-2, -2, 17));
         int p = fp2.p(-1, 120);
         bv8Var.setBackground(p0c.h0(i, i, i, i, 0, p, p));
-        i2.addView(av8Var, n6f.r(-2, -2, 16));
-        i2.addView((View) imageView, n6f.q(24, 24, 0.0f, 16, 4, 0, 0, 0));
+        i2.addView(av8Var, o6f.r(-2, -2, 16));
+        i2.addView((View) imageView, o6f.q(24, 24, 0.0f, 16, 4, 0, 0, 0));
         addView(bv8Var);
         setOutlineProvider(svc.b);
         setClipToOutline(true);
-        bdf.b(this, 0.02f, 1.2f);
+        cdf.b(this, 0.02f, 1.2f);
         if (z) {
             av8 av8Var2 = new av8(this, context, (byte) 1);
             this.r = av8Var2;

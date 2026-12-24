@@ -33,7 +33,7 @@ public final class rm4 implements OnSuccessListener {
             default:
                 gm2 gm2Var = (gm2) obj;
                 if (gm2Var != null) {
-                    f8f.b(gm2Var.a);
+                    g8f.b(gm2Var.a);
                     firebaseMessaging.e();
                     return;
                 }

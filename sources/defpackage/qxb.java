@@ -118,7 +118,7 @@ public class qxb extends FrameLayout implements h0c {
         } else {
             f = 0.0f;
         }
-        addView(j1bVar, n6f.d(-2, -2.0f, i3, f2, 6.0f, f2, f));
+        addView(j1bVar, o6f.d(-2, -2.0f, i3, f2, 6.0f, f2, f));
         pxb pxbVar = new pxb(this, context, k0cVar, (byte) 0);
         this.b = pxbVar;
         pxbVar.setOnLinkLongPressListener(new td6(this) {
@@ -191,7 +191,7 @@ public class qxb extends FrameLayout implements h0c {
             }
             int i10 = i9 | 80;
             float f3 = i;
-            addView(pxbVar, n6f.d(-1, -2.0f, i10, f3, 32.0f, f3, 4.0f));
+            addView(pxbVar, o6f.d(-1, -2.0f, i10, f3, 32.0f, f3, 4.0f));
         } else {
             if (z4) {
                 i5 = 5;
@@ -199,7 +199,7 @@ public class qxb extends FrameLayout implements h0c {
                 i5 = 3;
             }
             float f4 = i;
-            addView(pxbVar, n6f.d(-1, -2.0f, i5, f4, 32.0f, f4, 4.0f));
+            addView(pxbVar, o6f.d(-1, -2.0f, i5, f4, 32.0f, f4, 4.0f));
         }
         pxb pxbVar2 = new pxb(this, context, k0cVar, (byte) 1);
         this.c = pxbVar2;
@@ -273,7 +273,7 @@ public class qxb extends FrameLayout implements h0c {
                 i8 = 3;
             }
             float f5 = i;
-            addView(pxbVar2, n6f.d(-1, -2.0f, i8 | 80, f5, 32.0f, f5, 4.0f));
+            addView(pxbVar2, o6f.d(-1, -2.0f, i8 | 80, f5, 32.0f, f5, 4.0f));
         } else {
             if (z5) {
                 i7 = 5;
@@ -281,14 +281,14 @@ public class qxb extends FrameLayout implements h0c {
                 i7 = 3;
             }
             float f6 = i;
-            addView(pxbVar2, n6f.d(-1, -2.0f, i7, f6, 32.0f, f6, 4.0f));
+            addView(pxbVar2, o6f.d(-1, -2.0f, i7, f6, 32.0f, f6, 4.0f));
         }
         updateColors();
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setImportantForAccessibility(2);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.i(48.0f, 48.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView, o6f.i(48.0f, 48.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
     }
 
     public final void b(Drawable drawable, String str) {

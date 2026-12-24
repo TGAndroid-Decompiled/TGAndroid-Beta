@@ -132,10 +132,10 @@ public final class lg8 implements View.OnClickListener {
                 jibVar2.k(storyItem2.dialogId, storyItem2);
                 long currentTimeMillis = System.currentTimeMillis();
                 hg8 hg8Var = new hg8(qg8Var, (byte) 0);
-                aic aicVar = pk7.u1(vg8Var10.d2).l4;
+                bic bicVar = pk7.u1(vg8Var10.d2).l4;
                 TL_stories.StoryItem storyItem3 = ug8Var2.a;
                 hu huVar = new hu(hg8Var, currentTimeMillis, (byte) 26);
-                HashSet hashSet = aicVar.L;
+                HashSet hashSet = bicVar.L;
                 if (storyItem3 != null) {
                     Object obj = new Object();
                     String D0 = qgc.D0();
@@ -151,8 +151,8 @@ public final class lg8 implements View.OnClickListener {
                         tL_textWithEntities.text = storyItem3.caption;
                         tL_textWithEntities.entities = storyItem3.entities;
                         tLMethod_messages_translateText.text.add(tL_textWithEntities);
-                        tLMethod_messages_translateText.to_lang = aic.E(D0);
-                        aicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new to0(aicVar, storyItem3, D0, obj, huVar, tL_textWithEntities, (byte) 7));
+                        tLMethod_messages_translateText.to_lang = bic.E(D0);
+                        bicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new to0(bicVar, storyItem3, D0, obj, huVar, tL_textWithEntities, (byte) 7));
                     }
                 }
                 vg8Var10.W0(false);

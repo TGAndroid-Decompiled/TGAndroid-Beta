@@ -52,7 +52,7 @@ public final class pu5 extends ei0 {
                     this.U = is4Var;
                     this.d0 = true;
                 } else if (A == -4) {
-                    uaf.p(ic3Var.isEndOfStream());
+                    vaf.p(ic3Var.isEndOfStream());
                     this.N = true;
                     this.O = true;
                     return;

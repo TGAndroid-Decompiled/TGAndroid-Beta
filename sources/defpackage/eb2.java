@@ -1419,7 +1419,7 @@ public class eb2 extends e implements uu5, tw7 {
                 if (gxbVar29 != null) {
                     if (gxbVar29.getParent() == null) {
                         i = 0;
-                        this.T.addView(this.W, this.T.indexOfChild(this.V) + 1, n6f.o(-1, -2));
+                        this.T.addView(this.W, this.T.indexOfChild(this.V) + 1, o6f.o(-1, -2));
                     } else {
                         i = 0;
                     }

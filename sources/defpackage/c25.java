@@ -45,11 +45,11 @@ public final class c25 extends LinearLayout {
         xu2.r(textView, 1, 13.0f);
         textView.setTextColor(this.f);
         textView.setText(wi6.M0(2131745962, null));
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 19, 5.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, n6f.o(-1, 30));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 19, 5.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, o6f.o(-1, 30));
         b25 b25Var = new b25(context, (byte) 0);
         this.n = b25Var;
-        addView(b25Var, n6f.o(-1, -2));
+        addView(b25Var, o6f.o(-1, -2));
     }
 
     public final LinearLayout a() {
@@ -58,7 +58,7 @@ public final class c25 extends LinearLayout {
         linearLayout.setGravity(16);
         linearLayout.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         linearLayout.setBackground(b());
-        bdf.b(linearLayout, 0.04f, 1.5f);
+        cdf.b(linearLayout, 0.04f, 1.5f);
         return linearLayout;
     }
 

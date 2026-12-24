@@ -58,13 +58,13 @@ public abstract class mi5 {
             r1c.j(frameLayout, I, M2, null, n83Var);
             ImageView imageView = new ImageView(activity);
             imageView.setImageResource(2131231096);
-            frameLayout.addView(imageView, n6f.e(56, 56, 17));
-            k.addView(frameLayout, n6f.t(80, 80, 1, 2, 21, 2, 13));
+            frameLayout.addView(imageView, o6f.e(56, 56, 17));
+            k.addView(frameLayout, o6f.t(80, 80, 1, 2, 21, 2, 13));
             int i3 = p0c.A6;
-            ud6 a = sef.a(activity, 20.0f, i3, true, n83Var);
+            ud6 a = tef.a(activity, 20.0f, i3, true, n83Var);
             a.setText(wi6.M0(2131749134, null));
             a.setGravity(17);
-            k.addView(a, n6f.t(-1, -2, 1, 2, 0, 2, 4));
+            k.addView(a, o6f.t(-1, -2, 1, 2, 0, 2, 4));
             List list = (List) Collection.EL.stream(arrayList).map(new h10((byte) 9)).filter(new Predicate() {
                 public final Predicate and(Predicate predicate) {
                     return Predicate$CC.$default$and(this, predicate);
@@ -88,15 +88,15 @@ public abstract class mi5 {
                 }
             }).collect(Collectors.toList());
             boolean isEmpty = list.isEmpty();
-            ud6 a2 = sef.a(activity, 14.0f, i3, false, n83Var);
+            ud6 a2 = tef.a(activity, 14.0f, i3, false, n83Var);
             a2.setText(bm.W2(wi6.M0(2131749140, null)));
             a2.setGravity(17);
             a2.setMaxWidth(in5.a(a2.getText(), a2.getPaint()));
-            k.addView(a2, n6f.t(-1, -2, 1, 2, 0, 2, 23));
+            k.addView(a2, o6f.t(-1, -2, 1, 2, 0, 2, 23));
             if (!isEmpty) {
                 View view = new View(activity);
                 view.setBackgroundColor(-14012362);
-                k.addView(view, n6f.n(0.66f, -1, 7, 0, 0, 0, 0));
+                k.addView(view, o6f.n(0.66f, -1, 7, 0, 0, 0, 0));
                 sd0 sd0Var = new sd0(activity, false);
                 sd0Var.setCentered(true);
                 sd0Var.setSize(bm.M(38.0f));
@@ -106,8 +106,8 @@ public abstract class mi5 {
                     sd0Var.b(i4, i, pk7.u1(i).Z1((Long) list.get(i4)));
                 }
                 sd0Var.a(false);
-                k.addView(sd0Var, n6f.k(2.0f, 11.0f, 5.0f, 0.0f, -1, 58));
-                ud6 a3 = sef.a(activity, 14.0f, p0c.A6, false, n83Var);
+                k.addView(sd0Var, o6f.k(2.0f, 11.0f, 5.0f, 0.0f, -1, 58));
+                ud6 a3 = tef.a(activity, 14.0f, p0c.A6, false, n83Var);
                 a3.setGravity(17);
                 if (list.size() == 1) {
                     a3.setText(bm.W2(wi6.a0(null, null, 2131749136, qi3.r(i, ((Long) list.get(0)).longValue()))));
@@ -117,7 +117,7 @@ public abstract class mi5 {
                     a3.setText(bm.W2(wi6.K("GroupCallLinkText2Many", arrayList.size() - 2, ',', qi3.r(i, ((Long) list.get(0)).longValue()), qi3.r(i, ((Long) list.get(1)).longValue()))));
                 }
                 a3.setMaxWidth(in5.a(a3.getText(), a3.getPaint()));
-                k.addView(a3, n6f.t(-1, -2, 1, 2, 0, 2, 25));
+                k.addView(a3, o6f.t(-1, -2, 1, 2, 0, 2, 25));
             }
             LinearLayout linearLayout = new LinearLayout(activity);
             linearLayout.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(8.0f));
@@ -133,18 +133,18 @@ public abstract class mi5 {
             yi2Var.setDrawUnchecked(true);
             yi2Var.a(pk7.e1().getBoolean("callmiconstart", true), false);
             yi2Var.setDrawBackgroundAsArc(10);
-            linearLayout.addView(yi2Var, n6f.t(26, 26, 16, 0, 0, 0, 0));
+            linearLayout.addView(yi2Var, o6f.t(26, 26, 16, 0, 0, 0, 0));
             TextView textView = new TextView(activity);
             r1c.X(textView, p0c.d5, n83Var);
             xu2.p(14.0f, 1, 2131749141, textView, null);
-            linearLayout.addView(textView, n6f.t(-2, -2, 16, 9, 0, 0, 0));
-            k.addView(linearLayout, n6f.t(-2, 38, 1, 0, 4, 0, 12));
-            bdf.b(linearLayout, 0.025f, 1.5f);
+            linearLayout.addView(textView, o6f.t(-2, -2, 16, 9, 0, 0, 0));
+            k.addView(linearLayout, o6f.t(-2, 38, 1, 0, 4, 0, 12));
+            cdf.b(linearLayout, 0.025f, 1.5f);
             linearLayout.setOnClickListener(new uf5(yi2Var, (byte) 5));
             l61 l61Var = new l61(n83Var, activity, true);
             l61Var.setRoundRadius(24);
             l61Var.i(wi6.M0(2131749142, null), false, true);
-            k.addView(l61Var, n6f.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 48));
+            k.addView(l61Var, o6f.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 48));
             ry0Var.N = k;
             l61Var.setOnClickListener(new oe2(ry0Var, activity, yi2Var, i, tL_inputGroupCallSlug, (byte) 2));
             ry0Var.F();

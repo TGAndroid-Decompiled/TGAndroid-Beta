@@ -63,7 +63,7 @@ public final class lxb extends FrameLayout {
         } else {
             f2 = 21.0f;
         }
-        addView(textView, n6f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -96,14 +96,14 @@ public final class lxb extends FrameLayout {
         } else {
             f4 = 21.0f;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i6, f3, 36.0f, f4, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i6, f3, 36.0f, f4, 0.0f));
         yi2 yi2Var = new yi2(21, null, context);
         this.c = yi2Var;
         yi2Var.setDrawUnchecked(true);
         yi2Var.setDrawBackgroundAsArc(10);
         yi2Var.setDuration(100L);
         yi2Var.b(p0c.b7, p0c.d7, p0c.e7);
-        addView(yi2Var, n6f.d(20, 20.0f, (wi6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        addView(yi2Var, o6f.d(20, 20.0f, (wi6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         setClipChildren(false);
     }
 

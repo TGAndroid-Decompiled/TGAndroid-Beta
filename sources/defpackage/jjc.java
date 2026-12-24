@@ -123,7 +123,7 @@ public final class jjc implements za4 {
                             if (i9 >= i4 && i9 < i5 && bArr[i9] == 71) {
                                 i8++;
                                 if (i8 == 5) {
-                                    long a = fgf.a(m88Var, i6, i3);
+                                    long a = ggf.a(m88Var, i6, i3);
                                     if (a != -9223372036854775807L) {
                                         j3 = a;
                                         break;
@@ -157,7 +157,7 @@ public final class jjc implements za4 {
                     while (true) {
                         if (i10 < i11) {
                             if (m88Var.a[i10] == 71) {
-                                j = fgf.a(m88Var, i10, i3);
+                                j = ggf.a(m88Var, i10, i3);
                                 if (j != -9223372036854775807L) {
                                     break;
                                 }
@@ -365,7 +365,7 @@ public final class jjc implements za4 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         List list = this.c;
         int size = list.size();
         for (int i = 0; i < size; i++) {

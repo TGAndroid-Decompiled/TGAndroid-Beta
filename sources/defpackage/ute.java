@@ -18,21 +18,21 @@ public final class ute implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        rff rffVar = (rff) obj;
+        sff sffVar = (sff) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, rffVar.a);
-        n08Var.a(c, rffVar.b);
+        n08Var.a(b, sffVar.a);
+        n08Var.a(c, sffVar.b);
         n08Var.a(d, null);
-        n08Var.a(e, rffVar.c);
-        n08Var.a(f, rffVar.d);
+        n08Var.a(e, sffVar.c);
+        n08Var.a(f, sffVar.d);
         n08Var.a(g, null);
         n08Var.a(h, null);
-        n08Var.a(i, rffVar.e);
-        n08Var.a(j, rffVar.f);
-        n08Var.a(k, rffVar.g);
-        n08Var.a(l, rffVar.h);
-        n08Var.a(m, rffVar.i);
-        n08Var.a(n, rffVar.j);
-        n08Var.a(o, rffVar.k);
+        n08Var.a(i, sffVar.e);
+        n08Var.a(j, sffVar.f);
+        n08Var.a(k, sffVar.g);
+        n08Var.a(l, sffVar.h);
+        n08Var.a(m, sffVar.i);
+        n08Var.a(n, sffVar.j);
+        n08Var.a(o, sffVar.k);
     }
 }

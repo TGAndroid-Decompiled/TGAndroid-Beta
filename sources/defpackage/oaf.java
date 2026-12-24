@@ -1,17 +1,16 @@
 package defpackage;
-public final class oaf implements m08 {
-    public static final oaf a = new Object();
+public final class oaf {
+    public final Long a;
+    public final bcf b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public oaf(ko2 ko2Var) {
+        this.a = (Long) ko2Var.b;
+        this.b = (bcf) ko2Var.c;
+        this.c = (Boolean) ko2Var.d;
+        this.d = (Boolean) ko2Var.e;
+        this.e = (Boolean) ko2Var.f;
     }
 }

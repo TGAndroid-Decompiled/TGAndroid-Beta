@@ -139,7 +139,7 @@ public abstract class lmc extends e {
         }
         za zaVar = new za(this, this, new bbb(this, (byte) 11), new kmc(this), new kmc(this), (byte) 5);
         this.a = zaVar;
-        this.b.addView(zaVar, n6f.c(-1.0f, -1));
+        this.b.addView(zaVar, o6f.c(-1.0f, -1));
         wa4 wa4Var = this.b;
         this.fragmentView = wa4Var;
         return wa4Var;

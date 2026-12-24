@@ -1,5 +1,5 @@
 package defpackage;
-public final class myf extends hqf {
+public final class myf extends iqf {
     public static final myf r = new myf(0, new Object[0]);
     public final transient Object[] h;
     public final transient int n;
@@ -20,7 +20,7 @@ public final class myf extends hqf {
 
     @Override
     public final Object get(int i) {
-        zkf.a(i, this.n);
+        alf.a(i, this.n);
         Object obj = this.h[i];
         obj.getClass();
         return obj;

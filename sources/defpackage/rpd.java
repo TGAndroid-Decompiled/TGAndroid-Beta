@@ -42,7 +42,7 @@ public final class rpd extends AbstractSet {
                     if (s != -1) {
                         Object[] objArr = ur2Var.e;
                         objArr.getClass();
-                        if (ukf.a(objArr[s], entry.getValue())) {
+                        if (vkf.a(objArr[s], entry.getValue())) {
                             return true;
                         }
                     }
@@ -97,7 +97,7 @@ public final class rpd extends AbstractSet {
                         objArr.getClass();
                         Object[] objArr2 = ur2Var.e;
                         objArr2.getClass();
-                        int a = uif.a(key, value, q, obj2, iArr, objArr, objArr2);
+                        int a = vif.a(key, value, q, obj2, iArr, objArr, objArr2);
                         if (a != -1) {
                             ur2Var.o(a, q);
                             ur2Var.h--;

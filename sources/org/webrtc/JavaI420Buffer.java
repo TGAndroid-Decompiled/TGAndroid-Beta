@@ -52,7 +52,7 @@ public class JavaI420Buffer implements VideoFrame.I420Buffer {
         if (byteBuffer.capacity() >= l) {
             return;
         }
-        hed.e(byteBuffer.capacity(), nu9.m(l, "Buffer must be at least ", " bytes, but was "));
+        hed.d(byteBuffer.capacity(), nu9.m(l, "Buffer must be at least ", " bytes, but was "));
     }
 
     public static VideoFrame.Buffer cropAndScaleI420(VideoFrame.I420Buffer i420Buffer, int i, int i2, int i3, int i4, int i5, int i6) {

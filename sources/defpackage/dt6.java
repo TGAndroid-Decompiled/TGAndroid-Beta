@@ -255,7 +255,7 @@ public final class dt6 implements pw5 {
         if (jq6Var2 == jq6Var3) {
             return;
         }
-        i4f.b(jq6Var2, jq6Var3);
+        j4f.b(jq6Var2, jq6Var3);
     }
 
     public final String c(Pattern pattern) {
@@ -335,7 +335,7 @@ public final class dt6 implements pw5 {
                         gh3Var5 = gh3Var6;
                     }
                     if (exbVar2 != exbVar && (jq6Var = (jq6) exbVar2.f) != exbVar) {
-                        i4f.b(jq6Var, (jq6) exbVar.e);
+                        j4f.b(jq6Var, (jq6) exbVar.e);
                     }
                     hh3Var.a(exbVar2, exbVar, i);
                     if (gh3Var4.g == 0) {

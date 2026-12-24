@@ -15,7 +15,7 @@ public final class tw9 extends FrameLayout {
         wq9Var.setTextSize(1, Math.max(8, hqa.T0 - 2));
         wq9Var.setAllowNewlines(true);
         setCompact(false);
-        addView(wq9Var, n6f.e(-1, -2, 51));
+        addView(wq9Var, o6f.e(-1, -2, 51));
     }
 
     public final void a() {

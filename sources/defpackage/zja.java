@@ -19,7 +19,7 @@ public abstract class zja {
     }
 
     public final String a() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         mtd mtdVar = this.a;
         if (mtdVar != null) {
             try {
@@ -37,7 +37,7 @@ public abstract class zja {
 
     public final boolean b() {
         boolean z;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         mtd mtdVar = this.a;
         if (mtdVar != null) {
             try {
@@ -60,7 +60,7 @@ public abstract class zja {
 
     public final boolean c() {
         boolean z;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         mtd mtdVar = this.a;
         if (mtdVar != null) {
             try {
@@ -97,7 +97,7 @@ public abstract class zja {
     }
 
     public final int e() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         mtd mtdVar = this.a;
         if (mtdVar != null) {
             try {

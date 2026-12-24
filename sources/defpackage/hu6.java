@@ -480,7 +480,7 @@ public class hu6 extends nu6 implements eu6 {
                 } else {
                     z = false;
                 }
-                uaf.c(i2, "Invalid initialCapacity: %s", z);
+                vaf.c(i2, "Invalid initialCapacity: %s", z);
                 int[] iArr = new int[i2];
                 int i5 = 0;
                 int i6 = 0;
@@ -548,7 +548,7 @@ public class hu6 extends nu6 implements eu6 {
                         if (i9 < 29) {
                             z2 = false;
                         }
-                        uaf.p(z2);
+                        vaf.p(z2);
                         zc3Var.i = b;
                     }
                 }
@@ -556,7 +556,7 @@ public class hu6 extends nu6 implements eu6 {
                 if (i9 < 29) {
                     z2 = false;
                 }
-                uaf.p(z2);
+                vaf.p(z2);
                 zc3Var2.i = (byte) 0;
             }
             yja yjaVar = new yja(is4Var);
@@ -648,7 +648,7 @@ public class hu6 extends nu6 implements eu6 {
         g50 g50Var = this.c1;
         if (z3) {
             zc3 zc3Var = (zc3) g50Var;
-            uaf.p(zc3Var.S);
+            vaf.p(zc3Var.S);
             if (!zc3Var.Y) {
                 zc3Var.Y = true;
                 zc3Var.v();

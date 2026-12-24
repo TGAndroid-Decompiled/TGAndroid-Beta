@@ -80,12 +80,12 @@ public final class gre implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        rcf rcfVar = (rcf) obj;
+        scf scfVar = (scf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, rcfVar.a);
-        n08Var.a(c, rcfVar.b);
+        n08Var.a(b, scfVar.a);
+        n08Var.a(c, scfVar.b);
         n08Var.a(d, null);
-        n08Var.a(e, rcfVar.c);
+        n08Var.a(e, scfVar.c);
         n08Var.a(f, null);
         n08Var.a(g, null);
         n08Var.a(h, null);
@@ -97,8 +97,8 @@ public final class gre implements m08 {
         n08Var.a(n, null);
         n08Var.a(o, null);
         n08Var.a(p, null);
-        n08Var.a(q, rcfVar.d);
-        n08Var.a(r, rcfVar.e);
+        n08Var.a(q, scfVar.d);
+        n08Var.a(r, scfVar.e);
         n08Var.a(s, null);
         n08Var.a(t, null);
         n08Var.a(u, null);
@@ -126,7 +126,7 @@ public final class gre implements m08 {
         n08Var.a(Q, null);
         n08Var.a(R, null);
         n08Var.a(S, null);
-        n08Var.a(T, rcfVar.f);
+        n08Var.a(T, scfVar.f);
         n08Var.a(U, null);
         n08Var.a(V, null);
         n08Var.a(W, null);

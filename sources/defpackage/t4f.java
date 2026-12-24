@@ -1,19 +1,42 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 public abstract class t4f {
-    public static final Object a(ir7 ir7Var, mu8 mu8Var, Serializable serializable) {
-        ir7Var.getClass();
-        mu8Var.getClass();
-        Object obj = ir7Var.a.get(mu8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        if (it.hasNext()) {
+            return it.next();
         }
-        if (obj == null) {
-            return serializable;
+        return str;
+    }
+
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (iterable instanceof List) {
+            List list = (List) iterable;
+            if (!list.isEmpty()) {
+                return xr1.p(1, list);
+            }
+            ad5.n();
+            return null;
         }
-        return obj;
+        Iterator it = iterable.iterator();
+        do {
+            next = it.next();
+        } while (it.hasNext());
+        return next;
+    }
+
+    public static void c(List list, cu8 cu8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (cu8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

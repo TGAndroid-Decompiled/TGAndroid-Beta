@@ -13,7 +13,7 @@ public final class zxa extends y4c {
     public final boolean l;
     public final boolean m;
     public final boolean n;
-    public final klf o;
+    public final llf o;
     public final p07 p;
     public final j07 q;
 
@@ -24,7 +24,7 @@ public final class zxa extends y4c {
         c07Var.a();
     }
 
-    public zxa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, klf klfVar, p07 p07Var, j07 j07Var) {
+    public zxa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, llf llfVar, p07 p07Var, j07 j07Var) {
         this.e = j;
         this.f = j2;
         this.h = j3;
@@ -34,7 +34,7 @@ public final class zxa extends y4c {
         this.l = z;
         this.m = z2;
         this.n = z3;
-        this.o = klfVar;
+        this.o = llfVar;
         p07Var.getClass();
         this.p = p07Var;
         this.q = j07Var;
@@ -51,7 +51,7 @@ public final class zxa extends y4c {
     @Override
     public final v4c f(int i, v4c v4cVar, boolean z) {
         Object obj;
-        uaf.j(i, 1);
+        vaf.j(i, 1);
         if (z) {
             obj = r;
         } else {
@@ -70,7 +70,7 @@ public final class zxa extends y4c {
 
     @Override
     public final Object l(int i) {
-        uaf.j(i, 1);
+        vaf.j(i, 1);
         return r;
     }
 

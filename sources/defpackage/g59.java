@@ -135,7 +135,7 @@ public final class g59 implements h59 {
         float f10 = -f6;
         beginRecording.translate(f9, f10);
         int B1 = (int) ((1.0f - bm.B1(i59Var.e, 0.5f, 1.0f)) * 255.0f);
-        int b = t7f.b(B1, 0, 255);
+        int b = u7f.b(B1, 0, 255);
         ((i59) e78Var.b).b(beginRecording);
         this.b.endRecording();
         float f11 = this.f;
@@ -281,7 +281,7 @@ public final class g59 implements h59 {
         canvas.drawRenderNode(this.c);
         canvas.drawRenderNode(this.d);
         canvas.restore();
-        int b2 = t7f.b((B1 * 3) / 4, 0, 255);
+        int b2 = u7f.b((B1 * 3) / 4, 0, 255);
         if (b2 < 255) {
             canvas.saveLayer(rectF2, null);
             if (i59Var.f != 0.0f) {

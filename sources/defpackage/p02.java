@@ -102,7 +102,7 @@ public final class p02 {
             LinearLayout linearLayout = new LinearLayout(eVar.getParentActivity());
             this.f = linearLayout;
             linearLayout.setOrientation(0);
-            this.d.addView(this.f, n6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
+            this.d.addView(this.f, o6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
             m02 m02Var = new m02((byte) 0, eVar.getParentActivity(), false);
             this.e = m02Var;
             m02Var.setAvatarsTextSize(bm.M(18.0f));
@@ -110,7 +110,7 @@ public final class p02 {
             for (int i = 0; i < rd0Var.c.length; i++) {
                 rd0Var.j(0, 0, null);
             }
-            this.f.addView(this.e, n6f.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
+            this.f.addView(this.e, o6f.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
             TextView textView = new TextView(eVar.getParentActivity());
             this.g = textView;
             textView.setEllipsize(TextUtils.TruncateAt.END);
@@ -119,7 +119,7 @@ public final class p02 {
             this.g.setText((CharSequence) null);
             r1c.X(this.g, p0c.Qe, eVar.getResourceProvider());
             this.g.setTypeface(bm.o());
-            this.f.addView(this.g, n6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.f.addView(this.g, o6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
             this.h = new ImageView(eVar.getParentActivity());
             int i2 = p0c.r7;
             int themedColor = eVar.getThemedColor(i2);
@@ -164,7 +164,7 @@ public final class p02 {
                     }
                 }
             });
-            this.d.addView(this.h, n6f.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
+            this.d.addView(this.h, o6f.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
             TLRPC.ChatFull chatFull = this.j;
             if (chatFull != null) {
                 c(chatFull.requests_pending, chatFull.recent_requesters, false);

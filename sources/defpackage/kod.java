@@ -17,7 +17,7 @@ public final class kod implements IInterface {
             obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
             obtain.writeStrongBinder(s6eVar);
             obtain.writeInt(1);
-            ejf.a(d05Var, obtain, 0);
+            fjf.a(d05Var, obtain, 0);
             this.a.transact(46, obtain, obtain2, 0);
             obtain2.readException();
         } finally {

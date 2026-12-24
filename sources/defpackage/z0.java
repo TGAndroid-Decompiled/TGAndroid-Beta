@@ -30,19 +30,19 @@ public final class z0 extends FrameLayout implements h0c {
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
+        addView(linearLayout, o6f.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
         mf0 mf0Var = new mf0(context);
         this.h = mf0Var;
         xw7.i(mf0Var);
-        linearLayout.addView(mf0Var, n6f.t(24, 24, 49, 0, 4, 0, 0));
+        linearLayout.addView(mf0Var, o6f.t(24, 24, 49, 0, 4, 0, 0));
         TextView textView = new TextView(context);
         this.n = textView;
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 12.0f);
         textView.setGravity(17);
         textView.setSingleLine();
-        linearLayout.addView(textView, n6f.t(-2, -2, 49, 0, 2, 0, 0));
-        bdf.b(this, 0.05f, 1.5f);
+        linearLayout.addView(textView, o6f.t(-2, -2, 49, 0, 2, 0, 0));
+        cdf.b(this, 0.05f, 1.5f);
         b(true, 0.0f);
     }
 

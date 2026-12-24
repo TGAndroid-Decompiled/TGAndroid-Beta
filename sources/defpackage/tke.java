@@ -1,5 +1,5 @@
 package defpackage;
-public enum tke implements d7f {
+public enum tke implements e7f {
     FORMAT_UNKNOWN(0),
     FORMAT_LUMINANCE(1),
     FORMAT_RGB8(2),

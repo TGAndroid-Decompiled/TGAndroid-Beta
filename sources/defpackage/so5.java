@@ -60,13 +60,13 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
     public long n0;
     public iu3 o0;
     public sn5 p0;
-    public final klf r;
+    public final llf r;
     public final b57 s;
     public final kq w;
     public final boolean x;
     public final oy y;
 
-    public so5(String str, int i, pr4 pr4Var, qn5 qn5Var, Map map, ue3 ue3Var, long j, is4 is4Var, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, int i2, ok9 ok9Var) {
+    public so5(String str, int i, pr4 pr4Var, qn5 qn5Var, Map map, ue3 ue3Var, long j, is4 is4Var, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, int i2, ok9 ok9Var) {
         b57 b57Var;
         this.a = str;
         this.b = i;
@@ -77,7 +77,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
         this.f = is4Var;
         this.h = qu3Var;
         this.n = nu3Var;
-        this.r = klfVar;
+        this.r = llfVar;
         this.w = kqVar;
         this.x = i2;
         if (ok9Var != null) {
@@ -384,7 +384,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
             } else {
                 z = i14;
             }
-            uaf.p(z);
+            vaf.p(z);
             this.a0 = Collections.EMPTY_SET;
             this.U = true;
             this.c.w();
@@ -530,7 +530,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
     }
 
     public final void f() {
-        uaf.p(this.U);
+        vaf.p(this.U);
         this.Z.getClass();
         this.a0.getClass();
     }
@@ -623,7 +623,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
         ?? r5 = 0;
         r5 = 0;
         if (contains) {
-            uaf.f(set.contains(Integer.valueOf(i2)));
+            vaf.f(set.contains(Integer.valueOf(i2)));
             int i3 = sparseIntArray.get(i2, -1);
             if (i3 != -1) {
                 if (hashSet.add(Integer.valueOf(i2))) {
@@ -809,7 +809,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
 
     public final void y(int i) {
         ArrayList arrayList;
-        uaf.p(!this.s.a0());
+        vaf.p(!this.s.a0());
         while (true) {
             arrayList = this.E;
             if (i < arrayList.size()) {
@@ -834,7 +834,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
         if (arrayList.isEmpty()) {
             this.h0 = Math.max(this.g0, sn5Var.h);
         } else {
-            ((sn5) s4f.b(arrayList)).a0 = true;
+            ((sn5) t4f.b(arrayList)).a0 = true;
         }
         this.k0 = false;
         this.w.B(sn5Var.h, this.R, j);

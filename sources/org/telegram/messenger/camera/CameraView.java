@@ -1098,7 +1098,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         setWillNotDraw(!z2);
         ImageView imageView = new ImageView(context);
         this.blurredStubView = imageView;
-        addView(imageView, n6f.e(-1, -1, 17));
+        addView(imageView, o6f.e(-1, -1, 17));
         this.blurredStubView.setVisibility(8);
         this.focusAreaSize = bm.M(96.0f);
         this.outerPaint.setColor(-1);
@@ -1704,7 +1704,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             return;
         }
         this.textureView.setSurfaceTextureListener(this);
-        addView(this.textureView, 0, n6f.e(-1, -1, 17));
+        addView(this.textureView, 0, o6f.e(-1, -1, 17));
         this.textureInited = true;
     }
 

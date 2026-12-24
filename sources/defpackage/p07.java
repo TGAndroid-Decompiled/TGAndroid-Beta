@@ -89,7 +89,7 @@ public final class p07 {
             } else {
                 z = false;
             }
-            uaf.f(z);
+            vaf.f(z);
             d07Var.a = T;
             long T2 = spc.T(bundle4.getLong(e07.k, e07Var.c));
             if (T2 != Long.MIN_VALUE && T2 < 0) {
@@ -97,7 +97,7 @@ public final class p07 {
             } else {
                 z2 = true;
             }
-            uaf.f(z2);
+            vaf.f(z2);
             d07Var.b = T2;
             d07Var.c = bundle4.getBoolean(e07.l, e07Var.e);
             d07Var.d = bundle4.getBoolean(e07.m, e07Var.f);
@@ -110,7 +110,7 @@ public final class p07 {
                 } else {
                     z3 = false;
                 }
-                uaf.f(z3);
+                vaf.f(z3);
                 d07Var.a = j5;
             }
             long j6 = bundle4.getLong(e07.p, j3);
@@ -118,7 +118,7 @@ public final class p07 {
                 if (j6 != Long.MIN_VALUE && j6 < 0) {
                     z4 = false;
                 }
-                uaf.f(z4);
+                vaf.f(z4);
                 d07Var.b = j6;
             }
             f07Var = new e07(d07Var);

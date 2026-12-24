@@ -31,7 +31,7 @@ public final class hr8 implements nja, h91 {
         this.f = new List[i3];
         this.g = new boolean[i3];
         this.h = x54.a;
-        this.i = q6f.a(new yv4(this) {
+        this.i = r6f.a(new yv4(this) {
             public final hr8 b;
 
             {
@@ -82,7 +82,7 @@ public final class hr8 implements nja, h91 {
                                     if (z2) {
                                         int i10 = f2 - 1;
                                         int i11 = i9 * 31;
-                                        gdf e = hr8Var.i(hr8Var.f() - f2).e();
+                                        hdf e = hr8Var.i(hr8Var.f() - f2).e();
                                         if (e != null) {
                                             i4 = e.hashCode();
                                         } else {
@@ -99,8 +99,8 @@ public final class hr8 implements nja, h91 {
                 }
             }
         });
-        this.j = q6f.a(new gr8(this));
-        this.k = q6f.a(new yv4(this) {
+        this.j = r6f.a(new gr8(this));
+        this.k = r6f.a(new yv4(this) {
             public final hr8 b;
 
             {
@@ -151,7 +151,7 @@ public final class hr8 implements nja, h91 {
                                     if (z2) {
                                         int i10 = f2 - 1;
                                         int i11 = i9 * 31;
-                                        gdf e = hr8Var.i(hr8Var.f() - f2).e();
+                                        hdf e = hr8Var.i(hr8Var.f() - f2).e();
                                         if (e != null) {
                                             i4 = e.hashCode();
                                         } else {
@@ -196,7 +196,7 @@ public final class hr8 implements nja, h91 {
     }
 
     @Override
-    public final gdf e() {
+    public final hdf e() {
         return zpb.b;
     }
 
@@ -277,6 +277,6 @@ public final class hr8 implements nja, h91 {
     }
 
     public final String toString() {
-        return co2.f(tbf.a(0, this.c), ", ", this.a.concat("("), ")", new a2(this, (byte) 7), 24);
+        return co2.f(ubf.a(0, this.c), ", ", this.a.concat("("), ")", new a2(this, (byte) 7), 24);
     }
 }

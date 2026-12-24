@@ -466,10 +466,10 @@ public final class p25 implements View.OnClickListener {
                 return;
             case 25:
                 bt1 bt1Var = (bt1) this.b;
-                aic aicVar = (aic) this.c;
+                bic bicVar = (bic) this.c;
                 o8 o8Var = (o8) this.d;
                 long j2 = bt1Var.b;
-                aicVar.K(j2, true, false);
+                bicVar.K(j2, true, false);
                 TLRPC.Chat M03 = pk7.u1(bt1Var.a).M0(Long.valueOf(-j2));
                 if (M03 != null) {
                     if (bf2.V(M03)) {
@@ -480,7 +480,7 @@ public final class p25 implements View.OnClickListener {
                 } else {
                     M0 = wi6.M0(2131743426, null);
                 }
-                j41.b0(bt1Var.c).K(2131624106, bm.W2(M0), wi6.M0(2131743362, null), new pfc(bt1Var, aicVar, (byte) 3)).j();
+                j41.b0(bt1Var.c).K(2131624106, bm.W2(M0), wi6.M0(2131743362, null), new pfc(bt1Var, bicVar, (byte) 3)).j();
                 o8Var.d(true);
                 return;
             case 26:

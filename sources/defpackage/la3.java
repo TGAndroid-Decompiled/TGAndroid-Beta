@@ -46,14 +46,14 @@ public final class la3 extends lsb implements ow4 {
     public final Object invokeSuspend(Object obj) {
         switch (this.a) {
             case 0:
-                icf.b(obj);
+                jcf.b(obj);
                 return Boolean.valueOf(!(((acb) this.b) instanceof pl4));
             case 1:
-                icf.b(obj);
+                jcf.b(obj);
                 Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
                 return emc.a;
             default:
-                icf.b(obj);
+                jcf.b(obj);
                 return (pka) this.b;
         }
     }

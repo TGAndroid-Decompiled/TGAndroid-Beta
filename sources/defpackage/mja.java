@@ -13,13 +13,13 @@ public final class mja implements Executor {
     public final dx4 e = new dx4(this);
 
     public mja(Executor executor) {
-        raf.h(executor);
+        saf.h(executor);
         this.a = executor;
     }
 
     @Override
     public final void execute(Runnable runnable) {
-        raf.h(runnable);
+        saf.h(runnable);
         synchronized (this.b) {
             int i = this.c;
             if (i != 4 && i != 3) {

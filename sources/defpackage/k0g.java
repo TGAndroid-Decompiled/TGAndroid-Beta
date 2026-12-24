@@ -88,7 +88,7 @@ public abstract class k0g {
         if (i2 >= length) {
             return i2;
         }
-        tsf.e(i2 + 4294967296L);
+        v3f.f(i2 + 4294967296L);
         return 0;
     }
 }

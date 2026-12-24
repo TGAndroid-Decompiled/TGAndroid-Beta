@@ -24,7 +24,7 @@ public final class kf0 extends sw5 {
         String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
         if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
             int length = replace.length();
-            if (z9f.b(' ', replace, 0, length) != length) {
+            if (aaf.b(' ', replace, 0, length) != length) {
                 replace = xu2.l(1, 1, replace);
             }
         }

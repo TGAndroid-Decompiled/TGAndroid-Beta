@@ -23,7 +23,7 @@ public final class qg9 extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTextSize(1, 16.0f);
         setPadding(bm.M(16.0f), 0, bm.M(68.0f), 0);
-        addView(textView, n6f.g());
+        addView(textView, o6f.g());
     }
 
     public final pmc a(e eVar, long j, int i, byte[] bArr, int i2, cqc cqcVar) {

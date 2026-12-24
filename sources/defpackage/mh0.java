@@ -397,7 +397,7 @@ public final class mh0 implements t45, vd, nb4, xa6, aqc, wpc, rh9, l18, jdd, l9
                 ?? imageView = new ImageView(context);
                 imageView.setAutoRepeat(true);
                 imageView.f(2131624315, 150, 150, null);
-                k9aVar.addView((View) imageView, n6f.d(150, 150.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+                k9aVar.addView((View) imageView, o6f.d(150, 150.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
                 imageView.d();
                 jo joVar = new jo(context, false, true, true);
                 k9aVar.b = joVar;
@@ -408,7 +408,7 @@ public final class mh0 implements t45, vd, nb4, xa6, aqc, wpc, rh9, l18, jdd, l9
                 r1c.U(joVar, i2, null);
                 joVar.setTextSize(bm.M(24.0f));
                 joVar.setTypeface(bm.o());
-                k9aVar.addView(joVar, n6f.d(-1, 32.0f, 49, 0.0f, 176.0f, 0.0f, 0.0f));
+                k9aVar.addView(joVar, o6f.d(-1, 32.0f, 49, 0.0f, 176.0f, 0.0f, 0.0f));
                 ?? view = new View(context);
                 Paint paint = new Paint(1);
                 view.a = paint;
@@ -419,17 +419,17 @@ public final class mh0 implements t45, vd, nb4, xa6, aqc, wpc, rh9, l18, jdd, l9
                 paint.setColor(p0c.v0(null, i3, false));
                 paint2.setColor(p0c.p1(0.2f, p0c.v0(null, i3, false)));
                 k9aVar.c = view;
-                k9aVar.addView((View) view, n6f.d(240, 5.0f, 49, 0.0f, 226.0f, 0.0f, 0.0f));
+                k9aVar.addView((View) view, o6f.d(240, 5.0f, 49, 0.0f, 226.0f, 0.0f, 0.0f));
                 TextView textView = new TextView(context);
                 textView.setGravity(1);
                 xu2.s(textView, i2, null, 1, 16.0f);
                 textView.setText(wi6.M0(2131752002, null));
-                k9aVar.addView(textView, n6f.d(-1, -2.0f, 49, 0.0f, 261.0f, 0.0f, 0.0f));
+                k9aVar.addView(textView, o6f.d(-1, -2.0f, 49, 0.0f, 261.0f, 0.0f, 0.0f));
                 TextView textView2 = new TextView(context);
                 textView2.setGravity(1);
                 r1c.X(textView2, i2, null);
                 xu2.p(14.0f, 1, 2131752001, textView2, null);
-                k9aVar.addView(textView2, n6f.d(240, -2.0f, 49, 0.0f, 289.0f, 0.0f, 0.0f));
+                k9aVar.addView(textView2, o6f.d(240, -2.0f, 49, 0.0f, 289.0f, 0.0f, 0.0f));
                 k9aVar.f(0.0f);
                 z71Var.N = k9aVar;
                 boolean[] zArr = {false};

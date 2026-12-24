@@ -439,7 +439,7 @@ public final class znc extends zg0 {
             LongSparseArray longSparseArray = this.n0;
             if (longSparseArray == null) {
                 Context context = a.b;
-                LongSparseArray c = ycf.c(context.getSharedPreferences("users_save_gallery_exceptions_" + this.currentAccount, 0));
+                LongSparseArray c = zcf.c(context.getSharedPreferences("users_save_gallery_exceptions_" + this.currentAccount, 0));
                 this.n0 = c;
                 return c;
             }
@@ -448,7 +448,7 @@ public final class znc extends zg0 {
             LongSparseArray longSparseArray2 = this.p0;
             if (longSparseArray2 == null) {
                 Context context2 = a.b;
-                LongSparseArray c2 = ycf.c(context2.getSharedPreferences("groups_save_gallery_exceptions_" + this.currentAccount, 0));
+                LongSparseArray c2 = zcf.c(context2.getSharedPreferences("groups_save_gallery_exceptions_" + this.currentAccount, 0));
                 this.p0 = c2;
                 return c2;
             }
@@ -457,7 +457,7 @@ public final class znc extends zg0 {
             LongSparseArray longSparseArray3 = this.o0;
             if (longSparseArray3 == null) {
                 Context context3 = a.b;
-                LongSparseArray c3 = ycf.c(context3.getSharedPreferences("channels_save_gallery_exceptions_" + this.currentAccount, 0));
+                LongSparseArray c3 = zcf.c(context3.getSharedPreferences("channels_save_gallery_exceptions_" + this.currentAccount, 0));
                 this.o0 = c3;
                 return c3;
             }
@@ -698,13 +698,13 @@ public final class znc extends zg0 {
     public final void z(int i, LongSparseArray longSparseArray) {
         if (i == 1) {
             this.n0 = longSparseArray;
-            ycf.e(xr1.o(new StringBuilder("users_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.n0);
+            zcf.e(xr1.o(new StringBuilder("users_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.n0);
         } else if (i == 2) {
             this.p0 = longSparseArray;
-            ycf.e(xr1.o(new StringBuilder("groups_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.p0);
+            zcf.e(xr1.o(new StringBuilder("groups_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.p0);
         } else if (i == 4) {
             this.o0 = longSparseArray;
-            ycf.e(xr1.o(new StringBuilder("channels_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.o0);
+            zcf.e(xr1.o(new StringBuilder("channels_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.o0);
         }
     }
 }

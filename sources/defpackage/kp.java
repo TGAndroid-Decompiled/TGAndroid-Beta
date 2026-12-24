@@ -69,7 +69,7 @@ public class kp extends AutoCompleteTextView implements b6c {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return wef.d(super.getCustomSelectionActionModeCallback());
+        return xef.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
@@ -141,7 +141,7 @@ public class kp extends AutoCompleteTextView implements b6c {
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(wef.e(callback, this));
+        super.setCustomSelectionActionModeCallback(xef.e(callback, this));
     }
 
     @Override

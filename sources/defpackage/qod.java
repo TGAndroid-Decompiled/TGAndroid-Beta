@@ -16,7 +16,7 @@ public final class qod extends hid {
     public final void Q(Status status, boolean z) {
         switch (this.b) {
             case 1:
-                nef.a(status, Boolean.valueOf(z), this.c);
+                oef.a(status, Boolean.valueOf(z), this.c);
                 return;
             default:
                 return;
@@ -46,7 +46,7 @@ public final class qod extends hid {
     public final void S(int i, boolean z) {
         switch (this.b) {
             case 1:
-                nef.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                oef.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
                 return;
             default:
                 return;

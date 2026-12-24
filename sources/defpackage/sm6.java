@@ -69,13 +69,13 @@ public final class sm6 extends uya {
         } else {
             i3 = 72;
         }
-        addView(textView, n6f.t(-2, -2, 1, 8, i3, 8, 0));
+        addView(textView, o6f.t(-2, -2, 1, 8, i3, 8, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 16.0f);
         textView2.setGravity(1);
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView2, n6f.t(-2, -2, 1, 8, 6, 8, 16));
+        addView(textView2, o6f.t(-2, -2, 1, 8, 6, 8, 16));
         final int i6 = 0;
         while (i6 < this.b.length) {
             n48 n48Var = new n48(context, null);
@@ -124,7 +124,7 @@ public final class sm6 extends uya {
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(0);
                 linearLayout.setGravity(16);
-                linearLayout.addView(this.b[i6], n6f.l(1.0f, 0, -2));
+                linearLayout.addView(this.b[i6], o6f.l(1.0f, 0, -2));
                 ImageView imageView = new ImageView(context);
                 this.f = imageView;
                 imageView.setImageResource(2131232238);
@@ -178,13 +178,13 @@ public final class sm6 extends uya {
                         }
                     }
                 });
-                linearLayout.addView(imageView, n6f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
-                n48Var.addView(linearLayout, n6f.c(-2.0f, -1));
+                linearLayout.addView(imageView, o6f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
+                n48Var.addView(linearLayout, o6f.c(-2.0f, -1));
             } else {
-                n48Var.addView(this.b[i6], n6f.c(-2.0f, -1));
+                n48Var.addView(this.b[i6], o6f.c(-2.0f, -1));
             }
             n48Var.e(this.b[i6]);
-            addView(n48Var, n6f.t(-1, -2, 1, 16, 16, 16, 0));
+            addView(n48Var, o6f.t(-1, -2, 1, 16, 16, 16, 0));
             this.b[i6].setOnEditorActionListener(new TextView.OnEditorActionListener() {
                 @Override
                 public final boolean onEditorAction(TextView textView3, int i7, KeyEvent keyEvent) {
@@ -222,8 +222,8 @@ public final class sm6 extends uya {
         textView4.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
         textView4.setText(wi6.M0(2131742191, null));
         FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(textView4, n6f.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
-        addView(frameLayout, n6f.r(-1, -1, 80));
+        frameLayout.addView(textView4, o6f.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
+        addView(frameLayout, o6f.r(-1, -1, 80));
         on9.b(textView4);
         textView4.setOnClickListener(new View.OnClickListener(this) {
             public final sm6 b;

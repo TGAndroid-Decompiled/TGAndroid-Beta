@@ -33,7 +33,7 @@ public final class kdc extends FrameLayout implements f16 {
         setWillNotDraw(false);
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
-        addView(mf0Var, n6f.d(20, 20.0f, 51, 12.0f, 10.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(20, 20.0f, 51, 12.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override

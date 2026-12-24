@@ -141,7 +141,7 @@ public final class vdd extends e {
         aVar.setSubtitle("@" + this.e);
         kz2 kz2Var = new kz2(context, 1);
         this.c = kz2Var;
-        this.b.addView(kz2Var, n6f.c(-1.0f, -1));
+        this.b.addView(kz2Var, o6f.c(-1.0f, -1));
         this.c.setAlpha(0.0f);
         this.c.setScaleX(0.1f);
         this.c.setScaleY(0.1f);
@@ -160,7 +160,7 @@ public final class vdd extends e {
         CookieManager.getInstance().setAcceptThirdPartyCookies(this.a, true);
         this.a.addJavascriptInterface(new udd(this), "TelegramWebviewProxy");
         this.a.setWebViewClient(new pv(this, (byte) 4));
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         return this.fragmentView;
     }
 

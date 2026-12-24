@@ -1,30 +1,36 @@
 package defpackage;
+public final class smf extends xxf {
+    private static final smf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-import java.util.Arrays;
-public final class smf {
-    public final pmf a;
-    public final Integer b;
-
-    public smf(zob zobVar) {
-        this.a = (pmf) zobVar.b;
-        this.b = (Integer) zobVar.c;
+    static {
+        ?? xxfVar = new xxf();
+        zzb = xxfVar;
+        xxf.e(smf.class, xxfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new xxf();
+            }
+            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", bm2.s, "zzh"});
         }
-        if (!(obj instanceof smf)) {
-            return false;
-        }
-        smf smfVar = (smf) obj;
-        if (o9f.a(this.a, smfVar.a) && o9f.a(this.b, smfVar.b) && o9f.a(null, null) && o9f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        return (byte) 1;
     }
 }

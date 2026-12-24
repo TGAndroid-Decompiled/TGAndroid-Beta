@@ -320,11 +320,11 @@ public class hm8 implements ltc, bad, atc, im0, mob, ouc, m9a, bk, aq9, vq9, jpa
         int i = jSONObject.getInt("settings_version");
         if (i != 3) {
             Log.e("FirebaseCrashlytics", "Could not determine SettingsJsonTransform for settings version " + i + ". Using default settings values.", null);
-            bm2Var = new qof((byte) 17);
+            bm2Var = new rof((byte) 17);
         } else {
             bm2Var = new bm2((byte) 26);
         }
-        return bm2Var.g0((kif) this.b, jSONObject);
+        return bm2Var.g0((lif) this.b, jSONObject);
     }
 
     @Override

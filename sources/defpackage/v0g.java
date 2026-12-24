@@ -1,5 +1,5 @@
 package defpackage;
-public final class v0g extends hqf {
+public final class v0g extends iqf {
     public final transient Object[] h;
     public final transient boolean n;
     public final transient boolean r;
@@ -13,7 +13,7 @@ public final class v0g extends hqf {
 
     @Override
     public final Object get(int i) {
-        zkf.a(i, this.r ? 1 : 0);
+        alf.a(i, this.r ? 1 : 0);
         Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
         obj.getClass();
         return obj;

@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
-public final class ts5 extends qdf {
+public final class ts5 extends rdf {
     public static final ad5 b = new ad5((byte) 2);
     public static final ad5 c = new ad5((byte) 3);
     public final rs5 a;

@@ -18,7 +18,7 @@ public final class cs3 extends d5a {
             int intVolatile = unsafe.getIntVolatile(this, j);
             if (intVolatile != 0) {
                 if (intVolatile == 1) {
-                    k88.b(l4f.a(this.e), ade.a(obj));
+                    k88.b(m4f.a(this.e), ade.a(obj));
                     return;
                 } else {
                     cub.b("Already resumed");

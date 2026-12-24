@@ -30,7 +30,7 @@ public final class cfc {
         } else {
             z2 = false;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         this.b = secVar;
         if (z && i2 > 1) {
             z3 = true;

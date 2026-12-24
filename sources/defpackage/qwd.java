@@ -17,7 +17,7 @@ public abstract class qwd {
                 throw null;
             }
             a03Var.fold(null, c).getClass();
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -37,7 +37,7 @@ public abstract class qwd {
         if (obj instanceof Integer) {
             return a03Var.fold(new a4c(((Number) obj).intValue(), a03Var), d);
         }
-        gic.e();
+        xhc.e();
         return null;
     }
 }

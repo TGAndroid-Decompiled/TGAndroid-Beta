@@ -11,7 +11,7 @@ public final class ks7 extends FrameLayout {
         setClipToPadding(false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.a = frameLayout;
-        addView(frameLayout, n6f.e(-1, -2, 80));
+        addView(frameLayout, o6f.e(-1, -2, 80));
     }
 
     public FrameLayout getContent() {

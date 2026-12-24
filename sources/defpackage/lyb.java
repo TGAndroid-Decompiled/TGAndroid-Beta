@@ -6,7 +6,7 @@ import android.os.Message;
 import j$.util.Objects;
 import java.io.IOException;
 public final class lyb extends ei0 implements Handler.Callback {
-    public final kif K;
+    public final lif K;
     public final ic3 L;
     public e73 M;
     public final wh8 N;
@@ -39,7 +39,7 @@ public final class lyb extends ei0 implements Handler.Callback {
         }
         this.V = handler;
         this.N = wh8Var;
-        this.K = new kif((byte) 16);
+        this.K = new lif((byte) 16);
         this.L = new ic3(1, 0);
         this.X = new fn4((byte) 3, false);
         this.c0 = -9223372036854775807L;
@@ -85,7 +85,7 @@ public final class lyb extends ei0 implements Handler.Callback {
         if (z) {
             return;
         }
-        cub.b(ydf.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
+        cub.b(zdf.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
     }
 
     public final void L() {
@@ -117,7 +117,7 @@ public final class lyb extends ei0 implements Handler.Callback {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         return j - this.w;
     }
 

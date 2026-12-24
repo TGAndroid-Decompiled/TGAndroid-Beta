@@ -36,7 +36,7 @@ public final class m29 extends ona {
         } else {
             i2 = 3;
         }
-        addView(textView, n6f.t(-1, -2, i2 | 48, 21, 15, 21, 0));
+        addView(textView, o6f.t(-1, -2, i2 | 48, 21, 15, 21, 0));
         ud6 ud6Var = new ud6(context, k0cVar);
         this.b = ud6Var;
         r1c.X(ud6Var, p0c.A6, k0cVar);
@@ -55,14 +55,14 @@ public final class m29 extends ona {
         } else {
             i4 = 3;
         }
-        addView(ud6Var, n6f.t(-2, -2, i4, 21, 14, 21, 0));
+        addView(ud6Var, o6f.t(-2, -2, i4, 21, 14, 21, 0));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
+        addView(linearLayout, o6f.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
         for (int i7 = 0; i7 < 2; i7++) {
             TextView textView2 = new TextView(context);
             textView2.setBackground(g0c.f(p0c.xi, 8.0f));
-            bdf.b(textView2, 0.02f, 1.5f);
+            cdf.b(textView2, 0.02f, 1.5f);
             textView2.setLines(1);
             textView2.setSingleLine(true);
             textView2.setGravity(1);
@@ -79,7 +79,7 @@ public final class m29 extends ona {
             } else {
                 i6 = 0;
             }
-            linearLayout.addView(textView2, n6f.m(0.5f, 0, 44, i5, i6, 0));
+            linearLayout.addView(textView2, o6f.m(0.5f, 0, 44, i5, i6, 0));
             if (i7 == 0) {
                 this.c = textView2;
                 textView2.setOnClickListener(new View.OnClickListener(this) {

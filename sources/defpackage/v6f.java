@@ -1,24 +1,22 @@
 package defpackage;
-
-import java.util.List;
 public abstract class v6f {
-    public static void a(vqb vqbVar, int i, cw2 cw2Var) {
-        long e = vqbVar.e(i);
-        List f = vqbVar.f(e);
-        if (!f.isEmpty()) {
-            if (i != vqbVar.g() - 1) {
-                long e2 = vqbVar.e(i + 1) - vqbVar.e(i);
-                if (e2 > 0) {
-                    cw2Var.accept(new f73(e, e2, f));
-                    return;
-                }
-                return;
-            }
-            cub.a();
+    public static final void a(hvc hvcVar, op opVar, ea6 ea6Var) {
+        AutoCloseable autoCloseable;
+        opVar.getClass();
+        ea6Var.getClass();
+        ivc ivcVar = hvcVar.a;
+        synchronized (ivcVar.a) {
+            autoCloseable = (AutoCloseable) ivcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-    }
-
-    public static void b(defpackage.vqb r12, defpackage.erb r13, defpackage.cw2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v6f.b(vqb, erb, cw2):void");
+        j4a j4aVar = (j4a) autoCloseable;
+        if (j4aVar != null && !j4aVar.c) {
+            j4aVar.a(opVar, ea6Var);
+            da6 da6Var = ((oa6) ea6Var).b;
+            if (da6Var != da6.b && da6Var.compareTo(da6.d) < 0) {
+                ea6Var.a(new se3(ea6Var, opVar, (byte) 1));
+            } else {
+                opVar.g();
+            }
+        }
     }
 }

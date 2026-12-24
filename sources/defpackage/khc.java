@@ -1,12 +1,12 @@
 package defpackage;
 public final class khc implements g66, f66 {
-    public final aic a;
+    public final bic a;
     public final fc7 b;
     public final long c;
     public final int d;
 
-    public khc(aic aicVar, fc7 fc7Var, long j, int i) {
-        this.a = aicVar;
+    public khc(bic bicVar, fc7 fc7Var, long j, int i) {
+        this.a = bicVar;
         this.b = fc7Var;
         this.c = j;
         this.d = i;

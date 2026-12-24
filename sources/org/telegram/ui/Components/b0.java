@@ -67,7 +67,7 @@ public final class b0 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.e(-2, -2, 49));
+        addView(linearLayout, o6f.e(-2, -2, 49));
         for (int i2 = 0; i2 < 4; i2++) {
             this.n[i2] = new EditTextBoldCursor(context);
             this.n[i2].setInputType(2);
@@ -105,7 +105,7 @@ public final class b0 extends FrameLayout {
             } else {
                 f = 0.0f;
             }
-            linearLayout2.addView(editTextBoldCursor2, n6f.k(0.0f, 0.0f, f, 0.0f, 55, 36));
+            linearLayout2.addView(editTextBoldCursor2, o6f.k(0.0f, 0.0f, f, 0.0f, 55, 36));
             this.n[i2].addTextChangedListener(new a0(this, i2));
             this.n[i2].setOnEditorActionListener(new gi((byte) 5));
         }

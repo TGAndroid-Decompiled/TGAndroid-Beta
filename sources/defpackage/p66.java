@@ -246,7 +246,7 @@ public final class p66 extends ai9 {
                     } else {
                         f2 = 21.0f;
                     }
-                    frameLayout.addView(textView, n6f.d(-1, -1.0f, i7, f, 0.0f, f2, 0.0f));
+                    frameLayout.addView(textView, o6f.d(-1, -1.0f, i7, f, 0.0f, f2, 0.0f));
                     TextView textView2 = new TextView(context);
                     frameLayout.b = textView2;
                     r1c.X(textView2, p0c.t6, null);
@@ -279,7 +279,7 @@ public final class p66 extends ai9 {
                     } else {
                         f4 = 21.0f;
                     }
-                    frameLayout.addView(textView2, n6f.d(-2, -2.0f, i8, f3, 36.0f, f4, 0.0f));
+                    frameLayout.addView(textView2, o6f.d(-2, -2.0f, i8, f3, 36.0f, f4, 0.0f));
                     RadioButton radioButton = new RadioButton(context);
                     frameLayout.c = radioButton;
                     radioButton.setSize(bm.M(20.0f));
@@ -287,7 +287,7 @@ public final class p66 extends ai9 {
                     if (!wi6.a0) {
                         i6 = 3;
                     }
-                    frameLayout.addView(radioButton, n6f.d(20, 20.0f, i6 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+                    frameLayout.addView(radioButton, o6f.d(20, 20.0f, i6 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
                     frameLayout.h = wi6.a0;
                     frameLayout.setClipChildren(false);
                     aoaVar = frameLayout;

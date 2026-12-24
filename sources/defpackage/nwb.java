@@ -7,7 +7,7 @@ public abstract class nwb {
     public static final int c;
     public static final int d;
     public static final long e;
-    public static final klf f;
+    public static final llf f;
 
     static {
         String str;
@@ -21,14 +21,14 @@ public abstract class nwb {
             str = "DefaultDispatcher";
         }
         a = str;
-        b = jef.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        b = kef.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
         int i2 = ptb.a;
         if (i2 < 2) {
             i2 = 2;
         }
-        c = jef.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = jef.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(jef.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = klf.d;
+        c = kef.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = kef.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(kef.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = llf.d;
     }
 }

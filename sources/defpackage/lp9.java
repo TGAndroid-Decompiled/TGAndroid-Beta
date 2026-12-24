@@ -48,13 +48,13 @@ public final class lp9 extends FrameLayout {
         textView.setTypeface(bm.o());
         textView.setText(wi6.M0(2131744244, null));
         textView.setTextSize(1, 20.0f);
-        linearLayout.addView(textView, n6f.o(-2, -2));
+        linearLayout.addView(textView, o6f.o(-2, -2));
         TextView textView2 = new TextView(context);
         textView2.setTextColor(-1761607681);
         textView2.setText(wi6.M0(2131744241, null));
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
-        linearLayout.addView(textView2, n6f.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
+        linearLayout.addView(textView2, o6f.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
         ArrayList arrayList = new ArrayList(4);
         this.d = arrayList;
         arrayList.add(new bib(context, 2131624231, wi6.M0(2131744248, null), wi6.M0(2131744247, null)));
@@ -96,8 +96,8 @@ public final class lp9 extends FrameLayout {
         textView3.setTypeface(bm.o());
         textView3.setText(wi6.M0(2131744251, null));
         textView3.setTextSize(1, 14.0f);
-        linearLayout.addView(textView3, n6f.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
-        addView(linearLayout, n6f.e(-1, -2, 17));
+        linearLayout.addView(textView3, o6f.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
+        addView(linearLayout, o6f.e(-1, -2, 17));
         BitmapDrawable bitmapDrawable = new BitmapDrawable(getContext().getResources(), bm.l2(12.0f, 10, eobVar));
         bitmapDrawable.setColorFilter(new PorterDuffColorFilter(-587202560, PorterDuff.Mode.DST_OVER));
         imageView.setImageDrawable(bitmapDrawable);

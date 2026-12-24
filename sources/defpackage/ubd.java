@@ -817,7 +817,7 @@ public final class ubd extends lmc implements tw7 {
                     editTextBoldCursor.setOnEditorActionListener(new t6(og7Var, (byte) 1));
                     LinearLayout linearLayout2 = new LinearLayout(parentActivity);
                     linearLayout2.setOrientation(1);
-                    linearLayout2.addView((View) editTextBoldCursor, n6f.k(24.0f, 4.0f, 24.0f, 9.0f, -1, -2));
+                    linearLayout2.addView((View) editTextBoldCursor, o6f.k(24.0f, 4.0f, 24.0f, 9.0f, -1, -2));
                     alertDialog$Builder6.b();
                     alertDialog$Builder6.n(linearLayout2);
                     deVar6.a = Math.min(bm.M(320.0f), (bm.q.x * 85) / 100);

@@ -43,7 +43,7 @@ public final class yi4 extends sz0 {
         textView.setText(wi6.M0(2131750597, null));
         textView.setGravity(17);
         textView.setOnClickListener(new th3(this, (byte) 12));
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f);
         int i = d.leftMargin;
         int i2 = this.s0;
         d.leftMargin = i + i2;
@@ -51,7 +51,7 @@ public final class yi4 extends sz0 {
         this.b.addView(textView, d);
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.R1 = frameLayout;
-        this.b.addView(frameLayout, n6f.d(-1, 100.0f, 80, 6.0f, 0.0f, 6.0f, 0.0f));
+        this.b.addView(frameLayout, o6f.d(-1, 100.0f, 80, 6.0f, 0.0f, 6.0f, 0.0f));
         X0();
     }
 

@@ -190,7 +190,7 @@ public abstract class bwc extends e {
         }
         awcVar.setPosition(i2);
         this.c.setAdapter(new io0((byte) 10, context, this));
-        this.b.addView(this.c, n6f.c(-1.0f, -1));
+        this.b.addView(this.c, o6f.c(-1.0f, -1));
         bm6 bm6Var = this.b;
         this.fragmentView = bm6Var;
         ztb ztbVar = new ztb(this, (byte) 22);

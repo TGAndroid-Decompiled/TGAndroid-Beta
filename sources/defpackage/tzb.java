@@ -143,8 +143,8 @@ public final class tzb {
         matrix.mapPoints(fArr);
         this.i = fArr[0];
         this.j = fArr[1];
-        this.t = (int) s7f.a(fArr[2], fArr[3], fArr[6], fArr[7]);
-        this.u = (int) s7f.a(fArr[4], fArr[5], fArr[6], fArr[7]);
+        this.t = (int) t7f.a(fArr[2], fArr[3], fArr[6], fArr[7]);
+        this.u = (int) t7f.a(fArr[4], fArr[5], fArr[6], fArr[7]);
         this.o = true;
         matrix2.set(matrix);
         c();

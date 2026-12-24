@@ -23,7 +23,7 @@ public final class wq0 implements vpc {
             case 1:
                 ArrayList arrayList = (ArrayList) obj;
                 jmc jmcVar = (jmc) obj2;
-                ArrayList n = aic.n();
+                ArrayList n = bic.n();
                 int size = n.size();
                 int i = 0;
                 while (i < size) {

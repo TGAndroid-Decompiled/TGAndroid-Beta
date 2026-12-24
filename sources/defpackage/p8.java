@@ -18,10 +18,10 @@ public final class p8 extends FrameLayout {
         this.c = k0cVar;
         View view = new View(context);
         this.b = view;
-        addView(view, n6f.o(-1, -1));
+        addView(view, o6f.o(-1, -1));
         l61 l61Var = new l61(k0cVar, context, true);
         this.a = l61Var;
-        addView(l61Var, n6f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(l61Var, o6f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
     public final void a(int i, boolean z) {

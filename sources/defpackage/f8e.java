@@ -2,14 +2,14 @@ package defpackage;
 
 import java.util.Arrays;
 public final class f8e {
-    public final acf a;
+    public final bcf a;
     public final Boolean b;
-    public final mgf c;
+    public final ngf c;
 
     public f8e(b0e b0eVar) {
-        this.a = (acf) b0eVar.b;
+        this.a = (bcf) b0eVar.b;
         this.b = (Boolean) b0eVar.c;
-        this.c = (mgf) b0eVar.d;
+        this.c = (ngf) b0eVar.d;
     }
 
     public final boolean equals(Object obj) {
@@ -20,7 +20,7 @@ public final class f8e {
             return false;
         }
         f8e f8eVar = (f8e) obj;
-        if (o9f.a(this.a, f8eVar.a) && o9f.a(this.b, f8eVar.b) && o9f.a(null, null) && o9f.a(this.c, f8eVar.c)) {
+        if (p9f.a(this.a, f8eVar.a) && p9f.a(this.b, f8eVar.b) && p9f.a(null, null) && p9f.a(this.c, f8eVar.c)) {
             return true;
         }
         return false;

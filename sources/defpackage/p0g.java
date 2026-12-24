@@ -34,21 +34,21 @@ public final class p0g extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.q(parcel, 2, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.q(parcel, 2, 8);
         parcel.writeLong(this.b);
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.c);
-        ucf.l(parcel, 4, this.d);
-        ucf.k(parcel, 5, this.e, i);
-        ucf.q(parcel, 6, 4);
+        vcf.l(parcel, 4, this.d);
+        vcf.k(parcel, 5, this.e, i);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        ucf.q(parcel, 7, 4);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(this.h);
-        ucf.q(parcel, 8, 4);
+        vcf.q(parcel, 8, 4);
         parcel.writeInt(this.n);
-        ucf.l(parcel, 9, this.r);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 9, this.r);
+        vcf.s(parcel, r);
     }
 }

@@ -4,35 +4,30 @@ import android.util.Log;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
 import java.io.IOException;
 public final class hed implements Continuation {
     public static void b() {
         throw new UnsupportedOperationException();
     }
 
-    public static void c(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void d(int i, String str) {
+    public static void c(int i, String str) {
         throw new IllegalStateException(str + i);
     }
 
-    public static void e(int i, StringBuilder sb) {
+    public static void d(int i, StringBuilder sb) {
         sb.append(i);
         throw new IllegalArgumentException(sb.toString());
     }
 
-    public static void f(String str) {
+    public static void e(String str) {
         throw new NullPointerException(str);
     }
 
-    public static void g(Throwable th) {
+    public static void f(Throwable th) {
         throw new RuntimeException(th);
     }
 
-    public static void h(String str) {
+    public static void g(String str) {
         throw new IOException(str);
     }
 

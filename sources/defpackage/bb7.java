@@ -142,7 +142,7 @@ public final class bb7 extends TLObject {
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         boolean z2;
-        xhc xhcVar;
+        yhc yhcVar;
         boolean z3;
         boolean z4 = true;
         int readInt32 = inputSerializedData.readInt32(true);
@@ -190,11 +190,11 @@ public final class bb7 extends TLObject {
         if ((this.b & 32) != 0) {
             int readInt322 = inputSerializedData.readInt32(z);
             if (613759672 != readInt322) {
-                xhcVar = null;
+                yhcVar = null;
             } else {
-                xhcVar = new xhc();
+                yhcVar = new yhc();
             }
-            message.translatedPoll = (xhc) TLObject.TLdeserialize(xhc.class, xhcVar, inputSerializedData, readInt322, z);
+            message.translatedPoll = (yhc) TLObject.TLdeserialize(yhc.class, yhcVar, inputSerializedData, readInt322, z);
         }
         if ((this.b & 64) != 0) {
             message.errorAllowedPriceStars = inputSerializedData.readInt64(z);

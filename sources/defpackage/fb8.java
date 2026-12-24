@@ -98,18 +98,18 @@ public final class fb8 extends uya implements tw7, h0c {
             } else {
                 i6 = 3;
             }
-            addView(frameLayout, n6f.r(-2, -2, i6));
+            addView(frameLayout, o6f.r(-2, -2, i6));
             ImageView k = ho4.k(context, 2131232548);
             boolean z = wi6.a0;
             if (z) {
                 f = 2.0f;
-                frameLayout.addView(k, n6f.d(64, 76.0f, 19, 2.0f, 2.0f, 0.0f, 0.0f));
+                frameLayout.addView(k, o6f.d(64, 76.0f, 19, 2.0f, 2.0f, 0.0f, 0.0f));
                 if (wi6.a0) {
                     i8 = 5;
                 } else {
                     i8 = 3;
                 }
-                frameLayout.addView(textView, n6f.d(-1, -2.0f, i8, 82.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout.addView(textView, o6f.d(-1, -2.0f, i8, 82.0f, 0.0f, 0.0f, 0.0f));
             } else {
                 f = 2.0f;
                 if (z) {
@@ -117,40 +117,40 @@ public final class fb8 extends uya implements tw7, h0c {
                 } else {
                     i7 = 3;
                 }
-                frameLayout.addView(textView, n6f.d(-1, -2.0f, i7, 0.0f, 0.0f, 82.0f, 0.0f));
-                frameLayout.addView(k, n6f.d(64, 76.0f, 21, 0.0f, 2.0f, 0.0f, 2.0f));
+                frameLayout.addView(textView, o6f.d(-1, -2.0f, i7, 0.0f, 0.0f, 82.0f, 0.0f));
+                frameLayout.addView(k, o6f.d(64, 76.0f, 21, 0.0f, 2.0f, 0.0f, 2.0f));
             }
         } else {
             f = 2.0f;
             textView.setGravity(49);
             FrameLayout frameLayout2 = new FrameLayout(context);
-            addView(frameLayout2, n6f.r(-2, -2, 49));
+            addView(frameLayout2, o6f.r(-2, -2, 49));
             if (i == 1) {
                 ImageView k2 = ho4.k(context, 2131232778);
                 PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
                 r1c.s(k2, i10, null, mode);
-                frameLayout2.addView(k2, n6f.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout2.addView(k2, o6f.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                 ImageView imageView = new ImageView(context);
                 this.h = imageView;
                 imageView.setImageResource(2131232776);
                 r1c.s(imageView, p0c.J9, null, mode);
-                frameLayout2.addView(imageView, n6f.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout2.addView(imageView, o6f.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                 textView2.setText(wi6.M0(2131745156, null));
             } else {
                 ImageView imageView2 = new ImageView(context);
                 this.h = imageView2;
                 imageView2.setImageResource(2131232777);
                 r1c.s(imageView2, p0c.J9, null, PorterDuff.Mode.MULTIPLY);
-                frameLayout2.addView(imageView2, n6f.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout2.addView(imageView2, o6f.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                 textView2.setText(wi6.M0(2131745150, null));
             }
-            addView(textView2, n6f.t(-2, -2, 49, 0, 18, 0, 0));
-            addView(textView, n6f.t(-2, -2, 49, 0, 17, 0, 0));
+            addView(textView2, o6f.t(-2, -2, 49, 0, 18, 0, 0));
+            addView(textView, o6f.t(-2, -2, 49, 0, 17, 0, 0));
         }
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.r(-2, 36, 1));
+        addView(linearLayout, o6f.r(-2, 36, 1));
         if (i == 3) {
             linearLayout.setVisibility(8);
         }
@@ -165,7 +165,7 @@ public final class fb8 extends uya implements tw7, h0c {
             } else {
                 i3 = 3;
             }
-            addView(acVar, n6f.r(-2, -2, i3));
+            addView(acVar, o6f.r(-2, -2, i3));
             ?? view = new View(context);
             Paint paint = new Paint();
             view.a = paint;
@@ -180,12 +180,12 @@ public final class fb8 extends uya implements tw7, h0c {
                 i4 = 3;
             }
             acVar.setGravity(i4);
-            addView((View) view, n6f.k(0.0f, 12.0f, 0.0f, 0.0f, -1, 3));
+            addView((View) view, o6f.k(0.0f, 12.0f, 0.0f, 0.0f, -1, 3));
         } else {
             acVar.setPadding(0, bm.M(f), 0, bm.M(10.0f));
             acVar.setTextSize(1, 15.0f);
             acVar.setGravity(49);
-            addView(acVar, n6f.r(-2, -2, 49));
+            addView(acVar, o6f.r(-2, -2, 49));
         }
         ac acVar2 = new ac(context, (byte) 28);
         this.r = acVar2;
@@ -199,7 +199,7 @@ public final class fb8 extends uya implements tw7, h0c {
         } else {
             acVar2.setText(wi6.M0(2131751405, null));
         }
-        addView(acVar2, n6f.r(-2, -2, 49));
+        addView(acVar2, o6f.r(-2, -2, 49));
         acVar2.setOnClickListener(new v17(this, (byte) 12));
     }
 
@@ -421,7 +421,7 @@ public final class fb8 extends uya implements tw7, h0c {
                     } else {
                         i = 0;
                     }
-                    this.c.addView(editTextBoldCursor2, n6f.t(34, 36, 1, 0, 0, i, 0));
+                    this.c.addView(editTextBoldCursor2, o6f.t(34, 36, 1, 0, 0, i, 0));
                     this.d[i13].addTextChangedListener(new db8(this, i13));
                     this.d[i13].setOnKeyListener(new View.OnKeyListener() {
                         @Override

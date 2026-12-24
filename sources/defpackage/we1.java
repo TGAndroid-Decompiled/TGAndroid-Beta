@@ -55,7 +55,7 @@ public final class we1 extends zja {
             sk9 sk9Var = mzfVar.n;
             if (sk9Var != null) {
                 euf eufVar = mzfVar.m;
-                raf.e("Must be called from the main thread.");
+                saf.e("Must be called from the main thread.");
                 if (eufVar != null) {
                     sk9Var.i.remove(eufVar);
                 }
@@ -115,7 +115,7 @@ public final class we1 extends zja {
             fydVar.e(1, b.a());
             fydVar.h();
             df6 df6Var = zd3.B0(fydVar.g, fydVar.l, "castDeviceControllerListenerKey").b;
-            raf.i(df6Var, "Key must not be null");
+            saf.i(df6Var, "Key must not be null");
             fydVar.c(df6Var, 8415);
             we1Var.i = null;
         }
@@ -135,8 +135,8 @@ public final class we1 extends zja {
         }
         try {
             if (task.isSuccessful()) {
-                ksf ksfVar = (ksf) task.getResult();
-                Status status = ksfVar.a;
+                lsf lsfVar = (lsf) task.getResult();
+                Status status = lsfVar.a;
                 if (status.b()) {
                     ql6Var.b("%s() -> success result", str);
                     sk9 sk9Var = new sk9(new esd());
@@ -146,14 +146,14 @@ public final class we1 extends zja {
                     we1Var.j.u();
                     mzf mzfVar = we1Var.h;
                     sk9 sk9Var2 = we1Var.j;
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     mzfVar.a(sk9Var2, we1Var.k);
-                    vs vsVar = ksfVar.b;
-                    raf.h(vsVar);
-                    String str2 = ksfVar.c;
-                    String str3 = ksfVar.d;
-                    raf.h(str3);
-                    boolean z = ksfVar.e;
+                    vs vsVar = lsfVar.b;
+                    saf.h(vsVar);
+                    String str2 = lsfVar.c;
+                    String str3 = lsfVar.d;
+                    saf.h(str3);
+                    boolean z = lsfVar.e;
                     zqd zqdVar = (zqd) krdVar;
                     Parcel R = zqdVar.R();
                     ozd.c(R, vsVar);

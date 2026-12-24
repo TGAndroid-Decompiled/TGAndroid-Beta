@@ -35,7 +35,7 @@ public final class dj1 extends FrameLayout implements h0c {
         this.e = po4Var;
         po4Var.setViewType(14);
         po4Var.setVisibility(0);
-        addView(po4Var, n6f.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
+        addView(po4Var, o6f.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
         f1c f1cVar = new f1c(activity, k0cVar, (byte) 2);
         this.d = f1cVar;
         f1cVar.setClipToPadding(false);
@@ -48,7 +48,7 @@ public final class dj1 extends FrameLayout implements h0c {
         bj1 bj1Var = new bj1(this, i, k0cVar);
         this.h = bj1Var;
         f1cVar.setAdapter(bj1Var);
-        addView(f1cVar, n6f.c(130.0f, -1));
+        addView(f1cVar, o6f.c(130.0f, -1));
         f1cVar.setOnItemClickListener(new u(this, (byte) 8));
         hh2 e = hh2.e(i);
         e.k(true);

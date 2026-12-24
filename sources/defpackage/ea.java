@@ -40,15 +40,15 @@ public final class ea extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 2, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        ucf.q(parcel, 3, 8);
+        vcf.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.q(parcel, 6, 8);
+        vcf.l(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

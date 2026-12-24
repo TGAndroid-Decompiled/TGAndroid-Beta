@@ -78,7 +78,7 @@ public final class bt extends e implements tw7 {
         qe3Var.C = false;
         qe3Var.m = false;
         this.a.setItemAnimator(qe3Var);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         this.a.setOnItemClickListener(new u(this, (byte) 3));
         getContactsController().B();
         TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;

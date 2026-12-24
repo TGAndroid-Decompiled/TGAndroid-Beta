@@ -47,7 +47,7 @@ public final class e66 extends FrameLayout {
         } else {
             i2 = 20;
         }
-        addView(radioButton, n6f.d(22, 22.0f, i6, i2, 0.0f, z ? 20 : 0, 0.0f));
+        addView(radioButton, o6f.d(22, 22.0f, i6, i2, 0.0f, z ? 20 : 0, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         r1c.X(textView, p0c.d5, null);
@@ -78,7 +78,7 @@ public final class e66 extends FrameLayout {
         } else {
             f2 = 23.0f;
         }
-        addView(textView, n6f.d(-1, -1.0f, i7, f, 0.0f, f2, 17.0f));
+        addView(textView, o6f.d(-1, -1.0f, i7, f, 0.0f, f2, 17.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         r1c.X(textView2, p0c.l5, null);
@@ -103,7 +103,7 @@ public final class e66 extends FrameLayout {
         } else {
             f4 = 23.0f;
         }
-        addView(textView2, n6f.d(-1, -1.0f, i8, f3, 20.0f, f4, 0.0f));
+        addView(textView2, o6f.d(-1, -1.0f, i8, f3, 20.0f, f4, 0.0f));
     }
 
     public ti6 getCurrentLocale() {

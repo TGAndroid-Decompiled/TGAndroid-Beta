@@ -16,8 +16,8 @@ public final class l93 extends b2 {
             case 1:
                 writableByteChannel.write(e());
                 ByteBuffer allocate = ByteBuffer.allocate(8);
-                r4f.f(0, allocate);
-                r4f.e(0, allocate);
+                s4f.f(0, allocate);
+                s4f.e(0, allocate);
                 allocate.putInt(this.b.size());
                 writableByteChannel.write((ByteBuffer) allocate.rewind());
                 d(writableByteChannel);

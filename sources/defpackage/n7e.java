@@ -13,7 +13,7 @@ public final class n7e extends c4 {
 
     public final boolean equals(Object obj) {
         if (obj instanceof n7e) {
-            return o9f.a(this.a, ((n7e) obj).a);
+            return p9f.a(this.a, ((n7e) obj).a);
         }
         return false;
     }
@@ -28,8 +28,8 @@ public final class n7e extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.s(parcel, r);
     }
 }

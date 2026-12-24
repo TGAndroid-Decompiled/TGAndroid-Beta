@@ -12,7 +12,7 @@ public final class nwd {
         if (stdVar != null) {
             this.a = stdVar;
         } else {
-            hed.f("ticker");
+            hed.e("ticker");
             throw null;
         }
     }

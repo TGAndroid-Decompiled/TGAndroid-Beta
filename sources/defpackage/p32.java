@@ -65,15 +65,15 @@ public final class p32 extends i22 implements tw7 {
         this.J = tx0Var;
         sx0 sx0Var = new sx0((byte) 1, context, this);
         this.U = sx0Var;
-        sx0Var.addView(tx0Var, n6f.c(-1.0f, -1));
+        sx0Var.addView(tx0Var, o6f.c(-1.0f, -1));
         sx0Var.setScrollListener(new f32(this, (byte) 3));
         sx0Var.setScrollEndListener(new f32(this, (byte) 4));
         sx0Var.setDelegate(new g32(this));
         sx0Var.setIsKeyboardVisible(new g32(this));
-        addView(sx0Var, n6f.c(-1.0f, -1));
+        addView(sx0Var, o6f.c(-1.0f, -1));
         j32 j32Var = new j32(context, k0cVar);
         this.T = j32Var;
-        addView(j32Var, n6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
+        addView(j32Var, o6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
         tx0Var.setWebViewProgressListener(new dx(this, (byte) 5));
         xw7.e().b(this, xw7.v4);
     }

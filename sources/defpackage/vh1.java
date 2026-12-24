@@ -18,6 +18,6 @@ public final class vh1 extends jm5 {
         } else {
             i = 5;
         }
-        addView(ud6Var, n6f.d(-2, -2.0f, i | 48, 10.0f, 14.0f, 10.0f, 0.0f));
+        addView(ud6Var, o6f.d(-2, -2.0f, i | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

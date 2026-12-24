@@ -151,7 +151,7 @@ public class d3 implements Iterator {
                 if (((Collection) this.c) != null) {
                     z = true;
                 }
-                uaf.o("no calls to next() since the last call to remove()", z);
+                vaf.o("no calls to next() since the last call to remove()", z);
                 it.remove();
                 ((wq7) ((e3) obj).e).f -= ((Collection) this.c).size();
                 ((Collection) this.c).clear();
@@ -161,7 +161,7 @@ public class d3 implements Iterator {
                 if (((Map.Entry) this.c) != null) {
                     z = true;
                 }
-                uaf.o("no calls to next() since the last call to remove()", z);
+                vaf.o("no calls to next() since the last call to remove()", z);
                 Collection collection = (Collection) ((Map.Entry) this.c).getValue();
                 it.remove();
                 ((f3) obj).c.f -= collection.size();

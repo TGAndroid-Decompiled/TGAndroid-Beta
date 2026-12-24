@@ -19,7 +19,7 @@ public class TurnCustomizer {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new gic((byte) 4));
+        this.lifecycleLock.dispose(new xhc((byte) 5));
     }
 
     public long getNativeTurnCustomizer() {

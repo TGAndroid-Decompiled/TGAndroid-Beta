@@ -135,7 +135,7 @@ public final class rya extends View {
                 float f11 = f10 - f6;
                 char c2 = c;
                 float max = Math.max(f7, f8 - Math.abs(f11));
-                float a = t7f.a((f6 - f10) + f8, f7, f8);
+                float a = u7f.a((f6 - f10) + f8, f7, f8);
                 int u0 = p0c.u0(p0c.G6, k0cVar);
                 float f12 = f8;
                 int u02 = p0c.u0(p0c.H6, k0cVar);
@@ -178,8 +178,8 @@ public final class rya extends View {
                     } else {
                         i = i9;
                         float f15 = f11 - f12;
-                        float a2 = t7f.a(f12 - Math.abs(f15), 0.0f, f12);
-                        int M6 = (int) (i13 - (bm.M(3.0f) * t7f.a(f12 - Math.min(Math.abs(f11), Math.abs(f15)), 0.0f, f12)));
+                        float a2 = u7f.a(f12 - Math.abs(f15), 0.0f, f12);
+                        int M6 = (int) (i13 - (bm.M(3.0f) * u7f.a(f12 - Math.min(Math.abs(f11), Math.abs(f15)), 0.0f, f12)));
                         f12 = 1.0f;
                         canvas2 = canvas;
                         canvas2.drawRect((int) ((bm.M(3.0f) * a2) + i14), M3 - bm.M(1.0f), M6 + M, bm.M(1.0f) + M3, paint);
@@ -270,7 +270,7 @@ public final class rya extends View {
         boolean z;
         float x = motionEvent.getX();
         float y = motionEvent.getY();
-        float a = t7f.a(((this.f / 2.0f) + (x - this.n)) / ((this.r + (this.h << 1)) + i), 0.0f, this.G.length - 1);
+        float a = u7f.a(((this.f / 2.0f) + (x - this.n)) / ((this.r + (this.h << 1)) + i), 0.0f, this.G.length - 1);
         if (Math.abs(a - Math.round(a)) < 0.35f) {
             z = true;
         } else {

@@ -48,7 +48,7 @@ public final class kx2 implements Runnable {
                     if (z || z2 || z3) {
                         om3Var.B0 = true;
                         if (z && gy7.A0(activity)) {
-                            haf.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new b82(new nx1(om3Var, activity, (byte) 15), (byte) 3));
+                            iaf.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new b82(new nx1(om3Var, activity, (byte) 15), (byte) 3));
                             return;
                         } else if (z2 && om3Var.W1 && om3Var.getUserConfig().V && activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
                             de deVar = dk.v(activity, new lj3(om3Var, (byte) 0)).a;

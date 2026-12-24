@@ -94,10 +94,10 @@ public final class mfe implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        h5f h5fVar = (h5f) obj;
+        i5f i5fVar = (i5f) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, h5fVar.a);
-        n08Var.a(c, h5fVar.b);
+        n08Var.a(b, i5fVar.a);
+        n08Var.a(c, i5fVar.b);
         n08Var.a(d, null);
         n08Var.a(e, null);
         n08Var.a(f, null);
@@ -147,7 +147,7 @@ public final class mfe implements m08 {
         n08Var.a(X, null);
         n08Var.a(Y, null);
         n08Var.a(Z, null);
-        n08Var.a(a0, h5fVar.c);
+        n08Var.a(a0, i5fVar.c);
         n08Var.a(b0, null);
         n08Var.a(c0, null);
         n08Var.a(d0, null);

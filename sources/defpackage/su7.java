@@ -302,7 +302,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         arrayList2.add(l);
         String l2 = yv7.l(i);
         ArrayList arrayList3 = new ArrayList();
-        ArrayList o = aic.o(l2);
+        ArrayList o = bic.o(l2);
         int size = o.size();
         int i2 = 0;
         int i3 = 0;
@@ -415,9 +415,9 @@ public final class su7 extends e implements pq6, tw7, xfd {
         cj2Var.setOrientation(1);
         cj2Var.setGravity(17);
         cj2Var.setPadding(bm.M(24.0f), bm.M(12.0f), bm.M(24.0f), bm.M(12.0f));
-        cj2Var.addView((View) imageView, n6f.t(130, 130, 1, 0, 0, 0, 16));
-        cj2Var.addView(textView, n6f.o(-1, -2));
-        cj2Var.addView(textView2, n6f.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
+        cj2Var.addView((View) imageView, o6f.t(130, 130, 1, 0, 0, 0, 16));
+        cj2Var.addView(textView, o6f.o(-1, -2));
+        cj2Var.addView(textView2, o6f.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
         return cj2Var;
     }
 
@@ -624,7 +624,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         c.s(bm.M(22.0f));
         qu7Var.setBackground(c);
         qu7Var.setPadding(bm.M(11.0f), bm.M(11.0f), bm.M(11.0f), bm.M(11.0f));
-        bdf.b(qu7Var, 0.02f, 1.2f);
+        cdf.b(qu7Var, 0.02f, 1.2f);
         int i2 = p0c.Bi;
         int themedColor = getThemedColor(i2);
         LinearLayout linearLayout = new LinearLayout(context);
@@ -639,19 +639,19 @@ public final class su7 extends e implements pq6, tw7, xfd {
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(2131232460);
         imageView.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-        linearLayout.addView(imageView, n6f.r(16, 16, 16));
+        linearLayout.addView(imageView, o6f.r(16, 16, 16));
         TextView textView = new TextView(context);
         textView.setTextSize(14.0f);
         textView.setTypeface(bm.o());
         textView.setSingleLine(true);
         textView.setTextColor(themedColor);
         textView.setText(wi6.M0(2131747893, null));
-        linearLayout.addView(textView, n6f.t(-2, -2, 16, 5, 0, 0, 0));
-        qu7Var.addView(linearLayout, n6f.e(-2, -1, 17));
+        linearLayout.addView(textView, o6f.t(-2, -2, 16, 5, 0, 0, 0));
+        qu7Var.addView(linearLayout, o6f.e(-2, -1, 17));
         qu7Var.setOnClickListener(new w0(this, i, (byte) 14));
         qu7Var.setVisibility(4);
         qu7Var.setAlpha(0.0f);
-        frameLayout.addView(qu7Var, n6f.e(-2, -1, 17));
+        frameLayout.addView(qu7Var, o6f.e(-2, -1, 17));
         ou7Var.k = frameLayout;
         ou7Var.l = qu7Var;
         ou7Var.m = linearLayout;
@@ -781,7 +781,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
             imageView.setImageResource(i2);
             imageView.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
             imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            linearLayout2.addView(imageView, n6f.r(30, 30, 1));
+            linearLayout2.addView(imageView, o6f.r(30, 30, 1));
             TextView textView = new TextView(getParentActivity());
             if (z) {
                 i3 = 2131747898;
@@ -792,7 +792,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
             textView.setTextSize(12.0f);
             textView.setTextColor(themedColor2);
             textView.setSingleLine(true);
-            linearLayout2.addView(textView, n6f.t(-2, -2, 1, 0, 3, 0, 0));
+            linearLayout2.addView(textView, o6f.t(-2, -2, 1, 0, 3, 0, 0));
             float M = bm.M(i);
             GradientDrawable gradientDrawable = new GradientDrawable();
             gradientDrawable.setColor(-1);
@@ -819,7 +819,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
             gradientDrawable.setCornerRadii(fArr);
             linearLayout2.setBackground(new RippleDrawable(ColorStateList.valueOf(themedColor3), null, gradientDrawable));
             linearLayout2.setOnClickListener(new vy2(z, runnable, runnable2, (byte) 2));
-            linearLayout.addView(linearLayout2, n6f.l(1.0f, 0, -1));
+            linearLayout.addView(linearLayout2, o6f.l(1.0f, 0, -1));
         }
         return linearLayout;
     }
@@ -1479,7 +1479,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
             spannableStringBuilder.append('\n').append((CharSequence) wi6.M0(2131747874, null));
             in5Var2.u(spannableStringBuilder);
             in5Var2.r0 = new im7(this, in5Var2, (byte) 11);
-            ((FrameLayout) this.fragmentView).addView(in5Var2, n6f.e(-1, 150, 55));
+            ((FrameLayout) this.fragmentView).addView(in5Var2, o6f.e(-1, 150, 55));
             int[] iArr = new int[2];
             int[] iArr2 = new int[2];
             backButton.getLocationInWindow(iArr);
@@ -1916,8 +1916,8 @@ public final class su7 extends e implements pq6, tw7, xfd {
                                                     return;
                                             }
                                         }
-                                    }), n6f.o(-1, 64));
-                                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(su7Var.getParentActivity(), su7Var.resourceProvider), n6f.o(-1, 8));
+                                    }), o6f.o(-1, 64));
+                                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(su7Var.getParentActivity(), su7Var.resourceProvider), o6f.o(-1, 8));
                                 }
                                 final String E0 = su7Var.E0(i, fc7Var2);
                                 if (E0 != null) {
@@ -1996,7 +1996,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
                                         wbVar.setForeground(new ColorDrawable(fp2.p(getThemedColor(p0c.X5), 100)));
                                         this.E0.setImportantForAccessibility(2);
                                         this.E0.setOnClickListener(new ot7(this, (byte) 1));
-                                        ((FrameLayout) this.fragmentView).addView(this.E0, n6f.c(-1.0f, -1));
+                                        ((FrameLayout) this.fragmentView).addView(this.E0, o6f.c(-1.0f, -1));
                                     }
                                     int measuredWidth = (int) (this.fragmentView.getMeasuredWidth() / 9.0f);
                                     int measuredHeight = (int) (this.fragmentView.getMeasuredHeight() / 9.0f);
@@ -2218,12 +2218,12 @@ public final class su7 extends e implements pq6, tw7, xfd {
         this.x = ks1Var;
         ks1Var.setAllowDisallowInterceptTouch(false);
         this.x.setAdapter(new io0((byte) 3, context, this));
-        bm6Var.addView(this.x, n6f.e(-1, -1, 119));
+        bm6Var.addView(this.x, o6f.e(-1, -1, 119));
         ou7[] ou7VarArr = this.b;
         ou7VarArr[2].h = B0(context, 2);
         ou7VarArr[2].h.setAlpha(0.0f);
         ou7VarArr[2].h.setVisibility(8);
-        bm6Var.addView(ou7VarArr[2].h, n6f.c(-1.0f, -1));
+        bm6Var.addView(ou7VarArr[2].h, o6f.c(-1.0f, -1));
         oh0 baseSimpleGlass = getBaseSimpleGlass();
         ks1 ks1Var2 = this.x;
         dxa dxaVar = this.simpleActionBar;
@@ -2238,7 +2238,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         iu7 iu7Var = new iu7(this, context);
         this.L = iu7Var;
         iu7Var.setImportantForAccessibility(2);
-        bm6Var.addView(this.L, bm6Var.indexOfChild(this.simpleActionBar), n6f.e(-1, 0, 48));
+        bm6Var.addView(this.L, bm6Var.indexOfChild(this.simpleActionBar), o6f.e(-1, 0, 48));
         am3 am3Var = new am3(context, this.resourceProvider, (byte) 1);
         am3Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         am3Var.setPivotX(0.0f);
@@ -2256,7 +2256,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         am3Var.setCloseButtonHideDuration(80L);
         n7Var.addTextChangedListener(new fn6(this, (byte) 5));
         this.E = am3Var;
-        bm6Var.addView(am3Var, bm6Var.indexOfChild(this.L), n6f.d(-1, 48.0f, 48, 7.0f, 0.0f, 7.0f, 0.0f));
+        bm6Var.addView(am3Var, bm6Var.indexOfChild(this.L), o6f.d(-1, 48.0f, 48, 7.0f, 0.0f, 7.0f, 0.0f));
         this.simpleActionBar.setBackground(null);
         ?? ck4Var = new ck4(context, this.resourceProvider);
         qm0 c2 = getBaseSimpleGlass().c.c(ck4Var, null, false);
@@ -2272,7 +2272,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         ck4Var.J.f();
         ck4Var.j(1.0f, 0);
         this.y = ck4Var;
-        this.simpleActionBar.addView((View) ck4Var, n6f.e(-2, -2, 1));
+        this.simpleActionBar.addView((View) ck4Var, o6f.e(-2, -2, 1));
         sm0 sm0Var = this.F0;
         if (sm0Var == null) {
             u55 u55Var = new u55();
@@ -2288,7 +2288,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         c3.r(bm.M(8.0f));
         c3.s(bm.M(22.0f));
         this.I.setBackground(c3);
-        bdf.b(this.I, 0.02f, 1.2f);
+        cdf.b(this.I, 0.02f, 1.2f);
         l61 l61Var = new l61(this.resourceProvider, context, true);
         this.J = l61Var;
         l61Var.setUseWrapContent(true);
@@ -2297,9 +2297,9 @@ public final class su7 extends e implements pq6, tw7, xfd {
         this.J.i(wi6.M0(2131747886, null), false, true);
         this.J.setShowZero(true);
         this.J.setStateListAnimator(null);
-        this.I.addView(this.J, n6f.e(-2, -1, 17));
+        this.I.addView(this.J, o6f.e(-2, -1, 17));
         this.I.setOnClickListener(new ot7(this, (byte) 0));
-        bm6Var.addView(this.I, n6f.e(-2, 60, 81));
+        bm6Var.addView(this.I, o6f.e(-2, 60, 81));
         this.K = null;
         a2(false);
         q1();
@@ -2908,7 +2908,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         boolean equals = "more".equals(str);
         HashSet hashSet = this.t0;
         if (equals) {
-            d9f.b(this, sd4.P, yv7.l(this.currentAccount), new HashSet(hashSet), null, new rt7(this, (byte) 6));
+            e9f.b(this, sd4.P, yv7.l(this.currentAccount), new HashSet(hashSet), null, new rt7(this, (byte) 6));
             return;
         }
         if (!hashSet.remove(str)) {
@@ -3384,9 +3384,9 @@ public final class su7 extends e implements pq6, tw7, xfd {
         TLRPC.TL_textWithEntities tL_textWithEntities;
         yv7 yv7Var = this.q0;
         if (i == 0 && fc7Var != null && yv7Var.k(fc7Var.k) == 2 && (j = yv7Var.j(fc7Var.k)) != null && !"?".equals(j)) {
-            aic aicVar = getMessagesController().l4;
+            bic bicVar = getMessagesController().l4;
             String l = yv7.l(this.currentAccount);
-            aicVar.getClass();
+            bicVar.getClass();
             StringBuilder sb = new StringBuilder("opened ");
             String str2 = null;
             if (fc7Var == null) {
@@ -3423,21 +3423,21 @@ public final class su7 extends e implements pq6, tw7, xfd {
                 obj.b = j;
                 obj.c = l;
                 obj.d = message.translatedText;
-                synchronized (aicVar.w) {
-                    aicVar.w.put(E0 + "_" + message.id, obj);
+                synchronized (bicVar.w) {
+                    bicVar.w.put(E0 + "_" + message.id, obj);
                 }
-                Log.d("NEWSTR", "premium=" + aicVar.getUserConfig().p() + " chatTr=" + aicVar.r() + " avail=" + aicVar.v(E0) + " hasSetting=" + aicVar.a.indexOfKey(E0) + " hidden=" + aicVar.z(E0) + " restricted=" + aicVar.w(j) + " chatTo=" + aicVar.m(E0));
-                if (aicVar.getUserConfig().p() && aicVar.r() && aicVar.v(E0) && aicVar.a.indexOfKey(E0) < 0 && !aicVar.z(E0) && !aicVar.w(j)) {
-                    synchronized (aicVar) {
-                        aicVar.b.add(Long.valueOf(E0));
-                        aicVar.e.put(Long.valueOf(E0), j);
-                        if (!l.equals(aicVar.m(E0))) {
-                            aicVar.d.put(Long.valueOf(E0), l);
+                Log.d("NEWSTR", "premium=" + bicVar.getUserConfig().p() + " chatTr=" + bicVar.r() + " avail=" + bicVar.v(E0) + " hasSetting=" + bicVar.a.indexOfKey(E0) + " hidden=" + bicVar.z(E0) + " restricted=" + bicVar.w(j) + " chatTo=" + bicVar.m(E0));
+                if (bicVar.getUserConfig().p() && bicVar.r() && bicVar.v(E0) && bicVar.a.indexOfKey(E0) < 0 && !bicVar.z(E0) && !bicVar.w(j)) {
+                    synchronized (bicVar) {
+                        bicVar.b.add(Long.valueOf(E0));
+                        bicVar.e.put(Long.valueOf(E0), j);
+                        if (!l.equals(bicVar.m(E0))) {
+                            bicVar.d.put(Long.valueOf(E0), l);
                         }
-                        aicVar.a.put(E0, Boolean.TRUE);
+                        bicVar.a.put(E0, Boolean.TRUE);
                     }
-                    aicVar.I();
-                    ArrayList arrayList = (ArrayList) aicVar.n.U.f(E0);
+                    bicVar.I();
+                    ArrayList arrayList = (ArrayList) bicVar.n.U.f(E0);
                     if (arrayList != null) {
                         int size = arrayList.size();
                         int i3 = 0;
@@ -3445,12 +3445,12 @@ public final class su7 extends e implements pq6, tw7, xfd {
                             Object obj2 = arrayList.get(i3);
                             i3++;
                             fc7 fc7Var2 = (fc7) obj2;
-                            if (fc7Var2 != null && aicVar.a(fc7Var2.k) && fc7Var2.s6(false)) {
-                                xw7.f(aicVar.currentAccount).k(2, 0);
+                            if (fc7Var2 != null && bicVar.a(fc7Var2.k) && fc7Var2.s6(false)) {
+                                xw7.f(bicVar.currentAccount).k(2, 0);
                             }
                         }
                     }
-                    xw7.f(aicVar.currentAccount).k(134, Long.valueOf(E0), Boolean.TRUE);
+                    xw7.f(bicVar.currentAccount).k(134, Long.valueOf(E0), Boolean.TRUE);
                 }
             }
         }
@@ -3693,9 +3693,9 @@ public final class su7 extends e implements pq6, tw7, xfd {
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
         linearLayout.setPadding(bm.M(24.0f), bm.M(24.0f), bm.M(24.0f), bm.M(24.0f));
-        frameLayout.addView(linearLayout, n6f.e(-1, -2, 17));
+        frameLayout.addView(linearLayout, o6f.e(-1, -2, 17));
         mf0 mf0Var = new mf0(context);
-        linearLayout.addView(mf0Var, n6f.r(130, 130, 1));
+        linearLayout.addView(mf0Var, o6f.r(130, 130, 1));
         uz6.e0(this.currentAccount).g2(mf0Var, "UtyaDuck", "😎", "130_130");
         TextView textView = new TextView(context);
         if (i == 1) {
@@ -3710,7 +3710,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         textView.setTypeface(bm.o());
         r1c.X(textView, p0c.A6, getResourceProvider());
         textView.setGravity(17);
-        TextView j = nu9.j(linearLayout, textView, n6f.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2), context);
         if (i == 1) {
             i3 = 2131747909;
         } else if (i == 2) {
@@ -3722,7 +3722,7 @@ public final class su7 extends e implements pq6, tw7, xfd {
         j.setTextSize(14.0f);
         r1c.X(j, p0c.s6, getResourceProvider());
         j.setGravity(17);
-        linearLayout.addView(j, n6f.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(j, o6f.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
         return frameLayout;
     }
 

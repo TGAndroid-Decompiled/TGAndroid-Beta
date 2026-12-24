@@ -15,16 +15,16 @@ public final class qn7 {
         this.b = b57Var;
     }
 
-    public final synchronized dic a(String str) {
+    public final synchronized eic a(String str) {
         if (this.c.containsKey(str)) {
-            return (dic) this.c.get(str);
+            return (eic) this.c.get(str);
         }
         CctBackendFactory n = this.a.n(str);
         if (n == null) {
             return null;
         }
         b57 b57Var = this.b;
-        dic create = n.create(new xa0((Context) b57Var.b, (zl2) b57Var.c, (zl2) b57Var.d, str));
+        eic create = n.create(new xa0((Context) b57Var.b, (zl2) b57Var.c, (zl2) b57Var.d, str));
         this.c.put(str, create);
         return create;
     }

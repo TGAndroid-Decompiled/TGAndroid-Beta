@@ -32,7 +32,7 @@ public final class iw9 extends sp9 implements h0c, pyb {
         wq9Var.setHint(wi6.M0(2131754005, null));
         wq9Var.setListener(new hm8(this, (byte) 12));
         wq9Var.setDelegate(new gh9(this, (byte) 10));
-        addView(wq9Var, n6f.e(-1, -2, 51));
+        addView(wq9Var, o6f.e(-1, -2, 51));
         updateColors();
     }
 

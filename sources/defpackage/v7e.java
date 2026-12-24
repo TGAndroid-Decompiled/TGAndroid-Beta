@@ -189,7 +189,7 @@ public abstract class v7e {
     }
 
     public static int n(float f, int i, int i2) {
-        float a = t7f.a(f, 0.0f, 1.0f);
+        float a = u7f.a(f, 0.0f, 1.0f);
         if (a <= 0.0f) {
             return 0;
         }
@@ -203,7 +203,7 @@ public abstract class v7e {
         int green2 = Color.green(i2);
         int blue2 = Color.blue(i2);
         float f2 = 1.0f - a;
-        return Color.argb(t7f.b(Math.round(a * 255.0f), 0, 255), t7f.b(Math.round((red2 - (red * f2)) / a), 0, 255), t7f.b(Math.round((green2 - (green * f2)) / a), 0, 255), t7f.b(Math.round((blue2 - (blue * f2)) / a), 0, 255));
+        return Color.argb(u7f.b(Math.round(a * 255.0f), 0, 255), u7f.b(Math.round((red2 - (red * f2)) / a), 0, 255), u7f.b(Math.round((green2 - (green * f2)) / a), 0, 255), u7f.b(Math.round((blue2 - (blue * f2)) / a), 0, 255));
     }
 
     public static vm0 o(k0c k0cVar) {

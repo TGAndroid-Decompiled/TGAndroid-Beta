@@ -9,7 +9,7 @@ public final class iw5 implements aaa {
         this.d = new hw5(j, new long[]{j2}, new long[]{0});
         this.a = j2;
         this.b = j3;
-        this.c = t8f.a(j3 - j2, j);
+        this.c = u8f.a(j3 - j2, j);
     }
 
     @Override

@@ -204,7 +204,7 @@ public final class lp0 extends oa {
                 ho4.u(14.0f, i2, 1, textView, null);
                 r1c.X(textView, p0c.s6, null);
                 textView.setGravity(17);
-                jdbVar.addView(textView, n6f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
+                jdbVar.addView(textView, o6f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
                 viewGroup2 = jdbVar;
                 break;
             case 9:
@@ -241,7 +241,7 @@ public final class lp0 extends oa {
                 sp0Var.W.setCompactPills(true);
                 k9a k9aVar = new k9a(this, sp0Var.getParentActivity());
                 sp0Var.W.setDelegate(new mnd(this, (byte) 11));
-                k9aVar.addView(sp0Var.W, n6f.c(48.0f, -2));
+                k9aVar.addView(sp0Var.W, o6f.c(48.0f, -2));
                 viewGroup2 = k9aVar;
                 break;
             case 14:

@@ -14,7 +14,7 @@ public final class uq8 {
         LogSessionId logSessionId2;
         LogSessionId logSessionId3 = this.a;
         logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        uaf.p(logSessionId3.equals(logSessionId2));
+        vaf.p(logSessionId3.equals(logSessionId2));
         this.a = logSessionId;
     }
 }

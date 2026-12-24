@@ -241,7 +241,7 @@ public final class tb2 extends e implements tw7 {
         this.n = new u1(context, (byte) 9);
         this.a = new lb2(this, context, this.n, this.resourceProvider);
         FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(this.a, n6f.g());
+        frameLayout.addView(this.a, o6f.g());
         this.fragmentView = frameLayout;
         this.a.setFillViewport(true);
         this.a.setDrawBackground(true);
@@ -266,7 +266,7 @@ public final class tb2 extends e implements tw7 {
         LinearLayout linearLayout = new LinearLayout(context);
         this.s = linearLayout;
         linearLayout.setOrientation(1);
-        this.n.addView(this.s, n6f.o(-1, -2));
+        this.n.addView(this.s, o6f.o(-1, -2));
         jm5 jm5Var = new jm5(context, 23);
         this.f = jm5Var;
         jm5Var.setHeight(46);
@@ -285,7 +285,7 @@ public final class tb2 extends e implements tw7 {
         } else {
             id9Var.b(wi6.M0(2131748310, null), wi6.M0(2131748309, null), false, this.W);
         }
-        this.s.addView(this.x, n6f.o(-1, -2));
+        this.s.addView(this.x, o6f.o(-1, -2));
         this.x.setOnClickListener(new jb2(this, (byte) 1));
         id9 id9Var2 = new id9(context, false);
         this.w = id9Var2;
@@ -294,11 +294,11 @@ public final class tb2 extends e implements tw7 {
         } else {
             id9Var2.b(wi6.M0(2131748307, null), wi6.M0(2131748306, null), false, !this.W);
         }
-        this.s.addView(this.w, n6f.o(-1, -2));
+        this.s.addView(this.w, o6f.o(-1, -2));
         this.w.setOnClickListener(new jb2(this, (byte) 2));
         aoa aoaVar = new aoa(context, (nu9) null);
         this.K = aoaVar;
-        this.n.addView(aoaVar, n6f.o(-1, -2));
+        this.n.addView(aoaVar, o6f.o(-1, -2));
         if (z3) {
             this.x.setVisibility(8);
             this.w.setVisibility(8);
@@ -308,14 +308,14 @@ public final class tb2 extends e implements tw7 {
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.E = linearLayout2;
         linearLayout2.setOrientation(1);
-        this.n.addView(this.E, n6f.o(-1, -2));
+        this.n.addView(this.E, o6f.o(-1, -2));
         jm5 jm5Var3 = new jm5(context, 23);
         this.e = jm5Var3;
         this.E.addView(jm5Var3);
         LinearLayout linearLayout3 = new LinearLayout(context);
         this.F = linearLayout3;
         linearLayout3.setOrientation(0);
-        this.E.addView(this.F, n6f.k(23.0f, 7.0f, 23.0f, 0.0f, -1, 36));
+        this.E.addView(this.F, o6f.k(23.0f, 7.0f, 23.0f, 0.0f, -1, 36));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.c = editTextBoldCursor;
         editTextBoldCursor.setText(getMessagesController().P2 + "/");
@@ -334,7 +334,7 @@ public final class tb2 extends e implements tw7 {
         this.c.setSingleLine(true);
         this.c.setInputType(163840);
         this.c.setImeOptions(6);
-        this.F.addView(this.c, n6f.o(-2, 36));
+        this.F.addView(this.c, o6f.o(-2, 36));
         n7 n7Var = new n7((byte) 1, context, this);
         this.b = n7Var;
         n7Var.setTextSize(1, 18.0f);
@@ -351,12 +351,12 @@ public final class tb2 extends e implements tw7 {
         r1c.v(this.b, i5, null);
         this.b.setCursorSize(bm.M(20.0f));
         this.b.setCursorWidth(1.5f);
-        this.F.addView(this.b, n6f.o(-1, 36));
+        this.F.addView(this.b, o6f.o(-1, 36));
         this.b.addTextChangedListener(new d7(this, (byte) 10));
         LinearLayout linearLayout4 = new LinearLayout(context);
         this.G = linearLayout4;
         linearLayout4.setOrientation(1);
-        this.E.addView(this.G, n6f.o(-1, -2));
+        this.E.addView(this.G, o6f.o(-1, -2));
         oc6 oc6Var = new oc6(context, this, null, true, bf2.T(this.Y));
         this.H = oc6Var;
         oc6Var.setDelegate(new mb2(this, context));
@@ -365,25 +365,25 @@ public final class tb2 extends e implements tw7 {
         nb2 nb2Var = new nb2(this, context, this.resourceProvider);
         this.h = nb2Var;
         nb2Var.setBottomPadding(6);
-        this.n.addView(this.h, n6f.o(-2, -2));
+        this.n.addView(this.h, o6f.o(-2, -2));
         wxb wxbVar = new wxb(12, this.resourceProvider, context);
         this.d = wxbVar;
         wxbVar.setImportantForAccessibility(1);
-        this.n.addView(this.d, n6f.o(-1, -2));
+        this.n.addView(this.d, o6f.o(-1, -2));
         bi6 bi6Var = new bi6(context);
         this.h0 = bi6Var;
-        this.n.addView(bi6Var, n6f.o(-1, -2));
+        this.n.addView(bi6Var, o6f.o(-1, -2));
         LinearLayout linearLayout5 = new LinearLayout(context);
         this.y = linearLayout5;
         linearLayout5.setOrientation(1);
-        this.n.addView(this.y, n6f.o(-1, -2));
+        this.n.addView(this.y, o6f.o(-1, -2));
         aoa aoaVar2 = new aoa(context, (nu9) null);
         this.f0 = aoaVar2;
-        this.n.addView(aoaVar2, n6f.o(-1, -2));
+        this.n.addView(aoaVar2, o6f.o(-1, -2));
         u1 u1Var = this.n;
         sb2 sb2Var = new sb2(this, context);
         this.L = sb2Var;
-        u1Var.addView(sb2Var, n6f.o(-1, -2));
+        u1Var.addView(sb2Var, o6f.o(-1, -2));
         sb2 sb2Var2 = this.L;
         if (!this.W && !this.O.isEmpty()) {
             i = 0;
@@ -395,10 +395,10 @@ public final class tb2 extends e implements tw7 {
         this.I = gxbVar;
         gxbVar.o(2131232218, wi6.M0(2131748364, null), false);
         this.I.setOnClickListener(new jb2(this, (byte) 3));
-        this.n.addView(this.I, n6f.o(-1, -2));
+        this.n.addView(this.I, o6f.o(-1, -2));
         wxb wxbVar2 = new wxb(12, this.resourceProvider, context);
         this.J = wxbVar2;
-        this.n.addView(wxbVar2, n6f.o(-1, -2));
+        this.n.addView(wxbVar2, o6f.o(-1, -2));
         pb2 pb2Var = new pb2(this, context, this.Y, context);
         this.V = pb2Var;
         TLRPC.ChatFull chatFull = this.Z;
@@ -442,19 +442,19 @@ public final class tb2 extends e implements tw7 {
         this.S = jm5Var4;
         jm5Var4.setHeight(46);
         this.S.setText(wi6.M0(2131745453, null));
-        this.R.addView(this.S, n6f.o(-1, -2));
+        this.R.addView(this.S, o6f.o(-1, -2));
         kxb kxbVar = new kxb(context);
         this.T = kxbVar;
         kxbVar.f(wi6.M0(2131745651, null), this.c0, false);
         this.T.setOnClickListener(new jb2(this, (byte) 4));
-        this.R.addView(this.T, n6f.o(-1, -2));
+        this.R.addView(this.T, o6f.o(-1, -2));
         this.U = new wxb(12, this.resourceProvider, context);
         if (this.b0 && !bf2.n0(this.Y)) {
             this.U.setText(wi6.M0(2131745650, null));
         } else {
             this.U.setText(wi6.M0(2131745649, null));
         }
-        this.R.addView(this.U, n6f.o(-1, -2));
+        this.R.addView(this.U, o6f.o(-1, -2));
         String K = bf2.K(this.Y, true);
         if (!this.W && K != null) {
             this.n0 = true;

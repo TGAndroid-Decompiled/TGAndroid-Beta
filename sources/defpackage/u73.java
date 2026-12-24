@@ -102,12 +102,12 @@ public final class u73 {
         }
         q73Var.setOnLongPressedListener(new cq6(hf9Var, (byte) 20));
         int i3 = 16;
-        q73Var.setOnRecentClearedListener(new qof((byte) 16));
+        q73Var.setOnRecentClearedListener(new rof((byte) 16));
         q73Var.setRecentReactions(arrayList);
         q73Var.setSelectedReactions(hashSet);
         q73Var.setDrawBackground(false);
         q73Var.q(null);
-        t73Var.addView(q73Var, n6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        t73Var.addView(q73Var, o6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
         if (i == 5) {
             t73Var.setClipChildren(false);
             t73Var.setClipToPadding(false);
@@ -122,7 +122,7 @@ public final class u73 {
         }
         int i4 = i2;
         float f = i3;
-        k9aVar.addView(t73Var, n6f.d(-1, -1.0f, i4, f, f, f, 16.0f));
+        k9aVar.addView(t73Var, o6f.d(-1, -1.0f, i4, f, f, f, 16.0f));
         k9aVar.setClipChildren(false);
         if (i == 1 || (hf9Var.getDelegate() != null && hf9Var.getDelegate().B())) {
             q73Var.setBackgroundDelegate(new g92(this, hf9Var, (byte) 15));

@@ -34,7 +34,7 @@ public final class wl9 implements e73 {
                     return j2;
                 }
             }
-            long j4 = ((f73) s4f.b(arrayList)).d;
+            long j4 = ((f73) t4f.b(arrayList)).d;
             if (j4 != -9223372036854775807L && j < j4) {
                 return j4;
             }
@@ -90,7 +90,7 @@ public final class wl9 implements e73 {
                 return f73Var.b;
             }
         }
-        f73 f73Var2 = (f73) s4f.b(arrayList);
+        f73 f73Var2 = (f73) t4f.b(arrayList);
         long j4 = f73Var2.d;
         if (j4 != -9223372036854775807L && j >= j4) {
             return j4;

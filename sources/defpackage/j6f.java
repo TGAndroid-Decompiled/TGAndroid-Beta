@@ -1,4 +1,5 @@
 package defpackage;
-public final class j6f {
-    public final g5f a;
+
+import java.util.RandomAccess;
+public abstract class j6f extends qxe implements bff, RandomAccess {
 }

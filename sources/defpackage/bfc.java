@@ -345,11 +345,11 @@ public class bfc {
             yecVar.getClass();
             Bundle bundle3 = new Bundle();
             bundle3.putBundle(yec.c, yecVar.a.c());
-            bundle3.putIntArray(yec.d, o4f.e(yecVar.b));
+            bundle3.putIntArray(yec.d, p4f.e(yecVar.b));
             arrayList.add(bundle3);
         }
         bundle.putParcelableArrayList(g0, arrayList);
-        bundle.putIntArray(h0, o4f.e(this.I));
+        bundle.putIntArray(h0, p4f.e(this.I));
         return bundle;
     }
 
@@ -357,7 +357,7 @@ public class bfc {
         if (this != obj) {
             if (obj != null && getClass() == obj.getClass()) {
                 bfc bfcVar = (bfc) obj;
-                if (this.a == bfcVar.a && this.b == bfcVar.b && this.c == bfcVar.c && this.d == bfcVar.d && this.e == bfcVar.e && this.f == bfcVar.f && this.g == bfcVar.g && this.h == bfcVar.h && this.l == bfcVar.l && this.i == bfcVar.i && this.j == bfcVar.j && this.k == bfcVar.k && this.m.equals(bfcVar.m) && this.n.equals(bfcVar.n) && this.o.equals(bfcVar.o) && this.p == bfcVar.p && this.q.equals(bfcVar.q) && this.s == bfcVar.s && this.t == bfcVar.t && this.r.equals(bfcVar.r) && this.u == bfcVar.u && this.v.equals(bfcVar.v) && this.w.equals(bfcVar.w) && this.x == bfcVar.x && this.z.equals(bfcVar.z) && this.y.equals(bfcVar.y) && this.A == bfcVar.A && this.B == bfcVar.B && this.C == bfcVar.C && this.D == bfcVar.D && this.E == bfcVar.E && this.F == bfcVar.F && this.G == bfcVar.G && o7f.b(this.H, bfcVar.H) && this.I.equals(bfcVar.I)) {
+                if (this.a == bfcVar.a && this.b == bfcVar.b && this.c == bfcVar.c && this.d == bfcVar.d && this.e == bfcVar.e && this.f == bfcVar.f && this.g == bfcVar.g && this.h == bfcVar.h && this.l == bfcVar.l && this.i == bfcVar.i && this.j == bfcVar.j && this.k == bfcVar.k && this.m.equals(bfcVar.m) && this.n.equals(bfcVar.n) && this.o.equals(bfcVar.o) && this.p == bfcVar.p && this.q.equals(bfcVar.q) && this.s == bfcVar.s && this.t == bfcVar.t && this.r.equals(bfcVar.r) && this.u == bfcVar.u && this.v.equals(bfcVar.v) && this.w.equals(bfcVar.w) && this.x == bfcVar.x && this.z.equals(bfcVar.z) && this.y.equals(bfcVar.y) && this.A == bfcVar.A && this.B == bfcVar.B && this.C == bfcVar.C && this.D == bfcVar.D && this.E == bfcVar.E && this.F == bfcVar.F && this.G == bfcVar.G && p7f.b(this.H, bfcVar.H) && this.I.equals(bfcVar.I)) {
                     return true;
                 }
                 return false;

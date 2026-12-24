@@ -46,7 +46,7 @@ public final class m78 extends GestureDetector.SimpleOnGestureListener {
             float y = ((motionEvent.getY() - motionEvent2.getY()) - this.c) / o78Var.e.height();
             float f4 = o78Var.H;
             float f5 = o78Var.G;
-            float a = t7f.a(ho4.z(f4, f5, y, f3), f5, f4);
+            float a = u7f.a(ho4.z(f4, f5, y, f3), f5, f4);
             n78 n78Var = o78Var.L;
             if (n78Var != null) {
                 n78Var.Y1(a);

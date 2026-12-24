@@ -37,9 +37,9 @@ public abstract class bn2 {
         boolean z;
         an2 d2 = d(is4Var);
         if (d2 != null && (z = d2.c)) {
-            uaf.p(z);
+            vaf.p(z);
             Integer valueOf = Integer.valueOf(d2.a);
-            uaf.p(z);
+            vaf.p(z);
             return new Pair(valueOf, Integer.valueOf(d2.b));
         }
         return null;

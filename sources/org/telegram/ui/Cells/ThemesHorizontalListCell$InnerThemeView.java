@@ -87,7 +87,7 @@ public class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
         RadioButton radioButton = new RadioButton(context);
         this.a = radioButton;
         radioButton.setSize(bm.M(20.0f));
-        addView(radioButton, n6f.d(22, 22.0f, 51, 27.0f, 75.0f, 0.0f, 0.0f));
+        addView(radioButton, o6f.d(22, 22.0f, 51, 27.0f, 75.0f, 0.0f, 0.0f));
     }
 
     public final void a() {
@@ -255,7 +255,7 @@ public class ThemesHorizontalListCell$InnerThemeView extends FrameLayout {
                                 break;
                             } else {
                                 int indexOf = str.indexOf(61);
-                                if (indexOf != -1 && ((d = xef.d(str.substring(0, indexOf))) == p0c.la || d == p0c.lb || d == p0c.ye || d == p0c.ze || d == p0c.Ae || d == p0c.Be)) {
+                                if (indexOf != -1 && ((d = yef.d(str.substring(0, indexOf))) == p0c.la || d == p0c.lb || d == p0c.ye || d == p0c.ze || d == p0c.Ae || d == p0c.Be)) {
                                     String substring2 = str.substring(indexOf + 1);
                                     if (substring2.length() > 0 && substring2.charAt(0) == '#') {
                                         try {

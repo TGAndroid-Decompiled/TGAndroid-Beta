@@ -50,10 +50,10 @@ public final class yt9 extends sp9 implements h0c, pyb, cq9 {
         View view = new View(context);
         this.G = view;
         view.setOnClickListener(new aw8(this, (byte) 14));
-        addView(view, n6f.e(-1, -2, 51));
+        addView(view, o6f.e(-1, -2, 51));
         bq9 bq9Var = new bq9(context, k0cVar, new hm8(this, (byte) 11));
         this.M = bq9Var;
-        addView(bq9Var.a, n6f.e(-2, -2, 51));
+        addView(bq9Var.a, o6f.e(-2, -2, 51));
         updateColors();
     }
 

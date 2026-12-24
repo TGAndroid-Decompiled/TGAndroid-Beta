@@ -94,7 +94,7 @@ public final class fxe extends uye {
                                         if (b2 == -1) {
                                             copyOf[i5] = b;
                                         } else {
-                                            cub.b(vjf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                            cub.b(wjf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
                                             return null;
                                         }
                                     }

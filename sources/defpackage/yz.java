@@ -135,7 +135,7 @@ public final class yz implements Runnable {
                             zv1Var.L2 = t0dVar2;
                             t0dVar2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                             zv1Var.L2.l(zv1Var.M);
-                            nu1Var.addView(zv1Var.L2, indexOfChild + 1, n6f.e(-1, 150, 55));
+                            nu1Var.addView(zv1Var.L2, indexOfChild + 1, o6f.e(-1, 150, 55));
                         } else {
                             return;
                         }

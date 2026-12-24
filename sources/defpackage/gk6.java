@@ -64,7 +64,7 @@ public final class gk6 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        addView(mf0Var, n6f.d(42, 42.0f, i8, f, 11.0f, f2, 0.0f));
+        addView(mf0Var, o6f.d(42, 42.0f, i8, f, 11.0f, f2, 0.0f));
         jo joVar = new jo(context, true, true, true);
         this.a = joVar;
         a73 a73Var = a73.h;
@@ -100,7 +100,7 @@ public final class gk6 extends FrameLayout {
         } else {
             i5 = 16;
         }
-        addView(joVar, n6f.d(-1, 22.0f, i9, f3, 10.0f, i5, 0.0f));
+        addView(joVar, o6f.d(-1, 22.0f, i9, f3, 10.0f, i5, 0.0f));
         jo joVar2 = new jo(context, true, true, true);
         this.b = joVar2;
         joVar2.setScaleProperty(0.6f);
@@ -121,7 +121,7 @@ public final class gk6 extends FrameLayout {
         } else {
             i7 = 73;
         }
-        addView(joVar2, n6f.d(-1, 20.0f, i10, i7, 35.0f, z3 ? 73 : 16, 0.0f));
+        addView(joVar2, o6f.d(-1, 20.0f, i10, i7, 35.0f, z3 ? 73 : 16, 0.0f));
         mf0Var.setAlpha(this.w);
         joVar.setAlpha(this.w);
         joVar2.setAlpha(this.w);

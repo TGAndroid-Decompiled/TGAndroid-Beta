@@ -19,10 +19,10 @@ public final class dh2 implements Runnable {
         long j = this.b;
         switch (b) {
             case 0:
-                phf.d(phf.c(j), bitmap);
+                qhf.d(qhf.c(j), bitmap);
                 return;
             default:
-                phf.d("thumb_" + j, bitmap);
+                qhf.d("thumb_" + j, bitmap);
                 return;
         }
     }

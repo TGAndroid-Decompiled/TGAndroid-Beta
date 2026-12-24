@@ -186,8 +186,8 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         this.a.setSectionsDrawBackground(true);
         this.a.setLayoutManager(new cc6(1, false));
         this.a.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.c, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.c(-1.0f, -1));
         bi9 bi9Var2 = this.a;
         g81 g81Var = new g81(this, context, (byte) 1);
         this.b = g81Var;

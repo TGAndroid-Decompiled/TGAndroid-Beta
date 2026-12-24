@@ -29,14 +29,14 @@ public final class da3 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         if (j >= 0) {
             z2 = true;
         } else {
             z2 = false;
         }
-        uaf.f(z2);
-        uaf.f((j2 > 0 || j2 == -1) ? true : z3);
+        vaf.f(z2);
+        vaf.f((j2 > 0 || j2 == -1) ? true : z3);
         uri.getClass();
         this.a = uri;
         this.b = i2;

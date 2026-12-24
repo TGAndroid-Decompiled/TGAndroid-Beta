@@ -35,21 +35,21 @@ public final class l9d extends FrameLayout implements h0c {
         setWillNotDraw(false);
         vc0 vc0Var = new vc0((byte) 11, context, this);
         this.a = vc0Var;
-        addView(vc0Var, n6f.e(-1, -1, 51));
+        addView(vc0Var, o6f.e(-1, -1, 51));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setImageResource(2131231280);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.e(-1, -1, 51));
+        addView(imageView, o6f.e(-1, -1, 51));
         View view = new View(context);
         this.d = view;
         view.setBackgroundDrawable(p0c.L0(false));
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         CheckBox checkBox = new CheckBox(context, 2131232706);
         this.c = checkBox;
         checkBox.setVisibility(4);
         checkBox.c(p0c.v0(null, p0c.c7, false), p0c.v0(null, p0c.e7, false));
-        addView(checkBox, n6f.d(22, 22.0f, 53, 0.0f, 2.0f, 2.0f, 0.0f));
+        addView(checkBox, o6f.d(22, 22.0f, 53, 0.0f, 2.0f, 2.0f, 0.0f));
     }
 
     public final void a(Object obj, Object obj2) {

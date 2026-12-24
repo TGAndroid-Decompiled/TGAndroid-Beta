@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class c71 implements Parcelable {
-    public static final Parcelable.Creator<c71> CREATOR = new ejf((byte) 15);
+    public static final Parcelable.Creator<c71> CREATOR = new fjf((byte) 15);
     public final ek a;
 
     public c71(ek ekVar) {

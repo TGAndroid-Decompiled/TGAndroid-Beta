@@ -86,7 +86,7 @@ public final class sf1 extends e {
         this.d.setVerticalScrollBarEnabled(false);
         r1c.h(p0c.U6, k0cVar, this.d);
         this.d.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         k51 k51Var2 = new k51(this, context, wi6.M0(2131750645, null), k0cVar);
         this.a = k51Var2;
         int i = p0c.X5;
@@ -95,13 +95,13 @@ public final class sf1 extends e {
         this.a.d.setInputType(49153);
         this.a.d.setImeOptions(5);
         this.a.d.setOnEditorActionListener(new t6(this, (byte) 3));
-        u1Var.addView(this.a, n6f.o(-1, -2));
+        u1Var.addView(this.a, o6f.o(-1, -2));
         bx3 bx3Var = new bx3(context, wi6.M0(2131748701, null), false, false, -1, this.e);
         this.b = bx3Var;
         r1c.h(i, k0cVar, bx3Var);
         this.b.d.setInputType(49153);
         this.b.d(new rf1(this, (byte) 1));
-        u1Var.addView(this.b, n6f.o(-1, -2));
+        u1Var.addView(this.b, o6f.o(-1, -2));
         if (user != null) {
             this.a.setText(user.first_name);
             ax3 ax3Var = this.a.d;

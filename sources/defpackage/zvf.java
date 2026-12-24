@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import java.util.ArrayList;
 import java.util.Arrays;
 public final class zvf extends c4 {
-    public static final Parcelable.Creator<zvf> CREATOR = new ejf((byte) 24);
+    public static final Parcelable.Creator<zvf> CREATOR = new fjf((byte) 24);
     public final boolean a;
     public final ArrayList b;
 
@@ -47,10 +47,10 @@ public final class zvf extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        ucf.n(parcel, 2, this.b);
-        ucf.s(parcel, r);
+        vcf.n(parcel, 2, this.b);
+        vcf.s(parcel, r);
     }
 }

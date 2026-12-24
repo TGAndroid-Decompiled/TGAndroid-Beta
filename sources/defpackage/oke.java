@@ -1,5 +1,5 @@
 package defpackage;
-public enum oke implements d7f {
+public enum oke implements e7f {
     MODE_UNKNOWN(0),
     MODE_ACCURATE(1),
     MODE_FAST(2),

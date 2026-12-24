@@ -70,7 +70,7 @@ public final class pb implements dy3 {
                                     if (this.u == -9223372036854775807L) {
                                         z2 = false;
                                     }
-                                    uaf.p(z2);
+                                    vaf.p(z2);
                                     this.v.a(this.u, 1, this.t, 0, null);
                                     this.u += this.w;
                                     this.j = (byte) 0;

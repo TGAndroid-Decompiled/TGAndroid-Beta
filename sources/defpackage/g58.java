@@ -42,7 +42,7 @@ public final class g58 extends View {
         this.G = new int[2];
         this.H = 1.0f;
         this.a = f58Var;
-        bdf.a(this);
+        cdf.a(this);
         this.s = context.getResources().getDrawable(2131232786).mutate();
         ypb ypbVar = new ypb();
         this.w = ypbVar;

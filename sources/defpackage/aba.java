@@ -51,7 +51,7 @@ public final class aba extends FrameLayout implements h0c {
         frameLayout.setClipToOutline(true);
         sj sjVar = svc.a;
         frameLayout.setOutlineProvider(new qvc(0, bm.M(18.0f)));
-        addView(frameLayout, n6f.d(-1, 36.0f, 55, 8.0f, 12.0f, 8.0f, 8.0f));
+        addView(frameLayout, o6f.d(-1, 36.0f, 55, 8.0f, 12.0f, 8.0f, 8.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -118,10 +118,10 @@ public final class aba extends FrameLayout implements h0c {
         });
         imageView.setClickable(false);
         imageView.setImportantForAccessibility(2);
-        frameLayout.addView(imageView, n6f.e(36, 36, 51));
+        frameLayout.addView(imageView, o6f.e(36, 36, 51));
         zl3 zl3Var = new zl3(this, context, z);
         this.d = zl3Var;
-        frameLayout.addView(zl3Var, n6f.d(-1, -1.0f, 119, 36.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(zl3Var, o6f.d(-1, -1.0f, 119, 36.0f, 0.0f, 0.0f, 0.0f));
         b00 b00Var = new b00(this, context, k0cVar, (byte) 3);
         this.h = b00Var;
         b00Var.addTextChangedListener(new fn6(this, (byte) 12));
@@ -140,7 +140,7 @@ public final class aba extends FrameLayout implements h0c {
         b00Var.setSingleLine(true);
         b00Var.setLines(1);
         b00Var.setTranslationY(bm.M(-1.0f));
-        zl3Var.addView(b00Var, n6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 32.0f, 0.0f));
+        zl3Var.addView(b00Var, o6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 32.0f, 0.0f));
         if (z) {
             View view = new View(context);
             this.e = view;
@@ -148,7 +148,7 @@ public final class aba extends FrameLayout implements h0c {
             r1c.x(this, e, i, k0cVar, PorterDuff.Mode.MULTIPLY);
             view.setBackground(e);
             view.setAlpha(0.0f);
-            zl3Var.addView(view, n6f.e(18, -1, 3));
+            zl3Var.addView(view, o6f.e(18, -1, 3));
         }
         setOnClickListener(new View.OnClickListener(this) {
             public final aba b;
@@ -268,7 +268,7 @@ public final class aba extends FrameLayout implements h0c {
                 }
             }
         });
-        frameLayout.addView(imageView2, n6f.e(36, 36, 53));
+        frameLayout.addView(imageView2, o6f.e(36, 36, 53));
         if (!op5.d) {
             a();
         }

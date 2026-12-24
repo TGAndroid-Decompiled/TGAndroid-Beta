@@ -62,7 +62,7 @@ public final class a44 extends bi9 {
             while (i < getChildCount()) {
                 View childAt = getChildAt(i);
                 if (RecyclerView.U(childAt) == n54Var.s2 - 1) {
-                    float interpolation = a73.g.getInterpolation(t7f.a(((float) (SystemClock.elapsedRealtime() - n54Var.u2)) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = a73.g.getInterpolation(u7f.a(((float) (SystemClock.elapsedRealtime() - n54Var.u2)) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f && (Build.VERSION.SDK_INT < 30 || !canvas.quickReject(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()))) {
                         float f = 1.0f - interpolation;
                         canvas2 = canvas;
@@ -99,7 +99,7 @@ public final class a44 extends bi9 {
         if (z && n54Var.r2 != null && n54Var.s2 >= 0) {
             for (int i = 0; i < getChildCount(); i++) {
                 if (RecyclerView.U(getChildAt(i)) == n54Var.s2 - 1) {
-                    float interpolation = a73.g.getInterpolation(t7f.a(((float) (SystemClock.elapsedRealtime() - n54Var.u2)) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = a73.g.getInterpolation(u7f.a(((float) (SystemClock.elapsedRealtime() - n54Var.u2)) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f) {
                         float f = 1.0f - interpolation;
                         canvas.saveLayerAlpha(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom(), (int) (255.0f * f), 31);

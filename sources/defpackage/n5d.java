@@ -135,7 +135,7 @@ public final class n5d {
         y5dVar2.setContinuousRotation(540.0f);
         y5dVar2.c(y5dVar);
         y5dVar2.setAlpha(0.0f);
-        k5dVar.addView(y5dVar2, n6f.e(60, 60, 51));
+        k5dVar.addView(y5dVar2, o6f.e(60, 60, 51));
         l5d l5dVar = new l5d(this, viewGroup.getContext(), new Runnable(this) {
             public final n5d b;
 
@@ -211,7 +211,7 @@ public final class n5d {
         this.q = l5dVar;
         l5dVar.setAlpha(0.001f);
         l5dVar.setPaused(false);
-        k5dVar.addView(l5dVar, n6f.e(60, 60, 51));
+        k5dVar.addView(l5dVar, o6f.e(60, 60, 51));
         viewGroup.addView(k5dVar, new ViewGroup.LayoutParams(-1, -1));
         b(a.centerX(), a.centerY(), a.width());
         y5dVar2.l(new Runnable(this) {

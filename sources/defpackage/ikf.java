@@ -1,30 +1,47 @@
 package defpackage;
-public abstract class ikf {
-    public s2e a(w7e w7eVar) {
-        return (s2e) x2e.d.getAndSet(w7eVar, s2e.d);
+
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+public final class ikf {
+    public static myf j;
+    public static final c1g k;
+    public final String a;
+    public final String b;
+    public final zjf c;
+    public final pua d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new c1g(objArr);
     }
 
-    public a3e b(w7e w7eVar) {
-        return (a3e) x2e.c.getAndSet(w7eVar, a3e.c);
-    }
-
-    public void c(a3e a3eVar, a3e a3eVar2) {
-        x2e.b.lazySet(a3eVar, a3eVar2);
-    }
-
-    public void d(a3e a3eVar, Thread thread) {
-        x2e.a.lazySet(a3eVar, thread);
-    }
-
-    public boolean e(w7e w7eVar, s2e s2eVar, s2e s2eVar2) {
-        return jkf.a(x2e.d, w7eVar, s2eVar, s2eVar2);
-    }
-
-    public boolean f(g3e g3eVar, Object obj, Object obj2) {
-        return jkf.a(x2e.e, g3eVar, obj, obj2);
-    }
-
-    public boolean g(g3e g3eVar, a3e a3eVar, a3e a3eVar2) {
-        return jkf.a(x2e.c, g3eVar, a3eVar, a3eVar2);
+    public ikf(Context context, pua puaVar, zjf zjfVar) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = rp2.a(context);
+        this.d = puaVar;
+        this.c = zjfVar;
+        llf.M3();
+        this.g = "vision-common";
+        cq6.Q();
+        this.e = cq6.V(new no7(this, (byte) 6));
+        cq6.Q();
+        puaVar.getClass();
+        this.f = cq6.V(new lgf(puaVar, (byte) 1));
+        c1g c1gVar = k;
+        if (c1gVar.containsKey("vision-common")) {
+            i = xv3.d(context, (String) c1gVar.get("vision-common"), false);
+        } else {
+            i = -1;
+        }
+        this.h = i;
     }
 }

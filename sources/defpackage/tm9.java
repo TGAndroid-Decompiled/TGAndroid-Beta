@@ -12,7 +12,7 @@ public abstract class tm9 {
     public final od9 e;
 
     public tm9(is4 is4Var, lv5 lv5Var, jaa jaaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        uaf.f(!lv5Var.isEmpty());
+        vaf.f(!lv5Var.isEmpty());
         this.a = is4Var;
         this.b = lv5.q(lv5Var);
         this.d = DesugarCollections.unmodifiableList(arrayList);

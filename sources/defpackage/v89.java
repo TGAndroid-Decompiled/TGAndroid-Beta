@@ -28,11 +28,11 @@ public final class v89 extends c4 {
         } else {
             z = false;
         }
-        raf.a("Must provide a response object.", z);
+        saf.a("Must provide a response object.", z);
         if (l60Var != null || (str != null && o != null)) {
             z2 = true;
         }
-        raf.a("Must provide id and rawId if not an error response.", z2);
+        saf.a("Must provide id and rawId if not an error response.", z2);
         this.a = str;
         this.b = str2;
         this.c = o;
@@ -46,7 +46,7 @@ public final class v89 extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof v89) {
             v89 v89Var = (v89) obj;
-            if (o9f.a(this.a, v89Var.a) && o9f.a(this.b, v89Var.b) && o9f.a(this.c, v89Var.c) && o9f.a(this.d, v89Var.d) && o9f.a(this.e, v89Var.e) && o9f.a(this.f, v89Var.f) && o9f.a(this.h, v89Var.h) && o9f.a(this.n, v89Var.n)) {
+            if (p9f.a(this.a, v89Var.a) && p9f.a(this.b, v89Var.b) && p9f.a(this.c, v89Var.c) && p9f.a(this.d, v89Var.d) && p9f.a(this.e, v89Var.e) && p9f.a(this.f, v89Var.f) && p9f.a(this.h, v89Var.h) && p9f.a(this.n, v89Var.n)) {
                 return true;
             }
             return false;

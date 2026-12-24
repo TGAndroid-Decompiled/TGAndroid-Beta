@@ -161,7 +161,7 @@ public final class hc8 implements View.OnClickListener {
                     String jSONObject2 = put.toString();
                     ?? obj = new Object();
                     obj.r = true;
-                    raf.i(jSONObject2, "paymentDataRequestJson cannot be null!");
+                    saf.i(jSONObject2, "paymentDataRequestJson cannot be null!");
                     obj.s = jSONObject2;
                     ne4 ne4Var = pVar.e;
                     ne4Var.getClass();

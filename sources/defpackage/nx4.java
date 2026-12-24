@@ -75,7 +75,7 @@ public final class nx4 extends Thread {
                                 ox4Var2.w = (GL10) ox4Var2.n.getGL();
                                 ox4Var2.c();
                             } else {
-                                gic.l(GLUtils.getEGLErrorString(ox4Var2.r.eglGetError()), "eglMakeCurrent failed ");
+                                xhc.l(GLUtils.getEGLErrorString(ox4Var2.r.eglGetError()), "eglMakeCurrent failed ");
                                 return;
                             }
                         } else {
@@ -83,7 +83,7 @@ public final class nx4 extends Thread {
                             if (eglGetError == 12299) {
                                 zf4.d("eglCreateWindowSurface returned EGL10.EGL_BAD_NATIVE_WINDOW");
                             } else {
-                                gic.l(GLUtils.getEGLErrorString(eglGetError), "eglCreateWindowSurface failed ");
+                                xhc.l(GLUtils.getEGLErrorString(eglGetError), "eglCreateWindowSurface failed ");
                                 return;
                             }
                         }
@@ -126,16 +126,16 @@ public final class nx4 extends Thread {
                         }
                         return;
                     }
-                    hed.d(ox4Var2.r.eglGetError(), "eglCreateContext failed: ");
+                    hed.c(ox4Var2.r.eglGetError(), "eglCreateContext failed: ");
                     return;
                 }
                 nm4.j("eglConfig not initialized");
                 return;
             }
-            gic.l(GLUtils.getEGLErrorString(ox4Var2.r.eglGetError()), "eglInitialize failed ");
+            xhc.l(GLUtils.getEGLErrorString(ox4Var2.r.eglGetError()), "eglInitialize failed ");
             return;
         }
-        gic.l(GLUtils.getEGLErrorString(egl102.eglGetError()), "eglGetDisplay failed ");
+        xhc.l(GLUtils.getEGLErrorString(egl102.eglGetError()), "eglGetDisplay failed ");
     }
 
     @Override

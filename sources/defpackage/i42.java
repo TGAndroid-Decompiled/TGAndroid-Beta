@@ -45,15 +45,15 @@ public final class i42 extends i22 implements h0c, tw7, nb4 {
         n7 n7Var = m22Var.r;
         n7Var.setHint(M0);
         n7Var.addTextChangedListener(new d7(this, (byte) 7));
-        frameLayout.addView(s22Var, n6f.g());
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        frameLayout.addView(s22Var, o6f.g());
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
         frameLayout.addView(m22Var, d);
         a64 a64Var = new a64(context, k0cVar);
         this.S = a64Var;
         a64Var.c();
         a64Var.setText(wi6.M0(2131747820, null));
-        addView(a64Var, n6f.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+        addView(a64Var, o6f.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
         cv cvVar = new cv(this, context, k0cVar, (byte) 8);
         this.L = cvVar;
         setBlur3Capture(cvVar);
@@ -69,7 +69,7 @@ public final class i42 extends i22 implements h0c, tw7, nb4 {
         cvVar.setHorizontalScrollBarEnabled(false);
         cvVar.setVerticalScrollBarEnabled(false);
         cvVar.setClipToPadding(false);
-        addView(cvVar, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(cvVar, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         c42 c42Var = new c42(this, context);
         this.Q = c42Var;
         cvVar.setAdapter(c42Var);
@@ -77,7 +77,7 @@ public final class i42 extends i22 implements h0c, tw7, nb4 {
         cvVar.setOnItemClickListener(new l0(this, k0cVar, (byte) 9));
         cvVar.setOnScrollListener(new y(this, (byte) 19));
         cvVar.setOnItemLongClickListener(new u32(this));
-        FrameLayout.LayoutParams e = n6f.e(-1, 60, 51);
+        FrameLayout.LayoutParams e = o6f.e(-1, 60, 51);
         ((ViewGroup.MarginLayoutParams) e).height += this.d.T.c;
         addView(frameLayout, e);
         xw7.f(this.d.N2).b(this, xw7.N);

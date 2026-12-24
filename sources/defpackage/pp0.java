@@ -162,11 +162,11 @@ public final class pp0 extends FrameLayout {
         });
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(0);
-        linearLayout.addView(qp0Var, n6f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+        linearLayout.addView(qp0Var, o6f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
         if (pk7.u1(sp0Var.T).n4.d2.f && bf2.N(sp0Var.j0)) {
-            linearLayout.addView(qp0Var2, n6f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+            linearLayout.addView(qp0Var2, o6f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
         }
-        linearLayout.addView(qp0Var3, n6f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        addView(linearLayout, n6f.d(-2, -2.0f, 1, 0.0f, 19.0f, 0.0f, 0.0f));
+        linearLayout.addView(qp0Var3, o6f.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+        addView(linearLayout, o6f.d(-2, -2.0f, 1, 0.0f, 19.0f, 0.0f, 0.0f));
     }
 }

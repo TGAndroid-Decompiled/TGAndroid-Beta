@@ -1,18 +1,17 @@
 package defpackage;
+public final class g9f implements m08 {
+    public static final g9f a = new Object();
 
-import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Map;
-public abstract class g9f {
-    public static int a(String str) {
-        try {
-            Map map = ResourceProvider.a;
-            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
-            if (num != null) {
-                return num.intValue();
-            }
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return 0;
+        throw new ClassCastException();
     }
 }

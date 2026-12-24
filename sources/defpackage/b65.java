@@ -63,7 +63,7 @@ public final class b65 extends FrameLayout implements sq6, nb4, h0c {
         this.W = 1.0f;
         ?? imageView = new ImageView(context);
         this.b = imageView;
-        addView((View) imageView, n6f.d(44, 44.0f, 49, 0.0f, -6.0f, 0.0f, 0.0f));
+        addView((View) imageView, o6f.d(44, 44.0f, 49, 0.0f, -6.0f, 0.0f, 0.0f));
         imageView.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN));
         TextView textView = new TextView(context);
         this.a = textView;
@@ -74,7 +74,7 @@ public final class b65 extends FrameLayout implements sq6, nb4, h0c {
         textView.setTypeface(bm.o());
         textView.setGravity(17);
         this.G = new TextPaint(textView.getPaint());
-        addView(textView, n6f.d(-1, -2.0f, 49, 0.0f, 28.33f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 49, 0.0f, 28.33f, 0.0f, 0.0f));
         io ioVar = new io(false, false, false);
         this.f = ioVar;
         ioVar.x(bm.o());
@@ -90,7 +90,7 @@ public final class b65 extends FrameLayout implements sq6, nb4, h0c {
         b65Var.E = a65Var;
         b65Var.a.setText(wi6.M0(i, null));
         b65Var.b(false);
-        b65Var.b.setLayoutParams(n6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        b65Var.b.setLayoutParams(o6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
         b65Var.x = p0c.u0(p0c.Ll, k0cVar);
         b65Var.s = p0c.u0(p0c.Jl, k0cVar);
         b65Var.w = p0c.u0(p0c.Kl, k0cVar);
@@ -127,7 +127,7 @@ public final class b65 extends FrameLayout implements sq6, nb4, h0c {
 
     public final float d() {
         float e = vu8.e(this.a, this.G);
-        return Math.min(bm.M(84.0f), (int) ((bm.V1(bm.O(16.0f), bm.M(8.0f), t7f.a((e - bm.M(40.0f)) / bm.M(16.0f), 0.0f, 1.0f)) * 2.0f) + e));
+        return Math.min(bm.M(84.0f), (int) ((bm.V1(bm.O(16.0f), bm.M(8.0f), u7f.a((e - bm.M(40.0f)) / bm.M(16.0f), 0.0f, 1.0f)) * 2.0f) + e));
     }
 
     @Override
@@ -154,7 +154,7 @@ public final class b65 extends FrameLayout implements sq6, nb4, h0c {
             paint.setColor(p0c.p1(vo.a.getInterpolation(f) * 0.09f, this.s));
             rectF.set(0.0f, 0.0f, f2, getHeight());
             float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-            float a = t7f.a(this.W, 0.0f, 1.0f) * bm.V1(0.6f, 1.0f, f);
+            float a = u7f.a(this.W, 0.0f, 1.0f) * bm.V1(0.6f, 1.0f, f);
             canvas.save();
             canvas.scale(a, a, rectF.centerX(), rectF.centerY());
             canvas.drawRoundRect(rectF, min, min, paint);

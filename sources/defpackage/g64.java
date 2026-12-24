@@ -25,7 +25,7 @@ public final class g64 extends e {
         this.f = c64Var;
         c64Var.z1();
         this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, n6f.e(-1, -1, 119));
+        frameLayout.addView(this.f, o6f.e(-1, -1, 119));
         this.fragmentView = frameLayout;
         return frameLayout;
     }

@@ -56,7 +56,7 @@ public final class a48 extends e {
         this.n = pmcVar;
         pmcVar.z1();
         this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.n, o6f.c(-1.0f, -1));
         this.fragmentView = frameLayout;
         return frameLayout;
     }

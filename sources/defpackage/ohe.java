@@ -8,11 +8,11 @@ public final class ohe implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        j7f j7fVar = (j7f) obj;
+        k7f k7fVar = (k7f) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, j7fVar.a);
-        n08Var.a(c, j7fVar.b);
-        n08Var.a(d, j7fVar.c);
+        n08Var.a(b, k7fVar.a);
+        n08Var.a(c, k7fVar.b);
+        n08Var.a(d, k7fVar.c);
         n08Var.a(e, null);
     }
 }

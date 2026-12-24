@@ -179,12 +179,12 @@ public final class is4 {
                     }
                 }
                 z = false;
-                uaf.p(z);
+                vaf.p(z);
                 this.c = hs4Var.c;
                 this.b = hs4Var.b;
             }
             z = true;
-            uaf.p(z);
+            vaf.p(z);
             this.c = hs4Var.c;
             this.b = hs4Var.b;
         }
@@ -194,7 +194,7 @@ public final class is4 {
         } else {
             z2 = true;
         }
-        uaf.o("Auxiliary track type must only be set to a value other than AUXILIARY_TRACK_TYPE_UNDEFINED only when ROLE_FLAG_AUXILIARY is set", z2);
+        vaf.o("Auxiliary track type must only be set to a value other than AUXILIARY_TRACK_TYPE_UNDEFINED only when ROLE_FLAG_AUXILIARY is set", z2);
         this.f = hs4Var.f;
         this.g = hs4Var.g;
         this.h = hs4Var.h;
@@ -246,7 +246,7 @@ public final class is4 {
                 z3 = false;
             }
             if (!z3) {
-                cub.b(ydf.a("channelCount and channelMask are inconsistent. channelCount=%s, channelMask=%s", Integer.valueOf(i6), Integer.valueOf(i7)));
+                cub.b(zdf.a("channelCount and channelMask are inconsistent. channelCount=%s, channelMask=%s", Integer.valueOf(i6), Integer.valueOf(i7)));
                 throw null;
             }
         }
@@ -443,7 +443,7 @@ public final class is4 {
         }
         if (!lv5Var.isEmpty()) {
             r.append(", labels=[");
-            o36Var.a(r, e7f.b(lv5Var, new v41((byte) 7)).iterator());
+            o36Var.a(r, f7f.b(lv5Var, new v41((byte) 7)).iterator());
             r.append("]");
         }
         if (i2 != 0) {

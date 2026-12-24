@@ -266,7 +266,7 @@ public final class vea {
                                                             int min = Math.min(3, storyViewsList.users.size());
                                                             TL_stories.StoryViews storyViews2 = storyItem2.views;
                                                             if (i7 < min) {
-                                                                i7 = odf.c(i7, 1, storyViewsList.users.get(i7).id, storyViews2.recent_viewers);
+                                                                i7 = pdf.c(i7, 1, storyViewsList.users.get(i7).id, storyViews2.recent_viewers);
                                                             } else {
                                                                 z3 = true;
                                                                 storyViews2.views_count = storyViewsList.count;
@@ -465,7 +465,7 @@ public final class vea {
                                                             int min = Math.min(3, storyViewsList.users.size());
                                                             TL_stories.StoryViews storyViews2 = storyItem2.views;
                                                             if (i7 < min) {
-                                                                i7 = odf.c(i7, 1, storyViewsList.users.get(i7).id, storyViews2.recent_viewers);
+                                                                i7 = pdf.c(i7, 1, storyViewsList.users.get(i7).id, storyViews2.recent_viewers);
                                                             } else {
                                                                 z3 = true;
                                                                 storyViews2.views_count = storyViewsList.count;
@@ -705,7 +705,7 @@ public final class vea {
                                                         int min = Math.min(3, storyViewsList.users.size());
                                                         TL_stories.StoryViews storyViews2 = storyItem2.views;
                                                         if (i7 < min) {
-                                                            i7 = odf.c(i7, 1, storyViewsList.users.get(i7).id, storyViews2.recent_viewers);
+                                                            i7 = pdf.c(i7, 1, storyViewsList.users.get(i7).id, storyViews2.recent_viewers);
                                                         } else {
                                                             z3 = true;
                                                             storyViews2.views_count = storyViewsList.count;
@@ -904,7 +904,7 @@ public final class vea {
                                                         int min = Math.min(3, storyViewsList.users.size());
                                                         TL_stories.StoryViews storyViews2 = storyItem2.views;
                                                         if (i7 < min) {
-                                                            i7 = odf.c(i7, 1, storyViewsList.users.get(i7).id, storyViews2.recent_viewers);
+                                                            i7 = pdf.c(i7, 1, storyViewsList.users.get(i7).id, storyViews2.recent_viewers);
                                                         } else {
                                                             z3 = true;
                                                             storyViews2.views_count = storyViewsList.count;

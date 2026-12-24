@@ -69,21 +69,21 @@ public final class hp7 extends h2 {
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
         if (e() == 1) {
-            this.e = cwe.b(p4f.h(byteBuffer));
-            this.f = cwe.b(p4f.h(byteBuffer));
-            this.h = p4f.g(byteBuffer);
-            this.n = p4f.h(byteBuffer);
+            this.e = cwe.b(q4f.h(byteBuffer));
+            this.f = cwe.b(q4f.h(byteBuffer));
+            this.h = q4f.g(byteBuffer);
+            this.n = q4f.h(byteBuffer);
         } else {
-            this.e = cwe.b(p4f.g(byteBuffer));
-            this.f = cwe.b(p4f.g(byteBuffer));
-            this.h = p4f.g(byteBuffer);
-            this.n = p4f.g(byteBuffer);
+            this.e = cwe.b(q4f.g(byteBuffer));
+            this.f = cwe.b(q4f.g(byteBuffer));
+            this.h = q4f.g(byteBuffer);
+            this.n = q4f.g(byteBuffer);
         }
-        this.r = p4f.d(byteBuffer);
-        this.s = p4f.e(byteBuffer);
-        p4f.f(byteBuffer);
-        p4f.g(byteBuffer);
-        p4f.g(byteBuffer);
+        this.r = q4f.d(byteBuffer);
+        this.s = q4f.e(byteBuffer);
+        q4f.f(byteBuffer);
+        q4f.g(byteBuffer);
+        q4f.g(byteBuffer);
         this.w = mt6.a(byteBuffer);
         this.y = byteBuffer.getInt();
         this.E = byteBuffer.getInt();
@@ -91,7 +91,7 @@ public final class hp7 extends h2 {
         this.G = byteBuffer.getInt();
         this.H = byteBuffer.getInt();
         this.I = byteBuffer.getInt();
-        this.x = p4f.g(byteBuffer);
+        this.x = q4f.g(byteBuffer);
     }
 
     @Override
@@ -110,9 +110,9 @@ public final class hp7 extends h2 {
             byteBuffer.putInt((int) this.h);
             byteBuffer.putInt((int) this.n);
         }
-        r4f.b(byteBuffer, this.r);
-        r4f.c(byteBuffer, this.s);
-        r4f.d(0, byteBuffer);
+        s4f.b(byteBuffer, this.r);
+        s4f.c(byteBuffer, this.s);
+        s4f.d(0, byteBuffer);
         byteBuffer.putInt(0);
         byteBuffer.putInt(0);
         this.w.b(byteBuffer);

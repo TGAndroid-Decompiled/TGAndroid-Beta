@@ -389,7 +389,7 @@ public final class d1b extends Drawable {
     }
 
     public final void e(Path path) {
-        path.addCircle(this.k, this.l, t7f.a(this.n, 0.0f, 1.0f) * this.m, Path.Direction.CW);
+        path.addCircle(this.k, this.l, u7f.a(this.n, 0.0f, 1.0f) * this.m, Path.Direction.CW);
     }
 
     public final boolean f() {
@@ -477,7 +477,7 @@ public final class d1b extends Drawable {
         if (!z) {
             f5 = 1.0f;
         }
-        ValueAnimator duration = ValueAnimator.ofFloat(f6, f5).setDuration(t7f.a(this.m * 0.3f, 250.0f, 550.0f));
+        ValueAnimator duration = ValueAnimator.ofFloat(f6, f5).setDuration(u7f.a(this.m * 0.3f, 250.0f, 550.0f));
         this.r = duration;
         duration.setInterpolator(this.t);
         this.r.addUpdateListener(new hy0(this, alpha, (byte) 4));

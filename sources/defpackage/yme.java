@@ -20,7 +20,7 @@ public abstract class yme extends oid implements List, RandomAccess, j$.util.Lis
 
     @Override
     public final mme listIterator(int i) {
-        ykf.b(i, size());
+        zkf.b(i, size());
         if (isEmpty()) {
             return n;
         }
@@ -159,7 +159,7 @@ public abstract class yme extends oid implements List, RandomAccess, j$.util.Lis
 
     @Override
     public yme subList(int i, int i2) {
-        ykf.c(i, i2, size());
+        zkf.c(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;

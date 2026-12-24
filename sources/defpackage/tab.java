@@ -30,7 +30,7 @@ public final class tab extends LinearLayout implements tw7 {
         xu2.p(13.0f, 1, 2131744636, textView, null);
         textView.setGravity(5);
         textView.setTypeface(bm.o());
-        addView(textView, n6f.r(-2, -2, 5));
+        addView(textView, o6f.r(-2, -2, 5));
         bj2 bj2Var = new bj2(this, context, context.getResources().getDrawable(2131232790).mutate());
         this.c = bj2Var;
         bj2Var.n = true;
@@ -40,7 +40,7 @@ public final class tab extends LinearLayout implements tw7 {
         bj2Var.setTextSize(bm.M(13.0f));
         bj2Var.setGravity(5);
         bj2Var.setPadding(bm.M(19.0f), 0, 0, 0);
-        addView(bj2Var, n6f.t(-2, 20, 5, 0, -2, 0, 0));
+        addView(bj2Var, o6f.t(-2, 20, 5, 0, -2, 0, 0));
         a(false);
         setPadding(bm.M(15.0f), bm.M(4.0f), bm.M(15.0f), bm.M(4.0f));
     }

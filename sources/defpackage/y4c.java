@@ -169,7 +169,7 @@ public abstract class y4c {
     }
 
     public final Pair j(x4c x4cVar, v4c v4cVar, int i, long j, long j2) {
-        uaf.j(i, o());
+        vaf.j(i, o());
         m(i, x4cVar, j2);
         if (j == -9223372036854775807L) {
             j = x4cVar.k;

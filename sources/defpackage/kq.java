@@ -182,7 +182,7 @@ public class kq implements xj0, cx4, jpa {
                         }
                         int i3 = i2 + 188;
                         if (i3 <= i) {
-                            long a = fgf.a(m88Var, i2, this.b);
+                            long a = ggf.a(m88Var, i2, this.b);
                             if (a != j2) {
                                 long b = ((w5c) this.c).b(a);
                                 if (b > j) {

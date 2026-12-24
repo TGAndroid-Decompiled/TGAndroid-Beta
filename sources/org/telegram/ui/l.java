@@ -22,7 +22,7 @@ public final class l extends vw0 {
                 fx fxVar = mVar.e;
                 zw zwVar = new zw(mVar.getContext());
                 mVar.r = zwVar;
-                fxVar.addView(zwVar, n6f.c(-1.0f, -1));
+                fxVar.addView(zwVar, o6f.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new k1(mVar, (byte) 12));
                 bm.X3(mVar.r, mVar.n, 1.0f, true, false);
             }

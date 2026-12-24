@@ -42,7 +42,7 @@ public final class nq7 extends lsb implements ow4 {
         byte b = this.a;
         NativeSharedCounter nativeSharedCounter = iqa.b;
         rq7 rq7Var = this.b;
-        icf.b(obj);
+        jcf.b(obj);
         switch (b) {
             case 0:
                 return new Integer(nativeSharedCounter.nativeGetCounterValue(((iqa) rq7Var.i.getValue()).a));

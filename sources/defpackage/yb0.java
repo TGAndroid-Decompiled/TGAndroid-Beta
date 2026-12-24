@@ -20,16 +20,16 @@ public final class yb0 {
                         this.f = a57Var;
                         return;
                     }
-                    hed.f("Null installUuid");
+                    hed.e("Null installUuid");
                     throw null;
                 }
-                hed.f("Null versionName");
+                hed.e("Null versionName");
                 throw null;
             }
-            hed.f("Null versionCode");
+            hed.e("Null versionCode");
             throw null;
         }
-        hed.f("Null appIdentifier");
+        hed.e("Null appIdentifier");
         throw null;
     }
 

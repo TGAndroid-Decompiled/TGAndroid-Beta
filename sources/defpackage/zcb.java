@@ -146,11 +146,11 @@ public abstract class zcb extends FrameLayout implements h0c {
         frameLayout.addView(this.b.u0, -2, -2);
         frameLayout.addView(v1bVar);
         frameLayout.addView(v1bVar.u0, -2, -2);
-        frameLayout.addView(radialProgressView, n6f.d(44, 44.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
+        frameLayout.addView(radialProgressView, o6f.d(44, 44.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setTextSize(1, 15.0f);
-        frameLayout.addView(textView2, n6f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        frameLayout.addView(textView2, o6f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         radialProgressView.setVisibility(8);
         r1c.X(textView2, p0c.m5, k0cVar);
         this.b.setDateSelectionListener(new eea(this, (byte) 16));
@@ -207,9 +207,9 @@ public abstract class zcb extends FrameLayout implements h0c {
         this.b.setVisibility(0);
         v1bVar.setVisibility(4);
         this.b.setHeader(this.d);
-        i2.addView(this.d, n6f.c(52.0f, -1));
-        i2.addView(frameLayout, n6f.c(-2.0f, -1));
-        i2.addView(this.h, n6f.d(-1, -2.0f, 7, 10.0f, 0.0f, 10.0f, 0.0f));
+        i2.addView(this.d, o6f.c(52.0f, -1));
+        i2.addView(frameLayout, o6f.c(-2.0f, -1));
+        i2.addView(this.h, o6f.d(-1, -2.0f, 7, 10.0f, 0.0f, 10.0f, 0.0f));
         if (this.s == 4) {
             frameLayout.setClipChildren(false);
             frameLayout.setClipToPadding(false);

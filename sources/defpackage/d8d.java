@@ -68,18 +68,18 @@ public final class d8d extends FrameLayout implements h0c {
         linearLayout.setLayoutDirection(0);
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
-        addView(linearLayout, n6f.e(-2, -1, 17));
+        addView(linearLayout, o6f.e(-2, -1, 17));
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
         frameLayout.setTranslationZ(bm.M(1.0f));
-        linearLayout.addView(frameLayout, n6f.r(59, 60, 16));
+        linearLayout.addView(frameLayout, o6f.r(59, 60, 16));
         this.E = bm.M(59.0f);
         y5d y5dVar = new y5d(60, context, true);
         this.d = y5dVar;
         y5dVar.g();
-        frameLayout.addView(y5dVar, n6f.d(60, 60.0f, 19, 0.0f, -5.0f, -2.0f, 0.0f));
+        frameLayout.addView(y5dVar, o6f.d(60, 60.0f, 19, 0.0f, -5.0f, -2.0f, 0.0f));
         TextView textView = new TextView(context);
         this.f = textView;
         int i3 = p0c.t6;
@@ -91,7 +91,7 @@ public final class d8d extends FrameLayout implements h0c {
         textView.setSingleLine(true);
         textView.setVisibility(4);
         textView.setAlpha(0.0f);
-        frameLayout.addView(textView, n6f.e(-2, 60, 19));
+        frameLayout.addView(textView, o6f.e(-2, 60, 19));
         z7d z7dVar = new z7d(this, context);
         this.c = z7dVar;
         r1c.X(z7dVar, p0c.A6, k0cVar);
@@ -117,7 +117,7 @@ public final class d8d extends FrameLayout implements h0c {
         z7dVar.setInputType(8194);
         z7dVar.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
         z7dVar.setImeOptions(33554438);
-        linearLayout.addView(z7dVar, n6f.r(-2, 60, 16));
+        linearLayout.addView(z7dVar, o6f.r(-2, 60, 16));
         mj mjVar = new mj(context, false, true, false, true, true);
         this.h = mjVar;
         mjVar.c.m(0.35f, 420L, 3.5f, a73.h);
@@ -130,7 +130,7 @@ public final class d8d extends FrameLayout implements h0c {
         mjVar.setGravity(3);
         mjVar.getDrawable().T = false;
         mjVar.c(wi6.M0(2131749205, null), false, true);
-        linearLayout.addView(mjVar, n6f.t(-2, 60, 16, 4, 0, 0, 0));
+        linearLayout.addView(mjVar, o6f.t(-2, 60, 16, 4, 0, 0, 0));
         setOnClickListener(new umc(this, (byte) 5));
         z7dVar.addTextChangedListener(new s12(this, (byte) 1));
     }

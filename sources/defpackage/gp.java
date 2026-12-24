@@ -60,7 +60,7 @@ public abstract class gp {
         }
         atomicInteger.incrementAndGet();
         double d2 = f2;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (!e2.w()) {
             basePendingResult = sk9.t();
         } else {
@@ -84,7 +84,7 @@ public abstract class gp {
         }
         atomicInteger.incrementAndGet();
         double d2 = f2;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (!e2.w()) {
             basePendingResult = sk9.t();
         } else {
@@ -170,7 +170,7 @@ public abstract class gp {
         IconCompat iconCompat = ih8Var.b;
         Icon icon = null;
         if (iconCompat != null) {
-            icon = d4f.a(iconCompat, null);
+            icon = e4f.a(iconCompat, null);
         }
         return name.setIcon(icon).setUri(ih8Var.c).setKey(ih8Var.d).setBot(ih8Var.e).setImportant(ih8Var.f).build();
     }
@@ -187,7 +187,7 @@ public abstract class gp {
                     if (invoke != null) {
                         bool = (Boolean) invoke;
                     } else {
-                        throw new RuntimeException(ipf.a("expected a non-null reference", objArr));
+                        throw new RuntimeException(jpf.a("expected a non-null reference", objArr));
                     }
                 } catch (ReflectiveOperationException unused) {
                     bool = Boolean.FALSE;
@@ -263,7 +263,7 @@ public abstract class gp {
             try {
                 se1 c3 = se1.c(f());
                 if (c3 != null && (c2 = c3.b().c()) != null && c2.b()) {
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     return c2.j;
                 }
             } catch (Exception e2) {
@@ -337,13 +337,13 @@ public abstract class gp {
                         bufferedReader = new BufferedReader(new FileReader(sb2));
                         try {
                             String readLine = bufferedReader.readLine();
-                            raf.h(readLine);
+                            saf.h(readLine);
                             str2 = readLine.trim();
                         } catch (IOException unused) {
                         } catch (Throwable th) {
                             th = th;
                             bufferedReader2 = bufferedReader;
-                            v3f.a(bufferedReader2);
+                            w3f.a(bufferedReader2);
                             throw th;
                         }
                     } finally {
@@ -354,7 +354,7 @@ public abstract class gp {
                 } catch (Throwable th2) {
                     th = th2;
                 }
-                v3f.a(bufferedReader);
+                w3f.a(bufferedReader);
             }
             f = str2;
             return str2;
@@ -460,7 +460,7 @@ public abstract class gp {
             }
             atomicInteger.incrementAndGet();
             if (z) {
-                raf.e("Must be called from the main thread.");
+                saf.e("Must be called from the main thread.");
                 if (!e2.w()) {
                     basePendingResult2 = sk9.t();
                 } else {
@@ -471,7 +471,7 @@ public abstract class gp {
                 basePendingResult2.b(new xe1((byte) 0));
                 return;
             }
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             if (!e2.w()) {
                 basePendingResult = sk9.t();
             } else {

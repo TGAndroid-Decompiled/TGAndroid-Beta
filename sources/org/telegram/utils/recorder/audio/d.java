@@ -112,7 +112,7 @@ public final class d {
                 int read = this.p.read(byteBuffer, byteBuffer.capacity());
                 if (read > 0) {
                     byteBuffer.limit(read);
-                    q1d q1dVar = jhf.a;
+                    q1d q1dVar = khf.a;
                     if (q1dVar != null && read > 0) {
                         q1dVar.p(read, byteBuffer);
                     }

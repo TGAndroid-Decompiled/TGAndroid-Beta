@@ -33,7 +33,7 @@ public final class yi1 extends FrameLayout implements h0c {
         this.a = td8Var;
         td8Var.setProgressToGradient(1.0f);
         td8Var.G = true;
-        addView(td8Var, n6f.e(-1, -1, 119));
+        addView(td8Var, o6f.e(-1, -1, 119));
         Context context2 = getContext();
         i = ((e) fj1Var).currentAccount;
         long j = fj1Var.a;
@@ -52,7 +52,7 @@ public final class yi1 extends FrameLayout implements h0c {
         } else {
             f2 = 0.0f;
         }
-        addView(xi1Var, n6f.d(-1, f3, 80, 0.0f, 0.0f, 0.0f, f2));
+        addView(xi1Var, o6f.d(-1, f3, 80, 0.0f, 0.0f, 0.0f, f2));
         if (fj1Var instanceof bj5) {
             xxa xxaVar = new xxa(getContext());
             this.c = xxaVar;
@@ -63,7 +63,7 @@ public final class yi1 extends FrameLayout implements h0c {
             xxaVar.l(wi6.M0(2131752526, null), false);
             xxaVar.setAlpha(0.0f);
             a();
-            addView(xxaVar, n6f.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
+            addView(xxaVar, o6f.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
             LinearLayout linearLayout = new LinearLayout(activity);
             this.f = linearLayout;
             linearLayout.setOrientation(0);
@@ -92,8 +92,8 @@ public final class yi1 extends FrameLayout implements h0c {
             textView.setText(bm.W2(wi6.G(i3, "BoostingGroupBoostCount", new Object[0])));
             textView2.setText(wi6.M0(2131753340, null));
             linearLayout.addView(textView);
-            linearLayout.addView(textView2, n6f.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, n6f.e(-1, -2, 80));
+            linearLayout.addView(textView2, o6f.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+            addView(linearLayout, o6f.e(-1, -2, 80));
         }
     }
 

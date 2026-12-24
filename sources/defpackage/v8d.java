@@ -34,11 +34,11 @@ public final class v8d extends LinearLayout {
         n1c p = r1c.p(i, i2);
         frameLayout.setBackground(X);
         r1c.j(frameLayout, X, M, p, k0cVar);
-        addView(frameLayout, n6f.o(-1, 72));
-        frameLayout.addView(x8d.g(context, 44), n6f.d(44, 44.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, o6f.o(-1, 72));
+        frameLayout.addView(x8d.g(context, 44), o6f.d(44, 44.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, n6f.d(-1, -2.0f, 19, 72.0f, 0.0f, 40.0f, 0.0f));
+        frameLayout.addView(linearLayout, o6f.d(-1, -2.0f, 19, 72.0f, 0.0f, 40.0f, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setSingleLine(true);
@@ -47,23 +47,23 @@ public final class v8d extends LinearLayout {
         textView.setTextSize(1, 16.0f);
         textView.setTypeface(bm.o());
         r1c.X(textView, p0c.A6, k0cVar);
-        linearLayout.addView(textView, n6f.o(-1, -2));
+        linearLayout.addView(textView, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         textView2.setSingleLine(true);
         textView2.setEllipsize(truncateAt);
         textView2.setTextSize(1, 14.0f);
-        linearLayout.addView(textView2, n6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(textView2, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(2131230878);
         r1c.s(imageView, p0c.t6, k0cVar, PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 16.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 16.0f, 0.0f));
         ud6 ud6Var = new ud6(context, k0cVar);
         this.d = ud6Var;
         ud6Var.setTextSize(1, 14.0f);
         r1c.X(ud6Var, p0c.v6, k0cVar);
         r1c.G(ud6Var, p0c.xi, k0cVar);
-        addView(ud6Var, n6f.k(16.0f, 10.0f, 16.0f, 4.0f, -1, -2));
+        addView(ud6Var, o6f.k(16.0f, 10.0f, 16.0f, 4.0f, -1, -2));
         frameLayout.setOnClickListener(new umc(a3dVar, (byte) 6));
     }
 

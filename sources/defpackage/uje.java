@@ -17,7 +17,7 @@ public final class uje extends th0 {
         super(l3a.a, bldVar);
         this.r = bArr;
         this.s = str;
-        this.t = new gsf(this);
+        this.t = new hsf(this);
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class uje extends th0 {
             case 0:
                 return new qle(status, -1);
             default:
-                return new kqf(status, null);
+                return new lqf(status, null);
         }
     }
 
@@ -73,7 +73,7 @@ public final class uje extends th0 {
                 }
             default:
                 spd spdVar = (spd) k65Var;
-                gsf gsfVar = (gsf) obj;
+                hsf hsfVar = (hsf) obj;
                 if (TextUtils.isEmpty(str)) {
                     Context context = spdVar.F;
                     str = "";
@@ -92,10 +92,10 @@ public final class uje extends th0 {
                 obtain = Parcel.obtain();
                 obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
                 int i2 = f0e.a;
-                if (gsfVar == null) {
+                if (hsfVar == null) {
                     obtain.writeStrongBinder(null);
                 } else {
-                    obtain.writeStrongBinder(gsfVar);
+                    obtain.writeStrongBinder(hsfVar);
                 }
                 obtain.writeByteArray(bArr);
                 obtain.writeString(str);

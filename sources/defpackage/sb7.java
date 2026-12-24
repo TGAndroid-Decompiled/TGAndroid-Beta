@@ -51,11 +51,11 @@ public abstract class sb7 {
             if (obj instanceof String) {
                 sb.append(": \"");
                 w61 w61Var = w61.c;
-                sb.append(pef.a(new w61(((String) obj).getBytes(my5.a))));
+                sb.append(qef.a(new w61(((String) obj).getBytes(my5.a))));
                 sb.append('\"');
             } else if (obj instanceof w61) {
                 sb.append(": \"");
-                sb.append(pef.a((w61) obj));
+                sb.append(qef.a((w61) obj));
                 sb.append('\"');
             } else if (obj instanceof gz4) {
                 sb.append(" {");

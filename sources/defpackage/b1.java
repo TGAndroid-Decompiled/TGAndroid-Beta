@@ -113,8 +113,8 @@ public final class b1 extends sz0 implements tw7 {
         n1c K = r1c.K(0.1f, i);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, K, k0cVar);
-        this.k1.addView(imageView, n6f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
-        bdf.b(imageView, 0.1f, 1.5f);
+        this.k1.addView(imageView, o6f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
+        cdf.b(imageView, 0.1f, 1.5f);
         imageView.setOnClickListener(new b(this, (byte) 9));
         FrameLayout frameLayout = new FrameLayout(context);
         this.o2 = frameLayout;
@@ -132,7 +132,7 @@ public final class b1 extends sz0 implements tw7 {
         a1Var.a(2131231889, wi6.M0(2131754960, null), new h(this, (byte) 3));
         a1Var.a(2131231876, wi6.M0(2131754961, null), new h(this, (byte) 3));
         a1Var.c(1, true);
-        frameLayout.addView(a1Var, n6f.d(-1, -1.0f, 119, 12.0f, 0.0f, 12.0f, 0.0f));
+        frameLayout.addView(a1Var, o6f.d(-1, -1.0f, 119, 12.0f, 0.0f, 12.0f, 0.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.s2 = frameLayout2;
         bx3 bx3Var = new bx3(context, wi6.M0(2131754043, null), true, false, pk7.u1(this.a).n4.j0.f(), k0cVar);
@@ -145,7 +145,7 @@ public final class b1 extends sz0 implements tw7 {
         bx3Var.setBackground(Z2);
         r1c.j(bx3Var, Z2, M3, null, k0cVar);
         ax3Var.addTextChangedListener(new v(this));
-        frameLayout2.addView(bx3Var, n6f.c(-2.0f, -1));
+        frameLayout2.addView(bx3Var, o6f.c(-2.0f, -1));
         frameLayout2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
         ax3Var.setPadding(bm.M(11.0f), bm.M(15.0f), bm.M(53.0f), bm.M(15.0f));
         a1 a1Var2 = new a1(this.a, 0, k0cVar, context, true);
@@ -159,7 +159,7 @@ public final class b1 extends sz0 implements tw7 {
         String D0 = qgc.D0();
         this.j2 = D0;
         if (D0 == null) {
-            this.j2 = aic.j();
+            this.j2 = bic.j();
         }
         this.B1 = false;
         this.A1 = bm.M(12.0f);
@@ -175,12 +175,12 @@ public final class b1 extends sz0 implements tw7 {
         l61Var.setRoundRadius(24);
         this.x2 = l61Var;
         l61Var.setScaleLoading(true);
-        linearLayout.addView(l61Var, n6f.p(-1, 48, 1.0f, 119));
+        linearLayout.addView(l61Var, o6f.p(-1, 48, 1.0f, 119));
         l61 i4 = m0c.i(24, k0cVar, context, true);
         this.y2 = i4;
         i4.setOnClickListener(new b(this, (byte) 10));
         i4.setOnLongClickListener(new s(this, k0cVar, context, (byte) 0));
-        linearLayout.addView(i4, n6f.t(48, 48, 5, 10, 0, 0, 0));
+        linearLayout.addView(i4, o6f.t(48, 48, 5, 10, 0, 0, 0));
         l61 i5 = m0c.i(24, k0cVar, context, true);
         this.w2 = i5;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(wi6.M0(2131754988, null));
@@ -190,13 +190,13 @@ public final class b1 extends sz0 implements tw7 {
         spannableStringBuilder.setSpan(new t0(), length, spannableStringBuilder.length(), 33);
         i5.setText(spannableStringBuilder);
         i5.setOnClickListener(new t(this, k0cVar, (byte) 0));
-        FrameLayout.LayoutParams e = n6f.e(-1, -2, 80);
+        FrameLayout.LayoutParams e = o6f.e(-1, -2, 80);
         int i6 = e.leftMargin;
         int i7 = this.s0;
         e.leftMargin = i6 + i7;
         e.rightMargin += i7;
         this.b.addView(linearLayout, e);
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, 80, 12.0f, 6.0f, 12.0f, 12.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, 80, 12.0f, 6.0f, 12.0f, 12.0f);
         int i8 = d.leftMargin;
         int i9 = this.s0;
         d.leftMargin = i8 + i9;
@@ -204,7 +204,7 @@ public final class b1 extends sz0 implements tw7 {
         this.b.addView(i5, d);
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.z2 = frameLayout3;
-        FrameLayout.LayoutParams d2 = n6f.d(-1, 200.0f, 80, 0.0f, 0.0f, 0.0f, 60.0f);
+        FrameLayout.LayoutParams d2 = o6f.d(-1, 200.0f, 80, 0.0f, 0.0f, 0.0f, 60.0f);
         int i10 = d2.leftMargin;
         int i11 = this.s0;
         d2.leftMargin = i10 + i11;
@@ -432,7 +432,7 @@ public final class b1 extends sz0 implements tw7 {
         c8Var.d(p0c.u0(i, this.H0), p0c.u0(i2, this.H0));
         c8Var.setSelectorColor(p0c.p1(0.12f, p0c.u0(i, this.H0)));
         c8Var.setOnClickListener(new q(g16Var, z, runnable, (byte) 0));
-        linearLayout.addView(c8Var, n6f.o(-1, -2));
+        linearLayout.addView(c8Var, o6f.o(-1, -2));
     }
 
     public final TLMethod_messages_composeMessageWithAI V0(int i) {
@@ -440,7 +440,7 @@ public final class b1 extends sz0 implements tw7 {
         TL_aicompose.InputAiComposeTone fromDefault;
         TLMethod_messages_composeMessageWithAI tLMethod_messages_composeMessageWithAI = new TLMethod_messages_composeMessageWithAI();
         if (i == 0) {
-            tLMethod_messages_composeMessageWithAI.translate_to_lang = aic.E(this.j2);
+            tLMethod_messages_composeMessageWithAI.translate_to_lang = bic.E(this.j2);
             TL_aicompose.AiComposeTone aiComposeTone = this.l2;
             if (aiComposeTone != null) {
                 fromDefault = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
@@ -769,7 +769,7 @@ public final class b1 extends sz0 implements tw7 {
             }
             tLMethod_messages_composeRichMessageWithAI.text = tL_inputRichMessage;
             if (selectedTab == 0) {
-                tLMethod_messages_composeRichMessageWithAI.translate_to_lang = aic.E(this.j2);
+                tLMethod_messages_composeRichMessageWithAI.translate_to_lang = bic.E(this.j2);
                 TL_aicompose.AiComposeTone aiComposeTone = this.l2;
                 if (aiComposeTone != null) {
                     fromDefault = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
@@ -866,7 +866,7 @@ public final class b1 extends sz0 implements tw7 {
             textPaint.setTextSize(bm.M(16.0f));
             int M = bm.q.x - bm.M(64.0f);
             int i4 = this.s0;
-            int b = t7f.b(new StaticLayout(charSequence, textPaint, (M - i4) - i4, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true).getLineCount(), 1, 10);
+            int b = u7f.b(new StaticLayout(charSequence, textPaint, (M - i4) - i4, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true).getLineCount(), 1, 10);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             for (int i5 = 0; i5 < b; i5++) {
                 if (i5 > 0) {
@@ -934,7 +934,7 @@ public final class b1 extends sz0 implements tw7 {
             }
             Y0(richMessage.blocks.get(i), sb);
         }
-        e6f.b(sb.toString(), new d(this, (byte) 0), new e((byte) 0), false);
+        f6f.b(sb.toString(), new d(this, (byte) 0), new e((byte) 0), false);
         r1();
     }
 
@@ -970,7 +970,7 @@ public final class b1 extends sz0 implements tw7 {
             str = spannableStringBuilder;
         }
         this.O1 = str;
-        e6f.b(charSequence.toString(), new d(this, (byte) 1), new e((byte) 1), false);
+        f6f.b(charSequence.toString(), new d(this, (byte) 1), new e((byte) 1), false);
     }
 
     public final void m1(TL_aicompose.AiComposeTone aiComposeTone) {

@@ -24,7 +24,7 @@ public final class be0 implements za4 {
         this.c = (i & 1) == 0;
         this.a = new m88(12);
         this.b = new Object();
-        this.f = new qof((byte) 22);
+        this.f = new rof((byte) 22);
         this.i = new ek2[0];
         this.m = -1L;
         this.n = -1L;

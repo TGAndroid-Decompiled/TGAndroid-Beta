@@ -23,11 +23,11 @@ public final class n27 {
                 bundle.putString("name", str2);
                 return;
             } else {
-                hed.f("name must not be null");
+                hed.e("name must not be null");
                 throw null;
             }
         }
-        hed.f("id must not be null");
+        hed.e("id must not be null");
         throw null;
     }
 

@@ -39,13 +39,13 @@ public final class qb3 extends e {
         owcVar.setAdapter(new wo2(this, (byte) 2));
         this.c = new FrameLayout(context);
         this.b = this.a.n(-2, true);
-        b6Var.addView(this.a, n6f.e(-1, -1, 119));
+        b6Var.addView(this.a, o6f.e(-1, -1, 119));
         View view = new View(context);
         this.d = view;
-        b6Var.addView(view, n6f.e(-1, 0, 48));
+        b6Var.addView(view, o6f.e(-1, 0, 48));
         this.d.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.h;
         this.c.setTranslationY(oh0.h(this.h) - bm.M(9.66f));
-        this.c.addView(this.b, n6f.c(48.0f, -1));
+        this.c.addView(this.b, o6f.c(48.0f, -1));
         this.c.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         FrameLayout frameLayout = this.c;
         qm0 c = getBaseSimpleGlass().c.c(this.c, null, false);
@@ -63,7 +63,7 @@ public final class qb3 extends e {
         baseSimpleGlass.l(b6Var, dxaVar, k0cVar);
         getBaseSimpleGlass().p = new nh0(this, b6Var, (byte) 4);
         getBaseSimpleGlass().o = null;
-        b6Var.addView(this.c, n6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        b6Var.addView(this.c, o6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         this.d.setBackground(getBaseSimpleGlass().b(this.d));
         this.simpleActionBar.setBackground(null);
         this.fragmentView = b6Var;

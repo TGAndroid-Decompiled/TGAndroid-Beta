@@ -31,7 +31,7 @@ public final class pud extends l37 {
             case 0:
                 if (xv3.a(context, "com.google.android.gms.vision.dynamite.face") > xv3.d(context, "com.google.android.gms.vision.dynamite", false)) {
                     IBinder b2 = xv3Var.b("com.google.android.gms.vision.face.NativeFaceDetectorV2Creator");
-                    int i = nff.a;
+                    int i = off.a;
                     if (b2 != null) {
                         IInterface queryLocalInterface = b2.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
                         if (queryLocalInterface instanceof u0f) {
@@ -43,7 +43,7 @@ public final class pud extends l37 {
                     iidVar = null;
                 } else {
                     IBinder b3 = xv3Var.b("com.google.android.gms.vision.face.ChimeraNativeFaceDetectorCreator");
-                    int i2 = nff.a;
+                    int i2 = off.a;
                     if (b3 != null) {
                         IInterface queryLocalInterface2 = b3.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
                         if (queryLocalInterface2 instanceof u0f) {
@@ -57,18 +57,18 @@ public final class pud extends l37 {
                 if (iidVar != null) {
                     o08 o08Var = new o08(context);
                     whe wheVar = (whe) c4Var;
-                    raf.h(wheVar);
-                    dbf dbfVar = (dbf) iidVar;
-                    Parcel a = dbfVar.a();
+                    saf.h(wheVar);
+                    ebf ebfVar = (ebf) iidVar;
+                    Parcel a = ebfVar.a();
                     int i3 = i6e.a;
                     a.writeStrongBinder(o08Var);
                     i6e.a(a, wheVar);
-                    Parcel S = dbfVar.S(a, 1);
+                    Parcel S = ebfVar.S(a, 1);
                     IBinder readStrongBinder = S.readStrongBinder();
                     if (readStrongBinder != null) {
                         IInterface queryLocalInterface3 = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetector");
-                        if (queryLocalInterface3 instanceof w5f) {
-                            obj = (w5f) queryLocalInterface3;
+                        if (queryLocalInterface3 instanceof x5f) {
+                            obj = (x5f) queryLocalInterface3;
                         } else {
                             obj = new iid(readStrongBinder, "com.google.android.gms.vision.face.internal.client.INativeFaceDetector", (byte) 11);
                         }
@@ -82,26 +82,26 @@ public final class pud extends l37 {
                     iidVar2 = null;
                 } else {
                     IInterface queryLocalInterface4 = b4.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator");
-                    if (queryLocalInterface4 instanceof lqf) {
-                        iidVar2 = (lqf) queryLocalInterface4;
+                    if (queryLocalInterface4 instanceof mqf) {
+                        iidVar2 = (mqf) queryLocalInterface4;
                     } else {
                         iidVar2 = new iid(b4, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator", (byte) 11);
                     }
                 }
                 if (iidVar2 != null) {
                     o08 o08Var2 = new o08(context);
-                    bbf bbfVar = (bbf) c4Var;
-                    raf.h(bbfVar);
+                    cbf cbfVar = (cbf) c4Var;
+                    saf.h(cbfVar);
                     Parcel a2 = iidVar2.a();
                     int i4 = i6e.a;
                     a2.writeStrongBinder(o08Var2);
-                    i6e.a(a2, bbfVar);
+                    i6e.a(a2, cbfVar);
                     Parcel S2 = iidVar2.S(a2, 1);
                     IBinder readStrongBinder2 = S2.readStrongBinder();
                     if (readStrongBinder2 != null) {
                         IInterface queryLocalInterface5 = readStrongBinder2.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector");
-                        if (queryLocalInterface5 instanceof bof) {
-                            obj = (bof) queryLocalInterface5;
+                        if (queryLocalInterface5 instanceof cof) {
+                            obj = (cof) queryLocalInterface5;
                         } else {
                             obj = new iid(readStrongBinder2, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector", (byte) 11);
                         }
@@ -116,15 +116,15 @@ public final class pud extends l37 {
     public final void j() {
         switch (this.r) {
             case 0:
-                w5f w5fVar = (w5f) m();
-                raf.h(w5fVar);
-                w5fVar.U(w5fVar.a());
+                x5f x5fVar = (x5f) m();
+                saf.h(x5fVar);
+                x5fVar.U(x5fVar.a());
                 return;
             default:
                 if (k()) {
-                    bof bofVar = (bof) m();
-                    raf.h(bofVar);
-                    bofVar.U(bofVar.a());
+                    cof cofVar = (cof) m();
+                    saf.h(cofVar);
+                    cofVar.U(cofVar.a());
                     return;
                 }
                 return;
@@ -139,13 +139,13 @@ public final class pud extends l37 {
         }
         try {
             o08 o08Var = new o08(byteBuffer);
-            w5f w5fVar = (w5f) m();
-            raf.h(w5fVar);
-            Parcel a = w5fVar.a();
+            x5f x5fVar = (x5f) m();
+            saf.h(x5fVar);
+            Parcel a = x5fVar.a();
             int i = i6e.a;
             a.writeStrongBinder(o08Var);
             i6e.a(a, xvfVar);
-            Parcel S = w5fVar.S(a, 1);
+            Parcel S = x5fVar.S(a, 1);
             FaceParcel[] faceParcelArr = (FaceParcel[]) S.createTypedArray(FaceParcel.CREATOR);
             S.recycle();
             db4[] db4VarArr = new db4[faceParcelArr.length];
@@ -184,9 +184,9 @@ public final class pud extends l37 {
         }
     }
 
-    public pud(Context context, bbf bbfVar) {
+    public pud(Context context, cbf cbfVar) {
         super(context, "BarcodeNativeHandle", "barcode");
-        this.s = bbfVar;
+        this.s = cbfVar;
         m();
     }
 }

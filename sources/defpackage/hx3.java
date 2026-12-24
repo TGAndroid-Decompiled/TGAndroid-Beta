@@ -86,7 +86,7 @@ public final class hx3 extends zw3 {
                 z = false;
             }
             if (nx3Var.a() && z) {
-                aif.b();
+                bif.b();
                 z2 = true;
             }
             if (nx3Var.n != z2) {

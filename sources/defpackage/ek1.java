@@ -191,7 +191,7 @@ public final class ek1 implements Runnable {
                     zv1Var7.a1.u(wi6.M0(2131753089, null));
                     zv1Var7.a1.o(0.0f, 96.0f);
                     zv1Var7.a1.setTranslationY(bm.M(10.0f) + ((view.getTop() - zv1Var7.eb) - zv1Var7.n1.getHeight()));
-                    zv1Var7.n1.addView(zv1Var7.a1, n6f.e(-1, 100, 87));
+                    zv1Var7.n1.addView(zv1Var7.a1, o6f.e(-1, 100, 87));
                     in5 in5Var2 = zv1Var7.a1;
                     in5Var2.r0 = new yz(zv1Var7, (byte) 2);
                     in5Var2.x();
@@ -252,7 +252,7 @@ public final class ek1 implements Runnable {
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
                 int i3 = ChatActivityEnterView.V7;
                 ((ow1) obj).run();
-                ndf.c(chatActivityEnterView.R, chatActivityEnterView.F3);
+                odf.c(chatActivityEnterView.R, chatActivityEnterView.F3);
                 return;
             case 24:
                 ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) obj2;

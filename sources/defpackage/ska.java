@@ -3,7 +3,7 @@ package defpackage;
 import java.util.Map;
 public final class ska {
     public static final rka Companion = new Object();
-    public static final l96[] d = {null, null, q6f.a(new gr8())};
+    public static final l96[] d = {null, null, r6f.a(new gr8())};
     public final wka a;
     public final m4c b;
     public final Map c;
@@ -24,7 +24,7 @@ public final class ska {
                 return;
             }
         }
-        paf.a(i, 1, qka.a.d());
+        qaf.a(i, 1, qka.a.d());
         throw null;
     }
 

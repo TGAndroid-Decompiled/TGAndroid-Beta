@@ -295,11 +295,11 @@ public final class djb implements Runnable {
                 }
                 return;
             case 18:
-                aic aicVar = (aic) this.b;
+                bic bicVar = (bic) this.b;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.c;
                 storyItem.detectedLng = "und";
-                aicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
-                aicVar.K.remove((yhc) this.d);
+                bicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
+                bicVar.K.remove((zhc) this.d);
                 return;
             case 19:
                 cjc cjcVar = (cjc) this.b;

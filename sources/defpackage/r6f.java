@@ -1,17 +1,15 @@
 package defpackage;
-public final class r6f implements m08 {
-    public static final r6f a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+public abstract class r6f {
+    public static l96 a(yv4 yv4Var) {
+        nm5 nm5Var = nm5.d;
+        ?? obj = new Object();
+        obj.a = yv4Var;
+        obj.b = nm5Var;
+        return obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static gtb b(yv4 yv4Var) {
+        yv4Var.getClass();
+        return new gtb(yv4Var);
     }
 }

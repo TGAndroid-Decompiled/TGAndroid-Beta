@@ -47,7 +47,7 @@ public abstract class gt6 extends FrameLayout {
         this.n = context instanceof BubbleActivity;
         ylc ylcVar = new ylc();
         this.b = ylcVar;
-        ylcVar.a = new kif((byte) 21);
+        ylcVar.a = new lif((byte) 21);
         xr3 xr3Var = new xr3("MaskPaint", true);
         this.c = xr3Var;
         this.d = ov6Var;
@@ -65,7 +65,7 @@ public abstract class gt6 extends FrameLayout {
         ml9Var.setBrush(new Object());
         ml9Var.setBrushSize(gm3Var.get());
         ml9Var.setColor(-65536);
-        addView(ml9Var, n6f.e(-1, -1, 51));
+        addView(ml9Var, o6f.e(-1, -1, 51));
         o78 o78Var = new o78(context);
         this.x = o78Var;
         o78Var.b(0.05f, 1.0f);
@@ -74,12 +74,12 @@ public abstract class gt6 extends FrameLayout {
         o78Var.setValueOverride(gm3Var);
         o78Var.setTranslationX(-bm.M(18.0f));
         o78Var.setAlpha(0.0f);
-        addView(o78Var, n6f.c(-1.0f, -1));
+        addView(o78Var, o6f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.r = frameLayout;
         frameLayout.setAlpha(0.0f);
         frameLayout.setVisibility(8);
-        addView(frameLayout, n6f.e(-1, 44, 80));
+        addView(frameLayout, o6f.e(-1, 44, 80));
         TextView textView = new TextView(context);
         this.s = textView;
         textView.setTextSize(1, 15.0f);
@@ -89,7 +89,7 @@ public abstract class gt6 extends FrameLayout {
         textView.setText(wi6.M0(2131752564, null).toUpperCase());
         textView.setTextColor(-1);
         textView.setGravity(17);
-        TextView m = vu8.m(frameLayout, textView, n6f.d(-2, 44.0f, 3, -8.0f, 0.0f, 0.0f, 0.0f), context);
+        TextView m = vu8.m(frameLayout, textView, o6f.d(-2, 44.0f, 3, -8.0f, 0.0f, 0.0f, 0.0f), context);
         this.w = m;
         xu2.r(m, 1, 15.0f);
         int i3 = p0c.ig;
@@ -101,7 +101,7 @@ public abstract class gt6 extends FrameLayout {
         m.setText(wi6.M0(2131745536, null).toUpperCase());
         r1c.X(m, i3, null);
         m.setGravity(17);
-        frameLayout.addView(m, n6f.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));
+        frameLayout.addView(m, o6f.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));
     }
 
     private jya getPaintingSize() {

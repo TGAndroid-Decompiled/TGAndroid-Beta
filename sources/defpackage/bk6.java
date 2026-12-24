@@ -256,7 +256,7 @@ public final class bk6 extends e implements tw7 {
         this.e.setFilters(new InputFilter[]{new rj6((byte) 0)});
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.d = frameLayout2;
-        frameLayout2.addView(this.e, n6f.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
+        frameLayout2.addView(this.e, o6f.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
         FrameLayout frameLayout3 = this.d;
         int i3 = p0c.X5;
         r1c.h(i3, getResourceProvider(), frameLayout3);
@@ -282,8 +282,8 @@ public final class bk6 extends e implements tw7 {
         this.h = new tj6(this, context);
         FrameLayout frameLayout4 = new FrameLayout(context);
         this.f = frameLayout4;
-        frameLayout4.addView(this.r, n6f.c(-1.0f, -1));
-        this.f.addView(this.h, n6f.d(-2, -2.0f, 17, 0.0f, -31.0f, 0.0f, 0.0f));
+        frameLayout4.addView(this.r, o6f.c(-1.0f, -1));
+        this.f.addView(this.h, o6f.d(-2, -2.0f, 17, 0.0f, -31.0f, 0.0f, 0.0f));
         d0();
         pmc pmcVar = new pmc(this, new ny4(this, (byte) 15), new hj6(this, (byte) 0), null);
         this.a = pmcVar;
@@ -291,7 +291,7 @@ public final class bk6 extends e implements tw7 {
         this.a.setSectionsDrawBackground(true);
         pmc pmcVar2 = this.a;
         pmcVar2.g3.r = false;
-        frameLayout.addView(pmcVar2, n6f.c(-1.0f, -1));
+        frameLayout.addView(pmcVar2, o6f.c(-1.0f, -1));
         c0();
         this.fragmentView = frameLayout;
         return frameLayout;

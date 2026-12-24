@@ -96,10 +96,10 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
         setWillNotDraw(false);
         ?? frameLayout2 = new FrameLayout(activity);
         this.x = frameLayout2;
-        addView(frameLayout2, n6f.d(-1, 36.0f, 55, 7.0f, 7.0f, 7.0f, 7.0f));
+        addView(frameLayout2, o6f.d(-1, 36.0f, 55, 7.0f, 7.0f, 7.0f, 7.0f));
         FrameLayout frameLayout3 = new FrameLayout(activity);
         this.J = frameLayout3;
-        addView(frameLayout3, n6f.d(64, -1.0f, 115, 7.0f, 7.0f, 7.0f, 7.0f));
+        addView(frameLayout3, o6f.d(64, -1.0f, 115, 7.0f, 7.0f, 7.0f, 7.0f));
         boolean z3 = true;
         ydc ydcVar = new ydc(this, activity, i, new vpc(this) {
             public final kec b;
@@ -710,7 +710,7 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
         wh2 wh2Var = new wh2((ViewGroup) ydcVar, (byte) 8);
         ydcVar.f3 = wh2Var;
         ydcVar.setLayoutManager(wh2Var);
-        frameLayout2.addView(ydcVar, n6f.d(-1, -1.0f, 119, 41.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout2.addView(ydcVar, o6f.d(-1, -1.0f, 119, 41.0f, 0.0f, 0.0f, 0.0f));
         ydcVar.l(new zdc(this, (byte) 0));
         if (x) {
             jec jecVar = new jec(i, k0cVar, activity);
@@ -734,7 +734,7 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
                 }
             });
             frameLayout = frameLayout3;
-            frameLayout.addView(jecVar, n6f.d(64, 42.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
+            frameLayout.addView(jecVar, o6f.d(64, 42.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
         } else {
             frameLayout = frameLayout3;
             this.E = null;
@@ -1351,7 +1351,7 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
         } else {
             f = 48.0f;
         }
-        viewGroup.addView(aecVar, n6f.d(-1, -1.0f, 119, 0.0f, f, 0.0f, 0.0f));
+        viewGroup.addView(aecVar, o6f.d(-1, -1.0f, 119, 0.0f, f, 0.0f, 0.0f));
         aecVar.l(new zdc(this, (byte) 1));
         ImageView g = g(activity, 2131231896, new View.OnClickListener(this) {
             public final kec b;
@@ -1379,8 +1379,8 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
             }
         });
         this.I = g2;
-        frameLayout2.addView(g, n6f.e(44, 36, 51));
-        viewGroup.addView(g2, n6f.e(64, 48, 51));
+        frameLayout2.addView(g, o6f.e(44, 36, 51));
+        viewGroup.addView(g2, o6f.e(64, 48, 51));
         ImageView g3 = g(activity, 2131232371, new View.OnClickListener(this) {
             public final kec b;
 
@@ -1407,8 +1407,8 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
             }
         });
         this.G = g4;
-        frameLayout2.addView(g3, n6f.e(44, 36, 51));
-        viewGroup.addView(g4, n6f.e(64, 48, 51));
+        frameLayout2.addView(g3, o6f.e(44, 36, 51));
+        viewGroup.addView(g4, o6f.e(64, 48, 51));
         pk7.u1(i).j4.o(3, j2, false);
         SharedPreferences sharedPreferences = pk7.u1(i).a4;
         if (z && j47.v("topicssidetabs", j, sharedPreferences, false)) {
@@ -1441,7 +1441,7 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
         imageView.setImageResource(i);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setOnClickListener(onClickListener);
-        bdf.a(imageView);
+        cdf.a(imageView);
         return imageView;
     }
 
@@ -1921,7 +1921,7 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
                                     deVar.U = wi6.M0(2131751453, null);
                                 }
                                 alertDialog$Builder.j(wi6.M0(2131751554, null), new up1(kecVar5, arrayList, j4, hashSet, vcVar));
-                                alertDialog$Builder.g(wi6.M0(2131752564, null), new cub((byte) 24));
+                                alertDialog$Builder.g(wi6.M0(2131752564, null), new cub((byte) 25));
                                 deVar.show();
                                 TextView textView = (TextView) deVar.d(-1);
                                 if (textView != null) {
@@ -2056,7 +2056,7 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
                                     deVar.U = wi6.M0(2131751453, null);
                                 }
                                 alertDialog$Builder.j(wi6.M0(2131751554, null), new up1(kecVar5, arrayList, j42, hashSet, vcVar));
-                                alertDialog$Builder.g(wi6.M0(2131752564, null), new cub((byte) 24));
+                                alertDialog$Builder.g(wi6.M0(2131752564, null), new cub((byte) 25));
                                 deVar.show();
                                 TextView textView = (TextView) deVar.d(-1);
                                 if (textView != null) {
@@ -2110,7 +2110,7 @@ public final class kec extends FrameLayout implements tw7, nb4, h0c {
                                     deVar.U = wi6.M0(2131751453, null);
                                 }
                                 alertDialog$Builder.j(wi6.M0(2131751554, null), new up1(kecVar5, arrayList, j42, hashSet, vcVar));
-                                alertDialog$Builder.g(wi6.M0(2131752564, null), new cub((byte) 24));
+                                alertDialog$Builder.g(wi6.M0(2131752564, null), new cub((byte) 25));
                                 deVar.show();
                                 TextView textView = (TextView) deVar.d(-1);
                                 if (textView != null) {

@@ -48,7 +48,7 @@ public final class oja implements nja, h91 {
     }
 
     @Override
-    public final gdf e() {
+    public final hdf e() {
         return this.a.e();
     }
 

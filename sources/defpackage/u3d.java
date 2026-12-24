@@ -41,7 +41,7 @@ public final class u3d extends ct7 {
             if (viewArr[0] == null) {
                 kfa kfaVar = new kfa(this, this.U1);
                 viewArr[0] = kfaVar;
-                this.b.addView(kfaVar, 0, n6f.e(-1, 50, 80));
+                this.b.addView(kfaVar, 0, o6f.e(-1, 50, 80));
             }
             this.b.setBackground(null);
             this.b.setPadding(0, 0, 0, 0);

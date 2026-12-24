@@ -1,17 +1,24 @@
 package defpackage;
-public final class ngf implements m08 {
-    public static final ngf a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
+import java.util.Arrays;
+public final class ngf {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ngf)) {
+            return false;
+        }
+        ngf ngfVar = (ngf) obj;
+        if (p9f.a(null, null) && p9f.a(this.a, ngfVar.a) && p9f.a(null, null)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

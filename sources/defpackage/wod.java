@@ -94,7 +94,7 @@ public final class wod extends hid {
                         return true;
                     case 5:
                         we1 we1Var2 = (we1) zjaVar;
-                        raf.e("Must be called from the main thread.");
+                        saf.e("Must be called from the main thread.");
                         sk9 sk9Var = we1Var2.j;
                         if (sk9Var == null) {
                             g = 0;

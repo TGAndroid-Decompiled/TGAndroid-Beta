@@ -238,7 +238,7 @@ public final class x0a extends eh6 implements AudioManager.OnAudioFocusChangeLis
             return;
         }
         String[] strArr = {"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
-        haf.b(strArr, strArr, new gr9(this, (byte) 2));
+        iaf.b(strArr, strArr, new gr9(this, (byte) 2));
     }
 
     @Override

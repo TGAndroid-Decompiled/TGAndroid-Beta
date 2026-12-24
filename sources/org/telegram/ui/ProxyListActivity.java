@@ -79,7 +79,7 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements tw
         this.b.setSectionsDrawBackground(true);
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setLayoutManager(new cc6(1, false));
-        frameLayout.addView(this.b, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.b, o6f.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setOnItemClickListener(new wk4(this, (byte) 28));
         this.b.setOnItemLongClickListener(new f89(this));

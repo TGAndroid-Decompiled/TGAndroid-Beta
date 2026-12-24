@@ -31,7 +31,7 @@ public final class jr4 extends FrameLayout {
         } else {
             i2 = 3;
         }
-        addView(joVar, n6f.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        addView(joVar, o6f.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
         jo joVar2 = new jo(context, true, true, true);
         this.b = joVar2;
         joVar2.b(0.45f, 250L, a73.h);
@@ -43,7 +43,7 @@ public final class jr4 extends FrameLayout {
             i3 = 5;
         }
         joVar2.setGravity(i3);
-        addView(joVar2, n6f.d(-2, 20.0f, (wi6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        addView(joVar2, o6f.d(-2, 20.0f, (wi6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
         WeakHashMap weakHashMap = cvc.a;
         new quc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }

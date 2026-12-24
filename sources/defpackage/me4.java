@@ -47,8 +47,8 @@ public final class me4 extends y1 {
         if (i3 < 4) {
             char c = le4Var.g;
             int i4 = le4Var.h;
-            int b = z9f.b(c, str, i, str.length()) - i;
-            if (b >= i4 && z9f.c(i + b, str.length(), str) == str.length()) {
+            int b = aaf.b(c, str, i, str.length()) - i;
+            if (b >= i4 && aaf.c(i + b, str.length(), str) == str.length()) {
                 return new an2(-1, -1, true);
             }
         }

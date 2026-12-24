@@ -1,26 +1,24 @@
 package defpackage;
+public enum qmf implements z0e {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class qmf implements anf {
-    public final ArrayList a;
-
-    public qmf(Context context, jmf jmfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        jmfVar.getClass();
-        arrayList.add(new snf(context, jmfVar));
+    qmf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((anf) obj).a(oyVar);
-        }
+    public final int zza() {
+        return this.a;
     }
 }

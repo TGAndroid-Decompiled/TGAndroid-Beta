@@ -37,7 +37,7 @@ public final class s6b extends FrameLayout {
         r1c.U(joVar, p0c.A6, k0cVar);
         joVar.setTypeface(bm.o());
         joVar.setTextSize(bm.M(16.0f));
-        addView(joVar, n6f.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
+        addView(joVar, o6f.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
         SpannableString spannableString = new SpannableString("x");
         this.h = spannableString;
         spannableString.setSpan(new fi6(bm.M(90.0f), joVar), 0, 1, 33);
@@ -46,7 +46,7 @@ public final class s6b extends FrameLayout {
         int i = p0c.t6;
         r1c.U(joVar2, i, k0cVar);
         joVar2.setTextSize(bm.M(13.0f));
-        addView(joVar2, n6f.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
+        addView(joVar2, o6f.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
         SpannableString spannableString2 = new SpannableString("x");
         this.n = spannableString2;
         spannableString2.setSpan(new fi6(bm.M(70.0f), joVar2), 0, 1, 33);
@@ -55,12 +55,12 @@ public final class s6b extends FrameLayout {
         r1c.X(textView, i, k0cVar);
         textView.setTextSize(1, 16.0f);
         textView.setGravity(5);
-        addView(textView, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
         RadioButton radioButton = new RadioButton(context);
         this.a = radioButton;
         radioButton.setSize(bm.M(20.0f));
         r1c.O(radioButton, p0c.d7, p0c.y5, k0cVar);
-        addView(radioButton, n6f.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
+        addView(radioButton, o6f.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
     }
 
     public TL_stars.TL_starsGiveawayOption getOption() {

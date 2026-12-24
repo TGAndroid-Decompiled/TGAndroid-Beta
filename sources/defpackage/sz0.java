@@ -99,7 +99,7 @@ public abstract class sz0 extends ry0 {
             D0.setHasFixedSize(true);
             D0.setAdapter(C0(D0));
             this.N = mz0Var;
-            mz0Var.addView(D0, n6f.c(-2.0f, -1));
+            mz0Var.addView(D0, o6f.c(-2.0f, -1));
         } else {
             D0.setAdapter(new qz0(this, C0(D0), context));
             this.b = mz0Var;
@@ -114,7 +114,7 @@ public abstract class sz0 extends ry0 {
             oz0Var.setTitle(F0());
             oz0Var.setActionBarMenuOnItemClick(new u8(this, (byte) 12));
             mz0Var.addView(D0);
-            mz0Var.addView(oz0Var, n6f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
+            mz0Var.addView(oz0Var, o6f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
             D0.l(new y(mz0Var, (byte) 9));
         }
         if (i == 2) {

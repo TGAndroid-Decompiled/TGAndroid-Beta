@@ -225,7 +225,7 @@ public final class by4 extends jh9 {
             } else {
                 f2 = 0.0f;
             }
-            b6Var.addView(textView, n6f.d(-1, -1.0f, 119, 0.0f, 0.0f, f2, 0.0f));
+            b6Var.addView(textView, o6f.d(-1, -1.0f, 119, 0.0f, 0.0f, f2, 0.0f));
             hy4Var.l0 = b6Var;
             dy4Var = b6Var;
         } else {

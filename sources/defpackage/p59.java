@@ -57,7 +57,7 @@ public final class p59 extends LinearLayout implements h0c {
         } else {
             i3 = 70;
         }
-        addView(textView, n6f.t(-1, -2, 55, i2, 10, i3, 4));
+        addView(textView, o6f.t(-1, -2, 55, i2, 10, i3, 4));
         TextView textView2 = new TextView(context);
         textView2.setGravity(wi6.a0 ? 5 : 3);
         vu8.y(textView2, p0c.t6, k0cVar, null, 2131752664);
@@ -73,7 +73,7 @@ public final class p59 extends LinearLayout implements h0c {
         } else {
             i5 = 70;
         }
-        addView(textView2, n6f.t(-1, -2, 55, i4, 0, i5, 8));
+        addView(textView2, o6f.t(-1, -2, 55, i4, 0, i5, 8));
         setWillNotDraw(false);
     }
 

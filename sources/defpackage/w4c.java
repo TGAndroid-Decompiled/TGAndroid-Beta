@@ -22,7 +22,7 @@ public final class w4c extends y4c {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         this.g = iArr;
         this.h = new int[iArr.length];
         for (int i6 = 0; i6 < iArr.length; i6++) {
@@ -51,7 +51,7 @@ public final class w4c extends y4c {
         }
         this.e = p.f();
         iv5 p2 = lv5.p();
-        HashMap hashMap = new HashMap(o7f.a(gk9Var2.d));
+        HashMap hashMap = new HashMap(p7f.a(gk9Var2.d));
         for (int i8 = 0; i8 < gk9Var2.d; i8++) {
             v4c v4cVar = (v4c) gk9Var2.get(i8);
             if (v4cVar.b == null) {

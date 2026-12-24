@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsetsController;
-public class ehd extends whf {
+public class ehd extends xhf {
     public final WindowInsetsController a;
     public final Window b;
 

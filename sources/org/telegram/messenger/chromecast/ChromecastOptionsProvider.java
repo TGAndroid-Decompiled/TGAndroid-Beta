@@ -14,7 +14,7 @@ public class ChromecastOptionsProvider {
         if (te1Var != null) {
             a = new ve1("CC1AD845", arrayList, false, j96Var, true, te1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, ve1.H, ve1.I);
         } else {
-            hed.f("use Optional.orNull() instead of Optional.or(null)");
+            hed.e("use Optional.orNull() instead of Optional.or(null)");
         }
     }
 

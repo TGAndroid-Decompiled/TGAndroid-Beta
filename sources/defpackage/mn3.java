@@ -66,28 +66,28 @@ public final class mn3 extends FrameLayout implements h0c {
         } else {
             i2 = 3;
         }
-        linearLayout.addView(anVar, n6f.p(-2, -2, 0.0f, i2 | 48));
+        linearLayout.addView(anVar, o6f.p(-2, -2, 0.0f, i2 | 48));
         ud6 ud6Var = new ud6(context, null);
         this.d = ud6Var;
         ud6Var.setTextSize(1, 13.0f);
         ud6Var.setEllipsize(truncateAt);
         ud6Var.setMaxLines(5);
-        linearLayout.addView(ud6Var, n6f.p(-1, -2, 0.0f, 48));
+        linearLayout.addView(ud6Var, o6f.p(-1, -2, 0.0f, 48));
         xw7.i(anVar);
         xw7.i(ud6Var);
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.a = linearLayout2;
         linearLayout2.setOrientation(0);
         if (wi6.a0) {
-            linearLayout2.addView(linearLayout, n6f.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
-            linearLayout2.addView(sd0Var, n6f.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
-            linearLayout2.addView(mf0Var, n6f.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
+            linearLayout2.addView(linearLayout, o6f.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+            linearLayout2.addView(sd0Var, o6f.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
+            linearLayout2.addView(mf0Var, o6f.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
         } else {
-            linearLayout2.addView(mf0Var, n6f.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(sd0Var, n6f.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(linearLayout, n6f.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+            linearLayout2.addView(mf0Var, o6f.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
+            linearLayout2.addView(sd0Var, o6f.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
+            linearLayout2.addView(linearLayout, o6f.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
         }
-        addView(linearLayout2, n6f.c(-1.0f, -1));
+        addView(linearLayout2, o6f.c(-1.0f, -1));
         linearLayout2.setClipChildren(false);
         linearLayout2.setClipToPadding(false);
         ImageView imageView = new ImageView(context);
@@ -98,12 +98,12 @@ public final class mn3 extends FrameLayout implements h0c {
         } else {
             i3 = 5;
         }
-        addView(imageView, n6f.d(16, 16.0f, i3 | 16, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(imageView, o6f.d(16, 16.0f, i3 | 16, 4.0f, 0.0f, 4.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setImageResource(2131232110);
         imageView2.setPadding(bm.M(6.0f), bm.M(6.0f), bm.M(6.0f), bm.M(6.0f));
-        addView(imageView2, n6f.d(36, 36.0f, (wi6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
+        addView(imageView2, o6f.d(36, 36.0f, (wi6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
         imageView2.setVisibility(8);
         setClipToPadding(false);
         setClipChildren(false);

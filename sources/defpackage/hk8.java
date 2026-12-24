@@ -208,7 +208,7 @@ public final class hk8 implements View.OnClickListener {
                         if (photoViewer12.i1 == null) {
                             photoViewer12.i1 = new ArrayList();
                         }
-                        photoViewer12.f0.addView(in5Var, n6f.e(-1, 200, 83));
+                        photoViewer12.f0.addView(in5Var, o6f.e(-1, 200, 83));
                         photoViewer12.i1.add(in5Var);
                         in5Var.x();
                     }
@@ -311,7 +311,7 @@ public final class hk8 implements View.OnClickListener {
                         }
                     }
                 };
-                photoViewer13.f0.addView(in5Var2, n6f.e(-1, 200, 83));
+                photoViewer13.f0.addView(in5Var2, o6f.e(-1, 200, 83));
                 photoViewer13.i1.add(in5Var2);
                 photoViewer13.j1.add(in5Var2);
                 in5Var2.x();

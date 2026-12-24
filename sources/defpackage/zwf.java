@@ -55,7 +55,7 @@ public class zwf implements Iterable, Serializable {
                                 vi6.i(o40.i(j, zwfVar.j(), "Ran off end of other: 0, ", ", "));
                                 return false;
                             }
-                            tsf.b(j, j());
+                            v3f.b(j, j());
                             return false;
                         }
                     } else {
@@ -107,13 +107,13 @@ public class zwf implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int j = j();
         if (j() <= 50) {
-            concat = dpf.a(this);
+            concat = epf.a(this);
         } else {
             k(j());
             byte[] bArr = this.b;
             zwf zwfVar = new zwf(bArr);
             k(bArr.length);
-            concat = dpf.a(zwfVar).concat("...");
+            concat = epf.a(zwfVar).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

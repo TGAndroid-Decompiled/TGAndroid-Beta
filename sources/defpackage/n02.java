@@ -51,13 +51,13 @@ public final class n02 extends jpc {
         int indexOfChild = ((ViewGroup) this.j1.getParent()).indexOfChild(this.j1);
         po4 b = e87Var.b();
         this.L1 = b;
-        this.b.addView(b, indexOfChild, n6f.c(-1.0f, -1));
+        this.b.addView(b, indexOfChild, o6f.c(-1.0f, -1));
         teb a = e87Var.a();
         this.M1 = a;
-        this.b.addView(a, indexOfChild, n6f.c(-1.0f, -1));
+        this.b.addView(a, indexOfChild, o6f.c(-1.0f, -1));
         teb c = e87Var.c();
         this.N1 = c;
-        this.b.addView(c, indexOfChild, n6f.c(-1.0f, -1));
+        this.b.addView(c, indexOfChild, o6f.c(-1.0f, -1));
         e87Var.e();
     }
 

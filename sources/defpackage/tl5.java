@@ -33,13 +33,13 @@ public final class tl5 extends FrameLayout {
         r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231616);
-        frameLayout.addView(imageView, n6f.e(56, 56, 49));
+        frameLayout.addView(imageView, o6f.e(56, 56, 49));
         TextView textView = new TextView(activity);
         r1c.X(textView, i2, k0cVar);
         textView.setText(wi6.M0(2131749025, null));
         textView.setGravity(17);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
-        addView(frameLayout, n6f.e(210, -2, 17));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
+        addView(frameLayout, o6f.e(210, -2, 17));
         pmcVar.setEmptyView(frameLayout);
     }
 

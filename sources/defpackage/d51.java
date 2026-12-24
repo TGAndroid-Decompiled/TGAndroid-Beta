@@ -35,7 +35,7 @@ public final class d51 extends FrameLayout {
         ad0Var.q(Z1);
         mf0Var.setRoundRadius(bm.M(16.0f));
         mf0Var.g(Z1, ad0Var);
-        addView(mf0Var, n6f.d(32, 32.0f, 19, 10.0f, 0.0f, 10.0f, 0.0f));
+        addView(mf0Var, o6f.d(32, 32.0f, 19, 10.0f, 0.0f, 10.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         this.d = linearLayout;
         linearLayout.setOrientation(1);
@@ -48,7 +48,7 @@ public final class d51 extends FrameLayout {
         joVar.setText(moc.r(Z1));
         r1c.U(joVar, p0c.A6, k0cVar);
         joVar.setEllipsizeByGradient(true);
-        linearLayout.addView(joVar, n6f.k(0.0f, 0.0f, 0.0f, 1.0f, -1, 17));
+        linearLayout.addView(joVar, o6f.k(0.0f, 0.0f, 0.0f, 1.0f, -1, 17));
         jo joVar2 = new jo(activity, false, false, false);
         this.f = joVar2;
         joVar2.n = false;
@@ -57,8 +57,8 @@ public final class d51 extends FrameLayout {
         joVar2.setText(wi6.M0(2131753686, null));
         r1c.U(joVar2, p0c.Re, k0cVar);
         joVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(joVar2, n6f.o(-1, 17));
-        addView(linearLayout, n6f.d(-2, -2.0f, 16, 52.0f, 0.0f, 49.0f, 0.0f));
+        linearLayout.addView(joVar2, o6f.o(-1, 17));
+        addView(linearLayout, o6f.d(-2, -2.0f, 16, 52.0f, 0.0f, 49.0f, 0.0f));
         ol2 ol2Var = new ol2(activity);
         this.h = ol2Var;
         ol2Var.getDrawable().r(true, true);
@@ -85,7 +85,7 @@ public final class d51 extends FrameLayout {
             i = 2131753684;
         }
         ol2Var.setText(wi6.M0(i, null));
-        addView(ol2Var, n6f.d(64, 28.0f, 21, 0.0f, 0.0f, 46.0f, 0.0f));
+        addView(ol2Var, o6f.d(64, 28.0f, 21, 0.0f, 0.0f, 46.0f, 0.0f));
         ImageView imageView = new ImageView(activity);
         this.n = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -97,7 +97,7 @@ public final class d51 extends FrameLayout {
         r1c.j(imageView, L, null, M3, k0cVar);
         r1c.s(imageView, p0c.Oe, k0cVar, PorterDuff.Mode.MULTIPLY);
         imageView.setOnClickListener(new c0(this, zv1Var, k0cVar, (byte) 11));
-        addView(imageView, n6f.d(32, 32.0f, 21, 8.0f, 0.0f, 6.0f, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, 21, 8.0f, 0.0f, 6.0f, 0.0f));
     }
 
     public final void a(int i, long j, long j2, String str) {

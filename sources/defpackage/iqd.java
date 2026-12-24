@@ -20,7 +20,7 @@ public final class iqd extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof iqd) {
             iqd iqdVar = (iqd) obj;
-            if (o9f.a(this.a, iqdVar.a) && o9f.a(this.b, iqdVar.b) && o9f.a(this.c, iqdVar.c) && this.d == iqdVar.d) {
+            if (p9f.a(this.a, iqdVar.a) && p9f.a(this.b, iqdVar.b) && p9f.a(this.c, iqdVar.c) && this.d == iqdVar.d) {
                 return true;
             }
             return false;
@@ -65,7 +65,7 @@ public final class iqd extends c4 {
     public final void writeToParcel(Parcel parcel, int i) {
         byte[] p;
         byte[] p2;
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         byte[] bArr = null;
         ste steVar = this.a;
         if (steVar == null) {
@@ -73,21 +73,21 @@ public final class iqd extends c4 {
         } else {
             p = steVar.p();
         }
-        ucf.c(parcel, 1, p);
+        vcf.c(parcel, 1, p);
         ste steVar2 = this.b;
         if (steVar2 == null) {
             p2 = null;
         } else {
             p2 = steVar2.p();
         }
-        ucf.c(parcel, 2, p2);
+        vcf.c(parcel, 2, p2);
         ste steVar3 = this.c;
         if (steVar3 != null) {
             bArr = steVar3.p();
         }
-        ucf.c(parcel, 3, bArr);
-        ucf.q(parcel, 4, 4);
+        vcf.c(parcel, 3, bArr);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

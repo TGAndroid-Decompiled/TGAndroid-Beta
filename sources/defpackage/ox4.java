@@ -209,7 +209,7 @@ public class ox4 extends TextureView implements TextureView.SurfaceTextureListen
         if (egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.n)) {
             c();
         } else {
-            gic.l(GLUtils.getEGLErrorString(this.r.eglGetError()), "eglMakeCurrent failed ");
+            xhc.l(GLUtils.getEGLErrorString(this.r.eglGetError()), "eglMakeCurrent failed ");
         }
     }
 

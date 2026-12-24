@@ -228,7 +228,7 @@ public abstract class ded {
                     }
                     i5 = i3 | i4;
                 }
-                udf.a(spannableStringBuilder, new StyleSpan(i5), i6, length);
+                vdf.a(spannableStringBuilder, new StyleSpan(i5), i6, length);
             } else {
                 i2 = 1;
             }
@@ -240,7 +240,7 @@ public abstract class ded {
             }
             if (xddVar.g) {
                 if (xddVar.g) {
-                    udf.a(spannableStringBuilder, new ForegroundColorSpan(xddVar.f), i6, length);
+                    vdf.a(spannableStringBuilder, new ForegroundColorSpan(xddVar.f), i6, length);
                 } else {
                     cub.b("Font color not defined");
                     return;
@@ -248,26 +248,26 @@ public abstract class ded {
             }
             if (xddVar.i) {
                 if (xddVar.i) {
-                    udf.a(spannableStringBuilder, new BackgroundColorSpan(xddVar.h), i6, length);
+                    vdf.a(spannableStringBuilder, new BackgroundColorSpan(xddVar.h), i6, length);
                 } else {
                     cub.b("Background color not defined.");
                     return;
                 }
             }
             if (xddVar.e != null) {
-                udf.a(spannableStringBuilder, new TypefaceSpan(xddVar.e), i6, length);
+                vdf.a(spannableStringBuilder, new TypefaceSpan(xddVar.e), i6, length);
             }
             int i16 = xddVar.n;
             if (i16 != 1) {
                 if (i16 != 2) {
                     if (i16 == 3) {
-                        udf.a(spannableStringBuilder, new RelativeSizeSpan(xddVar.o / 100.0f), i6, length);
+                        vdf.a(spannableStringBuilder, new RelativeSizeSpan(xddVar.o / 100.0f), i6, length);
                     }
                 } else {
-                    udf.a(spannableStringBuilder, new RelativeSizeSpan(xddVar.o), i6, length);
+                    vdf.a(spannableStringBuilder, new RelativeSizeSpan(xddVar.o), i6, length);
                 }
             } else {
-                udf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) xddVar.o, true), i6, length);
+                vdf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) xddVar.o, true), i6, length);
             }
             if (xddVar.q) {
                 spannableStringBuilder.setSpan(new Object(), i6, length, 33);
@@ -396,7 +396,7 @@ public abstract class ded {
                             String substring = str2.substring(i5, i4);
                             if (!substring.trim().isEmpty()) {
                                 String trim = substring.trim();
-                                uaf.f(!trim.isEmpty());
+                                vaf.f(!trim.isEmpty());
                                 String str4 = spc.a;
                                 String str5 = trim.split("[ \\.]", 2)[0];
                                 str5.getClass();
@@ -487,7 +487,7 @@ public abstract class ded {
                                         } else if (!z2) {
                                             int length = spannableStringBuilder.length();
                                             String trim2 = substring.trim();
-                                            uaf.f(!trim2.isEmpty());
+                                            vaf.f(!trim2.isEmpty());
                                             int indexOf2 = trim2.indexOf(" ");
                                             if (indexOf2 == -1) {
                                                 c3 = 0;

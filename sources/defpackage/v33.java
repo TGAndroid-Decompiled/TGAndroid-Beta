@@ -108,7 +108,7 @@ public final class v33 extends ai9 {
                     imageView.setAutoRepeat(true);
                     imageView.f(2131624327, 112, 112, null);
                     imageView.d();
-                    u1Var.addView(imageView, n6f.t(112, 112, 49, 0, 24, 0, 0));
+                    u1Var.addView(imageView, o6f.t(112, 112, 49, 0, 24, 0, 0));
                     TextView textView = new TextView(context);
                     textView.setTypeface(bm.o());
                     if (z) {
@@ -119,7 +119,7 @@ public final class v33 extends ai9 {
                     textView.setText(a0);
                     textView.setTextSize(1, 20.0f);
                     r1c.X(textView, p0c.A6, null);
-                    u1Var.addView(textView, n6f.t(-2, -2, 1, 0, 14, 0, 7));
+                    u1Var.addView(textView, o6f.t(-2, -2, 1, 0, 14, 0, 7));
                     TextView textView2 = new TextView(context);
                     textView2.setTextSize(1, 14.0f);
                     textView2.setGravity(1);
@@ -131,7 +131,7 @@ public final class v33 extends ai9 {
                     }
                     textView2.setText(a02);
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-                    u1Var.addView(textView2, n6f.t(-2, -2, 1, 28, 0, 28, 17));
+                    u1Var.addView(textView2, o6f.t(-2, -2, 1, 28, 0, 28, 17));
                     frameLayout = u1Var;
                 } else {
                     frameLayout = new xj5(context, 1, 0, false);

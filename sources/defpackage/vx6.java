@@ -291,7 +291,7 @@ public final class vx6 implements Runnable {
                 linearLayout.removeAllViews();
                 String lowerCase3 = ((EditTextBoldCursor) this.d).getText().toString().trim().toLowerCase();
                 HashSet hashSet2 = new HashSet();
-                ArrayList n = aic.n();
+                ArrayList n = bic.n();
                 if (lowerCase3.isEmpty()) {
                     ArrayList arrayList6 = new ArrayList();
                     arrayList6.add(str7);
@@ -310,7 +310,7 @@ public final class vx6 implements Runnable {
                     } else {
                         str2 = null;
                     }
-                    ArrayList o = aic.o(str2);
+                    ArrayList o = bic.o(str2);
                     int size4 = o.size();
                     int i11 = 0;
                     while (i11 < size4) {
@@ -340,12 +340,12 @@ public final class vx6 implements Runnable {
                             str3 = str9;
                             arrayList = arrayList8;
                         }
-                        d9f.a(g16Var, linearLayout, k0cVar, str3, H0, z11, hashSet, str7, nv7Var);
+                        e9f.a(g16Var, linearLayout, k0cVar, str3, H0, z11, hashSet, str7, nv7Var);
                         hashSet2.add(str3);
                         arrayList6 = arrayList;
                     }
                     if (!arrayList6.isEmpty()) {
-                        linearLayout.addView(new l8(linearLayout.getContext(), k0cVar), n6f.o(-1, 8));
+                        linearLayout.addView(new l8(linearLayout.getContext(), k0cVar), o6f.o(-1, 8));
                     }
                 }
                 int size6 = n.size();
@@ -376,7 +376,7 @@ public final class vx6 implements Runnable {
                                 }
                             }
                         }
-                        d9f.a(g16Var, linearLayout, k0cVar, shcVar3.a, shcVar3.b, z11, hashSet, str7, nv7Var);
+                        e9f.a(g16Var, linearLayout, k0cVar, shcVar3.a, shcVar3.b, z11, hashSet, str7, nv7Var);
                     }
                 }
                 return;

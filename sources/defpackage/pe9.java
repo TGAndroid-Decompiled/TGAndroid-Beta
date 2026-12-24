@@ -80,13 +80,13 @@ public final class pe9 extends FrameLayout {
         he9Var.l(new je9(this, cc6Var));
         he9Var.setVerticalScrollBarEnabled(true);
         he9Var.setAlpha(0.0f);
-        addView(he9Var, n6f.c(-1.0f, -1));
+        addView(he9Var, o6f.c(-1.0f, -1));
         ke9 ke9Var = new ke9(this, context, k0cVar);
         this.h = ke9Var;
         ke9Var.e(p0c.A8, p0c.c6, -1);
         ke9Var.setIsSingleCell(true);
         ke9Var.setItemsCount(this.a);
-        addView(ke9Var, n6f.c(-1.0f, -1));
+        addView(ke9Var, o6f.c(-1.0f, -1));
         if (reaction != null && (reaction instanceof TLRPC.TL_reactionCustomEmoji) && !pk7.u1(i).P3()) {
             arrayList.clear();
             arrayList.add(vf9.d(reaction));

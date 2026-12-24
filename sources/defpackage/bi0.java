@@ -63,7 +63,7 @@ public abstract class bi0 {
         } else {
             z = true;
         }
-        uaf.f(z);
+        vaf.f(z);
         this.g = vq8Var;
         this.h = bd3Var;
         y4c y4cVar = this.f;
@@ -117,7 +117,7 @@ public abstract class bi0 {
             ce3 ce3Var = (ce3) de3Var.d.get(b);
             if (ce3Var != null) {
                 HashMap hashMap = ce3Var.b;
-                uaf.p(hashMap.containsKey(b));
+                vaf.p(hashMap.containsKey(b));
                 be3 be3Var = (be3) hashMap.get(b);
                 be3Var.getClass();
                 be3Var.x = false;

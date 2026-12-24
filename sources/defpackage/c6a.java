@@ -52,11 +52,11 @@ public abstract class c6a extends IntentService {
         }
         super.onCreate();
         this.e = new b6a(this);
-        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || cdf.a(this, "com.google.android.googlequicksearchbox"))) {
+        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || ddf.a(this, "com.google.android.googlequicksearchbox"))) {
             bindService(this.c, this.e, 1);
         }
         this.f = new b6a(this);
-        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || cdf.a(this, "com.google.android.apps.assistant"))) {
+        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || ddf.a(this, "com.google.android.apps.assistant"))) {
             bindService(this.d, this.f, 1);
         }
         if (Build.VERSION.SDK_INT >= 26) {

@@ -11,13 +11,13 @@ public final class bg0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         int i2 = this.a;
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        ucf.l(parcel, 3, this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 3, this.b);
+        vcf.l(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.s(parcel, r);
     }
 }

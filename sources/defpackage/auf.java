@@ -1,10 +1,10 @@
 package defpackage;
 public final class auf {
-    public final oof a;
+    public final pof a;
     public final qvf b;
 
     public auf(awb awbVar) {
-        this.a = (oof) awbVar.b;
+        this.a = (pof) awbVar.b;
         this.b = (qvf) awbVar.c;
     }
 }

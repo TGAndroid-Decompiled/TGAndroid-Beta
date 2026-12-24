@@ -18,12 +18,12 @@ public final class vk6 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
-        ucf.q(parcel, 2, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.c ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

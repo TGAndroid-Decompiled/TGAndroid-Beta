@@ -12,7 +12,7 @@ public final class a1e extends jyd {
     @Override
     public final Object get(int i) {
         h1e h1eVar = this.c;
-        ojf.a(i, h1eVar.e);
+        pjf.a(i, h1eVar.e);
         Object[] objArr = h1eVar.d;
         int i2 = i << 1;
         Object obj = objArr[i2];

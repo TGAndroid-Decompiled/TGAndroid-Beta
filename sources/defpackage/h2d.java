@@ -89,21 +89,21 @@ public final class h2d implements nn7 {
         String str2 = this.b;
         switch (c) {
             case 0:
-                Integer f = o4f.f(str2);
+                Integer f = p4f.f(str2);
                 if (f != null) {
                     v07Var.p = f;
                     return;
                 }
                 return;
             case 1:
-                Integer f2 = o4f.f(str2);
+                Integer f2 = p4f.f(str2);
                 if (f2 != null) {
                     v07Var.E = f2;
                     return;
                 }
                 return;
             case 2:
-                Integer f3 = o4f.f(str2);
+                Integer f3 = p4f.f(str2);
                 if (f3 != null) {
                     v07Var.o = f3;
                     return;
@@ -125,7 +125,7 @@ public final class h2d implements nn7 {
                 v07Var.C = str2;
                 return;
             case '\b':
-                Integer f4 = o4f.f(str2);
+                Integer f4 = p4f.f(str2);
                 if (f4 != null) {
                     v07Var.D = f4;
                     return;

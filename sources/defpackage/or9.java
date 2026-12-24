@@ -31,7 +31,7 @@ public final class or9 extends ImageView implements h0c {
             setImageResource(i);
         }
         setScaleType(ImageView.ScaleType.CENTER);
-        bdf.a(this);
+        cdf.a(this);
         updateColors();
     }
 

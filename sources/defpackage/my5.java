@@ -24,7 +24,7 @@ public abstract class my5 {
         if (obj != null) {
             return;
         }
-        hed.f(str);
+        hed.e(str);
     }
 
     public static int b(long j) {

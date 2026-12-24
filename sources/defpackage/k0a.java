@@ -53,7 +53,7 @@ public final class k0a extends e74 {
         }
         TextureView textureView = new TextureView(context);
         this.w0 = textureView;
-        addView(textureView, n6f.c(-1.0f, -1));
+        addView(textureView, o6f.c(-1.0f, -1));
         this.u0 = new gn(this, 0L, 500L, a73Var);
         k();
         setWillNotDraw(false);

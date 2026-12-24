@@ -63,7 +63,7 @@ public final class n43 extends sz0 {
         } else {
             i = 0;
         }
-        viewGroup.addView(textView, n6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, i + 12));
+        viewGroup.addView(textView, o6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, i + 12));
         textView.setOnClickListener(new cd1(this, peer, (byte) 26));
         if (z2) {
             l61 l61Var = new l61(this.H0, context, false);
@@ -71,7 +71,7 @@ public final class n43 extends sz0 {
             l61Var.d.x(bm.o());
             l61Var.i(wi6.M0(2131748469, null), false, true);
             l61Var.setOnClickListener(new fp0(this, context, l61Var, j, (byte) 1));
-            this.b.addView(l61Var, n6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
+            this.b.addView(l61Var, o6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
         }
         bi9 bi9Var = this.j1;
         int i4 = this.s0;
@@ -126,7 +126,7 @@ public final class n43 extends sz0 {
             sz0Var.W1 = true;
             l61 l61Var = new l61(n83Var, context, true);
             l61Var.i(wi6.M0(2131748471, null), false, true);
-            sz0Var.b.addView(l61Var, n6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, (z ? 52 : 0) + 12));
+            sz0Var.b.addView(l61Var, o6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, (z ? 52 : 0) + 12));
             l61Var.setOnClickListener(new u81(sz0Var, co9Var, l61Var));
             if (z) {
                 l61 l61Var2 = new l61(n83Var, context, false);
@@ -135,7 +135,7 @@ public final class n43 extends sz0 {
                 l61Var2.i(wi6.M0(2131748469, null), false, true);
                 sz0Var = this;
                 l61Var2.setOnClickListener(new ve(this, context, i, n83Var, l61Var2, tLMethod_phone_getGroupCallStreamRtmpUrl, (byte) 3));
-                sz0Var.b.addView(l61Var2, n6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
+                sz0Var.b.addView(l61Var2, o6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
             }
         }
         qe3 qe3Var = new qe3();

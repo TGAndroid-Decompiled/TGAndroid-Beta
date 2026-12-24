@@ -45,24 +45,24 @@ public final class pd7 extends FrameLayout implements h0c {
         po4Var.e(p0c.A8, p0c.c6, -1);
         po4Var.setViewType(13);
         po4Var.setIsSingleCell(false);
-        addView(po4Var, n6f.c(-1.0f, -2));
+        addView(po4Var, o6f.c(-1.0f, -2));
         xxa xxaVar = new xxa(context);
         this.e = xxaVar;
         xxaVar.setTextSize(16);
         xxaVar.setEllipsizeByGradient(true);
         xxaVar.setRightPadding(bm.M(62.0f));
-        addView(xxaVar, n6f.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
+        addView(xxaVar, o6f.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
         sd0 sd0Var = new sd0(context, false);
         this.d = sd0Var;
         sd0Var.setStyle(11);
         sd0Var.setAvatarsTextSize(bm.M(22.0f));
-        addView(sd0Var, n6f.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(sd0Var, o6f.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
         r1c.W(xxaVar, p0c.y8, null);
         TLMethod_messages_getMessageReadParticipants tLMethod_messages_getMessageReadParticipants = new TLMethod_messages_getMessageReadParticipants();
         tLMethod_messages_getMessageReadParticipants.msg_id = fc7Var.i1();
         tLMethod_messages_getMessageReadParticipants.peer = pk7.u1(i).l1(fc7.E0(fc7Var.k));
         ImageView imageView = new ImageView(context);
-        addView(imageView, n6f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
         if (z) {
             i2 = 2131232312;
         } else {

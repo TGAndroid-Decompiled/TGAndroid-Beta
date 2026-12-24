@@ -224,7 +224,7 @@ public final class ez extends FrameLayout implements h0c {
             int i11 = i3 - i;
             int measuredWidth2 = ((((i11 - i10) - gzVar.d) - hzVar.d.getMeasuredWidth()) / 2) + i10;
             if (hzVar.g(rect) && rect.width() < i11) {
-                measuredWidth2 = t7f.b(rect.centerX() - (hzVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i11 - hzVar.d.getMeasuredWidth()));
+                measuredWidth2 = u7f.b(rect.centerX() - (hzVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i11 - hzVar.d.getMeasuredWidth()));
             }
             d22 d22Var2 = hzVar.d;
             d22Var2.layout(measuredWidth2, measuredHeight, d22Var2.getMeasuredWidth() + measuredWidth2, hzVar.d.getMeasuredHeight() + measuredHeight);

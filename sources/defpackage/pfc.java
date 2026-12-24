@@ -90,7 +90,7 @@ public final class pfc implements Runnable {
                 ehc.a(bt1Var.getContext(), bt1Var.d);
                 return;
             case 3:
-                ((aic) this.c).K(((bt1) this.b).b, false, false);
+                ((bic) this.c).K(((bt1) this.b).b, false, false);
                 return;
             case 4:
                 ((TwoStepVerificationActivity) this.b).j0((TLMethod_account_updatePasswordSettings) this.c);

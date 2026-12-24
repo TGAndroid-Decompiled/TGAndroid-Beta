@@ -37,7 +37,7 @@ public final class q14 extends LinearLayout {
     }
 
     public final void a(RectF rectF, int i) {
-        View childAt = getChildAt(t7f.b(i, 0, getChildCount() - 1));
+        View childAt = getChildAt(u7f.b(i, 0, getChildCount() - 1));
         if (childAt == null) {
             return;
         }

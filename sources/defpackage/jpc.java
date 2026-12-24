@@ -85,7 +85,7 @@ public abstract class jpc extends ry0 {
         ipcVar.y = true;
         ipcVar.updateColors();
         ipcVar.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-        frameLayout.addView(ipcVar, n6f.d(-1, 48.0f, 51, 7.0f, 7.0f, 7.0f, 7.0f));
+        frameLayout.addView(ipcVar, o6f.d(-1, 48.0f, 51, 7.0f, 7.0f, 7.0f, 7.0f));
         po4 po4Var = new po4(context, null);
         this.q1 = po4Var;
         po4Var.setViewType(6);
@@ -93,7 +93,7 @@ public abstract class jpc extends ry0 {
         po4Var.setUseHeaderOffset(true);
         teb tebVar = new teb(context, po4Var, 1, null);
         this.p1 = tebVar;
-        tebVar.addView(po4Var, 0, n6f.d(-1, -1.0f, 0, 0.0f, 2.0f, 0.0f, 0.0f));
+        tebVar.addView(po4Var, 0, o6f.d(-1, -1.0f, 0, 0.0f, 2.0f, 0.0f, 0.0f));
         String M0 = wi6.M0(2131747764, null);
         j1b j1bVar = tebVar.d;
         j1bVar.setText(M0);
@@ -112,7 +112,7 @@ public abstract class jpc extends ry0 {
         ud6Var.setTag(Integer.valueOf(i7));
         r1c.X(ud6Var, i7, k0cVar2);
         tebVar.H = i8;
-        this.b.addView(tebVar, n6f.d(-1, -1.0f, 51, 0.0f, 62.0f, 0.0f, 0.0f));
+        this.b.addView(tebVar, o6f.d(-1, -1.0f, 51, 0.0f, 62.0f, 0.0f, 0.0f));
         r6a r6aVar = new r6a(this, context, k0cVar, (byte) 7);
         this.j1 = r6aVar;
         r6aVar.setOverScrollMode(2);
@@ -128,7 +128,7 @@ public abstract class jpc extends ry0 {
         r6aVar.setLayoutManager(qh4Var);
         r6aVar.setHorizontalScrollBarEnabled(false);
         r6aVar.setVerticalScrollBarEnabled(false);
-        this.b.addView(r6aVar, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(r6aVar, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         r6aVar.setOnScrollListener(new kab(this, (byte) 12));
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.i1(), 51);
         layoutParams.topMargin = bm.M(58.0f);
@@ -137,7 +137,7 @@ public abstract class jpc extends ry0 {
         view.setAlpha(0.0f);
         view.setTag(1);
         this.b.addView(view, layoutParams);
-        this.b.addView(frameLayout, n6f.e(-1, 58, 51));
+        this.b.addView(frameLayout, o6f.e(-1, 58, 51));
         D0(0.0f);
         r6aVar.setEmptyView(tebVar);
         r6aVar.X1 = true;
@@ -294,7 +294,7 @@ public abstract class jpc extends ry0 {
             textView2.setGravity(i | 16);
             this.h1.setEllipsize(TextUtils.TruncateAt.END);
             TextView textView3 = this.h1;
-            FrameLayout.LayoutParams d = n6f.d(-1, 36.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f);
+            FrameLayout.LayoutParams d = o6f.d(-1, 36.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f);
             FrameLayout frameLayout = this.i1;
             frameLayout.addView(textView3, d);
             ((FrameLayout.LayoutParams) this.r1.getLayoutParams()).topMargin = bm.M(30.0f);

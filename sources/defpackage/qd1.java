@@ -383,7 +383,7 @@ public final class qd1 {
                     }
                 }
             });
-            this.a.U().addView(this.e, n6f.c(-1.0f, -1));
+            this.a.U().addView(this.e, o6f.c(-1.0f, -1));
         }
         this.e.setVisibility(0);
         p1Var.run();

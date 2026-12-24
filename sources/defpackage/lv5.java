@@ -34,7 +34,7 @@ public abstract class lv5 extends fv5 implements List, RandomAccess, j$.util.Lis
             return c;
         }
         Object[] array2 = collection.toArray();
-        i9f.a(array2.length, array2);
+        j9f.a(array2.length, array2);
         return o(array2.length, array2);
     }
 
@@ -43,25 +43,25 @@ public abstract class lv5 extends fv5 implements List, RandomAccess, j$.util.Lis
             return gk9.e;
         }
         Object[] objArr2 = (Object[]) objArr.clone();
-        i9f.a(objArr2.length, objArr2);
+        j9f.a(objArr2.length, objArr2);
         return o(objArr2.length, objArr2);
     }
 
     public static gk9 t(Long l, Long l2, Long l3, Long l4, Long l5) {
         Object[] objArr = {l, l2, l3, l4, l5};
-        i9f.a(5, objArr);
+        j9f.a(5, objArr);
         return o(5, objArr);
     }
 
     public static gk9 u(Object obj) {
         Object[] objArr = {obj};
-        i9f.a(1, objArr);
+        j9f.a(1, objArr);
         return o(1, objArr);
     }
 
     public static gk9 v(Object obj, Object obj2) {
         Object[] objArr = {obj, obj2};
-        i9f.a(2, objArr);
+        j9f.a(2, objArr);
         return o(2, objArr);
     }
 
@@ -80,7 +80,7 @@ public abstract class lv5 extends fv5 implements List, RandomAccess, j$.util.Lis
             list2 = arrayList;
         }
         Object[] array = list2.toArray();
-        i9f.a(array.length, array);
+        j9f.a(array.length, array);
         Arrays.sort(array, comparator);
         return o(array.length, array);
     }
@@ -112,14 +112,14 @@ public abstract class lv5 extends fv5 implements List, RandomAccess, j$.util.Lis
                 if (size == list.size()) {
                     if (list instanceof RandomAccess) {
                         for (int i = 0; i < size; i++) {
-                            if (n9f.a(get(i), list.get(i))) {
+                            if (o9f.a(get(i), list.get(i))) {
                             }
                         }
                     } else {
                         Iterator it = list.iterator();
                         for (Object obj2 : this) {
                             if (it.hasNext()) {
-                                if (!n9f.a(obj2, it.next())) {
+                                if (!o9f.a(obj2, it.next())) {
                                 }
                             }
                         }
@@ -204,7 +204,7 @@ public abstract class lv5 extends fv5 implements List, RandomAccess, j$.util.Lis
 
     @Override
     public final jv5 listIterator(int i) {
-        uaf.m(i, size());
+        vaf.m(i, size());
         if (isEmpty()) {
             return b;
         }
@@ -223,7 +223,7 @@ public abstract class lv5 extends fv5 implements List, RandomAccess, j$.util.Lis
 
     @Override
     public lv5 subList(int i, int i2) {
-        uaf.n(i, i2, size());
+        vaf.n(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;

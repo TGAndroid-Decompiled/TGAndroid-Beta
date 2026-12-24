@@ -12,10 +12,10 @@ public final class i64 {
                 this.b = bArr;
                 return;
             }
-            hed.f("bytes is null");
+            hed.e("bytes is null");
             throw null;
         }
-        hed.f("encoding is null");
+        hed.e("encoding is null");
         throw null;
     }
 

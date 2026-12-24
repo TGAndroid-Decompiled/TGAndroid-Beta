@@ -412,7 +412,7 @@ public abstract class syc {
         textView.setTextSize(1, 15.0f);
         textView.setText("Please only change these settings if you know exactly what they do.");
         r1c.X(textView, p0c.d5, null);
-        k.addView(textView, n6f.k(16.0f, 8.0f, 16.0f, 8.0f, -1, -2));
+        k.addView(textView, o6f.k(16.0f, 8.0f, 16.0f, 8.0f, -1, -2));
         final kxb kxbVar = new kxb(activity);
         kxbVar.f("Force TCP", e1.getBoolean("dbg_force_tcp_in_calls", false), false);
         kxbVar.setOnClickListener(new View.OnClickListener() {
@@ -573,7 +573,7 @@ public abstract class syc {
         view.e = 0;
         view.a = BitmapFactory.decodeResource(view.getResources(), 2131231466).extractAlpha();
         view.b = BitmapFactory.decodeResource(view.getResources(), 2131231465).extractAlpha();
-        k.addView((View) view, n6f.t(-2, -2, 1, 0, 16, 0, 0));
+        k.addView((View) view, o6f.t(-2, -2, 1, 0, 16, 0, 0));
         final LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
         f20 f20Var = new f20((byte) 17);
@@ -640,7 +640,7 @@ public abstract class syc {
             i3++;
             i2 = 1;
         }
-        k.addView(linearLayout, n6f.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
+        k.addView(linearLayout, o6f.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
         linearLayout.setVisibility(8);
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
         editTextBoldCursor.setHint(wi6.M0(2131742880, null));
@@ -652,14 +652,14 @@ public abstract class syc {
         editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
         editTextBoldCursor.setTextSize(1, 18.0f);
         editTextBoldCursor.setVisibility(8);
-        k.addView(editTextBoldCursor, n6f.k(8.0f, 8.0f, 8.0f, 0.0f, -1, -2));
+        k.addView(editTextBoldCursor, o6f.k(8.0f, 8.0f, 8.0f, 0.0f, -1, -2));
         final boolean[] zArr = {true};
         final dj2 dj2Var2 = new dj2(activity, 1);
         sub subVar = new sub(zArr, dj2Var2, (byte) 17);
         dj2Var2.e(wi6.M0(2131752579, null), null, true, false, false);
         dj2Var2.setClipToPadding(false);
         dj2Var2.setOnClickListener(subVar);
-        k.addView(dj2Var2, n6f.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
+        k.addView(dj2Var2, o6f.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
         final TextView textView2 = new TextView(activity);
         textView2.setTextSize(2, 14.0f);
         vu8.y(textView2, p0c.l5, null, null, 2131752578);

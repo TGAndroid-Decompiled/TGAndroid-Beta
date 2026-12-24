@@ -17,7 +17,7 @@ public final class cf1 {
         long j;
         boolean z;
         int i;
-        int b = lcf.b(vl0Var);
+        int b = mcf.b(vl0Var);
         if (vl0Var != null) {
             j = vl0Var.a;
         } else {

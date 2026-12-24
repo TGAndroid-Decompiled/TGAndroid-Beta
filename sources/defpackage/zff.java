@@ -1,20 +1,17 @@
 package defpackage;
-public interface zff {
-    boolean a(Object obj);
+public final class zff implements m08 {
+    public static final zff a = new Object();
 
-    void b(Object obj);
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
-
-    void d(p6f p6fVar, p6f p6fVar2);
-
-    boolean e(p6f p6fVar, p6f p6fVar2);
-
-    int f(p6f p6fVar);
-
-    void g(Object obj, dgd dgdVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

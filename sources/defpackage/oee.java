@@ -11,14 +11,14 @@ public final class oee implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        z3f z3fVar = (z3f) obj;
+        a4f a4fVar = (a4f) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, z3fVar.a);
-        n08Var.a(c, z3fVar.b);
-        n08Var.a(d, z3fVar.c);
-        n08Var.a(e, z3fVar.d);
-        n08Var.a(f, z3fVar.e);
-        n08Var.a(g, z3fVar.f);
-        n08Var.a(h, z3fVar.g);
+        n08Var.a(b, a4fVar.a);
+        n08Var.a(c, a4fVar.b);
+        n08Var.a(d, a4fVar.c);
+        n08Var.a(e, a4fVar.d);
+        n08Var.a(f, a4fVar.e);
+        n08Var.a(g, a4fVar.f);
+        n08Var.a(h, a4fVar.g);
     }
 }

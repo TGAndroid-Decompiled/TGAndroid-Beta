@@ -19,21 +19,21 @@ public final class a1d extends FrameLayout {
         setWillNotDraw(true);
         z0d z0dVar = new z0d(activity, dxcVar);
         this.b = z0dVar;
-        addView(z0dVar, n6f.a(53.5f, 53.5f, 1));
+        addView(z0dVar, o6f.a(53.5f, 53.5f, 1));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setGravity(1);
         textView.setTextSize(1, 11.0f);
         textView.setTextColor(-1);
         textView.setImportantForAccessibility(2);
-        addView(textView, n6f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        addView(textView, o6f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
         TextView textView2 = new TextView(activity);
         this.e = textView2;
         textView2.setGravity(1);
         textView2.setTextSize(1, 11.0f);
         textView2.setTextColor(-1);
         textView2.setImportantForAccessibility(2);
-        addView(textView2, n6f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
         textView.setVisibility(8);
         textView2.setVisibility(8);
     }
@@ -59,7 +59,7 @@ public final class a1d extends FrameLayout {
         z0dVar.a(i3, z, false);
         z0dVar.setAlpha(0.0f);
         z0dVar.setOnBtnClickedListener(this.b.y);
-        addView(z0dVar, n6f.a(53.5f, 53.5f, 1));
+        addView(z0dVar, o6f.a(53.5f, 53.5f, 1));
         z0d z0dVar2 = this.b;
         this.b = z0dVar;
         z0dVar.animate().alpha(1.0f).setDuration(250L).start();

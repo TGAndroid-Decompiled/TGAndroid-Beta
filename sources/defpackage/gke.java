@@ -1,42 +1,42 @@
 package defpackage;
-public final class gke extends p6f {
+public final class gke extends q6f {
     private static final gke zzd;
-    private static volatile fff zze;
-    private m8f zzc = wff.d;
+    private static volatile gff zze;
+    private n8f zzc = xff.d;
 
     static {
         gke gkeVar = new gke();
         zzd = gkeVar;
-        p6f.g(gke.class, gkeVar);
+        q6f.g(gke.class, gkeVar);
     }
 
     @Override
     public final Object d(int i) {
-        fff fffVar;
+        gff gffVar;
         switch (ple.a[i - 1]) {
             case 1:
                 return new gke();
             case 2:
-                return new l6f(zzd);
+                return new m6f(zzd);
             case 3:
-                return new uff(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", yke.class});
+                return new vff(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", yke.class});
             case 4:
                 return zzd;
             case 5:
-                fff fffVar2 = zze;
-                if (fffVar2 == null) {
+                gff gffVar2 = zze;
+                if (gffVar2 == null) {
                     synchronized (gke.class) {
-                        fff fffVar3 = zze;
-                        fffVar = fffVar3;
-                        if (fffVar3 == null) {
+                        gff gffVar3 = zze;
+                        gffVar = gffVar3;
+                        if (gffVar3 == null) {
                             ?? obj = new Object();
                             zze = obj;
-                            fffVar = obj;
+                            gffVar = obj;
                         }
                     }
-                    return fffVar;
+                    return gffVar;
                 }
-                return fffVar2;
+                return gffVar2;
             case 6:
                 return (byte) 1;
             case 7:

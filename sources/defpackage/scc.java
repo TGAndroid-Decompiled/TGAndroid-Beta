@@ -367,7 +367,7 @@ public class scc extends e implements tw7, k02, pq6 {
             deVar.U = wi6.M0(2131751453, null);
         }
         alertDialog$Builder.j(wi6.M0(2131751554, null), new mu(this, hashSet, arrayList, runnable, (byte) 27));
-        alertDialog$Builder.g(wi6.M0(2131752564, null), new cub((byte) 23));
+        alertDialog$Builder.g(wi6.M0(2131752564, null), new cub((byte) 24));
         deVar.show();
         TextView textView = (TextView) deVar.d(-1);
         if (textView != null) {
@@ -736,7 +736,7 @@ public class scc extends e implements tw7, k02, pq6 {
             if (this.Q0.getParent() != null) {
                 ((ViewGroup) this.Q0.getParent()).removeView(this.Q0);
             }
-            this.parentLayout.getOverlayContainerView().addView(this.Q0, n6f.c(-1.0f, -1));
+            this.parentLayout.getOverlayContainerView().addView(this.Q0, o6f.c(-1.0f, -1));
         }
         zv1 zv1Var = new zv1(j47.k(j2, "chat_id"));
         TLRPC.TL_forumTopic tL_forumTopic2 = ii3Var.N;
@@ -1150,7 +1150,7 @@ public class scc extends e implements tw7, k02, pq6 {
         }
         z92Var3.b = z3;
         z92Var3.setClipChildren(false);
-        this.actionBar.addView(this.f, 0, n6f.d(-2, -1.0f, 51, 56.0f, 0.0f, 86.0f, 0.0f));
+        this.actionBar.addView(this.f, 0, o6f.d(-2, -1.0f, 51, 56.0f, 0.0f, 86.0f, 0.0f));
         if (!this.u0) {
             this.f.getAvatarImageView().setOnClickListener(new h6(this, (byte) 17));
         }
@@ -1218,7 +1218,7 @@ public class scc extends e implements tw7, k02, pq6 {
         ybc ybcVar = new ybc(this, rccVar);
         this.P = ybcVar;
         ybcVar.h(this.O);
-        this.d.addView(this.O, n6f.c(-1.0f, -1));
+        this.d.addView(this.O, o6f.c(-1.0f, -1));
         ((ViewGroup.MarginLayoutParams) this.O.getLayoutParams()).topMargin = -bm.M(100.0f);
         wt4 wt4Var = new wt4(this.resourceProvider, getParentActivity(), false);
         this.h = wt4Var;
@@ -1297,7 +1297,7 @@ public class scc extends e implements tw7, k02, pq6 {
         } else {
             f3 = 72.0f;
         }
-        wacVar.addView(textView, n6f.d(-2, -2.0f, 81, f2, 0.0f, f3, 32.0f));
+        wacVar.addView(textView, o6f.d(-2, -2.0f, 81, f2, 0.0f, f3, 32.0f));
         this.n = wacVar;
         textView.setAlpha(0.0f);
         o42 o42Var = new o42(this, context, po4Var);
@@ -1317,13 +1317,13 @@ public class scc extends e implements tw7, k02, pq6 {
         anc ancVar = new anc(context);
         this.M = ancVar;
         this.p0.addView(ancVar);
-        this.d.addView(this.p0, n6f.e(-1, 51, 80));
+        this.d.addView(this.p0, o6f.e(-1, 51, 80));
         this.M.setOnClickListener(new zbc(this));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.o0 = radialProgressView;
         radialProgressView.setSize(bm.M(22.0f));
         this.o0.setVisibility(4);
-        this.p0.addView(this.o0, n6f.e(30, 30, 17));
+        this.p0.addView(this.o0, o6f.e(30, 30, 17));
         ImageView imageView = new ImageView(context);
         this.X0 = imageView;
         imageView.setImageResource(2131231996);
@@ -1333,7 +1333,7 @@ public class scc extends e implements tw7, k02, pq6 {
         imageView2.setBackground(g0c.c(null, g0c.b(getThemedColor(i4))));
         r1c.s(this.X0, i4, getResourceProvider(), PorterDuff.Mode.MULTIPLY);
         this.X0.setScaleType(ImageView.ScaleType.CENTER);
-        this.p0.addView(this.X0, n6f.d(36, 36.0f, 53, 0.0f, 6.0f, 2.0f, 0.0f));
+        this.p0.addView(this.X0, o6f.d(36, 36.0f, 53, 0.0f, 6.0f, 2.0f, 0.0f));
         this.X0.setOnClickListener(new View.OnClickListener(this) {
             public final scc b;
 
@@ -1378,12 +1378,12 @@ public class scc extends e implements tw7, k02, pq6 {
         lnb lnbVar = new lnb((byte) 3, context, this);
         this.e = lnbVar;
         if (this.N0 == null) {
-            this.d.addView(lnbVar, n6f.e(-1, -1, 119));
+            this.d.addView(lnbVar, o6f.e(-1, -1, 119));
         }
         occ occVar = new occ(this, context);
         this.s0 = occVar;
         occVar.setVisibility(8);
-        this.e.addView(this.s0, n6f.d(-1, -1.0f, 119, 0.0f, 44.0f, 0.0f, 0.0f));
+        this.e.addView(this.s0, o6f.d(-1, -1.0f, 119, 0.0f, 44.0f, 0.0f, 0.0f));
         occ occVar2 = this.s0;
         int i5 = p0c.X5;
         r1c.h(i5, getResourceProvider(), occVar2);
@@ -1396,12 +1396,12 @@ public class scc extends e implements tw7, k02, pq6 {
         vu8.s(c2, bm.M(24.0f), 7.0f);
         this.V0.setBlurredBackground(c2);
         this.V0.setOnAnimatedHeightChangedListener(new ns4(this, (byte) 1));
-        this.d.addView(this.V0, n6f.d(-1, -2.0f, 48, 0.0f, -14.0f, 0.0f, 0.0f));
+        this.d.addView(this.V0, o6f.d(-1, -2.0f, 48, 0.0f, -14.0f, 0.0f, 0.0f));
         TLRPC.Chat f4 = f();
         if (f4 != null) {
             p02 p02Var = new p02(this, f4);
             this.S0 = p02Var;
-            this.V0.addView(p02Var.b(), n6f.o(-1, 40));
+            this.V0.addView(p02Var.b(), o6f.o(-1, 40));
             this.V0.i(3, this.S0.b());
             this.V0.h(this.S0.b());
             p02 p02Var2 = this.S0;
@@ -1424,7 +1424,7 @@ public class scc extends e implements tw7, k02, pq6 {
             this.G0.addView(ja1Var);
             this.V0.setCallFragmentContextView(this.H0);
         }
-        FrameLayout.LayoutParams c3 = n6f.c(-2.0f, -1);
+        FrameLayout.LayoutParams c3 = o6f.c(-2.0f, -1);
         if (this.inPreviewMode) {
             c3.topMargin = bm.m;
         }
@@ -1956,7 +1956,7 @@ public class scc extends e implements tw7, k02, pq6 {
             if (this.N0 != null) {
                 r1c.h(p0c.X5, getResourceProvider(), n);
             }
-            this.e.addView(this.b1, n6f.c(44.0f, -1));
+            this.e.addView(this.b1, o6f.c(44.0f, -1));
         }
         float f2 = this.X;
         if (z) {

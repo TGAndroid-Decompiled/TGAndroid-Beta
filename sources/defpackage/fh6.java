@@ -40,12 +40,12 @@ public final class fh6 extends FrameLayout implements RendererCommon.RendererEve
         mf0 mf0Var = new mf0(context);
         this.s = mf0Var;
         mf0Var.setAlpha(0.75f);
-        addView(mf0Var, n6f.e(-1, -1, 119));
+        addView(mf0Var, o6f.e(-1, -1, 119));
         zl3 zl3Var = new zl3(context);
         this.b = zl3Var;
         zl3Var.setAlpha(0.0f);
         zl3Var.setVisibility(8);
-        addView(zl3Var, n6f.e(-1, -1, 119));
+        addView(zl3Var, o6f.e(-1, -1, 119));
     }
 
     private void setStreamMode(boolean z) {
@@ -58,17 +58,17 @@ public final class fh6 extends FrameLayout implements RendererCommon.RendererEve
                 int indexOfChild = indexOfChild(view);
                 k91 k91Var = new k91(getContext());
                 this.f = k91Var;
-                addView(k91Var, indexOfChild, n6f.e(-1, -1, 119));
+                addView(k91Var, indexOfChild, o6f.e(-1, -1, 119));
                 lh6 lh6Var = new lh6(getContext(), new pr4(this, (byte) 12));
                 this.e = lh6Var;
-                addView(lh6Var, indexOfChild + 1, n6f.e(-1, -1, 119));
+                addView(lh6Var, indexOfChild + 1, o6f.e(-1, -1, 119));
                 this.e.setAlpha(0.0f);
             }
         } else if (this.d == null) {
             int indexOfChild2 = indexOfChild(view);
             TextureView textureView = new TextureView(getContext());
             this.d = textureView;
-            addView(textureView, indexOfChild2, n6f.e(-1, -1, 119));
+            addView(textureView, indexOfChild2, o6f.e(-1, -1, 119));
             qzb qzbVar = new qzb(getContext());
             this.c = qzbVar;
             qzbVar.setOpaque(false);
@@ -76,7 +76,7 @@ public final class fh6 extends FrameLayout implements RendererCommon.RendererEve
             this.c.setIsCamera(true);
             this.c.setRotateTextureWithScreen(true);
             this.c.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
-            addView(this.c, indexOfChild2 + 1, n6f.e(-1, -1, 119));
+            addView(this.c, indexOfChild2 + 1, o6f.e(-1, -1, 119));
             this.c.setAlpha(1.0f);
             if (isAttachedToWindow()) {
                 c();
@@ -326,7 +326,7 @@ public final class fh6 extends FrameLayout implements RendererCommon.RendererEve
         if (this.w == null) {
             View view = new View(getContext());
             this.w = view;
-            addView(view, n6f.g());
+            addView(view, o6f.g());
         }
         return this.w;
     }

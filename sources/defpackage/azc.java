@@ -92,9 +92,9 @@ public final class azc implements Runnable {
                         ffdVar.b(3, null, j);
                         return;
                     }
-                    kif kifVar = ffdVar.d;
-                    if (kifVar != null) {
-                        kifVar.getClass();
+                    lif lifVar = ffdVar.d;
+                    if (lifVar != null) {
+                        lifVar.getClass();
                         wed g2 = zed.g(ffdVar);
                         if (g2 != null && g2.i && (!z || zed.F(g2))) {
                             TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();

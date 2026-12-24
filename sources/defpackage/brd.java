@@ -25,34 +25,34 @@ public final class brd extends c4 {
         } else {
             z = false;
         }
-        raf.b(z);
+        saf.b(z);
         if (1 != ((bArr.length & 1) ^ 1)) {
             z2 = false;
         } else {
             z2 = true;
         }
-        raf.b(z2);
+        saf.b(z2);
         for (int i = 0; i < bArr.length; i += 2) {
             if (i != 0 && bArr[i] == null) {
                 z3 = false;
             } else {
                 z3 = true;
             }
-            raf.b(z3);
+            saf.b(z3);
             int i2 = i + 1;
             if (bArr[i2] != null) {
                 z4 = true;
             } else {
                 z4 = false;
             }
-            raf.b(z4);
+            saf.b(z4);
             int length = bArr[i2].length;
             if (length != 32 && length != 64) {
                 z5 = false;
             } else {
                 z5 = true;
             }
-            raf.b(z5);
+            saf.b(z5);
         }
         this.a = bArr;
     }
@@ -110,7 +110,7 @@ public final class brd extends c4 {
             }
             byte[] a2 = e7e.a(jSONObject.getString("second"));
             if (a2.length == 32) {
-                return nlf.a(a, a2);
+                return olf.a(a, a2);
             }
             throw new JSONException("hashed PRF value with wrong length");
         }
@@ -122,7 +122,7 @@ public final class brd extends c4 {
         if (!jSONObject.has("second")) {
             return e;
         }
-        return nlf.a(e, e(e7e.a(jSONObject.getString("second"))));
+        return olf.a(e, e(e7e.a(jSONObject.getString("second"))));
     }
 
     public final boolean equals(Object obj) {
@@ -168,8 +168,8 @@ public final class brd extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.d(parcel, 1, this.a);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.d(parcel, 1, this.a);
+        vcf.s(parcel, r);
     }
 }

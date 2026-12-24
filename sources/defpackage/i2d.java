@@ -39,7 +39,7 @@ public final class i2d extends apb {
         byte b = m88Var.a[0];
         j2d j2dVar = (j2d) xcdVar.a;
         fw5[] fw5VarArr = (fw5[]) xcdVar.d;
-        if (fw5VarArr[(b >> 1) & (255 >>> (8 - mhf.a(fw5VarArr.length - 1)))].b) {
+        if (fw5VarArr[(b >> 1) & (255 >>> (8 - nhf.a(fw5VarArr.length - 1)))].b) {
             i = j2dVar.f;
         } else {
             i = j2dVar.e;
@@ -84,7 +84,7 @@ public final class i2d extends apb {
         j2d j2dVar = this.q;
         int i5 = 4;
         if (j2dVar == null) {
-            mhf.c(1, m88Var, false);
+            nhf.c(1, m88Var, false);
             m88Var.s();
             int A = m88Var.A();
             int s = m88Var.s();
@@ -107,14 +107,14 @@ public final class i2d extends apb {
         } else {
             k59 k59Var = this.r;
             if (k59Var == null) {
-                this.r = mhf.b(m88Var, true, true);
+                this.r = nhf.b(m88Var, true, true);
             } else {
                 int i6 = m88Var.c;
                 byte[] bArr = new byte[i6];
                 System.arraycopy(m88Var.a, 0, bArr, 0, i6);
                 short s2 = j2dVar.a;
                 int i7 = 5;
-                mhf.c(5, m88Var, false);
+                nhf.c(5, m88Var, false);
                 int A3 = m88Var.A() + 1;
                 jf1 jf1Var = new jf1(m88Var.a);
                 int i8 = 3;
@@ -141,7 +141,7 @@ public final class i2d extends apb {
                                 }
                             } else {
                                 jf1Var.n(5);
-                                for (int i14 = 0; i14 < f2; i14 += jf1Var.f(mhf.a(f2 - i14))) {
+                                for (int i14 = 0; i14 < f2; i14 += jf1Var.f(nhf.a(f2 - i14))) {
                                 }
                             }
                             int f3 = jf1Var.f(4);
@@ -298,8 +298,8 @@ public final class i2d extends apb {
                                     int f18 = jf1Var.f(8) + 1;
                                     for (int i35 = 0; i35 < f18; i35++) {
                                         int i36 = s2 - 1;
-                                        jf1Var.n(mhf.a(i36));
-                                        jf1Var.n(mhf.a(i36));
+                                        jf1Var.n(nhf.a(i36));
+                                        jf1Var.n(nhf.a(i36));
                                     }
                                 }
                                 if (jf1Var.f(2) == 0) {

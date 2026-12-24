@@ -7,7 +7,7 @@ public final class kce {
     public final CancellationException a;
 
     static {
-        if (aof.d) {
+        if (bof.d) {
             c = null;
             b = null;
             return;

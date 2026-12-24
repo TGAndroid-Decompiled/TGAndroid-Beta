@@ -23,22 +23,22 @@ public final class xvf extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         int i2 = this.a;
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(i2);
         int i3 = this.b;
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(i3);
         int i4 = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(i4);
         long j = this.d;
-        ucf.q(parcel, 5, 8);
+        vcf.q(parcel, 5, 8);
         parcel.writeLong(j);
         int i5 = this.e;
-        ucf.q(parcel, 6, 4);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(i5);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

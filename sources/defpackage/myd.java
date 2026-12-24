@@ -20,7 +20,7 @@ public final class myd extends tvd {
 
     @Override
     public final Object get(int i) {
-        nof.b(i, this.n);
+        oof.b(i, this.n);
         Object obj = this.h[i];
         obj.getClass();
         return obj;

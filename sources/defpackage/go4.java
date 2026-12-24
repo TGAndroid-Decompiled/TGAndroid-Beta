@@ -11,7 +11,7 @@ public final class go4 {
 
     public final int a(int i) {
         SparseBooleanArray sparseBooleanArray = this.a;
-        uaf.j(i, sparseBooleanArray.size());
+        vaf.j(i, sparseBooleanArray.size());
         return sparseBooleanArray.keyAt(i);
     }
 

@@ -254,26 +254,26 @@ public final class an1 implements Runnable {
                                         fc7 fc7Var2 = (fc7) arrayList6.get(i13);
                                         if (fc7Var2 != null) {
                                             int i14 = fc7Var2.i1();
-                                            aic aicVar = zv1Var.getMessagesController().l4;
+                                            bic bicVar = zv1Var.getMessagesController().l4;
                                             if (i14 >= i7 - 7 && i14 <= i8 + 7) {
                                                 z2 = true;
                                             } else {
                                                 z2 = false;
                                             }
-                                            aicVar.h(fc7Var2, z2, false);
+                                            bicVar.h(fc7Var2, z2, false);
                                         }
                                     }
                                     arrayList5.add(Long.valueOf(ac7Var.a));
                                 }
                             } else {
                                 int i15 = fc7Var.i1();
-                                aic aicVar2 = zv1Var.getMessagesController().l4;
+                                bic bicVar2 = zv1Var.getMessagesController().l4;
                                 if (i15 >= i7 - 7 && i15 <= i8 + 7) {
                                     z = true;
                                 } else {
                                     z = false;
                                 }
-                                aicVar2.h(fc7Var, z, false);
+                                bicVar2.h(fc7Var, z, false);
                             }
                         }
                     }

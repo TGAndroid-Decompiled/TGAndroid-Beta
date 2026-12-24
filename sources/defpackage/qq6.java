@@ -159,7 +159,7 @@ public final class qq6 extends bwc implements tw7, nb4 {
         mf0Var.g(Z1, ad0Var);
         mf0Var.setRoundRadius(bm.M(11.0f));
         b65Var.c = mf0Var;
-        b65Var.addView(mf0Var, n6f.d(22, 22.0f, 49, 0.0f, 5.0f, 0.0f, 0.0f));
+        b65Var.addView(mf0Var, o6f.d(22, 22.0f, 49, 0.0f, 5.0f, 0.0f, 0.0f));
         b65Var.x = p0c.u0(p0c.Ll, k0cVar);
         b65Var.s = p0c.u0(p0c.Jl, k0cVar);
         b65Var.w = p0c.u0(p0c.Kl, k0cVar);
@@ -569,16 +569,16 @@ public final class qq6 extends bwc implements tw7, nb4 {
         ym0 ym0Var = new ym0(sm0Var2.c(this.L, null, false));
         ym0Var.b(bm.M(60.0f), true);
         this.L.setBackground(ym0Var);
-        this.b.addView(this.L, n6f.e(-1, 0, 80));
+        this.b.addView(this.L, o6f.e(-1, 0, 80));
         FrameLayout frameLayout = new FrameLayout(context);
         this.I = frameLayout;
         frameLayout.setOnClickListener(new f20((byte) 1));
-        this.I.addView(this.J, n6f.e(-1, 72, 81));
+        this.I.addView(this.J, o6f.e(-1, 72, 81));
         this.I.setClipToPadding(false);
-        this.b.addView(this.I, n6f.e(-1, -2, 80));
+        this.b.addView(this.I, o6f.e(-1, -2, 80));
         b25 b25Var = new b25(context, (byte) 1);
         this.H = b25Var;
-        this.b.addView(b25Var, n6f.e(-1, -2, 80));
+        this.b.addView(b25Var, o6f.e(-1, -2, 80));
         a aVar = a.a;
         Activity parentActivity = getParentActivity();
         b25 b25Var2 = this.H;
@@ -907,7 +907,7 @@ public final class qq6 extends bwc implements tw7, nb4 {
         int i;
         awc awcVar = this.c;
         if (awcVar != null && this.L != null) {
-            float a = 1.0f - t7f.a(Math.abs(3.0f - awcVar.getPositionAnimated()), 0.0f, 1.0f);
+            float a = 1.0f - u7f.a(Math.abs(3.0f - awcVar.getPositionAnimated()), 0.0f, 1.0f);
             float V1 = (1.0f - ((1.0f - bm.V1(0.0f, 1.0f, bm.T0(this.P))) * a)) * this.F.e;
             this.L.setAlpha(V1);
             this.L.setTranslationY(a * bm.M(48.0f));
@@ -1180,7 +1180,7 @@ public final class qq6 extends bwc implements tw7, nb4 {
                 ad0 ad0Var = new ad0((k0c) null);
                 ad0Var.q(f);
                 zl3 zl3Var = new zl3(this, getParentActivity(), z);
-                linearLayout.addView(zl3Var, n6f.t(34, 34, 16, 12, 0, 0, 0));
+                linearLayout.addView(zl3Var, o6f.t(34, 34, 16, 12, 0, 0, 0));
                 mf0 mf0Var = new mf0(getParentActivity());
                 if (z != 0) {
                     mf0Var.setScaleX(0.833f);
@@ -1189,16 +1189,16 @@ public final class qq6 extends bwc implements tw7, nb4 {
                 mf0Var.setRoundRadius(bm.M(16.0f));
                 mf0Var.getImageReceiver().d = intValue;
                 mf0Var.g(f, ad0Var);
-                zl3Var.addView(mf0Var, n6f.t(32, 32, 17, 1, 1, 1, 1));
+                zl3Var.addView(mf0Var, o6f.t(32, 32, 17, 1, 1, 1, 1));
                 TextView textView = new TextView(getParentActivity());
                 textView.setTextSize(1, 16.0f);
                 r1c.X(textView, p0c.d5, getResourceProvider());
                 textView.setText(moc.r(f));
                 textView.setMaxLines(2);
                 textView.setEllipsize(TextUtils.TruncateAt.END);
-                linearLayout.addView(textView, n6f.q(0, -2, 1.0f, 16, 13, 0, 14, 0));
+                linearLayout.addView(textView, o6f.q(0, -2, 1.0f, 16, 13, 0, 14, 0));
                 linearLayout.setOnClickListener(new ue(this, intValue, K, (byte) 9));
-                K.r(linearLayout, n6f.o(230, 48));
+                K.r(linearLayout, o6f.o(230, 48));
                 i = 0;
             }
         }

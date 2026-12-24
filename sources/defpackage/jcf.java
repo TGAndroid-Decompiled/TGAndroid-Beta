@@ -1,17 +1,14 @@
 package defpackage;
-public final class jcf implements m08 {
-    public static final jcf a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)));
+public abstract class jcf {
+    public static final ap9 a(Throwable th) {
+        th.getClass();
+        return new ap9(th);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public static final void b(Object obj) {
+        if (!(obj instanceof ap9)) {
+            return;
         }
-        throw new ClassCastException();
+        throw ((ap9) obj).a;
     }
 }

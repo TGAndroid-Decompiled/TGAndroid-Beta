@@ -27,31 +27,31 @@ public final class hg9 extends LinearLayout {
         FrameLayout frameLayout2 = new FrameLayout(getContext());
         this.d = frameLayout2;
         frameLayout2.setClipChildren(false);
-        frameLayout.addView(frameLayout2, n6f.d(-1, 70.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, o6f.d(-1, 70.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
         y19 y19Var = new y19(context, (byte) 2);
         ImageView imageView = new ImageView(y19Var.getContext());
         imageView.setImageResource(2131232070);
         r1c.s(imageView, p0c.y6, null, PorterDuff.Mode.SRC_ATOP);
         y19Var.addView(imageView);
-        frameLayout.addView(y19Var, n6f.e(24, 24, 17));
+        frameLayout.addView(y19Var, o6f.e(24, 24, 17));
         fg9 fg9Var = new fg9(context);
         this.b = fg9Var;
         fg9Var.setLayerType(2, null);
-        frameLayout.addView(fg9Var, n6f.e(70, 70, 17));
-        addView(frameLayout, n6f.k(0.0f, 15.0f, 0.0f, 0.0f, -1, 70));
+        frameLayout.addView(fg9Var, o6f.e(70, 70, 17));
+        addView(frameLayout, o6f.k(0.0f, 15.0f, 0.0f, 0.0f, -1, 70));
         TextView textView = new TextView(context);
         textView.setTypeface(bm.o());
         textView.setText(wi6.M0(2131753308, null));
         textView.setTextSize(1, 20.0f);
         r1c.X(textView, p0c.A6, null);
-        addView(textView, n6f.t(-2, -2, 1, 0, 15, 0, 7));
+        addView(textView, o6f.t(-2, -2, 1, 0, 15, 0, 7));
         ud6 ud6Var = new ud6(getContext(), null);
         this.e = ud6Var;
         ud6Var.setTextSize(1, 14.0f);
         ud6Var.setGravity(1);
         r1c.X(ud6Var, p0c.d5, null);
         ud6Var.setLineSpacing(ud6Var.getLineSpacingExtra(), ud6Var.getLineSpacingMultiplier() * 1.1f);
-        addView(ud6Var, n6f.t(-2, -2, 1, 28, 0, 28, 18));
+        addView(ud6Var, o6f.t(-2, -2, 1, 28, 0, 28, 18));
     }
 
     public final void a(ArrayList arrayList, TLRPC.Chat chat) {
@@ -122,7 +122,7 @@ public final class hg9 extends LinearLayout {
             ad0Var.p(chat4);
             fg9Var3.a.g(chat4, ad0Var);
             int size5 = arrayList6.size();
-            frameLayout.addView(fg9Var3, i, n6f.e(70, 70, 17));
+            frameLayout.addView(fg9Var3, i, o6f.e(70, 70, 17));
             fg9Var3.setTranslationX(bm.M(23.0f) * (-size5));
             fg9Var3.setAlpha(0.0f);
             fg9Var3.setScaleX(0.1f);

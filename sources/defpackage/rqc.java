@@ -13,7 +13,7 @@ public final class rqc implements aaa {
         this.c = j;
         this.d = j2;
         this.e = j3;
-        this.f = t8f.a(j3 - j2, j);
+        this.f = u8f.a(j3 - j2, j);
     }
 
     @Override

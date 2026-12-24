@@ -52,7 +52,7 @@ public final class wb9 extends FrameLayout {
         } else {
             f = 64.0f;
         }
-        addView(j1bVar, n6f.d(-1, -2.0f, 7, f, 7.0f, z2 ? 64.0f : i, 0.0f));
+        addView(j1bVar, o6f.d(-1, -2.0f, 7, f, 7.0f, z2 ? 64.0f : i, 0.0f));
         if (z) {
             ImageView imageView = new ImageView(context);
             this.e = imageView;
@@ -65,7 +65,7 @@ public final class wb9 extends FrameLayout {
             } else {
                 i2 = 5;
             }
-            addView(imageView, n6f.e(50, 50, i2 | 112));
+            addView(imageView, o6f.e(50, 50, i2 | 112));
         } else {
             this.e = null;
         }
@@ -74,7 +74,7 @@ public final class wb9 extends FrameLayout {
         yi2Var.b(-1, p0c.X5, p0c.e7);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(3);
-        addView(yi2Var, n6f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
+        addView(yi2Var, o6f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
     public final void a(ac9 ac9Var, String str, boolean z) {

@@ -7,14 +7,14 @@ public final class is6 extends c4 {
     public final String a;
 
     public is6(String str) {
-        raf.i(str, "json must not be null");
+        saf.i(str, "json must not be null");
         this.a = str;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.s(parcel, r);
     }
 }

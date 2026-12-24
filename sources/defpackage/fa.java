@@ -48,8 +48,8 @@ public final class fa {
         } else {
             z = false;
         }
-        uaf.f(z);
-        uaf.f(iArr.length == gaVarArr.length);
+        vaf.f(z);
+        vaf.f(iArr.length == gaVarArr.length);
         this.a = i2;
         this.d = iArr;
         this.c = p07VarArr;

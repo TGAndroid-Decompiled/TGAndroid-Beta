@@ -6,7 +6,7 @@ public abstract class g3e implements d6e {
     public static final Object d = new Object();
     public static final n96 e = new n96(w7e.class, (byte) 3);
     public static final boolean f;
-    public static final ikf h;
+    public static final jkf h;
     public volatile Object a;
     public volatile s2e b;
     public volatile a3e c;

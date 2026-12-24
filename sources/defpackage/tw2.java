@@ -397,7 +397,7 @@ public final class tw2 implements vd, Continuation, OnFailureListener, ftb, bg3,
         fx8 fx8Var = cc0Var.c;
         String str = ab0Var.a;
         String str2 = cc0Var.a;
-        String c = f7f.c("SQLiteEventStore");
+        String c = g7f.c("SQLiteEventStore");
         if (Log.isLoggable(c, 3)) {
             Log.d(c, "Storing event with priority=" + fx8Var + ", name=" + str + " for destination " + str2);
         }

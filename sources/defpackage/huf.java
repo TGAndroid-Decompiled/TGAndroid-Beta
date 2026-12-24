@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class huf extends c4 {
-    public static final Parcelable.Creator<huf> CREATOR = new ejf((byte) 22);
+    public static final Parcelable.Creator<huf> CREATOR = new fjf((byte) 22);
     public final String a;
     public final int b;
     public final int c;
@@ -16,7 +16,7 @@ public final class huf extends c4 {
     public final int r;
 
     public huf(String str, int i, int i2, String str2, jqe jqeVar) {
-        raf.h(str);
+        saf.h(str);
         this.a = str;
         this.b = i;
         this.c = i2;
@@ -34,7 +34,7 @@ public final class huf extends c4 {
         }
         if (obj instanceof huf) {
             huf hufVar = (huf) obj;
-            if (o9f.a(this.a, hufVar.a) && this.b == hufVar.b && this.c == hufVar.c && o9f.a(this.h, hufVar.h) && o9f.a(this.d, hufVar.d) && o9f.a(this.e, hufVar.e) && this.f == hufVar.f && this.n == hufVar.n && this.r == hufVar.r) {
+            if (p9f.a(this.a, hufVar.a) && this.b == hufVar.b && this.c == hufVar.c && p9f.a(this.h, hufVar.h) && p9f.a(this.d, hufVar.d) && p9f.a(this.e, hufVar.e) && this.f == hufVar.f && this.n == hufVar.n && this.r == hufVar.r) {
                 return true;
             }
         }
@@ -68,22 +68,22 @@ public final class huf extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.q(parcel, 3, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.b);
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.l(parcel, 6, this.e);
-        ucf.q(parcel, 7, 4);
+        vcf.l(parcel, 5, this.d);
+        vcf.l(parcel, 6, this.e);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        ucf.l(parcel, 8, this.h);
-        ucf.q(parcel, 9, 4);
+        vcf.l(parcel, 8, this.h);
+        vcf.q(parcel, 9, 4);
         parcel.writeInt(this.n ? 1 : 0);
-        ucf.q(parcel, 10, 4);
+        vcf.q(parcel, 10, 4);
         parcel.writeInt(this.r);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 
     public huf(String str, int i, int i2, String str2, String str3, boolean z, String str4, boolean z2, int i3) {

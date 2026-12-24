@@ -102,7 +102,7 @@ public final class kf1 extends nf1 {
                         if (i == 2) {
                             z2 = true;
                         }
-                        uaf.f(z2);
+                        vaf.f(z2);
                         jf1 jf1Var2 = this.p;
                         if (jf1Var2 == null) {
                             rtd.c("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");

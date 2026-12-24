@@ -48,11 +48,11 @@ public final class gl5 extends h2 {
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        this.w = p4f.g(byteBuffer);
-        this.e = p4f.b(byteBuffer);
-        this.h = p4f.g(byteBuffer);
-        this.n = p4f.g(byteBuffer);
-        this.r = p4f.g(byteBuffer);
+        this.w = q4f.g(byteBuffer);
+        this.e = q4f.b(byteBuffer);
+        this.h = q4f.g(byteBuffer);
+        this.n = q4f.g(byteBuffer);
+        this.r = q4f.g(byteBuffer);
         if (byteBuffer.remaining() > 0) {
             byte[] bArr = new byte[byteBuffer.remaining()];
             byteBuffer.get(bArr);
@@ -83,7 +83,7 @@ public final class gl5 extends h2 {
         byteBuffer.putInt((int) this.r);
         String str = this.f;
         if (str != null) {
-            byteBuffer.put(chf.a(str));
+            byteBuffer.put(dhf.a(str));
         }
         if (this.s) {
             byteBuffer.put((byte) 0);
@@ -96,9 +96,9 @@ public final class gl5 extends h2 {
         boolean z = this.s;
         String str = this.f;
         if (z) {
-            b = chf.b(str) + 25;
+            b = dhf.b(str) + 25;
         } else {
-            b = chf.b(str) + 24;
+            b = dhf.b(str) + 24;
         }
         return b;
     }

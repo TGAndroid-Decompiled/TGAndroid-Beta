@@ -1326,7 +1326,7 @@ public class k3c extends e implements mt3, tw7 {
                     this.C0.setVisibility(4);
                     this.C0.setText(wi6.M0(2131753737, null));
                     this.C0.setExtraTranslationY(bm.M(6.0f));
-                    this.m0.addView(this.C0, n6f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
+                    this.m0.addView(this.C0, o6f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
                 }
                 bm.h3(new ijb(this, e1, (byte) 16), 500L);
             }

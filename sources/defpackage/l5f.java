@@ -1,14 +1,38 @@
 package defpackage;
-
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 public abstract class l5f {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+    public static final int[] a;
+    public static final int[] b;
 
-    public static boolean a(defpackage.p46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l5f.a(p46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    static {
+        int[] iArr = new int[s8f.values().length];
+        b = iArr;
+        try {
+            iArr[s8f.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            b[s8f.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            s8f s8fVar = s8f.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[vu8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

@@ -54,7 +54,7 @@ public final class vb9 extends FrameLayout implements h0c {
         } else {
             f2 = 40.0f;
         }
-        addView(textView, n6f.d(-1, -2.0f, 7, f, 10.33f, f2, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 7, f, 10.33f, f2, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setLines(2);
@@ -72,13 +72,13 @@ public final class vb9 extends FrameLayout implements h0c {
         } else {
             f4 = 40.0f;
         }
-        addView(textView2, n6f.d(-1, -2.0f, 7, f3, 32.0f, f4, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 7, f3, 32.0f, f4, 0.0f));
         yi2 yi2Var = new yi2(21, k0cVar, getContext());
         this.e = yi2Var;
         yi2Var.b(-1, p0c.X5, p0c.e7);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(3);
-        addView(yi2Var, n6f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
+        addView(yi2Var, o6f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
     @Override

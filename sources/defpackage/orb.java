@@ -49,7 +49,7 @@ public final class orb extends e implements tw7 {
         r1c.h(p0c.U6, this.resourceProvider, oyaVar);
         pmc pmcVar = new pmc(this, new bbb(this, (byte) 4), new eea(this, (byte) 28), null);
         this.b = pmcVar;
-        oyaVar.addView(pmcVar, n6f.e(-1, -1, 119));
+        oyaVar.addView(pmcVar, o6f.e(-1, -1, 119));
         this.b.z1();
         this.fragmentView = oyaVar;
         return oyaVar;

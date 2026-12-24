@@ -75,7 +75,7 @@ public class ou4 extends FrameLayout implements nb4, h0c {
         if (Build.VERSION.SDK_INT >= 35) {
             n7Var.setLocalePreferredLineHeightForMinimumUsed(false);
         }
-        addView(n7Var, n6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(n7Var, o6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -86,7 +86,7 @@ public class ou4 extends FrameLayout implements nb4, h0c {
         } else {
             i2 = 3;
         }
-        addView(imageView, n6f.d(24, 24.0f, i2 | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, i2 | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.h = linearLayout;
         linearLayout.setOrientation(0);
@@ -95,7 +95,7 @@ public class ou4 extends FrameLayout implements nb4, h0c {
         } else {
             i3 = 5;
         }
-        addView(linearLayout, n6f.d(-2, -1.0f, i3 | 16, 32.0f, 0.0f, 32.0f, 0.0f));
+        addView(linearLayout, o6f.d(-2, -1.0f, i3 | 16, 32.0f, 0.0f, 32.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setScaleType(scaleType);
@@ -107,12 +107,12 @@ public class ou4 extends FrameLayout implements nb4, h0c {
         } else {
             i4 = 5;
         }
-        addView(imageView2, n6f.d(24, 24.0f, i4 | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView2, o6f.d(24, 24.0f, i4 | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         d1c d1cVar = new d1c((byte) 7, getContext(), this);
         this.I = d1cVar;
         d1cVar.setOrientation(0);
         d1cVar.setVisibility(0);
-        addView(d1cVar, n6f.d(-2, 32.0f, (wi6.a0 ? 5 : 3) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(d1cVar, o6f.d(-2, 32.0f, (wi6.a0 ? 5 : 3) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
         setWillNotDraw(false);
         c();
         updateColors();
@@ -268,7 +268,7 @@ public class ou4 extends FrameLayout implements nb4, h0c {
             } else {
                 i2 = 6;
             }
-            d1cVar.addView(s7Var, n6f.t(-2, -1, 0, i, 0, i2, 0));
+            d1cVar.addView(s7Var, o6f.t(-2, -1, 0, i, 0, i2, 0));
         }
         for (int i5 = 0; i5 < d1cVar.getChildCount(); i5++) {
             s7 s7Var2 = (s7) d1cVar.getChildAt(i5);

@@ -40,7 +40,7 @@ public final class rr2 extends AbstractSet {
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
                     int f = ur2Var.f(entry.getKey());
-                    if (f != -1 && n9f.a(ur2Var.l(f), entry.getValue())) {
+                    if (f != -1 && o9f.a(ur2Var.l(f), entry.getValue())) {
                         return true;
                     }
                 }

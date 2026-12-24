@@ -179,11 +179,11 @@ public abstract class cv3 extends CameraView {
         fArr[1] = 0.0f;
         matrix.mapPoints(fArr);
         this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
-        this.T = s7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.T = t7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
         fArr[0] = 0.0f;
         fArr[1] = 1.0f;
         matrix.mapPoints(fArr);
-        this.U = s7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.U = t7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
     }
 
     public final boolean i0(float f, float f2) {

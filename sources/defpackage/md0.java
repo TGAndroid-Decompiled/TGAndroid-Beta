@@ -44,17 +44,17 @@ public abstract class md0 extends FrameLayout implements tw7 {
         View view = new View(context);
         this.w = view;
         view.setOnClickListener(new k1(this, (byte) 16));
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         kd kdVar = new kd((byte) 2, context, this);
         this.b = kdVar;
-        addView(kdVar, n6f.c(-1.0f, -1));
+        addView(kdVar, o6f.c(-1.0f, -1));
         ed0 ed0Var = new ed0(context, k0cVar);
         this.c = ed0Var;
         sj sjVar = svc.a;
         ed0Var.setOutlineProvider(new qvc(0, bm.M(12.0f)));
         ed0Var.setElevation(bm.M(4.0f));
         ed0Var.setClipToOutline(true);
-        kdVar.addView(ed0Var, n6f.e(0, 0, 1));
+        kdVar.addView(ed0Var, o6f.e(0, 0, 1));
         if (Build.VERSION.SDK_INT >= 28) {
             ed0Var.setOutlineSpotShadowColor(Integer.MIN_VALUE);
             ed0Var.setOutlineAmbientShadowColor(Integer.MIN_VALUE);
@@ -67,7 +67,7 @@ public abstract class md0 extends FrameLayout implements tw7 {
         c.S.e = true;
         c.s(bm.M(12.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        kdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, n6f.h(-2.0f, -2.0f, 8388611));
+        kdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, o6f.h(-2.0f, -2.0f, 8388611));
     }
 
     public final void a(hd0 hd0Var) {
@@ -180,7 +180,7 @@ public abstract class md0 extends FrameLayout implements tw7 {
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = t7f.a(floatValue, 0.0f, 1.0f);
+                        float a = u7f.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
                         kdVar.setScaleX(f);
                         kdVar.setScaleY(f);
@@ -224,7 +224,7 @@ public abstract class md0 extends FrameLayout implements tw7 {
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = t7f.a(floatValue, 0.0f, 1.0f);
+                        float a = u7f.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
                         kdVar.setScaleX(f);
                         kdVar.setScaleY(f);

@@ -102,11 +102,11 @@ public final class gxf implements ct2, rja, xfc, v61, q88, drb, qu3, wsc, zhd, i
             vb4 vb4Var = null;
             i5eVar.b.j().b = null;
             if (z) {
-                z5f z5fVar = v6eVar.B;
-                if (z5fVar == null) {
+                a6f a6fVar = v6eVar.B;
+                if (a6fVar == null) {
                     vb4VarArr = null;
                 } else {
-                    vb4VarArr = z5fVar.b;
+                    vb4VarArr = a6fVar.b;
                 }
                 if (vb4VarArr != null) {
                     int length = vb4VarArr.length;
@@ -123,21 +123,21 @@ public final class gxf implements ct2, rja, xfc, v61, q88, drb, qu3, wsc, zhd, i
                         i++;
                     }
                     if (vb4Var != null && vb4Var.b() >= 1) {
-                        bmf bmfVar = (bmf) v6eVar.k();
+                        cmf cmfVar = (cmf) v6eVar.k();
                         h3e h3eVar = new h3e(Boolean.TRUE, taskCompletionSource);
-                        Parcel R = bmfVar.R();
+                        Parcel R = cmfVar.R();
                         int i2 = wzd.a;
                         R.writeInt(1);
-                        int r2 = ucf.r(R, 20293);
-                        ucf.q(R, 1, 4);
+                        int r2 = vcf.r(R, 20293);
+                        vcf.q(R, 1, 4);
                         R.writeInt(2);
-                        ucf.f(R, 3, i5eVar);
-                        ucf.s(R, r2);
+                        vcf.f(R, 3, i5eVar);
+                        vcf.s(R, r2);
                         wzd.c(R, h3eVar);
-                        bmfVar.V(R, 89);
+                        cmfVar.V(R, 89);
                     }
                 }
-                bmf bmfVar2 = (bmf) v6eVar.k();
+                cmf cmfVar2 = (cmf) v6eVar.k();
                 t3e t3eVar = new t3e(taskCompletionSource);
                 int i3 = i5e.c;
                 IInterface queryLocalInterface = i5eVar.queryLocalInterface("com.google.android.gms.location.ILocationCallback");
@@ -147,21 +147,21 @@ public final class gxf implements ct2, rja, xfc, v61, q88, drb, qu3, wsc, zhd, i
                     iidVar = new iid(i5eVar, "com.google.android.gms.location.ILocationCallback", (byte) 5);
                 }
                 IInterface queryLocalInterface2 = t3eVar.queryLocalInterface("com.google.android.gms.location.internal.IFusedLocationProviderCallback");
-                if (queryLocalInterface2 instanceof ibf) {
-                    iidVar2 = (ibf) queryLocalInterface2;
+                if (queryLocalInterface2 instanceof jbf) {
+                    iidVar2 = (jbf) queryLocalInterface2;
                 } else {
                     iidVar2 = new iid(t3eVar, "com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 5);
                 }
-                Parcel R2 = bmfVar2.R();
+                Parcel R2 = cmfVar2.R();
                 int i4 = wzd.a;
                 R2.writeInt(1);
-                int r3 = ucf.r(R2, 20293);
-                ucf.q(R2, 1, 4);
+                int r3 = vcf.r(R2, 20293);
+                vcf.q(R2, 1, 4);
                 R2.writeInt(2);
-                ucf.f(R2, 5, iidVar.asBinder());
-                ucf.f(R2, 6, iidVar2.asBinder());
-                ucf.s(R2, r3);
-                bmfVar2.V(R2, 59);
+                vcf.f(R2, 5, iidVar.asBinder());
+                vcf.f(R2, 6, iidVar2.asBinder());
+                vcf.s(R2, r3);
+                cmfVar2.V(R2, 59);
             } else {
                 taskCompletionSource.setResult(Boolean.TRUE);
             }

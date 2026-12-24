@@ -14,11 +14,11 @@ public final class pxe implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        dnf dnfVar = (dnf) obj;
+        enf enfVar = (enf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, dnfVar.a);
-        n08Var.a(c, dnfVar.b);
-        n08Var.a(d, dnfVar.c);
+        n08Var.a(b, enfVar.a);
+        n08Var.a(c, enfVar.b);
+        n08Var.a(d, enfVar.c);
         n08Var.a(e, null);
         n08Var.a(f, null);
         n08Var.a(g, null);

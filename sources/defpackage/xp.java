@@ -57,7 +57,7 @@ public final class xp extends yp {
                 } else {
                     Context context = (Context) on9Var.b;
                     Location location3 = null;
-                    if (daf.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                    if (eaf.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
                         try {
                         } catch (Exception e) {
                             Log.d("TwilightManager", "Failed to get last known location", e);
@@ -71,7 +71,7 @@ public final class xp extends yp {
                     } else {
                         location = null;
                     }
-                    if (daf.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                    if (eaf.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
                         try {
                             if (locationManager.isProviderEnabled("gps")) {
                                 location3 = locationManager.getLastKnownLocation("gps");

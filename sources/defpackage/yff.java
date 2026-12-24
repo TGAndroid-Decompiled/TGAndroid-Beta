@@ -1,17 +1,28 @@
 package defpackage;
-public final class yff implements m08 {
-    public static final yff a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+public abstract class yff {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            nac.a(view, charSequence);
+            return;
         }
-        throw new ClassCastException();
+        pac pacVar = pac.w;
+        if (pacVar != null && pacVar.a == view) {
+            pac.b(null);
+        }
+        if (TextUtils.isEmpty(charSequence)) {
+            pac pacVar2 = pac.x;
+            if (pacVar2 != null && pacVar2.a == view) {
+                pacVar2.a();
+            }
+            view.setOnLongClickListener(null);
+            view.setLongClickable(false);
+            view.setOnHoverListener(null);
+            return;
+        }
+        new pac(view, charSequence);
     }
 }

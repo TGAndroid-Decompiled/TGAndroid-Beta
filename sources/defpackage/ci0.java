@@ -21,10 +21,10 @@ public final class ci0 extends yj9 {
             return;
         }
         Pair pair = (Pair) message.obj;
-        mof mofVar = (mof) pair.first;
+        nof nofVar = (nof) pair.first;
         cp9 cp9Var = (cp9) pair.second;
         try {
-            mofVar.a(cp9Var);
+            nofVar.a(cp9Var);
         } catch (RuntimeException e) {
             BasePendingResult.m(cp9Var);
             throw e;

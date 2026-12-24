@@ -38,11 +38,11 @@ public final class hp4 extends FrameLayout implements tw7 {
     public TextView y;
 
     public static float a(DisplayMetrics displayMetrics, float f) {
-        return t7f.a(f, bm.M(16.0f), displayMetrics.widthPixels - bm.M(72.0f));
+        return u7f.a(f, bm.M(16.0f), displayMetrics.widthPixels - bm.M(72.0f));
     }
 
     public static float b(DisplayMetrics displayMetrics, float f) {
-        return t7f.a(f, bm.M(16.0f), displayMetrics.heightPixels - bm.M(72.0f));
+        return u7f.a(f, bm.M(16.0f), displayMetrics.heightPixels - bm.M(72.0f));
     }
 
     private List<zo4> getBuiltInDebugItems() {

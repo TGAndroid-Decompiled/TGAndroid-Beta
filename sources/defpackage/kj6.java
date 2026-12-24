@@ -123,7 +123,7 @@ public final class kj6 implements wq5, mq5, vd, yq5, xh0 {
                         int top = childAt.getTop();
                         if (top < (-M)) {
                             r15 d = ck6Var.F.d();
-                            ck6Var.I = ((kif) a.j()).newCameraUpdateLatLngZoom((xq5) d.b, d.a);
+                            ck6Var.I = ((lif) a.j()).newCameraUpdateLatLngZoom((xq5) d.b, d.a);
                             ck6Var.R.C0(0, top + M, null);
                         }
                     }

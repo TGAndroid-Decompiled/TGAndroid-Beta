@@ -1,3 +1,3 @@
 package defpackage;
-public @interface cic {
+public final class cic extends Exception {
 }

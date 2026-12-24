@@ -1,126 +1,208 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import sun.misc.Unsafe;
+import java.io.IOException;
 public abstract class ljf {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final enc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
-
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ljf.<clinit>():void");
-    }
-
-    public static byte a(long j, byte[] bArr) {
-        return c.j(f + j, bArr);
-    }
-
-    public static int b(long j, Object obj) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static void c(long j, Object obj, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void d(long j, Object obj, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static void e(byte[] bArr, long j, byte b2) {
-        c.l(f + j, bArr, b2);
-    }
-
-    public static int f(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
-        }
-        return -1;
-    }
-
-    public static long g(long j, Object obj) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static void h(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int b3 = b(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (b3 & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void i(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
-    }
-
-    public static void j(Object obj, long j, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        c(j2, obj, (b(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static boolean k(Class cls) {
-        if (!lxe.a()) {
-            return false;
-        }
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public static Object l(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static Field m() {
-        Field field;
-        Field field2;
-        if (lxe.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-            } catch (Throwable unused) {
-                field2 = null;
+    public static int a(int i, byte[] bArr, int i2, int i3, ytd ytdVar) {
+        if ((i >>> 3) != 0) {
+            int i4 = i & 7;
+            if (i4 != 0) {
+                if (i4 != 1) {
+                    if (i4 != 2) {
+                        if (i4 != 3) {
+                            if (i4 == 5) {
+                                return i2 + 4;
+                            }
+                            throw new IOException("Protocol message contained an invalid tag (zero).");
+                        }
+                        int i5 = (i & (-8)) | 4;
+                        int i6 = 0;
+                        while (i2 < i3) {
+                            i2 = d(bArr, i2, ytdVar);
+                            i6 = ytdVar.a;
+                            if (i6 == i5) {
+                                break;
+                            }
+                            i2 = a(i6, bArr, i2, i3, ytdVar);
+                        }
+                        if (i2 <= i3 && i6 == i5) {
+                            return i2;
+                        }
+                        throw b4e.b();
+                    }
+                    return d(bArr, i2, ytdVar) + ytdVar.a;
+                }
+                return i2 + 8;
             }
-            if (field2 != null) {
-                return field2;
+            return e(bArr, i2, ytdVar);
+        }
+        throw new IOException("Protocol message contained an invalid tag (zero).");
+    }
+
+    public static int b(int i, byte[] bArr, int i2, int i3, hhe hheVar, ytd ytdVar) {
+        Object i4;
+        if ((i >>> 3) != 0) {
+            int i5 = i & 7;
+            if (i5 != 0) {
+                if (i5 != 1) {
+                    if (i5 != 2) {
+                        if (i5 != 3) {
+                            if (i5 == 5) {
+                                hheVar.a(i, Integer.valueOf(f(i2, bArr)));
+                                return i2 + 4;
+                            }
+                            throw new IOException("Protocol message contained an invalid tag (zero).");
+                        }
+                        hhe b = hhe.b();
+                        int i6 = (i & (-8)) | 4;
+                        int i7 = 0;
+                        while (true) {
+                            if (i2 >= i3) {
+                                break;
+                            }
+                            int d = d(bArr, i2, ytdVar);
+                            int i8 = ytdVar.a;
+                            if (i8 != i6) {
+                                i2 = b(i8, bArr, d, i3, b, ytdVar);
+                                i7 = i8;
+                            } else {
+                                i7 = i8;
+                                i2 = d;
+                                break;
+                            }
+                        }
+                        if (i2 <= i3 && i7 == i6) {
+                            hheVar.a(i, b);
+                            return i2;
+                        }
+                        throw b4e.b();
+                    }
+                    int d2 = d(bArr, i2, ytdVar);
+                    int i9 = ytdVar.a;
+                    if (i9 == 0) {
+                        i4 = jwd.c;
+                    } else {
+                        i4 = jwd.i(d2, i9, bArr);
+                    }
+                    hheVar.a(i, i4);
+                    return d2 + i9;
+                }
+                hheVar.a(i, Long.valueOf(h(i2, bArr)));
+                return i2 + 8;
+            }
+            int e = e(bArr, i2, ytdVar);
+            hheVar.a(i, Long.valueOf(ytdVar.b));
+            return e;
+        }
+        throw new IOException("Protocol message contained an invalid tag (zero).");
+    }
+
+    public static int c(int i, byte[] bArr, int i2, ytd ytdVar) {
+        int i3;
+        int i4 = i & 127;
+        int i5 = i2 + 1;
+        byte b = bArr[i2];
+        if (b >= 0) {
+            i3 = b << 7;
+        } else {
+            int i6 = i4 | ((b & Byte.MAX_VALUE) << 7);
+            int i7 = i2 + 2;
+            byte b2 = bArr[i5];
+            if (b2 >= 0) {
+                ytdVar.a = i6 | (b2 << 14);
+                return i7;
+            }
+            i4 = i6 | ((b2 & Byte.MAX_VALUE) << 14);
+            i5 = i2 + 3;
+            byte b3 = bArr[i7];
+            if (b3 >= 0) {
+                i3 = b3 << 21;
+            } else {
+                int i8 = i4 | ((b3 & Byte.MAX_VALUE) << 21);
+                int i9 = i2 + 4;
+                byte b4 = bArr[i5];
+                if (b4 >= 0) {
+                    ytdVar.a = i8 | (b4 << 28);
+                    return i9;
+                }
+                int i10 = i8 | ((b4 & Byte.MAX_VALUE) << 28);
+                while (true) {
+                    int i11 = i9 + 1;
+                    if (bArr[i9] >= 0) {
+                        ytdVar.a = i10;
+                        return i11;
+                    }
+                    i9 = i11;
+                }
             }
         }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
+        ytdVar.a = i4 | i3;
+        return i5;
     }
 
-    public static byte n(long j, Object obj) {
-        return (byte) (b((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
+    public static int d(byte[] bArr, int i, ytd ytdVar) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b >= 0) {
+            ytdVar.a = b;
+            return i2;
+        }
+        return c(b, bArr, i2, ytdVar);
     }
 
-    public static byte o(long j, Object obj) {
-        return (byte) (b((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
+    public static int e(byte[] bArr, int i, ytd ytdVar) {
+        byte b;
+        int i2 = i + 1;
+        long j = bArr[i];
+        if (j >= 0) {
+            ytdVar.b = j;
+            return i2;
+        }
+        int i3 = i + 2;
+        byte b2 = bArr[i2];
+        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b2 < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (b & Byte.MAX_VALUE) << i4;
+            b2 = bArr[i3];
+            i3 = i5;
+        }
+        ytdVar.b = j2;
+        return i3;
+    }
+
+    public static int f(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public static int g(byte[] bArr, int i, ytd ytdVar) {
+        int d = d(bArr, i, ytdVar);
+        int i2 = ytdVar.a;
+        if (i2 == 0) {
+            ytdVar.c = "";
+            return d;
+        }
+        int i3 = d + i2;
+        if (pje.a.b(bArr, d, i3)) {
+            ytdVar.c = new String(bArr, d, i2, k2e.a);
+            return i3;
+        }
+        throw new IOException("Protocol message had invalid UTF-8.");
+    }
+
+    public static long h(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    public static int i(byte[] bArr, int i, ytd ytdVar) {
+        int d = d(bArr, i, ytdVar);
+        int i2 = ytdVar.a;
+        if (i2 == 0) {
+            ytdVar.c = jwd.c;
+            return d;
+        }
+        ytdVar.c = jwd.i(d, i2, bArr);
+        return d + i2;
     }
 }

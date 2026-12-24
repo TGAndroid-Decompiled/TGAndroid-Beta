@@ -143,7 +143,7 @@ public abstract class rid extends oid implements List, RandomAccess, j$.util.Lis
 
     @Override
     public rid subList(int i, int i2) {
-        dif.b(i, i2, size());
+        eif.b(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;
@@ -163,7 +163,7 @@ public abstract class rid extends oid implements List, RandomAccess, j$.util.Lis
             }
             return new pid(this, i);
         }
-        xu3.e(dif.c(i, size, "index"));
+        xu3.e(eif.c(i, size, "index"));
         return null;
     }
 }

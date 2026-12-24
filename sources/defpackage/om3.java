@@ -851,7 +851,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             ArrayList arrayList = new ArrayList();
             if (this.Y2 == 0 && this.a3 == 0 && Build.VERSION.SDK_INT >= 33 && gy7.A0(parentActivity)) {
                 if (z) {
-                    showDialog(new gy7(parentActivity, !haf.a(), new zj3(parentActivity, (byte) 1)));
+                    showDialog(new gy7(parentActivity, !iaf.a(), new zj3(parentActivity, (byte) 1)));
                     return;
                 }
                 arrayList.add("android.permission.POST_NOTIFICATIONS");
@@ -1053,7 +1053,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                     vk3Var.getClass();
                 } else {
                     vk3Var.v2 = cqaVar2;
-                    vk3Var.addView(cqaVar2, 0, n6f.e(-1, 48, 51));
+                    vk3Var.addView(cqaVar2, 0, o6f.e(-1, 48, 51));
                     vk3Var.V3 = false;
                     vk3Var.T();
                 }
@@ -1439,7 +1439,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 ad0 ad0Var = new ad0((k0c) null);
                 ad0Var.q(f);
                 zl3 zl3Var = new zl3(this, getParentActivity(), z);
-                linearLayout.addView(zl3Var, n6f.t(34, 34, 16, 12, 0, 0, 0));
+                linearLayout.addView(zl3Var, o6f.t(34, 34, 16, 12, 0, 0, 0));
                 mf0 mf0Var = new mf0(getParentActivity());
                 if (z) {
                     mf0Var.setScaleX(0.833f);
@@ -1448,16 +1448,16 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 mf0Var.setRoundRadius(bm.M(16.0f));
                 mf0Var.getImageReceiver().d = intValue;
                 mf0Var.g(f, ad0Var);
-                zl3Var.addView(mf0Var, n6f.t(32, 32, 17, 1, 1, 1, 1));
+                zl3Var.addView(mf0Var, o6f.t(32, 32, 17, 1, 1, 1, 1));
                 TextView textView = new TextView(getParentActivity());
                 textView.setTextSize(1, 16.0f);
                 r1c.X(textView, p0c.d5, getResourceProvider());
                 textView.setText(moc.r(f));
                 textView.setMaxLines(2);
                 textView.setEllipsize(TextUtils.TruncateAt.END);
-                linearLayout.addView(textView, n6f.q(0, -2, 1.0f, 16, 13, 0, 14, 0));
+                linearLayout.addView(textView, o6f.q(0, -2, 1.0f, 16, 13, 0, 14, 0));
                 linearLayout.setOnClickListener(new ue(this, intValue, K, (byte) 7));
-                K.r(linearLayout, n6f.o(230, 48));
+                K.r(linearLayout, o6f.o(230, 48));
             }
         }
         ShapeDrawable Z = p0c.Z(bm.M(24.0f), getThemedColor(p0c.X5));
@@ -1897,7 +1897,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             in5Var2.i(getThemedColor(p0c.oj));
             this.r0 = in5Var2;
             in5Var2.setTranslationY((-this.m4) - this.o4);
-            ((ViewGroup) this.fragmentView).addView(this.r0, n6f.d(-1, 240.0f, 87, 12.0f, 0.0f, 68.0f, 40.0f));
+            ((ViewGroup) this.fragmentView).addView(this.r0, o6f.d(-1, 240.0f, 87, 12.0f, 0.0f, 68.0f, 40.0f));
             this.r0.x();
             return;
         }
@@ -2741,7 +2741,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                     } else {
                         i2 = 3;
                     }
-                    frameLayout.addView(mf0Var, n6f.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
+                    frameLayout.addView(mf0Var, o6f.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
                     TextView textView2 = new TextView(parentActivity);
                     xu2.s(textView2, p0c.y8, null, 1, 20.0f);
                     textView2.setLines(1);
@@ -2773,13 +2773,13 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                     } else {
                         i6 = 21;
                     }
-                    frameLayout.addView(textView2, n6f.d(-1, -2.0f, i8, f, 11.0f, i6, 0.0f));
+                    frameLayout.addView(textView2, o6f.d(-1, -2.0f, i8, f, 11.0f, i6, 0.0f));
                     if (wi6.a0) {
                         i7 = 5;
                     } else {
                         i7 = 3;
                     }
-                    frameLayout.addView(textView, n6f.d(-2, -2.0f, i7 | 48, 24.0f, 57.0f, 24.0f, 9.0f));
+                    frameLayout.addView(textView, o6f.d(-2, -2.0f, i7 | 48, 24.0f, 57.0f, 24.0f, 9.0f));
                     if (user != null) {
                         if (moc.B(user)) {
                             ad0Var.p = 0.8f;
@@ -3108,7 +3108,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 float f3 = ynVar.f;
                 ynVar.h = f2;
                 ynVar.setTranslationY(f3 + f2);
-                this.G3.setAlpha(t7f.a(currentActionBarHeight, 0.0f, 1.0f));
+                this.G3.setAlpha(u7f.a(currentActionBarHeight, 0.0f, 1.0f));
                 yn ynVar2 = this.G3;
                 if (currentActionBarHeight <= 0.0f) {
                     i = 4;
@@ -3210,7 +3210,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         if (this.Y == null) {
             return;
         }
-        float a = 1.0f - t7f.a(((-this.O) - r3()) / bm.M(48.0f), 0.0f, 1.0f);
+        float a = 1.0f - u7f.a(((-this.O) - r3()) / bm.M(48.0f), 0.0f, 1.0f);
         float max = Math.max(this.w3, this.h.e);
         float f2 = this.b.e;
         if (this.T0 != 2) {
@@ -3930,7 +3930,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             int i = p0c.t8;
             r1c.R(imageView2, p0c.d0(getThemedColor(i), 1, -1), null, r1c.M(i), getResourceProvider());
             this.i1.setOnClickListener(new rj3(this, (byte) 5));
-            t.addView(this.i1, n6f.r(54, 54, 16));
+            t.addView(this.i1, o6f.r(54, 54, 16));
             arrayList.add(this.i1);
         }
         NumberTextView numberTextView = new NumberTextView(t.getContext());
@@ -3943,14 +3943,14 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         if (!this.X) {
             i2 = 72;
         }
-        t.addView(numberTextView2, n6f.m(1.0f, 0, -1, i2, 0, 0));
+        t.addView(numberTextView2, o6f.m(1.0f, 0, -1, i2, 0, 0));
         this.j1.setOnTouchListener(new s52((byte) 3));
         this.m1 = t.f(100, 2131232307, bm.M(48.0f));
         this.n1 = t.f(104, 2131232270, bm.M(48.0f));
         this.o1 = t.f(107, 2131232065, bm.M(48.0f));
         this.l1 = t.g(102, 2131232122, bm.M(48.0f), wi6.M0(2131751554, null));
         t7 g = t.g(0, 2131231252, bm.M(48.0f), wi6.M0(2131754834, null));
-        t.addView(new View(getParentActivity()), n6f.o(5, -1));
+        t.addView(new View(getParentActivity()), o6f.o(5, -1));
         this.s1 = g.e(105, 2131232065, wi6.M0(2131754157, null));
         this.p1 = g.e(108, 2131232307, wi6.M0(2131751409, null));
         this.q1 = g.e(109, 2131232060, wi6.M0(2131750768, null));
@@ -4060,7 +4060,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         if (undoViewArr[0] == null && (parentActivity = getParentActivity()) != null) {
             for (int i = 0; i < 2; i++) {
                 undoViewArr[i] = new pl3(this, parentActivity);
-                FrameLayout.LayoutParams d = n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f);
+                FrameLayout.LayoutParams d = o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f);
                 d.bottomMargin = this.m4 + this.o4 + d.bottomMargin;
                 UndoView undoView = undoViewArr[i];
                 int i2 = this.y0 + 1;
@@ -5228,7 +5228,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             }
         } else {
             om3Var = this;
-            if (!om3Var.n2 && om3Var.Y2 == 0 && om3Var.a3 == 0 && aif.b() && !aif.a()) {
+            if (!om3Var.n2 && om3Var.Y2 == 0 && om3Var.a3 == 0 && bif.b() && !bif.a()) {
                 if (om3Var.getParentActivity() != null) {
                     if (!pk7.f1().getBoolean("askedAboutMiuiLockscreen", false)) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(om3Var.getParentActivity());

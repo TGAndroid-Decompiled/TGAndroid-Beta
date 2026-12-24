@@ -21,7 +21,7 @@ public final class aa9 extends FrameLayout {
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(16);
-        addView(textView, n6f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextColor(-1);
@@ -35,6 +35,6 @@ public final class aa9 extends FrameLayout {
         gradientDrawable.setCornerRadius(bm.M(13.0f));
         textView2.setBackground(gradientDrawable);
         textView2.setOnClickListener(new aw8(this, (byte) 10));
-        addView(textView2, n6f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+        addView(textView2, o6f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

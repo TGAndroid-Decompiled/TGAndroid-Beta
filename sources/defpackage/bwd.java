@@ -66,13 +66,13 @@ public final class bwd implements ServiceConnection {
             Long a = a(z);
             ej0 ej0Var = this.d;
             if (z) {
-                x9f r = faf.r();
+                y9f r = gaf.r();
                 r.c(false);
                 r.d();
                 if (a != null) {
                     long longValue = a.longValue();
                     r.b();
-                    faf.p((faf) r.b, longValue);
+                    gaf.p((gaf) r.b, longValue);
                 }
                 vze u = h0f.u();
                 u.c(s);
@@ -82,15 +82,15 @@ public final class bwd implements ServiceConnection {
                 ej0Var.h((h0f) u.a());
                 return;
             }
-            q8f p = b9f.p();
+            r8f p = c9f.p();
             p.b();
-            b9f.n((b9f) p.b, (h2f) s.a());
+            c9f.n((c9f) p.b, (h2f) s.a());
             if (a != null) {
                 long longValue2 = a.longValue();
                 p.b();
-                b9f.o((b9f) p.b, longValue2);
+                c9f.o((c9f) p.b, longValue2);
             }
-            ej0Var.h.I((b9f) p.a());
+            ej0Var.h.I((c9f) p.a());
         } catch (Throwable th) {
             d0e.i("BillingClient", "Unable to log.", th);
         }
@@ -125,7 +125,7 @@ public final class bwd implements ServiceConnection {
                 s.b();
                 h2f.q((h2f) s.b, 110);
                 u.c(s);
-                x9f r = faf.r();
+                y9f r = gaf.r();
                 r.c(false);
                 r.d();
                 u.d(r);
@@ -194,13 +194,13 @@ public final class bwd implements ServiceConnection {
                 s.b();
                 h2f.q((h2f) s.b, 109);
                 u.c(s);
-                x9f r = faf.r();
+                y9f r = gaf.r();
                 r.c(false);
                 r.d();
                 u.d(r);
                 zobVar.D((h0f) u.a());
             } else {
-                zobVar.J(q9f.n());
+                zobVar.J(r9f.n());
             }
         } catch (Throwable th) {
             d0e.i("BillingClient", "Unable to log.", th);

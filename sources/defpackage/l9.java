@@ -52,10 +52,10 @@ public final class l9 extends FrameLayout implements h0c {
         if (document != null) {
             imageView.g(44, 44, document);
         }
-        addView(joVar, n6f.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(joVar2, n6f.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView((View) imageView, n6f.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(l61Var, n6f.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        addView(joVar, o6f.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(joVar2, o6f.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView((View) imageView, o6f.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(l61Var, o6f.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
         b(false);
     }
 

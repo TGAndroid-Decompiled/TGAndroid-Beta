@@ -11,15 +11,15 @@ import android.util.Log;
 public abstract class eqd {
     public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
 
-    public static Intent a(Context context, zlf zlfVar) {
+    public static Intent a(Context context, amf amfVar) {
         Bundle bundle;
         ContentProviderClient acquireUnstableContentProviderClient;
-        String str = zlfVar.a;
+        String str = amfVar.a;
         Intent intent = null;
         if (str == null) {
             return new Intent().setComponent(null);
         }
-        if (zlfVar.c) {
+        if (amfVar.c) {
             Bundle bundle2 = new Bundle();
             bundle2.putString("serviceActionBundleKey", str);
             try {
@@ -55,7 +55,7 @@ public abstract class eqd {
             }
         }
         if (intent == null) {
-            return new Intent(str).setPackage(zlfVar.b);
+            return new Intent(str).setPackage(amfVar.b);
         }
         return intent;
     }

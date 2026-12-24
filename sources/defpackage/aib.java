@@ -24,8 +24,8 @@ public final class aib implements ViewTreeObserver.OnGlobalLayoutListener {
         int measuredHeight = this.b.getMeasuredHeight();
         lp9 lp9Var = this.d;
         if (M > measuredHeight) {
-            textView.setLayoutParams(n6f.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(n6f.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
+            textView.setLayoutParams(o6f.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
+            this.c.setLayoutParams(o6f.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
             lp9Var.requestLayout();
         }
         lp9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);

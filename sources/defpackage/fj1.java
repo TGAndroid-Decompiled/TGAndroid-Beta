@@ -437,7 +437,7 @@ public class fj1 extends e implements tw7 {
         } else {
             f = 0.0f;
         }
-        frameLayout.addView(bi9Var2, n6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, f));
+        frameLayout.addView(bi9Var2, o6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, f));
         this.N.setOnItemClickListener(new l0(this, N0, (byte) 5));
         qe3 qe3Var = new qe3();
         qe3Var.n(350L);
@@ -458,8 +458,8 @@ public class fj1 extends e implements tw7 {
         } else {
             frameLayout2.setBackground(getBaseSimpleGlass().d(this.P));
         }
-        this.P.addView(this.Q, n6f.d(-1, 48.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
-        frameLayout.addView(this.P, n6f.e(-1, 68, 80));
+        this.P.addView(this.Q, o6f.d(-1, 48.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        frameLayout.addView(this.P, o6f.e(-1, 68, 80));
         setBulletinDelegate(new dz(this, (byte) 6));
         this.fragmentView = frameLayout;
         return frameLayout;

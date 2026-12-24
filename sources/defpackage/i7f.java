@@ -1,44 +1,44 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class i7f {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class i7f extends gle {
+    private static final i7f zzb;
+    private int zzd;
+    private eme zze = rte.e;
+    private String zzf = "";
+    private boolean zzg;
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length >= 0) {
-                if (length <= Integer.MAX_VALUE) {
-                    return;
+        i7f i7fVar = new i7f();
+        zzb = i7fVar;
+        gle.k(i7f.class, i7fVar);
+    }
+
+    public static void n(i7f i7fVar, boolean z) {
+        i7fVar.zzd |= 2;
+        i7fVar.zzg = z;
+    }
+
+    public static i7f o() {
+        return zzb;
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new ije(zzb);
                 }
-                throw h8f.a();
+                return new i7f();
             }
-            throw h8f.b();
-        } catch (h8f e) {
-            throw new IllegalArgumentException(e);
+            return new xte(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", y6f.class, "zzf", "zzg"});
         }
-    }
-
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static p6f b(Object obj, Object obj2) {
-        p6f p6fVar = (p6f) ((swe) obj);
-        l6f l6fVar = (l6f) p6fVar.d(5);
-        l6fVar.a(p6fVar);
-        swe sweVar = (swe) obj2;
-        if (l6fVar.a.getClass().isInstance(sweVar)) {
-            l6fVar.a((p6f) sweVar);
-            return l6fVar.e();
-        }
-        vi6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        return (byte) 1;
     }
 }

@@ -28,7 +28,7 @@ public final class vb4 extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof vb4) {
             vb4 vb4Var = (vb4) obj;
-            if (o9f.a(this.a, vb4Var.a) && b() == vb4Var.b() && this.d == vb4Var.d) {
+            if (p9f.a(this.a, vb4Var.a) && b() == vb4Var.b() && this.d == vb4Var.d) {
                 return true;
             }
         }
@@ -49,16 +49,16 @@ public final class vb4 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 1, this.a);
-        ucf.q(parcel, 2, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 1, this.a);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b);
         long b = b();
-        ucf.q(parcel, 3, 8);
+        vcf.q(parcel, 3, 8);
         parcel.writeLong(b);
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 
     public vb4(String str, long j) {

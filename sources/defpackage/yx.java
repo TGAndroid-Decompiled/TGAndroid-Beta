@@ -28,7 +28,7 @@ public final class yx extends FrameLayout {
         q9aVar.setReportChanges(true);
         q9aVar.setSeparatorsCount(19);
         q9aVar.setDelegate(new d65(this));
-        addView(q9aVar, n6f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        addView(q9aVar, o6f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
     @Override

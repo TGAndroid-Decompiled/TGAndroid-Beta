@@ -43,22 +43,22 @@ public abstract class td {
                     break;
                 }
             }
-            if (i3 == 1 && x7f.a == null) {
+            if (i3 == 1 && y7f.a == null) {
                 int i5 = Build.VERSION.SDK_INT;
                 if (i5 < 37) {
                     int d2 = d(true);
                     if (i5 < 35) {
-                        x7f.a = Boolean.valueOf(z);
+                        y7f.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     } else {
-                        x7f.a = Boolean.valueOf(z);
+                        y7f.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     }
                 }
                 z = false;
-                x7f.a = Boolean.valueOf(z);
+                y7f.a = Boolean.valueOf(z);
                 if (!z) {
                 }
             }
@@ -77,7 +77,7 @@ public abstract class td {
             }
             return context.checkPermission(str, Process.myPid(), Process.myUid());
         }
-        hed.f("permission must be non-null");
+        hed.e("permission must be non-null");
         return 0;
     }
 
@@ -183,10 +183,10 @@ public abstract class td {
 
     public static String l(Context context) {
         String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-        if (daf.b(context, str) != 0) {
+        if (eaf.b(context, str) != 0) {
             if (Build.VERSION.SDK_INT >= 29) {
                 str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-                if (daf.b(context, str) == 0) {
+                if (eaf.b(context, str) == 0) {
                     return str;
                 }
             }

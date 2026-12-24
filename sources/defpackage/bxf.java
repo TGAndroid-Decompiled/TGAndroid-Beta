@@ -1,16 +1,16 @@
 package defpackage;
 public abstract class bxf {
-    public static zhf a;
+    public static aif a;
 
     public static synchronized jwf a(mvf mvfVar) {
         jwf jwfVar;
         synchronized (bxf.class) {
-            zhf zhfVar = a;
-            if (zhfVar == null) {
-                zhfVar = new zhf((byte) 3);
-                a = zhfVar;
+            aif aifVar = a;
+            if (aifVar == null) {
+                aifVar = new aif((byte) 3);
+                a = aifVar;
             }
-            jwfVar = (jwf) zhfVar.c(mvfVar);
+            jwfVar = (jwf) aifVar.c(mvfVar);
         }
         return jwfVar;
     }

@@ -554,7 +554,7 @@ public final class sl4 implements v93, pj8, bb4 {
         }
         Map map = Collections.EMPTY_MAP;
         Uri uri = Uri.EMPTY;
-        uaf.l(uri, "The uri must be set.");
+        vaf.l(uri, "The uri must be set.");
         throw new zz6(new da3(uri, 1, null, map, 0L, -1L, null, 0), uri, lk9.h, 0L, new IllegalStateException("No license URL"));
     }
 
@@ -611,7 +611,7 @@ public final class sl4 implements v93, pj8, bb4 {
         } else {
             z = false;
         }
-        uaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        vaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
         byte[] bArr2 = new byte[i2];
         int i3 = 0;
         for (int i4 = 0; i4 < 3; i4++) {

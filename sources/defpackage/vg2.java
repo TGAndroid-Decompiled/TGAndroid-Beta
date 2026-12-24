@@ -125,8 +125,8 @@ public final class vg2 extends ry0 implements tw7 {
         this.i1 = pe0Var;
         imageView.setImageDrawable(pe0Var);
         imageView.setOnClickListener(new gg2(this, (byte) 1));
-        frameLayout.addView(imageView, n6f.d(44, 44.0f, 8388659, 4.0f, -2.0f, 62.0f, 12.0f));
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 8388659, 44.0f, 0.0f, 62.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(44, 44.0f, 8388659, 4.0f, -2.0f, 62.0f, 12.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 8388659, 44.0f, 0.0f, 62.0f, 0.0f));
         int i2 = p0c.xi;
         int u0 = p0c.u0(i2, this.H0);
         int M2 = bm.M(28.0f);
@@ -143,7 +143,7 @@ public final class vg2 extends ry0 implements tw7 {
         lj1Var.setAnimation(cd9Var);
         lj1Var.setScaleType(ImageView.ScaleType.CENTER);
         lj1Var.setOnClickListener(new gg2(this, (byte) 2));
-        frameLayout.addView(lj1Var, n6f.d(44, 44.0f, 8388661, 0.0f, -2.0f, 7.0f, 0.0f));
+        frameLayout.addView(lj1Var, o6f.d(44, 44.0f, 8388661, 0.0f, -2.0f, 7.0f, 0.0f));
         this.w1 = new dc6(getContext());
         bi9 bi9Var = new bi9(getContext(), null);
         this.r1 = bi9Var;
@@ -165,8 +165,8 @@ public final class vg2 extends ry0 implements tw7 {
         this.t1 = po4Var;
         po4Var.setViewType(14);
         po4Var.setVisibility(0);
-        frameLayout.addView(po4Var, n6f.d(-1, 104.0f, 8388611, 0.0f, 44.0f, 0.0f, 0.0f));
-        frameLayout.addView(bi9Var, n6f.d(-1, 104.0f, 8388611, 0.0f, 44.0f, 0.0f, 0.0f));
+        frameLayout.addView(po4Var, o6f.d(-1, 104.0f, 8388611, 0.0f, 44.0f, 0.0f, 0.0f));
+        frameLayout.addView(bi9Var, o6f.d(-1, 104.0f, 8388611, 0.0f, 44.0f, 0.0f, 0.0f));
         View view = new View(getContext());
         this.x1 = view;
         int M3 = bm.M(6.0f);
@@ -180,7 +180,7 @@ public final class vg2 extends ry0 implements tw7 {
         view.setBackground(h0);
         r1c.j(view, h0, M4, M5, k0cVar);
         view.setOnClickListener(new gg2(this, (byte) 3));
-        frameLayout.addView(view, n6f.d(-1, 48.0f, 8388611, 16.0f, 162.0f, 16.0f, 16.0f));
+        frameLayout.addView(view, o6f.d(-1, 48.0f, 8388611, 16.0f, 162.0f, 16.0f, 16.0f));
         TextView textView2 = new TextView(getContext());
         this.A1 = textView2;
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -195,7 +195,7 @@ public final class vg2 extends ry0 implements tw7 {
         }
         textView2.setTextSize(1, 15.0f);
         textView2.setOnClickListener(new h6(this, (byte) 4));
-        frameLayout.addView(textView2, n6f.d(-1, 48.0f, 8388611, 16.0f, 162.0f, 16.0f, 16.0f));
+        frameLayout.addView(textView2, o6f.d(-1, 48.0f, 8388611, 16.0f, 162.0f, 16.0f, 16.0f));
         jo joVar = new jo(getContext(), true, true, true);
         this.y1 = joVar;
         joVar.getDrawable().q(true);
@@ -205,7 +205,7 @@ public final class vg2 extends ry0 implements tw7 {
         r1c.U(joVar, i4, this.H0);
         joVar.setTextSize(bm.M(15.0f));
         joVar.setTypeface(bm.o());
-        frameLayout.addView(joVar, n6f.d(-1, 48.0f, 8388611, 16.0f, 162.0f, 16.0f, 16.0f));
+        frameLayout.addView(joVar, o6f.d(-1, 48.0f, 8388611, 16.0f, 162.0f, 16.0f, 16.0f));
         jo joVar2 = new jo(getContext(), true, true, true);
         this.z1 = joVar2;
         joVar2.getDrawable().q(true);
@@ -215,7 +215,7 @@ public final class vg2 extends ry0 implements tw7 {
         joVar2.setTextSize(bm.M(12.0f));
         joVar2.setAlpha(0.0f);
         joVar2.setTranslationY(bm.M(11.0f));
-        frameLayout.addView(joVar2, n6f.d(-1, 48.0f, 8388611, 16.0f, 162.0f, 16.0f, 16.0f));
+        frameLayout.addView(joVar2, o6f.d(-1, 48.0f, 8388611, 16.0f, 162.0f, 16.0f, 16.0f));
         if (this.l1 != null) {
             TextView textView3 = new TextView(getContext());
             this.j1 = textView3;
@@ -226,7 +226,7 @@ public final class vg2 extends ry0 implements tw7 {
             textView3.setText(wi6.M0(2131745674, null));
             textView3.setTextSize(1, 15.0f);
             textView3.setOnClickListener(new cd1(this, zv1Var, (byte) 20));
-            frameLayout.addView(textView3, n6f.d(-1, 48.0f, 8388611, 16.0f, 214.0f, 16.0f, 12.0f));
+            frameLayout.addView(textView3, o6f.d(-1, 48.0f, 8388611, 16.0f, 214.0f, 16.0f, 12.0f));
             TextView textView4 = new TextView(getContext());
             this.k1 = textView4;
             textView4.setEllipsize(truncateAt);
@@ -245,7 +245,7 @@ public final class vg2 extends ry0 implements tw7 {
             }
             textView4.setText(wi6.a0("ChatThemeApplyHint", null, 2131752162, str));
             textView4.setTextSize(1, 15.0f);
-            frameLayout.addView(textView4, n6f.d(-1, 48.0f, 8388611, 16.0f, 214.0f, 16.0f, 12.0f));
+            frameLayout.addView(textView4, o6f.d(-1, 48.0f, 8388611, 16.0f, 214.0f, 16.0f, 12.0f));
         }
         P0();
         Q0(false);
@@ -872,7 +872,7 @@ public final class vg2 extends ry0 implements tw7 {
                 jn5Var2.setText(bm.W2(wi6.a0("ChatThemeNightSwitchTooltip", null, 2131752156, new Object[0])));
             }
             bm.h3(new eg2(this, (byte) 7), 1500L);
-            this.c.addView(this.J1, n6f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
+            this.c.addView(this.J1, o6f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
         }
     }
 

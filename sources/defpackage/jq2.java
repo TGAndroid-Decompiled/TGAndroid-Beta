@@ -24,7 +24,7 @@ public final class jq2 extends FrameLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(9.0f));
-        addView(mf0Var, n6f.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(16);
@@ -35,19 +35,19 @@ public final class jq2 extends FrameLayout implements h0c {
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, n6f.o(-1, -2));
+        linearLayout.addView(textView, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setSingleLine(true);
         textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, n6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, n6f.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        linearLayout.addView(textView2, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, o6f.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(2131232203);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
         updateColors();
     }
 

@@ -253,7 +253,7 @@ public abstract class ut9 {
             l = fx9.l(pageButton.text);
         }
         EditTextBoldCursor a = a(context, k0cVar, M0, l);
-        i2.addView(a, n6f.o(-1, 64));
+        i2.addView(a, o6f.o(-1, 64));
         sj7 sj7Var = new sj7(a, eVar, z, et9Var, (byte) 12);
         if (z) {
             alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
@@ -307,8 +307,8 @@ public abstract class ut9 {
         }
         EditTextBoldCursor a = a(context, k0cVar, M0, l);
         EditTextBoldCursor a2 = a(context, k0cVar, str2, str3);
-        i.addView(a, n6f.o(-1, 64));
-        i.addView(a2, n6f.o(-1, 64));
+        i.addView(a, o6f.o(-1, 64));
+        i.addView(a2, o6f.o(-1, 64));
         if (z) {
             alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
         } else {

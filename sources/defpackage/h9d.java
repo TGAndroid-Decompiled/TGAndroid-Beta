@@ -72,7 +72,7 @@ public final class h9d extends FrameLayout {
         textView.setIncludeFontPadding(false);
         textView.setText((i + 1) + ".");
         r1c.X(textView, p0c.u6, k0cVar);
-        addView(textView, n6f.d(22, -2.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
+        addView(textView, o6f.d(22, -2.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
         setClipChildren(false);
         EditText editText = new EditText(context);
         this.a = editText;
@@ -94,10 +94,10 @@ public final class h9d extends FrameLayout {
         } else {
             f = 8.0f;
         }
-        addView(editText, n6f.d(-1, -1.0f, 16, 30.0f, 0.0f, f, 0.0f));
+        addView(editText, o6f.d(-1, -1.0f, 16, 30.0f, 0.0f, f, 0.0f));
         editText.setOnEditorActionListener(new hpc(this, (byte) 4));
         FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, n6f.e(-2, -2, 21));
+        addView(frameLayout, o6f.e(-2, -2, 21));
         if (z) {
             TextView textView2 = new TextView(context);
             this.c = textView2;
@@ -151,7 +151,7 @@ public final class h9d extends FrameLayout {
                     }
                 }
             });
-            frameLayout.addView(textView2, n6f.e(-2, -2, 17));
+            frameLayout.addView(textView2, o6f.e(-2, -2, 17));
         } else {
             this.c = null;
         }
@@ -206,7 +206,7 @@ public final class h9d extends FrameLayout {
                 }
             }
         });
-        frameLayout.addView(imageView, n6f.e(28, 28, 17));
+        frameLayout.addView(imageView, o6f.e(28, 28, 17));
         e();
         d();
     }
@@ -360,7 +360,7 @@ public final class h9d extends FrameLayout {
                 imageView.setScaleType(ImageView.ScaleType.FIT_XY);
                 this.y.setColorFilter(new PorterDuffColorFilter(-872415232, PorterDuff.Mode.SRC_IN));
                 this.y.setImageResource(2131232880);
-                linearLayout.addView(this.y, n6f.t(18, 9, 1, 0, 0, 0, 0));
+                linearLayout.addView(this.y, o6f.t(18, 9, 1, 0, 0, 0, 0));
                 LinearLayout linearLayout2 = new LinearLayout(context);
                 this.x = linearLayout2;
                 linearLayout2.setOrientation(0);
@@ -390,9 +390,9 @@ public final class h9d extends FrameLayout {
                     } else {
                         i = 12;
                     }
-                    linearLayout3.addView(textView, n6f.t(-2, -2, 16, i, 0, 0, 0));
+                    linearLayout3.addView(textView, o6f.t(-2, -2, 16, i, 0, 0, 0));
                 }
-                linearLayout.addView(this.x, n6f.o(-2, -2));
+                linearLayout.addView(this.x, o6f.o(-2, -2));
                 this.s.setContentView(linearLayout);
                 this.s.setWidth(-2);
                 this.s.setHeight(-2);

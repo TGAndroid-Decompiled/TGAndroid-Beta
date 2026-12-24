@@ -26,7 +26,7 @@ public final class qc6 extends FrameLayout {
         j1bVar.setSingleLine(true);
         r1c.X(j1bVar, p0c.A6, k0cVar);
         j1bVar.r = false;
-        frameLayout.addView(j1bVar, n6f.e(-2, -2, 17));
+        frameLayout.addView(j1bVar, o6f.e(-2, -2, 17));
         int M = bm.M(8.0f);
         int i = p0c.Y6;
         int u0 = p0c.u0(i, k0cVar);
@@ -37,7 +37,7 @@ public final class qc6 extends FrameLayout {
         n1c g = r1c.g(i2, 76);
         frameLayout.setBackground(h0);
         r1c.j(frameLayout, h0, M2, g, k0cVar);
-        addView(frameLayout, n6f.d(-1, -2.0f, 0, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(frameLayout, o6f.d(-1, -2.0f, 0, 14.0f, 0.0f, 14.0f, 0.0f));
         frameLayout.setOnClickListener(new View.OnClickListener(this) {
             public final qc6 b;
 
@@ -67,7 +67,7 @@ public final class qc6 extends FrameLayout {
         int M3 = bm.M(20.0f);
         int p2 = fp2.p(p0c.u0(i2, k0cVar), 76);
         imageView.setBackground(p0c.h0(M3, M3, M3, M3, 0, p2, p2));
-        addView(imageView, n6f.d(40, 40.0f, 21, 15.0f, 0.0f, 17.0f, 0.0f));
+        addView(imageView, o6f.d(40, 40.0f, 21, 15.0f, 0.0f, 17.0f, 0.0f));
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final qc6 b;
 

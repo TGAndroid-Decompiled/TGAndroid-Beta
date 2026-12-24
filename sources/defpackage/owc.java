@@ -685,9 +685,9 @@ public class owc extends FrameLayout {
 
     public final float q(int i) {
         if (getMeasuredWidth() == 0) {
-            return t7f.b(1 - Math.abs(getCurrentPosition() - i), 0, 1);
+            return u7f.b(1 - Math.abs(getCurrentPosition() - i), 0, 1);
         }
-        return t7f.a(1.0f - Math.abs(getPositionAnimated() - i), 0.0f, 1.0f);
+        return u7f.a(1.0f - Math.abs(getPositionAnimated() - i), 0.0f, 1.0f);
     }
 
     @Override

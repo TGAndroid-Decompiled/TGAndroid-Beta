@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class tyf extends c4 {
-    public static final Parcelable.Creator<tyf> CREATOR = new ejf((byte) 28);
+    public static final Parcelable.Creator<tyf> CREATOR = new fjf((byte) 28);
     public final float[] a;
     public final Bitmap b;
     public final int c;
@@ -25,24 +25,24 @@ public final class tyf extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         float[] fArr = this.a;
         if (fArr != null) {
-            int r2 = ucf.r(parcel, 1);
+            int r2 = vcf.r(parcel, 1);
             parcel.writeFloatArray(fArr);
-            ucf.s(parcel, r2);
+            vcf.s(parcel, r2);
         }
-        ucf.k(parcel, 2, this.b, i);
-        ucf.q(parcel, 3, 4);
+        vcf.k(parcel, 2, this.b, i);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.c);
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.e);
-        ucf.q(parcel, 6, 4);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(this.f);
-        ucf.q(parcel, 7, 4);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(this.h);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

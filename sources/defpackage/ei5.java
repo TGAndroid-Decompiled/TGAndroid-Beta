@@ -125,12 +125,12 @@ public final class ei5 extends y48 {
                 int i5 = p0c.A6;
                 xu2.s(textView, i5, null, 1, 26.0f);
                 textView.setGravity(17);
-                k9aVar.addView(textView, n6f.d(-1, -2.0f, 51, 18.0f, 244.0f, 18.0f, 0.0f));
+                k9aVar.addView(textView, o6f.d(-1, -2.0f, 51, 18.0f, 244.0f, 18.0f, 0.0f));
                 r1c.X(textView2, i5, null);
                 textView2.setTextSize(1, 15.0f);
                 textView2.setLineSpacing(bm.O(2.33f), 1.0f);
                 textView2.setGravity(17);
-                k9aVar.addView(textView2, n6f.d(-1, -2.0f, 51, 16.0f, 286.0f, 16.0f, 0.0f));
+                k9aVar.addView(textView2, o6f.d(-1, -2.0f, 51, 16.0f, 286.0f, 16.0f, 0.0f));
                 yvcVar.addView(k9aVar, 0);
                 textView.setText(wy5Var.G[i]);
                 textView2.setText(bm.W2(wy5Var.H[i]));
@@ -215,15 +215,15 @@ public final class ei5 extends y48 {
                     int i6 = lv8.E1;
                     ec ecVar = new ec(lv8Var.H0, context, true);
                     ecVar.a(2131231833, wi6.M0(2131749263, null), wi6.M0(2131749264, null));
-                    kv8Var.d.addView(r2[0], n6f.o(-1, -2));
+                    kv8Var.d.addView(r2[0], o6f.o(-1, -2));
                     ec ecVar2 = new ec(lv8Var.H0, kv8Var.getContext(), true);
                     ecVar2.a(2131231829, wi6.M0(2131749261, null), wi6.M0(2131749262, null));
-                    kv8Var.d.addView(r2[1], n6f.o(-1, -2));
+                    kv8Var.d.addView(r2[1], o6f.o(-1, -2));
                     ec ecVar3 = new ec(lv8Var.H0, kv8Var.getContext(), true);
                     ec[] ecVarArr = {ecVar, ecVar2, ecVar3};
                     ecVar3.a(2131231936, wi6.M0(2131749259, null), wi6.M0(2131749260, null));
-                    kv8Var.d.addView(ecVarArr[2], n6f.o(-1, -2));
-                    kv8Var.addView(kv8Var.d, n6f.k(0.0f, -4.0f, 0.0f, 0.0f, -1, -2));
+                    kv8Var.d.addView(ecVarArr[2], o6f.o(-1, -2));
+                    kv8Var.addView(kv8Var.d, o6f.k(0.0f, -4.0f, 0.0f, 0.0f, -1, -2));
                 }
                 LinearLayout linearLayout2 = kv8Var.d;
                 if (linearLayout2 != null) {
@@ -249,7 +249,7 @@ public final class ei5 extends y48 {
                     ImageView imageView2 = new ImageView(my8Var.getContext());
                     imageView2.setScaleType(ImageView.ScaleType.CENTER);
                     imageView2.setImageResource(2131232709);
-                    frameLayout.addView(imageView2, n6f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
+                    frameLayout.addView(imageView2, o6f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
                     TextView textView4 = new TextView(my8Var.getContext());
                     textView4.setText(wi6.M0(2131742696, null));
                     textView4.setGravity(17);
@@ -257,7 +257,7 @@ public final class ei5 extends y48 {
                     textView4.setTextColor(-1);
                     textView4.setTextSize(1, 15.0f);
                     textView4.setTypeface(bm.o());
-                    frameLayout.addView(textView4, n6f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
+                    frameLayout.addView(textView4, o6f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
                     imageView = frameLayout;
                 } else {
                     ImageView imageView3 = new ImageView(my8Var.getContext());

@@ -249,7 +249,7 @@ public final class pz3 extends gi9 {
             frameLayout.b = -1;
             mf0 mf0Var = new mf0(context2);
             frameLayout.a = mf0Var;
-            frameLayout.addView(mf0Var, n6f.e(36, 36, 17));
+            frameLayout.addView(mf0Var, o6f.e(36, 36, 17));
             TextView textView = new TextView(context2);
             textView.setTextSize(1, 14.0f);
             textView.setTextColor(-8553090);
@@ -259,7 +259,7 @@ public final class pz3 extends gi9 {
                 i2 = 2131747746;
             }
             textView.setText(wi6.M0(i2, null));
-            frameLayout.addView(textView, n6f.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
+            frameLayout.addView(textView, o6f.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
             zz3Var = frameLayout;
         } else if (i == 4) {
             zz3 zz3Var2 = new zz3(b04Var, qz3Var.getContext());

@@ -108,7 +108,7 @@ public final class er7 extends n47 {
                 mzf.v.b("onSkipToNext", new Object[0]);
                 sk9 sk9Var = ((mzf) this.h).n;
                 if (sk9Var != null) {
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     if (!sk9Var.w()) {
                         sk9.t();
                         return;
@@ -135,7 +135,7 @@ public final class er7 extends n47 {
                 mzf.v.b("onSkipToPrevious", new Object[0]);
                 sk9 sk9Var = ((mzf) this.h).n;
                 if (sk9Var != null) {
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     if (!sk9Var.w()) {
                         sk9.t();
                         return;

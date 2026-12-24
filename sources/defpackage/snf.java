@@ -1,31 +1,60 @@
 package defpackage;
+public final class snf extends xxf {
+    private static final snf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-import android.content.Context;
-public final class snf implements anf {
-    public final m96 a;
-    public final jmf b;
+    static {
+        ?? xxfVar = new xxf();
+        zzb = xxfVar;
+        xxf.e(snf.class, xxfVar);
+    }
 
-    public snf(Context context, jmf jmfVar) {
-        this.b = jmfVar;
-        z61 z61Var = z61.e;
-        iic.b(context);
-        fic c = iic.a().c(z61Var);
-        if (z61.d.contains(new m64("json"))) {
-            new m96(new lhf(c, (byte) 4));
-        }
-        this.a = new m96(new lhf(c, (byte) 5));
+    public static qnf l() {
+        return (qnf) zzb.j();
+    }
+
+    public static void m(snf snfVar, int i) {
+        snfVar.zzd |= 2;
+        snfVar.zzf = i;
+    }
+
+    public static void n(snf snfVar, int i) {
+        snfVar.zzd |= 4;
+        snfVar.zzg = i;
+    }
+
+    public static void o(snf snfVar, int i) {
+        snfVar.zzd |= 8;
+        snfVar.zzh = i;
+    }
+
+    public static void p(snf snfVar, int i) {
+        snfVar.zze = i - 1;
+        snfVar.zzd |= 1;
     }
 
     @Override
-    public final void a(oy oyVar) {
-        ya0 ya0Var;
-        this.b.getClass();
-        hic hicVar = (hic) this.a.get();
-        if (oyVar.b) {
-            ya0Var = ya0.a(oyVar.k());
-        } else {
-            ya0Var = new ya0(null, oyVar.k(), fx8.b, null);
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new xxf();
+            }
+            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", nm5.x, "zzf", "zzg", "zzh"});
         }
-        hicVar.a(ya0Var, new gic((byte) 0));
+        return (byte) 1;
     }
 }

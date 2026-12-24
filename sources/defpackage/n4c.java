@@ -9,13 +9,13 @@ public final class n4c extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         long j = this.a;
-        ucf.q(parcel, 2, 8);
+        vcf.q(parcel, 2, 8);
         parcel.writeLong(j);
         long j2 = this.b;
-        ucf.q(parcel, 3, 8);
+        vcf.q(parcel, 3, 8);
         parcel.writeLong(j2);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

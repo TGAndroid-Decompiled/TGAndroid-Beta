@@ -30,7 +30,7 @@ public final class xy0 extends Dialog {
         wy0 wy0Var = new wy0(mo21d);
         this.b = wy0Var;
         setContentView(wy0Var, new ViewGroup.LayoutParams(-1, -1));
-        wy0Var.addView(vy0Var, n6f.e(-1, -2, 80));
+        wy0Var.addView(vy0Var, o6f.e(-1, -2, 80));
         wy0Var.setClipToPadding(false);
     }
 
@@ -43,7 +43,7 @@ public final class xy0 extends Dialog {
                     wy0 wy0Var = xy0Var.b;
                     View view = (View) wy0Var.a;
                     bm.F2(view);
-                    wy0Var.addView(view, n6f.e(-1, -1, 119));
+                    wy0Var.addView(view, o6f.e(-1, -1, 119));
                 }
             }
         }

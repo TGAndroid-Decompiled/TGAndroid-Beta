@@ -22,16 +22,16 @@ public final class mv2 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.q(parcel, 2, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.c ? 1 : 0);
-        ucf.g(parcel, 4, this.d);
-        ucf.q(parcel, 5, 4);
+        vcf.g(parcel, 4, this.d);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.e);
-        ucf.g(parcel, 6, this.f);
-        ucf.s(parcel, r);
+        vcf.g(parcel, 6, this.f);
+        vcf.s(parcel, r);
     }
 }

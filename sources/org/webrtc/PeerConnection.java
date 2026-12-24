@@ -771,7 +771,7 @@ public class PeerConnection {
         if (mediaStreamTrack != null && list != null) {
             return (RtpSender) this.lifecycleLock.call(new tw2(this, mediaStreamTrack, list, (byte) 28));
         }
-        hed.f("No MediaStreamTrack specified in addTrack.");
+        hed.e("No MediaStreamTrack specified in addTrack.");
         return null;
     }
 
@@ -782,7 +782,7 @@ public class PeerConnection {
             }
             return (RtpTransceiver) this.lifecycleLock.call(new tw2(this, mediaStreamTrack, rtpTransceiverInit, (byte) 25));
         }
-        hed.f("No MediaStreamTrack specified for addTransceiver.");
+        hed.e("No MediaStreamTrack specified for addTransceiver.");
         return null;
     }
 
@@ -892,7 +892,7 @@ public class PeerConnection {
         if (rtpSender != null) {
             return ((Boolean) callWithNative(new yo6(this, rtpSender, (byte) 20), Boolean.FALSE)).booleanValue();
         }
-        hed.f("No RtpSender specified for removeTrack.");
+        hed.e("No RtpSender specified for removeTrack.");
         return false;
     }
 
@@ -1167,7 +1167,7 @@ public class PeerConnection {
             }
             return (RtpTransceiver) this.lifecycleLock.call(new tw2(this, mediaType, rtpTransceiverInit, (byte) 29));
         }
-        hed.f("No MediaType specified for addTransceiver.");
+        hed.e("No MediaType specified for addTransceiver.");
         return null;
     }
 

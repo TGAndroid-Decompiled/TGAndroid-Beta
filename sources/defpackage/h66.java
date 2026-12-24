@@ -6,7 +6,7 @@ public final class h66 {
 
     public final boolean equals(Object obj) {
         if (this != obj) {
-            if ((obj instanceof h66) && o9f.a(null, null) && o9f.a(null, null)) {
+            if ((obj instanceof h66) && p9f.a(null, null) && p9f.a(null, null)) {
                 return true;
             }
             return false;

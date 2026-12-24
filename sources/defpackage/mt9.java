@@ -92,18 +92,18 @@ public final class mt9 extends FrameLayout implements h0c {
         GradientDrawable gradientDrawable = new GradientDrawable(orientation, new int[]{p0c.u0(i3, k0cVar), p0c.p1(0.0f, p0c.u0(i3, k0cVar))});
         this.e0 = gradientDrawable;
         view.setBackground(gradientDrawable);
-        addView(view, n6f.e(-1, 68, 55));
+        addView(view, o6f.e(-1, 68, 55));
         View view2 = new View(context);
         this.d = view2;
         GradientDrawable gradientDrawable2 = new GradientDrawable(orientation, new int[]{p0c.p1(0.0f, p0c.u0(i3, k0cVar)), p0c.u0(i3, k0cVar)});
         this.f0 = gradientDrawable2;
         view2.setBackground(gradientDrawable2);
-        addView(view2, n6f.e(-1, 68, 87));
+        addView(view2, o6f.e(-1, 68, 87));
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        addView(frameLayout, n6f.e(-1, -1, 55));
+        addView(frameLayout, o6f.e(-1, -1, 55));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(2131231248);
@@ -119,17 +119,17 @@ public final class mt9 extends FrameLayout implements h0c {
         int i6 = p0c.A6;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         r1c.s(imageView, i6, k0cVar, mode);
-        bdf.a(imageView);
+        cdf.a(imageView);
         imageView.setContentDescription(wi6.M0(2131754874, null));
         imageView.setOnClickListener(new f20(h92Var, (byte) 15));
-        frameLayout.addView(imageView, n6f.d(44, 44.0f, 51, 8.0f, 8.0f, 8.0f, 8.0f));
+        frameLayout.addView(imageView, o6f.d(44, 44.0f, 51, 8.0f, 8.0f, 8.0f, 8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.h = linearLayout;
         linearLayout.setOrientation(0);
         ShapeDrawable Z = p0c.Z(bm.M(22.0f), p0c.u0(i4, k0cVar));
         f(linearLayout, i4, Z);
         linearLayout.setBackground(new rr9(Z));
-        frameLayout.addView(linearLayout, n6f.d(82, 44.0f, 53, 8.0f, 8.0f, 8.0f, 8.0f));
+        frameLayout.addView(linearLayout, o6f.d(82, 44.0f, 53, 8.0f, 8.0f, 8.0f, 8.0f));
         ImageView imageView2 = new ImageView(context);
         this.n = imageView2;
         imageView2.setImageResource(2131231607);
@@ -139,7 +139,7 @@ public final class mt9 extends FrameLayout implements h0c {
         imageView2.setBackground(d0);
         r1c.j(imageView2, d0, null, M, k0cVar);
         r1c.s(imageView2, i6, k0cVar, mode);
-        bdf.a(imageView2);
+        cdf.a(imageView2);
         imageView2.setContentDescription("Undo");
         imageView2.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -211,7 +211,7 @@ public final class mt9 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout.addView(imageView2, n6f.r(41, 41, 16));
+        linearLayout.addView(imageView2, o6f.r(41, 41, 16));
         ImageView imageView3 = new ImageView(context);
         this.r = imageView3;
         imageView3.setImageResource(2131231590);
@@ -221,7 +221,7 @@ public final class mt9 extends FrameLayout implements h0c {
         imageView3.setBackground(d02);
         r1c.j(imageView3, d02, null, M2, k0cVar);
         r1c.s(imageView3, i6, k0cVar, mode);
-        bdf.a(imageView3);
+        cdf.a(imageView3);
         imageView3.setContentDescription("Redo");
         imageView3.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -293,23 +293,23 @@ public final class mt9 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout.addView(imageView3, n6f.r(41, 41, 16));
+        linearLayout.addView(imageView3, o6f.r(41, 41, 16));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.s = frameLayout2;
         frameLayout2.setClipChildren(false);
         frameLayout2.setClipToPadding(false);
-        addView(frameLayout2, n6f.e(-1, -1, 87));
+        addView(frameLayout2, o6f.e(-1, -1, 87));
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.w = frameLayout3;
         frameLayout3.setClipChildren(false);
         frameLayout3.setClipToPadding(false);
-        frameLayout2.addView(frameLayout3, n6f.e(-1, 60, 87));
+        frameLayout2.addView(frameLayout3, o6f.e(-1, 60, 87));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.x = linearLayout2;
         linearLayout2.setClipToPadding(false);
         linearLayout2.setClipChildren(false);
         linearLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        frameLayout3.addView(linearLayout2, n6f.e(-1, 60, 87));
+        frameLayout3.addView(linearLayout2, o6f.e(-1, 60, 87));
         ImageView imageView4 = new ImageView(context);
         imageView4.setImageDrawable(new sc(context));
         imageView4.setScaleType(scaleType);
@@ -317,8 +317,8 @@ public final class mt9 extends FrameLayout implements h0c {
         tx9 X2 = p0c.X(p0c.u0(i4, k0cVar), p0c.s(p0c.u0(i4, k0cVar), p0c.u0(i5, k0cVar)), bm.M(22.0f), bm.M(22.0f));
         f(imageView4, i4, X2);
         imageView4.setBackground(new rr9(X2));
-        linearLayout2.addView(imageView4, n6f.q(44, 44, 0.0f, 19, 0, 0, 8, 0));
-        bdf.a(imageView4);
+        linearLayout2.addView(imageView4, o6f.q(44, 44, 0.0f, 19, 0, 0, 8, 0));
+        cdf.a(imageView4);
         imageView4.setContentDescription("AI");
         imageView4.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -397,7 +397,7 @@ public final class mt9 extends FrameLayout implements h0c {
         ShapeDrawable Z2 = p0c.Z(bm.M(22.0f), p0c.u0(i3, k0cVar));
         f(frameLayout5, i3, Z2);
         frameLayout5.setBackground(new rr9(Z2));
-        frameLayout4.addView(frameLayout5, n6f.e(-2, 44, 81));
+        frameLayout4.addView(frameLayout5, o6f.e(-2, 44, 81));
         tc4 tc4Var = new tc4(context, (byte) 2);
         tc4Var.setClipToOutline(true);
         tc4Var.setOutlineProvider(new sj((byte) 15));
@@ -406,7 +406,7 @@ public final class mt9 extends FrameLayout implements h0c {
         linearLayout3.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
         linearLayout3.setOrientation(0);
         tc4Var.addView(linearLayout3);
-        frameLayout5.addView(tc4Var, n6f.c(-1.0f, -1));
+        frameLayout5.addView(tc4Var, o6f.c(-1.0f, -1));
         i02 i02Var = new i02(context, 24);
         this.y = i02Var;
         i02Var.setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
@@ -417,8 +417,8 @@ public final class mt9 extends FrameLayout implements h0c {
         i02Var.setBackground(X3);
         r1c.j(i02Var, X3, M3, M4, k0cVar);
         i02Var.j(g02.e, false);
-        linearLayout3.addView(i02Var, n6f.r(38, 38, 16));
-        bdf.a(i02Var);
+        linearLayout3.addView(i02Var, o6f.r(38, 38, 16));
+        cdf.a(i02Var);
         i02Var.setContentDescription("Emoji");
         i02Var.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -504,8 +504,8 @@ public final class mt9 extends FrameLayout implements h0c {
         n1c M6 = r1c.M(i5);
         imageView5.setBackground(X4);
         r1c.j(imageView5, X4, M5, M6, k0cVar);
-        linearLayout3.addView(imageView5, n6f.t(38, 38, 16, 2, 0, 0, 0));
-        bdf.a(imageView5);
+        linearLayout3.addView(imageView5, o6f.t(38, 38, 16, 2, 0, 0, 0));
+        cdf.a(imageView5);
         imageView5.setContentDescription("Attach");
         imageView5.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -577,20 +577,20 @@ public final class mt9 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout2.addView(frameLayout4, n6f.l(1.0f, 0, 44));
+        linearLayout2.addView(frameLayout4, o6f.l(1.0f, 0, 44));
         d1c d1cVar = new d1c((byte) 13, context, this);
         this.H = d1cVar;
         d1cVar.setOrientation(0);
         d1cVar.setClipToPadding(false);
         d1cVar.setClipChildren(false);
         d1cVar.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        frameLayout2.addView(d1cVar, n6f.e(-2, 60, 81));
+        frameLayout2.addView(d1cVar, o6f.e(-2, 60, 81));
         FrameLayout frameLayout6 = new FrameLayout(context);
         this.I = frameLayout6;
         frameLayout6.setClipChildren(false);
         frameLayout6.setClipToPadding(false);
         frameLayout6.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        frameLayout2.addView(frameLayout6, n6f.e(80, 60, 81));
+        frameLayout2.addView(frameLayout6, o6f.e(80, 60, 81));
         ?? imageView6 = new ImageView(context);
         this.J = imageView6;
         imageView6.f(2131624045, bm.M(16.0f), bm.M(16.0f), null);
@@ -605,17 +605,17 @@ public final class mt9 extends FrameLayout implements h0c {
         ShapeDrawable Z3 = p0c.Z(bm.M(22.0f), p0c.u0(i4, k0cVar));
         f(imageView6, i4, Z3);
         imageView6.setBackground(new rr9(Z3));
-        frameLayout6.addView((View) imageView6, n6f.e(-1, -1, 119));
+        frameLayout6.addView((View) imageView6, o6f.e(-1, -1, 119));
         FrameLayout frameLayout7 = new FrameLayout(context);
         ShapeDrawable Z4 = p0c.Z(bm.M(22.0f), p0c.u0(i4, k0cVar));
         f(frameLayout7, i4, Z4);
         frameLayout7.setBackground(new rr9(Z4));
-        d1cVar.addView(frameLayout7, n6f.c(44.0f, -2));
+        d1cVar.addView(frameLayout7, o6f.c(44.0f, -2));
         lt9 lt9Var = new lt9(this, context, (byte) 0);
         lt9Var.setHorizontalScrollBarEnabled(false);
         lt9Var.setClipToOutline(true);
         lt9Var.setOutlineProvider(new sj((byte) 16));
-        frameLayout7.addView(lt9Var, n6f.c(-1.0f, -1));
+        frameLayout7.addView(lt9Var, o6f.c(-1.0f, -1));
         LinearLayout linearLayout4 = new LinearLayout(context);
         this.K = linearLayout4;
         linearLayout4.setOrientation(0);
@@ -708,7 +708,7 @@ public final class mt9 extends FrameLayout implements h0c {
         } else {
             i = 2;
         }
-        linearLayout4.addView(or9Var, n6f.t(38, 38, 16, i, 0, 0, 0));
+        linearLayout4.addView(or9Var, o6f.t(38, 38, 16, i, 0, 0, 0));
         or9 or9Var2 = new or9(2131231557, k0cVar, context);
         this.Q = or9Var2;
         or9Var2.c(i4);
@@ -788,7 +788,7 @@ public final class mt9 extends FrameLayout implements h0c {
         } else {
             i2 = 2;
         }
-        linearLayout4.addView(or9Var2, n6f.t(38, 38, 16, i2, 0, 0, 0));
+        linearLayout4.addView(or9Var2, o6f.t(38, 38, 16, i2, 0, 0, 0));
         LinearLayout linearLayout5 = new LinearLayout(context);
         this.N = linearLayout5;
         linearLayout5.setOrientation(0);
@@ -796,7 +796,7 @@ public final class mt9 extends FrameLayout implements h0c {
         ShapeDrawable Z5 = p0c.Z(bm.M(22.0f), p0c.u0(i4, k0cVar));
         f(linearLayout5, i4, Z5);
         linearLayout5.setBackground(new rr9(Z5));
-        d1cVar.addView(linearLayout5, n6f.d(-2, 44.0f, 80, 8.0f, 0.0f, 0.0f, 0.0f));
+        d1cVar.addView(linearLayout5, o6f.d(-2, 44.0f, 80, 8.0f, 0.0f, 0.0f, 0.0f));
         or9 or9Var3 = new or9(2131231757, k0cVar, context);
         this.P = or9Var3;
         or9Var3.c(i4);
@@ -871,7 +871,7 @@ public final class mt9 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout5.addView(or9Var3, n6f.r(38, 38, 16));
+        linearLayout5.addView(or9Var3, o6f.r(38, 38, 16));
         or9 or9Var4 = new or9(2131232091, k0cVar, context);
         this.R = or9Var4;
         or9Var4.c(i4);
@@ -946,7 +946,7 @@ public final class mt9 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout5.addView(or9Var4, n6f.r(38, 38, 16));
+        linearLayout5.addView(or9Var4, o6f.r(38, 38, 16));
         LinearLayout linearLayout6 = new LinearLayout(context);
         this.O = linearLayout6;
         linearLayout6.setOrientation(0);
@@ -954,7 +954,7 @@ public final class mt9 extends FrameLayout implements h0c {
         ShapeDrawable Z6 = p0c.Z(bm.M(22.0f), p0c.u0(i4, k0cVar));
         f(linearLayout6, i4, Z6);
         linearLayout6.setBackground(new rr9(Z6));
-        d1cVar.addView(linearLayout6, n6f.d(-2, 44.0f, 80, 8.0f, 0.0f, 0.0f, 0.0f));
+        d1cVar.addView(linearLayout6, o6f.d(-2, 44.0f, 80, 8.0f, 0.0f, 0.0f, 0.0f));
         or9 or9Var5 = new or9(2131231578, k0cVar, context);
         this.S = or9Var5;
         or9Var5.c(i4);
@@ -1031,7 +1031,7 @@ public final class mt9 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout6.addView(or9Var5, n6f.r(38, 38, 16));
+        linearLayout6.addView(or9Var5, o6f.r(38, 38, 16));
         LinearLayout linearLayout7 = new LinearLayout(context);
         this.M = linearLayout7;
         linearLayout7.setOrientation(0);
@@ -1039,7 +1039,7 @@ public final class mt9 extends FrameLayout implements h0c {
         ShapeDrawable Z7 = p0c.Z(bm.M(22.0f), p0c.u0(i4, k0cVar));
         f(linearLayout7, i4, Z7);
         linearLayout7.setBackground(new rr9(Z7));
-        d1cVar.addView(linearLayout7, 0, n6f.d(-2, 44.0f, 80, 0.0f, 0.0f, 8.0f, 0.0f));
+        d1cVar.addView(linearLayout7, 0, o6f.d(-2, 44.0f, 80, 0.0f, 0.0f, 8.0f, 0.0f));
         or9 or9Var6 = new or9(2131231501, k0cVar, context);
         or9Var6.setImageDrawable(new sc(context));
         or9Var6.c(i4);
@@ -1114,15 +1114,15 @@ public final class mt9 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout7.addView(or9Var6, n6f.r(38, 38, 16));
+        linearLayout7.addView(or9Var6, o6f.r(38, 38, 16));
         xk3 xk3Var = new xk3(this, context, k0cVar);
         this.G = xk3Var;
         int i7 = p0c.Je;
         ShapeDrawable Z8 = p0c.Z(bm.M(22.0f), p0c.u0(i7, k0cVar));
         f(xk3Var, i7, Z8);
         xk3Var.setBackground(new rr9(Z8));
-        bdf.a(xk3Var);
-        linearLayout2.addView(xk3Var, n6f.q(44, 44, 0.0f, 5, 8, 0, 0, 0));
+        cdf.a(xk3Var);
+        linearLayout2.addView(xk3Var, o6f.q(44, 44, 0.0f, 5, 8, 0, 0, 0));
         xk3Var.setContentDescription("Send");
         xk3Var.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1216,7 +1216,7 @@ public final class mt9 extends FrameLayout implements h0c {
         } else {
             i3 = 2;
         }
-        linearLayout.addView(or9Var, n6f.t(38, 38, 16, i3, 0, 0, 0));
+        linearLayout.addView(or9Var, o6f.t(38, 38, 16, i3, 0, 0, 0));
     }
 
     public final void b(int i, final int i2, boolean z) {
@@ -1242,7 +1242,7 @@ public final class mt9 extends FrameLayout implements h0c {
         } else {
             i3 = 2;
         }
-        linearLayout.addView(or9Var, n6f.t(38, 38, 16, i3, 0, 0, 0));
+        linearLayout.addView(or9Var, o6f.t(38, 38, 16, i3, 0, 0, 0));
     }
 
     public final void c(int i, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {

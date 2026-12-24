@@ -110,8 +110,8 @@ public class nrb extends FrameLayout implements tw7, h0c {
             fe9 fe9Var = new fe9(this, (byte) 19);
             krbVar2.setOnItemClickListener(fe9Var);
             this.e.setOnTouchListener(new h8(this, fe9Var, (byte) 8));
-            this.d.addView(this.e, n6f.c(52.0f, -1));
-            addView(this.d, n6f.a(-1.0f, 66.66f, 80));
+            this.d.addView(this.e, o6f.c(52.0f, -1));
+            addView(this.d, o6f.a(-1.0f, 66.66f, 80));
             lrb lrbVar = this.c;
             if (lrbVar != null) {
                 lrbVar.d(new fn6(this, (byte) 18));

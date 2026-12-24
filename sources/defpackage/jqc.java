@@ -31,7 +31,7 @@ public final class jqc extends c4 {
             }
             return jSONArray;
         } catch (JSONException e) {
-            gic.h("Error encoding UvmEntries to JSON object", e);
+            xhc.h("Error encoding UvmEntries to JSON object", e);
             return null;
         }
     }
@@ -67,8 +67,8 @@ public final class jqc extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.p(parcel, 1, this.a);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.p(parcel, 1, this.a);
+        vcf.s(parcel, r);
     }
 }

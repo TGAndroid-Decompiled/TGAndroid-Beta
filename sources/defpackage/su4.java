@@ -27,7 +27,7 @@ public class su4 extends ScrollView {
         ru4 ru4Var = new ru4(this, context);
         this.d = ru4Var;
         setVerticalScrollBarEnabled(false);
-        addView(ru4Var, n6f.c(-2.0f, -1));
+        addView(ru4Var, o6f.c(-2.0f, -1));
     }
 
     public void a(wj5 wj5Var) {

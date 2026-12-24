@@ -135,7 +135,7 @@ public final class a7b extends View implements h0c {
                 } else {
                     i = (i2 / 10) + 8;
                 }
-                b = t7f.b(i, 0, 17);
+                b = u7f.b(i, 0, 17);
             }
             Context context = of0Var.a;
             if (of0Var.n != b || of0Var.c == null || of0Var.d == null) {

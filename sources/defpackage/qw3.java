@@ -69,7 +69,7 @@ public abstract class qw3 extends FrameLayout implements h0c {
         editText.setCursorWidth(1.5f);
         editText.addTextChangedListener(new ow3(this, i, editText, z));
         editText.setOnFocusChangeListener(new pw3(this, (byte) 0));
-        addView(nw3Var, n6f.e(-1, -1, 48));
+        addView(nw3Var, o6f.e(-1, -1, 48));
         c();
     }
 

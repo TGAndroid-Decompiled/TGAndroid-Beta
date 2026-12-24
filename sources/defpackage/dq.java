@@ -65,7 +65,7 @@ public abstract class dq extends at2 {
 
     @Override
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return l5f.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return m5f.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override

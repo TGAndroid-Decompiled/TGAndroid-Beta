@@ -143,7 +143,7 @@ public abstract class ind extends oid implements List, RandomAccess, j$.util.Lis
 
     @Override
     public ind subList(int i, int i2) {
-        iif.b(i, i2, size());
+        jif.b(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;
@@ -163,7 +163,7 @@ public abstract class ind extends oid implements List, RandomAccess, j$.util.Lis
             }
             return new fnd(this, i);
         }
-        xu3.e(iif.c(i, size, "index"));
+        xu3.e(jif.c(i, size, "index"));
         return null;
     }
 }

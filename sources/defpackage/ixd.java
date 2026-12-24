@@ -46,7 +46,7 @@ public final class ixd implements Runnable {
         yxdVar.c.h();
         fyd fydVar3 = yxdVar.c;
         df6 df6Var = zd3.B0(fydVar3.g, fydVar3.l, "castDeviceControllerListenerKey").b;
-        raf.i(df6Var, "Key must not be null");
+        saf.i(df6Var, "Key must not be null");
         fydVar3.c(df6Var, 8415);
     }
 

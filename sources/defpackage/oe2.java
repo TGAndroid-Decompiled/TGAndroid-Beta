@@ -54,7 +54,7 @@ public final class oe2 implements View.OnClickListener {
                     arrayList3.add(str);
                     arrayList4.add(vo3Var.a());
                 }
-                ArrayList o = aic.o(null);
+                ArrayList o = bic.o(null);
                 int size = o.size();
                 int i = 0;
                 while (i < size) {
@@ -66,7 +66,7 @@ public final class oe2 implements View.OnClickListener {
                         arrayList4.add(shcVar.b);
                     }
                 }
-                ArrayList n = aic.n();
+                ArrayList n = bic.n();
                 int size2 = n.size();
                 int i2 = 0;
                 while (i2 < size2) {

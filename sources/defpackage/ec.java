@@ -19,7 +19,7 @@ public final class ec extends FrameLayout {
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         int i = p0c.A6;
         r1c.s(imageView, i, k0cVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, n6f.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         if (z) {
@@ -27,17 +27,17 @@ public final class ec extends FrameLayout {
         } else {
             f = 9.8f;
         }
-        addView(linearLayout, n6f.d(-1, -2.0f, 23, 64.0f, f, 24.0f, z ? 4.0f : 9.8f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 23, 64.0f, f, 24.0f, z ? 4.0f : 9.8f));
         TextView textView = new TextView(context);
         this.b = textView;
         r1c.X(textView, i, k0cVar);
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 14.0f);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 55, 0, 0, 0, 1), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 55, 0, 0, 0, 1), context);
         this.c = j;
         r1c.X(j, p0c.t6, k0cVar);
         j.setTextSize(1, 14.0f);
-        linearLayout.addView(j, n6f.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout.addView(j, o6f.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {

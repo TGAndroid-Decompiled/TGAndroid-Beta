@@ -56,7 +56,7 @@ public final class um5 implements za4 {
                     if (za4Var3 != null) {
                         z = false;
                     }
-                    uaf.p(z);
+                    vaf.p(z);
                     za4Var4.getClass();
                     if (za4Var4.c(ab4Var)) {
                         za4Var = za4Var4;
@@ -81,7 +81,7 @@ public final class um5 implements za4 {
                     if (za4Var6 != null) {
                         z = false;
                     }
-                    uaf.p(z);
+                    vaf.p(z);
                     za4Var7.getClass();
                     if (za4Var7.c(ab4Var)) {
                         za4Var = za4Var7;

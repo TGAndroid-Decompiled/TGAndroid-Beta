@@ -18,20 +18,20 @@ public final class aod extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.l(parcel, 6, this.e);
-        ucf.l(parcel, 7, this.f);
-        ucf.l(parcel, 8, this.h);
-        ucf.l(parcel, 9, this.n);
-        ucf.l(parcel, 10, this.r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.l(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.l(parcel, 6, this.e);
+        vcf.l(parcel, 7, this.f);
+        vcf.l(parcel, 8, this.h);
+        vcf.l(parcel, 9, this.n);
+        vcf.l(parcel, 10, this.r);
         boolean z = this.s;
-        ucf.q(parcel, 11, 4);
+        vcf.q(parcel, 11, 4);
         parcel.writeInt(z ? 1 : 0);
-        ucf.l(parcel, 12, this.w);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 12, this.w);
+        vcf.s(parcel, r);
     }
 }

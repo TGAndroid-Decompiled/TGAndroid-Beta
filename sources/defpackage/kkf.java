@@ -1,10 +1,10 @@
 package defpackage;
 
-import sun.misc.Unsafe;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class kkf {
-    public static boolean a(Unsafe unsafe, g3e g3eVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(g3eVar, j, obj, obj2)) {
-            if (unsafe.getObject(g3eVar, j) != obj && unsafe.getObject(g3eVar, j) != obj) {
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, g3e g3eVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(g3eVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(g3eVar) != obj && atomicReferenceFieldUpdater.get(g3eVar) != obj) {
                 return false;
             }
         }

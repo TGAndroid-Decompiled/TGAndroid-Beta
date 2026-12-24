@@ -22,8 +22,8 @@ public final class v6e extends k65 {
             return null;
         }
         IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        if (queryLocalInterface instanceof bmf) {
-            return (bmf) queryLocalInterface;
+        if (queryLocalInterface instanceof cmf) {
+            return (cmf) queryLocalInterface;
         }
         return new iid(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
     }

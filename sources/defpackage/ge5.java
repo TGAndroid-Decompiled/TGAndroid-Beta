@@ -28,7 +28,7 @@ public final class ge5 implements my0 {
                     jn5Var.setAlpha(0.0f);
                     jg5Var.c2.setVisibility(4);
                     jg5Var.c2.setShowingDuration(4000L);
-                    jg5Var.b.addView(jg5Var.c2, n6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+                    jg5Var.b.addView(jg5Var.c2, o6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
                     jg5Var.c2.setText(wi6.M0(2131742911, null));
                     jg5Var.c2.b();
                 }

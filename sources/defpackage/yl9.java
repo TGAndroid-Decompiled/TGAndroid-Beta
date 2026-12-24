@@ -526,7 +526,7 @@ public final class yl9 {
             Paint paint = this.g;
             paint.setColor(p1);
             float[] fArr = this.e;
-            if (sbf.a(fArr)) {
+            if (tbf.a(fArr)) {
                 float f3 = fArr[0];
                 canvas.drawRoundRect(rectF, f3, f3, paint);
             } else {

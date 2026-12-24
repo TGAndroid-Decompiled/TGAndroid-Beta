@@ -109,8 +109,8 @@ public final class dy4 extends FrameLayout {
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.J = frameLayout;
-        frameLayout.addView(cbVar, n6f.e(26, 26, 17));
-        addView(frameLayout, n6f.d(36, 36.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(cbVar, o6f.e(26, 26, 17));
+        addView(frameLayout, o6f.d(36, 36.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
         frameLayout.setVisibility(0);
         frameLayout.setImportantForAccessibility(2);
         cbVar.setImportantForAccessibility(2);

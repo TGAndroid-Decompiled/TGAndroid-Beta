@@ -71,7 +71,7 @@ public abstract class c48 {
     public static void a(Context context) {
         gpd gpdVar = wpd.n;
         Object[] objArr = {"ica"};
-        tif.a(1, objArr);
+        uif.a(1, objArr);
         grd grdVar = new grd(1, objArr);
         p65.b.getClass();
         if (i75.a(context) >= 221500000) {
@@ -79,7 +79,7 @@ public abstract class c48 {
             vb4[] vb4VarArr = new vb4[i];
             for (int i2 = 0; i2 < i; i2++) {
                 vb4 vb4Var = (vb4) d.get(grdVar.get(i2));
-                raf.h(vb4Var);
+                saf.h(vb4Var);
                 vb4VarArr[i2] = vb4Var;
             }
             b(context, vb4VarArr);
@@ -96,8 +96,8 @@ public abstract class c48 {
     public static void b(Context context, vb4[] vb4VarArr) {
         Task e;
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new fof(vb4VarArr, (byte) 0));
-        raf.a("APIs must not be empty.", !arrayList.isEmpty());
+        arrayList.add(new gof(vb4VarArr, (byte) 0));
+        saf.a("APIs must not be empty.", !arrayList.isEmpty());
         n65 n65Var = new n65(context, ne4.p, xo.g, m65.c);
         fp b2 = fp.b(arrayList, true);
         if (b2.a.isEmpty()) {

@@ -41,7 +41,7 @@ public final class qhc implements cqc {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                aic aicVar = (aic) obj4;
+                bic bicVar = (bic) obj4;
                 fc7 fc7Var = (fc7) obj3;
                 String str2 = (String) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
@@ -54,8 +54,8 @@ public final class qhc implements cqc {
                 if (tL_textWithEntities == null) {
                     message.summarizedOpen = false;
                 }
-                aicVar.getMessagesStorage().c2(j, fc7Var.k);
-                xw7.f(aicVar.currentAccount).k(131, fc7Var, Boolean.TRUE);
+                bicVar.getMessagesStorage().c2(j, fc7Var.k);
+                xw7.f(bicVar.currentAccount).k(131, fc7Var, Boolean.TRUE);
                 return;
             case 1:
                 ((eb2) obj4).g0((de) obj3, (TL_stories.TL_premium_boostsStatus) obj2, this.b, (fi1) obj);

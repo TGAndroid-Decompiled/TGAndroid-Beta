@@ -21,7 +21,7 @@ public final class lka {
         d = gk9Var;
         e = lv5.u(40010);
         Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        i9f.a(7, objArr);
+        j9f.a(7, objArr);
         f = lv5.o(7, objArr);
         g = gk9Var;
         String str = spc.a;
@@ -37,7 +37,7 @@ public final class lka {
         } else {
             z = false;
         }
-        uaf.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", z);
+        vaf.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", z);
         this.a = i2;
         this.b = "";
         this.c = Bundle.EMPTY;

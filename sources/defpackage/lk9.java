@@ -23,7 +23,7 @@ public final class lk9 extends pv5 {
             Objects.requireNonNull(objArr[1]);
             return new lk9(null, objArr, 1);
         }
-        uaf.m(i, objArr.length >> 1);
+        vaf.m(i, objArr.length >> 1);
         Object h2 = h(objArr, i, xv5.o(i), 0);
         if (h2 instanceof Object[]) {
             Object[] objArr2 = (Object[]) h2;

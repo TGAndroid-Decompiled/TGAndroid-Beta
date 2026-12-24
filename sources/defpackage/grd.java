@@ -14,7 +14,7 @@ public final class grd extends wpd {
 
     @Override
     public final Object get(int i) {
-        wof.a(i, this.s);
+        xof.a(i, this.s);
         Object obj = this.r[i];
         Objects.requireNonNull(obj);
         return obj;

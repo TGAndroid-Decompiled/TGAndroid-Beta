@@ -13,7 +13,7 @@ public final class ya0 {
             this.d = sb0Var;
             return;
         }
-        hed.f("Null payload");
+        hed.e("Null payload");
         throw null;
     }
 

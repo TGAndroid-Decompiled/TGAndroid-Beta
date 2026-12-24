@@ -192,7 +192,7 @@ public final class q82 extends i22 implements h0c, nya, tw7 {
         f1cVar.setLayoutManager(x32Var);
         x32Var.O = true;
         new m16(new z20(this, (byte) 3)).h(f1cVar);
-        addView(f1cVar, n6f.e(-1, -1, 51));
+        addView(f1cVar, o6f.e(-1, -1, 51));
         f1cVar.setPreserveFocusAfterLayout(true);
         f1cVar.setAdapter(o82Var);
         f1cVar.setOnItemClickListener(new w72(this, k0cVar, u22Var, context));
@@ -201,7 +201,7 @@ public final class q82 extends i22 implements h0c, nya, tw7 {
         this.P = jn5Var;
         jn5Var.setAlpha(0.0f);
         jn5Var.setVisibility(4);
-        addView(jn5Var, n6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+        addView(jn5Var, o6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
         this.e1 = pk7.u1(this.d.N2).n4.b0.f();
         this.f0 = new jcd(this.d.N2);
         xw7.f(this.d.N2).b(this, xw7.y0);
@@ -212,7 +212,7 @@ public final class q82 extends i22 implements h0c, nya, tw7 {
             nrbVar.E = true;
             nrbVar.F = true;
             nrbVar.setHorizontalPadding(bm.M(24.0f));
-            addView((View) nrbVar, n6f.e(-2, 160, 51));
+            addView((View) nrbVar, o6f.e(-2, 160, 51));
         }
         h0();
     }

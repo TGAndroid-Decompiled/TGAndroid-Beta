@@ -5,7 +5,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class qs extends qdf {
+public final class qs extends rdf {
     public final byte a;
 
     public qs(byte b) {

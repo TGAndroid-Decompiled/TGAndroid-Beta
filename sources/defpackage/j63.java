@@ -85,7 +85,7 @@ public final class j63 extends FrameLayout {
         });
         imageView.setOnLongClickListener(new yt(this, (byte) 3));
         imageView.setContentDescription(wi6.M0(2131754835, null));
-        addView(imageView, n6f.e(70, 64, 19));
+        addView(imageView, o6f.e(70, 64, 19));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setImageResource(2131232293);
@@ -129,7 +129,7 @@ public final class j63 extends FrameLayout {
         });
         imageView2.setVisibility(8);
         imageView2.setContentDescription(wi6.M0(2131754918, null));
-        addView(imageView2, n6f.e(70, 64, 19));
+        addView(imageView2, o6f.e(70, 64, 19));
         ImageView imageView3 = new ImageView(context);
         this.d = imageView3;
         imageView3.setImageResource(2131232296);
@@ -172,7 +172,7 @@ public final class j63 extends FrameLayout {
             }
         });
         imageView3.setContentDescription(wi6.M0(2131754778, null));
-        addView(imageView3, n6f.e(70, 64, 21));
+        addView(imageView3, o6f.e(70, 64, 21));
         TextPaint textPaint = new TextPaint(1);
         this.h = textPaint;
         textPaint.setColor(-1);

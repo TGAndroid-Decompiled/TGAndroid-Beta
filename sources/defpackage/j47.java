@@ -86,7 +86,7 @@ public abstract class j47 {
             vi6.i("No enum constant fi.iki.elonen.NanoHTTPD.Method.".concat(str));
             return 0;
         }
-        hed.f("Name is null");
+        hed.e("Name is null");
         return 0;
     }
 

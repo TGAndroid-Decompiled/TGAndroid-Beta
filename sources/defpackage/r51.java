@@ -37,7 +37,7 @@ public final class r51 extends FrameLayout {
         imageView.setBackground(I);
         r1c.j(imageView, I, M2, null, null);
         imageView.setOnClickListener(new k1(this, (byte) 27));
-        addView(imageView, n6f.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(imageView, o6f.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.a = xxaVar;
         xxaVar.setTextSize(15);
@@ -48,7 +48,7 @@ public final class r51 extends FrameLayout {
             i = 3;
         }
         xxaVar.setGravity(i);
-        addView(xxaVar, n6f.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
+        addView(xxaVar, o6f.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
         xxa xxaVar2 = new xxa(context);
         this.c = xxaVar2;
         xxaVar2.setTextSize(14);
@@ -60,7 +60,7 @@ public final class r51 extends FrameLayout {
             i2 = 5;
         }
         xxaVar2.setGravity(i2);
-        addView(xxaVar2, n6f.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
+        addView(xxaVar2, o6f.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
         j1b j1bVar = new j1b(context);
         this.b = j1bVar;
         j1bVar.setTextSize(1, 13.0f);
@@ -71,7 +71,7 @@ public final class r51 extends FrameLayout {
         j1bVar.r = false;
         j1bVar.setUseAlphaForEmoji(false);
         xw7.i(j1bVar);
-        addView(j1bVar, n6f.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
+        addView(j1bVar, o6f.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
     }
 
     @Override

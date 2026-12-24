@@ -331,13 +331,13 @@ public final class zt0 implements Runnable {
                 }
                 return;
             default:
-                aic aicVar = (aic) this.d;
+                bic bicVar = (bic) this.d;
                 HashMap hashMap = (HashMap) this.e;
                 long j13 = this.b;
                 whc whcVar = (whc) this.f;
                 boolean z12 = this.c;
                 HashSet hashSet2 = (HashSet) this.h;
-                synchronized (aicVar) {
+                synchronized (bicVar) {
                     ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j13));
                     if (arrayList != null) {
                         arrayList.remove(whcVar);
@@ -346,7 +346,7 @@ public final class zt0 implements Runnable {
                         }
                     }
                 }
-                String str5 = aicVar.getMessagesController().n4.Z2.f;
+                String str5 = bicVar.getMessagesController().n4.Z2.f;
                 if (!"alternative".equals(str5) && !"system".equals(str5)) {
                     TLMethod_messages_translateText tLMethod_messages_translateText = new TLMethod_messages_translateText();
                     int i4 = tLMethod_messages_translateText.flags;
@@ -355,12 +355,12 @@ public final class zt0 implements Runnable {
                         tLMethod_messages_translateText.text.addAll(whcVar.c);
                     } else {
                         tLMethod_messages_translateText.flags = i4 | 1;
-                        tLMethod_messages_translateText.peer = aicVar.getMessagesController().l1(j13);
+                        tLMethod_messages_translateText.peer = bicVar.getMessagesController().l1(j13);
                         tLMethod_messages_translateText.id = whcVar.b;
                     }
-                    tLMethod_messages_translateText.to_lang = aic.E(whcVar.e);
-                    int sendRequest = aicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new wt0(aicVar, whcVar, z12, j13, hashSet2, (byte) 6));
-                    synchronized (aicVar) {
+                    tLMethod_messages_translateText.to_lang = bic.E(whcVar.e);
+                    int sendRequest = bicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new wt0(bicVar, whcVar, z12, j13, hashSet2, (byte) 6));
+                    synchronized (bicVar) {
                         whcVar.h = sendRequest;
                     }
                     return;
@@ -368,7 +368,7 @@ public final class zt0 implements Runnable {
                 String str6 = whcVar.e;
                 while (i < whcVar.b.size()) {
                     String str7 = str6;
-                    qgc.z0(((TLRPC.TL_textWithEntities) whcVar.c.get(i)).text, null, str7, new mhc(aicVar, (zpc) whcVar.d.get(i), z12, ((Integer) whcVar.b.get(i)).intValue(), str6, j13, (byte) 0));
+                    qgc.z0(((TLRPC.TL_textWithEntities) whcVar.c.get(i)).text, null, str7, new mhc(bicVar, (zpc) whcVar.d.get(i), z12, ((Integer) whcVar.b.get(i)).intValue(), str6, j13, (byte) 0));
                     i++;
                     str6 = str7;
                 }

@@ -78,7 +78,7 @@ public final class hg5 extends FrameLayout {
         } else {
             i = 3;
         }
-        addView((View) imageView, n6f.d(-2, 40.0f, i | 16, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView((View) imageView, o6f.d(-2, 40.0f, i | 16, 0.0f, 0.0f, 0.0f, 0.0f));
         if (this.r == 0.0d) {
             i2 = 17;
         } else {
@@ -109,7 +109,7 @@ public final class hg5 extends FrameLayout {
             i3 = 0;
         }
         textView.setPadding(M, 0, i3, 0);
-        addView(textView, n6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
+        addView(textView, o6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(1.5f));
         paint.setStrokeCap(Paint.Cap.ROUND);

@@ -38,7 +38,7 @@ public final class uxf {
         this.e = cq6.V(new no7(this, (byte) 9));
         cq6.Q();
         puaVar.getClass();
-        this.f = cq6.V(new kgf(puaVar, (byte) 4));
+        this.f = cq6.V(new lgf(puaVar, (byte) 4));
         rxd rxdVar = l;
         if (rxdVar.containsKey("subject-segmentation")) {
             i = xv3.d(context, (String) rxdVar.get("subject-segmentation"), false);
@@ -52,13 +52,13 @@ public final class uxf {
         return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
     }
 
-    public final void b(sxf sxfVar, rof rofVar) {
+    public final void b(sxf sxfVar, sof sofVar) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!d(rofVar, elapsedRealtime)) {
+        if (!d(sofVar, elapsedRealtime)) {
             return;
         }
-        this.i.put(rofVar, Long.valueOf(elapsedRealtime));
-        m0c.c(1, new ne1(this, sxfVar.zza(), rofVar, c(), (byte) 5));
+        this.i.put(sofVar, Long.valueOf(elapsedRealtime));
+        m0c.c(1, new ne1(this, sxfVar.zza(), sofVar, c(), (byte) 5));
     }
 
     public final String c() {
@@ -69,9 +69,9 @@ public final class uxf {
         return z96.c.a(this.g);
     }
 
-    public final boolean d(rof rofVar, long j) {
+    public final boolean d(sof sofVar, long j) {
         HashMap hashMap = this.i;
-        if (hashMap.get(rofVar) == null || j - ((Long) hashMap.get(rofVar)).longValue() > 30000) {
+        if (hashMap.get(sofVar) == null || j - ((Long) hashMap.get(sofVar)).longValue() > 30000) {
             return true;
         }
         return false;

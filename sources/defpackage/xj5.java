@@ -91,7 +91,7 @@ public final class xj5 extends FrameLayout implements h0c {
         } else {
             f2 = 0.0f;
         }
-        addView(mf0Var, n6f.d(46, 46.0f, i12, f, 6.0f, f2, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, i12, f, 6.0f, f2, 0.0f));
         og0 og0Var = new og0(context, (byte) 2);
         this.b = og0Var;
         xw7.i(og0Var);
@@ -127,7 +127,7 @@ public final class xj5 extends FrameLayout implements h0c {
         } else {
             i8 = 28;
         }
-        addView(og0Var, n6f.d(-1, 20.0f, i13, f4, 10.0f, i8 + i2, 0.0f));
+        addView(og0Var, o6f.d(-1, 20.0f, i13, f4, 10.0f, i8 + i2, 0.0f));
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
         xxaVar.setTextSize(14);
@@ -149,7 +149,7 @@ public final class xj5 extends FrameLayout implements h0c {
         } else {
             i11 = 72;
         }
-        addView(xxaVar, n6f.d(-1, 20.0f, i14, i11 + i2, 32.0f, (z5 ? 72 : 28) + i2, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, i14, i11 + i2, 32.0f, (z5 ? 72 : 28) + i2, 0.0f));
         if (i == 1) {
             yi2 yi2Var = new yi2(21, k0cVar, context);
             this.d = yi2Var;
@@ -163,7 +163,7 @@ public final class xj5 extends FrameLayout implements h0c {
             } else {
                 f3 = i2 + 40;
             }
-            addView(yi2Var, n6f.d(24, 24.0f, i15, f3, 33.0f, z6 ? i2 + 39 : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, i15, f3, 33.0f, z6 ? i2 + 39 : 0.0f, 0.0f));
         } else if (i == 2) {
             Paint paint = new Paint(1);
             this.K = paint;

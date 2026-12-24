@@ -40,7 +40,7 @@ public final class oa2 extends jca {
                 bn e = yf9.e(document, l, qa2Var.h.getFontMetricsInt());
                 e.cacheType = qm.f();
                 e.setAdded();
-                arrayList.add(t7f.b(editTextSelectionEnd, 0, arrayList.size()), l);
+                arrayList.add(u7f.b(editTextSelectionEnd, 0, arrayList.size()), l);
                 linkedHashMap.put(l, e);
                 spannableString.setSpan(e, 0, spannableString.length(), 33);
                 qa2Var.h.getText().insert(editTextSelectionEnd, spannableString);

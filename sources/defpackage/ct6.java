@@ -18,7 +18,7 @@ public final class ct6 {
     public boolean c;
     public boolean d;
 
-    public ct6(qof qofVar, bm2 bm2Var) {
+    public ct6(rof rofVar, bm2 bm2Var) {
     }
 
     public static Map a(x6c x6cVar) {

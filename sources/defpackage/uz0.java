@@ -17,7 +17,7 @@ public abstract class uz0 {
 
     public static void b(ByteBuffer byteBuffer, boolean z) {
         boolean z2;
-        ArrayList b = s9f.b(byteBuffer.asReadOnlyBuffer());
+        ArrayList b = t9f.b(byteBuffer.asReadOnlyBuffer());
         int size = b.size();
         int i = 0;
         while (i < size) {
@@ -33,9 +33,9 @@ public abstract class uz0 {
                     z2 = false;
                 }
                 try {
-                    uaf.f(z2);
+                    vaf.f(z2);
                     ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
-                    if (s9f.a(asReadOnlyBuffer) == 4) {
+                    if (t9f.a(asReadOnlyBuffer) == 4) {
                         if (z && asReadOnlyBuffer.remaining() >= 6) {
                             int position = asReadOnlyBuffer.position();
                             for (int i2 = 0; i2 < 6; i2++) {

@@ -5,11 +5,11 @@ public final class dl0 {
     public dl0(xr5 xr5Var, byte b) {
         switch (b) {
             case 1:
-                raf.h(xr5Var);
+                saf.h(xr5Var);
                 this.a = xr5Var;
                 return;
             default:
-                raf.h(xr5Var);
+                saf.h(xr5Var);
                 this.a = xr5Var;
                 return;
         }

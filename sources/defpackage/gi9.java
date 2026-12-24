@@ -116,14 +116,14 @@ public abstract class gi9 {
         acVar.setTag(Integer.valueOf(i2));
         acVar.setMaxLines(2);
         acVar.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(acVar, n6f.q(-1, -2, 1.0f, 16, 0, 0, bm.M(8.0f), 0));
+        linearLayout.addView(acVar, o6f.q(-1, -2, 1.0f, 16, 0, 0, bm.M(8.0f), 0));
         TextView textView = new TextView(context);
         linearLayout.a = textView;
         textView.setTextSize(1, 14.0f);
         int i3 = p0c.s6;
         r1c.X(textView, i3, null);
         textView.setTag(Integer.valueOf(i3));
-        linearLayout.addView(textView, n6f.p(-2, -2, 0.0f, 16));
+        linearLayout.addView(textView, o6f.p(-2, -2, 0.0f, 16));
         linearLayout.setLayoutParams(new oi9(-1, -2));
         return new cj9(linearLayout);
     }

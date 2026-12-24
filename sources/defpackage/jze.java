@@ -28,7 +28,7 @@ public final class jze implements Closeable {
             }
             return g;
         }
-        gic.g("the maximum supported array length is 9223372036854775807");
+        xhc.g("the maximum supported array length is 9223372036854775807");
         return 0L;
     }
 
@@ -51,7 +51,7 @@ public final class jze implements Closeable {
             }
             return ~g;
         }
-        gic.g("the maximum supported unsigned/negative integer is 9223372036854775807");
+        xhc.g("the maximum supported unsigned/negative integer is 9223372036854775807");
         return 0L;
     }
 
@@ -72,7 +72,7 @@ public final class jze implements Closeable {
             }
             return g;
         }
-        gic.g("the maximum supported map length is 4611686018427387903L");
+        xhc.g("the maximum supported map length is 4611686018427387903L");
         return 0L;
     }
 
@@ -172,7 +172,7 @@ public final class jze implements Closeable {
             }
             throw new EOFException();
         }
-        gic.g("the maximum supported byte/text string length is 2147483647 bytes");
+        xhc.g("the maximum supported byte/text string length is 2147483647 bytes");
         return null;
     }
 }

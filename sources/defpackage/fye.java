@@ -94,7 +94,7 @@ public final class fye extends uye {
         ?? obj = new Object();
         StringBuilder sb = new StringBuilder("{\n  ");
         try {
-            njf.a(sb, linkedHashMap.entrySet().iterator(), obj);
+            ojf.a(sb, linkedHashMap.entrySet().iterator(), obj);
             sb.append("\n}");
             return sb.toString();
         } catch (IOException e) {

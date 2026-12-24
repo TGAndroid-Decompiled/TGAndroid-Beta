@@ -24,7 +24,7 @@ public final class rp4 extends View {
         wo8 wo8Var = tp4Var.b;
         long duration = wo8Var.getDuration();
         if (duration > 0 && p0c.e2 != null) {
-            float a = t7f.a(((float) wo8Var.k()) / ((float) duration), 0.0f, 1.0f);
+            float a = u7f.a(((float) wo8Var.k()) / ((float) duration), 0.0f, 1.0f);
             float O = bm.O(1.5f);
             RectF rectF = this.a;
             rectF.set(O, O, getWidth() - O, getHeight() - O);

@@ -117,14 +117,14 @@ public final class xt0 implements Runnable {
                 a9bVar.f(tL_payments_paymentFormStarGift, starGift, j3, tL_textWithEntities, z5, vpcVar);
                 return;
             default:
-                aic aicVar = (aic) this.d;
+                bic bicVar = (bic) this.d;
                 whc whcVar = (whc) this.f;
                 TLObject tLObject2 = (TLObject) this.n;
                 boolean z6 = this.b;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.e;
                 long j4 = this.c;
                 HashSet hashSet = (HashSet) this.h;
-                synchronized (aicVar) {
+                synchronized (bicVar) {
                     arrayList2 = whcVar.b;
                     arrayList3 = whcVar.d;
                     arrayList4 = whcVar.c;
@@ -145,7 +145,7 @@ public final class xt0 implements Runnable {
                                 zpc zpcVar = (zpc) arrayList3.get(i4);
                                 ArrayList arrayList8 = arrayList3;
                                 String str2 = str;
-                                qgc.z0(((TLRPC.TL_textWithEntities) arrayList4.get(i4)).text, null, str2, new mhc(aicVar, zpcVar, z6, intValue, str2, j4, (byte) 1));
+                                qgc.z0(((TLRPC.TL_textWithEntities) arrayList4.get(i4)).text, null, str2, new mhc(bicVar, zpcVar, z6, intValue, str2, j4, (byte) 1));
                                 i4++;
                                 arrayList3 = arrayList8;
                                 str = str2;
@@ -154,7 +154,7 @@ public final class xt0 implements Runnable {
                         } else {
                             arrayList5 = arrayList3;
                             if ("TO_LANG_INVALID".equals(tL_error2.text)) {
-                                aicVar.L(j4, false);
+                                bicVar.L(j4, false);
                                 xw7.e().k(301, 1, wi6.M0(2131743423, null));
                             } else if ("QUOTA_EXCEEDED".equals(tL_error2.text)) {
                                 xw7.e().k(301, 1, wi6.M0(2131743424, null));
@@ -167,7 +167,7 @@ public final class xt0 implements Runnable {
                         ((zpc) arrayList5.get(i5)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i5), null, whcVar.e);
                     }
                 }
-                synchronized (aicVar) {
+                synchronized (bicVar) {
                     for (int i6 = 0; i6 < arrayList2.size(); i6++) {
                         hashSet.remove(arrayList2.get(i6));
                     }
@@ -206,8 +206,8 @@ public final class xt0 implements Runnable {
         this.b = z;
     }
 
-    public xt0(aic aicVar, whc whcVar, TLObject tLObject, boolean z, TLRPC.TL_error tL_error, long j, HashSet hashSet) {
-        this.d = aicVar;
+    public xt0(bic bicVar, whc whcVar, TLObject tLObject, boolean z, TLRPC.TL_error tL_error, long j, HashSet hashSet) {
+        this.d = bicVar;
         this.f = whcVar;
         this.n = tLObject;
         this.b = z;

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import android.view.Window;
-public class chd extends whf {
+public class chd extends xhf {
     public final Window a;
     public final wh8 b;
 

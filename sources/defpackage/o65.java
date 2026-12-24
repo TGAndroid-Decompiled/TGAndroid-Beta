@@ -53,7 +53,7 @@ public final class o65 extends p65 {
             if (activity instanceof ht4) {
                 iu4 u = ((ht4) activity).u();
                 dsb dsbVar = new dsb();
-                raf.i(alertDialog, "Cannot display null dialog");
+                saf.i(alertDialog, "Cannot display null dialog");
                 alertDialog.setOnCancelListener(null);
                 alertDialog.setOnDismissListener(null);
                 dsbVar.B0 = alertDialog;
@@ -71,7 +71,7 @@ public final class o65 extends p65 {
         }
         FragmentManager fragmentManager = activity.getFragmentManager();
         ?? dialogFragment = new DialogFragment();
-        raf.i(alertDialog, "Cannot display null dialog");
+        saf.i(alertDialog, "Cannot display null dialog");
         alertDialog.setOnCancelListener(null);
         alertDialog.setOnDismissListener(null);
         dialogFragment.a = alertDialog;
@@ -132,7 +132,7 @@ public final class o65 extends p65 {
             }
             Resources resources = context.getResources();
             Object systemService = context.getSystemService("notification");
-            raf.h(systemService);
+            saf.h(systemService);
             NotificationManager notificationManager = (NotificationManager) systemService;
             kx7 kx7Var = new kx7(context, null);
             kx7Var.t = true;
@@ -167,8 +167,8 @@ public final class o65 extends p65 {
                 kx7Var.g = pendingIntent;
                 kx7Var.d(e2);
             }
-            if (maf.a()) {
-                raf.k(maf.a());
+            if (naf.a()) {
+                saf.k(naf.a());
                 synchronized (d) {
                 }
                 NotificationChannel notificationChannel = notificationManager.getNotificationChannel("com.google.android.gms.availability");

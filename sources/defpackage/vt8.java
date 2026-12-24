@@ -111,7 +111,7 @@ public final class vt8 extends e {
         pmc pmcVar = new pmc(context, this.currentAccount, this.classGuid, false, new ys8(this, (byte) 2), new ut8(this, (byte) 2), null, this.resourceProvider);
         this.d = pmcVar;
         pmcVar.z1();
-        frameLayout2.addView(this.d, n6f.e(-1, -1, 51));
+        frameLayout2.addView(this.d, o6f.e(-1, -1, 51));
         return this.fragmentView;
     }
 

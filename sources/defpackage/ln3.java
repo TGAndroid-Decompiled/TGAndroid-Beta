@@ -32,19 +32,19 @@ public final class ln3 extends LinearLayout {
         ?? imageView = new ImageView(context);
         this.f = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, n6f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
+        addView((View) imageView, o6f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
         imageView.setOnClickListener(new th3(this, (byte) 3));
         TextView textView = new TextView(context);
         this.h = textView;
         xu2.s(textView, p0c.g9, null, 1, 20.0f);
         textView.setGravity(17);
-        addView(textView, n6f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
         ?? viewSwitcher = new ViewSwitcher(context);
         this.n = viewSwitcher;
         viewSwitcher.setFactory(new in3(context, (byte) 0));
         viewSwitcher.setInAnimation(context, 2130771980);
         viewSwitcher.setOutAnimation(context, 2130771981);
-        addView((View) viewSwitcher, n6f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+        addView((View) viewSwitcher, o6f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
     }
 
     public final void a(boolean z) {

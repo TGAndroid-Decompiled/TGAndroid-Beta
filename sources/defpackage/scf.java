@@ -1,17 +1,18 @@
 package defpackage;
-public final class scf implements m08 {
-    public static final scf a = new Object();
+public final class scf {
+    public final gkf a;
+    public final hcf b;
+    public final wbf c;
+    public final egf d;
+    public final tff e;
+    public final r8e f;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public scf(eq eqVar) {
+        this.a = (gkf) eqVar.a;
+        this.b = (hcf) eqVar.b;
+        this.c = (wbf) eqVar.c;
+        this.d = (egf) eqVar.d;
+        this.e = (tff) eqVar.e;
+        this.f = (r8e) eqVar.f;
     }
 }

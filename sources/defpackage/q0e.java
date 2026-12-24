@@ -15,7 +15,7 @@ public final class q0e extends d1e {
     @Override
     public final Object get(int i) {
         d1e d1eVar = this.r;
-        ujf.a(i, d1eVar.size());
+        vjf.a(i, d1eVar.size());
         return d1eVar.get((d1eVar.size() - 1) - i);
     }
 
@@ -52,7 +52,7 @@ public final class q0e extends d1e {
     @Override
     public final d1e subList(int i, int i2) {
         d1e d1eVar = this.r;
-        ujf.b(i, i2, d1eVar.size());
+        vjf.b(i, i2, d1eVar.size());
         return d1eVar.subList(d1eVar.size() - i2, d1eVar.size() - i).y();
     }
 }

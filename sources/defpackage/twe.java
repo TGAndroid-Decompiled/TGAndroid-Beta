@@ -23,7 +23,7 @@ public abstract class twe {
                 b = bool2;
             }
             if (bool2.booleanValue()) {
-                if (!maf.a() || Build.VERSION.SDK_INT >= 30) {
+                if (!naf.a() || Build.VERSION.SDK_INT >= 30) {
                     return true;
                 }
                 return false;

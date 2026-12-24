@@ -43,7 +43,7 @@ public class y19 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        addView(imageView, n6f.d(24, 24.0f, i2, f, 6.0f, f2, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, i2, f, 6.0f, f2, 0.0f));
         TextView textView = new TextView(getContext());
         textView.setText(str);
         xu2.s(textView, i6, uk5Var.H0, 1, 14.0f);
@@ -59,7 +59,7 @@ public class y19 extends FrameLayout {
         } else {
             f4 = 27.0f;
         }
-        addView(textView, n6f.d(-2, -2.0f, i3, f3, 0.0f, f4, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i3, f3, 0.0f, f4, 0.0f));
         ud6 ud6Var = new ud6(getContext(), null);
         ud6Var.setText(charSequence);
         ud6Var.setTextSize(1, 14.0f);
@@ -74,7 +74,7 @@ public class y19 extends FrameLayout {
             i4 = 68;
             i5 = 3;
         }
-        addView(ud6Var, n6f.d(-2, -2.0f, i5, i4 - 4, 18.0f, (z ? 68 : 27) - 4, 0.0f));
+        addView(ud6Var, o6f.d(-2, -2.0f, i5, i4 - 4, 18.0f, (z ? 68 : 27) - 4, 0.0f));
     }
 
     @Override
@@ -337,7 +337,7 @@ public class y19 extends FrameLayout {
             i2 = 3;
             f = 24.0f;
         }
-        addView(imageView, n6f.d(24, 24.0f, i2, f, 8.0f, z ? 24.0f : 0.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, i2, f, 8.0f, z ? 24.0f : 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         textView.setText(str);
         xu2.s(textView, i5, uk5Var.H0, 1, 15.0f);
@@ -348,7 +348,7 @@ public class y19 extends FrameLayout {
             i3 = 3;
             f2 = 66.0f;
         }
-        addView(textView, n6f.d(-2, -2.0f, i3, f2, 0.0f, z ? 66.0f : 12.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i3, f2, 0.0f, z ? 66.0f : 12.0f, 0.0f));
         ud6 ud6Var = new ud6(getContext(), null);
         ud6Var.setText(charSequence);
         ud6Var.setTextSize(1, 14.0f);
@@ -363,7 +363,7 @@ public class y19 extends FrameLayout {
             i4 = 3;
             f3 = 66.0f;
         }
-        addView(ud6Var, n6f.d(-2, -2.0f, i4, f3, 21.0f, z ? 66.0f : 12.0f, 0.0f));
+        addView(ud6Var, o6f.d(-2, -2.0f, i4, f3, 21.0f, z ? 66.0f : 12.0f, 0.0f));
     }
 
     public y19(Context context) {

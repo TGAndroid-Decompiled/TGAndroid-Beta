@@ -22,7 +22,7 @@ public final class ah6 extends View {
         Paint paint2 = new Paint(1);
         this.c = paint2;
         this.d = new gn(this, 0L, 320L, a73.h);
-        bdf.a(this);
+        cdf.a(this);
         this.a = context.getResources().getDrawable(2131231759).mutate();
         Paint.Style style = Paint.Style.STROKE;
         paint2.setStyle(style);

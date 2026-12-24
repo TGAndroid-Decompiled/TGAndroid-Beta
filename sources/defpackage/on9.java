@@ -192,13 +192,13 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
 
     public final void C(f75 f75Var) {
         try {
-            mff mffVar = (mff) this.c;
+            nff nffVar = (nff) this.c;
             wnd wndVar = new wnd(f75Var);
-            Parcel R = mffVar.R();
+            Parcel R = nffVar.R();
             xzd.c(R, wndVar);
-            mffVar.V(R, 9);
+            nffVar.V(R, 9);
         } catch (RemoteException e2) {
-            hed.g(e2);
+            hed.f(e2);
         }
     }
 
@@ -219,7 +219,7 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
             isInstance = nkc.g(num.intValue(), hvcVar);
         } else {
             if (cls.isPrimitive()) {
-                cls = e5f.a(pj9.a(cls));
+                cls = f5f.a(pj9.a(cls));
             }
             isInstance = cls.isInstance(hvcVar);
         }
@@ -231,14 +231,14 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
                 if (ea6Var != null) {
                     op opVar = q4aVar.e;
                     opVar.getClass();
-                    u6f.a(hvcVar, opVar, ea6Var);
+                    v6f.a(hvcVar, opVar, ea6Var);
                 }
             }
             hvcVar.getClass();
             return hvcVar;
         }
         fr7 fr7Var = new fr7((t43) this.d);
-        ((LinkedHashMap) fr7Var.a).put(kif.e, str);
+        ((LinkedHashMap) fr7Var.a).put(lif.e, str);
         try {
             g = kvcVar.g(uk2Var, fr7Var);
         } catch (Error unused) {
@@ -520,7 +520,7 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
         } else {
             z = false;
         }
-        raf.j("Not connected to device", z);
+        saf.j("Not connected to device", z);
         cqd cqdVar = (cqd) n0gVar.k();
         Parcel R = cqdVar.R();
         R.writeString(str);
@@ -557,11 +557,11 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         if (i < jArr.length) {
             z2 = true;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         return jArr[i];
     }
 
@@ -600,11 +600,11 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
     public final Object mo8get() {
         switch (this.a) {
             case 6:
-                return new ue3((Context) ((lx5) this.b).a, (w2a) ((w79) this.c).mo8get(), (ub0) ((klf) this.d).mo8get(), (byte) 14);
+                return new ue3((Context) ((lx5) this.b).a, (w2a) ((w79) this.c).mo8get(), (ub0) ((llf) this.d).mo8get(), (byte) 14);
             case 7:
                 return new fna((a03) ((kx5) this.b).a, (q4c) ((v79) this.c).mo8get(), (ea3) ((v79) this.d).mo8get());
             default:
-                return new iic(new Object(), new klf((byte) 28), (jf3) ((ko2) this.b).mo8get(), (kb0) ((gt2) this.c).mo8get(), (xcd) ((yja) this.d).mo8get());
+                return new iic(new Object(), new llf((byte) 28), (jf3) ((ko2) this.b).mo8get(), (kb0) ((gt2) this.c).mo8get(), (xcd) ((yja) this.d).mo8get());
         }
     }
 
@@ -979,10 +979,10 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
         this.c = new AtomicLong((af1.b.nextLong() & 65535) * 10000);
     }
 
-    public on9(k9a k9aVar, mff mffVar) {
+    public on9(k9a k9aVar, nff nffVar) {
         this.a = (byte) 23;
-        this.c = mffVar;
-        raf.h(k9aVar);
+        this.c = nffVar;
+        saf.h(k9aVar);
         this.b = k9aVar;
     }
 

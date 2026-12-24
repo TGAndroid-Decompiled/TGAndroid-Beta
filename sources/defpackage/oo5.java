@@ -25,7 +25,7 @@ public final class oo5 implements t3a {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         so5 so5Var = this.b;
         so5Var.f();
         so5Var.b0.getClass();
@@ -168,7 +168,7 @@ public final class oo5 implements t3a {
                         is4 is4Var3 = (is4) fn4Var.c;
                         is4Var3.getClass();
                         if (i2 == so5Var.S) {
-                            int b = o4f.b(so5Var.M[i2].E());
+                            int b = p4f.b(so5Var.M[i2].E());
                             while (i3 < arrayList.size() && ((sn5) arrayList.get(i3)).w != b) {
                                 i3++;
                             }

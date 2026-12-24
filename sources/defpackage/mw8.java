@@ -28,7 +28,7 @@ public final class mw8 extends yv8 {
             l61Var.setEnabled(true);
             l61Var.i(wi6.M0(2131749394, null), false, true);
             r1c.h(p0c.b5, p8Var2.c, p8Var2.b);
-            this.b.addView(this.H2, n6f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.b.addView(this.H2, o6f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         }
         F();
     }

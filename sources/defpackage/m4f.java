@@ -1,17 +1,17 @@
 package defpackage;
-public final class m4f implements m08 {
-    public static final m4f a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class m4f {
+    public static nz2 a(nz2 nz2Var) {
+        oz2 oz2Var;
+        nz2 intercepted;
+        nz2Var.getClass();
+        if (nz2Var instanceof oz2) {
+            oz2Var = (oz2) nz2Var;
+        } else {
+            oz2Var = null;
         }
-        throw new ClassCastException();
+        if (oz2Var != null && (intercepted = oz2Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return nz2Var;
     }
 }

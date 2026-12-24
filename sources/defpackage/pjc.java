@@ -27,7 +27,7 @@ public final class pjc implements frb {
             this.a = newInstance;
             newInstance.setNamespaceAware(true);
         } catch (XmlPullParserException e2) {
-            gic.h("Couldn't create XmlPullParserFactory instance", e2);
+            xhc.h("Couldn't create XmlPullParserFactory instance", e2);
             throw null;
         }
     }
@@ -64,7 +64,7 @@ public final class pjc implements frb {
             String group2 = matcher.group(2);
             group2.getClass();
             int parseInt2 = Integer.parseInt(group2);
-            uaf.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : false);
+            vaf.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : false);
             return parseInt2;
         } catch (NumberFormatException unused) {
             rtd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
@@ -150,7 +150,7 @@ public final class pjc implements frb {
             } else {
                 z = false;
             }
-            uaf.e("frameRateMultiplier doesn't have 2 parts", z);
+            vaf.e("frameRateMultiplier doesn't have 2 parts", z);
             f2 = Integer.parseInt(split[0]) / Integer.parseInt(split[1]);
         } else {
             f2 = 1.0f;
@@ -313,7 +313,7 @@ public final class pjc implements frb {
     }
 
     public static mb9 j(XmlPullParser xmlPullParser) {
-        String a = bif.a(xmlPullParser, "extent");
+        String a = cif.a(xmlPullParser, "extent");
         if (a == null) {
             return null;
         }
@@ -449,7 +449,7 @@ public final class pjc implements frb {
 
     @Override
     public final void n(byte[] bArr, int i, int i2, erb erbVar, cw2 cw2Var) {
-        v6f.b(k(i, i2, bArr), erbVar, cw2Var);
+        w6f.b(k(i, i2, bArr), erbVar, cw2Var);
     }
 
     @Override

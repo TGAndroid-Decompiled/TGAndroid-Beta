@@ -1,6 +1,6 @@
 package defpackage;
 public interface bb4 {
-    public static final klf v = new klf((byte) 19);
+    public static final llf v = new llf((byte) 19);
 
     void j0();
 

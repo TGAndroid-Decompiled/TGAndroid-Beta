@@ -224,10 +224,10 @@ public final class jj2 implements z83, s55, re2, j0a, ab4, bb4, OnFailureListene
                 }
                 return;
             case 11:
-                ((bhf) this.c).b.set(this.b);
+                ((chf) this.c).b.set(this.b);
                 return;
             case 12:
-                ((bhf) this.c).b.set(this.b);
+                ((chf) this.c).b.set(this.b);
                 return;
             default:
                 ((AtomicLong) ((zob) this.c).c).set(this.b);
@@ -427,7 +427,7 @@ public final class jj2 implements z83, s55, re2, j0a, ab4, bb4, OnFailureListene
     public jj2(sd3 sd3Var, long j) {
         this.a = (byte) 8;
         this.c = sd3Var;
-        uaf.f(sd3Var.d >= j);
+        vaf.f(sd3Var.d >= j);
         this.b = j;
     }
 

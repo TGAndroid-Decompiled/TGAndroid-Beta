@@ -45,7 +45,7 @@ public final class au9 extends sp9 implements h0c, pyb {
         horizontalScrollView.setPadding(0, 0, 0, 0);
         horizontalScrollView.setFillViewport(true);
         horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        addView(horizontalScrollView, n6f.e(-1, -2, 16));
+        addView(horizontalScrollView, o6f.e(-1, -2, 16));
         updateColors();
     }
 
@@ -114,7 +114,7 @@ public final class au9 extends sp9 implements h0c, pyb {
     public final void j(ArrayList arrayList) {
         int[] iArr = this.G;
         i(iArr);
-        arrayList.add(mcf.a(iArr[0], iArr[1], iArr[2], iArr[3]));
+        arrayList.add(ncf.a(iArr[0], iArr[1], iArr[2], iArr[3]));
     }
 
     @Override

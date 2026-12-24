@@ -57,7 +57,7 @@ public final class m68 implements Runnable {
                         j78Var.setSelected(false);
                         j78Var.setOnClickListener(new v17(ga5Var, (byte) 7));
                         j78Var.setOnLongClickListener(new yt(l78Var, (byte) 6));
-                        l78Var.l1.a(j78Var, n6f.o(-1, 48));
+                        l78Var.l1.a(j78Var, o6f.o(-1, 48));
                         i++;
                     } else {
                         return;

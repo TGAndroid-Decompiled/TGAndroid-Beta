@@ -456,7 +456,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                 n1c M2 = r1c.M(i5);
                 y19Var.setBackground(Z);
                 r1c.j(y19Var, Z, M2, null, null);
-                y19Var.addView(textView, n6f.d(-2, -2.0f, 16, 46.0f, 8.0f, 8.0f, 8.0f));
+                y19Var.addView(textView, o6f.d(-2, -2.0f, 16, 46.0f, 8.0f, 8.0f, 8.0f));
                 ?? view = new View(context);
                 view.a = new Random();
                 Paint paint = new Paint(1);
@@ -477,9 +477,9 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                 view.e = paint4;
                 paint4.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(4.0f), new int[]{0, -1}, new float[]{0.0f, 1.0f}, tileMode));
                 paint4.setXfermode(new PorterDuffXfermode(mode));
-                y19Var.addView((View) view, n6f.d(29, 32.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
+                y19Var.addView((View) view, o6f.d(29, 32.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
                 gtaVar.E = y19Var;
-                gtaVar.addView(y19Var, n6f.c(-2.0f, -2));
+                gtaVar.addView(y19Var, o6f.c(-2.0f, -2));
                 gtaVar.E.setAlpha(0.0f);
                 gtaVar.E.setScaleX(0.8f);
                 gtaVar.E.setScaleY(0.8f);
@@ -1144,7 +1144,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                                 }
                                 if (rsaVar.getParent() != gtaVarArr2[z ? 1 : 0]) {
                                     bm.F2(rsaVar);
-                                    gtaVarArr2[z ? 1 : 0].addView(rsaVar, n6f.d(-1, -1.0f, 119, 0.0f, 56.0f, 0.0f, 0.0f));
+                                    gtaVarArr2[z ? 1 : 0].addView(rsaVar, o6f.d(-1, -1.0f, 119, 0.0f, 56.0f, 0.0f, 0.0f));
                                     q1(bm.M(56.0f) + this.P1, rsaVar);
                                 }
                             } else if (i22 == 13) {
@@ -2604,7 +2604,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
         } else {
             f3 = 12.0f;
         }
-        FrameLayout.LayoutParams d = n6f.d(-1, -1.0f, 119, f, f4, f3, f3);
+        FrameLayout.LayoutParams d = o6f.d(-1, -1.0f, 119, f, f4, f3, f3);
         d.topMargin = Y(gtaVar.y) + d.topMargin;
         ViewGroup.LayoutParams layoutParams = gtaVar.n.getLayoutParams();
         if (layoutParams instanceof FrameLayout.LayoutParams) {
@@ -3896,7 +3896,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
 
     public final void f(View view) {
         gta[] gtaVarArr = this.V;
-        addView(view, Math.max(indexOfChild(gtaVarArr[0]), indexOfChild(gtaVarArr[1])) + 1, n6f.e(-1, 0, 48));
+        addView(view, Math.max(indexOfChild(gtaVarArr[0]), indexOfChild(gtaVarArr[1])) + 1, o6f.e(-1, 0, 48));
         view.getLayoutParams().height = 0;
     }
 

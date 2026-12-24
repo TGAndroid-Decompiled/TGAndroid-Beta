@@ -17,7 +17,7 @@ public final class ys3 implements h46 {
         }
         Double valueOf = Double.valueOf(doubleValue);
         String fl1Var2 = fl1Var.toString();
-        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) c5f.b(-1, fl1Var2)));
+        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) d5f.b(-1, fl1Var2)));
     }
 
     @Override

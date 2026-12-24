@@ -137,7 +137,7 @@ public final class b79 implements vh6 {
         Map map2 = Collections.EMPTY_MAP;
         String str2 = this.E.r;
         Uri uri = this.b;
-        uaf.l(uri, "The uri must be set.");
+        vaf.l(uri, "The uri must be set.");
         return new da3(uri, 1, null, map, j, -1L, str2, 6);
     }
 

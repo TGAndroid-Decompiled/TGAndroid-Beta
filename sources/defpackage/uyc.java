@@ -45,7 +45,7 @@ public final class uyc extends LinearLayout {
             return;
         }
         this.f = true;
-        addView(tycVar, n6f.t(-2, -2, 1, 4, 0, 0, 4));
+        addView(tycVar, o6f.t(-2, -2, 1, 4, 0, 0, 4));
     }
 
     public final CharSequence b(String str) {

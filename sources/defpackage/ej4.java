@@ -69,7 +69,7 @@ public abstract class ej4 extends FrameLayout implements h0c {
         } else {
             f2 = 56.0f;
         }
-        addView(joVar, n6f.d(-1, 20.0f, 55, f, 10.33f, f2, 0.0f));
+        addView(joVar, o6f.d(-1, 20.0f, 55, f, 10.33f, f2, 0.0f));
         jo joVar2 = new jo(context, false, false, false);
         this.h = joVar2;
         joVar2.setTextSize(bm.M(13.0f));
@@ -91,7 +91,7 @@ public abstract class ej4 extends FrameLayout implements h0c {
         } else {
             f4 = 56.0f;
         }
-        addView(joVar2, n6f.d(-1, 16.0f, 55, f3, 33.33f, f4, 0.0f));
+        addView(joVar2, o6f.d(-1, 16.0f, 55, f3, 33.33f, f4, 0.0f));
         ImageView imageView = new ImageView(context);
         imageView.setImageDrawable(getContext().getResources().getDrawable(2131231252));
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -117,7 +117,7 @@ public abstract class ej4 extends FrameLayout implements h0c {
         } else {
             f6 = 8.0f;
         }
-        addView(imageView, n6f.d(40, 40.0f, i7, f5, 4.0f, f6, 4.0f));
+        addView(imageView, o6f.d(40, 40.0f, i7, f5, 4.0f, f6, 4.0f));
         Paint paint = new Paint();
         this.n = paint;
         paint.setColor(p0c.v0(null, p0c.xi, false));

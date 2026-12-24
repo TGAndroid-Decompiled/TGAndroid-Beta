@@ -44,11 +44,11 @@ public abstract class gzf {
             sb.append(str);
             if (obj instanceof String) {
                 sb.append(": \"");
-                sb.append(dpf.a(new zwf(((String) obj).getBytes(gyf.a))));
+                sb.append(epf.a(new zwf(((String) obj).getBytes(gyf.a))));
                 sb.append('\"');
             } else if (obj instanceof zwf) {
                 sb.append(": \"");
-                sb.append(dpf.a((zwf) obj));
+                sb.append(epf.a((zwf) obj));
                 sb.append('\"');
             } else if (obj instanceof xxf) {
                 sb.append(" {");

@@ -83,7 +83,7 @@ public abstract class pv5 implements Map, Serializable, j$.util.Map {
 
     @Override
     public final boolean equals(Object obj) {
-        return o7f.b(this, obj);
+        return p7f.b(this, obj);
     }
 
     @Override
@@ -121,7 +121,7 @@ public abstract class pv5 implements Map, Serializable, j$.util.Map {
             xv5Var = c();
             this.a = xv5Var;
         }
-        return jdf.c(xv5Var);
+        return kdf.c(xv5Var);
     }
 
     @Override

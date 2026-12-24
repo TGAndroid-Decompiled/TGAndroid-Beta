@@ -22,7 +22,7 @@ public final class xj2 extends gs7 {
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
     public final i32 f;
-    public final qof g;
+    public final rof g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -45,7 +45,7 @@ public final class xj2 extends gs7 {
         this.j = false;
         this.k = new AtomicInteger();
         this.f = new i32((byte) 13);
-        this.g = new qof((byte) 19);
+        this.g = new rof((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 

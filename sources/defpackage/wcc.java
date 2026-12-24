@@ -92,17 +92,17 @@ public final class wcc extends oa {
                 ?? frameLayout = new FrameLayout(context);
                 mf0 mf0Var = new mf0(context);
                 frameLayout.b = mf0Var;
-                frameLayout.addView(mf0Var, n6f.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout.addView(mf0Var, o6f.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
                 TextView textView = new TextView(context);
                 frameLayout.c = textView;
                 xu2.s(textView, p0c.A6, null, 1, 16.0f);
                 textView.setMaxLines(1);
-                frameLayout.addView(textView, n6f.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
+                frameLayout.addView(textView, o6f.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
                 TextView textView2 = new TextView(context);
                 frameLayout.d = textView2;
                 r1c.X(textView2, p0c.s6, null);
                 textView2.setTextSize(1, 14.0f);
-                frameLayout.addView(textView2, n6f.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
+                frameLayout.addView(textView2, o6f.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
                 r1c.h(p0c.X5, null, frameLayout);
                 gxbVar = frameLayout;
             }

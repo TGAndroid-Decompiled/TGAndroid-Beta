@@ -21,7 +21,7 @@ public class pic extends ry0 {
         this.h1 = bm.M(12.0f);
         this.i1 = new GradientDrawable();
         oic oicVar = new oic(this, context);
-        oicVar.addView(djcVar, n6f.c(-1.0f, -1));
+        oicVar.addView(djcVar, o6f.c(-1.0f, -1));
         this.b = oicVar;
         this.j1 = djcVar;
         djcVar.setParentFragment(eVar);

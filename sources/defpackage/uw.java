@@ -75,10 +75,10 @@ public final class uw extends FrameLayout implements mt3, pyb {
         textureView.setOpaque(false);
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.f = frameLayout;
-        gyVar.addView(textureView, n6f.e(-1, -2, 1));
-        frameLayout.addView(gyVar, n6f.e(-1, -1, 17));
-        addView(frameLayout, n6f.c(-2.0f, -1));
-        addView(bvVar, n6f.c(-2.0f, -1));
+        gyVar.addView(textureView, o6f.e(-1, -2, 1));
+        frameLayout.addView(gyVar, o6f.e(-1, -1, 17));
+        addView(frameLayout, o6f.c(-2.0f, -1));
+        addView(bvVar, o6f.c(-2.0f, -1));
     }
 
     private int getIconForCurrentState() {

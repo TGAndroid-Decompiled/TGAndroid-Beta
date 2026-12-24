@@ -8,22 +8,22 @@ public final class fvd implements xh1 {
 
     @Override
     public final void a(txd txdVar) {
-        raf.i(txdVar, "channel must not be null");
+        saf.i(txdVar, "channel must not be null");
     }
 
     @Override
     public final void b(txd txdVar) {
-        raf.i(txdVar, "channel must not be null");
+        saf.i(txdVar, "channel must not be null");
     }
 
     @Override
     public final void c(txd txdVar) {
-        raf.i(txdVar, "channel must not be null");
+        saf.i(txdVar, "channel must not be null");
     }
 
     @Override
     public final void d(txd txdVar) {
-        raf.i(txdVar, "channel must not be null");
+        saf.i(txdVar, "channel must not be null");
     }
 
     public final boolean equals(Object obj) {

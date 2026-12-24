@@ -13,7 +13,7 @@ public final class gk9 extends lv5 {
 
     @Override
     public final Object get(int i) {
-        uaf.j(i, this.d);
+        vaf.j(i, this.d);
         Object obj = this.c[i];
         Objects.requireNonNull(obj);
         return obj;

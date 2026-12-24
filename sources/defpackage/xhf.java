@@ -1,17 +1,19 @@
 package defpackage;
-public final class xhf implements m08 {
-    public static final xhf a = new Object();
+public abstract class xhf {
+    public abstract void a();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+    public boolean b() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract boolean c();
+
+    public abstract void e(boolean z);
+
+    public abstract void f();
+
+    public abstract void g();
+
+    public void d() {
     }
 }

@@ -15,7 +15,7 @@ public final class dz4 implements rb7 {
                     try {
                         return (wd9) gz4.d(cls.asSubclass(gz4.class)).c(3);
                     } catch (Exception e) {
-                        gic.h("Unable to get message info for ".concat(cls.getName()), e);
+                        xhc.h("Unable to get message info for ".concat(cls.getName()), e);
                         return null;
                     }
                 }

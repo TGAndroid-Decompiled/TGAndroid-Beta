@@ -47,7 +47,7 @@ public final class np extends CheckedTextView implements b6c {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return wef.d(super.getCustomSelectionActionModeCallback());
+        return xef.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
@@ -155,7 +155,7 @@ public final class np extends CheckedTextView implements b6c {
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(wef.e(callback, this));
+        super.setCustomSelectionActionModeCallback(xef.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {

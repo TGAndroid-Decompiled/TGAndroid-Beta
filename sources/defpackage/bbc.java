@@ -22,12 +22,12 @@ public final class bbc extends FrameLayout implements h0c {
         this.b = textView;
         xu2.s(textView, p0c.A6, null, 1, 16.0f);
         if (wi6.a0) {
-            addView(mf0Var, n6f.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
-            addView(textView, n6f.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
+            addView(mf0Var, o6f.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, o6f.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
             return;
         }
-        addView(mf0Var, n6f.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
-        addView(textView, n6f.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
+        addView(mf0Var, o6f.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
     }
 
     @Override

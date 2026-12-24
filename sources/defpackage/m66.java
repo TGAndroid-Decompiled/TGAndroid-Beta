@@ -38,7 +38,7 @@ public final class m66 implements Comparator {
             default:
                 if (ti6Var2 != ti6Var) {
                     if (ti6Var3 != ti6Var) {
-                        List list = aic.O;
+                        List list = bic.O;
                         int indexOf = list.indexOf(ti6Var2.f);
                         int indexOf2 = list.indexOf(ti6Var3.f);
                         if (indexOf >= 0) {

@@ -1030,7 +1030,7 @@ public abstract class un2 extends FrameLayout implements f16 {
         }
         this.d = cameraView;
         if (cameraView != null) {
-            addView(cameraView, n6f.e(-1, -1, 119));
+            addView(cameraView, o6f.e(-1, -1, 119));
         }
         CameraView cameraView3 = this.d;
         if (cameraView3 != null) {

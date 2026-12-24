@@ -53,7 +53,7 @@ public final class lr6 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.b = linearLayout;
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-1, -2.0f, 16, 64.0f, 0.0f, 30.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 16, 64.0f, 0.0f, 30.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 16.0f);
@@ -62,13 +62,13 @@ public final class lr6 extends FrameLayout {
         textView.setLines(1);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, n6f.o(-1, -2));
+        linearLayout.addView(textView, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 13.0f);
         int i2 = p0c.s6;
         r1c.X(textView2, i2, null);
-        linearLayout.addView(textView2, n6f.k(0.0f, 4.33f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(textView2, o6f.k(0.0f, 4.33f, 0.0f, 0.0f, -1, -2));
         ImageView imageView = new ImageView(context);
         this.y = imageView;
         imageView.setImageDrawable(context.getDrawable(2131231252));
@@ -80,7 +80,7 @@ public final class lr6 extends FrameLayout {
         n1c M = r1c.M(i3);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, M, null);
-        addView(imageView, n6f.d(48, 48.0f, 21, 0.0f, 0.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, 21, 0.0f, 0.0f, 8.0f, 0.0f));
         r1c.h(p0c.X5, null, this);
         setWillNotDraw(false);
         LinearLayout linearLayout2 = new LinearLayout(context);
@@ -94,14 +94,14 @@ public final class lr6 extends FrameLayout {
         textView3.setEllipsize(truncateAt);
         textView3.setTypeface(bm.o());
         textView3.setGravity(5);
-        linearLayout2.addView(textView3, n6f.r(-1, -2, 5));
+        linearLayout2.addView(textView3, o6f.r(-1, -2, 5));
         TextView textView4 = new TextView(context);
         this.h = textView4;
         textView4.setTextSize(1, 13.0f);
         r1c.X(textView4, i2, null);
         textView4.setGravity(5);
-        linearLayout2.addView(textView4, n6f.t(-1, -2, 5, 0, 1, 0, 0));
-        addView(linearLayout2, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        linearLayout2.addView(textView4, o6f.t(-1, -2, 5, 0, 1, 0, 0));
+        addView(linearLayout2, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
         linearLayout2.setVisibility(8);
     }
 

@@ -67,7 +67,7 @@ public final class yzf extends lma {
     public final boolean removeAll(Collection collection) {
         try {
             if (collection != null) {
-                return ekf.a(this, collection);
+                return fkf.a(this, collection);
             }
             throw null;
         } catch (UnsupportedOperationException unused) {

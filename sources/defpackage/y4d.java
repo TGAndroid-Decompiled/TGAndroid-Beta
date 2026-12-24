@@ -80,10 +80,10 @@ public final class y4d extends FrameLayout implements SensorEventListener {
         setClipToPadding(false);
         setWillNotDraw(false);
         setCameraDistance(bm.M(4800.0f));
-        bdf.b(this, 0.02f, 1.2f);
+        cdf.b(this, 0.02f, 1.2f);
         qc2 qc2Var = new qc2(this, context);
         this.e = qc2Var;
-        addView(qc2Var, n6f.e(-1, -1, 17));
+        addView(qc2Var, o6f.e(-1, -1, 17));
         x4d x4dVar = new x4d(context);
         this.f = x4dVar;
         x4dVar.setPadding(2, 2, 2, 2);
@@ -93,10 +93,10 @@ public final class y4d extends FrameLayout implements SensorEventListener {
         qc2Var.addView(x4dVar, layoutParams);
         k91 k91Var = new k91(this, context);
         this.h = k91Var;
-        x4dVar.addView(k91Var, n6f.e(-1, -1, 17));
+        x4dVar.addView(k91Var, o6f.e(-1, -1, 17));
         w4d w4dVar = new w4d(this, context);
         this.n = w4dVar;
-        x4dVar.addView(w4dVar, n6f.e(-1, -1, 17));
+        x4dVar.addView(w4dVar, o6f.e(-1, -1, 17));
         lnb lnbVar = new lnb((byte) 7, context, this);
         this.r = lnbVar;
         lnbVar.setClipChildren(false);
@@ -104,7 +104,7 @@ public final class y4d extends FrameLayout implements SensorEventListener {
         lnbVar.setLayerType(2, null);
         lnbVar.setPivotX(0.0f);
         lnbVar.setPivotY(0.0f);
-        x4dVar.addView(lnbVar, n6f.e(336, 205, 51));
+        x4dVar.addView(lnbVar, o6f.e(336, 205, 51));
         this.I = ViewConfiguration.get(context).getScaledTouchSlop();
         SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
         this.x = sensorManager;

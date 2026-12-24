@@ -73,7 +73,7 @@ public class ste implements Iterable, Serializable {
                                 vi6.i(o40.i(k, steVar.k(), "Ran off end of other: 0, ", ", "));
                                 return false;
                             }
-                            tsf.b(k, k());
+                            v3f.b(k, k());
                             return false;
                         }
                     } else {
@@ -149,7 +149,7 @@ public class ste implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int k = k();
         if (k() <= 50) {
-            concat = olf.a(this);
+            concat = plf.a(this);
         } else {
             int n = n(0, 47, k());
             if (n == 0) {
@@ -157,7 +157,7 @@ public class ste implements Iterable, Serializable {
             } else {
                 bteVar = new bte(this.b, j(), n);
             }
-            concat = olf.a(bteVar).concat("...");
+            concat = plf.a(bteVar).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

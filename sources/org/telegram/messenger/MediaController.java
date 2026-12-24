@@ -1921,7 +1921,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         this.J0 = imageView;
                         imageView.setScaleType(ImageView.ScaleType.FIT_XY);
                         this.J0.setImageBitmap(bitmap);
-                        this.M0.addView(this.J0, n6f.c(-1.0f, -1));
+                        this.M0.addView(this.J0, o6f.c(-1.0f, -1));
                     }
                     n();
                     return;

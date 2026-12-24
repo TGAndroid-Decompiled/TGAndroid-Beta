@@ -20,7 +20,7 @@ public abstract class vh0 extends FrameLayout implements z48 {
         this.c = cc6Var;
         bi9Var.setLayoutManager(cc6Var);
         bi9Var.setClipToPadding(false);
-        addView(bi9Var, n6f.c(-1.0f, -1));
+        addView(bi9Var, o6f.c(-1.0f, -1));
     }
 
     public gi9 a() {

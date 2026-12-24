@@ -24,7 +24,7 @@ public final class ol9 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
             ei0Var.n = (byte) 1;
             ei0Var.x();
         }
@@ -41,7 +41,7 @@ public final class ol9 {
         ei0Var.E = true;
         if (ei0Var instanceof lyb) {
             lyb lybVar = (lyb) ei0Var;
-            uaf.p(lybVar.E);
+            vaf.p(lybVar.E);
             lybVar.c0 = j;
         }
     }
@@ -54,7 +54,7 @@ public final class ol9 {
         } else {
             z = true;
         }
-        uaf.p(z);
+        vaf.p(z);
         if (!k(ei0Var)) {
             return;
         }
@@ -67,7 +67,7 @@ public final class ol9 {
         if (ei0Var.n != 1) {
             z2 = false;
         }
-        uaf.p(z2);
+        vaf.p(z2);
         ei0Var.c.k();
         ei0Var.n = (byte) 0;
         ei0Var.r = null;
@@ -208,7 +208,7 @@ public final class ol9 {
                 if (ei0Var.n != 0) {
                     z2 = false;
                 }
-                uaf.p(z2);
+                vaf.p(z2);
                 ei0Var.c.k();
                 ei0Var.v();
                 this.e = false;
@@ -219,7 +219,7 @@ public final class ol9 {
             if (ei0Var2.n != 0) {
                 z2 = false;
             }
-            uaf.p(z2);
+            vaf.p(z2);
             ei0Var2.c.k();
             ei0Var2.v();
             this.f = false;
@@ -301,7 +301,7 @@ public final class ol9 {
             if (b2 == 1) {
                 z = true;
             }
-            uaf.p(z);
+            vaf.p(z);
             ei0Var.n = (byte) 2;
             ei0Var.w();
             return;
@@ -311,7 +311,7 @@ public final class ol9 {
             if (b == 1) {
                 z = true;
             }
-            uaf.p(z);
+            vaf.p(z);
             ei0Var2.n = (byte) 2;
             ei0Var2.w();
         }

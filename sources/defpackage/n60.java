@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class n60 extends c4 {
-    public static final Parcelable.Creator<n60> CREATOR = new ejf((byte) 2);
+    public static final Parcelable.Creator<n60> CREATOR = new fjf((byte) 2);
     public final lz a;
     public final Boolean b;
     public final voc c;
@@ -53,7 +53,7 @@ public final class n60 extends c4 {
             return false;
         }
         n60 n60Var = (n60) obj;
-        if (!o9f.a(this.a, n60Var.a) || !o9f.a(this.b, n60Var.b) || !o9f.a(this.c, n60Var.c) || !o9f.a(b(), n60Var.b())) {
+        if (!p9f.a(this.a, n60Var.a) || !p9f.a(this.b, n60Var.b) || !p9f.a(this.c, n60Var.c) || !p9f.a(b(), n60Var.b())) {
             return false;
         }
         return true;
@@ -79,7 +79,7 @@ public final class n60 extends c4 {
     public final void writeToParcel(Parcel parcel, int i) {
         String str;
         String str2;
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         String str3 = null;
         lz lzVar = this.a;
         if (lzVar == null) {
@@ -87,20 +87,20 @@ public final class n60 extends c4 {
         } else {
             str = lzVar.a;
         }
-        ucf.l(parcel, 2, str);
-        ucf.a(parcel, 3, this.b);
+        vcf.l(parcel, 2, str);
+        vcf.a(parcel, 3, this.b);
         voc vocVar = this.c;
         if (vocVar == null) {
             str2 = null;
         } else {
             str2 = vocVar.a;
         }
-        ucf.l(parcel, 4, str2);
+        vcf.l(parcel, 4, str2);
         jo9 b = b();
         if (b != null) {
             str3 = b.a;
         }
-        ucf.l(parcel, 5, str3);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 5, str3);
+        vcf.s(parcel, r);
     }
 }

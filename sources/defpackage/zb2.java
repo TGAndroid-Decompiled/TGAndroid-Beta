@@ -51,10 +51,10 @@ public final class zb2 extends FrameLayout implements h0c {
         this.Q = 1.0f;
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        addView(frameLayout, n6f.e(-1, -2, 80));
+        addView(frameLayout, o6f.e(-1, -2, 80));
         kd kdVar = new kd((byte) 13, context, this);
         this.d = kdVar;
-        addView(kdVar, n6f.e(-1, -2, 80));
+        addView(kdVar, o6f.e(-1, -2, 80));
         this.b = new wb((byte) 8, context, this);
     }
 

@@ -13,7 +13,7 @@ public final class zkd {
     public final boolean equals(Object obj) {
         if (obj instanceof zkd) {
             zkd zkdVar = (zkd) obj;
-            if (o9f.a(this.a, zkdVar.a) && o9f.a(this.b, zkdVar.b)) {
+            if (p9f.a(this.a, zkdVar.a) && p9f.a(this.b, zkdVar.b)) {
                 return true;
             }
             return false;

@@ -451,10 +451,10 @@ public final class pr {
         int dimensionPixelSize3 = obtainStyledAttributes4.getDimensionPixelSize(19, -1);
         obtainStyledAttributes4.recycle();
         if (dimensionPixelSize != -1) {
-            wef.b(textView, dimensionPixelSize);
+            xef.b(textView, dimensionPixelSize);
         }
         if (dimensionPixelSize2 != -1) {
-            wef.c(textView, dimensionPixelSize2);
+            xef.c(textView, dimensionPixelSize2);
         }
         if (dimensionPixelSize3 != -1) {
             if (dimensionPixelSize3 >= 0) {

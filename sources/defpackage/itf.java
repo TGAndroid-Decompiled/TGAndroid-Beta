@@ -2,7 +2,7 @@ package defpackage;
 public final class itf extends xxf {
     private static final itf zzb;
     private int zzd;
-    private dmf zze;
+    private emf zze;
 
     static {
         ?? xxfVar = new xxf();

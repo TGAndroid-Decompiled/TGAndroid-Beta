@@ -239,9 +239,9 @@ public final class gq4 {
             r1c.x(bq4Var, animatedVectorDrawable2, i3, k0cVar, mode);
         }
         bq4Var.setOnClickListener(new wp4(this, (byte) 2));
-        frameLayout.addView(bq4Var, n6f.e(-2, -2, 19));
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
-        frameLayout.addView(view2, n6f.a(-1.0f, f / bm.p, 55));
+        frameLayout.addView(bq4Var, o6f.e(-2, -2, 19));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(view2, o6f.a(-1.0f, f / bm.p, 55));
         bq4Var.measure(0, 0);
         this.H = new Size(bq4Var.getMeasuredWidth(), bq4Var.getMeasuredHeight());
         this.g = new d1c(b, context, this);

@@ -179,15 +179,15 @@ public class o6b extends sz0 implements tw7 {
         this.S1 = view2;
         int i2 = p0c.b5;
         r1c.h(i2, k0cVar, view2);
-        FrameLayout.LayoutParams e = n6f.e(-1, 50, 80);
+        FrameLayout.LayoutParams e = o6f.e(-1, 50, 80);
         int i3 = this.s0;
         e.rightMargin = i3;
         e.leftMargin = i3;
         this.b.addView(view2, e);
-        this.b.addView(w4bVar, n6f.e(-1, -1, 119));
+        this.b.addView(w4bVar, o6f.e(-1, -1, 119));
         H(i2);
         bm.F2(this.j1);
-        a5bVar.addView(this.j1, n6f.e(-1, -1, 119));
+        a5bVar.addView(this.j1, o6f.e(-1, -1, 119));
         if (Build.VERSION.SDK_INT >= 26) {
             this.j1.setDefaultFocusHighlightEnabled(false);
         }
@@ -195,7 +195,7 @@ public class o6b extends sz0 implements tw7 {
         this.X1 = x4bVar;
         x4bVar.setOrientation(1);
         x4bVar.setPadding(bm.M(14.0f) + this.s0, bm.M(16.0f), bm.M(14.0f) + this.s0, bm.M(68.0f));
-        a5bVar.addView(x4bVar, n6f.e(-1, -1, 55));
+        a5bVar.addView(x4bVar, o6f.e(-1, -1, 55));
         LinearLayout linearLayout = new LinearLayout(context);
         this.h3 = linearLayout;
         linearLayout.setOrientation(1);
@@ -207,15 +207,15 @@ public class o6b extends sz0 implements tw7 {
         xu2.r(textView, 1, 40.0f);
         int i4 = p0c.xi;
         r1c.X(textView, i4, k0cVar);
-        linearLayout.addView(textView, n6f.r(-1, 50, 1));
+        linearLayout.addView(textView, o6f.r(-1, 50, 1));
         TextView textView2 = new TextView(context);
         this.j3 = textView2;
         textView2.setGravity(17);
         textView2.setIncludeFontPadding(false);
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.t6, k0cVar);
-        linearLayout.addView(textView2, n6f.t(-1, 20, 1, 0, 3, 0, 0));
-        x4bVar.addView(linearLayout, n6f.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
+        linearLayout.addView(textView2, o6f.t(-1, 20, 1, 0, 3, 0, 0));
+        x4bVar.addView(linearLayout, o6f.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
         linearLayout.setVisibility(8);
         ud6 ud6Var = new ud6(context, k0cVar);
         this.Y1 = ud6Var;
@@ -226,11 +226,11 @@ public class o6b extends sz0 implements tw7 {
         ud6Var.setLineSpacing(bm.M(2.0f), 1.0f);
         r1c.G(ud6Var, p0c.Rc, k0cVar);
         ud6Var.setDisablePaddingsOffsetY(true);
-        x4bVar.addView(ud6Var, n6f.t(-2, -2, 1, 4, -2, 4, 16));
+        x4bVar.addView(ud6Var, o6f.t(-2, -2, 1, 4, -2, 4, 16));
         ud6Var.setVisibility(8);
         vvb vvbVar = new vvb(context, k0cVar);
         this.Z1 = vvbVar;
-        x4bVar.addView(vvbVar, n6f.k(0.0f, 0.0f, 0.0f, 12.0f, -1, -2));
+        x4bVar.addView(vvbVar, o6f.k(0.0f, 0.0f, 0.0f, 12.0f, -1, -2));
         ud6 ud6Var2 = new ud6(context, k0cVar);
         this.a2 = ud6Var2;
         r1c.X(ud6Var2, i5, k0cVar);
@@ -240,7 +240,7 @@ public class o6b extends sz0 implements tw7 {
         r1c.G(ud6Var2, i4, k0cVar);
         ud6Var2.setDisablePaddingsOffsetY(true);
         ud6Var2.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
-        x4bVar.addView(ud6Var2, n6f.t(-2, -2, 1, 4, 2, 4, 8));
+        x4bVar.addView(ud6Var2, o6f.t(-2, -2, 1, 4, 2, 4, 8));
         ud6Var2.setVisibility(8);
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.s2 = linearLayout2;
@@ -260,37 +260,37 @@ public class o6b extends sz0 implements tw7 {
         yi2Var.setDrawUnchecked(true);
         yi2Var.a(false, false);
         yi2Var.setDrawBackgroundAsArc(10);
-        linearLayout2.addView(yi2Var, n6f.t(26, 26, 16, 0, 0, 0, 0));
+        linearLayout2.addView(yi2Var, o6f.t(26, 26, 16, 0, 0, 0, 0));
         TextView textView3 = new TextView(context);
         int i10 = p0c.d5;
         r1c.X(textView3, i10, k0cVar);
         xu2.p(14.0f, 1, 2131750303, textView3, null);
-        linearLayout2.addView(textView3, n6f.t(-2, -2, 16, 9, 0, 0, 0));
-        x4bVar.addView(linearLayout2, n6f.t(-2, -2, 1, 0, -4, 0, 4));
-        bdf.b(linearLayout2, 0.025f, 1.5f);
+        linearLayout2.addView(textView3, o6f.t(-2, -2, 16, 9, 0, 0, 0));
+        x4bVar.addView(linearLayout2, o6f.t(-2, -2, 1, 0, -4, 0, 4));
+        cdf.b(linearLayout2, 0.025f, 1.5f);
         linearLayout2.setOnClickListener(new v2b(this, (byte) 27));
         linearLayout2.setVisibility(8);
         x4b x4bVar2 = new x4b(this, context, (byte) 1);
         this.m2 = x4bVar2;
         x4bVar2.setOrientation(1);
         x4bVar2.setPadding(bm.M(4.0f) + this.s0, bm.M(24.0f), bm.M(4.0f) + this.s0, bm.M(66.0f));
-        a5bVar.addView(x4bVar2, n6f.e(-1, -1, 55));
+        a5bVar.addView(x4bVar2, o6f.e(-1, -1, 55));
         this.n2 = r6;
         ec ecVar = new ec(k0cVar, context, false);
         ecVar.a(2131231833, wi6.M0(2131749765, null), wi6.M0(2131749264, null));
-        x4bVar2.addView(r6[0], n6f.o(-1, -2));
+        x4bVar2.addView(r6[0], o6f.o(-1, -2));
         ec ecVar2 = new ec(k0cVar, context, false);
         ecVar2.a(2131231829, wi6.M0(2131749759, null), wi6.M0(2131749262, null));
-        x4bVar2.addView(r6[1], n6f.o(-1, -2));
+        x4bVar2.addView(r6[1], o6f.o(-1, -2));
         ec ecVar3 = new ec(k0cVar, context, false);
         ec[] ecVarArr = {ecVar, ecVar2, ecVar3};
         ecVar3.a(2131231936, wi6.M0(2131749259, null), wi6.M0(2131749260, null));
-        x4bVar2.addView(ecVarArr[2], n6f.o(-1, -2));
+        x4bVar2.addView(ecVarArr[2], o6f.o(-1, -2));
         View view3 = new View(context);
         this.o2 = view3;
         int i11 = p0c.X6;
         r1c.h(i11, k0cVar, view3);
-        x4bVar2.addView(view3, n6f.n(1.0f / bm.p, -2, 7, 17, -4, 17, 6));
+        x4bVar2.addView(view3, o6f.n(1.0f / bm.p, -2, 7, 17, -4, 17, 6));
         LinearLayout linearLayout3 = new LinearLayout(context);
         this.p2 = linearLayout3;
         linearLayout3.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(8.0f));
@@ -305,56 +305,56 @@ public class o6b extends sz0 implements tw7 {
         yi2Var2.setDrawUnchecked(true);
         yi2Var2.a(false, false);
         yi2Var2.setDrawBackgroundAsArc(10);
-        linearLayout3.addView(yi2Var2, n6f.t(26, 26, 16, 0, 0, 0, 0));
+        linearLayout3.addView(yi2Var2, o6f.t(26, 26, 16, 0, 0, 0, 0));
         TextView textView4 = new TextView(context);
         this.r2 = textView4;
         r1c.X(textView4, i10, k0cVar);
         xu2.p(14.0f, 1, 2131750311, textView4, null);
-        linearLayout3.addView(textView4, n6f.t(-2, -2, 16, 9, 0, 0, 0));
-        x4bVar2.addView(linearLayout3, n6f.t(-2, -2, 1, 0, 0, 0, 4));
-        bdf.b(linearLayout3, 0.025f, 1.5f);
+        linearLayout3.addView(textView4, o6f.t(-2, -2, 16, 9, 0, 0, 0));
+        x4bVar2.addView(linearLayout3, o6f.t(-2, -2, 1, 0, 0, 0, 4));
+        cdf.b(linearLayout3, 0.025f, 1.5f);
         x4b x4bVar3 = new x4b(this, context, (byte) 2);
         this.v2 = x4bVar3;
         x4bVar3.setOrientation(1);
         x4bVar3.setPadding(bm.M(4.0f) + this.s0, bm.M(20.0f), bm.M(4.0f) + this.s0, bm.M(66.0f));
-        a5bVar.addView(x4bVar3, n6f.e(-1, -1, 55));
+        a5bVar.addView(x4bVar3, o6f.e(-1, -1, 55));
         TextView textView5 = new TextView(context);
         this.w2 = textView5;
         r1c.X(textView5, i10, k0cVar);
         textView5.setTextSize(1, 20.0f);
         textView5.setGravity(17);
         textView5.setTypeface(bm.o());
-        x4bVar3.addView(textView5, n6f.t(-1, -2, 7, 20, 0, 20, 0));
+        x4bVar3.addView(textView5, o6f.t(-1, -2, 7, 20, 0, 20, 0));
         TextView textView6 = new TextView(context);
         r1c.X(textView6, i10, k0cVar);
         textView6.setTextSize(1, 14.0f);
         nu9.q(textView6, 17, null, 2131749734);
-        x4bVar3.addView(textView6, n6f.t(-1, -2, 7, 20, 6, 20, 24));
+        x4bVar3.addView(textView6, o6f.t(-1, -2, 7, 20, 6, 20, 24));
         ec ecVar4 = new ec(k0cVar, context, false);
         ecVar4.a(2131231833, wi6.M0(2131749740, null), wi6.M0(2131749741, null));
-        x4bVar3.addView(r6[0], n6f.o(-1, -2));
+        x4bVar3.addView(r6[0], o6f.o(-1, -2));
         ec ecVar5 = new ec(k0cVar, context, false);
         ecVar5.a(2131231811, wi6.M0(2131749738, null), wi6.M0(2131749739, null));
-        x4bVar3.addView(r6[1], n6f.o(-1, -2));
+        x4bVar3.addView(r6[1], o6f.o(-1, -2));
         ec ecVar6 = new ec(k0cVar, context, false);
         ec[] ecVarArr2 = {ecVar4, ecVar5, ecVar6};
         ecVar6.a(2131231923, wi6.M0(2131749736, null), wi6.M0(2131749737, null));
-        x4bVar3.addView(ecVarArr2[2], n6f.o(-1, -2));
+        x4bVar3.addView(ecVarArr2[2], o6f.o(-1, -2));
         x4b x4bVar4 = new x4b(this, context, (byte) 3);
         this.x2 = x4bVar4;
         x4bVar4.setOrientation(1);
         x4bVar4.setPadding(bm.M(4.0f) + this.s0, bm.M(10.0f), bm.M(4.0f) + this.s0, bm.M(92.0f));
-        a5bVar.addView(x4bVar4, n6f.e(-1, -1, 55));
+        a5bVar.addView(x4bVar4, o6f.e(-1, -1, 55));
         ec ecVar7 = new ec(k0cVar, context, false);
         ecVar7.a(2131231833, wi6.M0(2131749685, null), wi6.M0(2131749686, null));
-        x4bVar4.addView(r7[0], n6f.o(-1, -2));
+        x4bVar4.addView(r7[0], o6f.o(-1, -2));
         ec ecVar8 = new ec(k0cVar, context, false);
         ecVar8.a(2131231885, wi6.M0(2131749683, null), wi6.M0(2131749684, null));
-        x4bVar4.addView(r7[1], n6f.o(-1, -2));
+        x4bVar4.addView(r7[1], o6f.o(-1, -2));
         ec ecVar9 = new ec(k0cVar, context, false);
         ec[] ecVarArr3 = {ecVar7, ecVar8, ecVar9};
         ecVar9.a(2131231807, wi6.M0(2131749681, null), wi6.M0(2131749682, null));
-        x4bVar4.addView(ecVarArr3[2], n6f.o(-1, -2));
+        x4bVar4.addView(ecVarArr3[2], o6f.o(-1, -2));
         x4bVar.setAlpha(1.0f);
         x4bVar2.setAlpha(0.0f);
         x4bVar3.setAlpha(0.0f);
@@ -364,7 +364,7 @@ public class o6b extends sz0 implements tw7 {
         k6bVar.N.c.setOnClickListener(new v2b(this, (byte) 24));
         int i12 = this.s0;
         k6bVar.setPadding(i12, 0, i12, 0);
-        a5bVar.addView(k6bVar, n6f.e(-1, -2, 55));
+        a5bVar.addView(k6bVar, o6f.e(-1, -2, 55));
         ys ysVar = this.i1;
         this.F1 = true;
         ysVar.j1(true);
@@ -375,16 +375,16 @@ public class o6b extends sz0 implements tw7 {
         this.i2 = view4;
         r1c.h(i11, k0cVar, view4);
         view4.setAlpha(0.0f);
-        frameLayout.addView(view4, n6f.a(-1.0f, 1.0f / bm.p, 55));
+        frameLayout.addView(view4, o6f.a(-1.0f, 1.0f / bm.p, 55));
         l61 i13 = m0c.i(24, k0cVar, context, true);
         this.b2 = i13;
         i13.i(wi6.M0(2131747424, null), false, true);
         i13.g(null, false);
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, 119, 0.0f, 12.0f, 0.0f, 12.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, 119, 0.0f, 12.0f, 0.0f, 12.0f);
         d.leftMargin = bm.M(14.0f) + this.s0;
         d.rightMargin = bm.M(14.0f) + this.s0;
         frameLayout.addView(i13, d);
-        a5bVar.addView(frameLayout, n6f.e(-1, 72, 87));
+        a5bVar.addView(frameLayout, o6f.e(-1, 72, 87));
         l61 l61Var = new l61(k0cVar, context, true);
         l61Var.setRoundRadius(24);
         l61Var.e();
@@ -392,7 +392,7 @@ public class o6b extends sz0 implements tw7 {
         l61Var.i(wi6.M0(2131749635, null), false, true);
         l61Var.setVisibility(8);
         l61Var.setOnClickListener(new v2b(this, (byte) 25));
-        FrameLayout.LayoutParams d2 = n6f.d(-1, 48.0f, 55, 0.0f, 68.0f, 0.0f, 8.0f);
+        FrameLayout.LayoutParams d2 = o6f.d(-1, 48.0f, 55, 0.0f, 68.0f, 0.0f, 8.0f);
         d2.leftMargin = d.leftMargin;
         d2.rightMargin = d.rightMargin;
         frameLayout.addView(l61Var, d2);
@@ -405,23 +405,23 @@ public class o6b extends sz0 implements tw7 {
         r1c.X(ud6Var3, i4, k0cVar);
         r1c.G(ud6Var3, i4, k0cVar);
         ud6Var3.setGravity(17);
-        frameLayout2.addView(ud6Var3, n6f.d(-1, -2.0f, 17, 16.0f, 8.0f, 16.0f, 14.0f));
-        a5bVar.addView(frameLayout2, n6f.e(-1, -2, 87));
+        frameLayout2.addView(ud6Var3, o6f.d(-1, -2.0f, 17, 16.0f, 8.0f, 16.0f, 14.0f));
+        a5bVar.addView(frameLayout2, o6f.e(-1, -2, 87));
         frameLayout2.setVisibility(8);
         this.j1.setOnScrollListener(new eq7(this, (byte) 29));
         linearLayout3.setOnClickListener(new v2b(this, (byte) 26));
         on4 on4Var = new on4(context);
         this.R1 = on4Var;
-        a5bVar.addView(on4Var, n6f.c(-1.0f, -1));
+        a5bVar.addView(on4Var, o6f.c(-1.0f, -1));
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.j2 = frameLayout3;
         frameLayout3.setPadding(bm.M(6.0f) + this.s0, 0, bm.M(6.0f) + this.s0, 0);
-        a5bVar.addView(frameLayout3, n6f.d(-1, 200.0f, 87, 0.0f, 0.0f, 0.0f, 60.0f));
+        a5bVar.addView(frameLayout3, o6f.d(-1, 200.0f, 87, 0.0f, 0.0f, 0.0f, 60.0f));
         bm.F2(this.k1);
-        a5bVar.addView(this.k1, n6f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
+        a5bVar.addView(this.k1, o6f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
         y4b y4bVar = new y4b(context);
         this.V1 = y4bVar;
-        a5bVar.addView(y4bVar, n6f.e(-1, -2, 55));
+        a5bVar.addView(y4bVar, o6f.e(-1, -2, 55));
         ArrayList arrayList = new ArrayList();
         if (view != null) {
             arrayList.add(view);
@@ -1088,10 +1088,10 @@ public class o6b extends sz0 implements tw7 {
             }
             textView.setGravity(i | 48);
             textView.setText(bm.W2(wi6.M0(2131749804, null)));
-            linearLayout.addView(textView, n6f.o(-1, -2));
+            linearLayout.addView(textView, o6f.o(-1, -2));
             LinearLayout linearLayout2 = new LinearLayout(getContext());
             linearLayout2.setOrientation(0);
-            linearLayout.addView(linearLayout2, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(linearLayout2, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
             ImageView imageView = new ImageView(getContext());
             imageView.setImageResource(2131231632);
             if (wi6.a0) {
@@ -1119,15 +1119,15 @@ public class o6b extends sz0 implements tw7 {
             textView2.setGravity(i3 | 48);
             textView2.setText(bm.W2(wi6.M0(2131749803, null)));
             if (wi6.a0) {
-                linearLayout2.addView(textView2, n6f.o(-1, -2));
-                linearLayout2.addView(imageView, n6f.r(-2, -2, 5));
+                linearLayout2.addView(textView2, o6f.o(-1, -2));
+                linearLayout2.addView(imageView, o6f.r(-2, -2, 5));
             } else {
-                linearLayout2.addView(imageView, n6f.o(-2, -2));
-                linearLayout2.addView(textView2, n6f.o(-1, -2));
+                linearLayout2.addView(imageView, o6f.o(-2, -2));
+                linearLayout2.addView(textView2, o6f.o(-1, -2));
             }
             LinearLayout linearLayout3 = new LinearLayout(getContext());
             linearLayout3.setOrientation(0);
-            linearLayout.addView(linearLayout3, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(linearLayout3, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
             ImageView imageView2 = new ImageView(getContext());
             imageView2.setImageResource(2131231632);
             if (wi6.a0) {
@@ -1154,13 +1154,13 @@ public class o6b extends sz0 implements tw7 {
             textView3.setGravity(i5 | 48);
             textView3.setText(bm.W2(wi6.M0(2131749802, null)));
             if (wi6.a0) {
-                linearLayout3.addView(textView3, n6f.o(-1, -2));
+                linearLayout3.addView(textView3, o6f.o(-1, -2));
                 i6 = 5;
-                linearLayout3.addView(imageView2, n6f.r(-2, -2, 5));
+                linearLayout3.addView(imageView2, o6f.r(-2, -2, 5));
             } else {
                 i6 = 5;
-                linearLayout3.addView(imageView2, n6f.o(-2, -2));
-                linearLayout3.addView(textView3, n6f.o(-1, -2));
+                linearLayout3.addView(imageView2, o6f.o(-2, -2));
+                linearLayout3.addView(textView3, o6f.o(-1, -2));
             }
             if ("PASSWORD_MISSING".equals(tL_error.text)) {
                 alertDialog$Builder.j(wi6.M0(2131749799, null), new ila(this, (byte) 13));
@@ -1175,7 +1175,7 @@ public class o6b extends sz0 implements tw7 {
                     i7 = 3;
                 }
                 nu9.q(textView4, i7 | 48, null, 2131749801);
-                linearLayout.addView(textView4, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                linearLayout.addView(textView4, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                 alertDialog$Builder.g(wi6.M0(2131747424, null), null);
             }
             if (twoStepVerificationActivity != null) {
@@ -1483,8 +1483,8 @@ public class o6b extends sz0 implements tw7 {
                         k91 k91Var = new k91(getContext(), p0c.u0(p0c.C6, this.H0));
                         k91Var.setContentDescription(wi6.M0(2131749645, null));
                         k91Var.setOnClickListener(new wsa(f2, (byte) 6));
-                        bdf.b(k91Var, 0.15f, 1.5f);
-                        viewGroup.addView(k91Var, n6f.d(36, 36.0f, 21, 0.0f, -9.0f, -34.5f, -9.0f));
+                        cdf.b(k91Var, 0.15f, 1.5f);
+                        viewGroup.addView(k91Var, o6f.d(36, 36.0f, 21, 0.0f, -9.0f, -34.5f, -9.0f));
                     }
                     f2.setBackground(null);
                     f2.setClickable(true);
@@ -1562,19 +1562,19 @@ public class o6b extends sz0 implements tw7 {
         } else {
             i5 = 0;
         }
-        linearLayout.addView(imageView, n6f.t(i2, i2, 16, i4, 0, i5, 0));
+        linearLayout.addView(imageView, o6f.t(i2, i2, 16, i4, 0, i5, 0));
         TextView textView = new TextView(getContext());
         textView.setTextSize(1, 13.0f);
         int i6 = p0c.l5;
         r1c.X(textView, i6, this.H0);
         textView.setText(str);
-        linearLayout.addView(textView, n6f.t(-2, -2, 16, 4, 0, 0, 0));
+        linearLayout.addView(textView, o6f.t(-2, -2, 16, 4, 0, 0, 0));
         if (z) {
             ImageView imageView2 = new ImageView(getContext());
             imageView2.setScaleType(scaleType);
             imageView2.setImageResource(2131232264);
             r1c.s(imageView2, i6, this.H0, mode);
-            linearLayout.addView(imageView2, n6f.t(11, 11, 16, 5, 0, 2, 0));
+            linearLayout.addView(imageView2, o6f.t(11, 11, 16, 5, 0, 2, 0));
         }
     }
 
@@ -1786,7 +1786,7 @@ public class o6b extends sz0 implements tw7 {
         }
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
-        linearLayout.addView(new p5b(getContext(), A1, user), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+        linearLayout.addView(new p5b(getContext(), A1, user), o6f.t(-1, -2, 48, 0, -4, 0, 0));
         TextView textView = new TextView(getContext());
         r1c.X(textView, p0c.d5, this.H0);
         textView.setTextSize(1, 16.0f);
@@ -1801,7 +1801,7 @@ public class o6b extends sz0 implements tw7 {
             W2 = bm.W2(a0);
         }
         textView.setText(W2);
-        linearLayout.addView(textView, n6f.t(-1, -2, 48, 24, 4, 24, 4));
+        linearLayout.addView(textView, o6f.t(-1, -2, 48, 24, 4, 24, 4));
         vvb vvbVar = new vvb(getContext(), this.H0);
         W0(vvbVar, a9b.i(A1.attributes, TL_stars.starGiftAttributeModel.class));
         W0(vvbVar, a9b.i(A1.attributes, TL_stars.starGiftAttributeBackdrop.class));
@@ -1810,7 +1810,7 @@ public class o6b extends sz0 implements tw7 {
             mj0.h();
             vvbVar.g(wi6.M0(2131749281, null), o40.j("~", mj0.f(A1.value_currency, mj0.h().g(A1.value_currency), A1.value_amount, true)), null, null);
         }
-        linearLayout.addView(vvbVar, n6f.t(-1, -2, 48, 23, 16, 23, 4));
+        linearLayout.addView(vvbVar, o6f.t(-1, -2, 48, 23, 16, 23, 4));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
         alertDialog$Builder.n(linearLayout);
         if (j2 > 0) {
@@ -3158,7 +3158,7 @@ public class o6b extends sz0 implements tw7 {
             in5Var3.setPadding(bm.M(16.0f) + this.s0, 0, bm.M(16.0f) + this.s0, 0);
             in5Var3.r0 = new oh(in5Var3, (byte) 8);
             in5Var3.x();
-            a5bVar.addView(in5Var3, n6f.c(100.0f, -1));
+            a5bVar.addView(in5Var3, o6f.c(100.0f, -1));
             this.z3 = in5Var3;
             this.A3 = view;
         }
@@ -3192,13 +3192,13 @@ public class o6b extends sz0 implements tw7 {
         k0c k0cVar = this.H0;
         frameLayout.setBackground(I);
         r1c.j(frameLayout, I, M2, null, k0cVar);
-        i4.addView(frameLayout, n6f.t(64, 64, 49, 0, 6, 0, 0));
+        i4.addView(frameLayout, o6f.t(64, 64, 49, 0, 6, 0, 0));
         ?? imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.f(2131624291, 42, 42, null);
-        frameLayout.addView((View) imageView, n6f.r(64, 64, 17));
+        frameLayout.addView((View) imageView, o6f.r(64, 64, 17));
         imageView.d();
-        TextView b = sef.b(context, 20.0f, p0c.A6, true, null);
+        TextView b = tef.b(context, 20.0f, p0c.A6, true, null);
         b.setGravity(17);
         if (z) {
             i2 = 2131749905;
@@ -3206,8 +3206,8 @@ public class o6b extends sz0 implements tw7 {
             i2 = 2131749811;
         }
         b.setText(wi6.M0(i2, null));
-        i4.addView(b, n6f.t(-1, -2, 48, 24, 14, 24, 0));
-        TextView b2 = sef.b(context, 14.0f, p0c.z6, false, null);
+        i4.addView(b, o6f.t(-1, -2, 48, 24, 14, 24, 0));
+        TextView b2 = tef.b(context, 14.0f, p0c.z6, false, null);
         b2.setGravity(17);
         if (z) {
             i3 = 2131749906;
@@ -3215,7 +3215,7 @@ public class o6b extends sz0 implements tw7 {
             i3 = 2131749812;
         }
         b2.setText(wi6.a0(null, null, i3, wi6.c0(Math.max(10, i))));
-        i4.addView(b2, n6f.t(-1, -2, 48, 24, 6, 24, 6));
+        i4.addView(b2, o6f.t(-1, -2, 48, 24, 6, 24, 6));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, context);
         alertDialog$Builder.n(i4);
         alertDialog$Builder.j(wi6.M0(2131747424, null), null);

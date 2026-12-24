@@ -29,7 +29,7 @@ public final class e9d extends FrameLayout {
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setImportantForAccessibility(2);
-        addView(imageView, n6f.c(16.0f, 16));
+        addView(imageView, o6f.c(16.0f, 16));
     }
 
     public final void a() {

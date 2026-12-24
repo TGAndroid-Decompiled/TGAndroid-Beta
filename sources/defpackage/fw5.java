@@ -24,7 +24,7 @@ public final class fw5 implements lza, gla {
         } else {
             z = true;
         }
-        uaf.f(z);
+        vaf.f(z);
         int min = Math.min(4, byteBuffer.remaining());
         byte[] bArr = new byte[min];
         byteBuffer.asReadOnlyBuffer().get(bArr);
@@ -91,7 +91,7 @@ public final class fw5 implements lza, gla {
         fc7 fc7Var;
         we1 we1Var = (we1) zjaVar;
         if (we1Var != null) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             sk9 sk9Var = we1Var.j;
             if (sk9Var == 0) {
                 return;
@@ -101,7 +101,7 @@ public final class fw5 implements lza, gla {
                 atomicInteger.set(0);
             }
             sk9Var.p(new Object());
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             if (!sk9Var.w()) {
                 sk9.t();
             } else {
@@ -194,7 +194,7 @@ public final class fw5 implements lza, gla {
 
     public fw5(Context context, Looper looper, itb itbVar) {
         this.a = (byte) 5;
-        new klf(context.getApplicationContext());
+        new llf(context.getApplicationContext());
         itbVar.a(looper, null);
         itbVar.a(Looper.getMainLooper(), null);
     }

@@ -20,25 +20,25 @@ public final class cp2 extends LinearLayout {
         ap2 ap2Var = new ap2(dp2Var, context);
         this.a = ap2Var;
         ap2Var.a(0);
-        addView(ap2Var, n6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        addView(ap2Var, o6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
         ap2 ap2Var2 = new ap2(dp2Var, context);
         this.b = ap2Var2;
         ap2Var2.a(1);
-        addView(ap2Var2, n6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        addView(ap2Var2, o6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
         ap2 ap2Var3 = new ap2(dp2Var, context);
         this.c = ap2Var3;
         ap2Var3.a(2);
-        addView(ap2Var3, n6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        addView(ap2Var3, o6f.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(21);
-        addView(linearLayout, n6f.c(64.0f, -1));
+        addView(linearLayout, o6f.c(64.0f, -1));
         TextView textView = new TextView(context);
         textView.setTextColor(-1711276033);
         textView.setTextSize(1, 16.0f);
         textView.setText(wi6.M0(2131747258, null).toUpperCase());
         textView.setTypeface(bm.o());
-        linearLayout.addView(textView, n6f.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
+        linearLayout.addView(textView, o6f.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.d = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 16.0f);
@@ -53,6 +53,6 @@ public final class cp2 extends LinearLayout {
         editTextBoldCursor.addTextChangedListener(new bp2(this));
         editTextBoldCursor.setOnFocusChangeListener(new yt0(this, (byte) 3));
         editTextBoldCursor.setOnEditorActionListener(new gi((byte) 3));
-        linearLayout.addView(editTextBoldCursor, n6f.o(72, 36));
+        linearLayout.addView(editTextBoldCursor, o6f.o(72, 36));
     }
 }

@@ -79,11 +79,11 @@ public final class zz3 extends View {
             if (pk7.u1(b04Var.a).n4.K2.f) {
                 spannableStringBuilder = m;
                 spannableStringBuilder = m;
-                if (haf.d("android.permission.ACCESS_COARSE_LOCATION") && fbdVar == null) {
+                if (iaf.d("android.permission.ACCESS_COARSE_LOCATION") && fbdVar == null) {
                     SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("___");
                     spannableStringBuilder2.setSpan(new fi6(bm.M(68.0f), this), 0, spannableStringBuilder2.length(), 33);
                     wz3VarArr[0] = new wz3(this, spannableStringBuilder2);
-                    haf.c(2131624124, 2131746895, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new nx1(this, wz3VarArr, (byte) 17), false), false));
+                    iaf.c(2131624124, 2131746895, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new nx1(this, wz3VarArr, (byte) 17), false), false));
                     spannableStringBuilder = spannableStringBuilder2;
                 }
             }

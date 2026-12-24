@@ -91,12 +91,12 @@ public class p extends FrameLayout implements h0c {
         cj2 cj2Var = new cj2(this, context);
         this.y = cj2Var;
         cj2Var.setOrientation(0);
-        addView(cj2Var, n6f.d(-1, 54.0f, 51, 27.0f, -6.0f, 17.0f, 0.0f));
+        addView(cj2Var, o6f.d(-1, 54.0f, 51, 27.0f, -6.0f, 17.0f, 0.0f));
         cj2Var.setWillNotDraw(false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.x = frameLayout;
         frameLayout.setClipChildren(false);
-        addView(frameLayout, n6f.d(174, 30.0f, 49, 72.0f, 1.0f, 0.0f, 0.0f));
+        addView(frameLayout, o6f.d(174, 30.0f, 49, 72.0f, 1.0f, 0.0f, 0.0f));
         for (int i = 0; i < 4; i++) {
             this.w[i] = new ColorPicker$RadioButton(context);
             ColorPicker$RadioButton colorPicker$RadioButton = this.w[i];
@@ -107,7 +107,7 @@ public class p extends FrameLayout implements h0c {
             }
             colorPicker$RadioButton.d = z2;
             colorPicker$RadioButton.b(false);
-            this.x.addView(this.w[i], n6f.d(30, 30.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.x.addView(this.w[i], o6f.d(30, 30.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
             this.w[i].setOnClickListener(new View.OnClickListener(this) {
                 public final p b;
 
@@ -143,14 +143,14 @@ public class p extends FrameLayout implements h0c {
                 this.F[i2].setEnabled(false);
                 this.F[i2].setFocusable(false);
                 this.F[i2].setPadding(0, bm.M(5.0f), 0, bm.M(16.0f));
-                this.y.addView(this.F[i2], n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -2, -1));
+                this.y.addView(this.F[i2], o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -2, -1));
             } else {
                 editTextBoldCursorArr[i2] = new oo2(this, context, i2, (byte) 1);
                 this.F[i2].setBackgroundDrawable(null);
                 this.F[i2].setFilters(new InputFilter[]{new InputFilter.LengthFilter(6)});
                 this.F[i2].setHint("8BC6ED");
                 this.F[i2].setPadding(0, bm.M(5.0f), 0, bm.M(16.0f));
-                this.y.addView(this.F[i2], n6f.k(0.0f, 0.0f, 0.0f, 0.0f, 71, -1));
+                this.y.addView(this.F[i2], o6f.k(0.0f, 0.0f, 0.0f, 0.0f, 71, -1));
                 this.F[i2].addTextChangedListener(new o(this, i2));
                 this.F[i2].setOnEditorActionListener(new gi((byte) 1));
             }
@@ -366,7 +366,7 @@ public class p extends FrameLayout implements h0c {
             }
         });
         imageView.setContentDescription(wi6.M0(2131754479, null));
-        addView(imageView, n6f.d(30, 30.0f, 49, 36.0f, 1.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(30, 30.0f, 49, 36.0f, 1.0f, 0.0f, 0.0f));
         e7 e7Var = new e7((byte) 1, getContext(), this);
         this.G = e7Var;
         tx9 d02 = p0c.d0(p0c.u0(i4, this.e0), 1, -1);
@@ -557,7 +557,7 @@ public class p extends FrameLayout implements h0c {
             }
         });
         e7Var.setContentDescription(wi6.M0(2131752055, null));
-        addView(e7Var, n6f.d(30, 30.0f, 51, 97.0f, 1.0f, 0.0f, 0.0f));
+        addView(e7Var, o6f.d(30, 30.0f, 51, 97.0f, 1.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.I = textView;
         textView.setTextSize(1, 15.0f);
@@ -565,7 +565,7 @@ public class p extends FrameLayout implements h0c {
         textView.setGravity(17);
         textView.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
         r1c.X(textView, i5, this.e0);
-        addView(textView, n6f.d(-2, 36.0f, 53, 0.0f, 3.0f, 14.0f, 0.0f));
+        addView(textView, o6f.d(-2, 36.0f, 53, 0.0f, 3.0f, 14.0f, 0.0f));
         textView.setOnClickListener(new f20((byte) 1));
         if (z) {
             t7 t7Var = new t7(context, (s6) null, p0c.u0(i5, this.e0));
@@ -586,7 +586,7 @@ public class p extends FrameLayout implements h0c {
             k0c k0cVar4 = this.e0;
             t7Var.setBackground(d03);
             r1c.j(t7Var, d03, null, M3, k0cVar4);
-            addView(t7Var, n6f.d(30, 30.0f, 53, 0.0f, 2.0f, 10.0f, 0.0f));
+            addView(t7Var, o6f.d(30, 30.0f, 53, 0.0f, 2.0f, 10.0f, 0.0f));
             t7Var.setOnClickListener(new View.OnClickListener(this) {
                 public final p b;
 

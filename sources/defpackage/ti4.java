@@ -51,7 +51,7 @@ public final class ti4 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        addView(textView, n6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         Drawable drawable = context.getResources().getDrawable(2131232589);
@@ -74,7 +74,7 @@ public final class ti4 extends FrameLayout {
         } else {
             f4 = 0.0f;
         }
-        addView(imageView, n6f.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
     }
 
     @Override

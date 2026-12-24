@@ -74,12 +74,12 @@ public abstract class ps0 extends FrameLayout implements h0c, tw7 {
         this.n = bs0Var;
         bs0Var.setAllowDisallowInterceptTouch(true);
         bs0Var.setAdapter(new io0((byte) 1, context, lraVar));
-        addView(bs0Var, n6f.e(-1, -1, 119));
+        addView(bs0Var, o6f.e(-1, -1, 119));
         nwc n = bs0Var.n(9, true);
         this.r = n;
         n.r = 12;
         n.setPreTabClick(new mh0(lraVar, (byte) 10));
-        addView(n, n6f.e(-1, 42, 48));
+        addView(n, o6f.e(-1, 42, 48));
         i(false);
     }
 

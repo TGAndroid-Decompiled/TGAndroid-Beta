@@ -25,7 +25,7 @@ public final class wsa implements View.OnClickListener {
     @Override
     public final void onClick(View view) {
         e R;
-        aic aicVar;
+        bic bicVar;
         long a;
         TLRPC.Chat chat;
         int i;
@@ -220,7 +220,7 @@ public final class wsa implements View.OnClickListener {
                     pk7.u1(i).Z3.edit().putInt("dialog_show_translate_count" + zv1Var.a(), 14).commit();
                     zv1Var.showDialog(new lv8((e) zv1Var, 13, false));
                 } else {
-                    zv1Var.getMessagesController().l4.L(zv1Var.a(), !aicVar.B(a));
+                    zv1Var.getMessagesController().l4.L(zv1Var.a(), !bicVar.B(a));
                 }
                 zv1Var.Ed(true);
                 return;

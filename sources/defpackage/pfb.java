@@ -75,7 +75,7 @@ public final class pfb extends FrameLayout {
             } else {
                 f6 = 25.0f;
             }
-            d = n6f.i(-2.0f, -2.0f, 8388659, f5, 5.0f, f6, 0.0f);
+            d = o6f.i(-2.0f, -2.0f, 8388659, f5, 5.0f, f6, 0.0f);
         } else {
             if (z) {
                 f = 5.0f;
@@ -87,10 +87,10 @@ public final class pfb extends FrameLayout {
             } else {
                 f2 = 25.0f;
             }
-            d = n6f.d(-2, -2.0f, 51, f, 5.0f, f2, 0.0f);
+            d = o6f.d(-2, -2.0f, 51, f, 5.0f, f2, 0.0f);
         }
         addView(linearLayout, d);
-        TextView j = nu9.j(linearLayout, textView, n6f.p(-2, -2, 1.0f, 16), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.p(-2, -2, 1.0f, 16), context);
         this.c = j;
         if (z3) {
             M2 = r1c.g(p0c.Fl, 153);
@@ -127,8 +127,8 @@ public final class pfb extends FrameLayout {
         r1c.j(j, h0, K, K2, k0cVar);
         j.setGravity(17);
         j.setSingleLine(true);
-        bdf.a(j);
-        linearLayout.addView(j, n6f.q(-2, -2, 0.0f, 16, 5, 1, 0, 0));
+        cdf.a(j);
+        linearLayout.addView(j, o6f.q(-2, -2, 0.0f, 16, 5, 1, 0, 0));
         j.setVisibility(8);
         TextView textView2 = new TextView(context);
         this.b = textView2;
@@ -143,9 +143,9 @@ public final class pfb extends FrameLayout {
         textView2.setSingleLine(true);
         textView2.setVisibility(4);
         if (z2) {
-            d2 = n6f.i(-2.0f, -2.0f, 8388661, 12.0f, 6.0f, 17.0f, 0.0f);
+            d2 = o6f.i(-2.0f, -2.0f, 8388661, 12.0f, 6.0f, 17.0f, 0.0f);
         } else {
-            d2 = n6f.d(-2, -2.0f, 53, 12.0f, 6.0f, 17.0f, 0.0f);
+            d2 = o6f.d(-2, -2.0f, 53, 12.0f, 6.0f, 17.0f, 0.0f);
         }
         addView(textView2, d2);
         ImageView imageView = new ImageView(context);
@@ -176,14 +176,14 @@ public final class pfb extends FrameLayout {
             } else {
                 f4 = 10.0f;
             }
-            d3 = n6f.i(24.0f, 24.0f, 8388661, 0.0f, 0.0f, f4, 0.0f);
+            d3 = o6f.i(24.0f, 24.0f, 8388661, 0.0f, 0.0f, f4, 0.0f);
         } else {
             if (z) {
                 f3 = 0.0f;
             } else {
                 f3 = 10.0f;
             }
-            d3 = n6f.d(24, 24.0f, 53, 0.0f, 0.0f, f3, 0.0f);
+            d3 = o6f.d(24, 24.0f, 53, 0.0f, 0.0f, f3, 0.0f);
         }
         imageView.setTranslationY(bm.M(4.0f));
         addView(imageView, d3);

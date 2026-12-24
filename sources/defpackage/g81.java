@@ -467,12 +467,12 @@ public final class g81 extends oa {
                             paint4.setStrokeCap(cap);
                             g19 g19Var = new g19((byte) 12, context, frameLayout);
                             frameLayout.f = g19Var;
-                            frameLayout.addView(g19Var, n6f.c(-2.0f, -1));
+                            frameLayout.addView(g19Var, o6f.c(-2.0f, -1));
                             LinearLayout linearLayout = new LinearLayout(context);
                             linearLayout.setOrientation(1);
-                            frameLayout.addView(linearLayout, n6f.c(-2.0f, -1));
+                            frameLayout.addView(linearLayout, o6f.c(-2.0f, -1));
                             y19 y19Var = new y19(context, (byte) 13);
-                            linearLayout.addView(y19Var, n6f.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
+                            linearLayout.addView(y19Var, o6f.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
                             TextView textView = new TextView(context);
                             frameLayout.w = textView;
                             int i4 = p0c.s6;
@@ -513,19 +513,19 @@ public final class g81 extends oa {
                             textView5.setCompoundDrawablePadding(bm.M(6.0f));
                             textView3.setCompoundDrawablesWithIntrinsicBounds(p0c.I(bm.M(10.0f), frameLayout.y), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView3.setCompoundDrawablePadding(bm.M(6.0f));
-                            y19Var.addView(textView, n6f.c(-2.0f, -2));
-                            y19Var.addView(textView3, n6f.c(-2.0f, -2));
-                            y19Var.addView(textView2, n6f.c(-2.0f, -2));
-                            y19Var.addView(textView5, n6f.c(-2.0f, -2));
-                            y19Var.addView(textView4, n6f.c(-2.0f, -2));
+                            y19Var.addView(textView, o6f.c(-2.0f, -2));
+                            y19Var.addView(textView3, o6f.c(-2.0f, -2));
+                            y19Var.addView(textView2, o6f.c(-2.0f, -2));
+                            y19Var.addView(textView5, o6f.c(-2.0f, -2));
+                            y19Var.addView(textView4, o6f.c(-2.0f, -2));
                             View view = new View(frameLayout.getContext());
                             frameLayout.x = view;
-                            linearLayout.addView(view, n6f.t(-1, -2, 0, 21, 0, 0, 0));
+                            linearLayout.addView(view, o6f.t(-1, -2, 0, 21, 0, 0, 0));
                             view.getLayoutParams().height = 1;
                             r1c.h(p0c.X6, null, view);
                             fzb fzbVar = new fzb(frameLayout.getContext());
                             frameLayout.E = fzbVar;
-                            linearLayout.addView(fzbVar, n6f.o(-1, -2));
+                            linearLayout.addView(fzbVar, o6f.o(-1, -2));
                             po4Var = frameLayout;
                             break;
                         case 3:
@@ -678,7 +678,7 @@ public final class g81 extends oa {
                         if (wi6.a0) {
                             i3 = 3;
                         }
-                        gxbVar.addView(imageView, n6f.d(24, 24.0f, i3 | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+                        gxbVar.addView(imageView, o6f.d(24, 24.0f, i3 | 16, 17.0f, 0.0f, 17.0f, 0.0f));
                         iy7Var = gxbVar;
                         break;
                 }

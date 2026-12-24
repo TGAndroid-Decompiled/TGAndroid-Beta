@@ -195,7 +195,7 @@ public final class bf3 implements e77 {
                     } else {
                         z3 = z;
                     }
-                    uaf.p(z3);
+                    vaf.p(z3);
                     if (uri != null) {
                         if (g07Var2.a != null) {
                             h07Var2 = new h07(g07Var2);
@@ -240,7 +240,7 @@ public final class bf3 implements e77 {
                         vj2 vj2Var = this.b;
                         e78 e78Var = new e78(g92Var, (byte) 24);
                         b57 b57Var = new b57();
-                        klf klfVar = new klf((byte) 17);
+                        llf llfVar = new llf((byte) 17);
                         if (this.c.g(is4Var)) {
                             hs4 a4 = is4Var.a();
                             a4.s = yn7.n("application/x-media3-cues");
@@ -268,7 +268,7 @@ public final class bf3 implements e77 {
                         } else {
                             z2 = z;
                         }
-                        uaf.p(z2);
+                        vaf.p(z2);
                         if (parse != null) {
                             if (g07Var3.a != null) {
                                 h07Var = new h07(g07Var3);
@@ -281,7 +281,7 @@ public final class bf3 implements e77 {
                         }
                         p07 p07Var3 = new p07("", new e07(d07Var), k07Var2, new j07(i07Var), x07.M, l07Var3);
                         p07Var3.b.getClass();
-                        bi0VarArr[i3] = new g79(p07Var3, vj2Var, e78Var, b57Var.G(p07Var3), klfVar, 1048576, is4Var2);
+                        bi0VarArr[i3] = new g79(p07Var3, vj2Var, e78Var, b57Var.G(p07Var3), llfVar, 1048576, is4Var2);
                     }
                     d = new sa7(bi0VarArr);
                 }
@@ -289,9 +289,9 @@ public final class bf3 implements e77 {
                 if (f07Var.b != 0 || f07Var.d != Long.MIN_VALUE || f07Var.f) {
                     oy oyVar = new oy(d);
                     f07 f07Var2 = p07Var2.e;
-                    uaf.p(!oyVar.b);
+                    vaf.p(!oyVar.b);
                     oyVar.d = f07Var2.a();
-                    uaf.p(!oyVar.b);
+                    vaf.p(!oyVar.b);
                     oyVar.b = z;
                     d = new yl2(oyVar);
                 }

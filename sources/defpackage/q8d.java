@@ -140,7 +140,7 @@ public final class q8d {
         y5dVar2.setContinuousRotation(540.0f);
         y5dVar2.c(y5dVar);
         y5dVar2.setAlpha(0.0f);
-        o8dVar.addView(y5dVar2, n6f.e(60, 60, 51));
+        o8dVar.addView(y5dVar2, o6f.e(60, 60, 51));
         viewGroup.addView(o8dVar, new ViewGroup.LayoutParams(-1, -1));
         c(a.centerX(), a.centerY(), a.width());
         y5dVar2.l(new Runnable(this) {

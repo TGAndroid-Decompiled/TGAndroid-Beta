@@ -20,7 +20,7 @@ public final class rd4 extends TextView implements h0c {
         setEllipsize(TextUtils.TruncateAt.END);
         setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
         setMinWidth(bm.M(72.0f));
-        bdf.b(this, 0.04f, 1.2f);
+        cdf.b(this, 0.04f, 1.2f);
         updateColors();
     }
 

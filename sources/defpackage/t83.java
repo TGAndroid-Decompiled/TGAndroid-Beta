@@ -29,7 +29,7 @@ public final class t83 implements h17, gja {
     public final a57 b;
     public final ufc c;
     public final qu3 d;
-    public final klf e;
+    public final llf e;
     public final yja f;
     public final long h;
     public final yh6 n;
@@ -43,7 +43,7 @@ public final class t83 implements h17, gja {
     public d84[] J = new d84[0];
     public final IdentityHashMap E = new IdentityHashMap();
 
-    public t83(int i, p83 p83Var, yja yjaVar, int i2, a57 a57Var, ufc ufcVar, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, long j, yh6 yh6Var, ue3 ue3Var, mo7 mo7Var, d65 d65Var, vq8 vq8Var) {
+    public t83(int i, p83 p83Var, yja yjaVar, int i2, a57 a57Var, ufc ufcVar, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, long j, yh6 yh6Var, ue3 ue3Var, mo7 mo7Var, d65 d65Var, vq8 vq8Var) {
         String k;
         int i3;
         int[][] iArr;
@@ -62,7 +62,7 @@ public final class t83 implements h17, gja {
         this.c = ufcVar;
         this.d = qu3Var2;
         this.G = nu3Var;
-        this.e = klfVar;
+        this.e = llfVar;
         this.F = kqVar;
         this.h = j;
         this.n = yh6Var;
@@ -80,7 +80,7 @@ public final class t83 implements h17, gja {
         this.N = list;
         List list2 = b.c;
         int size = list2.size();
-        HashMap hashMap = new HashMap(o7f.a(size));
+        HashMap hashMap = new HashMap(p7f.a(size));
         ArrayList arrayList = new ArrayList(size);
         SparseArray sparseArray = new SparseArray(size);
         for (int i5 = 0; i5 < size; i5++) {
@@ -126,7 +126,7 @@ public final class t83 implements h17, gja {
         int size2 = arrayList.size();
         int[][] iArr2 = new int[size2];
         for (int i8 = 0; i8 < size2; i8++) {
-            int[] e = o4f.e((Collection) arrayList.get(i8));
+            int[] e = p4f.e((Collection) arrayList.get(i8));
             iArr2[i8] = e;
             Arrays.sort(e);
         }
@@ -657,7 +657,7 @@ public final class t83 implements h17, gja {
             if (!gk2Var.r.a0()) {
                 long d = this.L.d(this.M);
                 r3a r3aVar = gk2Var.y;
-                uaf.p(!gk2Var.r.a0());
+                vaf.p(!gk2Var.r.a0());
                 if (!gk2Var.A() && d != -9223372036854775807L && !gk2Var.w.isEmpty()) {
                     zh0 y = gk2Var.y();
                     long j2 = y.x;

@@ -55,7 +55,7 @@ public final class xg9 implements ja6 {
                                                     str3.getClass();
                                                     hvc hvcVar = (hvc) linkedHashMap.get(str3);
                                                     hvcVar.getClass();
-                                                    u6f.a(hvcVar, g, p4aVar.m());
+                                                    v6f.a(hvcVar, g, p4aVar.m());
                                                 }
                                                 if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
                                                     g.g();
@@ -65,14 +65,14 @@ public final class xg9 implements ja6 {
                                                 return;
                                             }
                                         } catch (Exception e) {
-                                            gic.h(o40.j("Failed to instantiate ", str2), e);
+                                            xhc.h(o40.j("Failed to instantiate ", str2), e);
                                             return;
                                         }
                                     } catch (NoSuchMethodException e2) {
                                         throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
                                     }
                                 } catch (ClassNotFoundException e3) {
-                                    gic.h(ho4.x("Class ", str2, " wasn't found"), e3);
+                                    xhc.h(ho4.x("Class ", str2, " wasn't found"), e3);
                                     return;
                                 }
                             }

@@ -55,7 +55,7 @@ public final class qn5 {
             }
         }
         sec secVar = this.i;
-        int[] e = o4f.e(arrayList);
+        int[] e = p4f.e(arrayList);
         ?? fi0Var = new fi0(0, secVar, e);
         fi0Var.h = fi0Var.e(secVar.d[e[0]]);
         this.s = fi0Var;
@@ -217,7 +217,7 @@ public final class qn5 {
                     if (xn5Var.y) {
                         return 0;
                     }
-                    if (Objects.equals(Uri.parse(xgf.c(b.a, xn5Var.a)), sn5Var.b.a)) {
+                    if (Objects.equals(Uri.parse(ygf.c(b.a, xn5Var.a)), sn5Var.b.a)) {
                         return 1;
                     }
                     return 2;

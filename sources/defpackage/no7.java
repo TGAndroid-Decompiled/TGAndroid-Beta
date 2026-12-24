@@ -302,31 +302,31 @@ public final class no7 implements Callable {
                                         p0f s = h1f.s();
                                         s.b();
                                         h1f.r((h1f) s.b, 6);
-                                        x9f r = faf.r();
+                                        y9f r = gaf.r();
                                         r.c(false);
                                         r.d();
                                         if (a != null) {
                                             long longValue = a.longValue();
                                             r.b();
-                                            faf.p((faf) r.b, longValue);
+                                            gaf.p((gaf) r.b, longValue);
                                         }
                                         ej0 ej0Var3 = bwdVar.d;
                                         s.b();
-                                        h1f.q((h1f) s.b, (faf) r.a());
+                                        h1f.q((h1f) s.b, (gaf) r.a());
                                         ej0Var3.i((h1f) s.a());
                                     } else {
-                                        q8f p = b9f.p();
+                                        r8f p = c9f.p();
                                         o1f s2 = h2f.s();
                                         s2.b();
                                         h2f.r((h2f) s2.b, 0);
                                         p.b();
-                                        b9f.n((b9f) p.b, (h2f) s2.a());
+                                        c9f.n((c9f) p.b, (h2f) s2.a());
                                         if (a != null) {
                                             long longValue2 = a.longValue();
                                             p.b();
-                                            b9f.o((b9f) p.b, longValue2);
+                                            c9f.o((c9f) p.b, longValue2);
                                         }
-                                        bwdVar.d.h.I((b9f) p.a());
+                                        bwdVar.d.h.I((c9f) p.a());
                                     }
                                 } catch (Throwable th2) {
                                     d0e.i("BillingClient", "Unable to log.", th2);
@@ -340,11 +340,11 @@ public final class no7 implements Callable {
             case 4:
                 return ((Context) this.b).getSharedPreferences("google_sdk_flags", 0);
             case 5:
-                return z96.c.a(((vgf) this.b).g);
+                return z96.c.a(((wgf) this.b).g);
             case 6:
-                return z96.c.a(((hkf) this.b).g);
+                return z96.c.a(((ikf) this.b).g);
             case 7:
-                return z96.c.a(((cnf) this.b).g);
+                return z96.c.a(((dnf) this.b).g);
             case 8:
                 return z96.c.a(((jwf) this.b).a);
             default:

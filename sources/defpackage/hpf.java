@@ -1,3 +1,16 @@
 package defpackage;
-public final class hpf extends wxf {
+
+import android.util.Log;
+public abstract class hpf {
+    public static void a(String str) {
+        boolean isLoggable;
+        if (Log.isLoggable("FirebaseAppIndex", 3)) {
+            isLoggable = true;
+        } else {
+            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
+        }
+        if (isLoggable) {
+            Log.d("FirebaseAppIndex", str);
+        }
+    }
 }

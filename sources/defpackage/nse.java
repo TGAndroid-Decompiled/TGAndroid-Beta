@@ -416,7 +416,7 @@ public final class nse implements due {
                     case 50:
                         if (unsafe.getObject(obj, j2) != null) {
                             nseVar.w(i4).getClass();
-                            gic.e();
+                            xhc.e();
                             return;
                         }
                         break;
@@ -833,7 +833,7 @@ public final class nse implements due {
                             if (r != 49) {
                                 if (r == 50 && !((tqe) pye.g(obj, s & 1048575)).isEmpty()) {
                                     w(i2).getClass();
-                                    gic.e();
+                                    xhc.e();
                                     return false;
                                 }
                             }
@@ -905,7 +905,7 @@ public final class nse implements due {
             v.zzg(object2, object);
             return;
         }
-        tsf.d(this.a[i], obj2);
+        v3f.e(this.a[i], obj2);
     }
 
     public final void h(int i, Object obj, Object obj2) {
@@ -940,7 +940,7 @@ public final class nse implements due {
             v.zzg(object2, object);
             return;
         }
-        tsf.d(iArr[i], obj2);
+        v3f.e(iArr[i], obj2);
     }
 
     public final void i(int i, Object obj) {

@@ -40,7 +40,7 @@ public abstract class su6 {
             return null;
         } else if (!"audio/vnd.dts.hd".equals(str) && !"audio/vnd.dts.uhd;profile=p2".equals(str)) {
             if ("video/dolby-vision".equals(str) && (d = bn2.d(is4Var)) != null && (z = d.c)) {
-                uaf.p(z);
+                vaf.p(z);
                 int i = d.a;
                 if (i != 16 && i != 256) {
                     if (i == 512) {
@@ -109,7 +109,7 @@ public abstract class su6 {
             }
             ArrayList f = f(ou6Var, new t41(z, z2, str.equals("video/mv-hevc")));
             if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
-                f = f(ou6Var, new qof((byte) 21));
+                f = f(ou6Var, new rof((byte) 21));
                 if (!f.isEmpty()) {
                     rtd.f("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((ku6) f.get(0)).a);
                 }

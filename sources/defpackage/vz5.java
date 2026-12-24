@@ -131,7 +131,7 @@ public final class vz5 extends ai9 {
                 textView.setTextSize(1, 14.0f);
                 r1c.X(textView, p0c.s6, null);
                 textView.setGravity(1);
-                frameLayout.addView(textView, n6f.d(-1, -2.0f, 16, 60.0f, 0.0f, 60.0f, 0.0f));
+                frameLayout.addView(textView, o6f.d(-1, -2.0f, 16, 60.0f, 0.0f, 60.0f, 0.0f));
                 qz5Var = frameLayout;
                 break;
             case 9:

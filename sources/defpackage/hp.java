@@ -25,7 +25,7 @@ public final class hp {
             return false;
         }
         hp hpVar = (hp) obj;
-        if (!o9f.a(this.b, hpVar.b) || !o9f.a(this.c, hpVar.c) || !o9f.a(this.d, hpVar.d)) {
+        if (!p9f.a(this.b, hpVar.b) || !p9f.a(this.c, hpVar.c) || !p9f.a(this.d, hpVar.d)) {
             return false;
         }
         return true;

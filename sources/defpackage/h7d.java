@@ -24,12 +24,12 @@ public final class h7d extends lmc implements tw7 {
         int i2 = p0c.A6;
         r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.SRC_IN);
         imageView.setImageResource(i);
-        k.addView(imageView, n6f.t(28, 28, 16, 0, 0, 14, 0));
+        k.addView(imageView, o6f.t(28, 28, 16, 0, 0, 14, 0));
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 14.0f);
         r1c.X(textView, i2, k0cVar);
         textView.setText(bm.W2(str));
-        k.addView(textView, n6f.p(-1, -2, 1.0f, 16));
+        k.addView(textView, o6f.p(-1, -2, 1.0f, 16));
         return k;
     }
 
@@ -52,18 +52,18 @@ public final class h7d extends lmc implements tw7 {
             sb.append(i6);
             sb.append(".");
             textView.setText(sb.toString());
-            TextView j = nu9.j(linearLayout, textView, n6f.t(26, -2, 8388613, 0, 0, 6, 0), context);
+            TextView j = nu9.j(linearLayout, textView, o6f.t(26, -2, 8388613, 0, 0, 6, 0), context);
             j.setTextSize(1, 15.0f);
             j.setTypeface(bm.o());
             j.setIncludeFontPadding(false);
             j.setLineSpacing(0.0f, 1.0f);
             r1c.X(j, p0c.A6, k0cVar);
             j.setText((CharSequence) arrayList.get(i4));
-            linearLayout.addView(j, n6f.o(-2, -2));
+            linearLayout.addView(j, o6f.o(-2, -2));
             if (i4 != i) {
                 i5 = 10;
             }
-            i3.addView(linearLayout, n6f.t(-2, -2, 8388611, 0, i5, 0, 0));
+            i3.addView(linearLayout, o6f.t(-2, -2, 8388611, 0, i5, 0, 0));
             i4 = i6;
         }
         return i3;
@@ -81,13 +81,13 @@ public final class h7d extends lmc implements tw7 {
         mf0Var.setAspectFit(true);
         mf0Var.getImageReceiver().d = bm.u0();
         uz6.e0(bm.u0()).g2(mf0Var, "RestrictedEmoji", "📝", "100_100");
-        linearLayout.addView(mf0Var, n6f.t(100, 100, 1, 0, 0, 0, 12));
+        linearLayout.addView(mf0Var, o6f.t(100, 100, 1, 0, 0, 0, 12));
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 17.0f);
         textView.setTypeface(bm.o());
         textView.setGravity(1);
         vu8.y(textView, p0c.A6, k0cVar, null, 2131742329);
-        linearLayout.addView(textView, n6f.t(-2, -2, 1, 0, 0, 0, 0));
+        linearLayout.addView(textView, o6f.t(-2, -2, 1, 0, 0, 0, 0));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
@@ -95,7 +95,7 @@ public final class h7d extends lmc implements tw7 {
         textView2.setMaxWidth(bm.M(330.0f));
         textView2.setPadding(bm.M(12.0f), bm.M(4.0f), bm.M(12.0f), 0);
         textView2.setGravity(1);
-        linearLayout.addView(textView2, n6f.r(-2, -2, 1));
+        linearLayout.addView(textView2, o6f.r(-2, -2, 1));
         LinearLayout linearLayout2 = new LinearLayout(activity);
         linearLayout2.setOrientation(1);
         linearLayout2.setGravity(1);
@@ -105,15 +105,15 @@ public final class h7d extends lmc implements tw7 {
         int size = (arrayList.size() + 1) / 2;
         LinearLayout j0 = j0(0, size, k0cVar, activity, arrayList);
         LinearLayout j02 = j0(size, arrayList.size(), k0cVar, activity, arrayList);
-        linearLayout3.addView(j0, n6f.p(0, -2, 1.0f, 48));
-        linearLayout3.addView(new View(activity), n6f.o(10, 0));
-        linearLayout3.addView(j02, n6f.p(0, -2, 1.0f, 48));
-        linearLayout2.addView(linearLayout3, n6f.r(-1, -2, 1));
-        linearLayout.addView(linearLayout2, n6f.k(40.0f, 32.0f, 40.0f, 28.0f, -1, -2));
-        k.addView(linearLayout, n6f.o(-1, -2));
+        linearLayout3.addView(j0, o6f.p(0, -2, 1.0f, 48));
+        linearLayout3.addView(new View(activity), o6f.o(10, 0));
+        linearLayout3.addView(j02, o6f.p(0, -2, 1.0f, 48));
+        linearLayout2.addView(linearLayout3, o6f.r(-1, -2, 1));
+        linearLayout.addView(linearLayout2, o6f.k(40.0f, 32.0f, 40.0f, 28.0f, -1, -2));
+        k.addView(linearLayout, o6f.o(-1, -2));
         l61 l61Var = new l61(k0cVar, activity, true);
         l61Var.setRoundRadius(24);
-        k.addView(l61Var, n6f.d(-1, 48.0f, 1, 14.0f, 14.0f, 14.0f, 14.0f));
+        k.addView(l61Var, o6f.d(-1, 48.0f, 1, 14.0f, 14.0f, 14.0f, 14.0f));
         j.N = k;
         j.F();
         if (c5dVar != null) {
@@ -148,7 +148,7 @@ public final class h7d extends lmc implements tw7 {
         mf0 mf0Var = racVar.b;
         mf0Var.getImageReceiver().d = bm.u0();
         uz6.e0(bm.u0()).g2(mf0Var, "RestrictedEmoji", "📝", "100_100");
-        k2.addView(racVar, n6f.r(-1, -2, 7));
+        k2.addView(racVar, o6f.r(-1, -2, 7));
         String M0 = wi6.M0(2131742484, null);
         ud6 ud6Var = racVar.c;
         CharSequence m = sy3.m(M0, ud6Var.getPaint().getFontMetricsInt(), false, null, 0);
@@ -162,11 +162,11 @@ public final class h7d extends lmc implements tw7 {
         k2.addView(i0(activity, k0cVar, 2131232868, wi6.M0(2131742483, null)));
         k2.addView(i0(activity, k0cVar, 2131232872, wi6.M0(2131742488, null)));
         k2.addView(i0(activity, k0cVar, 2131232870, wi6.M0(2131742482, null)));
-        k.addView(k2, n6f.o(-1, -2));
+        k.addView(k2, o6f.o(-1, -2));
         l61 l61Var = new l61(k0cVar, activity, true);
         l61Var.setRoundRadius(24);
         l61Var.i(wi6.M0(2131742486, null), false, true);
-        k.addView(l61Var, n6f.d(-1, 48.0f, 7, 14.0f, 14.0f, 14.0f, 0.0f));
+        k.addView(l61Var, o6f.d(-1, 48.0f, 7, 14.0f, 14.0f, 14.0f, 0.0f));
         j.N = k;
         j.F();
         l61Var.setOnClickListener(new wg(l61Var, cqcVar, j, k0cVar, (byte) 20));

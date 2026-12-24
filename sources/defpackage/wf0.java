@@ -9,11 +9,11 @@ public final class wf0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         int i2 = this.a;
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        ucf.m(parcel, 3, this.b);
-        ucf.s(parcel, r);
+        vcf.m(parcel, 3, this.b);
+        vcf.s(parcel, r);
     }
 }

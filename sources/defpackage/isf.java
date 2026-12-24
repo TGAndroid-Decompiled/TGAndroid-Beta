@@ -2,26 +2,21 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
+import android.widget.RemoteViews;
 public final class isf extends c4 {
-    public static final Parcelable.Creator<isf> CREATOR = new ejf((byte) 18);
-    public final int a;
-    public final ArrayList b;
-    public final b5f c;
-
-    public isf(int i, ArrayList arrayList, b5f b5fVar) {
-        this.a = i;
-        this.b = arrayList;
-        this.c = b5fVar;
-    }
+    public static final Parcelable.Creator<isf> CREATOR = new fjf((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        ucf.p(parcel, 2, this.b);
-        ucf.k(parcel, 3, this.c, i);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.m(parcel, 1, this.a);
+        vcf.g(parcel, 2, this.b);
+        vcf.k(parcel, 3, this.c, i);
+        vcf.c(parcel, 4, this.d);
+        vcf.s(parcel, r);
     }
 }

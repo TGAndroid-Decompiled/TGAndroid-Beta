@@ -82,7 +82,7 @@ public final class eq1 implements Runnable {
                 zv1Var.presentFragment(f0);
                 return;
             case 6:
-                FrameLayout.LayoutParams e = n6f.e(-1, -2, 87);
+                FrameLayout.LayoutParams e = o6f.e(-1, -2, 87);
                 e.bottomMargin = zv1Var.b0.getMeasuredHeight();
                 zv1Var.n1.addView(zv1Var.O1, e);
                 zv1Var.O1.setTranslationY(-bm.n);

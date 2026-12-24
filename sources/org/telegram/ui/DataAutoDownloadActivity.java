@@ -129,7 +129,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
         this.b.setSectionsDrawBackground(true);
         ((qe3) this.b.getItemAnimator()).C = false;
         this.b.setLayoutManager(new cc6(1, false));
-        frameLayout.addView(this.b, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.b, o6f.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setOnItemClickListener(new uv2(this, (byte) 13));
         return this.fragmentView;
@@ -464,7 +464,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 } else {
                     jm5Var.setText(wi6.M0(2131753822, null));
                 }
-                linearLayout.addView(jm5Var, n6f.c(-2.0f, -1));
+                linearLayout.addView(jm5Var, o6f.c(-2.0f, -1));
                 ut6[] ut6VarArr = new ut6[1];
                 kxb[] kxbVarArr2 = new kxb[1];
                 AnimatorSet[] animatorSetArr = new AnimatorSet[1];
@@ -504,7 +504,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     } else {
                         f3 = 66.0f;
                     }
-                    frameLayout.addView(textView, n6f.d(-1, -1.0f, i17, f2, 0.0f, f3, 0.0f));
+                    frameLayout.addView(textView, o6f.d(-1, -1.0f, i17, f2, 0.0f, f3, 0.0f));
                     CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, parentActivity, true);
                     frameLayout.b = checkBoxSquare;
                     checkBoxSquare.setDuplicateParentStateEnabled(false);
@@ -516,7 +516,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     } else {
                         i5 = 5;
                     }
-                    frameLayout.addView(checkBoxSquare, n6f.d(18, 18.0f, i5 | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+                    frameLayout.addView(checkBoxSquare, o6f.d(18, 18.0f, i5 | 16, 21.0f, 0.0f, 21.0f, 0.0f));
                     hxbVarArr[i16] = frameLayout;
                     if (i16 == 0) {
                         String M0 = wi6.M0(2131753762, null);
@@ -564,7 +564,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     b93 b93Var = new b93(this, (hxb) frameLayout, hxbVarArr2, i18, ut6VarArr2, kxbVarArr2, animatorSetArr);
                     i8 = i18;
                     a34Var.setOnClickListener(b93Var);
-                    linearLayout.addView(hxbVarArr2[i16], n6f.c(50.0f, -1));
+                    linearLayout.addView(hxbVarArr2[i16], o6f.c(50.0f, -1));
                     i16++;
                     o = nt3Var5;
                     hxbVarArr = hxbVarArr2;
@@ -581,13 +581,13 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     kxb[] kxbVarArr3 = kxbVarArr2;
                     ut6VarArr3[0] = d93Var;
                     d93Var.setSize(nt3Var6.b[x]);
-                    linearLayout.addView(ut6VarArr3[0], n6f.o(-1, 50));
+                    linearLayout.addView(ut6VarArr3[0], o6f.o(-1, 50));
                     View kxbVar2 = new kxb(21, null, getParentActivity(), true);
                     kxbVarArr3[0] = kxbVar2;
-                    linearLayout.addView(kxbVar2, n6f.o(-1, 48));
+                    linearLayout.addView(kxbVar2, o6f.o(-1, 48));
                     kxbVarArr3[0].setOnClickListener(new u81(kxbVarArr3, (byte) 26));
                     r1c.h(p0c.U6, null, wxbVar);
-                    linearLayout.addView(wxbVar, n6f.o(-1, -2));
+                    linearLayout.addView(wxbVar, o6f.o(-1, -2));
                     i8 = i;
                     if (i8 == this.videosRow) {
                         ut6VarArr3[0].setText(wi6.M0(2131753817, null));
@@ -633,7 +633,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 }
                 FrameLayout frameLayout2 = new FrameLayout(getParentActivity());
                 frameLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-                linearLayout.addView(frameLayout2, n6f.o(-1, 52));
+                linearLayout.addView(frameLayout2, o6f.o(-1, 52));
                 TextView textView2 = new TextView(getParentActivity());
                 textView2.setTextSize(1, 14.0f);
                 int i20 = p0c.h5;
@@ -642,7 +642,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 textView2.setTypeface(bm.o());
                 textView2.setText(wi6.M0(2131752564, null).toUpperCase());
                 textView2.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-                frameLayout2.addView(textView2, n6f.e(-2, 36, 51));
+                frameLayout2.addView(textView2, o6f.e(-2, 36, 51));
                 textView2.setOnClickListener(new u81(mndVar, (byte) 27));
                 TextView textView3 = new TextView(getParentActivity());
                 textView3.setTextSize(1, 14.0f);
@@ -651,7 +651,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 textView3.setTypeface(bm.o());
                 textView3.setText(wi6.M0(2131745536, null).toUpperCase());
                 textView3.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-                frameLayout2.addView(textView3, n6f.e(-2, 36, 53));
+                frameLayout2.addView(textView3, o6f.e(-2, 36, 53));
                 final int i21 = i8;
                 final int i22 = i2;
                 final String str3 = str;

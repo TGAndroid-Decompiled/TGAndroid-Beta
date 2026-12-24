@@ -500,8 +500,8 @@ public abstract class tfc {
     }
 
     public static void a(Path path, int i, int i2, int i3, int i4, float f, float f2) {
-        float a = t7f.a(f, 0.0f, 1.0f);
-        float a2 = t7f.a(f2, 0.0f, 1.0f) - a;
+        float a = u7f.a(f, 0.0f, 1.0f);
+        float a2 = u7f.a(f2, 0.0f, 1.0f) - a;
         if (a2 <= 0.0f) {
             return;
         }
@@ -530,8 +530,8 @@ public abstract class tfc {
 
     public static void c(Path path, int i, int i2, int i3, int i4, float f, float f2) {
         if (i != i3 || i2 != i4) {
-            float a = t7f.a(f, 0.0f, 1.0f);
-            float a2 = t7f.a(f2, 0.0f, 1.0f);
+            float a = u7f.a(f, 0.0f, 1.0f);
+            float a2 = u7f.a(f2, 0.0f, 1.0f);
             if (a2 - a <= 0.0f) {
                 return;
             }

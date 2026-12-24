@@ -75,10 +75,10 @@ public final class m0b extends lmc {
             gradientDrawable.setCornerRadius(bm.M(8.0f));
             textView.setBackground(new RippleDrawable(ColorStateList.valueOf(p0c.p1(0.14f, u0)), null, gradientDrawable));
             textView.setOnClickListener(new k0b(this, (byte) 1));
-            ((LinearLayout) d0.getChildAt(1)).addView(textView, n6f.s(-2, -2, 3, -6.75f, -1.0f, 0.0f, 0.0f));
+            ((LinearLayout) d0.getChildAt(1)).addView(textView, o6f.s(-2, -2, 3, -6.75f, -1.0f, 0.0f, 0.0f));
             linearLayout.addView(d0(2131232785, wi6.M0(2131744782, null), wi6.M0(2131744803, null)));
-            linearLayout.addView(d0(2131232783, wi6.M0(2131744816, null), wi6.M0(2131744804, null)), n6f.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
-            linearLayout.addView(d0, n6f.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(d0(2131232783, wi6.M0(2131744816, null), wi6.M0(2131744804, null)), o6f.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(d0, o6f.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
             linearLayout.setBackgroundColor(p0c.u0(p0c.X5, getResourceProvider()));
             this.E = linearLayout;
         }
@@ -278,7 +278,7 @@ public final class m0b extends lmc {
         imageView.setImageResource(i);
         int i2 = p0c.A6;
         imageView.setColorFilter(new PorterDuffColorFilter(p0c.u0(i2, getResourceProvider()), PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, n6f.d(26, 26.0f, 51, -1.0f, 5.0f, 0.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(26, 26.0f, 51, -1.0f, 5.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(parentActivity);
         linearLayout.setOrientation(1);
         TextView textView = new TextView(parentActivity);
@@ -292,11 +292,11 @@ public final class m0b extends lmc {
         ud6Var.setTextColor(p0c.u0(p0c.v6, getResourceProvider()));
         ud6Var.setLineSpacing(bm.M(1.5f), 1.0f);
         ud6Var.setText(str2);
-        linearLayout.addView(ud6Var, n6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(ud6Var, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         frameLayout.setClipChildren(false);
-        frameLayout.addView(linearLayout, n6f.d(-1, -2.0f, 48, 41.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(linearLayout, o6f.d(-1, -2.0f, 48, 41.0f, 0.0f, 0.0f, 0.0f));
         return frameLayout;
     }
 

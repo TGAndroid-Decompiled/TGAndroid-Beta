@@ -55,7 +55,7 @@ public final class mna extends FrameLayout {
         } else {
             f2 = 16.0f;
         }
-        addView(textView, n6f.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -80,7 +80,7 @@ public final class mna extends FrameLayout {
         } else {
             f4 = 16.0f;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i4, f3, 33.0f, f4, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i4, f3, 33.0f, f4, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -90,7 +90,7 @@ public final class mna extends FrameLayout {
         } else {
             i5 = 3;
         }
-        addView(imageView, n6f.d(48, 48.0f, i5, 10.0f, 8.0f, 10.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, i5, 10.0f, 8.0f, 10.0f, 0.0f));
     }
 
     public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {

@@ -290,11 +290,11 @@ public final class oca extends sz0 implements tw7, mt3, nb4 {
         ou4Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         ou4Var.r.addTextChangedListener(new fn6(this, (byte) 13));
         ou4Var.r.setHint(wi6.M0(2131745426, null));
-        frameLayout.addView(t22Var, n6f.g());
-        frameLayout.addView(ou4Var, n6f.d(-1, 48.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f));
+        frameLayout.addView(t22Var, o6f.g());
+        frameLayout.addView(ou4Var, o6f.d(-1, 48.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f));
         ou4Var.setupBlurredBackground(sm0Var.c(ou4Var, v7e.o(n83Var), false));
         frameLayout.setPadding(bm.M(8.0f) + this.s0, 0, bm.M(8.0f) + this.s0, 0);
-        this.b.addView(frameLayout, n6f.e(-1, -2, 55));
+        this.b.addView(frameLayout, o6f.e(-1, -2, 55));
         q0(i);
         bi9 bi9Var = this.j1;
         int i2 = this.s0;

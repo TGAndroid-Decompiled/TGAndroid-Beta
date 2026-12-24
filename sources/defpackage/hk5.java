@@ -38,8 +38,8 @@ public final class hk5 extends LinearLayout implements h0c {
         r1c.l(zw3Var, 36, p0c.gg, null);
         zw3Var.setBackground(null);
         zw3Var.setHint(wi6.M0(2131754426, null));
-        addView(textView, n6f.t(-2, -2, 16, 20, 0, 0, 0));
-        addView(zw3Var, n6f.t(-1, -2, 16, -4, 0, 0, 0));
+        addView(textView, o6f.t(-2, -2, 16, 20, 0, 0, 0));
+        addView(zw3Var, o6f.t(-1, -2, 16, -4, 0, 0, 0));
         r1c.h(p0c.X5, null, this);
         setPadding(0, bm.M(5.0f), 0, bm.M(5.0f));
         setWillNotDraw(false);

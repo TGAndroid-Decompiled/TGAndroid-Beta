@@ -25,7 +25,7 @@ public final class cbb extends FrameLayout implements tw7 {
         this.h = new abb(i2, i, j, z);
         pmc pmcVar = new pmc(context, i2, i3, true, new bbb(this, (byte) 0), new eea(this, (byte) 15), null, k0cVar);
         this.a = pmcVar;
-        addView(pmcVar, n6f.c(-1.0f, -1));
+        addView(pmcVar, o6f.c(-1.0f, -1));
         pmcVar.setOnScrollListener(new kab(this, (byte) 1));
     }
 

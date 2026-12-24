@@ -1,17 +1,6 @@
 package defpackage;
-public final class yaf implements m08 {
-    public static final yaf a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class yaf {
+    public static final java.lang.Object a(defpackage.fz8 r4, defpackage.yg4 r5, defpackage.oz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yaf.a(fz8, yg4, oz2):java.lang.Object");
     }
 }

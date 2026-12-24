@@ -1,7 +1,7 @@
 package defpackage;
 public abstract class xxe {
     public static long a(double d) {
-        uaf.e("not a normal value", b(d));
+        vaf.e("not a normal value", b(d));
         int exponent = Math.getExponent(d);
         long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
         if (exponent == -1023) {

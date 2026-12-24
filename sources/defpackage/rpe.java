@@ -54,7 +54,7 @@ public final class rpe {
                 for (int i2 = 0; i2 < this.f; i2++) {
                     int i3 = this.d;
                     RoundingMode roundingMode2 = RoundingMode.CEILING;
-                    zArr[mlf.a(i2 << 3, i3)] = true;
+                    zArr[nlf.a(i2 << 3, i3)] = true;
                 }
                 this.h = z;
                 return;

@@ -29,9 +29,9 @@ public final class oo7 extends FutureTask {
                 lyVar.b(null);
             }
         } catch (ExecutionException e2) {
-            gic.h("An error occurred while executing doInBackground()", e2.getCause());
+            xhc.h("An error occurred while executing doInBackground()", e2.getCause());
         } catch (Throwable th) {
-            gic.h("An error occurred while executing doInBackground()", th);
+            xhc.h("An error occurred while executing doInBackground()", th);
         }
     }
 }

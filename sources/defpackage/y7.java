@@ -208,7 +208,7 @@ public abstract class y7 extends FrameLayout implements h0c {
     public final int c(float f) {
         int i = p0c.bk;
         k0c k0cVar = this.y;
-        return fp2.f(t7f.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), p0c.u0(i, k0cVar), p0c.u0(p0c.ck, k0cVar));
+        return fp2.f(u7f.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), p0c.u0(i, k0cVar), p0c.u0(p0c.ck, k0cVar));
     }
 
     public final void d(boolean z, float f) {
@@ -218,7 +218,7 @@ public abstract class y7 extends FrameLayout implements h0c {
             valueAnimator.cancel();
             this.U = null;
         }
-        float a = t7f.a(f, 0.0f, 1.0f);
+        float a = u7f.a(f, 0.0f, 1.0f);
         if (!z) {
             this.a = a;
             invalidate();

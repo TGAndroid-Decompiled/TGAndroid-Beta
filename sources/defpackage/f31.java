@@ -57,7 +57,7 @@ public abstract class f31 extends FrameLayout implements h0c {
         f();
         setPadding(bm.M(16.0f), bm.M(8.0f), bm.M(16.0f), bm.M(8.0f));
         setWillNotDraw(false);
-        bdf.b(this, 0.02f, 1.5f);
+        cdf.b(this, 0.02f, 1.5f);
     }
 
     public static boolean d() {
@@ -109,7 +109,7 @@ public abstract class f31 extends FrameLayout implements h0c {
     }
 
     public e31 createTransition() {
-        return new klf((byte) 14);
+        return new llf((byte) 14);
     }
 
     @Override
@@ -125,7 +125,7 @@ public abstract class f31 extends FrameLayout implements h0c {
             if (hm0Var.c == null) {
                 hm0Var2.b(getMeasuredWidth(), getMeasuredHeight(), 6.0f, bm.M(10.0f));
             }
-            this.blurVisibilityDrawable.i = t7f.b((int) nu9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, 255);
+            this.blurVisibilityDrawable.i = u7f.b((int) nu9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, 255);
             this.blurVisibilityDrawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
             this.blurVisibilityDrawable.draw(canvas);
             return;
@@ -235,7 +235,7 @@ public abstract class f31 extends FrameLayout implements h0c {
             if (this.top) {
                 i2 = 48;
             }
-            setLayoutParams(n6f.e(-2, -2, i2 | 1));
+            setLayoutParams(o6f.e(-2, -2, i2 | 1));
             return;
         }
         boolean d = d();
@@ -253,7 +253,7 @@ public abstract class f31 extends FrameLayout implements h0c {
         } else if (z) {
             i2 = 48;
         }
-        setLayoutParams(n6f.e(i, -2, i2));
+        setLayoutParams(o6f.e(i, -2, i2));
     }
 
     public CharSequence getAccessibilityText() {

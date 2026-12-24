@@ -183,7 +183,7 @@ public abstract class l2b {
                     f38 = 1.0f;
                     f6 = 1.0f;
                 }
-                float l3 = (f38 - Utilities.l(s7f.a(f13, f15, f39, z) / (max * 2.0f))) * f3 * 0.5f * f6;
+                float l3 = (f38 - Utilities.l(t7f.a(f13, f15, f39, z) / (max * 2.0f))) * f3 * 0.5f * f6;
                 if (i5 < 0) {
                     l3 = bm.V1(0.0f, l3, l);
                 }

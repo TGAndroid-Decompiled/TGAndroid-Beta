@@ -49,7 +49,7 @@ public final class xz3 extends TimerTask {
                     sk9 sk9Var = l17Var.c;
                     int[] e = af1.e(arrayDeque);
                     sk9Var.getClass();
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     if (!sk9Var.w()) {
                         basePendingResult = sk9.t();
                     } else {
@@ -58,7 +58,7 @@ public final class xz3 extends TimerTask {
                         basePendingResult = usdVar;
                     }
                     l17Var.k = basePendingResult;
-                    basePendingResult.i(new mof(l17Var, (byte) 1));
+                    basePendingResult.i(new nof(l17Var, (byte) 1));
                     arrayDeque.clear();
                     return;
                 }

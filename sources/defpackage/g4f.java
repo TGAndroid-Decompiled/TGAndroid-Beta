@@ -1,17 +1,18 @@
 package defpackage;
-public final class g4f implements m08 {
-    public static final g4f a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
+import java.util.ArrayList;
+public abstract class g4f {
+    public static final Object a(Object obj, Object obj2) {
         if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+            return obj2;
         }
-        throw new ClassCastException();
+        if (obj instanceof ArrayList) {
+            ((ArrayList) obj).add(obj2);
+            return obj;
+        }
+        ArrayList arrayList = new ArrayList(4);
+        arrayList.add(obj);
+        arrayList.add(obj2);
+        return arrayList;
     }
 }

@@ -322,8 +322,8 @@ public final class l0 implements ph9 {
                     }
                     return;
                 }
-                aic aicVar = pk7.u1(ahcVar.a).l4;
-                aicVar.L(0L, !aicVar.B(0L));
+                bic bicVar = pk7.u1(ahcVar.a).l4;
+                bicVar.L(0L, !bicVar.B(0L));
                 ahcVar.dismiss();
             }
         }

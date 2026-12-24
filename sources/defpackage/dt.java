@@ -50,7 +50,7 @@ public final class dt extends FrameLayout implements Checkable {
             n1c M = r1c.M(i);
             w69Var.setBackground(background);
             r1c.j(w69Var, background, M, null, null);
-            addView(w69Var, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+            addView(w69Var, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
             int M2 = bm.M(60.0f);
             w69 w69Var2 = new w69(context);
             this.e = w69Var2;
@@ -66,9 +66,9 @@ public final class dt extends FrameLayout implements Checkable {
             w69Var2.setBackground(H0);
             r1c.j(w69Var2, H0, null, g, null);
             w69Var2.setTypeface(bm.o());
-            fhf.a(w69Var2, 8.0f, 0.0f, 8.0f, 0.0f);
+            ghf.a(w69Var2, 8.0f, 0.0f, 8.0f, 0.0f);
             w69Var2.setOutlineProvider(null);
-            addView(w69Var2, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+            addView(w69Var2, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
             k1 k1Var = new k1(this, (byte) 11);
             w69Var.setOnClickListener(k1Var);
             w69Var2.setOnClickListener(k1Var);
@@ -83,20 +83,20 @@ public final class dt extends FrameLayout implements Checkable {
         vu8.x(textView, 1, 16.0f, 1, 1);
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(n6f.y());
-        addView(textView, n6f.i(-2.0f, -2.0f, 8388611, 71.0f, 10.0f, 21.0f, 0.0f));
+        textView.setGravity(o6f.y());
+        addView(textView, o6f.i(-2.0f, -2.0f, 8388611, 71.0f, 10.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         r1c.X(textView2, p0c.t6, null);
         vu8.x(textView2, 1, 13.0f, 1, 1);
         textView2.setSingleLine(true);
-        textView2.setGravity(n6f.y());
-        addView(textView2, n6f.i(-2.0f, -2.0f, 8388611, 71.0f, 35.0f, 21.0f, 0.0f));
+        textView2.setGravity(o6f.y());
+        addView(textView2, o6f.i(-2.0f, -2.0f, 8388611, 71.0f, 35.0f, 21.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.d = mf0Var;
         mf0Var.setAspectFit(true);
         mf0Var.setLayerNum(1);
-        addView(mf0Var, n6f.i(48.0f, 48.0f, 8388659, 12.0f, 8.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.i(48.0f, 48.0f, 8388659, 12.0f, 8.0f, 0.0f, 0.0f));
     }
 
     public final void a(boolean z, boolean z2, boolean z3) {

@@ -5,7 +5,7 @@ public abstract class y6e {
             return w54.a;
         }
         he0 he0Var = new he0(kg3VarArr);
-        gc1 gc1Var = new gc1(1, l4f.a(lsbVar));
+        gc1 gc1Var = new gc1(1, m4f.a(lsbVar));
         gc1Var.s();
         int length = kg3VarArr.length;
         fe0[] fe0VarArr = new fe0[length];
@@ -13,7 +13,7 @@ public abstract class y6e {
             kg3 kg3Var = kg3VarArr[i];
             kg3Var.start();
             fe0 fe0Var = new fe0(he0Var, gc1Var);
-            fe0Var.f = x4f.c(kg3Var, true, fe0Var);
+            fe0Var.f = y4f.c(kg3Var, true, fe0Var);
             fe0VarArr[i] = fe0Var;
         }
         ge0 ge0Var = new ge0(fe0VarArr);

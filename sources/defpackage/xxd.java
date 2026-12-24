@@ -9,7 +9,7 @@ public final class xxd extends xmc implements ListIterator {
     public xxd(jyd jydVar, int i) {
         super((byte) 9);
         int size = jydVar.size();
-        ojf.b(i, size);
+        pjf.b(i, size);
         this.b = size;
         this.c = i;
         this.d = jydVar;

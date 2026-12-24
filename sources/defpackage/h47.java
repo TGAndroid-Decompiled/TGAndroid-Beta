@@ -27,6 +27,6 @@ public final class h47 {
     }
 
     public final int hashCode() {
-        return l7f.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+        return m7f.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

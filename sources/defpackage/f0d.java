@@ -70,7 +70,7 @@ public class f0d extends FrameLayout {
             textView.setTextSize(1, 11.0f);
             textView.setTextColor(-1);
             textView.setImportantForAccessibility(2);
-            this.f.addView(textView, n6f.d(-1, -2.0f, 0, 0.0f, f + 6.0f, 0.0f, 0.0f));
+            this.f.addView(textView, o6f.d(-1, -2.0f, 0, 0.0f, f + 6.0f, 0.0f, 0.0f));
             this.h[i] = textView;
         }
         this.h[1].setVisibility(8);

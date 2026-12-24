@@ -53,11 +53,11 @@ public final class ava extends lsb implements ow4 {
         cva cvaVar = this.c;
         switch (b) {
             case 0:
-                icf.b(obj);
+                jcf.b(obj);
                 cvaVar.d.getClass();
                 return ska.a((ska) this.b, null, q4c.a(), null, 5);
             default:
-                icf.b(obj);
+                jcf.b(obj);
                 ska skaVar = (ska) this.b;
                 xy8 xy8Var = cvaVar.f;
                 boolean d = cvaVar.d(skaVar);

@@ -112,7 +112,7 @@ public final class v0 implements View.OnLongClickListener {
                     hf9 hf9Var2 = new hf9(2, vg8Var.d2, new uv0(vg8Var.c0, (byte) 7), vg8Var.getContext(), LaunchActivity.R());
                     vg8Var.S2 = hf9Var2;
                     hf9Var2.setPadding(0, 0, 0, bm.M(22.0f));
-                    vg8Var.addView(vg8Var.S2, vg8Var.getChildCount() - 1, n6f.d(-2, 74.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
+                    vg8Var.addView(vg8Var.S2, vg8Var.getChildCount() - 1, o6f.d(-2, 74.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
                     vg8Var.S2.setVisibility(8);
                     vg8Var.S2.setDelegate(new bg8(vg8Var));
                     vg8Var.S2.m(null, null, true);

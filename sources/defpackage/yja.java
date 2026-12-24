@@ -664,7 +664,7 @@ public final class yja implements gf9, im9, w79 {
         HashMap hashMap = (HashMap) this.d;
         ArrayList h2 = h(list);
         if (h2.size() < 2) {
-            return (gi0) s4f.a(h2, null);
+            return (gi0) t4f.a(h2, null);
         }
         Collections.sort(h2, new wa((byte) 8));
         ArrayList arrayList = new ArrayList();
@@ -703,7 +703,7 @@ public final class yja implements gf9, im9, w79 {
                     }
                     i++;
                 } else {
-                    gi0Var = (gi0) s4f.b(subList);
+                    gi0Var = (gi0) t4f.b(subList);
                     break;
                 }
             }
@@ -792,7 +792,7 @@ public final class yja implements gf9, im9, w79 {
             } else {
                 z = false;
             }
-            uaf.f(z);
+            vaf.f(z);
         }
         return new a50(this);
     }
@@ -888,7 +888,7 @@ public final class yja implements gf9, im9, w79 {
                 Bundle bundle2 = zw7Var.a;
                 Icon icon = null;
                 if (a != null) {
-                    icon = d4f.a(a, null);
+                    icon = e4f.a(a, null);
                 }
                 Notification.Action.Builder a2 = vx7.a(icon, zw7Var.h, zw7Var.i);
                 Bundle bundle3 = new Bundle(bundle2);

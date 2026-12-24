@@ -251,9 +251,9 @@ public final class l27 extends ee {
         this.J = linearLayout;
         linearLayout.setOnClickListener(new Object());
         Context context = this.s;
-        int f = d8f.f(context, 2130968731);
-        if (fp2.g(f, d8f.f(context, 16842801)) < 3.0d) {
-            f = d8f.f(context, 2130968724);
+        int f = e8f.f(context, 2130968731);
+        if (fp2.g(f, e8f.f(context, 16842801)) < 3.0d) {
+            f = e8f.f(context, 2130968724);
         }
         Button button = (Button) findViewById(16908314);
         this.E = button;
@@ -301,9 +301,9 @@ public final class l27 extends ee {
         LinearLayout linearLayout3 = this.R;
         OverlayListView overlayListView = this.V;
         boolean n = n();
-        int f2 = d8f.f(context, 2130968731);
-        int f3 = d8f.f(context, 2130968732);
-        if (n && d8f.b(context) == -570425344) {
+        int f2 = e8f.f(context, 2130968731);
+        int f3 = e8f.f(context, 2130968732);
+        if (n && e8f.b(context) == -570425344) {
             f3 = f2;
             f2 = -1;
         }
@@ -313,7 +313,7 @@ public final class l27 extends ee {
         overlayListView.setTag(Integer.valueOf(f3));
         MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) this.b0;
         LinearLayout linearLayout4 = this.R;
-        int b = d8f.b(context);
+        int b = e8f.b(context);
         if (Color.alpha(b) != 255) {
             b = fp2.l(b, ((Integer) linearLayout4.getTag()).intValue());
         }
@@ -479,7 +479,7 @@ public final class l27 extends ee {
 
     public final void s() {
         Context context = this.s;
-        int a = c8f.a(context);
+        int a = d8f.a(context);
         getWindow().setLayout(a, -2);
         View decorView = getWindow().getDecorView();
         this.y = (a - decorView.getPaddingLeft()) - decorView.getPaddingRight();

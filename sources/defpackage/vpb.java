@@ -145,12 +145,12 @@ public abstract class vpb {
         String str3;
         try {
             JSONObject jSONObject = new JSONObject(str).getJSONObject("error");
-            bef.a(jSONObject.optString("charge"));
-            bef.a(jSONObject.optString("code"));
-            bef.a(jSONObject.optString("decline_code"));
-            str3 = bef.a(jSONObject.optString("message"));
-            bef.a(jSONObject.optString("param"));
-            bef.a(jSONObject.optString("type"));
+            cef.a(jSONObject.optString("charge"));
+            cef.a(jSONObject.optString("code"));
+            cef.a(jSONObject.optString("decline_code"));
+            str3 = cef.a(jSONObject.optString("message"));
+            cef.a(jSONObject.optString("param"));
+            cef.a(jSONObject.optString("type"));
         } catch (JSONException unused) {
             str3 = "An improperly formatted error response was found.";
         }

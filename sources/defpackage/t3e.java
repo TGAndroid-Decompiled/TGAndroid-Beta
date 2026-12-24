@@ -1,7 +1,7 @@
 package defpackage;
 
 import com.google.android.gms.tasks.TaskCompletionSource;
-public final class t3e extends c6f {
+public final class t3e extends d6f {
     public final TaskCompletionSource b;
 
     public t3e(TaskCompletionSource taskCompletionSource) {
@@ -10,7 +10,7 @@ public final class t3e extends c6f {
 
     @Override
     public final void t(ape apeVar) {
-        nef.a(apeVar.a, Boolean.TRUE, this.b);
+        oef.a(apeVar.a, Boolean.TRUE, this.b);
     }
 
     @Override

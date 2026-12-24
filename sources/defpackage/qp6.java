@@ -14,7 +14,7 @@ public final class qp6 {
         if (loudnessCodecController != null && !loudnessCodecController.addMediaCodec(mediaCodec)) {
             return;
         }
-        uaf.p(this.a.add(mediaCodec));
+        vaf.p(this.a.add(mediaCodec));
     }
 
     public final void b() {

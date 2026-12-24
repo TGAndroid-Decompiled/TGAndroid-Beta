@@ -72,11 +72,11 @@ public class u96 extends FrameLayout {
         radialProgressView.setSize(bm.M(12.0f));
         radialProgressView.setStrokeWidth(bm.M(0.5f));
         radialProgressView.setVisibility(8);
-        addView(linearLayout, n6f.d(-2, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
-        addView(textView, n6f.d(-2, -2.0f, 8388611, 4.0f, 0.0f, 4.0f, 0.0f));
-        addView(textView2, n6f.d(-2, -2.0f, 8388613, 4.0f, 0.0f, 4.0f, 0.0f));
-        addView(imageView, n6f.d(18, 18.0f, 8388661, 0.0f, 2.0f, 0.0f, 0.0f));
-        addView(radialProgressView, n6f.d(18, 18.0f, 8388661, 0.0f, 2.0f, 0.0f, 0.0f));
+        addView(linearLayout, o6f.d(-2, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 8388611, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, 8388613, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(imageView, o6f.d(18, 18.0f, 8388661, 0.0f, 2.0f, 0.0f, 0.0f));
+        addView(radialProgressView, o6f.d(18, 18.0f, 8388661, 0.0f, 2.0f, 0.0f, 0.0f));
         b();
     }
 
@@ -343,10 +343,10 @@ public class u96 extends FrameLayout {
             }
             TextView textView2 = new TextView(getContext());
             obj.b = textView2;
-            linearLayout2.addView(textView2, n6f.k(0.0f, 0.0f, 20.0f, 0.0f, -2, -2));
+            linearLayout2.addView(textView2, o6f.k(0.0f, 0.0f, 20.0f, 0.0f, -2, -2));
             an anVar = new an(getContext());
             obj.a = anVar;
-            linearLayout2.addView(anVar, n6f.o(-1, -2));
+            linearLayout2.addView(anVar, o6f.o(-1, -2));
             textView2.setGravity(8388611);
             anVar.setGravity(8388613);
             anVar.setTypeface(bm.o());

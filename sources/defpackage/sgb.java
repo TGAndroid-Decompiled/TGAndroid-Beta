@@ -100,7 +100,7 @@ public abstract class sgb {
         } else {
             i2 = 5;
         }
-        frameLayout.addView(numberTextView, n6f.d(26, 20.0f, i2 | 16, 0.0f, 2.0f, 4.0f, 0.0f));
+        frameLayout.addView(numberTextView, o6f.d(26, 20.0f, i2 | 16, 0.0f, 2.0f, 4.0f, 0.0f));
         editTextBoldCursor.addTextChangedListener(new rgb(numberTextView, editTextBoldCursor));
         if (z) {
             editTextBoldCursor.setText(stickerSet.title);

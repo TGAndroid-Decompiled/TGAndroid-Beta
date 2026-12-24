@@ -14,7 +14,7 @@ public final class czf implements fzf {
                 return fzfVar.zzb(cls);
             }
         }
-        gic.g("No factory is available for message type: ".concat(cls.getName()));
+        xhc.g("No factory is available for message type: ".concat(cls.getName()));
         return null;
     }
 

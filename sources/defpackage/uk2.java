@@ -77,14 +77,14 @@ public final class uk2 implements sk2, e46, c46 {
     }
 
     public final boolean equals(Object obj) {
-        if ((obj instanceof uk2) && e5f.a(this).equals(e5f.a((uk2) obj))) {
+        if ((obj instanceof uk2) && f5f.a(this).equals(f5f.a((uk2) obj))) {
             return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return e5f.a(this).hashCode();
+        return f5f.a(this).hashCode();
     }
 
     public final String toString() {

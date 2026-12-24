@@ -104,7 +104,7 @@ public final class b7d extends e {
             } else {
                 i = 12;
             }
-            linearLayout.addView(h9dVar, n6f.t(-1, 50, 1, 0, i, 0, 0));
+            linearLayout.addView(h9dVar, o6f.t(-1, 50, 1, 0, i, 0, 0));
             arrayList2.add(h9dVar);
         }
         for (int i4 = 0; i4 < arrayList.size() && i4 < arrayList2.size(); i4++) {
@@ -220,7 +220,7 @@ public final class b7d extends e {
                             textView.setBackground(Z);
                             r1c.j(textView, Z, M2, null, k0cVar);
                             textView.setGravity(17);
-                            frameLayout.addView(textView, n6f.d(-1, -2.0f, 7, 16.0f, 0.0f, 16.0f, 0.0f));
+                            frameLayout.addView(textView, o6f.d(-1, -2.0f, 7, 16.0f, 0.0f, 16.0f, 0.0f));
                         } else {
                             frameLayout = null;
                         }
@@ -281,12 +281,12 @@ public final class b7d extends e {
         scrollView.setPadding(0, bm.M(96.0f), 0, 0);
         this.f = scrollView;
         scrollView.addOnLayoutChangeListener(new yl1(this, (byte) 15));
-        ((FrameLayout) this.fragmentView).addView(scrollView, n6f.c(-1.0f, -1));
+        ((FrameLayout) this.fragmentView).addView(scrollView, o6f.c(-1.0f, -1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setPadding(bm.M(36.0f), 0, bm.M(36.0f), bm.M(24.0f));
         linearLayout.setClipToPadding(false);
-        scrollView.addView(linearLayout, n6f.o(-1, -2));
+        scrollView.addView(linearLayout, o6f.o(-1, -2));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -318,13 +318,13 @@ public final class b7d extends e {
                 }
             }
         });
-        ((FrameLayout) this.fragmentView).addView(this.e, n6f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        ((FrameLayout) this.fragmentView).addView(this.e, o6f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         mf0Var.setAspectFit(true);
         mf0Var.getImageReceiver().d = bm.u0();
         uz6.e0(bm.u0()).g2(mf0Var, "RestrictedEmoji", "📝", "100_100");
         mf0Var.getImageReceiver().M(1);
-        linearLayout.addView(mf0Var, n6f.t(100, 100, 1, 0, 0, 0, 12));
+        linearLayout.addView(mf0Var, o6f.t(100, 100, 1, 0, 0, 0, 12));
         TextView textView = new TextView(context);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
@@ -336,7 +336,7 @@ public final class b7d extends e {
             i = 2131742565;
         }
         textView.setText(wi6.M0(i, null));
-        linearLayout.addView(textView, n6f.t(-1, -2, 1, 32, 0, 32, 10));
+        linearLayout.addView(textView, o6f.t(-1, -2, 1, 32, 0, 32, 10));
         ud6 ud6Var = new ud6(context, null);
         this.h = ud6Var;
         ud6Var.setTextSize(1, 14.0f);
@@ -350,20 +350,20 @@ public final class b7d extends e {
         } else {
             ud6Var2.setText(wi6.V(null, null, 2131742561, 12));
         }
-        linearLayout.addView(this.h, n6f.t(-1, -2, 1, 32, 0, 32, 8));
+        linearLayout.addView(this.h, o6f.t(-1, -2, 1, 32, 0, 32, 8));
         n4d n4dVar = new n4d(context, new CharSequence[]{wi6.G(12, "WalletPhraseWords", new Object[0]), wi6.G(24, "WalletPhraseWords", new Object[0])}, new wxc(this, (byte) 4), this.resourceProvider);
         this.b = n4dVar;
         n4dVar.e = true;
         n4dVar.updateColors();
         this.b.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
         this.b.setClipToPadding(false);
-        linearLayout.addView(this.b, n6f.t(-1, -2, 1, 0, 0, 0, 4));
+        linearLayout.addView(this.b, o6f.t(-1, -2, 1, 0, 0, 0, 4));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.c = linearLayout2;
         linearLayout2.setOrientation(1);
         this.c.setGravity(1);
         this.c.setClipChildren(false);
-        linearLayout.addView(this.c, n6f.t(-1, -2, 1, 0, 16, 0, 0));
+        linearLayout.addView(this.c, o6f.t(-1, -2, 1, 0, 16, 0, 0));
         l61 l61Var = new l61(this.resourceProvider, context, true);
         this.d = l61Var;
         l61Var.f();
@@ -390,7 +390,7 @@ public final class b7d extends e {
                 }
             }
         });
-        linearLayout.addView(this.d, n6f.t(-1, 48, 1, 0, 24, 0, 0));
+        linearLayout.addView(this.d, o6f.t(-1, 48, 1, 0, 24, 0, 0));
         Z(context);
         d0();
         return this.fragmentView;

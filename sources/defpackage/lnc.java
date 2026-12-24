@@ -42,11 +42,11 @@ public final class lnc extends ry0 {
         kncVar.setWillNotDraw(false);
         kncVar.setClipToPadding(false);
         kncVar.setVerticalScrollBarEnabled(false);
-        lnbVar.addView(kncVar, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 130.0f));
+        lnbVar.addView(kncVar, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 130.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.l1 = linearLayout;
         linearLayout.setOrientation(1);
-        kncVar.addView(linearLayout, n6f.x(-1, -2, 51));
+        kncVar.addView(linearLayout, o6f.x(-1, -2, 51));
         TextView textView = new TextView(context);
         vu8.w(textView, 1, 20.0f);
         int i = p0c.d5;
@@ -54,7 +54,7 @@ public final class lnc extends ry0 {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setText(wi6.M0(2131754214, null));
-        linearLayout.addView(textView, n6f.t(-2, -2, 49, 23, 16, 23, 0));
+        linearLayout.addView(textView, o6f.t(-2, -2, 49, 23, 16, 23, 0));
         TextView textView2 = new TextView(getContext());
         textView2.setTextColor(p0c.v0(null, p0c.l5, false));
         textView2.setTextSize(1, 14.0f);
@@ -63,7 +63,7 @@ public final class lnc extends ry0 {
         textView2.setLinkTextColor(p0c.v0(null, i2, false));
         textView2.setText(wi6.a0(null, null, 2131754227, vi0Var.b, Integer.valueOf(vi0Var.a)));
         textView2.setGravity(49);
-        linearLayout.addView(textView2, n6f.t(-2, -2, 49, 23, 0, 23, 5));
+        linearLayout.addView(textView2, o6f.t(-2, -2, 49, 23, 0, 23, 5));
         String str = vi0Var.c;
         if (!TextUtils.isEmpty(str)) {
             TextView textView3 = new TextView(getContext());
@@ -74,7 +74,7 @@ public final class lnc extends ry0 {
             textView3.setText(sy3.m(str, textView3.getPaint().getFontMetricsInt(), false, null, 0));
             xw7.i(textView3);
             textView3.setGravity(51);
-            linearLayout.addView(textView3, n6f.t(-2, -2, 51, 23, 15, 23, 0));
+            linearLayout.addView(textView3, o6f.t(-2, -2, 51, 23, 15, 23, 0));
         }
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.i1(), 83);
         layoutParams.bottomMargin = bm.M(130.0f);
@@ -115,7 +115,7 @@ public final class lnc extends ry0 {
                 }
             });
         }
-        lnbVar.addView(l61Var, n6f.d(-1, 48.0f, 87, 20.0f, 0.0f, 20.0f, 60.0f));
+        lnbVar.addView(l61Var, o6f.d(-1, 48.0f, 87, 20.0f, 0.0f, 20.0f, 60.0f));
         l61 l61Var2 = new l61(null, context, false);
         l61Var2.i(wi6.M0(2131754209, null), false, true);
         l61Var2.setOnClickListener(new View.OnClickListener(this) {
@@ -141,7 +141,7 @@ public final class lnc extends ry0 {
                 }
             }
         });
-        lnbVar.addView(l61Var2, n6f.d(-1, 48.0f, 87, 20.0f, 4.0f, 20.0f, 8.0f));
+        lnbVar.addView(l61Var2, o6f.d(-1, 48.0f, 87, 20.0f, 4.0f, 20.0f, 8.0f));
     }
 
     @Override

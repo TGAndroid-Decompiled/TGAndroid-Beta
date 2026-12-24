@@ -337,7 +337,7 @@ public final class f54 extends ai9 {
                 TextView textView = new TextView(context);
                 r1c.X(textView, p0c.If, null);
                 xu2.p(14.0f, 1, 2131749068, textView, null);
-                linearLayout.addView(textView, n6f.t(-1, -2, 51, 17, 4, 17, 0));
+                linearLayout.addView(textView, o6f.t(-1, -2, 51, 17, 4, 17, 0));
                 TextView textView2 = new TextView(context);
                 linearLayout.a = textView2;
                 textView2.setPadding(bm.M(17.0f), 0, bm.M(17.0f), 0);
@@ -345,7 +345,7 @@ public final class f54 extends ai9 {
                 xu2.s(textView2, p0c.Bi, null, 1, 14.0f);
                 textView2.setBackground(g0c.f(p0c.xi, 4.0f));
                 textView2.setText(wi6.M0(2131752072, null).toUpperCase());
-                linearLayout.addView(textView2, n6f.t(-2, 28, 51, 17, 10, 14, 8));
+                linearLayout.addView(textView2, o6f.t(-2, 28, 51, 17, 10, 14, 8));
                 linearLayout.setAddOnClickListener(new View.OnClickListener(this) {
                     public final f54 b;
 
@@ -468,7 +468,7 @@ public final class f54 extends ai9 {
                 n1c K = r1c.K(0.12f, i2);
                 linearLayout2.setBackground(Z);
                 r1c.j(linearLayout2, Z, K, null, k0cVar);
-                bdf.b(linearLayout2, 0.1f, 1.5f);
+                cdf.b(linearLayout2, 0.1f, 1.5f);
                 linearLayout2.setOnClickListener(new View.OnClickListener(this) {
                     public final f54 b;
 
@@ -516,13 +516,13 @@ public final class f54 extends ai9 {
                 ImageView imageView = new ImageView(context);
                 imageView.setImageResource(2131231904);
                 r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.SRC_IN);
-                linearLayout2.addView(imageView, n6f.t(24, 24, 17, 0, 0, 0, 0));
+                linearLayout2.addView(imageView, o6f.t(24, 24, 17, 0, 0, 0, 0));
                 TextView textView3 = new TextView(context);
                 textView3.setGravity(17);
                 xu2.s(textView3, i2, k0cVar, 1, 11.0f);
                 textView3.setText(wi6.M0(2131751709, null));
-                linearLayout2.addView(textView3, n6f.t(-1, -2, 17, 0, 3, 0, 0));
-                frameLayout2.addView(linearLayout2, n6f.d(-1, -1.0f, 119, 8.0f, 8.0f, 8.0f, 8.0f));
+                linearLayout2.addView(textView3, o6f.t(-1, -2, 17, 0, 3, 0, 0));
+                frameLayout2.addView(linearLayout2, o6f.d(-1, -1.0f, 119, 8.0f, 8.0f, 8.0f, 8.0f));
                 frameLayout = frameLayout2;
                 break;
         }

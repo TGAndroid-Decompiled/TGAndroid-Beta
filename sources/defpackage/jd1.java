@@ -123,7 +123,7 @@ public abstract class jd1 extends ad1 {
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setContentDescription(wi6.M0(2131754731, null));
-        addView(imageView, n6f.d(44, 44.0f, 85, 0.0f, 0.0f, 11.0f, 6.0f));
+        addView(imageView, o6f.d(44, 44.0f, 85, 0.0f, 0.0f, 11.0f, 6.0f));
         imageView.setOnClickListener(new u81(onbVar, (byte) 6));
         ImageView imageView2 = new ImageView(activity);
         this.T0 = imageView2;
@@ -134,7 +134,7 @@ public abstract class jd1 extends ad1 {
         imageView2.setScaleType(scaleType);
         imageView2.setContentDescription(wi6.M0(2131744068, null));
         A(86400, false);
-        addView(imageView2, n6f.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
+        addView(imageView2, o6f.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
         imageView2.setOnClickListener(new c0(onbVar, frameLayout, n83Var, (byte) 13));
     }
 

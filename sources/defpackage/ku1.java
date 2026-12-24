@@ -823,7 +823,7 @@ public final class ku1 implements xz1 {
             if (indexOfChild < 0) {
                 indexOfChild = zv1Var.n1.getChildCount();
             }
-            zv1Var.n1.addView(zv1Var.r3, Math.min(indexOfChild + 1, zv1Var.n1.getChildCount()), n6f.e(-1, -1, 51));
+            zv1Var.n1.addView(zv1Var.r3, Math.min(indexOfChild + 1, zv1Var.n1.getChildCount()), o6f.e(-1, -1, 51));
         }
         r rVar3 = zv1Var.r3;
         if (rVar3 != null) {

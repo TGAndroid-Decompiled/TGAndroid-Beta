@@ -44,10 +44,10 @@ public class cq6 implements l18, qr, ce6, vb1, p9a, i97, qh9, yva, xx5, fj9, bk,
     public final byte a;
     public final Object b;
     public static final Object c = new Object();
-    public static final s6f e = new s6f((byte) 1);
+    public static final t6f e = new t6f((byte) 1);
 
     public cq6(byte b) {
-        fdf fdfVar;
+        gdf gdfVar;
         this.a = b;
         switch (b) {
             case 2:
@@ -63,14 +63,14 @@ public class cq6 implements l18, qr, ce6, vb1, p9a, i97, qh9, yva, xx5, fj9, bk,
                 return;
             default:
                 try {
-                    fdfVar = (fdf) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+                    gdfVar = (gdf) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
                 } catch (Exception unused) {
-                    fdfVar = e;
+                    gdfVar = e;
                 }
-                fdf[] fdfVarArr = {s6f.b, fdfVar};
+                gdf[] gdfVarArr = {t6f.b, gdfVar};
                 ?? obj = new Object();
-                obj.a = fdfVarArr;
-                Charset charset = i7f.a;
+                obj.a = gdfVarArr;
+                Charset charset = j7f.a;
                 this.b = obj;
                 return;
         }
@@ -186,7 +186,7 @@ public class cq6 implements l18, qr, ce6, vb1, p9a, i97, qh9, yva, xx5, fj9, bk,
         }
         nh6 nh6Var = new nh6(false, size, i2, 1, 0);
         y83Var.n.getClass();
-        oh6 u3 = klf.u3(nh6Var, qdVar);
+        oh6 u3 = llf.u3(nh6Var, qdVar);
         if (u3 != null && u3.a == 1) {
             Uri uri = r88Var.b.a;
             synchronized (y83Var.u) {
@@ -214,7 +214,7 @@ public class cq6 implements l18, qr, ce6, vb1, p9a, i97, qh9, yva, xx5, fj9, bk,
             }
         }
         y83Var.n.getClass();
-        long w3 = klf.w3(qdVar);
+        long w3 = llf.w3(qdVar);
         if (w3 == -9223372036854775807L) {
             th6Var = b57.E;
         } else {

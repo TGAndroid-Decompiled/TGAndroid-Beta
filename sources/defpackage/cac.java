@@ -163,7 +163,7 @@ public final class cac extends e {
         this.r.c();
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.G = radialProgressView;
-        frameLayout.addView(radialProgressView, n6f.c(-2.0f, -2));
+        frameLayout.addView(radialProgressView, o6f.c(-2.0f, -2));
         this.d.E();
         this.G.setVisibility(8);
         frameLayout.addView(this.a);
@@ -190,9 +190,9 @@ public final class cac extends e {
         this.c.setTextSize(1, 14.0f);
         this.c.setTypeface(bm.o());
         this.c.setBackground(g0c.f(p0c.xi, 4.0f));
-        frameLayout.addView(this.n, n6f.e(-1, 64, 80));
+        frameLayout.addView(this.n, o6f.e(-1, 64, 80));
         r1c.h(i, null, this.n);
-        this.n.addView(this.c, n6f.d(-1, -1.0f, 0, 16.0f, 12.0f, 16.0f, 12.0f));
+        this.n.addView(this.c, o6f.d(-1, -1.0f, 0, 16.0f, 12.0f, 16.0f, 12.0f));
         this.n.setVisibility(8);
         this.c.setOnClickListener(new wsa(this, (byte) 26));
         return this.fragmentView;

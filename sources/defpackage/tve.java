@@ -1,5 +1,5 @@
 package defpackage;
-public enum tve implements d7f {
+public enum tve implements e7f {
     UNKNOWN_FORMAT(0),
     CONTACT_INFO(1),
     EMAIL(2),

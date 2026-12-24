@@ -3,7 +3,7 @@ package defpackage;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
-public final class uuf extends qnf {
+public final class uuf extends rnf {
     public static final Unsafe a;
     public static final long b;
     public static final long c;
@@ -32,7 +32,7 @@ public final class uuf extends qnf {
                 throw e3;
             }
         } catch (PrivilegedActionException e4) {
-            gic.h("Could not initialize intrinsics", e4.getCause());
+            xhc.h("Could not initialize intrinsics", e4.getCause());
         }
     }
 
@@ -74,16 +74,16 @@ public final class uuf extends qnf {
 
     @Override
     public final boolean e(xuf xufVar, ruf rufVar, ruf rufVar2) {
-        return vnf.a(a, xufVar, b, rufVar, rufVar2);
+        return wnf.a(a, xufVar, b, rufVar, rufVar2);
     }
 
     @Override
     public final boolean f(xuf xufVar, Object obj, Object obj2) {
-        return vnf.a(a, xufVar, d, obj, obj2);
+        return wnf.a(a, xufVar, d, obj, obj2);
     }
 
     @Override
     public final boolean g(xuf xufVar, vuf vufVar, vuf vufVar2) {
-        return vnf.a(a, xufVar, c, vufVar, vufVar2);
+        return wnf.a(a, xufVar, c, vufVar, vufVar2);
     }
 }

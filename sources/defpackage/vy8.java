@@ -10,7 +10,7 @@ public final class vy8 {
             this.b = str;
             return;
         }
-        paf.a(i, 3, ty8.a.d());
+        qaf.a(i, 3, ty8.a.d());
         throw null;
     }
 

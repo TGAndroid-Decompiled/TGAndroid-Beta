@@ -88,7 +88,7 @@ public final class cq0 extends e {
         pmc pmcVar = new pmc(this, new c(this, (byte) 15), new mh0(this, (byte) 9), new yn0(this, (byte) 3));
         this.a = pmcVar;
         pmcVar.z1();
-        frameLayout.addView(this.a, n6f.e(-1, -1, 119));
+        frameLayout.addView(this.a, o6f.e(-1, -1, 119));
         bq0.c(getParentActivity(), this.currentAccount, new ah2(this, (byte) 7));
         this.fragmentView = frameLayout;
         return frameLayout;

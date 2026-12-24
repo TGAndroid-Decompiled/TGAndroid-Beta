@@ -33,39 +33,39 @@ public final class lua extends FrameLayout {
         setWillNotDraw(false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.f = frameLayout;
-        addView(frameLayout, n6f.c(-1.0f, -1));
+        addView(frameLayout, o6f.c(-1.0f, -1));
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.getImageReceiver().G0 = true;
         mf0Var.getImageReceiver().H0 = true;
-        frameLayout.addView(mf0Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(mf0Var, o6f.c(-1.0f, -1));
         ii8 ii8Var = new ii8(context, (byte) 1);
         ii8Var.b = new RectF();
         this.c = ii8Var;
         ii8Var.setWillNotDraw(false);
         ii8Var.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
-        frameLayout.addView(ii8Var, n6f.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
+        frameLayout.addView(ii8Var, o6f.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(2131232579);
-        ii8Var.addView(imageView, n6f.e(-2, -2, 19));
+        ii8Var.addView(imageView, o6f.e(-2, -2, 19));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextColor(-1);
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 12.0f);
         textView.setImportantForAccessibility(2);
-        ii8Var.addView(textView, n6f.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
+        ii8Var.addView(textView, o6f.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
         View view = new View(context);
         this.d = view;
         view.setBackgroundDrawable(p0c.L0(false));
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         yi2 yi2Var = new yi2(21, null, context);
         this.e = yi2Var;
         yi2Var.setVisibility(4);
         yi2Var.b(-1, p0c.ui, p0c.e7);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(1);
-        addView(yi2Var, n6f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
     }
 
     @Override

@@ -1,17 +1,14 @@
 package defpackage;
-public final class m5f implements m08 {
-    public static final m5f a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
-    }
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class m5f {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static boolean a(defpackage.p46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m5f.a(p46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

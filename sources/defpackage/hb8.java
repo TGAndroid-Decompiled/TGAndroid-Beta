@@ -38,7 +38,7 @@ public final class hb8 extends FrameLayout implements mt3 {
         } else {
             i2 = 3;
         }
-        addView(mf0Var, n6f.d(48, 48.0f, i2 | 48, 21.0f, 8.0f, 21.0f, 0.0f));
+        addView(mf0Var, o6f.d(48, 48.0f, i2 | 48, 21.0f, 8.0f, 21.0f, 0.0f));
         TextView textView = new TextView(activity);
         this.a = textView;
         r1c.X(textView, p0c.A6, null);
@@ -69,7 +69,7 @@ public final class hb8 extends FrameLayout implements mt3 {
         } else {
             i6 = 21;
         }
-        addView(textView, n6f.d(-2, -2.0f, i9, f, 10.0f, i6, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i9, f, 10.0f, i6, 0.0f));
         TextView textView2 = new TextView(activity);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -91,7 +91,7 @@ public final class hb8 extends FrameLayout implements mt3 {
         } else {
             i8 = 81;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i10, i8, 35.0f, z2 ? 81 : 21, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i10, i8, 35.0f, z2 ? 81 : 21, 0.0f));
         setWillNotDraw(false);
     }
 

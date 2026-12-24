@@ -97,7 +97,7 @@ public final class lv8 extends ry0 implements tw7 {
         int p = fp2.p(-1, 40);
         int p2 = fp2.p(-1, 100);
         imageView.setBackground(p0c.h0(M, M, M, M, p, p2, p2));
-        frameLayout.addView(imageView, n6f.e(24, 24, 17));
+        frameLayout.addView(imageView, o6f.e(24, 24, 17));
         frameLayout.setOnClickListener(new View.OnClickListener(this) {
             public final lv8 b;
 
@@ -119,7 +119,7 @@ public final class lv8 extends ry0 implements tw7 {
                 }
             }
         });
-        bm6Var.addView(k9aVar, n6f.t(-1, -2, 1, 0, 16, 0, 0));
+        bm6Var.addView(k9aVar, o6f.t(-1, -2, 1, 0, 16, 0, 0));
         hv8 hv8Var = new hv8(this, getContext());
         this.n1 = hv8Var;
         hv8Var.setOverScrollMode(2);
@@ -127,8 +127,8 @@ public final class lv8 extends ry0 implements tw7 {
         hv8Var.setAdapter(new ei5(this, (byte) 2));
         this.w1 = i3;
         hv8Var.setCurrentItem(i3);
-        bm6Var.addView(hv8Var, n6f.d(-1, 100.0f, 0, 0.0f, 18.0f, 0.0f, 0.0f));
-        bm6Var.addView(frameLayout, n6f.d(52, 52.0f, 53, 0.0f, 24.0f, 0.0f, 0.0f));
+        bm6Var.addView(hv8Var, o6f.d(-1, 100.0f, 0, 0.0f, 18.0f, 0.0f, 0.0f));
+        bm6Var.addView(frameLayout, o6f.d(52, 52.0f, 53, 0.0f, 24.0f, 0.0f, 0.0f));
         dy0 dy0Var = new dy0(getContext(), hv8Var, this.j1.size());
         hv8Var.b(new iv8(this, dy0Var, (byte) 0));
         LinearLayout linearLayout = new LinearLayout(getContext());
@@ -139,7 +139,7 @@ public final class lv8 extends ry0 implements tw7 {
         dy0Var.n = i4;
         dy0Var.r = i5;
         if (!z2) {
-            linearLayout.addView(dy0Var, n6f.t(this.j1.size() * 11, 5, 1, 0, 0, 0, 10));
+            linearLayout.addView(dy0Var, o6f.t(this.j1.size() * 11, 5, 1, 0, 0, 0, 10));
         }
         cv8 cv8Var = new cv8(k0cVar, getContext(), true);
         this.i1 = cv8Var;
@@ -166,9 +166,9 @@ public final class lv8 extends ry0 implements tw7 {
             }
         });
         FrameLayout frameLayout2 = new FrameLayout(getContext());
-        frameLayout2.addView(cv8Var, n6f.d(-1, 48.0f, 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        frameLayout2.addView(cv8Var, o6f.d(-1, 48.0f, 16, 16.0f, 0.0f, 16.0f, 0.0f));
         r1c.h(p0c.b5, k0cVar, frameLayout2);
-        linearLayout.addView(frameLayout2, n6f.r(-1, 68, 80));
+        linearLayout.addView(frameLayout2, o6f.r(-1, 68, 80));
         if (i2 == 40) {
             cv8Var.c(o6b.k2(wi6.M0(2131743365, null)), true, false);
         } else if (znc.h(i).p()) {
@@ -303,7 +303,7 @@ public final class lv8 extends ry0 implements tw7 {
         this.D1.setExtraHeight(bm.M(2.0f));
         this.D1.setBackButtonImage(2131231248);
         this.D1.setActionBarMenuOnItemClick(new bz5(this, (byte) 27));
-        this.b.addView(this.D1, n6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(this.D1, o6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
         ((FrameLayout.LayoutParams) this.D1.getLayoutParams()).topMargin = (-this.r0) - bm.M(2.0f);
         bm.X3(this.D1, false, 1.0f, true, false);
         int i2 = this.w1;

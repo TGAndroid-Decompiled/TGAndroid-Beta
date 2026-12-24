@@ -33,8 +33,8 @@ public final class ow8 extends FrameLayout implements h0c {
         nu9.p(textPaint, bm.M(11.5f));
         this.b = view;
         view.setAlpha(0.0f);
-        addView(mf0Var, n6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView((View) view, n6f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
+        addView(mf0Var, o6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView((View) view, o6f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
         paint.setColor(p0c.v0(null, i, false));
     }
 

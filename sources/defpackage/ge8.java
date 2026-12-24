@@ -42,7 +42,7 @@ public final class ge8 extends FrameLayout implements h0c {
             }
             textView.setText(wi6.M0(i, null));
         }
-        addView(textView, n6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
         this.c = new om(bm.M(24.0f), 13, this, false);
     }
 

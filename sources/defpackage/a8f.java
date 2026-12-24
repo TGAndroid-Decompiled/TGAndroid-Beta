@@ -1,17 +1,18 @@
 package defpackage;
-public final class a8f implements m08 {
-    public static final a8f a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
+public abstract class a8f {
+    public static void a(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public static void b(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(nu9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
-        throw new ClassCastException();
     }
 }

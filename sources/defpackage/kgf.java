@@ -1,28 +1,17 @@
 package defpackage;
+public final class kgf implements m08 {
+    public static final kgf a = new Object();
 
-import java.util.concurrent.Callable;
-public final class kgf implements Callable {
-    public final byte a;
-    public final pua b;
-
-    public kgf(pua puaVar, byte b) {
-        this.a = b;
-        this.b = puaVar;
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
     }
 
     @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

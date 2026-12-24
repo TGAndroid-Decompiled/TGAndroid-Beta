@@ -29,7 +29,7 @@ public final class b45 extends wnc {
         this.c0.setTypeface(bm.o());
         this.c0.setTextSize(12.0f);
         this.c0.setGravity(17);
-        this.d0.addView(this.c0, n6f.c(22.0f, -2));
+        this.d0.addView(this.c0, o6f.c(22.0f, -2));
         this.d0.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         FrameLayout frameLayout = this.d0;
         boolean z = wi6.a0;
@@ -44,7 +44,7 @@ public final class b45 extends wnc {
         } else {
             i2 = 0;
         }
-        addView(frameLayout, n6f.d(-2, -2.0f, i3, i2, 9.0f, z ? 0 : 9, 0.0f));
+        addView(frameLayout, o6f.d(-2, -2.0f, i3, i2, 9.0f, z ? 0 : 9, 0.0f));
     }
 
     private void setAvatarColorByMonths(int i) {

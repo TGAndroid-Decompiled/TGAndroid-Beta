@@ -1,36 +1,17 @@
 package defpackage;
+public final class gif implements m08 {
+    public static final gif a = new Object();
 
-import android.os.Bundle;
-import java.util.ArrayList;
-public abstract class gif {
-    public static zhf a;
-
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            djd djdVar = (djd) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", djdVar.a);
-            bundle.putLong("event_timestamp", djdVar.b);
-            arrayList2.add(bundle);
-        }
-        return arrayList2;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
     }
 
-    public static synchronized vgf b(jff jffVar) {
-        vgf vgfVar;
-        synchronized (gif.class) {
-            zhf zhfVar = a;
-            if (zhfVar == null) {
-                zhfVar = new zhf((byte) 0);
-                a = zhfVar;
-            }
-            vgfVar = (vgf) zhfVar.c(jffVar);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return vgfVar;
+        throw new ClassCastException();
     }
 }

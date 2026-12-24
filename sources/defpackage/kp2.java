@@ -131,7 +131,7 @@ public final class kp2 {
         if (z != z2) {
             z3 = true;
         }
-        uaf.o("Exactly one of sessionCommand and playerCommand should be set", z3);
+        vaf.o("Exactly one of sessionCommand and playerCommand should be set", z3);
         if (((hv5) this.f) == null) {
             int i2 = this.a;
             if (i2 != 1) {
@@ -192,7 +192,7 @@ public final class kp2 {
                                     arrayList2.add(new mr3(i9, i9, true));
                                     i = i8;
                                 } else {
-                                    gic.i(nu9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                                    xhc.i(nu9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
                                     return;
                                 }
                             } else {
@@ -241,7 +241,7 @@ public final class kp2 {
                                 if (i18 == 16) {
                                     arrayList2.add(new mr3(i16, i5, false));
                                 } else {
-                                    gic.i(nu9.m(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
+                                    xhc.i(nu9.m(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
                                     return;
                                 }
                             } else {

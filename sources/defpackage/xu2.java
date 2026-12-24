@@ -175,7 +175,7 @@ public abstract class xu2 {
         if (obj == null) {
             return;
         }
-        gic.e();
+        xhc.e();
     }
 
     public static void u(String str, int i, j41 j41Var, int i2, int i3) {

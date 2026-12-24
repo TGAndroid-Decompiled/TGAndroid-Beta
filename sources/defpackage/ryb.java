@@ -245,9 +245,9 @@ public abstract class ryb extends czb {
         this.u = i;
         this.v = i2;
         v();
-        tef tefVar = this.D;
-        if (tefVar != null) {
-            tefVar.a(true);
+        uef uefVar = this.D;
+        if (uefVar != null) {
+            uefVar.a(true);
         }
         this.g = 0.0f;
         this.f = 0.0f;

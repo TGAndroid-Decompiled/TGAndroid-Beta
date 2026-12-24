@@ -53,7 +53,7 @@ public final class qa extends fi0 {
 
     public static long y(List list) {
         if (!list.isEmpty()) {
-            cu6 cu6Var = (cu6) s4f.b(list);
+            cu6 cu6Var = (cu6) t4f.b(list);
             long j = cu6Var.h;
             if (j != -9223372036854775807L) {
                 long j2 = cu6Var.n;
@@ -104,10 +104,10 @@ public final class qa extends fi0 {
         if (list.isEmpty()) {
             e = -1;
         } else {
-            e = e(((cu6) s4f.b(list)).d);
+            e = e(((cu6) t4f.b(list)).d);
         }
         if (e != -1) {
-            i3 = ((cu6) s4f.b(list)).e;
+            i3 = ((cu6) t4f.b(list)).e;
             i4 = e;
         }
         int w = w(elapsedRealtime, 1, x);
@@ -150,14 +150,14 @@ public final class qa extends fi0 {
         this.q.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long j2 = this.u;
-        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((cu6) s4f.b(list)).equals(this.v))) {
+        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((cu6) t4f.b(list)).equals(this.v))) {
             return list.size();
         }
         this.u = elapsedRealtime;
         if (list.isEmpty()) {
             cu6Var = null;
         } else {
-            cu6Var = (cu6) s4f.b(list);
+            cu6Var = (cu6) t4f.b(list);
         }
         this.v = cu6Var;
         if (list.isEmpty()) {

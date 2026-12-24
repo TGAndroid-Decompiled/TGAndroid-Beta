@@ -14,15 +14,15 @@ public final class y2a extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.k(parcel, 3, this.b, i);
-        ucf.k(parcel, 4, this.c, i);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.k(parcel, 3, this.b, i);
+        vcf.k(parcel, 4, this.c, i);
         long j = this.d;
-        ucf.q(parcel, 5, 8);
+        vcf.q(parcel, 5, 8);
         parcel.writeLong(j);
-        ucf.c(parcel, 6, this.e);
-        ucf.s(parcel, r);
+        vcf.c(parcel, 6, this.e);
+        vcf.s(parcel, r);
         this.c = null;
     }
 }

@@ -134,13 +134,13 @@ public class e3 extends AbstractMap {
                 }
                 return c3Var;
             case 1:
-                zif zifVar = (zif) this.b;
-                if (zifVar == null) {
-                    zif zifVar2 = new zif(this);
-                    this.b = zifVar2;
-                    return zifVar2;
+                ajf ajfVar = (ajf) this.b;
+                if (ajfVar == null) {
+                    ajf ajfVar2 = new ajf(this);
+                    this.b = ajfVar2;
+                    return ajfVar2;
                 }
-                return zifVar;
+                return ajfVar;
             default:
                 yzf yzfVar = (yzf) this.b;
                 if (yzfVar == null) {
@@ -268,13 +268,13 @@ public class e3 extends AbstractMap {
                 return ((wq7) serializable).j();
             case 1:
                 x0g x0gVar = (x0g) serializable;
-                zif zifVar = x0gVar.a;
-                if (zifVar == null) {
-                    zif zifVar2 = new zif(x0gVar, x0gVar.c);
-                    x0gVar.a = zifVar2;
-                    return zifVar2;
+                ajf ajfVar = x0gVar.a;
+                if (ajfVar == null) {
+                    ajf ajfVar2 = new ajf(x0gVar, x0gVar.c);
+                    x0gVar.a = ajfVar2;
+                    return ajfVar2;
                 }
-                return zifVar;
+                return ajfVar;
             default:
                 oqd oqdVar = (oqd) serializable;
                 iod iodVar = oqdVar.a;

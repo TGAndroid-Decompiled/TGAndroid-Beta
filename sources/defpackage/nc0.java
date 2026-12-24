@@ -160,9 +160,9 @@ public final class nc0 extends oya {
             if (xc0Var.T) {
                 xc0Var.q0(false, 0.0f);
                 xc0Var.a.setExpanded(false);
-                addView(xc0Var.a, 0, n6f.c(-1.0f, -1));
+                addView(xc0Var.a, 0, o6f.c(-1.0f, -1));
             } else {
-                xc0Var.r.addView(xc0Var.a, 0, n6f.c(-2.0f, -1));
+                xc0Var.r.addView(xc0Var.a, 0, o6f.c(-2.0f, -1));
             }
             bm.Z2(xc0Var.getParentActivity(), xc0Var.getClassGuid());
         }

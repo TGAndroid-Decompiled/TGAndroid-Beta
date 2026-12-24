@@ -34,7 +34,7 @@ public final class k94 implements ksc, yq8 {
                 if (i != 10000 || obj == null) {
                     return;
                 }
-                gic.e();
+                xhc.e();
                 return;
             }
             this.b = (k94) obj;

@@ -178,8 +178,8 @@ public final class iy8 extends e implements tw7 {
             i = 1;
         }
         bi9Var4.setVerticalScrollbarPosition(i);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         this.a.setOnItemClickListener(new wk4(this, (byte) 26));
         this.a.setOnItemLongClickListener(new gy8(this));
         if (z) {

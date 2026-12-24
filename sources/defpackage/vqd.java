@@ -14,7 +14,7 @@ public final class vqd extends fqd {
 
     @Override
     public final Object get(int i) {
-        onf.a(i, this.s);
+        pnf.a(i, this.s);
         Object obj = this.r[i];
         Objects.requireNonNull(obj);
         return obj;

@@ -76,7 +76,7 @@ public final class tp4 {
     }
 
     public static float e(float f, float f2) {
-        return t7f.a(f, n(), (bm.q.y - f2) - n());
+        return u7f.a(f, n(), (bm.q.y - f2) - n());
     }
 
     public static int j(float f) {

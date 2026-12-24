@@ -73,10 +73,10 @@ public final class c58 extends HorizontalScrollView implements h0c {
         b58Var.setFocusable(true);
         b58Var.setGravity(17);
         b58Var.setText(charSequence);
-        bdf.b(b58Var, 0.025f, 1.2f);
+        cdf.b(b58Var, 0.025f, 1.2f);
         b58Var.setOnClickListener(new w0(this, i, (byte) 15));
         b58Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        this.d.addView(b58Var, n6f.k(10.0f, 0.0f, 10.0f, 0.0f, -2, -2));
+        this.d.addView(b58Var, o6f.k(10.0f, 0.0f, 10.0f, 0.0f, -2, -2));
         if (i != this.h) {
             z = false;
         }

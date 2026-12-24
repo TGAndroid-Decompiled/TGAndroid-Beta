@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-public final class t0b extends qdf {
+public final class t0b extends rdf {
     public final m88 a = new m88();
     public final jf1 b = new jf1();
     public w5c c;
@@ -141,7 +141,7 @@ public final class t0b extends qdf {
                                 for (int i3 = 0; i3 < A5; i3++) {
                                     m88Var.A();
                                     m88Var.C();
-                                    arrayList4.add(new kif((byte) 26));
+                                    arrayList4.add(new lif((byte) 26));
                                 }
                                 arrayList3 = arrayList4;
                             }

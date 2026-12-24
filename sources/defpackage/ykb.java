@@ -128,7 +128,7 @@ public abstract class ykb extends FrameLayout implements View.OnClickListener {
                         if (storyItem != null) {
                             fmbVar2.c(storyItem.views, false);
                         }
-                        bdf.a(fmbVar2);
+                        cdf.a(fmbVar2);
                         fmbVar = fmbVar2;
                     } else if (mediaArea instanceof TL_stories.TL_mediaAreaWeather) {
                         TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = (TL_stories.TL_mediaAreaWeather) mediaArea;

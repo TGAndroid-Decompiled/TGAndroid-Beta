@@ -422,7 +422,7 @@ public abstract class JobIntentService extends Service {
                 this.mJobId = i;
             } else if (this.mJobId == i) {
             } else {
-                hed.e(this.mJobId, nu9.m(i, "Given job ID ", " is different than previous "));
+                hed.d(this.mJobId, nu9.m(i, "Given job ID ", " is different than previous "));
             }
         }
 

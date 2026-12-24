@@ -70,8 +70,8 @@ public final class zj5 extends e implements tw7 {
         this.b.setLayoutManager(new cc6(1, false));
         this.b.setEmptyView(this.c);
         this.b.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.b, n6f.e(-1, -1, 51));
-        frameLayout.addView(this.c, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.b, o6f.e(-1, -1, 51));
+        frameLayout.addView(this.c, o6f.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setOnItemClickListener(new wk4(this, (byte) 4));
         return this.fragmentView;

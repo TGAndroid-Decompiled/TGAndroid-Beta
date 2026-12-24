@@ -200,7 +200,7 @@ public final class as0 {
                             case 0:
                                 zArr2[0] = true;
                                 if (!as0Var.a()) {
-                                    haf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, dv0Var2, (byte) 5));
+                                    iaf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, dv0Var2, (byte) 5));
                                     return;
                                 }
                                 as0Var.d = true;
@@ -249,7 +249,7 @@ public final class as0 {
                         case 0:
                             zArr2[0] = true;
                             if (!as0Var.a()) {
-                                haf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, dv0Var2, (byte) 5));
+                                iaf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, dv0Var2, (byte) 5));
                                 return;
                             }
                             as0Var.d = true;
@@ -387,7 +387,7 @@ public final class as0 {
                         switch (b) {
                             case 0:
                                 if (!as0Var.a()) {
-                                    haf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, vk8Var2, (byte) 6));
+                                    iaf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, vk8Var2, (byte) 6));
                                     return;
                                 }
                                 as0Var.d = true;
@@ -432,7 +432,7 @@ public final class as0 {
                     switch (b) {
                         case 0:
                             if (!as0Var.a()) {
-                                haf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, vk8Var2, (byte) 6));
+                                iaf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, vk8Var2, (byte) 6));
                                 return;
                             }
                             as0Var.d = true;

@@ -1,5 +1,5 @@
 package defpackage;
-public enum cve implements d7f {
+public enum cve implements e7f {
     UNRECOGNIZED(0),
     CODE_128(1),
     CODE_39(2),

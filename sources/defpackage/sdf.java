@@ -1,17 +1,15 @@
 package defpackage;
-public final class sdf implements m08 {
-    public static final sdf a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class sdf {
+    public static ArrayList a(s1c s1cVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, s1cVar, i));
         }
-        throw new ClassCastException();
+        return arrayList;
     }
 }

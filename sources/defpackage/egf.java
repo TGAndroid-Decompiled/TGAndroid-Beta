@@ -1,17 +1,10 @@
 package defpackage;
-public final class egf implements m08 {
-    public static final egf a = new Object();
+public final class egf {
+    public final ngf a;
+    public final myd b;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public egf(zob zobVar) {
+        this.a = (ngf) zobVar.b;
+        this.b = (myd) zobVar.c;
     }
 }

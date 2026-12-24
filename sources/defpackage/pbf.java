@@ -1,17 +1,19 @@
 package defpackage;
-public final class pbf implements m08 {
-    public static final pbf a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class pbf {
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = w89.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() != 0) {
+            byte[] decode = Base64.decode(optString, 11);
+            decode.getClass();
+            return decode;
         }
-        throw new ClassCastException();
+        throw new JSONException("Challenge not found in request or is unexpectedly empty");
     }
 }

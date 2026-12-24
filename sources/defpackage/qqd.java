@@ -18,13 +18,13 @@ public final class qqd extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.q(parcel, 4, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.c);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.d);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

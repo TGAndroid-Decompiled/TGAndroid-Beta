@@ -172,9 +172,9 @@ public final class nyb implements Runnable {
                         if (xybVar3 != null) {
                             xybVar3.invalidate();
                         }
-                        tef tefVar = czbVar2.D;
-                        if (tefVar != null) {
-                            tefVar.a(true);
+                        uef uefVar = czbVar2.D;
+                        if (uefVar != null) {
+                            uefVar.a(true);
                         }
                         czbVar2.i = true;
                         czbVar2.R = true;

@@ -107,16 +107,16 @@ public final class mn4 implements Runnable {
                                 Trace.beginSection("EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface");
                                 Context context = tr4Var.a;
                                 es4[] es4VarArr = {d};
-                                ogf ogfVar = okc.a;
-                                cgf.a("TypefaceCompat.createFromFontInfo");
+                                pgf pgfVar = okc.a;
+                                dgf.a("TypefaceCompat.createFromFontInfo");
                                 try {
                                     Typeface b = okc.a.b(context, es4VarArr, 0);
                                     Trace.endSection();
-                                    MappedByteBuffer d2 = pgf.d(tr4Var.a, d.a);
+                                    MappedByteBuffer d2 = qgf.d(tr4Var.a, d.a);
                                     if (d2 != null && b != null) {
                                         try {
                                             Trace.beginSection("EmojiCompat.MetadataRepo.create");
-                                            xcd xcdVar = new xcd(b, i8f.a(d2));
+                                            xcd xcdVar = new xcd(b, j8f.a(d2));
                                             Trace.endSection();
                                             synchronized (tr4Var.c) {
                                                 mye myeVar = tr4Var.h;

@@ -14,7 +14,7 @@ public final class i08 {
         int i = this.b;
         Object obj = this.a;
         j08 j08Var = this.c;
-        if (i == -1 || i >= j08Var.c || !n9f.a(obj, j08Var.a[i])) {
+        if (i == -1 || i >= j08Var.c || !o9f.a(obj, j08Var.a[i])) {
             this.b = j08Var.c(obj);
         }
         int i2 = this.b;
@@ -27,7 +27,7 @@ public final class i08 {
     public final boolean equals(Object obj) {
         if (obj instanceof i08) {
             i08 i08Var = (i08) obj;
-            if (a() == i08Var.a() && n9f.a(this.a, i08Var.a)) {
+            if (a() == i08Var.a() && o9f.a(this.a, i08Var.a)) {
                 return true;
             }
         }

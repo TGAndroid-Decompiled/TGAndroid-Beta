@@ -15,7 +15,7 @@ public final class e6e extends s1e {
         for (int i = 0; i < 1; i++) {
             izd izdVar = d1e.n;
             if (objArr[i] == null) {
-                hed.f(nu9.k(i, "at index "));
+                hed.e(nu9.k(i, "at index "));
                 return null;
             }
         }

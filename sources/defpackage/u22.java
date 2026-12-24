@@ -615,7 +615,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                             u22Var.t2.setTranslationY(((dxaVar2.getTranslationY() + u22Var.f3.f) + u22Var.N0()) - bm.M(54.0f));
                             in5 in5Var3 = u22Var.t2;
                             in5Var3.r0 = new dz1(u22Var, in5Var2, (byte) 3);
-                            u22Var.d.addView(in5Var3, n6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            u22Var.d.addView(in5Var3, o6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             u22Var.t2.x();
                             return;
                         }
@@ -798,15 +798,15 @@ public class u22 extends hz implements tw7, my0, nb4 {
         chatAttachAlertPhotoLayout.setTranslationX(0.0f);
         this.H1 = chatAttachAlertPhotoLayout;
         this.f2 = 1L;
-        this.d.addView(chatAttachAlertPhotoLayout, n6f.c(-1.0f, -1));
+        this.d.addView(chatAttachAlertPhotoLayout, o6f.c(-1.0f, -1));
         m12 m12Var = new m12(this, context, (byte) 0);
         this.e1 = m12Var;
-        this.d.addView(m12Var, n6f.g());
+        this.d.addView(m12Var, o6f.g());
         n12 n12Var = new n12(context);
         this.X1 = n12Var;
-        this.d.addView(n12Var, n6f.e(-1, -2, 55));
-        this.d.addView(aVar, n6f.c(-2.0f, -1));
-        this.d.addView(dxaVar, n6f.c(-2.0f, -1));
+        this.d.addView(n12Var, o6f.e(-1, -2, 55));
+        this.d.addView(aVar, o6f.c(-2.0f, -1));
+        this.d.addView(dxaVar, o6f.c(-2.0f, -1));
         o12 o12Var = new o12(this, context, (byte) 0);
         this.B2 = o12Var;
         p12 p12Var = new p12(this, context);
@@ -845,8 +845,8 @@ public class u22 extends hz implements tw7, my0, nb4 {
         sj sjVar = svc.a;
         p12Var.setOutlineProvider(new qvc(bm.M(11.0f), bm.M(28.0f)));
         p12Var.setImportantForAccessibility(1);
-        o12Var.addView(p12Var, n6f.g());
-        this.d.addView(o12Var, n6f.e(-1, 70, 81));
+        o12Var.addView(p12Var, o6f.g());
+        this.d.addView(o12Var, o6f.e(-1, 70, 81));
         p12Var.setOnItemClickListener(new l0(this, k0cVar, (byte) 8));
         p12Var.setOnItemLongClickListener(new x02(this, (byte) 2));
         jo joVar = new jo(context, true, false, true);
@@ -949,7 +949,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                             u22Var.t2.setTranslationY(((dxaVar2.getTranslationY() + u22Var.f3.f) + u22Var.N0()) - bm.M(54.0f));
                             in5 in5Var3 = u22Var.t2;
                             in5Var3.r0 = new dz1(u22Var, in5Var2, (byte) 3);
-                            u22Var.d.addView(in5Var3, n6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            u22Var.d.addView(in5Var3, o6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             u22Var.t2.x();
                             return;
                         }
@@ -957,7 +957,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                 }
             }
         });
-        this.d.addView(joVar, n6f.e(-1, 48, 83));
+        this.d.addView(joVar, o6f.e(-1, 48, 83));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.G2 = radialProgressView;
         radialProgressView.setSize(bm.M(18.0f));
@@ -965,7 +965,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
         radialProgressView.setScaleX(0.1f);
         radialProgressView.setScaleY(0.1f);
         radialProgressView.setVisibility(8);
-        this.d.addView(radialProgressView, n6f.d(28, 28.0f, 85, 0.0f, 0.0f, 10.0f, 10.0f));
+        this.d.addView(radialProgressView, o6f.d(28, 28.0f, 85, 0.0f, 0.0f, 10.0f, 10.0f));
         ImageView imageView = new ImageView(context);
         this.O1 = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -1066,7 +1066,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                             u22Var.t2.setTranslationY(((dxaVar2.getTranslationY() + u22Var.f3.f) + u22Var.N0()) - bm.M(54.0f));
                             in5 in5Var3 = u22Var.t2;
                             in5Var3.r0 = new dz1(u22Var, in5Var2, (byte) 3);
-                            u22Var.d.addView(in5Var3, n6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            u22Var.d.addView(in5Var3, o6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             u22Var.t2.x();
                             return;
                         }
@@ -1078,7 +1078,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
         this.M1 = o12Var2;
         q12 q12Var = new q12(this, context);
         this.L1 = q12Var;
-        o12Var2.addView(q12Var, n6f.e(-1, -1, 119));
+        o12Var2.addView(q12Var, o6f.e(-1, -1, 119));
         qm0 c3 = sm0Var4.c(d22Var, v7e.o(k0cVar), false);
         this.J1 = c3;
         c3.U = true;
@@ -1094,7 +1094,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
         o12Var2.setWillNotDraw(false);
         o12Var2.setVisibility(4);
         o12Var2.setAlpha(0.0f);
-        this.d.addView(o12Var2, n6f.e(-1, -2, 83));
+        this.d.addView(o12Var2, o6f.e(-1, -2, 83));
         o12Var2.setOnTouchListener(new s8((byte) 28));
         jo joVar2 = new jo(context, false, false, false);
         this.A0 = joVar2;
@@ -1106,7 +1106,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
         r1c.U(joVar2, i9, k0cVar);
         joVar2.setTypeface(bm.o());
         joVar2.setGravity(17);
-        q12Var.addView(joVar2, n6f.d(56, 20.0f, 85, 3.0f, 0.0f, 3.0f, 50.0f));
+        q12Var.addView(joVar2, o6f.d(56, 20.0f, 85, 3.0f, 0.0f, 3.0f, 50.0f));
         ImageView imageView2 = new ImageView(context);
         this.C0 = imageView2;
         sc scVar = new sc(context);
@@ -1121,9 +1121,9 @@ public class u22 extends hz implements tw7, my0, nb4 {
         n1c M8 = r1c.M(i11);
         imageView2.setBackground(d05);
         r1c.j(imageView2, d05, null, M8, k0cVar);
-        q12Var.addView(imageView2, n6f.d(44, 44.0f, 53, 0.0f, 1.0f, 0.0f, 0.0f));
+        q12Var.addView(imageView2, o6f.d(44, 44.0f, 53, 0.0f, 1.0f, 0.0f, 0.0f));
         imageView2.setContentDescription(wi6.M0(2131755003, null));
-        bdf.a(imageView2);
+        cdf.a(imageView2);
         imageView2.setOnClickListener(new View.OnClickListener(this) {
             public final u22 b;
 
@@ -1271,9 +1271,9 @@ public class u22 extends hz implements tw7, my0, nb4 {
         r12Var.setKeyboardHost(mndVar);
         r12Var.setHint(wi6.M0(2131754447, "AddCaption"));
         r12Var.v();
-        r12Var.getEditText().setLayoutParams(n6f.d(-1, -1.0f, 19, 48.0f, 0.0f, 36.0f, 0.0f));
+        r12Var.getEditText().setLayoutParams(o6f.d(-1, -1.0f, 19, 48.0f, 0.0f, 36.0f, 0.0f));
         r12Var.getEditText().addTextChangedListener(new s12(this, (byte) 0));
-        q12Var.addView(r12Var, n6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 84.0f, 0.0f));
+        q12Var.addView(r12Var, o6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 84.0f, 0.0f));
         q12Var.setClipChildren(false);
         o12Var2.setClipChildren(false);
         r12Var.setClipChildren(false);
@@ -1285,14 +1285,14 @@ public class u22 extends hz implements tw7, my0, nb4 {
         u12Var.setKeyboardHost(mndVar);
         u12Var.getEditText().addTextChangedListener(new v12(this, eVar));
         u12Var.getEditText().setPadding(0, bm.M(9.0f), 0, bm.M(9.0f));
-        u12Var.getEditText().setLayoutParams(n6f.d(-1, -1.0f, 19, 48.0f, 0.0f, 96.0f, 0.0f));
+        u12Var.getEditText().setLayoutParams(o6f.d(-1, -1.0f, 19, 48.0f, 0.0f, 96.0f, 0.0f));
         u12Var.getEditText().setTextSize(1, 17.0f);
-        u12Var.getEmojiButton().setLayoutParams(n6f.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+        u12Var.getEmojiButton().setLayoutParams(o6f.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         u12Var.setHint(wi6.M0(2131754447, "AddCaption"));
-        n12Var.addView(u12Var, n6f.e(-1, -2, 119));
+        n12Var.addView(u12Var, o6f.e(-1, -2, 119));
         n12Var.setAlpha(0.0f);
         n12Var.setVisibility(8);
-        r12Var.addView(imageView, n6f.d(40, 40.0f, 85, 0.0f, 0.0f, 0.0f, 4.0f));
+        r12Var.addView(imageView, o6f.d(40, 40.0f, 85, 0.0f, 0.0f, 0.0f, 4.0f));
         qm0 c5 = sm0Var5.c(n12Var, v7e.o(k0cVar), false);
         c5.s(bm.M(22.0f));
         c5.r(bm.M(7.0f));
@@ -1307,12 +1307,12 @@ public class u22 extends hz implements tw7, my0, nb4 {
         joVar3.setTypeface(bm.o());
         joVar3.setGravity(17);
         joVar3.setAllowCancel(true);
-        n12Var.addView(joVar3, n6f.d(56, 20.0f, 53, 3.0f, 45.0f, 3.0f, 0.0f));
+        n12Var.addView(joVar3, o6f.d(56, 20.0f, 53, 3.0f, 45.0f, 3.0f, 0.0f));
         ImageView imageView3 = new ImageView(context);
         imageView3.setScaleType(scaleType);
         imageView3.setImageResource(2131231851);
         r1c.s(imageView3, p0c.Ie, k0cVar, mode);
-        u12Var.addView(imageView3, n6f.d(40, 40.0f, 85, 0.0f, 0.0f, 60.0f, 0.0f));
+        u12Var.addView(imageView3, o6f.d(40, 40.0f, 85, 0.0f, 0.0f, 60.0f, 0.0f));
         imageView3.setOnClickListener(new View.OnClickListener(this) {
             public final u22 b;
 
@@ -1404,7 +1404,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                             u22Var.t2.setTranslationY(((dxaVar2.getTranslationY() + u22Var.f3.f) + u22Var.N0()) - bm.M(54.0f));
                             in5 in5Var3 = u22Var.t2;
                             in5Var3.r0 = new dz1(u22Var, in5Var2, (byte) 3);
-                            u22Var.d.addView(in5Var3, n6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            u22Var.d.addView(in5Var3, o6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             u22Var.t2.x();
                             return;
                         }
@@ -1423,9 +1423,9 @@ public class u22 extends hz implements tw7, my0, nb4 {
         n1c M9 = r1c.M(i11);
         imageView4.setBackground(d06);
         r1c.j(imageView4, d06, null, M9, k0cVar);
-        n12Var.addView(imageView4, n6f.d(44, 44.0f, 85, 0.0f, 1.0f, 0.0f, 0.0f));
+        n12Var.addView(imageView4, o6f.d(44, 44.0f, 85, 0.0f, 1.0f, 0.0f, 0.0f));
         imageView4.setContentDescription(wi6.M0(2131755003, null));
-        bdf.a(imageView4);
+        cdf.a(imageView4);
         imageView4.setOnClickListener(new View.OnClickListener(this) {
             public final u22 b;
 
@@ -1576,11 +1576,11 @@ public class u22 extends hz implements tw7, my0, nb4 {
         o12Var3.setAlpha(0.0f);
         o12Var3.setClipChildren(false);
         o12Var3.setClipToPadding(false);
-        this.d.addView(o12Var3, n6f.e(110, 50, 85));
+        this.d.addView(o12Var3, o6f.e(110, 50, 85));
         w12 w12Var = new w12(this, k0cVar, context);
         this.R1 = w12Var;
         w12Var.setImportantForAccessibility(2);
-        o12Var3.addView(w12Var, n6f.e(-1, -1, 119));
+        o12Var3.addView(w12Var, o6f.e(-1, -1, 119));
         w12Var.setTranslationX(this.w);
         int M10 = bm.M(52.0f);
         int M11 = bm.M(38.0f);
@@ -1680,7 +1680,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                             u22Var.t2.setTranslationY(((dxaVar2.getTranslationY() + u22Var.f3.f) + u22Var.N0()) - bm.M(54.0f));
                             in5 in5Var3 = u22Var.t2;
                             in5Var3.r0 = new dz1(u22Var, in5Var2, (byte) 3);
-                            u22Var.d.addView(in5Var3, n6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
+                            u22Var.d.addView(in5Var3, o6f.d(-1, 60.0f, 48, 0.0f, 46.0f, 0.0f, 0.0f));
                             u22Var.t2.x();
                             return;
                         }
@@ -1700,7 +1700,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
         }
         n98 n98Var = new n98(context);
         this.T0 = n98Var;
-        this.d.addView(n98Var, n6f.c(-1.0f, -1));
+        this.d.addView(n98Var, o6f.c(-1.0f, -1));
         vm0 vm0Var = new vm0(k0cVar);
         vm0Var.e = new x02(this, (byte) 4);
         vm0Var.c = new x02(this, (byte) 5);
@@ -3190,7 +3190,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
         this.G4 = wc1Var;
         wc1Var.p(new d65(this));
         d22 d22Var = this.d;
-        d22Var.addView(this.G4, d22Var.indexOfChild(this.M1), n6f.e(-1, -1, 83));
+        d22Var.addView(this.G4, d22Var.indexOfChild(this.M1), o6f.e(-1, -1, 83));
         wc1 wc1Var2 = this.G4;
         wc1Var2.getAdapter().c = false;
         wc1Var2.getAdapter().d = false;
@@ -4413,7 +4413,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                 if (i22Var4 != u22Var.u1) {
                     indexOfChild++;
                 }
-                d22Var.addView(i22Var4, indexOfChild, n6f.c(-1.0f, -1));
+                d22Var.addView(i22Var4, indexOfChild, o6f.c(-1.0f, -1));
             }
             cs0 cs0Var = new cs0(u22Var, (byte) 7);
             i22 i22Var5 = u22Var.H1;
@@ -4890,7 +4890,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
         if (this.k2 == null) {
             mxa mxaVar = new mxa(getContext());
             this.k2 = mxaVar;
-            this.d.addView(mxaVar, n6f.c(-1.0f, -1));
+            this.d.addView(mxaVar, o6f.c(-1.0f, -1));
         }
         return this.k2;
     }
@@ -5053,7 +5053,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                 f += de6Var.c();
             }
         }
-        float a = t7f.a(f, 0.0f, 1.0f);
+        float a = u7f.a(f, 0.0f, 1.0f);
         int u0 = p0c.u0(p0c.b5, k0cVar);
         if (o) {
             i = p0c.U6;
@@ -5240,7 +5240,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                 i22Var2.M = p72Var;
                 p72Var.setClipToPadding(true);
                 p72Var.setClipChildren(true);
-                i22Var2.addView(cvVar, n6f.c(-1.0f, -1));
+                i22Var2.addView(cvVar, o6f.c(-1.0f, -1));
                 i22Var2.setBlur3Capture(cvVar);
                 i22Var2.e0 = u22Var.p1;
                 p72Var.c.clear();
@@ -5251,7 +5251,7 @@ public class u22 extends hz implements tw7, my0, nb4 {
                 UndoView undoView = new UndoView(context, null, false, u22Var.z0);
                 i22Var2.N = undoView;
                 undoView.setEnterOffsetMargin(bm.M(32.0f));
-                i22Var2.addView(undoView, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 52.0f));
+                i22Var2.addView(undoView, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 52.0f));
                 i22Var2.c0 = context.getResources().getDrawable(2131232579);
                 this.w1 = i22Var2;
                 i22Var2.bringToFront();

@@ -100,7 +100,7 @@ public final class eva extends FrameLayout implements h0c {
             } else {
                 f5 = 0.0f;
             }
-            addView(mf0Var, n6f.d(42, 42.0f, i7, f4, 12.0f, f5, 0.0f));
+            addView(mf0Var, o6f.d(42, 42.0f, i7, f4, 12.0f, f5, 0.0f));
             boolean z3 = wi6.a0;
             if (z3) {
                 i5 = 5;
@@ -118,7 +118,7 @@ public final class eva extends FrameLayout implements h0c {
             } else {
                 f7 = 16.0f;
             }
-            addView(xxaVar, n6f.d(-1, 20.0f, i8, f6, 12.0f, f7, 0.0f));
+            addView(xxaVar, o6f.d(-1, 20.0f, i8, f6, 12.0f, f7, 0.0f));
             TextView textView = new TextView(context);
             this.f = textView;
             textView.setSingleLine();
@@ -138,7 +138,7 @@ public final class eva extends FrameLayout implements h0c {
             } else {
                 f8 = 73.0f;
             }
-            addView(textView, n6f.d(-1, -2.0f, i9, f8, 33.0f, z4 ? 73.0f : i, 0.0f));
+            addView(textView, o6f.d(-1, -2.0f, i9, f8, 33.0f, z4 ? 73.0f : i, 0.0f));
         } else {
             if (z2) {
                 i3 = 5;
@@ -156,7 +156,7 @@ public final class eva extends FrameLayout implements h0c {
             } else {
                 f2 = 0.0f;
             }
-            addView(mf0Var, n6f.d(42, 42.0f, i10, f, 6.0f, f2, 0.0f));
+            addView(mf0Var, o6f.d(42, 42.0f, i10, f, 6.0f, f2, 0.0f));
             boolean z5 = wi6.a0;
             int i11 = (z5 ? 5 : 3) | 48;
             if (z5) {
@@ -164,7 +164,7 @@ public final class eva extends FrameLayout implements h0c {
             } else {
                 f3 = 74.0f;
             }
-            addView(xxaVar, n6f.d(-2, -2.0f, i11, f3, 17.0f, z5 ? 74.0f : i, 0.0f));
+            addView(xxaVar, o6f.d(-2, -2.0f, i11, f3, 17.0f, z5 ? 74.0f : i, 0.0f));
         }
         setWillNotDraw(false);
     }

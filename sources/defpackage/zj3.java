@@ -18,8 +18,8 @@ public final class zj3 implements cqc {
         switch (b) {
             case 0:
                 if (bool.booleanValue()) {
-                    if (!haf.a()) {
-                        haf.f();
+                    if (!iaf.a()) {
+                        iaf.f();
                         return;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -29,8 +29,8 @@ public final class zj3 implements cqc {
                 return;
             default:
                 if (bool.booleanValue()) {
-                    if (!haf.a()) {
-                        haf.f();
+                    if (!iaf.a()) {
+                        iaf.f();
                         return;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);

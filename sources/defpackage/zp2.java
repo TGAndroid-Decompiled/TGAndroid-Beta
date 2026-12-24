@@ -116,8 +116,8 @@ public final class zp2 extends e implements tw7 {
         jmcVar.r = false;
         jmcVar.s = true;
         pmcVar2.z1();
-        this.e.addView(this.f, n6f.c(-1.0f, -1));
-        this.e.addView(this.actionBar, n6f.e(-1, -2, 48));
+        this.e.addView(this.f, o6f.c(-1.0f, -1));
+        this.e.addView(this.actionBar, o6f.e(-1, -2, 48));
         FrameLayout frameLayout2 = this.e;
         this.fragmentView = frameLayout2;
         return frameLayout2;

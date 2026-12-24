@@ -54,7 +54,7 @@ public class jm5 extends FrameLayout {
             }
             int i10 = i9 | 48;
             float f2 = i2;
-            addView(joVar, n6f.d(-1, f, i10, f2, i3, f2, z ? 0.0f : i4));
+            addView(joVar, o6f.d(-1, f, i10, f2, i3, f2, z ? 0.0f : i4));
         } else {
             TextView textView = new TextView(getContext());
             this.d = textView;
@@ -76,7 +76,7 @@ public class jm5 extends FrameLayout {
             }
             int i11 = i6 | 48;
             float f3 = i2;
-            addView(textView, n6f.d(-1, -1.0f, i11, f3, i3, f3, z ? 0.0f : i4));
+            addView(textView, o6f.d(-1, -1.0f, i11, f3, i3, f3, z ? 0.0f : i4));
         }
         if (z) {
             xxa xxaVar = new xxa(getContext());
@@ -89,7 +89,7 @@ public class jm5 extends FrameLayout {
             }
             xxaVar.setGravity(i7 | 48);
             float f4 = i2;
-            addView(xxaVar, n6f.d(-1, -1.0f, (wi6.a0 ? 3 : 5) | 48, f4, 21.0f, f4, i4));
+            addView(xxaVar, o6f.d(-1, -1.0f, (wi6.a0 ? 3 : 5) | 48, f4, 21.0f, f4, i4));
         }
         WeakHashMap weakHashMap = cvc.a;
         new quc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);

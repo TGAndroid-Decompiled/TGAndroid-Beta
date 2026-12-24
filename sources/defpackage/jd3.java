@@ -24,7 +24,7 @@ public final class jd3 implements ku3 {
     public final boolean f;
     public final HashMap g;
     public final sz2 h;
-    public final klf i;
+    public final llf i;
     public final vq8 j;
     public final sl4 k;
     public final UUID l;
@@ -43,7 +43,7 @@ public final class jd3 implements ku3 {
     public gm3 y;
     public y84 z;
 
-    public jd3(UUID uuid, z84 z84Var, a57 a57Var, cq6 cq6Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, sl4 sl4Var, Looper looper, klf klfVar, vq8 vq8Var) {
+    public jd3(UUID uuid, z84 z84Var, a57 a57Var, cq6 cq6Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, sl4 sl4Var, Looper looper, llf llfVar, vq8 vq8Var) {
         this.l = uuid;
         this.c = a57Var;
         this.d = cq6Var;
@@ -60,7 +60,7 @@ public final class jd3 implements ku3 {
         this.g = hashMap;
         this.k = sl4Var;
         this.h = new sz2();
-        this.i = klfVar;
+        this.i = llfVar;
         this.j = vq8Var;
         this.p = (byte) 2;
         this.m = looper;
@@ -197,7 +197,7 @@ public final class jd3 implements ku3 {
             if (this.p == 2) {
                 z = true;
             }
-            uaf.p(z);
+            vaf.p(z);
             HandlerThread handlerThread = new HandlerThread("ExoPlayer:DrmRequestHandler");
             this.r = handlerThread;
             handlerThread.start();

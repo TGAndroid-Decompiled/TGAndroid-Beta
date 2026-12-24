@@ -483,7 +483,7 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
         a44Var.setAdapter(y34Var3);
         a44Var.i(new ks(this, (byte) 6));
         this.T = new n44(this, context);
-        o34Var2.addView(a44Var, n6f.c(-1.0f, -1));
+        o34Var2.addView(a44Var, o6f.c(-1.0f, -1));
         q37 q37Var = new q37(a44Var, p34Var);
         this.c0 = q37Var;
         q37Var.i = new r34(this);
@@ -598,7 +598,7 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
         }
         y34Var.G(true);
         t34Var.p(getEmojipacks());
-        o34Var.addView(t34Var, n6f.c(36.0f, i));
+        o34Var.addView(t34Var, o6f.c(36.0f, i));
         View view = new View(context2);
         this.P = view;
         view.setAlpha(0.0f);
@@ -614,8 +614,8 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
         k9a k9aVar = new k9a(context2, k0cVar2, (byte) 16);
         this.L = k9aVar;
         k9aVar.setVisibility(8);
-        k9aVar.addView(xs4Var, n6f.d(-1, 48.0f, 80, 10.0f, 5.0f, 10.0f, 10.0f));
-        o34Var.addView(k9aVar, n6f.e(i, -2, 80));
+        k9aVar.addView(xs4Var, o6f.d(-1, 48.0f, 80, 10.0f, 5.0f, 10.0f, 10.0f));
+        o34Var.addView(k9aVar, o6f.e(i, -2, 80));
         if (z2) {
             q5a q5aVar = q5a.b;
             if (z3) {
@@ -752,7 +752,7 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
                 };
                 this.n0 = r12;
                 r24Var.setOnItemClickListener((ph9) r12);
-                q24Var.addView(r24Var, n6f.c(-1.0f, -1));
+                q24Var.addView(r24Var, o6f.c(-1.0f, -1));
                 t24 t24Var = new t24(this, context2);
                 this.p0 = t24Var;
                 q24Var.addView(t24Var, new FrameLayout.LayoutParams(-1, bm.i1() + M));
@@ -988,10 +988,10 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
             if (viewGroup != null && z10) {
                 c34 c34Var = new c34(this, context2);
                 this.D0 = c34Var;
-                c34Var.addView(b34Var, n6f.e(-1, 36, 51));
-                viewGroup.addView(c34Var, n6f.c(-2.0f, -1));
+                c34Var.addView(b34Var, o6f.e(-1, 36, 51));
+                viewGroup.addView(c34Var, o6f.c(-2.0f, -1));
             } else {
-                u24Var.addView(b34Var, n6f.e(-1, 36, 51));
+                u24Var.addView(b34Var, o6f.e(-1, 36, 51));
             }
             X(true);
             b34Var.setDelegate(new h24(this, (byte) 4));
@@ -1001,8 +1001,8 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
             k9a k9aVar2 = new k9a(context2, k0cVar2, (byte) 16);
             this.N = k9aVar2;
             k9aVar2.setVisibility(8);
-            k9aVar2.addView(xs4Var2, n6f.d(-1, 48.0f, 80, 10.0f, 5.0f, 10.0f, 10.0f));
-            u24Var.addView(k9aVar2, n6f.e(-1, -2, 80));
+            k9aVar2.addView(xs4Var2, o6f.d(-1, 48.0f, 80, 10.0f, 5.0f, 10.0f, 10.0f));
+            u24Var.addView(k9aVar2, o6f.e(-1, -2, 80));
         } else {
             z10 = z5;
         }
@@ -1027,25 +1027,25 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
         e34Var.setContentDescription(wi6.M0(2131754916, null));
         e34Var.setFocusable(true);
         e34Var.setOnClickListener(new Object());
-        bdf.a(e34Var);
+        cdf.a(e34Var);
         FrameLayout frameLayout = new FrameLayout(context2);
         this.r = frameLayout;
         if (z4) {
-            addView(frameLayout, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, (bm.i1() / bm.p) + 40.0f));
+            addView(frameLayout, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, (bm.i1() / bm.p) + 40.0f));
         } else {
-            addView(frameLayout, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(frameLayout, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
         }
         FrameLayout frameLayout2 = new FrameLayout(context2);
         this.s = frameLayout2;
-        addView(frameLayout2, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        addView(frameLayout2, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
         FrameLayout frameLayout3 = new FrameLayout(context2);
         this.n = frameLayout3;
         View view2 = new View(context2);
         this.w = view2;
         frameLayout3.addView(view2, new FrameLayout.LayoutParams(-1, bm.M(40.0f), 83));
         if (z4) {
-            addView(frameLayout3, n6f.e(-1, 48, 80));
-            frameLayout3.addView(e34Var, n6f.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
+            addView(frameLayout3, o6f.e(-1, 48, 80));
+            frameLayout3.addView(e34Var, o6f.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
             if (z2) {
                 ImageView imageView = new ImageView(context2);
                 this.E = imageView;
@@ -1054,8 +1054,8 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
                 imageView.setScaleType(scaleType);
                 imageView.setFocusable(true);
                 imageView.setContentDescription(wi6.M0(2131745079, null));
-                bdf.a(imageView);
-                frameLayout3.addView(imageView, n6f.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
+                cdf.a(imageView);
+                frameLayout3.addView(imageView, o6f.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
                 imageView.setOnClickListener(new View.OnClickListener(this) {
                     public final n54 b;
 
@@ -1132,7 +1132,7 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
             c58Var.setUnderlineHeight(0);
             c58Var.setTabPaddingLeftRight(bm.M(11.0f));
             c58Var.setPadding(bm.M(4.0f), bm.M(11.0f), bm.M(4.0f), bm.M(11.0f));
-            frameLayout3.addView(c58Var, n6f.e(-2, 48, 81));
+            frameLayout3.addView(c58Var, o6f.e(-2, 48, 81));
             c58Var.setOnPageChangeListener(new g34(this, z10));
             ImageView imageView2 = new ImageView(context2);
             this.F = imageView2;
@@ -1142,7 +1142,7 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
             imageView2.setContentDescription(wi6.M0(2131745426, null));
             imageView2.setFocusable(true);
             imageView2.setVisibility(8);
-            frameLayout3.addView(imageView2, n6f.d(48, 48.0f, 83, 2.0f, 0.0f, 2.0f, 0.0f));
+            frameLayout3.addView(imageView2, o6f.d(48, 48.0f, 83, 2.0f, 0.0f, 2.0f, 0.0f));
             imageView2.setOnClickListener(new View.OnClickListener(this) {
                 public final n54 b;
 
@@ -1210,17 +1210,17 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
                 }
             });
         } else {
-            addView(frameLayout3, n6f.d(56, 48.0f, (wi6.a0 ? 3 : 5) | 80, 0.0f, 0.0f, 2.0f, 0.0f));
+            addView(frameLayout3, o6f.d(56, 48.0f, (wi6.a0 ? 3 : 5) | 80, 0.0f, 0.0f, 2.0f, 0.0f));
             tx9 g0 = p0c.g0(bm.M(56.0f), x(i5), x(i5));
-            bdf.a(e34Var);
+            cdf.a(e34Var);
             e34Var.setPadding(0, 0, bm.M(2.0f), 0);
             e34Var.setBackground(g0);
             e34Var.setContentDescription(wi6.M0(2131754916, null));
             e34Var.setFocusable(true);
-            frameLayout3.addView(e34Var, n6f.d(48, 48.0f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
+            frameLayout3.addView(e34Var, o6f.d(48, 48.0f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
             view2.setVisibility(8);
         }
-        addView(d34Var, 0, n6f.e(-1, -1, 51));
+        addView(d34Var, 0, o6f.e(-1, -1, 51));
         ac acVar = new ac(context2, (byte) 18);
         this.O0 = acVar;
         int M2 = bm.M(6.0f);
@@ -1234,7 +1234,7 @@ public class n54 extends FrameLayout implements h0c, nb4, tw7, bw5 {
         acVar.setGravity(16);
         acVar.setTextSize(1, 14.0f);
         acVar.setVisibility(4);
-        addView(acVar, n6f.d(-2, -2.0f, 81, 5.0f, 0.0f, 5.0f, 53.0f));
+        addView(acVar, o6f.d(-2, -2.0f, 81, 5.0f, 0.0f, 5.0f, 53.0f));
         this.D1 = bm.M(bm.S1() ? 40.0f : 32.0f);
         Field field = d04.f;
         d04 d04Var = new d04(new c04(context2, k0cVar2));

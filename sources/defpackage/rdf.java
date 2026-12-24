@@ -1,15 +1,19 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
 public abstract class rdf {
-    public static ArrayList a(s1c s1cVar, int... iArr) {
-        ArrayList arrayList = new ArrayList(iArr.length);
-        for (int i : iArr) {
-            arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, s1cVar, i));
+    public final pn7 a(rn7 rn7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = rn7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return arrayList;
+        vaf.f(z);
+        return b(rn7Var, byteBuffer);
     }
+
+    public abstract pn7 b(rn7 rn7Var, ByteBuffer byteBuffer);
 }

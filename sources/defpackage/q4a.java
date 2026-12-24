@@ -36,7 +36,7 @@ public final class q4a implements kvc {
         Application application;
         Constructor a2;
         t43Var.getClass();
-        String str = (String) t43Var.b(kif.e);
+        String str = (String) t43Var.b(lif.e);
         if (str != null) {
             if (t43Var.b(yvd.a) != null && t43Var.b(yvd.b) != null) {
                 Application application2 = (Application) t43Var.b(jvc.I);
@@ -78,7 +78,7 @@ public final class q4a implements kvc {
                     Bundle bundle = this.c;
                     Bundle c = opVar.c(str);
                     Class[] clsArr = i4a.f;
-                    i4a a3 = zcf.a(c, bundle);
+                    i4a a3 = adf.a(c, bundle);
                     j4a j4aVar = new j4a(str, a3);
                     j4aVar.a(opVar, ea6Var);
                     da6 da6Var = ((oa6) ea6Var).b;
@@ -105,7 +105,7 @@ public final class q4a implements kvc {
                     ivc.a(autoCloseable);
                     return hvcVar;
                 }
-                gic.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+                xhc.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
                 return null;
             } else {
                 cub.b("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");

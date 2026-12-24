@@ -8,10 +8,10 @@ public final class rwe implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        smf smfVar = (smf) obj;
+        tmf tmfVar = (tmf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, smfVar.a);
-        n08Var.a(c, smfVar.b);
+        n08Var.a(b, tmfVar.a);
+        n08Var.a(c, tmfVar.b);
         n08Var.a(d, null);
         n08Var.a(e, null);
     }

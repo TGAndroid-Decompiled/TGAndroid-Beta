@@ -65,7 +65,7 @@ public final class vnc extends FrameLayout implements h0c {
         } else {
             f2 = 0.0f;
         }
-        addView(mf0Var, n6f.d(48, 48.0f, i6, f, 11.0f, f2, 0.0f));
+        addView(mf0Var, o6f.d(48, 48.0f, i6, f, 11.0f, f2, 0.0f));
         og0 og0Var = new og0(context, (byte) 5);
         this.c = og0Var;
         xw7.i(og0Var);
@@ -94,7 +94,7 @@ public final class vnc extends FrameLayout implements h0c {
         } else {
             f4 = 28.0f;
         }
-        addView(og0Var, n6f.d(-1, 20.0f, i7, f3, 14.5f, f4, 0.0f));
+        addView(og0Var, o6f.d(-1, 20.0f, i7, f3, 14.5f, f4, 0.0f));
         xxa xxaVar = new xxa(context);
         this.d = xxaVar;
         xxaVar.setTextSize(14);
@@ -121,7 +121,7 @@ public final class vnc extends FrameLayout implements h0c {
         } else {
             f6 = 28.0f;
         }
-        addView(xxaVar, n6f.d(-1, 20.0f, i8, f5, 37.5f, f6, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, i8, f5, 37.5f, f6, 0.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -139,7 +139,7 @@ public final class vnc extends FrameLayout implements h0c {
         } else {
             f8 = 0.0f;
         }
-        addView(imageView, n6f.d(-2, -2.0f, i9, f7, 0.0f, f8, 0.0f));
+        addView(imageView, o6f.d(-2, -2.0f, i9, f7, 0.0f, f8, 0.0f));
     }
 
     public final void a(String str, TLObject tLObject) {

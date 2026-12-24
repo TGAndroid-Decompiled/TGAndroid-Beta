@@ -80,7 +80,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         if ((i2 & 1) > 0) {
             tt8 tt8Var = new tt8(context, k0cVar);
             this.K = tt8Var;
-            addView(tt8Var, n6f.c(-2.0f, -2));
+            addView(tt8Var, o6f.c(-2.0f, -2));
         }
         if ((i2 & 4) == 0) {
             try {
@@ -95,9 +95,9 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                     } else {
                         i3 = 48;
                     }
-                    tt8Var2.addView(scrollView, n6f.e(-2, -2, i3));
+                    tt8Var2.addView(scrollView, o6f.e(-2, -2, i3));
                 } else {
-                    addView(scrollView, n6f.c(-2.0f, -2));
+                    addView(scrollView, o6f.c(-2.0f, -2));
                 }
             } catch (Throwable th) {
                 zf4.g(th, true);
@@ -113,9 +113,9 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         }
         tt8 tt8Var3 = this.K;
         if (tt8Var3 != null) {
-            tt8Var3.addView(d1cVar, n6f.e(-2, -2, this.w ? 80 : 48));
+            tt8Var3.addView(d1cVar, o6f.e(-2, -2, this.w ? 80 : 48));
         } else {
-            addView(d1cVar, n6f.c(-2.0f, -2));
+            addView(d1cVar, o6f.c(-2.0f, -2));
         }
     }
 
@@ -135,7 +135,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         } else {
             i = 48;
         }
-        FrameLayout.LayoutParams e = n6f.e(-2, -2, i);
+        FrameLayout.LayoutParams e = o6f.e(-2, -2, i);
         tt8 tt8Var = this.K;
         tt8Var.addView(view, e);
         return tt8Var.getChildCount() - 1;

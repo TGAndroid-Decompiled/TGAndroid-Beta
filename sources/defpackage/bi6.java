@@ -12,7 +12,7 @@ public final class bi6 extends FrameLayout {
         this.a = i2;
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         radialProgressView.setSize(i);
-        addView(radialProgressView, n6f.e(-2, -2, 17));
+        addView(radialProgressView, o6f.e(-2, -2, 17));
     }
 
     @Override

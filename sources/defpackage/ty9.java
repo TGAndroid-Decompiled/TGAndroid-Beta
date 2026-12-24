@@ -130,7 +130,7 @@ public final class ty9 {
         if (z) {
             return;
         }
-        gic.i(o40.m(str, ": 0x"), Integer.toHexString(EGL14.eglGetError()));
+        xhc.i(o40.m(str, ": 0x"), Integer.toHexString(EGL14.eglGetError()));
     }
 
     public final void b(boolean r23) {

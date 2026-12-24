@@ -185,9 +185,9 @@ public abstract class s11 {
         if (a57Var == null) {
             a = null;
         } else if (a == null) {
-            kif kifVar = new kif((byte) 14);
+            lif lifVar = new lif((byte) 14);
             yp5 yp5Var = (yp5) a57Var.b;
-            f83 f83Var = new f83(kifVar);
+            f83 f83Var = new f83(lifVar);
             try {
                 if (((wp5) yp5Var).a(f83Var)) {
                     vj2Var = new vj2(f83Var, (ComponentName) a57Var.c, (byte) 20);

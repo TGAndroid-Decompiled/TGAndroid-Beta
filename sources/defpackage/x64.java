@@ -66,7 +66,7 @@ public abstract class x64 extends FrameLayout {
             if (!this.f && actionMasked == 2) {
                 float x = motionEvent.getX();
                 float y = motionEvent.getY();
-                if (this.c || s7f.a(x, y, this.d, this.e) > bm.e) {
+                if (this.c || t7f.a(x, y, this.d, this.e) > bm.e) {
                     this.c = true;
                     e74Var.n = true;
                     e74Var.e(x - this.d, y - this.e);

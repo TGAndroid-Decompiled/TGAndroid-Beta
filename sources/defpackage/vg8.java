@@ -347,7 +347,7 @@ public abstract class vg8 extends oya implements tw7 {
         this.D0 = cg8Var;
         cg8Var.setClipChildren(false);
         this.L0 = new wy3(this.d2, cg8Var);
-        cg8Var.addView(ag8Var, n6f.c(-1.0f, -1));
+        cg8Var.addView(ag8Var, o6f.c(-1.0f, -1));
         gg8 gg8Var = new gg8(this, getContext(), qobVar.E, qobVar, n83Var);
         this.l0 = gg8Var;
         gg8Var.b0.setOnClickListener(new df8(this, (byte) 1));
@@ -358,7 +358,7 @@ public abstract class vg8 extends oya implements tw7 {
         imageView.setPadding(M, M, M, M);
         imageView.setOnClickListener(new df8(this, (byte) 2));
         imageView.setContentDescription(wi6.M0(2131745043, null));
-        bdf.a(imageView);
+        cdf.a(imageView);
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageDrawable(tg8Var.n);
         imageView2.setPadding(M, M, M, M);
@@ -382,10 +382,10 @@ public abstract class vg8 extends oya implements tw7 {
         cib cibVar = new cib(context, tg8Var);
         this.f0 = cibVar;
         cibVar.setPadding(M, M, M, M);
-        xf8Var2.addView(this.f0, n6f.e(40, 40, 3));
-        xf8Var.addView(imageView2, n6f.e(40, 40, 3));
-        bdf.b(xf8Var2, 0.3f, 5.0f);
-        bdf.b(xf8Var, 0.3f, 5.0f);
+        xf8Var2.addView(this.f0, o6f.e(40, 40, 3));
+        xf8Var.addView(imageView2, o6f.e(40, 40, 3));
+        cdf.b(xf8Var2, 0.3f, 5.0f);
+        cdf.b(xf8Var, 0.3f, 5.0f);
         hmVar.z1 = true;
         hmVar.n0(cg8Var);
         xx9 xx9Var = new xx9(10);
@@ -444,7 +444,7 @@ public abstract class vg8 extends oya implements tw7 {
                 }
             }
         });
-        cg8Var.addView(sg8Var, n6f.d(-1, -2.0f, 0, 0.0f, 17.0f, 0.0f, 0.0f));
+        cg8Var.addView(sg8Var, o6f.d(-1, -2.0f, 0, 0.0f, 17.0f, 0.0f, 0.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         this.E0 = frameLayout;
         LayoutTransition layoutTransition = new LayoutTransition();
@@ -455,29 +455,29 @@ public abstract class vg8 extends oya implements tw7 {
         this.p0 = linearLayout;
         linearLayout.setOrientation(0);
         linearLayout.setLayoutTransition(layoutTransition);
-        linearLayout.addView(imageView, n6f.r(40, 40, 5));
-        linearLayout.addView(xf8Var, n6f.r(40, 40, 5));
-        linearLayout.addView(xf8Var2, n6f.r(40, 40, 5));
-        addView(linearLayout, n6f.d(-2, -2.0f, 5, 0.0f, 0.0f, 4.0f, 0.0f));
+        linearLayout.addView(imageView, o6f.r(40, 40, 5));
+        linearLayout.addView(xf8Var, o6f.r(40, 40, 5));
+        linearLayout.addView(xf8Var2, o6f.r(40, 40, 5));
+        addView(linearLayout, o6f.d(-2, -2.0f, 5, 0.0f, 0.0f, 4.0f, 0.0f));
         ImageView imageView3 = new ImageView(context);
         this.U = imageView3;
         imageView3.setImageDrawable(tg8Var.q);
         imageView3.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
         imageView3.setBackground(p0c.d0(-1, 1, -1));
         imageView3.setContentDescription(wi6.M0(2131754834, null));
-        cg8Var.addView(imageView3, n6f.d(40, 40.0f, 53, 2.0f, 15.0f, 2.0f, 0.0f));
+        cg8Var.addView(imageView3, o6f.d(40, 40.0f, 53, 2.0f, 15.0f, 2.0f, 0.0f));
         ImageView imageView4 = new ImageView(context);
         this.V = imageView4;
         imageView4.setImageDrawable(tg8Var.r);
         imageView4.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
         imageView4.setBackground(p0c.d0(-1, 1, -1));
         imageView4.setContentDescription(wi6.M0(2131754803, null));
-        cg8Var.addView(imageView4, n6f.d(40, 40.0f, 53, 2.0f, 15.0f, 42.0f, 0.0f));
+        cg8Var.addView(imageView4, o6f.d(40, 40.0f, 53, 2.0f, 15.0f, 42.0f, 0.0f));
         imageView4.setOnClickListener(new v17(qobVar, (byte) 13));
         imageView3.setOnClickListener(new hi(this, n83Var, qobVar, context, tg8Var, (byte) 11));
         b6 b6Var = new b6(context, (byte) 23);
         this.W = b6Var;
-        cg8Var.addView(b6Var, n6f.d(40, 40.0f, 53, 2.0f, 15.0f, 42.0f, 0.0f));
+        cg8Var.addView(b6Var, o6f.d(40, 40.0f, 53, 2.0f, 15.0f, 42.0f, 0.0f));
         ?? imageView5 = new ImageView(context);
         this.a0 = imageView5;
         imageView5.setPadding(bm.M(6.0f), bm.M(6.0f), bm.M(6.0f), bm.M(6.0f));
@@ -491,7 +491,7 @@ public abstract class vg8 extends oya implements tw7 {
         cmb cmbVar = new cmb(context);
         this.d0 = cmbVar;
         cmbVar.setOnClickListener(new df8(this, (byte) 0));
-        cg8Var.addView(cmbVar, n6f.d(60, 40.0f, 53, 2.0f, 15.0f, 42.0f, 0.0f));
+        cg8Var.addView(cmbVar, o6f.d(60, 40.0f, 53, 2.0f, 15.0f, 42.0f, 0.0f));
         b6Var.setOnClickListener(new View.OnClickListener(this) {
             public final vg8 b;
 
@@ -542,15 +542,15 @@ public abstract class vg8 extends oya implements tw7 {
             }
         });
         this.Q0 = new jkb(this, tg8Var);
-        cg8Var.addView(gg8Var, n6f.d(-1, -1.0f, 0, 0.0f, 64.0f, 0.0f, 0.0f));
+        cg8Var.addView(gg8Var, o6f.d(-1, -1.0f, 0, 0.0f, 64.0f, 0.0f, 0.0f));
         View view = new View(context);
         this.n0 = view;
         view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, -16777216}));
         kf8 kf8Var = new kf8(this, context, qobVar, qobVar.w, view, frameLayout, qobVar);
         this.m0 = kf8Var;
-        cg8Var.addView(view, n6f.e(-1, 200, 87));
-        cg8Var.addView(kf8Var, n6f.d(-1, -1.0f, 0, 0.0f, 64.0f, 0.0f, 0.0f));
-        cg8Var.addView(frameLayout, n6f.d(-1, 100.0f, 0, 0.0f, 55.0f, 0.0f, 0.0f));
+        cg8Var.addView(view, o6f.e(-1, 200, 87));
+        cg8Var.addView(kf8Var, o6f.d(-1, -1.0f, 0, 0.0f, 64.0f, 0.0f, 0.0f));
+        cg8Var.addView(frameLayout, o6f.d(-1, 100.0f, 0, 0.0f, 55.0f, 0.0f, 0.0f));
         int M2 = bm.M(20.0f);
         int p = fp2.p(-1, 100);
         b6Var.setBackground(p0c.h0(M2, M2, M2, M2, 0, p, p));
@@ -693,11 +693,11 @@ public abstract class vg8 extends oya implements tw7 {
         pg6 pg6Var = new pg6(i2, context, true);
         LinearLayout i7 = nu9.i(context, 0);
         kd kdVar = new kd(context, wi6.M0(2131748483, null), n83Var);
-        i7.addView(kdVar, n6f.q(-1, -1, 1.0f, 112, 0, 0, 5, 0));
+        i7.addView(kdVar, o6f.q(-1, -1, 1.0f, 112, 0, 0, 5, 0));
         kd kdVar2 = new kd(context, wi6.M0(2131748484, null), n83Var);
-        i7.addView(kdVar2, n6f.q(-1, -1, 1.0f, 112, 5, 0, 5, 0));
+        i7.addView(kdVar2, o6f.q(-1, -1, 1.0f, 112, 5, 0, 5, 0));
         kd kdVar3 = new kd(context, wi6.M0(2131748485, null), n83Var);
-        i7.addView(kdVar3, n6f.q(-1, -1, 1.0f, 112, 5, 0, 0, 0));
+        i7.addView(kdVar3, o6f.q(-1, -1, 1.0f, 112, 5, 0, 0, 0));
         an5 an5Var = new an5(context, n83Var, r6);
         jf8 jf8Var3 = jf8Var;
         cqc[] cqcVarArr = {new zm5(jArr, l61Var, new gp2[1], obj, pg6Var, i2, kdVar, kdVar2, kdVar3, an5Var, new boolean[]{true}, (byte) 0)};
@@ -739,19 +739,19 @@ public abstract class vg8 extends oya implements tw7 {
         }
         an5Var.f0 = iArr5;
         an5Var.setValue((int) jArr[0]);
-        i3.addView(an5Var, n6f.k(0.0f, -52.0f, 0.0f, -42.0f, -1, -2));
+        i3.addView(an5Var, o6f.k(0.0f, -52.0f, 0.0f, -42.0f, -1, -2));
         cqcVarArr[0].a(Integer.valueOf((int) jArr[0]));
-        i3.addView(i7, n6f.k(16.0f, 0.0f, 16.0f, 0.0f, -1, 56));
+        i3.addView(i7, o6f.k(16.0f, 0.0f, 16.0f, 0.0f, -1, 56));
         int i12 = p0c.d5;
-        TextView b = sef.b(context, 20.0f, i12, true, n83Var);
+        TextView b = tef.b(context, 20.0f, i12, true, n83Var);
         nu9.q(b, 17, null, 2131748480);
-        i3.addView(b, n6f.k(42.0f, 18.0f, 42.0f, 9.0f, -1, -2));
-        TextView b2 = sef.b(context, 14.0f, i12, false, n83Var);
+        i3.addView(b, o6f.k(42.0f, 18.0f, 42.0f, 9.0f, -1, -2));
+        TextView b2 = tef.b(context, 14.0f, i12, false, n83Var);
         b2.setGravity(17);
         nu9.r(null, null, 2131748481, new Object[]{r}, b2);
-        i3.addView(b2, n6f.k(42.0f, 0.0f, 42.0f, 0.0f, -1, -2));
-        i3.addView(pg6Var, n6f.t(-2, -2, 17, 42, 22, 42, 20));
-        i3.addView(l61Var, n6f.k(16.0f, 0.0f, 16.0f, 12.0f, -1, 48));
+        i3.addView(b2, o6f.k(42.0f, 0.0f, 42.0f, 0.0f, -1, -2));
+        i3.addView(pg6Var, o6f.t(-2, -2, 17, 42, 22, 42, 20));
+        i3.addView(l61Var, o6f.k(16.0f, 0.0f, 16.0f, 12.0f, -1, 48));
         ry0Var.show();
         l61Var.setOnClickListener(new p25(jf8Var3, jArr, ry0Var, (byte) 4));
     }
@@ -1086,7 +1086,7 @@ public abstract class vg8 extends oya implements tw7 {
             in5Var.o(1.0f, -56.0f);
             this.h0 = in5Var;
             in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-            this.D0.addView(this.h0, n6f.d(-1, -2.0f, 55, 0.0f, 52.0f, 0.0f, 0.0f));
+            this.D0.addView(this.h0, o6f.d(-1, -2.0f, 55, 0.0f, 52.0f, 0.0f, 0.0f));
         }
         in5 in5Var2 = this.h0;
         if (z) {
@@ -1214,7 +1214,7 @@ public abstract class vg8 extends oya implements tw7 {
         this.f0.setScaleX(0.8f);
         this.f0.setScaleY(0.8f);
         this.f0.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L);
-        this.e0.addView(this.f0, n6f.e(40, 40, 3));
+        this.e0.addView(this.f0, o6f.e(40, 40, 3));
         this.R2 = false;
     }
 
@@ -2202,7 +2202,7 @@ public abstract class vg8 extends oya implements tw7 {
         gnVar.f(false, f);
         int i4 = this.U1;
         if (i4 != 0 && this.V1) {
-            f2 = t7f.a(this.i2 / i4, 0.0f, 1.0f);
+            f2 = u7f.a(this.i2 / i4, 0.0f, 1.0f);
         } else if (this.W1) {
             f2 = 1.0f;
         } else {
@@ -2943,7 +2943,7 @@ public abstract class vg8 extends oya implements tw7 {
             mp2 mp2Var = new mp2(getContext(), this.i3);
             this.y1 = mp2Var;
             mp2Var.setOnClickListener(new df8(this, (byte) 5));
-            addView(this.y1, n6f.d(46, 42.0f, 83, 7.0f, 0.0f, 7.0f, 3.0f));
+            addView(this.y1, o6f.d(46, 42.0f, 83, 7.0f, 0.0f, 7.0f, 3.0f));
         }
     }
 
@@ -2979,7 +2979,7 @@ public abstract class vg8 extends oya implements tw7 {
         this.C1.updateColors();
         pf8 pf8Var3 = this.C1;
         pf8Var3.k6 = true;
-        addView(pf8Var3, n6f.d(-1, -2.0f, 83, 7.0f, 0.0f, 7.0f, 0.0f));
+        addView(pf8Var3, o6f.d(-1, -2.0f, 83, 7.0f, 0.0f, 7.0f, 0.0f));
         if (this.o3 != null) {
             this.C1.G2(false);
         }
@@ -2997,7 +2997,7 @@ public abstract class vg8 extends oya implements tw7 {
         v02 v02Var = new v02(getContext(), n83Var, this.i3, this.g3);
         this.D1 = v02Var;
         v02Var.setOnClickListener(new af8(this, (byte) 2));
-        addView(this.D1, n6f.e(57, 300, 85));
+        addView(this.D1, o6f.e(57, 300, 85));
         this.D1.setVisibility(8);
         this.C1.setSideButtonsForAttach(this.D1);
         this.j0 = getChildCount();
@@ -3012,7 +3012,7 @@ public abstract class vg8 extends oya implements tw7 {
         ikbVar.setOnClickListener(new df8(this, (byte) 7));
         this.K1.setAlpha(0.0f);
         this.K1.setVisibility(8);
-        addView(this.K1, n6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(this.K1, o6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
     }
 
     public ArrayList<Integer> getCurrentDay() {
@@ -3071,7 +3071,7 @@ public abstract class vg8 extends oya implements tw7 {
                 z2 = false;
             }
             kr7Var3.a(z2, false);
-            addView(this.B1, n6f.d(46, 42.0f, 85, 7.0f, 0.0f, 7.0f, 3.0f));
+            addView(this.B1, o6f.d(46, 42.0f, 85, 7.0f, 0.0f, 7.0f, 3.0f));
         }
     }
 
@@ -3082,8 +3082,8 @@ public abstract class vg8 extends oya implements tw7 {
             this.A1 = g58Var;
             g58Var.setOnClickListener(new df8(this, (byte) 10));
             this.A1.setOnLongClickListener(new ff8(this, (byte) 1));
-            addView(this.A1, n6f.d(46, 42.0f, 85, 7.0f, 0.0f, 7.0f, 3.0f));
-            addView(this.z1, n6f.d(200, 200.0f, 85, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(this.A1, o6f.d(46, 42.0f, 85, 7.0f, 0.0f, 7.0f, 3.0f));
+            addView(this.z1, o6f.d(200, 200.0f, 85, 0.0f, 0.0f, 0.0f, 0.0f));
         }
     }
 
@@ -3123,13 +3123,13 @@ public abstract class vg8 extends oya implements tw7 {
         int M = bm.M(40.0f);
         textView4.setBackground(p0c.h0(M, M, M, M, 452984831, 855638015, 855638015));
         this.J1.setGravity(17);
-        bdf.a(this.J1);
+        cdf.a(this.J1);
         this.J1.setText(wi6.M0(2131743970, null));
         this.J1.setPadding(bm.M(7.0f), 0, bm.M(7.0f), 0);
-        this.H1.addView(imageView, n6f.t(22, 22, 16, 12, 1, 4, 0));
-        this.H1.addView(this.I1, n6f.s(-2, -2, 16, 0.0f, -0.33f, 0.0f, 0.0f));
-        this.H1.addView(this.J1, n6f.s(-2, 19, 16, 5.0f, -0.33f, 0.0f, 0.0f));
-        this.C1.addView(this.H1, n6f.d(-1, -1.0f, 119, 14.0f, 0.0f, 8.0f, 0.0f));
+        this.H1.addView(imageView, o6f.t(22, 22, 16, 12, 1, 4, 0));
+        this.H1.addView(this.I1, o6f.s(-2, -2, 16, 0.0f, -0.33f, 0.0f, 0.0f));
+        this.H1.addView(this.J1, o6f.s(-2, 19, 16, 5.0f, -0.33f, 0.0f, 0.0f));
+        this.C1.addView(this.H1, o6f.d(-1, -1.0f, 119, 14.0f, 0.0f, 8.0f, 0.0f));
     }
 
     public final void k0() {
@@ -3142,7 +3142,7 @@ public abstract class vg8 extends oya implements tw7 {
         this.C2.setTextColor(fp2.f(0.5f, -16777216, -1));
         this.C2.setGravity(19);
         this.C2.setText(wi6.M0(2131743969, null));
-        addView(this.C2, n6f.d(-2, 40.0f, 3, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(this.C2, o6f.d(-2, 40.0f, 3, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     public final void l0() {
@@ -3152,20 +3152,20 @@ public abstract class vg8 extends oya implements tw7 {
         xf8 xf8Var = new xf8(this, getContext(), (byte) 0);
         this.x1 = xf8Var;
         xf8Var.setClickable(true);
-        addView(this.x1, n6f.d(-1, 48.0f, 48, 0.0f, 0.0f, 136.0f, 0.0f));
+        addView(this.x1, o6f.d(-1, 48.0f, 48, 0.0f, 0.0f, 136.0f, 0.0f));
         k91 k91Var = new k91(this, getContext());
         this.g2 = k91Var;
         k91Var.setOnClickListener(new df8(this, (byte) 8));
-        this.x1.addView(this.g2, n6f.d(-1, 32.0f, 0, 9.0f, 11.0f, 0.0f, 0.0f));
+        this.x1.addView(this.g2, o6f.d(-1, 32.0f, 0, 9.0f, 11.0f, 0.0f, 0.0f));
         m02 m02Var = new m02((byte) 1, getContext(), false);
         this.c2 = m02Var;
         m02Var.setAvatarsTextSize(bm.M(18.0f));
-        this.x1.addView(this.c2, n6f.d(-1, 28.0f, 0, 13.0f, 13.0f, 0.0f, 0.0f));
+        this.x1.addView(this.c2, o6f.d(-1, 28.0f, 0, 13.0f, 13.0f, 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         this.b2 = textView;
         textView.setTextSize(1, 14.0f);
         this.b2.setTextColor(-1);
-        this.x1.addView(this.b2, n6f.d(-2, -2.0f, 0, 0.0f, 16.0f, 0.0f, 9.0f));
+        this.x1.addView(this.b2, o6f.d(-2, -2.0f, 0, 0.0f, 16.0f, 0.0f, 9.0f));
         ImageView imageView = new ImageView(getContext());
         imageView.setImageDrawable(this.Y0.s);
         k91 k91Var2 = this.g2;
@@ -3208,7 +3208,7 @@ public abstract class vg8 extends oya implements tw7 {
         n83 n83Var = this.c0;
         r1c.X(textView, i, n83Var);
         TextView textView2 = new TextView(getContext());
-        bdf.a(textView2);
+        cdf.a(textView2);
         textView2.setText(wi6.M0(2131754215, null));
         int i2 = p0c.Bi;
         r1c.X(textView2, i2, n83Var);
@@ -3226,9 +3226,9 @@ public abstract class vg8 extends oya implements tw7 {
         textView2.setBackground(h0);
         r1c.j(textView2, h0, M2, g, n83Var);
         textView2.setOnClickListener(new df8(this, (byte) 6));
-        linearLayout.addView(textView, n6f.o(-1, -2));
-        linearLayout.addView(textView2, n6f.k(0.0f, 24.0f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, n6f.d(-1, -2.0f, 17, 72.0f, 0.0f, 72.0f, 0.0f));
+        linearLayout.addView(textView, o6f.o(-1, -2));
+        linearLayout.addView(textView2, o6f.k(0.0f, 24.0f, 0.0f, 0.0f, -1, -2));
+        frameLayout.addView(linearLayout, o6f.d(-1, -2.0f, 17, 72.0f, 0.0f, 72.0f, 0.0f));
         this.D0.addView(frameLayout);
         this.B2 = frameLayout;
     }

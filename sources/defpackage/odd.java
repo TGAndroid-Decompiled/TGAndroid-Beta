@@ -8,7 +8,7 @@ public abstract class odd {
     static {
         qdd bm2Var;
         try {
-            bm2Var = new rdd((WebViewProviderFactoryBoundaryInterface) uz0.a(WebViewProviderFactoryBoundaryInterface.class, qhf.a()), (byte) 0);
+            bm2Var = new rdd((WebViewProviderFactoryBoundaryInterface) uz0.a(WebViewProviderFactoryBoundaryInterface.class, rhf.a()), (byte) 0);
         } catch (ClassNotFoundException unused) {
             bm2Var = new bm2((byte) 2);
         } catch (IllegalAccessException e) {

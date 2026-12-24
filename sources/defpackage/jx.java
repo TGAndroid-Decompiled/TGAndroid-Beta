@@ -26,13 +26,13 @@ public final class jx extends FrameLayout {
         ho4.u(12.0f, i, 1, textView, null);
         textView.setGravity(17);
         textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        addView(textView, n6f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         this.b = textView2;
         textView2.setTextSize(1, 12.0f);
         textView2.setGravity(19);
         textView2.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        addView(textView2, n6f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView2, o6f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override

@@ -1,70 +1,55 @@
 package defpackage;
-public abstract class nof {
-    public static zhf a;
 
-    public static synchronized cnf a(jmf jmfVar) {
-        cnf cnfVar;
-        synchronized (nof.class) {
-            zhf zhfVar = a;
-            if (zhfVar == null) {
-                zhfVar = new zhf((byte) 2);
-                a = zhfVar;
-            }
-            cnfVar = (cnf) zhfVar.c(jmfVar);
-        }
-        return cnfVar;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+public final class nof {
+    public final byte a;
+    public final l17 b;
+
+    public nof(l17 l17Var, byte b) {
+        this.a = b;
+        this.b = l17Var;
     }
 
-    public static void b(int i, int i2) {
-        String a2;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                vi6.i(nu9.k(i2, "negative size: "));
+    public final void a(cp9 cp9Var) {
+        byte b = this.a;
+        l17 l17Var = this.b;
+        cwd cwdVar = (cwd) cp9Var;
+        switch (b) {
+            case 0:
+                Status a = cwdVar.a();
+                int i = a.a;
+                if (i != 0) {
+                    ql6 ql6Var = l17Var.a;
+                    String str = a.b;
+                    Log.w(ql6Var.a, ql6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + str, new Object[0]));
+                }
+                l17Var.l = null;
+                if (!l17Var.h.isEmpty()) {
+                    yj9 yj9Var = l17Var.i;
+                    xz3 xz3Var = l17Var.j;
+                    yj9Var.removeCallbacks(xz3Var);
+                    yj9Var.postDelayed(xz3Var, 500L);
+                    return;
+                }
                 return;
-            }
-            a2 = yof.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a2 = yof.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            default:
+                Status a2 = cwdVar.a();
+                int i2 = a2.a;
+                if (i2 != 0) {
+                    ql6 ql6Var2 = l17Var.a;
+                    String str2 = a2.b;
+                    Log.w(ql6Var2.a, ql6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + str2, new Object[0]));
+                }
+                l17Var.k = null;
+                if (!l17Var.h.isEmpty()) {
+                    yj9 yj9Var2 = l17Var.i;
+                    xz3 xz3Var2 = l17Var.j;
+                    yj9Var2.removeCallbacks(xz3Var2);
+                    yj9Var2.postDelayed(xz3Var2, 500L);
+                    return;
+                }
+                return;
         }
-        throw new IndexOutOfBoundsException(a2);
-    }
-
-    public static synchronized cnf c() {
-        cnf a2;
-        synchronized (nof.class) {
-            a2 = a(new Object());
-        }
-        return a2;
-    }
-
-    public static void d(int i, int i2, int i3) {
-        String e;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                e = yof.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                e = e(i2, i3, "end index");
-            }
-        } else {
-            e = e(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(e);
-    }
-
-    public static String e(int i, int i2, String str) {
-        if (i < 0) {
-            return yof.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return yof.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        vi6.i(nu9.k(i2, "negative size: "));
-        return null;
     }
 }

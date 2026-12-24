@@ -1,18 +1,17 @@
 package defpackage;
+public final class shf implements m08 {
+    public static final shf a = new Object();
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-public abstract class shf {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            qva.u(window);
-        } else if (i >= 30) {
-            qva.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

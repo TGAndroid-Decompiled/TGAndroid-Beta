@@ -19,14 +19,14 @@ public class x71 extends FrameLayout implements h0c {
         int i = p0c.xi;
         kdVar.setBackground(g0c.f(i, 24.0f));
         kdVar.setImportantForAccessibility(1);
-        bdf.b(kdVar, 0.02f, 1.2f);
+        cdf.b(kdVar, 0.02f, 1.2f);
         if (wi6.a0) {
             TextView textView = new TextView(context);
             textView.setText(wi6.M0(2131752054, null));
             textView.setGravity(17);
             xu2.r(textView, 1, 14.0f);
             r1c.X(textView, p0c.Bi, null);
-            kdVar.addView(textView, n6f.e(-2, -1, 17));
+            kdVar.addView(textView, o6f.e(-2, -1, 17));
         }
         io ioVar = new io(true, true, true);
         this.b = ioVar;
@@ -48,7 +48,7 @@ public class x71 extends FrameLayout implements h0c {
         ioVar2.u(p0c.s(p0c.v0(null, i, false), p0c.p1(0.7f, p0c.v0(null, i2, false))));
         ioVar2.t("", true, true);
         kdVar.setContentDescription(TextUtils.concat(ioVar.i, "\t", ioVar2.i));
-        addView(kdVar, n6f.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
+        addView(kdVar, o6f.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
     }
 
     public final void a(long j, boolean z) {

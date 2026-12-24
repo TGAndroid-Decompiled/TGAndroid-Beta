@@ -345,16 +345,16 @@ public final class ugb extends ai9 {
                                 ImageView imageView2 = this.M;
                                 int i2 = p0c.xf;
                                 r1c.s(imageView2, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
-                                linearLayout.addView(this.M, n6f.o(-2, -2));
-                                linearLayout.addView(new Space(context), n6f.o(-1, 15));
+                                linearLayout.addView(this.M, o6f.o(-2, -2));
+                                linearLayout.addView(new Space(context), o6f.o(-1, 15));
                                 TextView textView = new TextView(context);
                                 this.N = textView;
                                 textView.setText(wi6.M0(2131747746, null));
                                 this.N.setTextSize(1, 16.0f);
                                 r1c.X(this.N, i2, k0cVar);
-                                linearLayout.addView(this.N, n6f.o(-2, -2));
+                                linearLayout.addView(this.N, o6f.o(-2, -2));
                                 linearLayout.setMinimumHeight(bm.M(112.0f));
-                                linearLayout.setLayoutParams(n6f.c(-1.0f, -1));
+                                linearLayout.setLayoutParams(o6f.c(-1.0f, -1));
                                 cc4Var = linearLayout;
                             }
                         } else {

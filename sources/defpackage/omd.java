@@ -66,7 +66,7 @@ public final class omd implements dld {
     public final th0 b(th0 th0Var) {
         PendingIntent activity;
         vkd vkdVar = (vkd) this.f.get(th0Var.o);
-        raf.i(vkdVar, "GoogleApiClient is not configured to use the API required for this call.");
+        saf.i(vkdVar, "GoogleApiClient is not configured to use the API required for this call.");
         if (vkdVar != this.e) {
             vkd vkdVar2 = this.d;
             vkdVar2.getClass();
@@ -202,7 +202,7 @@ public final class omd implements dld {
                         return;
                     }
                     qkd qkdVar = this.b;
-                    raf.h(qkdVar);
+                    saf.h(qkdVar);
                     qkdVar.o(this.k);
                 }
                 h();
@@ -226,7 +226,7 @@ public final class omd implements dld {
         if (kv2Var6 != null && (kv2Var2 = this.m) != null && kv2Var2.d()) {
             vkdVar2.d();
             kv2 kv2Var7 = this.l;
-            raf.h(kv2Var7);
+            saf.h(kv2Var7);
             k(kv2Var7);
             return;
         }

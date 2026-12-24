@@ -174,7 +174,7 @@ public final class b1a implements Runnable {
                     Context context = a.b;
                     b94 b94Var = new b94(context, new ze3(new gf3(a.b), (byte) 4), new j10(context, (byte) 1));
                     Looper looper = k2aVar.a.getLooper();
-                    uaf.p(!b94Var.A);
+                    vaf.p(!b94Var.A);
                     looper.getClass();
                     b94Var.i = looper;
                     b94Var.b(we3Var);

@@ -65,7 +65,7 @@ public final class xg4 extends c66 implements aw4 {
                                 if (i4 != 3) {
                                     i = 4;
                                     if (i4 != 4) {
-                                        hed.d(fjdVar.c, "Unknown capability status: ");
+                                        hed.c(fjdVar.c, "Unknown capability status: ");
                                         return null;
                                     }
                                 } else {

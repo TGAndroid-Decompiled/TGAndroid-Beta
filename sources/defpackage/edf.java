@@ -1,17 +1,17 @@
 package defpackage;
-public final class edf implements m08 {
-    public static final edf a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)));
+public abstract class edf {
+    public static final daa a(Object obj) {
+        if (obj != mg3.a) {
+            return (daa) obj;
+        }
+        cub.b("Does not contain segment");
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public static final boolean b(Object obj) {
+        if (obj == mg3.a) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

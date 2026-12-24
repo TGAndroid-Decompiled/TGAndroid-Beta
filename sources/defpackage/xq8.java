@@ -164,7 +164,7 @@ public final class xq8 {
         } else {
             z = true;
         }
-        uaf.p(z);
+        vaf.p(z);
         return new xq8(this.a, this.b, hlaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, y4cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, dfcVar, this.G);
     }
 
@@ -183,7 +183,7 @@ public final class xq8 {
         if (p || hlaVar.a.b < y4cVar.o()) {
             z3 = true;
         }
-        uaf.p(z3);
+        vaf.p(z3);
         return new xq8(this.a, this.b, hlaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, y4cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, z, i, i2, i3, z2, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
     }
 
@@ -194,7 +194,7 @@ public final class xq8 {
         } else {
             z = true;
         }
-        uaf.p(z);
+        vaf.p(z);
         return new xq8(this.a, this.b, hlaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, y4cVar, i, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
     }
 
@@ -208,7 +208,7 @@ public final class xq8 {
         } else {
             z = true;
         }
-        uaf.p(z);
+        vaf.p(z);
         return new xq8(this.a, this.b, hlaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, y4cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, bfcVar);
     }
 
@@ -302,7 +302,7 @@ public final class xq8 {
         if (!y4cVar2.p() && a3.a.b >= y4cVar2.o()) {
             z4 = false;
         }
-        uaf.p(z4);
+        vaf.p(z4);
         return new xq8(this.a, this.b, a3, b, b2, this.f, this.g, this.h, this.i, this.l, y4cVar2, this.k, x07Var3, f, f2, z00Var2, this.p, d73Var2, this.s, i, z3, this.v, this.w, this.z, this.A, this.x, this.y, x07Var4, this.C, this.D, this.E, dfcVar2, this.G);
     }
 

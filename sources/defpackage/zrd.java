@@ -42,7 +42,7 @@ public final class zrd extends AbstractSet {
                     if (x != -1) {
                         Object[] objArr = ur2Var.e;
                         objArr.getClass();
-                        if (mnf.a(objArr[x], entry.getValue())) {
+                        if (nnf.a(objArr[x], entry.getValue())) {
                             return true;
                         }
                     }
@@ -97,7 +97,7 @@ public final class zrd extends AbstractSet {
                         objArr.getClass();
                         Object[] objArr2 = ur2Var.e;
                         objArr2.getClass();
-                        int a = xif.a(key, value, w, obj2, iArr, objArr, objArr2);
+                        int a = yif.a(key, value, w, obj2, iArr, objArr, objArr2);
                         if (a != -1) {
                             ur2Var.r(a, w);
                             ur2Var.h--;

@@ -25,32 +25,32 @@ public final class zw extends FrameLayout {
         linearLayout.setPadding(bm.M(32.0f), bm.M(24.0f), bm.M(32.0f), bm.M(24.0f));
         linearLayout.setOrientation(1);
         linearLayout.setGravity(3);
-        addView(linearLayout, n6f.e(-2, -2, 17));
+        addView(linearLayout, o6f.e(-2, -2, 17));
         mf0 mf0Var = new mf0(context);
         this.c = mf0Var;
-        linearLayout.addView(mf0Var, n6f.o(100, 100));
+        linearLayout.addView(mf0Var, o6f.o(100, 100));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 19.0f);
         textView.setTypeface(bm.o());
         textView.setTextColor(-1);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-2, -2, 3, 0, 4, 0, 2), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-2, -2, 3, 0, 4, 0, 2), context);
         this.e = j;
         j.setTextSize(1, 15.0f);
         j.setTextColor(-1);
         j.setSingleLine(false);
         j.setMaxLines(3);
-        TextView j2 = nu9.j(linearLayout, j, n6f.t(-2, -2, 3, 0, 0, 0, 1), context);
+        TextView j2 = nu9.j(linearLayout, j, o6f.t(-2, -2, 3, 0, 0, 0, 1), context);
         this.f = j2;
         j2.setTextSize(1, 12.0f);
         j2.setTextColor(-1);
         j2.setAlpha(0.4f);
-        linearLayout.addView(j2, n6f.r(-2, -2, 3));
+        linearLayout.addView(j2, o6f.r(-2, -2, 3));
         l61 l61Var = new l61(null, context, true);
         this.h = l61Var;
         l61Var.setMinWidth(bm.M(140.0f));
         l61Var.i(wi6.M0(2131745932, null), false, true);
-        linearLayout.addView(l61Var, n6f.t(-2, 40, 3, 0, 12, 0, 0));
+        linearLayout.addView(l61Var, o6f.t(-2, 40, 3, 0, 12, 0, 0));
     }
 
     public final void a(String str, String str2) {

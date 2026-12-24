@@ -858,18 +858,18 @@ public final class sy0 extends ai9 {
                     ImageView imageView = new ImageView(context);
                     frameLayout2.c = imageView;
                     imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-                    frameLayout2.addView(imageView, n6f.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
+                    frameLayout2.addView(imageView, o6f.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
                     TextView textView = new TextView(context);
                     frameLayout2.a = textView;
                     textView.setTypeface(bm.o());
                     r1c.X(textView, p0c.A6, k0cVar);
                     textView.setTextSize(1, 14.0f);
-                    frameLayout2.addView(textView, n6f.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
+                    frameLayout2.addView(textView, o6f.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
                     TextView textView2 = new TextView(context);
                     frameLayout2.b = textView2;
                     r1c.X(textView2, p0c.s6, k0cVar);
                     textView2.setTextSize(1, 14.0f);
-                    frameLayout2.addView(textView2, n6f.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
+                    frameLayout2.addView(textView2, o6f.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
                     view = frameLayout2;
                 }
                 return j47.h(view, view, -1, -2);
@@ -938,7 +938,7 @@ public final class sy0 extends ai9 {
                     if (!z) {
                         i9 = 0;
                     }
-                    frameLayout3.addView(radioButton, n6f.d(22, 22.0f, i14, f, 0.0f, i9, 0.0f));
+                    frameLayout3.addView(radioButton, o6f.d(22, 22.0f, i14, f, 0.0f, i9, 0.0f));
                     yi2 yi2Var = new yi2(24, k0cVar2, context2);
                     frameLayout3.c = yi2Var;
                     int i15 = p0c.X5;
@@ -962,7 +962,7 @@ public final class sy0 extends ai9 {
                     if (!z2) {
                         i17 = 0;
                     }
-                    frameLayout3.addView(yi2Var, n6f.d(26, 26.0f, i16, f2, 0.0f, i17, 0.0f));
+                    frameLayout3.addView(yi2Var, o6f.d(26, 26.0f, i16, f2, 0.0f, i17, 0.0f));
                     yi2Var.a(true, false);
                     TextView textView3 = new TextView(context2);
                     frameLayout3.a = textView3;
@@ -990,7 +990,7 @@ public final class sy0 extends ai9 {
                     if (!z3) {
                         i13 = 23;
                     }
-                    frameLayout3.addView(textView3, n6f.d(-2, -2.0f, i18, f3, 0.0f, i13, 0.0f));
+                    frameLayout3.addView(textView3, o6f.d(-2, -2.0f, i18, f3, 0.0f, i13, 0.0f));
                     r1c.h(i15, k0cVar2, frameLayout3);
                     jm5Var = frameLayout3;
                 }
@@ -1084,7 +1084,7 @@ public final class sy0 extends ai9 {
                         ex4Var.z = i21;
                         ex4Var.A = p0c.uk;
                         ex4Var.b();
-                        d1cVar.addView(yv8Var.i2, n6f.r(160, 160, 1));
+                        d1cVar.addView(yv8Var.i2, o6f.r(160, 160, 1));
                     } else {
                         if (view3.getParent() != null) {
                             ((ViewGroup) yv8Var.s2.getParent()).removeView(yv8Var.s2);
@@ -1117,13 +1117,13 @@ public final class sy0 extends ai9 {
                             yv8Var.F2[i22].setGravity(1);
                             r1c.X(yv8Var.F2[i22], p0c.A6, yv8Var.H0);
                             r1c.G(yv8Var.F2[i22], p0c.D6, yv8Var.H0);
-                            yv8Var.E2.addView(yv8Var.F2[i22], n6f.c(-2.0f, -1));
+                            yv8Var.E2.addView(yv8Var.F2[i22], o6f.c(-2.0f, -1));
                         }
                     }
                     if (yv8Var.E2.getParent() != null) {
                         ((ViewGroup) yv8Var.E2.getParent()).removeView(yv8Var.E2);
                     }
-                    d1cVar.addView(yv8Var.E2, n6f.q(-2, -2, 0.0f, 1, 40, 0, 40, 0));
+                    d1cVar.addView(yv8Var.E2, o6f.q(-2, -2, 0.0f, 1, 40, 0, 40, 0));
                     if (yv8Var.G2 == null) {
                         ud6 ud6Var2 = new ud6(yv8Var.getContext(), yv8Var.H0);
                         yv8Var.G2 = ud6Var2;
@@ -1135,7 +1135,7 @@ public final class sy0 extends ai9 {
                     if (yv8Var.G2.getParent() != null) {
                         ((ViewGroup) yv8Var.G2.getParent()).removeView(yv8Var.G2);
                     }
-                    d1cVar.addView(yv8Var.G2, n6f.q(-1, -2, 0.0f, 0, 24, 9, 24, 20));
+                    d1cVar.addView(yv8Var.G2, o6f.q(-1, -2, 0.0f, 0, 24, 9, 24, 20));
                     yv8Var.a1(false);
                     yv8Var.h2 = new yb(context3, (byte) 5);
                     bm6 bm6Var = new bm6((byte) 13, context3, this);

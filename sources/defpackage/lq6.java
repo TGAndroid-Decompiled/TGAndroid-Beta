@@ -61,7 +61,7 @@ public final class lq6 implements Runnable {
                     qq6Var.U.j(true);
                     qq6Var.U.u(wi6.M0(2131743778, null));
                     qq6Var.U.o(1.0f, (-width) + 7.33f);
-                    qq6Var.b.addView(qq6Var.U, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+                    qq6Var.b.addView(qq6Var.U, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
                     in5 in5Var2 = qq6Var.U;
                     in5Var2.r0 = new lq6(qq6Var, (byte) 1);
                     in5Var2.d = 8000L;

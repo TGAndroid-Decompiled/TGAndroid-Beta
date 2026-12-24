@@ -37,7 +37,7 @@ public final class yp9 extends sp9 implements h0c {
         this.w = linearLayout;
         linearLayout.setOrientation(0);
         horizontalScrollView.addView(linearLayout, new FrameLayout.LayoutParams(-2, -1));
-        addView(horizontalScrollView, n6f.e(-1, -1, 23));
+        addView(horizontalScrollView, o6f.e(-1, -1, 23));
         or9 or9Var = new or9(2131232056, k0cVar, context);
         or9Var.e = (byte) 19;
         or9Var.updateColors();
@@ -79,7 +79,7 @@ public final class yp9 extends sp9 implements h0c {
                 }
             }
         });
-        addView(or9Var, n6f.e(38, 38, 21));
+        addView(or9Var, o6f.e(38, 38, 21));
         TextView textView = new TextView(context);
         this.y = textView;
         textView.setText(wi6.M0(2131745601, null));
@@ -123,7 +123,7 @@ public final class yp9 extends sp9 implements h0c {
                 }
             }
         });
-        addView(textView, n6f.e(-2, 38, 17));
+        addView(textView, o6f.e(-2, 38, 17));
         int i2 = p0c.xi;
         int u0 = p0c.u0(i2, k0cVar);
         int s = p0c.s(p0c.u0(p0c.X5, k0cVar), p0c.p1(0.1f, u0));

@@ -32,7 +32,7 @@ public final class gq8 implements auc {
 
     @Override
     public final Surface b() {
-        uaf.p(false);
+        vaf.p(false);
         throw null;
     }
 
@@ -77,7 +77,7 @@ public final class gq8 implements auc {
 
     @Override
     public final void h(is4 is4Var, long j, int i, List list) {
-        uaf.p(false);
+        vaf.p(false);
         this.a = lv5.q(list);
         this.b = is4Var;
         hs4 a = is4Var.a();
@@ -119,7 +119,7 @@ public final class gq8 implements auc {
         long j2;
         long j3;
         int i;
-        uaf.p(false);
+        vaf.p(false);
         long j4 = j + this.c;
         kq8 kq8Var = this.f;
         nsc nscVar = kq8Var.i;
@@ -160,7 +160,7 @@ public final class gq8 implements auc {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         lo2 lo2Var = is4Var.L;
         if (lo2Var == null || !lo2Var.d()) {
             lo2Var = lo2.h;

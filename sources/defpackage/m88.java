@@ -21,11 +21,11 @@ public final class m88 {
 
     public static int b(int i, int i2, int i3, int i4) {
         byte b = (byte) i3;
-        return o4f.c((byte) 0, wgf.a(((i & 7) << 2) | ((i2 & 48) >> 4)), wgf.a(((((byte) i2) & 15) << 4) | ((b & 60) >> 2)), wgf.a(((b & 3) << 6) | (((byte) i4) & 63)));
+        return p4f.c((byte) 0, xgf.a(((i & 7) << 2) | ((i2 & 48) >> 4)), xgf.a(((((byte) i2) & 15) << 4) | ((b & 60) >> 2)), xgf.a(((b & 3) << 6) | (((byte) i4) & 63)));
     }
 
     public static int d(Charset charset) {
-        uaf.h(f.contains(charset), "Unsupported charset: %s", charset);
+        vaf.h(f.contains(charset), "Unsupported charset: %s", charset);
         if (!charset.equals(StandardCharsets.UTF_8) && !charset.equals(StandardCharsets.US_ASCII)) {
             return 2;
         }
@@ -108,7 +108,7 @@ public final class m88 {
                 return 0;
             }
         }
-        return o4f.b(j);
+        return p4f.b(j);
     }
 
     public final long G() {
@@ -213,7 +213,7 @@ public final class m88 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         this.c = i;
     }
 
@@ -224,7 +224,7 @@ public final class m88 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         this.b = i;
     }
 
@@ -277,7 +277,7 @@ public final class m88 {
         ByteOrder byteOrder;
         int i;
         int i2;
-        uaf.h(f.contains(charset), "Unsupported charset: %s", charset);
+        vaf.h(f.contains(charset), "Unsupported charset: %s", charset);
         if (a() >= d(charset)) {
             int i3 = 1;
             if (charset.equals(StandardCharsets.US_ASCII)) {
@@ -376,7 +376,7 @@ public final class m88 {
             } else {
                 z = false;
             }
-            uaf.d(j, "out of range: %s", z);
+            vaf.d(j, "out of range: %s", z);
             int i = (int) j;
             if (!Character.isSupplementaryCodePoint(i)) {
                 long j2 = i;
@@ -384,10 +384,10 @@ public final class m88 {
                 if (c != j2) {
                     z2 = false;
                 }
-                uaf.d(j2, "Out of range: %s", z2);
+                vaf.d(j2, "Out of range: %s", z2);
                 for (char c2 : cArr) {
                     if (c2 == c) {
-                        this.b = o4f.b(h & 255) + this.b;
+                        this.b = p4f.b(h & 255) + this.b;
                         return c;
                     }
                 }
@@ -413,7 +413,7 @@ public final class m88 {
 
     public final String n(Charset charset) {
         int i;
-        uaf.h(f.contains(charset), "Unsupported charset: %s", charset);
+        vaf.h(f.contains(charset), "Unsupported charset: %s", charset);
         if (a() == 0) {
             return null;
         }

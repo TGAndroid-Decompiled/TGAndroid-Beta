@@ -27,26 +27,26 @@ public final class qk1 extends LinearLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
+        addView(linearLayout, o6f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
         for (int i = 0; i < 2; i++) {
             this.b[i] = new LinearLayout(context);
             this.b[i].setOrientation(0);
-            this.a.addView(this.b[i], n6f.p(-1, -2, 1.0f, 119));
+            this.a.addView(this.b[i], o6f.p(-1, -2, 1.0f, 119));
             this.c[i] = new an(context);
             this.c[i].setTypeface(bm.o());
             this.c[i].setTextSize(1, 16.0f);
             r1c.X(this.c[i], p0c.A6, k0cVar);
-            this.b[i].addView(this.c[i], n6f.t(-2, -2, 80, 0, 0, 5, 0));
+            this.b[i].addView(this.c[i], o6f.t(-2, -2, 80, 0, 0, 5, 0));
             this.d[i] = new an(context);
             this.d[i].setTextSize(1, 11.5f);
             r1c.X(this.d[i], p0c.s6, k0cVar);
-            this.b[i].addView(this.d[i], n6f.r(-2, -2, 80));
+            this.b[i].addView(this.d[i], o6f.r(-2, -2, 80));
         }
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 13.0f);
         r1c.X(textView, p0c.s6, k0cVar);
-        addView(textView, n6f.t(-1, -2, 55, 22, 5, 22, 9));
+        addView(textView, o6f.t(-1, -2, 55, 22, 5, 22, 9));
         DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
         decimalFormatSymbols.setDecimalSeparator('.');
         DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);

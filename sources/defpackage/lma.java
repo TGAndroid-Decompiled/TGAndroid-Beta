@@ -37,9 +37,9 @@ public abstract class lma extends AbstractSet {
                 }
                 return z;
             case 1:
-                return xjf.a(this, collection);
+                return yjf.a(this, collection);
             default:
-                return ekf.a(this, collection);
+                return fkf.a(this, collection);
         }
     }
 

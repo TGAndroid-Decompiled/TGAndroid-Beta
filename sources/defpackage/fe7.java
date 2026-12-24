@@ -140,7 +140,7 @@ public class fe7 extends Dialog implements tw7 {
         ae7 ae7Var = new ae7(this, context, k0cVar);
         this.G = ae7Var;
         ae7Var.setClipToPadding(false);
-        ud7Var.addView(ae7Var, n6f.e(-1, -1, 119));
+        ud7Var.addView(ae7Var, o6f.e(-1, -1, 119));
         zd3 zd3Var = new zd3(this);
         WeakHashMap weakHashMap = cvc.a;
         uuc.i(ud7Var, zd3Var);
@@ -180,10 +180,10 @@ public class fe7 extends Dialog implements tw7 {
         be7Var.setAdapter(mn2Var);
         be7Var.setVerticalScrollBarEnabled(false);
         be7Var.setOverScrollMode(2);
-        ae7Var.addView(be7Var, n6f.c(-2.0f, -1));
+        ae7Var.addView(be7Var, o6f.c(-2.0f, -1));
         ud7 ud7Var2 = new ud7(this, context, (byte) 0);
         this.H = ud7Var2;
-        ud7Var.addView(ud7Var2, n6f.c(-1.0f, -1));
+        ud7Var.addView(ud7Var2, o6f.c(-1.0f, -1));
         this.a0 = new vd7(this, ud7Var2, i);
     }
 
@@ -210,8 +210,8 @@ public class fe7 extends Dialog implements tw7 {
             this.e0.setHint(wi6.M0(2131754436, null));
             this.e0.setBubbleOffset(bm.M(-25.0f));
             this.e0.setMiniBubblesOffset(bm.M(2.0f));
-            this.G.addView(this.d0, n6f.d(-2, 300.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-            this.d0.addView(this.e0, n6f.d(-1, 116.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.G.addView(this.d0, o6f.d(-2, 300.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.d0.addView(this.e0, o6f.d(-1, 116.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
             this.e0.setScaleY(0.4f);
             this.e0.setScaleX(0.4f);
             this.e0.setAlpha(0.0f);
@@ -589,7 +589,7 @@ public class fe7 extends Dialog implements tw7 {
         g16Var.T(this.k0, v7e.k(k0cVar), false);
         ViewGroup viewGroup = g16Var.H;
         this.Z = viewGroup;
-        this.G.addView(viewGroup, n6f.c(-2.0f, -2));
+        this.G.addView(viewGroup, o6f.c(-2.0f, -2));
     }
 
     public final void r(ArrayList arrayList) {

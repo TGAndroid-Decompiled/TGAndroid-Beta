@@ -55,7 +55,7 @@ public final class oh3 {
 
     public oh3(String str, String str2) {
         this.a = (byte) 1;
-        raf.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        saf.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
         this.b = str;
         this.c = (str2 == null || str2.length() <= 0) ? null : str2;
     }

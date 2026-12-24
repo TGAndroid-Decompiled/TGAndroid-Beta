@@ -72,7 +72,7 @@ public final class g5b {
                                 rectF.bottom = rectF.top + l5bVar.getHeight();
                                 bm.F2(l5bVar);
                                 int childCount = h5bVar.getChildCount();
-                                h5bVar.addView(l5bVar, n6f.e(64, 64, 17));
+                                h5bVar.addView(l5bVar, o6f.e(64, 64, 17));
                                 h5bVar.w.add(Integer.valueOf(i3));
                                 h5bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
                                 h5bVar.y.put(Integer.valueOf(childCount), rectF);

@@ -43,7 +43,7 @@ public final class m9 extends sz0 implements j05 {
             h05 h05Var = (h05) obj;
             l9 l9Var = new l9(context, h05Var);
             l9Var.a.setOnClickListener(new c0(this, context, h05Var, (byte) 1));
-            linearLayout.addView(l9Var, n6f.o(-1, -2));
+            linearLayout.addView(l9Var, o6f.o(-1, -2));
             this.P1.put(h05Var.b, l9Var);
         }
         c(arrayList);

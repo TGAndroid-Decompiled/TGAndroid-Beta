@@ -220,7 +220,7 @@ public final class zc3 implements g50 {
                 } else {
                     z = false;
                 }
-                uaf.f(z);
+                vaf.f(z);
                 if (xzaVar.b != f) {
                     xzaVar.b = f;
                     xzaVar.h = true;
@@ -231,7 +231,7 @@ public final class zc3 implements g50 {
                 } else {
                     z2 = false;
                 }
-                uaf.f(z2);
+                vaf.f(z2);
                 if (xzaVar.c != f2) {
                     xzaVar.c = f2;
                     xzaVar.h = true;
@@ -295,14 +295,14 @@ public final class zc3 implements g50 {
         int i4 = is4Var2.Q;
         int i5 = -1;
         if ("audio/raw".equals(str)) {
-            uaf.f(spc.N(i4));
+            vaf.f(spc.N(i4));
             int u = spc.u(i4) * i3;
             ?? dv5Var = new dv5(4);
             dv5Var.d(this.g);
             dv5Var.c(this.e);
             w30[] w30VarArr = (w30[]) this.b.b;
             int length = w30VarArr.length;
-            i9f.a(length, w30VarArr);
+            j9f.a(length, w30VarArr);
             dv5Var.e(length);
             System.arraycopy(w30VarArr, 0, dv5Var.a, dv5Var.b, length);
             dv5Var.b += length;
@@ -324,7 +324,7 @@ public final class zc3 implements g50 {
                         w30 w30Var = (w30) gk9Var.get(i8);
                         s30 e = w30Var.e(s30Var);
                         if (w30Var.isActive()) {
-                            uaf.p(!e.equals(s30.e));
+                            vaf.p(!e.equals(s30.e));
                             s30Var = e;
                         }
                     }
@@ -484,7 +484,7 @@ public final class zc3 implements g50 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         return spc.b0(bufferSizeInFrames, 1000000L, b, RoundingMode.DOWN);
     }
 

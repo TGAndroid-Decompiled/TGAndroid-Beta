@@ -5,14 +5,14 @@ import android.os.Build;
 import android.os.Trace;
 import android.util.Log;
 public abstract class okc {
-    public static final ogf a;
+    public static final pgf a;
     public static final up6 b;
 
     static {
-        cgf.a("TypefaceCompat static init");
+        dgf.a("TypefaceCompat static init");
         int i = Build.VERSION.SDK_INT;
         if (i >= 29) {
-            a = new ogf();
+            a = new pgf();
         } else if (i >= 28) {
             a = new rkc();
         } else if (i >= 26) {
@@ -22,10 +22,10 @@ public abstract class okc {
                 if (qkc.c == null) {
                     Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
                 } else {
-                    a = new ogf();
+                    a = new pgf();
                 }
             }
-            a = new ogf();
+            a = new pgf();
         }
         b = new up6(16);
         Trace.endSection();

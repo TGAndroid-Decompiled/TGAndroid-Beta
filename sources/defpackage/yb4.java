@@ -78,7 +78,7 @@ public final class yb4 extends FrameLayout implements tw7, h0c {
         } else {
             f2 = 22.0f;
         }
-        addView(textView, n6f.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -104,7 +104,7 @@ public final class yb4 extends FrameLayout implements tw7, h0c {
         } else {
             f4 = 100.0f;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i4, f3, 35.0f, f4, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i4, f3, 35.0f, f4, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.setAspectFit(true);
@@ -121,18 +121,18 @@ public final class yb4 extends FrameLayout implements tw7, h0c {
         } else {
             f6 = 0.0f;
         }
-        addView(mf0Var, n6f.d(48, 48.0f, i5, f5, 8.0f, f6, 0.0f));
+        addView(mf0Var, o6f.d(48, 48.0f, i5, f5, 8.0f, f6, 0.0f));
         w69 w69Var = new w69(context);
         this.f = w69Var;
         w69Var.setText(wi6.M0(2131754479, null));
         r1c.X(w69Var, p0c.Bi, null);
-        addView(w69Var, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+        addView(w69Var, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
         TextView textView3 = new TextView(context);
         this.h = textView3;
         textView3.setGravity(17);
         xu2.s(textView3, p0c.Ai, null, 1, 14.0f);
         textView3.setText(wi6.M0(2131744336, null));
-        addView(textView3, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+        addView(textView3, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
         cv8 cv8Var = new cv8(bm.M(4.0f), k0cVar, context, false);
         this.n = cv8Var;
         cv8Var.setIcon(2131624314);
@@ -149,7 +149,7 @@ public final class yb4 extends FrameLayout implements tw7, h0c {
             cv8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         } catch (Exception unused) {
         }
-        addView(this.n, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 10.0f, 0.0f));
+        addView(this.n, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 10.0f, 0.0f));
         updateColors();
     }
 

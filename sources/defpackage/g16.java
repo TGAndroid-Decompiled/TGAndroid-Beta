@@ -226,7 +226,7 @@ public final class g16 {
         LinearLayout linearLayout = new LinearLayout(context);
         nl3Var.addView(linearLayout);
         linearLayout.setOrientation(1);
-        g16Var.r(nl3Var, n6f.o(-1, -2));
+        g16Var.r(nl3Var, o6f.o(-1, -2));
         float f = 0.12f;
         float f2 = 18.0f;
         if (z && runnable != null) {
@@ -237,7 +237,7 @@ public final class g16 {
             c8Var.i(0.12f, i);
             c8Var.k(wi6.M0(2131744266, null), 2131231777, null);
             c8Var.setOnClickListener(new xn3(runnable, (byte) 5));
-            linearLayout.addView(c8Var, n6f.o(-1, -2));
+            linearLayout.addView(c8Var, o6f.o(-1, -2));
         }
         ArrayList arrayList2 = nhbVar.h;
         int size = arrayList2.size();
@@ -275,7 +275,7 @@ public final class g16 {
                     cqcVar.a(shbVar);
                 }
             });
-            linearLayout.addView(c8Var2, n6f.o(-1, -2));
+            linearLayout.addView(c8Var2, o6f.o(-1, -2));
             f2 = f3;
             f = 0.12f;
         }
@@ -900,7 +900,7 @@ public final class g16 {
         if (num != null) {
             l8Var.setColor(num.intValue());
         }
-        r(l8Var, n6f.o(-1, 8));
+        r(l8Var, o6f.o(-1, 8));
     }
 
     public final void l(int i, CharSequence charSequence, Runnable runnable, boolean z) {
@@ -931,7 +931,7 @@ public final class g16 {
         ad0 ad0Var = new ad0((k0c) null);
         ad0Var.k(tLObject);
         mf0Var.g(tLObject, ad0Var);
-        frameLayout.addView(mf0Var, n6f.d(34, 34.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(mf0Var, o6f.d(34, 34.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         r1c.X(textView, p0c.d5, k0cVar);
         textView.setTextSize(1, 16.0f);
@@ -942,13 +942,13 @@ public final class g16 {
         } else if (tLObject instanceof TLRPC.Chat) {
             textView.setText(((TLRPC.Chat) tLObject).title);
         }
-        TextView m = vu8.m(frameLayout, textView, n6f.d(-2, -2.0f, 55, 59.0f, 6.0f, 16.0f, 0.0f), context);
+        TextView m = vu8.m(frameLayout, textView, o6f.d(-2, -2.0f, 55, 59.0f, 6.0f, 16.0f, 0.0f), context);
         r1c.X(m, p0c.k5, k0cVar);
         m.setTextSize(1, 13.0f);
         m.setText(bm.I2(str, false, bm.M(1.0f), bm.M(0.66f)));
-        frameLayout.addView(m, n6f.d(-2, -2.0f, 55, 59.0f, 27.0f, 16.0f, 0.0f));
+        frameLayout.addView(m, o6f.d(-2, -2.0f, 55, 59.0f, 27.0f, 16.0f, 0.0f));
         frameLayout.setOnClickListener(new v06(this, runnable, (byte) 1));
-        r(frameLayout, n6f.o(-1, 52));
+        r(frameLayout, o6f.o(-1, 52));
     }
 
     public final void o(boolean z) {
@@ -970,7 +970,7 @@ public final class g16 {
             } else {
                 f = -2.0f;
             }
-            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(n6f.z(-1.0f), n6f.z(f));
+            LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(o6f.z(-1.0f), o6f.z(f));
             layoutParams.gravity = 48;
             viewGroup.addView(view, layoutParams);
         }
@@ -991,7 +991,7 @@ public final class g16 {
             i2 = -8;
             i3 = 0;
         }
-        viewGroup2.addView(actionBarPopupWindow$ActionBarPopupWindowLayout2, n6f.t(-1, -2, 48, i3, i2, 0, 0));
+        viewGroup2.addView(actionBarPopupWindow$ActionBarPopupWindowLayout2, o6f.t(-1, -2, 48, i3, i2, 0, 0));
     }
 
     public final void p(int i, int i2, CharSequence charSequence) {
@@ -1006,7 +1006,7 @@ public final class g16 {
         if (i2 > 0) {
             acVar.setMaxWidth(i2);
         }
-        r(acVar, n6f.o(-1, -2));
+        r(acVar, o6f.o(-1, -2));
     }
 
     public final void q(View view) {
@@ -1014,7 +1014,7 @@ public final class g16 {
             return;
         }
         view.setTag(2131296439, 1);
-        r(view, n6f.o(-1, -2));
+        r(view, o6f.o(-1, -2));
     }
 
     public final void r(View view, LinearLayout.LayoutParams layoutParams) {

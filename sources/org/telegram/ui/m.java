@@ -69,7 +69,7 @@ public final class m extends FrameLayout {
         this.d = cc6Var;
         exVar.setLayoutManager(cc6Var);
         exVar.setOnScrollListener(new defpackage.y(this, (byte) 4));
-        addView(exVar, n6f.c(-1.0f, -1));
+        addView(exVar, o6f.c(-1.0f, -1));
         ?? o32Var = new o32(getContext());
         this.e = o32Var;
         o32Var.setShouldWaitWebViewScroll(true);
@@ -143,7 +143,7 @@ public final class m extends FrameLayout {
         lVar.setWebViewProgressListener(new dx(this, (byte) 0));
         lVar.setDelegate(new gx(this));
         lVar.setWebViewScrollListener(new vx9(this, (byte) 7));
-        o32Var.addView(lVar, n6f.c(-1.0f, -1));
+        o32Var.addView(lVar, o6f.c(-1.0f, -1));
         o32Var.setScrollEndListener(new Runnable(this) {
             public final m b;
 
@@ -272,7 +272,7 @@ public final class m extends FrameLayout {
             }
         });
         o32Var.setTopActionBarOffsetY(bm.M(56.0f) + bm.m);
-        addView((View) o32Var, n6f.c(-1.0f, -1));
+        addView((View) o32Var, o6f.c(-1.0f, -1));
         a();
         setType(0);
     }

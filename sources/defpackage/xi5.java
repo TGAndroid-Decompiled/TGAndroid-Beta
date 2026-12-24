@@ -406,7 +406,7 @@ public class xi5 extends FrameLayout implements h0c {
         } else {
             f2 = 0.0f;
         }
-        addView(mf0Var, n6f.d(46, 46.0f, i10, f, 6.0f, f2, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, i10, f, 6.0f, f2, 0.0f));
         ti5 ti5Var = new ti5(this, context);
         this.y = ti5Var;
         ti5Var.setSize(bm.M(26.0f));
@@ -429,7 +429,7 @@ public class xi5 extends FrameLayout implements h0c {
         } else {
             f4 = 0.0f;
         }
-        addView(ti5Var, n6f.d(46, 46.0f, i11, f3, 6.0f, f4, 0.0f));
+        addView(ti5Var, o6f.d(46, 46.0f, i11, f3, 6.0f, f4, 0.0f));
         bm.X3(ti5Var, false, 1.0f, true, false);
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
@@ -460,7 +460,7 @@ public class xi5 extends FrameLayout implements h0c {
         } else {
             f6 = 54.0f;
         }
-        addView(xxaVar, n6f.d(-1, 20.0f, i12, f5, 10.0f, f6, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, i12, f5, 10.0f, f6, 0.0f));
         this.r = new om(bm.M(20.0f), 9, xxaVar, false);
         this.s = new om(bm.M(20.0f), 9, xxaVar, false);
         Drawable drawable = context.getResources().getDrawable(2131232841);
@@ -502,7 +502,7 @@ public class xi5 extends FrameLayout implements h0c {
                 } else {
                     f10 = 54.0f;
                 }
-                addView(xxaVar3, n6f.d(-1, -2.0f, i14, f9, 32.0f, f10, 0.0f));
+                addView(xxaVar3, o6f.d(-1, -2.0f, i14, f9, 32.0f, f10, 0.0f));
             } else {
                 if (i13 == 0) {
                     r1c.W(this.d[i13], p0c.Yg, null);
@@ -536,7 +536,7 @@ public class xi5 extends FrameLayout implements h0c {
                 } else {
                     f8 = 54.0f;
                 }
-                addView(xxaVar4, n6f.d(-1, 20.0f, i15, f7, 32.0f, f8, 0.0f));
+                addView(xxaVar4, o6f.d(-1, 20.0f, i15, f7, 32.0f, f8, 0.0f));
             }
             i13++;
         }
@@ -551,7 +551,7 @@ public class xi5 extends FrameLayout implements h0c {
         } else {
             i5 = 3;
         }
-        addView(xxaVar5, n6f.d(-1, 60.0f, i5 | 48, 14.0f, 32.0f, 14.0f, 0.0f));
+        addView(xxaVar5, o6f.d(-1, 60.0f, i5 | 48, 14.0f, 32.0f, 14.0f, 0.0f));
         cd9 cd9Var = new cd9(2131624334, bm.M(34.0f), bm.M(32.0f), true, null);
         this.h = cd9Var;
         this.n = new cd9(2131624046, bm.M(34.0f), bm.M(32.0f), true, null);
@@ -571,7 +571,7 @@ public class xi5 extends FrameLayout implements h0c {
         } else {
             i6 = 5;
         }
-        addView((View) imageView, n6f.d(48, -1.0f, i6 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+        addView((View) imageView, o6f.d(48, -1.0f, i6 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
         imageView.setOnClickListener(new uf5(this, (byte) 6));
         this.a = new wi5(bm.M(26.0f), bm.M(29.0f));
         setWillNotDraw(false);

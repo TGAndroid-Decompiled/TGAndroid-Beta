@@ -27,14 +27,14 @@ public final class oba extends FrameLayout {
         } else {
             i = 17;
         }
-        addView(i2, n6f.e(-2, -2, i));
+        addView(i2, o6f.e(-2, -2, i));
         ?? imageView = new ImageView(context);
         this.b = imageView;
         imageView.f(2131624314, 20, 20, null);
         int i3 = p0c.Ff;
         k0c k0cVar = jcaVar.a1;
         r1c.s(imageView, i3, k0cVar, PorterDuff.Mode.SRC_ATOP);
-        i2.addView((View) imageView, n6f.o(20, 20));
+        i2.addView((View) imageView, o6f.o(20, 20));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, i3, k0cVar);
@@ -44,13 +44,13 @@ public final class oba extends FrameLayout {
         textView.setLines(1);
         textView.setMaxLines(1);
         textView.setSingleLine(true);
-        i2.addView(textView, n6f.r(-2, -2, 17));
+        i2.addView(textView, o6f.r(-2, -2, 17));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setImageResource(2131232110);
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(imageView2, p0c.Hf, k0cVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView2, n6f.e(24, 24, 21));
+        addView(imageView2, o6f.e(24, 24, 21));
     }
 
     public final void a(String str, boolean z) {

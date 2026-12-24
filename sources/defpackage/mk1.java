@@ -26,7 +26,7 @@ public final class mk1 extends FrameLayout {
         pmcVar.g3.r = false;
         pmcVar.setCaptureSectionsDecoratorAllowed(true);
         pmcVar.setOverScrollMode(0);
-        addView(pmcVar, n6f.c(-1.0f, -1));
+        addView(pmcVar, o6f.c(-1.0f, -1));
         pmcVar.setOnScrollListener(new lk1(this, beVar, (byte) 0));
         x45 x45Var = ok1Var.y.d1;
         if (x45Var != null) {

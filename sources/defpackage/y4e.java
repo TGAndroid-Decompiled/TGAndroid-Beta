@@ -98,7 +98,7 @@ public final class y4e implements Runnable {
                             }
                         }
                     } else {
-                        throw new IllegalStateException(pjf.a("Future was expected to be done: %s", d6eVar));
+                        throw new IllegalStateException(qjf.a("Future was expected to be done: %s", d6eVar));
                     }
                 } catch (ExecutionException e) {
                     c88Var.c(e.getCause());
@@ -228,7 +228,7 @@ public final class y4e implements Runnable {
                     while (i3 < size2) {
                         Object obj6 = arrayList2.get(i3);
                         i3++;
-                        pdf.e(newSerializer, (rva) obj6);
+                        qdf.e(newSerializer, (rva) obj6);
                         i2 = i2;
                     }
                     int i4 = i2;
@@ -280,7 +280,7 @@ public final class y4e implements Runnable {
                 try {
                     ShortcutInfoCompatSaverImpl.f((File) this.b);
                     ShortcutInfoCompatSaverImpl.f(shortcutInfoCompatSaverImpl2.g);
-                    ptVar.putAll(pdf.b(shortcutInfoCompatSaverImpl2.f, shortcutInfoCompatSaverImpl2.a));
+                    ptVar.putAll(qdf.b(shortcutInfoCompatSaverImpl2.f, shortcutInfoCompatSaverImpl2.a));
                     shortcutInfoCompatSaverImpl2.e(new ArrayList(ptVar.values()));
                     return;
                 } catch (Exception e7) {
@@ -310,7 +310,7 @@ public final class y4e implements Runnable {
                         }
                     } catch (IOException | OutOfMemoryError | RuntimeException e8) {
                         Log.wtf("ShortcutInfoCompatSaver", "Unable to write bitmap to file", e8);
-                        gic.h(o40.j("Unable to write bitmap to file ", str), e8);
+                        xhc.h(o40.j("Unable to write bitmap to file ", str), e8);
                         return;
                     }
                 }
@@ -357,7 +357,7 @@ public final class y4e implements Runnable {
                 kv2 kv2Var2 = gmdVar.b;
                 if (kv2Var2.d()) {
                     pmd pmdVar = gmdVar.c;
-                    raf.h(pmdVar);
+                    saf.h(pmdVar);
                     kv2 kv2Var3 = pmdVar.c;
                     if (!kv2Var3.d()) {
                         Log.wtf("SignInCoordinator", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(kv2Var3)), new Exception());
@@ -504,7 +504,7 @@ public final class y4e implements Runnable {
                 if (decrementAndGet < 0) {
                     z8 = false;
                 }
-                raf.k(z8);
+                saf.k(z8);
                 if (decrementAndGet == 0) {
                     it2Var.e();
                     ((AtomicBoolean) it2Var.c).set(false);

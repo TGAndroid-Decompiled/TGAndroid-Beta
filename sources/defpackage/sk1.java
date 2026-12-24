@@ -186,14 +186,14 @@ public final class sk1 extends bwa implements h0c {
         joVar.setTextSize(bm.M(32.0f));
         joVar.setGravity(17);
         this.x0 = new RelativeSizeSpan(0.6770833f);
-        u1Var.addView(joVar, n6f.t(-1, 38, 49, 22, 15, 22, 0));
+        u1Var.addView(joVar, o6f.t(-1, 38, 49, 22, 15, 22, 0));
         jo joVar2 = new jo(activity, true, true, true);
         this.z0 = joVar2;
         joVar2.setGravity(17);
         int i4 = p0c.s6;
         r1c.U(joVar2, i4, k0cVar);
         joVar2.setTextSize(bm.M(14.0f));
-        u1Var.addView(joVar2, n6f.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
+        u1Var.addView(joVar2, o6f.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
         l61 l61Var = new l61(k0cVar, activity, true);
         l61Var.setRoundRadius(24);
         this.A0 = l61Var;
@@ -201,7 +201,7 @@ public final class sk1 extends bwa implements h0c {
         l61Var.i(wi6.M0(2131748013, null), false, true);
         l61Var.setVisibility(8);
         l61Var.setOnClickListener(new cd1(this, pdbVar, (byte) 3));
-        u1Var.addView(l61Var, n6f.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
+        u1Var.addView(l61Var, o6f.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
         u1 u1Var2 = new u1((byte) 4, activity, false);
         this.C0 = u1Var2;
         u1Var2.setOrientation(1);
@@ -214,13 +214,13 @@ public final class sk1 extends bwa implements h0c {
         joVar3.setTextSize(bm.M(32.0f));
         joVar3.setGravity(17);
         new RelativeSizeSpan(0.6770833f);
-        u1Var2.addView(joVar3, n6f.t(-1, 38, 49, 22, 15, 22, 0));
+        u1Var2.addView(joVar3, o6f.t(-1, 38, 49, 22, 15, 22, 0));
         jo joVar4 = new jo(activity, true, true, true);
         this.F0 = joVar4;
         joVar4.setGravity(17);
         r1c.U(joVar4, i4, k0cVar);
         joVar4.setTextSize(bm.M(14.0f));
-        u1Var2.addView(joVar4, n6f.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
+        u1Var2.addView(joVar4, o6f.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
         bu0 bu0Var = new bu0((byte) 1, activity, this);
         this.K0 = bu0Var;
         bu0Var.setVisibility(8);
@@ -249,11 +249,11 @@ public final class sk1 extends bwa implements h0c {
         ImageView imageView = new ImageView(activity);
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         imageView.setImageResource(2131232790);
-        linearLayout.addView(imageView, n6f.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
-        linearLayout.addView(cu0Var, n6f.p(-1, -2, 1.0f, 119));
+        linearLayout.addView(imageView, o6f.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
+        linearLayout.addView(cu0Var, o6f.p(-1, -2, 1.0f, 119));
         bu0Var.e(cu0Var);
-        bu0Var.addView(linearLayout, n6f.e(-1, -2, 48));
-        u1Var2.addView(bu0Var, n6f.t(-1, -2, 1, 18, 14, 18, 2));
+        bu0Var.addView(linearLayout, o6f.e(-1, -2, 48));
+        u1Var2.addView(bu0Var, o6f.t(-1, -2, 1, 18, 14, 18, 2));
         LinearLayout linearLayout2 = new LinearLayout(activity);
         this.I0 = linearLayout2;
         linearLayout2.setOrientation(0);
@@ -270,12 +270,12 @@ public final class sk1 extends bwa implements h0c {
         l61Var3.setEnabled(false);
         l61Var3.i(wi6.M0(2131748036, null), false, true);
         l61Var3.setOnClickListener(new di(this, i, j, activity));
-        linearLayout2.addView((View) l61Var2, n6f.p(-1, 48, 1.0f, 119));
+        linearLayout2.addView((View) l61Var2, o6f.p(-1, 48, 1.0f, 119));
         if (bf2.V(M05)) {
-            linearLayout2.addView(new Space(activity), n6f.p(8, 48, 0.0f, 119));
-            linearLayout2.addView(l61Var3, n6f.p(-1, 48, 1.0f, 119));
+            linearLayout2.addView(new Space(activity), o6f.p(8, 48, 0.0f, 119));
+            linearLayout2.addView(l61Var3, o6f.p(-1, 48, 1.0f, 119));
         }
-        u1Var2.addView(linearLayout2, n6f.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
+        u1Var2.addView(linearLayout2, o6f.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
         cu0Var.setOnEditorActionListener(new cg(this, pdbVar, (byte) 1));
         this.f1 = new xj1(this, i, (byte) 2);
         pmc pmcVar = new pmc(pdbVar, new c(this, (byte) 24), new vj1(this), new yn0(this, (byte) 22));
@@ -290,7 +290,7 @@ public final class sk1 extends bwa implements h0c {
         v(pmcVar, new vj1(this));
         y(ok1Var, ok1Var.b, new yn0((byte) 21));
         z(ok1Var.d);
-        ok1Var.d.setLayoutParams(n6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        ok1Var.d.setLayoutParams(o6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         if (x45Var != null) {
             x45Var.b(pmcVar);
         }
@@ -298,7 +298,7 @@ public final class sk1 extends bwa implements h0c {
         FrameLayout frameLayout = new FrameLayout(activity);
         this.Y0 = frameLayout;
         r1c.h(p0c.U6, k0cVar, frameLayout);
-        frameLayout.addView(k, n6f.e(-2, -2, 17));
+        frameLayout.addView(k, o6f.e(-2, -2, 17));
         ?? imageView2 = new ImageView(activity);
         imageView2.setAutoRepeat(true);
         imageView2.f(2131624227, 120, 120, null);
@@ -318,10 +318,10 @@ public final class sk1 extends bwa implements h0c {
         textView2.setTag(Integer.valueOf(i6));
         textView2.setText(wi6.M0(2131748445, null));
         textView2.setGravity(1);
-        k.addView((View) imageView2, n6f.t(120, 120, 1, 0, 0, 0, 20));
-        k.addView(textView, n6f.t(-2, -2, 1, 0, 0, 0, 10));
-        k.addView(textView2, n6f.r(-2, -2, 1));
-        addView(frameLayout, n6f.e(-1, -1, 119));
+        k.addView((View) imageView2, o6f.t(120, 120, 1, 0, 0, 0, 20));
+        k.addView(textView, o6f.t(-2, -2, 1, 0, 0, 0, 10));
+        k.addView(textView2, o6f.r(-2, -2, 1));
+        addView(frameLayout, o6f.e(-1, -1, 119));
     }
 
     public static ry0 J(k0c k0cVar, Context context, boolean z) {
@@ -347,7 +347,7 @@ public final class sk1 extends bwa implements h0c {
         n1c M2 = r1c.M(i11);
         imageView.setBackground(I);
         r1c.j(imageView, I, M2, null, k0cVar);
-        i10.addView(imageView, n6f.t(80, 80, 1, 0, 16, 0, 16));
+        i10.addView(imageView, o6f.t(80, 80, 1, 0, 16, 0, 16));
         TextView textView = new TextView(context);
         textView.setGravity(17);
         xu2.r(textView, 1, 20.0f);
@@ -359,7 +359,7 @@ public final class sk1 extends bwa implements h0c {
             i = 2131748051;
         }
         textView.setText(wi6.M0(i, null));
-        i10.addView(textView, n6f.k(8.0f, 0.0f, 8.0f, 25.0f, -1, -2));
+        i10.addView(textView, o6f.k(8.0f, 0.0f, 8.0f, 25.0f, -1, -2));
         if (z) {
             i2 = 2131753022;
         } else {
@@ -371,7 +371,7 @@ public final class sk1 extends bwa implements h0c {
         } else {
             i3 = 2131748059;
         }
-        i10.addView(new b6(context, 2131232102, M0, wi6.M0(i3, null), k0cVar), n6f.t(-1, -2, 49, 8, 0, 8, 16));
+        i10.addView(new b6(context, 2131232102, M0, wi6.M0(i3, null), k0cVar), o6f.t(-1, -2, 49, 8, 0, 8, 16));
         if (z) {
             i4 = 2131753020;
         } else {
@@ -383,7 +383,7 @@ public final class sk1 extends bwa implements h0c {
         } else {
             i5 = 2131748057;
         }
-        i10.addView(new b6(context, 2131231826, M02, wi6.M0(i5, null), k0cVar), n6f.t(-1, -2, 49, 8, 0, 8, 16));
+        i10.addView(new b6(context, 2131231826, M02, wi6.M0(i5, null), k0cVar), o6f.t(-1, -2, 49, 8, 0, 8, 16));
         if (z) {
             i6 = 2131753018;
         } else {
@@ -395,10 +395,10 @@ public final class sk1 extends bwa implements h0c {
         } else {
             i7 = 2131748055;
         }
-        i10.addView(new b6(context, 2131231836, M03, wi6.M0(i7, null), k0cVar), n6f.t(-1, -2, 49, 8, 0, 8, 16));
+        i10.addView(new b6(context, 2131231836, M03, wi6.M0(i7, null), k0cVar), o6f.t(-1, -2, 49, 8, 0, 8, 16));
         View view = new View(context);
         r1c.h(p0c.X6, k0cVar, view);
-        i10.addView(view, n6f.n(1.0f / bm.p, -1, 55, 12, 0, 12, 0));
+        i10.addView(view, o6f.n(1.0f / bm.p, -1, 55, 12, 0, 12, 0));
         an anVar = new an(context);
         anVar.setGravity(17);
         anVar.setTextSize(1, 20.0f);
@@ -418,7 +418,7 @@ public final class sk1 extends bwa implements h0c {
             i8 = 2131748052;
         }
         anVar.setText(bm.K2(wi6.M0(i8, null), spannableString, "💎"));
-        i10.addView(anVar, n6f.k(8.0f, 20.0f, 8.0f, 0.0f, -1, -2));
+        i10.addView(anVar, o6f.k(8.0f, 20.0f, 8.0f, 0.0f, -1, -2));
         ud6 ud6Var = new ud6(context, k0cVar);
         ud6Var.setGravity(17);
         ud6Var.setTextSize(1, 14.0f);
@@ -430,11 +430,11 @@ public final class sk1 extends bwa implements h0c {
             i9 = 2131748053;
         }
         ud6Var.setText(bm.c4(bm.W2(wi6.M0(i9, null)), new ync((byte) 8, context, z)));
-        i10.addView(ud6Var, n6f.k(28.0f, 9.0f, 28.0f, 0.0f, -1, -2));
+        i10.addView(ud6Var, o6f.k(28.0f, 9.0f, 28.0f, 0.0f, -1, -2));
         l61 i13 = m0c.i(24, k0cVar, context, true);
         i13.i(wi6.M0(2131749220, null), false, true);
         i13.setOnClickListener(new lh(g, (byte) 2));
-        i10.addView(i13, n6f.t(-1, 48, 55, 10, 25, 10, 14));
+        i10.addView(i13, o6f.t(-1, 48, 55, 10, 25, 10, 14));
         g.N = i10;
         return g;
     }
@@ -556,7 +556,7 @@ public final class sk1 extends bwa implements h0c {
             spannableStringBuilder.setSpan(new RelativeSizeSpan(1.3333334f), 0, indexOf, 33);
         }
         textView.setText(spannableStringBuilder);
-        i3.addView(textView, n6f.t(-1, -2, 49, 0, 24, 0, 6));
+        i3.addView(textView, o6f.t(-1, -2, 49, 0, 24, 0, 6));
         TextView textView2 = new TextView(context);
         textView2.setGravity(17);
         textView2.setTextSize(1, 13.0f);
@@ -574,13 +574,13 @@ public final class sk1 extends bwa implements h0c {
             r1c.X(textView2, p0c.k7, k0cVar);
             textView2.setText(TextUtils.concat(textView2.getText(), " — ", wi6.M0(2131748021, null)));
         }
-        i3.addView(textView2, n6f.t(-1, -2, 49, 0, 0, 0, 0));
+        i3.addView(textView2, o6f.t(-1, -2, 49, 0, 0, 0, 0));
         TextView textView3 = new TextView(context);
         textView3.setGravity(17);
         vu8.w(textView3, 1, 14.0f);
         r1c.X(textView3, p0c.A6, k0cVar);
         textView3.setText(M0);
-        i3.addView(textView3, n6f.t(-1, -2, 49, 0, 27, 0, 0));
+        i3.addView(textView3, o6f.t(-1, -2, 49, 0, 27, 0, 0));
         if (broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionProceeds) {
             FrameLayout frameLayout = new FrameLayout(context);
             int M = bm.M(28.0f);
@@ -609,14 +609,14 @@ public final class sk1 extends bwa implements h0c {
             ad0 ad0Var = new ad0((k0c) null);
             ad0Var.k(chat);
             mf0Var.g(chat, ad0Var);
-            frameLayout.addView(mf0Var, n6f.e(28, 28, 51));
+            frameLayout.addView(mf0Var, o6f.e(28, 28, 51));
             TextView textView4 = new TextView(context);
             r1c.X(textView4, p0c.d5, k0cVar);
             textView4.setTextSize(1, 13.0f);
             textView4.setSingleLine();
             textView4.setText(r);
-            frameLayout.addView(textView4, n6f.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
-            i3.addView(frameLayout, n6f.t(-2, 28, 1, 42, 10, 42, 0));
+            frameLayout.addView(textView4, o6f.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
+            i3.addView(frameLayout, o6f.t(-2, 28, 1, 42, 10, 42, 0));
         }
         l61 i5 = m0c.i(24, k0cVar, context, true);
         if (z3) {
@@ -624,14 +624,14 @@ public final class sk1 extends bwa implements h0c {
             if ((tL_broadcastRevenueTransactionWithdrawal2.flags & 2) != 0) {
                 i5.i(wi6.M0(2131748022, null), false, true);
                 i5.setOnClickListener(new cd1(context, tL_broadcastRevenueTransactionWithdrawal2, (byte) 4));
-                i3.addView(i5, n6f.t(-1, 48, 55, 18, 30, 18, 14));
+                i3.addView(i5, o6f.t(-1, 48, 55, 18, 30, 18, 14));
                 g.N = i3;
                 g.show();
             }
         }
         i5.i(wi6.M0(2131747424, null), false, true);
         i5.setOnClickListener(new lh(g, (byte) 3));
-        i3.addView(i5, n6f.t(-1, 48, 55, 18, 30, 18, 14));
+        i3.addView(i5, o6f.t(-1, 48, 55, 18, 30, 18, 14));
         g.N = i3;
         g.show();
     }

@@ -1,41 +1,45 @@
 package defpackage;
-public final class jqf {
-    public Object a;
-    public kxf b;
-    public hzf c;
-    public boolean d;
 
-    public final void a(Object obj) {
-        this.d = true;
-        kxf kxfVar = this.b;
-        if (kxfVar != null) {
-            wvf wvfVar = kxfVar.b;
-            wvfVar.getClass();
-            if (obj == null) {
-                obj = aof.h;
-            }
-            if (aof.f.d(wvfVar, null, obj)) {
-                aof.d(wvfVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+public final class jqf implements Iterator {
+    public Map.Entry a;
+    public final Iterator b;
+
+    public jqf(ajf ajfVar, Iterator it) {
+        this.b = it;
     }
 
-    public final void finalize() {
-        hzf hzfVar;
-        kxf kxfVar = this.b;
-        if (kxfVar != null) {
-            wvf wvfVar = kxfVar.b;
-            if (!wvfVar.isDone()) {
-                if (aof.f.d(wvfVar, null, new dpe(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    aof.d(wvfVar);
-                }
-            }
+    @Override
+    public final boolean hasNext() {
+        return this.b.hasNext();
+    }
+
+    @Override
+    public final Object next() {
+        Map.Entry entry = (Map.Entry) this.b.next();
+        this.a = entry;
+        return entry.getKey();
+    }
+
+    @Override
+    public final void remove() {
+        boolean z;
+        Map.Entry entry = this.a;
+        if (entry != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (!this.d && (hzfVar = this.c) != null) {
-            hzfVar.i(null);
+        if (z) {
+            Collection collection = (Collection) entry.getValue();
+            this.b.remove();
+            collection.size();
+            collection.clear();
+            this.a = null;
+            return;
         }
+        cub.b("no calls to next() since the last call to remove()");
     }
 }

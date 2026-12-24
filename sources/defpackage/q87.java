@@ -29,7 +29,7 @@ public final class q87 extends LinearLayout {
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(14.0f));
-        addView(mf0Var, n6f.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
+        addView(mf0Var, o6f.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
         ac acVar = new ac(context, (byte) 26);
         this.b = acVar;
         r1c.X(acVar, p0c.A6, k0cVar);
@@ -38,7 +38,7 @@ public final class q87 extends LinearLayout {
         acVar.setGravity(3);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         acVar.setEllipsize(truncateAt);
-        addView(acVar, n6f.t(-2, -2, 16, 12, 0, 0, 0));
+        addView(acVar, o6f.t(-2, -2, 16, 12, 0, 0, 0));
         TextView textView = new TextView(context);
         this.c = textView;
         r1c.X(textView, p0c.u6, k0cVar);
@@ -46,7 +46,7 @@ public final class q87 extends LinearLayout {
         textView.setSingleLine(true);
         textView.setGravity(3);
         textView.setEllipsize(truncateAt);
-        addView(textView, n6f.t(-2, -2, 16, 12, 0, 8, 0));
+        addView(textView, o6f.t(-2, -2, 16, 12, 0, 8, 0));
     }
 
     public final void a() {

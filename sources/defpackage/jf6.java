@@ -50,7 +50,7 @@ public final class jf6 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
         }
         ArrayDeque arrayDeque = this.f;
         if (!arrayDeque.isEmpty()) {
@@ -87,7 +87,7 @@ public final class jf6 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
         }
         this.f.add(new ga5(new CopyOnWriteArraySet(this.d), i, gf6Var, (byte) 6));
     }
@@ -100,7 +100,7 @@ public final class jf6 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
         }
         synchronized (this.g) {
             this.h = true;

@@ -7,7 +7,7 @@ public class edd {
     public final LinkedHashMap b;
 
     public edd(String str) {
-        if (bff.a(str)) {
+        if (cff.a(str)) {
             this.a = str;
             this.b = new LinkedHashMap();
             return;

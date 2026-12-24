@@ -33,7 +33,7 @@ public final class m7 extends FrameLayout {
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(1);
             linearLayout.setGravity(16);
-            linearLayout.addView(textView, n6f.o(-2, -2));
+            linearLayout.addView(textView, o6f.o(-2, -2));
             TextView textView2 = new TextView(context);
             SpannableStringBuilder append = new SpannableStringBuilder(str).append((CharSequence) " >");
             append.setSpan(new aq3(), append.length() - 1, append.length(), 33);
@@ -41,10 +41,10 @@ public final class m7 extends FrameLayout {
             textView2.setTextSize(1, 13.0f);
             textView2.setTextColor(p0c.p1(0.55f, i));
             textView2.setSingleLine(true);
-            linearLayout.addView(textView2, n6f.k(0.0f, 1.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, n6f.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
+            linearLayout.addView(textView2, o6f.k(0.0f, 1.0f, 0.0f, 0.0f, -2, -2));
+            addView(linearLayout, o6f.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
         } else {
-            addView(textView, n6f.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
+            addView(textView, o6f.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
         }
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.O(1.75f));

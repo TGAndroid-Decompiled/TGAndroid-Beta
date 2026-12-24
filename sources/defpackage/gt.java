@@ -179,8 +179,8 @@ public final class gt extends e implements tw7 {
         bi9Var2.setLayoutManager(cc6Var);
         this.e.z1();
         this.e.setSectionsDrawBackground(true);
-        frameLayout.addView(this.e, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.c, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.e, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.c(-1.0f, -1));
         this.e.setAdapter(this.b);
         this.e.setOnItemClickListener(new u(this, (byte) 4));
         this.e.setOnScrollListener(new y(this, (byte) 2));

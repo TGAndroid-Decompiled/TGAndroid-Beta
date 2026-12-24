@@ -97,7 +97,7 @@ public final class jz2 extends FrameLayout implements mt3 {
             yi2Var.b(-1, i2, p0c.e7);
             yi2Var.setDrawUnchecked(false);
             yi2Var.setDrawBackgroundAsArc(1);
-            addView(yi2Var, n6f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
         }
         setWillNotDraw(false);
     }

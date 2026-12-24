@@ -255,7 +255,7 @@ public final class tg9 extends View implements mo4 {
                 return true;
             }
             return false;
-        } else if (s7f.a(f, f2, f3, f4) <= f5) {
+        } else if (t7f.a(f, f2, f3, f4) <= f5) {
             return true;
         } else {
             return false;
@@ -803,7 +803,7 @@ public final class tg9 extends View implements mo4 {
                 drawable = drawable2;
                 gnVar = gnVar2;
                 b61Var = b61Var4;
-                float min2 = Math.min(1.0f, (f36 * 2.0f) / f74) * Math.min(i8 * 2.4f, s7f.a(pointF4.x, pointF4.y, pointF6.x, pointF6.y) / f74);
+                float min2 = Math.min(1.0f, (f36 * 2.0f) / f74) * Math.min(i8 * 2.4f, t7f.a(pointF4.x, pointF4.y, pointF6.x, pointF6.y) / f74);
                 float f82 = V12 * min2;
                 float f83 = f34 * min2;
                 a(pointF4.x, pointF4.y, d8 - 1.5707963705062866d, f82, this.U0);

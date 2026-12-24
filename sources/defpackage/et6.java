@@ -51,7 +51,7 @@ public final class et6 extends TextView {
         float f2 = this.f;
         float f3 = measuredWidth;
         if (f2 < f3) {
-            f = t7f.a(f2 / bm.M(10.0f), 0.0f, 1.0f);
+            f = u7f.a(f2 / bm.M(10.0f), 0.0f, 1.0f);
         } else {
             f = 0.0f;
         }

@@ -110,7 +110,7 @@ public abstract class ed1 extends ad1 {
             f3 = 0.0f;
         }
         float f7 = f3;
-        addView(imageView, n6f.d(44, 44.0f, i5, 14.0f, f, 0.0f, f2));
+        addView(imageView, o6f.d(44, 44.0f, i5, 14.0f, f, 0.0f, f2));
         ImageView imageView2 = new ImageView(context);
         this.V0 = imageView2;
         zc1 zc1Var = new zc1(5);
@@ -135,7 +135,7 @@ public abstract class ed1 extends ad1 {
         } else {
             f5 = 6.0f;
         }
-        addView(imageView2, n6f.d(44, 44.0f, i6, 0.0f, f4, 10.0f, f5));
+        addView(imageView2, o6f.d(44, 44.0f, i6, 0.0f, f4, 10.0f, f5));
         if (z) {
             i3 = 1;
         } else {
@@ -158,7 +158,7 @@ public abstract class ed1 extends ad1 {
         } else {
             i4 = 80;
         }
-        addView(in5Var, n6f.e(-1, 80, i4 | 5));
+        addView(in5Var, o6f.e(-1, 80, i4 | 5));
         ImageView imageView3 = new ImageView(context);
         this.Z0 = imageView3;
         sc scVar = new sc(context);
@@ -167,9 +167,9 @@ public abstract class ed1 extends ad1 {
         imageView3.setScaleType(scaleType);
         imageView3.setColorFilter(new PorterDuffColorFilter(-1140850689, PorterDuff.Mode.MULTIPLY));
         imageView3.setBackground(p0c.d0(1090519039, 1, bm.M(16.0f)));
-        addView(imageView3, n6f.d(44, 44.0f, 53, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(imageView3, o6f.d(44, 44.0f, 53, 8.0f, 0.0f, 8.0f, 0.0f));
         imageView3.setContentDescription(wi6.M0(2131755003, null));
-        bdf.a(imageView3);
+        cdf.a(imageView3);
         this.f.getEditText().addTextChangedListener(new d7(this, (byte) 3));
         imageView3.setVisibility(8);
         imageView3.setAlpha(0.0f);
@@ -315,7 +315,7 @@ public abstract class ed1 extends ad1 {
                     in5Var2.q(true);
                     this.a1.u(wi6.M0(2131754989, null));
                     this.a1.p(1.0f, ((-imageView.getWidth()) / 2.0f) + bm.M(4.0f));
-                    addView(this.a1, n6f.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
+                    addView(this.a1, o6f.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
                     in5 in5Var3 = this.a1;
                     in5Var3.r0 = new f41(this, in5Var2, (byte) 15);
                     in5Var3.d = 4000L;

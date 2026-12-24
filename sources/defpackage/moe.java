@@ -12,7 +12,7 @@ public final class moe extends yme {
 
     @Override
     public final Object get(int i) {
-        ykf.a(i, this.s);
+        zkf.a(i, this.s);
         Object obj = this.r[i];
         obj.getClass();
         return obj;

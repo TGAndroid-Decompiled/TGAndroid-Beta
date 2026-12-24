@@ -157,7 +157,7 @@ public final class hgd implements View.OnApplyWindowInsetsListener {
                         view.getViewTreeObserver().addOnPreDrawListener(s38Var);
                         view.addOnAttachStateChangeListener(s38Var);
                     } else {
-                        hed.f("view == null");
+                        hed.e("view == null");
                     }
                     this.b = h;
                     if (view.getTag(2131296689) == null) {

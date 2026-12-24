@@ -46,7 +46,7 @@ public final class p20 implements sv3 {
                 k9aVar.setPivotY(bm.M(28.0f));
                 k9aVar.setScaleX(f3);
                 k9aVar.setScaleY(f3);
-                k9aVar.setAlpha(t7f.a(f3, 0.0f, 1.0f));
+                k9aVar.setAlpha(u7f.a(f3, 0.0f, 1.0f));
                 hp4Var.invalidate();
                 return;
             case 5:

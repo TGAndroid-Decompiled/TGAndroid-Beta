@@ -61,6 +61,6 @@ public abstract class ag2 extends FrameLayout {
 
     public void setTabs(nwc nwcVar) {
         this.a = nwcVar;
-        addView(nwcVar, n6f.c(-1.0f, -1));
+        addView(nwcVar, o6f.c(-1.0f, -1));
     }
 }

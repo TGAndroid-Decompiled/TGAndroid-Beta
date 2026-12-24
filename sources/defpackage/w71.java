@@ -49,7 +49,7 @@ public final class w71 extends FrameLayout implements h0c {
         joVar.setText(wi6.M0(2131744297, null));
         joVar.setGravity(17);
         r1c.U(joVar, p0c.A6, null);
-        addView(joVar, n6f.e(-2, 26, 49));
+        addView(joVar, o6f.e(-2, 26, 49));
         for (int i = 0; i < 3; i++) {
             this.b[i] = new TextView(context);
             this.b[i].setTextSize(1, 13.0f);
@@ -73,7 +73,7 @@ public final class w71 extends FrameLayout implements h0c {
             } else {
                 f = -6.0f;
             }
-            addView(view, n6f.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
+            addView(view, o6f.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
         }
         this.d.g(p0c.v0(null, p0c.t8, false), p0c.p1(0.2f, p0c.v0(null, p0c.v6, false)));
         this.d.k(4.0f);

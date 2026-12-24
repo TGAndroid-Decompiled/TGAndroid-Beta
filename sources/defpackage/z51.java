@@ -200,7 +200,7 @@ public final class z51 implements lpc, vd, o03, fib, gf6, bk7, z67, cw2, OnSucce
     @Override
     public final void onSuccess(Object obj) {
         Void r2 = (Void) obj;
-        SharedPreferences.Editor edit = mbf.a((Context) this.c).edit();
+        SharedPreferences.Editor edit = nbf.a((Context) this.c).edit();
         edit.putBoolean("proxy_retention", this.b);
         edit.apply();
     }

@@ -44,11 +44,11 @@ public final class a1 extends FrameLayout {
                 scrollView.setFillViewport(true);
             }
             this.d.addView(x0Var);
-            addView(this.d, n6f.e(-1, -1, 119));
+            addView(this.d, o6f.e(-1, -1, 119));
             return;
         }
         this.d = null;
-        addView(x0Var, n6f.e(-1, -1, 119));
+        addView(x0Var, o6f.e(-1, -1, 119));
     }
 
     public final void a(int i, String str, cqc cqcVar) {
@@ -71,7 +71,7 @@ public final class a1 extends FrameLayout {
         if (x0Var.getOrientation() != 1) {
             i3 = -1;
         }
-        x0Var.addView(z0Var, n6f.p(i2, i3, 1.0f, 119));
+        x0Var.addView(z0Var, o6f.p(i2, i3, 1.0f, 119));
     }
 
     public final void b(TL_aicompose.AiComposeTone aiComposeTone, cqc cqcVar) {
@@ -111,7 +111,7 @@ public final class a1 extends FrameLayout {
         if (x0Var.getOrientation() != 1) {
             i2 = -1;
         }
-        x0Var.addView(z0Var, n6f.p(i, i2, 1.0f, 119));
+        x0Var.addView(z0Var, o6f.p(i, i2, 1.0f, 119));
     }
 
     public final void c(int i, boolean z) {

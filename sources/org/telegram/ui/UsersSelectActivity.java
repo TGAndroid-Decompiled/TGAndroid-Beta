@@ -154,7 +154,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
             } else {
                 f2 = 0.0f;
             }
-            aVar.addView((View) frameLayout, n6f.d(-1, -1.0f, 0, f, 0.0f, f2, 0.0f));
+            aVar.addView((View) frameLayout, o6f.d(-1, -1.0f, 0, f, 0.0f, f2, 0.0f));
             this.actionBar.setAllowOverlayTitle(false);
         }
         this.actionBar.setBackButtonImage(2131231248);
@@ -183,7 +183,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
         v8Var.addView(this.a);
         opc opcVar = new opc(this, context);
         this.b = opcVar;
-        this.a.addView(opcVar, n6f.c(-2.0f, -1));
+        this.a.addView(opcVar, o6f.c(-2.0f, -1));
         this.b.setOnClickListener(new View.OnClickListener(this) {
             public final UsersSelectActivity b;
 

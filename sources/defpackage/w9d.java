@@ -63,7 +63,7 @@ public abstract class w9d {
 
     public static i9d c() {
         Point point = bm.q;
-        return e(new mp5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new gic((byte) 20));
+        return e(new mp5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new xhc((byte) 21));
     }
 
     public static i9d d(String str) {
@@ -254,7 +254,7 @@ public abstract class w9d {
             }
             FileOutputStream fileOutputStream = new FileOutputStream(file2);
             GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
-            y9f.e(bitmap2, gZIPOutputStream, singletonList);
+            z9f.e(bitmap2, gZIPOutputStream, singletonList);
             gZIPOutputStream.finish();
             gZIPOutputStream.flush();
             fileOutputStream.getFD().sync();

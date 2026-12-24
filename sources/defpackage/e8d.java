@@ -551,7 +551,7 @@ public final class e8d extends lmc implements tw7 {
         frameLayout.setClipToPadding(false);
         l7d l7dVar = new l7d(this.resourceProvider, context, new r7d(this, (byte) 5), new r7d(this, (byte) 6));
         this.w = l7dVar;
-        frameLayout.addView(l7dVar, n6f.d(-2, 64.0f, 49, 16.0f, 5.0f, 16.0f, 0.0f));
+        frameLayout.addView(l7dVar, o6f.d(-2, 64.0f, 49, 16.0f, 5.0f, 16.0f, 0.0f));
         I0();
         l7d l7dVar2 = this.w;
         if (l7dVar2 != null) {
@@ -562,14 +562,14 @@ public final class e8d extends lmc implements tw7 {
         h7Var.setOrientation(1);
         this.x.setClipChildren(false);
         this.x.setClipToPadding(false);
-        frameLayout.addView(this.x, n6f.e(-1, -2, 17));
+        frameLayout.addView(this.x, o6f.e(-1, -2, 17));
         d8d d8dVar = new d8d(0, getResourceProvider(), context);
         this.F = d8dVar;
         if (d8dVar.getDiamondView().f == null) {
             this.d0 = 1.0f;
             this.c0 = 1.0f;
         }
-        this.x.addView(this.F, n6f.t(-1, 64, 49, 16, 0, 16, 0));
+        this.x.addView(this.F, o6f.t(-1, 64, 49, 16, 0, 16, 0));
         EditTextBoldCursor editText = this.F.getEditText();
         this.I = editText;
         editText.setFilters(new InputFilter[]{new f52(this, (byte) 3)});
@@ -618,8 +618,8 @@ public final class e8d extends lmc implements tw7 {
         ShapeDrawable Z = p0c.Z(bm.M(14.0f), p1);
         this.G = Z;
         joVar3.setSizeableBackground(Z);
-        this.x.addView(this.O, n6f.t(-2, 28, 49, 0, 8, 0, 0));
-        bdf.a(this.O);
+        this.x.addView(this.O, o6f.t(-2, 28, 49, 0, 8, 0, 0));
+        cdf.a(this.O);
         this.O.setOnClickListener(new View.OnClickListener(this) {
             public final e8d b;
 
@@ -665,11 +665,11 @@ public final class e8d extends lmc implements tw7 {
         });
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.y = frameLayout2;
-        this.x.addView(frameLayout2, n6f.r(-2, -2, 49));
+        this.x.addView(frameLayout2, o6f.r(-2, -2, 49));
         LinearLayout linearLayout = new LinearLayout(context);
         this.E = linearLayout;
         linearLayout.setOrientation(1);
-        this.y.addView(this.E, n6f.e(-2, -2, 49));
+        this.y.addView(this.E, o6f.e(-2, -2, 49));
         TextView textView = new TextView(context);
         this.P = textView;
         textView.setTextSize(1, 14.0f);
@@ -688,8 +688,8 @@ public final class e8d extends lmc implements tw7 {
         gp2Var3.s = O;
         spannableStringBuilder.setSpan(gp2Var3, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
         this.P.setText(spannableStringBuilder);
-        this.y.addView(this.P, n6f.d(-2, 28.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        bdf.a(this.P);
+        this.y.addView(this.P, o6f.d(-2, 28.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        cdf.a(this.P);
         this.P.setOnClickListener(new View.OnClickListener(this) {
             public final e8d b;
 
@@ -768,7 +768,7 @@ public final class e8d extends lmc implements tw7 {
             textView3.setText(this.h0);
             this.Q.setVisibility(0);
         }
-        this.E.addView(this.Q, n6f.t(-2, -2, 49, 32, 12, 32, 0));
+        this.E.addView(this.Q, o6f.t(-2, -2, 49, 32, 12, 32, 0));
         this.Q.setOnClickListener(new View.OnClickListener(this) {
             public final e8d b;
 
@@ -812,7 +812,7 @@ public final class e8d extends lmc implements tw7 {
                 }
             }
         });
-        bdf.b(this.Q, 0.02f, 1.2f);
+        cdf.b(this.Q, 0.02f, 1.2f);
         F0();
         ud6 ud6Var = new ud6(context, this.resourceProvider);
         this.R = ud6Var;
@@ -823,7 +823,7 @@ public final class e8d extends lmc implements tw7 {
         this.R.setTypeface(bm.o());
         this.R.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
         C0(false);
-        this.E.addView(this.R, n6f.t(-2, -2, 49, 0, 10, 0, 0));
+        this.E.addView(this.R, o6f.t(-2, -2, 49, 0, 10, 0, 0));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.a0 = linearLayout2;
         linearLayout2.setOrientation(1);
@@ -834,7 +834,7 @@ public final class e8d extends lmc implements tw7 {
         r1c.X(textView4, i2, getResourceProvider());
         this.S.setTextSize(1, 14.0f);
         this.S.setGravity(17);
-        this.a0.addView(this.S, n6f.t(-1, -2, 55, 16, 0, 16, 0));
+        this.a0.addView(this.S, o6f.t(-1, -2, 55, 16, 0, 16, 0));
         this.T = new SpannableString(">");
         gp2 gp2Var4 = new gp2(2131232727, 0);
         gp2Var4.r = 0.0f;
@@ -848,7 +848,7 @@ public final class e8d extends lmc implements tw7 {
         this.U.setGravity(17);
         this.U.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
         this.U.setVisibility(8);
-        this.a0.addView(this.U, n6f.t(-1, -2, 55, 16, 0, 16, 0));
+        this.a0.addView(this.U, o6f.t(-1, -2, 55, 16, 0, 16, 0));
         SpannableString spannableString4 = new SpannableString(wi6.M0(2131748448, null));
         this.V = spannableString4;
         spannableString4.setSpan(new fi6(bm.M(80.0f), this.U), 0, this.V.length(), 33);
@@ -900,8 +900,8 @@ public final class e8d extends lmc implements tw7 {
                 }
             }
         });
-        this.a0.addView(this.e0, n6f.t(-1, 48, 87, 0, 14, 0, 0));
-        frameLayout.addView(this.a0, n6f.e(-1, -2, 87));
+        this.a0.addView(this.e0, o6f.t(-1, 48, 87, 0, 14, 0, 0));
+        frameLayout.addView(this.a0, o6f.e(-1, -2, 87));
         D0();
         H0();
         oh0 baseSimpleGlass = getBaseSimpleGlass();
@@ -1422,12 +1422,12 @@ public final class e8d extends lmc implements tw7 {
             dj2Var.setOnClickListener(new le(dj2Var, (byte) 5));
             LinearLayout linearLayout = new LinearLayout(parentActivity);
             linearLayout.setOrientation(1);
-            linearLayout.addView(m52Var, n6f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
-            linearLayout.addView(dj2Var, n6f.t(-1, -2, 83, 8, 0, 8, 0));
+            linearLayout.addView(m52Var, o6f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
+            linearLayout.addView(dj2Var, o6f.t(-1, -2, 83, 8, 0, 8, 0));
             deVar.H = (byte) 6;
             alertDialog$Builder.n(linearLayout);
             deVar.a = bm.M(292.0f);
-            alertDialog$Builder.g(wi6.M0(2131752564, null), new gic((byte) 16));
+            alertDialog$Builder.g(wi6.M0(2131752564, null), new xhc((byte) 17));
             alertDialog$Builder.j(wi6.M0(2131754479, null), new ve8(this, m52Var, dj2Var, (byte) 24));
             deVar.setOnShowListener(new ch(m52Var, (byte) 5));
             deVar.setOnDismissListener(new qk8(this, (byte) 19));

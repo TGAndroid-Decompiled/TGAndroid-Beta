@@ -297,7 +297,7 @@ public final class n55 {
                 } else {
                     i9 = 1;
                 }
-                l55 l55Var2 = new l55(new NinePatch(createBitmap, e9f.c(i13, i15, i14, i14 + i9, 0, 0, 0, 0, 1).array(), null), null, i4, createBitmap.getByteCount());
+                l55 l55Var2 = new l55(new NinePatch(createBitmap, f9f.c(i13, i15, i14, i14 + i9, 0, 0, 0, 0, 1).array(), null), null, i4, createBitmap.getByteCount());
                 cy4Var.put(Long.valueOf(j2), l55Var2);
                 l55Var = l55Var2;
             } else {

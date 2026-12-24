@@ -424,7 +424,7 @@ public final class u08 extends e61 {
                                         }
                                         LinearLayout i10 = nu9.i(context, 1);
                                         boolean z3 = z;
-                                        i10.addView(new p5b(context, starGift, tLObject), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+                                        i10.addView(new p5b(context, starGift, tLObject), o6f.t(-1, -2, 48, 0, -4, 0, 0));
                                         TextView textView = new TextView(context);
                                         r1c.X(textView, p0c.d5, k0cVar2);
                                         textView.setTextSize(1, 16.0f);
@@ -434,16 +434,16 @@ public final class u08 extends e61 {
                                             a0 = wi6.a0(null, null, 2131749562, d, qi3.s(j2), m, d2);
                                         }
                                         textView.setText(bm.W2(a0));
-                                        i10.addView(textView, n6f.t(-1, -2, 48, 24, 4, 24, 4));
+                                        i10.addView(textView, o6f.t(-1, -2, 48, 24, 4, 24, 4));
                                         FrameLayout frameLayout = new FrameLayout(context);
                                         frameLayout.setClipChildren(false);
                                         frameLayout.setClipToPadding(false);
                                         vvb vvbVar = new vvb(context, k0cVar2);
-                                        frameLayout.addView(vvbVar, n6f.e(-1, -1, 119));
+                                        frameLayout.addView(vvbVar, o6f.e(-1, -1, 119));
                                         o6b.W0(vvbVar, a9b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class));
                                         o6b.W0(vvbVar, a9b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class));
                                         o6b.W0(vvbVar, a9b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
-                                        i10.addView(frameLayout, n6f.t(-1, -2, 48, 23, 16, 23, 4));
+                                        i10.addView(frameLayout, o6f.t(-1, -2, 48, 23, 16, 23, 4));
                                         ik k = ik.k(starGift.value_usd_amount / Math.pow(10.0d, mj0.h().g("USD")), jkVar);
                                         if (k.c() > 0.0d && starGift.value_usd_amount > j) {
                                             k0cVar = k0cVar2;
@@ -471,7 +471,7 @@ public final class u08 extends e61 {
                                                 i6 = p0c.s6;
                                             }
                                             r1c.X(textView2, i6, k0cVar);
-                                            i10.addView(textView2, n6f.t(-1, -2, 49, 40, 12, 40, 9));
+                                            i10.addView(textView2, o6f.t(-1, -2, 49, 40, 12, 40, 9));
                                         } else {
                                             k0cVar = k0cVar2;
                                         }

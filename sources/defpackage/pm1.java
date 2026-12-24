@@ -28,7 +28,7 @@ public final class pm1 implements upc {
                             zv1Var.z0 = wzbVar3;
                             wzb[] wzbVarArr = {wzbVar3};
                             nu1 nu1Var = zv1Var.n1;
-                            nu1Var.addView(wzbVar3, nu1Var.indexOfChild(zv1Var.B0) + 1, n6f.c(-1.0f, -1));
+                            nu1Var.addView(wzbVar3, nu1Var.indexOfChild(zv1Var.B0) + 1, o6f.c(-1.0f, -1));
                         }
                     }
                     return zv1Var.z0;

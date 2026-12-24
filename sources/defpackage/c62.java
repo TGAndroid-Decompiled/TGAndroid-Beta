@@ -204,7 +204,7 @@ public final class c62 extends i22 implements h0c, tw7 {
         int u0 = p0c.u0(i3, this.c);
         int i4 = p0c.gj;
         tx9 g0 = p0c.g0(M2, u0, p0c.u0(i4, this.c));
-        bdf.a(t7Var);
+        cdf.a(t7Var);
         t7Var.setTranslationZ(bm.M(2.0f));
         sj sjVar = svc.a;
         t7Var.setOutlineProvider(sjVar);
@@ -213,13 +213,13 @@ public final class c62 extends i22 implements h0c, tw7 {
         t7Var.setBackground(g0);
         r1c.j(t7Var, g0, M3, M4, k0cVar);
         t7Var.setIcon(2131232228);
-        kdVar.addView(t7Var, n6f.d(40, 40.0f, 53, 0.0f, 12.0f, 12.0f, 0.0f));
+        kdVar.addView(t7Var, o6f.d(40, 40.0f, 53, 0.0f, 12.0f, 12.0f, 0.0f));
         t7Var.setOnClickListener(new u81(this, (byte) 12));
         t7Var.setDelegate(new r52(this));
         ImageView imageView = new ImageView(context);
         this.J = imageView;
         tx9 g02 = p0c.g0(bm.M(40.0f), p0c.u0(i3, this.c), p0c.u0(i4, this.c));
-        bdf.a(imageView);
+        cdf.a(imageView);
         imageView.setTranslationZ(bm.M(2.0f));
         imageView.setOutlineProvider(sjVar);
         n1c M5 = r1c.M(i3);
@@ -233,7 +233,7 @@ public final class c62 extends i22 implements h0c, tw7 {
         r1c.s(imageView, i5, k0cVar, mode);
         imageView.setTag(Integer.valueOf(i5));
         imageView.setContentDescription(wi6.M0(2131754826, null));
-        kdVar.addView(imageView, n6f.d(40, 40.0f, 85, 0.0f, 0.0f, 12.0f, 12.0f));
+        kdVar.addView(imageView, o6f.d(40, 40.0f, 85, 0.0f, 0.0f, 12.0f, 12.0f));
         imageView.setOnClickListener(new cd1(this, k0cVar, (byte) 11));
         LinearLayout linearLayout = new LinearLayout(context);
         this.L = linearLayout;
@@ -241,25 +241,25 @@ public final class c62 extends i22 implements h0c, tw7 {
         linearLayout.setGravity(1);
         linearLayout.setPadding(0, bm.M(160.0f), 0, 0);
         linearLayout.setVisibility(8);
-        addView(linearLayout, n6f.c(-1.0f, -1));
+        addView(linearLayout, o6f.c(-1.0f, -1));
         linearLayout.setOnTouchListener(new s52((byte) 0));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(2131231649);
         r1c.s(imageView2, p0c.Q5, k0cVar, mode);
-        linearLayout.addView(imageView2, n6f.o(-2, -2));
+        linearLayout.addView(imageView2, o6f.o(-2, -2));
         TextView textView = new TextView(context);
         int i6 = p0c.R5;
         r1c.X(textView, i6, k0cVar);
         textView.setGravity(17);
         textView.setTypeface(bm.o());
         xu2.p(17.0f, 1, 2131747776, textView, null);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-2, -2, 17, 0, 11, 0, 0), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-2, -2, 17, 0, 11, 0, 0), context);
         this.M = j;
         r1c.X(j, i6, k0cVar);
         j.setGravity(17);
         j.setTextSize(1, 15.0f);
         j.setPadding(bm.M(40.0f), 0, bm.M(40.0f), 0);
-        linearLayout.addView(j, n6f.t(-2, -2, 17, 0, 6, 0, 0));
+        linearLayout.addView(j, o6f.t(-2, -2, 17, 0, 6, 0, 0));
         cv cvVar = new cv(this, context, k0cVar, (byte) 9);
         this.g0 = cvVar;
         setBlur3Capture(cvVar);
@@ -282,7 +282,7 @@ public final class c62 extends i22 implements h0c, tw7 {
         x32 x32Var = new x32(this, cvVar);
         this.k0 = x32Var;
         cvVar.setLayoutManager(x32Var);
-        addView(cvVar, n6f.e(-1, -1, 51));
+        addView(cvVar, o6f.e(-1, -1, 51));
         cvVar.setOnScrollListener(new y52(this, (byte) 0));
         cvVar.setOnItemClickListener(new ph9(this) {
             public final c62 b;
@@ -308,8 +308,8 @@ public final class c62 extends i22 implements h0c, tw7 {
             }
         });
         dk6Var2.P(this.H0);
-        addView(kdVar, indexOfChild(cvVar), n6f.e(-1, -1, 51));
-        uq5 onCreateMapView = ((kif) a.j()).onCreateMapView(context);
+        addView(kdVar, indexOfChild(cvVar), o6f.e(-1, -1, 51));
+        uq5 onCreateMapView = ((lif) a.j()).onCreateMapView(context);
         this.W = onCreateMapView;
         ko2 ko2Var = (ko2) onCreateMapView;
         ko2Var.c = new r52(this);
@@ -318,7 +318,7 @@ public final class c62 extends i22 implements h0c, tw7 {
         ImageView imageView3 = new ImageView(context);
         this.j0 = imageView3;
         imageView3.setImageResource(2131231656);
-        kdVar.addView(imageView3, n6f.e(28, 48, 49));
+        kdVar.addView(imageView3, o6f.e(28, 48, 49));
         bi9 bi9Var = new bi9(context, k0cVar);
         this.h0 = bi9Var;
         bi9Var.setSections(true);
@@ -329,7 +329,7 @@ public final class c62 extends i22 implements h0c, tw7 {
         this.i0 = z52Var2;
         z52Var2.n = new r52(this);
         bi9Var.setItemAnimator(null);
-        addView(bi9Var, n6f.e(-1, -1, 51));
+        addView(bi9Var, o6f.e(-1, -1, 51));
         a(bi9Var);
         if (this.d.H4 != null) {
             this.P = new as6(new q52(this, (byte) 9));
@@ -586,10 +586,10 @@ public final class c62 extends i22 implements h0c, tw7 {
         long j;
         setHeaderTitle(wi6.M0(2131745040, null));
         if (((k9a) ((ko2) this.W).b).getParent() == null) {
-            FrameLayout.LayoutParams e = n6f.e(-1, bm.M(10.0f) + this.H0, 51);
+            FrameLayout.LayoutParams e = o6f.e(-1, bm.M(10.0f) + this.H0, 51);
             kd kdVar = this.e0;
             kdVar.addView((k9a) ((ko2) this.W).b, 0, e);
-            kdVar.addView(this.d0, 1, n6f.c(-1.0f, -1));
+            kdVar.addView(this.d0, 1, o6f.c(-1.0f, -1));
         }
         this.S = true;
         uq5 uq5Var = this.W;
@@ -683,7 +683,7 @@ public final class c62 extends i22 implements h0c, tw7 {
         pr4 pr4Var = new pr4(a57Var, (byte) 5);
         xq4Var.getClass();
         try {
-            raf.i(dl0Var, "CameraUpdate must not be null.");
+            saf.i(dl0Var, "CameraUpdate must not be null.");
             epe epeVar = (epe) xq4Var.b;
             xr5 xr5Var = dl0Var.a;
             wnd wndVar = new wnd(pr4Var);
@@ -692,7 +692,7 @@ public final class c62 extends i22 implements h0c, tw7 {
             xzd.c(R, wndVar);
             epeVar.V(R, 6);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -786,7 +786,7 @@ public final class c62 extends i22 implements h0c, tw7 {
             if (z) {
                 if (!z2) {
                     this.l0 = true;
-                    this.V.i(((kif) a.j()).loadRawResourceStyle(a.b, 2131624088));
+                    this.V.i(((lif) a.j()).loadRawResourceStyle(a.b, 2131624088));
                 }
             } else if (z2) {
                 this.l0 = false;
@@ -971,7 +971,7 @@ public final class c62 extends i22 implements h0c, tw7 {
             epeVar.V(R, 42);
             if (p0c.I.o() || bm.B(p0c.u0(p0c.X5, this.c)) < 0.721f) {
                 this.l0 = true;
-                this.V.i(((kif) a.j()).loadRawResourceStyle(a.b, 2131624088));
+                this.V.i(((lif) a.j()).loadRawResourceStyle(a.b, 2131624088));
             }
             if (this.V != null) {
                 Location location = new Location("network");
@@ -1036,14 +1036,14 @@ public final class c62 extends i22 implements h0c, tw7 {
                         }
                         x0();
                     } catch (RemoteException e3) {
-                        hed.g(e3);
+                        hed.f(e3);
                     }
                 } catch (RemoteException e4) {
-                    hed.g(e4);
+                    hed.f(e4);
                 }
             }
         } catch (RemoteException e5) {
-            hed.g(e5);
+            hed.f(e5);
         }
     }
 
@@ -1051,7 +1051,7 @@ public final class c62 extends i22 implements h0c, tw7 {
         if (this.W != null && getParentActivity() != null) {
             try {
                 ((ko2) uq5Var).w();
-                ((kif) a.j()).initializeMaps(a.b);
+                ((lif) a.j()).initializeMaps(a.b);
                 ((ko2) this.W).p(new w52(this, (byte) 0));
                 this.x0 = true;
                 if (this.y0) {
@@ -1118,7 +1118,7 @@ public final class c62 extends i22 implements h0c, tw7 {
             imageView.setTag(Integer.valueOf(i));
             this.f0.L(null);
             this.D0 = false;
-            c0(((kif) a.j()).newCameraUpdateLatLng(new xq5(this.z0.getLatitude(), this.z0.getLongitude())));
+            c0(((lif) a.j()).newCameraUpdateLatLng(new xq5(this.z0.getLatitude(), this.z0.getLongitude())));
         }
     }
 
@@ -1435,11 +1435,11 @@ public final class c62 extends i22 implements h0c, tw7 {
                 if (!this.D0) {
                     this.A0 = new Location(location);
                     if (this.E0) {
-                        c0(((kif) a.j()).newCameraUpdateLatLng(xq5Var));
+                        c0(((lif) a.j()).newCameraUpdateLatLng(xq5Var));
                         return;
                     }
                     this.E0 = true;
-                    this.V.h(((kif) a.j()).newCameraUpdateLatLngZoom(xq5Var, this.V.e() - 4.0f));
+                    this.V.h(((lif) a.j()).newCameraUpdateLatLngZoom(xq5Var, this.V.e() - 4.0f));
                     return;
                 }
                 return;
@@ -1533,9 +1533,9 @@ public final class c62 extends i22 implements h0c, tw7 {
             }
             xq5 xq5Var = new xq5(d, d2);
             if (i != 0 && d2 != 0.0d) {
-                newCameraUpdateLatLngZoom = ((kif) a.j()).newCameraUpdateLatLngZoom(xq5Var, this.V.e() - 4.0f);
+                newCameraUpdateLatLngZoom = ((lif) a.j()).newCameraUpdateLatLngZoom(xq5Var, this.V.e() - 4.0f);
             } else {
-                newCameraUpdateLatLngZoom = ((kif) a.j()).newCameraUpdateLatLngZoom(xq5Var, this.V.f());
+                newCameraUpdateLatLngZoom = ((lif) a.j()).newCameraUpdateLatLngZoom(xq5Var, this.V.f());
             }
             this.a0 = newCameraUpdateLatLngZoom;
             this.V.h(newCameraUpdateLatLngZoom);

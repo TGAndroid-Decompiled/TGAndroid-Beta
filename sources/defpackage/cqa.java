@@ -45,7 +45,7 @@ public final class cqa extends FrameLayout implements tw7 {
             bz3[] bz3VarArr = this.a;
             if (i < bz3VarArr.length) {
                 bz3VarArr[i] = new bz3(this, activity, k0cVar);
-                addView(this.a[i], n6f.c(-1.0f, -1));
+                addView(this.a[i], o6f.c(-1.0f, -1));
                 i++;
             } else {
                 bz3VarArr[0].setVisibility(0);

@@ -284,7 +284,7 @@ public final class fg1 extends e {
         r1c.J(this.b, p0c.c6, getResourceProvider());
         this.b.setSectionsDrawBackground(true);
         new m16(new z20(this, (byte) 2)).h(this.b);
-        ((FrameLayout) this.fragmentView).addView(this.b, n6f.c(-1.0f, -1));
+        ((FrameLayout) this.fragmentView).addView(this.b, o6f.c(-1.0f, -1));
         this.fragmentView.setOnTouchListener(new s8((byte) 21));
         this.b.setOnItemClickListener(new wf1(this));
         bm.h3(new ys0(this, (byte) 25), 40L);

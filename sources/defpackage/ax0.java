@@ -74,7 +74,7 @@ public final class ax0 implements Runnable {
                 int i3 = (sx0Var.getSwipeOffsetY() > 0.0f ? 1 : (sx0Var.getSwipeOffsetY() == 0.0f ? 0 : -1));
                 Paint paint = by0Var.Q;
                 if (i3 > 0) {
-                    paint.setAlpha((int) ((1.0f - t7f.a(sx0Var.getSwipeOffsetY() / sx0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
+                    paint.setAlpha((int) ((1.0f - u7f.a(sx0Var.getSwipeOffsetY() / sx0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
                 } else {
                     paint.setAlpha(64);
                 }

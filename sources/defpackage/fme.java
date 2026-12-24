@@ -15,25 +15,25 @@ public final class fme {
     }
 
     public final boolean a(int i2) {
-        d7f d7fVar = null;
+        Enum r4 = null;
         switch (this.a) {
             case 0:
                 if (i2 != 0) {
                     if (i2 != 1) {
                         if (i2 != 2) {
                             if (i2 == 3) {
-                                d7fVar = hke.REASON_INVALID;
+                                r4 = hke.REASON_INVALID;
                             }
                         } else {
-                            d7fVar = hke.REASON_UPGRADE;
+                            r4 = hke.REASON_UPGRADE;
                         }
                     } else {
-                        d7fVar = hke.REASON_MISSING;
+                        r4 = hke.REASON_MISSING;
                     }
                 } else {
-                    d7fVar = hke.REASON_UNKNOWN;
+                    r4 = hke.REASON_UNKNOWN;
                 }
-                if (d7fVar == null) {
+                if (r4 == null) {
                     return false;
                 }
                 return true;
@@ -42,18 +42,18 @@ public final class fme {
                     if (i2 != 1) {
                         if (i2 != 2) {
                             if (i2 == 3) {
-                                d7fVar = jke.RESULT_SKIPPED;
+                                r4 = jke.RESULT_SKIPPED;
                             }
                         } else {
-                            d7fVar = jke.RESULT_FAIL;
+                            r4 = jke.RESULT_FAIL;
                         }
                     } else {
-                        d7fVar = jke.RESULT_SUCCESS;
+                        r4 = jke.RESULT_SUCCESS;
                     }
                 } else {
-                    d7fVar = jke.RESULT_UNKNOWN;
+                    r4 = jke.RESULT_UNKNOWN;
                 }
-                if (d7fVar == null) {
+                if (r4 == null) {
                     return false;
                 }
                 return true;
@@ -61,15 +61,15 @@ public final class fme {
                 if (i2 != 0) {
                     if (i2 != 1) {
                         if (i2 == 2) {
-                            d7fVar = mke.CLASSIFICATION_ALL;
+                            r4 = mke.CLASSIFICATION_ALL;
                         }
                     } else {
-                        d7fVar = mke.CLASSIFICATION_NONE;
+                        r4 = mke.CLASSIFICATION_NONE;
                     }
                 } else {
-                    d7fVar = mke.CLASSIFICATION_UNKNOWN;
+                    r4 = mke.CLASSIFICATION_UNKNOWN;
                 }
-                if (d7fVar == null) {
+                if (r4 == null) {
                     return false;
                 }
                 return true;
@@ -78,18 +78,18 @@ public final class fme {
                     if (i2 != 1) {
                         if (i2 != 2) {
                             if (i2 == 3) {
-                                d7fVar = nke.LANDMARK_CONTOUR;
+                                r4 = nke.LANDMARK_CONTOUR;
                             }
                         } else {
-                            d7fVar = nke.LANDMARK_ALL;
+                            r4 = nke.LANDMARK_ALL;
                         }
                     } else {
-                        d7fVar = nke.LANDMARK_NONE;
+                        r4 = nke.LANDMARK_NONE;
                     }
                 } else {
-                    d7fVar = nke.LANDMARK_UNKNOWN;
+                    r4 = nke.LANDMARK_UNKNOWN;
                 }
-                if (d7fVar == null) {
+                if (r4 == null) {
                     return false;
                 }
                 return true;
@@ -98,18 +98,18 @@ public final class fme {
                     if (i2 != 1) {
                         if (i2 != 2) {
                             if (i2 == 3) {
-                                d7fVar = oke.MODE_SELFIE;
+                                r4 = oke.MODE_SELFIE;
                             }
                         } else {
-                            d7fVar = oke.MODE_FAST;
+                            r4 = oke.MODE_FAST;
                         }
                     } else {
-                        d7fVar = oke.MODE_ACCURATE;
+                        r4 = oke.MODE_ACCURATE;
                     }
                 } else {
-                    d7fVar = oke.MODE_UNKNOWN;
+                    r4 = oke.MODE_UNKNOWN;
                 }
-                if (d7fVar == null) {
+                if (r4 == null) {
                     return false;
                 }
                 return true;
@@ -118,122 +118,122 @@ public final class fme {
                     if (i2 != 1) {
                         if (i2 != 2) {
                             if (i2 == 3) {
-                                d7fVar = tke.FORMAT_MONOCHROME;
+                                r4 = tke.FORMAT_MONOCHROME;
                             }
                         } else {
-                            d7fVar = tke.FORMAT_RGB8;
+                            r4 = tke.FORMAT_RGB8;
                         }
                     } else {
-                        d7fVar = tke.FORMAT_LUMINANCE;
+                        r4 = tke.FORMAT_LUMINANCE;
                     }
                 } else {
-                    d7fVar = tke.FORMAT_UNKNOWN;
+                    r4 = tke.FORMAT_UNKNOWN;
                 }
-                if (d7fVar == null) {
+                if (r4 == null) {
                     return false;
                 }
                 return true;
             case 6:
                 switch (i2) {
                     case 0:
-                        d7fVar = cve.UNRECOGNIZED;
+                        r4 = cve.UNRECOGNIZED;
                         break;
                     case 1:
-                        d7fVar = cve.CODE_128;
+                        r4 = cve.CODE_128;
                         break;
                     case 2:
-                        d7fVar = cve.CODE_39;
+                        r4 = cve.CODE_39;
                         break;
                     case 3:
-                        d7fVar = cve.CODE_93;
+                        r4 = cve.CODE_93;
                         break;
                     case 4:
-                        d7fVar = cve.CODABAR;
+                        r4 = cve.CODABAR;
                         break;
                     case 5:
-                        d7fVar = cve.DATA_MATRIX;
+                        r4 = cve.DATA_MATRIX;
                         break;
                     case 6:
-                        d7fVar = cve.EAN_13;
+                        r4 = cve.EAN_13;
                         break;
                     case 7:
-                        d7fVar = cve.EAN_8;
+                        r4 = cve.EAN_8;
                         break;
                     case 8:
-                        d7fVar = cve.ITF;
+                        r4 = cve.ITF;
                         break;
                     case 9:
-                        d7fVar = cve.QR_CODE;
+                        r4 = cve.QR_CODE;
                         break;
                     case 10:
-                        d7fVar = cve.UPC_A;
+                        r4 = cve.UPC_A;
                         break;
                     case 11:
-                        d7fVar = cve.UPC_E;
+                        r4 = cve.UPC_E;
                         break;
                     case 12:
-                        d7fVar = cve.PDF417;
+                        r4 = cve.PDF417;
                         break;
                     case 13:
-                        d7fVar = cve.AZTEC;
+                        r4 = cve.AZTEC;
                         break;
                     case 14:
-                        d7fVar = cve.DATABAR;
+                        r4 = cve.DATABAR;
                         break;
                     case 16:
-                        d7fVar = cve.TEZ_CODE;
+                        r4 = cve.TEZ_CODE;
                         break;
                 }
-                if (d7fVar == null) {
+                if (r4 == null) {
                     return false;
                 }
                 return true;
             default:
                 switch (i2) {
                     case 0:
-                        d7fVar = tve.UNKNOWN_FORMAT;
+                        r4 = tve.UNKNOWN_FORMAT;
                         break;
                     case 1:
-                        d7fVar = tve.CONTACT_INFO;
+                        r4 = tve.CONTACT_INFO;
                         break;
                     case 2:
-                        d7fVar = tve.EMAIL;
+                        r4 = tve.EMAIL;
                         break;
                     case 3:
-                        d7fVar = tve.ISBN;
+                        r4 = tve.ISBN;
                         break;
                     case 4:
-                        d7fVar = tve.PHONE;
+                        r4 = tve.PHONE;
                         break;
                     case 5:
-                        d7fVar = tve.PRODUCT;
+                        r4 = tve.PRODUCT;
                         break;
                     case 6:
-                        d7fVar = tve.SMS;
+                        r4 = tve.SMS;
                         break;
                     case 7:
-                        d7fVar = tve.TEXT;
+                        r4 = tve.TEXT;
                         break;
                     case 8:
-                        d7fVar = tve.URL;
+                        r4 = tve.URL;
                         break;
                     case 9:
-                        d7fVar = tve.WIFI;
+                        r4 = tve.WIFI;
                         break;
                     case 10:
-                        d7fVar = tve.GEO;
+                        r4 = tve.GEO;
                         break;
                     case 11:
-                        d7fVar = tve.CALENDAR_EVENT;
+                        r4 = tve.CALENDAR_EVENT;
                         break;
                     case 12:
-                        d7fVar = tve.DRIVER_LICENSE;
+                        r4 = tve.DRIVER_LICENSE;
                         break;
                     case 13:
-                        d7fVar = tve.BOARDING_PASS;
+                        r4 = tve.BOARDING_PASS;
                         break;
                 }
-                if (d7fVar == null) {
+                if (r4 == null) {
                     return false;
                 }
                 return true;

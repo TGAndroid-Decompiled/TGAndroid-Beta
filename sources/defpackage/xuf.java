@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 public abstract class xuf implements cf6 {
     public static final boolean d;
     public static final Logger e;
-    public static final qnf f;
+    public static final rnf f;
     public static final Object h;
     public volatile Object a;
     public volatile ruf b;
@@ -270,9 +270,9 @@ public abstract class xuf implements cf6 {
             if (vufVar2 != vufVar) {
                 vuf vufVar3 = new vuf();
                 do {
-                    qnf qnfVar = f;
-                    qnfVar.c(vufVar3, vufVar2);
-                    if (qnfVar.g(this, vufVar2, vufVar3)) {
+                    rnf rnfVar = f;
+                    rnfVar.c(vufVar3, vufVar2);
+                    if (rnfVar.g(this, vufVar2, vufVar3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

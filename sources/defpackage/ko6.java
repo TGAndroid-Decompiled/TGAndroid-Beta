@@ -42,9 +42,9 @@ public final class ko6 extends uya {
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        addView(frameLayout, n6f.o(-1, 200));
+        addView(frameLayout, o6f.o(-1, 200));
         yb ybVar = new yb(context, (byte) 4);
-        frameLayout.addView(ybVar, n6f.e(-1, 200, 119));
+        frameLayout.addView(ybVar, o6f.e(-1, 200, 119));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setImageResource(2131231252);
@@ -57,7 +57,7 @@ public final class ko6 extends uya {
         n1c M = r1c.M(i2);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, M, null);
-        frameLayout.addView(imageView, n6f.d(32, 32.0f, 53, 0.0f, 16.0f, -2.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(32, 32.0f, 53, 0.0f, 16.0f, -2.0f, 0.0f));
         dc4 dc4Var = new dc4(context, 1, 1, (byte) 2);
         dc4Var.setStarParticlesView(ybVar);
         Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
@@ -69,30 +69,30 @@ public final class ko6 extends uya {
         ex4Var.z = i3;
         ex4Var.A = p0c.uk;
         ex4Var.b();
-        frameLayout.addView(dc4Var, n6f.e(160, 160, 1));
+        frameLayout.addView(dc4Var, o6f.e(160, 160, 1));
         TextView textView = new TextView(context);
         textView.setText(wi6.M0(2131745556, null));
         xu2.s(textView, i, null, 1, 20.0f);
         textView.setGravity(17);
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
         k0cVar2 = ((e) cp6Var).resourceProvider;
         ga4 ga4Var = new ga4(1, k0cVar2, context);
         ga4Var.a(2131231845, wi6.M0(2131745570, null), wi6.M0(2131745572, null));
-        addView(r3[0], n6f.t(-1, -2, 55, 0, 0, 0, 6));
+        addView(r3[0], o6f.t(-1, -2, 55, 0, 0, 0, 6));
         k0cVar3 = ((e) cp6Var).resourceProvider;
         ga4 ga4Var2 = new ga4(1, k0cVar3, context);
         ga4Var2.a(2131231808, wi6.M0(2131745568, null), wi6.M0(2131745569, null));
-        addView(r3[1], n6f.t(-1, -2, 55, 0, 0, 0, 6));
+        addView(r3[1], o6f.t(-1, -2, 55, 0, 0, 0, 6));
         k0cVar4 = ((e) cp6Var).resourceProvider;
         ga4 ga4Var3 = new ga4(1, k0cVar4, context);
         ga4[] ga4VarArr = {ga4Var, ga4Var2, ga4Var3};
         ga4Var3.a(2131231814, bm.I2(bm.R2(wi6.M0(2131745563, null), -1, 0, new go6(this, (byte) 1), null), true, bm.M(2.6666667f), bm.M(1.0f)), wi6.M0(2131745567, null));
-        addView(ga4VarArr[2], n6f.t(-1, -2, 55, 0, 0, 0, 6));
-        addView(new Space(context), n6f.p(0, 0, 1.0f, 119));
+        addView(ga4VarArr[2], o6f.t(-1, -2, 55, 0, 0, 0, 6));
+        addView(new Space(context), o6f.p(0, 0, 1.0f, 119));
         l61 i4 = m0c.i(24, null, context, true);
         this.b = i4;
         i4.setLoading(true);
-        addView(i4, n6f.t(-1, 48, 7, 0, 16, 0, 16));
+        addView(i4, o6f.t(-1, 48, 7, 0, 16, 0, 16));
     }
 
     @Override

@@ -1443,7 +1443,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
         if (wi6.a0) {
             i2 = 5;
         }
-        frameLayout.addView(acVar, n6f.e(-1, -2, i2 | 16));
+        frameLayout.addView(acVar, o6f.e(-1, -2, i2 | 16));
         return frameLayout;
     }
 
@@ -1829,7 +1829,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                     if (this.I9 == null) {
                         st1 st1Var = new st1(this, this.Ia, getParentActivity());
                         this.I9 = st1Var;
-                        this.n1.addView(st1Var, n6f.d(-2, 56.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+                        this.n1.addView(st1Var, o6f.d(-2, 56.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
                     }
                     this.I9.c();
                 }
@@ -1974,7 +1974,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
         if (this.o0 == null && getParentActivity() != null && this.n1 != null) {
             ldc ldcVar = new ldc(getParentActivity(), this.currentAccount, a(), this.Ia, new et1(this));
             this.o0 = ldcVar;
-            this.n1.addView(ldcVar, n6f.c(-1.0f, -1));
+            this.n1.addView(ldcVar, o6f.c(-1.0f, -1));
         }
         ldc ldcVar2 = this.o0;
         if (ldcVar2 != null) {
@@ -2451,7 +2451,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                     frameLayout.setOutlineProvider(new sj((byte) 0));
                     View view = new View(parentActivity);
                     view.setBackground(new BitmapDrawable(usb.e(bm.M(320.0f), bm.M(127.17949f), z2)));
-                    frameLayout.addView(view, n6f.d(-1, -1.0f, 0, -1.0f, -1.0f, -1.0f, -1.0f));
+                    frameLayout.addView(view, o6f.d(-1, -1.0f, 0, -1.0f, -1.0f, -1.0f, -1.0f));
                     de deVar = alertDialog$Builder.a;
                     deVar.W = frameLayout;
                     deVar.M0 = 0.3974359f;
@@ -3522,7 +3522,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             float r7 = r7(gecVar);
             float a = kze.a(this.Jd.e);
             float T62 = T6();
-            T6 += kze.a(Math.min(t7f.a(kze.a(a), 0.0f, 1.0f), t7f.a(kze.a(T62), 0.0f, 1.0f))) * r7;
+            T6 += kze.a(Math.min(u7f.a(kze.a(a), 0.0f, 1.0f), u7f.a(kze.a(T62), 0.0f, 1.0f))) * r7;
         }
         w02 w02Var = this.c1;
         if (w02Var != null) {
@@ -3619,7 +3619,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
         n1c M2 = r1c.M(i5);
         imageView.setBackground(I);
         r1c.j(imageView, I, M2, null, xv1Var);
-        linearLayout.addView((View) imageView, n6f.t(80, 80, 1, 0, 16, 0, 16));
+        linearLayout.addView((View) imageView, o6f.t(80, 80, 1, 0, 16, 0, 16));
         boolean P3 = pk7.u1(i3).P3();
         TextView textView = new TextView(parentActivity);
         textView.setTypeface(bm.o());
@@ -3633,7 +3633,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             i = 2131746631;
         }
         textView.setText(wi6.M0(i, null));
-        linearLayout.addView(textView, n6f.t(-1, -2, 1, 12, 0, 12, 0));
+        linearLayout.addView(textView, o6f.t(-1, -2, 1, 12, 0, 12, 0));
         TextView textView2 = new TextView(parentActivity);
         textView2.setGravity(17);
         r1c.X(textView2, i6, xv1Var);
@@ -3649,12 +3649,12 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             i2 = 2131746629;
         }
         nu9.r(null, null, i2, new Object[]{str, str}, textView2);
-        linearLayout.addView(textView2, n6f.t(-1, -2, 1, 12, 9, 12, 19));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 1, 12, 9, 12, 19));
         if (!P3) {
             cv8 cv8Var = new cv8(xv1Var, parentActivity, true);
             cv8Var.setOnClickListener(new lh(ry0Var, (byte) 4));
             cv8Var.c(wi6.M0(2131746632, null), false, false);
-            linearLayout.addView(cv8Var, n6f.t(-1, 48, 1, 0, 0, 0, 4));
+            linearLayout.addView(cv8Var, o6f.t(-1, 48, 1, 0, 0, 0, 4));
         }
         ry0Var.N = linearLayout;
         ry0Var.show();
@@ -5260,9 +5260,9 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                         nu1 nu1Var2 = this.n1;
                         kr8 kr8Var = this.Qd;
                         if (indexOfChild >= 0) {
-                            nu1Var2.addView(kr8Var, indexOfChild + 1, n6f.g());
+                            nu1Var2.addView(kr8Var, indexOfChild + 1, o6f.g());
                         } else {
-                            nu1Var2.addView(kr8Var, n6f.g());
+                            nu1Var2.addView(kr8Var, o6f.g());
                         }
                     }
                     if (messageObject.Y3()) {
@@ -6116,8 +6116,8 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 int M = bm.M(3.0f);
                 r1c.R(textView3, p0c.U(bm.M(15.0f), p1, M, M, M, M), null, r1c.K(0.1f, i), getResourceProvider());
                 this.g2.setOnClickListener(new qm1(this, (byte) 15));
-                bdf.b(this.g2, 0.04f, 1.5f);
-                this.c1.addView(this.g2, n6f.r(-1, 36, 83));
+                cdf.b(this.g2, 0.04f, 1.5f);
+                this.c1.addView(this.g2, o6f.r(-1, 36, 83));
                 this.c1.i(12, this.g2);
                 this.c1.h(this.g2);
             }
@@ -6699,7 +6699,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
         if (this.c1 != null && this.l2 == null && getParentActivity() != null) {
             up0 up0Var = new up0(getParentActivity(), this.Ia);
             this.l2 = up0Var;
-            this.c1.addView(up0Var, n6f.o(-1, -2));
+            this.c1.addView(up0Var, o6f.o(-1, -2));
             this.c1.i(10, this.l2);
             this.c1.h(this.l2);
         }
@@ -6817,7 +6817,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             } else {
                 charSequence = text.toString();
             }
-            e6f.b(charSequence, new cf(this, lr0Var, text, (byte) 10), new bf1(lr0Var, (byte) 4), false);
+            f6f.b(charSequence, new cf(this, lr0Var, text, (byte) 10), new bf1(lr0Var, (byte) 4), false);
             return;
         }
         lr0Var.setClickable(false);
@@ -7140,7 +7140,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 FrameLayout frameLayout2 = new FrameLayout(getParentActivity());
                 this.g1 = frameLayout2;
                 frameLayout2.setVisibility(4);
-                this.n1.addView(this.g1, 3, n6f.e(-1, -2, 17));
+                this.n1.addView(this.g1, 3, o6f.e(-1, -2, 17));
             } else {
                 frameLayout.removeAllViews();
             }
@@ -7162,7 +7162,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 dc9 dc9Var = new dc9(getParentActivity(), this.h4, this.t4, this.g4, getResourceProvider());
                 this.k1 = dc9Var;
                 Jb(bm.M(24.0f), dc9Var);
-                this.g1.addView(this.k1, n6f.e(-2, -2, 17));
+                this.g1.addView(this.k1, o6f.e(-2, -2, 17));
             } else if (this.h4 == 6) {
                 Activity parentActivity = getParentActivity();
                 TL_account.TL_businessChatLink tL_businessChatLink = this.f4;
@@ -7176,7 +7176,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 imageView.setScaleType(ImageView.ScaleType.CENTER);
                 imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
                 imageView.setImageResource(2131231101);
-                linearLayout.addView(imageView, n6f.t(78, 78, 49, 17, 17, 17, 9));
+                linearLayout.addView(imageView, o6f.t(78, 78, 49, 17, 17, 17, 9));
                 TextView textView2 = new TextView(parentActivity);
                 textView2.setTextAlignment(4);
                 textView2.setTextSize(1, 13.0f);
@@ -7184,7 +7184,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 textView2.setGravity(1);
                 textView2.setMaxWidth(bm.M(208.0f));
                 textView2.setText(bm.W2(wi6.M0(2131752677, null)));
-                linearLayout.addView(textView2, n6f.t(-2, -2, 49, 17, 0, 17, 9));
+                linearLayout.addView(textView2, o6f.t(-2, -2, 49, 17, 0, 17, 9));
                 TextView textView3 = new TextView(parentActivity);
                 textView3.setTextAlignment(4);
                 textView3.setTextSize(1, 13.0f);
@@ -7201,10 +7201,10 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 textView3.setBackground(p0c.X(503316480, 503316480, 5, 5));
                 textView3.setPadding(bm.M(7.0f), 0, bm.M(7.0f), 0);
                 textView3.setOnClickListener(new t(tL_businessChatLink, this, (byte) 26));
-                linearLayout.addView(textView3, n6f.t(-2, -2, 49, 17, 0, 17, 17));
+                linearLayout.addView(textView3, o6f.t(-2, -2, 49, 17, 0, 17, 17));
                 this.l1 = linearLayout;
                 Jb(bm.M(24.0f), linearLayout);
-                this.g1.addView(this.l1, n6f.e(-2, -2, 17));
+                this.g1.addView(this.l1, o6f.e(-2, -2, 17));
             } else if ((this.fa != null && this.f != null && !this.n) || (this.v8 != null && a() != getUserConfig().e() && ((this.v8.contact_require_premium && !getUserConfig().p()) || this.v8.send_paid_messages_stars > a9b.v(this.currentAccount, false).m().amount))) {
                 yb2 yb2Var = new yb2(getParentActivity(), this.currentAccount, this.fa, this.Ia);
                 this.i1 = yb2Var;
@@ -7215,8 +7215,8 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 this.h1 = linearLayout2;
                 linearLayout2.setOrientation(1);
                 this.h1.setGravity(17);
-                this.h1.addView(this.i1, n6f.e(-2, -2, 17));
-                this.g1.addView(this.h1, n6f.e(-1, -2, 17));
+                this.h1.addView(this.i1, o6f.e(-2, -2, 17));
+                this.g1.addView(this.h1, o6f.e(-1, -2, 17));
                 TLRPC.UserFull userFull = this.v8;
                 if (userFull != null && (tL_businessIntro2 = userFull.business_intro) != null) {
                     this.i1.c(tL_businessIntro2.title, tL_businessIntro2.description);
@@ -7250,9 +7250,9 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                     textView5.setGravity(1);
                     textView5.setMaxWidth(bm.M(160.0f));
                     textView5.setText(wi6.M0(2131743498, null));
-                    linearLayout3.addView(mf0Var, n6f.t(58, 58, 1, 0, 8, 0, 8));
-                    linearLayout3.addView(textView4, n6f.t(-2, -2, 1, 0, 0, 2, 0));
-                    linearLayout3.addView(textView5, n6f.r(-2, -2, 1));
+                    linearLayout3.addView(mf0Var, o6f.t(58, 58, 1, 0, 8, 0, 8));
+                    linearLayout3.addView(textView4, o6f.t(-2, -2, 1, 0, 0, 2, 0));
+                    linearLayout3.addView(textView5, o6f.r(-2, -2, 1));
                     TLRPC.Document W = uz6.e0(znc.t0).W("🥳");
                     if (W != null) {
                         tsb d = os3.d(W.thumbs, p0c.W6, 0.2f, false);
@@ -7307,8 +7307,8 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                         this.h1 = linearLayout4;
                         linearLayout4.setOrientation(1);
                         this.h1.setGravity(17);
-                        this.h1.addView(this.i1, n6f.e(-2, -2, 17));
-                        this.g1.addView(this.h1, n6f.e(-1, -2, 17));
+                        this.h1.addView(this.i1, o6f.e(-2, -2, 17));
+                        this.g1.addView(this.h1, o6f.e(-1, -2, 17));
                         Zc();
                         return;
                     }
@@ -7766,7 +7766,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 this.R1 = yt1Var2;
                 yt1Var2.u(wi6.M0(2131743075, null));
                 this.R1.l(this.M);
-                this.n1.addView(this.R1, n6f.d(-1, 120.0f, 55, 16.0f, 0.0f, 16.0f, 0.0f));
+                this.n1.addView(this.R1, o6f.d(-1, 120.0f, 55, 16.0f, 0.0f, 16.0f, 0.0f));
                 yd2Var.getLocationInWindow(iArr);
                 this.S1 = yd2Var.getTimeY() + iArr[1];
                 this.R1.setTranslationY(((-yt1Var.getTop()) - bm.M(120.0f)) + this.S1);
@@ -8404,7 +8404,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 this.P1.l(this.M);
                 in5 in5Var2 = this.P1;
                 in5Var2.h = in5.a(in5Var2.getText(), this.P1.getTextPaint());
-                this.n1.addView(this.P1, n6f.d(-1, 120.0f, 55, 16.0f, 0.0f, 16.0f, 0.0f));
+                this.n1.addView(this.P1, o6f.d(-1, 120.0f, 55, 16.0f, 0.0f, 16.0f, 0.0f));
                 this.n1.post(new ek1(this, yd2Var, (byte) 4));
             }
         }
@@ -8835,7 +8835,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 im1 im1Var = new im1(getResourceProvider(), getParentActivity(), false);
                 this.j1 = im1Var;
                 this.m1.d(im1Var, this.n1, new km1(this, (byte) 10), false);
-                bdf.b(this.j1, 0.02f, 1.2f);
+                cdf.b(this.j1, 0.02f, 1.2f);
                 this.j1.setOnClickListener(new qm1(this, (byte) 14));
             }
             im1 im1Var2 = this.j1;
@@ -8875,7 +8875,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                     ViewParent parent = this.j1.getParent();
                     LinearLayout linearLayout = this.h1;
                     if (parent != linearLayout) {
-                        linearLayout.addView(this.j1, n6f.t(-1, -2, 80, 0, 10, 0, 0));
+                        linearLayout.addView(this.j1, o6f.t(-1, -2, 80, 0, 10, 0, 0));
                     }
                 }
             }
@@ -8933,7 +8933,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             mt1 mt1Var = new mt1(this, getParentActivity());
             this.N2 = mt1Var;
             mt1Var.setTag(1);
-            this.c1.addView(this.N2, n6f.o(-1, 48));
+            this.c1.addView(this.N2, o6f.o(-1, 48));
             this.c1.i(1, this.N2);
             this.c1.h(this.N2);
             this.N2.setOnClickListener(new qm1(this, (byte) 11));
@@ -8941,7 +8941,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.N2.setBackground(p0c.L0(false));
             uo8 uo8Var = new uo8(getParentActivity(), this.Ia);
             this.P2 = uo8Var;
-            this.N2.addView(uo8Var, n6f.d(3, 48.0f, 51, 13.0f, 0.0f, 0.0f, 0.0f));
+            this.N2.addView(uo8Var, o6f.d(3, 48.0f, 51, 13.0f, 0.0f, 0.0f, 0.0f));
             this.N2.setClipChildren(false);
             NumberTextView numberTextView = new NumberTextView(getParentActivity());
             this.V2 = numberTextView;
@@ -8949,7 +8949,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             numberTextView.setTextSize(14);
             this.V2.setTextColor(getThemedColor(p0c.Qe));
             this.V2.setTypeface(bm.o());
-            this.N2.addView(this.V2, n6f.d(-1, 18.0f, 51, 23.0f, 7.0f, 44.0f, 0.0f));
+            this.N2.addView(this.V2, o6f.d(-1, 18.0f, 51, 23.0f, 7.0f, 44.0f, 0.0f));
             for (int i = 0; i < 2; i++) {
                 yv1 yv1Var = new yv1(this, getParentActivity());
                 yv1[] yv1VarArr = this.S2;
@@ -8957,23 +8957,23 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 yv1Var.setTextSize(14);
                 r1c.W(yv1VarArr[i], p0c.Qe, getResourceProvider());
                 yv1VarArr[i].setTypeface(bm.o());
-                this.N2.addView(yv1VarArr[i], n6f.d(-1, 18.0f, 51, 23.0f, 7.3f, 44.0f, 0.0f));
+                this.N2.addView(yv1VarArr[i], o6f.d(-1, 18.0f, 51, 23.0f, 7.3f, 44.0f, 0.0f));
                 nt1 nt1Var = new nt1((byte) 0, getParentActivity(), this);
                 xxa[] xxaVarArr = this.T2;
                 xxaVarArr[i] = nt1Var;
                 nt1Var.setTextSize(14);
                 r1c.W(xxaVarArr[i], p0c.Re, getResourceProvider());
-                this.N2.addView(xxaVarArr[i], n6f.d(-1, 18.0f, 51, 23.0f, 25.3f, 44.0f, 0.0f));
+                this.N2.addView(xxaVarArr[i], o6f.d(-1, 18.0f, 51, 23.0f, 25.3f, 44.0f, 0.0f));
                 nv1 nv1Var = new nv1(this, getParentActivity());
                 nv1[] nv1VarArr = this.U2;
                 nv1VarArr[i] = nv1Var;
-                this.N2.addView(nv1Var, n6f.d(-2, 28.0f, 53, 0.0f, 10.0f, 14.0f, 0.0f));
+                this.N2.addView(nv1Var, o6f.d(-2, 28.0f, 53, 0.0f, 10.0f, 14.0f, 0.0f));
                 ot1 ot1Var = new ot1(getParentActivity());
                 mf0[] mf0VarArr = this.R2;
                 mf0VarArr[i] = ot1Var;
                 ot1Var.setBlurAllowed(true);
                 mf0VarArr[i].setRoundRadius(bm.M(2.0f));
-                this.N2.addView(mf0VarArr[i], n6f.d(32, 32.0f, 51, 22.0f, 8.0f, 0.0f, 0.0f));
+                this.N2.addView(mf0VarArr[i], o6f.d(32, 32.0f, 51, 22.0f, 8.0f, 0.0f, 0.0f));
                 if (i == 1) {
                     yv1VarArr[i].setVisibility(4);
                     nv1VarArr[i].setVisibility(4);
@@ -9000,7 +9000,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             ImageView imageView4 = this.b3;
             int i3 = p0c.r7;
             r1c.R(imageView4, p0c.d0(getThemedColor(i3) & 436207615, 1, -1), null, r1c.g(i3, 25), getResourceProvider());
-            this.N2.addView(this.b3, n6f.d(36, 48.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
+            this.N2.addView(this.b3, o6f.d(36, 48.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
             this.b3.setOnClickListener(new qm1(this, (byte) 12));
             ImageView imageView5 = new ImageView(getParentActivity());
             this.Z2 = imageView5;
@@ -9015,9 +9015,9 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.a3.setSize(bm.M(16.0f));
             this.a3.setStrokeWidth(2.0f);
             this.a3.setProgressColor(getThemedColor(p0c.Pe));
-            this.N2.addView(this.a3, n6f.d(36, 48.0f, 53, 0.0f, 0.0f, 2.0f, 0.0f));
+            this.N2.addView(this.a3, o6f.d(36, 48.0f, 53, 0.0f, 0.0f, 2.0f, 0.0f));
             r1c.R(this.Z2, p0c.d0(getThemedColor(i3) & 436207615, 1, bm.M(14.0f)), null, r1c.g(i3, 25), getResourceProvider());
-            this.N2.addView(this.Z2, n6f.d(36, 48.0f, 53, 0.0f, 0.0f, 2.0f, 0.0f));
+            this.N2.addView(this.Z2, o6f.d(36, 48.0f, 53, 0.0f, 0.0f, 2.0f, 0.0f));
             this.Z2.setOnClickListener(new qm1(this, (byte) 13));
             kd(false);
         }
@@ -9644,8 +9644,8 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.k3.setTypeface(bm.o());
             r1c.U(this.k3, p0c.kf, getResourceProvider());
             this.k3.setGravity(3);
-            this.h3.addView(this.k3, n6f.d(-2, 30.0f, 16, 0.0f, -1.0f, 97.33f, 0.0f));
-            this.X.addView(this.h3, n6f.d(-1, 44.0f, 80, 7.0f, 0.0f, 7.0f, 0.0f));
+            this.h3.addView(this.k3, o6f.d(-2, 30.0f, 16, 0.0f, -1.0f, 97.33f, 0.0f));
+            this.X.addView(this.h3, o6f.d(-1, 44.0f, 80, 7.0f, 0.0f, 7.0f, 0.0f));
             jo joVar2 = new jo(getParentActivity(), true, false, true);
             this.l3 = joVar2;
             joVar2.b(0.0f, 420L, a73Var);
@@ -9667,7 +9667,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.l3.setOnClickListener(new qm1(this, (byte) 2));
             this.l3.setAlpha(0.5f);
             this.l3.setClickable(false);
-            this.h3.addView(this.l3, n6f.e(-2, -1, 117));
+            this.h3.addView(this.l3, o6f.e(-2, -1, 117));
             jo joVar5 = new jo(getParentActivity(), true, true, true);
             this.m3 = joVar5;
             joVar5.setGravity(17);
@@ -9690,7 +9690,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.m3.setOnClickListener(new qm1(this, (byte) 3));
             this.m3.setVisibility(8);
             this.m3.setAlpha(0.0f);
-            this.h3.addView(this.m3, n6f.e(-1, -1, 119));
+            this.h3.addView(this.m3, o6f.e(-1, -1, 119));
             TLRPC.Chat chat = this.e;
             if (chat != null && ((!bf2.T(chat) || this.e.megagroup) && this.h4 != 7 && !bf2.p0(this.e))) {
                 ImageView imageView = new ImageView(getParentActivity());
@@ -9701,7 +9701,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 ImageView imageView2 = this.j3;
                 int i5 = p0c.t8;
                 r1c.R(imageView2, p0c.d0(getThemedColor(i5), 1, -1), null, r1c.M(i5), getResourceProvider());
-                this.h3.addView(this.j3, n6f.d(44, 44.0f, 51, 48.0f, 0.0f, 0.0f, 0.0f));
+                this.h3.addView(this.j3, o6f.d(44, 44.0f, 51, 48.0f, 0.0f, 0.0f, 0.0f));
                 this.j3.setOnClickListener(new qm1(this, (byte) 4));
                 this.j3.setContentDescription(wi6.M0(2131754775, null));
             }
@@ -9714,7 +9714,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 ImageView imageView4 = this.i3;
                 int i6 = p0c.t8;
                 r1c.R(imageView4, p0c.d0(getThemedColor(i6), 1, -1), null, r1c.M(i6), getResourceProvider());
-                this.h3.addView(this.i3, n6f.d(44, 44.0f, 51, 2.66f, 0.0f, 0.0f, 0.0f));
+                this.h3.addView(this.i3, o6f.d(44, 44.0f, 51, 2.66f, 0.0f, 0.0f, 0.0f));
                 this.i3.setOnClickListener(new qm1(this, (byte) 5));
                 this.i3.setContentDescription(wi6.M0(2131748737, null));
             }
@@ -10063,12 +10063,12 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.O8 = gyVar;
             gyVar.setBackgroundColor(0);
             if (z) {
-                this.M8.addView(this.O8, n6f.e(-1, -1, 17));
+                this.M8.addView(this.O8, o6f.e(-1, -1, 17));
             }
             TextureView textureView = new TextureView(getParentActivity());
             this.P8 = textureView;
             textureView.setOpaque(false);
-            this.O8.addView(this.P8, n6f.c(-1.0f, -1));
+            this.O8.addView(this.P8, o6f.c(-1.0f, -1));
         }
         ViewGroup viewGroup = (ViewGroup) this.M8.getParent();
         if (viewGroup != null && viewGroup != this.n1) {
@@ -10755,12 +10755,12 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.ed.setGravity(17);
             this.ed.setPadding(bm.M(16.0f), bm.M(10.0f), bm.M(16.0f), bm.M(10.0f));
             this.ed.setText(wi6.M0(2131744828, null));
-            this.c1.addView(this.ed, n6f.o(-1, -2));
+            this.c1.addView(this.ed, o6f.o(-1, -2));
             this.c1.i(2, this.ed);
             this.c1.h(this.ed);
             this.c1.j(this.ed, false, false);
             this.a2.setClickable(true);
-            this.c1.addView(this.a2, n6f.o(-1, 44));
+            this.c1.addView(this.a2, o6f.o(-1, 44));
             this.c1.i(2, this.a2);
             this.c1.h(this.a2);
             TextView textView2 = new TextView(getParentActivity());
@@ -10777,7 +10777,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.d2.setSingleLine(true);
             this.d2.setMaxLines(1);
             this.d2.setGravity(17);
-            this.a2.addView(this.d2, n6f.e(-1, -1, 51));
+            this.a2.addView(this.d2, o6f.e(-1, -1, 51));
             this.d2.setOnClickListener(new qm1(this, (byte) 7));
             ud6 ud6Var = new ud6(getParentActivity(), this.Ia);
             this.j2 = ud6Var;
@@ -10787,7 +10787,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             r1c.G(this.j2, p0c.Rl, getResourceProvider());
             this.j2.setGravity(17);
             this.j2.setPadding(0, bm.M(9.0f), 0, bm.M(9.0f));
-            this.c1.addView(this.j2, n6f.k(25.0f, 0.0f, 25.0f, 0.0f, -1, -2));
+            this.c1.addView(this.j2, o6f.k(25.0f, 0.0f, 25.0f, 0.0f, -1, -2));
             this.c1.i(8, this.j2);
             this.c1.h(this.j2);
             TextView textView4 = new TextView(getParentActivity());
@@ -10805,7 +10805,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             float M3 = bm.M(18.0f);
             int M4 = bm.M(4.0f);
             r1c.R(textView5, p0c.U(M3, getThemedColor(i3) & 436207615, M4, M4, M4, M4), null, r1c.g(i3, 25), getResourceProvider());
-            this.a2.addView(this.b2, n6f.e(-1, -1, 51));
+            this.a2.addView(this.b2, o6f.e(-1, -1, 51));
             this.b2.setOnClickListener(new qm1(this, (byte) 8));
             TextView textView6 = new TextView(getParentActivity());
             this.e2 = textView6;
@@ -10819,7 +10819,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             this.e2.setGravity(17);
             this.e2.setText(wi6.M0(2131745673, null));
             r1c.R(this.e2, p0c.d0(getThemedColor(i3) & 436207615, 3, -1), null, r1c.g(i3, 25), getResourceProvider());
-            this.c1.addView(this.e2, n6f.o(-1, 48));
+            this.c1.addView(this.e2, o6f.o(-1, 48));
             this.c1.i(4, this.e2);
             this.c1.h(this.e2);
             this.e2.setOnClickListener(new qm1(this, (byte) 9));
@@ -10832,7 +10832,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             r1c.R(imageView2, p0c.L(getThemedColor(i4), 0, 0), null, r1c.M(i4), getResourceProvider());
             r1c.s(this.k2, p0c.Oe, getResourceProvider(), PorterDuff.Mode.MULTIPLY);
             this.k2.setScaleType(ImageView.ScaleType.CENTER);
-            this.a2.addView(this.k2, n6f.d(34, 34.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
+            this.a2.addView(this.k2, o6f.d(34, 34.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
             this.k2.setOnClickListener(new qm1(this, (byte) 10));
         }
     }
@@ -10987,7 +10987,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             } else {
                 i = 8;
             }
-            this.n1.addView(this.h2, i, n6f.f(-1.0f, -1, 51, 0, -bm.M(5.0f), 0, 0));
+            this.n1.addView(this.h2, i, o6f.f(-1.0f, -1, 51, 0, -bm.M(5.0f), 0, 0));
             this.h2.m();
             Id();
             hs1 hs1Var = this.Y1;
@@ -11167,7 +11167,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             if (this.c1 != null) {
                 bt1 bt1Var = new bt1(this, getParentActivity(), this, this.Ia);
                 this.f2 = bt1Var;
-                this.c1.addView(bt1Var, n6f.r(-1, 36, 83));
+                this.c1.addView(bt1Var, o6f.r(-1, 36, 83));
                 this.c1.i(12, this.f2);
                 this.c1.h(this.f2);
             }
@@ -11629,7 +11629,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             UndoView undoView = new UndoView(getParentActivity(), this, false, this.Ia);
             this.O3 = undoView;
             undoView.setAdditionalTranslationY(bm.M(51.0f));
-            this.n1.addView(this.O3, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            this.n1.addView(this.O3, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         }
     }
 
@@ -13280,7 +13280,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                             this.M2 = view;
                             view.setBackgroundResource(2131232704);
                             int i = indexOfChild + 1;
-                            nu1Var.addView(this.M2, i, n6f.d(10, 10.0f, 83, 37.0f, 0.0f, 0.0f, 27.0f));
+                            nu1Var.addView(this.M2, i, o6f.d(10, 10.0f, 83, 37.0f, 0.0f, 0.0f, 27.0f));
                             in5 w4 = w4(310.0f, 3, i, false);
                             this.u2 = w4;
                             w4.d = 2300L;
@@ -15728,7 +15728,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
         }
         lt1 lt1Var = new lt1(this, getParentActivity(), this, this.Ia);
         this.P3 = lt1Var;
-        this.n1.addView(lt1Var, 17, n6f.d(-1, -2.0f, 51, 8.0f, 8.0f, 8.0f, 0.0f));
+        this.n1.addView(lt1Var, 17, o6f.d(-1, -2.0f, 51, 8.0f, 8.0f, 8.0f, 0.0f));
     }
 
     public final void s6(int r31, java.lang.Object... r32) {
@@ -16113,7 +16113,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
             } else {
                 f3 = 0.0f;
             }
-            sr1Var2.setLayoutParams(n6f.d(-2, -1.0f, 51, f3, 0.0f, 52.0f, 0.0f));
+            sr1Var2.setLayoutParams(o6f.d(-2, -1.0f, 51, f3, 0.0f, 52.0f, 0.0f));
         }
         ps1 ps1Var2 = this.b0;
         if (ps1Var2 != null) {
@@ -16405,7 +16405,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
     public final void u5() {
         int r7 = (int) (r7(gec.c) + this.V.getInputBubbleHeight() + this.w.d() + bm.M(9.0f) + bm.M(7.0f));
         this.a0.setFadeZoneBottom(r7);
-        int b = t7f.b(bm.M(36.0f) + (this.n1.getMeasuredHeight() - r7), 0, this.n1.getMeasuredHeight());
+        int b = u7f.b(bm.M(36.0f) + (this.n1.getMeasuredHeight() - r7), 0, this.n1.getMeasuredHeight());
         int measuredWidth = this.n1.getMeasuredWidth();
         Rect rect = ae;
         rect.set(0, 0, measuredWidth, b);
@@ -16925,7 +16925,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                         d7b d7bVar2 = this.Ad;
                         if (parent != layoutContainer) {
                             bm.F2(d7bVar2);
-                            layoutContainer.addView(this.Ad, n6f.c(-1.0f, -1));
+                            layoutContainer.addView(this.Ad, o6f.c(-1.0f, -1));
                         } else if (layoutContainer.indexOfChild(d7bVar2) < layoutContainer.indexOfChild(this.fragmentView)) {
                             this.Ad.bringToFront();
                         }
@@ -17080,7 +17080,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
         in5Var.v0 = bm.M(4.0f);
         in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         in5Var.l(this.M);
-        FrameLayout.LayoutParams e = n6f.e(-1, 150, 55);
+        FrameLayout.LayoutParams e = o6f.e(-1, 150, 55);
         nu1 nu1Var = this.n1;
         if (i2 >= 0) {
             nu1Var.addView(in5Var, i2, e);
@@ -18673,7 +18673,7 @@ public class zv1 extends e implements tw7, im3, yj6, r42, k02, ap4, vx5, nb4 {
                 i = 2131745461;
             }
             gt1Var2.setHint(wi6.M0(i, null));
-            this.n1.addView(this.bc, n6f.d(-2, 92.5f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.n1.addView(this.bc, o6f.d(-2, 92.5f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
             this.bc.m(null, null, true);
             this.bc.setTranslationY(-bm.M(12.0f));
             this.bc.setScaleY(0.4f);

@@ -1,13 +1,17 @@
 package defpackage;
+public final class mbf implements m08 {
+    public static final mbf a = new Object();
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class mbf {
-    public static SharedPreferences a(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext != null) {
-            context = applicationContext;
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return context.getSharedPreferences("com.google.firebase.messaging", 0);
+        throw new ClassCastException();
     }
 }

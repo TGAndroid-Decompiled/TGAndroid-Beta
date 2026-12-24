@@ -35,7 +35,7 @@ public abstract class zed {
     public static final ArrayList g = new ArrayList();
     public static final ArrayList h = new ArrayList();
     public static final HashMap k = new HashMap();
-    public static final kif l = new kif((byte) 29);
+    public static final lif l = new lif((byte) 29);
 
     public static void A(wed wedVar) {
         ffd ffdVar = wedVar.v;

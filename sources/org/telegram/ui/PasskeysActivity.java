@@ -31,28 +31,28 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
         ?? imageView = new ImageView(context);
         imageView.f(2131624118, bm.M(115.0f), bm.M(115.0f), null);
         imageView.d();
-        i2.addView((View) imageView, n6f.t(115, 115, 17, 0, 0, 0, 9));
+        i2.addView((View) imageView, o6f.t(115, 115, 17, 0, 0, 0, 9));
         int i3 = p0c.d5;
-        TextView b = sef.b(context, 18.0f, i3, true, k0cVar);
+        TextView b = tef.b(context, 18.0f, i3, true, k0cVar);
         nu9.q(b, 17, null, 2131747229);
-        i2.addView(b, n6f.k(32.0f, 0.0f, 32.0f, 6.0f, -1, -2));
-        TextView b2 = sef.b(context, 14.0f, i3, false, k0cVar);
+        i2.addView(b, o6f.k(32.0f, 0.0f, 32.0f, 6.0f, -1, -2));
+        TextView b2 = tef.b(context, 14.0f, i3, false, k0cVar);
         nu9.q(b2, 17, null, 2131747230);
-        i2.addView(b2, n6f.k(32.0f, 0.0f, 32.0f, 24.0f, -1, -2));
+        i2.addView(b2, o6f.k(32.0f, 0.0f, 32.0f, 24.0f, -1, -2));
         ga4 ga4Var = new ga4(1, k0cVar, context);
         ga4Var.a(2131232046, wi6.M0(2131747236, null), wi6.M0(2131747237, null));
-        i2.addView(ga4Var, n6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
+        i2.addView(ga4Var, o6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         ga4 ga4Var2 = new ga4(1, k0cVar, context);
         ga4Var2.a(2131231805, wi6.M0(2131747234, null), wi6.M0(2131747235, null));
-        i2.addView(ga4Var2, n6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
+        i2.addView(ga4Var2, o6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         ga4 ga4Var3 = new ga4(1, k0cVar, context);
         ga4Var3.a(2131231872, wi6.M0(2131747232, null), wi6.M0(2131747233, null));
-        i2.addView(ga4Var3, n6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
+        i2.addView(ga4Var3, o6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         l61 i4 = m0c.i(24, k0cVar, context, true);
         i4.i(wi6.M0(2131747231, null), false, true);
         i4.setOnClickListener(new dg(i4, context, i, g, (byte) 5));
         if (z) {
-            i2.addView(i4, n6f.k(0.0f, 16.0f, 0.0f, 8.0f, -1, 48));
+            i2.addView(i4, o6f.k(0.0f, 16.0f, 0.0f, 8.0f, -1, 48));
         }
         g.F();
         g.show();
@@ -122,7 +122,7 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
         this.a.setSectionsDrawBackground(true);
         pmc pmcVar2 = this.a;
         pmcVar2.g3.r = false;
-        frameLayout.addView(pmcVar2, n6f.c(-1.0f, -1));
+        frameLayout.addView(pmcVar2, o6f.c(-1.0f, -1));
         this.fragmentView = frameLayout;
         return frameLayout;
     }

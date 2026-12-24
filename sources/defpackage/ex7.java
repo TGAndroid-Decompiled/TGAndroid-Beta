@@ -17,7 +17,7 @@ public final class ex7 extends tx7 {
         IconCompat iconCompat = this.e;
         if (iconCompat != null) {
             if (Build.VERSION.SDK_INT >= 31) {
-                dx7.a(bigContentTitle, d4f.a(iconCompat, context));
+                dx7.a(bigContentTitle, e4f.a(iconCompat, context));
             } else if (iconCompat.i() == 1) {
                 bigContentTitle = bigContentTitle.bigPicture(this.e.f());
             }
@@ -27,7 +27,7 @@ public final class ex7 extends tx7 {
             if (iconCompat2 == null) {
                 bigContentTitle.bigLargeIcon((Bitmap) null);
             } else {
-                cx7.a(bigContentTitle, d4f.a(iconCompat2, context));
+                cx7.a(bigContentTitle, e4f.a(iconCompat2, context));
             }
         }
         if (this.d) {

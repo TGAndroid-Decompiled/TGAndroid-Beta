@@ -127,12 +127,12 @@ public final class y08 extends e {
                 this.a = e18Var;
                 e18Var.setListener(new rq6(this, (byte) 25));
                 this.a.e(20.0d, 0.0d, 1.2f);
-                frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+                frameLayout.addView(this.a, o6f.c(-1.0f, -1));
                 ImageView imageView = new ImageView(context);
                 this.b = imageView;
                 imageView.setVisibility(8);
                 this.b.setOnClickListener(new f20((byte) 10));
-                frameLayout.addView(this.b, n6f.d(277, 195.0f, 81, 0.0f, 0.0f, 0.0f, 24.0f));
+                frameLayout.addView(this.b, o6f.d(277, 195.0f, 81, 0.0f, 0.0f, 0.0f, 24.0f));
                 this.fragmentView = frameLayout;
                 Utilities.e.b(new w08(this, (byte) 1));
                 bm.h3(this.f, 500L);

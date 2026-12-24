@@ -21,7 +21,7 @@ public final class sm4 {
         } else {
             z = true;
         }
-        raf.j("ApplicationId must be set.", !z);
+        saf.j("ApplicationId must be set.", !z);
         this.b = str;
         this.a = str2;
         this.c = str3;

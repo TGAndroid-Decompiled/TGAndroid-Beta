@@ -95,7 +95,7 @@ public final class im4 {
     }
 
     public static long d(String str) {
-        raf.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        saf.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
         if (str != null && str.length() != 0) {
             return Long.parseLong(str.substring(0, str.length() - 1));
         }

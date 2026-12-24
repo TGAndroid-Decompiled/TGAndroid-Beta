@@ -695,10 +695,10 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
             }
         }
         this.V.d.setStarParticlesView(this.W);
-        this.e0.addView(this.W, n6f.c(-2.0f, -1));
-        this.e0.addView(this.V, n6f.c(-2.0f, -1));
+        this.e0.addView(this.W, o6f.c(-2.0f, -1));
+        this.e0.addView(this.V, o6f.c(-2.0f, -1));
         this.a.setOnItemClickListener(new wk4(this, (byte) 22));
-        this.e0.addView(this.a, n6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, -48.0f));
+        this.e0.addView(this.a, o6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, -48.0f));
         this.L = new FrameLayout(context);
         cv8 cv8Var = new cv8(getResourceProvider(), context, false);
         this.f0 = cv8Var;
@@ -709,21 +709,21 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
         z0(false);
         this.K = new FrameLayout(context);
         this.L.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        this.L.addView(this.f0, n6f.c(-1.0f, -1));
+        this.L.addView(this.f0, o6f.c(-1.0f, -1));
         View view = this.L;
         qm0 c = sm0Var.c(view, null, false);
         c.q(v7e.j(this.resourceProvider));
         c.s(bm.M(28.0f));
         c.r(bm.M(5.0f));
         view.setBackground(c);
-        bdf.b(this.L, 0.02f, 1.5f);
-        this.K.addView(this.L, n6f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
+        cdf.b(this.L, 0.02f, 1.5f);
+        this.K.addView(this.L, o6f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
         ym0 ym0Var = new ym0(sm0Var.c(this.K, null, false));
         ym0Var.b(bm.M(40.0f), false);
         this.w0 = new ym0(sm0Var.c(this.e0, null, false));
         this.K.setBackground(ym0Var);
         if (getUserConfig().o()) {
-            this.e0.addView(this.K, n6f.e(-1, -2, 80));
+            this.e0.addView(this.K, o6f.e(-1, -2, 80));
         }
         this.fragmentView = this.e0;
         this.actionBar.setBackground(null);
@@ -737,7 +737,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
         this.actionBar.setAddToContainer(false);
         this.actionBar.setActionBarMenuOnItemClick(new bz5(this, (byte) 28));
         this.actionBar.setForceSkipTouches(true);
-        this.e0.addView(this.actionBar, n6f.e(-1, -2, 48));
+        this.e0.addView(this.actionBar, o6f.e(-1, -2, 48));
         A0();
         C0();
         this.V.d.m(200L);
@@ -782,7 +782,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        return rdf.a(new b20(this, (byte) 14), p0c.uk, p0c.vk, p0c.wk, p0c.xk, p0c.yk, p0c.zk, p0c.Ak, p0c.Bk, p0c.Ck, p0c.Ek, p0c.Fk, p0c.Dk, p0c.Ik);
+        return sdf.a(new b20(this, (byte) 14), p0c.uk, p0c.vk, p0c.wk, p0c.xk, p0c.yk, p0c.zk, p0c.Ak, p0c.Bk, p0c.Ck, p0c.Ek, p0c.Fk, p0c.Dk, p0c.Ik);
     }
 
     @Override

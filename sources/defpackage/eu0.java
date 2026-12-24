@@ -41,7 +41,7 @@ public final class eu0 extends FrameLayout {
         pmcVar.setCaptureSectionsDecoratorAllowed(true);
         pmcVar.setClipToPadding(false);
         pmcVar.setOverScrollMode(0);
-        addView(pmcVar, n6f.c(-1.0f, -1));
+        addView(pmcVar, o6f.c(-1.0f, -1));
         x45Var = ((e) fu0Var).glassEngine;
         x45Var.b(pmcVar);
         pmcVar.l(new y(this, (byte) 8));

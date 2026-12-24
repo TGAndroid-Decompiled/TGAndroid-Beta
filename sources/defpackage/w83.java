@@ -21,7 +21,7 @@ public final class w83 extends y4c {
         } else {
             z = false;
         }
-        uaf.p(z2 == z);
+        vaf.p(z2 == z);
         this.e = j;
         this.f = j2;
         this.g = j3;
@@ -47,7 +47,7 @@ public final class w83 extends y4c {
     public final v4c f(int i, v4c v4cVar, boolean z) {
         String str;
         Integer num;
-        uaf.j(i, h());
+        vaf.j(i, h());
         p83 p83Var = this.l;
         if (z) {
             str = p83Var.b(i).a;
@@ -70,7 +70,7 @@ public final class w83 extends y4c {
 
     @Override
     public final Object l(int i) {
-        uaf.j(i, h());
+        vaf.j(i, h());
         return Integer.valueOf(this.h + i);
     }
 
@@ -82,7 +82,7 @@ public final class w83 extends y4c {
         boolean z3;
         long j3;
         z83 c;
-        uaf.j(i, 1);
+        vaf.j(i, 1);
         p83 p83Var = this.l;
         boolean z4 = p83Var.d;
         long j4 = this.k;

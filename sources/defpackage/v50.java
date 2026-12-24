@@ -12,7 +12,7 @@ import android.os.Looper;
 import j$.util.Objects;
 import java.util.List;
 public final class v50 implements a20 {
-    public static final zrb k = gef.a(new u50((byte) 0));
+    public static final zrb k = hef.a(new u50((byte) 0));
     public final Context a;
     public final mo7 b;
     public final vc3 c;
@@ -226,7 +226,7 @@ public final class v50 implements a20 {
         if (z) {
             this.i = myLooper;
         } else {
-            cub.b(ydf.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, str));
+            cub.b(zdf.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, str));
         }
     }
 }

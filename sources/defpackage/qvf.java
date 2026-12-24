@@ -24,7 +24,7 @@ public final class qvf {
             return false;
         }
         qvf qvfVar = (qvf) obj;
-        if (o9f.a(this.a, qvfVar.a) && o9f.a(this.b, qvfVar.b) && o9f.a(this.c, qvfVar.c) && o9f.a(this.d, qvfVar.d) && o9f.a(this.e, qvfVar.e)) {
+        if (p9f.a(this.a, qvfVar.a) && p9f.a(this.b, qvfVar.b) && p9f.a(this.c, qvfVar.c) && p9f.a(this.d, qvfVar.d) && p9f.a(this.e, qvfVar.e)) {
             return true;
         }
         return false;

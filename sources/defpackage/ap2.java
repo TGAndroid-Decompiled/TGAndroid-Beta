@@ -22,10 +22,10 @@ public final class ap2 extends FrameLayout {
         textView.setTextColor(-1711276033);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(bm.o());
-        addView(textView, n6f.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
         xo2 xo2Var = new xo2(dp2Var, context);
         this.b = xo2Var;
-        addView(xo2Var, n6f.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        addView(xo2Var, o6f.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.c = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 16.0f);
@@ -41,7 +41,7 @@ public final class ap2 extends FrameLayout {
         editTextBoldCursor.addTextChangedListener(new c00(this));
         editTextBoldCursor.setOnFocusChangeListener(new yt0(this, (byte) 2));
         editTextBoldCursor.setOnEditorActionListener(new gi((byte) 2));
-        addView(editTextBoldCursor, n6f.e(72, 36, 85));
+        addView(editTextBoldCursor, o6f.e(72, 36, 85));
     }
 
     public final void a(int i) {

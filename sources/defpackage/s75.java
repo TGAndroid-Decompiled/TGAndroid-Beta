@@ -126,8 +126,8 @@ public abstract class s75 extends e {
         r75 r75Var = this.s;
         v6b m0 = m0();
         this.e = m0;
-        r75Var.addView(m0, n6f.c(-2.0f, -1));
-        this.s.addView(this.E, n6f.c(-2.0f, -1));
+        r75Var.addView(m0, o6f.c(-2.0f, -1));
+        this.s.addView(this.E, o6f.c(-2.0f, -1));
         i0();
         this.s.addView(q0());
         this.fragmentView = this.s;
@@ -151,7 +151,7 @@ public abstract class s75 extends e {
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        return rdf.a(new b20(this, (byte) 7), p0c.uk, p0c.vk, p0c.wk, p0c.xk, p0c.yk, p0c.zk, p0c.Ak, p0c.Bk, p0c.Ck, p0c.Ek, p0c.Fk, p0c.Dk, p0c.Ik);
+        return sdf.a(new b20(this, (byte) 7), p0c.uk, p0c.vk, p0c.wk, p0c.xk, p0c.yk, p0c.zk, p0c.Ak, p0c.Bk, p0c.Ck, p0c.Ek, p0c.Fk, p0c.Dk, p0c.Ik);
     }
 
     public void h0() {
@@ -165,7 +165,7 @@ public abstract class s75 extends e {
     }
 
     public void i0() {
-        this.s.addView(this.c, n6f.c(-1.0f, -1));
+        this.s.addView(this.c, o6f.c(-1.0f, -1));
     }
 
     @Override
@@ -201,14 +201,14 @@ public abstract class s75 extends e {
         FrameLayout frameLayout3 = (FrameLayout) is0Var.d;
         if (frameLayout != null) {
             frameLayout3.removeAllViews();
-            frameLayout3.addView(frameLayout, n6f.e(-1, -2, 1));
+            frameLayout3.addView(frameLayout, o6f.e(-1, -2, 1));
             frameLayout3.setClickable(frameLayout.isClickable());
         } else {
             frameLayout3.setClickable(false);
         }
         if (pp0Var != null) {
             frameLayout2.removeAllViews();
-            frameLayout2.addView(pp0Var, n6f.e(-1, -2, 1));
+            frameLayout2.addView(pp0Var, o6f.e(-1, -2, 1));
             frameLayout2.setClickable(pp0Var.isClickable());
         } else {
             frameLayout2.setClickable(false);

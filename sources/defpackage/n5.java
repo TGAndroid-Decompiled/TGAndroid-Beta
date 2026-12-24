@@ -31,7 +31,7 @@ public final class n5 extends xkc {
         vvbVar.o(wi6.M0(2131750225, null), o5Var.b, qi3.n(tL_StarGiftAuctionAcquiredGift.peer), new ch2(o5Var, onClickListener, (byte) 17));
         vvbVar.h(tL_StarGiftAuctionAcquiredGift.date, wi6.M0(2131750229, null));
         vvbVar.f(wi6.M0(2131750230, null), spannableStringBuilder2, a0, null, null);
-        o5Var.addView(vvbVar, n6f.c(-2.0f, -1));
+        o5Var.addView(vvbVar, o6f.c(-2.0f, -1));
     }
 
     @Override

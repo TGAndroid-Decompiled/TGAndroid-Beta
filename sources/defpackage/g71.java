@@ -106,7 +106,7 @@ public final class g71 {
                     int i = width;
                     float f17 = O;
                     Paint paint = this.a;
-                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, bm.V1(1.0f, Math.min(s7f.a(d2, sin2, f3, f4) / bm.O(64.0f), 1.0f), f9) * z)) * 255.0f));
+                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, bm.V1(1.0f, Math.min(t7f.a(d2, sin2, f3, f4) / bm.O(64.0f), 1.0f), f9) * z)) * 255.0f));
                     float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * m0c.z((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
                     canvas.save();
                     canvas.translate(d2, sin2);

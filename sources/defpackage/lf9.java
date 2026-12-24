@@ -17,7 +17,7 @@ public final class lf9 extends FrameLayout {
         textView.setTextSize(1, 16.0f);
         r1c.X(textView, p0c.A6, mf9Var.getResourceProvider());
         textView.setText(wi6.M0(2131751306, null));
-        addView(textView, n6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
         this.a = new om(bm.M(24.0f), this);
     }
 

@@ -31,21 +31,21 @@ public final class rq0 extends w21 {
         qq0 qq0Var = new qq0(context, imageView);
         this.c = qq0Var;
         imageView.setImageDrawable(qq0Var);
-        addView(imageView, n6f.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 14.0f);
         int i = p0c.qj;
         r1c.X(textView, i, k0cVar);
         textView.setTypeface(bm.o());
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 55, 0, 0, 0, 2), context);
         this.e = j;
         j.setTextSize(1, 13.0f);
         r1c.X(j, i, k0cVar);
-        linearLayout.addView(j, n6f.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout.addView(j, o6f.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     private void setButton(int i) {

@@ -58,7 +58,7 @@ public final class f0a extends e {
                 this.c = z30Var;
                 bi9Var2.setAdapter(z30Var);
                 this.b.setOnItemClickListener(new fe9(this, (byte) 4));
-                frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+                frameLayout.addView(this.b, o6f.c(-1.0f, -1));
                 return this.fragmentView;
             default:
                 setHasOwnBackground(true);
@@ -78,7 +78,7 @@ public final class f0a extends e {
                 this.c = z30Var2;
                 bi9Var4.setAdapter(z30Var2);
                 this.b.setOnItemClickListener(new u(this, (byte) 5));
-                frameLayout2.addView(this.b, n6f.c(-1.0f, -1));
+                frameLayout2.addView(this.b, o6f.c(-1.0f, -1));
                 return this.fragmentView;
         }
     }

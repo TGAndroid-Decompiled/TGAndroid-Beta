@@ -20,11 +20,11 @@ public final class ll4 extends FrameLayout implements h0c {
         this.a = k0cVar;
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
-        addView(mf0Var, n6f.c(30.0f, 30));
+        addView(mf0Var, o6f.c(30.0f, 30));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 14.0f);
-        addView(textView, n6f.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
         updateColors();
     }
 

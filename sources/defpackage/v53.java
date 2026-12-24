@@ -21,7 +21,7 @@ public final class v53 extends c4 {
             return false;
         }
         v53 v53Var = (v53) obj;
-        if (o9f.a(this.a, v53Var.a) && o9f.a(this.b, v53Var.b)) {
+        if (p9f.a(this.a, v53Var.a) && p9f.a(this.b, v53Var.b)) {
             return true;
         }
         return false;
@@ -33,9 +33,9 @@ public final class v53 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 1, this.a);
-        ucf.l(parcel, 2, this.b);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 1, this.a);
+        vcf.l(parcel, 2, this.b);
+        vcf.s(parcel, r);
     }
 }

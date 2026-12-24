@@ -16,12 +16,12 @@ public final class xzf extends vvf {
 
     @Override
     public final int c(Object[] objArr) {
-        hqf hqfVar = this.f;
-        if (hqfVar == null) {
-            hqfVar = new lzf(this);
-            this.f = hqfVar;
+        iqf iqfVar = this.f;
+        if (iqfVar == null) {
+            iqfVar = new lzf(this);
+            this.f = iqfVar;
         }
-        return hqfVar.c(objArr);
+        return iqfVar.c(objArr);
     }
 
     @Override
@@ -39,12 +39,12 @@ public final class xzf extends vvf {
 
     @Override
     public final Iterator iterator() {
-        hqf hqfVar = this.f;
-        if (hqfVar == null) {
-            hqfVar = new lzf(this);
-            this.f = hqfVar;
+        iqf iqfVar = this.f;
+        if (iqfVar == null) {
+            iqfVar = new lzf(this);
+            this.f = iqfVar;
         }
-        return hqfVar.listIterator(0);
+        return iqfVar.listIterator(0);
     }
 
     @Override

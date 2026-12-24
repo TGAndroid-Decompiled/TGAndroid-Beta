@@ -63,8 +63,8 @@ public final class jec extends FrameLayout implements h0c {
         this.d = h7Var;
         h7Var.setWillNotDraw(false);
         h7Var.setOrientation(1);
-        addView(h7Var, n6f.d(-1, -1.0f, 119, 1.0f, 0.0f, 0.0f, 0.0f));
-        bdf.a(h7Var);
+        addView(h7Var, o6f.d(-1, -1.0f, 119, 1.0f, 0.0f, 0.0f, 0.0f));
+        cdf.a(h7Var);
         io ioVar = new io(false, false, false);
         this.f = ioVar;
         ioVar.w(bm.M(11.0f));
@@ -76,10 +76,10 @@ public final class jec extends FrameLayout implements h0c {
         this.h = m91Var;
         m91Var.setWillNotDraw(false);
         m91Var.setPadding(0, bm.M(4.0f), 0, 0);
-        h7Var.addView(m91Var, n6f.r(-1, -2, 17));
+        h7Var.addView(m91Var, o6f.r(-1, -2, 17));
         mf0 mf0Var = new mf0(context);
         this.n = mf0Var;
-        FrameLayout.LayoutParams e = n6f.e(34, 34, 17);
+        FrameLayout.LayoutParams e = o6f.e(34, 34, 17);
         this.e = e;
         m91Var.addView(mf0Var, e);
         this.s = new ad0((k0c) null);
@@ -93,7 +93,7 @@ public final class jec extends FrameLayout implements h0c {
         textView.setTypeface(bm.o());
         textView.setMaxLines(3);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        h7Var.addView(textView, n6f.t(-1, -2, 17, 4, 0, 4, 0));
+        h7Var.addView(textView, o6f.t(-1, -2, 17, 4, 0, 4, 0));
         h7Var.setPadding(0, 0, 0, bm.M(4.0f));
         ImageView imageView = new ImageView(context);
         this.x = imageView;
@@ -101,7 +101,7 @@ public final class jec extends FrameLayout implements h0c {
         n1c M = r1c.M(i2);
         imageView.setBackground(Z);
         r1c.j(imageView, Z, M, null, k0cVar);
-        addView(imageView, n6f.d(6, -1.0f, 115, -3.0f, 3.0f, 0.0f, 3.0f));
+        addView(imageView, o6f.d(6, -1.0f, 115, -3.0f, 3.0f, 0.0f, 3.0f));
         imageView.setTranslationX(-bm.M(3.0f));
         imageView.setVisibility(8);
     }

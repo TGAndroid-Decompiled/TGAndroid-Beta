@@ -53,7 +53,7 @@ public final class si8 extends FrameLayout {
         j63 j63Var = new j63(contextThemeWrapper);
         this.c = j63Var;
         j63Var.setListener(new z53(this, (byte) 2));
-        addView(j63Var, n6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(j63Var, o6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
     }
 
     public final void a() {

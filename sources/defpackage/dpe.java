@@ -7,7 +7,7 @@ public final class dpe {
     }
 
     public dpe(Throwable th) {
-        boolean z = aof.d;
+        boolean z = bof.d;
         this.a = th;
     }
 }

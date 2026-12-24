@@ -51,7 +51,7 @@ public final class fb2 implements RequestDelegate {
                                         }
                                         nbVar.a(chat, z);
                                         arrayList.add(nbVar);
-                                        tb2Var2.y.addView(nbVar, n6f.o(-1, 72));
+                                        tb2Var2.y.addView(nbVar, o6f.o(-1, 72));
                                     }
                                     tb2Var2.i0();
                                     return;
@@ -99,7 +99,7 @@ public final class fb2 implements RequestDelegate {
                                         }
                                         nbVar.a(chat, z);
                                         arrayList.add(nbVar);
-                                        tb2Var2.y.addView(nbVar, n6f.o(-1, 72));
+                                        tb2Var2.y.addView(nbVar, o6f.o(-1, 72));
                                     }
                                     tb2Var2.i0();
                                     return;

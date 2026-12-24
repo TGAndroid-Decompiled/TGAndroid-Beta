@@ -55,7 +55,7 @@ public final class yca extends sz0 {
         imageView.setImageResource(2131232768);
         int i2 = p0c.J5;
         r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.SRC_IN);
-        frameLayout2.addView(imageView, n6f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout2.addView(imageView, o6f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
         ?? editTextBoldCursor = new EditTextBoldCursor(activity);
         this.T1 = editTextBoldCursor;
         r1c.X(editTextBoldCursor, p0c.L5, k0cVar);
@@ -74,17 +74,17 @@ public final class yca extends sz0 {
         editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 24));
         editTextBoldCursor.addTextChangedListener(new rca(this));
         editTextBoldCursor.setHint(wi6.M0(2131745347, null));
-        frameLayout2.addView((View) editTextBoldCursor, n6f.e(-1, -1, 119));
-        frameLayout.addView(frameLayout2, n6f.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
+        frameLayout2.addView((View) editTextBoldCursor, o6f.e(-1, -1, 119));
+        frameLayout.addView(frameLayout2, o6f.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
         ViewGroup viewGroup = this.b;
         int max = Math.max(0, viewGroup.indexOfChild(this.k1));
         float f = this.s0 / bm.p;
-        viewGroup.addView(frameLayout, max, n6f.d(-1, 64.0f, 55, f, 0.0f, f, 0.0f));
+        viewGroup.addView(frameLayout, max, o6f.d(-1, 64.0f, 55, f, 0.0f, f, 0.0f));
         ?? frameLayout3 = new FrameLayout(activity);
         this.U1 = frameLayout3;
         mf0 mf0Var = new mf0(activity);
         mf0Var.setImageDrawable(new cd9(2131624319, bm.M(130.0f), bm.M(130.0f)));
-        frameLayout3.addView(mf0Var, n6f.e(130, 130, 17));
+        frameLayout3.addView(mf0Var, o6f.e(130, 130, 17));
         xca xcaVar = new xca(this.a, chat.id, new TLRPC.TL_channelParticipantsAdmins());
         xcaVar.e.add(new gx9(this, (byte) 22));
         this.V1 = xcaVar;
@@ -107,7 +107,7 @@ public final class yca extends sz0 {
         this.j1.setItemAnimator(tcaVar);
         this.j1.addOnLayoutChangeListener(new uca(this));
         this.j1.l(new vca(this));
-        this.b.addView(new wca(this, getContext()), n6f.e(-1, 68, 87));
+        this.b.addView(new wca(this, getContext()), o6f.e(-1, 68, 87));
         l61 l61Var = new l61(k0cVar, getContext(), true);
         l61Var.setRoundRadius(24);
         this.Y1 = l61Var;
@@ -115,7 +115,7 @@ public final class yca extends sz0 {
         V0(false);
         ViewGroup viewGroup2 = this.b;
         float f2 = (this.s0 / bm.p) + 10.0f;
-        viewGroup2.addView(l61Var, n6f.d(-1, 48.0f, 87, f2, 10.0f, f2, 10.0f));
+        viewGroup2.addView(l61Var, o6f.d(-1, 48.0f, 87, f2, 10.0f, f2, 10.0f));
         l61Var.setOnClickListener(new aw8(this, (byte) 25));
         jmc jmcVar = this.Z1;
         if (jmcVar != null) {

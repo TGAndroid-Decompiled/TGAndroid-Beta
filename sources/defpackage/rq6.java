@@ -77,7 +77,7 @@ public final class rq6 implements nb4, yr6, sn4, fkb, h57, cw2, z67, w67, Native
 
     @Override
     public final Object c(Object obj, Object obj2) {
-        return e7f.b((List) ((Collection) obj2), new ls6(((xq7) this.b).f, obj));
+        return f7f.b((List) ((Collection) obj2), new ls6(((xq7) this.b).f, obj));
     }
 
     @Override

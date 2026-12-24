@@ -12,7 +12,7 @@ public final class un5 {
         if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         this.a = str;
         this.b = i;
         this.d = str2;

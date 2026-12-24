@@ -524,10 +524,10 @@ public final class nzf implements vzf {
                             Object g2 = i0g.g(obj2, j);
                             if (g == null) {
                                 g2.getClass();
-                                gic.e();
+                                xhc.e();
                                 return;
                             }
-                            gic.e();
+                            xhc.e();
                             return;
                         case 51:
                         case 52:
@@ -624,7 +624,7 @@ public final class nzf implements vzf {
                             if (l != 49) {
                                 if (l == 50) {
                                     i0g.g(obj, m & 1048575).getClass();
-                                    gic.e();
+                                    xhc.e();
                                     return false;
                                 }
                             }
@@ -1050,7 +1050,7 @@ public final class nzf implements vzf {
                     case 50:
                         if (unsafe.getObject(obj, j) != null) {
                             nzfVar.b[(i4 / 3) << 1].getClass();
-                            gic.e();
+                            xhc.e();
                             return;
                         }
                         continue;
@@ -1298,7 +1298,7 @@ public final class nzf implements vzf {
             o.c(object2, object);
             return;
         }
-        tsf.d(this.a[i2], obj2);
+        v3f.e(this.a[i2], obj2);
     }
 
     public final void r(int i2, Object obj, Object obj2) {
@@ -1333,7 +1333,7 @@ public final class nzf implements vzf {
             o.c(object2, object);
             return;
         }
-        tsf.d(iArr[i2], obj2);
+        v3f.e(iArr[i2], obj2);
     }
 
     public final void s(int i2, Object obj) {

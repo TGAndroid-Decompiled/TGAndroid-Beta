@@ -13,7 +13,7 @@ public final class nxf extends lyf {
 
     @Override
     public final Object get(int i) {
-        mmf.a(i, this.n);
+        nmf.a(i, this.n);
         return this.r.get(i + this.h);
     }
 
@@ -34,7 +34,7 @@ public final class nxf extends lyf {
 
     @Override
     public final lyf subList(int i, int i2) {
-        mmf.b(i, i2, this.n);
+        nmf.b(i, i2, this.n);
         int i3 = this.h;
         return this.r.subList(i + i3, i2 + i3);
     }

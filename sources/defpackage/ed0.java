@@ -21,7 +21,7 @@ public final class ed0 extends FrameLayout {
         this.a = mf0Var;
         mf0Var.setAspectFit(true);
         mf0Var.setRoundRadius(bm.M(12.0f));
-        addView(mf0Var, n6f.c(-1.0f, -1));
+        addView(mf0Var, o6f.c(-1.0f, -1));
         RadialProgress2 radialProgress2 = new RadialProgress2(this, k0cVar);
         this.b = radialProgress2;
         radialProgress2.E = 0.0f;

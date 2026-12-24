@@ -50,13 +50,13 @@ public final class oa7 implements e73 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         if (f73Var.c != -9223372036854775807L) {
             z2 = true;
         } else {
             z2 = false;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         if (j2 <= j && j < f73Var.d) {
             z3 = true;
         } else {

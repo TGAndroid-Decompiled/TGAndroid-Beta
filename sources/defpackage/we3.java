@@ -24,7 +24,7 @@ public final class we3 {
     static {
         jv5 jv5Var = lv5.b;
         Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
-        i9f.a(6, objArr);
+        j9f.a(6, objArr);
         q = lv5.o(6, objArr);
     }
 
@@ -65,7 +65,7 @@ public final class we3 {
         } else {
             z = false;
         }
-        uaf.i(z, "%s cannot be less than %s", str, str2);
+        vaf.i(z, "%s cannot be less than %s", str, str2);
     }
 
     public final int b(vq8 vq8Var) {

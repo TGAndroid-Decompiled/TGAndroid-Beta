@@ -25,7 +25,7 @@ public final class PrismaHighlighter implements AutoCloseable {
             cub.b("Native highlighter was not created");
             throw null;
         }
-        hed.f("grammars");
+        hed.e("grammars");
         throw null;
     }
 

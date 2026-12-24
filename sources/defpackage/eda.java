@@ -20,7 +20,7 @@ public final class eda extends FrameLayout {
         mf0 mf0Var = new mf0(activity);
         this.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(15.0f));
-        addView(mf0Var, n6f.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setTextSize(1, 14.0f);
@@ -29,11 +29,11 @@ public final class eda extends FrameLayout {
         textView.setSingleLine();
         textView.setLines(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, n6f.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 12.0f);
         textView2.setTextColor(p0c.p1(0.85f, -1));
-        addView(textView2, n6f.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
         textView2.setText(bm.J2(wi6.M0(2131748476, null), false, bm.M(2.6666667f), bm.M(0.33f), 1.0f, 2131232255));
         set(null);
     }

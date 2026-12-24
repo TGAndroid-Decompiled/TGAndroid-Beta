@@ -1,17 +1,37 @@
 package defpackage;
-public final class jgf implements m08 {
-    public static final jgf a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+import java.util.Map;
+public abstract class jgf {
+    public static rjc a(rjc rjcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (rjcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (rjc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                rjc rjcVar2 = new rjc();
+                int length = strArr.length;
+                while (i < length) {
+                    rjcVar2.a((rjc) map.get(strArr[i]));
+                    i++;
+                }
+                return rjcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                rjcVar.a((rjc) map.get(strArr[0]));
+                return rjcVar;
+            } else if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    rjcVar.a((rjc) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
-        throw new ClassCastException();
+        return rjcVar;
     }
 }

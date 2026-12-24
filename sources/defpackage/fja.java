@@ -85,7 +85,7 @@ public final class fja implements Iterator, nz2 {
 
     @Override
     public final void resumeWith(Object obj) {
-        icf.b(obj);
+        jcf.b(obj);
         this.a = (byte) 4;
     }
 }

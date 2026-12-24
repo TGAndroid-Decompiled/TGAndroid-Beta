@@ -204,7 +204,7 @@ public final class w7e extends g3e implements d6e {
             k(runnable, executor);
             return;
         }
-        hed.f("Executor was null.");
+        hed.e("Executor was null.");
     }
 
     @Override
@@ -381,9 +381,9 @@ public final class w7e extends g3e implements d6e {
             if (a3eVar2 != a3eVar) {
                 a3e a3eVar3 = new a3e();
                 do {
-                    ikf ikfVar = g3e.h;
-                    ikfVar.c(a3eVar3, a3eVar2);
-                    if (ikfVar.g(this, a3eVar2, a3eVar3)) {
+                    jkf jkfVar = g3e.h;
+                    jkfVar.c(a3eVar3, a3eVar2);
+                    if (jkfVar.g(this, a3eVar2, a3eVar3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

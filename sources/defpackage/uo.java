@@ -8,9 +8,9 @@ public final class uo implements TypeEvaluator {
     public final Object evaluate(float f, Object obj, Object obj2) {
         yb8[] yb8VarArr = (yb8[]) obj;
         yb8[] yb8VarArr2 = (yb8[]) obj2;
-        if (caf.a(yb8VarArr, yb8VarArr2)) {
-            if (!caf.a(this.a, yb8VarArr)) {
-                this.a = caf.e(yb8VarArr);
+        if (daf.a(yb8VarArr, yb8VarArr2)) {
+            if (!daf.a(this.a, yb8VarArr)) {
+                this.a = daf.e(yb8VarArr);
             }
             int i = 0;
             while (true) {

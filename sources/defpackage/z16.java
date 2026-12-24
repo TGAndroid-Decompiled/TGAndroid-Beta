@@ -52,13 +52,13 @@ public final class z16 extends lsb implements ow4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } else {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    icf.b(obj);
+                    jcf.b(obj);
                     jq4 data = b26Var.c.a.getData();
                     this.b = true;
                     obj = k1f.b(data, this);
@@ -84,13 +84,13 @@ public final class z16 extends lsb implements ow4 {
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 ku8 ku8Var = b26Var.c;
                 a26 a26Var = new a26(mu8Var, l, null);
                 this.b = true;

@@ -33,15 +33,15 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override
     public final void D(zja zjaVar, String str) {
-        gbf.j.b("onSessionStarted with sessionId = %s", str);
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbfVar.c();
-        pff pffVar = gbfVar.g;
-        pffVar.f = str;
-        gbfVar.a.a((bnf) gbfVar.c.b(pffVar).a(), 222);
-        gbf.b(gbfVar);
-        gbfVar.e();
+        hbf.j.b("onSessionStarted with sessionId = %s", str);
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbfVar.c();
+        qff qffVar = hbfVar.g;
+        qffVar.f = str;
+        hbfVar.a.a((cnf) hbfVar.c.b(qffVar).a(), 222);
+        hbf.b(hbfVar);
+        hbfVar.e();
     }
 
     @Override
@@ -104,33 +104,33 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
                 ((hq5) ((jq5) ((zs5) obj).k())).a(obtain2, 1);
                 return;
             case 7:
-                bmf bmfVar = (bmf) ((v6e) obj).k();
+                cmf cmfVar = (cmf) ((v6e) obj).k();
                 n3e n3eVar = new n3e((TaskCompletionSource) obj2, (byte) 1);
-                Parcel R = bmfVar.R();
+                Parcel R = cmfVar.R();
                 int i3 = wzd.a;
                 R.writeInt(1);
                 ((vk6) obj3).writeToParcel(R, 0);
                 wzd.c(R, n3eVar);
                 R.writeString(null);
-                bmfVar.V(R, 63);
+                cmfVar.V(R, 63);
                 return;
             case 10:
-                ebf ebfVar = new ebf((TaskCompletionSource) obj2, (byte) 0);
-                sqd sqdVar = (sqd) ((gof) obj).k();
+                fbf fbfVar = new fbf((TaskCompletionSource) obj2, (byte) 0);
+                sqd sqdVar = (sqd) ((hof) obj).k();
                 Parcel R2 = sqdVar.R();
-                ozd.d(R2, ebfVar);
+                ozd.d(R2, fbfVar);
                 R2.writeStringArray((String[]) obj3);
                 sqdVar.W(R2, 5);
                 return;
             case 11:
-                u5f u5fVar = new u5f((TaskCompletionSource) obj2, (byte) 1);
+                v5f v5fVar = new v5f((TaskCompletionSource) obj2, (byte) 1);
                 Parcel obtain3 = Parcel.obtain();
                 obtain3.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
                 int i4 = e0e.a;
-                obtain3.writeStrongBinder(u5fVar);
+                obtain3.writeStrongBinder(v5fVar);
                 obtain3.writeInt(1);
                 ((lw5) obj3).writeToParcel(obtain3, 0);
-                ((the) ((bjf) obj).k()).a(obtain3, 1);
+                ((the) ((cjf) obj).k()).a(obtain3, 1);
                 return;
         }
     }
@@ -174,9 +174,9 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override
     public final void f(zja zjaVar, int i) {
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbf.a(gbfVar, i);
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbf.a(hbfVar, i);
     }
 
     @Override
@@ -191,41 +191,41 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override
     public final void h(zja zjaVar) {
-        ql6 ql6Var = gbf.j;
+        ql6 ql6Var = hbf.j;
         ql6Var.b("onSessionStarting", new Object[0]);
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        if (gbfVar.g != null) {
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        if (hbfVar.g != null) {
             Log.w(ql6Var.a, ql6Var.d("Start a session while there's already an active session. Create a new one.", new Object[0]));
         }
-        gbfVar.d();
-        gjf gjfVar = gbfVar.c;
-        pff pffVar = gbfVar.g;
-        zmf b = gjfVar.b(pffVar);
-        if (pffVar.j == 1) {
-            nmf m = omf.m(b.d());
+        hbfVar.d();
+        hjf hjfVar = hbfVar.c;
+        qff qffVar = hbfVar.g;
+        anf b = hjfVar.b(qffVar);
+        if (qffVar.j == 1) {
+            omf m = pmf.m(b.d());
             m.c();
-            omf.r((omf) m.b, 17);
-            b.e((omf) m.a());
+            pmf.r((pmf) m.b, 17);
+            b.e((pmf) m.a());
         }
-        gbfVar.a.a((bnf) b.a(), 221);
+        hbfVar.a.a((cnf) b.a(), 221);
     }
 
     @Override
     public final void j(zja zjaVar, int i) {
-        gbf.j.b("onSessionSuspended with reason = %d", Integer.valueOf(i));
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbfVar.c();
-        raf.h(gbfVar.g);
-        gbfVar.a.a(gbfVar.c.a(gbfVar.g, i), 225);
-        gbf.b(gbfVar);
-        gbfVar.e.removeCallbacks(gbfVar.d);
+        hbf.j.b("onSessionSuspended with reason = %d", Integer.valueOf(i));
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbfVar.c();
+        saf.h(hbfVar.g);
+        hbfVar.a.a(hbfVar.c.a(hbfVar.g, i), 225);
+        hbf.b(hbfVar);
+        hbfVar.e.removeCallbacks(hbfVar.d);
     }
 
     @Override
     public final void k(zja zjaVar) {
-        ((gbf) this.b).h = (we1) zjaVar;
+        ((hbf) this.b).h = (we1) zjaVar;
     }
 
     @Override
@@ -245,20 +245,20 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override
     public final void m(zja zjaVar, boolean z) {
-        gbf.j.b("onSessionResumed with wasSuspended = %b", Boolean.valueOf(z));
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbfVar.c();
-        raf.h(gbfVar.g);
-        zmf b = gbfVar.c.b(gbfVar.g);
-        nmf m = omf.m(b.d());
+        hbf.j.b("onSessionResumed with wasSuspended = %b", Boolean.valueOf(z));
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbfVar.c();
+        saf.h(hbfVar.g);
+        anf b = hbfVar.c.b(hbfVar.g);
+        omf m = pmf.m(b.d());
         m.c();
-        omf.p((omf) m.b, z);
+        pmf.p((pmf) m.b, z);
         b.c();
-        bnf.p((bnf) b.b, (omf) m.a());
-        gbfVar.a.a((bnf) b.a(), 227);
-        gbf.b(gbfVar);
-        gbfVar.e();
+        cnf.p((cnf) b.b, (pmf) m.a());
+        hbfVar.a.a((cnf) b.a(), 227);
+        hbf.b(hbfVar);
+        hbfVar.e();
     }
 
     @Override
@@ -332,16 +332,16 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override
     public final void v(zja zjaVar, int i) {
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbf.a(gbfVar, i);
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbf.a(hbfVar, i);
     }
 
     @Override
     public final void y(zja zjaVar, int i) {
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbf.a(gbfVar, i);
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbf.a(hbfVar, i);
     }
 
     @Override

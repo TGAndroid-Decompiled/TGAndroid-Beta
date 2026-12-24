@@ -64,7 +64,7 @@ public final class ir0 extends zg0 {
         }
         TLRPC.User Z1 = getMessagesController().Z1(Long.valueOf(j2));
         if (!z) {
-            if (!ndf.b(this.currentAccount, j2) && !getMessagesController().V3.contains(Long.valueOf(j2))) {
+            if (!odf.b(this.currentAccount, j2) && !getMessagesController().V3.contains(Long.valueOf(j2))) {
                 dk.n(R, Z1, new gr0(this, j, j2, j3), new vc((byte) 10));
                 return;
             } else {

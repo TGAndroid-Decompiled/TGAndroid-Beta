@@ -73,7 +73,7 @@ public final class k2a implements s01 {
                 n61 n61Var = new n61(Arrays.copyOfRange(bArr2, i3, i + i3));
                 e78 e78Var = new e78(new d0a((byte) 4), (byte) 24);
                 Object obj = new Object();
-                klf klfVar = new klf((byte) 17);
+                llf llfVar = new llf((byte) 17);
                 Uri parse = Uri.parse("tgstream://part/" + j);
                 p07 p07Var = p07.g;
                 d07 d07Var = new d07();
@@ -88,7 +88,7 @@ public final class k2a implements s01 {
                 } else {
                     z = true;
                 }
-                uaf.p(z);
+                vaf.p(z);
                 qu3 qu3Var = null;
                 if (parse != null) {
                     if (g07Var.a != null) {
@@ -118,7 +118,7 @@ public final class k2a implements s01 {
                         gxfVar = qu3Var;
                     }
                 }
-                g79 g79Var = new g79(p07Var2, n61Var, e78Var, gxfVar, klfVar, 1048576, null);
+                g79 g79Var = new g79(p07Var2, n61Var, e78Var, gxfVar, llfVar, 1048576, null);
                 if (i2 != this.m) {
                     StringBuilder sb = new StringBuilder("quality ");
                     xu2.v(sb, this.m, " -> ", i2, " at ");

@@ -11,7 +11,7 @@ public final class fy5 implements Iterable {
         if (i3 != 0) {
             if (i3 != Integer.MIN_VALUE) {
                 this.a = i;
-                this.b = jbf.a(i, i2, i3);
+                this.b = kbf.a(i, i2, i3);
                 this.c = i3;
                 return;
             }

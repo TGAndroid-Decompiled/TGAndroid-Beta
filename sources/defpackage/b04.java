@@ -50,7 +50,7 @@ public class b04 extends ry0 implements tw7 {
         }
         ks1Var.b = i;
         ks1Var.setAdapter(new az3(this, z, context));
-        this.b.addView(ks1Var, n6f.e(-1, -1, 87));
+        this.b.addView(ks1Var, o6f.e(-1, -1, 87));
         new r46(this.b, false, new xy3(this, (byte) 0));
         if (!z) {
             a04 a04Var = new a04(context);
@@ -58,7 +58,7 @@ public class b04 extends ry0 implements tw7 {
             a04Var.H = new xy3(this, (byte) 1);
             a04Var.G = ks1Var.b;
             a04Var.invalidate();
-            this.b.addView(a04Var, n6f.e(-1, -2, 87));
+            this.b.addView(a04Var, o6f.e(-1, -2, 87));
         }
         xw7.f(this.a).b(this, xw7.z0);
         xw7.f(this.a).b(this, xw7.D0);

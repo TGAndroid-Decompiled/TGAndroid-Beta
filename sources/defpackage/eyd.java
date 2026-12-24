@@ -12,7 +12,7 @@ public final class eyd extends jyd {
 
     @Override
     public final Object get(int i) {
-        ojf.a(i, this.d);
+        pjf.a(i, this.d);
         return this.e.get(i + this.c);
     }
 
@@ -38,7 +38,7 @@ public final class eyd extends jyd {
 
     @Override
     public final jyd subList(int i, int i2) {
-        ojf.c(i, i2, this.d);
+        pjf.c(i, i2, this.d);
         int i3 = this.c;
         return this.e.subList(i + i3, i2 + i3);
     }

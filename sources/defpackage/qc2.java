@@ -41,7 +41,7 @@ public final class qc2 extends FrameLayout {
         } else {
             f = 16.0f;
         }
-        addView(view, n6f.d(-1, -1.0f, 0, 16.0f, f, 16.0f, 16.0f));
+        addView(view, o6f.d(-1, -1.0f, 0, 16.0f, f, 16.0f, 16.0f));
         for (int i = 0; i < 2; i++) {
             ((TextView[]) this.b)[i] = new TextView(context);
             ((TextView[]) this.b)[i].setFocusable(false);
@@ -67,7 +67,7 @@ public final class qc2 extends FrameLayout {
                 M = bm.M(13.0f);
             }
             textView.setPadding(0, 0, 0, M);
-            addView(((TextView[]) this.b)[i], n6f.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+            addView(((TextView[]) this.b)[i], o6f.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
             if (i == 1) {
                 ((TextView[]) this.b)[i].setAlpha(0.0f);
             }
@@ -314,7 +314,7 @@ public final class qc2 extends FrameLayout {
                 textView.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
                 textView.setText(wi6.M0(2131752564, null).toUpperCase());
                 textView.setTypeface(bm.o());
-                addView(textView, n6f.e(-2, -1, 51));
+                addView(textView, o6f.e(-2, -1, 51));
                 TextView textView2 = new TextView(context);
                 this.b = textView2;
                 textView2.setTextSize(1, 14.0f);
@@ -324,7 +324,7 @@ public final class qc2 extends FrameLayout {
                 textView2.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
                 textView2.setText(wi6.M0(2131745224, null).toUpperCase());
                 textView2.setTypeface(bm.o());
-                addView(textView2, n6f.e(-2, -1, 53));
+                addView(textView2, o6f.e(-2, -1, 53));
                 TextView textView3 = new TextView(context);
                 this.e = textView3;
                 textView3.setTypeface(bm.o());
@@ -334,7 +334,7 @@ public final class qc2 extends FrameLayout {
                 textView3.setBackgroundResource(2131232563);
                 textView3.setMinWidth(bm.M(23.0f));
                 textView3.setPadding(bm.M(8.0f), 0, bm.M(8.0f), bm.M(1.0f));
-                addView(textView3, n6f.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
+                addView(textView3, o6f.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
                 return;
             default:
                 return;

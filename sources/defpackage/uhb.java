@@ -98,7 +98,7 @@ public final class uhb implements RequestDelegate {
                                                 i4 = i9;
                                                 int i14 = 0;
                                                 while (i14 < tL_inputPrivacyValueDisallowUsers.users.size()) {
-                                                    i14 = odf.c(i14, 1, tL_inputPrivacyValueDisallowUsers.users.get(i14).user_id, tL_privacyValueDisallowUsers.users);
+                                                    i14 = pdf.c(i14, 1, tL_inputPrivacyValueDisallowUsers.users.get(i14).user_id, tL_privacyValueDisallowUsers.users);
                                                     i7 = i7;
                                                     arrayList2 = arrayList2;
                                                     i12 = i12;
@@ -116,7 +116,7 @@ public final class uhb implements RequestDelegate {
                                                 if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
                                                     TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = (TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule;
                                                     TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = new TLRPC.TL_privacyValueAllowUsers();
-                                                    for (int i15 = 0; i15 < tL_inputPrivacyValueAllowUsers.users.size(); i15 = odf.c(i15, 1, tL_inputPrivacyValueAllowUsers.users.get(i15).user_id, tL_privacyValueAllowUsers.users)) {
+                                                    for (int i15 = 0; i15 < tL_inputPrivacyValueAllowUsers.users.size(); i15 = pdf.c(i15, 1, tL_inputPrivacyValueAllowUsers.users.get(i15).user_id, tL_privacyValueAllowUsers.users)) {
                                                     }
                                                     arrayList3.add(tL_privacyValueAllowUsers);
                                                 }

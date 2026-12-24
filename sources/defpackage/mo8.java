@@ -73,7 +73,7 @@ public final class mo8 implements y97 {
         frameLayout.setBackground(p0c.d0(p0c.p1(0.12f, p0c.u0(p0c.y8, this.r)), 2, -1));
         frameLayout.setMinimumWidth(bm.M(220.0f));
         frameLayout.setOnClickListener(new lo8(this, runnable, (byte) 0));
-        this.s.a(frameLayout, n6f.o(-1, i));
+        this.s.a(frameLayout, o6f.o(-1, i));
         this.G = bm.M(i) + this.G;
     }
 

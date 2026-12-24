@@ -1,20 +1,17 @@
 package defpackage;
+public final class psf {
+    public final String a;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public long f;
 
-import java.util.HashMap;
-public abstract class psf {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
-
-    static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i < 10) {
-                b.put(strArr[i], Integer.valueOf(i));
-                i++;
-            } else {
-                return;
-            }
-        }
+    public psf(qqf qqfVar) {
+        this.a = qqfVar.a;
+        this.b = qqfVar.b;
+        this.c = qqfVar.c;
+        this.d = qqfVar.d;
+        this.e = qqfVar.e;
     }
 }

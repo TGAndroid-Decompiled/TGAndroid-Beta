@@ -459,7 +459,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                 View view = (View) xrbVar2.a;
                 ArrayList arrayList = xrbVar2.b;
                 if (arrayList.size() < 7) {
-                    float max = (Math.max(Math.max(s7f.a(0.0f, 0.0f, f, f2), s7f.a(view.getWidth(), 0.0f, f, f2)), Math.max(s7f.a(0.0f, view.getHeight(), f, f2), s7f.a(view.getWidth(), view.getHeight(), f, f2))) * 2.0f) / (bm.p * 1200.0f);
+                    float max = (Math.max(Math.max(t7f.a(0.0f, 0.0f, f, f2), t7f.a(view.getWidth(), 0.0f, f, f2)), Math.max(t7f.a(0.0f, view.getHeight(), f, f2), t7f.a(view.getWidth(), view.getHeight(), f, f2))) * 2.0f) / (bm.p * 1200.0f);
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, max);
                     wrb wrbVar = new wrb(f, f2, f3);
                     ofFloat.addUpdateListener(new wgb(xrbVar2, wrbVar, (byte) 1));
@@ -740,15 +740,15 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             this.s0 = h96Var;
             gu3 gu3Var2 = this.y0;
             if (indexOfChild2 != -1) {
-                gu3Var2.addView(h96Var, indexOfChild2, n6f.c(-1.0f, -1));
+                gu3Var2.addView(h96Var, indexOfChild2, o6f.c(-1.0f, -1));
             } else {
-                gu3Var2.addView(h96Var, n6f.c(-1.0f, -1));
+                gu3Var2.addView(h96Var, o6f.c(-1.0f, -1));
             }
             ha1 ha1Var = new ha1(this, null);
             this.u0 = ha1Var;
             ha1Var.setOccupyStatusBar(false);
             this.u0.P(p0c.q0());
-            this.s0.addView(this.u0, n6f.w(-1, -1));
+            this.s0.addView(this.u0, o6f.w(-1, -1));
             ViewGroup viewGroup = (ViewGroup) this.p0.getView().getParent();
             if (viewGroup != null) {
                 viewGroup.removeView(this.p0.getView());
@@ -1485,12 +1485,12 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             linearLayout.setOrientation(1);
             ImageView imageView = new ImageView(this);
             imageView.setImageResource(2131231653);
-            linearLayout.addView(imageView, n6f.t(-2, -2, 3, 0, 28, 0, 0));
+            linearLayout.addView(imageView, o6f.t(-2, -2, 3, 0, 28, 0, 0));
             TextView textView = new TextView(this);
             int i2 = p0c.A6;
             xu2.s(textView, i2, null, 1, 17.0f);
             textView.setText(wi6.M0(2131746376, null));
-            linearLayout.addView(textView, n6f.t(-2, -2, 3, 0, 20, 0, 0));
+            linearLayout.addView(textView, o6f.t(-2, -2, 3, 0, 20, 0, 0));
             ud6 ud6Var = new ud6(this, null);
             frameLayout.a = ud6Var;
             r1c.X(ud6Var, i2, null);
@@ -1499,21 +1499,21 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             ud6Var.setOnLinkPressListener(new sv8(frameLayout, (byte) 1));
             ud6Var.setGravity(51);
             ud6Var.setLineSpacing(bm.M(2.0f), 1.0f);
-            linearLayout.addView(ud6Var, n6f.t(-1, -2, 3, 0, 15, 0, 15));
+            linearLayout.addView(ud6Var, o6f.t(-1, -2, 3, 0, 15, 0, 15));
             ScrollView scrollView = new ScrollView(this);
             frameLayout.d = scrollView;
             scrollView.setVerticalScrollBarEnabled(false);
             scrollView.setOverScrollMode(2);
             scrollView.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
-            frameLayout.addView(scrollView, n6f.c(-1.0f, -1));
+            frameLayout.addView(scrollView, o6f.c(-1.0f, -1));
             LinearLayout linearLayout2 = new LinearLayout(this);
             linearLayout2.setOrientation(0);
-            frameLayout.addView(linearLayout2, n6f.e(-1, -2, 80));
+            frameLayout.addView(linearLayout2, o6f.e(-1, -2, 80));
             l61 l61Var = new l61(null, this, true);
             l61Var.e();
             l61Var.setRoundRadius(24);
             l61Var.i(wi6.M0(2131751560, null), false, true);
-            linearLayout2.addView(l61Var, n6f.m(1.0f, 0, 48, 0, 8, 0));
+            linearLayout2.addView(l61Var, o6f.m(1.0f, 0, 48, 0, 8, 0));
             l61Var.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
@@ -1550,7 +1550,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             l61 l61Var2 = new l61(null, this, true);
             l61Var2.setRoundRadius(24);
             l61Var2.i(wi6.M0(2131754712, null), false, true);
-            linearLayout2.addView(l61Var2, n6f.m(1.0f, 0, 48, 8, 0, 0));
+            linearLayout2.addView(l61Var2, o6f.m(1.0f, 0, 48, 8, 0, 0));
             l61Var2.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
@@ -1594,7 +1594,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             uuc.i(frameLayout, muVar);
             this.B0 = frameLayout;
             frameLayout.setAlpha(0.0f);
-            this.y0.addView(this.B0, n6f.c(-1.0f, -1));
+            this.y0.addView(this.B0, o6f.c(-1.0f, -1));
             this.B0.setDelegate(new w86(this));
         }
         TLRPC.TL_help_termsOfService tL_help_termsOfService2 = znc.h(i).a0;
@@ -2862,7 +2862,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
         if (hycVar != null) {
             boolean isInteractive = ((PowerManager) hycVar.b.getSystemService("power")).isInteractive();
             boolean canDrawOverlays = Settings.canDrawOverlays(hycVar.b);
-            if (!canDrawOverlays && !jaf.a(hycVar.b)) {
+            if (!canDrawOverlays && !kaf.a(hycVar.b)) {
                 z = false;
             } else {
                 z = true;
@@ -3189,7 +3189,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     imageView.getAnimatedDrawable().G(1);
                     imageView.setScaleType(ImageView.ScaleType.CENTER);
                     imageView.setPadding(0, 0, 0, bm.M(14.0f));
-                    frameLayout2.addView((View) imageView, n6f.d(-2, -2.0f, 17, 0.0f, i9, 0.0f, 0.0f));
+                    frameLayout2.addView((View) imageView, o6f.d(-2, -2.0f, 17, 0.0f, i9, 0.0f, 0.0f));
                     imageView.setOnClickListener(new am0(frameLayout));
                     FrameLayout frameLayout3 = new FrameLayout(this);
                     ScrollView scrollView = new ScrollView(this);
@@ -3197,7 +3197,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     bm.y3(scrollView, p0c.v0(null, p0c.m8, false));
                     scrollView.setPadding(0, bm.M(16.0f), 0, bm.M(16.0f));
                     scrollView.setClipToPadding(false);
-                    frameLayout.addView(scrollView, n6f.d(-1, -1.0f, 51, 27.0f, i9 + 178, 27.0f, 130.0f));
+                    frameLayout.addView(scrollView, o6f.d(-1, -1.0f, 51, 27.0f, i9 + 178, 27.0f, 130.0f));
                     scrollView.addView(frameLayout3);
                     TextView textView = new TextView(this);
                     int i10 = p0c.A6;
@@ -3206,7 +3206,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     textView.setGravity(49);
                     textView.setTypeface(bm.o());
                     textView.setText(wi6.M0(2131743293, null));
-                    frameLayout3.addView(textView, n6f.e(-2, -2, 49));
+                    frameLayout3.addView(textView, o6f.e(-2, -2, 49));
                     TextView textView2 = new TextView(this);
                     frameLayout.a = textView2;
                     r1c.X(textView2, i10, null);
@@ -3215,13 +3215,13 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     textView2.setMovementMethod(new xl((byte) 0));
                     textView2.setGravity(49);
                     textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-                    frameLayout3.addView(textView2, n6f.d(-2, -2.0f, 51, 0.0f, 44.0f, 0.0f, 0.0f));
+                    frameLayout3.addView(textView2, o6f.d(-2, -2.0f, 51, 0.0f, 44.0f, 0.0f, 0.0f));
                     kd kdVar = new kd(this, (byte) 3);
                     frameLayout.d = kdVar;
                     kdVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                     kdVar.setBackgroundDrawable(g0c.f(p0c.xi, 4.0f));
                     kdVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
-                    frameLayout.addView(kdVar, n6f.d(-2, 46.0f, 81, 0.0f, 0.0f, 0.0f, 45.0f));
+                    frameLayout.addView(kdVar, o6f.d(-2, 46.0f, 81, 0.0f, 0.0f, 0.0f, 45.0f));
                     kdVar.setOnClickListener(new am0(frameLayout, this));
                     TextView textView3 = new TextView(this);
                     frameLayout.b = textView3;
@@ -3229,7 +3229,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     textView3.setTypeface(bm.o());
                     textView3.setTextColor(-1);
                     textView3.setTextSize(1, 14.0f);
-                    kdVar.addView(textView3, n6f.e(-2, -2, 17));
+                    kdVar.addView(textView3, o6f.e(-2, -2, 17));
                     kd kdVar2 = new kd((byte) 4, this, (Object) frameLayout);
                     frameLayout.c = kdVar2;
                     kdVar2.setWillNotDraw(false);
@@ -3241,9 +3241,9 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     frameLayout.e = hd9Var;
                     hd9Var.d(null, true, false);
                     hd9Var.o = -1;
-                    kdVar.addView(kdVar2, n6f.e(36, 36, 17));
+                    kdVar.addView(kdVar2, o6f.e(36, 36, 17));
                     this.C0 = frameLayout;
-                    this.y0.addView((View) frameLayout, n6f.c(-1.0f, -1));
+                    this.y0.addView((View) frameLayout, o6f.c(-1.0f, -1));
                 }
                 bm0 bm0Var = this.C0;
                 bm0Var.w = 0;
@@ -3471,11 +3471,11 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             int i4 = 0;
             if (z) {
                 while (i4 < jArr2.length) {
-                    i4 = odf.c(i4, 1, jArr2[i4], arrayList4);
+                    i4 = pdf.c(i4, 1, jArr2[i4], arrayList4);
                 }
             } else {
                 while (i4 < jArr2.length) {
-                    i4 = odf.c(i4, 1, jArr2[i4], arrayList3);
+                    i4 = pdf.c(i4, 1, jArr2[i4], arrayList3);
                 }
             }
             if (!arrayList4.isEmpty() && z) {

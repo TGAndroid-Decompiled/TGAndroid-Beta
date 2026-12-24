@@ -354,7 +354,7 @@ public abstract class hz extends Dialog {
             ezVar.setSystemUiVisibility(ezVar.getSystemUiVisibility() | 8192);
         }
         this.d.setVisibility(4);
-        ezVar.addView(this.d, 0, n6f.e(-1, -2, 80));
+        ezVar.addView(this.d, 0, o6f.e(-1, -2, 80));
         View view = this.c;
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
@@ -611,7 +611,7 @@ public abstract class hz extends Dialog {
                 float f7 = this.c;
                 float min = Math.min(f7, Math.min((float) j6, this.d) + f6);
                 fArr2[0] = min;
-                hzVar.Y = this.g.getInterpolation(t7f.a((((min / f7) * ((float) (j7 + j8))) - ((float) j7)) / ((float) j8), 0.0f, 1.0f));
+                hzVar.Y = this.g.getInterpolation(u7f.a((((min / f7) * ((float) (j7 + j8))) - ((float) j7)) / ((float) j8), 0.0f, 1.0f));
                 if (fArr2[0] >= f7) {
                     hzVar.Z = null;
                     hzVar.W = false;

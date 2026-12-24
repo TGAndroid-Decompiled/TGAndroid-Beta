@@ -51,7 +51,7 @@ public final class ff5 extends fi5 {
         } else {
             i2 = 3;
         }
-        viewGroup2.addView(textView, n6f.d(-2, -2.0f, i2 | 48, 24.0f, 29.0f, 24.0f, 0.0f));
+        viewGroup2.addView(textView, o6f.d(-2, -2.0f, i2 | 48, 24.0f, 29.0f, 24.0f, 0.0f));
         TextView textView2 = new TextView(getContext());
         textView2.setText(wi6.M0(2131742720, null));
         textView2.setTextColor(-1);
@@ -62,7 +62,7 @@ public final class ff5 extends fi5 {
             i3 = 3;
         }
         textView2.setGravity(i3 | 48);
-        this.b.addView(textView2, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 62.0f, 24.0f, 0.0f));
+        this.b.addView(textView2, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 62.0f, 24.0f, 0.0f));
         this.k1 = new TextView[3];
         yvc yvcVar = new yvc(context);
         this.h1 = yvcVar;
@@ -72,15 +72,15 @@ public final class ff5 extends fi5 {
         bm.A3(yvcVar, 2130706432);
         yvcVar.setAdapter(new ei5(this, (byte) 0));
         yvcVar.setPageMargin(0);
-        this.b.addView(yvcVar, n6f.d(-1, -1.0f, 1, 0.0f, 100.0f, 0.0f, 130.0f));
+        this.b.addView(yvcVar, o6f.d(-1, -1.0f, 1, 0.0f, 100.0f, 0.0f, 130.0f));
         yvcVar.b(new ci5(this));
         View view = new View(getContext());
         GradientDrawable.Orientation orientation = GradientDrawable.Orientation.LEFT_RIGHT;
         view.setBackground(new GradientDrawable(orientation, new int[]{v0, 0}));
-        this.b.addView(view, n6f.d(120, -1.0f, 51, 0.0f, 100.0f, 0.0f, 130.0f));
+        this.b.addView(view, o6f.d(120, -1.0f, 51, 0.0f, 100.0f, 0.0f, 130.0f));
         View view2 = new View(getContext());
         view2.setBackground(new GradientDrawable(orientation, new int[]{0, v0}));
-        this.b.addView(view2, n6f.d(120, -1.0f, 53, 0.0f, 100.0f, 0.0f, 130.0f));
+        this.b.addView(view2, o6f.d(120, -1.0f, 53, 0.0f, 100.0f, 0.0f, 130.0f));
         di5 di5Var = new di5(this, getContext());
         this.i1 = di5Var;
         di5Var.setMinWidth(bm.M(64.0f));
@@ -96,10 +96,10 @@ public final class ff5 extends fi5 {
         di5Var.setForeground(p0c.h0(M, M, M, M, 0, p, p));
         di5Var.setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
         di5Var.setOnClickListener(new uf5(this, (byte) 4));
-        this.b.addView(di5Var, n6f.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
+        this.b.addView(di5Var, o6f.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.j1 = linearLayout;
-        this.b.addView(linearLayout, n6f.e(-2, 64, 80));
+        this.b.addView(linearLayout, o6f.e(-2, 64, 80));
         int i7 = 0;
         while (true) {
             TextView[] textViewArr = this.k1;
@@ -113,7 +113,7 @@ public final class ff5 extends fi5 {
             this.k1[i7].setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
             this.k1[i7].setGravity(16);
             this.k1[i7].setSingleLine(true);
-            this.j1.addView(this.k1[i7], n6f.o(-2, -1));
+            this.j1.addView(this.k1[i7], o6f.o(-2, -1));
             TextView[] textViewArr2 = this.k1;
             if (i7 == 0) {
                 textViewArr2[i7].setText(wi6.M0(2131742725, null));
@@ -181,7 +181,7 @@ public final class ff5 extends fi5 {
         editTextBoldCursor.setCursorSize(bm.M(20.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
-        linearLayout.addView(editTextBoldCursor, n6f.t(-1, 36, 51, 24, 0, 24, 12));
+        linearLayout.addView(editTextBoldCursor, o6f.t(-1, 36, 51, 24, 0, 24, 12));
         editTextBoldCursor.setOnEditorActionListener(new bi4(alertDialog$Builder, (byte) 2));
         deVar.k(p0c.v0(null, p0c.Og, false));
         deVar.setOnShowListener(new df5(this, deVar, editTextBoldCursor, (byte) 1));

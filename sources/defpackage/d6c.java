@@ -4,6 +4,10 @@ import java.nio.ByteBuffer;
 public final class d6c extends ng0 {
     public final byte i;
 
+    public d6c(byte b) {
+        this.i = b;
+    }
+
     public static void m(int i, ByteBuffer byteBuffer) {
         int floatToIntBits;
         float f = (float) (i * 4.656612875245797E-10d);

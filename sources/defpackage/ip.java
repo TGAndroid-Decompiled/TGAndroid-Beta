@@ -24,7 +24,7 @@ public final class ip extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof ip) {
             ip ipVar = (ip) obj;
-            if (o9f.a(this.a, ipVar.a) && this.c == ipVar.c && this.b == ipVar.b) {
+            if (p9f.a(this.a, ipVar.a) && this.c == ipVar.c && this.b == ipVar.b) {
                 return true;
             }
             return false;
@@ -49,10 +49,10 @@ public final class ip extends c4 {
             return;
         }
         parcel.writeInt(-204102970);
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.q(parcel, 2, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

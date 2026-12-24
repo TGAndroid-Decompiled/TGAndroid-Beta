@@ -38,7 +38,7 @@ public class rxb extends FrameLayout {
         } else {
             i2 = 3;
         }
-        addView(textView, n6f.d(-2, -2.0f, i2 | 48, 21.0f, 10.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i2 | 48, 21.0f, 10.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -58,13 +58,13 @@ public class rxb extends FrameLayout {
         } else {
             i4 = 3;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i4 | 48, 21.0f, 35.0f, 21.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i4 | 48, 21.0f, 35.0f, 21.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(imageView, p0c.g6, null, PorterDuff.Mode.MULTIPLY);
         imageView.setVisibility(8);
-        addView(imageView, n6f.d(52, 52.0f, (wi6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(52, 52.0f, (wi6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
     }
 
     public final void a(String str, String str2, boolean z) {

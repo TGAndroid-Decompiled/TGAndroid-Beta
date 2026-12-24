@@ -68,7 +68,7 @@ public final class nn6 extends uya implements uu5 {
         vu5Var.a = cp6Var;
         vu5Var.b = this;
         FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, n6f.r(78, 78, 1));
+        addView(frameLayout, o6f.r(78, 78, 1));
         ad0 ad0Var = new ad0((k0c) null);
         this.f = ad0Var;
         vc0 vc0Var = new vc0((byte) 7, context, this);
@@ -77,12 +77,12 @@ public final class nn6 extends uya implements uu5 {
         ad0Var.f(13);
         ad0Var.j(5L, null, null, null);
         vc0Var.setImageDrawable(ad0Var);
-        frameLayout.addView(vc0Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(vc0Var, o6f.c(-1.0f, -1));
         Paint paint = new Paint(1);
         paint.setColor(1426063360);
         k91 k91Var = new k91(this, context, paint, (byte) 13);
         this.h = k91Var;
-        frameLayout.addView(k91Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(k91Var, o6f.c(-1.0f, -1));
         k91Var.setOnClickListener(new View.OnClickListener(this) {
             public final nn6 b;
 
@@ -130,13 +130,13 @@ public final class nn6 extends uya implements uu5 {
         lj1Var.setAnimation(cd9Var);
         lj1Var.setEnabled(false);
         lj1Var.setClickable(false);
-        frameLayout.addView(lj1Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(lj1Var, o6f.c(-1.0f, -1));
         lj1Var.addOnAttachStateChangeListener(new mn6(this));
         mj1 mj1Var = new mj1(this, context, (byte) 2);
         this.r = mj1Var;
         mj1Var.setSize(bm.M(30.0f));
         mj1Var.setProgressColor(-1);
-        frameLayout.addView(mj1Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(mj1Var, o6f.c(-1.0f, -1));
         o(false);
         TextView textView = new TextView(context);
         this.E = textView;
@@ -145,16 +145,16 @@ public final class nn6 extends uya implements uu5 {
         textView.setTypeface(bm.o());
         textView.setLineSpacing(bm.M(2.0f), 1.0f);
         textView.setGravity(1);
-        addView(textView, n6f.t(-2, -2, 1, 8, 12, 8, 0));
+        addView(textView, o6f.t(-2, -2, 1, 8, 12, 8, 0));
         TextView textView2 = new TextView(context);
         this.w = textView2;
         textView2.setText(wi6.M0(2131745931, "RegisterText2"));
         textView2.setGravity(1);
         textView2.setTextSize(1, 14.0f);
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView2, n6f.t(-2, -2, 1, 8, 6, 8, 0));
+        addView(textView2, o6f.t(-2, -2, 1, 8, 6, 8, 0));
         FrameLayout frameLayout2 = new FrameLayout(context);
-        addView(frameLayout2, n6f.k(8.0f, 21.0f, 8.0f, 0.0f, -1, -2));
+        addView(frameLayout2, o6f.k(8.0f, 21.0f, 8.0f, 0.0f, -1, -2));
         n48 n48Var = new n48(context, null);
         this.a = n48Var;
         n48Var.setText(wi6.M0(2131750645, null));
@@ -199,7 +199,7 @@ public final class nn6 extends uya implements uu5 {
         editTextBoldCursor.setBackground(null);
         editTextBoldCursor.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
         n48Var.e(editTextBoldCursor);
-        n48Var.addView(editTextBoldCursor, n6f.e(-1, -2, 48));
+        n48Var.addView(editTextBoldCursor, o6f.e(-1, -2, 48));
         editTextBoldCursor.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final nn6 b;
 
@@ -271,7 +271,7 @@ public final class nn6 extends uya implements uu5 {
         editTextBoldCursor2.setBackground(null);
         editTextBoldCursor2.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
         n48Var2.e(editTextBoldCursor2);
-        n48Var2.addView(editTextBoldCursor2, n6f.e(-1, -2, 48));
+        n48Var2.addView(editTextBoldCursor2, o6f.e(-1, -2, 48));
         editTextBoldCursor2.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final nn6 b;
 
@@ -308,8 +308,8 @@ public final class nn6 extends uya implements uu5 {
             linearLayout.setOrientation(0);
             n48Var.setText(wi6.M0(2131750644, null));
             n48Var2.setText(wi6.M0(2131748700, null));
-            linearLayout.addView(n48Var, n6f.m(1.0f, 0, -2, 0, 8, 0));
-            linearLayout.addView(n48Var2, n6f.m(1.0f, 0, -2, 8, 0, 0));
+            linearLayout.addView(n48Var, o6f.m(1.0f, 0, -2, 0, 8, 0));
+            linearLayout.addView(n48Var2, o6f.m(1.0f, 0, -2, 8, 0, 0));
             frameLayout2.addView(linearLayout);
             if (hasFocus) {
                 editTextBoldCursor.requestFocus();
@@ -321,8 +321,8 @@ public final class nn6 extends uya implements uu5 {
         } else {
             n48Var.setText(wi6.M0(2131750645, null));
             n48Var2.setText(wi6.M0(2131748701, null));
-            frameLayout2.addView(n48Var, n6f.d(-1, -2.0f, 48, 8.0f, 0.0f, 8.0f, 0.0f));
-            frameLayout2.addView(n48Var2, n6f.d(-1, -2.0f, 48, 8.0f, 82.0f, 8.0f, 0.0f));
+            frameLayout2.addView(n48Var, o6f.d(-1, -2.0f, 48, 8.0f, 0.0f, 8.0f, 0.0f));
+            frameLayout2.addView(n48Var2, o6f.d(-1, -2.0f, 48, 8.0f, 82.0f, 8.0f, 0.0f));
         }
         TextView textView3 = new TextView(context);
         this.x = textView3;
@@ -337,7 +337,7 @@ public final class nn6 extends uya implements uu5 {
         textView3.setLineSpacing(bm.M(2.0f), 1.0f);
         textView3.setPadding(0, bm.M(24.0f), 0, 0);
         textView3.setVisibility(8);
-        addView(textView3, n6f.t(-2, -2, (wi6.a0 ? 5 : 3) | 48, 0, 20, 0, 0));
+        addView(textView3, o6f.t(-2, -2, (wi6.a0 ? 5 : 3) | 48, 0, 20, 0, 0));
         textView3.setOnClickListener(new View.OnClickListener(this) {
             public final nn6 b;
 
@@ -377,7 +377,7 @@ public final class nn6 extends uya implements uu5 {
             }
         });
         FrameLayout frameLayout3 = new FrameLayout(context);
-        addView(frameLayout3, n6f.r(-1, -1, 83));
+        addView(frameLayout3, o6f.r(-1, -1, 83));
         TextView textView4 = new TextView(context);
         this.y = textView4;
         textView4.setMovementMethod(new xl((byte) 0));
@@ -389,7 +389,7 @@ public final class nn6 extends uya implements uu5 {
         textView4.setTextSize(1, f);
         textView4.setLineSpacing(bm.M(2.0f), 1.0f);
         textView4.setGravity(16);
-        frameLayout3.addView(textView4, n6f.d(-2, 56.0f, 83, 14.0f, 0.0f, 70.0f, 32.0f));
+        frameLayout3.addView(textView4, o6f.d(-2, 56.0f, 83, 14.0f, 0.0f, 70.0f, 32.0f));
         on9.b(textView4);
         String M0 = wi6.M0(2131743674, "TermsOfServiceLogin");
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);

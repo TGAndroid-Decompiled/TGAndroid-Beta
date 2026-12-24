@@ -1,7 +1,9 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.ViewPropertyAnimator;
 import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 public final class aj4 extends jm5 {
     public final kj4 E;
     public final TextView r;
@@ -10,8 +12,40 @@ public final class aj4 extends jm5 {
     public final fm x;
     public boolean y;
 
-    public aj4(defpackage.kj4 r12, android.content.Context r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aj4.<init>(kj4, android.content.Context):void");
+    public aj4(kj4 kj4Var, Context context) {
+        super(context, p0c.F6, 22, 15, false, ((e) kj4Var).resourceProvider);
+        int i;
+        int i2;
+        this.E = kj4Var;
+        TextView textView = new TextView(getContext());
+        this.r = textView;
+        textView.setTextSize(1, 14.0f);
+        r1c.X(textView, p0c.t6, kj4Var.getResourceProvider());
+        if (kj4Var.getUserConfig().p()) {
+            i = 2131750571;
+        } else {
+            i = 2131750570;
+        }
+        textView.setText(wi6.M0(i, null));
+        textView.setGravity(5);
+        if (wi6.a0) {
+            i2 = 3;
+        } else {
+            i2 = 5;
+        }
+        float f = this.b;
+        addView(textView, o6f.d(-1, -1.0f, i2 | 48, f, 16.66f, f, this.c));
+        textView.setAlpha(0.0f);
+        zi4 zi4Var = new zi4(this, getContext());
+        this.s = zi4Var;
+        this.x = new fm(zi4Var, 320L, a73.h, 0);
+        zi4Var.setTextSize(bm.M(10.0f));
+        zi4Var.setTypeface(bm.o());
+        zi4Var.setGravity(5);
+        zi4Var.setPadding(bm.M(4.66f), 0, bm.M(4.66f), 0);
+        int i3 = wi6.a0 ? 3 : 5;
+        float f2 = this.b;
+        addView(zi4Var, o6f.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
     }
 
     public final void d(int i, boolean z) {

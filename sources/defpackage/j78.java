@@ -27,7 +27,7 @@ public final class j78 extends LinearLayout {
         setBackground(p0c.d0(p0c.u0(i, rr5Var), 2, -1));
         i78 i78Var = new i78(this, context);
         this.b = i78Var;
-        addView(i78Var, n6f.t(-2, -2, 19, 16, 0, 16, 0));
+        addView(i78Var, o6f.t(-2, -2, 19, 16, 0, 16, 0));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -36,25 +36,25 @@ public final class j78 extends LinearLayout {
         int i2 = p0c.y8;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
         r1c.s(imageView2, i2, rr5Var, mode);
-        i78Var.addView(this.c, n6f.e(-2, -2, 17));
+        i78Var.addView(this.c, o6f.e(-2, -2, 17));
         ImageView imageView3 = new ImageView(context);
         this.d = imageView3;
         imageView3.setScaleType(scaleType);
         r1c.s(this.d, i2, rr5Var, mode);
         this.d.setVisibility(8);
-        i78Var.addView(this.d, n6f.e(-2, -2, 17));
+        i78Var.addView(this.d, o6f.e(-2, -2, 17));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, i2, rr5Var);
         textView.setTextSize(1, 16.0f);
-        addView(textView, n6f.t(-2, -2, 19, 0, 0, 16, 0));
+        addView(textView, o6f.t(-2, -2, 19, 0, 0, 16, 0));
         ImageView imageView4 = new ImageView(context);
         this.n = imageView4;
         imageView4.setImageResource(2131232412);
         imageView4.setScaleType(scaleType);
         r1c.s(imageView4, p0c.b7, rr5Var, PorterDuff.Mode.MULTIPLY);
         imageView4.setVisibility(8);
-        addView(imageView4, n6f.o(50, -1));
+        addView(imageView4, o6f.o(50, -1));
     }
 
     public final void a(int i, boolean z, boolean z2) {

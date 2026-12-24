@@ -57,7 +57,7 @@ public final class h42 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        addView(mf0Var, n6f.d(46, 46.0f, i6, f, 9.0f, f2, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, i6, f, 9.0f, f2, 0.0f));
         og0 og0Var = new og0(context, (byte) 1);
         this.b = og0Var;
         xw7.i(og0Var);
@@ -87,7 +87,7 @@ public final class h42 extends FrameLayout {
         } else {
             f4 = 28.0f;
         }
-        addView(og0Var, n6f.d(-1, 20.0f, i7, f3, 12.0f, f4, 0.0f));
+        addView(og0Var, o6f.d(-1, 20.0f, i7, f3, 12.0f, f4, 0.0f));
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
         xxaVar.setTextSize(13);
@@ -115,7 +115,7 @@ public final class h42 extends FrameLayout {
         } else {
             f6 = 28.0f;
         }
-        addView(xxaVar, n6f.d(-1, 20.0f, i8, f5, 36.0f, f6, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, i8, f5, 36.0f, f6, 0.0f));
         yi2 yi2Var = new yi2(21, k0cVar, context);
         this.d = yi2Var;
         yi2Var.b(-1, p0c.X5, p0c.e7);
@@ -133,7 +133,7 @@ public final class h42 extends FrameLayout {
         } else {
             f8 = 0.0f;
         }
-        addView(yi2Var, n6f.d(24, 24.0f, i9, f7, 37.0f, f8, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, i9, f7, 37.0f, f8, 0.0f));
     }
 
     public final void a(TLRPC.User user, CharSequence charSequence, g42 g42Var, boolean z) {

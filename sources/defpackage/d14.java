@@ -144,7 +144,7 @@ public final class d14 extends FrameLayout {
             l14Var.F0(z2);
         }
         p0c.q0.setColor(p0c.u0(p0c.rj, l14Var.H0));
-        p0c.q0.setAlpha((int) (t7f.a(V1 / bm.M(f), 0.0f, 1.0f) * p0c.q0.getAlpha()));
+        p0c.q0.setAlpha((int) (u7f.a(V1 / bm.M(f), 0.0f, 1.0f) * p0c.q0.getAlpha()));
         int M4 = bm.M(36.0f);
         float M5 = V1 + bm.M(10.0f);
         rectF.set((d14Var.getMeasuredWidth() - M4) / 2, M5, (d14Var.getMeasuredWidth() + M4) / 2, bm.M(4.0f) + M5);

@@ -26,7 +26,7 @@ public final class j7a extends View {
         this.f = new Path();
         this.h = new RectF();
         this.n = new RectF();
-        bdf.a(this);
+        cdf.a(this);
         sm0 sm0Var = k7aVar.w;
         if (sm0Var != null) {
             qm0 c = sm0Var.c(this, null, false);

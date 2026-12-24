@@ -1,3 +1,5 @@
 package defpackage;
-public final class lff extends okf {
+
+import android.os.IInterface;
+public interface lff extends IInterface {
 }

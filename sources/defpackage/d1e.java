@@ -26,7 +26,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
         int length = objArr2.length;
         for (int i = 0; i < length; i++) {
             if (objArr2[i] == null) {
-                hed.f(nu9.k(i, "at index "));
+                hed.e(nu9.k(i, "at index "));
                 return null;
             }
         }
@@ -42,7 +42,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
             }
             return new izd(this, i);
         }
-        xu3.e(ujf.c(i, size, "index"));
+        xu3.e(vjf.c(i, size, "index"));
         return null;
     }
 
@@ -73,7 +73,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
                 if (size == list.size()) {
                     if (list instanceof RandomAccess) {
                         for (int i = 0; i < size; i++) {
-                            if (qjf.a(get(i), list.get(i))) {
+                            if (rjf.a(get(i), list.get(i))) {
                             }
                         }
                         return true;
@@ -83,7 +83,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
                     while (true) {
                         if (listIterator.hasNext()) {
                             if (it.hasNext()) {
-                                if (!qjf.a(listIterator.next(), it.next())) {
+                                if (!rjf.a(listIterator.next(), it.next())) {
                                     break;
                                 }
                             } else {
@@ -190,7 +190,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
 
     @Override
     public d1e subList(int i, int i2) {
-        ujf.b(i, i2, size());
+        vjf.b(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;

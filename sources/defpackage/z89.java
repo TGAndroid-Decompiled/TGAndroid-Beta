@@ -9,7 +9,7 @@ public final class z89 extends c4 {
     public final c71 b;
 
     public z89(String str, int i) {
-        raf.h(str);
+        saf.h(str);
         try {
             this.a = c99.a(str);
             try {
@@ -43,10 +43,10 @@ public final class z89 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         this.a.getClass();
-        ucf.l(parcel, 2, "public-key");
-        ucf.i(parcel, 3, Integer.valueOf(this.b.a.a()));
-        ucf.s(parcel, r);
+        vcf.l(parcel, 2, "public-key");
+        vcf.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        vcf.s(parcel, r);
     }
 }

@@ -11,7 +11,7 @@ public final class ql1 implements Iterable {
 
     public ql1(char c, char c2) {
         this.a = c;
-        this.b = (char) jbf.a(c, c2, 1);
+        this.b = (char) kbf.a(c, c2, 1);
     }
 
     public final boolean equals(Object obj) {

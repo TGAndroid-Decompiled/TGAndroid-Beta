@@ -15,7 +15,7 @@ public final class vs6 extends t4e {
     public TL_iv.RichText b;
     public final ArrayList c = new ArrayList();
     public final StringBuilder d = new StringBuilder();
-    public final ct6 e = new ct6(new qof((byte) 20), new bm2((byte) 28));
+    public final ct6 e = new ct6(new rof((byte) 20), new bm2((byte) 28));
     public final ArrayDeque f;
 
     public vs6(ArrayList arrayList, ArrayDeque arrayDeque) {

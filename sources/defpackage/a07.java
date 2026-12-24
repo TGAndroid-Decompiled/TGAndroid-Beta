@@ -38,23 +38,23 @@ public final class a07 extends h2 {
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
         if (e() == 1) {
-            this.e = cwe.b(p4f.h(byteBuffer));
-            this.f = cwe.b(p4f.h(byteBuffer));
-            this.h = p4f.g(byteBuffer);
-            this.n = p4f.h(byteBuffer);
+            this.e = cwe.b(q4f.h(byteBuffer));
+            this.f = cwe.b(q4f.h(byteBuffer));
+            this.h = q4f.g(byteBuffer);
+            this.n = q4f.h(byteBuffer);
         } else {
-            this.e = cwe.b(p4f.g(byteBuffer));
-            this.f = cwe.b(p4f.g(byteBuffer));
-            this.h = p4f.g(byteBuffer);
-            this.n = p4f.g(byteBuffer);
+            this.e = cwe.b(q4f.g(byteBuffer));
+            this.f = cwe.b(q4f.g(byteBuffer));
+            this.h = q4f.g(byteBuffer);
+            this.n = q4f.g(byteBuffer);
         }
-        int f = p4f.f(byteBuffer);
+        int f = q4f.f(byteBuffer);
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < 3; i++) {
             sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
         }
         this.r = sb.toString();
-        p4f.f(byteBuffer);
+        q4f.f(byteBuffer);
     }
 
     @Override
@@ -79,8 +79,8 @@ public final class a07 extends h2 {
             for (int i2 = 0; i2 < 3; i2++) {
                 i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
             }
-            r4f.d(i, byteBuffer);
-            r4f.d(0, byteBuffer);
+            s4f.d(i, byteBuffer);
+            s4f.d(0, byteBuffer);
             return;
         }
         vi6.i(ho4.x("\"", str, "\" language string isn't exactly 3 characters long!"));

@@ -19,7 +19,7 @@ public abstract class er2 extends FrameLayout {
         this.c = frameLayout;
         frameLayout.setPadding(0, 0, 0, 0);
         frameLayout.setClipToPadding(true);
-        addView(frameLayout, n6f.e(-1, -1, 119));
+        addView(frameLayout, o6f.e(-1, -1, 119));
         j02 j02Var = new j02(getContext());
         this.b = j02Var;
         j02Var.setupColorKey(p0c.U6);
@@ -27,7 +27,7 @@ public abstract class er2 extends FrameLayout {
         j02Var.setFadeHeightBottom(bm.M(24.0f));
         j02Var.setFadeZoneTop(bm.M(64.0f) + bm.m);
         j02Var.a.b(-bm.M(20.0f), false);
-        frameLayout.addView(j02Var, n6f.g());
+        frameLayout.addView(j02Var, o6f.g());
     }
 
     public final void a() {

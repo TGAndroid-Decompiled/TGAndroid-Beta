@@ -17,7 +17,7 @@ public final class bj4 extends jm5 {
         mjVar.setGravity(i);
         r1c.U(mjVar, p0c.F6, k0cVar);
         mjVar.setTextSize(bm.O(15.0f));
-        addView(mjVar, n6f.d(-1, 18.0f, (wi6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        bdf.b(mjVar, 0.04f, 1.2f);
+        addView(mjVar, o6f.d(-1, 18.0f, (wi6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
+        cdf.b(mjVar, 0.04f, 1.2f);
     }
 }

@@ -23,7 +23,7 @@ public final class tda extends FrameLayout {
             i = 3;
         }
         textView.setGravity(i | 16);
-        addView(textView, n6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override

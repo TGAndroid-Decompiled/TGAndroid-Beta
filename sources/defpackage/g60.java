@@ -38,7 +38,7 @@ public final class g60 extends c4 {
             return false;
         }
         g60 g60Var = (g60) obj;
-        if (!o9f.a(this.a, g60Var.a) || !o9f.a(this.b, g60Var.b) || !o9f.a(this.c, g60Var.c) || !o9f.a(this.d, g60Var.d) || !o9f.a(this.e, g60Var.e) || !o9f.a(this.f, g60Var.f) || !o9f.a(this.h, g60Var.h) || !o9f.a(this.n, g60Var.n) || !o9f.a(this.r, g60Var.r) || !o9f.a(this.s, g60Var.s) || !o9f.a(this.w, g60Var.w) || !o9f.a(this.x, g60Var.x)) {
+        if (!p9f.a(this.a, g60Var.a) || !p9f.a(this.b, g60Var.b) || !p9f.a(this.c, g60Var.c) || !p9f.a(this.d, g60Var.d) || !p9f.a(this.e, g60Var.e) || !p9f.a(this.f, g60Var.f) || !p9f.a(this.h, g60Var.h) || !p9f.a(this.n, g60Var.n) || !p9f.a(this.r, g60Var.r) || !p9f.a(this.s, g60Var.s) || !p9f.a(this.w, g60Var.w) || !p9f.a(this.x, g60Var.x)) {
             return false;
         }
         return true;
@@ -70,19 +70,19 @@ public final class g60 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
-        ucf.k(parcel, 3, this.b, i);
-        ucf.k(parcel, 4, this.c, i);
-        ucf.k(parcel, 5, this.d, i);
-        ucf.k(parcel, 6, this.e, i);
-        ucf.k(parcel, 7, this.f, i);
-        ucf.k(parcel, 8, this.h, i);
-        ucf.k(parcel, 9, this.n, i);
-        ucf.k(parcel, 10, this.r, i);
-        ucf.k(parcel, 11, this.s, i);
-        ucf.k(parcel, 12, this.w, i);
-        ucf.k(parcel, 13, this.x, i);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
+        vcf.k(parcel, 3, this.b, i);
+        vcf.k(parcel, 4, this.c, i);
+        vcf.k(parcel, 5, this.d, i);
+        vcf.k(parcel, 6, this.e, i);
+        vcf.k(parcel, 7, this.f, i);
+        vcf.k(parcel, 8, this.h, i);
+        vcf.k(parcel, 9, this.n, i);
+        vcf.k(parcel, 10, this.r, i);
+        vcf.k(parcel, 11, this.s, i);
+        vcf.k(parcel, 12, this.w, i);
+        vcf.k(parcel, 13, this.x, i);
+        vcf.s(parcel, r);
     }
 }

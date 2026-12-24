@@ -39,7 +39,7 @@ public final class vvd extends hid implements IInterface {
         boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
         this.f = !isEmpty;
         if (!isEmpty) {
-            kof.a(mkf.CAST_OUTPUT_SWITCHER_ENABLED);
+            lof.a(nkf.CAST_OUTPUT_SWITCHER_ENABLED);
         }
         ne4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new zob(this, ve1Var, false, (byte) 15));
     }

@@ -25,11 +25,11 @@ public final class nsc {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         if (j2 != -9223372036854775807L) {
             z2 = true;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         long j4 = this.a;
         if (j4 != -9223372036854775807L) {
             if (this.b != -9223372036854775807L && j != j4) {
@@ -58,7 +58,7 @@ public final class nsc {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
         b();
     }

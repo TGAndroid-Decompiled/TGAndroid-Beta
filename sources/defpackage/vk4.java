@@ -116,7 +116,7 @@ public final class vk4 extends FrameLayout implements h0c, tw7, nb4 {
             mk4Var.c = u;
             mk4Var.a.t(u, true, true);
         }
-        addView(mk4Var, n6f.d(-1, 33.0f, 49, 0.0f, -2.0f, 0.0f, 0.0f));
+        addView(mk4Var, o6f.d(-1, 33.0f, 49, 0.0f, -2.0f, 0.0f, 0.0f));
         this.U = new ok4(this);
         this.V = new tk4(this, getContext());
         this.W = new qk4(this, getContext(), 1);

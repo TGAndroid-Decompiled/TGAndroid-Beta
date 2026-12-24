@@ -30,13 +30,13 @@ public final class gl0 extends rxa {
         el0 el0Var = (el0) kc3Var;
         ByteBuffer byteBuffer = ic3Var.c;
         byteBuffer.getClass();
-        uaf.p(byteBuffer.hasArray());
+        vaf.p(byteBuffer.hasArray());
         if (byteBuffer.arrayOffset() == 0) {
             z2 = true;
         } else {
             z2 = false;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         try {
             int i = this.s;
             if (i == -1) {

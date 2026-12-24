@@ -761,7 +761,7 @@ public class VideoAds {
             mf0 mf0Var = new mf0(context);
             this.imageView = mf0Var;
             mf0Var.setRoundRadius(bm.M(48.0f));
-            addView(mf0Var, n6f.i(36.0f, 36.0f, 8388627, 9.0f, 0.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.i(36.0f, 36.0f, 8388627, 9.0f, 0.0f, 0.0f, 0.0f));
             int i = p0c.qj;
             getThemedColor(i);
             int i2 = p0c.pj;
@@ -769,7 +769,7 @@ public class VideoAds {
             LinearLayout linearLayout = new LinearLayout(context);
             this.linearLayout = linearLayout;
             linearLayout.setOrientation(1);
-            addView(linearLayout, n6f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 54.0f, 8.0f));
+            addView(linearLayout, o6f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 54.0f, 8.0f));
             xxa xxaVar = new xxa(context);
             this.titleTextView = xxaVar;
             xxaVar.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
@@ -793,7 +793,7 @@ public class VideoAds {
             n1c K = r1c.K(0.15f, i3);
             imageView.setBackground(d0);
             r1c.j(imageView, d0, null, K, k0cVar);
-            addView(imageView, n6f.i(32.0f, 32.0f, 8388629, 0.0f, 0.0f, 11.0f, 0.0f));
+            addView(imageView, o6f.i(32.0f, 32.0f, 8388629, 0.0f, 0.0f, 11.0f, 0.0f));
         }
 
         @Override
@@ -803,7 +803,7 @@ public class VideoAds {
 
         public void hideImage() {
             this.imageView.setVisibility(8);
-            this.linearLayout.setLayoutParams(n6f.i(-2.0f, -2.0f, 8388627, 10.0f, 8.0f, 54.0f, 8.0f));
+            this.linearLayout.setLayoutParams(o6f.i(-2.0f, -2.0f, 8388627, 10.0f, 8.0f, 54.0f, 8.0f));
         }
 
         @Override

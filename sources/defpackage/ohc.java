@@ -36,7 +36,7 @@ public final class ohc implements cqc {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                aic aicVar = (aic) obj3;
+                bic bicVar = (bic) obj3;
                 fc7 fc7Var = (fc7) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
                 TLRPC.Message message = fc7Var.k;
@@ -44,8 +44,8 @@ public final class ohc implements cqc {
                 if (tL_textWithEntities == null) {
                     message.summarizedOpen = false;
                 }
-                aicVar.getMessagesStorage().c2(j, fc7Var.k);
-                xw7.f(aicVar.currentAccount).k(131, fc7Var, Boolean.TRUE);
+                bicVar.getMessagesStorage().c2(j, fc7Var.k);
+                xw7.f(bicVar.currentAccount).k(131, fc7Var, Boolean.TRUE);
                 return;
             case 1:
                 DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;

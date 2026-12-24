@@ -67,8 +67,8 @@ public final class l92 extends i22 implements tw7 {
         this.K = ht9Var;
         ht9Var.setAdaptiveLinkDialogs(false);
         ht9Var.setAllowTapAboveContent(false);
-        addView(ht9Var, n6f.e(-1, -1, 119));
-        addView(ht9Var.getOverlayView(), n6f.e(-1, -1, 119));
+        addView(ht9Var, o6f.e(-1, -1, 119));
+        addView(ht9Var.getOverlayView(), o6f.e(-1, -1, 119));
         a(ht9Var);
         ht9Var.J4();
         wr9 wr9Var = ht9Var.R3;
@@ -87,7 +87,7 @@ public final class l92 extends i22 implements tw7 {
         mt9Var.setBackVisible(false);
         mt9Var.setTopGradientVisible(false);
         w0();
-        addView(mt9Var, n6f.e(-1, -1, 119));
+        addView(mt9Var, o6f.e(-1, -1, 119));
         mt9Var.setClipChildren(false);
         setClipChildren(false);
         v0();
@@ -145,7 +145,7 @@ public final class l92 extends i22 implements tw7 {
         horizontalScrollView.setFillViewport(true);
         horizontalScrollView.setVisibility(8);
         horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        i.addView(horizontalScrollView, n6f.t(-1, -2, 49, 12, 2, 12, 0));
+        i.addView(horizontalScrollView, o6f.t(-1, -2, 49, 12, 2, 12, 0));
         l61 i3 = m0c.i(24, k0cVar, context, true);
         final boolean[] zArr = {false};
         final boolean[] zArr2 = {false};
@@ -162,9 +162,9 @@ public final class l92 extends i22 implements tw7 {
         r1c.j(bx3Var, Z2, M3, null, k0cVar);
         bx3Var.setText(strArr[0]);
         ax3Var.addTextChangedListener(new c00(strArr, uo0Var, false, (byte) 3));
-        i.addView(bx3Var, n6f.t(-1, -2, 55, 12, 8, 12, 0));
+        i.addView(bx3Var, o6f.t(-1, -2, 55, 12, 8, 12, 0));
         i3.setText(wi6.M0(2131751310, null));
-        i.addView(i3, n6f.t(-1, 48, 55, 12, 12, 12, 12));
+        i.addView(i3, o6f.t(-1, 48, 55, 12, 12, 12, 12));
         uo0Var.run();
         g.N = i;
         g.G0 = new DialogInterface.OnDismissListener() {
@@ -923,7 +923,7 @@ public final class l92 extends i22 implements tw7 {
                 view.setVisibility(8);
             }
             this.N.setDelegate(new k92(this));
-            addView(this.N, n6f.e(-1, getEmojiPanelHeight(), 87));
+            addView(this.N, o6f.e(-1, getEmojiPanelHeight(), 87));
         }
         int emojiPanelHeight = getEmojiPanelHeight();
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.N.getLayoutParams();

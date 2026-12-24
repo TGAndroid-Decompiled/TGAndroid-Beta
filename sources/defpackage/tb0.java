@@ -17,13 +17,13 @@ public final class tb0 extends ux9 {
                     this.f = j;
                     return;
                 }
-                hed.f("Null variantId");
+                hed.e("Null variantId");
                 throw null;
             }
-            hed.f("Null parameterKey");
+            hed.e("Null parameterKey");
             throw null;
         }
-        hed.f("Null rolloutId");
+        hed.e("Null rolloutId");
         throw null;
     }
 

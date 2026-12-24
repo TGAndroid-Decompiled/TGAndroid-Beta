@@ -57,7 +57,7 @@ public final class oj9 implements Iterable {
                     arrayList.add(new WeakReference(obj));
                     z = true;
                 }
-                zbf.a(this.c, obj);
+                acf.a(this.c, obj);
                 return z;
             }
             this.b.add(new WeakReference(obj));
@@ -79,7 +79,7 @@ public final class oj9 implements Iterable {
                     if (!this.c.contains(reference)) {
                         this.c.add(reference);
                     }
-                    zbf.a(this.d, reference.get());
+                    acf.a(this.d, reference.get());
                 }
             } else {
                 arrayList.clear();
@@ -168,7 +168,7 @@ public final class oj9 implements Iterable {
                 if (!this.c.contains(reference)) {
                     this.c.add(reference);
                 }
-                zbf.a(this.d, reference.get());
+                acf.a(this.d, reference.get());
             } else {
                 arrayList.remove(indexOf);
             }

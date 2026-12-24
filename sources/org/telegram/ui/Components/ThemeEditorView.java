@@ -79,7 +79,7 @@ public class ThemeEditorView {
             frameLayout.setBackgroundColor(-1);
             h0 h0Var = new h0(this, context);
             this.l1 = h0Var;
-            frameLayout.addView(h0Var, n6f.e(-1, -1, 51));
+            frameLayout.addView(h0Var, o6f.e(-1, -1, 51));
             v vVar = new v(this, context);
             this.i1 = vVar;
             vVar.setSelectorDrawableColor(251658240);
@@ -92,7 +92,7 @@ public class ThemeEditorView {
             vVar.setLayoutManager(cc6Var);
             vVar.setHorizontalScrollBarEnabled(false);
             vVar.setVerticalScrollBarEnabled(false);
-            this.b.addView(vVar, n6f.e(-1, -1, 51));
+            this.b.addView(vVar, o6f.e(-1, -1, 51));
             ?? gi9Var = new gi9();
             gi9Var.d = new ArrayList();
             gi9Var.c = context;
@@ -136,7 +136,7 @@ public class ThemeEditorView {
             a64Var.c();
             a64Var.setText(wi6.M0(2131747764, null));
             this.i1.setEmptyView(a64Var);
-            this.b.addView(a64Var, n6f.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+            this.b.addView(a64Var, o6f.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
             FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.i1(), 51);
             layoutParams.topMargin = bm.M(58.0f);
             this.r1[0] = new View(context);
@@ -144,11 +144,11 @@ public class ThemeEditorView {
             this.r1[0].setAlpha(0.0f);
             this.r1[0].setTag(1);
             this.b.addView(this.r1[0], layoutParams);
-            this.b.addView(this.j1, n6f.e(-1, 58, 51));
+            this.b.addView(this.j1, o6f.e(-1, 58, 51));
             b0 b0Var = new b0(this, context);
             this.h1 = b0Var;
             b0Var.setVisibility(8);
-            this.b.addView(b0Var, n6f.e(-1, -1, 1));
+            this.b.addView(b0Var, o6f.e(-1, -1, 1));
             FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-1, bm.i1(), 83);
             layoutParams2.bottomMargin = bm.M(f3);
             this.r1[1] = new View(context);
@@ -157,7 +157,7 @@ public class ThemeEditorView {
             FrameLayout frameLayout2 = new FrameLayout(context);
             this.p1 = frameLayout2;
             frameLayout2.setBackgroundColor(-1);
-            this.b.addView(frameLayout2, n6f.e(-1, 48, 83));
+            this.b.addView(frameLayout2, o6f.e(-1, 48, 83));
             TextView textView = new TextView(context);
             textView.setTextSize(1, 14.0f);
             textView.setTextColor(-15095832);
@@ -166,7 +166,7 @@ public class ThemeEditorView {
             textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
             textView.setText(wi6.M0(2131751996, null).toUpperCase());
             textView.setTypeface(bm.o());
-            frameLayout2.addView(textView, n6f.e(-2, -1, 51));
+            frameLayout2.addView(textView, o6f.e(-2, -1, 51));
             textView.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
 
@@ -230,7 +230,7 @@ public class ThemeEditorView {
             textView2.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
             textView2.setText(wi6.M0(2131745522, null).toUpperCase());
             textView2.setTypeface(bm.o());
-            frameLayout2.addView(textView2, n6f.e(-2, -1, 53));
+            frameLayout2.addView(textView2, o6f.e(-2, -1, 53));
             textView2.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
 
@@ -290,7 +290,7 @@ public class ThemeEditorView {
             this.q1 = frameLayout3;
             frameLayout3.setVisibility(8);
             frameLayout3.setBackgroundColor(-1);
-            this.b.addView(frameLayout3, n6f.e(-1, 48, 83));
+            this.b.addView(frameLayout3, o6f.e(-1, 48, 83));
             TextView textView3 = new TextView(context);
             textView3.setTextSize(1, 14.0f);
             textView3.setTextColor(-15095832);
@@ -299,7 +299,7 @@ public class ThemeEditorView {
             textView3.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
             textView3.setText(wi6.M0(2131752564, null).toUpperCase());
             textView3.setTypeface(bm.o());
-            frameLayout3.addView(textView3, n6f.e(-2, -1, 51));
+            frameLayout3.addView(textView3, o6f.e(-2, -1, 51));
             textView3.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
 
@@ -357,7 +357,7 @@ public class ThemeEditorView {
             });
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(0);
-            frameLayout3.addView(linearLayout, n6f.e(-2, -1, 53));
+            frameLayout3.addView(linearLayout, o6f.e(-2, -1, 53));
             TextView textView4 = new TextView(context);
             textView4.setTextSize(1, 14.0f);
             textView4.setTextColor(-15095832);
@@ -366,7 +366,7 @@ public class ThemeEditorView {
             textView4.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
             textView4.setText(wi6.M0(2131751556, null).toUpperCase());
             textView4.setTypeface(bm.o());
-            linearLayout.addView(textView4, n6f.e(-2, -1, 51));
+            linearLayout.addView(textView4, o6f.e(-2, -1, 51));
             textView4.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
 
@@ -430,7 +430,7 @@ public class ThemeEditorView {
             textView5.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
             textView5.setText(wi6.M0(2131745536, null).toUpperCase());
             textView5.setTypeface(bm.o());
-            linearLayout.addView(textView5, n6f.e(-2, -1, 51));
+            linearLayout.addView(textView5, o6f.e(-2, -1, 51));
             textView5.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
 

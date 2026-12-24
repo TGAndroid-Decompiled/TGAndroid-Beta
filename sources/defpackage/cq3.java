@@ -1095,7 +1095,7 @@ public final class cq3 implements er3 {
         fq3 fq3Var3 = this.s;
         if (parent != oyaVar) {
             bm.F2(fq3Var3);
-            oyaVar.addView(this.s, n6f.e(-1, -1, 80));
+            oyaVar.addView(this.s, o6f.e(-1, -1, 80));
         } else {
             fq3Var3.bringToFront();
         }
@@ -1115,7 +1115,7 @@ public final class cq3 implements er3 {
         sq3 sq3Var2 = this.w;
         if (parent2 != oyaVar) {
             bm.F2(sq3Var2);
-            oyaVar.addView(this.w, n6f.e(-1, -1, 80));
+            oyaVar.addView(this.w, o6f.e(-1, -1, 80));
         } else {
             sq3Var2.bringToFront();
         }

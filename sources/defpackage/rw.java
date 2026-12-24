@@ -34,7 +34,7 @@ public final class rw extends FrameLayout implements nvb, pyb {
         this.c = qwVar;
         qwVar.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
         qwVar.setClipToPadding(false);
-        addView(qwVar, n6f.c(-2.0f, -1));
+        addView(qwVar, o6f.c(-2.0f, -1));
         ovb ovbVar = new ovb(activity, this, ((o) up5Var).Q0);
         this.e = ovbVar;
         ovbVar.setOrientation(0);

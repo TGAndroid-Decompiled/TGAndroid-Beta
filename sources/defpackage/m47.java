@@ -60,15 +60,15 @@ public final class m47 extends MediaSession.Callback {
                 }
             } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM")) {
                 if (o != null) {
-                    ((n47) this.b).c((xz6) t6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR));
+                    ((n47) this.b).c((xz6) u6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR));
                 }
             } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM_AT")) {
                 if (o != null) {
-                    ((n47) this.b).d((xz6) t6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR), o.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX"));
+                    ((n47) this.b).d((xz6) u6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR), o.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX"));
                 }
             } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM")) {
                 if (o != null) {
-                    ((n47) this.b).E((xz6) t6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR));
+                    ((n47) this.b).E((xz6) u6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR));
                 }
             } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM_AT")) {
                 ArrayList arrayList = b.h;
@@ -253,7 +253,7 @@ public final class m47 extends MediaSession.Callback {
                         } else if (str.equals("android.support.v4.media.session.action.SET_RATING")) {
                             if (o != null) {
                                 spc.o(o.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS"));
-                                n47Var.L((vd9) t6f.a(o.getParcelable("android.support.v4.media.session.action.ARGUMENT_RATING"), vd9.CREATOR));
+                                n47Var.L((vd9) u6f.a(o.getParcelable("android.support.v4.media.session.action.ARGUMENT_RATING"), vd9.CREATOR));
                             }
                         } else if (str.equals("android.support.v4.media.session.action.SET_PLAYBACK_SPEED")) {
                             if (o != null) {

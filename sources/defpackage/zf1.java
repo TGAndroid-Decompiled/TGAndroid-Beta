@@ -61,9 +61,9 @@ public final class zf1 extends FrameLayout implements h0c {
         r1c.X(textView, i2, null);
         textView.setGravity((wi6.a0 ? 5 : 3) | 48);
         textView.setTranslationY(-bm.M(3.0f));
-        linearLayout.addView(textView, n6f.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
-        linearLayout.addView(editTextBoldCursor, n6f.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
-        addView(linearLayout, n6f.e(-1, -1, 48));
+        linearLayout.addView(textView, o6f.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, o6f.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, o6f.e(-1, -1, 48));
         if (i3 != 0) {
             editTextBoldCursor.setAlpha(0.6f);
             textView.setAlpha(0.6f);

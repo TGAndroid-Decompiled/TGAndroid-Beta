@@ -66,7 +66,7 @@ public final class l17 {
     public final void c() {
         BasePendingResult basePendingResult;
         BasePendingResult basePendingResult2;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (this.b != 0 && (basePendingResult = this.l) == null) {
             if (basePendingResult != null) {
                 basePendingResult.c();
@@ -79,7 +79,7 @@ public final class l17 {
             }
             sk9 sk9Var = this.c;
             sk9Var.getClass();
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             if (!sk9Var.w()) {
                 basePendingResult2 = sk9.t();
             } else {
@@ -88,7 +88,7 @@ public final class l17 {
                 basePendingResult2 = cpdVar;
             }
             this.l = basePendingResult2;
-            basePendingResult2.i(new mof(this, (byte) 0));
+            basePendingResult2.i(new nof(this, (byte) 0));
         }
     }
 

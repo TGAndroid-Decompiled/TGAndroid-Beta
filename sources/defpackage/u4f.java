@@ -1,17 +1,19 @@
 package defpackage;
-public final class u4f implements m08 {
-    public static final u4f a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+import java.io.Serializable;
+import java.util.Arrays;
+public abstract class u4f {
+    public static final Object a(ir7 ir7Var, mu8 mu8Var, Serializable serializable) {
+        ir7Var.getClass();
+        mu8Var.getClass();
+        Object obj = ir7Var.a.get(mu8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        throw new ClassCastException();
+        if (obj == null) {
+            return serializable;
+        }
+        return obj;
     }
 }

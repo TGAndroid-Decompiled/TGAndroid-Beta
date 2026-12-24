@@ -12,7 +12,7 @@ public final class j84 extends c4 {
             return true;
         }
         if (obj instanceof j84) {
-            return o9f.a(this.a, ((j84) obj).a);
+            return p9f.a(this.a, ((j84) obj).a);
         }
         return false;
     }
@@ -23,8 +23,8 @@ public final class j84 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 1, this.a);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 1, this.a);
+        vcf.s(parcel, r);
     }
 }

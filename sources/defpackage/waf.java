@@ -4,6 +4,6 @@ public abstract class waf {
         if (obj != null) {
             return;
         }
-        hed.f(str);
+        hed.e(str);
     }
 }

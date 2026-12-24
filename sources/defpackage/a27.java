@@ -62,7 +62,7 @@ public class a27 extends ni3 {
             if (!context.getResources().getBoolean(2131034115)) {
                 a = -1;
             } else {
-                a = c8f.a(context);
+                a = d8f.a(context);
             }
             if (!context.getResources().getBoolean(2131034115)) {
                 i = -1;
@@ -71,6 +71,6 @@ public class a27 extends ni3 {
             return;
         }
         z17 z17Var = (z17) dqVar;
-        z17Var.getWindow().setLayout(c8f.a(z17Var.getContext()), -2);
+        z17Var.getWindow().setLayout(d8f.a(z17Var.getContext()), -2);
     }
 }

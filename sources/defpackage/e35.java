@@ -134,13 +134,13 @@ public final class e35 extends sz0 implements tw7 {
             j02Var.setFadeHeightBottom(bm.M(24.0f));
             ViewGroup viewGroup = this.b;
             int i6 = this.s0;
-            viewGroup.addView(j02Var, n6f.f(72.0f, -1, 80, i6, 0, i6, 0));
+            viewGroup.addView(j02Var, o6f.f(72.0f, -1, 80, i6, 0, i6, 0));
             l61 i7 = m0c.i(24, k0cVar, context, true);
             this.W1 = i7;
             i7.setShowZero(false);
             i7.i(a35Var.b, false, true);
             i7.setOnClickListener(new th3(this, (byte) 28));
-            this.b.addView(i7, n6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f)));
+            this.b.addView(i7, o6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f)));
             i7.c(linkedHashMap.size(), false);
             i7.setEnabled(!linkedHashMap.isEmpty());
         }

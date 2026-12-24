@@ -27,7 +27,7 @@ public final class rqb {
         if (obj != this) {
             if (obj instanceof rqb) {
                 rqb rqbVar = (rqb) obj;
-                if (this.a == rqbVar.a && this.b == rqbVar.b && this.c == rqbVar.c && o9f.a(null, null)) {
+                if (this.a == rqbVar.a && this.b == rqbVar.b && this.c == rqbVar.c && p9f.a(null, null)) {
                     return true;
                 }
                 return false;

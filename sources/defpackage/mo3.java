@@ -958,7 +958,7 @@ public abstract class mo3 extends ai9 {
                 d1cVar2.setOrientation(1);
                 mf0 mf0Var = new mf0(activity);
                 mf0Var.setImageDrawable(new cd9(2131624319, bm.M(120.0f), bm.M(120.0f)));
-                d1cVar2.addView(mf0Var, n6f.t(120, 120, 1, 0, 27, 0, 0));
+                d1cVar2.addView(mf0Var, o6f.t(120, 120, 1, 0, 27, 0, 0));
                 TextView textView2 = new TextView(activity);
                 textView2.setTextSize(1, 17.0f);
                 int i3 = p0c.A6;
@@ -966,14 +966,14 @@ public abstract class mo3 extends ai9 {
                 textView2.setTypeface(bm.o());
                 textView2.setText(wi6.M0(2131745339, null));
                 textView2.setGravity(17);
-                d1cVar2.addView(textView2, n6f.t(-1, -2, 1, 0, 8, 0, 9));
+                d1cVar2.addView(textView2, o6f.t(-1, -2, 1, 0, 8, 0, 9));
                 TextView textView3 = new TextView(activity);
                 d1cVar2.b = textView3;
                 textView3.setTextSize(1, 14.0f);
                 r1c.X(textView3, i3, null);
                 textView3.setText(wi6.a0(null, null, 2131745340, ""));
                 textView3.setGravity(17);
-                d1cVar2.addView(textView3, n6f.t(-1, -2, 1, 0, 0, 0, 14));
+                d1cVar2.addView(textView3, o6f.t(-1, -2, 1, 0, 0, 0, 14));
                 TextView textView4 = new TextView(activity);
                 textView4.setPadding(bm.M(12.0f), bm.M(4.0f), bm.M(12.0f), bm.M(4.0f));
                 xu2.p(14.0f, 1, 2131745341, textView4, null);
@@ -985,7 +985,7 @@ public abstract class mo3 extends ai9 {
                 textView4.setBackground(h0);
                 r1c.j(textView4, h0, null, K, null);
                 textView4.setOnClickListener(new th3(co3Var, (byte) 4));
-                d1cVar2.addView(textView4, n6f.t(-2, -2, 1, 0, 0, 0, 38));
+                d1cVar2.addView(textView4, o6f.t(-2, -2, 1, 0, 0, 0, 38));
                 this.F0 = d1cVar2;
                 textView3.setText(wi6.a0(null, null, 2131745340, this.a0));
                 d1cVar = d1cVar2;

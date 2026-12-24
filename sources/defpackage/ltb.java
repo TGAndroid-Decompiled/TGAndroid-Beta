@@ -308,7 +308,7 @@ public final class ltb {
                 k(this.f);
                 return;
             }
-            if (jaf.a(launchActivity) && !Settings.canDrawOverlays(this.b)) {
+            if (kaf.a(launchActivity) && !Settings.canDrawOverlays(this.b)) {
                 ArrayList arrayList = (ArrayList) this.a.c;
                 int size = arrayList.size() - 1;
                 while (true) {

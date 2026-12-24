@@ -2,7 +2,7 @@ package defpackage;
 public final class zsf extends xxf {
     private static final zsf zzb;
     private int zzd;
-    private jpf zze;
+    private kpf zze;
     private int zzf;
     private int zzg;
     private int zzh;
@@ -32,7 +32,7 @@ public final class zsf extends xxf {
                 }
                 return new zsf();
             }
-            return new uzf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0001\u0000\u0001ဉ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006ဂ\u0005\u0007\u001b", new Object[]{"zzd", "zze", "zzf", gpe.s, "zzg", mo7.w, "zzh", bm2.r, "zzi", gxf.h, "zzj", "zzk", jpf.class});
+            return new uzf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0001\u0000\u0001ဉ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006ဂ\u0005\u0007\u001b", new Object[]{"zzd", "zze", "zzf", gpe.s, "zzg", mo7.w, "zzh", bm2.r, "zzi", gxf.h, "zzj", "zzk", kpf.class});
         }
         return (byte) 1;
     }

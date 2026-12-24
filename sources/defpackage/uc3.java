@@ -234,7 +234,7 @@ public final class uc3 implements oq8, j77, ou3 {
         } else {
             z = true;
         }
-        uaf.p(z);
+        vaf.p(z);
         this.h = o94Var;
         this.n = this.a.a(looper, null);
         jf6 jf6Var = this.f;
@@ -243,7 +243,7 @@ public final class uc3 implements oq8, j77, ou3 {
         if (itbVar == null) {
             z2 = false;
         }
-        uaf.p(z2);
+        vaf.p(z2);
         this.f = new jf6(jf6Var.d, looper, looper.getThread(), itbVar, g92Var, jf6Var.i);
     }
 

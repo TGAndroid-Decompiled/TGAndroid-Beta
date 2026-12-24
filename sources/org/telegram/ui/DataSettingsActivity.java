@@ -97,7 +97,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         cvVar.z1();
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setLayoutManager(new cc6(1, false));
-        frameLayout.addView(this.b, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.b, o6f.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setSectionsDrawBackground(true);
         this.b.setOnItemClickListener(new g92(this, context, (byte) 18));

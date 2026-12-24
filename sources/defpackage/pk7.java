@@ -420,7 +420,7 @@ public final class pk7 extends zg0 implements tw7 {
     public final ConcurrentHashMap l1;
     public TLRPC.WebPage l2;
     public int l3;
-    public final aic l4;
+    public final bic l4;
     public final LongSparseArray l5;
     public final kp6 m0;
     public final int m1;
@@ -967,7 +967,7 @@ public final class pk7 extends zg0 implements tw7 {
         zg0Var.s = new kp6();
         this.j4 = zg0Var;
         this.k4 = new f71(i);
-        this.l4 = new aic(this);
+        this.l4 = new bic(this);
         Utilities.e.b(new cg7(this, (byte) 17));
     }
 
@@ -4555,7 +4555,7 @@ public final class pk7 extends zg0 implements tw7 {
         }
         getUserConfig().b();
         be4.a(be4.k.d(this.currentAccount, 0, 0, false));
-        ndf.a(this.currentAccount);
+        odf.a(this.currentAccount);
         ArrayList arrayList2 = (ArrayList) getNotificationCenter().a.get(xw7.J2);
         if (arrayList2 == null) {
             arrayList = null;

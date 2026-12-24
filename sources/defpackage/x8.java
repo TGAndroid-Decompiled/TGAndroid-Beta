@@ -141,7 +141,7 @@ public final class x8 extends e {
                 } else {
                     f4 = 0.0f;
                 }
-                linearLayout3.addView(i9, n6f.k(0.0f, 0.0f, 0.0f, f4, -2, -2));
+                linearLayout3.addView(i9, o6f.k(0.0f, 0.0f, 0.0f, f4, -2, -2));
                 int i10 = i8 << 1;
                 TextView textView4 = new TextView(context);
                 TextView[] textViewArr = this.n;
@@ -198,11 +198,11 @@ public final class x8 extends e {
                 }
                 if (wi6.a0) {
                     i9.setGravity(5);
-                    i9.addView(textViewArr[i13], n6f.l(1.0f, 0, -2));
-                    i9.addView(textViewArr[i10], n6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+                    i9.addView(textViewArr[i13], o6f.l(1.0f, 0, -2));
+                    i9.addView(textViewArr[i10], o6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, -2));
                 } else {
-                    i9.addView(textViewArr[i10], n6f.k(0.0f, 0.0f, 4.0f, 0.0f, -2, -2));
-                    i9.addView(textViewArr[i13], n6f.o(-2, -2));
+                    i9.addView(textViewArr[i10], o6f.k(0.0f, 0.0f, 4.0f, 0.0f, -2, -2));
+                    i9.addView(textViewArr[i13], o6f.o(-2, -2));
                 }
                 i8 = i12;
                 i4 = 3;
@@ -226,7 +226,7 @@ public final class x8 extends e {
         this.b = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
         w8 w8Var = new w8(this, context);
         this.c = w8Var;
-        bdf.b(w8Var, 0.02f, 1.2f);
+        cdf.b(w8Var, 0.02f, 1.2f);
         this.c.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         this.c.setGravity(17);
         r1c.X(this.c, p0c.Bi, null);

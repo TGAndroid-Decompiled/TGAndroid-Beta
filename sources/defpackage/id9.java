@@ -42,7 +42,7 @@ public final class id9 extends FrameLayout {
         } else {
             i2 = 20;
         }
-        addView(radioButton, n6f.d(22, 22.0f, i8, i2, 10.0f, z2 ? 20 : 0, 0.0f));
+        addView(radioButton, o6f.d(22, 22.0f, i8, i2, 10.0f, z2 ? 20 : 0, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         if (z) {
@@ -70,7 +70,7 @@ public final class id9 extends FrameLayout {
         } else {
             i5 = 61;
         }
-        addView(textView, n6f.d(-2, -2.0f, i9, i5, 10.0f, z3 ? 61 : 23, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i9, i5, 10.0f, z3 ? 61 : 23, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         if (z) {
@@ -96,7 +96,7 @@ public final class id9 extends FrameLayout {
         } else {
             i7 = 61;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i10, i7, 35.0f, z4 ? 61 : 17, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i10, i7, 35.0f, z4 ? 61 : 17, 0.0f));
     }
 
     public final void a(boolean z) {

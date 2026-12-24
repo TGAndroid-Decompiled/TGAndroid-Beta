@@ -7,8 +7,8 @@ public final class kxf implements d6e {
     public final WeakReference a;
     public final wvf b = new wvf(this);
 
-    public kxf(jqf jqfVar) {
-        this.a = new WeakReference(jqfVar);
+    public kxf(kqf kqfVar) {
+        this.a = new WeakReference(kqfVar);
     }
 
     @Override
@@ -18,12 +18,12 @@ public final class kxf implements d6e {
 
     @Override
     public final boolean cancel(boolean z) {
-        jqf jqfVar = (jqf) this.a.get();
+        kqf kqfVar = (kqf) this.a.get();
         boolean cancel = this.b.cancel(z);
-        if (cancel && jqfVar != null) {
-            jqfVar.a = null;
-            jqfVar.b = null;
-            jqfVar.c.i(null);
+        if (cancel && kqfVar != null) {
+            kqfVar.a = null;
+            kqfVar.b = null;
+            kqfVar.c.i(null);
             return true;
         }
         return cancel;

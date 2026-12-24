@@ -389,18 +389,18 @@ public final class i72 extends jh9 {
                                     int i2 = p0c.U9;
                                     PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
                                     r1c.s(imageView, i2, k0cVar, mode);
-                                    frameLayout.addView(imageView, n6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+                                    frameLayout.addView(imageView, o6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
                                     ImageView imageView2 = new ImageView(context);
                                     frameLayout.b = imageView2;
                                     imageView2.setScaleType(scaleType);
                                     r1c.s(imageView2, p0c.V9, k0cVar, mode);
-                                    frameLayout.addView(imageView2, n6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+                                    frameLayout.addView(imageView2, o6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
                                     TextView textView = new TextView(context);
                                     frameLayout.c = textView;
                                     r1c.X(textView, p0c.W9, k0cVar);
                                     textView.setTextSize(1, 12.0f);
                                     textView.setGravity(17);
-                                    frameLayout.addView(textView, n6f.d(-2, -2.0f, 17, 5.0f, 13.0f, 5.0f, 0.0f));
+                                    frameLayout.addView(textView, o6f.d(-2, -2.0f, 17, 5.0f, 13.0f, 5.0f, 0.0f));
                                     frameLayout.d = bm.M(80.0f);
                                     return new cj9(frameLayout);
                                 }
@@ -415,7 +415,7 @@ public final class i72 extends jh9 {
                                 spannableStringBuilder.setSpan(new gp2(2131230930, 0), 0, 1, 33);
                                 spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) wi6.M0(2131750395, null));
                                 l61Var.i(spannableStringBuilder, false, true);
-                                frameLayout2.addView(l61Var, n6f.d(-2, 44.0f, 81, 10.0f, 0.0f, 10.0f, 12.0f));
+                                frameLayout2.addView(l61Var, o6f.d(-2, 44.0f, 81, 10.0f, 0.0f, 10.0f, 12.0f));
                                 return new cj9(frameLayout2);
                             }
                             rx4 rx4Var = new rx4(context, u22Var.N2);

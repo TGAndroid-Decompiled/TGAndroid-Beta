@@ -276,7 +276,7 @@ public class r3a implements wec {
         } else {
             z2 = false;
         }
-        uaf.p(z2);
+        vaf.p(z2);
         yz0Var3.a = 0L;
         yz0Var3.b = i;
         yz0 yz0Var4 = n3aVar.d;
@@ -446,12 +446,12 @@ public class r3a implements wec {
         if (i >= 0) {
             if (this.s + i <= this.p) {
                 z = true;
-                uaf.f(z);
+                vaf.f(z);
                 this.s += i;
             }
         }
         z = false;
-        uaf.f(z);
+        vaf.f(z);
         this.s += i;
     }
 
@@ -725,7 +725,7 @@ public class r3a implements wec {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         o(this.q + i(j));
     }
 
@@ -739,7 +739,7 @@ public class r3a implements wec {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         int i2 = this.p - z2;
         this.p = i2;
         this.w = Math.max(this.v, u(i2));
@@ -784,7 +784,7 @@ public class r3a implements wec {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         n3aVar.g = n;
         if (n != 0) {
             yz0 yz0Var2 = n3aVar.d;

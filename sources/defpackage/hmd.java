@@ -23,7 +23,7 @@ public final class hmd implements Handler.Callback {
     }
 
     public final void a(r65 r65Var) {
-        raf.h(r65Var);
+        saf.h(r65Var);
         synchronized (this.r) {
             ArrayList arrayList = this.d;
             if (arrayList.contains(r65Var)) {

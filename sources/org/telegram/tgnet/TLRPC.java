@@ -28,6 +28,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_videomessage;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.tgnet.tl.legacy.TL_legacy_message;
 public class TLRPC {
@@ -1631,11 +1632,14 @@ public class TLRPC {
                 case 389652397:
                     tL_documentAttributeHasStickers = new TL_documentAttributeVideo_layer187();
                     break;
+                case 884090137:
+                    tL_documentAttributeHasStickers = new TL_documentAttributeVideo();
+                    break;
                 case 978674434:
                     tL_documentAttributeHasStickers = new TL_documentAttributeSticker_layer55();
                     break;
                 case 1137015880:
-                    tL_documentAttributeHasStickers = new TL_documentAttributeVideo();
+                    tL_documentAttributeHasStickers = new TL_documentAttributeVideo_layer238();
                     break;
                 case 1494273227:
                     tL_documentAttributeHasStickers = new TL_documentAttributeVideo_layer65();
@@ -3340,7 +3344,7 @@ public class TLRPC {
         public String summary_from_language;
         public boolean transcribed;
         public ArrayList<TL_transcriptionTimestamp> transcription_timestamps;
-        public xhc translatedPoll;
+        public yhc translatedPoll;
         public TL_iv.RichMessage translatedRichMessage;
         public String translatedSummaryLanguage;
         public TL_textWithEntities translatedSummaryText;
@@ -26079,7 +26083,8 @@ public class TLRPC {
     }
 
     public static class TL_documentAttributeVideo extends DocumentAttribute {
-        public static final int constructor = 1137015880;
+        public static final int constructor = 884090137;
+        public TL_videomessage.TL_videoMessageDisplayMetadata display_metadata;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
@@ -26100,18 +26105,27 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.video_codec = inputSerializedData.readString(z);
             }
+            if (TLObject.hasFlag(this.flags, 64)) {
+                this.display_metadata = TL_videomessage.TL_videoMessageDisplayMetadata.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            }
         }
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1137015880);
+            outputSerializedData.writeInt32(884090137);
+            boolean z = true;
             int flag = TLObject.setFlag(this.flags, 1, this.round_message);
             this.flags = flag;
             int flag2 = TLObject.setFlag(flag, 2, this.supports_streaming);
             this.flags = flag2;
             int flag3 = TLObject.setFlag(flag2, 8, this.nosound);
             this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
+            if (this.display_metadata == null) {
+                z = false;
+            }
+            int flag4 = TLObject.setFlag(flag3, 64, z);
+            this.flags = flag4;
+            outputSerializedData.writeInt32(flag4);
             outputSerializedData.writeDouble(this.duration);
             outputSerializedData.writeInt32(this.w);
             outputSerializedData.writeInt32(this.h);
@@ -26123,6 +26137,9 @@ public class TLRPC {
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 outputSerializedData.writeString(this.video_codec);
+            }
+            if (TLObject.hasFlag(this.flags, 64)) {
+                this.display_metadata.serializeToStream(outputSerializedData);
             }
         }
     }
@@ -26231,6 +26248,55 @@ public class TLRPC {
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 outputSerializedData.writeDouble(this.video_start_ts);
+            }
+        }
+    }
+
+    public static class TL_documentAttributeVideo_layer238 extends TL_documentAttributeVideo {
+        public static final int constructor = 1137015880;
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.flags = readInt32;
+            this.round_message = TLObject.hasFlag(readInt32, 1);
+            this.supports_streaming = TLObject.hasFlag(this.flags, 2);
+            this.nosound = TLObject.hasFlag(this.flags, 8);
+            this.duration = inputSerializedData.readDouble(z);
+            this.w = inputSerializedData.readInt32(z);
+            this.h = inputSerializedData.readInt32(z);
+            if (TLObject.hasFlag(this.flags, 4)) {
+                this.preload_prefix_size = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 16)) {
+                this.video_start_ts = inputSerializedData.readDouble(z);
+            }
+            if (TLObject.hasFlag(this.flags, 32)) {
+                this.video_codec = inputSerializedData.readString(z);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(1137015880);
+            int flag = TLObject.setFlag(this.flags, 1, this.round_message);
+            this.flags = flag;
+            int flag2 = TLObject.setFlag(flag, 2, this.supports_streaming);
+            this.flags = flag2;
+            int flag3 = TLObject.setFlag(flag2, 8, this.nosound);
+            this.flags = flag3;
+            outputSerializedData.writeInt32(flag3);
+            outputSerializedData.writeDouble(this.duration);
+            outputSerializedData.writeInt32(this.w);
+            outputSerializedData.writeInt32(this.h);
+            if (TLObject.hasFlag(this.flags, 4)) {
+                outputSerializedData.writeInt32(this.preload_prefix_size);
+            }
+            if (TLObject.hasFlag(this.flags, 16)) {
+                outputSerializedData.writeDouble(this.video_start_ts);
+            }
+            if (TLObject.hasFlag(this.flags, 32)) {
+                outputSerializedData.writeString(this.video_codec);
             }
         }
     }
@@ -51303,7 +51369,7 @@ public class TLRPC {
             this.subscribers_only = TLObject.hasFlag(this.flags, 2048);
             this.quiz = TLObject.hasFlag(this.flags, 8);
             this.question = TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
+            this.answers = Vector.deserialize(inputSerializedData, new xhc((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_period = inputSerializedData.readInt32(z);
             }
@@ -51794,7 +51860,7 @@ public class TLRPC {
             TL_textWithEntities tL_textWithEntities = new TL_textWithEntities();
             this.question = tL_textWithEntities;
             tL_textWithEntities.text = inputSerializedData.readString(z);
-            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
+            this.answers = Vector.deserialize(inputSerializedData, new xhc((byte) 0), z);
         }
 
         @Override
@@ -51837,7 +51903,7 @@ public class TLRPC {
             TL_textWithEntities tL_textWithEntities = new TL_textWithEntities();
             this.question = tL_textWithEntities;
             tL_textWithEntities.text = inputSerializedData.readString(z);
-            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
+            this.answers = Vector.deserialize(inputSerializedData, new xhc((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_period = inputSerializedData.readInt32(z);
             }
@@ -51894,7 +51960,7 @@ public class TLRPC {
             this.hide_results_until_close = TLObject.hasFlag(this.flags, 512);
             this.quiz = TLObject.hasFlag(this.flags, 8);
             this.question = TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
+            this.answers = Vector.deserialize(inputSerializedData, new xhc((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_period = inputSerializedData.readInt32(z);
             }
@@ -51953,7 +52019,7 @@ public class TLRPC {
             this.creator = TLObject.hasFlag(this.flags, 1024);
             this.quiz = TLObject.hasFlag(this.flags, 8);
             this.question = TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
+            this.answers = Vector.deserialize(inputSerializedData, new xhc((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_period = inputSerializedData.readInt32(z);
             }
@@ -52013,7 +52079,7 @@ public class TLRPC {
             TL_textWithEntities tL_textWithEntities = new TL_textWithEntities();
             this.question = tL_textWithEntities;
             tL_textWithEntities.text = inputSerializedData.readString(z);
-            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
+            this.answers = Vector.deserialize(inputSerializedData, new xhc((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_date = inputSerializedData.readInt32(z);
             }

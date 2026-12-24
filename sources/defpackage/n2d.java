@@ -41,7 +41,7 @@ public final class n2d {
         this.i = gpe.a;
         this.k = new HashMap();
         this.l = new AtomicInteger(0);
-        raf.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
+        saf.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
         context.getApplicationContext();
         WorkSource workSource = null;
         this.h = null;
@@ -173,7 +173,7 @@ public final class n2d {
                 return;
             }
             arrayList.get(0).getClass();
-            gic.e();
+            xhc.e();
         }
     }
 

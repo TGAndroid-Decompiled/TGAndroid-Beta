@@ -34,7 +34,7 @@ public abstract class une extends oid implements Set, j$.util.Set {
                     Object obj = objArr[i5];
                     if (obj != null) {
                         int hashCode = obj.hashCode();
-                        int a = elf.a(hashCode);
+                        int a = flf.a(hashCode);
                         while (true) {
                             int i6 = a & i2;
                             Object obj2 = objArr2[i6];
@@ -49,7 +49,7 @@ public abstract class une extends oid implements Set, j$.util.Set {
                             }
                         }
                     } else {
-                        hed.f(nu9.k(i5, "at index "));
+                        hed.e(nu9.k(i5, "at index "));
                         return null;
                     }
                 }

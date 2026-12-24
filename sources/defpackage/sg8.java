@@ -31,7 +31,7 @@ public final class sg8 extends FrameLayout {
         vc0 vc0Var = new vc0((byte) 8, context, this);
         this.a = vc0Var;
         vc0Var.setRoundRadius(bm.M(16.0f));
-        addView(vc0Var, n6f.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
+        addView(vc0Var, o6f.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
         setClipChildren(false);
         og0 og0Var = new og0(context, (byte) 3);
         this.b = og0Var;
@@ -41,7 +41,7 @@ public final class sg8 extends FrameLayout {
         og0Var.setEllipsizeByGradient(bm.M(4.0f));
         og0Var.setPivotX(0.0f);
         xw7.i(og0Var);
-        addView(og0Var, n6f.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
+        addView(og0Var, o6f.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
         for (int i = 0; i < 2; i++) {
             this.c[i] = new TextView(context);
             this.c[i].setTextSize(1, 12.0f);
@@ -50,7 +50,7 @@ public final class sg8 extends FrameLayout {
             this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
             this.c[i].setTextColor(-1);
             this.c[i].setPadding(bm.M(3.0f), 0, bm.M(3.0f), bm.M(1.0f));
-            addView(this.c[i], n6f.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
+            addView(this.c[i], o6f.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
         }
         this.b.setTextColor(-1);
     }

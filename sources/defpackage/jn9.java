@@ -34,13 +34,13 @@ public final class jn9 extends FrameLayout implements tw7, axa {
         linearLayout.setOrientation(1);
         linearLayout.setGravity(21);
         linearLayout.setPadding(bm.M(13.0f), 0, bm.M(14.0f), 0);
-        addView(linearLayout, n6f.c(-1.0f, -2));
+        addView(linearLayout, o6f.c(-1.0f, -2));
         jo a = a(context, k0cVar);
         this.c = a;
-        linearLayout.addView(a, n6f.r(-2, 18, 5));
+        linearLayout.addView(a, o6f.r(-2, 18, 5));
         jo a2 = a(context, k0cVar);
         this.d = a2;
-        linearLayout.addView(a2, n6f.r(-2, 18, 5));
+        linearLayout.addView(a2, o6f.r(-2, 18, 5));
         b(false);
     }
 

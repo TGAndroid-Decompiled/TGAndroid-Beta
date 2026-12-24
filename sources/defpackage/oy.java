@@ -314,17 +314,17 @@ public final class oy implements fu6, pk9 {
         m08 m08Var3;
         switch (this.a) {
             case 13:
-                kif kifVar = kif.h;
+                lif lifVar = lif.h;
                 xcd xcdVar = (xcd) this.c;
-                ((rbf) this.d).h = false;
-                rbf rbfVar = (rbf) this.d;
-                rbfVar.f = Boolean.FALSE;
-                xcdVar.a = new dcf(rbfVar);
+                ((sbf) this.d).h = false;
+                sbf sbfVar = (sbf) this.d;
+                sbfVar.f = Boolean.FALSE;
+                xcdVar.a = new ecf(sbfVar);
                 try {
-                    kif.m();
+                    lif.m();
                     j1f j1fVar = new j1f(xcdVar);
                     bsd bsdVar = new bsd((byte) 0);
-                    kifVar.a(bsdVar);
+                    lifVar.a(bsdVar);
                     HashMap hashMap = new HashMap(bsdVar.b);
                     HashMap hashMap2 = new HashMap(bsdVar.c);
                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -344,13 +344,13 @@ public final class oy implements fu6, pk9 {
             case 14:
                 nm5 nm5Var = nm5.r;
                 eq eqVar = (eq) this.c;
-                ((rbf) this.d).h = false;
-                rbf rbfVar2 = (rbf) this.d;
-                rbfVar2.f = Boolean.FALSE;
-                eqVar.a = new fkf(rbfVar2);
+                ((sbf) this.d).h = false;
+                sbf sbfVar2 = (sbf) this.d;
+                sbfVar2.f = Boolean.FALSE;
+                eqVar.a = new gkf(sbfVar2);
                 try {
-                    qof.C0();
-                    rcf rcfVar = new rcf(eqVar);
+                    rof.C0();
+                    scf scfVar = new scf(eqVar);
                     bsd bsdVar2 = new bsd((byte) 2);
                     nm5Var.d(bsdVar2);
                     HashMap hashMap3 = new HashMap(bsdVar2.b);
@@ -358,27 +358,27 @@ public final class oy implements fu6, pk9 {
                     ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
                     try {
                         z3eVar = new z3e(byteArrayOutputStream2, hashMap3, hashMap4);
-                        m08Var2 = (m08) hashMap3.get(rcf.class);
+                        m08Var2 = (m08) hashMap3.get(scf.class);
                     } catch (IOException unused2) {
                     }
                     if (m08Var2 != null) {
-                        m08Var2.a(rcfVar, z3eVar);
+                        m08Var2.a(scfVar, z3eVar);
                         return byteArrayOutputStream2.toByteArray();
                     }
-                    throw new RuntimeException("No encoder for ".concat(String.valueOf(rcf.class)));
+                    throw new RuntimeException("No encoder for ".concat(String.valueOf(scf.class)));
                 } catch (UnsupportedEncodingException e2) {
                     throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e2);
                 }
             default:
                 eyf eyfVar = eyf.E;
                 qac qacVar = (qac) this.c;
-                ((rbf) this.d).h = false;
-                rbf rbfVar3 = (rbf) this.d;
-                rbfVar3.f = Boolean.FALSE;
-                qacVar.b = new dwf(rbfVar3);
+                ((sbf) this.d).h = false;
+                sbf sbfVar3 = (sbf) this.d;
+                sbfVar3.f = Boolean.FALSE;
+                qacVar.b = new dwf(sbfVar3);
                 try {
                     eyf.V();
-                    tof tofVar = new tof(qacVar);
+                    uof uofVar = new uof(qacVar);
                     bsd bsdVar3 = new bsd((byte) 1);
                     eyfVar.A(bsdVar3);
                     HashMap hashMap5 = new HashMap(bsdVar3.b);
@@ -386,14 +386,14 @@ public final class oy implements fu6, pk9 {
                     ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
                     try {
                         v1eVar = new v1e(byteArrayOutputStream3, hashMap5, hashMap6);
-                        m08Var3 = (m08) hashMap5.get(tof.class);
+                        m08Var3 = (m08) hashMap5.get(uof.class);
                     } catch (IOException unused3) {
                     }
                     if (m08Var3 != null) {
-                        m08Var3.a(tofVar, v1eVar);
+                        m08Var3.a(uofVar, v1eVar);
                         return byteArrayOutputStream3.toByteArray();
                     }
-                    throw new RuntimeException("No encoder for ".concat(String.valueOf(tof.class)));
+                    throw new RuntimeException("No encoder for ".concat(String.valueOf(uof.class)));
                 } catch (UnsupportedEncodingException e3) {
                     throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e3);
                 }
@@ -424,7 +424,7 @@ public final class oy implements fu6, pk9 {
         this.a = (byte) 14;
         this.d = new Object();
         this.c = eqVar;
-        qof.C0();
+        rof.C0();
         this.b = i;
     }
 
@@ -440,7 +440,7 @@ public final class oy implements fu6, pk9 {
         this.a = (byte) 13;
         this.d = new Object();
         this.c = xcdVar;
-        kif.m();
+        lif.m();
         this.b = i;
     }
 

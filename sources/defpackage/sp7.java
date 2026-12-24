@@ -35,8 +35,8 @@ public final class sp7 implements nn7 {
     }
 
     public final int hashCode() {
-        int b = l7f.b(this.b);
-        return l7f.b(this.c) + ((b + ((l7f.b(this.a) + 527) * 31)) * 31);
+        int b = m7f.b(this.b);
+        return m7f.b(this.c) + ((b + ((m7f.b(this.a) + 527) * 31)) * 31);
     }
 
     public final String toString() {

@@ -169,7 +169,7 @@ public final class nz7 extends e implements r42, tw7 {
             }
             this.simpleActionBar.setSubtitle(wi6.M0(2131747464, null));
             bm.F2(this.K.e);
-            this.simpleActionBar.addView(this.K.e, n6f.d(42, 42.0f, 5, 0.0f, 0.0f, 8.0f, 0.0f));
+            this.simpleActionBar.addView(this.K.e, o6f.d(42, 42.0f, 5, 0.0f, 0.0f, 8.0f, 0.0f));
         }
         jxa A = this.simpleActionBar.A();
         A.c(2, 2131232179, bm.M(54.0f), wi6.M0(2131745043, null));
@@ -180,7 +180,7 @@ public final class nz7 extends e implements r42, tw7 {
         this.d = bi9Var;
         bi9Var.z1();
         this.d.setSectionsDrawBackground(true);
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         sy0 sy0Var = new sy0(this, (byte) 6);
         this.e = sy0Var;
         sy0Var.C(true);

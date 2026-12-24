@@ -17,7 +17,7 @@ public final class hp9 extends j26 {
         boolean z = v instanceof hs2;
         k26 k26Var = this.e;
         if (z) {
-            k26Var.resumeWith(icf.a(((hs2) v).a));
+            k26Var.resumeWith(jcf.a(((hs2) v).a));
         } else {
             k26Var.resumeWith(ltd.a(v));
         }

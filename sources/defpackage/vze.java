@@ -5,8 +5,8 @@ public final class vze extends ije {
         h0f.q((h0f) this.b, (h2f) o1fVar.a());
     }
 
-    public final void d(x9f x9fVar) {
+    public final void d(y9f y9fVar) {
         b();
-        h0f.s((h0f) this.b, (faf) x9fVar.a());
+        h0f.s((h0f) this.b, (gaf) y9fVar.a());
     }
 }

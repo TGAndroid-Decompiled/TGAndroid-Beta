@@ -185,14 +185,14 @@ public abstract class i33 {
         ad0Var.q(user);
         mf0Var.g(user, ad0Var);
         mf0Var.setRoundRadius(bm.M(40.0f));
-        linearLayout.addView(mf0Var, n6f.t(80, 80, 49, 0, 22, 0, 16));
+        linearLayout.addView(mf0Var, o6f.t(80, 80, 49, 0, 22, 0, 16));
         TextView textView = new TextView(context);
         textView.setTypeface(bm.o());
         int i2 = p0c.A6;
         r1c.X(textView, i2, k0cVar);
         xu2.p(20.0f, 1, 2131751687, textView, null);
         textView.setGravity(17);
-        linearLayout.addView(textView, n6f.t(-1, -2, 55, 16, 0, 16, 5));
+        linearLayout.addView(textView, o6f.t(-1, -2, 55, 16, 0, 16, 5));
         TextView textView2 = new TextView(context);
         r1c.X(textView2, i2, k0cVar);
         textView2.setTextSize(1, 14.0f);
@@ -200,7 +200,7 @@ public abstract class i33 {
         int i3 = p0c.Rc;
         textView2.setText(bm.Q2(a0, i3, k0cVar, null, true));
         textView2.setGravity(17);
-        linearLayout.addView(textView2, n6f.t(-1, -2, 55, 16, 0, 16, 22));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 55, 16, 0, 16, 22));
         bx3 bx3Var = new bx3(context, wi6.M0(2131751690, null), false, false, -1, k0cVar);
         bx3Var.d.setImeOptions(5);
         int M = bm.M(16.0f);
@@ -210,10 +210,10 @@ public abstract class i33 {
         bx3Var.setBackground(Z);
         r1c.j(bx3Var, Z, M2, null, k0cVar);
         bx3Var.setText(tL_requestPeerTypeCreateBot.suggested_name);
-        linearLayout.addView(bx3Var, n6f.t(-1, -2, 55, 12, 0, 12, 0));
+        linearLayout.addView(bx3Var, o6f.t(-1, -2, 55, 12, 0, 12, 0));
         wxb wxbVar = new wxb(context, k0cVar);
         wxbVar.setText(wi6.M0(2131751689, null));
-        linearLayout.addView(wxbVar, n6f.t(-1, -2, 55, 9, 0, 9, 0));
+        linearLayout.addView(wxbVar, o6f.t(-1, -2, 55, 9, 0, 9, 0));
         bx3 bx3Var2 = new bx3(context, wi6.M0(2131751685, null), false, false, 32, k0cVar);
         LinearLayout i5 = nu9.i(context, 0);
         bx3Var2.removeView(bx3Var2.d);
@@ -225,9 +225,9 @@ public abstract class i33 {
         r1c.X(textView3, i2, k0cVar);
         textView3.setGravity(17);
         textView3.setPadding(0, bm.M(15.0f), 0, bm.M(15.0f));
-        i5.addView(textView3, n6f.k(21.0f, -1.0f, 0.0f, 0.0f, -2, -1));
-        i5.addView(bx3Var2.d, n6f.q(0, -1, 119.0f, 1, 0, 0, 0, 0));
-        bx3Var2.addView(i5, n6f.c(-1.0f, -1));
+        i5.addView(textView3, o6f.k(21.0f, -1.0f, 0.0f, 0.0f, -2, -1));
+        i5.addView(bx3Var2.d, o6f.q(0, -1, 119.0f, 1, 0, 0, 0, 0));
+        bx3Var2.addView(i5, o6f.c(-1.0f, -1));
         Drawable Z2 = p0c.Z(bm.M(16.0f), p0c.u0(i4, k0cVar));
         n1c M3 = r1c.M(i4);
         bx3Var2.setBackground(Z2);
@@ -240,16 +240,16 @@ public abstract class i33 {
             str3 = str3.trim();
         }
         bx3Var2.setText(str3);
-        linearLayout.addView(bx3Var2, n6f.t(-1, -2, 55, 12, 0, 12, 0));
+        linearLayout.addView(bx3Var2, o6f.t(-1, -2, 55, 12, 0, 12, 0));
         bx3Var.d.setOnEditorActionListener(new t6(bx3Var2, (byte) 10));
         wxb wxbVar2 = new wxb(context, k0cVar);
-        linearLayout.addView(wxbVar2, n6f.t(-1, -2, 55, 9, 0, 9, 0));
+        linearLayout.addView(wxbVar2, o6f.t(-1, -2, 55, 9, 0, 9, 0));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         String str4 = str3;
         linearLayout2.setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(12.0f));
         linearLayout2.setClipToPadding(false);
-        linearLayout.addView(linearLayout2, n6f.o(-1, -2));
+        linearLayout.addView(linearLayout2, o6f.o(-1, -2));
         l61 l61Var = new l61(k0cVar, context, true);
         l61Var.setRoundRadius(24);
         l61Var.e();
@@ -264,10 +264,10 @@ public abstract class i33 {
             str = null;
         }
         l61Var.setText(wi6.M0(2131752564, str));
-        linearLayout2.addView(l61Var, n6f.q(0, 48, 119.0f, 1, 0, 0, 5, 0));
+        linearLayout2.addView(l61Var, o6f.q(0, 48, 119.0f, 1, 0, 0, 5, 0));
         l61 i6 = m0c.i(24, k0cVar, context, true);
         i6.setText(wi6.M0(2131751697, null));
-        linearLayout2.addView(i6, n6f.q(0, 48, 119.0f, 1, 5, 0, 0, 0));
+        linearLayout2.addView(i6, o6f.q(0, 48, 119.0f, 1, 5, 0, 0, 0));
         g.R0 = false;
         g.O0 = true;
         g.n = true;

@@ -25,7 +25,7 @@ public final class r71 implements cqc {
         switch (this.a) {
             case 0:
                 float f = this.b;
-                ((p) this.c).a(Float.valueOf((t7f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
+                ((p) this.c).a(Float.valueOf((u7f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
                 return;
             case 1:
                 e eVar = (e) this.c;

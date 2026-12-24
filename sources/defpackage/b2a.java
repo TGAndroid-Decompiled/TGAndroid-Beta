@@ -24,7 +24,7 @@ public final class b2a extends FrameLayout {
         this.e = new ke7(this, (byte) 24);
         setBackgroundColor(-16777216);
         wa1 wa1Var = new wa1(launchActivity);
-        addView(wa1Var, n6f.c(-1.0f, -1));
+        addView(wa1Var, o6f.c(-1.0f, -1));
         c0d c0dVar = new c0d(launchActivity, false, false, false, false);
         this.a = c0dVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
@@ -37,7 +37,7 @@ public final class b2a extends FrameLayout {
         if (view != null) {
             view.setVisibility(8);
         }
-        addView(c0dVar, n6f.c(-1.0f, -1));
+        addView(c0dVar, o6f.c(-1.0f, -1));
         ze2 b = c2a.b();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (b != null && sharedInstance != null && sharedInstance.getChat() != null) {

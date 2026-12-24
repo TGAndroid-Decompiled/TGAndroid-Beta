@@ -22,21 +22,21 @@ public final class d5b extends FrameLayout {
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(13.0f));
-        addView(mf0Var, n6f.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
         i5b i5bVar = new i5b(context);
         this.b = i5bVar;
         i5bVar.e = bm.M(18.0f);
         i5bVar.a.setStrokeWidth(bm.M(3.0f));
-        addView(i5bVar, n6f.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
+        addView(i5bVar, o6f.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
         jo joVar = new jo(context, false, false, false);
         this.c = joVar;
         joVar.setTypeface(bm.o());
         joVar.setGravity(17);
         joVar.setTextSize(bm.M(12.0f));
         joVar.setTextColor(-1);
-        addView(joVar, n6f.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
+        addView(joVar, o6f.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
         c(false, 0.0f);
-        bdf.a(this);
+        cdf.a(this);
     }
 
     public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {

@@ -52,18 +52,18 @@ public final class qud extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         int i2 = this.a;
-        ucf.q(parcel, 1, 4);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(i2);
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        ucf.l(parcel, 3, this.c);
-        ucf.l(parcel, 4, this.d);
-        ucf.c(parcel, 5, this.e);
-        ucf.q(parcel, 6, 4);
+        vcf.l(parcel, 3, this.c);
+        vcf.l(parcel, 4, this.d);
+        vcf.c(parcel, 5, this.e);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 
     public qud(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {

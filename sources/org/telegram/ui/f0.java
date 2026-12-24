@@ -619,7 +619,7 @@ public final class f0 extends ai9 {
                 if (!z3) {
                     f2 = 23.0f;
                 }
-                frameLayout.addView(textView, n6f.d(-1, -1.0f, i10, f, 0.0f, f2, 0.0f));
+                frameLayout.addView(textView, o6f.d(-1, -1.0f, i10, f, 0.0f, f2, 0.0f));
                 ImageView imageView = new ImageView(context);
                 frameLayout.b = imageView;
                 r1c.s(imageView, p0c.vi, null, PorterDuff.Mode.MULTIPLY);
@@ -627,7 +627,7 @@ public final class f0 extends ai9 {
                 if (!wi6.a0) {
                     i9 = 5;
                 }
-                frameLayout.addView(imageView, n6f.d(19, 14.0f, i9 | 16, 23.0f, 0.0f, 23.0f, 0.0f));
+                frameLayout.addView(imageView, o6f.d(19, 14.0f, i9 | 16, 23.0f, 0.0f, 23.0f, 0.0f));
                 re7Var = frameLayout;
                 break;
             case 5:
@@ -675,7 +675,7 @@ public final class f0 extends ai9 {
                         pc2 pc2Var = new pc2(qc2Var, context);
                         qc2Var.d = pc2Var;
                         pc2Var.setSize(bm.M(20.0f));
-                        qc2Var.addView(pc2Var, n6f.d(22, 22.0f, 53, 0.0f, 26.0f, 10.0f, 0.0f));
+                        qc2Var.addView(pc2Var, o6f.d(22, 22.0f, 53, 0.0f, 26.0f, 10.0f, 0.0f));
                         boolean z4 = hqa.m1;
                         if (!z ? !z4 : z4) {
                             z2 = true;
@@ -690,7 +690,7 @@ public final class f0 extends ai9 {
                         } else {
                             i5 = 0;
                         }
-                        frameLayout.addView(qc2Var2, n6f.m(0.5f, -1, -1, i5, 0, 0));
+                        frameLayout.addView(qc2Var2, o6f.m(0.5f, -1, -1, i5, 0, 0));
                         ((qc2[]) frameLayout.b)[i11].setOnClickListener(new x6((byte) 3, frameLayout, z));
                         i11++;
                     }

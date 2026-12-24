@@ -30,7 +30,7 @@ public final class a1c extends FrameLayout implements h0c {
         q9aVar.setSeparatorsCount(18);
         q9aVar.setDelegate(new k59(this, (byte) 17));
         q9aVar.setImportantForAccessibility(2);
-        addView(q9aVar, n6f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        addView(q9aVar, o6f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
     @Override

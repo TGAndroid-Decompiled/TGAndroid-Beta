@@ -48,7 +48,7 @@ public abstract class g6 extends FrameLayout implements tl9 {
         if (z2) {
             sl4Var.c(f6Var);
         }
-        addView(f6Var, n6f.c(-2.0f, -2));
+        addView(f6Var, o6f.c(-2.0f, -2));
         ul9Var.c(f6Var, true);
     }
 

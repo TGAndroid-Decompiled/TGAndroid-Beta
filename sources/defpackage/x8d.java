@@ -26,19 +26,19 @@ public abstract class x8d {
         imageView.setImageResource(i);
         int i2 = p0c.A6;
         r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, n6f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, n6f.d(-1, -2.0f, 55, 44.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(linearLayout, o6f.d(-1, -2.0f, 55, 44.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         vu8.w(textView, 1, 15.0f);
         r1c.X(textView, i2, k0cVar);
         textView.setText(str);
-        TextView j = nu9.j(linearLayout, textView, n6f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
         j.setTextSize(1, 14.0f);
         r1c.X(j, p0c.s6, k0cVar);
         j.setText(str2);
-        linearLayout.addView(j, n6f.o(-1, -2));
+        linearLayout.addView(j, o6f.o(-1, -2));
         return frameLayout;
     }
 
@@ -113,12 +113,12 @@ public abstract class x8d {
     public static LinearLayout h(int i, k0c k0cVar, Context context) {
         LinearLayout i2 = nu9.i(context, 1);
         i2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        i2.addView(new y5d(110, context, false), n6f.t(110, 110, 1, 0, 16, 0, 8));
+        i2.addView(new y5d(110, context, false), o6f.t(110, 110, 1, 0, 16, 0, 8));
         TextView textView = new TextView(context);
         textView.setGravity(17);
         xu2.r(textView, 1, 24.0f);
         vu8.y(textView, p0c.A6, k0cVar, null, i);
-        i2.addView(textView, n6f.k(8.0f, 0.0f, 8.0f, 24.0f, -1, -2));
+        i2.addView(textView, o6f.k(8.0f, 0.0f, 8.0f, 24.0f, -1, -2));
         return i2;
     }
 
@@ -128,9 +128,9 @@ public abstract class x8d {
         TL_wallet.walletStakingInfo d = u95.e(i).d();
         LinearLayout h = h(2131742405, k0cVar, context);
         if (d != null) {
-            h.addView(a(context, 2131232512, wi6.M0(2131742430, null), wi6.a0(null, null, 2131742429, b(d.apr)), k0cVar), n6f.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
+            h.addView(a(context, 2131232512, wi6.M0(2131742430, null), wi6.a0(null, null, 2131742429, b(d.apr)), k0cVar), o6f.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
         }
-        h.addView(a(context, 2131231836, wi6.M0(2131742428, null), wi6.M0(2131742427, null), k0cVar), n6f.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
+        h.addView(a(context, 2131231836, wi6.M0(2131742428, null), wi6.M0(2131742427, null), k0cVar), o6f.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
         l61 i2 = m0c.i(24, k0cVar, context, true);
         if (runnable != null) {
             k2 = wi6.M0(2131742431, null);
@@ -139,7 +139,7 @@ public abstract class x8d {
         }
         i2.i(k2, false, true);
         i2.setOnClickListener(new ar9(g, runnable, (byte) 2));
-        h.addView(i2, n6f.t(-1, 48, 55, 8, 24, 8, 12));
+        h.addView(i2, o6f.t(-1, 48, 55, 8, 24, 8, 12));
         g.N = h;
         g.show();
     }

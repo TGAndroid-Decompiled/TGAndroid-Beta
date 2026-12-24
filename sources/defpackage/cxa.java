@@ -83,7 +83,7 @@ public final class cxa extends FrameLayout {
         xxaVar.setGravity(17);
         xxaVar.setTextSize(14);
         xxaVar.setTextColor(this.w.q0);
-        addView(xxaVar, n6f.e(-2, -2, 51));
+        addView(xxaVar, o6f.e(-2, -2, 51));
         return xxaVar;
     }
 
@@ -106,7 +106,7 @@ public final class cxa extends FrameLayout {
         if (this.n != 0) {
             a(i);
         }
-        addView(xxaVar, 0, n6f.e(-2, -2, 51));
+        addView(xxaVar, 0, o6f.e(-2, -2, 51));
     }
 
     public final void e(CharSequence charSequence) {

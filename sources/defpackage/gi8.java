@@ -33,14 +33,14 @@ public final class gi8 extends FrameLayout {
             imageView2.setImageResource(2131232544);
             imageView.setImageResource(2131232545);
             textView.setText(wi6.M0(2131752568, null));
-            imageView2.setLayoutParams(n6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(n6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView2.setLayoutParams(o6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView.setLayoutParams(o6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
             return;
         }
         imageView2.setImageResource(2131232546);
         imageView.setImageResource(2131232547);
         textView.setText(wi6.M0(2131750390, null));
-        imageView2.setLayoutParams(n6f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(n6f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView2.setLayoutParams(o6f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView.setLayoutParams(o6f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

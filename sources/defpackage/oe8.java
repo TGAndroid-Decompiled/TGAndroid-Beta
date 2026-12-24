@@ -288,7 +288,7 @@ public final class oe8 extends e implements tw7 {
                 } else {
                     positionAnimated = ks1Var.getPositionAnimated();
                 }
-                float a = t7f.a((positionAnimated - 0.333333f) / 0.333333f, 0.0f, 1.0f);
+                float a = u7f.a((positionAnimated - 0.333333f) / 0.333333f, 0.0f, 1.0f);
                 rh4 rh4Var = this.N;
                 int f = fp2.f(a, tabsViewBackgroundColor, getThemedColor(p0c.X5));
                 int f2 = fp2.f(a, -1, getThemedColor(p0c.U6));
@@ -321,11 +321,11 @@ public final class oe8 extends e implements tw7 {
         this.e = rd8Var;
         rd8Var.F = true;
         this.n.j(false);
-        this.n.addView(this.e, 2, n6f.e(-1, -2, 55));
+        this.n.addView(this.e, 2, o6f.e(-1, -2, 55));
         ks1 ks1Var = new ks1((byte) 5, context, this);
         this.J = ks1Var;
         ks1Var.setAdapter(new wo2(this, (byte) 4));
-        bm6Var.addView(this.J, n6f.e(-1, -1, 119));
+        bm6Var.addView(this.J, o6f.e(-1, -1, 119));
         l61 l61Var = new l61(getResourceProvider(), context, true);
         this.R = l61Var;
         l61Var.setStateListAnimator(null);
@@ -392,17 +392,17 @@ public final class oe8 extends e implements tw7 {
             }
         });
         this.P.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        this.P.addView(this.R, n6f.c(-1.0f, -1));
+        this.P.addView(this.R, o6f.c(-1.0f, -1));
         FrameLayout frameLayout2 = this.P;
         qm0 c = this.F.c(frameLayout2, null, false);
         c.q(v7e.j(this.resourceProvider));
         c.s(bm.M(28.0f));
         c.r(bm.M(5.0f));
         frameLayout2.setBackground(c);
-        bdf.b(this.P, 0.02f, 1.5f);
+        cdf.b(this.P, 0.02f, 1.5f);
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.Q = frameLayout3;
-        frameLayout3.addView(this.P, n6f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
+        frameLayout3.addView(this.P, o6f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
         ym0 ym0Var = new ym0(this.H.c(this.Q, null, false));
         ym0Var.b(bm.M(40.0f), true);
         ym0Var.H = 220;
@@ -415,10 +415,10 @@ public final class oe8 extends e implements tw7 {
             l61Var2.i((CharSequence) fn4Var.b, false, true);
             this.R.g((SpannableStringBuilder) fn4Var.c, false);
         }
-        bm6Var.addView(this.Q, n6f.e(-1, -2, 80));
+        bm6Var.addView(this.Q, o6f.e(-1, -2, 80));
         FrameLayout frameLayout4 = new FrameLayout(context);
         this.M = frameLayout4;
-        bm6Var.addView(frameLayout4, n6f.e(-1, -2, 55));
+        bm6Var.addView(frameLayout4, o6f.e(-1, -2, 55));
         boolean z = this.a;
         if (!z) {
             rh4 rh4Var = new rh4(context);
@@ -437,7 +437,7 @@ public final class oe8 extends e implements tw7 {
             rh4Var.setTabs(M0, wi6.M0(i2, null));
             this.N.r = new md8(this, (byte) 0);
             L0();
-            this.M.addView(this.N, n6f.e(-1, 40, 17));
+            this.M.addView(this.N, o6f.e(-1, 40, 17));
         } else {
             xxa xxaVar = new xxa(context);
             this.O = xxaVar;
@@ -446,7 +446,7 @@ public final class oe8 extends e implements tw7 {
             this.O.setTextSize(20);
             r1c.W(this.O, p0c.u8, getResourceProvider());
             this.O.setTypeface(bm.o());
-            this.M.addView(this.O, n6f.d(-2, -2.0f, 19, 72.0f, 0.0f, 72.0f, 0.0f));
+            this.M.addView(this.O, o6f.d(-2, -2.0f, 19, 72.0f, 0.0f, 72.0f, 0.0f));
         }
         rd8 rd8Var2 = this.e;
         if (rd8Var2 != null) {
@@ -524,8 +524,8 @@ public final class oe8 extends e implements tw7 {
                 }
             }
         });
-        bdf.a(this.K);
-        this.M.addView(this.K, n6f.e(54, 54, 19));
+        cdf.a(this.K);
+        this.M.addView(this.K, o6f.e(54, 54, 19));
         cd9 cd9Var = new cd9(2131624239, bm.M(28.0f), bm.M(28.0f), true, null);
         this.U = cd9Var;
         cd9Var.h = true;
@@ -606,7 +606,7 @@ public final class oe8 extends e implements tw7 {
                 }
             }
         });
-        this.M.addView(this.L, n6f.e(54, 54, 21));
+        this.M.addView(this.L, o6f.e(54, 54, 21));
         this.L.setImageDrawable(this.U);
         rd8 rd8Var3 = this.e;
         rd8Var3.getClass();
@@ -650,7 +650,7 @@ public final class oe8 extends e implements tw7 {
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        return rdf.a(new b20(this, (byte) 12), p0c.X5, p0c.A6, p0c.t6, p0c.c6, p0c.U6, p0c.v6, p0c.j7, p0c.Z5, p0c.a6, p0c.I6, p0c.J6, p0c.K6, p0c.L6);
+        return sdf.a(new b20(this, (byte) 12), p0c.X5, p0c.A6, p0c.t6, p0c.c6, p0c.U6, p0c.v6, p0c.j7, p0c.Z5, p0c.a6, p0c.I6, p0c.J6, p0c.K6, p0c.L6);
     }
 
     @Override

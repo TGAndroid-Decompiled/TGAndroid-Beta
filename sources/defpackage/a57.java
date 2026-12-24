@@ -236,7 +236,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
                     throw null;
                 }
             } else {
-                gic.e();
+                xhc.e();
                 return;
             }
         }
@@ -361,7 +361,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
         }
         Context context = (Context) this.b;
         tc tcVar = (tc) this.c;
-        if (maf.a() && context.getApplicationInfo().targetSdkVersion >= 26) {
+        if (naf.a() && context.getApplicationInfo().targetSdkVersion >= 26) {
             z = true;
         } else {
             z = false;
@@ -467,7 +467,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
                 i04 a = i04.a();
                 a24 a24Var = b24Var.b;
                 a.getClass();
-                waf.a(a24Var, "initCallback cannot be null");
+                xaf.a(a24Var, "initCallback cannot be null");
                 ReentrantReadWriteLock reentrantReadWriteLock = a.a;
                 reentrantReadWriteLock.writeLock().lock();
                 try {
@@ -690,7 +690,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
         if (((jz8) this.b) != null) {
             return new nj0(this);
         }
-        hed.f("ProductDetails is required for constructing ProductDetailsParams.");
+        hed.e("ProductDetails is required for constructing ProductDetailsParams.");
         return null;
     }
 

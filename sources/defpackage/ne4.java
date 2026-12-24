@@ -35,9 +35,9 @@ public final class ne4 extends n65 implements jg9 {
         } else {
             z = false;
         }
-        raf.a("Please provide at least one OptionalModuleApi.", z);
+        saf.a("Please provide at least one OptionalModuleApi.", z);
         for (b48 b48Var : b48VarArr) {
-            raf.i(b48Var, "Requested API must not be null.");
+            saf.i(b48Var, "Requested API must not be null.");
         }
         fp b = fp.b(Arrays.asList(b48VarArr), false);
         if (b.a.isEmpty()) {
@@ -95,7 +95,7 @@ public final class ne4 extends n65 implements jg9 {
     public final void j(LocationRequest locationRequest, x65 x65Var, Looper looper) {
         if (looper == null) {
             looper = Looper.myLooper();
-            raf.i(looper, "invalid null looper");
+            saf.i(looper, "invalid null looper");
         }
         ff6 B0 = zd3.B0(looper, x65Var, x65.class.getSimpleName());
         oy oyVar = new oy(this, B0);

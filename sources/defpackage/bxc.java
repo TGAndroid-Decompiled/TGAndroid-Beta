@@ -19,28 +19,28 @@ public final class bxc extends d4 {
         writableByteChannel.write(e());
         ByteBuffer allocate = ByteBuffer.allocate(78);
         allocate.position(6);
-        r4f.d(1, allocate);
-        r4f.d(0, allocate);
-        r4f.d(0, allocate);
+        s4f.d(1, allocate);
+        s4f.d(0, allocate);
+        s4f.d(0, allocate);
         long[] jArr = this.r;
         allocate.putInt((int) jArr[0]);
         allocate.putInt((int) jArr[1]);
         allocate.putInt((int) jArr[2]);
-        r4f.d(this.f, allocate);
-        r4f.d(this.h, allocate);
-        r4f.b(allocate, 72.0d);
-        r4f.b(allocate, 72.0d);
+        s4f.d(this.f, allocate);
+        s4f.d(this.h, allocate);
+        s4f.b(allocate, 72.0d);
+        s4f.b(allocate, 72.0d);
         allocate.putInt(0);
-        r4f.d(1, allocate);
-        allocate.put((byte) (chf.b(this.n) & 255));
-        allocate.put(chf.a(this.n));
-        int b = chf.b(this.n);
+        s4f.d(1, allocate);
+        allocate.put((byte) (dhf.b(this.n) & 255));
+        allocate.put(dhf.a(this.n));
+        int b = dhf.b(this.n);
         while (b < 31) {
             b++;
             allocate.put((byte) 0);
         }
-        r4f.d(24, allocate);
-        r4f.d(65535, allocate);
+        s4f.d(24, allocate);
+        s4f.d(65535, allocate);
         writableByteChannel.write((ByteBuffer) allocate.rewind());
         d(writableByteChannel);
     }

@@ -21,14 +21,14 @@ public final class ys4 extends FrameLayout implements nb4, h0c {
         this.b = k0cVar;
         reb rebVar = new reb(k0cVar, context, false);
         this.c = rebVar;
-        addView(rebVar, n6f.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        addView(rebVar, o6f.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 10.0f);
         textView.setGravity(17);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setSingleLine();
-        addView(textView, n6f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
+        addView(textView, o6f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
         updateColors();
     }
 

@@ -133,7 +133,7 @@ public class sr extends TextView implements b6c {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return wef.d(super.getCustomSelectionActionModeCallback());
+        return xef.d(super.getCustomSelectionActionModeCallback());
     }
 
     @Override
@@ -199,7 +199,7 @@ public class sr extends TextView implements b6c {
                     if (Build.VERSION.SDK_INT >= 29) {
                         throw null;
                     }
-                    wef.a(this);
+                    xef.a(this);
                     throw null;
                 }
                 throw new ClassCastException();
@@ -223,7 +223,7 @@ public class sr extends TextView implements b6c {
     }
 
     public au8 getTextMetricsParamsCompat() {
-        return wef.a(this);
+        return xef.a(this);
     }
 
     @Override
@@ -254,7 +254,7 @@ public class sr extends TextView implements b6c {
                     if (Build.VERSION.SDK_INT >= 29) {
                         throw null;
                     }
-                    wef.a(this);
+                    xef.a(this);
                     throw null;
                 }
                 throw new ClassCastException();
@@ -420,7 +420,7 @@ public class sr extends TextView implements b6c {
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(wef.e(callback, this));
+        super.setCustomSelectionActionModeCallback(xef.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -437,7 +437,7 @@ public class sr extends TextView implements b6c {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().C(i);
         } else {
-            wef.b(this, i);
+            xef.b(this, i);
         }
     }
 
@@ -446,7 +446,7 @@ public class sr extends TextView implements b6c {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().t(i);
         } else {
-            wef.c(this, i);
+            xef.c(this, i);
         }
     }
 
@@ -467,7 +467,7 @@ public class sr extends TextView implements b6c {
         if (Build.VERSION.SDK_INT >= 29) {
             throw null;
         }
-        wef.a(this);
+        xef.a(this);
         throw null;
     }
 
@@ -575,7 +575,7 @@ public class sr extends TextView implements b6c {
         }
         if (typeface != null && i > 0) {
             Context context = getContext();
-            ogf ogfVar = okc.a;
+            pgf pgfVar = okc.a;
             if (context != null) {
                 typeface2 = Typeface.create(typeface, i);
             } else {

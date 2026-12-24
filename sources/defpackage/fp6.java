@@ -109,7 +109,7 @@ public final class fp6 extends e {
         this.b = bi9Var;
         bi9Var.setVerticalScrollBarEnabled(false);
         this.b.setLayoutManager(new cc6(1, false));
-        frameLayout.addView(this.b, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.b, o6f.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setOnItemClickListener(new ep6(this));
         this.b.z1();

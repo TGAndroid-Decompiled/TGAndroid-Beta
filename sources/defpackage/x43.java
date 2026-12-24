@@ -50,7 +50,7 @@ public final class x43 implements fu6, h04, vid {
     }
 
     public final Object d(Context context, i43 i43Var, w98 w98Var) {
-        gc1 gc1Var = new gc1(1, l4f.a(w98Var));
+        gc1 gc1Var = new gc1(1, m4f.a(w98Var));
         gc1Var.s();
         CancellationSignal cancellationSignal = new CancellationSignal();
         gc1Var.u(new v43(cancellationSignal, (byte) 0));

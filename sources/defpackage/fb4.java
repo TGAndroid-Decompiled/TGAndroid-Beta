@@ -78,7 +78,7 @@ public final class fb4 extends t43 {
         synchronized (this.d) {
             if (this.e) {
                 pud pudVar = this.c;
-                raf.h(u);
+                saf.h(u);
                 n = pudVar.n(u, xvf.b(ue3Var));
             } else {
                 throw new IllegalStateException("Cannot use detector after release()");

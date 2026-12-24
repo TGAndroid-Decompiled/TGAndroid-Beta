@@ -23,7 +23,7 @@ public final class ft5 {
             return false;
         }
         ft5 ft5Var = (ft5) obj;
-        if (o9f.a(this.a, ft5Var.a) && Float.compare(this.b, ft5Var.b) == 0 && this.c == ft5Var.c && o9f.a(this.d, ft5Var.d)) {
+        if (p9f.a(this.a, ft5Var.a) && Float.compare(this.b, ft5Var.b) == 0 && this.c == ft5Var.c && p9f.a(this.d, ft5Var.d)) {
             return true;
         }
         return false;

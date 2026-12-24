@@ -46,7 +46,7 @@ public final class j87 implements ValueAnimator.AnimatorUpdateListener {
                 n87Var.setTranslationY((1.0f - o87Var.y) * f2);
                 int i2 = (int) ((1.0f - o87Var.y) * f);
                 o87Var.h.N(i2, i2);
-                float a = t7f.a((o87Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                float a = u7f.a((o87Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
                 o87Var.c.setAlpha((int) (a * 255.0f));
                 o87Var.d.setAlpha(a);
                 o87Var.e.setAlpha(a);

@@ -241,9 +241,9 @@ public class q37 {
                 }
                 bi9Var.I0();
                 bi9Var.setVerticalScrollBarEnabled(false);
-                ybf ybfVar = (ybf) this.i;
-                if (ybfVar != null) {
-                    ybfVar.c();
+                zbf zbfVar = (zbf) this.i;
+                if (zbfVar != null) {
+                    zbfVar.c();
                 }
                 bi9Var.W1 = true;
                 if (dh9Var2 != null) {

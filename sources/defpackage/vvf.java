@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.Set;
 public abstract class vvf extends dsd implements Set {
-    public transient hqf f;
+    public transient iqf f;
 
     @Override
     public final boolean equals(Object obj) {

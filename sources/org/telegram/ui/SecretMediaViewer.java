@@ -631,11 +631,11 @@ public class SecretMediaViewer implements tw7, GestureDetector.OnGestureListener
             gy gyVar = new gy(this.b);
             this.x = gyVar;
             gyVar.setVisibility(0);
-            this.e.addView(this.x, 0, n6f.e(-1, -1, 17));
+            this.e.addView(this.x, 0, o6f.e(-1, -1, 17));
             TextureView textureView = new TextureView(this.b);
             this.y = textureView;
             textureView.setOpaque(false);
-            this.x.addView(this.y, n6f.e(-1, -1, 17));
+            this.x.addView(this.y, o6f.e(-1, -1, 17));
         }
         this.b0 = false;
         this.c0 = false;
@@ -692,7 +692,7 @@ public class SecretMediaViewer implements tw7, GestureDetector.OnGestureListener
             this.Y.setScrollView(tm8Var);
             this.W.setClipChildren(false);
             this.Z.addView(this.W, new ViewGroup.LayoutParams(-1, -2));
-            this.e.addView(this.Z, n6f.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.e.addView(this.Z, o6f.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
             this.X.m(this.e.getContext()).bringToFront();
         }
         boolean z3 = true;

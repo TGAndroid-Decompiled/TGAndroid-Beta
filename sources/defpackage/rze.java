@@ -132,12 +132,12 @@ public final class rze implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        tof tofVar = (tof) obj;
+        uof uofVar = (uof) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, tofVar.a);
-        n08Var.a(c, tofVar.b);
+        n08Var.a(b, uofVar.a);
+        n08Var.a(c, uofVar.b);
         n08Var.a(d, null);
-        n08Var.a(e, tofVar.c);
+        n08Var.a(e, uofVar.c);
         n08Var.a(f, null);
         n08Var.a(g, null);
         n08Var.a(h, null);
@@ -254,10 +254,10 @@ public final class rze implements m08 {
         n08Var.a(o1, null);
         n08Var.a(p1, null);
         n08Var.a(q1, null);
-        n08Var.a(r1, tofVar.d);
-        n08Var.a(s1, tofVar.e);
-        n08Var.a(t1, tofVar.f);
-        n08Var.a(u1, tofVar.g);
+        n08Var.a(r1, uofVar.d);
+        n08Var.a(s1, uofVar.e);
+        n08Var.a(t1, uofVar.f);
+        n08Var.a(u1, uofVar.g);
         n08Var.a(v1, null);
         n08Var.a(w1, null);
         n08Var.a(x1, null);

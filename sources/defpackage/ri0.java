@@ -15,9 +15,9 @@ public final class ri0 extends c4 {
     public final boolean n;
 
     public ri0(qi0 qi0Var, ni0 ni0Var, String str, boolean z, int i, pi0 pi0Var, oi0 oi0Var, boolean z2) {
-        raf.h(qi0Var);
+        saf.h(qi0Var);
         this.a = qi0Var;
-        raf.h(ni0Var);
+        saf.h(ni0Var);
         this.b = ni0Var;
         this.c = str;
         this.d = z;
@@ -32,7 +32,7 @@ public final class ri0 extends c4 {
             return false;
         }
         ri0 ri0Var = (ri0) obj;
-        if (!o9f.a(this.a, ri0Var.a) || !o9f.a(this.b, ri0Var.b) || !o9f.a(this.f, ri0Var.f) || !o9f.a(this.h, ri0Var.h) || !o9f.a(this.c, ri0Var.c) || this.d != ri0Var.d || this.e != ri0Var.e || this.n != ri0Var.n) {
+        if (!p9f.a(this.a, ri0Var.a) || !p9f.a(this.b, ri0Var.b) || !p9f.a(this.f, ri0Var.f) || !p9f.a(this.h, ri0Var.h) || !p9f.a(this.c, ri0Var.c) || this.d != ri0Var.d || this.e != ri0Var.e || this.n != ri0Var.n) {
             return false;
         }
         return true;
@@ -44,18 +44,18 @@ public final class ri0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.k(parcel, 2, this.b, i);
-        ucf.l(parcel, 3, this.c);
-        ucf.q(parcel, 4, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.k(parcel, 2, this.b, i);
+        vcf.l(parcel, 3, this.c);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.e);
-        ucf.k(parcel, 6, this.f, i);
-        ucf.k(parcel, 7, this.h, i);
-        ucf.q(parcel, 8, 4);
+        vcf.k(parcel, 6, this.f, i);
+        vcf.k(parcel, 7, this.h, i);
+        vcf.q(parcel, 8, 4);
         parcel.writeInt(this.n ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

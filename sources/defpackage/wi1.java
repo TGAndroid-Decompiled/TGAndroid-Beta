@@ -26,7 +26,7 @@ public final class wi1 extends FrameLayout implements h0c {
         this.c = cc6Var;
         cc6Var.i1(0);
         f1cVar.setLayoutManager(cc6Var);
-        addView(f1cVar, n6f.c(-1.0f, -1));
+        addView(f1cVar, o6f.c(-1.0f, -1));
     }
 
     public final void a(int i, boolean z) {

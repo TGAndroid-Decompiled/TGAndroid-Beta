@@ -12,7 +12,7 @@ public final class b1g extends lyf {
     @Override
     public final Object get(int i) {
         hod hodVar = this.h;
-        mmf.a(i, hodVar.r ? 1 : 0);
+        nmf.a(i, hodVar.r ? 1 : 0);
         int i2 = i << 1;
         Object[] objArr = hodVar.n;
         Object obj = objArr[i2];

@@ -86,7 +86,7 @@ public abstract class rue {
                 }
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -157,7 +157,7 @@ public abstract class rue {
                 }
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -415,7 +415,7 @@ public abstract class rue {
                 }
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -444,7 +444,7 @@ public abstract class rue {
                 }
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -561,7 +561,7 @@ public abstract class rue {
                 }
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -590,7 +590,7 @@ public abstract class rue {
                 }
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -661,7 +661,7 @@ public abstract class rue {
                 }
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 
@@ -735,7 +735,7 @@ public abstract class rue {
                 }
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 }

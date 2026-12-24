@@ -62,18 +62,18 @@ public class teb extends FrameLayout implements tw7 {
         l61 i4 = m0c.i(24, k0cVar, context, true);
         this.f = i4;
         i4.setVisibility(8);
-        d1cVar.addView(mf0Var, n6f.r(117, 117, 1));
-        d1cVar.addView(j1bVar, n6f.t(-2, -2, 1, 0, 12, 0, 0));
-        d1cVar.addView(ud6Var, n6f.t(-2, -2, 1, 0, 8, 0, 0));
-        d1cVar.addView(i4, n6f.t(-1, 48, 1, 28, 16, 28, 0));
-        addView(d1cVar, n6f.d(-2, -2.0f, 17, 46.0f, 0.0f, 46.0f, 30.0f));
+        d1cVar.addView(mf0Var, o6f.r(117, 117, 1));
+        d1cVar.addView(j1bVar, o6f.t(-2, -2, 1, 0, 12, 0, 0));
+        d1cVar.addView(ud6Var, o6f.t(-2, -2, 1, 0, 8, 0, 0));
+        d1cVar.addView(i4, o6f.t(-1, 48, 1, 28, 16, 28, 0));
+        addView(d1cVar, o6f.d(-2, -2.0f, 17, 46.0f, 0.0f, 46.0f, 30.0f));
         if (view == null) {
             RadialProgressView radialProgressView = new RadialProgressView(context, k0cVar);
             this.c = radialProgressView;
             radialProgressView.setAlpha(0.0f);
             radialProgressView.setScaleY(0.5f);
             radialProgressView.setScaleX(0.5f);
-            addView(radialProgressView, n6f.e(-2, -2, 17));
+            addView(radialProgressView, o6f.e(-2, -2, 17));
         }
     }
 

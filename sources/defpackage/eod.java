@@ -29,7 +29,7 @@ public final class eod implements ct2, OnSuccessListener, OnFailureListener {
 
     @Override
     public final void onSuccess(Object obj) {
-        qif.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+        rif.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
     }
 
     public eod(byte b) {

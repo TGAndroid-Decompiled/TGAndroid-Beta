@@ -46,7 +46,7 @@ public class sda extends FrameLayout implements h0c {
         } else {
             f2 = 16.0f;
         }
-        addView(textView, n6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         pe0 pe0Var = new pe0(false);
@@ -57,7 +57,7 @@ public class sda extends FrameLayout implements h0c {
         pe0Var.a(u0);
         pe0Var.b(p0c.u0(i2, k0cVar));
         pe0Var.k = 220.0f;
-        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
         imageView.setOnClickListener(new aw8(this, (byte) 26));
     }
 
@@ -104,7 +104,7 @@ public class sda extends FrameLayout implements h0c {
         } else {
             f2 = 22.0f;
         }
-        this.d.setLayoutParams(n6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        this.d.setLayoutParams(o6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
     }
 
     public void setOnCloseClickListener(Runnable runnable) {

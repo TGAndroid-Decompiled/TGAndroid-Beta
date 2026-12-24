@@ -18,13 +18,13 @@ public final class fve extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.b);
-        ucf.q(parcel, 3, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.b);
+        vcf.q(parcel, 3, 4);
         parcel.writeFloat(this.c);
-        ucf.l(parcel, 4, this.a);
-        ucf.q(parcel, 5, 4);
+        vcf.l(parcel, 4, this.a);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.d);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

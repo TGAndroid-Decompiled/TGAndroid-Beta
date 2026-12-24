@@ -143,7 +143,7 @@ public abstract class wpd extends oid implements List, RandomAccess, j$.util.Lis
 
     @Override
     public wpd subList(int i, int i2) {
-        wof.c(i, i2, size());
+        xof.c(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;
@@ -156,7 +156,7 @@ public abstract class wpd extends oid implements List, RandomAccess, j$.util.Lis
 
     @Override
     public final gpd listIterator(int i) {
-        wof.b(i, size());
+        xof.b(i, size());
         if (isEmpty()) {
             return n;
         }

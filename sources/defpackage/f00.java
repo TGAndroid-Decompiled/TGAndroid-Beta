@@ -139,7 +139,7 @@ public final class f00 extends sz0 implements k05 {
         }
         zz zzVar2 = this.T1;
         zzVar2.f0 = iArr2;
-        linearLayout.addView(zzVar2, n6f.t(-1, -2, 0, 0, -40, 0, -48));
+        linearLayout.addView(zzVar2, o6f.t(-1, -2, 0, 0, -40, 0, -48));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         k9a k9aVar = new k9a(context, k0cVar, (byte) 2);
@@ -168,12 +168,12 @@ public final class f00 extends sz0 implements k05 {
         k9aVar3.setBackground(Z2);
         r1c.j(k9aVar3, Z2, M4, null, k0cVar);
         ((TextView) k9aVar3.c).setText(wi6.M0(2131750290, null));
-        linearLayout2.addView(k9aVar, n6f.l(1.0f, 0, -1));
-        linearLayout2.addView(new View(context), n6f.l(0.0f, 10, -1));
-        linearLayout2.addView(k9aVar2, n6f.l(1.0f, 0, -1));
-        linearLayout2.addView(new View(context), n6f.l(0.0f, 10, -1));
-        linearLayout2.addView(k9aVar3, n6f.l(1.0f, 0, -1));
-        linearLayout.addView(linearLayout2, n6f.k(16.0f, 0.0f, 16.0f, 15.0f, -1, 56));
+        linearLayout2.addView(k9aVar, o6f.l(1.0f, 0, -1));
+        linearLayout2.addView(new View(context), o6f.l(0.0f, 10, -1));
+        linearLayout2.addView(k9aVar2, o6f.l(1.0f, 0, -1));
+        linearLayout2.addView(new View(context), o6f.l(0.0f, 10, -1));
+        linearLayout2.addView(k9aVar3, o6f.l(1.0f, 0, -1));
+        linearLayout.addView(linearLayout2, o6f.k(16.0f, 0.0f, 16.0f, 15.0f, -1, 56));
         if (l.e.acquired_count > 0) {
             ud6 ud6Var = new ud6(context, k0cVar);
             ud6Var.setGravity(17);
@@ -185,13 +185,13 @@ public final class f00 extends sz0 implements k05 {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
             spannableStringBuilder.setSpan(new bn(l.c, ud6Var.getPaint().getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
             ud6Var.setText(TextUtils.concat(bm.I2(wi6.F("Gift2AuctionsItemsBought2", l.e.acquired_count, spannableStringBuilder), true, bm.M(2.6666667f), bm.M(1.0f))));
-            bdf.b(ud6Var, 0.02f, 1.5f);
-            linearLayout.addView(ud6Var, n6f.k(16.0f, 4.0f, 16.0f, 4.0f, -1, -2));
+            cdf.b(ud6Var, 0.02f, 1.5f);
+            linearLayout.addView(ud6Var, o6f.k(16.0f, 4.0f, 16.0f, 4.0f, -1, -2));
         }
         int i8 = p0c.F6;
         jm5 jm5Var = new jm5(context, i8, 21, 0, 0, false, true, k0cVar);
         this.X1 = jm5Var;
-        linearLayout.addView(jm5Var, n6f.k(0.0f, 5.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(jm5Var, o6f.k(0.0f, 5.0f, 0.0f, 0.0f, -1, -2));
         jo joVar = new jo(context, false, false, false);
         this.Y1 = joVar;
         joVar.setTextSize(bm.M(12.5f));
@@ -199,17 +199,17 @@ public final class f00 extends sz0 implements k05 {
         joVar.setSizeableBackground(p0c.X(0, 0, 9, 9));
         joVar.setHideBackgroundIfEmpty(true);
         jm5Var.setOnWidthUpdateListener(new vz(this, (byte) 0));
-        jm5Var.addView(joVar, n6f.d(-1, 17.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        jm5Var.addView(joVar, o6f.d(-1, 17.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         d00 d00Var = new d00(context, k0cVar);
         this.Z1 = d00Var;
         jo joVar2 = d00Var.b;
         r1c.q(joVar2);
         joVar2.setTextColor(p0c.u0(i8, this.H0));
         d00Var.b(Z1);
-        linearLayout.addView(d00Var, n6f.k(0.0f, 0.0f, 0.0f, -7.0f, -1, -2));
+        linearLayout.addView(d00Var, o6f.k(0.0f, 0.0f, 0.0f, -7.0f, -1, -2));
         jm5 jm5Var2 = new jm5(context, i8, 21, 15, 0, false, false, k0cVar);
         jm5Var2.setText(wi6.M0(2131750234, null));
-        linearLayout.addView(jm5Var2, n6f.o(-1, -2));
+        linearLayout.addView(jm5Var2, o6f.o(-1, -2));
         int i9 = 0;
         while (true) {
             d00[] d00VarArr = this.a2;
@@ -228,13 +228,13 @@ public final class f00 extends sz0 implements k05 {
             }
             d00Var2.f = z;
             d00Var2.setOnClickListener(new f20((byte) 1));
-            linearLayout.addView(this.a2[i9], n6f.o(-1, -2));
+            linearLayout.addView(this.a2[i9], o6f.o(-1, -2));
             i9 = i10;
         }
         xb xbVar = new xb(context, true, k0cVar, (byte) 1);
         this.R1 = xbVar;
         xbVar.f();
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
         int i11 = d.leftMargin;
         int i12 = this.s0;
         d.leftMargin = i11 + i12;
@@ -261,12 +261,12 @@ public final class f00 extends sz0 implements k05 {
         rf0Var.setAlpha(0.0f);
         rf0Var.setEnabled(false);
         rf0Var.setClickable(false);
-        this.c.addView(rf0Var, n6f.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
-        bdf.a(rf0Var);
+        this.c.addView(rf0Var, o6f.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
+        cdf.a(rf0Var);
         rf0Var.setOnClickListener(new wz(context, k0cVar, (byte) 0));
         FrameLayout frameLayout = new FrameLayout(context);
         this.b2 = frameLayout;
-        this.c.addView(frameLayout, n6f.e(-1, 100, 48));
+        this.c.addView(frameLayout, o6f.e(-1, 100, 48));
         a1();
         this.o2.O(false);
     }

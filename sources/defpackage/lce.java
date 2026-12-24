@@ -22,8 +22,8 @@ public final class lce extends iid {
         return iidVar;
     }
 
-    public final mff a0(o08 o08Var) {
-        mff iidVar;
+    public final nff a0(o08 o08Var) {
+        nff iidVar;
         Parcel R = R();
         xzd.c(R, o08Var);
         R.writeInt(0);
@@ -33,8 +33,8 @@ public final class lce extends iid {
             iidVar = 0;
         } else {
             IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
-            if (queryLocalInterface instanceof mff) {
-                iidVar = (mff) queryLocalInterface;
+            if (queryLocalInterface instanceof nff) {
+                iidVar = (nff) queryLocalInterface;
             } else {
                 iidVar = new iid(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
             }

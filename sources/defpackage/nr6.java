@@ -156,7 +156,7 @@ public final class nr6 extends ai9 {
                 break;
             default:
                 FrameLayout b6Var = new b6(context, (byte) 20);
-                b6Var.addView(new hr6(context), n6f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+                b6Var.addView(new hr6(context), o6f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
                 TextView textView = new TextView(context);
                 r1c.X(textView, p0c.a9, null);
                 textView.setTextSize(1, 14.0f);
@@ -167,7 +167,7 @@ public final class nr6 extends ai9 {
                     i2 = 2131746465;
                 }
                 textView.setText(wi6.M0(i2, null));
-                b6Var.addView(textView, n6f.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
+                b6Var.addView(textView, o6f.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
                 b6Var.setTag(-33024);
                 oc6Var = b6Var;
                 break;

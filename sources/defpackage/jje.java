@@ -2,10 +2,10 @@ package defpackage;
 
 import java.io.PrintStream;
 public abstract class jje {
-    public static final clf a;
+    public static final dlf a;
 
     static {
-        clf djeVar;
+        dlf djeVar;
         Integer num = null;
         try {
             try {

@@ -51,7 +51,7 @@ public class hyb extends e74 {
         fybVar.setFocusableInTouchMode(true);
         fybVar.setInputType(16384);
         fybVar.setSingleLine(false);
-        addView(fybVar, n6f.e(-2, -2, 51));
+        addView(fybVar, o6f.e(-2, -2, 51));
         if (i3 >= 29) {
             fybVar.setBreakStrategy(0);
         } else {

@@ -358,7 +358,7 @@ public final class yxb implements fb7 {
                         paint3.setColor(-1);
                         Q1.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
                         Q1.c(canvas, paint3);
-                        Q1.F = new NinePatchDrawable(createBitmap, e9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, -1).array(), new Rect(), null);
+                        Q1.F = new NinePatchDrawable(createBitmap, f9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, -1).array(), new Rect(), null);
                         Q1.setBounds(rect);
                     }
                     if (Q1.G != u0) {

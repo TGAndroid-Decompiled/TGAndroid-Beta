@@ -354,8 +354,8 @@ public abstract class ys2 extends xs2 implements mvc, ml5, p4a {
     @Override
     public final void reportFullyDrawn() {
         try {
-            if (cgf.b()) {
-                cgf.a("reportFullyDrawn() for ComponentActivity");
+            if (dgf.b()) {
+                dgf.a("reportFullyDrawn() for ComponentActivity");
             }
             super.reportFullyDrawn();
             oy oyVar = this.s;

@@ -48,7 +48,7 @@ public final class gxc implements EglBase14 {
                     return;
                 }
             }
-            gic.l(Integer.toHexString(EGL14.eglGetError()), "Failed to create window surface: 0x");
+            xhc.l(Integer.toHexString(EGL14.eglGetError()), "Failed to create window surface: 0x");
             return;
         }
         nm4.j("Already has an EGLSurface");

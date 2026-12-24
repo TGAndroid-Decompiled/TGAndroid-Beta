@@ -230,8 +230,8 @@ public abstract class e74 extends FrameLayout {
                 bm.r(this.K);
                 e(f9, f10);
                 if (z) {
-                    float a = s7f.a(f, f2, f3, f4);
-                    float a2 = s7f.a(this.b, this.c, this.d, this.e);
+                    float a = t7f.a(f, f2, f3, f4);
+                    float a2 = t7f.a(this.b, this.c, this.d, this.e);
                     if (a2 > 0.0f) {
                         j(a / a2);
                     }
@@ -282,7 +282,7 @@ public abstract class e74 extends FrameLayout {
                     c74Var6.d(z4);
                 }
                 c74 c74Var7 = this.H;
-                if ((c74Var7 == null || c74Var7.o()) && !z && s7f.a(f5, f6, ((View) getParent()).getWidth() / 2.0f, ((View) getParent()).getHeight() - bm.M(76.0f)) < bm.M(32.0f)) {
+                if ((c74Var7 == null || c74Var7.o()) && !z && t7f.a(f5, f6, ((View) getParent()).getWidth() / 2.0f, ((View) getParent()).getHeight() - bm.M(76.0f)) < bm.M(32.0f)) {
                     z2 = true;
                 } else {
                     z2 = false;

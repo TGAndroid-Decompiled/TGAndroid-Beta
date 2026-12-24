@@ -29,22 +29,22 @@ public final class mt6 {
     }
 
     public static mt6 a(ByteBuffer byteBuffer) {
-        double d = p4f.d(byteBuffer);
-        double d2 = p4f.d(byteBuffer);
-        double c = p4f.c(byteBuffer);
-        return new mt6(d, d2, p4f.d(byteBuffer), p4f.d(byteBuffer), c, p4f.c(byteBuffer), p4f.c(byteBuffer), p4f.d(byteBuffer), p4f.d(byteBuffer));
+        double d = q4f.d(byteBuffer);
+        double d2 = q4f.d(byteBuffer);
+        double c = q4f.c(byteBuffer);
+        return new mt6(d, d2, q4f.d(byteBuffer), q4f.d(byteBuffer), c, q4f.c(byteBuffer), q4f.c(byteBuffer), q4f.d(byteBuffer), q4f.d(byteBuffer));
     }
 
     public final void b(ByteBuffer byteBuffer) {
-        r4f.b(byteBuffer, this.d);
-        r4f.b(byteBuffer, this.e);
-        r4f.a(byteBuffer, this.a);
-        r4f.b(byteBuffer, this.f);
-        r4f.b(byteBuffer, this.g);
-        r4f.a(byteBuffer, this.b);
-        r4f.b(byteBuffer, this.h);
-        r4f.b(byteBuffer, this.i);
-        r4f.a(byteBuffer, this.c);
+        s4f.b(byteBuffer, this.d);
+        s4f.b(byteBuffer, this.e);
+        s4f.a(byteBuffer, this.a);
+        s4f.b(byteBuffer, this.f);
+        s4f.b(byteBuffer, this.g);
+        s4f.a(byteBuffer, this.b);
+        s4f.b(byteBuffer, this.h);
+        s4f.b(byteBuffer, this.i);
+        s4f.a(byteBuffer, this.c);
     }
 
     public final boolean equals(Object obj) {

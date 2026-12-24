@@ -29,7 +29,7 @@ public final class jwa extends ng0 {
                     } else {
                         z = false;
                     }
-                    uaf.p(z);
+                    vaf.p(z);
                     int limit2 = byteBuffer.limit();
                     int position2 = byteBuffer.position() + 1;
                     while (true) {
@@ -71,7 +71,7 @@ public final class jwa extends ng0 {
                     } else {
                         z3 = false;
                     }
-                    uaf.p(z3);
+                    vaf.p(z3);
                     if (!z2 || position3 >= i5) {
                         z5 = false;
                     }
@@ -164,7 +164,7 @@ public final class jwa extends ng0 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         int i2 = this.i;
         return (((int) Math.min((i * 0.2f) + 0.5f, length)) / i2) * i2;
     }
@@ -191,7 +191,7 @@ public final class jwa extends ng0 {
                 } else {
                     z3 = false;
                 }
-                uaf.p(z3);
+                vaf.p(z3);
                 length = this.n.length / 2;
                 o(length, 0);
             }
@@ -217,7 +217,7 @@ public final class jwa extends ng0 {
             if (i2 >= m) {
                 z4 = true;
             }
-            uaf.p(z4);
+            vaf.p(z4);
             this.p -= length;
             int i3 = this.o + length;
             this.o = i3;
@@ -226,7 +226,7 @@ public final class jwa extends ng0 {
             this.l += (length - m) / i;
             return;
         }
-        cub.b(ydf.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
+        cub.b(zdf.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
     }
 
     public final void o(int i, int i2) {
@@ -242,7 +242,7 @@ public final class jwa extends ng0 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         int i3 = this.o;
         if (i2 == 2) {
             int i4 = this.p;
@@ -279,20 +279,20 @@ public final class jwa extends ng0 {
         } else {
             z2 = false;
         }
-        uaf.c(i, "sizeToOutput is not aligned to frame size: %s", z2);
+        vaf.c(i, "sizeToOutput is not aligned to frame size: %s", z2);
         if (this.o < this.n.length) {
             z3 = true;
         } else {
             z3 = false;
         }
-        uaf.p(z3);
+        vaf.p(z3);
         byte[] bArr5 = this.q;
         if (i % this.i == 0) {
             z4 = true;
         } else {
             z4 = false;
         }
-        uaf.c(i, "byteOutput size is not aligned to frame size %s", z4);
+        vaf.c(i, "byteOutput size is not aligned to frame size %s", z4);
         if (i2 != 3) {
             int i8 = (i / this.i) - 1;
             for (int i9 = 0; i9 < i; i9 += 2) {

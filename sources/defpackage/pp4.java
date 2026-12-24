@@ -171,7 +171,7 @@ public final class pp4 extends qz4 {
             layoutParams.y = (int) rawY;
             tp4Var.v();
             if (tp4Var.d) {
-                tp4Var.j.setAlpha(1.0f - (t7f.a(tp4Var.h() / (tp4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
+                tp4Var.j.setAlpha(1.0f - (u7f.a(tp4Var.h() / (tp4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
             }
         }
         return true;

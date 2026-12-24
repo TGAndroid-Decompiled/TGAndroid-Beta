@@ -41,7 +41,7 @@ public final class ha9 implements Runnable {
                     Context context = a.b;
                     ?? obj = new Object();
                     obj.a = 256;
-                    ka9Var.j0 = new jg0(new pud(context, (bbf) obj));
+                    ka9Var.j0 = new jg0(new pud(context, (cbf) obj));
                 } catch (Throwable th) {
                     zf4.g(th, true);
                 }
@@ -56,7 +56,7 @@ public final class ha9 implements Runnable {
                     cameraView.setAlpha(0.0f);
                     cameraView.setDelegate(new if8(ka9Var, cameraView, (byte) 19));
                     ka9Var.b = cameraView;
-                    ka9Var.addView(cameraView, 0, n6f.c(-1.0f, -1));
+                    ka9Var.addView(cameraView, 0, o6f.c(-1.0f, -1));
                     return;
                 }
                 return;

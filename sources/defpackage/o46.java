@@ -51,12 +51,12 @@ public final class o46 extends ActionBarPopupWindow$ActionBarPopupWindowLayout i
         r1c.h(p0c.B8, null, frameLayout);
         View view = new View(context);
         r1c.Z(view, context, 2131231237, p0c.V6);
-        frameLayout.addView(view, n6f.c(-1.0f, -1));
+        frameLayout.addView(view, o6f.c(-1.0f, -1));
         frameLayout.setTag(2131296439, 1);
-        a(frameLayout, n6f.o(-1, 8));
+        a(frameLayout, o6f.o(-1, 8));
         n46 n46Var = new n46(this, context);
         this.c0 = n46Var;
-        a(n46Var, n6f.o(-1, 48));
+        a(n46Var, o6f.o(-1, 48));
         n46Var.setOnClickListener(new sy5(this, eVar, (byte) 4));
         for (int i2 = 0; i2 < this.b0.size(); i2++) {
             ((m46) this.b0.get(i2)).a.setOnClickListener(new lb(this, ((m46) this.b0.get(i2)).b, (byte) 3));
@@ -70,7 +70,7 @@ public final class o46 extends ActionBarPopupWindow$ActionBarPopupWindowLayout i
         ud6Var.setMovementMethod(LinkMovementMethod.getInstance());
         r1c.G(ud6Var, p0c.D6, null);
         ud6Var.setText(wi6.M0(2131748729, null));
-        a(ud6Var, n6f.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
+        a(ud6Var, o6f.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
     }
 
     public final void g() {

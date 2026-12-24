@@ -36,7 +36,7 @@ public final class ly0 extends FrameLayout {
         } else {
             i2 = 3;
         }
-        addView(imageView, n6f.e(56, 48, i2 | 16));
+        addView(imageView, o6f.e(56, 48, i2 | 16));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setScaleType(scaleType);
@@ -46,7 +46,7 @@ public final class ly0 extends FrameLayout {
         } else {
             i3 = 5;
         }
-        addView(imageView2, n6f.e(56, 48, i3 | 16));
+        addView(imageView2, o6f.e(56, 48, i3 | 16));
         an anVar = new an(context);
         this.a = anVar;
         anVar.setLines(1);
@@ -59,7 +59,7 @@ public final class ly0 extends FrameLayout {
                 r1c.X(anVar, p0c.d5, k0cVar);
                 anVar.setTextSize(1, 14.0f);
                 anVar.setTypeface(bm.o());
-                addView(anVar, n6f.c(-1.0f, -1));
+                addView(anVar, o6f.c(-1.0f, -1));
                 return;
             } else if (i == 2) {
                 anVar.setGravity(17);
@@ -67,7 +67,7 @@ public final class ly0 extends FrameLayout {
                 anVar.setTextSize(1, 14.0f);
                 anVar.setTypeface(bm.o());
                 anVar.setBackground(g0c.e(p0c.u0(p0c.xi, k0cVar), 6.0f));
-                addView(anVar, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                addView(anVar, o6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
                 return;
             } else {
                 return;
@@ -75,7 +75,7 @@ public final class ly0 extends FrameLayout {
         }
         r1c.X(anVar, p0c.d5, k0cVar);
         anVar.setTextSize(1, 16.0f);
-        addView(anVar, n6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
+        addView(anVar, o6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {

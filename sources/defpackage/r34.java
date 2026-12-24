@@ -1,5 +1,5 @@
 package defpackage;
-public final class r34 extends ybf {
+public final class r34 extends zbf {
     public final n54 a;
 
     public r34(n54 n54Var) {

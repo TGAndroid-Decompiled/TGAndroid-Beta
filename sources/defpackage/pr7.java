@@ -48,7 +48,7 @@ public final class pr7 {
 
     public final void d(int i) {
         boolean z = true;
-        uaf.p(!this.b);
+        vaf.p(!this.b);
         if (i != this.a) {
             z = false;
         }

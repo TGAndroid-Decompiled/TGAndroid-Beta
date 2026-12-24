@@ -133,8 +133,8 @@ public final class ef7 implements Runnable {
                 textView2.setEllipsize(TextUtils.TruncateAt.END);
                 textView2.setText(sy3.m(bm.W2(wi6.a0(null, null, 2131750460, str2)), textView2.getPaint().getFontMetricsInt(), false, null, 0));
                 textView2.setTranslationY(-bm.M(1.0f));
-                linearLayout.addView(textView2, n6f.s(-2, -2, 16, 5.67f, 0.0f, 8.0f, 0.0f));
-                FrameLayout.LayoutParams d = n6f.d(-2, -2.0f, 49, 32.0f, 137.3f, 32.0f, 0.0f);
+                linearLayout.addView(textView2, o6f.s(-2, -2, 16, 5.67f, 0.0f, 8.0f, 0.0f));
+                FrameLayout.LayoutParams d = o6f.d(-2, -2.0f, 49, 32.0f, 137.3f, 32.0f, 0.0f);
                 d.height = i5;
                 gv4Var.addView(linearLayout, d);
                 gv4Var.s = linearLayout;

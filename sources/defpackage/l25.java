@@ -73,7 +73,7 @@ public final class l25 extends Drawable {
             drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
             drawable.draw(canvas);
             int i = (intrinsicHeight << 2) / 144;
-            this.a = e9f.a(createBitmap, new Rect((intrinsicWidth * 27) / 168, i, (intrinsicWidth * 5) / 168, i), (intrinsicWidth * 94) / 168, (intrinsicHeight * 71) / 144);
+            this.a = f9f.a(createBitmap, new Rect((intrinsicWidth * 27) / 168, i, (intrinsicWidth * 5) / 168, i), (intrinsicWidth * 94) / 168, (intrinsicHeight * 71) / 144);
         }
         if (this.b == null) {
             Drawable drawable2 = a.b.getResources().getDrawable(2131231226);
@@ -90,7 +90,7 @@ public final class l25 extends Drawable {
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.MULTIPLY));
             canvas2.drawRect(0.0f, 0.0f, f, f2, paint);
             int i2 = (intrinsicHeight2 << 2) / 144;
-            this.b = e9f.a(createBitmap2, new Rect((intrinsicWidth2 * 27) / 168, i2, (intrinsicWidth2 * 5) / 168, i2), (intrinsicWidth2 * 94) / 168, (intrinsicHeight2 * 71) / 144);
+            this.b = f9f.a(createBitmap2, new Rect((intrinsicWidth2 * 27) / 168, i2, (intrinsicWidth2 * 5) / 168, i2), (intrinsicWidth2 * 94) / 168, (intrinsicHeight2 * 71) / 144);
         }
     }
 

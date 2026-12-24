@@ -474,7 +474,7 @@ public final class sw9 extends ViewGroup {
                             ceil = (int) Math.ceil(Layout.getDesiredWidth(text, wq9Var.getPaint()));
                         }
                         i9 = i13;
-                        arrayList.add(kef.b(text, wq9Var.getPaint(), a, pvb.n(tw9Var.b), M6, max, ceil));
+                        arrayList.add(lef.b(text, wq9Var.getPaint(), a, pvb.n(tw9Var.b), M6, max, ceil));
                         i12 = i9 + 1;
                         M = i7;
                         M3 = i8;
@@ -489,7 +489,7 @@ public final class sw9 extends ViewGroup {
             }
             int i14 = M;
             int i15 = M3;
-            System.arraycopy(kef.a(i11, size, M5, arrayList), 0, this.c, 0, i11);
+            System.arraycopy(lef.a(i11, size, M5, arrayList), 0, this.c, 0, i11);
             int i16 = 0;
             for (int i17 : this.c) {
                 i16 += i17;

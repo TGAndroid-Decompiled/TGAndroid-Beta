@@ -1,6 +1,13 @@
 package defpackage;
-public final class bkf extends IllegalArgumentException {
-    public bkf(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bkf.<init>(int, int):void");
+public abstract class bkf {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            hed.e(ho4.x("null value in entry: ", obj.toString(), "=null"));
+            return;
+        }
+        hed.e("null key in entry: null=".concat(String.valueOf(obj2)));
     }
 }

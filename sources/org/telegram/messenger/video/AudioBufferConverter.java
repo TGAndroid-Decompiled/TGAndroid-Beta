@@ -12,9 +12,9 @@ public class AudioBufferConverter {
     private void checkChannels(int i, int i2) {
         if (i != 6 || (i2 != 1 && i2 != 2)) {
             if (i != 1 && i != 2) {
-                gic.g(ho4.n(i, "Input channel count (", ") not supported."));
+                xhc.g(ho4.n(i, "Input channel count (", ") not supported."));
             } else if (i2 != 1 && i2 != 2) {
-                gic.g(ho4.n(i2, "Output channel count (", ") not supported."));
+                xhc.g(ho4.n(i2, "Output channel count (", ") not supported."));
             }
         }
     }

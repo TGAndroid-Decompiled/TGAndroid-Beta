@@ -48,7 +48,7 @@ public final class jo8 extends f31 {
         this.c = imageView;
         imageView.setImageDrawable(drawable);
         imageView.setColorFilter(-1);
-        linearLayout.addView((View) imageView, n6f.o(24, 24));
+        linearLayout.addView((View) imageView, o6f.o(24, 24));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextColor(-1);
@@ -57,8 +57,8 @@ public final class jo8 extends f31 {
         textView.setMaxLines(2);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setText(spannableStringBuilder);
-        linearLayout.addView(textView, n6f.m(1.0f, 0, -1, 12, 0, 0));
-        addView(linearLayout, n6f.e(-1, 48, 17));
+        linearLayout.addView(textView, o6f.m(1.0f, 0, -1, 12, 0, 0));
+        addView(linearLayout, o6f.e(-1, 48, 17));
         this.f = new hm0(new e78(this, (byte) 10));
     }
 

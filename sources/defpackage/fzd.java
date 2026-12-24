@@ -13,7 +13,7 @@ public final class fzd extends tvd {
 
     @Override
     public final Object get(int i) {
-        nof.b(i, this.r ? 1 : 0);
+        oof.b(i, this.r ? 1 : 0);
         Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
         obj.getClass();
         return obj;

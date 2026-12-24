@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 public class u1f implements Serializable, Iterable {
-    public static final u1f c = new u1f(i7f.b);
+    public static final u1f c = new u1f(j7f.b);
     public static final q0f d;
     public int a = 0;
     public final byte[] b;
@@ -154,7 +154,7 @@ public class u1f implements Serializable, Iterable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int i = i();
         if (i() <= 50) {
-            concat = xmf.a(this);
+            concat = ymf.a(this);
         } else {
             int l = l(0, 47, i());
             if (l == 0) {
@@ -162,7 +162,7 @@ public class u1f implements Serializable, Iterable {
             } else {
                 b0fVar = new b0f(this.b, m(), l);
             }
-            concat = xmf.a(b0fVar).concat("...");
+            concat = ymf.a(b0fVar).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

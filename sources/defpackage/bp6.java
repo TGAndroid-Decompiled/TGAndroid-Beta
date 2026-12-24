@@ -138,7 +138,7 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
         textView.setText(wi6.M0(i, null));
         textView.setGravity(17);
         textView.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView, n6f.d(-1, -2.0f, 1, 32.0f, 0.0f, 32.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 1, 32.0f, 0.0f, 32.0f, 0.0f));
         textView.setOnClickListener(new sy5(this, context, (byte) 13));
         ud6 ud6Var = new ud6(context, null);
         this.n = ud6Var;
@@ -151,7 +151,7 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
         ud6Var.setTextSize(1, 14.0f);
         ud6Var.setGravity(17);
         ud6Var.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(ud6Var, n6f.t(-1, -2, 1, 32, 8, 32, 0));
+        addView(ud6Var, o6f.t(-1, -2, 1, 32, 8, 32, 0));
         ?? viewSwitcher = new ViewSwitcher(context);
         this.d = viewSwitcher;
         viewSwitcher.setFactory(new in3(context, (byte) 1));
@@ -164,17 +164,17 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(16);
-        linearLayout.addView((View) viewSwitcher, n6f.m(1.0f, 0, -2, 0, 0, 0));
-        linearLayout.addView(imageView, n6f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
+        linearLayout.addView((View) viewSwitcher, o6f.m(1.0f, 0, -2, 0, 0, 0));
+        linearLayout.addView(imageView, o6f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
         n48 n48Var = new n48(context, null);
         this.e = n48Var;
         n48Var.setText(wi6.M0(2131751710, null));
-        n48Var.addView(linearLayout, n6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        n48Var.addView(linearLayout, o6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
         n48Var.setForceUseCenter(true);
         n48Var.setFocusable(true);
         n48Var.setContentDescription(wi6.M0(2131751710, null));
         n48Var.setOnFocusChangeListener(new yt0(this, (byte) 13));
-        addView(n48Var, n6f.k(16.0f, 24.0f, 16.0f, 14.0f, -1, 58));
+        addView(n48Var, o6f.k(16.0f, 24.0f, 16.0f, 14.0f, -1, 58));
         n48Var.setOnClickListener(new View.OnClickListener(this) {
             public final bp6 b;
 
@@ -241,15 +241,15 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
         linearLayout2.setOrientation(0);
         n48 n48Var2 = new n48(context, null);
         this.f = n48Var2;
-        n48Var2.addView(linearLayout2, n6f.d(-1, -2.0f, 16, 16.0f, 8.0f, 16.0f, 8.0f));
+        n48Var2.addView(linearLayout2, o6f.d(-1, -2.0f, 16, 16.0f, 8.0f, 16.0f, 8.0f));
         n48Var2.setText(wi6.M0(2131746883, null));
-        addView(n48Var2, n6f.k(16.0f, 8.0f, 16.0f, 8.0f, -1, 58));
+        addView(n48Var2, o6f.k(16.0f, 8.0f, 16.0f, 8.0f, -1, 58));
         TextView textView2 = new TextView(context);
         this.h = textView2;
         textView2.setText("+");
         textView2.setTextSize(1, 16.0f);
         textView2.setFocusable(false);
-        linearLayout2.addView(textView2, n6f.o(-2, -2));
+        linearLayout2.addView(textView2, o6f.o(-2, -2));
         zo6 zo6Var = new zo6(this, context, (byte) 0);
         this.a = zo6Var;
         zo6Var.setInputType(3);
@@ -263,7 +263,7 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
         zo6Var.setBackground(null);
         zo6Var.setShowSoftInputOnFocus(bm.E1());
         zo6Var.setContentDescription(wi6.M0(2131748409, null));
-        linearLayout2.addView(zo6Var, n6f.k(-9.0f, 0.0f, 0.0f, 0.0f, 55, 36));
+        linearLayout2.addView(zo6Var, o6f.k(-9.0f, 0.0f, 0.0f, 0.0f, 55, 36));
         zo6Var.addTextChangedListener(new fn6(this, (byte) 2));
         zo6Var.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final bp6 b;
@@ -301,7 +301,7 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
         });
         View view = new View(context);
         this.r = view;
-        LinearLayout.LayoutParams k = n6f.k(4.0f, 8.0f, 12.0f, 8.0f, 0, -1);
+        LinearLayout.LayoutParams k = o6f.k(4.0f, 8.0f, 12.0f, 8.0f, 0, -1);
         k.width = Math.max(2, bm.M(0.5f));
         linearLayout2.addView(view, k);
         zo6 zo6Var2 = new zo6(this, context, (byte) 1);
@@ -317,7 +317,7 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
         zo6Var2.setBackground(null);
         zo6Var2.setShowSoftInputOnFocus(bm.E1());
         zo6Var2.setContentDescription(wi6.M0(2131746883, null));
-        linearLayout2.addView(zo6Var2, n6f.c(36.0f, -1));
+        linearLayout2.addView(zo6Var2, o6f.c(36.0f, -1));
         zo6Var2.addTextChangedListener(new km2(this, (byte) 1));
         zo6Var2.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final bp6 b;
@@ -363,7 +363,7 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
             } else {
                 i4 = 0;
             }
-            addView(dj2Var, n6f.t(-2, -1, 51, 16, 0, 16 + i4, 0));
+            addView(dj2Var, o6f.t(-2, -1, 51, 16, 0, 16 + i4, 0));
             dj2Var.setOnClickListener(new View.OnClickListener(this) {
                 public final bp6 b;
 
@@ -438,7 +438,7 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
             boolean isTestBackend = cp6Var.getConnectionsManager().isTestBackend();
             cp6Var.F = isTestBackend;
             dj2Var2.e(M0, "", isTestBackend, false, false);
-            addView(dj2Var2, n6f.t(-2, -1, 51, 16, 0, 16 + ((wi6.a0 && bm.Q1()) ? i5 : 0), 0));
+            addView(dj2Var2, o6f.t(-2, -1, 51, 16, 0, 16 + ((wi6.a0 && bm.Q1()) ? i5 : 0), 0));
             i3 -= 24;
             dj2Var2.setOnClickListener(new View.OnClickListener(this) {
                 public final bp6 b;
@@ -506,7 +506,7 @@ public final class bp6 extends uya implements AdapterView.OnItemSelectedListener
         if (i3 > 0 && !bm.Q1()) {
             View space = new Space(context);
             space.setMinimumHeight(bm.M(i3));
-            addView(space, n6f.o(-2, -2));
+            addView(space, o6f.o(-2, -2));
         }
         HashMap hashMap = new HashMap();
         try {

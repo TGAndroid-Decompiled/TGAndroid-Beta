@@ -47,7 +47,7 @@ public final class x49 extends FrameLayout implements tw7 {
         zaVar.setSelectorDrawableColor(0);
         zaVar.setClipToPadding(false);
         zaVar.setClipChildren(false);
-        addView(zaVar, n6f.e(-1, -1, 119));
+        addView(zaVar, o6f.e(-1, -1, 119));
         h();
         zaVar.l(new lk1(this, mraVar, (byte) 8));
         t49 t49Var = new t49(mraVar);
@@ -75,17 +75,17 @@ public final class x49 extends FrameLayout implements tw7 {
             LinearLayout linearLayout = new LinearLayout(getContext());
             this.s = linearLayout;
             linearLayout.setOrientation(1);
-            this.r.addView(this.s, n6f.e(-2, -2, 17));
+            this.r.addView(this.s, o6f.e(-2, -2, 17));
             mf0 mf0Var = new mf0(getContext());
             mf0Var.setImageDrawable(new cd9(2131624319, bm.M(120.0f), bm.M(120.0f)));
-            this.s.addView(mf0Var, n6f.t(120, 120, 1, 0, 0, 0, 0));
+            this.s.addView(mf0Var, o6f.t(120, 120, 1, 0, 0, 0, 0));
             TextView textView = new TextView(getContext());
             this.w = textView;
             textView.setTextSize(1, 17.0f);
             this.w.setTypeface(bm.o());
             r1c.X(this.w, p0c.A6, k0cVar);
             this.w.setText(wi6.M0(2131746261, null));
-            this.s.addView(this.w, n6f.t(-2, -2, 1, 0, 12, 0, 0));
+            this.s.addView(this.w, o6f.t(-2, -2, 1, 0, 12, 0, 0));
             TextView textView2 = new TextView(getContext());
             this.x = textView2;
             textView2.setTextSize(1, 14.0f);
@@ -125,9 +125,9 @@ public final class x49 extends FrameLayout implements tw7 {
             });
             this.x.setPadding(bm.M(10.0f), bm.M(4.0f), bm.M(10.0f), bm.M(4.0f));
             r1c.R(this.x, p0c.W(p0c.p1(0.1f, p0c.u0(i2, k0cVar)), 4, 4), null, r1c.K(0.1f, i2), k0cVar);
-            bdf.a(this.x);
-            this.s.addView(this.x, n6f.t(-2, -2, 1, 0, 8, 0, 0));
-            addView(this.r, n6f.e(-1, -1, 119));
+            cdf.a(this.x);
+            this.s.addView(this.x, o6f.t(-2, -2, 1, 0, 8, 0, 0));
+            addView(this.r, o6f.e(-1, -1, 119));
             zaVar.setEmptyView(this.r);
             return;
         }
@@ -139,24 +139,24 @@ public final class x49 extends FrameLayout implements tw7 {
         LinearLayout linearLayout2 = new LinearLayout(getContext());
         this.E = linearLayout2;
         linearLayout2.setOrientation(1);
-        this.y.addView(this.E, n6f.e(-2, -2, 17));
+        this.y.addView(this.E, o6f.e(-2, -2, 17));
         TextView textView4 = new TextView(getContext());
         this.F = textView4;
         textView4.setTextSize(1, 20.0f);
         this.F.setTypeface(bm.o());
         r1c.X(this.F, p0c.A6, k0cVar);
         this.F.setText(wi6.M0(2131750157, null));
-        this.E.addView(this.F, n6f.t(-2, -2, 1, 0, 0, 0, 0));
+        this.E.addView(this.F, o6f.t(-2, -2, 1, 0, 0, 0, 0));
         TextView textView5 = new TextView(getContext());
         this.G = textView5;
         textView5.setTextSize(1, 14.0f);
         r1c.X(this.G, p0c.s6, k0cVar);
         this.G.setText(wi6.M0(2131750158, null));
-        this.E.addView(this.G, n6f.t(-2, -2, 1, 0, 10, 0, 0));
+        this.E.addView(this.G, o6f.t(-2, -2, 1, 0, 10, 0, 0));
         l61 l61Var = new l61(k0cVar, getContext(), true);
         this.H = l61Var;
         l61Var.i(wi6.M0(2131750159, null), false, true);
-        this.E.addView(this.H, n6f.t(200, 44, 1, 0, 19, 0, 12));
+        this.E.addView(this.H, o6f.t(200, 44, 1, 0, 19, 0, 12));
         this.H.setOnClickListener(new View.OnClickListener(this) {
             public final x49 b;
 
@@ -187,7 +187,7 @@ public final class x49 extends FrameLayout implements tw7 {
                 }
             }
         });
-        addView(this.y, n6f.d(-1, -1.0f, 119, 0.0f, -12.0f, 0.0f, 0.0f));
+        addView(this.y, o6f.d(-1, -1.0f, 119, 0.0f, -12.0f, 0.0f, 0.0f));
         zaVar.setEmptyView(this.y);
         LinearLayout linearLayout3 = this.E;
         if (linearLayout3 != null) {

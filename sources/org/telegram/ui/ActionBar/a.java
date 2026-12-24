@@ -2322,7 +2322,7 @@ public class a extends FrameLayout implements nb4, h0c, y97 {
         xxaVar.setGravity(3);
         this.s.setVisibility(8);
         r1c.W(this.s, p0c.v8, this.K0);
-        addView(this.s, 0, n6f.e(-2, -2, 51));
+        addView(this.s, 0, o6f.e(-2, -2, 51));
     }
 
     @Override
@@ -2355,7 +2355,7 @@ public class a extends FrameLayout implements nb4, h0c, y97 {
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         this.e.setBackgroundDrawable(p0c.d0(this.q0, 1, -1));
         this.e.setPadding(bm.M(1.0f), 0, 0, 0);
-        addView(this.e, n6f.e(54, 54, 51));
+        addView(this.e, o6f.e(54, 54, 51));
         this.e.setOnClickListener(new s5(this, (byte) 1));
         this.e.setContentDescription(wi6.M0(2131754874, null));
     }
@@ -2367,7 +2367,7 @@ public class a extends FrameLayout implements nb4, h0c, y97 {
         }
         s6 s6Var2 = new s6(getContext(), this);
         this.F = s6Var2;
-        addView(s6Var2, 0, n6f.e(-2, -1, 5));
+        addView(s6Var2, 0, o6f.e(-2, -1, 5));
         return this.F;
     }
 
@@ -2380,7 +2380,7 @@ public class a extends FrameLayout implements nb4, h0c, y97 {
         xxaVar.setGravity(3);
         this.r.setVisibility(8);
         r1c.W(this.r, p0c.v8, this.K0);
-        addView(this.r, 0, n6f.e(-2, -2, 51));
+        addView(this.r, 0, o6f.e(-2, -2, 51));
     }
 
     @Override
@@ -2415,9 +2415,9 @@ public class a extends FrameLayout implements nb4, h0c, y97 {
         viewArr[i].setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
         viewArr[i].setRightDrawableTopPadding(-bm.M(1.0f));
         if (this.H0) {
-            this.G0.addView(viewArr[i], 0, n6f.e(-2, -2, 51));
+            this.G0.addView(viewArr[i], 0, o6f.e(-2, -2, 51));
         } else {
-            addView(viewArr[i], 0, n6f.e(-2, -2, 51));
+            addView(viewArr[i], 0, o6f.e(-2, -2, 51));
         }
     }
 

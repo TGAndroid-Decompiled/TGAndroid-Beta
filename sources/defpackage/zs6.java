@@ -583,7 +583,7 @@ public abstract class zs6 {
             }
             return o(richText2);
         }
-        hed.f("extensions must not be null");
+        hed.e("extensions must not be null");
         return null;
     }
 

@@ -20,17 +20,17 @@ public final class l4d extends FrameLayout implements h0c {
         setPadding(bm.M(36.0f), bm.M(8.0f), bm.M(36.0f), bm.M(8.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
-        addView(imageView, n6f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         xu2.r(textView, 1, 14.0f);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 55, 0, 0, 0, 2), context);
         this.d = j;
         j.setTextSize(1, 14.0f);
-        linearLayout.addView(j, n6f.t(-1, -2, 55, 0, 0, 0, 2));
+        linearLayout.addView(j, o6f.t(-1, -2, 55, 0, 0, 0, 2));
         updateColors();
     }
 

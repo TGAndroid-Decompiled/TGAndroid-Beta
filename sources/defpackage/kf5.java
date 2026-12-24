@@ -161,7 +161,7 @@ public final class kf5 extends d6 {
             editTextBoldCursor.setCursorSize(bm.M(20.0f));
             editTextBoldCursor.setCursorWidth(1.5f);
             editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
-            linearLayout.addView(editTextBoldCursor, n6f.t(-1, 36, 51, 24, 6, 24, 0));
+            linearLayout.addView(editTextBoldCursor, o6f.t(-1, 36, 51, 24, 6, 24, 0));
             editTextBoldCursor.setOnEditorActionListener(new bi4(alertDialog$Builder3, (byte) 1));
             editTextBoldCursor.addTextChangedListener(new ei4(editTextBoldCursor, (byte) 1));
             if (!TextUtils.isEmpty(jg5Var.P2.b.title)) {

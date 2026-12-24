@@ -21,9 +21,9 @@ public final class uz1 implements Runnable {
     public Object c;
     public Object d;
 
-    public uz1(hkf hkfVar, zob zobVar, String str) {
+    public uz1(ikf ikfVar, zob zobVar, String str) {
         this.a = (byte) 9;
-        this.b = hkfVar;
+        this.b = ikfVar;
         this.c = zobVar;
         this.d = str;
     }

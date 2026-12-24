@@ -22,7 +22,7 @@ public final class gjc {
         } else {
             z = false;
         }
-        uaf.o("TrueHD chunk samples must be contiguous in the sample queue.", z);
+        vaf.o("TrueHD chunk samples must be contiguous in the sample queue.", z);
         if (this.b) {
             int i4 = this.c;
             int i5 = i4 + 1;

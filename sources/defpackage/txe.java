@@ -32,12 +32,12 @@ public abstract class txe {
         } else {
             z = false;
         }
-        uaf.e("x must be positive and finite", z);
+        vaf.e("x must be positive and finite", z);
         int exponent = Math.getExponent(d);
         if (Math.getExponent(d) >= -1022) {
             switch (xs3.a[roundingMode.ordinal()]) {
                 case 1:
-                    q7f.b(b(d));
+                    r7f.b(b(d));
                     break;
                 case 2:
                     break;

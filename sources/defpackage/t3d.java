@@ -31,7 +31,7 @@ public final class t3d extends gwc {
         FrameLayout frameLayout = (FrameLayout) view;
         frameLayout.removeAllViews();
         ct7[] ct7VarArr = this.f;
-        frameLayout.addView(s4d.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, ct7VarArr, true), n6f.c(-2.0f, -1));
+        frameLayout.addView(s4d.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, ct7VarArr, true), o6f.c(-2.0f, -1));
     }
 
     @Override

@@ -50,7 +50,7 @@ public abstract class xad {
             System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
             return bArr;
         }
-        hed.d(byteArray.length, "unexpected DH value size ");
+        hed.c(byteArray.length, "unexpected DH value size ");
         return null;
     }
 

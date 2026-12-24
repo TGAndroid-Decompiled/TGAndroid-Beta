@@ -77,7 +77,7 @@ public final class a0g extends k65 {
 
     public final void E() {
         CastDevice castDevice = this.G;
-        raf.i(castDevice, "device should not be null");
+        saf.i(castDevice, "device should not be null");
         if (!castDevice.d(2048) && castDevice.d(4) && !castDevice.d(1)) {
             "Chromecast Audio".equals(castDevice.e);
         }

@@ -14,6 +14,6 @@ public final class lg9 extends pmc {
     public final void onMeasure(int i, int i2) {
         int min = Math.min(bm.M(220.0f), View.MeasureSpec.getSize(i));
         View.MeasureSpec.getSize(i2);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(t7f.b(this.n3, 1, 5) * 48), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(u7f.b(this.n3, 1, 5) * 48), 1073741824));
     }
 }

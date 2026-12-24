@@ -331,7 +331,7 @@ public final class xnb implements tw7 {
         Objects.requireNonNull(wnbVar3);
         mnbVar.setCancelGestures(new mcb(wnbVar3, (byte) 18));
         this.B0.setResetState(new gmb(this, (byte) 21));
-        this.i0.addView(this.B0, n6f.e(-1, -1, 119));
+        this.i0.addView(this.B0, o6f.e(-1, -1, 119));
         this.B0.setOnClickListener(new omb(this, (byte) 13));
         knb knbVar2 = this.i0;
         boolean z2 = this.K;
@@ -363,8 +363,8 @@ public final class xnb implements tw7 {
         this.Y0.setVisibility(8);
         nnb nnbVar3 = this.Y0;
         nnbVar3.O = new gmb(this, (byte) 25);
-        this.i0.addView(nnbVar3, n6f.e(-1, -1, 119));
-        this.i0.addView(this.D1, n6f.e(-1, -1, 119));
+        this.i0.addView(nnbVar3, o6f.e(-1, -1, 119));
+        this.i0.addView(this.D1, o6f.e(-1, -1, 119));
         wnb wnbVar4 = this.n;
         onb onbVar = new onb(this, activity, wnbVar4, wnbVar4, this.r, n83Var, this.s0);
         this.d1 = onbVar;
@@ -392,15 +392,15 @@ public final class xnb implements tw7 {
         this.a1.setMaxCount(1);
         FrameLayout frameLayout4 = new FrameLayout(activity);
         this.Z0 = frameLayout4;
-        frameLayout4.addView(this.a1, n6f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout4.addView(this.a1, o6f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
         this.a1.setTimeHintContainer(this.Z0);
         duc ducVar = new duc(activity);
         this.b1 = ducVar;
         ducVar.setVisibility(8);
         this.b1.a(false);
-        this.Z0.addView(this.b1, n6f.d(-1, 25.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
-        this.m0.addView(this.Z0, n6f.d(-1, 413.0f, 87, 0.0f, 0.0f, 0.0f, 68.0f));
-        this.m0.addView(this.d1, n6f.d(-1, -1.0f, 87, 0.0f, 200.0f, 0.0f, 0.0f));
+        this.Z0.addView(this.b1, o6f.d(-1, 25.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.m0.addView(this.Z0, o6f.d(-1, 413.0f, 87, 0.0f, 0.0f, 0.0f, 68.0f));
+        this.m0.addView(this.d1, o6f.d(-1, -1.0f, 87, 0.0f, 200.0f, 0.0f, 0.0f));
         this.B0.setTimelineView(this.a1);
         this.B0.setPreviewView(this.Y0);
         m5c m5cVar2 = new m5c(activity, this.r, this.i0, n83Var, this.s0);
@@ -408,11 +408,11 @@ public final class xnb implements tw7 {
         m5cVar2.Y0 = true;
         m5cVar2.setVisibility(8);
         this.u1.setAlpha(0.0f);
-        this.m0.addView(this.u1, n6f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 6.0f));
+        this.m0.addView(this.u1, o6f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 6.0f));
         tmb tmbVar = new tmb(this, activity, n83Var, this.s0);
         this.e1 = tmbVar;
         tmbVar.setVisibility(8);
-        this.m0.addView(this.e1, n6f.e(-1, -2, 85));
+        this.m0.addView(this.e1, o6f.e(-1, -2, 85));
         ?? imageView = new ImageView(activity);
         this.o0 = imageView;
         imageView.setContentDescription(wi6.M0(2131754874, null));
@@ -425,13 +425,13 @@ public final class xnb implements tw7 {
         lo4Var2.setColorFilter(new PorterDuffColorFilter(-1, mode));
         this.o0.setBackground(p0c.d0(553648127, 1, -1));
         this.o0.setOnClickListener(new omb(this, (byte) 2));
-        this.j0.addView(this.o0, n6f.e(56, 56, 51));
+        this.j0.addView(this.o0, o6f.e(56, 56, 51));
         this.s.a(this.o0);
         eda edaVar = new eda(activity, i);
         this.p0 = edaVar;
         edaVar.a(false, false);
         this.p0.setOnClickListener(new b09(this, activity, (byte) 29));
-        this.j0.addView(this.p0, n6f.d(-1, 56.0f, 51, 50.0f, 0.0f, 50.0f, 0.0f));
+        this.j0.addView(this.p0, o6f.d(-1, 56.0f, 51, 50.0f, 0.0f, 50.0f, 0.0f));
         xxa xxaVar = new xxa(activity);
         this.q0 = xxaVar;
         xxaVar.setTextSize(20);
@@ -444,12 +444,12 @@ public final class xnb implements tw7 {
         this.q0.setVisibility(8);
         this.q0.setEllipsizeByGradient(true);
         this.q0.setRightPadding(bm.M(144.0f));
-        this.j0.addView(this.q0, n6f.d(-1, 56.0f, 55, 71.0f, 0.0f, 0.0f, 0.0f));
+        this.j0.addView(this.q0, o6f.d(-1, 56.0f, 55, 71.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         this.k0 = linearLayout;
         linearLayout.setOrientation(0);
         this.k0.setGravity(5);
-        this.j0.addView(this.k0, n6f.d(-1, 56.0f, 7, 0.0f, 0.0f, 8.0f, 0.0f));
+        this.j0.addView(this.k0, o6f.d(-1, 56.0f, 7, 0.0f, 0.0f, 8.0f, 0.0f));
         hmb hmbVar = new hmb(this, (byte) 8);
         wnb wnbVar5 = this.n;
         ?? imageView2 = new ImageView(activity);
@@ -474,7 +474,7 @@ public final class xnb implements tw7 {
         in5Var.I.r(true, false);
         this.l1 = in5Var;
         in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        this.j0.addView(this.l1, n6f.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
+        this.j0.addView(this.l1, o6f.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
         ?? imageView3 = new ImageView(activity);
         this.h1 = imageView3;
         imageView3.setScaleType(scaleType);
@@ -497,9 +497,9 @@ public final class xnb implements tw7 {
         this.k1.setVisibility(8);
         this.k1.setAlpha(0.0f);
         this.k1.setOnClickListener(new omb(this, (byte) 4));
-        this.k0.addView(this.k1, n6f.r(46, 56, 53));
-        this.k0.addView(this.h1, n6f.r(46, 56, 53));
-        this.k0.addView(this.f1, n6f.e(46, 56, 53));
+        this.k0.addView(this.k1, o6f.r(46, 56, 53));
+        this.k0.addView(this.h1, o6f.r(46, 56, 53));
+        this.k0.addView(this.f1, o6f.e(46, 56, 53));
         p6c p6cVar = new p6c(activity);
         this.F0 = p6cVar;
         p6cVar.setBackground(p0c.d0(553648127, 1, -1));
@@ -508,7 +508,7 @@ public final class xnb implements tw7 {
         this.F0.setVisibility(8);
         this.F0.setAlpha(0.0f);
         this.s.a(this.F0);
-        this.j0.addView(this.F0, n6f.e(56, 56, 53));
+        this.j0.addView(this.F0, o6f.e(56, 56, 53));
         q6c q6cVar = new q6c(activity);
         this.G0 = q6cVar;
         q6cVar.setContentDescription(wi6.M0(2131754882, null));
@@ -529,7 +529,7 @@ public final class xnb implements tw7 {
         }
         q6cVar3.setAlpha(f);
         this.s.a(this.G0);
-        this.j0.addView(this.G0, n6f.e(56, 56, 53));
+        this.j0.addView(this.G0, o6f.e(56, 56, 53));
         ?? p6cVar2 = new p6c(activity);
         this.H0 = p6cVar2;
         p6cVar2.setContentDescription(wi6.M0(2131754891, null));
@@ -543,7 +543,7 @@ public final class xnb implements tw7 {
         this.H0.setVisibility(0);
         this.H0.setAlpha(1.0f);
         this.s.a(this.H0);
-        this.j0.addView(this.H0, n6f.e(56, 56, 53));
+        this.j0.addView(this.H0, o6f.e(56, 56, 53));
         p6c p6cVar3 = new p6c(activity);
         this.I0 = p6cVar3;
         p6cVar3.setContentDescription(wi6.M0(2131754890, null));
@@ -553,13 +553,13 @@ public final class xnb implements tw7 {
         this.I0.setAlpha(0.0f);
         this.I0.setOnClickListener(new omb(this, (byte) 8));
         this.s.a(this.I0);
-        this.j0.addView(this.I0, n6f.e(56, 56, 53));
+        this.j0.addView(this.I0, o6f.e(56, 56, 53));
         on2 on2Var = new on2(activity, this.s);
         this.J0 = on2Var;
         on2Var.a.B0(6);
         this.J0.setSelected((kn2) null);
         this.J0.setOnLayoutClick(new hmb(this, (byte) 9));
-        this.j0.addView(this.J0, n6f.e(-1, 56, 53));
+        this.j0.addView(this.J0, o6f.e(-1, 56, 53));
         in5 in5Var2 = new in5(activity, 1);
         in5Var2.o(1.0f, -20.0f);
         in5Var2.d = 5000L;
@@ -568,20 +568,20 @@ public final class xnb implements tw7 {
         in5Var2.r0 = new g4b((byte) 5);
         this.m1 = in5Var2;
         in5Var2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        this.j0.addView(this.m1, n6f.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
+        this.j0.addView(this.m1, o6f.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
         in5 in5Var3 = new in5(activity, 2);
         in5Var3.o(0.0f, 28.0f);
         in5Var3.d = 5000L;
         in5Var3.q(true);
         this.n1 = in5Var3;
-        this.j0.addView(in5Var3, n6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 52.0f, 0.0f));
+        this.j0.addView(in5Var3, o6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 52.0f, 0.0f));
         in5 in5Var4 = new in5(activity, 1);
         in5Var4.o(1.0f, -20.0f);
         in5Var4.d = 5000L;
         in5Var4.u(wi6.M0(2131744182, null));
         this.o1 = in5Var4;
         in5Var4.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        this.j0.addView(this.o1, n6f.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
+        this.j0.addView(this.o1, o6f.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
         ?? view2 = new View(activity);
         Paint paint = new Paint(1);
         view2.a = paint;
@@ -601,7 +601,7 @@ public final class xnb implements tw7 {
         view2.a(0L, false);
         this.K0 = view2;
         i0(false, false);
-        this.j0.addView(this.K0, n6f.d(-1, 45.0f, 55, 56.0f, 0.0f, 56.0f, 0.0f));
+        this.j0.addView(this.K0, o6f.d(-1, 45.0f, 55, 56.0f, 0.0f, 56.0f, 0.0f));
         this.s.a(this.K0);
         MediaController.M();
         tg9 tg9Var = new tg9(activity);
@@ -616,7 +616,7 @@ public final class xnb implements tw7 {
         tg9Var2.o0 = -1.0f;
         tg9Var2.p0 = z;
         tg9Var2.invalidate();
-        this.l0.addView(this.P0, n6f.e(-1, 100, 87));
+        this.l0.addView(this.P0, o6f.e(-1, 100, 87));
         this.s.a(this.P0);
         tg9 tg9Var3 = this.P0;
         if (this.B0.i()) {
@@ -634,7 +634,7 @@ public final class xnb implements tw7 {
         this.Q0.setScaleX(0.8f);
         this.Q0.setScaleY(0.8f);
         this.Q0.setVisibility(8);
-        this.l0.addView(this.Q0, n6f.d(-1, 48.0f, 87, 20.0f, 20.0f, 20.0f, 20.0f));
+        this.l0.addView(this.Q0, o6f.d(-1, 48.0f, 87, 20.0f, 20.0f, 20.0f, 20.0f));
         this.Q0.setOnClickListener(new omb(this, (byte) 9));
         in5 in5Var5 = new in5(activity, 3);
         in5Var5.q(true);
@@ -643,12 +643,12 @@ public final class xnb implements tw7 {
         in5Var5.d = 5000L;
         in5Var5.L = Layout.Alignment.ALIGN_CENTER;
         this.X0 = in5Var5;
-        this.l0.addView(in5Var5, n6f.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 100.0f));
+        this.l0.addView(in5Var5, o6f.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 100.0f));
         eid eidVar = new eid(activity);
         this.W0 = eidVar;
         eidVar.N = false;
         eidVar.setAlpha(0.0f);
-        this.l0.addView(this.W0, n6f.d(-1, 50.0f, 81, 0.0f, 0.0f, 0.0f, 108.0f));
+        this.l0.addView(this.W0, o6f.d(-1, 50.0f, 81, 0.0f, 0.0f, 0.0f, 108.0f));
         this.W0.setDelegate(new mmb(this, (byte) 8));
         eid eidVar2 = this.W0;
         this.U1 = 0.0f;
@@ -656,12 +656,12 @@ public final class xnb implements tw7 {
         x4a x4aVar = new x4a(activity, i, new gmb(this, (byte) 20));
         this.E0 = x4aVar;
         x4aVar.c = new hmb(this, (byte) 10);
-        this.l0.addView(x4aVar, n6f.d(-1, 80.0f, 87, 0.0f, 0.0f, 0.0f, 90.0f));
+        this.l0.addView(x4aVar, o6f.d(-1, 80.0f, 87, 0.0f, 0.0f, 0.0f, 90.0f));
         umb umbVar = new umb(this, activity);
         this.R0 = umbVar;
         umbVar.setOnSwitchModeListener(new hmb(this, (byte) 11));
         this.R0.setOnSwitchingModeListener(new hmb(this, (byte) 12));
-        this.n0.addView(this.R0, n6f.e(-1, 48, 55));
+        this.n0.addView(this.R0, o6f.e(-1, 48, 55));
         this.s.a(this.R0);
         ?? imageView4 = new ImageView(activity);
         this.S0 = imageView4;
@@ -670,7 +670,7 @@ public final class xnb implements tw7 {
         this.S0.setScaleType(scaleType);
         this.S0.setColorFilter(new PorterDuffColorFilter(-1, mode));
         this.S0.setBackground(p0c.d0(553648127, 1, -1));
-        this.n0.addView(this.S0, n6f.d(24, 24.0f, 19, 20.0f, 0.0f, 20.0f, 4.0f));
+        this.n0.addView(this.S0, o6f.d(24, 24.0f, 19, 20.0f, 0.0f, 20.0f, 4.0f));
         this.s.a(this.S0);
         this.S0.setOnClickListener(new omb(this, (byte) 10));
         ?? imageView5 = new ImageView(activity);
@@ -680,19 +680,19 @@ public final class xnb implements tw7 {
         this.T0.setScaleType(scaleType);
         this.T0.setColorFilter(new PorterDuffColorFilter(-1, mode));
         this.T0.setBackground(p0c.d0(553648127, 1, -1));
-        this.n0.addView(this.T0, n6f.d(24, 24.0f, 21, 20.0f, 0.0f, 20.0f, 4.0f));
+        this.n0.addView(this.T0, o6f.d(24, 24.0f, 21, 20.0f, 0.0f, 20.0f, 4.0f));
         this.s.a(this.T0);
         this.T0.setOnClickListener(new omb(this, (byte) 11));
         en5 en5Var = new en5(activity);
         this.U0 = en5Var;
-        this.n0.addView(en5Var, n6f.d(-1, 32.0f, 17, 8.0f, 0.0f, 8.0f, 8.0f));
+        this.n0.addView(en5Var, o6f.d(-1, 32.0f, 17, 8.0f, 0.0f, 8.0f, 8.0f));
         this.s.a(this.U0);
         en5 en5Var2 = new en5(activity);
         this.V0 = en5Var2;
         en5Var2.a.t(wi6.M0(2131744181, null), false, true);
         en5Var2.invalidate();
         this.V0.setAlpha(0.0f);
-        this.n0.addView(this.V0, n6f.d(-1, 32.0f, 17, 8.0f, 0.0f, 8.0f, 8.0f));
+        this.n0.addView(this.V0, o6f.d(-1, 32.0f, 17, 8.0f, 0.0f, 8.0f, 8.0f));
         this.s.a(this.V0);
         l61 l61Var2 = new l61(n83Var, activity, true);
         l61Var2.setRoundRadius(24);
@@ -701,7 +701,7 @@ public final class xnb implements tw7 {
         this.v1.setAlpha(0.0f);
         this.v1.i(wi6.M0(2131744167, null), false, true);
         this.v1.setOnClickListener(new omb(this, (byte) 12));
-        this.n0.addView(this.v1, n6f.d(-1, 48.0f, 119, 10.0f, 10.0f, 10.0f, 10.0f));
+        this.n0.addView(this.v1, o6f.d(-1, 48.0f, 119, 10.0f, 10.0f, 10.0f, 10.0f));
         ?? frameLayout5 = new FrameLayout(activity);
         frameLayout5.b = new ArrayList();
         frameLayout5.e = true;
@@ -709,7 +709,7 @@ public final class xnb implements tw7 {
         View view3 = new View(activity);
         frameLayout5.a = view3;
         view3.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{1711276032, 0}));
-        frameLayout5.addView(view3, n6f.e(-1, -1, 119));
+        frameLayout5.addView(view3, o6f.e(-1, -1, 119));
         frameLayout5.a(0, 2131231751, wi6.M0(2131754809, null));
         frameLayout5.a(2, 2131232298, wi6.M0(2131754751, null));
         frameLayout5.a(1, 2131232300, wi6.M0(2131754802, null));
@@ -721,20 +721,20 @@ public final class xnb implements tw7 {
         xw8 xw8Var = new xw8(frameLayout5, activity, M0, true);
         frameLayout5.c = xw8Var;
         xw8Var.setContentDescription(wi6.M0(2131745224, null));
-        frameLayout5.addView(frameLayout5.c, n6f.c(-2.0f, -2));
+        frameLayout5.addView(frameLayout5.c, o6f.c(-2.0f, -2));
         frameLayout5.e();
         this.c1 = frameLayout5;
         frameLayout5.setVisibility(8);
         this.c1.setOnClickListener(new hmb(this, (byte) 13));
-        this.n0.addView(this.c1, n6f.e(-1, 52, 23));
+        this.n0.addView(this.c1, o6f.e(-1, 52, 23));
         kic kicVar = new kic(activity);
         this.q1 = kicVar;
         kicVar.setAlpha(0.0f);
         this.q1.setVisibility(8);
-        this.i0.addView(this.q1, n6f.d(-1, 120.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
+        this.i0.addView(this.q1, o6f.d(-1, 120.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
         zw8 zw8Var = new zw8(activity, i, n83Var);
         this.p1 = zw8Var;
-        this.i0.addView(zw8Var, n6f.e(-1, -1, 119));
+        this.i0.addView(zw8Var, o6f.e(-1, -1, 119));
         m0(false);
     }
 
@@ -799,7 +799,7 @@ public final class xnb implements tw7 {
         if (this.O0 == null) {
             yt3 yt3Var = new yt3(this.b);
             this.O0 = yt3Var;
-            this.l0.addView(yt3Var, n6f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 78.0f));
+            this.l0.addView(yt3Var, o6f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 78.0f));
         }
         return this.O0;
     }
@@ -852,7 +852,7 @@ public final class xnb implements tw7 {
             this.j1.setVisibility(8);
             this.j1.setImageDrawable(this.i1);
             this.j1.setAlpha(0.0f);
-            this.k0.addView(this.j1, 0, n6f.r(46, 56, 53));
+            this.k0.addView(this.j1, 0, o6f.r(46, 56, 53));
         }
         return this.j1;
     }
@@ -3138,7 +3138,7 @@ public final class xnb implements tw7 {
             r32Var.B = bc6Var;
             r32Var.k0();
         }
-        this.n.addView(this.N0, n6f.e(-1, -1, 119));
+        this.n.addView(this.N0, o6f.e(-1, -1, 119));
     }
 
     public final void t() {

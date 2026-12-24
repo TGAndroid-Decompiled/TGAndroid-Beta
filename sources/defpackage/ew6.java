@@ -17,7 +17,7 @@ public final class ew6 extends Binder implements gr5 {
         if (this.a.get() == null) {
             return;
         }
-        gic.e();
+        xhc.e();
     }
 
     @Override
@@ -25,7 +25,7 @@ public final class ew6 extends Binder implements gr5 {
         if (this.a.get() == null) {
             return;
         }
-        gic.e();
+        xhc.e();
     }
 
     @Override
@@ -33,7 +33,7 @@ public final class ew6 extends Binder implements gr5 {
         if (this.a.get() == null) {
             return;
         }
-        gic.e();
+        xhc.e();
     }
 
     @Override
@@ -48,7 +48,7 @@ public final class ew6 extends Binder implements gr5 {
                             parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
                             parcel.readInt();
                             if (weakReference.get() != null) {
-                                gic.e();
+                                xhc.e();
                                 return false;
                             }
                             break;
@@ -59,7 +59,7 @@ public final class ew6 extends Binder implements gr5 {
                         case 13:
                             parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
                             if (weakReference.get() != null) {
-                                gic.e();
+                                xhc.e();
                                 return false;
                             }
                             break;

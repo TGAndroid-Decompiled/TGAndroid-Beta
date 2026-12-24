@@ -178,7 +178,7 @@ public final class qk6 extends zg0 implements tw7, kq5, lq5 {
 
     public static void q() {
         try {
-            if (!haf.d("android.permission.ACCESS_COARSE_LOCATION") && !haf.d("android.permission.ACCESS_FINE_LOCATION")) {
+            if (!iaf.d("android.permission.ACCESS_COARSE_LOCATION") && !iaf.d("android.permission.ACCESS_FINE_LOCATION")) {
                 LocationSharingService.b();
             } else {
                 a.b.startService(new Intent(a.b, LocationSharingService.class));

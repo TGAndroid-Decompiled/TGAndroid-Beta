@@ -211,8 +211,8 @@ public final class jgb extends ai9 {
                         jp2Var.e = M4;
                         jp2Var.f = M5;
                         view.setBackground(jp2Var);
-                        bdf.a(view);
-                        frameLayout2.addView(view, n6f.e(56, 56, 17));
+                        cdf.a(view);
+                        frameLayout2.addView(view, o6f.e(56, 56, 17));
                         frameLayout = frameLayout2;
                     }
                 } else {

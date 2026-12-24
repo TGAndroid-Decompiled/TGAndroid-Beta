@@ -27,7 +27,7 @@ public final class ikd implements ph0 {
         } else {
             z = false;
         }
-        raf.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
+        saf.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
         reentrantLock.lock();
         try {
             if (nkdVar.k(0)) {

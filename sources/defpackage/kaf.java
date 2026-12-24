@@ -1,17 +1,16 @@
 package defpackage;
-public final class kaf implements m08 {
-    public static final kaf a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+public abstract class kaf {
+    public static yo8 a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 26 || !context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") || ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) != 0) {
+            return false;
         }
-        throw new ClassCastException();
+        return true;
     }
 }

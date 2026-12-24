@@ -44,7 +44,7 @@ public final class gg2 implements View.OnClickListener {
                         cvVar.setLayoutAnimation(null);
                         cvVar.setVerticalScrollBarEnabled(false);
                         r1c.l(cvVar, 21, p0c.u5, k0cVar);
-                        i22Var2.addView(cvVar, n6f.c(-1.0f, -1));
+                        i22Var2.addView(cvVar, o6f.c(-1.0f, -1));
                         i22Var2.a(cvVar);
                         cvVar.setOnScrollListener(new y(i22Var2, (byte) 18));
                         r32 r32Var = new r32(i22Var2, i22Var2.K, (byte) 0);

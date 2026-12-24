@@ -66,7 +66,7 @@ public final class q49 implements aqc, bqc {
                         nl3Var.addView(linearLayout);
                         linearLayout.setOrientation(1);
                         boolean z8 = true;
-                        M.r(nl3Var, n6f.o(-1, -2));
+                        M.r(nl3Var, o6f.o(-1, -2));
                         if (q8bVar.d().size() + 1 < pk7.u1(i6).n4.G.f()) {
                             c8 c8Var = new c8(0, x49Var3.c, x49Var3.getContext(), false, false);
                             c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
@@ -75,7 +75,7 @@ public final class q49 implements aqc, bqc {
                             c8Var.i(0.12f, i7);
                             c8Var.k(wi6.M0(2131750010, null), 2131231837, null);
                             c8Var.setOnClickListener(new p25(x49Var3, L, savedStarGift3, (byte) 17));
-                            linearLayout.addView(c8Var, n6f.o(-1, -2));
+                            linearLayout.addView(c8Var, o6f.o(-1, -2));
                         }
                         ArrayList d = q8bVar.d();
                         int size = d.size();
@@ -124,7 +124,7 @@ public final class q49 implements aqc, bqc {
                             LinearLayout linearLayout2 = linearLayout;
                             TL_stars.SavedStarGift savedStarGift4 = savedStarGift2;
                             c8Var2.setOnClickListener(new tc7(x49Var4, z6, tL_starGiftCollection, savedStarGift4, L, (byte) 1));
-                            linearLayout2.addView(c8Var2, n6f.o(-1, -2));
+                            linearLayout2.addView(c8Var2, o6f.o(-1, -2));
                             linearLayout = linearLayout2;
                             savedStarGift3 = savedStarGift4;
                             x49Var3 = x49Var4;

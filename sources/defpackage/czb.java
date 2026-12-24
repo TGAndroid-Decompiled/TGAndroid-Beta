@@ -22,7 +22,7 @@ public abstract class czb {
     public final tw3 A;
     public final Rect B;
     public bzb C;
-    public tef D;
+    public uef D;
     public bi9 E;
     public ViewGroup F;
     public Magnifier G;
@@ -428,9 +428,9 @@ public abstract class czb {
             this.C.c();
         }
         this.V = 0.0f;
-        tef tefVar = this.D;
-        if (tefVar != null) {
-            tefVar.a(false);
+        uef uefVar = this.D;
+        if (uefVar != null) {
+            uefVar.a(false);
         }
         this.s = -1;
         this.t = -1;

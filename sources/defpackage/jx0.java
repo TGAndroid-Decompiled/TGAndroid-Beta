@@ -52,7 +52,7 @@ public final class jx0 implements RequestDelegate {
                 bm.g3(new z76(i, tLObject));
                 return;
             case 7:
-                VoIPGroupNotification.a(i, tLObject, tL_error);
+                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 return;
             case 8:
                 if (tLObject instanceof TLRPC.TL_updates) {

@@ -46,7 +46,7 @@ public final class nb9 extends InputStream {
             }
             throw new ArrayIndexOutOfBoundsException();
         }
-        hed.f("buffer");
+        hed.e("buffer");
         return 0;
     }
 

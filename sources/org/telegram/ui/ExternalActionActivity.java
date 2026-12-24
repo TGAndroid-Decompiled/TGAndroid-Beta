@@ -318,11 +318,11 @@ public class ExternalActionActivity extends Activity implements pr5 {
             this.e = wa4Var;
             wa4Var.setOccupyStatusBar(false);
             this.e.P(p0c.q0());
-            relativeLayout.addView(this.e, n6f.w(-1, -1));
-            relativeLayout.addView(this.c.getView(), n6f.w(-1, -1));
+            relativeLayout.addView(this.e, o6f.w(-1, -1));
+            relativeLayout.addView(this.c.getView(), o6f.w(-1, -1));
             FrameLayout frameLayout = new FrameLayout(this);
             frameLayout.setBackgroundColor(2130706432);
-            relativeLayout.addView(frameLayout, n6f.w(-1, -1));
+            relativeLayout.addView(frameLayout, o6f.w(-1, -1));
             frameLayout.setOnTouchListener(new c7(this, (byte) 5));
             frameLayout.setOnClickListener(new f20((byte) 4));
             ActionBarLayout actionBarLayout = new ActionBarLayout(this, false);
@@ -337,19 +337,19 @@ public class ExternalActionActivity extends Activity implements pr5 {
             } else {
                 i = 700;
             }
-            relativeLayout.addView(view, n6f.w(530, i));
+            relativeLayout.addView(view, o6f.w(530, i));
             this.d.setFragmentStack(E);
             this.d.setDelegate(this);
             this.d.setDrawerLayoutContainer(this.f);
         } else {
             RelativeLayout relativeLayout2 = new RelativeLayout(this);
-            this.f.addView(relativeLayout2, n6f.c(-1.0f, -1));
+            this.f.addView(relativeLayout2, o6f.c(-1.0f, -1));
             wa4 wa4Var2 = new wa4(this, null, (byte) 1);
             this.e = wa4Var2;
             wa4Var2.setOccupyStatusBar(false);
             this.e.P(p0c.q0());
-            relativeLayout2.addView(this.e, n6f.w(-1, -1));
-            relativeLayout2.addView(this.c.getView(), n6f.w(-1, -1));
+            relativeLayout2.addView(this.e, o6f.w(-1, -1));
+            relativeLayout2.addView(this.c.getView(), o6f.w(-1, -1));
         }
         this.f.setParentActionBarLayout(this.c);
         this.c.setDrawerLayoutContainer(this.f);
@@ -357,7 +357,7 @@ public class ExternalActionActivity extends Activity implements pr5 {
         this.c.setDelegate(this);
         n98 n98Var = new n98(this);
         this.b = n98Var;
-        this.f.addView(n98Var, n6f.c(-1.0f, -1));
+        this.f.addView(n98Var, o6f.c(-1.0f, -1));
         xw7.e().k(xw7.s4, this);
         this.c.Y();
         ActionBarLayout actionBarLayout2 = this.d;

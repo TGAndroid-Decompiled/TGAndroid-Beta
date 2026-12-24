@@ -20,7 +20,7 @@ public final class kmd implements yg8 {
         if (status.b()) {
             BasePendingResult basePendingResult = this.a;
             TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            raf.j("Result has already been consumed.", !basePendingResult.j);
+            saf.j("Result has already been consumed.", !basePendingResult.j);
             try {
                 if (!basePendingResult.d.await(0L, timeUnit)) {
                     basePendingResult.e(Status.n);
@@ -28,7 +28,7 @@ public final class kmd implements yg8 {
             } catch (InterruptedException unused) {
                 basePendingResult.e(Status.f);
             }
-            raf.j("Result is not ready.", basePendingResult.g());
+            saf.j("Result is not ready.", basePendingResult.g());
             this.b.setResult(this.c.x(basePendingResult.j()));
             return;
         }

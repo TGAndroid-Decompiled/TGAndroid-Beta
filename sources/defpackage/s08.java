@@ -28,7 +28,7 @@ public final class s08 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         int remaining = byteBuffer.remaining();
         byte[] bArr = new byte[remaining];
         byteBuffer.asReadOnlyBuffer().get(bArr);

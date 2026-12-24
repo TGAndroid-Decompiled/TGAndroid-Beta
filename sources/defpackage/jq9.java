@@ -32,7 +32,7 @@ public final class jq9 extends FrameLayout implements h0c, pyb {
         g19 g19Var = new g19((byte) 2, context, this);
         this.b = g19Var;
         g19Var.setOnClickListener(new aw8(this, (byte) 13));
-        addView(g19Var, n6f.e(53, -1, 51));
+        addView(g19Var, o6f.e(53, -1, 51));
         wq9 wq9Var = new wq9(context, k0cVar);
         this.d = wq9Var;
         wq9Var.setAllowNewlines(false);
@@ -41,7 +41,7 @@ public final class jq9 extends FrameLayout implements h0c, pyb {
         wq9Var.setPadding(0, bm.M(14.0f), 0, bm.M(12.66f));
         wq9Var.setListener(new gq9(this));
         wq9Var.setDelegate(new gh9(this, (byte) 4));
-        addView(wq9Var, n6f.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
+        addView(wq9Var, o6f.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
         updateColors();
     }
 

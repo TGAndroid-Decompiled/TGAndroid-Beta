@@ -23,12 +23,12 @@ public final class wi extends LinearLayout {
         this.d = imageView;
         setOrientation(1);
         setGravity(17);
-        addView(imageView, n6f.o(-2, -2));
+        addView(imageView, o6f.o(-2, -2));
         r1c.X(textView, p0c.t6, k0cVar);
         textView.setGravity(17);
         textView.setTextSize(1, 17.0f);
         textView.setPadding(bm.M(40.0f), 0, bm.M(40.0f), bm.M(128.0f));
-        addView(textView, n6f.t(-2, -2, 17, 0, 24, 0, 0));
+        addView(textView, o6f.t(-2, -2, 17, 0, 24, 0, 0));
     }
 
     @Override

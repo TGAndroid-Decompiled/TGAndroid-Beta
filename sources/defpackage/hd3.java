@@ -42,9 +42,9 @@ public final class hd3 extends Handler {
                 } else {
                     iOException = new IOException(zz6Var.getCause());
                 }
-                klf klfVar = ((jd3) this.c).i;
+                llf llfVar = ((jd3) this.c).i;
                 int i2 = id3Var.e;
-                klfVar.getClass();
+                llfVar.getClass();
                 while (iOException != null) {
                     if (!(iOException instanceof p88) && !(iOException instanceof FileNotFoundException) && !(iOException instanceof hp5) && !(iOException instanceof xh6) && (!(iOException instanceof aa3) || ((aa3) iOException).a != 2008)) {
                         iOException = iOException.getCause();
@@ -120,9 +120,9 @@ public final class hd3 extends Handler {
                     rtd.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
                     yz6Var = e2;
                 }
-                klf klfVar = ((jd3) this.c).i;
+                llf llfVar = ((jd3) this.c).i;
                 long j = id3Var.a;
-                klfVar.getClass();
+                llfVar.getClass();
                 synchronized (this) {
                     if (!this.b) {
                         ((jd3) this.c).n.obtainMessage(message.what, Pair.create(id3Var.d, yz6Var)).sendToTarget();

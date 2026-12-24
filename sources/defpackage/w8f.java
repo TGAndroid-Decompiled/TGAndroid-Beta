@@ -1,17 +1,18 @@
 package defpackage;
-public final class w8f implements m08 {
-    public static final w8f a = new Object();
+public final class w8f {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public w8f(k8f k8fVar) {
+        this.a = k8fVar.a;
+        this.b = k8fVar.b;
+        this.c = k8fVar.c;
+        this.d = k8fVar.d;
+        this.e = k8fVar.e;
+        this.f = k8fVar.f;
     }
 }

@@ -18,11 +18,11 @@ public final class mk9 extends vv5 {
         while (true) {
             int i2 = j08Var.c;
             if (i < i2) {
-                uaf.j(i, i2);
+                vaf.j(i, i2);
                 j += j08Var.b[i];
                 i++;
             } else {
-                this.f = o4f.d(j);
+                this.f = p4f.d(j);
                 return;
             }
         }

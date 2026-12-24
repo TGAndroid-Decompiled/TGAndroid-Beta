@@ -603,7 +603,7 @@ public class PeerConnectionFactory {
                 this.audioProcessingFactory = audioProcessingFactory;
                 return this;
             }
-            hed.f("PeerConnectionFactory builder does not accept a null AudioProcessingFactory.");
+            hed.e("PeerConnectionFactory builder does not accept a null AudioProcessingFactory.");
             return null;
         }
 

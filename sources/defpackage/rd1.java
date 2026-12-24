@@ -183,7 +183,7 @@ public final class rd1 {
         this.f = runnable;
     }
 
-    public rd1(Context context, jna jnaVar, kif kifVar, hm8 hm8Var, cq6 cq6Var, kf3 kf3Var, f93 f93Var) {
+    public rd1(Context context, jna jnaVar, lif lifVar, hm8 hm8Var, cq6 cq6Var, kf3 kf3Var, f93 f93Var) {
         AtomicReference atomicReference = new AtomicReference();
         this.g = atomicReference;
         this.h = new AtomicReference(new TaskCompletionSource());
@@ -193,6 +193,6 @@ public final class rd1 {
         this.e = cq6Var;
         this.a = kf3Var;
         this.f = f93Var;
-        atomicReference.set(qof.o0(kifVar));
+        atomicReference.set(rof.o0(lifVar));
     }
 }

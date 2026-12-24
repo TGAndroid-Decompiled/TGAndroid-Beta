@@ -48,7 +48,7 @@ public final class lva {
         ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
         IconCompat iconCompat = this.h;
         if (iconCompat != null) {
-            intents.setIcon(d4f.a(iconCompat, this.a));
+            intents.setIcon(e4f.a(iconCompat, this.a));
         }
         if (!TextUtils.isEmpty(this.f)) {
             intents.setLongLabel(this.f);

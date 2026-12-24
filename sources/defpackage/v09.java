@@ -98,7 +98,7 @@ public final class v09 implements rh9 {
             en7 messagesStorage = this.c.getMessagesStorage();
             messagesStorage.a.b(new bl7(messagesStorage, (byte) 15));
             DictationLid.b();
-            c9f.a();
+            d9f.a();
             hqa.E(false);
             j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(pk7.e1().edit().remove("archivehint").remove("proximityhint"), "archivehint_l", "searchpostsnew", "speedhint", "gifhint"), "reminderhint", "soundHint", "themehint", "bganimationhint"), "filterhint", "n_0", "storyprvhint", "storyhint"), "storyhint2", "storydualhint", "storysvddualhint", "stories_camera"), "dualcam", "dualmatrix", "dual_available", "archivehint"), "askNotificationsAfter", "askNotificationsDuration", "viewoncehint", "voicepausehint"), "taptostorysoundhint", "nothanos", "voiceoncehint", "savedhint"), "savedsearchhint", "savedsearchtaghint", "newppsms", "monetizationadshint"), "seekSpeedHintShowed", "unsupport_video/av01", "statusgiftpage", "multistorieshint").remove("trimvoicehint").remove("taptostoryhighlighthint").apply();
             b3f.a();

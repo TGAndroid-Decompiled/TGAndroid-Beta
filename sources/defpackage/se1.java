@@ -65,14 +65,14 @@ public final class se1 {
             Iterator it = list.iterator();
             while (it.hasNext()) {
                 jqd jqdVar2 = (jqd) it.next();
-                raf.i(jqdVar2, "Additional SessionProvider must not be null.");
+                saf.i(jqdVar2, "Additional SessionProvider must not be null.");
                 String str = jqdVar2.b;
-                raf.g(str, "Category for SessionProvider must not be null or empty string.");
-                raf.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
+                saf.g(str, "Category for SessionProvider must not be null or empty string.");
+                saf.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
                 hashMap.put(str, jqdVar2.c);
             }
         }
-        ve1Var.G = new qff(1);
+        ve1Var.G = new rff(1);
         try {
             rqd a = ypd.a(context, ve1Var, vvdVar, hashMap);
             this.b = a;
@@ -109,7 +109,7 @@ public final class se1 {
                     T2.recycle();
                     fla flaVar = new fla(ttdVar, context);
                     this.c = flaVar;
-                    raf.g("PrecacheManager", "The log tag cannot be null or empty.");
+                    saf.g("PrecacheManager", "The log tag cannot be null or empty.");
                     dxd dxdVar = this.j;
                     if (dxdVar != null) {
                         dxdVar.f = flaVar;
@@ -127,7 +127,7 @@ public final class se1 {
                         pvfVar2 = pvfVar;
                     }
                     s7e s7eVar = new s7e(context, pvfVar2);
-                    raf.g("BaseNetUtils", "The log tag cannot be null or empty.");
+                    saf.g("BaseNetUtils", "The log tag cannot be null or empty.");
                     ConnectivityManager connectivityManager = s7eVar.c;
                     s7e.j.b("Start monitoring connectivity changes", new Object[0]);
                     if (!s7eVar.f && connectivityManager != null && td.b(s7eVar.g, "android.permission.ACCESS_NETWORK_STATE") == 0) {
@@ -155,13 +155,13 @@ public final class se1 {
                             xtd.f.b(ho4.n(unmodifiableList.size(), "SetRouteDiscovery for ", " IDs"), new Object[0]);
                             LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
                             for (String str2 : unmodifiableList) {
-                                linkedHashSet.add(wkf.a(str2));
+                                linkedHashSet.add(xkf.a(str2));
                             }
                             xtd.f.b("resetting routes. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(xtdVar.c.keySet())), new Object[0]);
                             HashMap hashMap2 = new HashMap();
                             synchronized (xtdVar.c) {
                                 for (String str3 : linkedHashSet) {
-                                    otd otdVar = (otd) xtdVar.c.get(wkf.a(str3));
+                                    otd otdVar = (otd) xtdVar.c.get(xkf.a(str3));
                                     if (otdVar != null) {
                                         hashMap2.put(str3, otdVar);
                                     }
@@ -202,7 +202,7 @@ public final class se1 {
     }
 
     public static se1 c(Context context) {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (n == null) {
             synchronized (m) {
                 if (n == null) {
@@ -240,7 +240,7 @@ public final class se1 {
     }
 
     public final m37 a() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         try {
             hqd hqdVar = (hqd) this.b;
             Parcel T = hqdVar.T(hqdVar.R(), 1);
@@ -253,7 +253,7 @@ public final class se1 {
     }
 
     public final fla b() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         return this.c;
     }
 }

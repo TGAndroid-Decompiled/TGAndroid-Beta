@@ -14,9 +14,9 @@ public final class ji0 extends ic3 {
 
     public final boolean h(ic3 ic3Var) {
         ByteBuffer byteBuffer;
-        uaf.f(!ic3Var.getFlag(1073741824));
-        uaf.f(!ic3Var.hasSupplementalData());
-        uaf.f(!ic3Var.isEndOfStream());
+        vaf.f(!ic3Var.getFlag(1073741824));
+        vaf.f(!ic3Var.hasSupplementalData());
+        vaf.f(!ic3Var.isEndOfStream());
         if (i()) {
             if (this.s < this.w) {
                 ByteBuffer byteBuffer2 = ic3Var.c;

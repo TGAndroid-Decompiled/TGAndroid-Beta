@@ -224,8 +224,8 @@ public final class uv2 implements aqc, rx3, jg3, ct2, Continuation, qh9, OnSucce
             String str15 = a2.f;
             String str16 = a2.g;
             String d = ws5Var.d();
-            kif kifVar = new kif((byte) 27);
-            hm8 hm8Var = new hm8(kifVar, (byte) 17);
+            lif lifVar = new lif((byte) 27);
+            hm8 hm8Var = new hm8(lifVar, (byte) 17);
             cq6 cq6Var = new cq6((eh4) obj);
             Locale locale = Locale.US;
             kf3 kf3Var = new kf3(ho4.x("https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/", str13, "/settings"), gxfVar);
@@ -276,7 +276,7 @@ public final class uv2 implements aqc, rx3, jg3, ct2, Continuation, qh9, OnSucce
             } else {
                 i4 = i2;
             }
-            rd1 rd1Var = new rd1(context, new jna(str13, p, replaceAll2, replaceAll3, ws5Var, str6, str16, str15, xu2.e(i4)), kifVar, hm8Var, cq6Var, kf3Var, f93Var);
+            rd1 rd1Var = new rd1(context, new jna(str13, p, replaceAll2, replaceAll3, ws5Var, str6, str16, str15, xu2.e(i4)), lifVar, hm8Var, cq6Var, kf3Var, f93Var);
             AtomicReference atomicReference = (AtomicReference) rd1Var.h;
             AtomicReference atomicReference2 = (AtomicReference) rd1Var.g;
             if (((Context) rd1Var.b).getSharedPreferences("com.google.firebase.crashlytics", 0).getString("existing_instance_identifier", "").equals(((jna) rd1Var.c).f) && (b = rd1Var.b(i2)) != null) {

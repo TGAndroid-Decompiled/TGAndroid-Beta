@@ -13,8 +13,8 @@ public final class dtb extends BroadcastReceiver {
     public Context b;
     public Object c;
 
-    public dtb(hif hifVar) {
-        this.c = hifVar;
+    public dtb(iif iifVar) {
+        this.c = iifVar;
     }
 
     public final void a() {
@@ -65,7 +65,7 @@ public final class dtb extends BroadcastReceiver {
                     str = data.getSchemeSpecificPart();
                 }
                 if ("com.google.android.gms".equals(str)) {
-                    ((hif) this.c).a();
+                    ((iif) this.c).a();
                     b();
                     return;
                 }

@@ -133,7 +133,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
         this.E = new ArrayList();
         this.s = new x4c();
         this.w = new v4c();
-        uaf.p(eg3Var.a == null);
+        vaf.p(eg3Var.a == null);
         eg3Var.a = this;
         eg3Var.b = bd3Var;
         eg3Var.g = eg3Var.f;
@@ -402,10 +402,10 @@ public final class y94 implements Handler.Callback, g17, ksc {
                     aq8Var2.a.b(aq8Var2.b.a);
                     int min = Math.min(this.p0, this.E.size());
                     if (min > 0 && this.E.get(min - 1) != null) {
-                        gic.e();
+                        xhc.e();
                         return;
                     } else if (min < this.E.size() && this.E.get(min) != null) {
-                        gic.e();
+                        xhc.e();
                         return;
                     } else {
                         this.p0 = min;
@@ -540,7 +540,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
             } else {
                 z = true;
             }
-            uaf.f(z);
+            vaf.f(z);
             di6Var.b = f2;
             long j2 = this.e0;
             if (j2 < 0 && j2 != -9223372036854775807L) {
@@ -548,13 +548,13 @@ public final class y94 implements Handler.Callback, g17, ksc {
             } else {
                 z2 = true;
             }
-            uaf.f(z2);
+            vaf.f(z2);
             di6Var.c = j2;
             ei6 ei6Var = new ei6(di6Var);
             if (i17Var4.m == null) {
                 z3 = true;
             }
-            uaf.p(z3);
+            vaf.p(z3);
             i17Var4.a.t(ei6Var);
         }
         x0();
@@ -656,7 +656,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
                 } else {
                     z = true;
                 }
-                uaf.f(z);
+                vaf.f(z);
                 di6Var.b = f;
                 long j2 = this.e0;
                 if (j2 < 0 && j2 != -9223372036854775807L) {
@@ -664,13 +664,13 @@ public final class y94 implements Handler.Callback, g17, ksc {
                 } else {
                     z2 = true;
                 }
-                uaf.f(z2);
+                vaf.f(z2);
                 di6Var.c = j2;
                 ei6 ei6Var = new ei6(di6Var);
                 if (i17Var.m != null) {
                     z3 = false;
                 }
-                uaf.p(z3);
+                vaf.p(z3);
                 ht6Var.t(ei6Var);
             }
         }
@@ -712,7 +712,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
                 }
                 Locale locale = Locale.US;
                 aq8 aq8Var3 = this.Y;
-                uaf.o(String.format(locale, "periodUid %s not found in timeline %s with size %d triggered by msg %d", aq8Var3.b.a, aq8Var3.a.getClass().getName(), Integer.valueOf(this.Y.a.o()), Integer.valueOf(i)), z2);
+                vaf.o(String.format(locale, "periodUid %s not found in timeline %s with size %d triggered by msg %d", aq8Var3.b.a, aq8Var3.a.getClass().getName(), Integer.valueOf(this.Y.a.o()), Integer.valueOf(i)), z2);
             }
             v94 v94Var2 = this.Z;
             o94 o94Var = this.G.b;
@@ -774,7 +774,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         s77Var.k = tvaVar;
         if (i != i2 && i != i3) {
             int min = Math.min(i, i3);
@@ -809,7 +809,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
         } else {
             z = true;
         }
-        uaf.o("Players that share the same LoadControl must share the same playback thread. See ExoPlayer.Builder.setPlaybackLooper(Looper).", z);
+        vaf.o("Players that share the same LoadControl must share the same playback thread. See ExoPlayer.Builder.setPlaybackLooper(Looper).", z);
         we3Var.p = id;
         vq8 vq8Var = this.L;
         ve3 ve3Var = (ve3) concurrentHashMap.get(vq8Var);
@@ -844,7 +844,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
         A0(this.Q.c(aq8Var.e, z2), aq8Var.n, aq8Var.m, z2);
         s77 s77Var = this.I;
         ArrayList arrayList = s77Var.c;
-        uaf.p(!s77Var.l);
+        vaf.p(!s77Var.l);
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
             r77 r77Var = (r77) arrayList.get(i3);
             s77Var.e(r77Var);
@@ -880,7 +880,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
             k10Var.b(0);
             eg3 eg3Var = this.d;
             if (eg3Var.h != null) {
-                uaf.o("DefaultTrackSelector is accessed on the wrong thread.", Thread.currentThread().equals(eg3Var.h));
+                vaf.o("DefaultTrackSelector is accessed on the wrong thread.", Thread.currentThread().equals(eg3Var.h));
             }
             if (Build.VERSION.SDK_INT >= 32 && (d0bVar = eg3Var.i) != null) {
                 d0bVar.e();
@@ -911,7 +911,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
             ei0Var2.t();
             ol9Var.e = false;
             ei0 ei0Var3 = ol9Var.c;
@@ -919,7 +919,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
                 if (ei0Var3.n != 0) {
                     z2 = false;
                 }
-                uaf.p(z2);
+                vaf.p(z2);
                 ei0Var3.t();
                 ol9Var.f = false;
             }
@@ -934,7 +934,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
         if (i < 0 || i > i2 || i2 > s77Var.c.size()) {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         s77Var.k = tvaVar;
         s77Var.f(i, i2);
         u(s77Var.b(), false);
@@ -1099,7 +1099,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
                 }
                 k17Var.s(i17Var2);
                 i17Var2.p = 1000000000000L;
-                uaf.p(!z());
+                vaf.p(!z());
                 k(this.H.d().e(), new boolean[this.a.length]);
                 a0(i17Var2);
             }
@@ -1653,7 +1653,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
                         }
                         k17Var.a();
                     }
-                    uaf.k(i17Var);
+                    vaf.k(i17Var);
                     E(message.what);
                     j17 j17Var = i17Var.g;
                     f77 f77Var2 = j17Var.a;
@@ -1794,7 +1794,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
                 } else {
                     z6 = false;
                 }
-                uaf.p(z6);
+                vaf.p(z6);
                 ei0Var2.d = nl9Var;
                 ei0Var2.H = f77Var;
                 ei0Var2.n = (byte) 1;
@@ -1809,7 +1809,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
                 } else {
                     z5 = false;
                 }
-                uaf.p(z5);
+                vaf.p(z5);
                 ei0Var.d = nl9Var;
                 ei0Var.H = f77Var;
                 ei0Var.n = (byte) 1;
@@ -1846,7 +1846,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
         ol9[] ol9VarArr;
         y94 y94Var;
         long j2;
-        uaf.p(!z());
+        vaf.p(!z());
         i17 d = this.H.d();
         bs6 bs6Var = d.o;
         int i = 0;
@@ -2177,7 +2177,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
             y0(i17Var2.g.a, i17Var2.o);
             if (i17Var2 == k17Var.i) {
                 Q(i17Var2.g.b, true);
-                uaf.p(!z());
+                vaf.p(!z());
                 k(k17Var.d().e(), new boolean[this.a.length]);
                 a0(i17Var2);
                 aq8 aq8Var2 = this.Y;
@@ -2205,7 +2205,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
             }
         }
         if (i17Var != null) {
-            uaf.p(!i17Var.e);
+            vaf.p(!i17Var.e);
             float f2 = xe3Var.f().a;
             aq8 aq8Var3 = this.Y;
             i17Var.f(f2, aq8Var3.a, aq8Var3.l);
@@ -2406,7 +2406,7 @@ public final class y94 implements Handler.Callback, g17, ksc {
                 } else {
                     z3 = false;
                 }
-                uaf.f(z3);
+                vaf.f(z3);
             } else {
                 v94Var.a = true;
                 v94Var.d = true;
@@ -2457,11 +2457,11 @@ public final class y94 implements Handler.Callback, g17, ksc {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         if (list.size() != i2 - i) {
             z2 = false;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         for (int i3 = i; i3 < i2; i3++) {
             ((r77) arrayList.get(i3)).a.t((p07) list.get(i3 - i));
         }

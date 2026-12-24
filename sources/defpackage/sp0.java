@@ -202,7 +202,7 @@ public final class sp0 extends s75 implements tw7 {
         } else {
             f = 110.0f;
         }
-        frameLayout.addView(view, n6f.d(-1, f, 0, 8.0f, 46.0f, 8.0f, 33.0f));
+        frameLayout.addView(view, o6f.d(-1, f, 0, 8.0f, 46.0f, 8.0f, 33.0f));
         j0(M0, W2, frameLayout, new pp0(this, getParentActivity()));
     }
 
@@ -337,8 +337,8 @@ public final class sp0 extends s75 implements tw7 {
         LinearLayout linearLayout = new LinearLayout(parentActivity);
         this.i0 = linearLayout;
         linearLayout.setOrientation(1);
-        this.i0.addView(new mp0(parentActivity), n6f.t(100, 100, 17, 0, 120, 0, 0));
-        ((ViewGroup) this.fragmentView).addView(this.i0, n6f.e(-1, -2, 17));
+        this.i0.addView(new mp0(parentActivity), o6f.t(100, 100, 17, 0, 120, 0, 0));
+        ((ViewGroup) this.fragmentView).addView(this.i0, o6f.e(-1, -2, 17));
         this.i0.setAlpha(0.0f);
         TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.U;
         LinearLayout linearLayout2 = this.i0;

@@ -52,7 +52,7 @@ public abstract class wc0 extends FrameLayout {
         vc0Var.getImageReceiver().M(1);
         vc0Var.getImageReceiver().S0 = true;
         setClipChildren(false);
-        addView(vc0Var, n6f.e(70, 70, 17));
+        addView(vc0Var, o6f.e(70, 70, 17));
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {

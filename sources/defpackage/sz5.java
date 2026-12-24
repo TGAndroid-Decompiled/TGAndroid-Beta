@@ -275,7 +275,7 @@ public final class sz5 implements Runnable {
                         if (sb.length() > 0) {
                             sb.append(',');
                         }
-                        sb.append(xef.c(intValue));
+                        sb.append(yef.c(intValue));
                     }
                     Log.i("tmessages", "DEBUG_THEME keys on screen (" + r.size() + "): " + ((Object) sb));
                     return;

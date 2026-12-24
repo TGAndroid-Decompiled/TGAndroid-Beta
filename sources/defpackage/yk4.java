@@ -69,7 +69,7 @@ public final class yk4 extends ry0 implements tw7 {
         r1c.l(cvVar, 21, p0c.u5, null);
         cvVar.setOnScrollListener(new zq2(this, (byte) 13));
         cvVar.setOnItemClickListener(new wk4(this, (byte) 0));
-        this.b.addView(cvVar, n6f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
+        this.b.addView(cvVar, o6f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
         TextView textView = new TextView(parentActivity);
         this.k1 = textView;
         textView.setLines(1);
@@ -83,7 +83,7 @@ public final class yk4 extends ry0 implements tw7 {
         textView.setGravity(16);
         textView.setText(wi6.M0(2131750749, null));
         textView.setTypeface(bm.o());
-        this.b.addView(textView, n6f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
+        this.b.addView(textView, o6f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
         xw7.e().b(this, xw7.q4);
     }
 

@@ -28,7 +28,7 @@ public final class ec4 extends FrameLayout {
             mf0 mf0Var = new mf0(context);
             this.a = mf0Var;
             mf0Var.setRoundRadius((int) (bm.M(65.0f) / 2.0f));
-            addView(mf0Var, n6f.d(65, 65.0f, 1, 0.0f, 32.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.d(65, 65.0f, 1, 0.0f, 32.0f, 0.0f, 0.0f));
             TLRPC.User f = znc.h(znc.t0).f();
             ad0 ad0Var = new ad0((k0c) null);
             ad0Var.q(f);
@@ -36,7 +36,7 @@ public final class ec4 extends FrameLayout {
             TextView textView = new TextView(context);
             xu2.r(textView, 1, 20.0f);
             vu8.y(textView, p0c.A6, k0cVar, null, 2131743282);
-            addView(textView, n6f.d(-2, -2.0f, 1, 0.0f, 111.0f, 0.0f, 0.0f));
+            addView(textView, o6f.d(-2, -2.0f, 1, 0.0f, 111.0f, 0.0f, 0.0f));
             u75Var.m = true;
             u75Var.a = true;
             u75Var.d(p0c.v0(null, p0c.vk, false), p0c.v0(null, p0c.uk, false), 0, 0);
@@ -47,7 +47,7 @@ public final class ec4 extends FrameLayout {
             paint.setStrokeWidth(bm.O(3.3f));
         } else if (z) {
             yb ybVar = new yb(context, (byte) 2);
-            addView(ybVar, n6f.e(-1, 190, 55));
+            addView(ybVar, o6f.e(-1, 190, 55));
             dc4 dc4Var = new dc4(context, 1, 1, (byte) 0);
             dc4Var.setStarParticlesView(ybVar);
             Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
@@ -59,19 +59,19 @@ public final class ec4 extends FrameLayout {
             ex4Var.z = i;
             ex4Var.A = p0c.uk;
             ex4Var.b();
-            addView(dc4Var, n6f.e(160, 160, 1));
+            addView(dc4Var, o6f.e(160, 160, 1));
             dc4Var.m(100L);
             TextView textView2 = new TextView(context);
             textView2.setTextSize(1, 20.0f);
             textView2.setTypeface(bm.o());
             vu8.y(textView2, p0c.A6, k0cVar, null, 2131743729);
             textView2.setGravity(17);
-            addView(textView2, n6f.d(-2, -2.0f, 1, 33.0f, 150.0f, 33.0f, 0.0f));
+            addView(textView2, o6f.d(-2, -2.0f, 1, 33.0f, 150.0f, 33.0f, 0.0f));
             TextView textView3 = new TextView(context);
             textView3.setTextSize(1, 14.0f);
             vu8.y(textView3, p0c.t6, k0cVar, null, 2131743725);
             textView3.setGravity(17);
-            addView(textView3, n6f.d(-2, -2.0f, 1, 33.0f, 183.0f, 33.0f, 20.0f));
+            addView(textView3, o6f.d(-2, -2.0f, 1, 33.0f, 183.0f, 33.0f, 20.0f));
         }
     }
 

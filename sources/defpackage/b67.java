@@ -20,7 +20,7 @@ public final class b67 {
             vi6.i("packageName should be nonempty");
             throw null;
         }
-        hed.f("package shouldn't be null");
+        hed.e("package shouldn't be null");
         throw null;
     }
 

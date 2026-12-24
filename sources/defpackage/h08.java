@@ -181,29 +181,29 @@ public abstract class h08 {
             TLRPC.User f = znc.h(iArr[0]).f();
             ad0Var.q(f);
             mf0Var.g(f, ad0Var);
-            frameLayout3.addView(mf0Var, n6f.e(28, 28, 115));
+            frameLayout3.addView(mf0Var, o6f.e(28, 28, 115));
             ImageView imageView = new ImageView(context);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             int i4 = p0c.l5;
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
             r1c.s(imageView, i4, resourceProvider, mode);
             imageView.setImageResource(2131230876);
-            frameLayout3.addView(imageView, n6f.d(18, 18.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
-            frameLayout2.addView(frameLayout3, n6f.e(52, 28, 17));
+            frameLayout3.addView(imageView, o6f.d(18, 18.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+            frameLayout2.addView(frameLayout3, o6f.e(52, 28, 17));
             frameLayout2.setPadding(bm.M(8.0f), bm.M(4.0f), bm.M(8.0f), 0);
-            frameLayout.addView(frameLayout2, n6f.q(-2, -2, 0.0f, 51, 6, 4, 6, 0));
-            bdf.a(frameLayout2);
+            frameLayout.addView(frameLayout2, o6f.q(-2, -2, 0.0f, 51, 6, 4, 6, 0));
+            cdf.a(frameLayout2);
             if (arrayList2.size() <= 1 || tLMethod_messages_requestUrlAuth.peer != null) {
                 frameLayout2.setVisibility(8);
             }
             LinearLayout i5 = nu9.i(context, 1);
-            frameLayout.addView(i5, n6f.e(-1, -1, 119));
+            frameLayout.addView(i5, o6f.e(-1, -1, 119));
             mf0 mf0Var2 = new mf0(context);
             mf0Var2.setRoundRadius(bm.M(40.0f));
             ad0 ad0Var2 = new ad0((k0c) null);
             ad0Var2.q(tL_urlAuthResultRequest2.bot);
             mf0Var2.g(tL_urlAuthResultRequest2.bot, ad0Var2);
-            i5.addView(mf0Var2, n6f.t(80, 80, 49, 0, 21, 0, 16));
+            i5.addView(mf0Var2, o6f.t(80, 80, 49, 0, 21, 0, 16));
             if (tL_urlAuthResultRequest2.is_app) {
                 if (TextUtils.isEmpty(tL_urlAuthResultRequest2.verified_app_name)) {
                     k0cVar = null;
@@ -218,15 +218,15 @@ public abstract class h08 {
             }
             final String str6 = str3;
             int i6 = p0c.d5;
-            TextView b = sef.b(context, 20.0f, i6, true, k0cVar);
+            TextView b = tef.b(context, 20.0f, i6, true, k0cVar);
             b.setGravity(17);
             ArrayList arrayList3 = arrayList2;
             b.setText(bm.Q2(wi6.a0(null, null, 2131753100, str6), p0c.xi, T5.getResourceProvider(), null, false));
-            i5.addView(b, n6f.s(-1, -2, 49, 32.0f, 0.0f, 32.0f, 9.66f));
-            TextView b2 = sef.b(context, 14.0f, i6, false, null);
+            i5.addView(b, o6f.s(-1, -2, 49, 32.0f, 0.0f, 32.0f, 9.66f));
+            TextView b2 = tef.b(context, 14.0f, i6, false, null);
             b2.setGravity(17);
             b2.setText(bm.W2(wi6.M0(z7 ? 2131753121 : z6 ? 2131753119 : 2131753101, null)));
-            i5.addView(b2, n6f.t(-1, -2, 49, 32, 0, 32, 24));
+            i5.addView(b2, o6f.t(-1, -2, 49, 32, 0, 32, 24));
             if (TextUtils.isEmpty(tL_urlAuthResultRequest2.platform) && TextUtils.isEmpty(tL_urlAuthResultRequest2.browser) && TextUtils.isEmpty(tL_urlAuthResultRequest2.region) && TextUtils.isEmpty(tL_urlAuthResultRequest2.ip)) {
                 z3 = z7;
             } else {
@@ -240,7 +240,7 @@ public abstract class h08 {
                 n1c M4 = r1c.M(i7);
                 linearLayout.setBackground(b0);
                 r1c.j(linearLayout, b0, M4, null, resourceProvider);
-                i5.addView(linearLayout, n6f.t(-1, -2, 55, 9, -3, 9, -3));
+                i5.addView(linearLayout, o6f.t(-1, -2, 55, 9, -3, 9, -3));
                 if (TextUtils.isEmpty(tL_urlAuthResultRequest2.platform) && TextUtils.isEmpty(tL_urlAuthResultRequest2.browser)) {
                     z3 = z7;
                 } else {
@@ -248,18 +248,18 @@ public abstract class h08 {
                     ImageView imageView2 = new ImageView(context);
                     imageView2.setImageResource(2131232037);
                     r1c.s(imageView2, i6, resourceProvider, mode);
-                    i8.addView(imageView2, n6f.t(24, 24, 19, 17, 0, 20, 0));
+                    i8.addView(imageView2, o6f.t(24, 24, 19, 17, 0, 20, 0));
                     LinearLayout linearLayout2 = new LinearLayout(context);
                     linearLayout2.setOrientation(1);
-                    i8.addView(linearLayout2, n6f.s(-1, -2, 55, 0.0f, 10.66f, 20.0f, 11.0f));
-                    TextView b3 = sef.b(context, 16.0f, i6, false, null);
+                    i8.addView(linearLayout2, o6f.s(-1, -2, 55, 0.0f, 10.66f, 20.0f, 11.0f));
+                    TextView b3 = tef.b(context, 16.0f, i6, false, null);
                     b3.setText(TextUtils.isEmpty(tL_urlAuthResultRequest2.platform) ? "—" : tL_urlAuthResultRequest2.platform);
-                    linearLayout2.addView(b3, n6f.s(-1, -2, 55, 0.0f, 0.0f, 0.0f, 4.33f));
-                    TextView b4 = sef.b(context, 13.0f, p0c.s6, false, null);
+                    linearLayout2.addView(b3, o6f.s(-1, -2, 55, 0.0f, 0.0f, 0.0f, 4.33f));
+                    TextView b4 = tef.b(context, 13.0f, p0c.s6, false, null);
                     b4.setText(TextUtils.isEmpty(tL_urlAuthResultRequest2.browser) ? "—" : tL_urlAuthResultRequest2.browser);
                     z3 = z7;
-                    linearLayout2.addView(b4, n6f.r(-1, -2, 55));
-                    linearLayout.addView(i8, n6f.o(-1, -2));
+                    linearLayout2.addView(b4, o6f.r(-1, -2, 55));
+                    linearLayout.addView(i8, o6f.o(-1, -2));
                 }
                 if (TextUtils.isEmpty(tL_urlAuthResultRequest2.region) && TextUtils.isEmpty(tL_urlAuthResultRequest2.ip)) {
                     r9 = 0;
@@ -269,23 +269,23 @@ public abstract class h08 {
                     ImageView imageView3 = new ImageView(context);
                     imageView3.setImageResource(2131232043);
                     r1c.s(imageView3, i6, resourceProvider, mode);
-                    i9.addView(imageView3, n6f.t(24, 24, 19, 17, 0, 20, 0));
+                    i9.addView(imageView3, o6f.t(24, 24, 19, 17, 0, 20, 0));
                     LinearLayout linearLayout3 = new LinearLayout(context);
                     linearLayout3.setOrientation(1);
-                    i9.addView(linearLayout3, n6f.s(-1, -2, 55, 0.0f, 10.66f, 20.0f, 11.0f));
-                    TextView b5 = sef.b(context, 16.0f, i6, false, null);
+                    i9.addView(linearLayout3, o6f.s(-1, -2, 55, 0.0f, 10.66f, 20.0f, 11.0f));
+                    TextView b5 = tef.b(context, 16.0f, i6, false, null);
                     b5.setText(TextUtils.isEmpty(tL_urlAuthResultRequest2.region) ? "—" : tL_urlAuthResultRequest2.region);
-                    linearLayout3.addView(b5, n6f.s(-1, -2, 55, 0.0f, 0.0f, 0.0f, 4.33f));
+                    linearLayout3.addView(b5, o6f.s(-1, -2, 55, 0.0f, 0.0f, 0.0f, 4.33f));
                     r9 = 0;
                     z4 = false;
-                    TextView b6 = sef.b(context, 13.0f, p0c.s6, false, null);
+                    TextView b6 = tef.b(context, 13.0f, p0c.s6, false, null);
                     b6.setText(TextUtils.isEmpty(tL_urlAuthResultRequest2.ip) ? "—" : wi6.a0(null, null, 2131753120, tL_urlAuthResultRequest2.ip));
-                    linearLayout3.addView(b6, n6f.r(-1, -2, 55));
-                    linearLayout.addView(i9, n6f.o(-1, -2));
+                    linearLayout3.addView(b6, o6f.r(-1, -2, 55));
+                    linearLayout.addView(i9, o6f.o(-1, -2));
                 }
-                TextView b7 = sef.b(context, 14.0f, p0c.s6, z4, r9);
+                TextView b7 = tef.b(context, 14.0f, p0c.s6, z4, r9);
                 b7.setText(wi6.M0(2131753118, r9));
-                i5.addView(b7, n6f.t(-1, -2, 55, 22, 5, 22, 20));
+                i5.addView(b7, o6f.t(-1, -2, 55, 22, 5, 22, 20));
             }
             if (tL_urlAuthResultRequest2.request_write_access) {
                 FrameLayout frameLayout4 = new FrameLayout(context);
@@ -305,11 +305,11 @@ public abstract class h08 {
                 kxbVar2.setBackground(X);
                 r1c.j(kxbVar2, X, M7, M8, resourceProvider);
                 kxbVar2.setOnClickListener(new v17(kxbVar2, (byte) 5));
-                frameLayout4.addView(kxbVar2, n6f.e(-1, -1, 119));
-                i5.addView(frameLayout4, n6f.t(-1, -2, 7, 9, -3, 9, -3));
-                TextView b8 = sef.b(context, 14.0f, p0c.s6, false, null);
+                frameLayout4.addView(kxbVar2, o6f.e(-1, -1, 119));
+                i5.addView(frameLayout4, o6f.t(-1, -2, 7, 9, -3, 9, -3));
+                TextView b8 = tef.b(context, 14.0f, p0c.s6, false, null);
                 b8.setText(wi6.a0(null, null, 2131753122, moc.r(tL_urlAuthResultRequest2.bot)));
-                i5.addView(b8, n6f.t(-1, -2, 55, 22, 6, 22, 20));
+                i5.addView(b8, o6f.t(-1, -2, 55, 22, 6, 22, 20));
                 kxbVar = kxbVar2;
             } else {
                 kxbVar = null;
@@ -329,12 +329,12 @@ public abstract class h08 {
                 str4 = null;
             }
             l61Var3.setText(wi6.M0(2131751560, str4));
-            i12.addView(l61Var3, n6f.q(-1, 48, 1.0f, 119, 0, 0, 5, 0));
+            i12.addView(l61Var3, o6f.q(-1, 48, 1.0f, 119, 0, 0, 5, 0));
             l61 l61Var4 = new l61(T5.getResourceProvider(), context, true);
             l61Var4.setRoundRadius(24);
             l61Var4.setText(wi6.M0(2131753111, null));
-            i12.addView(l61Var4, n6f.q(-1, 48, 1.0f, 119, 5, 0, 0, 0));
-            i5.addView(i12, n6f.t(-1, -2, 7, 12, 12, 12, 8));
+            i12.addView(l61Var4, o6f.q(-1, 48, 1.0f, 119, 5, 0, 0, 0));
+            i5.addView(i12, o6f.t(-1, -2, 7, 12, 12, 12, 8));
             g.x0 = new g08(l61Var4);
             boolean[] zArr = {false};
             ry0[] ry0VarArr = {null};
@@ -472,12 +472,12 @@ public abstract class h08 {
         textView.setGravity(17);
         textView.setTextSize(1, 18.0f);
         r1c.X(textView, p0c.A6, k0cVar);
-        i5.addView(textView, n6f.t(-1, -2, 1, 0, 25, 0, 19));
+        i5.addView(textView, o6f.t(-1, -2, 1, 0, 25, 0, 19));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(17);
         linearLayout.setPadding(0, bm.M(19.0f), 0, bm.M(19.0f));
-        i5.addView(linearLayout, n6f.t(-1, -2, 1, 0, 0, 0, 0));
+        i5.addView(linearLayout, o6f.t(-1, -2, 1, 0, 0, 0, 0));
         if (ConnectionsManager.getInstance(i).isTestBackend()) {
             i2 = 0;
             while (i2 < 4) {
@@ -514,14 +514,14 @@ public abstract class h08 {
             mf0Var.getImageReceiver().d = i2;
             mf0Var.k(null, null, null, null, jc1Var, null);
             xw7.i(mf0Var);
-            frameLayout.addView(mf0Var, n6f.e(40, 40, 17));
+            frameLayout.addView(mf0Var, o6f.e(40, 40, 17));
             if (i8 == 0) {
                 i4 = 0;
             } else {
                 i4 = 24;
             }
-            linearLayout.addView(frameLayout, n6f.t(70, 70, 16, i4, 0, 0, 0));
-            bdf.a(frameLayout);
+            linearLayout.addView(frameLayout, o6f.t(70, 70, 16, i4, 0, 0, 0));
+            cdf.a(frameLayout);
             frameLayout.setOnClickListener(new p25(ry0VarArr, cqcVar, str2, (byte) 10));
             i6 = i8 + 1;
             g = ry0Var;
@@ -541,7 +541,7 @@ public abstract class h08 {
         textView2.setTextSize(1, 12.0f);
         r1c.X(textView2, p0c.s6, k0cVar);
         textView2.setText(bm.Q2(wi6.a0(null, null, 2131753110, str), p0c.xi, null, null, false));
-        i5.addView(textView2, n6f.t(-1, -2, 1, 0, 23, 0, 11));
+        i5.addView(textView2, o6f.t(-1, -2, 1, 0, 23, 0, 11));
         l61 i9 = m0c.i(24, k0cVar, context, true);
         if (z) {
             i9.e();
@@ -557,7 +557,7 @@ public abstract class h08 {
             }
             i9.setText(wi6.M0(2131751560, null));
         }
-        i5.addView(i9, n6f.t(-1, 48, 7, 12, 12, 12, 12));
+        i5.addView(i9, o6f.t(-1, 48, 7, 12, 12, 12, 12));
         i9.setOnClickListener(new p25(i9, ry0VarArr, runnable, (byte) 11));
         ry0Var2.show();
         ry0VarArr[0] = ry0Var2;

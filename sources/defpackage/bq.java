@@ -283,17 +283,17 @@ public final class bq extends pp implements n97, LayoutInflater.Factory2 {
             resources.updateConfiguration(configuration3, null);
             if (i6 < 26 && i6 < 28) {
                 if (i6 >= 24) {
-                    if (!ecf.h) {
+                    if (!fcf.h) {
                         try {
                             Field declaredField = Resources.class.getDeclaredField("mResourcesImpl");
-                            ecf.g = declaredField;
+                            fcf.g = declaredField;
                             declaredField.setAccessible(true);
                         } catch (NoSuchFieldException e) {
                             Log.e("ResourcesFlusher", "Could not retrieve Resources#mResourcesImpl field", e);
                         }
-                        ecf.h = true;
+                        fcf.h = true;
                     }
-                    Field field = ecf.g;
+                    Field field = fcf.g;
                     if (field != null) {
                         try {
                             obj = field.get(resources);
@@ -302,17 +302,17 @@ public final class bq extends pp implements n97, LayoutInflater.Factory2 {
                             obj = null;
                         }
                         if (obj != null) {
-                            if (!ecf.b) {
+                            if (!fcf.b) {
                                 try {
                                     Field declaredField2 = obj.getClass().getDeclaredField("mDrawableCache");
-                                    ecf.a = declaredField2;
+                                    fcf.a = declaredField2;
                                     declaredField2.setAccessible(true);
                                 } catch (NoSuchFieldException e3) {
                                     Log.e("ResourcesFlusher", "Could not retrieve ResourcesImpl#mDrawableCache field", e3);
                                 }
-                                ecf.b = true;
+                                fcf.b = true;
                             }
-                            Field field2 = ecf.a;
+                            Field field2 = fcf.a;
                             if (field2 != null) {
                                 try {
                                     obj2 = field2.get(obj);
@@ -321,22 +321,22 @@ public final class bq extends pp implements n97, LayoutInflater.Factory2 {
                                 }
                             }
                             if (obj2 != null) {
-                                ecf.a(obj2);
+                                fcf.a(obj2);
                             }
                         }
                     }
                 } else {
-                    if (!ecf.b) {
+                    if (!fcf.b) {
                         try {
                             Field declaredField3 = Resources.class.getDeclaredField("mDrawableCache");
-                            ecf.a = declaredField3;
+                            fcf.a = declaredField3;
                             declaredField3.setAccessible(true);
                         } catch (NoSuchFieldException e5) {
                             Log.e("ResourcesFlusher", "Could not retrieve Resources#mDrawableCache field", e5);
                         }
-                        ecf.b = true;
+                        fcf.b = true;
                     }
-                    Field field3 = ecf.a;
+                    Field field3 = fcf.a;
                     if (field3 != null) {
                         try {
                             obj2 = field3.get(resources);
@@ -345,7 +345,7 @@ public final class bq extends pp implements n97, LayoutInflater.Factory2 {
                         }
                     }
                     if (obj2 != null) {
-                        ecf.a(obj2);
+                        fcf.a(obj2);
                     }
                 }
             }

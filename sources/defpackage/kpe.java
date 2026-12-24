@@ -3,7 +3,7 @@ package defpackage;
 import java.io.Serializable;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-public final class kpe extends hlf implements Serializable {
+public final class kpe extends ilf implements Serializable {
     public final MessageDigest a;
     public final int b;
     public final boolean c;

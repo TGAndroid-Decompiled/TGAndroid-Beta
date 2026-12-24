@@ -21,7 +21,7 @@ public final class m48 extends n48 {
         n7Var.setCursorWidth(1.5f);
         n7Var.setPadding(bm.M(15.0f), 0, bm.M(15.0f), 0);
         e(n7Var);
-        addView(n7Var, n6f.e(-1, -2, 16));
+        addView(n7Var, o6f.e(-1, -2, 16));
     }
 
     public EditTextBoldCursor getEditText() {

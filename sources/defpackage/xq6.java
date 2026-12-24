@@ -71,7 +71,7 @@ public final class xq6 extends FrameLayout implements h0c {
         } else {
             f = i + 7;
         }
-        addView(vq6Var, n6f.d(46, 46.0f, i8, f, 8.0f, z2 ? i + 7 : 0.0f, 0.0f));
+        addView(vq6Var, o6f.d(46, 46.0f, i8, f, 8.0f, z2 ? i + 7 : 0.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
         r1c.W(xxaVar, p0c.A6, k0cVar);
@@ -95,7 +95,7 @@ public final class xq6 extends FrameLayout implements h0c {
         } else {
             f2 = i2 + 68;
         }
-        addView(xxaVar, n6f.d(-1, 20.0f, i9, f2, 11.5f, z3 ? i2 + 68 : 46.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, i9, f2, 11.5f, z3 ? i2 + 68 : 46.0f, 0.0f));
         xw7.i(xxaVar);
         xxa xxaVar2 = new xxa(context);
         this.c = xxaVar2;
@@ -118,7 +118,7 @@ public final class xq6 extends FrameLayout implements h0c {
         } else {
             f3 = i2 + 68;
         }
-        addView(xxaVar2, n6f.d(-1, 20.0f, i10, f3, 34.5f, z4 ? i2 + 68 : 28.0f, 0.0f));
+        addView(xxaVar2, o6f.d(-1, 20.0f, i10, f3, 34.5f, z4 ? i2 + 68 : 28.0f, 0.0f));
         if (z) {
             ImageView imageView = new ImageView(context);
             this.f = imageView;
@@ -131,7 +131,7 @@ public final class xq6 extends FrameLayout implements h0c {
             imageView.setImageResource(2131231252);
             r1c.s(imageView, p0c.Di, k0cVar, PorterDuff.Mode.MULTIPLY);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(imageView, n6f.e(60, 64, (wi6.a0 ? 3 : 5) | 48));
+            addView(imageView, o6f.e(60, 64, (wi6.a0 ? 3 : 5) | 48));
             imageView.setOnClickListener(new uf5(this, (byte) 28));
             imageView.setContentDescription(wi6.M0(2131754735, null));
         }
@@ -234,7 +234,7 @@ public final class xq6 extends FrameLayout implements h0c {
             } else {
                 i8 = 28;
             }
-            xxaVar2.setLayoutParams(n6f.d(-1, 20.0f, i12, f5, f3, i8, 0.0f));
+            xxaVar2.setLayoutParams(o6f.d(-1, 20.0f, i12, f5, f3, i8, 0.0f));
             boolean z4 = wi6.a0;
             if (z4) {
                 i10 = 5;
@@ -258,7 +258,7 @@ public final class xq6 extends FrameLayout implements h0c {
                 }
                 f4 = i11;
             }
-            xxaVar.setLayoutParams(n6f.d(-1, 20.0f, i13, f6, 34.5f, f4, 0.0f));
+            xxaVar.setLayoutParams(o6f.d(-1, 20.0f, i13, f6, 34.5f, f4, 0.0f));
         } else {
             ImageView imageView2 = this.h;
             if (imageView2 != null) {
@@ -296,7 +296,7 @@ public final class xq6 extends FrameLayout implements h0c {
                 } else {
                     i3 = 28;
                 }
-                xxaVar2.setLayoutParams(n6f.d(-1, 20.0f, i14, f7, f, i3, 0.0f));
+                xxaVar2.setLayoutParams(o6f.d(-1, 20.0f, i14, f7, f, i3, 0.0f));
                 boolean z6 = wi6.a0;
                 if (z6) {
                     i10 = 5;
@@ -320,7 +320,7 @@ public final class xq6 extends FrameLayout implements h0c {
                     }
                     f2 = i11;
                 }
-                xxaVar.setLayoutParams(n6f.d(-1, 20.0f, i15, f8, 34.5f, f2, 0.0f));
+                xxaVar.setLayoutParams(o6f.d(-1, 20.0f, i15, f8, 34.5f, f2, 0.0f));
             }
         }
         this.G = z;
@@ -427,7 +427,7 @@ public final class xq6 extends FrameLayout implements h0c {
         } else {
             i2 = 5;
         }
-        addView(imageView2, n6f.e(52, 64, i2 | 48));
+        addView(imageView2, o6f.e(52, 64, i2 | 48));
     }
 
     public void setDelegate(wq6 wq6Var) {

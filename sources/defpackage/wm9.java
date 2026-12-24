@@ -135,11 +135,11 @@ public final class wm9 extends LinearLayout {
                 jm5Var.setText(wi6.M0(2131746929, null));
                 int i4 = p0c.X5;
                 r1c.h(i4, null, jm5Var);
-                addView(jm5Var, n6f.o(-1, -2));
+                addView(jm5Var, o6f.o(-1, -2));
                 View vn4Var = new vn4(getContext(), 9, (byte) 1);
                 vn4Var.setBackground(null);
                 r1c.h(i4, null, vn4Var);
-                addView(vn4Var, n6f.o(-1, -2));
+                addView(vn4Var, o6f.o(-1, -2));
                 int size = arrayList.size();
                 int i5 = 0;
                 while (i5 < size) {
@@ -159,24 +159,24 @@ public final class wm9 extends LinearLayout {
                     }
                     imageView.setImageResource(i2);
                     r1c.s(imageView, p0c.F6, null, PorterDuff.Mode.MULTIPLY);
-                    u1Var.addView(imageView, n6f.q(20, 20, 0.0f, 51, ((xm9Var.a ? 1 : 0) << 4) + 17, -1, 0, 0));
+                    u1Var.addView(imageView, o6f.q(20, 20, 0.0f, 51, ((xm9Var.a ? 1 : 0) << 4) + 17, -1, 0, 0));
                     TextView textView = new TextView(context);
                     textView.setTextSize(1, 14.0f);
                     r1c.X(textView, p0c.t6, null);
                     textView.setSingleLine(false);
                     textView.setText(xm9Var.b);
-                    u1Var.addView(textView, n6f.t(-1, -2, 1, 6, 4, 24, 4));
-                    addView(u1Var, n6f.o(-1, -2));
+                    u1Var.addView(textView, o6f.t(-1, -2, 1, 6, 4, 24, 4));
+                    addView(u1Var, o6f.o(-1, -2));
                 }
                 int i6 = p0c.X5;
                 View vn4Var2 = new vn4(getContext(), 12, (byte) 1);
                 vn4Var2.setBackground(null);
                 r1c.h(i6, null, vn4Var2);
-                addView(vn4Var2, n6f.o(-1, -2));
+                addView(vn4Var2, o6f.o(-1, -2));
                 Drawable X0 = p0c.X0(getContext(), 2131231238, p0c.V6);
                 View vn4Var3 = new vn4(getContext(), 12, (byte) 1);
                 vn4Var3.setBackground(X0);
-                addView(vn4Var3, n6f.o(-1, -2));
+                addView(vn4Var3, o6f.o(-1, -2));
             }
         }
     }

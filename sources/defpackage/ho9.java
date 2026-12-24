@@ -460,7 +460,7 @@ public class ho9 extends e implements tw7 {
         zaVar.setSpanCount(3);
         this.h.i(new ej3((byte) 10));
         this.h.l(new eq7(this, (byte) 14));
-        frameLayout.addView(this.h, n6f.e(-1, -1, 119));
+        frameLayout.addView(this.h, o6f.e(-1, -1, 119));
         nn9 nn9Var = new nn9(context, new View.OnClickListener(this) {
             public final ho9 b;
 
@@ -502,14 +502,14 @@ public class ho9 extends e implements tw7 {
         this.w.setScaleX(0.95f);
         this.w.setScaleY(0.95f);
         this.w.setVisibility(8);
-        frameLayout.addView(this.w, n6f.e(-1, -1, 119));
+        frameLayout.addView(this.w, o6f.e(-1, -1, 119));
         wn9 wn9Var = this.d;
         if (wn9Var.e.isEmpty() && !wn9Var.z && wn9Var.A) {
             D0(true);
         }
         View view = new View(context);
         this.n = view;
-        frameLayout.addView(view, n6f.e(-1, 0, 48));
+        frameLayout.addView(view, o6f.e(-1, 0, 48));
         baseSimpleGlass.j(frameLayout, this.h, this.simpleActionBar, this.resourceProvider);
         this.simpleActionBar.setButtonsGlass(baseSimpleGlass.d);
         View view2 = this.n;
@@ -517,7 +517,7 @@ public class ho9 extends e implements tw7 {
         this.simpleActionBar.setBackground(null);
         s15 s15Var = new s15(this, baseSimpleGlass, this.resourceProvider, this.I);
         this.y = s15Var;
-        this.simpleActionBar.addView(s15Var.g, n6f.e(-2, 58, 53));
+        this.simpleActionBar.addView(s15Var.g, o6f.e(-2, 58, 53));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setPadding(bm.M(4.0f), 0, bm.M(15.0f), 0);
         linearLayout.setOrientation(0);
@@ -530,11 +530,11 @@ public class ho9 extends e implements tw7 {
         yi2Var.setTranslationX(bm.M(4.0f));
         yi2Var.setScaleX(0.8f);
         yi2Var.setScaleY(0.8f);
-        linearLayout.addView(yi2Var, n6f.r(26, 26, 16));
+        linearLayout.addView(yi2Var, o6f.r(26, 26, 16));
         TextView textView = new TextView(context);
         r1c.X(textView, p0c.A6, this.resourceProvider);
         xu2.p(14.0f, 1, 2131749329, textView, null);
-        linearLayout.addView(textView, n6f.t(-2, -2, 16, 9, 0, 0, 0));
+        linearLayout.addView(textView, o6f.t(-2, -2, 16, 9, 0, 0, 0));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.r = frameLayout2;
         frameLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
@@ -579,9 +579,9 @@ public class ho9 extends e implements tw7 {
                 }
             }
         });
-        this.r.addView(linearLayout, n6f.c(-1.0f, -2));
-        bdf.b(this.r, 0.04f, 1.5f);
-        frameLayout.addView(this.r, n6f.e(-2, 56, 81));
+        this.r.addView(linearLayout, o6f.c(-1.0f, -2));
+        cdf.b(this.r, 0.04f, 1.5f);
+        frameLayout.addView(this.r, o6f.e(-2, 56, 81));
         if (!wn9Var.g() || (!wn9Var.h() && !wn9Var.f())) {
             this.r.setVisibility(8);
         }
@@ -597,7 +597,7 @@ public class ho9 extends e implements tw7 {
         frameLayout.addView(this.y.i, layoutParams2);
         on4 on4Var = new on4(getParentActivity());
         this.F = on4Var;
-        frameLayout.addView(on4Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(on4Var, o6f.c(-1.0f, -1));
         onInsets(0, 0, 0, 0);
         E0();
         return frameLayout;

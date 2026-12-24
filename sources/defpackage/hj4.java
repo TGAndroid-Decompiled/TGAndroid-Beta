@@ -308,7 +308,7 @@ public final class hj4 extends oa {
                 } else {
                     i3 = 3;
                 }
-                frameLayout.addView(imageView, n6f.d(24, 24.0f, i3 | 16, 24.0f, 0.0f, 24.0f, 0.0f));
+                frameLayout.addView(imageView, o6f.d(24, 24.0f, i3 | 16, 24.0f, 0.0f, 24.0f, 0.0f));
                 TextView textView = new TextView(context);
                 frameLayout.b = textView;
                 textView.setTextSize(1, 16.0f);
@@ -337,7 +337,7 @@ public final class hj4 extends oa {
                 } else {
                     f2 = 0.0f;
                 }
-                frameLayout.addView(textView, n6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+                frameLayout.addView(textView, o6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
                 wncVar = frameLayout;
                 break;
             case 5:
@@ -347,7 +347,7 @@ public final class hj4 extends oa {
                 imageView2.f(2131624016, 100, 100, null);
                 imageView2.setScaleType(ImageView.ScaleType.CENTER);
                 imageView2.d();
-                kdVar.addView((View) imageView2, n6f.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
+                kdVar.addView((View) imageView2, o6f.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
                 imageView2.setOnClickListener(new th3(kdVar, (byte) 14));
                 view = kdVar;
                 wncVar = view;

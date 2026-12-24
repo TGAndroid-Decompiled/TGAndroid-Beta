@@ -9,7 +9,7 @@ public abstract class j7e {
     public static dl0 a(Bitmap bitmap) {
         try {
             r0f r0fVar = a;
-            raf.i(r0fVar, "IBitmapDescriptorFactory is not initialized");
+            saf.i(r0fVar, "IBitmapDescriptorFactory is not initialized");
             bpe bpeVar = (bpe) r0fVar;
             Parcel R = bpeVar.R();
             xzd.b(R, bitmap);
@@ -18,7 +18,7 @@ public abstract class j7e {
             Q.recycle();
             return new dl0(T, (byte) 0);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -26,7 +26,7 @@ public abstract class j7e {
     public static dl0 b(int i) {
         try {
             r0f r0fVar = a;
-            raf.i(r0fVar, "IBitmapDescriptorFactory is not initialized");
+            saf.i(r0fVar, "IBitmapDescriptorFactory is not initialized");
             bpe bpeVar = (bpe) r0fVar;
             Parcel R = bpeVar.R();
             R.writeInt(i);
@@ -35,7 +35,7 @@ public abstract class j7e {
             Q.recycle();
             return new dl0(T, (byte) 0);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }

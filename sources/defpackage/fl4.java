@@ -82,7 +82,7 @@ public final class fl4 extends oa {
                                 } else {
                                     i3 = 3;
                                 }
-                                frameLayout.addView(textView, n6f.d(-2, -2.0f, i3, 22.0f, 10.0f, 22.0f, 0.0f));
+                                frameLayout.addView(textView, o6f.d(-2, -2.0f, i3, 22.0f, 10.0f, 22.0f, 0.0f));
                                 TextView textView2 = new TextView(context);
                                 frameLayout.b = textView2;
                                 r1c.X(textView2, p0c.t6, null);
@@ -100,7 +100,7 @@ public final class fl4 extends oa {
                                 } else {
                                     i5 = 3;
                                 }
-                                frameLayout.addView(textView2, n6f.d(-2, -2.0f, i5, 22.0f, 35.0f, 22.0f, 0.0f));
+                                frameLayout.addView(textView2, o6f.d(-2, -2.0f, i5, 22.0f, 35.0f, 22.0f, 0.0f));
                                 w69 w69Var = new w69(context);
                                 frameLayout.c = w69Var;
                                 w69Var.setText(wi6.M0(2131754479, null));
@@ -114,7 +114,7 @@ public final class fl4 extends oa {
                                 n1c M = r1c.M(i7);
                                 w69Var.setBackground(background);
                                 r1c.j(w69Var, background, M, null, null);
-                                frameLayout.addView(w69Var, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+                                frameLayout.addView(w69Var, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
                                 frameLayout.setAddOnClickListener(new bh3(this, frameLayout, (byte) 13));
                                 bl4Var = frameLayout;
                             } else {
@@ -157,14 +157,14 @@ public final class fl4 extends oa {
                 imageView2.setScaleType(ImageView.ScaleType.CENTER);
                 imageView2.d();
                 imageView2.setImportantForAccessibility(2);
-                frameLayout3.addView(imageView2, n6f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+                frameLayout3.addView(imageView2, o6f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
                 imageView2.setOnClickListener(new th3(frameLayout3, (byte) 18));
                 TextView textView3 = new TextView(context);
                 r1c.X(textView3, p0c.v6, null);
                 textView3.setTextSize(1, 14.0f);
                 textView3.setGravity(17);
                 textView3.setText(W2);
-                frameLayout3.addView(textView3, n6f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+                frameLayout3.addView(textView3, o6f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
                 bl4Var = frameLayout3;
             }
         } else {

@@ -172,7 +172,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements tw7
         this.b = wh2Var;
         wh2Var.i1(1);
         this.a.setLayoutManager(this.b);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         return this.fragmentView;
     }
 
@@ -832,7 +832,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements tw7
             tLMethod_messages_reorderStickerSets.emojis = z2;
             int i = 0;
             while (i < this.d.size()) {
-                i = odf.c(i, 1, ((TLRPC.TL_messages_stickerSet) this.d.get(i)).set.id, tLMethod_messages_reorderStickerSets.order);
+                i = pdf.c(i, 1, ((TLRPC.TL_messages_stickerSet) this.d.get(i)).set.id, tLMethod_messages_reorderStickerSets.order);
             }
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_messages_reorderStickerSets, new mca(this, (byte) 5));
             xw7.f(this.currentAccount).k(xw7.z0, Integer.valueOf(b), Boolean.TRUE);

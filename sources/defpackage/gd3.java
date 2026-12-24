@@ -99,7 +99,7 @@ public final class gd3 implements x93 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         Uri uri = da3Var.a;
         String scheme = uri.getScheme();
         String str = spc.a;
@@ -136,7 +136,7 @@ public final class gd3 implements x93 {
                         } catch (ClassNotFoundException unused) {
                             rtd.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
                         } catch (Exception e) {
-                            gic.h("Error instantiating RTMP extension", e);
+                            xhc.h("Error instantiating RTMP extension", e);
                             return 0L;
                         }
                         x93 x93Var4 = this.h;

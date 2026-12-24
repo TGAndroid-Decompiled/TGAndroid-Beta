@@ -625,14 +625,14 @@ public final class g3c extends ai9 {
         if (ac2Var == ac2Var2) {
             i2 = ((e) k3cVar).currentAccount;
             yd2 yd2Var2 = new yd2(this.c, i2, false, null, new zd(this, (byte) 4));
-            yd2Var2.setDelegate(new klf((byte) 27));
+            yd2Var2.setDelegate(new llf((byte) 27));
             yd2Var = yd2Var2;
         } else {
             boolean b = ac2Var.b();
             Context context = this.c;
             if (b) {
                 im1 B = im1.B(context, ac2Var, false, k3cVar.a);
-                B.setDelegate(new qof((byte) 27));
+                B.setDelegate(new rof((byte) 27));
                 yd2Var = B;
             } else {
                 if (ac2Var == ac2.w) {
@@ -640,7 +640,7 @@ public final class g3c extends ai9 {
                         ((ViewGroup) k3cVar.A0.getParent()).removeView(k3cVar.A0);
                     }
                     y19Var = new y19(context, (byte) 14);
-                    y19Var.addView(k3cVar.A0, n6f.e(-1, 76, 17));
+                    y19Var.addView(k3cVar.A0, o6f.e(-1, 76, 17));
                 } else if (ac2Var == ac2.f) {
                     yd2Var = new i82(k3cVar.getParentActivity(), (byte) 28);
                 } else {
@@ -648,7 +648,7 @@ public final class g3c extends ai9 {
                         ((ViewGroup) k3cVar.B0.getParent()).removeView(k3cVar.B0);
                     }
                     y19Var = new y19(context, (byte) 15);
-                    y19Var.addView(k3cVar.B0, n6f.e(-1, 76, 17));
+                    y19Var.addView(k3cVar.B0, o6f.e(-1, 76, 17));
                 }
                 yd2Var = y19Var;
             }

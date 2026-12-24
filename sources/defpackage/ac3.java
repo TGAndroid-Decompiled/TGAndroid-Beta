@@ -196,7 +196,7 @@ public final class ac3 extends lmc {
                 e2.f().edit().clear().apply();
                 getMessagesController().a4.edit().remove("peerColors").remove("profilePeerColors").apply();
                 DictationLid.b();
-                c9f.a();
+                d9f.a();
                 z = true;
                 break;
             case 9:
@@ -610,8 +610,8 @@ public final class ac3 extends lmc {
                 j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(j47.i(pk7.e1().edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("searchpostsnew"), "speedhint", "gifhint", "reminderhint", "soundHint"), "themehint", "bganimationhint", "filterhint", "n_0"), "storyprvhint", "storyhint", "storyhint2", "storydualhint"), "storysvddualhint", "stories_camera", "dualcam", "dualmatrix"), "dual_available", "archivehint", "askNotificationsAfter", "askNotificationsDuration"), "viewoncehint", "voicepausehint", "taptostorysoundhint", "nothanos"), "voiceoncehint", "savedhint", "savedsearchhint", "savedsearchtaghint"), "newppsms", "monetizationadshint", "seekSpeedHintShowed", "unsupport_video/av01"), "statusgiftpage", "multistorieshint", "trimvoicehint", "taptostoryhighlighthint"), "proxycheckstatusip", "callmiconstart", "showchattagsinfo", "language_showed2").remove("aihintshown").remove("savedmsgschatshint").remove("walletcardstickerhint").apply();
                 b3f.a();
                 DictationLid.b();
-                c9f.a();
-                ndf.a(this.currentAccount);
+                d9f.a();
+                odf.a(this.currentAccount);
                 pk7.u1(this.currentAccount).b4.edit().remove("featured_hidden").remove("emoji_featured_hidden").commit();
                 pk7.f1().edit().remove("disable_sharing_learn").remove("askedAboutFSILockscreen").apply();
                 hqa.H = 0;

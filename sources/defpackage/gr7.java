@@ -11,7 +11,7 @@ public final class gr7 {
             if (i == i2) {
                 int[] iArr = this.a;
                 int[] iArr2 = gr7Var.a;
-                fy5 a = tbf.a(0, i2);
+                fy5 a = ubf.a(0, i2);
                 int i3 = a.a;
                 int i4 = a.b;
                 if (i3 <= i4) {

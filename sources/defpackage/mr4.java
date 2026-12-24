@@ -311,7 +311,7 @@ public final class mr4 extends sz0 {
         frameLayout.f = view;
         int i8 = p0c.xi;
         view.setBackground(g0c.d(0, g0c.b(p0c.v0(null, i8, false)), 8.0f));
-        frameLayout.addView(view, n6f.c(-1.0f, -1));
+        frameLayout.addView(view, o6f.c(-1.0f, -1));
         ShapeDrawable Z = p0c.Z(bm.M(8.0f), p0c.v0(null, i8, false));
         frameLayout.h = Z;
         frameLayout.setBackground(Z);
@@ -340,11 +340,11 @@ public final class mr4 extends sz0 {
         frameLayout.setWillNotDraw(false);
         this.c2 = frameLayout;
         frameLayout.setOnClickListener(new th3(this, (byte) 20));
-        this.b.addView(this.c2, n6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f));
+        this.b.addView(this.c2, o6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f));
         View view2 = new View(getContext());
         this.d2 = view2;
         r1c.h(p0c.U6, null, view2);
-        this.b.addView(this.d2, n6f.d(-1, 1.0f / bm.p, 87, 6.0f, 0.0f, 6.0f, 68.0f));
+        this.b.addView(this.d2, o6f.d(-1, 1.0f / bm.p, 87, 6.0f, 0.0f, 6.0f, 68.0f));
         int M = bm.M(6.0f);
         int M2 = bm.M(6.0f);
         if (this.c2 != null) {
@@ -353,7 +353,7 @@ public final class mr4 extends sz0 {
         this.j1.setPadding(M, 0, M2, bm.M(f));
         FrameLayout frameLayout2 = new FrameLayout(getContext());
         this.b2 = frameLayout2;
-        this.b.addView(frameLayout2, n6f.d(-1, 100.0f, 87, 6.0f, 0.0f, 6.0f, 68.0f));
+        this.b.addView(frameLayout2, o6f.d(-1, 100.0f, 87, 6.0f, 0.0f, 6.0f, 68.0f));
         G(p0c.v0(null, p0c.b5, false));
         Y0(false);
         this.k1.setTitle(F0());

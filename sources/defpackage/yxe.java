@@ -16,7 +16,7 @@ public abstract class yxe {
         udb udbVar = new udb(x93Var);
         Map map3 = Collections.EMPTY_MAP;
         Uri parse = Uri.parse(str);
-        uaf.l(parse, "The uri must be set.");
+        vaf.l(parse, "The uri must be set.");
         da3 da3Var2 = new da3(parse, 2, bArr, map, 0L, -1L, null, 1);
         int i = 0;
         da3 da3Var3 = da3Var2;

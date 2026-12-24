@@ -9,11 +9,11 @@ public final class rve implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        sff sffVar = (sff) obj;
+        tff tffVar = (tff) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, sffVar.a);
-        n08Var.a(c, sffVar.b);
-        n08Var.a(d, sffVar.c);
+        n08Var.a(b, tffVar.a);
+        n08Var.a(c, tffVar.b);
+        n08Var.a(d, tffVar.c);
         n08Var.a(e, null);
         n08Var.a(f, null);
     }

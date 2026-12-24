@@ -15,7 +15,7 @@ public final class wq7 extends r3 implements Serializable {
     public transient vq7 h;
 
     public wq7(Map map) {
-        uaf.f(map.isEmpty());
+        vaf.f(map.isEmpty());
         this.e = map;
     }
 

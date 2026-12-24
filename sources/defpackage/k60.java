@@ -11,16 +11,16 @@ public final class k60 extends m60 {
     public final String[] d;
 
     public k60(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
-        raf.h(bArr);
+        saf.h(bArr);
         ste o = ste.o(bArr.length, bArr);
-        raf.h(bArr2);
+        saf.h(bArr2);
         ste o2 = ste.o(bArr2.length, bArr2);
-        raf.h(bArr3);
+        saf.h(bArr3);
         ste o3 = ste.o(bArr3.length, bArr3);
         this.a = o;
         this.b = o2;
         this.c = o3;
-        raf.h(strArr);
+        saf.h(strArr);
         this.d = strArr;
     }
 
@@ -31,7 +31,7 @@ public final class k60 extends m60 {
     public final boolean equals(Object obj) {
         if (obj instanceof k60) {
             k60 k60Var = (k60) obj;
-            if (o9f.a(this.a, k60Var.a) && o9f.a(this.b, k60Var.b) && o9f.a(this.c, k60Var.c)) {
+            if (p9f.a(this.a, k60Var.a) && p9f.a(this.b, k60Var.b) && p9f.a(this.c, k60Var.c)) {
                 return true;
             }
             return false;
@@ -58,11 +58,11 @@ public final class k60 extends m60 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.c(parcel, 2, this.a.p());
-        ucf.c(parcel, 3, this.b.p());
-        ucf.c(parcel, 4, this.c.p());
-        ucf.m(parcel, 5, this.d);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.c(parcel, 2, this.a.p());
+        vcf.c(parcel, 3, this.b.p());
+        vcf.c(parcel, 4, this.c.p());
+        vcf.m(parcel, 5, this.d);
+        vcf.s(parcel, r);
     }
 }

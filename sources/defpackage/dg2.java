@@ -185,7 +185,7 @@ public final class dg2 extends FrameLayout {
                                     }
                                 }
                             }
-                            this.b.setTranslationY(t7f.a(interpolation, M4, M5));
+                            this.b.setTranslationY(u7f.a(interpolation, M4, M5));
                             this.b.setTranslationX(yd2Var.W1(true));
                             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
                             int d = o40.d(32.0f, yd2Var.getBackgroundDrawableLeft(), 0);

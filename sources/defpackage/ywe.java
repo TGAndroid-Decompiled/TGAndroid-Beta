@@ -17,12 +17,12 @@ public final class ywe extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 2, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        ucf.q(parcel, 3, 8);
+        vcf.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        ucf.p(parcel, 4, this.c);
-        ucf.s(parcel, r);
+        vcf.p(parcel, 4, this.c);
+        vcf.s(parcel, r);
     }
 }

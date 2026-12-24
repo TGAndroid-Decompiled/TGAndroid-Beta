@@ -4,7 +4,7 @@ public final class rtf extends xxf {
     private int zzd;
     private int zze;
     private int zzf;
-    private dmf zzg;
+    private emf zzg;
 
     static {
         ?? xxfVar = new xxf();

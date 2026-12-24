@@ -49,7 +49,7 @@ public final class mf9 extends e implements tw7 {
         this.b = if9Var;
         bi9Var2.setAdapter(if9Var);
         this.a.setOnItemClickListener(new fe9(this, (byte) 2));
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         this.fragmentView = frameLayout;
         this.b.f();
         h0();
@@ -130,7 +130,7 @@ public final class mf9 extends e implements tw7 {
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        return rdf.a(new b20(this, (byte) 16), p0c.X5, p0c.A6, p0c.t6, p0c.c6, p0c.U6, p0c.v6, p0c.j7, p0c.Z5, p0c.a6, p0c.I6, p0c.J6, p0c.K6, p0c.L6);
+        return sdf.a(new b20(this, (byte) 16), p0c.X5, p0c.A6, p0c.t6, p0c.c6, p0c.U6, p0c.v6, p0c.j7, p0c.Z5, p0c.a6, p0c.I6, p0c.J6, p0c.K6, p0c.L6);
     }
 
     public final void h0() {

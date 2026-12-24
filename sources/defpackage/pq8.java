@@ -38,8 +38,8 @@ public final class pq8 {
         } else {
             z = false;
         }
-        uaf.f(z);
-        uaf.f(i2 >= 0);
+        vaf.f(z);
+        vaf.f(i2 >= 0);
         this.a = obj;
         this.b = i;
         this.c = p07Var;

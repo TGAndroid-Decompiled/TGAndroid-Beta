@@ -34,7 +34,7 @@ public final class ngc extends FrameLayout {
         k0c k0cVar = qgcVar.H0;
         String str = qgcVar.p1;
         r1c.h(i3, k0cVar, view);
-        addView(view, n6f.d(-1, 44.0f, 55, 0.0f, 12.0f, 0.0f, 0.0f));
+        addView(view, o6f.d(-1, 44.0f, 55, 0.0f, 12.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -77,7 +77,7 @@ public final class ngc extends FrameLayout {
                         r1c.x(ngcVar, mutate, i6, qgcVar2.H0, PorterDuff.Mode.MULTIPLY);
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(mutate);
                         Runnable[] runnableArr = new Runnable[1];
-                        List list = aic.O;
+                        List list = bic.O;
                         ArrayList arrayList = new ArrayList(wi6.D0().N.values());
                         int i7 = 0;
                         while (i7 < arrayList.size()) {
@@ -132,7 +132,7 @@ public final class ngc extends FrameLayout {
                 }
             }
         });
-        addView(imageView, n6f.d(54, 54.0f, 48, 1.0f, 1.0f, 1.0f, 1.0f));
+        addView(imageView, o6f.d(54, 54.0f, 48, 1.0f, 1.0f, 1.0f, 1.0f));
         jy0 jy0Var = new jy0((byte) 8, context, this);
         this.b = jy0Var;
         r1c.X(jy0Var, i4, qgcVar.H0);
@@ -141,7 +141,7 @@ public final class ngc extends FrameLayout {
         jy0Var.setText(wi6.M0(2131753752, null));
         jy0Var.setPivotX(0.0f);
         jy0Var.setPivotY(0.0f);
-        addView(jy0Var, n6f.d(-1, -2.0f, 55, 22.0f, 20.0f, 22.0f, 0.0f));
+        addView(jy0Var, o6f.d(-1, -2.0f, 55, 22.0f, 20.0f, 22.0f, 0.0f));
         d1c d1cVar = new d1c((byte) 20, context, this);
         this.c = d1cVar;
         if (wi6.a0) {
@@ -201,7 +201,7 @@ public final class ngc extends FrameLayout {
                         r1c.x(ngcVar, mutate, i62, qgcVar2.H0, PorterDuff.Mode.MULTIPLY);
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(mutate);
                         Runnable[] runnableArr = new Runnable[1];
-                        List list = aic.O;
+                        List list = bic.O;
                         ArrayList arrayList = new ArrayList(wi6.D0().N.values());
                         int i7 = 0;
                         while (i7 < arrayList.size()) {
@@ -264,29 +264,29 @@ public final class ngc extends FrameLayout {
             } else {
                 i2 = 0;
             }
-            d1cVar.addView(lgcVar, n6f.t(-2, -2, 16, 0, 0, i2, 0));
+            d1cVar.addView(lgcVar, o6f.t(-2, -2, 16, 0, 0, i2, 0));
             if (this.d != null) {
-                d1cVar.addView(k, n6f.t(-2, -2, 16, 0, 1, 0, 0));
-                d1cVar.addView(this.d, n6f.t(-2, -2, 16, 4, 0, 0, 0));
+                d1cVar.addView(k, o6f.t(-2, -2, 16, 0, 1, 0, 0));
+                d1cVar.addView(this.d, o6f.t(-2, -2, 16, 4, 0, 0, 0));
             }
         } else {
             if (textView2 != null) {
-                d1cVar.addView(textView2, n6f.t(-2, -2, 16, 0, 0, 4, 0));
-                d1cVar.addView(k, n6f.t(-2, -2, 16, 0, 1, 0, 0));
+                d1cVar.addView(textView2, o6f.t(-2, -2, 16, 0, 0, 4, 0));
+                d1cVar.addView(k, o6f.t(-2, -2, 16, 0, 1, 0, 0));
             }
             if (this.d != null) {
                 i = 3;
             } else {
                 i = 0;
             }
-            d1cVar.addView(lgcVar, n6f.t(-2, -2, 16, i, 0, 0, 0));
+            d1cVar.addView(lgcVar, o6f.t(-2, -2, 16, i, 0, 0, 0));
         }
-        addView(d1cVar, n6f.d(-1, -2.0f, 55, 22.0f, 43.0f, 22.0f, 0.0f));
+        addView(d1cVar, o6f.d(-1, -2.0f, 55, 22.0f, 43.0f, 22.0f, 0.0f));
         View view2 = new View(context);
         this.h = view2;
         r1c.h(p0c.P5, qgcVar.H0, view2);
         view2.setAlpha(0.0f);
-        addView(view2, n6f.d(-1, bm.i1() / bm.O(1.0f), 55, 0.0f, 56.0f, 0.0f, 0.0f));
+        addView(view2, o6f.d(-1, bm.i1() / bm.O(1.0f), 55, 0.0f, 56.0f, 0.0f, 0.0f));
     }
 
     @Override
@@ -297,7 +297,7 @@ public final class ngc extends FrameLayout {
     @Override
     public final void setTranslationY(float f) {
         super.setTranslationY(f);
-        float a = t7f.a((f - bm.m) / bm.M(64.0f), 0.0f, 1.0f);
+        float a = u7f.a((f - bm.m) / bm.M(64.0f), 0.0f, 1.0f);
         if (!this.n.F0()) {
             a = 1.0f;
         }

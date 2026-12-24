@@ -266,7 +266,7 @@ public final class i81 extends e implements tw7 {
         this.b.l(new y(this, (byte) 11));
         View view = new View(context);
         this.P = view;
-        bwaVar2.addView(view, n6f.e(-1, 0, 48));
+        bwaVar2.addView(view, o6f.e(-1, 0, 48));
         this.T = new mn0(0, new o71(this, (byte) 4), a73Var, 380L, false);
         this.U = new mn0(1, new o71(this, (byte) 5), a73Var, 380L, false);
         A0();
@@ -290,7 +290,7 @@ public final class i81 extends e implements tw7 {
         Objects.requireNonNull(u71Var3);
         bwaVar4.y(u71Var2, viewPager, new mh0(u71Var3, (byte) 22));
         this.c0.z(this.O);
-        this.O.setLayoutParams(n6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        this.O.setLayoutParams(o6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         this.simpleActionBar.bringToFront();
         this.O.bringToFront();
         this.N.setDelegate(new d65(this));
@@ -989,7 +989,7 @@ public final class i81 extends e implements tw7 {
                         dxaVar2.h.setGravity(19);
                         dxaVar2.h.setEllipsizeByGradient(true);
                         dxaVar2.h.b(0.35f, 320L, a73.h);
-                        dxaVar2.addView(dxaVar2.h, dxaVar2.indexOfChild(dxaVar2.b), n6f.e(-1, 18, 51));
+                        dxaVar2.addView(dxaVar2.h, dxaVar2.indexOfChild(dxaVar2.b), o6f.e(-1, 18, 51));
                         dxaVar2.r();
                     }
                     this.N.f(true);

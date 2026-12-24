@@ -1,5 +1,5 @@
 package defpackage;
-public final class cz3 extends ybf {
+public final class cz3 extends zbf {
     public final byte a;
     public final Object b;
 

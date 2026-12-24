@@ -24,9 +24,9 @@ public final class sod extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 8);
         parcel.writeLong(this.a);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

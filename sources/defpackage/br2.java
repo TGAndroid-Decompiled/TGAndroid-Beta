@@ -19,9 +19,9 @@ public final class br2 extends er2 {
         pmcVar2.setClipToPadding(false);
         this.d.setPadding(0, 0, 0, bm.M(60.0f) + bm.n);
         bm.F2(this.b);
-        this.c.addView(gr2Var.v1, n6f.g());
-        this.c.addView(this.d, n6f.g());
-        this.c.addView(gr2Var.x1, n6f.g());
+        this.c.addView(gr2Var.v1, o6f.g());
+        this.c.addView(this.d, o6f.g());
+        this.c.addView(gr2Var.x1, o6f.g());
         a aVar = new a(context, gr2Var.H0);
         this.a = aVar;
         aVar.setOccupyStatusBar(false);
@@ -38,9 +38,9 @@ public final class br2 extends er2 {
         this.h = mf0Var;
         mf0Var.setRoundRadius(bm.M(9.0f));
         mf0Var.g(gr2Var.l1, ad0Var);
-        this.a.addView(mf0Var, n6f.b(27.33f, 27.33f, 83, 14.33f, 0.0f, 0.0f, 14.33f));
-        this.c.addView(this.a, n6f.e(-1, 56, 48));
-        this.c.addView(gr2Var.t1, n6f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+        this.a.addView(mf0Var, o6f.b(27.33f, 27.33f, 83, 14.33f, 0.0f, 0.0f, 14.33f));
+        this.c.addView(this.a, o6f.e(-1, 56, 48));
+        this.c.addView(gr2Var.t1, o6f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
         s6 w = this.a.w();
         w.setGlassMode(true);
         w.setTranslationX(-bm.M(7.0f));
@@ -61,7 +61,7 @@ public final class br2 extends er2 {
         }
         gr2Var.n1 = l61Var;
         l61Var.setOnClickListener(new u81(this, (byte) 21));
-        this.c.addView(l61Var, n6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
+        this.c.addView(l61Var, o6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
         a();
     }
 

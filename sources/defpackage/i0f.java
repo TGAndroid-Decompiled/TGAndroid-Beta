@@ -38,7 +38,7 @@ public abstract class i0f {
                 r1c.s(imageView, p0c.I9, null, PorterDuff.Mode.SRC_IN);
                 k9aVar.addView(imageView);
                 k9aVar.setVisibility(8);
-                frameLayout.addView(k9aVar, n6f.c(56.0f, 56));
+                frameLayout.addView(k9aVar, o6f.c(56.0f, 56));
                 LinearLayout linearLayout = new LinearLayout(launchActivity);
                 frameLayout.x = linearLayout;
                 linearLayout.setOrientation(1);
@@ -49,14 +49,14 @@ public abstract class i0f {
                 textView.setText(wi6.M0(2131751602, null));
                 textView.setTypeface(bm.o());
                 textView.setPadding(bm.M(24.0f), bm.M(19.0f), bm.M(24.0f), bm.M(19.0f));
-                linearLayout.addView(textView, n6f.o(-1, -2));
+                linearLayout.addView(textView, o6f.o(-1, -2));
                 bi9 bi9Var = new bi9(launchActivity, null);
                 frameLayout.E = bi9Var;
                 bi9Var.setLayoutManager(new cc6());
                 bi9Var.setAdapter(new o82((hp4) frameLayout, launchActivity));
                 bi9Var.setOnItemClickListener(new wk4(frameLayout, (byte) 1));
-                linearLayout.addView(bi9Var, n6f.l(1.0f, -1, 0));
-                frameLayout.addView(linearLayout, n6f.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
+                linearLayout.addView(bi9Var, o6f.l(1.0f, -1, 0));
+                frameLayout.addView(linearLayout, o6f.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
                 frameLayout.d();
                 frameLayout.setFitsSystemWindows(true);
                 frameLayout.setWillNotDraw(false);

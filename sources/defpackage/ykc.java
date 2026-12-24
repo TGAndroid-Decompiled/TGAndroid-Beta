@@ -129,7 +129,7 @@ public final class ykc extends na {
         if (xkcVar != null) {
             return new ykc(xkcVar.a);
         }
-        gic.f(cls, "UItemFactory was not setuped: ");
+        xhc.f(cls, "UItemFactory was not setuped: ");
         return null;
     }
 

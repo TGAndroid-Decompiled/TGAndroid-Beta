@@ -29,7 +29,7 @@ public final class c3 extends lma {
             } catch (ClassCastException | NullPointerException unused) {
                 obj2 = null;
             }
-            if (n9f.a(obj2, entry.getValue())) {
+            if (o9f.a(obj2, entry.getValue())) {
                 if (obj2 != null || i().containsKey(key)) {
                     return true;
                 }
@@ -151,7 +151,7 @@ public final class c3 extends lma {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(o7f.a(collection.size()));
+            HashSet hashSet = new HashSet(p7f.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());

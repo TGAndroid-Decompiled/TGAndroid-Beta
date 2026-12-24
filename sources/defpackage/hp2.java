@@ -59,7 +59,7 @@ public final class hp2 implements ow4 {
                     yz2 yz2Var6 = (yz2) obj2;
                     return null;
                 }
-                gic.e();
+                xhc.e();
                 return null;
             default:
                 yz2 yz2Var7 = (yz2) obj2;

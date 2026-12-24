@@ -103,7 +103,7 @@ public final class hh implements vpc {
                             M02 = pk7.u1(i6).M0(Long.valueOf(-j2));
                         }
                         LinearLayout i7 = nu9.i(context2, 1);
-                        i7.addView(new n6b(context2, M0, M02), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+                        i7.addView(new n6b(context2, M0, M02), o6f.t(-1, -2, 48, 0, -4, 0, 0));
                         TextView textView = new TextView(context2);
                         xw7.i(textView);
                         textView.setText(wi6.M0(2131750219, null));
@@ -118,12 +118,12 @@ public final class hh implements vpc {
                         if (!wi6.a0) {
                             i4 = 3;
                         }
-                        i7.addView(textView, n6f.d(-2, -2.0f, i4 | 48, 24.0f, 19.0f, 24.0f, 2.0f));
+                        i7.addView(textView, o6f.d(-2, -2.0f, i4 | 48, 24.0f, 19.0f, 24.0f, 2.0f));
                         TextView textView2 = new TextView(context2);
                         r1c.X(textView2, i8, k0cVar);
                         textView2.setTextSize(1, 16.0f);
                         nu9.r(null, null, 2131750218, new Object[]{qi3.s(n), qi3.s(j2)}, textView2);
-                        i7.addView(textView2, n6f.t(-1, -2, 48, 24, 4, 24, 4));
+                        i7.addView(textView2, o6f.t(-1, -2, 48, 24, 4, 24, 4));
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context2);
                         alertDialog$Builder.n(i7);
                         alertDialog$Builder.j(wi6.M0(2131751727, null), new m0(h00Var, (byte) 23));

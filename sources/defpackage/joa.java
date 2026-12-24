@@ -50,8 +50,8 @@ public final class joa extends koa {
         float f5 = fArr[0];
         float f6 = fArr[1];
         double atan2 = (3.141592653589793d - Math.atan2(f2 - f6, f - f5)) - coaVar.h;
-        coaVar.d = ((float) Math.abs(Math.cos(atan2) * s7f.a(f, f2, f5, f6))) / 2.0f;
-        coaVar.e = ((float) Math.abs(Math.sin(atan2) * s7f.a(f, f2, f5, f6))) / 2.0f;
+        coaVar.d = ((float) Math.abs(Math.cos(atan2) * t7f.a(f, f2, f5, f6))) / 2.0f;
+        coaVar.e = ((float) Math.abs(Math.sin(atan2) * t7f.a(f, f2, f5, f6))) / 2.0f;
         coaVar.b = (f + f5) / 2.0f;
         coaVar.c = (f2 + f6) / 2.0f;
         for (int i = 0; i < loaVar.m.size(); i++) {

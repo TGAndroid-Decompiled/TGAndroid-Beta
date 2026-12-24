@@ -65,8 +65,8 @@ public abstract class hd7 extends FrameLayout {
         this.f.setAdapter(new mc7(this, context));
         this.f.setPosition(i3);
         this.e.setSelectedTab(i3);
-        addView(this.e, n6f.e(-1, 66, 87));
-        addView(this.f, n6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
+        addView(this.e, o6f.e(-1, 66, 87));
+        addView(this.f, o6f.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
         this.e.setOnTabClick(new zh3(this, (byte) 29));
         setOnTouchListener(new View.OnTouchListener() {
             @Override

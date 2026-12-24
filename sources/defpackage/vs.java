@@ -69,16 +69,16 @@ public final class vs extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        ucf.l(parcel, 6, this.d);
-        ucf.k(parcel, 7, this.e, i);
-        ucf.l(parcel, 8, this.f);
-        ucf.l(parcel, 9, this.h);
-        ucf.a(parcel, 10, this.n);
-        ucf.a(parcel, 11, this.r);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        vcf.l(parcel, 6, this.d);
+        vcf.k(parcel, 7, this.e, i);
+        vcf.l(parcel, 8, this.f);
+        vcf.l(parcel, 9, this.h);
+        vcf.a(parcel, 10, this.n);
+        vcf.a(parcel, 11, this.r);
+        vcf.s(parcel, r);
     }
 }

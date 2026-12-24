@@ -1,26 +1,21 @@
 package defpackage;
 
-import java.io.UnsupportedEncodingException;
-public abstract class chf {
-    public static byte[] a(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
-        }
-        return null;
-    }
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+public final class chf {
+    public final ne4 a;
+    public final AtomicLong b;
 
-    public static int b(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8").length;
-            } catch (UnsupportedEncodingException unused) {
-                throw new RuntimeException();
-            }
+    public chf(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new n65(context, ne4.o, new xwb("mlkit:vision"), m65.c);
+                return;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new n65(context, ne4.o, new xwb("mlkit:natural_language"), m65.c);
+                return;
         }
-        return 0;
     }
 }

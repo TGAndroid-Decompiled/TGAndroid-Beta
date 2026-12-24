@@ -1,6 +1,17 @@
 package defpackage;
-public interface fdf {
-    boolean zza(Class cls);
+public final class fdf implements m08 {
+    public static final fdf a = new Object();
 
-    uff zzb(Class cls);
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

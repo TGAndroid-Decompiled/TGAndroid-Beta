@@ -21,7 +21,7 @@ public abstract class rr4 {
 
     public static ds4 a(Context context, List list) {
         ds4 ds4Var;
-        cgf.a("FontProvider.getFontFamilyResult");
+        dgf.a("FontProvider.getFontFamilyResult");
         try {
             ArrayList arrayList = new ArrayList();
             int i = 0;
@@ -49,7 +49,7 @@ public abstract class rr4 {
     public static ProviderInfo b(PackageManager packageManager, sr4 sr4Var, Resources resources) {
         t23 t23Var = b;
         up6 up6Var = a;
-        cgf.a("FontProvider.getProvider");
+        dgf.a("FontProvider.getProvider");
         try {
             List list = sr4Var.d;
             String str = sr4Var.a;
@@ -104,7 +104,7 @@ public abstract class rr4 {
         Uri withAppendedId;
         int i3;
         boolean z;
-        cgf.a("FontProvider.query");
+        dgf.a("FontProvider.query");
         try {
             ArrayList arrayList = new ArrayList();
             Uri build = new Uri.Builder().scheme("content").authority(str).build();
@@ -115,7 +115,7 @@ public abstract class rr4 {
                 gm3Var = new gm3(context, build);
             }
             String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-            cgf.a("ContentQueryWrapper.query");
+            dgf.a("ContentQueryWrapper.query");
             try {
                 Cursor C = gm3Var.C(build, strArr, new String[]{sr4Var.c});
                 Trace.endSection();

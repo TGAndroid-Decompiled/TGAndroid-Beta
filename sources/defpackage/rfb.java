@@ -44,7 +44,7 @@ public class rfb extends e74 {
         }
         bm6 bm6Var = new bm6(this, context);
         this.y0 = bm6Var;
-        addView(bm6Var, n6f.c(-1.0f, -1));
+        addView(bm6Var, o6f.c(-1.0f, -1));
         this.w0 = new gn(bm6Var, 0L, 500L, a73.h);
         ImageReceiver imageReceiver = this.z0;
         imageReceiver.S0 = true;

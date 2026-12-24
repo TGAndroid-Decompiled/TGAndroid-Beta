@@ -135,7 +135,7 @@ public final class gz5 extends e implements tw7, View.OnClickListener, nb4, xfd 
         this.e.setClipToPadding(false);
         fz5 fz5Var = new fz5(this, context);
         this.f = fz5Var;
-        this.e.addView(fz5Var, n6f.c(-2.0f, -1));
+        this.e.addView(fz5Var, o6f.c(-2.0f, -1));
         this.d = new ez5(this, context);
         po4 po4Var = new po4(context, null);
         po4Var.setViewType(6);
@@ -162,7 +162,7 @@ public final class gz5 extends e implements tw7, View.OnClickListener, nb4, xfd 
             i = 2;
         }
         bi9Var2.setVerticalScrollbarPosition(i);
-        kdVar.addView(this.h, n6f.c(-1.0f, -1));
+        kdVar.addView(this.h, o6f.c(-1.0f, -1));
         kdVar.addView(this.r);
         this.h.setOnItemClickListener(new wk4(this, (byte) 7));
         this.h.setOnScrollListener(new zq2(this, (byte) 23));
@@ -184,7 +184,7 @@ public final class gz5 extends e implements tw7, View.OnClickListener, nb4, xfd 
             }
             tebVar2.setVisibility(i2);
         }
-        kdVar.addView(this.d, n6f.d(-1, -2.0f, 48, 6.0f, 0.0f, 6.0f, 0.0f));
+        kdVar.addView(this.d, o6f.d(-1, -2.0f, 48, 6.0f, 0.0f, 6.0f, 0.0f));
         kdVar.addView(this.b, wt4.b());
         LaunchActivity launchActivity = LaunchActivity.L1;
         if (launchActivity != null) {

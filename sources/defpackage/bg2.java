@@ -55,7 +55,7 @@ public final class bg2 implements Runnable {
                     dg2Var.b.setDelegate(new cq6(dg2Var, (byte) 17));
                     dg2Var.b.setClipChildren(false);
                     dg2Var.b.setClipToPadding(false);
-                    dg2Var.addView(dg2Var.b, n6f.e(-2, b3 + 70, 5));
+                    dg2Var.addView(dg2Var.b, o6f.e(-2, b3 + 70, 5));
                 }
                 dg2Var.c(false);
                 if (dg2Var.b.isEnabled()) {

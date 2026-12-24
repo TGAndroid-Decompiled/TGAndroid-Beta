@@ -28,7 +28,7 @@ public final class evd implements pk9 {
                 if (fydVar.G != 1) {
                     z = true;
                 }
-                raf.j("Not active connection", z);
+                saf.j("Not active connection", z);
                 if (sk9Var != null) {
                     cqd cqdVar = (cqd) n0gVar.k();
                     Parcel R = cqdVar.R();
@@ -41,7 +41,7 @@ public final class evd implements pk9 {
                 if (fydVar.G != 1) {
                     z = true;
                 }
-                raf.j("Not active connection", z);
+                saf.j("Not active connection", z);
                 cqd cqdVar2 = (cqd) n0gVar.k();
                 Parcel R2 = cqdVar2.R();
                 R2.writeString(str);

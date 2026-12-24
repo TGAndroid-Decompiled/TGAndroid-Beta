@@ -39,7 +39,7 @@ public final class ks8 extends FrameLayout {
         } else {
             i = 3;
         }
-        addView(imageView, n6f.d(28, 28.0f, i | 48, 18.0f, 16.0f, 18.0f, 9.0f));
+        addView(imageView, o6f.d(28, 28.0f, i | 48, 18.0f, 16.0f, 18.0f, 9.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, p0c.A6, k0cVar);
@@ -69,7 +69,7 @@ public final class ks8 extends FrameLayout {
         } else {
             f2 = 66.0f;
         }
-        addView(textView, n6f.d(-1, -2.0f, i6, f, 8.0f, f2, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, i6, f, 8.0f, f2, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, k0cVar);
@@ -102,14 +102,14 @@ public final class ks8 extends FrameLayout {
         } else {
             f4 = 66.0f;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i7, f3, 31.0f, f4, 10.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i7, f3, 31.0f, f4, 10.0f));
         Switch r3 = new Switch(context, k0cVar);
         this.d = r3;
         int i8 = p0c.G6;
         int i9 = p0c.H6;
         int i10 = p0c.X5;
         r3.d(i8, i9, i10, i10);
-        addView(r3, n6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
+        addView(r3, o6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
         r3.setFocusable(false);
     }
 

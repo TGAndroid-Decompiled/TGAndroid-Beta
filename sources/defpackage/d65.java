@@ -78,7 +78,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
             }
         }
         d65 d65Var = d;
-        raf.h(d65Var);
+        saf.h(d65Var);
         return d65Var;
     }
 
@@ -150,7 +150,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
                 }
                 if (z2 == ((al0) d65Var.a).b(i11, i12)) {
                     if (i20 == 2) {
-                        return s7f.b(i18, i19, i5, i6);
+                        return t7f.b(i18, i19, i5, i6);
                     }
                     i20++;
                 }
@@ -174,7 +174,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
             }
         }
         if (i20 == i10) {
-            return s7f.b(i17, i8, i5, i6);
+            return t7f.b(i17, i8, i5, i6);
         }
         return Float.NaN;
     }
@@ -252,7 +252,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
 
     public final void F(Context context, ServiceConnection serviceConnection) {
         ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) this.a;
-        if (!(serviceConnection instanceof jof) && concurrentHashMap.containsKey(serviceConnection)) {
+        if (!(serviceConnection instanceof kof) && concurrentHashMap.containsKey(serviceConnection)) {
             try {
                 try {
                     context.unbindService((ServiceConnection) concurrentHashMap.get(serviceConnection));
@@ -288,7 +288,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
             } catch (PackageManager.NameNotFoundException unused) {
             }
         }
-        if (!(serviceConnection instanceof jof)) {
+        if (!(serviceConnection instanceof kof)) {
             ServiceConnection serviceConnection2 = (ServiceConnection) concurrentHashMap.putIfAbsent(serviceConnection, serviceConnection);
             if (serviceConnection2 != null && serviceConnection != serviceConnection2) {
                 Log.w("ConnectionTracker", String.format("Duplicate binding with the same ServiceConnection: %s, %s, %s.", serviceConnection, str, intent.getAction()));
@@ -838,14 +838,14 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
         } else {
             z = false;
         }
-        uaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        vaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
         int[] iArr3 = new int[i];
         int i2 = 0;
         for (int[] iArr4 : iArr) {
             System.arraycopy(iArr4, 0, iArr3, i2, iArr4.length);
             i2 += iArr4.length;
         }
-        return new ck2(iArr3, l7f.a((long[][]) arrayList2.toArray(new long[arrayList2.size()])), l7f.a((long[][]) arrayList3.toArray(new long[arrayList3.size()])), l7f.a((long[][]) arrayList4.toArray(new long[arrayList4.size()])));
+        return new ck2(iArr3, m7f.a((long[][]) arrayList2.toArray(new long[arrayList2.size()])), m7f.a((long[][]) arrayList3.toArray(new long[arrayList3.size()])), m7f.a((long[][]) arrayList4.toArray(new long[arrayList4.size()])));
     }
 
     @Override

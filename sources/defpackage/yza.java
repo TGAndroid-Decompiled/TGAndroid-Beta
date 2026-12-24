@@ -15,15 +15,15 @@ public final class yza extends o3 {
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        this.e = p4f.e(byteBuffer);
-        p4f.f(byteBuffer);
+        this.e = q4f.e(byteBuffer);
+        q4f.f(byteBuffer);
     }
 
     @Override
     public final void getContent(ByteBuffer byteBuffer) {
         i(byteBuffer);
-        r4f.c(byteBuffer, this.e);
-        r4f.d(0, byteBuffer);
+        s4f.c(byteBuffer, this.e);
+        s4f.d(0, byteBuffer);
     }
 
     public final String toString() {

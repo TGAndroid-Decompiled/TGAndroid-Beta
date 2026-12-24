@@ -58,7 +58,7 @@ public final class ne8 extends FrameLayout {
         this.c = jsVar;
         cvVar.setAdapter(jsVar);
         cvVar.setOnItemClickListener(new wk4(this, (byte) 18));
-        addView(cvVar, n6f.e(-1, -1, 119));
+        addView(cvVar, o6f.e(-1, -1, 119));
         setHorizontalScrollBarEnabled(false);
         setClipToPadding(false);
         setClipChildren(false);

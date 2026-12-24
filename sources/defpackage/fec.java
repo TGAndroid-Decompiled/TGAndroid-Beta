@@ -51,11 +51,11 @@ public final class fec extends FrameLayout implements h0c {
         this.d = ud6Var;
         ud6Var.setTextSize(1, 14.0f);
         ud6Var.setTypeface(bm.o());
-        addView(ud6Var, n6f.d(-2, -2.0f, 19, 11.0f, 0.0f, 11.0f, 0.0f));
-        bdf.a(ud6Var);
+        addView(ud6Var, o6f.d(-2, -2.0f, 19, 11.0f, 0.0f, 11.0f, 0.0f));
+        cdf.a(ud6Var);
         ImageView imageView = new ImageView(context);
         this.h = imageView;
-        addView(imageView, n6f.e(34, 34, 17));
+        addView(imageView, o6f.e(34, 34, 17));
         io ioVar = new io(false, false, false);
         this.e = ioVar;
         ioVar.w(bm.M(11.0f));
@@ -64,8 +64,8 @@ public final class fec extends FrameLayout implements h0c {
         ioVar.b = 17;
         es1 es1Var = new es1(this, context, k0cVar);
         this.f = es1Var;
-        addView(es1Var, n6f.d(-2, -2.0f, 21, 4.66f, 0.0f, 11.0f, 0.0f));
-        bdf.a(es1Var);
+        addView(es1Var, o6f.d(-2, -2.0f, 21, 4.66f, 0.0f, 11.0f, 0.0f));
+        cdf.a(es1Var);
         h();
     }
 

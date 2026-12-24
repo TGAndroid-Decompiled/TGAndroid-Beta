@@ -13,8 +13,8 @@ public final class m31 extends i31 implements tw7 {
         super(eVar.getContext(), eVar.getResourceProvider());
         this.f = eVar;
         this.h = i;
-        this.b.setLayoutParams(n6f.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(n6f.h(56.0f, 48.0f, 8388659));
+        this.b.setLayoutParams(o6f.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
+        this.a.setLayoutParams(o6f.h(56.0f, 48.0f, 8388659));
         j31 j31Var = new j31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
         this.d = j31Var;
         j31Var.setPadding(bm.M(4.0f), bm.M(24.0f), bm.M(4.0f), bm.M(0.0f));
@@ -25,7 +25,7 @@ public final class m31 extends i31 implements tw7 {
         this.d.setVisibility(0);
         this.d.setBubbleOffset(-bm.M(80.0f));
         this.d.setHint(wi6.M0(2131745465, null));
-        addView(this.d, n6f.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
+        addView(this.d, o6f.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
         this.d.m(null, null, true);
     }
 

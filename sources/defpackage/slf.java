@@ -1,76 +1,239 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class slf extends xxf {
-    private static final byf zzb = new Object();
-    private static final slf zzd;
-    private int zze;
-    private lmf zzf;
-    private grf zzg;
-    private fyf zzh = tzf.d;
-    private ayf zzi = yxf.d;
-
-    static {
-        slf slfVar = new slf();
-        zzd = slfVar;
-        xxf.e(slf.class, slfVar);
+import java.io.IOException;
+public abstract class slf {
+    public static int a(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
     }
 
-    public static plf l() {
-        return (plf) zzd.j();
-    }
-
-    public static void m(slf slfVar, lmf lmfVar) {
-        slfVar.zzf = lmfVar;
-        slfVar.zze |= 1;
-    }
-
-    public static void n(slf slfVar, ArrayList arrayList) {
-        int i;
-        ayf ayfVar = slfVar.zzi;
-        if (!((nwf) ayfVar).a) {
-            int size = ayfVar.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
+    public static int b(int i, byte[] bArr, int i2, int i3, n8f n8fVar, ytd ytdVar) {
+        z6f z6fVar = (z6f) n8fVar;
+        int h = h(bArr, i2, ytdVar);
+        z6fVar.i(ytdVar.a);
+        while (h < i3) {
+            int h2 = h(bArr, h, ytdVar);
+            if (i != ytdVar.a) {
+                break;
             }
-            yxf yxfVar = (yxf) ayfVar;
-            if (i >= yxfVar.c) {
-                slfVar.zzi = new yxf(Arrays.copyOf(yxfVar.b, i), yxfVar.c, true);
-            } else {
-                ze8.h();
-                return;
-            }
+            h = h(bArr, h2, ytdVar);
+            z6fVar.i(ytdVar.a);
         }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((yxf) slfVar.zzi).zzh(((mkf) obj).a);
-        }
+        return h;
     }
 
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+    public static int c(int i, byte[] bArr, int i2, int i3, tif tifVar, ytd ytdVar) {
+        if ((i >>> 3) != 0) {
+            int i4 = i & 7;
+            if (i4 != 0) {
+                if (i4 != 1) {
+                    if (i4 != 2) {
+                        if (i4 != 3) {
+                            if (i4 == 5) {
+                                tifVar.a(i, Integer.valueOf(a(i2, bArr)));
+                                return i2 + 4;
+                            }
+                            throw new IOException("Protocol message contained an invalid tag (zero).");
                         }
-                        return zzd;
+                        tif b = tif.b();
+                        int i5 = (i & (-8)) | 4;
+                        int i6 = 0;
+                        while (true) {
+                            if (i2 >= i3) {
+                                break;
+                            }
+                            int h = h(bArr, i2, ytdVar);
+                            int i7 = ytdVar.a;
+                            if (i7 != i5) {
+                                i2 = c(i7, bArr, h, i3, b, ytdVar);
+                                i6 = i7;
+                            } else {
+                                i6 = i7;
+                                i2 = h;
+                                break;
+                            }
+                        }
+                        if (i2 <= i3 && i6 == i5) {
+                            tifVar.a(i, b);
+                            return i2;
+                        }
+                        throw new IOException("Failed to parse the message.");
                     }
-                    return new wxf(zzd);
+                    int h2 = h(bArr, i2, ytdVar);
+                    int i8 = ytdVar.a;
+                    if (i8 >= 0) {
+                        if (i8 <= bArr.length - h2) {
+                            if (i8 == 0) {
+                                tifVar.a(i, u1f.c);
+                            } else {
+                                tifVar.a(i, u1f.j(h2, i8, bArr));
+                            }
+                            return h2 + i8;
+                        }
+                        throw i8f.a();
+                    }
+                    throw i8f.b();
                 }
-                return new slf();
+                tifVar.a(i, Long.valueOf(j(i2, bArr)));
+                return i2 + 8;
             }
-            return new uzf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", arf.class, "zzi", kif.E});
+            int i9 = i(bArr, i2, ytdVar);
+            tifVar.a(i, Long.valueOf(ytdVar.b));
+            return i9;
         }
-        return (byte) 1;
+        throw new IOException("Protocol message contained an invalid tag (zero).");
+    }
+
+    public static int d(int i, byte[] bArr, int i2, ytd ytdVar) {
+        int i3 = i & 127;
+        int i4 = i2 + 1;
+        byte b = bArr[i2];
+        if (b >= 0) {
+            ytdVar.a = i3 | (b << 7);
+            return i4;
+        }
+        int i5 = i3 | ((b & Byte.MAX_VALUE) << 7);
+        int i6 = i2 + 2;
+        byte b2 = bArr[i4];
+        if (b2 >= 0) {
+            ytdVar.a = i5 | (b2 << 14);
+            return i6;
+        }
+        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
+        int i8 = i2 + 3;
+        byte b3 = bArr[i6];
+        if (b3 >= 0) {
+            ytdVar.a = i7 | (b3 << 21);
+            return i8;
+        }
+        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
+        int i10 = i2 + 4;
+        byte b4 = bArr[i8];
+        if (b4 >= 0) {
+            ytdVar.a = i9 | (b4 << 28);
+            return i10;
+        }
+        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
+        while (true) {
+            int i12 = i10 + 1;
+            if (bArr[i10] >= 0) {
+                ytdVar.a = i11;
+                return i12;
+            }
+            i10 = i12;
+        }
+    }
+
+    public static int e(agf agfVar, int i, byte[] bArr, int i2, int i3, n8f n8fVar, ytd ytdVar) {
+        int g = g(agfVar, bArr, i2, i3, ytdVar);
+        n8fVar.add(ytdVar.c);
+        while (g < i3) {
+            int h = h(bArr, g, ytdVar);
+            if (i != ytdVar.a) {
+                break;
+            }
+            g = g(agfVar, bArr, h, i3, ytdVar);
+            n8fVar.add(ytdVar.c);
+        }
+        return g;
+    }
+
+    public static int f(agf agfVar, byte[] bArr, int i, int i2, int i3, ytd ytdVar) {
+        udf udfVar = (udf) agfVar;
+        Object zza = udfVar.zza();
+        int j = udfVar.j(zza, bArr, i, i2, i3, ytdVar);
+        udfVar.b(zza);
+        ytdVar.c = zza;
+        return j;
+    }
+
+    public static int g(agf agfVar, byte[] bArr, int i, int i2, ytd ytdVar) {
+        int i3 = i + 1;
+        int i4 = bArr[i];
+        if (i4 < 0) {
+            i3 = d(i4, bArr, i3, ytdVar);
+            i4 = ytdVar.a;
+        }
+        int i5 = i3;
+        if (i4 >= 0 && i4 <= i2 - i5) {
+            Object zza = agfVar.zza();
+            int i6 = i5 + i4;
+            agfVar.c(zza, bArr, i5, i6, ytdVar);
+            agfVar.b(zza);
+            ytdVar.c = zza;
+            return i6;
+        }
+        throw i8f.a();
+    }
+
+    public static int h(byte[] bArr, int i, ytd ytdVar) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b >= 0) {
+            ytdVar.a = b;
+            return i2;
+        }
+        return d(b, bArr, i2, ytdVar);
+    }
+
+    public static int i(byte[] bArr, int i, ytd ytdVar) {
+        byte b;
+        int i2 = i + 1;
+        long j = bArr[i];
+        if (j >= 0) {
+            ytdVar.b = j;
+            return i2;
+        }
+        int i3 = i + 2;
+        byte b2 = bArr[i2];
+        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b2 < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (b & Byte.MAX_VALUE) << i4;
+            b2 = bArr[i3];
+            i3 = i5;
+        }
+        ytdVar.b = j2;
+        return i3;
+    }
+
+    public static long j(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    public static int k(byte[] bArr, int i, ytd ytdVar) {
+        int h = h(bArr, i, ytdVar);
+        int i2 = ytdVar.a;
+        if (i2 >= 0) {
+            if (i2 == 0) {
+                ytdVar.c = "";
+                return h;
+            }
+            ytdVar.c = new String(bArr, h, i2, j7f.a);
+            return h + i2;
+        }
+        throw i8f.b();
+    }
+
+    public static int l(byte[] r17, int r18, defpackage.ytd r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.slf.l(byte[], int, ytd):int");
+    }
+
+    public static int m(byte[] bArr, int i, ytd ytdVar) {
+        int h = h(bArr, i, ytdVar);
+        int i2 = ytdVar.a;
+        if (i2 >= 0) {
+            if (i2 <= bArr.length - h) {
+                if (i2 == 0) {
+                    ytdVar.c = u1f.c;
+                    return h;
+                }
+                ytdVar.c = u1f.j(h, i2, bArr);
+                return h + i2;
+            }
+            throw i8f.a();
+        }
+        throw i8f.b();
     }
 }

@@ -71,20 +71,20 @@ public final class hoa extends koa {
                 float f3 = coaVar3.b;
                 float f4 = coaVar3.c;
                 loaVar.getClass();
-                coaVar3.k = Math.min((s7f.a(coaVar2.b, coaVar2.c, coaVar2.i, coaVar2.j) * 5.5f) / 2.0f, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
+                coaVar3.k = Math.min((t7f.a(coaVar2.b, coaVar2.c, coaVar2.i, coaVar2.j) * 5.5f) / 2.0f, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
                 a();
                 return;
             case 1:
                 this.d = f;
                 this.e = f2;
                 coa coaVar4 = loaVar.h;
-                float a = s7f.a(coaVar4.b, coaVar4.c, f, f2);
+                float a = t7f.a(coaVar4.b, coaVar4.c, f, f2);
                 coaVar4.e = a;
                 coaVar4.d = a;
                 return;
             case 2:
                 coa coaVar5 = loaVar.h;
-                float a2 = s7f.a(coaVar5.b, coaVar5.c, f, f2);
+                float a2 = t7f.a(coaVar5.b, coaVar5.c, f, f2);
                 coaVar5.e = a2;
                 coaVar5.d = a2;
                 coa coaVar6 = loaVar.h;

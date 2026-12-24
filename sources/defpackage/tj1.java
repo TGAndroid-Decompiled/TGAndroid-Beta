@@ -32,7 +32,7 @@ public final class tj1 extends ng0 {
                                                 if (i5 != 1879048192) {
                                                     if (i5 != 1895825408) {
                                                         if (i5 != 1912602624) {
-                                                            hed.d(this.b.c, "Unexpected encoding: ");
+                                                            hed.c(this.b.c, "Unexpected encoding: ");
                                                             return;
                                                         }
                                                     }
@@ -63,11 +63,11 @@ public final class tj1 extends ng0 {
                             } else {
                                 z = true;
                             }
-                            uaf.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
+                            vaf.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
                             if (l.remaining() < 3) {
                                 z2 = false;
                             }
-                            uaf.f(z2);
+                            vaf.f(z2);
                             if (l.order() == byteOrder) {
                                 i2 = (i6 & 16711680) >> 16;
                             } else {

@@ -90,7 +90,7 @@ public final class cg6 extends LinearLayout {
                 bg6Var.x = spannableStringBuilder.length();
                 bg6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
                 arrayList.add(bg6Var);
-                addView(bg6Var, n6f.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
+                addView(bg6Var, o6f.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
                 while (arrayList.size() > 3) {
                     View view = (bg6) arrayList.get(0);
                     arrayList.remove(view);

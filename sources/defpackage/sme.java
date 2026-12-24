@@ -13,7 +13,7 @@ public final class sme extends yme {
 
     @Override
     public final Object get(int i) {
-        ykf.a(i, this.s);
+        zkf.a(i, this.s);
         return this.w.get(i + this.r);
     }
 
@@ -39,7 +39,7 @@ public final class sme extends yme {
 
     @Override
     public final yme subList(int i, int i2) {
-        ykf.c(i, i2, this.s);
+        zkf.c(i, i2, this.s);
         int i3 = this.r;
         return this.w.subList(i + i3, i2 + i3);
     }

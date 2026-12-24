@@ -310,23 +310,23 @@ public class Track {
         obj4.j = obj5;
         obj2.m = obj4;
         ByteBuffer allocate = ByteBuffer.allocate(obj2.c());
-        r4f.f(3, allocate);
+        s4f.f(3, allocate);
         allocate.put((byte) ((obj2.c() - 2) & 255));
-        r4f.d(obj2.d, allocate);
+        s4f.d(obj2.d, allocate);
         allocate.put((byte) (((obj2.e << 7) | (obj2.f << 6) | (obj2.g << 5) | (obj2.h & 31)) & 255));
         if (obj2.e > 0) {
-            r4f.d(obj2.k, allocate);
+            s4f.d(obj2.k, allocate);
         }
         if (obj2.f > 0) {
             allocate.put((byte) (obj2.i & 255));
-            allocate.put(chf.a(obj2.j));
+            allocate.put(dhf.a(obj2.j));
             i2 = 0;
             allocate.put((byte) 0);
         } else {
             i2 = 0;
         }
         if (obj2.g > 0) {
-            r4f.d(obj2.l, allocate);
+            s4f.d(obj2.l, allocate);
         }
         ec3 ec3Var = obj2.m;
         h50 h50Var = ec3Var.j;
@@ -335,31 +335,31 @@ public class Track {
         } else if (h50Var.e == 2) {
             i3 = 4;
         } else {
-            gic.g("can't serialize that yet");
+            xhc.g("can't serialize that yet");
             throw null;
         }
         ByteBuffer allocate2 = ByteBuffer.allocate(i3 + 15);
-        r4f.f(4, allocate2);
+        s4f.f(4, allocate2);
         h50 h50Var2 = ec3Var.j;
         if (h50Var2 == null) {
             i4 = i2;
         } else if (h50Var2.e == 2) {
             i4 = 4;
         } else {
-            gic.g("can't serialize that yet");
+            xhc.g("can't serialize that yet");
             throw null;
         }
         allocate2.put((byte) ((i4 + 13) & 255));
         allocate2.put((byte) (ec3Var.d & 255));
         allocate2.put((byte) (((ec3Var.e << 2) | (ec3Var.f << 1) | 1) & 255));
-        r4f.e(ec3Var.g, allocate2);
+        s4f.e(ec3Var.g, allocate2);
         allocate2.putInt((int) ec3Var.h);
         allocate2.putInt((int) ec3Var.i);
         h50 h50Var3 = ec3Var.j;
         if (h50Var3 != null) {
             if (h50Var3.e == 2) {
                 ByteBuffer allocate3 = ByteBuffer.allocate(4);
-                r4f.f(5, allocate3);
+                s4f.f(5, allocate3);
                 if (h50Var3.e == 2) {
                     allocate3.put((byte) 2);
                     g18 g18Var = new g18(allocate3, (byte) 2);
@@ -369,22 +369,22 @@ public class Track {
                         g18Var.c(h50Var3.h, 4);
                         allocate2.put(allocate3.array());
                     } else {
-                        gic.g("can't serialize that yet");
+                        xhc.g("can't serialize that yet");
                         throw null;
                     }
                 } else {
-                    gic.g("can't serialize that yet");
+                    xhc.g("can't serialize that yet");
                     throw null;
                 }
             } else {
-                gic.g("can't serialize that yet");
+                xhc.g("can't serialize that yet");
                 throw null;
             }
         }
         s2a s2aVar = obj2.n;
         s2aVar.getClass();
         ByteBuffer allocate4 = ByteBuffer.allocate(3);
-        r4f.f(6, allocate4);
+        s4f.f(6, allocate4);
         allocate4.put((byte) 1);
         allocate4.put((byte) (s2aVar.d & 255));
         allocate.put(allocate2.array());

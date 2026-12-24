@@ -256,7 +256,7 @@ public final class q91 extends GestureDetector.SimpleOnGestureListener {
             });
             v91Var.w.setVisibility(8);
             v91Var.w.setFitsSystemWindows(true);
-            v91.r0(v91Var).getOverlayContainerView().addView(v91Var.w, n6f.c(-1.0f, -1));
+            v91.r0(v91Var).getOverlayContainerView().addView(v91Var.w, o6f.c(-1.0f, -1));
             v91Var.z0();
             v91Var.presentFragmentAsPreviewWithMenu(zv1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
         }

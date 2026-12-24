@@ -22,11 +22,11 @@ public final class w6b extends td9 {
         } else {
             z = false;
         }
-        uaf.e("maxStars must be a positive integer", z);
+        vaf.e("maxStars must be a positive integer", z);
         if (f >= 0.0f && f <= i) {
             z2 = true;
         }
-        uaf.e("starRating is out of range [0, maxStars]", z2);
+        vaf.e("starRating is out of range [0, maxStars]", z2);
         this.b = i;
         this.c = f;
     }
@@ -64,7 +64,7 @@ public final class w6b extends td9 {
     }
 
     public w6b(int i) {
-        uaf.e("maxStars must be a positive integer", i > 0);
+        vaf.e("maxStars must be a positive integer", i > 0);
         this.b = i;
         this.c = -1.0f;
     }

@@ -13,7 +13,7 @@ public final class qvd extends tvd {
 
     @Override
     public final Object get(int i) {
-        nof.b(i, this.n);
+        oof.b(i, this.n);
         return this.r.get(i + this.h);
     }
 
@@ -34,7 +34,7 @@ public final class qvd extends tvd {
 
     @Override
     public final tvd subList(int i, int i2) {
-        nof.d(i, i2, this.n);
+        oof.d(i, i2, this.n);
         int i3 = this.h;
         return this.r.subList(i + i3, i2 + i3);
     }

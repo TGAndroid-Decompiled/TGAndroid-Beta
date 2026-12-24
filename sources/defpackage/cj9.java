@@ -206,7 +206,7 @@ public abstract class cj9 {
         }
         this.o = 0;
         boolean z2 = l21.a;
-        gic.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+        xhc.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
     }
 
     public final boolean r() {

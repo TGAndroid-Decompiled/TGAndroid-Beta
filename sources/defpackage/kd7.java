@@ -2016,7 +2016,7 @@ public final class kd7 implements z4a {
         if (this.b[((i / 3) << 1) + 1] == null) {
             return;
         }
-        gic.e();
+        xhc.e();
     }
 
     public final z4a m(int i) {

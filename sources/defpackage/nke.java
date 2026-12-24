@@ -1,5 +1,5 @@
 package defpackage;
-public enum nke implements d7f {
+public enum nke implements e7f {
     LANDMARK_UNKNOWN(0),
     LANDMARK_NONE(1),
     LANDMARK_ALL(2),

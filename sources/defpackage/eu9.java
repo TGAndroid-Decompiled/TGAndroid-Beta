@@ -94,7 +94,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
         f(0, bm.M(6.0f), 0, bm.M(4.0f));
         bq9 bq9Var = new bq9(context, k0cVar, new wh8(this, (byte) 11));
         this.w = bq9Var;
-        addView(bq9Var.a, n6f.e(-2, -2, 51));
+        addView(bq9Var.a, o6f.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         if (z && i >= 31) {
@@ -106,12 +106,12 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
         ImageView g = g();
         this.x = g;
         g.setImageResource(2131231580);
-        addView(g, n6f.d(32, 32.0f, 53, 12.0f, 12.0f, 12.0f, 12.0f));
+        addView(g, o6f.d(32, 32.0f, 53, 12.0f, 12.0f, 12.0f, 12.0f));
         g.setOnClickListener(new bu9(this, (byte) 1));
         ImageView g2 = g();
         this.y = g2;
         g2.setVisibility(8);
-        addView(g2, n6f.d(32, 32.0f, 53, 12.0f, 12.0f, 66.0f, 12.0f));
+        addView(g2, o6f.d(32, 32.0f, 53, 12.0f, 12.0f, 66.0f, 12.0f));
         g2.setOnClickListener(new bu9(this, (byte) 2));
         updateColors();
     }
@@ -268,7 +268,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
             this.k0.add(X);
             imageView.setBackground(new rr9(X));
         }
-        bdf.a(imageView);
+        cdf.a(imageView);
         this.L.add(imageView);
         return imageView;
     }
@@ -644,7 +644,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
         int i6 = i3 - i;
         int max = Math.max(0, (i6 - paddingLeft) - paddingRight);
         int i7 = i6 - paddingRight;
-        if (lcf.b(this.a) > 0) {
+        if (mcf.b(this.a) > 0) {
             i5 = bm.M(16.0f);
         } else {
             i5 = 0;
@@ -749,7 +749,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
             ImageView g = g();
             g.setImageResource(2131231583);
             g.setOnClickListener(new bu9(this, (byte) 0));
-            addView(g, n6f.e(32, 32, 51));
+            addView(g, o6f.e(32, 32, 51));
             arrayList2.add(g);
         }
         this.x.bringToFront();

@@ -51,7 +51,7 @@ public final class k40 {
         k40[] k40VarArr = (k40[]) this.e;
         njaVar.getClass();
         q36 q36Var = (q36) this.c;
-        yhd b = yhf.b(q36Var, njaVar);
+        yhd b = zhf.b(q36Var, njaVar);
         char c = b.a;
         t41 t41Var = (t41) this.b;
         t41Var.k(c);
@@ -83,7 +83,7 @@ public final class k40 {
         Context context;
         Context context2 = (Context) this.b;
         boolean z2 = true;
-        uaf.p(!this.a);
+        vaf.p(!this.a);
         this.a = true;
         if (((b57) this.d) == null) {
             this.d = new b57(new w30[0]);
@@ -129,11 +129,11 @@ public final class k40 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
             if (((mo7) this.e) != null) {
                 z2 = false;
             }
-            uaf.p(z2);
+            vaf.p(z2);
         }
         return new zc3(this);
     }

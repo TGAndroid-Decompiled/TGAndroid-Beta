@@ -26,7 +26,7 @@ public final class tr0 extends FrameLayout {
         j1bVar.setTextSize(1, 14.0f);
         j1bVar.setTypeface(bm.o());
         xw7.i(j1bVar);
-        addView(j1bVar, n6f.e(-2, -2, 17));
+        addView(j1bVar, o6f.e(-2, -2, 17));
         xw7.i(j1bVar);
         setTag(keyboardButton);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -45,7 +45,7 @@ public final class tr0 extends FrameLayout {
         } else {
             imageView.setVisibility(8);
         }
-        addView(imageView, n6f.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
         j1bVar.setText(spannableStringBuilder);
     }
 

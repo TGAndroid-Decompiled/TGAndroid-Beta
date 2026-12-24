@@ -43,7 +43,7 @@ public final class w33 extends sz0 {
         this.Q1 = z;
         this.R1 = bf2.w(14, M0);
         Context context = this.b.getContext();
-        this.b.addView(new wb((byte) 10, context, this), n6f.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(new wb((byte) 10, context, this), o6f.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         textView.setGravity(17);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -68,7 +68,7 @@ public final class w33 extends sz0 {
         n1c g = r1c.g(i2, 120);
         textView.setBackground(h0);
         r1c.j(textView, h0, M2, g, null);
-        this.b.addView(textView, n6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
+        this.b.addView(textView, o6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
         TextView textView2 = new TextView(context);
         textView2.setGravity(17);
         textView2.setEllipsize(truncateAt);
@@ -91,7 +91,7 @@ public final class w33 extends sz0 {
         n1c g2 = r1c.g(i, 120);
         textView2.setBackground(h02);
         r1c.j(textView2, h02, null, g2, null);
-        this.b.addView(textView2, n6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
+        this.b.addView(textView2, o6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
         textView.setOnClickListener(new View.OnClickListener(this) {
             public final w33 b;
 

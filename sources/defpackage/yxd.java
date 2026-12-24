@@ -15,11 +15,11 @@ public final class yxd extends qpd {
         fyd fydVar = this.c;
         fydVar.u = vsVar;
         fydVar.v = str;
-        ksf ksfVar = new ksf(new Status(0, null, null, null), vsVar, str, str2, z);
+        lsf lsfVar = new lsf(new Status(0, null, null, null), vsVar, str, str2, z);
         synchronized (fydVar.s) {
             TaskCompletionSource taskCompletionSource = fydVar.p;
             if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(ksfVar);
+                taskCompletionSource.setResult(lsfVar);
             }
             fydVar.p = null;
         }

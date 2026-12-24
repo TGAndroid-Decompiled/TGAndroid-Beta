@@ -23,7 +23,7 @@ public final class it5 {
             return false;
         }
         it5 it5Var = (it5) obj;
-        if (it5.class.equals(it5.class) && Float.compare(this.a, it5Var.a) == 0 && o9f.a(null, null)) {
+        if (it5.class.equals(it5.class) && Float.compare(this.a, it5Var.a) == 0 && p9f.a(null, null)) {
             return true;
         }
         return false;

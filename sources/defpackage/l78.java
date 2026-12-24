@@ -254,7 +254,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         u68Var.setPadding(bm.M(4.0f), bm.M(12.0f), bm.M(4.0f), bm.M(12.0f));
         GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
         u68Var.setBackground(new GradientDrawable(orientation, new int[]{1073741824, 0}));
-        addView(u68Var, n6f.e(-1, -2, 48));
+        addView(u68Var, o6f.e(-1, -2, 48));
         ImageView imageView = new ImageView(context);
         this.O0 = imageView;
         imageView.setImageResource(2131232561);
@@ -332,7 +332,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         });
         imageView.setAlpha(0.6f);
         imageView.setClickable(false);
-        u68Var.addView(imageView, n6f.d(32, 32.0f, 51, 12.0f, 0.0f, 0.0f, 0.0f));
+        u68Var.addView(imageView, o6f.d(32, 32.0f, 51, 12.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.P0 = linearLayout;
         linearLayout.setOrientation(0);
@@ -346,11 +346,11 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         textView.setText(wi6.M0(2131746860, null));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(2131232562);
-        linearLayout.addView(imageView2, n6f.t(24, 24, 16, 0, 0, 8, 0));
-        linearLayout.addView(textView, n6f.r(-2, -2, 16));
+        linearLayout.addView(imageView2, o6f.t(24, 24, 16, 0, 0, 8, 0));
+        linearLayout.addView(textView, o6f.r(-2, -2, 16));
         linearLayout.setAlpha(0.0f);
         linearLayout.setOnClickListener(new f20((byte) 13));
-        u68Var.addView(linearLayout, n6f.e(-2, 32, 49));
+        u68Var.addView(linearLayout, o6f.e(-2, 32, 49));
         TextView textView2 = new TextView(context);
         this.R0 = textView2;
         textView2.setBackground(p0c.d0(822083583, 7, -1));
@@ -431,7 +431,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
             }
         });
         textView2.setAlpha(0.6f);
-        u68Var.addView(textView2, n6f.d(-2, 32.0f, 5, 0.0f, 0.0f, 4.0f, 0.0f));
+        u68Var.addView(textView2, o6f.d(-2, 32.0f, 5, 0.0f, 0.0f, 4.0f, 0.0f));
         TextView textView3 = new TextView(context);
         this.S0 = textView3;
         textView3.setBackground(p0c.d0(822083583, 7, -1));
@@ -513,7 +513,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         });
         textView3.setAlpha(0.0f);
         textView3.setVisibility(8);
-        u68Var.addView(textView3, n6f.d(-2, 32.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
+        u68Var.addView(textView3, o6f.d(-2, 32.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
         TextView textView4 = new TextView(context);
         this.T0 = textView4;
         textView4.setBackground(p0c.d0(822083583, 7, -1));
@@ -595,18 +595,18 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         });
         textView4.setAlpha(0.0f);
         textView4.setVisibility(8);
-        u68Var.addView(textView4, n6f.d(-2, 32.0f, 5, 0.0f, 0.0f, 4.0f, 0.0f));
+        u68Var.addView(textView4, o6f.d(-2, 32.0f, 5, 0.0f, 0.0f, 4.0f, 0.0f));
         t68 t68Var = new t68(bnbVar, context, e);
         this.u0 = t68Var;
         t68Var.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), 0);
         t68Var.setBackground(new GradientDrawable(orientation, new int[]{0, Integer.MIN_VALUE}));
-        addView(t68Var, n6f.e(-1, 104, 80));
+        addView(t68Var, o6f.e(-1, 104, 80));
         v58 v58Var = new v58(context, (hkbVar == null || hkbVar.v() || hkbVar.u || an0Var == null) ? false : true);
         this.L0 = v58Var;
         v58Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
         v58Var.setDelegate(this);
         v58Var.setSelectedIndex(1);
-        t68Var.addView(v58Var, n6f.c(48.0f, -1));
+        t68Var.addView(v58Var, o6f.c(48.0f, -1));
         r58 r58Var = new r58(context);
         this.M0 = r58Var;
         r58Var.setPadding(bm.M(16.0f), 0, bm.M(8.0f), 0);
@@ -631,16 +631,16 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
             }
         });
         r58Var.setAlignment(hh8.e(i).g);
-        t68Var.addView(r58Var, n6f.c(48.0f, -1));
+        t68Var.addView(r58Var, o6f.c(48.0f, -1));
         u68 u68Var2 = new u68(bnbVar, context);
         this.v0 = u68Var2;
-        addView(u68Var2, n6f.c(-1.0f, -1));
+        addView(u68Var2, o6f.c(-1.0f, -1));
         d68 d68Var = new d68(context);
         this.N0 = d68Var;
         d68Var.setVisibility(8);
         d68Var.setOnItemClickListener(new wk4(bnbVar, (byte) 16));
         r58Var.setTypefaceListView(d68Var);
-        u68Var2.addView(d68Var, n6f.d(-2, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
+        u68Var2.addView(d68Var, o6f.d(-2, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(352321535);
         paint2.setColor(p0c.u0(p0c.A8, rr5Var));
@@ -649,13 +649,13 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         v68Var.setVisibility(8);
         v68Var.setColorPalette(hh8.e(i));
         v68Var.setColorListener(new dx(bnbVar, (byte) 11));
-        t68Var.addView(v68Var, n6f.d(-1, 84.0f, 48, 56.0f, 0.0f, 56.0f, 6.0f));
+        t68Var.addView(v68Var, o6f.d(-1, 84.0f, 48, 56.0f, 0.0f, 56.0f, 6.0f));
         setupTabsLayout(context);
         h58 h58Var = new h58(context);
         this.b0 = h58Var;
         h58Var.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
         h58Var.setBackground(p0c.d0(1090519039, 1, -1));
-        t68Var.addView(h58Var, n6f.d(32, 32.0f, 83, 12.0f, 0.0f, 0.0f, 4.0f));
+        t68Var.addView(h58Var, o6f.d(32, 32.0f, 83, 12.0f, 0.0f, 0.0f, 4.0f));
         h58Var.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
@@ -731,7 +731,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         m58Var.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
         m58Var.setBackground(p0c.d0(1090519039, 1, -1));
         m58Var.setOnClickListener(new p25(bnbVar, context, e, (byte) 12));
-        t68Var.addView(m58Var, n6f.d(32, 32.0f, 85, 0.0f, 0.0f, 12.0f, 4.0f));
+        t68Var.addView(m58Var, o6f.d(32, 32.0f, 85, 0.0f, 0.0f, 12.0f, 4.0f));
         o78 o78Var = new o78(context);
         this.E0 = o78Var;
         o78Var.setColorSwatch(vsbVar);
@@ -756,10 +756,10 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
                 }
             }
         });
-        addView(o78Var, n6f.c(-1.0f, -1));
+        addView(o78Var, o6f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.w0 = frameLayout;
-        addView(frameLayout, n6f.c(-1.0f, -1));
+        addView(frameLayout, o6f.c(-1.0f, -1));
         paint3.setStyle(Paint.Style.STROKE);
         paint3.setStrokeWidth(bm.M(2.0f));
         y0(vsbVar, null, false);
@@ -918,7 +918,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         this.x0 = h7Var;
         h7Var.setClipToPadding(false);
         this.x0.setOrientation(0);
-        this.u0.addView(this.x0, n6f.d(-1, 40.0f, 80, 52.0f, 0.0f, 52.0f, 0.0f));
+        this.u0.addView(this.x0, o6f.d(-1, 40.0f, 80, 52.0f, 0.0f, 52.0f, 0.0f));
         TextView textView = new TextView(context);
         this.I0 = textView;
         textView.setText(wi6.M0(2131746870, null).toUpperCase());
@@ -966,7 +966,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
                 }
             }
         });
-        this.x0.addView(this.I0, n6f.p(0, -2, 1.0f, 16));
+        this.x0.addView(this.I0, o6f.p(0, -2, 1.0f, 16));
         TextView textView3 = new TextView(context);
         this.J0 = textView3;
         textView3.setText(wi6.M0(2131746869, null).toUpperCase());
@@ -1012,7 +1012,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         this.J0.setTypeface(bm.o());
         this.J0.setAlpha(0.6f);
         this.J0.setSingleLine();
-        this.x0.addView(this.J0, n6f.p(0, -2, 1.0f, 16));
+        this.x0.addView(this.J0, o6f.p(0, -2, 1.0f, 16));
         TextView textView4 = new TextView(context);
         this.K0 = textView4;
         textView4.setText(wi6.M0(2131746868, null).toUpperCase());
@@ -1058,7 +1058,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
                 }
             }
         });
-        this.x0.addView(this.K0, n6f.p(0, -2, 1.0f, 16));
+        this.x0.addView(this.K0, o6f.p(0, -2, 1.0f, 16));
     }
 
     @Override
@@ -2098,7 +2098,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
                 }
             });
         }
-        this.s0.addView(vd1Var, n6f.c(-2.0f, -2));
+        this.s0.addView(vd1Var, o6f.c(-2.0f, -2));
         A0(vd1Var, 1);
         W();
         ov6 ov6Var = this.g0;
@@ -2136,7 +2136,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         }
         xd6Var.setDelegate(this);
         xd6Var.setMaxWidth(M);
-        h78Var.addView(xd6Var, n6f.c(-2.0f, -2));
+        h78Var.addView(xd6Var, o6f.c(-2.0f, -2));
         W();
         ov6 ov6Var = this.g0;
         if (ov6Var != null) {
@@ -2178,7 +2178,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         }
         bl6Var.setDelegate(this);
         bl6Var.setMaxWidth(M);
-        h78Var.addView(bl6Var, n6f.c(-2.0f, -2));
+        h78Var.addView(bl6Var, o6f.c(-2.0f, -2));
         W();
         ov6 ov6Var = this.g0;
         if (ov6Var != null) {
@@ -2275,7 +2275,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
             loop0: while (true) {
                 for (int i = 0; i < h78Var.getChildCount(); i++) {
                     View childAt = h78Var.getChildAt(i);
-                    if (s7f.a(V.x, V.y, (childAt.getMeasuredWidth() / 2.0f) + childAt.getX(), (childAt.getMeasuredHeight() / 2.0f) + childAt.getY()) < bm.M(6.0f)) {
+                    if (t7f.a(V.x, V.y, (childAt.getMeasuredWidth() / 2.0f) + childAt.getX(), (childAt.getMeasuredHeight() / 2.0f) + childAt.getY()) < bm.M(6.0f)) {
                         break;
                     }
                 }
@@ -2441,7 +2441,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         int i = this.i1;
         hybVar.setTypeface(hh8.e(i).j);
         hybVar.setType(hh8.e(i).h);
-        h78Var.addView(hybVar, n6f.c(-2.0f, -2));
+        h78Var.addView(hybVar, o6f.c(-2.0f, -2));
         W();
         ov6 ov6Var = this.g0;
         if (ov6Var != null) {
@@ -2490,7 +2490,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
         }
         ibdVar.setDelegate(this);
         ibdVar.setMaxWidth(M);
-        h78Var.addView(ibdVar, n6f.c(-2.0f, -2));
+        h78Var.addView(ibdVar, o6f.c(-2.0f, -2));
         W();
         ov6 ov6Var = this.g0;
         if (ov6Var != null) {
@@ -3164,7 +3164,7 @@ public abstract class l78 extends pya implements u58, c74, p58, nya, unb {
                                 this.C1 = hf9Var2;
                                 en0 en0Var = new en0(this.H1, hf9Var2, 0, false);
                                 this.C1.setPadding(0, bm.M(22.0f), 0, bm.M(22.0f));
-                                this.p1.addView(this.C1, n6f.d(-2, 96.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
+                                this.p1.addView(this.C1, o6f.d(-2, 96.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
                                 Paint paint = new Paint(1);
                                 paint.setColor(fp2.p(-16777216, 120));
                                 this.C1.setDelegate(new y68(this, en0Var, paint));

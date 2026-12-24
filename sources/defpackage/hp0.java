@@ -127,7 +127,7 @@ public final class hp0 extends sz0 implements tw7 {
         this.h2 = p8Var;
         p8Var.setOnClickListener(new fp0(this, prepaidGiveaway, j, eVar));
         a1(false);
-        this.b.addView(p8Var, n6f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(p8Var, o6f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         vo0.l(this.a, M0, new ap0(this, (byte) 5));
         xw7.f(this.a).b(this, xw7.D3);
     }

@@ -41,7 +41,7 @@ public final class nxb extends FrameLayout {
         } else {
             i2 = 57;
         }
-        addView(textView, n6f.d(-1, -1.0f, i3, i2, 0.0f, z ? 57 : 21, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, i3, i2, 0.0f, z ? 57 : 21, 0.0f));
     }
 
     @Override

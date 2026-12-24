@@ -138,7 +138,7 @@ public final class l53 extends g53 {
             }
         }
         JSONObject jSONObject = new JSONObject(str4);
-        byte[] a = obf.a(jSONObject);
+        byte[] a = pbf.a(jSONObject);
         JSONObject jSONObject2 = jSONObject.getJSONObject("user");
         String str5 = "id";
         String string = jSONObject2.getString("id");
@@ -219,7 +219,7 @@ public final class l53 extends g53 {
                                                         int i7 = i6;
                                                         arrayList.add(Transport.a(jSONArray4.getString(i6)));
                                                         i6 = i7 + 1;
-                                                    } catch (bic e) {
+                                                    } catch (cic e) {
                                                         throw new h43(new i1((byte) 4), e.getMessage());
                                                     }
                                                 }

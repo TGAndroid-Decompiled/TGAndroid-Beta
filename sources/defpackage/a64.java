@@ -21,7 +21,7 @@ public final class a64 extends FrameLayout {
         super(context);
         this.a = k0cVar;
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, n6f.c(-2.0f, -2));
+        addView(radialProgressView, o6f.c(-2.0f, -2));
         this.c = radialProgressView;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
@@ -34,14 +34,14 @@ public final class a64 extends FrameLayout {
         imageView.setScaleType(ImageView.ScaleType.FIT_XY);
         imageView.setImportantForAccessibility(2);
         imageView.setVisibility(8);
-        linearLayout.addView((View) imageView, n6f.t(150, 150, 17, 0, 0, 0, 20));
+        linearLayout.addView((View) imageView, o6f.t(150, 150, 17, 0, 0, 0, 20));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 20.0f);
         r1c.X(textView, p0c.W6, k0cVar);
         nu9.q(textView, 1, null, 2131747764);
-        linearLayout.addView(textView, n6f.r(-2, -2, 17));
-        addView(linearLayout, n6f.c(-2.0f, -2));
+        linearLayout.addView(textView, o6f.r(-2, -2, 17));
+        addView(linearLayout, o6f.c(-2.0f, -2));
         bm.X3(textView, false, 2.0f, true, false);
         bm.X3(radialProgressView, false, 1.0f, true, false);
         setOnTouchListener(new s52((byte) 7));

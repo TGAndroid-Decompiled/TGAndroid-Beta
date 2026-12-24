@@ -276,7 +276,7 @@ public final class js8 extends e implements tw7, nya {
         this.d = cc6Var;
         this.c.setLayoutManager(cc6Var);
         new m16(new z20(this, (byte) 5)).h(this.c);
-        frameLayout.addView(this.c, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.c, o6f.e(-1, -1, 51));
         this.c.setAdapter(this.b);
         this.c.setOnItemClickListener(new wk4(this, (byte) 21));
         this.c.setOnScrollListener(new eq7(this, (byte) 4));
@@ -285,7 +285,7 @@ public final class js8 extends e implements tw7, nya {
         jn5Var.setText(wi6.M0(2131746747, null));
         this.h.setAlpha(0.0f);
         this.h.setVisibility(4);
-        frameLayout.addView(this.h, n6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+        frameLayout.addView(this.h, o6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
         if (this.d0) {
             xw7.e().b(this, xw7.q4);
             nrb nrbVar = new nrb(context, this.currentAccount, null, this.resourceProvider);
@@ -293,7 +293,7 @@ public final class js8 extends e implements tw7, nya {
             nrbVar.E = true;
             nrbVar.F = true;
             nrbVar.setHorizontalPadding(bm.M(24.0f));
-            frameLayout.addView(this.R, n6f.e(-2, 160, 51));
+            frameLayout.addView(this.R, o6f.e(-2, 160, 51));
         }
         this.T = new r46(this.e, false, null);
         k0();

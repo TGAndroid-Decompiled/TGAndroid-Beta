@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.AbstractMap;
-public final class lzf extends hqf {
+public final class lzf extends iqf {
     public final xzf h;
 
     public lzf(xzf xzfVar) {
@@ -12,7 +12,7 @@ public final class lzf extends hqf {
     @Override
     public final Object get(int i) {
         xzf xzfVar = this.h;
-        zkf.a(i, xzfVar.r ? 1 : 0);
+        alf.a(i, xzfVar.r ? 1 : 0);
         Object[] objArr = xzfVar.n;
         int i2 = i << 1;
         Object obj = objArr[i2];

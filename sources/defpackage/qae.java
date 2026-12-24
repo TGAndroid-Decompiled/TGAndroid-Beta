@@ -44,7 +44,7 @@ public abstract class qae extends dae implements List, RandomAccess {
                 if (size == list.size()) {
                     if (list instanceof RandomAccess) {
                         for (int i = 0; i < size; i++) {
-                            if (qkf.a(get(i), list.get(i))) {
+                            if (rkf.a(get(i), list.get(i))) {
                             }
                         }
                         return true;
@@ -54,7 +54,7 @@ public abstract class qae extends dae implements List, RandomAccess {
                     while (true) {
                         if (listIterator.hasNext()) {
                             if (it.hasNext()) {
-                                if (!qkf.a(listIterator.next(), it.next())) {
+                                if (!rkf.a(listIterator.next(), it.next())) {
                                     break;
                                 }
                             } else {
@@ -120,7 +120,7 @@ public abstract class qae extends dae implements List, RandomAccess {
 
     @Override
     public qae subList(int i, int i2) {
-        rkf.b(i, i2, size());
+        skf.b(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;
@@ -140,7 +140,7 @@ public abstract class qae extends dae implements List, RandomAccess {
             }
             return new iae(this, i);
         }
-        xu3.e(rkf.c(i, size, "index"));
+        xu3.e(skf.c(i, size, "index"));
         return null;
     }
 

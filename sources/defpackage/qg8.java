@@ -83,7 +83,7 @@ public final class qg8 extends i9 {
             x7Var.setBackgroundColor(-14540254);
             x7Var.setTextColor(-1);
             x7Var.setOnValueChange(new ka2(xq4Var, (byte) 6));
-            actionBarPopupWindow$ActionBarPopupWindowLayout2.a(x7Var, n6f.o(-1, 44));
+            actionBarPopupWindow$ActionBarPopupWindowLayout2.a(x7Var, o6f.o(-1, 44));
             View b6Var2 = new b6(context, (byte) 9);
             b6Var2.setMinimumWidth(bm.M(196.0f));
             b6Var2.setBackgroundColor(-15198184);
@@ -261,7 +261,7 @@ public final class qg8 extends i9 {
             if (z) {
                 l8 l8Var = new l8(p0c.B8, n83Var, vg8Var.getContext());
                 l8Var.setTag(2131296439, 1);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, n6f.o(-1, 8));
+                actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, o6f.o(-1, 8));
                 return;
             }
             return;

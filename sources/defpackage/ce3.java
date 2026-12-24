@@ -28,7 +28,7 @@ public final class ce3 {
     public final boolean a(long j, Uri uri, String str) {
         Uri uri2;
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         be3Var.r = SystemClock.elapsedRealtime() + j;
@@ -54,7 +54,7 @@ public final class ce3 {
 
     public final co5 b(Uri uri) {
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         return be3Var.e;
@@ -62,7 +62,7 @@ public final class ce3 {
 
     public final boolean c(long j, Uri uri) {
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         if (j <= be3Var.r) {
@@ -73,7 +73,7 @@ public final class ce3 {
 
     public final void d(Uri uri, Uri uri2) {
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         be3Var.c(uri2);
@@ -82,7 +82,7 @@ public final class ce3 {
     public final void e(Uri uri, boolean z) {
         Uri uri2;
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         if (z) {
@@ -122,7 +122,7 @@ public final class ce3 {
             return false;
         }
         Uri b = no5Var.b();
-        uaf.p(no5Var.b.containsKey(str));
+        vaf.p(no5Var.b.containsKey(str));
         no5Var.d = str;
         Uri b2 = no5Var.b();
         de3 de3Var = this.d;

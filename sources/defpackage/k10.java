@@ -15,7 +15,7 @@ public final class k10 {
     public byte e = 0;
 
     public k10(Context context, Looper looper, y94 y94Var) {
-        this.a = gef.a(new j10(context, (byte) 0));
+        this.a = hef.a(new j10(context, (byte) 0));
         this.c = y94Var;
         this.b = new Handler(looper);
     }

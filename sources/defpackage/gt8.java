@@ -70,14 +70,14 @@ public abstract class gt8 extends FrameLayout {
         } else {
             i5 = 16;
         }
-        addView(anVar, n6f.d(-2, -1.0f, i8, i5, 0.0f, z ? 16 : 0, 0.0f));
+        addView(anVar, o6f.d(-2, -1.0f, i8, i5, 0.0f, z ? 16 : 0, 0.0f));
         if (wi6.a0) {
             i6 = 5;
         } else {
             i6 = 3;
         }
-        addView(textView, n6f.d(-2, -1.0f, i6 | 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(bj2Var, n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView, o6f.d(-2, -1.0f, i6 | 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(bj2Var, o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     public final void a(String str, ArrayList arrayList, int i, int i2, int i3, boolean z) {

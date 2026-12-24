@@ -1,8 +1,8 @@
 package defpackage;
 public abstract class h21 {
     public static final zk1 a = new zk1(-1, null, null, 0);
-    public static final int b = jef.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
-    public static final int c = jef.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
+    public static final int b = kef.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
+    public static final int c = kef.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
     public static final kf3 d = new kf3("BUFFERED", (byte) 2);
     public static final kf3 e = new kf3("SHOULD_BUFFER", (byte) 2);
     public static final kf3 f = new kf3("S_RESUMING_BY_RCV", (byte) 2);

@@ -34,15 +34,15 @@ public abstract class r3e {
             if (obj instanceof String) {
                 sb.append(": \"");
                 u1f u1fVar = u1f.c;
-                sb.append(xmf.a(new u1f(((String) obj).getBytes(i7f.a))));
+                sb.append(ymf.a(new u1f(((String) obj).getBytes(j7f.a))));
                 sb.append('\"');
             } else if (obj instanceof u1f) {
                 sb.append(": \"");
-                sb.append(xmf.a((u1f) obj));
+                sb.append(ymf.a((u1f) obj));
                 sb.append('\"');
-            } else if (obj instanceof p6f) {
+            } else if (obj instanceof q6f) {
                 sb.append(" {");
-                c((p6f) obj, sb, i + 2);
+                c((q6f) obj, sb, i + 2);
                 sb.append("\n");
                 while (i2 < i) {
                     sb.append(' ');
@@ -68,7 +68,7 @@ public abstract class r3e {
         }
     }
 
-    public static void c(defpackage.p6f r13, java.lang.StringBuilder r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r3e.c(p6f, java.lang.StringBuilder, int):void");
+    public static void c(defpackage.q6f r13, java.lang.StringBuilder r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r3e.c(q6f, java.lang.StringBuilder, int):void");
     }
 }

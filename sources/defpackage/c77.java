@@ -125,7 +125,7 @@ public final class c77 extends Binder implements IInterface {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
         }
         final i57 i57Var2 = (i57) weakReference.get();
         if (i57Var2 != null && !i57Var2.i()) {
@@ -342,14 +342,14 @@ public final class c77 extends Binder implements IInterface {
             bfcVar = bfcVar2;
             if (hlaVar2.a.b >= b77Var.e.o()) {
                 z = false;
-                uaf.p(z);
+                vaf.p(z);
                 return new xq8(a94Var, i6, hlaVar2, a, a2, i7, bq8Var, i8, z2, bucVar, b77Var, i9, x07Var, f, f2, z00Var, i10, d73Var, ph3Var, i11, z3, z4, i12, i13, i14, z5, z6, x07Var2, j, j2, j3, dfcVar, bfcVar);
             }
         } else {
             bfcVar = bfcVar2;
         }
         z = true;
-        uaf.p(z);
+        vaf.p(z);
         return new xq8(a94Var, i6, hlaVar2, a, a2, i7, bq8Var, i8, z2, bucVar, b77Var, i9, x07Var, f, f2, z00Var, i10, d73Var, ph3Var, i11, z3, z4, i12, i13, i14, z5, z6, x07Var2, j, j2, j3, dfcVar, bfcVar);
     }
 
@@ -631,7 +631,7 @@ public final class c77 extends Binder implements IInterface {
                                 }
                             }
                             rtd.f("MediaSessionStub", "Ignoring connection from invalid package name " + str + " (uid=" + callingUid + ")");
-                            hdf.a(a11);
+                            idf.a(a11);
                             break;
                         }
                         long clearCallingIdentity2 = Binder.clearCallingIdentity();
@@ -649,7 +649,7 @@ public final class c77 extends Binder implements IInterface {
                                 this.c.add(g47Var);
                                 spc.X(i57Var3.l, new h67(this, i57Var3, g47Var, a11));
                             } else {
-                                hdf.a(a11);
+                                idf.a(a11);
                             }
                             break;
                         } finally {
@@ -659,7 +659,7 @@ public final class c77 extends Binder implements IInterface {
                         break;
                     }
                 } else {
-                    hdf.a(a11);
+                    idf.a(a11);
                     break;
                 }
                 break;

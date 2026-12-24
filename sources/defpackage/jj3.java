@@ -84,7 +84,7 @@ public final class jj3 extends FrameLayout {
             setClipChildren(false);
         }
         b();
-        addView(frameLayout, n6f.c(-2.0f, -1));
+        addView(frameLayout, o6f.c(-2.0f, -1));
         imageReceiver.o0(bm.M(48.0f) / 2);
         imageReceiver2.o0(bm.M(48.0f) / 2);
     }
@@ -110,7 +110,7 @@ public final class jj3 extends FrameLayout {
         xxaVar2.setTextColor(textColor);
         xw7.i(this.E);
         this.E.setMaxLines(1);
-        this.y.addView(this.E, n6f.d(-1, -2.0f, 0, 1.0f, 0.0f, 1.0f, 0.0f));
+        this.y.addView(this.E, o6f.d(-1, -2.0f, 0, 1.0f, 0.0f, 1.0f, 0.0f));
         this.r.o0(bm.M(48.0f) / 2);
         this.s.o0(bm.M(48.0f) / 2);
     }

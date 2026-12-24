@@ -160,7 +160,7 @@ public final class v78 {
     public final void b() {
         GLES20.glBindFramebuffer(36160, i());
         GLES20.glFramebufferTexture2D(36160, 36064, 3553, g(), 0);
-        dhf.a();
+        ehf.a();
         if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
             jya jyaVar = this.g;
             GLES20.glViewport(0, 0, (int) jyaVar.a, (int) jyaVar.b);
@@ -420,7 +420,7 @@ public final class v78 {
             int[] iArr = new int[1];
             GLES20.glGenFramebuffers(1, iArr, 0);
             this.o = iArr[0];
-            dhf.a();
+            ehf.a();
         }
         return this.o;
     }
@@ -467,7 +467,7 @@ public final class v78 {
         if (rb8Var != null) {
             GLES20.glBindFramebuffer(36160, i());
             GLES20.glFramebufferTexture2D(36160, 36064, 3553, g(), 0);
-            dhf.a();
+            ehf.a();
             RectF rectF = null;
             if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
                 jya jyaVar = this.g;
@@ -849,7 +849,7 @@ public final class v78 {
                 GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) this.n);
                 GLES20.glEnableVertexAttribArray(1);
                 GLES20.glDrawArrays(5, 0, 4);
-                dhf.a();
+                ehf.a();
             }
         }
     }

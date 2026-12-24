@@ -28,7 +28,7 @@ public final class bq3 extends FrameLayout {
         TextView textView = new TextView(context);
         textView.setTextSize(1, 19.0f);
         textView.setGravity(17);
-        addView(textView, n6f.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
         long j = vo3Var.b;
         if (j != 0) {
             this.b = qm.m(i2, j, null, 2);
@@ -48,7 +48,7 @@ public final class bq3 extends FrameLayout {
         textView2.setTextColor(i);
         textView2.setSingleLine(true);
         textView2.setGravity(16);
-        addView(textView2, n6f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.O(1.75f));
         paint.setStrokeCap(Paint.Cap.ROUND);

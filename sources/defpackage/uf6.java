@@ -50,7 +50,7 @@ public final class uf6 extends FrameLayout {
         } else {
             i = 3;
         }
-        addView(imageView, n6f.d(24, 24.0f, i | 16, 20.0f, 0.0f, 20.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, i | 16, 20.0f, 0.0f, 20.0f, 0.0f));
         ac acVar = new ac(context, (byte) 23);
         this.c = acVar;
         acVar.setLines(1);
@@ -88,20 +88,20 @@ public final class uf6 extends FrameLayout {
         }
         linearLayout.setGravity(i3);
         if (wi6.a0) {
-            linearLayout.addView(imageView2, n6f.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(joVar, n6f.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(acVar, n6f.p(-2, -2, 1.0f, 16));
+            linearLayout.addView(imageView2, o6f.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
+            linearLayout.addView(joVar, o6f.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
+            linearLayout.addView(acVar, o6f.p(-2, -2, 1.0f, 16));
         } else {
-            linearLayout.addView(acVar, n6f.p(-2, -2, 1.0f, 16));
-            linearLayout.addView(joVar, n6f.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
-            linearLayout.addView(imageView2, n6f.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
+            linearLayout.addView(acVar, o6f.p(-2, -2, 1.0f, 16));
+            linearLayout.addView(joVar, o6f.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
+            linearLayout.addView(imageView2, o6f.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
         }
         if (wi6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        addView(linearLayout, n6f.d(-1, -2.0f, i4 | 16, 64.0f, 0.0f, 8.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, i4 | 16, 64.0f, 0.0f, 8.0f, 0.0f));
         Switch r3 = new Switch(context, null);
         this.f = r3;
         r3.setVisibility(8);
@@ -115,7 +115,7 @@ public final class uf6 extends FrameLayout {
         } else {
             i5 = 5;
         }
-        addView(r3, n6f.d(37, 50.0f, i5 | 16, 19.0f, 0.0f, 19.0f, 0.0f));
+        addView(r3, o6f.d(37, 50.0f, i5 | 16, 19.0f, 0.0f, 19.0f, 0.0f));
         yi2 yi2Var = new yi2(21, null, context);
         this.h = yi2Var;
         yi2Var.b(p0c.b7, p0c.d7, p0c.e7);
@@ -141,7 +141,7 @@ public final class uf6 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        addView(yi2Var, n6f.d(21, 21.0f, i12, f, 0.0f, f2, 0.0f));
+        addView(yi2Var, o6f.d(21, 21.0f, i12, f, 0.0f, f2, 0.0f));
         setFocusable(true);
     }
 

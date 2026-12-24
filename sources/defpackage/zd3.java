@@ -50,8 +50,8 @@ public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l
     }
 
     public static ff6 B0(Looper looper, Object obj, String str) {
-        raf.i(obj, "Listener must not be null");
-        raf.i(looper, "Looper must not be null");
+        saf.i(obj, "Listener must not be null");
+        saf.i(looper, "Looper must not be null");
         return new ff6(looper, obj, str);
     }
 
@@ -352,7 +352,7 @@ public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l
             R.writeInt(0);
             mzdVar.V(R, 2);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -366,7 +366,7 @@ public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l
             R.writeInt(0);
             mzdVar.V(R, 3);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -380,7 +380,7 @@ public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l
             R.writeInt(0);
             mzdVar.V(R, 1);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 

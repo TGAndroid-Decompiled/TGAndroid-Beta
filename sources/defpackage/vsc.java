@@ -20,19 +20,19 @@ public final class vsc extends o3 {
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        this.e = p4f.f(byteBuffer);
+        this.e = q4f.f(byteBuffer);
         this.f = new int[3];
         for (int i = 0; i < 3; i++) {
-            this.f[i] = p4f.f(byteBuffer);
+            this.f[i] = q4f.f(byteBuffer);
         }
     }
 
     @Override
     public final void getContent(ByteBuffer byteBuffer) {
         i(byteBuffer);
-        r4f.d(this.e, byteBuffer);
+        s4f.d(this.e, byteBuffer);
         for (int i : this.f) {
-            r4f.d(i, byteBuffer);
+            s4f.d(i, byteBuffer);
         }
     }
 

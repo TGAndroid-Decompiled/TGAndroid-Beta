@@ -559,7 +559,7 @@ public class im1 extends rg0 implements tw7, mr5 {
                 }
             }
             if (fc7Var.J0 != -1) {
-                bdf.b(this, 0.02f, 1.2f);
+                cdf.b(this, 0.02f, 1.2f);
                 this.r0 = Math.max(bm.M(250.0f), in5.a(fc7Var.v, (TextPaint) T("paintChatActionText")));
                 z29 Q0 = fh1.Q0(fc7Var.v);
                 if (Q0 != null) {

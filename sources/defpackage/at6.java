@@ -6,7 +6,7 @@ public final class at6 {
     public final nod a;
 
     public at6(nod nodVar) {
-        raf.h(nodVar);
+        saf.h(nodVar);
         this.a = nodVar;
     }
 
@@ -19,7 +19,7 @@ public final class at6 {
             xzd.c(R, xr5Var);
             t0gVar.V(R, 18);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -43,7 +43,7 @@ public final class at6 {
             Q.recycle();
             return z;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return false;
         }
     }
@@ -56,7 +56,7 @@ public final class at6 {
             Q.recycle();
             return readInt;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return 0;
         }
     }

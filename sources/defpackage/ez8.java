@@ -8,6 +8,6 @@ public final class ez8 extends oz2 {
     public final Object invokeSuspend(Object obj) {
         this.b = obj;
         this.c |= Integer.MIN_VALUE;
-        return xaf.a(null, null, this);
+        return yaf.a(null, null, this);
     }
 }

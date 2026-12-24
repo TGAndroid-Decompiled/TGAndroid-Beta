@@ -73,24 +73,24 @@ public final class uwc implements sxf {
         ko2 ko2Var = new ko2((byte) 20, false);
         b0e b0eVar = new b0e((byte) 13);
         b0eVar.b = Long.valueOf(j & Long.MAX_VALUE);
-        b0eVar.c = (oof) this.d;
+        b0eVar.c = (pof) this.d;
         b0eVar.d = Boolean.valueOf(z);
-        ko2Var.b = new dnf(b0eVar);
-        x5f.x.getClass();
+        ko2Var.b = new enf(b0eVar);
+        y5f.x.getClass();
         Bitmap bitmap = ((fx5) this.e).a;
-        raf.h(bitmap);
+        saf.h(bitmap);
         int allocationByteCount = bitmap.getAllocationByteCount();
         zob zobVar = new zob((byte) 23, false);
-        zobVar.b = pmf.BITMAP;
+        zobVar.b = qmf.BITMAP;
         zobVar.c = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
-        ko2Var.c = new smf(zobVar);
-        ko2Var.d = ((x5f) this.c).e.a();
+        ko2Var.c = new tmf(zobVar);
+        ko2Var.d = ((y5f) this.c).e.a();
         if (vyfVar != null) {
             ArrayList arrayList = vyfVar.d;
             qsd qsdVar = gtd.f;
             Object[] array = arrayList.toArray();
             int length = array.length;
-            sjf.a(length, array);
+            tjf.a(length, array);
             ko2Var.f = gtd.m(length, array);
             ArrayList arrayList2 = vyfVar.a;
             if (!arrayList2.isEmpty()) {
@@ -127,15 +127,15 @@ public final class uwc implements sxf {
             }
         }
         qac qacVar = new qac((byte) 4);
-        qacVar.d = xnf.TYPE_THIN;
+        qacVar.d = ynf.TYPE_THIN;
         qacVar.g = new luf(ko2Var);
         return new oy(qacVar, 0);
     }
 
-    public uwc(x5f x5fVar, long j, oof oofVar, boolean z, fx5 fx5Var, vyf vyfVar) {
-        this.c = x5fVar;
+    public uwc(y5f y5fVar, long j, pof pofVar, boolean z, fx5 fx5Var, vyf vyfVar) {
+        this.c = y5fVar;
         this.a = j;
-        this.d = oofVar;
+        this.d = pofVar;
         this.b = z;
         this.e = fx5Var;
         this.f = vyfVar;

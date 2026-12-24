@@ -158,7 +158,7 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
                                 i2 = i9;
                             }
                         }
-                        tsf.c(39, i2 - 1, "Unpaired surrogate at index ");
+                        v3f.c(39, i2 - 1, "Unpaired surrogate at index ");
                         return;
                     } else {
                         byteBuffer.put((byte) ((charAt4 >>> '\f') | 480));
@@ -332,7 +332,7 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
                     nla nlaVar = dxdVar.h;
                     if (nlaVar != null && (u07Var = nlaVar.a) != null) {
                         sk9.k.b("resume SessionState", new Object[0]);
-                        raf.e("Must be called from the main thread.");
+                        saf.e("Must be called from the main thread.");
                         if (!a.w()) {
                             sk9.t();
                         } else {
@@ -528,7 +528,7 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
                 } catch (RemoteException e2) {
                     Log.e("WalletClientImpl", "RemoteException during isReadyToPay", e2);
                     Bundle bundle = Bundle.EMPTY;
-                    nef.a(Status.h, Boolean.FALSE, qodVar.c);
+                    oef.a(Status.h, Boolean.FALSE, qodVar.c);
                     return;
                 }
             case 20:
@@ -543,10 +543,10 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
                 ((TaskCompletionSource) obj2).setResult(null);
                 return;
             default:
-                ebf ebfVar = new ebf((TaskCompletionSource) obj2, (byte) 1);
-                sqd sqdVar = (sqd) ((gof) obj).k();
+                fbf fbfVar = new fbf((TaskCompletionSource) obj2, (byte) 1);
+                sqd sqdVar = (sqd) ((hof) obj).k();
                 Parcel R2 = sqdVar.R();
-                ozd.d(R2, ebfVar);
+                ozd.d(R2, fbfVar);
                 R2.writeStringArray((String[]) this.b);
                 sqdVar.W(R2, 6);
                 return;
@@ -615,21 +615,21 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
             ql6Var.b("notify transferred with type = %d, sessionState = %s", Integer.valueOf(b), dxdVar.h);
             Iterator it = new HashSet(dxdVar.b).iterator();
             while (it.hasNext()) {
-                a6f a6fVar = (a6f) it.next();
+                b6f b6fVar = (b6f) it.next();
                 byte b2 = dxdVar.e;
-                switch (a6fVar.a) {
+                switch (b6fVar.a) {
                     case 0:
-                        gbf.j.b("onTransferred with type = %d", Integer.valueOf(b2));
-                        gbf gbfVar = (gbf) a6fVar.b;
-                        gbfVar.c();
-                        zmf b3 = gbfVar.c.b(gbfVar.g);
-                        nmf m = omf.m(b3.d());
+                        hbf.j.b("onTransferred with type = %d", Integer.valueOf(b2));
+                        hbf hbfVar = (hbf) b6fVar.b;
+                        hbfVar.c();
+                        anf b3 = hbfVar.c.b(hbfVar.g);
+                        omf m = pmf.m(b3.d());
                         m.c();
-                        omf.v((omf) m.b, b2);
-                        b3.e((omf) m.a());
-                        gbfVar.a.a((bnf) b3.a(), 231);
-                        gbfVar.i = false;
-                        gbfVar.g = null;
+                        pmf.v((pmf) m.b, b2);
+                        b3.e((pmf) m.a());
+                        hbfVar.a.a((cnf) b3.a(), 231);
+                        hbfVar.i = false;
+                        hbfVar.g = null;
                         break;
                 }
             }
@@ -924,8 +924,8 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
     public final void onSuccess(Object obj) {
         int i;
         byte b;
-        kof kofVar;
-        mkf b2;
+        lof lofVar;
+        nkf b2;
         se1 se1Var = (se1) this.b;
         Bundle bundle = (Bundle) obj;
         if (jpe.j) {
@@ -958,7 +958,7 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
             }
             jpeVar.h = b;
             iic.b(context);
-            jpeVar.g = iic.a().c(z61.e).a("CAST_SENDER_SDK", new m64("proto"), qof.f);
+            jpeVar.g = iic.a().c(z61.e).a("CAST_SENDER_SDK", new m64("proto"), rof.f);
             if (bundle.containsKey("com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE")) {
                 jpeVar.e = Long.valueOf(bundle.getLong("com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE"));
             }
@@ -972,27 +972,27 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
                 ne4Var.e(0, b3.a()).addOnSuccessListener(new kzf(jpeVar, packageName, i, sharedPreferences));
             }
             if (z) {
-                raf.h(sharedPreferences);
-                ql6 ql6Var = kof.i;
-                synchronized (kof.class) {
-                    kofVar = kof.k;
-                    if (kofVar == null) {
-                        kofVar = new kof(sharedPreferences, jpeVar, packageName);
-                        kof.k = kofVar;
+                saf.h(sharedPreferences);
+                ql6 ql6Var = lof.i;
+                synchronized (lof.class) {
+                    lofVar = lof.k;
+                    if (lofVar == null) {
+                        lofVar = new lof(sharedPreferences, jpeVar, packageName);
+                        lof.k = lofVar;
                     }
                 }
-                String str = kofVar.c;
-                SharedPreferences sharedPreferences2 = kofVar.b;
-                HashSet hashSet = kofVar.f;
+                String str = lofVar.c;
+                SharedPreferences sharedPreferences2 = lofVar.b;
+                HashSet hashSet = lofVar.f;
                 String string = sharedPreferences2.getString("feature_usage_sdk_version", null);
                 String string2 = sharedPreferences2.getString("feature_usage_package_name", null);
                 hashSet.clear();
-                HashSet hashSet2 = kofVar.g;
+                HashSet hashSet2 = lofVar.g;
                 hashSet2.clear();
-                kofVar.h = 0L;
-                String str2 = kof.j;
+                lofVar.h = 0L;
+                String str2 = lof.j;
                 if (str2.equals(string) && str.equals(string2)) {
-                    kofVar.h = sharedPreferences2.getLong("feature_usage_last_report_time", 0L);
+                    lofVar.h = sharedPreferences2.getLong("feature_usage_last_report_time", 0L);
                     long currentTimeMillis = System.currentTimeMillis();
                     HashSet hashSet3 = new HashSet();
                     for (String str3 : sharedPreferences2.getAll().keySet()) {
@@ -1001,18 +1001,18 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
                             if (j != 0 && currentTimeMillis - j > 1209600000) {
                                 hashSet3.add(str3);
                             } else if (str3.startsWith("feature_usage_timestamp_reported_feature_")) {
-                                mkf b4 = kof.b(str3.substring(41));
+                                nkf b4 = lof.b(str3.substring(41));
                                 if (b4 != null) {
                                     hashSet2.add(b4);
                                     hashSet.add(b4);
                                 }
-                            } else if (str3.startsWith("feature_usage_timestamp_detected_feature_") && (b2 = kof.b(str3.substring(41))) != null) {
+                            } else if (str3.startsWith("feature_usage_timestamp_detected_feature_") && (b2 = lof.b(str3.substring(41))) != null) {
                                 hashSet.add(b2);
                             }
                         }
                     }
-                    kofVar.c(hashSet3);
-                    kofVar.e.post(kofVar.d);
+                    lofVar.c(hashSet3);
+                    lofVar.e.post(lofVar.d);
                 } else {
                     HashSet hashSet4 = new HashSet();
                     for (String str4 : sharedPreferences2.getAll().keySet()) {
@@ -1021,10 +1021,10 @@ public final class oq9 implements aq9, ml2, jq4, v79, p9a, ku5, OnCompleteListen
                         }
                     }
                     hashSet4.add("feature_usage_last_report_time");
-                    kofVar.c(hashSet4);
+                    lofVar.c(hashSet4);
                     sharedPreferences2.edit().putString("feature_usage_sdk_version", str2).putString("feature_usage_package_name", str).apply();
                 }
-                kof.a(mkf.CAST_CONTEXT);
+                lof.a(nkf.CAST_CONTEXT);
             }
         }
     }

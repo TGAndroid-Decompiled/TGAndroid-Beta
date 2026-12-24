@@ -15,7 +15,7 @@ public final class fla {
     }
 
     public final void a(gla glaVar) {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         try {
             ttd ttdVar = this.a;
             owd owdVar = new owd(glaVar);
@@ -29,7 +29,7 @@ public final class fla {
 
     public final void b(boolean z) {
         ql6 ql6Var = c;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         try {
             Log.i(ql6Var.a, ql6Var.d("End session for %s", this.b.getPackageName()));
             ttd ttdVar = this.a;
@@ -44,7 +44,7 @@ public final class fla {
     }
 
     public final we1 c() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         zja d = d();
         if (d != null && (d instanceof we1)) {
             return (we1) d;
@@ -53,7 +53,7 @@ public final class fla {
     }
 
     public final zja d() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         try {
             ttd ttdVar = this.a;
             Parcel T = ttdVar.T(ttdVar.R(), 1);

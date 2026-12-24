@@ -114,7 +114,7 @@ public final class i17 {
         this.f = false;
         for (int i5 = 0; i5 < t3aVarArr.length; i5++) {
             if (t3aVarArr[i5] != 0) {
-                uaf.p(bs6Var.r(i5));
+                vaf.p(bs6Var.r(i5));
                 if (ei0VarArr[i5].b != -2) {
                     this.f = true;
                 }
@@ -124,7 +124,7 @@ public final class i17 {
                 } else {
                     z2 = false;
                 }
-                uaf.p(z2);
+                vaf.p(z2);
             }
         }
         return c;
@@ -584,7 +584,7 @@ public final class i17 {
             } else {
                 z3 = false;
             }
-            uaf.p(z3);
+            vaf.p(z3);
             arrayList.toArray(secVarArr2);
             tec tecVar6 = new tec(secVarArr2);
             int size2 = arrayList2.size();
@@ -594,7 +594,7 @@ public final class i17 {
             } else {
                 z4 = false;
             }
-            uaf.p(z4);
+            vaf.p(z4);
             arrayList2.toArray(iArr19);
             for (int i38 = 0; i38 < i3; i38++) {
                 if (iArr2[i38] == 5) {
@@ -616,7 +616,7 @@ public final class i17 {
         eg3.c(xy4Var, eg3Var.g, z94VarArr);
         eg3.a(xy4Var, eg3Var.g, z94VarArr);
         eg3.b(xy4Var, eg3Var.g, z94VarArr);
-        qof qofVar = eg3Var.e;
+        rof rofVar = eg3Var.e;
         bd3 bd3Var = eg3Var.b;
         bd3Var.getClass();
         ArrayList arrayList3 = new ArrayList();
@@ -962,14 +962,14 @@ public final class i17 {
                 } else {
                     z6 = true;
                 }
-                uaf.p(z6);
+                vaf.p(z6);
             } else {
                 if (aa4VarArr4[i79] == null) {
                     z5 = true;
                 } else {
                     z5 = false;
                 }
-                uaf.p(z5);
+                vaf.p(z5);
             }
         }
         for (aa4 aa4Var4 : (aa4[]) bs6Var.d) {

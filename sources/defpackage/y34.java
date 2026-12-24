@@ -578,7 +578,7 @@ public final class y34 extends ai9 {
                                 r1c.j(textView, Z, g, null, k0cVar);
                                 textView.setTypeface(bm.o());
                                 textView.setPadding(bm.M(6.0f), bm.M(1.66f), bm.M(6.0f), bm.M(2.0f));
-                                frameLayout.addView(textView, n6f.e(-2, -2, 17));
+                                frameLayout.addView(textView, o6f.e(-2, -2, 17));
                                 pfbVar = frameLayout;
                             }
                         } else {

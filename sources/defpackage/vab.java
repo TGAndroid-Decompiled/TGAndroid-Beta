@@ -35,9 +35,9 @@ public final class vab extends sz0 implements tw7 {
         ud6Var.setText(bm.R2(wi6.M0(2131744448, null), -1, 0, new jha(this, (byte) 29), null));
         ud6Var.setGravity(17);
         ud6Var.setMaxWidth(in5.a(ud6Var.getText(), ud6Var.getPaint()));
-        frameLayout.addView(ud6Var, n6f.e(-2, -1, 17));
+        frameLayout.addView(ud6Var, o6f.e(-2, -1, 17));
         r1c.h(p0c.b5, k0cVar, frameLayout);
-        this.b.addView(new on4(getContext()), n6f.c(-1.0f, -1));
+        this.b.addView(new on4(getContext()), o6f.c(-1.0f, -1));
         jmc jmcVar = this.P1;
         if (jmcVar != null) {
             jmcVar.O(false);

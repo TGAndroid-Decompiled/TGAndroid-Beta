@@ -49,7 +49,7 @@ public final class pm0 {
         float f2;
         float f3;
         float[] fArr2 = this.b;
-        this.l = sbf.a(fArr2);
+        this.l = tbf.a(fArr2);
         Rect rect = this.a;
         Rect rect2 = this.m;
         rect2.set(rect);
@@ -137,7 +137,7 @@ public final class pm0 {
             float f12 = width - f5;
             float f13 = f12 - v;
             if (f11 <= f13) {
-                f3 = t7f.a(f10, f11, f13);
+                f3 = u7f.a(f10, f11, f13);
             } else {
                 f3 = width / 2.0f;
             }
@@ -223,7 +223,7 @@ public final class pm0 {
         if (z && !e()) {
             float f = this.m.top;
             float[] fArr = this.b;
-            float a = t7f.a((fArr[0] * 2.0f) + f, f, rect.bottom);
+            float a = u7f.a((fArr[0] * 2.0f) + f, f, rect.bottom);
             canvas.save();
             Rect rect2 = this.a;
             canvas.clipRect(rect2.left, rect2.top, rect2.right, a);

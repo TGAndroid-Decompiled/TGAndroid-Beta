@@ -1,30 +1,35 @@
 package defpackage;
+public final class fpf extends xxf {
+    private static final fpf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private emf zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fpf extends c4 {
-    public static final Parcelable.Creator<fpf> CREATOR = new ejf((byte) 10);
-    public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
-
-    public fpf(float f, int i, String str, String str2) {
-        this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+    static {
+        ?? xxfVar = new xxf();
+        zzb = xxfVar;
+        xxf.e(fpf.class, xxfVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 1, this.a);
-        ucf.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        ucf.l(parcel, 3, this.c);
-        ucf.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        ucf.s(parcel, r);
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new xxf();
+            }
+            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", gxf.n, "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

@@ -29,7 +29,7 @@ public final class xza implements w30 {
                 } else {
                     z = false;
                 }
-                uaf.p(z);
+                vaf.p(z);
                 if (wzaVar.i.o() * wzaVar.k * wzaVar.b == 0) {
                 }
             }
@@ -51,7 +51,7 @@ public final class xza implements w30 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
             int o = uzaVar.o() * wzaVar.k * i;
             if (o > 0) {
                 if (this.j.capacity() < o) {
@@ -63,7 +63,7 @@ public final class xza implements w30 {
                 if (wzaVar.k < 0) {
                     z2 = false;
                 }
-                uaf.p(z2);
+                vaf.p(z2);
                 int min = Math.min(byteBuffer.remaining() / (uzaVar.o() * i), wzaVar.k);
                 uzaVar.b(min, byteBuffer);
                 wzaVar.k -= min;

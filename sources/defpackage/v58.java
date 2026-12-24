@@ -72,7 +72,7 @@ public final class v58 extends LinearLayout {
                     f2 = 8.0f;
                 }
                 imageView.setPadding(M, M2, bm.M(f2), bm.M(8.0f));
-                imageView.setLayoutParams(n6f.l(1.0f, 0, 40));
+                imageView.setLayoutParams(o6f.l(1.0f, 0, 40));
                 imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
                 fd9VarArr[i2] = imageView;
                 if (i == 0) {

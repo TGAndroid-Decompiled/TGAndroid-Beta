@@ -10,13 +10,13 @@ public final class bve implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        fmf fmfVar = (fmf) obj;
+        gmf gmfVar = (gmf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, fmfVar.a);
-        n08Var.a(c, fmfVar.b);
-        n08Var.a(d, fmfVar.c);
-        n08Var.a(e, fmfVar.d);
-        n08Var.a(f, fmfVar.e);
-        n08Var.a(g, fmfVar.f);
+        n08Var.a(b, gmfVar.a);
+        n08Var.a(c, gmfVar.b);
+        n08Var.a(d, gmfVar.c);
+        n08Var.a(e, gmfVar.d);
+        n08Var.a(f, gmfVar.e);
+        n08Var.a(g, gmfVar.f);
     }
 }

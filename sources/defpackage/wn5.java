@@ -26,7 +26,7 @@ public final class wn5 {
     public final String t;
 
     public wn5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
-        uaf.f(uri == null ? uri2 != null : uri2 == null);
+        vaf.f(uri == null ? uri2 != null : uri2 == null);
         this.a = str;
         this.b = uri;
         this.c = uri2;

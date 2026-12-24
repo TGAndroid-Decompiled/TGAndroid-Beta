@@ -320,7 +320,7 @@ public final class nm6 extends uya {
             } else {
                 f = 16.0f;
             }
-            dp6Var.setLayoutParams(n6f.d(-1, 16.0f, 17, 0.0f, 0.0f, 0.0f, f));
+            dp6Var.setLayoutParams(o6f.d(-1, 16.0f, 17, 0.0f, 0.0f, 0.0f, f));
             dp6Var.requestLayout();
         }
     }

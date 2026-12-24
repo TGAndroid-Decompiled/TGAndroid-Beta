@@ -49,23 +49,23 @@ public final class vt6 implements nn7 {
                 if (i2 == 23 && bArr.length == 4) {
                     r2 = true;
                 }
-                uaf.f(r2);
+                vaf.f(r2);
                 break;
             case 1:
                 if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
                     r2 = true;
                 }
-                uaf.f(r2);
+                vaf.f(r2);
                 break;
             case 2:
             case 3:
                 if (i2 == 78 && bArr.length == 8) {
                     r2 = true;
                 }
-                uaf.f(r2);
+                vaf.f(r2);
                 break;
             case 4:
-                uaf.f(i2 == 0);
+                vaf.f(i2 == 0);
                 break;
         }
         this.a = str;
@@ -85,7 +85,7 @@ public final class vt6 implements nn7 {
     }
 
     public final ArrayList d() {
-        uaf.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
+        vaf.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
         byte[] bArr = this.b;
         byte b = bArr[1];
         ArrayList arrayList = new ArrayList();
@@ -137,8 +137,8 @@ public final class vt6 implements nn7 {
                         } else {
                             z2 = false;
                         }
-                        uaf.b(bArr.length, 4, "array too small: %s < %s", z2);
-                        sb = String.valueOf(o4f.c(bArr[0], bArr[1], bArr[2], bArr[3]));
+                        vaf.b(bArr.length, 4, "array too small: %s < %s", z2);
+                        sb = String.valueOf(p4f.c(bArr[0], bArr[1], bArr[2], bArr[3]));
                     }
                 } else {
                     if (bArr.length >= 4) {
@@ -146,8 +146,8 @@ public final class vt6 implements nn7 {
                     } else {
                         z = false;
                     }
-                    uaf.b(bArr.length, 4, "array too small: %s < %s", z);
-                    sb = String.valueOf(Float.intBitsToFloat(o4f.c(bArr[0], bArr[1], bArr[2], bArr[3])));
+                    vaf.b(bArr.length, 4, "array too small: %s < %s", z);
+                    sb = String.valueOf(Float.intBitsToFloat(p4f.c(bArr[0], bArr[1], bArr[2], bArr[3])));
                 }
             } else {
                 sb = spc.r(bArr);

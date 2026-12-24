@@ -43,7 +43,7 @@ public final class iic {
         }
     }
 
-    public final fic c(z61 z61Var) {
+    public final gic c(z61 z61Var) {
         Set singleton;
         byte[] bytes;
         if (vu8.B(z61Var)) {
@@ -65,6 +65,6 @@ public final class iic {
             bytes = ho4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
         }
         a.c = bytes;
-        return new fic(singleton, a.l(), this);
+        return new gic(singleton, a.l(), this);
     }
 }

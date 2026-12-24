@@ -8,31 +8,31 @@ public abstract class swe {
     protected int zza;
 
     public static void a(List list, List list2) {
-        Charset charset = i7f.a;
+        Charset charset = j7f.a;
         list.getClass();
-        if (list instanceof gaf) {
-            List zzd = ((gaf) list).zzd();
-            gaf gafVar = (gaf) list2;
+        if (list instanceof haf) {
+            List zzd = ((haf) list).zzd();
+            haf hafVar = (haf) list2;
             int size = list2.size();
             for (Object obj : zzd) {
                 if (obj == null) {
                     StringBuilder sb = new StringBuilder(37);
                     sb.append("Element at index ");
-                    sb.append(gafVar.size() - size);
+                    sb.append(hafVar.size() - size);
                     sb.append(" is null.");
                     String sb2 = sb.toString();
-                    for (int size2 = gafVar.size() - 1; size2 >= size; size2--) {
-                        gafVar.remove(size2);
+                    for (int size2 = hafVar.size() - 1; size2 >= size; size2--) {
+                        hafVar.remove(size2);
                     }
-                    hed.f(sb2);
+                    hed.e(sb2);
                     return;
                 } else if (obj instanceof u1f) {
-                    gafVar.f((u1f) obj);
+                    hafVar.f((u1f) obj);
                 } else {
-                    gafVar.add((String) obj);
+                    hafVar.add((String) obj);
                 }
             }
-        } else if (list instanceof aff) {
+        } else if (list instanceof bff) {
             list2.addAll(list);
         } else {
             if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
@@ -49,7 +49,7 @@ public abstract class swe {
                     for (int size4 = list2.size() - 1; size4 >= size3; size4--) {
                         list2.remove(size4);
                     }
-                    hed.f(sb4);
+                    hed.e(sb4);
                     return;
                 }
                 list2.add(obj2);

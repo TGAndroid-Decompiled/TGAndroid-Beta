@@ -493,7 +493,7 @@ public class jmc extends oa {
                     } else {
                         f2 = 61.0f;
                     }
-                    frameLayout3.addView(textView, n6f.d(-1, -1.0f, i10, f, 0.0f, f2, 0.0f));
+                    frameLayout3.addView(textView, o6f.d(-1, -1.0f, i10, f, 0.0f, f2, 0.0f));
                     TextView textView2 = new TextView(context);
                     frameLayout3.c = textView2;
                     r1c.X(textView2, p0c.C6, null);
@@ -512,7 +512,7 @@ public class jmc extends oa {
                     } else {
                         i6 = 5;
                     }
-                    frameLayout3.addView(textView2, n6f.d(-2, -1.0f, i6 | 48, 23.0f, 0.0f, 23.0f, 0.0f));
+                    frameLayout3.addView(textView2, o6f.d(-2, -1.0f, i6 | 48, 23.0f, 0.0f, 23.0f, 0.0f));
                     RadioButton radioButton = new RadioButton(context);
                     frameLayout3.d = radioButton;
                     radioButton.setSize(bm.M(20.0f));
@@ -520,7 +520,7 @@ public class jmc extends oa {
                     if (!wi6.a0) {
                         i8 = 5;
                     }
-                    frameLayout3.addView(radioButton, n6f.d(22, 22.0f, i8 | 48, 20.0f, 15.0f, 20.0f, 0.0f));
+                    frameLayout3.addView(radioButton, o6f.d(22, 22.0f, i8 | 48, 20.0f, 15.0f, 20.0f, 0.0f));
                     frameLayout3.b();
                     frameLayout3.setHorizontalPadding(21);
                     jm5Var = frameLayout3;

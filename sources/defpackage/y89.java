@@ -18,7 +18,7 @@ public final class y89 extends c4 {
     public y89(String str, byte[] bArr, ArrayList arrayList) {
         ste steVar = ste.c;
         ste o = ste.o(bArr.length, bArr);
-        raf.h(str);
+        saf.h(str);
         try {
             this.a = c99.a(str);
             this.b = o;
@@ -32,7 +32,7 @@ public final class y89 extends c4 {
         if (obj instanceof y89) {
             y89 y89Var = (y89) obj;
             ArrayList arrayList = y89Var.c;
-            if (this.a.equals(y89Var.a) && o9f.a(this.b, y89Var.b)) {
+            if (this.a.equals(y89Var.a) && p9f.a(this.b, y89Var.b)) {
                 ArrayList arrayList2 = this.c;
                 if (arrayList2 == null) {
                     if (arrayList == null) {
@@ -62,11 +62,11 @@ public final class y89 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         this.a.getClass();
-        ucf.l(parcel, 2, "public-key");
-        ucf.c(parcel, 3, this.b.p());
-        ucf.p(parcel, 4, this.c);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 2, "public-key");
+        vcf.c(parcel, 3, this.b.p());
+        vcf.p(parcel, 4, this.c);
+        vcf.s(parcel, r);
     }
 }

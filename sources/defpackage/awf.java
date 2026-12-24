@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 public final class awf extends c4 {
-    public static final Parcelable.Creator<awf> CREATOR = new ejf((byte) 25);
+    public static final Parcelable.Creator<awf> CREATOR = new fjf((byte) 25);
     public final ArrayList a;
 
     public awf(ArrayList arrayList) {
-        raf.h(arrayList);
+        saf.h(arrayList);
         this.a = arrayList;
     }
 
@@ -32,8 +32,8 @@ public final class awf extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.p(parcel, 1, this.a);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.p(parcel, 1, this.a);
+        vcf.s(parcel, r);
     }
 }

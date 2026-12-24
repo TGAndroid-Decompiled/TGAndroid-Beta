@@ -72,8 +72,8 @@ public abstract class g5e {
         if (i == 2) {
             String string = typedArray.getString(i2);
             String string2 = typedArray.getString(i3);
-            yb8[] c = caf.c(string);
-            yb8[] c2 = caf.c(string2);
+            yb8[] c = daf.c(string);
+            yb8[] c2 = daf.c(string2);
             if (c == null) {
                 if (c2 == null) {
                     return null;
@@ -82,7 +82,7 @@ public abstract class g5e {
             }
             ?? obj = new Object();
             if (c2 != null) {
-                if (caf.a(c, c2)) {
+                if (daf.a(c, c2)) {
                     return PropertyValuesHolder.ofObject(str, (TypeEvaluator) obj, c, c2);
                 }
                 throw new InflateException(ho4.q(" Can't morph from ", string, " to ", string2));
@@ -179,15 +179,15 @@ public abstract class g5e {
         int i7;
         boolean z2;
         int i8;
-        TypedArray d = lgf.d(resources, theme, attributeSet, af0.h);
-        TypedArray d2 = lgf.d(resources, theme, attributeSet, af0.l);
+        TypedArray d = mgf.d(resources, theme, attributeSet, af0.h);
+        TypedArray d2 = mgf.d(resources, theme, attributeSet, af0.l);
         if (objectAnimator == null) {
             valueAnimator = new ValueAnimator();
         } else {
             valueAnimator = objectAnimator;
         }
         int i9 = 300;
-        if (lgf.c(xmlResourceParser, "duration")) {
+        if (mgf.c(xmlResourceParser, "duration")) {
             i9 = d.getInt(1, 300);
         }
         long j = i9;
@@ -253,14 +253,14 @@ public abstract class g5e {
         valueAnimator.setRepeatMode(i4);
         if (d2 != null) {
             ObjectAnimator objectAnimator2 = (ObjectAnimator) valueAnimator;
-            String b2 = lgf.b(d2, xmlResourceParser, "pathData", 1);
+            String b2 = mgf.b(d2, xmlResourceParser, "pathData", 1);
             if (b2 != null) {
-                String b3 = lgf.b(d2, xmlResourceParser, "propertyXName", 2);
-                String b4 = lgf.b(d2, xmlResourceParser, "propertyYName", 3);
+                String b3 = mgf.b(d2, xmlResourceParser, "propertyXName", 2);
+                String b4 = mgf.b(d2, xmlResourceParser, "propertyYName", 3);
                 if (b3 == null && b4 == null) {
                     throw new InflateException(d2.getPositionDescription() + " propertyXName or propertyYName is needed for PathData");
                 }
-                Path d3 = caf.d(b2);
+                Path d3 = daf.d(b2);
                 PathMeasure pathMeasure = new PathMeasure(d3, false);
                 ArrayList arrayList = new ArrayList();
                 arrayList.add(Float.valueOf(0.0f));
@@ -316,7 +316,7 @@ public abstract class g5e {
             } else {
                 valueAnimator2 = valueAnimator;
                 i5 = 0;
-                objectAnimator2.setPropertyName(lgf.b(d2, xmlResourceParser, "propertyName", 0));
+                objectAnimator2.setPropertyName(mgf.b(d2, xmlResourceParser, "propertyName", 0));
             }
         } else {
             valueAnimator2 = valueAnimator;

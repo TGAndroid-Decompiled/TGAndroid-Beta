@@ -36,7 +36,7 @@ public final class jd8 extends FrameLayout {
         } else {
             i = 3;
         }
-        addView(mf0Var, n6f.d(100, 100.0f, i, 10.0f, 10.0f, 10.0f, 0.0f));
+        addView(mf0Var, o6f.d(100, 100.0f, i, 10.0f, 10.0f, 10.0f, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         int i7 = p0c.A6;
@@ -71,7 +71,7 @@ public final class jd8 extends FrameLayout {
         } else {
             f2 = 10.0f;
         }
-        addView(textView, n6f.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, i7, null);
@@ -101,7 +101,7 @@ public final class jd8 extends FrameLayout {
         } else {
             f4 = 10.0f;
         }
-        addView(textView2, n6f.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
         TextView textView3 = new TextView(context);
         this.c = textView3;
         r1c.X(textView3, p0c.t6, null);
@@ -126,7 +126,7 @@ public final class jd8 extends FrameLayout {
         } else {
             f6 = 10.0f;
         }
-        addView(textView3, n6f.d(-1, -2.0f, i10, f5, 90.0f, f6, 9.0f));
+        addView(textView3, o6f.d(-1, -2.0f, i10, f5, 90.0f, f6, 9.0f));
     }
 
     public final void a(String str, String str2, TLRPC.WebDocument webDocument, String str3, Object obj) {
@@ -176,7 +176,7 @@ public final class jd8 extends FrameLayout {
             } else {
                 f2 = 10.0f;
             }
-            textView.setLayoutParams(n6f.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
+            textView.setLayoutParams(o6f.d(-1, -2.0f, i8, f, 9.0f, f2, 0.0f));
             boolean z2 = wi6.a0;
             if (z2) {
                 i4 = 5;
@@ -194,7 +194,7 @@ public final class jd8 extends FrameLayout {
             } else {
                 f4 = 10.0f;
             }
-            textView2.setLayoutParams(n6f.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
+            textView2.setLayoutParams(o6f.d(-1, -2.0f, i9, f3, 33.0f, f4, 0.0f));
             boolean z3 = wi6.a0;
             if (z3) {
                 i7 = 5;
@@ -210,7 +210,7 @@ public final class jd8 extends FrameLayout {
             } else {
                 f6 = 10.0f;
             }
-            textView3.setLayoutParams(n6f.d(-1, -2.0f, i10, f5, 90.0f, f6, 0.0f));
+            textView3.setLayoutParams(o6f.d(-1, -2.0f, i10, f5, 90.0f, f6, 0.0f));
             mf0Var.setVisibility(0);
             Locale locale = Locale.US;
             mf0Var.getImageReceiver().X(gu5.p(vbd.c(webDocument)), ho4.m(i5, i6, "_"), null, null, null, -1L, null, obj, 1);
@@ -221,17 +221,17 @@ public final class jd8 extends FrameLayout {
         } else {
             i = 3;
         }
-        textView.setLayoutParams(n6f.d(-1, -2.0f, i | 48, 17.0f, 9.0f, 17.0f, 0.0f));
+        textView.setLayoutParams(o6f.d(-1, -2.0f, i | 48, 17.0f, 9.0f, 17.0f, 0.0f));
         if (wi6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        textView2.setLayoutParams(n6f.d(-1, -2.0f, i2 | 48, 17.0f, 33.0f, 17.0f, 0.0f));
+        textView2.setLayoutParams(o6f.d(-1, -2.0f, i2 | 48, 17.0f, 33.0f, 17.0f, 0.0f));
         if (wi6.a0) {
             i7 = 5;
         }
-        textView3.setLayoutParams(n6f.d(-1, -2.0f, i7 | 48, 17.0f, 90.0f, 17.0f, 9.0f));
+        textView3.setLayoutParams(o6f.d(-1, -2.0f, i7 | 48, 17.0f, 90.0f, 17.0f, 9.0f));
         mf0Var.setVisibility(8);
     }
 

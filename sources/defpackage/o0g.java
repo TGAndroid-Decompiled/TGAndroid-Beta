@@ -26,9 +26,9 @@ public final class o0g {
     public String m;
 
     public o0g(jpe jpeVar, String str) {
-        kif kifVar = kif.F;
+        lif lifVar = lif.F;
         gz2 gz2Var = new gz2((byte) 2);
-        gz2Var.c = kifVar;
+        gz2Var.c = lifVar;
         this.a = gz2Var;
         this.b = DesugarCollections.synchronizedList(new ArrayList());
         this.c = DesugarCollections.synchronizedList(new ArrayList());
@@ -47,7 +47,7 @@ public final class o0g {
             b(2);
             return;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         CastDevice castDevice = we1Var.k;
         if (castDevice == null) {
             b(3);

@@ -47,7 +47,7 @@ public final class s91 extends FrameLayout {
         xxaVar.setTypeface(bm.o());
         xxaVar.setGravity(17);
         r1c.W(xxaVar, p0c.A6, null);
-        addView(xxaVar, n6f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
+        addView(xxaVar, o6f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
         pr4 pr4Var = new pr4(context, new q91(this, context));
         this.s = pr4Var;
         ((GestureDetector) pr4Var.b).setIsLongpressEnabled(v91Var.f0 == 0);

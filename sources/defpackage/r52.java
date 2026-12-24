@@ -59,7 +59,7 @@ public final class r52 implements o7, wq5, yq5, vd, xh0 {
                 int top = childAt.getTop();
                 if (top < (-M)) {
                     r15 d = c62Var.V.d();
-                    c62Var.a0 = ((kif) a.j()).newCameraUpdateLatLngZoom((xq5) d.b, d.a);
+                    c62Var.a0 = ((lif) a.j()).newCameraUpdateLatLngZoom((xq5) d.b, d.a);
                     cvVar.C0(0, top + M, null);
                 }
             }

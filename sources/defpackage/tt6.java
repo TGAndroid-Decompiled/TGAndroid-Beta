@@ -154,7 +154,7 @@ public final class tt6 implements za4 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         int i = (int) (j / 3600000000L);
         long j3 = j - (i * 3600000000L);
         int i2 = (int) (j3 / 60000000);
@@ -601,7 +601,7 @@ public final class tt6 implements za4 {
                     if (m88Var.c != 0) {
                         z5 = false;
                     }
-                    uaf.p(z5);
+                    vaf.p(z5);
                     st6Var.W.c(sd3Var);
                 }
                 while (true) {

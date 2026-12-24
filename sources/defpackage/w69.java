@@ -19,7 +19,7 @@ public final class w69 extends Button {
         setTextSize(1, 14.0f);
         setTypeface(bm.o());
         setOutlineProvider(null);
-        fhf.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
+        ghf.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
         int M = bm.M(60.0f);
         setMinWidth(M);
         setMinimumWidth(M);

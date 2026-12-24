@@ -4,7 +4,7 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import java.net.MalformedURLException;
 import java.net.URL;
-public final class df1 implements dic {
+public final class df1 implements eic {
     public final pr4 a;
     public final ConnectivityManager b;
     public final Context c;

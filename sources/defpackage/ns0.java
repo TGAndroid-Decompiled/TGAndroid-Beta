@@ -25,13 +25,13 @@ public final class ns0 extends LinearLayout {
             i = 3;
         }
         textView.setGravity(i);
-        addView(textView, n6f.t(-1, -2, 51, 0, 7, 0, 0));
+        addView(textView, o6f.t(-1, -2, 51, 0, 7, 0, 0));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 13.0f);
         r1c.X(textView2, p0c.k5, null);
         textView2.setGravity(wi6.a0 ? 5 : 3);
-        addView(textView2, n6f.t(-1, -2, 51, 0, 4, 0, 0));
+        addView(textView2, o6f.t(-1, -2, 51, 0, 4, 0, 0));
     }
 
     @Override

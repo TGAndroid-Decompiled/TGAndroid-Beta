@@ -1425,7 +1425,7 @@ public final class o82 extends ai9 {
                         q9aVar.setReportChanges(true);
                         q9aVar.setDelegate(new gm3((Object) frameLayout3, (byte) 4));
                         q9aVar.setImportantForAccessibility(2);
-                        frameLayout3.addView(q9aVar, n6f.d(-1, 38.0f, 83, 5.0f, 29.0f, 47.0f, 0.0f));
+                        frameLayout3.addView(q9aVar, o6f.d(-1, 38.0f, 83, 5.0f, 29.0f, 47.0f, 0.0f));
                         frameLayout = frameLayout3;
                     }
                 } else {
@@ -1539,14 +1539,14 @@ public final class o82 extends ai9 {
                     textView2.setMaxLines(1);
                     textView2.setSingleLine(true);
                     textView2.setEllipsize(TextUtils.TruncateAt.END);
-                    frameLayout5.addView(textView2, n6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+                    frameLayout5.addView(textView2, o6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
                     TextView textView3 = new TextView(context8);
                     frameLayout5.b = textView3;
                     r1c.X(textView3, p0c.ig, k0cVar7);
                     textView3.setTextSize(1, 12.0f);
                     textView3.setGravity(5);
                     textView3.setSingleLine(true);
-                    frameLayout5.addView(textView3, n6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+                    frameLayout5.addView(textView3, o6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
                     ?? view = new View(context8);
                     Paint paint = new Paint();
                     view.a = paint;
@@ -1559,7 +1559,7 @@ public final class o82 extends ai9 {
                     paint.setColor(-11711155);
                     paint2.setColor(-1);
                     frameLayout5.c = view;
-                    frameLayout5.addView(view, n6f.d(-1, 40.0f, 19, 96.0f, 0.0f, 24.0f, 0.0f));
+                    frameLayout5.addView(view, o6f.d(-1, 40.0f, 19, 96.0f, 0.0f, 24.0f, 0.0f));
                     frameLayout5.setSeekBarDelegate(new e78(this, (byte) 7));
                     ti8Var = frameLayout5;
                 } else {
@@ -1597,7 +1597,7 @@ public final class o82 extends ai9 {
                         frameLayout6.setLayoutParams(new oi9(-1, -2));
                         RadialProgressView radialProgressView = new RadialProgressView(context9, null);
                         radialProgressView.setProgressColor(-11371101);
-                        frameLayout6.addView(radialProgressView, n6f.c(-1.0f, -1));
+                        frameLayout6.addView(radialProgressView, o6f.c(-1.0f, -1));
                         gxbVar = frameLayout6;
                     }
                 } else {
@@ -1618,27 +1618,27 @@ public final class o82 extends ai9 {
                 mf0 mf0Var = new mf0(context10);
                 frameLayout7.a = mf0Var;
                 mf0Var.setRoundRadius(bm.M(4.0f));
-                frameLayout7.addView(mf0Var, n6f.c(-1.0f, -1));
+                frameLayout7.addView(mf0Var, o6f.c(-1.0f, -1));
                 FrameLayout frameLayout8 = new FrameLayout(context10);
                 frameLayout7.b = frameLayout8;
-                frameLayout7.addView(frameLayout8, n6f.e(42, 42, 53));
+                frameLayout7.addView(frameLayout8, o6f.e(42, 42, 53));
                 vj8 vj8Var = new vj8(context10);
                 frameLayout7.e = vj8Var;
                 vj8Var.setWillNotDraw(false);
                 vj8Var.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
-                frameLayout7.addView(vj8Var, n6f.e(-1, 16, 83));
-                vj8Var.addView(ho4.k(context10, 2131231471), n6f.e(-2, -2, 19));
+                frameLayout7.addView(vj8Var, o6f.e(-1, 16, 83));
+                vj8Var.addView(ho4.k(context10, 2131231471), o6f.e(-2, -2, 19));
                 TextView textView4 = new TextView(context10);
                 frameLayout7.d = textView4;
                 textView4.setTextColor(-1);
                 textView4.setTextSize(1, 12.0f);
                 textView4.setImportantForAccessibility(2);
-                vj8Var.addView(textView4, n6f.d(-2, -2.0f, 19, 18.0f, -0.7f, 0.0f, 0.0f));
+                vj8Var.addView(textView4, o6f.d(-2, -2.0f, 19, 18.0f, -0.7f, 0.0f, 0.0f));
                 yi2 yi2Var2 = new yi2(24, null, context10);
                 frameLayout7.c = yi2Var2;
                 yi2Var2.setDrawBackgroundAsArc(11);
                 yi2Var2.b(p0c.Q9, p0c.R9, p0c.P9);
-                frameLayout7.addView(yi2Var2, n6f.d(26, 26.0f, 51, 55.0f, 4.0f, 0.0f, 0.0f));
+                frameLayout7.addView(yi2Var2, o6f.d(26, 26.0f, 51, 55.0f, 4.0f, 0.0f, 0.0f));
                 yi2Var2.setVisibility(0);
                 frameLayout7.setFocusable(true);
                 frameLayout8.setOnClickListener(new v17(this, (byte) 21));
@@ -1688,7 +1688,7 @@ public final class o82 extends ai9 {
                     hvaVar.k1.setTextSize(1, 14.0f);
                     hvaVar.k1.setGravity(17);
                     hvaVar.k1.setPadding(0, 0, 0, bm.M(8.0f));
-                    y19Var.addView(hvaVar.k1, n6f.c(40.0f, -1));
+                    y19Var.addView(hvaVar.k1, o6f.c(40.0f, -1));
                     frameLayout2 = y19Var;
                 } else {
                     frameLayout2 = new eva(54, hvaVar.H0, context12, false);

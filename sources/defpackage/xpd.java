@@ -8,7 +8,7 @@ public final class xpd extends c4 {
     public final String a;
 
     public xpd(String str) {
-        raf.h(str);
+        saf.h(str);
         this.a = str;
     }
 
@@ -25,8 +25,8 @@ public final class xpd extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 1, this.a);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 1, this.a);
+        vcf.s(parcel, r);
     }
 }

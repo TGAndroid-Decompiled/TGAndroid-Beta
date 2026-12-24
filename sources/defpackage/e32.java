@@ -639,8 +639,8 @@ public final class e32 extends i22 implements tw7, nb4 {
         m22Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         m22Var.r.addTextChangedListener(new d7(this, (byte) 6));
         m22Var.r.setHint(wi6.M0(2131745330, null));
-        frameLayout2.addView(s22Var, n6f.g());
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        frameLayout2.addView(s22Var, o6f.g());
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
         frameLayout2.addView(m22Var, d);
         ?? rm3Var = new rm3(context);
@@ -793,7 +793,7 @@ public final class e32 extends i22 implements tw7, nb4 {
         } else {
             frameLayout = frameLayout2;
         }
-        FrameLayout.LayoutParams d2 = n6f.d(-1, -2.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f);
+        FrameLayout.LayoutParams d2 = o6f.d(-1, -2.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d2).topMargin = nu9.w(27.0f, this.d.T.c, ((ViewGroup.MarginLayoutParams) d2).topMargin);
         frameLayout.addView(rm3Var, d2);
         za zaVar = new za((e32) this, context, u22Var.N2, new c(this, (byte) 27), new y22(this), new y22(this), k0cVar);
@@ -806,10 +806,10 @@ public final class e32 extends i22 implements tw7, nb4 {
         zaVar.setClipToPadding(false);
         zaVar.setHorizontalScrollBarEnabled(false);
         zaVar.setVerticalScrollBarEnabled(false);
-        addView(zaVar, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(zaVar, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         r1c.l(zaVar, 21, p0c.u5, k0cVar);
         zaVar.setOnScrollListener(new y(this, (byte) 17));
-        addView(frameLayout, n6f.e(-1, 200, 51));
+        addView(frameLayout, o6f.e(-1, 200, 51));
         zaVar.g3.O(false);
         c0();
         int i = this.d.N2;

@@ -15,7 +15,7 @@ public final class izd extends xmc implements ListIterator {
             this.d = d1eVar;
             return;
         }
-        xu3.e(ujf.c(i, size, "index"));
+        xu3.e(vjf.c(i, size, "index"));
         throw null;
     }
 

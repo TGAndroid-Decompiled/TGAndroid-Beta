@@ -299,7 +299,7 @@ public class ck6 extends e implements tw7 {
                 c75Var.b(xq5Var);
             }
             if (this.q0 == xj6Var.a) {
-                this.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
+                this.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
             }
         }
         if (this.J0 == null && this.H0 == null && this.F != null) {
@@ -311,10 +311,10 @@ public class ck6 extends e implements tw7 {
             if (!this.K0) {
                 this.A0 = new Location(location);
                 if (this.L0) {
-                    this.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xq5Var2));
+                    this.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xq5Var2));
                 } else {
                     this.L0 = true;
-                    this.F.h(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xq5Var2, this.F.e() - 4.0f));
+                    this.F.h(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xq5Var2, this.F.e() - 4.0f));
                 }
             }
         } else {
@@ -332,12 +332,12 @@ public class ck6 extends e implements tw7 {
             LatLng latLng = new LatLng(latitude, longitude);
             hk2Var.getClass();
             try {
-                q5f q5fVar = (q5f) hk2Var.a;
-                Parcel R = q5fVar.R();
+                r5f r5fVar = (r5f) hk2Var.a;
+                Parcel R = r5fVar.R();
                 xzd.b(R, latLng);
-                q5fVar.V(R, 3);
+                r5fVar.V(R, 3);
             } catch (RemoteException e) {
-                hed.g(e);
+                hed.f(e);
                 return;
             }
         }
@@ -355,7 +355,7 @@ public class ck6 extends e implements tw7 {
         c.s(bm.M(23.0f));
         c.r(bm.M(6.0f));
         view.setBackground(c);
-        bdf.a(view);
+        cdf.a(view);
     }
 
     public final void H0(fc7 fc7Var) {
@@ -691,7 +691,7 @@ public class ck6 extends e implements tw7 {
                 c75 c75Var = this.D0;
                 int i2 = 2131231658;
                 if (c75Var == null) {
-                    gm3 gm3Var = (gm3) ((kif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
+                    gm3 gm3Var = (gm3) ((lif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
                     ((bt6) gm3Var.b).a = new LatLng(this.z0.getLatitude(), this.z0.getLongitude());
                     bt6 bt6Var = (bt6) gm3Var.b;
                     bt6Var.r = true;
@@ -836,7 +836,7 @@ public class ck6 extends e implements tw7 {
             }
             I0(obj);
             try {
-                gm3 gm3Var = (gm3) ((kif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
+                gm3 gm3Var = (gm3) ((lif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
                 bt6 bt6Var = (bt6) gm3Var.b;
                 ((bt6) gm3Var.b).a = new LatLng(d, d2);
                 Bitmap i0 = i0(obj);
@@ -847,7 +847,7 @@ public class ck6 extends e implements tw7 {
                     bt6Var.f = 0.8010882f;
                     obj.e = this.F.a(gm3Var);
                     if (!moc.D(obj.c)) {
-                        gm3 gm3Var2 = (gm3) ((kif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
+                        gm3 gm3Var2 = (gm3) ((lif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
                         ((bt6) gm3Var2.b).a = new LatLng(d, d2);
                         bt6 bt6Var2 = (bt6) gm3Var2.b;
                         bt6Var2.r = true;
@@ -914,11 +914,11 @@ public class ck6 extends e implements tw7 {
                 int i4 = (this.q0 > xj6Var2.a ? 1 : (this.q0 == xj6Var2.a ? 0 : -1));
                 xj6Var = xj6Var2;
                 if (i4 == 0) {
-                    this.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var2.e.a()));
+                    this.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var2.e.a()));
                     xj6Var = xj6Var2;
                 }
             } catch (RemoteException e3) {
-                hed.g(e3);
+                hed.f(e3);
                 return null;
             }
         }
@@ -1039,7 +1039,7 @@ public class ck6 extends e implements tw7 {
                                 xq5 xq5Var = new xq5(geoPoint.lat, geoPoint._long);
                                 xj6Var.e.b(xq5Var);
                                 if (this.q0 == xj6Var.a) {
-                                    this.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
+                                    this.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
                                 }
                                 c75 c75Var = xj6Var.f;
                                 if (c75Var != null) {
@@ -1174,7 +1174,7 @@ public class ck6 extends e implements tw7 {
             if (i != 0) {
                 if (!z) {
                     this.i0 = true;
-                    this.F.i(((kif) org.telegram.messenger.a.j()).loadRawResourceStyle(org.telegram.messenger.a.b, i));
+                    this.F.i(((lif) org.telegram.messenger.a.j()).loadRawResourceStyle(org.telegram.messenger.a.b, i));
                     fn4 fn4Var = this.L;
                     if (fn4Var != null) {
                         fn4Var.G(-1);
@@ -1260,12 +1260,12 @@ public class ck6 extends e implements tw7 {
     }
 
     public final void h0(int i) {
-        kff iidVar;
+        lff iidVar;
         if (this.F == null) {
             return;
         }
         List<br5> asList = Arrays.asList(new br5[]{new Object(), new Object()});
-        qq5 onCreateCircleOptions = ((kif) org.telegram.messenger.a.j()).onCreateCircleOptions();
+        qq5 onCreateCircleOptions = ((lif) org.telegram.messenger.a.j()).onCreateCircleOptions();
         double latitude = this.z0.getLatitude();
         double longitude = this.z0.getLongitude();
         jk2 jk2Var = (jk2) ((zd3) onCreateCircleOptions).a;
@@ -1301,13 +1301,13 @@ public class ck6 extends e implements tw7 {
             xzd.b(R, jk2Var2);
             Parcel Q = epeVar.Q(R, 35);
             IBinder readStrongBinder = Q.readStrongBinder();
-            int i2 = abf.b;
+            int i2 = bbf.b;
             if (readStrongBinder == null) {
                 iidVar = 0;
             } else {
                 IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.ICircleDelegate");
-                if (queryLocalInterface instanceof kff) {
-                    iidVar = (kff) queryLocalInterface;
+                if (queryLocalInterface instanceof lff) {
+                    iidVar = (lff) queryLocalInterface;
                 } else {
                     iidVar = new iid(readStrongBinder, "com.google.android.gms.maps.model.internal.ICircleDelegate", (byte) 6);
                 }
@@ -1318,7 +1318,7 @@ public class ck6 extends e implements tw7 {
             d75Var.c.put(hk2Var, fn4Var);
             this.L = fn4Var;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -1412,7 +1412,7 @@ public class ck6 extends e implements tw7 {
     public final void k0(ArrayList arrayList) {
         sq5 sq5Var;
         if (this.n0) {
-            sq5Var = ((kif) org.telegram.messenger.a.j()).onCreateLatLngBoundsBuilder();
+            sq5Var = ((lif) org.telegram.messenger.a.j()).onCreateLatLngBoundsBuilder();
         } else {
             sq5Var = null;
         }
@@ -1451,7 +1451,7 @@ public class ck6 extends e implements tw7 {
                     b75 E = en4Var.E();
                     if (arrayList.size() > 1) {
                         try {
-                            pq5 newCameraUpdateLatLngBounds = ((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngBounds(E, bm.M(113.0f));
+                            pq5 newCameraUpdateLatLngBounds = ((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngBounds(E, bm.M(113.0f));
                             this.G = newCameraUpdateLatLngBounds;
                             this.F.h(newCameraUpdateLatLngBounds);
                             this.G = null;
@@ -1501,7 +1501,7 @@ public class ck6 extends e implements tw7 {
             }
             if (arrayList.size() >= 2) {
                 try {
-                    sq5 onCreateLatLngBoundsBuilder = ((kif) org.telegram.messenger.a.j()).onCreateLatLngBoundsBuilder();
+                    sq5 onCreateLatLngBoundsBuilder = ((lif) org.telegram.messenger.a.j()).onCreateLatLngBoundsBuilder();
                     int size2 = arrayList.size();
                     double d = -1.7976931348623157E308d;
                     int i4 = 0;
@@ -1555,7 +1555,7 @@ public class ck6 extends e implements tw7 {
                         en4Var.J(new xq5(1.3499999414033853E-4d + d7, d8 + Math.toDegrees(15.0d / (Math.cos(Math.toRadians(d7)) * 6366198.0d))));
                         en4Var.J(new xq5(d7 - 1.3499999414033853E-4d, d8 + Math.toDegrees((-15.0d) / (Math.cos(Math.toRadians(d7)) * 6366198.0d))));
                     }
-                    this.F.c(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngBounds(((en4) onCreateLatLngBoundsBuilder).E(), bm.M(60.0f)));
+                    this.F.c(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngBounds(((en4) onCreateLatLngBoundsBuilder).E(), bm.M(60.0f)));
                     return true;
                 } catch (Exception e3) {
                     e = e3;
@@ -1738,10 +1738,10 @@ public class ck6 extends e implements tw7 {
         uq5 uq5Var = this.H;
         if (uq5Var != null && this.x0 && (on9Var = (on9) ((gt2) ((k9a) ((ko2) uq5Var).b).b).a) != null) {
             try {
-                mff mffVar = (mff) on9Var.c;
-                mffVar.V(mffVar.R(), 6);
+                nff nffVar = (nff) on9Var.c;
+                nffVar.V(nffVar.R(), 6);
             } catch (RemoteException e) {
-                hed.g(e);
+                hed.f(e);
             }
         }
     }
@@ -1836,7 +1836,7 @@ public class ck6 extends e implements tw7 {
             }
             b6 b6Var = this.P;
             if (b6Var != null) {
-                b6Var.addView((k9a) ((ko2) this.H).b, 0, n6f.e(-1, q0(), 51));
+                b6Var.addView((k9a) ((ko2) this.H).b, 0, o6f.e(-1, q0(), 51));
                 O0(false);
                 z0();
                 E0();
@@ -1844,7 +1844,7 @@ public class ck6 extends e implements tw7 {
             }
             View view = this.fragmentView;
             if (view != null) {
-                ((FrameLayout) view).addView((k9a) ((ko2) this.H).b, 0, n6f.e(-1, -1, 51));
+                ((FrameLayout) view).addView((k9a) ((ko2) this.H).b, 0, o6f.e(-1, -1, 51));
             }
         }
     }
@@ -1921,7 +1921,7 @@ public class ck6 extends e implements tw7 {
             d75 d75Var2 = this.F;
             IMapsProvider j = org.telegram.messenger.a.j();
             TLRPC.GeoPoint geoPoint = H.geo;
-            d75Var2.b(((kif) j).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), f2));
+            d75Var2.b(((lif) j).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), f2));
             Location location = this.A0;
             if (location != null) {
                 location.setLatitude(H.geo.lat);

@@ -65,8 +65,8 @@ public final class ie9 extends gi9 {
             ee9Var = new FrameLayout(context);
             View view = new View(context);
             r1c.i(view, r1c.K(0.06f, p0c.y8), this.e);
-            ee9Var.addView(view, n6f.c(8.0f, -1));
-            ee9Var.addView(pe9Var.K, n6f.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
+            ee9Var.addView(view, o6f.c(8.0f, -1));
+            ee9Var.addView(pe9Var.K, o6f.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
         } else {
             ee9Var = new ee9(0, this.c, this.e, this.d, true, this.f);
         }

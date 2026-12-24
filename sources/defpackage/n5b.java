@@ -86,44 +86,44 @@ public final class n5b extends FrameLayout {
         setBackground(m5bVar);
         FrameLayout frameLayout = new FrameLayout(context);
         this.Q = frameLayout;
-        addView(frameLayout, n6f.e(-1, 60, 55));
+        addView(frameLayout, o6f.e(-1, 60, 55));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setImageResource(2131232532);
         imageView.setBackground(new b6b(bm.M(24.0f), p0c.p1(0.08f, -1)));
-        frameLayout.addView(imageView, n6f.d(32, 32.0f, 51, 14.0f, 14.0f, 14.0f, 14.0f));
+        frameLayout.addView(imageView, o6f.d(32, 32.0f, 51, 14.0f, 14.0f, 14.0f, 14.0f));
         imageView.setOnClickListener(new b5b(this, (byte) 0));
-        bdf.a(imageView);
+        cdf.a(imageView);
         ImageView k = ho4.k(context, 2131232110);
         k.setBackground(new b6b(bm.M(24.0f), p0c.p1(0.08f, -1)));
-        frameLayout.addView(k, n6f.d(32, 32.0f, 53, 14.0f, 14.0f, 14.0f, 14.0f));
+        frameLayout.addView(k, o6f.d(32, 32.0f, 53, 14.0f, 14.0f, 14.0f, 14.0f));
         boolean z2 = true;
         k.setOnClickListener(new b5b(this, (byte) 1));
-        bdf.a(k);
+        cdf.a(k);
         TextView textView = new TextView(context);
         textView.setTypeface(bm.o());
         textView.setGravity(17);
         textView.setTextSize(1, 20.0f);
         textView.setTextColor(-1);
         textView.setText(wi6.M0(2131749655, null));
-        addView(textView, n6f.d(-1, -2.0f, 49, 0.0f, 20.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 49, 0.0f, 20.0f, 0.0f, 0.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.R = frameLayout2;
-        addView(frameLayout2, n6f.e(-1, -1, 119));
+        addView(frameLayout2, o6f.e(-1, -1, 119));
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.S = frameLayout3;
         frameLayout3.setAlpha(0.0f);
-        addView(frameLayout3, n6f.e(-1, -1, 119));
+        addView(frameLayout3, o6f.e(-1, -1, 119));
         FrameLayout frameLayout4 = new FrameLayout(context);
         this.T = frameLayout4;
         frameLayout4.setAlpha(0.0f);
-        addView(frameLayout4, n6f.e(-1, -1, 119));
+        addView(frameLayout4, o6f.e(-1, -1, 119));
         j1b j1bVar = new j1b(context);
         this.r = j1bVar;
         j1bVar.setGravity(17);
         j1bVar.setTextSize(1, 13.0f);
         j1bVar.setTextColor(-1);
-        frameLayout2.addView(j1bVar, n6f.d(-1, -2.0f, 49, 32.0f, 244.0f, 32.0f, 84.0f));
+        frameLayout2.addView(j1bVar, o6f.d(-1, -2.0f, 49, 32.0f, 244.0f, 32.0f, 84.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.w = linearLayout;
         LayoutTransition layoutTransition = new LayoutTransition();
@@ -165,7 +165,7 @@ public final class n5b extends FrameLayout {
             d5b[] d5bVarArr = this.y;
             d5b d5bVar = new d5b(context);
             d5bVarArr[i3] = d5bVar;
-            linearLayout3.addView(d5bVar, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, 48, 54));
+            linearLayout3.addView(d5bVar, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, 48, 54));
             this.y[i3].setOnClickListener(new b5b(this, (byte) 2));
         }
         for (int i4 = 0; i4 < 4; i4++) {
@@ -173,7 +173,7 @@ public final class n5b extends FrameLayout {
             d5b[] d5bVarArr2 = this.E;
             d5b d5bVar2 = new d5b(context);
             d5bVarArr2[i4] = d5bVar2;
-            linearLayout4.addView(d5bVar2, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, 48, 54));
+            linearLayout4.addView(d5bVar2, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, 48, 54));
             this.E[i4].setOnClickListener(new b5b(this, (byte) 3));
         }
         this.n = new l5b[4];
@@ -192,7 +192,7 @@ public final class n5b extends FrameLayout {
             k9a k9aVar = new k9a(context, (byte) 29);
             FrameLayout frameLayout5 = new FrameLayout(context);
             frameLayout5.setBackground(new b6b(bm.M(24.0f), p0c.p1(0.08f, -1)));
-            k9aVar.addView(frameLayout5, n6f.d(-1, -1.0f, 119, 2.0f, 2.0f, 2.0f, 2.0f));
+            k9aVar.addView(frameLayout5, o6f.d(-1, -1.0f, 119, 2.0f, 2.0f, 2.0f, 2.0f));
             mf0 mf0Var = new mf0(context);
             mf0Var.setImageResource(2131231614);
             if (z) {
@@ -206,14 +206,14 @@ public final class n5b extends FrameLayout {
             } else {
                 i = 64;
             }
-            frameLayout5.addView(mf0Var, n6f.e(i, i, 17));
+            frameLayout5.addView(mf0Var, o6f.e(i, i, 17));
             if (z) {
                 mf0Var.setTranslationX(bm.M(-4.0f));
                 i5b i5bVar = new i5b(context);
                 k9aVar.c = i5bVar;
                 i5bVar.e = bm.M(37.0f);
                 i5bVar.a.setStrokeWidth(bm.O(4.66f));
-                frameLayout5.addView(i5bVar, n6f.e(90, 90, 17));
+                frameLayout5.addView(i5bVar, o6f.e(90, 90, 17));
                 jo joVar = new jo(context, false, false, false);
                 k9aVar.b = joVar;
                 joVar.getDrawable().r(false, true);
@@ -222,7 +222,7 @@ public final class n5b extends FrameLayout {
                 joVar.setTextSize(bm.M(14.0f));
                 joVar.setGravity(17);
                 joVar.setText("0%");
-                frameLayout5.addView(joVar, n6f.d(-1, 16.0f, 55, 12.0f, 80.0f, 12.0f, 0.0f));
+                frameLayout5.addView(joVar, o6f.d(-1, 16.0f, 55, 12.0f, 80.0f, 12.0f, 0.0f));
             }
             k9aVarArr[i5] = k9aVar;
             i5++;
@@ -234,10 +234,10 @@ public final class n5b extends FrameLayout {
         this.f = j5bVar;
         j5bVar.setVisibility(8);
         j5bVar.setAlpha(0.0f);
-        addView(j5bVar, n6f.d(300, 300.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(j5bVar, o6f.d(300, 300.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
         h5b h5bVar = new h5b(context, this.d);
         this.h = h5bVar;
-        addView(h5bVar, n6f.d(-1, 300.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(h5bVar, o6f.d(-1, 300.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
         an anVar = new an(context);
         this.F = anVar;
         anVar.setTextSize(1, 12.0f);
@@ -253,8 +253,8 @@ public final class n5b extends FrameLayout {
         }
         anVar.setAlpha(f);
         anVar.setBackground(new b6b(bm.M(14.0f), p0c.p1(0.08f, -1)));
-        bdf.b(anVar, 0.02f, 1.2f);
-        this.R.addView(anVar, n6f.d(-2, 27.0f, 49, 32.0f, 412.0f, 32.0f, 84.0f));
+        cdf.b(anVar, 0.02f, 1.2f);
+        this.R.addView(anVar, o6f.d(-2, 27.0f, 49, 32.0f, 412.0f, 32.0f, 84.0f));
         anVar.setOnClickListener(new View.OnClickListener(this) {
             public final n5b b;
 
@@ -403,8 +403,8 @@ public final class n5b extends FrameLayout {
                 }
             }
         });
-        this.R.addView(this.w, n6f.d(-2, 54.0f, 49, 32.0f, 340.0f, 32.0f, 84.0f));
-        this.R.addView(this.x, n6f.d(-2, 54.0f, 49, 32.0f, 394.0f, 32.0f, 84.0f));
+        this.R.addView(this.w, o6f.d(-2, 54.0f, 49, 32.0f, 340.0f, 32.0f, 84.0f));
+        this.R.addView(this.x, o6f.d(-2, 54.0f, 49, 32.0f, 394.0f, 32.0f, 84.0f));
         LinearLayout linearLayout5 = new LinearLayout(context);
         this.H = linearLayout5;
         linearLayout5.setOrientation(1);
@@ -412,8 +412,8 @@ public final class n5b extends FrameLayout {
         this.G = e5bVar;
         linearLayout5.setBackground(e5bVar);
         e5bVar.a(p0c.p1(0.08f, -1), p0c.p1(0.08f, -1));
-        bdf.b(linearLayout5, 0.02f, 1.2f);
-        addView(linearLayout5, n6f.d(-1, -2.0f, 87, 20.0f, 0.0f, 20.0f, 18.0f));
+        cdf.b(linearLayout5, 0.02f, 1.2f);
+        addView(linearLayout5, o6f.d(-1, -2.0f, 87, 20.0f, 0.0f, 20.0f, 18.0f));
         linearLayout5.setOnClickListener(new View.OnClickListener(this) {
             public final n5b b;
 
@@ -569,7 +569,7 @@ public final class n5b extends FrameLayout {
         joVar2.setTextColor(p0c.p1(0.75f, -1));
         joVar2.setText(wi6.M0(2131749697, null));
         joVar2.setTextSize(bm.M(14.0f));
-        linearLayout5.addView(joVar2, n6f.s(-1, 18, 55, 16.0f, 7.33f, 16.0f, 0.0f));
+        linearLayout5.addView(joVar2, o6f.s(-1, 18, 55, 16.0f, 7.33f, 16.0f, 0.0f));
         jo joVar3 = new jo(context, false, false, false);
         this.J = joVar3;
         joVar3.getDrawable().r(true, false);
@@ -577,7 +577,7 @@ public final class n5b extends FrameLayout {
         joVar3.setTextColor(p0c.p1(0.75f, -1));
         joVar3.setText(bm.W2(wi6.a0(null, null, 2131749663, "0%")));
         joVar3.setTextSize(bm.M(12.0f));
-        linearLayout5.addView(joVar3, n6f.s(-1, 14, 55, 16.0f, 2.66f, 16.0f, 7.66f));
+        linearLayout5.addView(joVar3, o6f.s(-1, 14, 55, 16.0f, 2.66f, 16.0f, 7.66f));
         LinearLayout linearLayout6 = new LinearLayout(context);
         linearLayout6.setOrientation(0);
         linearLayout6.setGravity(17);
@@ -585,22 +585,22 @@ public final class n5b extends FrameLayout {
         this.K = imageView2;
         imageView2.setAutoRepeat(true);
         imageView2.f(2131624036, 30, 30, null);
-        linearLayout6.addView((View) imageView2, n6f.t(30, 30, 17, 0, 0, 4, 0));
+        linearLayout6.addView((View) imageView2, o6f.t(30, 30, 17, 0, 0, 4, 0));
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 20.0f);
         textView2.setTextColor(-1);
         textView2.setTypeface(bm.o());
         textView2.setGravity(17);
         textView2.setText(wi6.M0(2131749674, null));
-        linearLayout6.addView(textView2, n6f.t(-2, -2, 17, 0, 0, 0, 0));
-        this.S.addView(linearLayout6, n6f.d(-1, -2.0f, 49, 0.0f, 350.0f, 0.0f, 0.0f));
+        linearLayout6.addView(textView2, o6f.t(-2, -2, 17, 0, 0, 0, 0));
+        this.S.addView(linearLayout6, o6f.d(-1, -2.0f, 49, 0.0f, 350.0f, 0.0f, 0.0f));
         TextView textView3 = new TextView(context);
         this.L = textView3;
         textView3.setTextSize(1, 13.0f);
         textView3.setTextColor(p0c.p1(0.5f, -1));
         textView3.setTypeface(bm.o());
         textView3.setGravity(17);
-        TextView m = vu8.m(this.S, textView3, n6f.d(-1, -2.0f, 49, 0.0f, 383.0f, 0.0f, 0.0f), context);
+        TextView m = vu8.m(this.S, textView3, o6f.d(-1, -2.0f, 49, 0.0f, 383.0f, 0.0f, 0.0f), context);
         this.M = m;
         m.setTextSize(1, 13.0f);
         m.setTextColor(-1);
@@ -608,26 +608,26 @@ public final class n5b extends FrameLayout {
         m.setGravity(17);
         m.setPadding(bm.M(9.0f), 0, bm.M(9.0f), 0);
         m.setBackground(new b6b(bm.M(14.0f), p0c.p1(0.08f, -1)));
-        TextView m2 = vu8.m(this.S, m, n6f.d(-2, 27.0f, 81, 0.0f, 0.0f, 0.0f, 74.0f), context);
+        TextView m2 = vu8.m(this.S, m, o6f.d(-2, 27.0f, 81, 0.0f, 0.0f, 0.0f, 74.0f), context);
         m2.setTextSize(1, 13.0f);
         m2.setTextColor(p0c.p1(0.5f, -1));
         nu9.q(m2, 17, null, 2131749675);
-        TextView m3 = vu8.m(this.S, m2, n6f.d(-1, -2.0f, 81, 42.0f, 0.0f, 42.0f, 24.0f), context);
+        TextView m3 = vu8.m(this.S, m2, o6f.d(-1, -2.0f, 81, 42.0f, 0.0f, 42.0f, 24.0f), context);
         m3.setText(wi6.M0(2131749688, null));
         m3.setTextColor(-505270);
         m3.setTextSize(1, 20.0f);
         m3.setTypeface(bm.o());
         m3.setGravity(17);
-        TextView m4 = vu8.m(this.T, m3, n6f.d(-1, -2.0f, 55, 32.0f, 352.0f, 32.0f, 0.0f), context);
+        TextView m4 = vu8.m(this.T, m3, o6f.d(-1, -2.0f, 55, 32.0f, 352.0f, 32.0f, 0.0f), context);
         this.N = m4;
         m4.setTextColor(-17253);
         m4.setTextSize(1, 13.0f);
         m4.setGravity(17);
-        this.T.addView(m4, n6f.d(-1, -2.0f, 55, 32.0f, 383.0f, 32.0f, 0.0f));
+        this.T.addView(m4, o6f.d(-1, -2.0f, 55, 32.0f, 383.0f, 32.0f, 0.0f));
         LinearLayout linearLayout7 = new LinearLayout(context);
         this.O = linearLayout7;
         linearLayout7.setOrientation(0);
-        this.T.addView(linearLayout7, n6f.d(-2, -2.0f, 49, 0.0f, 250.0f, 0.0f, 0.0f));
+        this.T.addView(linearLayout7, o6f.d(-2, -2.0f, 49, 0.0f, 250.0f, 0.0f, 0.0f));
         this.P = null;
         e(true);
     }
@@ -690,7 +690,7 @@ public final class n5b extends FrameLayout {
         for (int i4 = 0; i4 < viewArr.length; i4++) {
             viewArr[i4].setAlpha(1.0f);
             viewArr[i4].setVisibility(0);
-            h5bVar.addView(viewArr[i4], n6f.e(108, 108, 17));
+            h5bVar.addView(viewArr[i4], o6f.e(108, 108, 17));
         }
         Matrix.setIdentityM(h5bVar.c, 0);
         h5bVar.e = 0.0f;
@@ -698,18 +698,18 @@ public final class n5b extends FrameLayout {
         h5bVar.f = true;
         l5b l5bVar2 = new l5b(getContext());
         l5bVarArr[0] = l5bVar2;
-        addView(l5bVar2, n6f.d(76, 76.0f, 49, -117.0f, 74.0f, 0.0f, 0.0f));
+        addView(l5bVar2, o6f.d(76, 76.0f, 49, -117.0f, 74.0f, 0.0f, 0.0f));
         l5b l5bVar3 = new l5b(getContext());
         l5bVarArr[1] = l5bVar3;
-        addView(l5bVar3, n6f.d(76, 76.0f, 49, -117.0f, 149.0f, 0.0f, 0.0f));
+        addView(l5bVar3, o6f.d(76, 76.0f, 49, -117.0f, 149.0f, 0.0f, 0.0f));
         l5b l5bVar4 = new l5b(getContext());
         l5bVarArr[2] = l5bVar4;
-        addView(l5bVar4, n6f.d(76, 76.0f, 49, 117.0f, 74.0f, 0.0f, 0.0f));
+        addView(l5bVar4, o6f.d(76, 76.0f, 49, 117.0f, 74.0f, 0.0f, 0.0f));
         l5b l5bVar5 = new l5b(getContext());
         l5bVarArr[3] = l5bVar5;
-        addView(l5bVar5, n6f.d(76, 76.0f, 49, 117.0f, 149.0f, 0.0f, 0.0f));
+        addView(l5bVar5, o6f.d(76, 76.0f, 49, 117.0f, 149.0f, 0.0f, 0.0f));
         for (int i5 = 0; i5 < l5bVarArr.length; i5++) {
-            bdf.a(l5bVarArr[i5]);
+            cdf.a(l5bVarArr[i5]);
             l5bVarArr[i5].setClickable(true);
             l5bVarArr[i5].setOnClickListener(new b5b(this, (byte) 4));
         }
@@ -791,7 +791,7 @@ public final class n5b extends FrameLayout {
             in5 in5Var4 = this.U;
             in5Var4.L = Layout.Alignment.ALIGN_CENTER;
             in5Var4.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
-            addView(this.U, n6f.d(-1, 100.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(this.U, o6f.d(-1, 100.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
             this.U.setTranslationY(y - bm.M(100.0f));
             this.U.p(0.0f, ((d5bVar.getWidth() / 2.0f) + x) - bm.M(2.0f));
             this.U.x();

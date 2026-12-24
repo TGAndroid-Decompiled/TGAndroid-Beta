@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class jjf {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+public final class jjf extends enc {
+    @Override
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    @Override
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

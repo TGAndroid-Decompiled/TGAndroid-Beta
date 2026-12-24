@@ -42,7 +42,7 @@ public final class tya extends FrameLayout implements h0c {
         joVar.setEmojiCacheType(19);
         joVar.setEmojiColor(-1);
         joVar.setImportantForAccessibility(2);
-        addView(joVar, n6f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        addView(joVar, o6f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
         jo joVar2 = new jo(context, false, true, true);
         this.c = joVar2;
         joVar2.b(0.3f, 220L, a73Var);
@@ -52,7 +52,7 @@ public final class tya extends FrameLayout implements h0c {
         joVar2.setEmojiColor(-1);
         joVar2.setEmojiCacheType(19);
         joVar2.setImportantForAccessibility(2);
-        addView(joVar2, n6f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        addView(joVar2, o6f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
         jo joVar3 = new jo(context, true, true, true);
         this.d = joVar3;
         joVar3.b(0.3f, 220L, a73Var);
@@ -62,12 +62,12 @@ public final class tya extends FrameLayout implements h0c {
         joVar3.setEmojiColor(-1);
         joVar3.setEmojiCacheType(19);
         joVar3.setImportantForAccessibility(2);
-        addView(joVar3, n6f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        addView(joVar3, o6f.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
         h01 h01Var = new h01(context, false, k0cVar, (byte) 2);
         this.e = h01Var;
         h01Var.setReportChanges(true);
         h01Var.setDelegate(new oq9(this, (byte) 8));
-        addView(h01Var, n6f.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
+        addView(h01Var, o6f.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
     }
 
     public static int[] a(int[] iArr, int i) {

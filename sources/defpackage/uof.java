@@ -1,34 +1,20 @@
 package defpackage;
-public final class uof extends xxf {
-    private static final uof zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public final class uof {
+    public final dwf a;
+    public final sof b;
+    public final ynf c;
+    public final auf d;
+    public final ouf e;
+    public final luf f;
+    public final vbe g;
 
-    static {
-        ?? xxfVar = new xxf();
-        zzb = xxfVar;
-        xxf.e(uof.class, xxfVar);
-    }
-
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new xxf();
-            }
-            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", klf.r, "zzf", gpe.h});
-        }
-        return (byte) 1;
+    public uof(qac qacVar) {
+        this.a = (dwf) qacVar.b;
+        this.b = (sof) qacVar.c;
+        this.c = (ynf) qacVar.d;
+        this.d = (auf) qacVar.e;
+        this.e = (ouf) qacVar.f;
+        this.f = (luf) qacVar.g;
+        this.g = (vbe) qacVar.h;
     }
 }

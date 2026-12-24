@@ -16,12 +16,12 @@ public final class g15 extends FrameLayout {
         Object obj = i15.N1;
         a15 a15Var = new a15(context, i15Var.H0);
         this.a = a15Var;
-        addView(a15Var, n6f.d(18, 18.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        addView(a15Var, o6f.d(18, 18.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         textView.setTextSize(1, 16.0f);
         textView.setTextColor(i15Var.x1);
         textView.setText(wi6.M0(2131745254, null));
-        addView(textView, n6f.d(-2, -2.0f, 19, 54.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 19, 54.0f, 0.0f, 0.0f, 0.0f));
         if (i15Var.n1 != Integer.MAX_VALUE) {
             a15Var.setVisibility(8);
             textView.setVisibility(8);
@@ -33,7 +33,7 @@ public final class g15 extends FrameLayout {
         textView2.setPadding(bm.M(8.0f), 0, bm.M(14.0f), 0);
         textView2.setText(wi6.M0(2131745727, null));
         textView2.setOnClickListener(new th3(this, (byte) 26));
-        addView(textView2, n6f.d(-2, -1.0f, 5, 0.0f, 0.0f, 6.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -1.0f, 5, 0.0f, 0.0f, 6.0f, 0.0f));
         textView2.setVisibility(i15Var.C0() ? 0 : 8);
         c15 c15Var = this.b;
         if (c15Var == null) {

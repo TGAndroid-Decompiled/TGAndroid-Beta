@@ -1,119 +1,111 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.media.AudioRecordingConfiguration;
+import com.google.firebase.datatransport.TransportRegistrar;
+import java.io.InputStream;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class xhc extends TLObject {
-    public TLRPC.TL_textWithEntities a;
-    public ArrayList b = new ArrayList();
-    public TLRPC.TL_textWithEntities c;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TurnCustomizer;
+public final class xhc implements Vector.TLDeserializer, jic, ct2, NativeLifecycleLock.NativeDisposer, kz4, vd, v9d {
+    public final byte a;
 
-    public static xhc a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        xhc xhcVar = new xhc();
-        xhcVar.a = poll.question;
-        for (int i = 0; i < poll.answers.size(); i++) {
-            TLRPC.PollAnswer pollAnswer = poll.answers.get(i);
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = pollAnswer.option;
-            xhcVar.b.add(tL_pollAnswer);
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            xhcVar.c = tL_textWithEntities;
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_textWithEntities.text = pollResults2.solution;
-            tL_textWithEntities.entities = pollResults2.solution_entities;
-        }
-        return xhcVar;
+    public xhc(byte b) {
+        this.a = b;
     }
 
-    public static boolean b(fc7 fc7Var, xhc xhcVar) {
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
-        TLRPC.Poll poll;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        TLRPC.MessageMedia q1 = fc7.q1(fc7Var);
-        if (!(q1 instanceof TLRPC.TL_messageMediaPoll) || (poll = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) q1).poll) == null) {
-            return true;
-        }
-        if (poll.question != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (xhcVar.a != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z != z2) {
-            return false;
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && pollResults.solution != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (xhcVar.c != null) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        if (z3 == z4 && poll.answers.size() == xhcVar.b.size()) {
-            return true;
-        }
-        return false;
+    public static AudioRecordingConfiguration b(Object obj) {
+        return (AudioRecordingConfiguration) obj;
+    }
+
+    public static void e() {
+        throw new ClassCastException();
+    }
+
+    public static void f(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static void g(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static void h(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static void i(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static void l(Object obj, String str) {
+        throw new RuntimeException(str + obj);
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if ((readInt32 & 1) != 0) {
-            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((readInt32 & 2) != 0) {
-            this.b = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
-        }
-        if ((readInt32 & 4) != 0) {
-            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public final Object K(ko2 ko2Var) {
+        fic lambda$getComponents$0;
+        fic lambda$getComponents$1;
+        fic lambda$getComponents$2;
+        switch (this.a) {
+            case 2:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(ko2Var);
+                return lambda$getComponents$0;
+            case 3:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(ko2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(ko2Var);
+                return lambda$getComponents$2;
         }
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        outputSerializedData.writeInt32(613759672);
-        if (this.a != null) {
-            i = 1;
-        } else {
-            i = 0;
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(2131623998);
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
         }
-        ArrayList arrayList = this.b;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            i |= 2;
+    }
+
+    @Override
+    public final void dispose(long j) {
+        TurnCustomizer.lambda$dispose$0(j);
+    }
+
+    @Override
+    public final Object k(Object obj) {
+        Integer num = (Integer) obj;
+        int i = wmc.T1;
+        return 0;
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        switch (this.a) {
+            case 17:
+                deVar.dismiss();
+                return;
+            default:
+                deVar.dismiss();
+                return;
         }
-        if (this.c != null) {
-            i |= 4;
-        }
-        outputSerializedData.writeInt32(i);
-        if ((i & 1) != 0) {
-            this.a.serializeToStream(outputSerializedData);
-        }
-        if ((i & 2) != 0) {
-            Vector.serialize(outputSerializedData, this.b);
-        }
-        if ((i & 4) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    }
+
+    @Override
+    public final void c(Exception exc) {
     }
 }

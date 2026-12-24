@@ -32,13 +32,13 @@ public final class jg0 extends t43 {
                 } else {
                     try {
                         o08 o08Var = new o08(bitmap);
-                        bof bofVar = (bof) pudVar.m();
-                        raf.h(bofVar);
-                        Parcel a = bofVar.a();
+                        cof cofVar = (cof) pudVar.m();
+                        saf.h(cofVar);
+                        Parcel a = cofVar.a();
                         int i = i6e.a;
                         a.writeStrongBinder(o08Var);
                         i6e.a(a, b);
-                        Parcel S = bofVar.S(a, 2);
+                        Parcel S = cofVar.S(a, 2);
                         ig0[] ig0VarArr2 = (ig0[]) S.createTypedArray(ig0.CREATOR);
                         S.recycle();
                         ig0VarArr = ig0VarArr2;
@@ -53,19 +53,19 @@ public final class jg0 extends t43 {
                 }
             } else {
                 ByteBuffer u = ue3Var.u();
-                raf.h(u);
+                saf.h(u);
                 if (!pudVar.k()) {
                     ig0VarArr = new ig0[0];
                 } else {
                     try {
                         o08 o08Var2 = new o08(u);
-                        bof bofVar2 = (bof) pudVar.m();
-                        raf.h(bofVar2);
-                        Parcel a2 = bofVar2.a();
+                        cof cofVar2 = (cof) pudVar.m();
+                        saf.h(cofVar2);
+                        Parcel a2 = cofVar2.a();
                         int i2 = i6e.a;
                         a2.writeStrongBinder(o08Var2);
                         i6e.a(a2, b);
-                        Parcel S2 = bofVar2.S(a2, 1);
+                        Parcel S2 = cofVar2.S(a2, 1);
                         ig0[] ig0VarArr3 = (ig0[]) S2.createTypedArray(ig0.CREATOR);
                         S2.recycle();
                         ig0VarArr = ig0VarArr3;

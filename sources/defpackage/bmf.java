@@ -1,3 +1,6 @@
 package defpackage;
-public final class bmf extends iid {
+
+import android.database.Cursor;
+public final class bmf {
+    public Cursor a;
 }

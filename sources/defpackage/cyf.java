@@ -1,16 +1,16 @@
 package defpackage;
 public abstract class cyf {
-    public static zhf a;
+    public static aif a;
 
     public static synchronized uxf a(ixf ixfVar) {
         uxf uxfVar;
         synchronized (cyf.class) {
-            zhf zhfVar = a;
-            if (zhfVar == null) {
-                zhfVar = new zhf((byte) 4);
-                a = zhfVar;
+            aif aifVar = a;
+            if (aifVar == null) {
+                aifVar = new aif((byte) 4);
+                a = aifVar;
             }
-            uxfVar = (uxf) zhfVar.c(ixfVar);
+            uxfVar = (uxf) aifVar.c(ixfVar);
         }
         return uxfVar;
     }

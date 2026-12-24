@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class xs9 extends tef {
+public final class xs9 extends uef {
     public final ft9 a;
     public final ht9 b;
 

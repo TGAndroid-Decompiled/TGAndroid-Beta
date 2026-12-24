@@ -123,7 +123,7 @@ public class rkc extends pkc {
         if (es4VarArr.length >= 1) {
             if (this.h == null) {
                 Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-                es4 e = ogf.e(es4VarArr, i);
+                es4 e = pgf.e(es4VarArr, i);
                 try {
                     ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
                     if (openFileDescriptor == null) {
@@ -144,7 +144,7 @@ public class rkc extends pkc {
                     if (es4Var.e == 0) {
                         Uri uri = es4Var.a;
                         if (!hashMap.containsKey(uri)) {
-                            hashMap.put(uri, pgf.d(context, uri));
+                            hashMap.put(uri, qgf.d(context, uri));
                         }
                     }
                 }

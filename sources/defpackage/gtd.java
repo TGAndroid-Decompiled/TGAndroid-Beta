@@ -51,7 +51,7 @@ public abstract class gtd extends dsd implements List, RandomAccess {
                 if (size == list.size()) {
                     if (list instanceof RandomAccess) {
                         for (int i = 0; i < size; i++) {
-                            if (ukf.a(get(i), list.get(i))) {
+                            if (vkf.a(get(i), list.get(i))) {
                             }
                         }
                         return true;
@@ -61,7 +61,7 @@ public abstract class gtd extends dsd implements List, RandomAccess {
                     while (true) {
                         if (listIterator.hasNext()) {
                             if (it.hasNext()) {
-                                if (!ukf.a(listIterator.next(), it.next())) {
+                                if (!vkf.a(listIterator.next(), it.next())) {
                                     break;
                                 }
                             } else {
@@ -109,7 +109,7 @@ public abstract class gtd extends dsd implements List, RandomAccess {
 
     @Override
     public gtd subList(int i, int i2) {
-        cmf.b(i, i2, size());
+        dmf.b(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;
@@ -147,7 +147,7 @@ public abstract class gtd extends dsd implements List, RandomAccess {
             }
             return new qsd(this, i);
         }
-        xu3.e(cmf.c(i, size, "index"));
+        xu3.e(dmf.c(i, size, "index"));
         return null;
     }
 

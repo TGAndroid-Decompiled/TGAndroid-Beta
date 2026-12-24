@@ -41,7 +41,7 @@ public abstract class vv5 extends fv5 implements Collection, java.util.Collectio
 
     @Override
     public final int hashCode() {
-        return jdf.c(o());
+        return kdf.c(o());
     }
 
     @Override

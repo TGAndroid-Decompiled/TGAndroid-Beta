@@ -184,7 +184,7 @@ public final class bu6 extends e implements dua, ap4, tw7 {
         au6Var.setOnTopPanelShiftChanged(new xt6(this, (byte) 0));
         this.S.w0.setOpen(true);
         this.S.setPinnedToTop(true);
-        bm6Var.addView(this.S, n6f.c(-1.0f, -1));
+        bm6Var.addView(this.S, o6f.c(-1.0f, -1));
         if (d0()) {
             kxa a = this.simpleActionBar.D().a(0, 2131231252);
             this.s = a;
@@ -822,7 +822,7 @@ public final class bu6 extends e implements dua, ap4, tw7 {
             qm0 c = oh0Var.c.c(this.K, v7e.g(getResourceProvider()), false);
             vu8.s(c, bm.M(28.0f), 7.666f);
             this.K.setBackground(c);
-            bm6Var.addView(this.K, n6f.e(-2, 72, 81));
+            bm6Var.addView(this.K, o6f.e(-2, 72, 81));
             FrameLayout frameLayout = new FrameLayout(context);
             this.N = frameLayout;
             frameLayout.setPadding(bm.M(16.0f), bm.M(8.0f), bm.M(16.0f), bm.M(8.0f));
@@ -981,9 +981,9 @@ public final class bu6 extends e implements dua, ap4, tw7 {
                     }
                 }
             });
-            this.N.addView(this.O, n6f.c(56.0f, -1));
+            this.N.addView(this.O, o6f.c(56.0f, -1));
             this.N.setVisibility(4);
-            bm6Var.addView(this.N, n6f.e(-1, 72, 80));
+            bm6Var.addView(this.N, o6f.e(-1, 72, 80));
             this.P = new mn0(0, new rq6(this, (byte) 2), a73.h, 320L, false);
             setBulletinDelegate(new dz(this, (byte) 14));
         } else {
@@ -1004,7 +1004,7 @@ public final class bu6 extends e implements dua, ap4, tw7 {
         } else {
             childCount = bm6Var.getChildCount();
         }
-        bm6Var.addView(view4, childCount, n6f.e(-1, 0, 80));
+        bm6Var.addView(view4, childCount, o6f.e(-1, 0, 80));
         oh0Var.k(bm6Var, this.simpleActionBar, getResourceProvider());
         oh0Var.p = new nh0(this, bm6Var, (byte) 6);
         this.S.setPagesGlassEngine(this.glassEngine);

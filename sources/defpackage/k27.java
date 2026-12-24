@@ -21,7 +21,7 @@ public final class k27 extends ArrayAdapter {
     public k27(l27 l27Var, Context context, ArrayList arrayList) {
         super(context, 0, arrayList);
         this.b = l27Var;
-        this.a = d8f.c(context);
+        this.a = e8f.c(context);
     }
 
     @Override
@@ -49,7 +49,7 @@ public final class k27 extends ArrayAdapter {
             MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(2131296578);
             Context context = viewGroup.getContext();
             OverlayListView overlayListView = l27Var.V;
-            int b = d8f.b(context);
+            int b = e8f.b(context);
             int i5 = 255;
             if (Color.alpha(b) != 255) {
                 b = fp2.l(b, ((Integer) overlayListView.getTag()).intValue());

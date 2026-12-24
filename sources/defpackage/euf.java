@@ -92,14 +92,14 @@ public final class euf extends rk9 {
                 rdd rddVar = ((we1) this.b).l;
                 if (rddVar != null) {
                     o0g K = ((ko2) rddVar.b).K();
-                    pqf pqfVar = new pqf(str);
-                    pqfVar.b = j;
-                    pqfVar.c = i;
-                    pqfVar.d = j2;
-                    pqfVar.e = j3;
-                    osf osfVar = new osf(pqfVar);
-                    osfVar.f = K.h;
-                    K.d.add(osfVar);
+                    qqf qqfVar = new qqf(str);
+                    qqfVar.b = j;
+                    qqfVar.c = i;
+                    qqfVar.d = j2;
+                    qqfVar.e = j3;
+                    psf psfVar = new psf(qqfVar);
+                    psfVar.f = K.h;
+                    K.d.add(psfVar);
                     return;
                 }
                 return;

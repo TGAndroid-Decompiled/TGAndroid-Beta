@@ -14,13 +14,13 @@ public final class upe implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        naf nafVar = (naf) obj;
+        oaf oafVar = (oaf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, nafVar.a);
-        n08Var.a(c, nafVar.b);
-        n08Var.a(d, nafVar.c);
-        n08Var.a(e, nafVar.d);
-        n08Var.a(f, nafVar.e);
+        n08Var.a(b, oafVar.a);
+        n08Var.a(c, oafVar.b);
+        n08Var.a(d, oafVar.c);
+        n08Var.a(e, oafVar.d);
+        n08Var.a(f, oafVar.e);
         n08Var.a(g, null);
         n08Var.a(h, null);
         n08Var.a(i, null);

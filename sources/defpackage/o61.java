@@ -13,7 +13,7 @@ public final class o61 extends ah0 {
         super(false);
         n61 n61Var = new n61(bArr);
         this.a = n61Var;
-        uaf.f(bArr.length > 0);
+        vaf.f(bArr.length > 0);
     }
 
     @Override

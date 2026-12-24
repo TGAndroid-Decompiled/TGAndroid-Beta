@@ -15,7 +15,7 @@ public final class vpd extends fqd {
     @Override
     public final Object get(int i) {
         fqd fqdVar = this.r;
-        onf.a(i, fqdVar.size());
+        pnf.a(i, fqdVar.size());
         return fqdVar.get((fqdVar.size() - 1) - i);
     }
 
@@ -52,7 +52,7 @@ public final class vpd extends fqd {
     @Override
     public final fqd subList(int i, int i2) {
         fqd fqdVar = this.r;
-        onf.b(i, i2, fqdVar.size());
+        pnf.b(i, i2, fqdVar.size());
         return fqdVar.subList(fqdVar.size() - i2, fqdVar.size() - i).y();
     }
 }

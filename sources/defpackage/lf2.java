@@ -117,10 +117,10 @@ public final class lf2 extends e implements tw7 {
         jd9 jd9Var3 = new jd9(context, null);
         this.E = jd9Var3;
         jd9Var3.c(wi6.M0(2131747772, null), false, false);
-        this.r.addView(jm5Var, n6f.o(-1, -2));
-        this.r.addView(this.x, n6f.o(-1, -2));
-        this.r.addView(this.y, n6f.o(-1, -2));
-        this.r.addView(this.E, n6f.o(-1, -2));
+        this.r.addView(jm5Var, o6f.o(-1, -2));
+        this.r.addView(this.x, o6f.o(-1, -2));
+        this.r.addView(this.y, o6f.o(-1, -2));
+        this.r.addView(this.E, o6f.o(-1, -2));
         ArrayList arrayList = this.F;
         arrayList.clear();
         arrayList.add(this.x);
@@ -367,7 +367,7 @@ public final class lf2 extends e implements tw7 {
         this.h = kf2Var;
         bi9Var2.setAdapter(kf2Var);
         this.f.setOnItemClickListener(new u(this, (byte) 11));
-        frameLayout.addView(this.f, n6f.g());
+        frameLayout.addView(this.f, o6f.g());
         this.f.z1();
         this.f.setSectionsDrawBackground(true);
         this.e = frameLayout;
@@ -402,7 +402,7 @@ public final class lf2 extends e implements tw7 {
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        return rdf.a(new b20(this, (byte) 4), p0c.X5, p0c.A6, p0c.t6, p0c.c6, p0c.U6, p0c.v6, p0c.j7, p0c.Z5, p0c.a6, p0c.I6, p0c.J6, p0c.K6, p0c.L6);
+        return sdf.a(new b20(this, (byte) 4), p0c.X5, p0c.A6, p0c.t6, p0c.c6, p0c.U6, p0c.v6, p0c.j7, p0c.Z5, p0c.a6, p0c.I6, p0c.J6, p0c.K6, p0c.L6);
     }
 
     @Override

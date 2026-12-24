@@ -596,7 +596,7 @@ public final class rw1 implements View.OnClickListener {
                         chatActivityEnterView.n0.c.setOnItemClickListener(new sy1(chatActivityEnterView));
                         chatActivityEnterView.n0.c.setOnItemLongClickListener(new hy1(chatActivityEnterView));
                         chatActivityEnterView.n0.setClipToPadding(false);
-                        chatActivityEnterView.b2.addView(chatActivityEnterView.n0, n6f.e(-1, -1, 80));
+                        chatActivityEnterView.b2.addView(chatActivityEnterView.n0, o6f.e(-1, -1, 80));
                         chatActivityEnterView.n0.setVisibility(8);
                         kp6 kp6Var = chatActivityEnterView.y7;
                         if (kp6Var != null) {

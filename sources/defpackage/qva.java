@@ -293,7 +293,7 @@ public abstract class qva {
             return;
         }
         if (it.next() != null) {
-            gic.e();
+            xhc.e();
         } else {
             Collections.singletonList(str);
             throw null;

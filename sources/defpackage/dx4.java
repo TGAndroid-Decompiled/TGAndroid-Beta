@@ -30,27 +30,27 @@ public final class dx4 implements Runnable {
 
     private final void a() {
         IBinder iBinder = (IBinder) this.c;
-        nqf nqfVar = (nqf) this.b;
-        synchronized (nqfVar) {
+        oqf oqfVar = (oqf) this.b;
+        synchronized (oqfVar) {
             if (iBinder == null) {
-                nqfVar.b("Null service connection");
+                oqfVar.b("Null service connection");
                 return;
             }
             try {
-                nqfVar.c = new zob(iBinder);
-                nqfVar.a = (byte) 2;
-                ((ScheduledExecutorService) nqfVar.f.c).execute(new v5f(nqfVar, (byte) 1));
+                oqfVar.c = new zob(iBinder);
+                oqfVar.a = (byte) 2;
+                ((ScheduledExecutorService) oqfVar.f.c).execute(new w5f(oqfVar, (byte) 1));
             } catch (RemoteException e) {
-                nqfVar.b(e.getMessage());
+                oqfVar.b(e.getMessage());
             }
         }
     }
 
     private final void b() {
-        nqf nqfVar = (nqf) this.b;
+        oqf oqfVar = (oqf) this.b;
         int i = ((guf) this.c).a;
-        synchronized (nqfVar) {
-            SparseArray sparseArray = nqfVar.e;
+        synchronized (oqfVar) {
+            SparseArray sparseArray = oqfVar.e;
             guf gufVar = (guf) sparseArray.get(i);
             if (gufVar != 0) {
                 StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
@@ -59,7 +59,7 @@ public final class dx4 implements Runnable {
                 Log.w("MessengerIpcClient", sb.toString());
                 sparseArray.remove(i);
                 gufVar.c(new Exception("Timed out waiting for response", null));
-                nqfVar.d();
+                oqfVar.d();
             }
         }
     }
@@ -342,7 +342,7 @@ public final class dx4 implements Runnable {
                 if (((Thread) atomicReference.getAndSet(Thread.currentThread())) != null) {
                     z2 = false;
                 }
-                raf.k(z2);
+                saf.k(z2);
                 try {
                     ((Runnable) this.c).run();
                     atomicReference.set(null);

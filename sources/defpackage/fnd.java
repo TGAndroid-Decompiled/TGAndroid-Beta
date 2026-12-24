@@ -15,7 +15,7 @@ public final class fnd extends xmc implements ListIterator {
             this.d = indVar;
             return;
         }
-        xu3.e(iif.c(i, size, "index"));
+        xu3.e(jif.c(i, size, "index"));
         throw null;
     }
 

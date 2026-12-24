@@ -21,7 +21,7 @@ public abstract class kdd {
             c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new tz0(new oq9(jddVar, (byte) 15)));
             return;
         }
-        gic.g("This method is not supported by the current version of the framework and the current WebView APK");
+        xhc.g("This method is not supported by the current version of the framework and the current WebView APK");
     }
 
     public static PackageInfo b() {

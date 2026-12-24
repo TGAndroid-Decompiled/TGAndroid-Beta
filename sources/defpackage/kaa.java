@@ -55,7 +55,7 @@ public final class kaa {
                     } else {
                         z = true;
                     }
-                    uaf.h(z, "Invalid closed caption MIME type provided: %s", str);
+                    vaf.h(z, "Invalid closed caption MIME type provided: %s", str);
                     String str2 = is4Var.a;
                     if (str2 == null) {
                         ljcVar.b();
@@ -85,7 +85,7 @@ public final class kaa {
                     } else {
                         z2 = true;
                     }
-                    uaf.h(z2, "Invalid closed caption MIME type provided: %s", str3);
+                    vaf.h(z2, "Invalid closed caption MIME type provided: %s", str3);
                     hs4 hs4Var2 = new hs4();
                     ljcVar.b();
                     hs4Var2.a = ljcVar.e;

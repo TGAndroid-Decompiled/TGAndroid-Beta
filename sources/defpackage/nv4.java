@@ -108,7 +108,7 @@ public final class nv4 implements za4 {
                     arrayList2 = new ArrayList();
                 }
                 byte[] bArr = np7Var.e.a;
-                u89 b = nbf.b(bArr);
+                u89 b = obf.b(bArr);
                 if (b == null) {
                     uuid = null;
                 } else {

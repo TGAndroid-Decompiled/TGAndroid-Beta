@@ -63,7 +63,7 @@ public final class q30 extends FrameLayout implements mt3, h0c {
         } else {
             i2 = 5;
         }
-        addView(imageView, n6f.d(42, 42.0f, i2 | 16, 5.0f, 0.0f, 5.0f, 0.0f));
+        addView(imageView, o6f.d(42, 42.0f, i2 | 16, 5.0f, 0.0f, 5.0f, 0.0f));
         imageView.setOnClickListener(new f20((byte) 1));
         RadialProgress2 radialProgress2 = new RadialProgress2(this, k0cVar);
         this.I = radialProgress2;

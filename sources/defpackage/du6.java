@@ -1,6 +1,6 @@
 package defpackage;
 public interface du6 {
-    public static final klf z = new klf((byte) 21);
+    public static final llf z = new llf((byte) 21);
 
     long a();
 

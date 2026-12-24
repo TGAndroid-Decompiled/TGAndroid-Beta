@@ -30,7 +30,7 @@ public final class s2 extends a4e {
                 cub.c(e2);
             }
         } catch (PrivilegedActionException e3) {
-            gic.h("Could not initialize intrinsics", e3.getCause());
+            xhc.h("Could not initialize intrinsics", e3.getCause());
         }
     }
 

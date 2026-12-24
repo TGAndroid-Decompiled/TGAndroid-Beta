@@ -23,14 +23,14 @@ public abstract class b2e extends msd {
         } catch (IllegalAccessException e2) {
             e = e2;
             str = "Couldn't use Java reflection to implement protocol message reflection.";
-            gic.h(str, e);
+            xhc.h(str, e);
             return null;
         } catch (InvocationTargetException e3) {
             e = e3.getCause();
             if (!(e instanceof RuntimeException)) {
                 if (!(e instanceof Error)) {
                     str = "Unexpected exception thrown by generated accessor method.";
-                    gic.h(str, e);
+                    xhc.h(str, e);
                     return null;
                 }
                 throw ((Error) e);

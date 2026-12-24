@@ -123,15 +123,15 @@ public final class n0c {
         if (fArr[1] > 0.0f) {
             float f2 = fArr[2];
             if (f2 < 1.0f && f2 > 0.0f) {
-                fArr[0] = t7f.a(fArr[0] + 0.22f, 0.0f, 1.0f);
-                fArr[1] = t7f.a(fArr[1] - 0.35f, 0.0f, 1.0f);
-                fArr[2] = t7f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+                fArr[0] = u7f.a(fArr[0] + 0.22f, 0.0f, 1.0f);
+                fArr[1] = u7f.a(fArr[1] - 0.35f, 0.0f, 1.0f);
+                fArr[2] = u7f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
                 return Color.HSVToColor(90, fArr);
             }
         }
         fArr[0] = f;
         fArr[1] = 0.2f;
-        fArr[2] = t7f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+        fArr[2] = u7f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
         return Color.HSVToColor(90, fArr);
     }
 

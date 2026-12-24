@@ -46,11 +46,11 @@ public final class co5 extends ho5 {
         this.w = lv5.q(list4);
         this.x = zn5Var;
         if (!list3.isEmpty()) {
-            xn5 xn5Var = (xn5) s4f.b(list3);
+            xn5 xn5Var = (xn5) t4f.b(list3);
             j6 = xn5Var.e + xn5Var.c;
             this.u = j6;
         } else if (!list2.isEmpty()) {
-            zn5 zn5Var2 = (zn5) s4f.b(list2);
+            zn5 zn5Var2 = (zn5) t4f.b(list2);
             j6 = zn5Var2.e + zn5Var2.c;
             this.u = j6;
         } else {

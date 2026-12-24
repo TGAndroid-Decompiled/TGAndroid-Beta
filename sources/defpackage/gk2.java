@@ -26,14 +26,14 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
     public final fd3 e;
     public final t83 f;
     public final kq h;
-    public final klf n;
+    public final llf n;
     public final b57 r;
     public final t41 s;
     public final ArrayList w;
     public final List x;
     public final r3a y;
 
-    public gk2(int i, int[] iArr, is4[] is4VarArr, fd3 fd3Var, t83 t83Var, ue3 ue3Var, long j, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, boolean z, long j2, ok9 ok9Var) {
+    public gk2(int i, int[] iArr, is4[] is4VarArr, fd3 fd3Var, t83 t83Var, ue3 ue3Var, long j, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, boolean z, long j2, ok9 ok9Var) {
         b57 b57Var;
         this.a = i;
         this.b = iArr;
@@ -41,7 +41,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
         this.e = fd3Var;
         this.f = t83Var;
         this.h = kqVar;
-        this.n = klfVar;
+        this.n = llfVar;
         if (ok9Var != null) {
             b57Var = new b57(ok9Var, (byte) 5);
         } else {
@@ -457,7 +457,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
                 z = false;
             }
             if (min < arrayList.size()) {
-                uaf.p(!b57Var.a0());
+                vaf.p(!b57Var.a0());
                 int size3 = arrayList.size();
                 while (true) {
                     if (min < size3) {

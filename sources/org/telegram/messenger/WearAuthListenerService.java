@@ -9,7 +9,7 @@ import android.util.Log;
 public class WearAuthListenerService extends Service implements xh1 {
     public static final int r = 0;
     public ComponentName a;
-    public wlf b;
+    public xlf b;
     public jod c;
     public Intent d;
     public Looper e;
@@ -36,7 +36,7 @@ public class WearAuthListenerService extends Service implements xh1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new wlf(this, looper);
+        this.b = new xlf(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
@@ -50,10 +50,10 @@ public class WearAuthListenerService extends Service implements xh1 {
         }
         synchronized (this.f) {
             this.h = true;
-            wlf wlfVar = this.b;
-            if (wlfVar != null) {
-                wlfVar.getLooper().quit();
-                wlfVar.a("quit");
+            xlf xlfVar = this.b;
+            if (xlfVar != null) {
+                xlfVar.getLooper().quit();
+                xlfVar.a("quit");
             } else {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }

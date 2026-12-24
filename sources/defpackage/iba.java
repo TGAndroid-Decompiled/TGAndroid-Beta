@@ -116,7 +116,7 @@ public final class iba extends ai9 {
                 }
                 textView.setTypeface(bm.o());
                 textView.setPadding(bm.M(4.0f), bm.M(1.66f), bm.M(4.0f), bm.M(2.0f));
-                frameLayout.addView(textView, n6f.e(-2, -2, 17));
+                frameLayout.addView(textView, o6f.e(-2, -2, 17));
                 cc9Var = frameLayout;
             } else if (i == 5) {
                 ?? frameLayout2 = new FrameLayout(jcaVar.getContext());
@@ -135,12 +135,12 @@ public final class iba extends ai9 {
                 n1c e2 = r1c.e(i3);
                 frameLayout3.setBackground(e);
                 r1c.j(frameLayout3, e, M, e2, k0cVar);
-                frameLayout3.addView(mjVar, n6f.e(-1, -2, 17));
-                frameLayout2.addView(frameLayout3, n6f.c(-1.0f, -1));
+                frameLayout3.addView(mjVar, o6f.e(-1, -2, 17));
+                frameLayout2.addView(frameLayout3, o6f.c(-1.0f, -1));
                 cv8 cv8Var = new cv8(k0cVar, frameLayout2.getContext(), false);
                 frameLayout2.c = cv8Var;
                 cv8Var.setIcon(2131624314);
-                frameLayout2.addView(cv8Var, n6f.c(-1.0f, -1));
+                frameLayout2.addView(cv8Var, o6f.c(-1.0f, -1));
                 cc9Var = frameLayout2;
             } else if (i == 6) {
                 cc9 cc9Var2 = new cc9(jcaVar.getContext(), (byte) 1);

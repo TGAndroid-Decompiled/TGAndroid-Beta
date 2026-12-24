@@ -157,12 +157,12 @@ public final class n44 extends ai9 {
                             ho4.u(16.0f, 2131747810, 1, textView, null);
                             int i2 = p0c.xf;
                             r1c.X(textView, i2, k0cVar);
-                            kdVar2.addView(textView, n6f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+                            kdVar2.addView(textView, o6f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
                             ImageView imageView = new ImageView(n54Var.getContext());
                             imageView.setScaleType(ImageView.ScaleType.CENTER);
                             imageView.setImageResource(2131232138);
                             r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
-                            kdVar2.addView(imageView, n6f.e(48, 48, 85));
+                            kdVar2.addView(imageView, o6f.e(48, 48, 85));
                             imageView.setOnClickListener(new h6(this, (byte) 5));
                             kdVar2.setLayoutParams(new oi9(-1, -2));
                             kdVar = kdVar2;

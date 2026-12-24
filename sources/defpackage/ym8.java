@@ -31,19 +31,19 @@ public final class ym8 extends co8 {
         hy3Var.getSettings().setMixedContentMode(0);
         CookieManager.getInstance().setAcceptThirdPartyCookies(hy3Var, true);
         hy3Var.setWebViewClient(new pv(this, (byte) 2));
-        addView(hy3Var, n6f.e(-1, -1, 51));
+        addView(hy3Var, o6f.e(-1, -1, 51));
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(1);
         linearLayout.setGravity(17);
         linearLayout.setVisibility(8);
-        addView(linearLayout, n6f.e(-2, -2, 17));
+        addView(linearLayout, o6f.e(-2, -2, 17));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 16.0f);
         r1c.X(textView, p0c.s6, null);
         textView.setGravity(17);
-        linearLayout.addView(textView, n6f.r(-2, -2, 1));
+        linearLayout.addView(textView, o6f.r(-2, -2, 1));
         TextView textView2 = new TextView(context);
         this.e = textView2;
         textView2.setTextSize(1, 16.0f);
@@ -53,16 +53,16 @@ public final class ym8 extends co8 {
         int i2 = g0c.a;
         textView2.setBackground(g0c.d(0, g0c.b(p0c.v0(null, i, false)), 12.0f));
         textView2.setVisibility(8);
-        linearLayout.addView(textView2, n6f.t(-2, -2, 1, 0, 8, 0, 0));
+        linearLayout.addView(textView2, o6f.t(-2, -2, 1, 0, 8, 0, 0));
         wb wbVar = new wb((byte) 28, context, this);
         this.h = wbVar;
         wbVar.setBackgroundColor(-16777216);
         wbVar.setVisibility(4);
-        addView(wbVar, n6f.c(-1.0f, -1));
+        addView(wbVar, o6f.c(-1.0f, -1));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.n = radialProgressView;
         radialProgressView.setVisibility(4);
-        addView(radialProgressView, n6f.e(-2, -2, 17));
+        addView(radialProgressView, o6f.e(-2, -2, 17));
         this.N = new Rect();
     }
 

@@ -325,7 +325,7 @@ public final class pr4 implements or4, u9, af6, gja, nz4, ps6, p9a, l6a, frb, vb
             } else {
                 z = false;
             }
-            uaf.e("Incomplete Mp4Webvtt Top Level box header found.", z);
+            vaf.e("Incomplete Mp4Webvtt Top Level box header found.", z);
             int m = m88Var.m() - 8;
             if (m88Var.m() == 1987343459) {
                 CharSequence charSequence = null;
@@ -336,7 +336,7 @@ public final class pr4 implements or4, u9, af6, gja, nz4, ps6, p9a, l6a, frb, vb
                     } else {
                         z2 = false;
                     }
-                    uaf.e("Incomplete vtt cue box header found.", z2);
+                    vaf.e("Incomplete vtt cue box header found.", z2);
                     int m2 = m88Var.m();
                     int m3 = m88Var.m();
                     int i3 = m2 - 8;

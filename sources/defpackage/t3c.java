@@ -212,7 +212,7 @@ public final class t3c extends e implements tw7 {
         LinearLayout linearLayout4 = this.x;
         int i2 = p0c.X5;
         r1c.h(i2, null, linearLayout4);
-        linearLayout2.addView(this.x, n6f.o(-1, -2));
+        linearLayout2.addView(this.x, o6f.o(-1, -2));
         jm5 jm5Var = new jm5(context, 23);
         this.s = jm5Var;
         jm5Var.setText(wi6.M0(2131748869, null));
@@ -245,7 +245,7 @@ public final class t3c extends e implements tw7 {
         r1c.v(this.b, i4, null);
         this.b.setCursorSize(bm.M(20.0f));
         this.b.setCursorWidth(1.5f);
-        this.x.addView(this.b, n6f.k(23.0f, 0.0f, 23.0f, 0.0f, -1, 50));
+        this.x.addView(this.b, o6f.k(23.0f, 0.0f, 23.0f, 0.0f, -1, 50));
         this.b.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final t3c b;
 
@@ -277,7 +277,7 @@ public final class t3c extends e implements tw7 {
         this.x.addView(new ogc(context, (byte) 1), new LinearLayout.LayoutParams(-1, 1));
         LinearLayout linearLayout5 = new LinearLayout(context);
         linearLayout5.setOrientation(0);
-        this.x.addView(linearLayout5, n6f.k(23.0f, 0.0f, 23.0f, 0.0f, -1, 50));
+        this.x.addView(linearLayout5, o6f.k(23.0f, 0.0f, 23.0f, 0.0f, -1, 50));
         EditTextBoldCursor editTextBoldCursor5 = new EditTextBoldCursor(context);
         this.w = editTextBoldCursor5;
         editTextBoldCursor5.setText(getMessagesController().P2 + "/addtheme/");
@@ -292,7 +292,7 @@ public final class t3c extends e implements tw7 {
         this.w.setSingleLine(true);
         this.w.setInputType(163840);
         this.w.setImeOptions(6);
-        linearLayout5.addView(this.w, n6f.o(-2, 50));
+        linearLayout5.addView(this.w, o6f.o(-2, 50));
         EditTextBoldCursor editTextBoldCursor6 = new EditTextBoldCursor(context);
         this.a = editTextBoldCursor6;
         editTextBoldCursor6.setTextSize(1, 18.0f);
@@ -309,7 +309,7 @@ public final class t3c extends e implements tw7 {
         r1c.v(this.a, i4, null);
         this.a.setCursorSize(bm.M(20.0f));
         this.a.setCursorWidth(1.5f);
-        linearLayout5.addView(this.a, n6f.o(-1, 50));
+        linearLayout5.addView(this.a, o6f.o(-1, 50));
         this.a.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final t3c b;
 
@@ -348,7 +348,7 @@ public final class t3c extends e implements tw7 {
         r1c.Z(wxbVar, context, 2131231238, i5);
         this.e.setVisibility(8);
         this.e.setBottomPadding(0);
-        linearLayout2.addView(this.e, n6f.o(-1, -2));
+        linearLayout2.addView(this.e, o6f.o(-1, -2));
         wxb wxbVar2 = new wxb(context);
         this.d = wxbVar2;
         wxbVar2.getTextView().setMovementMethod(new xl((byte) 3));
@@ -361,13 +361,13 @@ public final class t3c extends e implements tw7 {
             this.H = W2;
             wxbVar3.setText(W2);
         }
-        linearLayout2.addView(this.d, n6f.o(-1, -2));
+        linearLayout2.addView(this.d, o6f.o(-1, -2));
         wxb wxbVar4 = this.d;
         if (z) {
             r1c.Z(wxbVar4, context, 2131231237, i5);
             p3c p3cVar = new p3c(context, this.parentLayout, 1);
             this.f = p3cVar;
-            linearLayout2.addView(p3cVar, n6f.o(-1, -2));
+            linearLayout2.addView(p3cVar, o6f.o(-1, -2));
             fzb fzbVar = new fzb(context);
             this.h = fzbVar;
             tx9 L0 = p0c.L0(true);
@@ -376,13 +376,13 @@ public final class t3c extends e implements tw7 {
             fzbVar.setBackground(L0);
             r1c.j(fzbVar, L0, M, M2, null);
             this.h.b(wi6.M0(2131743276, null), false);
-            linearLayout2.addView(this.h, n6f.o(-1, -2));
+            linearLayout2.addView(this.h, o6f.o(-1, -2));
             this.h.setOnClickListener(new sub(this, context, (byte) 4));
             wxb wxbVar5 = new wxb(context);
             this.n = wxbVar5;
             wxbVar5.setText(bm.W2(wi6.M0(2131743275, null)));
             r1c.Z(this.n, context, 2131231238, i5);
-            linearLayout2.addView(this.n, n6f.o(-1, -2));
+            linearLayout2.addView(this.n, o6f.o(-1, -2));
         } else {
             r1c.Z(wxbVar4, context, 2131231238, i5);
         }

@@ -1,5 +1,5 @@
 package defpackage;
-public enum hke implements d7f {
+public enum hke implements e7f {
     REASON_UNKNOWN(0),
     REASON_MISSING(1),
     REASON_UPGRADE(2),

@@ -107,7 +107,7 @@ public abstract class dk {
         } else {
             i2 = 0;
         }
-        k.addView(textView, n6f.t(-2, -2, i4, 24, i2, 24, 8));
+        k.addView(textView, o6f.t(-2, -2, i4, 24, i2, 24, 8));
         for (int i5 = 0; i5 < 4; i5++) {
             kd9 kd9Var = new kd9(activity, k0cVar);
             kd9Var.d = (byte) 42;
@@ -232,19 +232,19 @@ public abstract class dk {
         lj ljVar = new lj(context, qjVar, (byte) 1);
         ljVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        ljVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+        ljVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         textView.setText(wi6.M0(2131747972, null));
         textView.setTextColor(v0);
         xu2.r(textView, 1, 20.0f);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 13));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        ljVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        ljVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         ac acVar = new ac(context, (byte) 6);
-        linearLayout.addView(qjVar, n6f.l(1.0f, 0, 270));
+        linearLayout.addView(qjVar, o6f.l(1.0f, 0, 270));
         qjVar.setOnValueChangedListener(new vg((byte) 18));
         acVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         acVar.setGravity(17);
@@ -254,7 +254,7 @@ public abstract class dk {
         int M = bm.M(8.0f);
         acVar.setBackgroundDrawable(p0c.h0(M, M, M, M, i2, i3, i3));
         acVar.setText(wi6.M0(2131753852, null));
-        ljVar.addView(acVar, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+        ljVar.addView(acVar, o6f.t(-1, 48, 83, 16, 15, 16, 16));
         acVar.setOnClickListener(new wg(iArr, qjVar, bkVar, mndVar, (byte) 2));
         ry0 ry0Var = (ry0) obj;
         ry0Var.N = ljVar;
@@ -514,11 +514,11 @@ public abstract class dk {
         uiVar2.setClipToPadding(false);
         uiVar2.setClipChildren(false);
         uiVar2.setOrientation(1);
-        frameLayout2.addView(uiVar2, n6f.c(-1.0f, -1));
+        frameLayout2.addView(uiVar2, o6f.c(-1.0f, -1));
         FrameLayout frameLayout3 = new FrameLayout(context);
-        frameLayout2.addView(frameLayout3, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 120.0f));
+        frameLayout2.addView(frameLayout3, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 120.0f));
         ViewGroup frameLayout4 = new FrameLayout(context);
-        uiVar2.addView(frameLayout4, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+        uiVar2.addView(frameLayout4, o6f.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         if (j == e) {
             r22 = 0;
@@ -530,7 +530,7 @@ public abstract class dk {
         textView.setTextColor(i5);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
-        frameLayout4.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout4.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 12));
         boolean[] zArr2 = new boolean[1];
         zArr2[r22] = true;
@@ -568,7 +568,7 @@ public abstract class dk {
             t7Var.setSubMenuOpenSide(2);
             t7Var.setIcon(2131231252);
             t7Var.setBackground(p0c.d0(i6, 1, -1));
-            viewGroup3.addView(t7Var, n6f.d(40, 40.0f, 53, 0.0f, 8.0f, 5.0f, 0.0f));
+            viewGroup3.addView(t7Var, o6f.d(40, 40.0f, 53, 0.0f, 8.0f, 5.0f, 0.0f));
             t7Var.g(1, wi6.a0(null, null, 2131745440, str));
             t7Var.setContentDescription(wi6.M0(2131754834, null));
             viewGroup2 = viewGroup3;
@@ -588,15 +588,15 @@ public abstract class dk {
         imageView.setAnimation(cd9Var2);
         imageView.setColorFilter(new PorterDuffColorFilter(i5, PorterDuff.Mode.SRC_IN));
         imageView.setBackground(p0c.d0(i6, 1, -1));
-        viewGroup2.addView(imageView, n6f.d(40, 40.0f, 53, 0.0f, 8.0f, (t7Var != null ? 42 : 0) + 8, 0.0f));
+        viewGroup2.addView(imageView, o6f.d(40, 40.0f, 53, 0.0f, 8.0f, (t7Var != null ? 42 : 0) + 8, 0.0f));
         ?? linearLayout = new LinearLayout(context2);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        uiVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        uiVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         Calendar calendar2 = Calendar.getInstance();
         char c2 = c;
         final ac acVar = new ac(context2, (byte) 1);
-        linearLayout.addView(uz7Var, n6f.l(0.5f, 0, 270));
+        linearLayout.addView(uz7Var, o6f.l(0.5f, 0, 270));
         uz7Var.setMinValue(0);
         uz7Var.setMaxValue(365);
         uz7Var.setWrapSelectorWheel(false);
@@ -620,14 +620,14 @@ public abstract class dk {
         uz7Var2.setMinValue(0);
         uz7Var2.setMaxValue(23);
         t7 t7Var3 = t7Var;
-        linearLayout.addView(uz7Var2, n6f.l(0.2f, 0, 270));
+        linearLayout.addView(uz7Var2, o6f.l(0.2f, 0, 270));
         uz7Var2.setFormatter(new e((byte) 20));
         uz7Var2.setOnValueChangedListener(sz7Var);
         uz7Var3.setMinValue(0);
         uz7Var3.setMaxValue(59);
         uz7Var3.setValue(0);
         uz7Var3.setFormatter(new e((byte) 21));
-        linearLayout.addView(uz7Var3, n6f.l(0.3f, 0, 270));
+        linearLayout.addView(uz7Var3, o6f.l(0.3f, 0, 270));
         uz7Var3.setOnValueChangedListener(sz7Var);
         if (j2 <= 0 || j2 == 2147483646) {
             calendar = calendar2;
@@ -729,8 +729,8 @@ public abstract class dk {
             og7Var2 = new og7(iArr4, iArr3, strArr2, textView2, (byte) 6);
             iArr2 = iArr4;
             og7Var2.run();
-            frameLayout5.addView(textView2, n6f.d(-2, 28.0f, 1, 32.0f, 4.0f, 32.0f, 5.0f));
-            uiVar.addView(frameLayout5, n6f.o(-1, -2));
+            frameLayout5.addView(textView2, o6f.d(-2, 28.0f, 1, 32.0f, 4.0f, 32.0f, 5.0f));
+            uiVar.addView(frameLayout5, o6f.o(-1, -2));
             og7Var = textView2;
             r4 = frameLayout5;
         }
@@ -743,7 +743,7 @@ public abstract class dk {
         float[] fArr = new float[1];
         fArr[i3] = 24.0f;
         acVar.setBackground(g0c.e(i8, fArr));
-        uiVar.addView(acVar, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+        uiVar.addView(acVar, o6f.t(-1, 48, 83, 16, 15, 16, 16));
         final Calendar calendar3 = calendar;
         int i9 = i2;
         acVar.setOnClickListener(new View.OnClickListener() {
@@ -878,7 +878,7 @@ public abstract class dk {
                 ry0 ry0Var3 = ry0Var;
                 ry0Var3.b.setClipToPadding(false);
                 ry0Var3.b.setClipChildren(false);
-                ry0Var3.b.addView(in5Var2, n6f.d(-1, 200.0f, 48, 0.0f, -194.0f, 0.0f, 0.0f));
+                ry0Var3.b.addView(in5Var2, o6f.d(-1, 200.0f, 48, 0.0f, -194.0f, 0.0f, 0.0f));
                 in5Var2.x();
             }
         });
@@ -993,7 +993,7 @@ public abstract class dk {
         editTextBoldCursor.setBackground(Z);
         r1c.j(editTextBoldCursor, Z, K, null, k0cVar);
         LinearLayout i3 = nu9.i(context, 1);
-        i3.addView((View) editTextBoldCursor, n6f.k(20.0f, 9.0f, 20.0f, 9.0f, -1, -2));
+        i3.addView((View) editTextBoldCursor, o6f.k(20.0f, 9.0f, 20.0f, 9.0f, -1, -2));
         alertDialog$Builder.b();
         alertDialog$Builder.n(i3);
         deVar.a = Math.min(bm.M(320.0f), (bm.q.x * 85) / 100);
@@ -1057,7 +1057,7 @@ public abstract class dk {
         ui uiVar = new ui(context, uz7Var, uz7Var2, uz7Var3, (byte) 7);
         uiVar.setOrientation(1);
         LinearLayout i8 = nu9.i(context, 1);
-        uiVar.addView(i8, n6f.t(-1, -2, 51, 22, 0, 22, 4));
+        uiVar.addView(i8, o6f.t(-1, -2, 51, 22, 0, 22, 4));
         TextView textView = new TextView(context);
         if (i == 1) {
             i2 = 2131743851;
@@ -1067,17 +1067,17 @@ public abstract class dk {
         textView.setText(wi6.M0(i2, null));
         textView.setTextColor(v0);
         xu2.r(textView, 1, 20.0f);
-        i8.addView(textView, n6f.t(-2, -2, 51, 0, 12, 0, 0));
+        i8.addView(textView, o6f.t(-2, -2, 51, 0, 12, 0, 0));
         textView.setOnTouchListener(new s8((byte) 2));
         TextView textView2 = new TextView(context);
         r1c.X(textView2, p0c.t6, k0cVar);
         xu2.p(14.0f, 1, 2131746686, textView2, null);
-        i8.addView(textView2, n6f.t(-2, -2, 51, 0, 2, 0, 0));
+        i8.addView(textView2, o6f.t(-2, -2, 51, 0, 2, 0, 0));
         textView2.setOnTouchListener(new s8((byte) 3));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        uiVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        uiVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         long currentTimeMillis = System.currentTimeMillis();
         final Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(currentTimeMillis);
@@ -1087,7 +1087,7 @@ public abstract class dk {
         final long g = cv2Var.g(timeUnit) << 1;
         final long g2 = pk7.u1(znc.t0).n4.j.g(timeUnit) - 86400;
         final ac acVar = new ac(context, (byte) 8);
-        linearLayout.addView(uz7Var, n6f.l(0.5f, 0, 270));
+        linearLayout.addView(uz7Var, o6f.l(0.5f, 0, 270));
         uz7Var.setMinValue(0);
         uz7Var.setMaxValue(365);
         uz7Var.setWrapSelectorWheel(false);
@@ -1106,14 +1106,14 @@ public abstract class dk {
         uz7Var.setOnValueChangedListener(sz7Var);
         uz7Var2.setMinValue(0);
         uz7Var2.setMaxValue(23);
-        linearLayout.addView((View) uz7Var2, n6f.l(0.2f, 0, 270));
+        linearLayout.addView((View) uz7Var2, o6f.l(0.2f, 0, 270));
         uz7Var2.setFormatter(new e((byte) 23));
         uz7Var2.setOnValueChangedListener(sz7Var);
         uz7Var3.setMinValue(0);
         uz7Var3.setMaxValue(59);
         uz7Var3.setValue(0);
         uz7Var3.setFormatter(new e((byte) 24));
-        linearLayout.addView((View) uz7Var3, n6f.l(0.3f, 0, 270));
+        linearLayout.addView((View) uz7Var3, o6f.l(0.3f, 0, 270));
         uz7Var3.setOnValueChangedListener(sz7Var);
         if (j > 0 && j != 2147483646) {
             long j2 = 1000 * j;
@@ -1143,7 +1143,7 @@ public abstract class dk {
         acVar.setTextSize(1, 14.0f);
         acVar.setTypeface(bm.o());
         acVar.setBackground(g0c.e(v04, 8.0f));
-        uiVar.addView(acVar, n6f.t(-1, 48, 83, 16, 15, 16, 4));
+        uiVar.addView(acVar, o6f.t(-1, 48, 83, 16, 15, 16, 4));
         final int i10 = i3;
         acVar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1168,7 +1168,7 @@ public abstract class dk {
                 ((ry0) mndVar.b).w0.run();
             }
         });
-        bdf.b(acVar, 0.02f, 1.2f);
+        cdf.b(acVar, 0.02f, 1.2f);
         ac acVar2 = new ac(context, (byte) 9);
         acVar2.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         acVar2.setGravity(17);
@@ -1189,9 +1189,9 @@ public abstract class dk {
         n1c M3 = r1c.M(i5);
         acVar2.setBackground(h0);
         r1c.j(acVar2, h0, M2, M3, null);
-        uiVar.addView(acVar2, n6f.t(-1, 48, 83, 16, 0, 16, 16));
+        uiVar.addView(acVar2, o6f.t(-1, 48, 83, 16, 0, 16, 16));
         acVar2.setOnClickListener(new c0(zArr, bkVar, mndVar, (byte) 3));
-        bdf.b(acVar2, 0.02f, 1.2f);
+        cdf.b(acVar2, 0.02f, 1.2f);
         ry0 ry0Var = (ry0) obj;
         ry0Var.N = uiVar;
         ry0Var.show();
@@ -1288,7 +1288,7 @@ public abstract class dk {
         textView.setPadding(bm.M(23.0f), bm.M(12.0f), bm.M(23.0f), bm.M(6.0f));
         int i3 = p0c.d5;
         r1c.X(textView, i3, null);
-        linearLayout.addView(textView, n6f.o(-1, -2));
+        linearLayout.addView(textView, o6f.o(-1, -2));
         editTextBoldCursor.setTextSize(1, 16.0f);
         r1c.X(editTextBoldCursor, i3, null);
         editTextBoldCursor.setMaxLines(1);
@@ -1301,7 +1301,7 @@ public abstract class dk {
         editTextBoldCursor.setCursorSize(bm.M(20.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
-        linearLayout.addView((View) editTextBoldCursor, n6f.t(-1, 36, 51, 24, 6, 24, 0));
+        linearLayout.addView((View) editTextBoldCursor, o6f.t(-1, 36, 51, 24, 6, 24, 0));
         editTextBoldCursor.setOnEditorActionListener(new gi((byte) 0));
         List asList = Arrays.asList("Ancient", "Antique", "Autumn", "Baby", "Barely", "Baroque", "Blazing", "Blushing", "Bohemian", "Bubbly", "Burning", "Buttered", "Classic", "Clear", "Cool", "Cosmic", "Cotton", "Cozy", "Crystal", "Dark", "Daring", "Darling", "Dawn", "Dazzling", "Deep", "Deepest", "Delicate", "Delightful", "Divine", "Double", "Downtown", "Dreamy", "Dusky", "Dusty", "Electric", "Enchanted", "Endless", "Evening", "Fantastic", "Flirty", "Forever", "Frigid", "Frosty", "Frozen", "Gentle", "Heavenly", "Hyper", "Icy", "Infinite", "Innocent", "Instant", "Luscious", "Lunar", "Lustrous", "Magic", "Majestic", "Mambo", "Midnight", "Millenium", "Morning", "Mystic", "Natural", "Neon", "Night", "Opaque", "Paradise", "Perfect", "Perky", "Polished", "Powerful", "Rich", "Royal", "Sheer", "Simply", "Sizzling", "Solar", "Sparkling", "Splendid", "Spicy", "Spring", "Stellar", "Sugared", "Summer", "Sunny", "Super", "Sweet", "Tender", "Tenacious", "Tidal", "Toasted", "Totally", "Tranquil", "Tropical", "True", "Twilight", "Twinkling", "Ultimate", "Ultra", "Velvety", "Vibrant", "Vintage", "Virtual", "Warm", "Warmest", "Whipped", "Wild", "Winsome");
         List asList2 = Arrays.asList("Ambrosia", "Attack", "Avalanche", "Blast", "Bliss", "Blossom", "Blush", "Burst", "Butter", "Candy", "Carnival", "Charm", "Chiffon", "Cloud", "Comet", "Delight", "Dream", "Dust", "Fantasy", "Flame", "Flash", "Fire", "Freeze", "Frost", "Glade", "Glaze", "Gleam", "Glimmer", "Glitter", "Glow", "Grande", "Haze", "Highlight", "Ice", "Illusion", "Intrigue", "Jewel", "Jubilee", "Kiss", "Lights", "Lollypop", "Love", "Luster", "Madness", "Matte", "Mirage", "Mist", "Moon", "Muse", "Myth", "Nectar", "Nova", "Parfait", "Passion", "Pop", "Rain", "Reflection", "Rhapsody", "Romance", "Satin", "Sensation", "Silk", "Shine", "Shadow", "Shimmer", "Sky", "Spice", "Star", "Sugar", "Sunrise", "Sunset", "Sun", "Twist", "Unbound", "Velvet", "Vibrant", "Waters", "Wine", "Wink", "Wonder", "Zone");
@@ -1430,7 +1430,7 @@ public abstract class dk {
         uz7Var2.setGravity(3);
         uz7Var2.setTextOffset(bm.M(12.0f));
         final dh dhVar = new dh(i2, i3, (ti) uz7Var, (vi) uz7Var2, i, uiVar);
-        uiVar.addView((View) uz7Var, n6f.l(0.5f, 0, 270));
+        uiVar.addView((View) uz7Var, o6f.l(0.5f, 0, 270));
         uz7Var.setFormatter(new vg((byte) 9));
         uz7Var.setOnValueChangedListener(new sz7() {
             @Override
@@ -1447,7 +1447,7 @@ public abstract class dk {
                 }
             }
         });
-        uiVar.addView((View) uz7Var2, n6f.l(0.5f, 0, 270));
+        uiVar.addView((View) uz7Var2, o6f.l(0.5f, 0, 270));
         uz7Var2.setFormatter(new vg((byte) 10));
         uz7Var2.setOnValueChangedListener(new sz7() {
             @Override
@@ -1473,15 +1473,15 @@ public abstract class dk {
         textView.setTextColor(v0);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 8));
-        wiVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
-        wiVar.addView(uiVar, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        wiVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
+        wiVar.addView(uiVar, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         l61 l61Var = new l61(null, activity, true);
         l61Var.setRoundRadius(24);
         l61Var.i(wi6.M0(2131745256, null), false, true);
         l61Var.setOnClickListener(new g5(r1, (byte) 1));
-        wiVar.addView(l61Var, n6f.t(-1, 48, 0, 16, 12, 16, 12));
+        wiVar.addView(l61Var, o6f.t(-1, 48, 0, 16, 12, 16, 12));
         j.N = wiVar;
         j.show();
         j.setOnDismissListener(new xf(cqcVar, uz7Var, uz7Var2, (byte) 1));
@@ -1941,12 +1941,12 @@ public abstract class dk {
         editTextBoldCursor.setBackground(Z);
         r1c.j(editTextBoldCursor, Z, K, null, k0cVar);
         LinearLayout i2 = nu9.i(context, 1);
-        i2.addView((View) editTextBoldCursor, n6f.k(24.0f, 4.0f, 24.0f, 9.0f, -1, -2));
+        i2.addView((View) editTextBoldCursor, o6f.k(24.0f, 4.0f, 24.0f, 9.0f, -1, -2));
         int i3 = kcd.f;
         if (webPage != null && (webPage.site_name != null || webPage.title != null || webPage.description != null || webPage.photo != null || webPage.document != null)) {
             kcd kcdVar = new kcd(context, k0cVar);
             kcdVar.setWebPage(webPage);
-            i2.addView(kcdVar, n6f.k(22.0f, 3.0f, 22.0f, 7.0f, -1, -2));
+            i2.addView(kcdVar, o6f.k(22.0f, 3.0f, 22.0f, 7.0f, -1, -2));
         }
         alertDialog$Builder.b();
         alertDialog$Builder.n(i2);
@@ -2341,13 +2341,13 @@ public abstract class dk {
         } else {
             i3 = 3;
         }
-        miVar.addView(textView, n6f.d(-1, -2.0f, i3 | 48, 24.0f, 8.0f, 24.0f, 0.0f));
+        miVar.addView(textView, o6f.d(-1, -2.0f, i3 | 48, 24.0f, 8.0f, 24.0f, 0.0f));
         if (wi6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        miVar.addView(acVar, n6f.d(-2, -2.0f, i4 | 48, 24.0f, 48.0f, 24.0f, 6.0f));
+        miVar.addView(acVar, o6f.d(-2, -2.0f, i4 | 48, 24.0f, 48.0f, 24.0f, 6.0f));
         if (!TextUtils.isEmpty(charSequence2)) {
             dj2 dj2Var = new dj2(1, k0cVar, activity);
             dj2VarArr[0] = dj2Var;
@@ -2380,7 +2380,7 @@ public abstract class dk {
                 M = bm.M(4.0f);
             }
             dj2Var2.setPadding(i6, M3, M, bm.M(12.0f));
-            miVar.addView(dj2VarArr[0], n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 0.0f));
+            miVar.addView(dj2VarArr[0], o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 0.0f));
             dj2VarArr[0].setOnClickListener(new xe(zArr, (byte) 0));
         }
         alertDialog$Builder.j(str2, new ye((byte) 0, cqcVar, zArr));
@@ -2624,7 +2624,7 @@ public abstract class dk {
                     M2 = bm.M(16.0f);
                 }
                 dj2Var.setPadding(M, 0, M2, 0);
-                linearLayout.addView(dj2VarArr[0], n6f.o(-1, -2));
+                linearLayout.addView(dj2VarArr[0], o6f.o(-1, -2));
                 dj2VarArr[0].setOnClickListener(new df(dj2VarArr, (byte) 1));
                 alertDialog$Builder.n(linearLayout);
                 alertDialog$Builder.j(wi6.M0(2131753681, null), new ei(user, accountInstance, zv1Var, chat, fc7Var, dj2VarArr, k0cVar));
@@ -2661,7 +2661,7 @@ public abstract class dk {
                 l5Var.d.setVisibility(4);
                 l5Var.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
                 l5Var.setBackgroundDrawable(p0c.L0(false));
-                k.addView(l5Var, n6f.o(-1, 50));
+                k.addView(l5Var, o6f.o(-1, 50));
                 l5Var.setOnClickListener(new c0(deVarArr, fdVar, zjVar, (byte) 4));
             }
         }
@@ -2679,35 +2679,35 @@ public abstract class dk {
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        i2.addView(frameLayout, n6f.t(-1, 92, 17, 0, 0, 0, 0));
+        i2.addView(frameLayout, o6f.t(-1, 92, 17, 0, 0, 0, 0));
         FrameLayout frameLayout2 = new FrameLayout(context);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232804);
         imageView.setScaleX(2.0f);
         imageView.setScaleY(2.0f);
-        frameLayout2.addView(imageView, n6f.e(-1, -1, 17));
+        frameLayout2.addView(imageView, o6f.e(-1, -1, 17));
         int M = bm.M(80.0f);
         int i3 = p0c.xi;
         ShapeDrawable I = p0c.I(M, p0c.v0(null, i3, false));
         n1c M2 = r1c.M(i3);
         frameLayout2.setBackground(I);
         r1c.j(frameLayout2, I, M2, null, null);
-        frameLayout.addView(frameLayout2, n6f.d(80, 80.0f, 1, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, o6f.d(80, 80.0f, 1, 0.0f, 12.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         int i4 = p0c.A6;
         xu2.s(textView, i4, null, 1, 20.0f);
         textView.setText(wi6.M0(2131752599, null));
         textView.setGravity(17);
-        TextView j2 = nu9.j(i2, textView, n6f.k(32.0f, 16.0f, 32.0f, 8.0f, -1, -2), context);
+        TextView j2 = nu9.j(i2, textView, o6f.k(32.0f, 16.0f, 32.0f, 8.0f, -1, -2), context);
         r1c.X(j2, i4, null);
         j2.setTextSize(1, 14.0f);
         nu9.r(null, null, 2131752600, new Object[]{qi3.k(i, j)}, j2);
         j2.setGravity(17);
-        i2.addView(j2, n6f.k(32.0f, 0.0f, 32.0f, 18.0f, -1, -2));
+        i2.addView(j2, o6f.k(32.0f, 0.0f, 32.0f, 18.0f, -1, -2));
         l61 l61Var = new l61(null, context, true);
         l61Var.i(wi6.M0(2131752601, null), false, true);
-        i2.addView(l61Var, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
+        i2.addView(l61Var, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
         g.N = i2;
         l61Var.setOnClickListener(new di(i, l61Var, g, j));
         g.F();
@@ -2796,19 +2796,19 @@ public abstract class dk {
         lj ljVar = new lj(context, kjVar, (byte) 0);
         ljVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        ljVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+        ljVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         textView.setText(wi6.M0(2131753863, null));
         textView.setTextColor(v0);
         xu2.r(textView, 1, 20.0f);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 9));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        ljVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        ljVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         mj mjVar = new mj(context, true, true, false, (byte) 0);
-        linearLayout.addView(kjVar, n6f.l(1.0f, 0, 270));
+        linearLayout.addView(kjVar, o6f.l(1.0f, 0, 270));
         mjVar.setPadding(0, 0, 0, 0);
         mjVar.setGravity(17);
         mjVar.setTextColor(i5);
@@ -2816,7 +2816,7 @@ public abstract class dk {
         mjVar.setTypeface(bm.o());
         int M = bm.M(8.0f);
         mjVar.setBackgroundDrawable(p0c.h0(M, M, M, M, i2, i3, i3));
-        ljVar.addView(mjVar, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+        ljVar.addView(mjVar, o6f.t(-1, 48, 83, 16, 15, 16, 16));
         mjVar.setText(wi6.M0(2131751390, null));
         kjVar.setOnValueChangedListener(new m0(mjVar, (byte) 15));
         mjVar.setOnClickListener(new wg(iArr, kjVar, bkVar, mndVar, (byte) 1));
@@ -2830,12 +2830,12 @@ public abstract class dk {
     public static void k0(Context context, k0c k0cVar, int i, TL_stars.StarGift starGift, long j, Runnable runnable) {
         TLObject d2 = pk7.u1(i).d2(j);
         LinearLayout i2 = nu9.i(context, 1);
-        i2.addView(new o5b(context, starGift, d2), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+        i2.addView(new o5b(context, starGift, d2), o6f.t(-1, -2, 48, 0, -4, 0, 0));
         TextView textView = new TextView(context);
         r1c.X(textView, p0c.d5, k0cVar);
         textView.setTextSize(1, 16.0f);
         nu9.r(null, null, 2131749295, new Object[]{qi3.G(null, null, d2)}, textView);
-        i2.addView(textView, n6f.t(-1, -2, 48, 24, 0, 24, 4));
+        i2.addView(textView, o6f.t(-1, -2, 48, 24, 0, 24, 4));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
         alertDialog$Builder.n(i2);
         alertDialog$Builder.j(wi6.M0(2131749296, null), new oe(runnable, (byte) 1));
@@ -2864,17 +2864,17 @@ public abstract class dk {
         cj cjVar = new cj(context, uz7Var, uz7Var2, uz7Var3);
         cjVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        cjVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+        cjVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         textView.setText(str);
         xu2.s(textView, p0c.d5, k0cVar, 1, 20.0f);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setGravity(17);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        cjVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        cjVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         Calendar calendar = Calendar.getInstance();
         int i3 = calendar.get(1) - 149;
         calendar.setTimeInMillis(System.currentTimeMillis());
@@ -2885,7 +2885,7 @@ public abstract class dk {
         se seVar = new se(uz7Var3, i7, uz7Var, uz7Var2, i6, i5, i4);
         System.currentTimeMillis();
         TextView textView2 = new TextView(context);
-        linearLayout.addView(uz7Var, n6f.l(0.25f, 0, 270));
+        linearLayout.addView(uz7Var, o6f.l(0.25f, 0, 270));
         uz7Var.setMinValue(1);
         uz7Var.setMaxValue(31);
         uz7Var.setWrapSelectorWheel(false);
@@ -2895,14 +2895,14 @@ public abstract class dk {
         uz7Var2.setMinValue(0);
         uz7Var2.setMaxValue(11);
         uz7Var2.setWrapSelectorWheel(false);
-        linearLayout.addView(uz7Var2, n6f.l(0.5f, 0, 270));
+        linearLayout.addView(uz7Var2, o6f.l(0.5f, 0, 270));
         uz7Var2.setFormatter(new e((byte) 17));
         uz7Var2.setOnScrollListener(m0Var);
         uz7Var3.setMinValue(i3);
         uz7Var3.setMaxValue(i7);
         uz7Var3.setWrapSelectorWheel(false);
         uz7Var3.setFormatter(new te(i7, (byte) 0));
-        linearLayout.addView(uz7Var3, n6f.l(0.25f, 0, 270));
+        linearLayout.addView(uz7Var3, o6f.l(0.25f, 0, 270));
         uz7Var3.setOnScrollListener(m0Var);
         if (tL_birthday != null) {
             uz7Var.setValue(tL_birthday.day);
@@ -2926,8 +2926,8 @@ public abstract class dk {
             r1c.X(ud6Var, p0c.k5, k0cVar);
             r1c.G(ud6Var, p0c.Rc, k0cVar);
             ud6Var.setGravity(17);
-            frameLayout2.addView(ud6Var, n6f.e(-2, -2, 17));
-            cjVar.addView(frameLayout2, n6f.o(-1, -2));
+            frameLayout2.addView(ud6Var, o6f.e(-2, -2, 17));
+            cjVar.addView(frameLayout2, o6f.o(-1, -2));
             int i8 = znc.t0;
             be beVar = new be(i8, ud6Var, (byte) 1);
             beVar.run();
@@ -2938,7 +2938,7 @@ public abstract class dk {
             l61 l61Var = new l61(k0cVar, context, false);
             l61Var.i(wi6.M0(2131751626, null), false, true);
             l61Var.setOnClickListener(new ue(uz7Var3, i7, seVar, (byte) 0));
-            cjVar.addView(l61Var, n6f.t(-1, 48, 83, 16, 15, 16, 4));
+            cjVar.addView(l61Var, o6f.t(-1, 48, 83, 16, 15, 16, 4));
         }
         textView2.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         textView2.setGravity(17);
@@ -2956,7 +2956,7 @@ public abstract class dk {
         n1c M3 = r1c.M(i10);
         textView2.setBackground(h0);
         r1c.j(textView2, h0, M2, M3, k0cVar);
-        bdf.b(textView2, 0.02f, 1.2f);
+        cdf.b(textView2, 0.02f, 1.2f);
         if (z) {
             i = 0;
         } else {
@@ -2967,14 +2967,14 @@ public abstract class dk {
         } else {
             i2 = 16;
         }
-        cjVar.addView(textView2, n6f.t(-1, 48, 83, 16, i, 16, i2));
+        cjVar.addView(textView2, o6f.t(-1, 48, 83, 16, i, 16, i2));
         textView2.setOnClickListener(new ve(uz7Var, uz7Var2, uz7Var3, i7, mndVar, cqcVar));
         if (z2) {
             l61 l61Var2 = new l61(k0cVar, context, false);
             l61Var2.i(wi6.M0(2131753701, null), false, true);
             l61Var2.f();
             l61Var2.setOnClickListener(new t(mndVar, cqcVar, (byte) 12));
-            cjVar.addView(l61Var2, n6f.t(-1, 48, 83, 16, 4, 16, 16));
+            cjVar.addView(l61Var2, o6f.t(-1, 48, 83, 16, 4, 16, 16));
         }
         ((ry0) obj).N = cjVar;
         return mndVar;
@@ -3018,8 +3018,8 @@ public abstract class dk {
         dj2Var.setOnClickListener(new le(dj2Var, (byte) 0));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(textView, n6f.k(22.0f, 4.0f, 22.0f, 9.0f, -1, -2));
-        linearLayout.addView(dj2Var, n6f.t(-1, -2, 3, 8, 6, 8, 4));
+        linearLayout.addView(textView, o6f.k(22.0f, 4.0f, 22.0f, 9.0f, -1, -2));
+        linearLayout.addView(dj2Var, o6f.t(-1, -2, 3, 8, 6, 8, 4));
         alertDialog$Builder.n(linearLayout);
         deVar.a = Math.min(bm.M(320.0f), (bm.q.x * 85) / 100);
         alertDialog$Builder.j(wi6.M0(2131747410, null), new vd() {
@@ -3116,12 +3116,12 @@ public abstract class dk {
             textView.setBackground(Z);
             r1c.j(textView, Z, K, null, k0cVar);
             LinearLayout i2 = nu9.i(context, 1);
-            i2.addView(textView, n6f.k(22.0f, 4.0f, 22.0f, 9.0f, -1, -2));
+            i2.addView(textView, o6f.k(22.0f, 4.0f, 22.0f, 9.0f, -1, -2));
             int i3 = kcd.f;
             if (webPage != null && (webPage.site_name != null || webPage.title != null || webPage.description != null || webPage.photo != null || webPage.document != null)) {
                 kcd kcdVar = new kcd(context, k0cVar);
                 kcdVar.setWebPage(webPage);
-                i2.addView(kcdVar, n6f.k(22.0f, 3.0f, 22.0f, 7.0f, -1, -2));
+                i2.addView(kcdVar, o6f.k(22.0f, 3.0f, 22.0f, 7.0f, -1, -2));
             }
             alertDialog$Builder.n(i2);
             deVar.a = Math.min(bm.M(320.0f), (bm.q.x * 85) / 100);
@@ -3182,7 +3182,7 @@ public abstract class dk {
         } else {
             i2 = 3;
         }
-        frameLayout.addView(mf0Var, n6f.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
+        frameLayout.addView(mf0Var, o6f.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         r1c.W(xxaVar, p0c.y8, null);
         xxaVar.setTextSize(20);
@@ -3245,7 +3245,7 @@ public abstract class dk {
         } else {
             i7 = 21;
         }
-        frameLayout.addView(xxaVar, n6f.d(-1, -2.0f, i12, f, 0.0f, i7, 0.0f));
+        frameLayout.addView(xxaVar, o6f.d(-1, -2.0f, i12, f, 0.0f, i7, 0.0f));
         boolean z2 = wi6.a0;
         if (z2) {
             i8 = 5;
@@ -3262,13 +3262,13 @@ public abstract class dk {
         if (!z2) {
             i13 = 21;
         }
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, i14, f2, 24.0f, i13, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, i14, f2, 24.0f, i13, 0.0f));
         if (wi6.a0) {
             i10 = 5;
         } else {
             i10 = 3;
         }
-        frameLayout.addView(ud6Var, n6f.d(-2, -2.0f, i10 | 48, 24.0f, 57.0f, 24.0f, 1.0f));
+        frameLayout.addView(ud6Var, o6f.d(-2, -2.0f, i10 | 48, 24.0f, 57.0f, 24.0f, 1.0f));
         if (moc.B(user)) {
             ad0Var.p = 0.8f;
             ad0Var.f(12);
@@ -3310,19 +3310,19 @@ public abstract class dk {
         ui uiVar = new ui(activity, uz7Var, uz7Var2, uz7Var3, (byte) 6);
         uiVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(activity);
-        uiVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+        uiVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(activity);
         textView.setText(wi6.M0(2131752088, null));
         xu2.s(textView, p0c.d5, k0cVar, 1, 20.0f);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 10));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        uiVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        uiVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         System.currentTimeMillis();
         ac acVar = new ac(activity, (byte) 7);
-        linearLayout.addView(uz7Var, n6f.l(0.25f, 0, 270));
+        linearLayout.addView(uz7Var, o6f.l(0.25f, 0, 270));
         uz7Var.setMinValue(1);
         uz7Var.setMaxValue(31);
         uz7Var.setWrapSelectorWheel(false);
@@ -3332,7 +3332,7 @@ public abstract class dk {
         uz7Var2.setMinValue(0);
         uz7Var2.setMaxValue(11);
         uz7Var2.setWrapSelectorWheel(false);
-        linearLayout.addView(uz7Var2, n6f.l(0.5f, 0, 270));
+        linearLayout.addView(uz7Var2, o6f.l(0.5f, 0, 270));
         uz7Var2.setFormatter(new vg((byte) 12));
         uz7Var2.setOnValueChangedListener(lgVar);
         Calendar calendar = Calendar.getInstance();
@@ -3344,7 +3344,7 @@ public abstract class dk {
         uz7Var3.setMaxValue(i2);
         uz7Var3.setWrapSelectorWheel(false);
         uz7Var3.setFormatter(new vg((byte) 13));
-        linearLayout.addView(uz7Var3, n6f.l(0.25f, 0, 270));
+        linearLayout.addView(uz7Var3, o6f.l(0.25f, 0, 270));
         uz7Var3.setOnValueChangedListener(lgVar);
         uz7Var.setValue(31);
         uz7Var2.setValue(12);
@@ -3366,7 +3366,7 @@ public abstract class dk {
         n1c M3 = r1c.M(i4);
         acVar.setBackground(h0);
         r1c.j(acVar, h0, M2, M3, k0cVar);
-        uiVar.addView(acVar, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+        uiVar.addView(acVar, o6f.t(-1, 48, 83, 16, 15, 16, 16));
         acVar.setOnClickListener(new rg(uz7Var, uz7Var2, uz7Var3, calendar, xm7Var, mndVar, (byte) 2));
         ((ry0) obj).N = uiVar;
         return mndVar;
@@ -3428,7 +3428,7 @@ public abstract class dk {
             } else {
                 i2 = 3;
             }
-            frameLayout.addView(mf0Var, n6f.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
+            frameLayout.addView(mf0Var, o6f.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
             TextView textView2 = new TextView(parentActivity);
             xu2.s(textView2, p0c.y8, null, 1, 20.0f);
             textView2.setLines(1);
@@ -3459,11 +3459,11 @@ public abstract class dk {
             if (!z2) {
                 i8 = 21;
             }
-            frameLayout.addView(textView2, n6f.d(-1, -2.0f, i7, f, 11.0f, i8, 0.0f));
+            frameLayout.addView(textView2, o6f.d(-1, -2.0f, i7, f, 11.0f, i8, 0.0f));
             if (wi6.a0) {
                 i6 = 5;
             }
-            frameLayout.addView(textView, n6f.d(-2, -2.0f, i6 | 48, 24.0f, 57.0f, 24.0f, 9.0f));
+            frameLayout.addView(textView, o6f.d(-2, -2.0f, i6 | 48, 24.0f, 57.0f, 24.0f, 9.0f));
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(parentActivity);
             alertDialog$Builder.n(frameLayout);
             alertDialog$Builder.j(wi6.M0(2131752609, null), new vh(eVar, user, z, (byte) 0));
@@ -3800,7 +3800,7 @@ public abstract class dk {
         final uz7 uz7Var = new uz7(context, null);
         final uz7 uz7Var2 = new uz7(context, null);
         final uz7 uz7Var3 = new uz7(context, null);
-        linearLayout.addView(uz7Var2, n6f.l(0.3f, 0, -2));
+        linearLayout.addView(uz7Var2, o6f.l(0.3f, 0, -2));
         uz7Var2.setOnScrollListener(new rz7() {
             @Override
             public final void b(int i7) {
@@ -3833,7 +3833,7 @@ public abstract class dk {
         });
         uz7Var.setMinValue(0);
         uz7Var.setMaxValue(11);
-        linearLayout.addView(uz7Var, n6f.l(0.3f, 0, -2));
+        linearLayout.addView(uz7Var, o6f.l(0.3f, 0, -2));
         uz7Var.setFormatter(new e((byte) 22));
         uz7Var.setOnValueChangedListener(new lg(uz7Var2, uz7Var, uz7Var3, (byte) 0));
         uz7Var.setOnScrollListener(new rz7() {
@@ -3872,7 +3872,7 @@ public abstract class dk {
         uz7Var3.setMinValue(i + i7);
         uz7Var3.setMaxValue(i2 + i7);
         uz7Var3.setValue(i7 + i3);
-        linearLayout.addView(uz7Var3, n6f.l(0.4f, 0, -2));
+        linearLayout.addView(uz7Var3, o6f.l(0.4f, 0, -2));
         uz7Var3.setOnValueChangedListener(new lg(uz7Var2, uz7Var, uz7Var3, (byte) 1));
         uz7Var3.setOnScrollListener(new rz7() {
             @Override
@@ -3955,21 +3955,21 @@ public abstract class dk {
         ui uiVar = new ui(context, uz7Var, uz7Var2, uz7Var3, (byte) 2);
         uiVar.setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        uiVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+        uiVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         textView.setText(str);
         textView.setTextColor(v0);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 4));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        uiVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        uiVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         Calendar calendar = Calendar.getInstance();
         ac acVar = new ac(context, (byte) 2);
-        linearLayout.addView(uz7Var, n6f.l(0.5f, 0, 270));
+        linearLayout.addView(uz7Var, o6f.l(0.5f, 0, 270));
         uz7Var.setMinValue(0);
         uz7Var.setMaxValue(365);
         uz7Var.setWrapSelectorWheel(false);
@@ -3978,14 +3978,14 @@ public abstract class dk {
         uz7Var.setOnValueChangedListener(cfVar);
         uz7Var2.setMinValue(0);
         uz7Var2.setMaxValue(23);
-        linearLayout.addView(uz7Var2, n6f.l(0.2f, 0, 270));
+        linearLayout.addView(uz7Var2, o6f.l(0.2f, 0, 270));
         uz7Var2.setFormatter(new e((byte) 26));
         uz7Var2.setOnValueChangedListener(cfVar);
         uz7Var3.setMinValue(0);
         uz7Var3.setMaxValue(59);
         uz7Var3.setValue(0);
         uz7Var3.setFormatter(new e((byte) 27));
-        linearLayout.addView(uz7Var3, n6f.l(0.3f, 0, 270));
+        linearLayout.addView(uz7Var3, o6f.l(0.3f, 0, 270));
         uz7Var3.setOnValueChangedListener(cfVar);
         if (j > 0 && j != 2147483646) {
             long j2 = 1000 * j;
@@ -4016,7 +4016,7 @@ public abstract class dk {
         int M = bm.M(8.0f);
         acVar.setBackgroundDrawable(p0c.h0(M, M, M, M, i, v05, v05));
         acVar.setText(str2);
-        uiVar.addView(acVar, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+        uiVar.addView(acVar, o6f.t(-1, 48, 83, 16, 15, 16, 16));
         acVar.setOnClickListener(new rg(uz7Var, uz7Var2, uz7Var3, calendar, bkVar, mndVar, (byte) 0));
         ry0 ry0Var = (ry0) obj;
         ry0Var.N = uiVar;

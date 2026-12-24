@@ -379,7 +379,7 @@ public abstract class yn7 {
                                                             ArrayList arrayList = a;
                                                             if (arrayList.size() > 0) {
                                                                 arrayList.get(0).getClass();
-                                                                gic.e();
+                                                                xhc.e();
                                                                 return null;
                                                             }
                                                         } else {
@@ -538,7 +538,7 @@ public abstract class yn7 {
                     return -1;
                 }
                 arrayList.get(0).getClass();
-                gic.e();
+                xhc.e();
                 return 0;
             }
             return 5;

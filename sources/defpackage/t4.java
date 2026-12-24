@@ -89,7 +89,7 @@ public abstract class t4 {
     public static c10 d(AudioManager audioManager, z00 z00Var, lv5 lv5Var, List list) {
         List directProfilesForAttributes = audioManager.getDirectProfilesForAttributes(z00Var.b());
         HashMap hashMap = new HashMap();
-        hashMap.put(2, new HashSet(o4f.a(12)));
+        hashMap.put(2, new HashSet(p4f.a(12)));
         for (int i = 0; i < directProfilesForAttributes.size(); i++) {
             AudioProfile audioProfile = (AudioProfile) directProfilesForAttributes.get(i);
             if (audioProfile.getEncapsulationType() != 1) {
@@ -98,9 +98,9 @@ public abstract class t4 {
                     if (hashMap.containsKey(Integer.valueOf(format))) {
                         Set set = (Set) hashMap.get(Integer.valueOf(format));
                         set.getClass();
-                        set.addAll(o4f.a(audioProfile.getChannelMasks()));
+                        set.addAll(p4f.a(audioProfile.getChannelMasks()));
                     } else {
-                        hashMap.put(Integer.valueOf(format), new HashSet(o4f.a(audioProfile.getChannelMasks())));
+                        hashMap.put(Integer.valueOf(format), new HashSet(p4f.a(audioProfile.getChannelMasks())));
                     }
                 }
             }

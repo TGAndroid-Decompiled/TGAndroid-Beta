@@ -51,7 +51,7 @@ public final class avd extends twd {
                         jSONObject3.put("requestId", l2);
                         jSONObject3.put("type", "SET_PLAYBACK_RATE");
                         jSONObject3.put("playbackRate", d);
-                        raf.i(esdVar2.f, "mediaStatus should not be null");
+                        saf.i(esdVar2.f, "mediaStatus should not be null");
                         jSONObject3.put("mediaSessionId", esdVar2.f.b);
                     } catch (JSONException unused2) {
                     }

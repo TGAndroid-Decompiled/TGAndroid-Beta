@@ -57,9 +57,9 @@ public class wpa extends FrameLayout implements tw7 {
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(28.0f));
         if (i == 2) {
-            addView(mf0Var, n6f.d(48, 48.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.d(48, 48.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
         } else {
-            addView(mf0Var, n6f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
         }
         cc9 cc9Var = new cc9(context, (byte) 2);
         this.b = cc9Var;
@@ -80,7 +80,7 @@ public class wpa extends FrameLayout implements tw7 {
         } else {
             f = 66.0f;
         }
-        addView(cc9Var, n6f.d(-1, -2.0f, 51, 6.0f, f, 6.0f, 0.0f));
+        addView(cc9Var, o6f.d(-1, -2.0f, 51, 6.0f, f, 6.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
         r1c.W(xxaVar, p0c.d5, k0cVar);
@@ -93,7 +93,7 @@ public class wpa extends FrameLayout implements tw7 {
         } else {
             f2 = 66.0f;
         }
-        addView(xxaVar, n6f.d(-1, -2.0f, 51, 6.0f, f2, 6.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, -2.0f, 51, 6.0f, f2, 6.0f, 0.0f));
         yi2 yi2Var = new yi2(21, k0cVar, context);
         this.d = yi2Var;
         yi2Var.b(p0c.v5, p0c.b5, p0c.w5);
@@ -105,7 +105,7 @@ public class wpa extends FrameLayout implements tw7 {
         } else {
             f3 = 42.0f;
         }
-        addView(yi2Var, n6f.d(24, 24.0f, 49, 19.0f, f3, 0.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, 49, 19.0f, f3, 0.0f, 0.0f));
         int i3 = p0c.c6;
         Drawable W = p0c.W(p0c.u0(i3, k0cVar), bm.M(2.0f), bm.M(2.0f));
         n1c M = r1c.M(i3);

@@ -37,45 +37,45 @@ public final class tq2 extends LinearLayout implements h0c {
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, n6f.e(24, 24, 17));
+        frameLayout.addView(imageView, o6f.e(24, 24, 17));
         LinearLayout i5 = nu9.i(context, 1);
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 16.0f);
-        TextView j = nu9.j(i5, textView, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        TextView j = nu9.j(i5, textView, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
         this.f = j;
         j.setGravity(17);
         j.setMinWidth(bm.M(20.66f));
         j.setPadding(bm.M(6.33f), 0, bm.M(6.33f), 0);
         j.setTextSize(1, 16.0f);
         if (wi6.a0) {
-            addView(j, n6f.j(13.33f, 0.0f));
+            addView(j, o6f.j(13.33f, 0.0f));
             if (z) {
                 i3 = 12;
             } else {
                 i3 = 16;
             }
-            addView(i5, n6f.q(0, -2, 1.0f, 23, 20, 0, i3, 0));
+            addView(i5, o6f.q(0, -2, 1.0f, 23, 20, 0, i3, 0));
             if (z) {
                 i4 = 9;
             } else {
                 i4 = 14;
             }
-            addView(frameLayout, n6f.t(28, 28, 21, 0, 0, i4, 0));
+            addView(frameLayout, o6f.t(28, 28, 21, 0, 0, i4, 0));
         } else {
             if (z) {
                 i = 9;
             } else {
                 i = 14;
             }
-            addView(frameLayout, n6f.t(28, 28, 19, i, 0, 0, 0));
+            addView(frameLayout, o6f.t(28, 28, 19, i, 0, 0, 0));
             if (z) {
                 i2 = 12;
             } else {
                 i2 = 16;
             }
-            addView(i5, n6f.q(0, -2, 1.0f, 23, i2, 0, 20, 0));
-            addView(j, n6f.j(0.0f, 13.33f));
+            addView(i5, o6f.q(0, -2, 1.0f, 23, i2, 0, 20, 0));
+            addView(j, o6f.j(0.0f, 13.33f));
         }
         updateColors();
         setUnreadMode(true);

@@ -23,7 +23,7 @@ public final class jf1 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
     }
 
     public final int b() {
@@ -46,7 +46,7 @@ public final class jf1 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         return this.c;
     }
 
@@ -178,7 +178,7 @@ public final class jf1 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         System.arraycopy(this.b, this.c, bArr, 0, i);
         this.c += i;
         a();
@@ -246,7 +246,7 @@ public final class jf1 {
                 } else {
                     z = false;
                 }
-                uaf.p(z);
+                vaf.p(z);
                 return;
         }
     }
@@ -258,7 +258,7 @@ public final class jf1 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         this.c += i;
         a();
     }

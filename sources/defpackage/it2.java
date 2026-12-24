@@ -47,7 +47,7 @@ public abstract class it2 implements bad {
         } else {
             z = false;
         }
-        raf.k(z);
+        saf.k(z);
         if (cancellationToken.isCancellationRequested()) {
             return Tasks.forCanceled();
         }
@@ -174,7 +174,7 @@ public abstract class it2 implements bad {
         } else {
             z = false;
         }
-        raf.k(z);
+        saf.k(z);
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
         ((sl4) this.a).K(new y4e(this, taskCompletionSource, (byte) 19), executor);
         taskCompletionSource.getTask();

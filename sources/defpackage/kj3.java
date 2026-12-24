@@ -158,7 +158,7 @@ public abstract class kj3 extends FrameLayout implements tw7, nb4 {
         dj3Var.setOnItemClickListener(new u(cl3Var, (byte) 20));
         dj3Var.setOnItemLongClickListener(new uv2(cl3Var, (byte) 22));
         dj3Var.setAdapter(gj3Var);
-        addView(dj3Var, n6f.d(-1, -2.0f, 0, 0.0f, 4.0f, 0.0f, 0.0f));
+        addView(dj3Var, o6f.d(-1, -2.0f, 0, 0.0f, 4.0f, 0.0f, 0.0f));
         jo joVar = new jo(getContext(), true, true, false);
         this.U = joVar;
         joVar.setGravity(3);
@@ -173,7 +173,7 @@ public abstract class kj3 extends FrameLayout implements tw7, nb4 {
         joVar.setTextSize(bm.M(f));
         joVar.setImportantForAccessibility(1);
         joVar.setFocusableInTouchMode(true);
-        addView(joVar, n6f.c(-2.0f, -1));
+        addView(joVar, o6f.c(-2.0f, -1));
         ImageView imageView = new ImageView(context);
         this.W = imageView;
         imageView.setContentDescription(wi6.M0(2131689472, null));
@@ -182,7 +182,7 @@ public abstract class kj3 extends FrameLayout implements tw7, nb4 {
         imageView.setColorFilter(getTextLogoColor(), PorterDuff.Mode.MULTIPLY);
         imageView.setImportantForAccessibility(1);
         imageView.setFocusableInTouchMode(true);
-        addView(imageView, n6f.c(22.0f, 90));
+        addView(imageView, o6f.c(22.0f, 90));
         om omVar = new om(bm.M(26.0f), null);
         this.b0 = omVar;
         omVar.a = true;
@@ -191,10 +191,10 @@ public abstract class kj3 extends FrameLayout implements tw7, nb4 {
         this.a0 = imageView2;
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
         imageView2.setImageDrawable(omVar);
-        addView(imageView2, n6f.c(40.0f, 40));
+        addView(imageView2, o6f.c(40.0f, 40));
         c6 c6Var = new c6(cl3Var, context, sl4Var);
         this.V = c6Var;
-        addView(c6Var, n6f.c(-2.0f, -2));
+        addView(c6Var, o6f.c(-2.0f, -2));
         paint.setColor(-2762018);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(1.0f));
@@ -211,7 +211,7 @@ public abstract class kj3 extends FrameLayout implements tw7, nb4 {
         dj3Var2.setItemAnimator(qe3Var2);
         dj3Var2.setAdapter(gj3Var2);
         dj3Var2.setClipChildren(false);
-        addView(dj3Var2, n6f.d(-1, -2.0f, 0, 0.0f, 4.0f, 0.0f, 0.0f));
+        addView(dj3Var2, o6f.d(-1, -2.0f, 0, 0.0f, 4.0f, 0.0f, 0.0f));
         setClipChildren(false);
         setClipToPadding(false);
         d();
@@ -323,7 +323,7 @@ public abstract class kj3 extends FrameLayout implements tw7, nb4 {
         int i;
         int i2;
         int i3;
-        float a = t7f.a(Math.min(this.O, this.e0), 0.0f, 1.0f);
+        float a = u7f.a(Math.min(this.O, this.e0), 0.0f, 1.0f);
         float f = this.a.e;
         float f2 = 1.0f - f;
         float f3 = f * a;
@@ -787,7 +787,7 @@ public abstract class kj3 extends FrameLayout implements tw7, nb4 {
             this.K.u(R2);
             this.K.setPadding(bm.M(8.0f), bm.M(24.0f), bm.M(8.0f), 0);
             if (getParent() instanceof FrameLayout) {
-                ((FrameLayout) getParent()).addView(this.K, n6f.e(-1, 150, 51));
+                ((FrameLayout) getParent()).addView(this.K, o6f.e(-1, 150, 51));
             }
             in5Var = this.K;
         }

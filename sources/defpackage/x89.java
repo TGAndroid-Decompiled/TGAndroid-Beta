@@ -45,13 +45,13 @@ public final class x89 extends c4 {
                 throw new IllegalArgumentException(e);
             }
         }
-        raf.h(a99Var);
+        saf.h(a99Var);
         this.a = a99Var;
-        raf.h(d99Var);
+        saf.h(d99Var);
         this.b = d99Var;
-        raf.h(bArr);
+        saf.h(bArr);
         this.c = bArr;
-        raf.h(arrayList);
+        saf.h(arrayList);
         this.d = arrayList;
         this.e = d;
         this.f = arrayList2;
@@ -80,7 +80,7 @@ public final class x89 extends c4 {
             x89 x89Var = (x89) obj;
             ArrayList arrayList = x89Var.f;
             ArrayList arrayList2 = x89Var.d;
-            if (o9f.a(this.a, x89Var.a) && o9f.a(this.b, x89Var.b) && Arrays.equals(this.c, x89Var.c) && o9f.a(this.e, x89Var.e)) {
+            if (p9f.a(this.a, x89Var.a) && p9f.a(this.b, x89Var.b) && Arrays.equals(this.c, x89Var.c) && p9f.a(this.e, x89Var.e)) {
                 ArrayList arrayList3 = this.d;
                 if (arrayList3.containsAll(arrayList2) && arrayList2.containsAll(arrayList3)) {
                     ArrayList arrayList4 = this.f;
@@ -91,7 +91,7 @@ public final class x89 extends c4 {
                     } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
                         return false;
                     }
-                    if (o9f.a(this.h, x89Var.h) && o9f.a(this.n, x89Var.n) && o9f.a(this.r, x89Var.r) && o9f.a(this.s, x89Var.s) && o9f.a(this.w, x89Var.w) && o9f.a(this.x, x89Var.x)) {
+                    if (p9f.a(this.h, x89Var.h) && p9f.a(this.n, x89Var.n) && p9f.a(this.r, x89Var.r) && p9f.a(this.s, x89Var.s) && p9f.a(this.w, x89Var.w) && p9f.a(this.x, x89Var.x)) {
                         return true;
                     }
                     return false;
@@ -139,31 +139,31 @@ public final class x89 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         String str;
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
-        ucf.k(parcel, 3, this.b, i);
-        ucf.c(parcel, 4, this.c);
-        ucf.p(parcel, 5, this.d);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
+        vcf.k(parcel, 3, this.b, i);
+        vcf.c(parcel, 4, this.c);
+        vcf.p(parcel, 5, this.d);
         Double d = this.e;
         if (d != null) {
-            ucf.q(parcel, 6, 8);
+            vcf.q(parcel, 6, 8);
             parcel.writeDouble(d.doubleValue());
         }
-        ucf.p(parcel, 7, this.f);
-        ucf.k(parcel, 8, this.h, i);
-        ucf.i(parcel, 9, this.n);
-        ucf.k(parcel, 10, this.r, i);
+        vcf.p(parcel, 7, this.f);
+        vcf.k(parcel, 8, this.h, i);
+        vcf.i(parcel, 9, this.n);
+        vcf.k(parcel, 10, this.r, i);
         nz nzVar = this.s;
         if (nzVar == null) {
             str = null;
         } else {
             str = nzVar.a;
         }
-        ucf.l(parcel, 11, str);
-        ucf.k(parcel, 12, this.w, i);
-        ucf.l(parcel, 13, this.x);
-        ucf.k(parcel, 14, this.y, i);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 11, str);
+        vcf.k(parcel, 12, this.w, i);
+        vcf.l(parcel, 13, this.x);
+        vcf.k(parcel, 14, this.y, i);
+        vcf.s(parcel, r);
     }
 
     public x89(String str) {

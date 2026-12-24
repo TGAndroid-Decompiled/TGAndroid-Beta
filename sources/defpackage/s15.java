@@ -93,10 +93,10 @@ public final class s15 {
         linearLayout.setPadding(bm.M(15.0f), 0, bm.M(15.0f), 0);
         this.k = b(parentActivity, 2131232790);
         this.l = b(parentActivity, 2131231967);
-        linearLayout.addView(this.k, n6f.r(-2, -2, 5));
-        linearLayout.addView(this.l, n6f.t(-2, -2, 5, 0, 1, 0, 0));
-        frameLayout.addView(linearLayout, n6f.c(-1.0f, -2));
-        bdf.b(frameLayout, 0.04f, 1.5f);
+        linearLayout.addView(this.k, o6f.r(-2, -2, 5));
+        linearLayout.addView(this.l, o6f.t(-2, -2, 5, 0, 1, 0, 0));
+        frameLayout.addView(linearLayout, o6f.c(-1.0f, -2));
+        cdf.b(frameLayout, 0.04f, 1.5f);
         frameLayout.setOnClickListener(new View.OnClickListener(this) {
             public final s15 b;
 
@@ -308,7 +308,7 @@ public final class s15 {
         imageView.setImageResource(2131232535);
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        frameLayout2.addView(imageView, n6f.d(24, 24.0f, 19, 3.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout2.addView(imageView, o6f.d(24, 24.0f, 19, 3.0f, 0.0f, 0.0f, 0.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(parentActivity);
         this.m = editTextBoldCursor;
         editTextBoldCursor.setBackground(null);
@@ -322,7 +322,7 @@ public final class s15 {
         editTextBoldCursor.addTextChangedListener(new d7(this, (byte) 25));
         editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 12));
         editTextBoldCursor.setOnFocusChangeListener(new n15(this, editTextBoldCursor, (byte) 0));
-        frameLayout2.addView(editTextBoldCursor, n6f.d(-1, -1.0f, 119, 37.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout2.addView(editTextBoldCursor, o6f.d(-1, -1.0f, 119, 37.0f, 0.0f, 10.0f, 0.0f));
         TextView textView = new TextView(parentActivity);
         this.n = textView;
         textView.setTextSize(1, 14.0f);
@@ -331,7 +331,7 @@ public final class s15 {
         this.n.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         this.n.setText(wi6.M0(2131752057, null));
         this.n.setVisibility(8);
-        bdf.a(this.n);
+        cdf.a(this.n);
         this.n.setOnClickListener(new View.OnClickListener(this) {
             public final s15 b;
 
@@ -527,7 +527,7 @@ public final class s15 {
                 }
             }
         });
-        frameLayout2.addView(this.n, n6f.d(-2, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout2.addView(this.n, o6f.d(-2, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
         ImageView imageView2 = new ImageView(parentActivity);
         this.o = imageView2;
         imageView2.setScaleType(scaleType);
@@ -732,9 +732,9 @@ public final class s15 {
                 }
             }
         });
-        frameLayout2.addView(this.o, n6f.e(54, 40, 21));
+        frameLayout2.addView(this.o, o6f.e(54, 40, 21));
         frameLayout2.setOnClickListener(new k(editTextBoldCursor, (byte) 1));
-        o15Var.addView(frameLayout2, n6f.o(-1, 40));
+        o15Var.addView(frameLayout2, o6f.o(-1, 40));
         FrameLayout frameLayout3 = new FrameLayout(parentActivity);
         HorizontalScrollView horizontalScrollView = new HorizontalScrollView(parentActivity);
         horizontalScrollView.setHorizontalScrollBarEnabled(false);
@@ -1720,18 +1720,18 @@ public final class s15 {
                 }
             }
         });
-        k.addView((LinearLayout) this.r.a, n6f.o(-2, 28));
-        k.addView((LinearLayout) this.s.a, n6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, 28));
+        k.addView((LinearLayout) this.r.a, o6f.o(-2, 28));
+        k.addView((LinearLayout) this.s.a, o6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, 28));
         q15 q15Var = new q15(parentActivity, (LinearLayout) this.t.a);
         this.w = q15Var;
-        k.addView(q15Var, n6f.o(-2, 28));
-        k.addView((LinearLayout) this.u.a, n6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, 28));
-        k.addView((LinearLayout) this.v.a, n6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, 28));
+        k.addView(q15Var, o6f.o(-2, 28));
+        k.addView((LinearLayout) this.u.a, o6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, 28));
+        k.addView((LinearLayout) this.v.a, o6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, 28));
         horizontalScrollView.addView(k, new FrameLayout.LayoutParams(-2, -1));
-        frameLayout3.addView(horizontalScrollView, n6f.c(28.0f, -1));
+        frameLayout3.addView(horizontalScrollView, o6f.c(28.0f, -1));
         horizontalScrollView.setHorizontalFadingEdgeEnabled(true);
         horizontalScrollView.setFadingEdgeLength(bm.M(32.0f));
-        o15Var.addView(frameLayout3, n6f.k(0.0f, 4.0f, 6.0f, 0.0f, -1, 28));
+        o15Var.addView(frameLayout3, o6f.k(0.0f, 4.0f, 6.0f, 0.0f, -1, 28));
         this.h = o15Var;
         this.x = new pr4(currentAccount);
         c25 c25Var = new c25(parentActivity, k0cVar, en4Var, sm0Var, ceil);
@@ -1789,7 +1789,7 @@ public final class s15 {
         if (i != 0) {
             ImageView k = ho4.k(context, i);
             k.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            linearLayout.addView(k, n6f.t(16, 16, 16, 0, 0, 6, 0));
+            linearLayout.addView(k, o6f.t(16, 16, 16, 0, 0, 6, 0));
             obj.b = k;
         }
         a25 a25Var = new a25(context);
@@ -1797,17 +1797,17 @@ public final class s15 {
         a25Var.setTextSize(1, 14.0f);
         a25Var.setTypeface(bm.o());
         a25Var.setText(str);
-        linearLayout.addView(a25Var, n6f.r(-2, -2, 16));
+        linearLayout.addView(a25Var, o6f.r(-2, -2, 16));
         if (z) {
             ImageView imageView = new ImageView(context);
             p15 p15Var = new p15();
             obj.d = p15Var;
             imageView.setImageDrawable(p15Var);
             imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            linearLayout.addView(imageView, n6f.t(18, 18, 16, 0, 0, 0, 0));
+            linearLayout.addView(imageView, o6f.t(18, 18, 16, 0, 0, 0, 0));
         }
         obj.a = linearLayout;
-        bdf.b(linearLayout, 0.03f, 1.2f);
+        cdf.b(linearLayout, 0.03f, 1.2f);
         return obj;
     }
 
@@ -2213,8 +2213,8 @@ public final class s15 {
                             hashMap = hashMap3;
                             mf0Var = mf0Var2;
                         }
-                        a.addView(mf0Var, n6f.t(20, 20, 16, 0, 0, 5, 0));
-                        a.addView(c25Var.c(z15Var2.b), n6f.r(-2, -2, 16));
+                        a.addView(mf0Var, o6f.t(20, 20, 16, 0, 0, 5, 0));
+                        a.addView(c25Var.c(z15Var2.b), o6f.r(-2, -2, 16));
                         a.setOnClickListener(new bh3(c25Var, z15Var2, (byte) 22));
                         a.setOnLongClickListener(new v0(c25Var, z15Var2, (byte) 3));
                         a.setContentDescription(z15Var2.b);
@@ -2222,7 +2222,7 @@ public final class s15 {
                         hashMap = hashMap3;
                         String str5 = (String) obj9;
                         a = c25Var.a();
-                        a.addView(c25Var.c(str5), n6f.r(-2, -2, 16));
+                        a.addView(c25Var.c(str5), o6f.r(-2, -2, 16));
                         a.setOnClickListener(new bh3(c25Var, str5, (byte) 21));
                         a.setOnLongClickListener(new v0(c25Var, str5, (byte) 2));
                         a.setContentDescription(str5);

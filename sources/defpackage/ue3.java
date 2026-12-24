@@ -387,7 +387,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
                 int i2 = next.getExtras().getInt("attemptNumber");
                 if (next.getId() == value) {
                     if (i2 >= i) {
-                        f7f.a(cc0Var, "JobInfoScheduler", "Upload for context %s is already scheduled. Returning...");
+                        g7f.a(cc0Var, "JobInfoScheduler", "Upload for context %s is already scheduled. Returning...");
                         return;
                     }
                 }
@@ -437,7 +437,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             objArr[2] = valueOf2;
             objArr[3] = l2;
             objArr[4] = valueOf3;
-            String c2 = f7f.c("JobInfoScheduler");
+            String c2 = g7f.c("JobInfoScheduler");
             if (Log.isLoggable(c2, 3)) {
                 Log.d(c2, String.format("Scheduling upload for context %s with jobId=%d in %dms(Backend next call timestamp %d). Attempt %d", objArr));
             }
@@ -650,7 +650,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
         String packageName = context2.getPackageName();
         String name = context2.getClass().getName();
         ap apVar = uk6.a;
-        raf.i(apVar, "Api must not be null");
+        saf.i(apVar, "Api must not be null");
         oq5 oq5Var = null;
         nxaVar3.put(apVar, null);
         switch (apVar.a.a) {
@@ -678,7 +678,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             }
         });
         boolean z3 = true;
-        raf.a("must call addApi() to add at least one API", !nxaVar3.isEmpty());
+        saf.a("must call addApi() to add at least one API", !nxaVar3.isEmpty());
         ewa ewaVar = ewa.a;
         ap apVar2 = rld.b;
         if (nxaVar3.containsKey(apVar2)) {
@@ -1023,7 +1023,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             ne4 ne4Var = (ne4) this.c;
             ne4Var.getClass();
             String simpleName = x65.class.getSimpleName();
-            raf.g(simpleName, "Listener type must not be empty");
+            saf.g(simpleName, "Listener type must not be empty");
             ne4Var.c(new df6(x65Var, simpleName), 2418).continueWith(qr3.c, mo7.e);
         }
     }
@@ -1035,7 +1035,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             ne4 ne4Var = (ne4) this.c;
             ne4Var.getClass();
             String simpleName = x65.class.getSimpleName();
-            raf.g(simpleName, "Listener type must not be empty");
+            saf.g(simpleName, "Listener type must not be empty");
             ne4Var.c(new df6(x65Var, simpleName), 2418).continueWith(qr3.c, mo7.e);
         }
         x65 x65Var2 = new x65(mq5Var);

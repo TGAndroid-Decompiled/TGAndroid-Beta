@@ -62,7 +62,7 @@ public final class fzb extends FrameLayout {
         } else {
             i3 = 3;
         }
-        addView(textView, n6f.d(-1, -1.0f, i3 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, i3 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
         jo joVar = new jo(context, true, true, !wi6.a0);
         this.c = joVar;
         joVar.b(0.55f, 320L, a73.h);
@@ -79,7 +79,7 @@ public final class fzb extends FrameLayout {
         } else {
             i5 = 5;
         }
-        addView(joVar, n6f.d(-2, -1.0f, i5 | 48, 17.0f, 0.0f, 17.0f, 0.0f));
+        addView(joVar, o6f.d(-2, -1.0f, i5 | 48, 17.0f, 0.0f, 17.0f, 0.0f));
         ?? imageView = new ImageView(context);
         this.d = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -93,13 +93,13 @@ public final class fzb extends FrameLayout {
         } else {
             i6 = 3;
         }
-        addView((View) imageView, n6f.d(-2, -2.0f, i6 | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView((View) imageView, o6f.d(-2, -2.0f, i6 | 16, 16.0f, 0.0f, 16.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setScaleType(scaleType);
         imageView2.setVisibility(4);
         r1c.s(imageView2, i7, k0cVar, mode);
-        addView(imageView2, n6f.d(-2, -2.0f, (wi6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(imageView2, o6f.d(-2, -2.0f, (wi6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public final void a(ArrayList arrayList, boolean z) {
@@ -202,7 +202,7 @@ public final class fzb extends FrameLayout {
             i2 = 3;
         }
         float f = this.s;
-        addView(textView, n6f.d(-1, -1.0f, i2 | 48, f, 0.0f, f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, i2 | 48, f, 0.0f, f, 0.0f));
         if (wi6.a0) {
             i3 = 3;
         } else {
@@ -216,7 +216,7 @@ public final class fzb extends FrameLayout {
         } else {
             i4 = 5;
         }
-        addView(joVar, n6f.d(-2, -1.0f, i4 | 48, f, 0.0f, f, 0.0f));
+        addView(joVar, o6f.d(-2, -1.0f, i4 | 48, f, 0.0f, f, 0.0f));
         View view = this.d;
         removeView(view);
         if (wi6.a0) {
@@ -224,13 +224,13 @@ public final class fzb extends FrameLayout {
         } else {
             i5 = 3;
         }
-        addView(view, n6f.d(-2, -2.0f, i5 | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(view, o6f.d(-2, -2.0f, i5 | 16, 21.0f, 0.0f, 21.0f, 0.0f));
         View view2 = this.f;
         removeView(view2);
         if (!wi6.a0) {
             i6 = 5;
         }
-        addView(view2, n6f.d(-2, -2.0f, i6 | 16, f, 0.0f, f, 0.0f));
+        addView(view2, o6f.d(-2, -2.0f, i6 | 16, f, 0.0f, f, 0.0f));
     }
 
     @Override
@@ -336,7 +336,7 @@ public final class fzb extends FrameLayout {
                 i = 5;
             }
             float f = this.s - 4;
-            addView(mf0Var, n6f.d(24, 24.0f, i | 16, f, 0.0f, f, 0.0f));
+            addView(mf0Var, o6f.d(24, 24.0f, i | 16, f, 0.0f, f, 0.0f));
         }
         return this.e;
     }

@@ -161,7 +161,7 @@ public final class vf6 extends e {
         qe3Var.C = false;
         qe3Var.m = false;
         this.b.setItemAnimator(qe3Var);
-        this.a.addView(this.b, n6f.c(-1.0f, -1));
+        this.a.addView(this.b, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new c45(this, (byte) 26));
         this.fragmentView = this.a;
         if (bm.S1()) {

@@ -224,7 +224,7 @@ public final class ay8 extends ai9 {
                         mf0Var.n(e, "50_50", null, znc.h(i2).f());
                     }
                 }
-                privacyControlActivity.y0.addView(privacyControlActivity.x0, n6f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+                privacyControlActivity.y0.addView(privacyControlActivity.x0, o6f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
                 privacyControlActivity.y0.k(wi6.M0(2131745881, null), false);
                 privacyControlActivity.y0.getImageView().setVisibility(0);
                 privacyControlActivity.y0.setBackgroundDrawable(p0c.L0(false));
@@ -252,7 +252,7 @@ public final class ay8 extends ai9 {
                 spannableStringBuilder.setSpan(gp2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                 l61Var.i(spannableStringBuilder, false, true);
                 l61Var.setOnClickListener(new aw8(this, (byte) 4));
-                frameLayout.addView(l61Var, n6f.d(-1, 48.0f, 119, 18.0f, 0.0f, 18.0f, 16.0f));
+                frameLayout.addView(l61Var, o6f.d(-1, 48.0f, 119, 18.0f, 0.0f, 18.0f, 16.0f));
                 view = frameLayout;
                 break;
         }

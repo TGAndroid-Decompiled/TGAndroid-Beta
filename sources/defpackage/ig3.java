@@ -91,7 +91,7 @@ public final class ig3 implements auc {
     public final void h(is4 is4Var, long j, int i, List list) {
         long j2;
         long j3;
-        uaf.p(list.isEmpty());
+        vaf.p(list.isEmpty());
         int i2 = is4Var.A;
         int i3 = is4Var.B;
         is4 is4Var2 = this.g;
@@ -242,7 +242,7 @@ public final class ig3 implements auc {
             } else {
                 z2 = false;
             }
-            uaf.f(z2);
+            vaf.f(z2);
             while (irVar2.s() > 1) {
                 irVar2.l();
             }
@@ -254,7 +254,7 @@ public final class ig3 implements auc {
             if (irVar.s() > 0) {
                 z3 = true;
             }
-            uaf.f(z3);
+            vaf.f(z3);
             while (irVar.s() > 1) {
                 irVar.l();
             }

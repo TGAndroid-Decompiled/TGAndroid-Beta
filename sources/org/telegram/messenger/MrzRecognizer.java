@@ -373,7 +373,7 @@ public class MrzRecognizer {
     public static wp7 i(Bitmap bitmap) {
         ag0 ag0Var;
         byte b;
-        jg0 jg0Var = new jg0(new pud(a.b, (bbf) new Object()));
+        jg0 jg0Var = new jg0(new pud(a.b, (cbf) new Object()));
         if (bitmap.getWidth() > 1500 || bitmap.getHeight() > 1500) {
             float max = 1500.0f / Math.max(bitmap.getWidth(), bitmap.getHeight());
             bitmap = Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.getWidth() * max), Math.round(bitmap.getHeight() * max), true);

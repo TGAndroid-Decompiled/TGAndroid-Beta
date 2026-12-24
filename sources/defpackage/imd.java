@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.AlertDialog;
-public final class imd extends hif {
+public final class imd extends iif {
     public final AlertDialog a;
     public final uva b;
 

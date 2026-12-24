@@ -38,14 +38,14 @@ public final class w64 extends LinearLayout {
         textView.setTextSize(1, 16.0f);
         r1c.X(textView, p0c.d5, k0cVar);
         if (wi6.a0) {
-            LinearLayout.LayoutParams t = n6f.t(-1, -2, 16, 20, 0, 36, 0);
+            LinearLayout.LayoutParams t = o6f.t(-1, -2, 16, 20, 0, 36, 0);
             t.weight = 1.0f;
             addView(zw3Var, t);
-            addView(textView, n6f.t(-2, -2, 16, 0, 0, 20, 0));
+            addView(textView, o6f.t(-2, -2, 16, 0, 0, 20, 0));
             return;
         }
-        addView(textView, n6f.t(-2, -2, 16, 20, 0, 0, 0));
-        addView(zw3Var, n6f.t(-1, -2, 16, 36, 0, 20, 0));
+        addView(textView, o6f.t(-2, -2, 16, 20, 0, 0, 0));
+        addView(zw3Var, o6f.t(-1, -2, 16, 36, 0, 20, 0));
     }
 
     @Override

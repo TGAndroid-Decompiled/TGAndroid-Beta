@@ -15,7 +15,7 @@ public final class ffd {
     public final String a;
     public final String b;
     public final Context c;
-    public kif d;
+    public lif d;
     public z e;
     public pfd f;
     public kfd g;
@@ -373,9 +373,9 @@ public final class ffd {
             this.e = null;
             if (this.z) {
                 this.z = false;
-                kif kifVar = this.d;
-                if (kifVar != null) {
-                    kifVar.getClass();
+                lif lifVar = this.d;
+                if (lifVar != null) {
+                    lifVar.getClass();
                     zed.E();
                 }
             }

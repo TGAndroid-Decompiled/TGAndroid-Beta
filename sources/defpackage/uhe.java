@@ -27,7 +27,7 @@ public final class uhe implements Parcelable.Creator {
             case 3:
                 return new b66[i];
             case 4:
-                return new b5f[i];
+                return new c5f[i];
             case 5:
                 return new loe[i];
             case 6:

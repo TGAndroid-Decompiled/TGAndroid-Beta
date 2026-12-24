@@ -16,11 +16,11 @@ public final class yse extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.q(parcel, 4, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

@@ -9,7 +9,7 @@ public final class ewe implements m08 {
     public final void a(Object obj, Object obj2) {
         n08 n08Var = (n08) obj2;
         n08Var.a(b, null);
-        n08Var.a(c, ((mgf) obj).a);
+        n08Var.a(c, ((ngf) obj).a);
         n08Var.a(d, null);
     }
 }

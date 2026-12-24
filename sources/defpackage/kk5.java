@@ -112,14 +112,14 @@ public final class kk5 extends e implements tw7 {
         po4Var.setViewType(19);
         this.c.setIsSingleCell(true);
         this.c.setItemsCount((int) Math.ceil(bm.q.y / bm.O(58.0f)));
-        this.a.addView(this.c, n6f.c(-1.0f, -1));
+        this.a.addView(this.c, o6f.c(-1.0f, -1));
         teb tebVar = new teb(context, this.c, 1, null);
         this.b = tebVar;
         on9.b(tebVar);
         this.a.addView(this.b);
         this.a.setVisibility(8);
         this.d.setEmptyView(this.a);
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         frameLayout.addView(this.a);
         this.d.setAdapter(this.e);
         this.d.setOnItemClickListener(new wk4(this, (byte) 5));

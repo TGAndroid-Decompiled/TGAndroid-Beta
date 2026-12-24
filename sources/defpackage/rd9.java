@@ -26,8 +26,8 @@ public final class rd9 extends FrameLayout {
         imageView.f(2131624223, 37, 37, null);
         imageView2.f(2131624213, 37, 37, null);
         imageView2.setAlpha(0.0f);
-        addView((View) imageView, n6f.c(37.0f, 37));
-        addView((View) imageView2, n6f.c(37.0f, 37));
+        addView((View) imageView, o6f.c(37.0f, 37));
+        addView((View) imageView2, o6f.c(37.0f, 37));
         tx9 g0 = p0c.g0(bm.M(37.0f), 0, fp2.p(-1, 76));
         this.c = g0;
         g0.setCallback(this);
@@ -85,7 +85,7 @@ public final class rd9 extends FrameLayout {
                         qp0Var.getLocationOnScreen(iArr2);
                         int i7 = iArr2[0];
                         int i8 = iArr2[1];
-                        qp0Var.addView((View) imageView, n6f.c(133.0f, 133));
+                        qp0Var.addView((View) imageView, o6f.c(133.0f, 133));
                         float f = M / 2.0f;
                         imageView.setTranslationX((width - i7) - f);
                         imageView.setTranslationY((height - i8) - f);

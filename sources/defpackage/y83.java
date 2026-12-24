@@ -37,7 +37,7 @@ public final class y83 extends bi0 {
     public final a57 k;
     public final mo7 l;
     public final qu3 m;
-    public final klf n;
+    public final llf n;
     public final yja o;
     public final short p;
     public final int q;
@@ -55,7 +55,7 @@ public final class y83 extends bi0 {
         q07.a("media3.exoplayer.dash");
     }
 
-    public y83(p07 p07Var, v93 v93Var, q88 q88Var, a57 a57Var, mo7 mo7Var, qu3 qu3Var, klf klfVar, long j, long j2) {
+    public y83(p07 p07Var, v93 v93Var, q88 q88Var, a57 a57Var, mo7 mo7Var, qu3 qu3Var, llf llfVar, long j, long j2) {
         this.R = p07Var;
         this.S = p07Var.c;
         Uri uri = p07Var.b.a;
@@ -65,7 +65,7 @@ public final class y83 extends bi0 {
         this.s = q88Var;
         this.k = a57Var;
         this.m = qu3Var;
-        this.n = klfVar;
+        this.n = llfVar;
         this.p = (int) j;
         this.q = (int) j2;
         this.l = mo7Var;
@@ -150,7 +150,7 @@ public final class y83 extends bi0 {
         x93 x93Var = this.E;
         Uri parse = Uri.parse(oh3Var.c);
         Map map = Collections.EMPTY_MAP;
-        uaf.l(parse, "The uri must be set.");
+        vaf.l(parse, "The uri must be set.");
         this.F.x0(new r88(x93Var, new da3(parse, 1, null, map, 0L, -1L, null, 1), 5, q88Var), new v83(this), 1);
     }
 
@@ -212,7 +212,7 @@ public final class y83 extends bi0 {
         Uri uri = B.a;
         this.K = false;
         Map map = Collections.EMPTY_MAP;
-        uaf.l(uri, "The uri must be set.");
+        vaf.l(uri, "The uri must be set.");
         r88 r88Var = new r88(this.E, new da3(uri, 1, null, map, 0L, -1L, null, 1), 4, this.s);
         cq6 cq6Var = this.t;
         this.n.getClass();

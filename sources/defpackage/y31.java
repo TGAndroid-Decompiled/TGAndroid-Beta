@@ -20,14 +20,14 @@ public final class y31 extends w21 {
         ?? imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, n6f.h(56.0f, 48.0f, 8388627));
+        addView((View) imageView, o6f.h(56.0f, 48.0f, 8388627));
         getThemedColor(i);
         int i2 = p0c.pj;
         getThemedColor(i2);
         LinearLayout linearLayout = new LinearLayout(context);
         this.d = linearLayout;
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        addView(linearLayout, o6f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
         ud6 ud6Var = new ud6(context, null);
         this.b = ud6Var;
         ud6Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);

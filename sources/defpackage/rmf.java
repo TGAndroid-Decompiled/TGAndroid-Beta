@@ -1,36 +1,26 @@
 package defpackage;
-public final class rmf extends xxf {
-    private static final rmf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? xxfVar = new xxf();
-        zzb = xxfVar;
-        xxf.e(rmf.class, xxfVar);
+import android.content.Context;
+import java.util.ArrayList;
+public final class rmf implements bnf {
+    public final ArrayList a;
+
+    public rmf(Context context, kmf kmfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        kmfVar.getClass();
+        arrayList.add(new tnf(context, kmfVar));
     }
 
     @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new xxf();
-            }
-            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", bm2.s, "zzh"});
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((bnf) obj).a(oyVar);
         }
-        return (byte) 1;
     }
 }

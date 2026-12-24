@@ -59,7 +59,7 @@ public abstract class sdb extends FrameLayout {
         } else {
             f2 = 12.0f;
         }
-        addView(qdbVar, n6f.d(46, 46.0f, i3, f, 0.0f, f2, 0.0f));
+        addView(qdbVar, o6f.d(46, 46.0f, i3, f, 0.0f, f2, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         LinearLayout i4 = nu9.i(context, 0);
@@ -81,13 +81,13 @@ public abstract class sdb extends FrameLayout {
         textView.setTextSize(1, 14.0f);
         textView.setTextColor(-16777216);
         if (!wi6.a0) {
-            i4.addView((View) xxaVar, n6f.q(0, -2, 1.0f, 0, 0, 0, 16, 0));
-            i4.addView(textView, n6f.r(-2, -2, 80));
+            i4.addView((View) xxaVar, o6f.q(0, -2, 1.0f, 0, 0, 0, 16, 0));
+            i4.addView(textView, o6f.r(-2, -2, 80));
         } else {
-            i4.addView(textView, n6f.r(-2, -2, 80));
-            i4.addView((View) xxaVar, n6f.q(0, -2, 1.0f, 0, 16, 0, 0, 0));
+            i4.addView(textView, o6f.r(-2, -2, 80));
+            i4.addView((View) xxaVar, o6f.q(0, -2, 1.0f, 0, 16, 0, 0, 0));
         }
-        linearLayout.addView(i4, n6f.d(-1, -2.0f, 8388659, 0.0f, 7.0f, 0.0f, 0.0f));
+        linearLayout.addView(i4, o6f.d(-1, -2.0f, 8388659, 0.0f, 7.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.e = textView2;
         textView2.setTextSize(1, 13.0f);
@@ -106,15 +106,15 @@ public abstract class sdb extends FrameLayout {
         textView4.setGravity(16);
         LinearLayout i5 = nu9.i(context, 0);
         if (!wi6.a0) {
-            i5.addView(textView2, n6f.q(0, -2, 1.0f, 0, 0, 0, 8, 0));
-            i5.addView(textView4, n6f.r(-2, -2, 16));
-            i5.addView(textView3, n6f.t(-2, -2, 16, 10, 0, 0, 0));
+            i5.addView(textView2, o6f.q(0, -2, 1.0f, 0, 0, 0, 8, 0));
+            i5.addView(textView4, o6f.r(-2, -2, 16));
+            i5.addView(textView3, o6f.t(-2, -2, 16, 10, 0, 0, 0));
         } else {
-            i5.addView(textView3, n6f.t(-2, -2, 16, 0, 0, 10, 0));
-            i5.addView(textView4, n6f.r(-2, -2, 16));
-            i5.addView(textView2, n6f.q(0, -2, 1.0f, 0, 8, 0, 0, 0));
+            i5.addView(textView3, o6f.t(-2, -2, 16, 0, 0, 10, 0));
+            i5.addView(textView4, o6f.r(-2, -2, 16));
+            i5.addView(textView2, o6f.q(0, -2, 1.0f, 0, 8, 0, 0, 0));
         }
-        linearLayout.addView(i5, n6f.d(-1, -2.0f, 8388659, 0.0f, 3.0f, 0.0f, 9.0f));
+        linearLayout.addView(i5, o6f.d(-1, -2.0f, 8388659, 0.0f, 3.0f, 0.0f, 9.0f));
         boolean z2 = wi6.a0;
         if (!z2) {
             f3 = 72.0f;
@@ -126,7 +126,7 @@ public abstract class sdb extends FrameLayout {
         } else {
             f4 = 72.0f;
         }
-        addView(linearLayout, n6f.d(-1, -2.0f, 0, f3, 0.0f, f4, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 0, f3, 0.0f, f4, 0.0f));
         int i6 = p0c.d5;
         r1c.W(xxaVar, i6, null);
         r1c.X(textView, i6, null);

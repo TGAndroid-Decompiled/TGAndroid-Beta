@@ -1,33 +1,17 @@
 package defpackage;
-public final class n5f extends gle {
-    private static final n5f zzb;
-    private int zzd;
-    private int zze;
+public final class n5f implements m08 {
+    public static final n5f a = new Object();
 
     static {
-        ?? gleVar = new gle();
-        zzb = gleVar;
-        gle.k(n5f.class, gleVar);
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new ije(zzb);
-                }
-                return new gle();
-            }
-            return new xte(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", bae.g});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

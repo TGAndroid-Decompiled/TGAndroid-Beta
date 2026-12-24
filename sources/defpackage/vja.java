@@ -76,7 +76,7 @@ public final class vja implements ServiceConnection {
                 zob zobVar = r1eVar.h;
                 zobVar.getClass();
                 try {
-                    zobVar.L(c, (n4f) zobVar.b);
+                    zobVar.L(c, (o4f) zobVar.b);
                     return;
                 } catch (Throwable th) {
                     d0e.i("BillingLogger", "Unable to log.", th);

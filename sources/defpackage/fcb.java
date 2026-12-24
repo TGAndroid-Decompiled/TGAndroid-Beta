@@ -15,10 +15,10 @@ public final class fcb extends dk2 {
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        int a = v9e.a(p4f.g(byteBuffer));
+        int a = v9e.a(q4f.g(byteBuffer));
         this.f = new long[a];
         for (int i = 0; i < a; i++) {
-            this.f[i] = p4f.g(byteBuffer);
+            this.f[i] = q4f.g(byteBuffer);
         }
     }
 

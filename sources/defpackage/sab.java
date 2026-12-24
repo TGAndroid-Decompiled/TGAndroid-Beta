@@ -35,7 +35,7 @@ public final class sab extends FrameLayout {
         this.d = textView;
         vu8.w(textView, 1, 15.0f);
         r1c.X(textView, p0c.A6, k0cVar);
-        addView(textView, n6f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, o6f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
         jo joVar = new jo(context, false, false, false);
         this.e = joVar;
         joVar.setTextSize(bm.M(15.0f));
@@ -46,7 +46,7 @@ public final class sab extends FrameLayout {
             i = 5;
         }
         joVar.setGravity(i);
-        addView(joVar, n6f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+        addView(joVar, o6f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
     }
 
     @Override

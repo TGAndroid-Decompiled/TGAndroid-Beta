@@ -20,11 +20,11 @@ public final class myb extends FrameLayout {
         r1c.W(xxaVar, p0c.d5, k0cVar);
         xxaVar.setTextSize(16);
         xxaVar.setGravity(19);
-        addView(xxaVar, n6f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         r1c.s(imageView, p0c.w6, k0cVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, n6f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
         int i = p0c.b5;
         int i2 = g0c.a;
         int v0 = p0c.v0(null, i, false);

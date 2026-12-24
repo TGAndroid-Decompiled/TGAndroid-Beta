@@ -47,8 +47,8 @@ public final class f0 extends sz0 implements tw7 {
         n1c K = r1c.K(0.1f, i2);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, K, k0cVar);
-        this.b.addView(imageView, n6f.d(54, 54.0f, 53, 0.0f, 0.0f, 8.0f, 0.0f));
-        bdf.b(imageView, 0.1f, 1.5f);
+        this.b.addView(imageView, o6f.d(54, 54.0f, 53, 0.0f, 0.0f, 8.0f, 0.0f));
+        cdf.b(imageView, 0.1f, 1.5f);
         imageView.setOnClickListener(new b0(this, (byte) 0));
         FrameLayout frameLayout = new FrameLayout(context);
         this.R1 = frameLayout;
@@ -61,10 +61,10 @@ public final class f0 extends sz0 implements tw7 {
         n1c M2 = r1c.M(i3);
         frameLayout2.setBackground(I);
         r1c.j(frameLayout2, I, M2, null, k0cVar);
-        frameLayout.addView(frameLayout2, n6f.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, o6f.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         mf0Var.setAnimatedEmojiDrawable(new qm(4, this.a, aiComposeTone.emoji_id));
-        frameLayout2.addView(mf0Var, n6f.e(64, 64, 17));
+        frameLayout2.addView(mf0Var, o6f.e(64, 64, 17));
         TextView textView = new TextView(context);
         this.S1 = textView;
         xu2.s(textView, i2, k0cVar, 1, 20.0f);
@@ -99,7 +99,7 @@ public final class f0 extends sz0 implements tw7 {
         this.U1 = frameLayout3;
         frameLayout3.setPadding(bm.M(16.0f), bm.M(6.0f), bm.M(16.0f), bm.M(12.0f));
         frameLayout3.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{p0c.p1(0.0f, p0c.u0(i4, this.H0)), p0c.u0(i4, this.H0), p0c.u0(i4, this.H0)}));
-        FrameLayout.LayoutParams e = n6f.e(-1, -2, 80);
+        FrameLayout.LayoutParams e = o6f.e(-1, -2, 80);
         int i6 = e.leftMargin;
         int i7 = this.s0;
         e.leftMargin = i6 + i7;
@@ -107,7 +107,7 @@ public final class f0 extends sz0 implements tw7 {
         this.b.addView(frameLayout3, e);
         FrameLayout frameLayout4 = new FrameLayout(context);
         this.V1 = frameLayout4;
-        FrameLayout.LayoutParams d = n6f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
         int i8 = d.leftMargin;
         int i9 = this.s0;
         d.leftMargin = i8 + i9;
@@ -122,7 +122,7 @@ public final class f0 extends sz0 implements tw7 {
         }
         i10.setText(wi6.M0(i, null));
         i10.setOnClickListener(new c0(this, aiComposeTone, k0cVar, (byte) 0));
-        frameLayout3.addView(i10, n6f.e(-1, 48, 119));
+        frameLayout3.addView(i10, o6f.e(-1, 48, 119));
         this.X1.O(false);
     }
 

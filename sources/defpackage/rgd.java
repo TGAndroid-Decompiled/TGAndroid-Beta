@@ -20,15 +20,15 @@ public abstract class rgd {
                 hx5Var = bhdVar.a.f(1);
             }
             h(hx5.a(hx5Var, hx5Var2));
-            hx5 hx5Var3 = this.b[thf.a(16)];
+            hx5 hx5Var3 = this.b[uhf.a(16)];
             if (hx5Var3 != null) {
                 g(hx5Var3);
             }
-            hx5 hx5Var4 = this.b[thf.a(32)];
+            hx5 hx5Var4 = this.b[uhf.a(32)];
             if (hx5Var4 != null) {
                 e(hx5Var4);
             }
-            hx5 hx5Var5 = this.b[thf.a(64)];
+            hx5 hx5Var5 = this.b[uhf.a(64)];
             if (hx5Var5 != null) {
                 i(hx5Var5);
             }
@@ -43,7 +43,7 @@ public abstract class rgd {
         }
         for (int i2 = 1; i2 <= 512; i2 <<= 1) {
             if ((i & i2) != 0) {
-                this.b[thf.a(i2)] = hx5Var;
+                this.b[uhf.a(i2)] = hx5Var;
             }
         }
     }

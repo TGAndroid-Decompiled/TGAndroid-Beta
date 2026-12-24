@@ -68,7 +68,7 @@ public final class rp9 extends sp9 implements h0c, pyb, cq9, tw7, mt3 {
         setMinimumHeight(bm.M(66.0f));
         bq9 bq9Var = new bq9(context, k0cVar, new wh8(this, (byte) 9));
         this.V = bq9Var;
-        addView(bq9Var.a, n6f.e(-2, -2, 51));
+        addView(bq9Var.a, o6f.e(-2, -2, 51));
         updateColors();
     }
 

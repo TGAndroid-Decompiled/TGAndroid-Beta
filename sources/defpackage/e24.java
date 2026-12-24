@@ -383,7 +383,7 @@ public final class e24 {
         }
         Bitmap bitmap = (Bitmap) hh2.e(this.g).a.get(Long.valueOf(h2));
         if (bitmap == null) {
-            bitmap = phf.b("thumb_" + h2);
+            bitmap = qhf.b("thumb_" + h2);
         }
         if (bitmap != null) {
             if (resultCallback != null) {

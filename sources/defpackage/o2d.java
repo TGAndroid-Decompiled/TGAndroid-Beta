@@ -46,14 +46,14 @@ public final class o2d implements tud {
 
     @Override
     public final ArrayList d(fx5 fx5Var) {
-        if (((vof) this.e) == null) {
+        if (((wof) this.e) == null) {
             zzb();
         }
-        vof vofVar = (vof) this.e;
-        raf.h(vofVar);
+        wof wofVar = (wof) this.e;
+        saf.h(wofVar);
         if (!this.a) {
             try {
-                vofVar.V(vofVar.R(), 1);
+                wofVar.V(wofVar.R(), 1);
                 this.a = true;
             } catch (RemoteException e) {
                 throw new fo7("Failed to init thin image labeler.", e);
@@ -64,27 +64,27 @@ public final class o2d implements tud {
         int a = gbe.a(fx5Var.d);
         long elapsedRealtime = SystemClock.elapsedRealtime();
         Bitmap bitmap = fx5Var.a;
-        raf.h(bitmap);
+        saf.h(bitmap);
         o08 o08Var = new o08(bitmap);
         try {
-            Parcel R = vofVar.R();
+            Parcel R = wofVar.R();
             int i3 = a0e.a;
             R.writeStrongBinder(o08Var);
             R.writeInt(1);
-            int r = ucf.r(R, 20293);
-            ucf.q(R, 1, 4);
+            int r = vcf.r(R, 20293);
+            vcf.q(R, 1, 4);
             R.writeInt(-1);
-            ucf.q(R, 2, 4);
+            vcf.q(R, 2, 4);
             R.writeInt(i);
-            ucf.q(R, 3, 4);
+            vcf.q(R, 3, 4);
             R.writeInt(i2);
-            ucf.q(R, 4, 4);
+            vcf.q(R, 4, 4);
             R.writeInt(a);
-            ucf.q(R, 5, 8);
+            vcf.q(R, 5, 8);
             R.writeLong(elapsedRealtime);
-            ucf.s(R, r);
-            Parcel T = vofVar.T(R, 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(fpf.CREATOR);
+            vcf.s(R, r);
+            Parcel T = wofVar.T(R, 3);
+            ArrayList createTypedArrayList = T.createTypedArrayList(gpf.CREATOR);
             T.recycle();
             ArrayList arrayList = new ArrayList();
             int size = createTypedArrayList.size();
@@ -92,8 +92,8 @@ public final class o2d implements tud {
             while (i4 < size) {
                 Object obj = createTypedArrayList.get(i4);
                 i4++;
-                fpf fpfVar = (fpf) obj;
-                arrayList.add(new ft5(fpfVar.b, fpfVar.d, fpfVar.a, fpfVar.c));
+                gpf gpfVar = (gpf) obj;
+                arrayList.add(new ft5(gpfVar.b, gpfVar.d, gpfVar.a, gpfVar.c));
             }
             return arrayList;
         } catch (RemoteException e2) {
@@ -105,23 +105,23 @@ public final class o2d implements tud {
     public final void zzb() {
         IInterface iidVar;
         Context context = (Context) this.c;
-        if (((vof) this.e) != null) {
+        if (((wof) this.e) != null) {
             return;
         }
         try {
             IBinder b = xv3.c(context, xv3.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
-            int i = apf.b;
+            int i = bpf.b;
             if (b == null) {
                 iidVar = null;
             } else {
                 IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabelerCreator");
-                if (queryLocalInterface instanceof cpf) {
-                    iidVar = (cpf) queryLocalInterface;
+                if (queryLocalInterface instanceof dpf) {
+                    iidVar = (dpf) queryLocalInterface;
                 } else {
                     iidVar = new iid(b, "com.google.mlkit.vision.label.aidls.IImageLabelerCreator", (byte) 7);
                 }
             }
-            this.e = ((xof) iidVar).Z(new o08(context), new kpf(((it5) this.d).a, -1));
+            this.e = ((yof) iidVar).Z(new o08(context), new lpf(((it5) this.d).a, -1));
         } catch (RemoteException e) {
             throw new fo7("Failed to create thin image labeler.", e);
         } catch (uv3 unused) {
@@ -135,10 +135,10 @@ public final class o2d implements tud {
 
     @Override
     public final void zzc() {
-        vof vofVar = (vof) this.e;
-        if (vofVar != null) {
+        wof wofVar = (wof) this.e;
+        if (wofVar != null) {
             try {
-                vofVar.V(vofVar.R(), 2);
+                wofVar.V(wofVar.R(), 2);
             } catch (RemoteException unused) {
                 Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");
             }

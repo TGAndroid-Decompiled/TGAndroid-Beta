@@ -2895,7 +2895,7 @@ public abstract class p0c {
                                     } else {
                                         intValue = Utilities.z(substring2).intValue();
                                     }
-                                    int d10 = xef.d(substring);
+                                    int d10 = yef.d(substring);
                                     if (d10 >= 0) {
                                         sparseIntArray.put(d10, intValue);
                                     }
@@ -3106,9 +3106,9 @@ public abstract class p0c {
         Color.colorToHSV(i10, O02);
         float f12 = O02[1];
         if (f12 > 0.1f && f12 < 0.9f) {
-            O02[1] = t7f.a(f12 + f10, 0.0f, 1.0f);
+            O02[1] = u7f.a(f12 + f10, 0.0f, 1.0f);
         }
-        O02[2] = t7f.a(O02[2] + f11, 0.0f, 1.0f);
+        O02[2] = u7f.a(O02[2] + f11, 0.0f, 1.0f);
         return Color.HSVToColor(Color.alpha(i10), O02);
     }
 
@@ -4394,7 +4394,7 @@ public abstract class p0c {
         if (f10 == 1.0f) {
             return i10;
         }
-        return fp2.p(i10, t7f.b((int) (Color.alpha(i10) * f10), 0, 255));
+        return fp2.p(i10, u7f.b((int) (Color.alpha(i10) * f10), 0, 255));
     }
 
     public static void q(o0c o0cVar, boolean z10, boolean z11) {

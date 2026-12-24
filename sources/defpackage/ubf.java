@@ -1,17 +1,10 @@
 package defpackage;
-public final class ubf implements m08 {
-    public static final ubf a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class ubf {
+    public static fy5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            fy5 fy5Var = fy5.d;
+            return fy5.d;
         }
-        throw new ClassCastException();
+        return new fy5(i, i2 - 1, 1);
     }
 }

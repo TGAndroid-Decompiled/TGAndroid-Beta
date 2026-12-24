@@ -263,7 +263,7 @@ public final class hub extends s75 implements tw7 {
         float f = 0.0f;
         view.setAlpha(0.0f);
         bwa bwaVar3 = this.V;
-        bwaVar3.addView(this.X, bwaVar3.indexOfChild(tabsContainer), n6f.e(-1, 0, 48));
+        bwaVar3.addView(this.X, bwaVar3.indexOfChild(tabsContainer), o6f.e(-1, 0, 48));
         this.X.setBackground(getBaseSimpleGlass().b(this.X));
         dub dubVar = new dub(this, (byte) 1);
         a73 a73Var = a73.h;
@@ -295,7 +295,7 @@ public final class hub extends s75 implements tw7 {
         y5d y5dVar = new y5d(170, context, false);
         this.T = y5dVar;
         y5dVar.setStarParticlesView(this.e);
-        this.S.addView(this.T, n6f.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 12.0f));
+        this.S.addView(this.T, o6f.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 12.0f));
         String M0 = wi6.M0(2131749200, null);
         if (f85.c(this.currentAccount)) {
             i = 2131749201;
@@ -311,7 +311,7 @@ public final class hub extends s75 implements tw7 {
         qe3Var.n(350L);
         this.c.setItemAnimator(qe3Var);
         this.c.setOnItemClickListener(new fe9(this, (byte) 20));
-        this.s.addView(new on4(getParentActivity()), n6f.c(-1.0f, -1));
+        this.s.addView(new on4(getParentActivity()), o6f.c(-1.0f, -1));
         a9b.v(this.currentAccount, true);
         LinearLayout linearLayout = new LinearLayout(getParentActivity());
         this.j0 = linearLayout;
@@ -331,14 +331,14 @@ public final class hub extends s75 implements tw7 {
         gp2Var.r = -bm.M(3.0f);
         gp2Var.s = 0.0f;
         this.k0.setSpan(gp2Var, 0, 1, 33);
-        this.j0.addView(this.l0, n6f.d(-1, 40.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+        this.j0.addView(this.l0, o6f.d(-1, 40.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
         jo joVar2 = new jo(getParentActivity(), false, false, false);
         this.m0 = joVar2;
         joVar2.setTextSize(bm.M(14.0f));
         this.m0.setGravity(17);
         this.m0.setText(wi6.M0(2131742163, null));
         r1c.U(this.m0, p0c.t6, this.resourceProvider);
-        this.j0.addView(this.m0, n6f.d(-1, 20.0f, 17, 24.0f, 0.0f, 24.0f, 8.0f));
+        this.j0.addView(this.m0, o6f.d(-1, 20.0f, 17, 24.0f, 0.0f, 24.0f, 8.0f));
         LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
         this.n0 = linearLayout2;
         linearLayout2.setOrientation(0);
@@ -381,7 +381,7 @@ public final class hub extends s75 implements tw7 {
                     }
                 }
             });
-            this.n0.addView(this.o0, n6f.q(-1, 48, 17.0f, 1, 0, 0, 0, 0));
+            this.n0.addView(this.o0, o6f.q(-1, 48, 17.0f, 1, 0, 0, 0, 0));
         } else {
             l61 l61Var2 = new l61(this.resourceProvider, getParentActivity(), true);
             l61Var2.setRoundRadius(24);
@@ -420,9 +420,9 @@ public final class hub extends s75 implements tw7 {
                     }
                 }
             });
-            this.n0.addView(l61Var2, n6f.q(-1, 48, 17.0f, 1, 0, 0, 0, 0));
+            this.n0.addView(l61Var2, o6f.q(-1, 48, 17.0f, 1, 0, 0, 0, 0));
         }
-        this.j0.addView(this.n0, n6f.d(-1, 48.0f, 17, 20.0f, 6.0f, 20.0f, 4.0f));
+        this.j0.addView(this.n0, o6f.d(-1, 48.0f, 17, 20.0f, 6.0f, 20.0f, 4.0f));
         LinearLayout linearLayout3 = this.n0;
         if (this.q0) {
             f = 1.0f;
@@ -492,7 +492,7 @@ public final class hub extends s75 implements tw7 {
 
     @Override
     public final void i0() {
-        this.s.addView(this.V, n6f.c(-1.0f, -1));
+        this.s.addView(this.V, o6f.c(-1.0f, -1));
         this.V.v(this.c, new dub(this, (byte) 0));
         bwa bwaVar = this.V;
         ebb ebbVar = this.U;
@@ -501,7 +501,7 @@ public final class hub extends s75 implements tw7 {
         Objects.requireNonNull(ebbVar2);
         bwaVar.y(ebbVar, viewPager, new ztb(ebbVar2, (byte) 1));
         this.V.z(this.U.getTabsContainer());
-        this.U.getTabsContainer().setLayoutParams(n6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        this.U.getTabsContainer().setLayoutParams(o6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         D0();
     }
 

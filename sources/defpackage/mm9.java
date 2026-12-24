@@ -49,7 +49,7 @@ public final class mm9 extends ry0 {
         this.h1 = ks1Var;
         int i2 = this.s0;
         ks1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(ks1Var, n6f.e(-1, -1, 119));
+        this.b.addView(ks1Var, o6f.e(-1, -1, 119));
         ks1Var.setAdapter(new io0((byte) 5, context, this));
         if (arrayList == null && bArr == null) {
             if (z) {

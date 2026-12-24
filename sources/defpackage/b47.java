@@ -6,7 +6,7 @@ public final class b47 {
 
     public final boolean equals(Object obj) {
         if (this != obj) {
-            if ((obj instanceof b47) && this.a == ((b47) obj).a && o9f.a(null, null)) {
+            if ((obj instanceof b47) && this.a == ((b47) obj).a && p9f.a(null, null)) {
                 return true;
             }
             return false;

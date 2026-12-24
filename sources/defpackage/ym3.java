@@ -429,7 +429,7 @@ public class ym3 extends ai9 implements ei3 {
                 if (!wi6.a0) {
                     i7 = 5;
                 }
-                jm5Var.addView(textView, n6f.d(-1, -1.0f, i7 | 48, 17.0f, 15.0f, 17.0f, 0.0f));
+                jm5Var.addView(textView, o6f.d(-1, -1.0f, i7 | 48, 17.0f, 15.0f, 17.0f, 0.0f));
                 textView.setOnClickListener(new th3(this, (byte) 2));
                 ii3Var = jm5Var;
                 r2 = ii3Var;
@@ -439,7 +439,7 @@ public class ym3 extends ai9 implements ei3 {
                 r1c.h(p0c.U6, null, r2);
                 View view = new View(context);
                 r1c.Z(view, context, 2131231237, p0c.V6);
-                r2.addView(view, n6f.c(-1.0f, -1));
+                r2.addView(view, o6f.c(-1.0f, -1));
                 break;
             case 4:
                 r2 = new rg0(context);
@@ -515,7 +515,7 @@ public class ym3 extends ai9 implements ei3 {
                 break;
             case 19:
                 r2 = new xm3(this, context);
-                r2.addView(new xs(this.c, this.G, null, new sm3(this, (byte) 1), null), n6f.d(-1, -1.0f, 17, 0.0f, -40.0f, 0.0f, 0.0f));
+                r2.addView(new xs(this.c, this.G, null, new sm3(this, (byte) 1), null), o6f.d(-1, -1.0f, 17, 0.0f, -40.0f, 0.0f, 0.0f));
                 break;
             case 20:
                 r2 = new ec5(context, null);

@@ -494,7 +494,7 @@ public final class mh8 {
                 if (i4 >= 0) {
                     z = true;
                 }
-                uaf.c(i4, "invalid count: %s", z);
+                vaf.c(i4, "invalid count: %s", z);
                 if (i4 != 0) {
                     str2 = ".";
                 } else {

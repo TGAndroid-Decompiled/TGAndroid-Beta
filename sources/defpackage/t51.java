@@ -98,8 +98,8 @@ public final class t51 extends lmc implements tw7 {
         r1c.X(textView, i2, k0cVar);
         textView.setTextSize(1, 16.0f);
         textView.setText(wi6.M0(2131752675, null));
-        k.addView(textView, n6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        k.addView(q51Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        k.addView(textView, o6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        k.addView(q51Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder2.n(k);
         deVar.a = bm.M(292.0f);
         q51Var.setOnEditorActionListener(new vf(q51Var, i, tL_businessChatLink, deVarArr, view, (byte) 1));

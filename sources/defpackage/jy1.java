@@ -29,7 +29,7 @@ public final class jy1 extends zia {
         this.t = tL_channels_sendAsPeers;
         bm6 bm6Var = new bm6((byte) 21, context, this);
         this.u = bm6Var;
-        bm6Var.setLayoutParams(n6f.c(-2.0f, -2));
+        bm6Var.setLayoutParams(o6f.c(-2.0f, -2));
         setContentView(bm6Var);
         setWidth(-2);
         setHeight(-2);
@@ -91,8 +91,8 @@ public final class jy1 extends zia {
         drawable.setAlpha(153);
         view.setBackground(drawable);
         view.setAlpha(0.0f);
-        frameLayout.addView(view, n6f.c(4.0f, -1));
-        tiaVar.addView(frameLayout, n6f.c(-2.0f, -1));
+        frameLayout.addView(view, o6f.c(4.0f, -1));
+        tiaVar.addView(frameLayout, o6f.c(-2.0f, -1));
         bm6Var.addView(tiaVar);
     }
 

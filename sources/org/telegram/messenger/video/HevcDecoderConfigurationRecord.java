@@ -156,7 +156,7 @@ public class HevcDecoderConfigurationRecord {
 
     private static H265NalUnitHeader getNalUnitHeader(ByteBuffer byteBuffer) {
         byteBuffer.position(0);
-        int f = p4f.f(byteBuffer);
+        int f = q4f.f(byteBuffer);
         H265NalUnitHeader h265NalUnitHeader = new H265NalUnitHeader();
         h265NalUnitHeader.forbiddenZeroFlag = (32768 & f) >> 15;
         h265NalUnitHeader.nalUnitType = (f & 32256) >> 9;
@@ -342,8 +342,8 @@ public class HevcDecoderConfigurationRecord {
         boolean z6;
         boolean z7;
         boolean z8;
-        this.configurationVersion = p4f.i(byteBuffer);
-        int a = p4f.a(byteBuffer.get());
+        this.configurationVersion = q4f.i(byteBuffer);
+        int a = q4f.a(byteBuffer.get());
         this.general_profile_space = (a & 192) >> 6;
         if ((a & 32) > 0) {
             z = true;
@@ -352,10 +352,10 @@ public class HevcDecoderConfigurationRecord {
         }
         this.general_tier_flag = z;
         this.general_profile_idc = a & 31;
-        this.general_profile_compatibility_flags = p4f.g(byteBuffer);
-        long f = p4f.f(byteBuffer) << 32;
+        this.general_profile_compatibility_flags = q4f.g(byteBuffer);
+        long f = q4f.f(byteBuffer) << 32;
         if (f >= 0) {
-            long g = p4f.g(byteBuffer) + f;
+            long g = q4f.g(byteBuffer) + f;
             this.general_constraint_indicator_flags = g;
             if (((g >> 44) & 8) > 0) {
                 z2 = true;
@@ -382,24 +382,24 @@ public class HevcDecoderConfigurationRecord {
             }
             this.progressive_source_flag = z5;
             this.general_constraint_indicator_flags = g & 140737488355327L;
-            this.general_level_idc = p4f.a(byteBuffer.get());
-            int f2 = p4f.f(byteBuffer);
+            this.general_level_idc = q4f.a(byteBuffer.get());
+            int f2 = q4f.f(byteBuffer);
             this.reserved1 = (61440 & f2) >> 12;
             this.min_spatial_segmentation_idc = f2 & 4095;
-            int a2 = p4f.a(byteBuffer.get());
+            int a2 = q4f.a(byteBuffer.get());
             this.reserved2 = (a2 & 252) >> 2;
             this.parallelismType = a2 & 3;
-            int a3 = p4f.a(byteBuffer.get());
+            int a3 = q4f.a(byteBuffer.get());
             this.reserved3 = (a3 & 252) >> 2;
             this.chromaFormat = a3 & 3;
-            int a4 = p4f.a(byteBuffer.get());
+            int a4 = q4f.a(byteBuffer.get());
             this.reserved4 = (a4 & 248) >> 3;
             this.bitDepthLumaMinus8 = a4 & 7;
-            int a5 = p4f.a(byteBuffer.get());
+            int a5 = q4f.a(byteBuffer.get());
             this.reserved5 = (a5 & 248) >> 3;
             this.bitDepthChromaMinus8 = a5 & 7;
-            this.avgFrameRate = p4f.f(byteBuffer);
-            int a6 = p4f.a(byteBuffer.get());
+            this.avgFrameRate = q4f.f(byteBuffer);
+            int a6 = q4f.a(byteBuffer.get());
             this.constantFrameRate = (a6 & 192) >> 6;
             this.numTemporalLayers = (a6 & 56) >> 3;
             if ((a6 & 4) > 0) {
@@ -409,11 +409,11 @@ public class HevcDecoderConfigurationRecord {
             }
             this.temporalIdNested = z6;
             this.lengthSizeMinusOne = a6 & 3;
-            int a7 = p4f.a(byteBuffer.get());
+            int a7 = q4f.a(byteBuffer.get());
             this.arrays = new ArrayList();
             for (int i = 0; i < a7; i++) {
                 Array array = new Array();
-                int a8 = p4f.a(byteBuffer.get());
+                int a8 = q4f.a(byteBuffer.get());
                 if ((a8 & 128) > 0) {
                     z7 = true;
                 } else {
@@ -427,10 +427,10 @@ public class HevcDecoderConfigurationRecord {
                 }
                 array.reserved = z8;
                 array.nal_unit_type = a8 & 63;
-                int f3 = p4f.f(byteBuffer);
+                int f3 = q4f.f(byteBuffer);
                 array.nalUnits = new ArrayList();
                 for (int i2 = 0; i2 < f3; i2++) {
-                    byte[] bArr = new byte[p4f.f(byteBuffer)];
+                    byte[] bArr = new byte[q4f.f(byteBuffer)];
                     byteBuffer.get(bArr);
                     array.nalUnits.add(bArr);
                 }
@@ -608,7 +608,7 @@ public class HevcDecoderConfigurationRecord {
         int i2;
         int i3;
         int i4;
-        r4f.f(this.configurationVersion, byteBuffer);
+        s4f.f(this.configurationVersion, byteBuffer);
         int i5 = this.general_profile_space << 6;
         if (this.general_tier_flag) {
             i = 32;
@@ -630,15 +630,15 @@ public class HevcDecoderConfigurationRecord {
         if (this.progressive_source_flag) {
             j |= 17592186044416L;
         }
-        r4f.d((int) ((281474976710655L & j) >> 32), byteBuffer);
+        s4f.d((int) ((281474976710655L & j) >> 32), byteBuffer);
         byteBuffer.putInt((int) (j & 4294967295L));
         byteBuffer.put((byte) (this.general_level_idc & 255));
-        r4f.d((this.reserved1 << 12) + this.min_spatial_segmentation_idc, byteBuffer);
+        s4f.d((this.reserved1 << 12) + this.min_spatial_segmentation_idc, byteBuffer);
         byteBuffer.put((byte) (((this.reserved2 << 2) + this.parallelismType) & 255));
         byteBuffer.put((byte) (((this.reserved3 << 2) + this.chromaFormat) & 255));
         byteBuffer.put((byte) (((this.reserved4 << 3) + this.bitDepthLumaMinus8) & 255));
         byteBuffer.put((byte) (((this.reserved5 << 3) + this.bitDepthChromaMinus8) & 255));
-        r4f.d(this.avgFrameRate, byteBuffer);
+        s4f.d(this.avgFrameRate, byteBuffer);
         int i6 = (this.constantFrameRate << 6) + (this.numTemporalLayers << 3);
         if (this.temporalIdNested) {
             i2 = 4;
@@ -659,9 +659,9 @@ public class HevcDecoderConfigurationRecord {
                 i4 = 0;
             }
             byteBuffer.put((byte) ((i3 + i4 + array.nal_unit_type) & 255));
-            r4f.d(array.nalUnits.size(), byteBuffer);
+            s4f.d(array.nalUnits.size(), byteBuffer);
             for (byte[] bArr : array.nalUnits) {
-                r4f.d(bArr.length, byteBuffer);
+                s4f.d(bArr.length, byteBuffer);
                 byteBuffer.put(bArr);
             }
         }

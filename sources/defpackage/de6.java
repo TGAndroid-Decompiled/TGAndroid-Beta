@@ -45,7 +45,7 @@ public final class de6 implements Comparable {
     }
 
     public final float c() {
-        return t7f.a(this.d.a, 0.0f, 1.0f);
+        return u7f.a(this.d.a, 0.0f, 1.0f);
     }
 
     @Override

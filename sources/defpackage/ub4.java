@@ -50,14 +50,14 @@ public final class ub4 implements Application.ActivityLifecycleCallbacks {
                         }
                         Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
                     } else {
-                        gic.e();
+                        xhc.e();
                         return;
                     }
                 } else if (Log.isLoggable("FirebaseMessaging", 3)) {
                     Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
                 }
             }
-            f8f.c("_no", bundle);
+            g8f.c("_no", bundle);
         }
     }
 

@@ -84,12 +84,12 @@ public final class ysb extends FrameLayout implements h0c {
         xsbVar.setOnValueChangedListener(new wsb(this));
         xsbVar.setImportantForAccessibility(2);
         xsbVar.setValue(hqa.m(i));
-        addView(xsbVar, n6f.d(132, -1.0f, 5, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(xsbVar, o6f.d(132, -1.0f, 5, 21.0f, 0.0f, 21.0f, 0.0f));
         setWillNotDraw(false);
         this.E = 0;
         for (int i4 = 0; i4 < 2; i4++) {
             this.F[i4] = new ImageView(context);
-            addView(this.F[i4], n6f.d(28, 28.0f, 21, 0.0f, 0.0f, 184.0f, 0.0f));
+            addView(this.F[i4], o6f.d(28, 28.0f, 21, 0.0f, 0.0f, 184.0f, 0.0f));
         }
         cd9 a = a(this.h.getValue());
         if (a != null) {

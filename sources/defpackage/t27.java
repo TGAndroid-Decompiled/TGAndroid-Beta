@@ -19,6 +19,6 @@ public final class t27 extends cj9 {
         ProgressBar progressBar = (ProgressBar) view.findViewById(2131296572);
         this.x = progressBar;
         this.y = (TextView) view.findViewById(2131296571);
-        d8f.i(u27Var.r.n, progressBar);
+        e8f.i(u27Var.r.n, progressBar);
     }
 }

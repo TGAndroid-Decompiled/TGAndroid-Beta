@@ -39,7 +39,7 @@ public final class kd9 extends FrameLayout {
         } else {
             i2 = 18;
         }
-        addView(radioButton, n6f.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
+        addView(radioButton, o6f.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, p0c.d5, k0cVar);
@@ -69,7 +69,7 @@ public final class kd9 extends FrameLayout {
         } else {
             i6 = 21;
         }
-        addView(textView, n6f.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.s6, k0cVar);
@@ -88,7 +88,7 @@ public final class kd9 extends FrameLayout {
         } else {
             i8 = 51;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
     }
 
     public final void a(int i, int i2) {

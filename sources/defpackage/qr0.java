@@ -160,14 +160,14 @@ public final class qr0 implements cqc {
                         n1c M2 = r1c.M(i10);
                         imageView.setBackground(I);
                         r1c.j(imageView, I, M2, null, null);
-                        linearLayout.addView((View) imageView, n6f.t(80, 80, 17, 0, 14, 0, 0));
+                        linearLayout.addView((View) imageView, o6f.t(80, 80, 17, 0, 14, 0, 0));
                         TextView textView = new TextView(ulcVar.getContext());
                         textView.setTypeface(bm.o());
                         textView.setTextSize(1, 20.0f);
                         textView.setGravity(17);
                         textView.setText(wi6.G(arrayList2.size(), "UnconfirmedAuthDeniedTitle", new Object[0]));
                         r1c.X(textView, p0c.d5, null);
-                        linearLayout.addView(textView, n6f.k(28.0f, 14.0f, 28.0f, 0.0f, -1, -2));
+                        linearLayout.addView(textView, o6f.k(28.0f, 14.0f, 28.0f, 0.0f, -1, -2));
                         TextView textView2 = new TextView(ulcVar.getContext());
                         textView2.setTextSize(1, 14.0f);
                         textView2.setGravity(17);
@@ -184,7 +184,7 @@ public final class qr0 implements cqc {
                             textView2.setText(wi6.a0(null, null, 2131743383, str2));
                         }
                         r1c.X(textView2, p0c.d5, null);
-                        linearLayout.addView(textView2, n6f.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
+                        linearLayout.addView(textView2, o6f.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
                         FrameLayout frameLayout = new FrameLayout(ulcVar.getContext());
                         frameLayout.setPadding(bm.M(24.0f), bm.M(10.0f), bm.M(24.0f), bm.M(10.0f));
                         int M3 = bm.M(12.0f);
@@ -208,13 +208,13 @@ public final class qr0 implements cqc {
                         textView3.setTextSize(1, 14.0f);
                         textView3.setGravity(17);
                         vu8.y(textView3, i12, null, null, 2131743378);
-                        frameLayout.addView(textView3, n6f.e(-1, -1, 119));
-                        linearLayout.addView(frameLayout, n6f.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
+                        frameLayout.addView(textView3, o6f.e(-1, -1, 119));
+                        linearLayout.addView(frameLayout, o6f.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
                         l61 l61Var = new l61(null, ulcVar.getContext(), true);
                         l61Var.setRoundRadius(24);
-                        bdf.b(l61Var, 0.02f, 1.5f);
+                        cdf.b(l61Var, 0.02f, 1.5f);
                         l61Var.i(wi6.M0(2131749220, null), false, true);
-                        linearLayout.addView(l61Var, n6f.k(14.0f, 20.0f, 14.0f, 4.0f, -1, 48));
+                        linearLayout.addView(l61Var, o6f.k(14.0f, 20.0f, 14.0f, 4.0f, -1, 48));
                         ry0 g = nu9.g(1, null, ulcVar.getContext(), false);
                         g.N = linearLayout;
                         g.show();

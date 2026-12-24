@@ -8,7 +8,7 @@ public final class xxb extends us5 {
 
     public xxb(String str, String str2, gk9 gk9Var) {
         super(str);
-        uaf.f(!gk9Var.isEmpty());
+        vaf.f(!gk9Var.isEmpty());
         this.b = str2;
         lv5 q = lv5.q(gk9Var);
         this.c = q;
@@ -278,7 +278,7 @@ public final class xxb extends us5 {
                     v07Var.t = Integer.valueOf(Integer.parseInt((String) lv5Var.get(0)));
                     return;
                 case '\f':
-                    Integer f = o4f.f((String) lv5Var.get(0));
+                    Integer f = p4f.f((String) lv5Var.get(0));
                     if (f == null) {
                         v07Var.F = (CharSequence) lv5Var.get(0);
                         return;

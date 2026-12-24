@@ -120,7 +120,7 @@ public abstract class dr7 extends FrameLayout {
         zaVar.setClipToPadding(false);
         zaVar.setClipChildren(false);
         zaVar.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
-        addView(zaVar, n6f.e(-2, 120, 85));
+        addView(zaVar, o6f.e(-2, 120, 85));
         zaVar.H1(true);
         zaVar.M1(new vpc() {
             @Override

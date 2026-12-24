@@ -346,7 +346,7 @@ public class wb1 extends e {
             cameraView.setUseMaxPreview(true);
             this.d.setOptimizeForBarcode(true);
             this.d.setDelegate(new mh0(this, (byte) 27));
-            ((ViewGroup) this.fragmentView).addView(this.d, 0, n6f.c(-1.0f, -1));
+            ((ViewGroup) this.fragmentView).addView(this.d, 0, o6f.c(-1.0f, -1));
             if (this.Y == 0 && (textView = this.h) != null) {
                 this.d.addView(textView);
             }

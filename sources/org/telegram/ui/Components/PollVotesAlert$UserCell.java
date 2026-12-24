@@ -39,7 +39,7 @@ public class PollVotesAlert$UserCell extends LinearLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(18.0f));
-        addView(mf0Var, n6f.t(34, 34, 16, 0, 0, 11, 0));
+        addView(mf0Var, o6f.t(34, 34, 16, 0, 0, 11, 0));
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
         int i = p0c.d5;
@@ -47,17 +47,17 @@ public class PollVotesAlert$UserCell extends LinearLayout implements h0c {
         xxaVar.setTypeface(bm.o());
         xxaVar.setTextSize(16);
         xxaVar.setGravity((wi6.a0 ? 5 : 3) | 16);
-        addView(xxaVar, n6f.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
+        addView(xxaVar, o6f.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.c = textView;
         r1c.X(textView, p0c.l5, null);
         textView.setTextSize(1, 13.0f);
-        addView(textView, n6f.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
+        addView(textView, o6f.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         r1c.X(textView2, i, null);
         textView2.setTextSize(1, 13.0f);
-        addView(textView2, n6f.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
+        addView(textView2, o6f.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
         this.f = new vdb(20, xxaVar);
     }
 

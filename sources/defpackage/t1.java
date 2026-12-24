@@ -102,15 +102,15 @@ public abstract class t1 extends FrameLayout implements h0c {
         textView.setGravity(i);
         textView.setImportantForAccessibility(2);
         textView.setFocusable(false);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 18.0f, 0.0f, 18.0f, 10.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 18.0f, 0.0f, 18.0f, 10.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.s = frameLayout2;
         Drawable e = o40.e(context, 2131231233);
         int i2 = p0c.X5;
         r1c.x(this, e, i2, k0cVar, PorterDuff.Mode.SRC_ATOP);
         frameLayout2.setBackground(e);
-        addView(frameLayout2, n6f.d(-1, 12.0f, 87, 16.0f, 0.0f, 16.0f, 0.0f));
-        addView(frameLayout, n6f.e(-1, -1, 55));
+        addView(frameLayout2, o6f.d(-1, 12.0f, 87, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(frameLayout, o6f.e(-1, -1, 55));
         ?? textView2 = new TextView(context);
         textView2.a = false;
         this.n = textView2;
@@ -129,8 +129,8 @@ public abstract class t1 extends FrameLayout implements h0c {
         r1c.x(this, e2, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
         frameLayout3.setBackground(e2);
         frameLayout3.setPadding(bm.M(4.0f) + frameLayout3.getPaddingLeft(), bm.M(1.0f), 0, bm.M(3.0f));
-        frameLayout3.addView((View) textView2, n6f.c(-2.0f, -2));
-        addView(frameLayout3, n6f.d(-2, -2.0f, 85, 18.0f - (frameLayout3.getPaddingLeft() / bm.p), 0.0f, 18.0f - (frameLayout3.getPaddingRight() / bm.p), 6.0f));
+        frameLayout3.addView((View) textView2, o6f.c(-2.0f, -2));
+        addView(frameLayout3, o6f.d(-2, -2.0f, 85, 18.0f - (frameLayout3.getPaddingLeft() / bm.p), 0.0f, 18.0f - (frameLayout3.getPaddingRight() / bm.p), 6.0f));
         paint.setColor(p0c.u0(i2, k0cVar));
         setWillNotDraw(false);
     }

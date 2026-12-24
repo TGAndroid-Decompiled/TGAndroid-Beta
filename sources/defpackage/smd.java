@@ -21,7 +21,7 @@ public final class smd extends hid {
     }
 
     public final void T() {
-        if (sgf.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
+        if (tgf.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
             return;
         }
         throw new SecurityException(ho4.n(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
@@ -40,7 +40,7 @@ public final class smd extends hid {
                     return false;
                 }
                 and.b(parcel);
-                nef.a((Status) and.a(parcel, Status.CREATOR), (si0) and.a(parcel, si0.CREATOR), (TaskCompletionSource) obj);
+                oef.a((Status) and.a(parcel, Status.CREATOR), (si0) and.a(parcel, si0.CREATOR), (TaskCompletionSource) obj);
                 return true;
             default:
                 RevocationBoundService revocationBoundService = (RevocationBoundService) obj;
@@ -81,7 +81,7 @@ public final class smd extends hid {
                             if (e3 == null) {
                                 vi0 vi0Var = xmd.c;
                                 Status status = new Status(4, null, null, null);
-                                raf.a("Status code must not be SUCCESS", !status.b());
+                                saf.a("Status code must not be SUCCESS", !status.b());
                                 basePendingResult = new qld(status);
                                 basePendingResult.a(status);
                             } else {

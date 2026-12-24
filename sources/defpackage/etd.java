@@ -13,7 +13,7 @@ public final class etd extends gtd {
 
     @Override
     public final Object get(int i) {
-        cmf.a(i, this.n);
+        dmf.a(i, this.n);
         return this.r.get(i + this.h);
     }
 
@@ -34,7 +34,7 @@ public final class etd extends gtd {
 
     @Override
     public final gtd subList(int i, int i2) {
-        cmf.b(i, i2, this.n);
+        dmf.b(i, i2, this.n);
         int i3 = this.h;
         return this.r.subList(i + i3, i2 + i3);
     }

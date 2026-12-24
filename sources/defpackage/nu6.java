@@ -342,7 +342,7 @@ public abstract class nu6 extends ei0 {
         int i2;
         int i3;
         byte b;
-        uaf.p(!this.K0);
+        vaf.p(!this.K0);
         ji0 ji0Var2 = this.P;
         if (ji0Var2.i()) {
             ByteBuffer byteBuffer = ji0Var2.c;
@@ -369,7 +369,7 @@ public abstract class nu6 extends ei0 {
         boolean z = this.y0;
         ic3 ic3Var = this.O;
         if (z) {
-            uaf.p(ji0Var.h(ic3Var));
+            vaf.p(ji0Var.h(ic3Var));
             this.y0 = false;
         }
         if (this.z0) {
@@ -385,7 +385,7 @@ public abstract class nu6 extends ei0 {
                 return true;
             }
         }
-        uaf.p(!this.J0);
+        vaf.p(!this.J0);
         fn4 fn4Var = this.c;
         fn4Var.k();
         ic3Var.clear();
@@ -467,7 +467,7 @@ public abstract class nu6 extends ei0 {
                                     if (bArr != null) {
                                         g18.d(byteBuffer3, 0L, 0, 1, true);
                                         i3 = limit;
-                                        byteBuffer3.put(wgf.a(bArr.length));
+                                        byteBuffer3.put(xgf.a(bArr.length));
                                         byteBuffer3.put(bArr);
                                         i2 = position;
                                         byteBuffer3.putInt(22, spc.p(byteBuffer3.arrayOffset(), bArr.length + 28, 0, byteBuffer3.array()));
@@ -488,7 +488,7 @@ public abstract class nu6 extends ei0 {
                                 } else {
                                     b = 0;
                                 }
-                                int b3 = g18Var.c + ((int) ((u9f.b(b2, b) * 48000) / 1000000));
+                                int b3 = g18Var.c + ((int) ((v9f.b(b2, b) * 48000) / 1000000));
                                 g18Var.c = b3;
                                 g18.d(byteBuffer3, b3, g18Var.b, i8, false);
                                 for (int i10 = 0; i10 < i8; i10++) {

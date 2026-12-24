@@ -42,7 +42,7 @@ public final class e79 implements h17, bb4, sh6, wh6, q3a {
     public boolean b0;
     public final qu3 c;
     public int c0;
-    public final klf d;
+    public final llf d;
     public final ArrayList d0;
     public final kq e;
     public boolean e0;
@@ -71,13 +71,13 @@ public final class e79 implements h17, bb4, sh6, wh6, q3a {
         m0 = new is4(hs4Var);
     }
 
-    public e79(Uri uri, x93 x93Var, b57 b57Var, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, g79 g79Var, ue3 ue3Var, String str, int i, is4 is4Var, long j, ok9 ok9Var) {
+    public e79(Uri uri, x93 x93Var, b57 b57Var, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, g79 g79Var, ue3 ue3Var, String str, int i, is4 is4Var, long j, ok9 ok9Var) {
         b57 b57Var2;
         this.a = uri;
         this.b = x93Var;
         this.c = qu3Var;
         this.f = nu3Var;
-        this.d = klfVar;
+        this.d = llfVar;
         this.e = kqVar;
         this.h = g79Var;
         this.n = ue3Var;
@@ -163,7 +163,7 @@ public final class e79 implements h17, bb4, sh6, wh6, q3a {
     public final void C() {
         b79 b79Var = new b79(this, this.a, this.b, this.E, this, this.F);
         if (this.P) {
-            uaf.p(r());
+            vaf.p(r());
             long j = this.X;
             if (j == Long.MIN_VALUE) {
                 j = this.U;
@@ -328,16 +328,16 @@ public final class e79 implements h17, bb4, sh6, wh6, q3a {
                     ta7 ta7Var = (ta7) t3aVar;
                     arrayList.remove(ta7Var);
                     int i5 = ta7Var.a.a;
-                    uaf.p(zArr4[i5]);
+                    vaf.p(zArr4[i5]);
                     this.c0--;
                     zArr4[i5] = false;
                     int i6 = ta7Var.b.a;
-                    uaf.p(zArr4[i6]);
+                    vaf.p(zArr4[i6]);
                     this.c0--;
                     zArr4[i6] = false;
                 } else {
                     int i7 = ((c79) t3aVar).a;
-                    uaf.p(zArr4[i7]);
+                    vaf.p(zArr4[i7]);
                     this.c0--;
                     zArr4[i7] = false;
                 }
@@ -359,15 +359,15 @@ public final class e79 implements h17, bb4, sh6, wh6, q3a {
                 } else {
                     z4 = i2;
                 }
-                uaf.p(z4);
+                vaf.p(z4);
                 if (aa4Var.j(i2) == 0) {
                     z5 = z;
                 } else {
                     z5 = i2;
                 }
-                uaf.p(z5);
+                vaf.p(z5);
                 int b = tecVar2.b(aa4Var.c());
-                uaf.p(!zArr4[b]);
+                vaf.p(!zArr4[b]);
                 boolean z8 = z;
                 this.c0++;
                 zArr4[b] = z8;
@@ -378,7 +378,7 @@ public final class e79 implements h17, bb4, sh6, wh6, q3a {
                     int i10 = i9;
                     while (i10 < tecVar2.a) {
                         if (bn2.e(tecVar2.a(i10).d[i9])) {
-                            uaf.p(!zArr4[i10]);
+                            vaf.p(!zArr4[i10]);
                             this.c0++;
                             zArr4[i10] = z8;
                             zArr3 = zArr4;
@@ -493,7 +493,7 @@ public final class e79 implements h17, bb4, sh6, wh6, q3a {
     }
 
     public final void f() {
-        uaf.p(this.P);
+        vaf.p(this.P);
         this.S.getClass();
         this.T.getClass();
     }

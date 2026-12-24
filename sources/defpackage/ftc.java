@@ -97,7 +97,7 @@ public final class ftc {
                     if (wn8Var != null) {
                         i = mn8Var.indexOfChild(wn8Var);
                     }
-                    mn8Var.addView(w78Var2, i, n6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
+                    mn8Var.addView(w78Var2, i, o6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
                 }
             } else {
                 w78 w78Var3 = new w78(photoViewer.f0.getContext(), (byte) 1);
@@ -126,7 +126,7 @@ public final class ftc {
                 if (wn8Var2 != null) {
                     i = mn8Var2.indexOfChild(wn8Var2);
                 }
-                mn8Var2.addView(w78Var4, i, n6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
+                mn8Var2.addView(w78Var4, i, o6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
             }
             wjb wjbVar2 = this.b;
             this.j = 0.0f;

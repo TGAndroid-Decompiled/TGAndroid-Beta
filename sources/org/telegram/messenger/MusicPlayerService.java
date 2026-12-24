@@ -44,7 +44,7 @@ public class MusicPlayerService extends Service implements tw7 {
     }
 
     public static int b(int i) {
-        if (Build.VERSION.SDK_INT < 31 && aif.b()) {
+        if (Build.VERSION.SDK_INT < 31 && bif.b()) {
             return i & (-100663297);
         }
         return i;

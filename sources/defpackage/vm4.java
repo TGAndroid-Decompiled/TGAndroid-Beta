@@ -144,12 +144,12 @@ public final class vm4 implements vpc {
                                 if (i4 <= 4 && i5 >= 1) {
                                     char c = '\b';
                                     if (i5 <= 8) {
-                                        int d = (int) nhf.d(i4, wrap);
-                                        long d2 = nhf.d(i4, wrap);
-                                        nhf.d(i4, wrap);
-                                        nhf.d(i5, wrap);
+                                        int d = (int) ohf.d(i4, wrap);
+                                        long d2 = ohf.d(i4, wrap);
+                                        ohf.d(i4, wrap);
+                                        ohf.d(i5, wrap);
                                         if (d2 == 1 && d >= 1 && d <= bArr3.length) {
-                                            int d3 = (int) nhf.d(i4, wrap);
+                                            int d3 = (int) ohf.d(i4, wrap);
                                             if ((b2 & 128) != 0) {
                                                 wrap.position((i5 * d) + wrap.position());
                                             }
@@ -171,7 +171,7 @@ public final class vm4 implements vpc {
                                                         int i10 = 0;
                                                         while (i10 < i8) {
                                                             int i11 = i10;
-                                                            iArr[i7][i11] = (int) nhf.d(i4, wrap);
+                                                            iArr[i7][i11] = (int) ohf.d(i4, wrap);
                                                             int i12 = iArr[i7][i11];
                                                             if (i12 > i7 && i12 < d) {
                                                                 i10 = i11 + 1;
@@ -210,18 +210,18 @@ public final class vm4 implements vpc {
                                                         b = b3;
                                                     }
                                                     byte b4 = b;
-                                                    int b5 = nhf.b(bArr4[d3], iArr[d3]);
+                                                    int b5 = ohf.b(bArr4[d3], iArr[d3]);
                                                     if (b5 >= 0) {
                                                         byte[] bArr7 = new byte[35];
-                                                        nhf.c(0, bArr7);
+                                                        ohf.c(0, bArr7);
                                                         for (int i17 = 0; i17 < 267; i17++) {
                                                             int i18 = i17 + 4;
-                                                            if (nhf.a(i18, bArr4[d3])) {
-                                                                nhf.c(i18, bArr7);
+                                                            if (ohf.a(i18, bArr4[d3])) {
+                                                                ohf.c(i18, bArr7);
                                                             }
                                                         }
-                                                        nhf.c(276, bArr7);
-                                                        nhf.c(277, bArr7);
+                                                        ohf.c(276, bArr7);
+                                                        ohf.c(277, bArr7);
                                                         MessageDigest messageDigest2 = MessageDigest.getInstance("SHA-256");
                                                         messageDigest2.update(b4);
                                                         messageDigest2.update((byte) 69);

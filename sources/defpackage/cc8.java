@@ -17,15 +17,15 @@ public final class cc8 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 1, this.a);
-        ucf.k(parcel, 2, this.b, i);
-        ucf.k(parcel, 3, this.c, i);
-        ucf.k(parcel, 4, this.d, i);
-        ucf.l(parcel, 5, this.e);
-        ucf.b(parcel, 6, this.f);
-        ucf.l(parcel, 7, this.h);
-        ucf.b(parcel, 8, this.n);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 1, this.a);
+        vcf.k(parcel, 2, this.b, i);
+        vcf.k(parcel, 3, this.c, i);
+        vcf.k(parcel, 4, this.d, i);
+        vcf.l(parcel, 5, this.e);
+        vcf.b(parcel, 6, this.f);
+        vcf.l(parcel, 7, this.h);
+        vcf.b(parcel, 8, this.n);
+        vcf.s(parcel, r);
     }
 }

@@ -126,12 +126,12 @@ public final class qe4 {
                 Iterator it = fzaVar.e().iterator();
                 if (it.hasNext()) {
                     ((Map.Entry) it.next()).getKey().getClass();
-                    gic.e();
+                    xhc.e();
                     return;
                 }
             } else {
                 fzaVar.d(0).getKey().getClass();
-                gic.e();
+                xhc.e();
                 return;
             }
         }
@@ -163,7 +163,7 @@ public final class qe4 {
             }
             Map.Entry entry = (Map.Entry) it.next();
             if (entry.getKey() != null) {
-                gic.e();
+                xhc.e();
                 return null;
             }
             entry.getValue();
@@ -171,7 +171,7 @@ public final class qe4 {
         }
         Map.Entry d = fzaVar.d(0);
         if (d.getKey() != null) {
-            gic.e();
+            xhc.e();
             return null;
         }
         d.getValue();

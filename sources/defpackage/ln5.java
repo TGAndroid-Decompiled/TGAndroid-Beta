@@ -134,7 +134,7 @@ public final class ln5 extends lmc {
         this.w.e.setVisibility(8);
         this.w.e(false, false);
         this.w.setAnimateLayoutChange(true);
-        ((FrameLayout) this.fragmentView).addView(this.w, n6f.c(-1.0f, -1));
+        ((FrameLayout) this.fragmentView).addView(this.w, o6f.c(-1.0f, -1));
         this.a.setEmptyView(this.w);
         this.a.l(new zq2(this, (byte) 22));
         return this.fragmentView;

@@ -11,7 +11,7 @@ public final class xmd implements Runnable {
     public final xdb b;
 
     public xmd(String str) {
-        raf.f(str);
+        saf.f(str);
         this.a = str;
         this.b = new xdb(null, (byte) 0);
     }

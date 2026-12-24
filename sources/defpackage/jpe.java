@@ -22,7 +22,7 @@ public final class jpe {
         this.c = updVar;
     }
 
-    public final void a(final bnf bnfVar, final int i2) {
+    public final void a(final cnf cnfVar, final int i2) {
         this.f.execute(new Runnable() {
             @Override
             public final void run() {

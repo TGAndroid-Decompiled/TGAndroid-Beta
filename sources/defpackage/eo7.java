@@ -18,9 +18,9 @@ public final class eo7 {
             } else {
                 z = false;
             }
-            raf.j("MlKitContext has not been initialized", z);
+            saf.j("MlKitContext has not been initialized", z);
             eo7Var = c;
-            raf.h(eo7Var);
+            saf.h(eo7Var);
         }
         return eo7Var;
     }
@@ -34,7 +34,7 @@ public final class eo7 {
             } else {
                 z = false;
             }
-            raf.j("MlKitContext is already initialized", z);
+            saf.j("MlKitContext is already initialized", z);
             ?? obj = new Object();
             c = obj;
             Context applicationContext = context.getApplicationContext();
@@ -63,8 +63,8 @@ public final class eo7 {
         } else {
             z = false;
         }
-        raf.j("MlKitContext has been deleted", z);
-        raf.h(this.a);
+        saf.j("MlKitContext has been deleted", z);
+        saf.h(this.a);
         return this.a.b(cls);
     }
 

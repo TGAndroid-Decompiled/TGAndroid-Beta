@@ -1,26 +1,27 @@
 package defpackage;
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
+import android.content.SharedPreferences;
 public abstract class odf {
-    public static int a(int i, int i2, int i3) {
-        return (n2f.m(i) * i2) + i3;
+    public static SharedPreferences a;
+
+    public static void a(int i) {
+        SharedPreferences sharedPreferences = a;
+        if (sharedPreferences != null) {
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            for (String str : a.getAll().keySet()) {
+                if (str.startsWith("confirm_shown_" + i + "_")) {
+                    edit.remove(str);
+                }
+            }
+            edit.apply();
+        }
     }
 
-    public static int b(int i, int i2, int i3, int i4) {
-        return n2f.t(i) + i2 + i3 + i4;
+    public static boolean b(int i, long j) {
+        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
     }
 
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
-        return jxf.o(i) + i2 + i3;
+    public static void c(int i, long j) {
+        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
     }
 }

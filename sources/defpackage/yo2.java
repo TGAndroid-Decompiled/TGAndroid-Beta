@@ -86,9 +86,9 @@ public final class yo2 extends View {
         int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
         float f = width;
-        float a = t7f.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float a = u7f.a(this.d * f, M2, f - M2) + getPaddingLeft();
         float f2 = height;
-        float a2 = t7f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        float a2 = u7f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
         Rect rect = bm.Q;
         Drawable drawable = this.f;
         drawable.getPadding(rect);

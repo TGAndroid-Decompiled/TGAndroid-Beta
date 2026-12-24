@@ -35,7 +35,7 @@ public abstract class td4 extends FrameLayout implements h0c {
         this.c = nu7Var;
         this.f = cm7Var;
         this.h = ViewConfiguration.get(context).getScaledTouchSlop();
-        addView(nu7Var, n6f.c(-1.0f, -1));
+        addView(nu7Var, o6f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.d = frameLayout;
         int M = bm.M(20.0f);
@@ -46,7 +46,7 @@ public abstract class td4 extends FrameLayout implements h0c {
         r4 r4Var = null;
         r1c.j(frameLayout, Z, M2, null, k0cVar);
         frameLayout.setElevation(bm.M(4.0f));
-        addView(frameLayout, n6f.e(40, 40, 49));
+        addView(frameLayout, o6f.e(40, 40, 49));
         ok2 ok2Var = new ok2(context);
         this.e = ok2Var;
         float f = ok2Var.c.getDisplayMetrics().density;
@@ -72,7 +72,7 @@ public abstract class td4 extends FrameLayout implements h0c {
         ok2Var.invalidateSelf();
         ImageView imageView = new ImageView(context);
         imageView.setImageDrawable(ok2Var);
-        frameLayout.addView(imageView, n6f.e(32, 32, 17));
+        frameLayout.addView(imageView, o6f.e(32, 32, 17));
         frameLayout.setImportantForAccessibility(2);
         String M0 = wi6.M0(2131745932, null);
         t64 t64Var = new t64((hu7) this, cm7Var, (byte) 1);

@@ -29,25 +29,25 @@ public class mv8 extends FrameLayout {
         xxaVar.setTypeface(bm.o());
         xxaVar.setTextSize(15);
         r1c.W(xxaVar, p0c.A6, k0cVar);
-        linearLayout.addView(xxaVar, n6f.o(-1, -2));
+        linearLayout.addView(xxaVar, o6f.o(-1, -2));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 14.0f);
         r1c.X(textView, p0c.s6, k0cVar);
         textView.setLineSpacing(bm.M(2.0f), 1.0f);
-        linearLayout.addView(textView, n6f.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
-        addView(linearLayout, n6f.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
+        linearLayout.addView(textView, o6f.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
+        addView(linearLayout, o6f.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
         imageView.setScaleType(scaleType);
-        addView(imageView, n6f.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.d = imageView2;
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(2131232073);
         r1c.s(imageView2, p0c.G6, k0cVar, PorterDuff.Mode.SRC_ATOP);
-        addView(imageView2, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        addView(imageView2, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
     public final void a(iw8 iw8Var, boolean z) {

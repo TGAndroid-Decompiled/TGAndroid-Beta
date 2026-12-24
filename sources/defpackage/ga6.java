@@ -64,7 +64,7 @@ public abstract class ga6 {
 
     public Activity getActivity() {
         Activity e = this.mLifecycleFragment.e();
-        raf.h(e);
+        saf.h(e);
         return e;
     }
 

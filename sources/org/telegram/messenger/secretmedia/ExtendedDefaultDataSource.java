@@ -108,7 +108,7 @@ public final class ExtendedDefaultDataSource implements x93 {
             } catch (ClassNotFoundException unused) {
                 Log.w("ExtendedDefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
             } catch (Exception e) {
-                gic.h("Error instantiating RTMP extension", e);
+                xhc.h("Error instantiating RTMP extension", e);
                 return null;
             }
             x93 x93Var3 = this.rtmpDataSource;
@@ -188,7 +188,7 @@ public final class ExtendedDefaultDataSource implements x93 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         Uri uri = da3Var.a;
         if ("mtproto".equals(uri.getScheme())) {
             uri = this.mtprotoUris.get(Long.parseLong(da3Var.a.toString().substring(8)));

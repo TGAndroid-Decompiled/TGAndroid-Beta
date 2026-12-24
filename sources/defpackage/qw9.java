@@ -56,7 +56,7 @@ public final class qw9 extends sp9 implements h0c, pyb {
         lt9Var.setClipChildren(false);
         lt9Var.setClipToPadding(false);
         lt9Var.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
-        addView(lt9Var, n6f.d(-1, -2.0f, 51, 0.0f, 6.0f, 0.0f, 0.0f));
+        addView(lt9Var, o6f.d(-1, -2.0f, 51, 0.0f, 6.0f, 0.0f, 0.0f));
         sw9 sw9Var = new sw9(context, k0cVar);
         this.w = sw9Var;
         pw9 pw9Var = new pw9(this, context);
@@ -456,7 +456,7 @@ public final class qw9 extends sp9 implements h0c, pyb {
         int i5;
         int i6 = i3 - i;
         int i7 = this.c;
-        int d = lcf.d(this.a);
+        int d = mcf.d(this.a);
         if (!this.E) {
             d = i7;
             i7 = d;
@@ -483,7 +483,7 @@ public final class qw9 extends sp9 implements h0c, pyb {
         int i5;
         int size = View.MeasureSpec.getSize(i);
         int i6 = 0;
-        int max = Math.max(0, (size - this.c) - lcf.d(this.a));
+        int max = Math.max(0, (size - this.c) - mcf.d(this.a));
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, max - (bm.M(16.0f) << 1)), 1073741824);
         wq9 wq9Var = this.r;
         wq9Var.measure(makeMeasureSpec, 0);

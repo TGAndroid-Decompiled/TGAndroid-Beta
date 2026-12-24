@@ -674,7 +674,7 @@ public class EditTextBoldCursor extends ex3 {
     }
 
     public void setHandlesColor(int i) {
-        if (Build.VERSION.SDK_INT >= 29 && !aif.b() && this.y1 != i) {
+        if (Build.VERSION.SDK_INT >= 29 && !bif.b() && this.y1 != i) {
             this.y1 = i;
             this.x1 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
             A(this.u1, false);

@@ -27,7 +27,7 @@ public final class g4c implements nn7 {
     }
 
     public final int hashCode() {
-        return l7f.b(this.a) + 527;
+        return m7f.b(this.a) + 527;
     }
 
     public final String toString() {

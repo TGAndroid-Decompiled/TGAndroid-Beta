@@ -20,13 +20,13 @@ public abstract class y6a extends FrameLayout implements h0c {
         View view = new View(context);
         this.a = view;
         view.setBackgroundDrawable(p0c.Z(bm.M(18.0f), p0c.u0(p0c.I5, k0cVar)));
-        addView(view, n6f.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
+        addView(view, o6f.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
         ImageView imageView = new ImageView(context);
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(2131232768);
         r1c.s(imageView, p0c.K5, k0cVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, n6f.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.b = imageView2;
         imageView2.setScaleType(scaleType);
@@ -37,7 +37,7 @@ public abstract class y6a extends FrameLayout implements h0c {
         imageView2.setScaleX(0.1f);
         imageView2.setScaleY(0.1f);
         imageView2.setAlpha(0.0f);
-        addView(imageView2, n6f.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
+        addView(imageView2, o6f.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
         imageView2.setOnClickListener(new aw8(this, (byte) 20));
         cu0 cu0Var = new cu0(this, context);
         this.d = cu0Var;
@@ -49,13 +49,13 @@ public abstract class y6a extends FrameLayout implements h0c {
         cu0Var.setMaxLines(1);
         cu0Var.setLines(1);
         cu0Var.setSingleLine(true);
-        cu0Var.setGravity(n6f.y() | 16);
+        cu0Var.setGravity(o6f.y() | 16);
         cu0Var.setImeOptions(268435459);
         r1c.l(cu0Var, 30, p0c.vi, k0cVar);
         cu0Var.setCursorSize(bm.M(20.0f));
         cu0Var.setCursorWidth(1.5f);
         float f2 = f + 2.0f;
-        addView(cu0Var, n6f.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
+        addView(cu0Var, o6f.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
         cu0Var.addTextChangedListener(new fn6(this, (byte) 10));
         cu0Var.setOnEditorActionListener(new t6(this, (byte) 23));
     }

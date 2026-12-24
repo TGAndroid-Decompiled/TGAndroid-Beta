@@ -29,40 +29,40 @@ public final class fhb implements Runnable {
     }
 
     private final void a() {
-        aic aicVar = (aic) this.c;
+        bic bicVar = (bic) this.c;
         long j = this.b;
         vhc vhcVar = (vhc) this.d;
-        synchronized (aicVar) {
-            ArrayList arrayList = (ArrayList) aicVar.J.get(Long.valueOf(j));
+        synchronized (bicVar) {
+            ArrayList arrayList = (ArrayList) bicVar.J.get(Long.valueOf(j));
             if (arrayList != null) {
                 arrayList.remove(vhcVar);
                 if (arrayList.isEmpty()) {
-                    aicVar.J.remove(Long.valueOf(j));
+                    bicVar.J.remove(Long.valueOf(j));
                 }
             }
         }
         TLMethod_messages_translateRichMessage tLMethod_messages_translateRichMessage = new TLMethod_messages_translateRichMessage();
         tLMethod_messages_translateRichMessage.flags |= 1;
-        tLMethod_messages_translateRichMessage.peer = aicVar.getMessagesController().l1(j);
+        tLMethod_messages_translateRichMessage.peer = bicVar.getMessagesController().l1(j);
         tLMethod_messages_translateRichMessage.id = vhcVar.b;
-        tLMethod_messages_translateRichMessage.to_lang = aic.E(vhcVar.d);
-        int sendRequest = aicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateRichMessage, new ig7(aicVar, vhcVar, j, (byte) 21));
-        synchronized (aicVar) {
+        tLMethod_messages_translateRichMessage.to_lang = bic.E(vhcVar.d);
+        int sendRequest = bicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateRichMessage, new ig7(bicVar, vhcVar, j, (byte) 21));
+        synchronized (bicVar) {
             vhcVar.f = sendRequest;
         }
     }
 
     private final void b() {
         int size;
-        aic aicVar = (aic) this.c;
+        bic bicVar = (bic) this.c;
         long j = this.b;
         uhc uhcVar = (uhc) this.d;
-        synchronized (aicVar) {
-            ArrayList arrayList = (ArrayList) aicVar.F.get(Long.valueOf(j));
+        synchronized (bicVar) {
+            ArrayList arrayList = (ArrayList) bicVar.F.get(Long.valueOf(j));
             if (arrayList != null) {
                 arrayList.remove(uhcVar);
                 if (arrayList.isEmpty()) {
-                    aicVar.F.remove(Long.valueOf(j));
+                    bicVar.F.remove(Long.valueOf(j));
                 }
             }
         }
@@ -75,20 +75,20 @@ public final class fhb implements Runnable {
             Object obj = arrayList2.get(i);
             i++;
             Pair pair = (Pair) obj;
-            xhc xhcVar = (xhc) pair.first;
-            xhc xhcVar2 = (xhc) pair.second;
-            TLRPC.TL_textWithEntities tL_textWithEntities = xhcVar.a;
-            if (tL_textWithEntities != null && (xhcVar2 == null || xhcVar2.a == null)) {
+            yhc yhcVar = (yhc) pair.first;
+            yhc yhcVar2 = (yhc) pair.second;
+            TLRPC.TL_textWithEntities tL_textWithEntities = yhcVar.a;
+            if (tL_textWithEntities != null && (yhcVar2 == null || yhcVar2.a == null)) {
                 tLMethod_messages_translateText.text.add(tL_textWithEntities);
             }
-            int size3 = xhcVar.b.size();
-            if (xhcVar2 == null) {
+            int size3 = yhcVar.b.size();
+            if (yhcVar2 == null) {
                 size = 0;
             } else {
-                size = xhcVar2.b.size();
+                size = yhcVar2.b.size();
             }
             if (size3 != size) {
-                ArrayList arrayList3 = xhcVar.b;
+                ArrayList arrayList3 = yhcVar.b;
                 int size4 = arrayList3.size();
                 int i2 = 0;
                 while (i2 < size4) {
@@ -97,14 +97,14 @@ public final class fhb implements Runnable {
                     tLMethod_messages_translateText.text.add(((TLRPC.PollAnswer) obj2).text);
                 }
             }
-            TLRPC.TL_textWithEntities tL_textWithEntities2 = xhcVar.c;
-            if (tL_textWithEntities2 != null && (xhcVar2 == null || xhcVar2.c == null)) {
+            TLRPC.TL_textWithEntities tL_textWithEntities2 = yhcVar.c;
+            if (tL_textWithEntities2 != null && (yhcVar2 == null || yhcVar2.c == null)) {
                 tLMethod_messages_translateText.text.add(tL_textWithEntities2);
             }
         }
-        tLMethod_messages_translateText.to_lang = aic.E(uhcVar.e);
-        int sendRequest = aicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new ig7(aicVar, uhcVar, j, (byte) 20));
-        synchronized (aicVar) {
+        tLMethod_messages_translateText.to_lang = bic.E(uhcVar.e);
+        int sendRequest = bicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new ig7(bicVar, uhcVar, j, (byte) 20));
+        synchronized (bicVar) {
             uhcVar.h = sendRequest;
         }
     }

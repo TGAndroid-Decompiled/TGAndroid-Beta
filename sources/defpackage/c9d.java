@@ -18,17 +18,17 @@ public final class c9d extends FrameLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(10.0f));
-        addView(mf0Var, n6f.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 16.0f);
-        TextView j = nu9.j(linearLayout, textView, n6f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
         this.d = j;
         j.setTextSize(1, 14.0f);
-        linearLayout.addView(j, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(j, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         updateColors();
     }
 

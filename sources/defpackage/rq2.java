@@ -76,14 +76,14 @@ public final class rq2 extends e implements nb4 {
         pmcVar2.z1();
         this.d.l(new y(this, (byte) 29));
         this.actionBar.setAdaptiveBackground(this.d);
-        this.c.addView(this.d, n6f.c(-1.0f, -1));
+        this.c.addView(this.d, o6f.c(-1.0f, -1));
         j02 j02Var = new j02(context);
         this.e = j02Var;
         j02Var.setupColorKey(i);
         this.e.setFadeZoneBottom(bm.M(72.0f));
         this.e.setFadeHeightBottom(bm.M(24.0f));
-        this.c.addView(this.e, n6f.g());
-        this.c.addView(this.actionBar, n6f.e(-1, -2, 48));
+        this.c.addView(this.e, o6f.g());
+        this.c.addView(this.actionBar, o6f.e(-1, -2, 48));
         LinearLayout linearLayout = new LinearLayout(context);
         this.f = linearLayout;
         linearLayout.setOrientation(0);
@@ -118,7 +118,7 @@ public final class rq2 extends e implements nb4 {
                 }
             }
         });
-        this.f.addView(this.n, n6f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+        this.f.addView(this.n, o6f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
         l61 l61Var3 = new l61(this.resourceProvider, context, true);
         this.h = l61Var3;
         l61Var3.setText(wi6.M0(2131751858, null));
@@ -144,15 +144,15 @@ public final class rq2 extends e implements nb4 {
                 }
             }
         });
-        this.f.addView(this.h, n6f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
-        this.c.addView(this.f, n6f.e(-1, -2, 80));
+        this.f.addView(this.h, o6f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+        this.c.addView(this.f, o6f.e(-1, -2, 80));
         teb tebVar = new teb(getParentActivity(), null, 16, this.resourceProvider);
         this.r = tebVar;
         tebVar.d.setText(wi6.M0(2131747822, null));
         this.r.e.setText(wi6.M0(2131747821, null));
         this.r.setAnimateLayoutChange(true);
         this.r.setVisibility(8);
-        this.c.addView(this.r, n6f.e(-2, -2, 17));
+        this.c.addView(this.r, o6f.e(-2, -2, 17));
         TLRPC.ChatFull chatFull = this.s;
         if (chatFull != null && chatFull.requests_pending != 0) {
             z = false;

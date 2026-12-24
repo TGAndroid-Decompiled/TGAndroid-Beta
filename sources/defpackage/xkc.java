@@ -33,7 +33,7 @@ public abstract class xkc {
 
     public View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
         o5 o5Var = new o5(i, k0cVar, context);
-        o5Var.setLayoutParams(n6f.c(-2.0f, -1));
+        o5Var.setLayoutParams(o6f.c(-2.0f, -1));
         return o5Var;
     }
 

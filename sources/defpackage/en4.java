@@ -158,7 +158,7 @@ public final class en4 implements v79, u9, sq5, jpa, di8, n78, p9a, ml2, ytc, aw
 
     public final b75 E() {
         r66 r66Var = (r66) this.b;
-        raf.j("no included points", !Double.isNaN(r66Var.d));
+        saf.j("no included points", !Double.isNaN(r66Var.d));
         LatLngBounds latLngBounds = new LatLngBounds(new LatLng(r66Var.b, r66Var.d), new LatLng(r66Var.c, r66Var.e));
         ?? obj = new Object();
         obj.a = latLngBounds;
@@ -1450,7 +1450,7 @@ public final class en4 implements v79, u9, sq5, jpa, di8, n78, p9a, ml2, ytc, aw
         vf6 vf6Var = tf6Var.E;
         int round = Math.round(f * 100.0f);
         if (round != nf6.c()) {
-            nf6.g = t7f.b(round, 0, 100);
+            nf6.g = u7f.b(round, 0, 100);
             nf6.k();
             nf6.d(false);
             vf6Var.d0();

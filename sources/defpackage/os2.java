@@ -37,7 +37,7 @@ public final class os2 {
         HashSet hashSet3 = new HashSet();
         hashSet.add(kb9.a(cls));
         for (Class cls2 : clsArr) {
-            vaf.a(cls2, "Null interface");
+            waf.a(cls2, "Null interface");
             hashSet.add(kb9.a(cls2));
         }
         return new os2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new ms2(obj, (byte) 0), hashSet3);

@@ -47,20 +47,20 @@ public abstract class vn3 extends LinearLayout implements tw7 {
             }
         });
         a();
-        linearLayout.addView(mf0Var, n6f.r(130, 130, 49));
+        linearLayout.addView(mf0Var, o6f.r(130, 130, 49));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setGravity(17);
         textView.setTextSize(1, 18.0f);
         r1c.X(textView, p0c.A6, null);
         textView.setTypeface(bm.o());
-        linearLayout.addView(textView, n6f.t(-1, -2, 49, 0, 6, 0, 0));
+        linearLayout.addView(textView, o6f.t(-1, -2, 49, 0, 6, 0, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setGravity(17);
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.s6, null);
-        linearLayout.addView(textView2, n6f.t(-1, -2, 49, 0, 7, 0, 0));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 49, 0, 7, 0, 0));
         TextView textView3 = new TextView(context);
         this.e = textView3;
         textView3.setGravity(17);
@@ -84,8 +84,8 @@ public abstract class vn3 extends LinearLayout implements tw7 {
                 }
             }
         });
-        linearLayout.addView(textView3, n6f.t(-1, -2, 49, 0, 18, 0, 0));
-        addView((View) linearLayout, n6f.o(-1, -2));
+        linearLayout.addView(textView3, o6f.t(-1, -2, 49, 0, 18, 0, 0));
+        addView((View) linearLayout, o6f.o(-1, -2));
         set(null);
     }
 

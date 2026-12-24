@@ -59,7 +59,7 @@ public final class y8b {
         w.o = ilaVar2;
         w.m = false;
         w.g = P;
-        z31Var.addView((View) u31Var, n6f.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        z31Var.addView((View) u31Var, o6f.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
         z31Var.e.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(30.0f), bm.M(8.0f));
         v31Var.setButton(z31Var);
         b41 b = j41.b0(zv1Var).b(v31Var, -1);

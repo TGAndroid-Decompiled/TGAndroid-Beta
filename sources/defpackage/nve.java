@@ -39,7 +39,7 @@ public final class nve extends c4 {
             }
             return jSONObject;
         } catch (JSONException e) {
-            gic.h("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            xhc.h("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
             return null;
         }
     }
@@ -47,7 +47,7 @@ public final class nve extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof nve) {
             nve nveVar = (nve) obj;
-            if (this.a == nveVar.a && o9f.a(this.b, nveVar.b)) {
+            if (this.a == nveVar.a && p9f.a(this.b, nveVar.b)) {
                 return true;
             }
             return false;
@@ -66,8 +66,8 @@ public final class nve extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         byte[] p;
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
         ste steVar = this.b;
         if (steVar == null) {
@@ -75,7 +75,7 @@ public final class nve extends c4 {
         } else {
             p = steVar.p();
         }
-        ucf.c(parcel, 2, p);
-        ucf.s(parcel, r);
+        vcf.c(parcel, 2, p);
+        vcf.s(parcel, r);
     }
 }

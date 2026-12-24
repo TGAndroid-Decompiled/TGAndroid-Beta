@@ -35,7 +35,7 @@ public final class ftf extends xxf {
                 }
                 return new ftf();
             }
-            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", gqf.class, "zzg", jpf.class, "zzh"});
+            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", hqf.class, "zzg", kpf.class, "zzh"});
         }
         return (byte) 1;
     }

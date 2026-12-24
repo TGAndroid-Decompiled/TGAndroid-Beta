@@ -116,13 +116,13 @@ public abstract class pbd extends FrameLayout {
             this.n[i] = new Paint(1);
         }
         FrameLayout frameLayout = new FrameLayout(activity);
-        addView(frameLayout, n6f.e(-1, 56, 87));
+        addView(frameLayout, o6f.e(-1, 56, 87));
         FrameLayout frameLayout2 = new FrameLayout(activity);
-        addView(frameLayout2, n6f.e(-1, 56, 87));
+        addView(frameLayout2, o6f.e(-1, 56, 87));
         u1 u1Var = new u1((byte) 12, activity, false);
         this.I = u1Var;
         u1Var.setOrientation(0);
-        addView(u1Var, n6f.e(-2, 56, 83));
+        addView(u1Var, o6f.e(-2, 56, 83));
         ImageView imageView = new ImageView(activity);
         this.M = imageView;
         imageView.setContentDescription(wi6.M0(2131754874, null));
@@ -136,11 +136,11 @@ public abstract class pbd extends FrameLayout {
         tx9 d0 = p0c.d0(1090519039, 1, -1);
         this.O = d0;
         imageView.setBackground(d0);
-        u1Var.addView(imageView, n6f.o(54, 56));
+        u1Var.addView(imageView, o6f.o(54, 56));
         u1 u1Var2 = new u1((byte) 13, activity, false);
         this.J = u1Var2;
         u1Var2.setOrientation(0);
-        addView(u1Var2, n6f.e(-2, 56, 85));
+        addView(u1Var2, o6f.e(-2, 56, 85));
         ImageView imageView2 = new ImageView(activity);
         this.P = imageView2;
         imageView2.setScaleType(scaleType);
@@ -151,7 +151,7 @@ public abstract class pbd extends FrameLayout {
         tx9 d02 = p0c.d0(1090519039, 1, -1);
         this.R = d02;
         imageView2.setBackground(d02);
-        u1Var2.addView(imageView2, n6f.o(54, 56));
+        u1Var2.addView(imageView2, o6f.o(54, 56));
         ImageView imageView3 = new ImageView(activity);
         this.S = imageView3;
         imageView3.setScaleType(scaleType);
@@ -261,7 +261,7 @@ public abstract class pbd extends FrameLayout {
         this.T = d03;
         imageView3.setBackground(d03);
         imageView3.setContentDescription(wi6.M0(2131754834, "AccDescrMoreOptions"));
-        u1Var2.addView(imageView3, n6f.o(54, 56));
+        u1Var2.addView(imageView3, o6f.o(54, 56));
         cu0 cu0Var = new cu0(activity, (byte) 6);
         this.W = cu0Var;
         cu0Var.setVisibility(8);
@@ -302,7 +302,7 @@ public abstract class pbd extends FrameLayout {
             }
         });
         cu0Var.addTextChangedListener(new t8d(tuVar, (byte) 2));
-        frameLayout.addView(cu0Var, n6f.e(-1, -1, 119));
+        frameLayout.addView(cu0Var, o6f.e(-1, -1, 119));
         cu0 cu0Var2 = new cu0(activity, (byte) 7);
         this.c0 = cu0Var2;
         cu0Var2.setVisibility(8);
@@ -340,7 +340,7 @@ public abstract class pbd extends FrameLayout {
                 }
             }
         });
-        frameLayout2.addView(cu0Var2, n6f.d(-1, -1.0f, 119, 48.0f, 0.0f, 12.0f, 0.0f));
+        frameLayout2.addView(cu0Var2, o6f.d(-1, -1.0f, 119, 48.0f, 0.0f, 12.0f, 0.0f));
         ImageView imageView4 = new ImageView(activity);
         this.K = imageView4;
         imageView4.setScaleType(scaleType);
@@ -450,12 +450,12 @@ public abstract class pbd extends FrameLayout {
                 }
             }
         });
-        addView(imageView4, n6f.e(54, 56, 85));
+        addView(imageView4, o6f.e(54, 56, 85));
         sb6 sb6Var = new sb6(activity);
         this.e0 = sb6Var;
         sb6Var.setPivotX(0.0f);
         sb6Var.setPivotY(bm.M(2.0f));
-        addView(sb6Var, n6f.e(-1, 2, 87));
+        addView(sb6Var, o6f.e(-1, 2, 87));
         setWillNotDraw(false);
         this.b[0] = new wg0(tuVar);
         this.b[1] = new wg0(tuVar);

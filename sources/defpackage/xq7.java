@@ -42,7 +42,7 @@ public final class xq7 extends r3 {
 
     @Override
     public final Collection i(Object obj) {
-        return e7f.b((List) this.e.i(obj), new ls6(this.f, obj));
+        return f7f.b((List) this.e.i(obj), new ls6(this.f, obj));
     }
 
     @Override

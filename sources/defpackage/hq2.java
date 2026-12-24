@@ -52,8 +52,8 @@ public final class hq2 extends sz0 {
         spannableStringBuilder.append((CharSequence) wi6.M0(i2, null));
         r1c.X(textView, i4, this.H0);
         textView.setText(spannableStringBuilder);
-        this.b.addView(l61Var2, n6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(70.0f) + bm.n));
-        this.b.addView(l61Var, n6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
+        this.b.addView(l61Var2, o6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(70.0f) + bm.n));
+        this.b.addView(l61Var, o6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
         this.P1.O(false);
     }
 

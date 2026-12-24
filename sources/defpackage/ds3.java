@@ -63,7 +63,7 @@ public abstract class ds3 extends jwb {
             if (f26Var != null && !f26Var.isActive()) {
                 CancellationException cancellationException = f26Var.getCancellationException();
                 c(cancellationException);
-                oz2Var.resumeWith(icf.a(cancellationException));
+                oz2Var.resumeWith(jcf.a(cancellationException));
             } else if (f != null) {
                 oz2Var.resumeWith(new ap9(f));
             } else {

@@ -60,7 +60,7 @@ public final class zv extends FrameLayout implements mt3, pyb {
         radialProgress2.d = -1;
         radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
         this.N = ot3.q(((o) up5Var).Y).k();
-        addView(bvVar, n6f.c(-2.0f, -1));
+        addView(bvVar, o6f.c(-2.0f, -1));
         this.n = i;
     }
 

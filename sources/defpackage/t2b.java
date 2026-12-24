@@ -24,7 +24,7 @@ public final class t2b extends c65 implements nb4 {
         while (true) {
             b65[] b65VarArr = this.n;
             if (i2 < b65VarArr.length) {
-                this.a.addView(b65VarArr[i2], n6f.l(1.0f, 0, -1));
+                this.a.addView(b65VarArr[i2], o6f.l(1.0f, 0, -1));
                 this.n[i2].setOnClickListener(new w0(this, i2, (byte) 27));
                 i2++;
             } else {

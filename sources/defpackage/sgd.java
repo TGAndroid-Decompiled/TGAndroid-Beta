@@ -75,7 +75,7 @@ public abstract class sgd extends ygd {
             }
             return null;
         }
-        gic.g("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
+        xhc.g("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
         return null;
     }
 
@@ -239,7 +239,7 @@ public abstract class sgd extends ygd {
                 } else {
                     hx5[] hx5VarArr = this.d;
                     if (hx5VarArr != null) {
-                        hx5Var2 = hx5VarArr[thf.a(8)];
+                        hx5Var2 = hx5VarArr[uhf.a(8)];
                     }
                     if (hx5Var2 != null) {
                         return hx5Var2;

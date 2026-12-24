@@ -10,9 +10,9 @@ public final class ysd extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.b(parcel, 3, this.b);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.b(parcel, 3, this.b);
+        vcf.s(parcel, r);
     }
 }

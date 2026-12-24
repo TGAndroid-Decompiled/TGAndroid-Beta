@@ -33,7 +33,7 @@ public abstract class zm9 {
                 throw th;
             }
         } catch (IOException e) {
-            gic.h("Unable to load lottie_meta.bin", e);
+            xhc.h("Unable to load lottie_meta.bin", e);
         } catch (RuntimeException e2) {
             if (l21.a) {
                 zf4.e("Unable to load lottie_meta.bin", e2);

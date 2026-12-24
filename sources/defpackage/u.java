@@ -246,8 +246,8 @@ public final class u implements ph9 {
                     textView.setGravity(17);
                     textView.setTypeface(bm.o());
                     r1c.X(textView, p0c.Bi, null);
-                    frameLayout.addView(textView, n6f.e(-2, -2, 17));
-                    linearLayout.addView(frameLayout, n6f.d(-1, 48.0f, 0, 16.0f, -8.0f, 16.0f, 16.0f));
+                    frameLayout.addView(textView, o6f.e(-2, -2, 17));
+                    linearLayout.addView(frameLayout, o6f.d(-1, 48.0f, 0, 16.0f, -8.0f, 16.0f, 16.0f));
                     frameLayout.setOnClickListener(new t(xc0Var, zArr2, (byte) 22));
                     kc0 kc0Var2 = xc0Var.R;
                     kc0Var2.N = linearLayout;
@@ -838,7 +838,7 @@ public final class u implements ph9 {
                                 in5Var2.l(kj4Var.getBaseSimpleGlass().c);
                                 in5Var2.u(wi6.M0(2131750731, null));
                                 in5Var2.r0 = new oh(in5Var2, (byte) 2);
-                                ((FrameLayout) kj4Var.fragmentView).addView(in5Var2, n6f.e(-1, 150, 55));
+                                ((FrameLayout) kj4Var.fragmentView).addView(in5Var2, o6f.e(-1, 150, 55));
                                 in5Var2.z(kj4Var.c, true);
                                 return;
                             }

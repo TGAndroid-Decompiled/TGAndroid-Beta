@@ -72,7 +72,7 @@ public final class k25 extends ry0 {
         r6bVar.a(tL_starGiftUnique, znc.h(this.a).e(), null, wi6.M0(2131749623, null), false);
         r6bVar.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
         r6bVar.setLayoutBackground(p0c.f0(bm.M(18.0f), r6bVar, this.b, k0cVar));
-        f25Var.addView(r6bVar, n6f.e(-2, -2, 48));
+        f25Var.addView(r6bVar, o6f.e(-2, -2, 48));
         zb2 zb2Var = new zb2(context);
         this.l1 = zb2Var;
         zb2Var.setClipChildren(false);
@@ -102,9 +102,9 @@ public final class k25 extends ry0 {
         g25Var.getEditField().setMaxLines(3);
         g25Var.setCustomWindowView(this.c);
         g25Var.setViewParentForEmoji(inAppKeyboardBubbleContainer);
-        inputIslandBubbleContainer.addView(g25Var, n6f.d(-1, -2.0f, 83, 7.0f, 0.0f, 7.0f, 0.0f));
-        this.b.addView(zb2Var.getFadeView(), n6f.c(-1.0f, -1));
-        this.b.addView(zb2Var, n6f.c(-1.0f, -1));
+        inputIslandBubbleContainer.addView(g25Var, o6f.d(-1, -2.0f, 83, 7.0f, 0.0f, 7.0f, 0.0f));
+        this.b.addView(zb2Var.getFadeView(), o6f.c(-1.0f, -1));
+        this.b.addView(zb2Var, o6f.c(-1.0f, -1));
         g25Var.setDelegate(new h25(this, tL_starGiftUnique));
         ty1 ty1Var = g25Var.F0;
         ax1 ax1Var = new ax1((byte) 0);
@@ -125,7 +125,7 @@ public final class k25 extends ry0 {
         r1c.U(joVar, p0c.s6, k0cVar);
         joVar.setTypeface(bm.o());
         joVar.setGravity(17);
-        this.b.addView(joVar, n6f.d(56, 20.0f, 85, 3.0f, 0.0f, 3.0f, 54.0f));
+        this.b.addView(joVar, o6f.d(56, 20.0f, 85, 3.0f, 0.0f, 3.0f, 54.0f));
         ?? b02Var = new b02(2131232724, k0cVar, context, false);
         this.x1 = b02Var;
         int M = bm.M(38.0f);
@@ -135,7 +135,7 @@ public final class k25 extends ry0 {
         b02Var.P = bm.M(6.0f);
         b02Var.Q = bm.M(8.0f);
         b02Var.t0 = true;
-        this.b.addView((View) b02Var, n6f.e(110, 50, 85));
+        this.b.addView((View) b02Var, o6f.e(110, 50, 85));
         b02Var.setScrimViewBackgroundColor(p0c.u0(p0c.X5, this.H0));
         b02Var.setOnClickListener(new View.OnClickListener(this) {
             public final k25 b;
@@ -179,7 +179,7 @@ public final class k25 extends ry0 {
         textView.setGravity(17);
         textView.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
         textView.setBackground(p0c.f0(bm.M(23.0f) / 2, textView, this.b, k0cVar));
-        this.b.addView(textView, n6f.e(-2, 23, 49));
+        this.b.addView(textView, o6f.e(-2, 23, 49));
         FrameLayout frameLayout = new FrameLayout(context);
         this.o1 = frameLayout;
         TextView textView2 = new TextView(context);
@@ -187,7 +187,7 @@ public final class k25 extends ry0 {
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(bm.o());
         textView2.setText(wi6.M0(2131749625, null));
-        frameLayout.addView(textView2, n6f.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
+        frameLayout.addView(textView2, o6f.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
         yi2 yi2Var = new yi2(18, k0cVar, context);
         this.p1 = yi2Var;
         yi2Var.getCheckBoxBase().j(true);
@@ -198,7 +198,7 @@ public final class k25 extends ry0 {
         r6bVar.getLayout().V = new d25(this, (byte) 1);
         r6bVar.getLayout().U = new d25(this, (byte) 2);
         yi2Var.setDrawBackgroundAsArc(10);
-        frameLayout.addView(yi2Var, n6f.d(18, 18.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(yi2Var, o6f.d(18, 18.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
         frameLayout.setBackground(p0c.f0(bm.M(16.0f), frameLayout, this.b, k0cVar));
         frameLayout.setOnClickListener(new View.OnClickListener(this) {
             public final k25 b;
@@ -234,7 +234,7 @@ public final class k25 extends ry0 {
                 }
             }
         });
-        this.b.addView(frameLayout, n6f.e(-2, 32, 81));
+        this.b.addView(frameLayout, o6f.e(-2, 32, 81));
         ImageView imageView = new ImageView(context);
         this.s1 = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -278,9 +278,9 @@ public final class k25 extends ry0 {
                 }
             }
         });
-        this.b.addView(imageView, n6f.e(56, 56, 53));
-        bdf.b(frameLayout, 0.05f, 1.2f);
-        bdf.a(imageView);
+        this.b.addView(imageView, o6f.e(56, 56, 53));
+        cdf.b(frameLayout, 0.05f, 1.2f);
+        cdf.a(imageView);
         ViewGroup viewGroup3 = this.b;
         dx3 dx3Var = new dx3(this, (byte) 28);
         WeakHashMap weakHashMap = cvc.a;

@@ -1,7 +1,17 @@
 package defpackage;
-public final class n7f extends ije {
-    public final void c(n4f n4fVar) {
-        b();
-        v7f.q((v7f) this.b, n4fVar);
+public final class n7f implements m08 {
+    public static final n7f a = new Object();
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

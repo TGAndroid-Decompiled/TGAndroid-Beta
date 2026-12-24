@@ -53,7 +53,7 @@ public final class vh7 implements Runnable {
     }
 
     private final void c() {
-        ((CameraController) this.c).lambda$initCamera$4(this.b, (Runnable) this.d);
+        CameraController.j((CameraController) this.c, this.b, (Runnable) this.d);
     }
 
     private final void d() {

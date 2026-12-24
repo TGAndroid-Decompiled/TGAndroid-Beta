@@ -79,7 +79,7 @@ public final class gr2 extends ry0 implements tw7, nb4, ei3 {
         this.j1 = ks1Var;
         int i2 = this.s0;
         ks1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(this.j1, n6f.e(-1, -1, 119));
+        this.b.addView(this.j1, o6f.e(-1, -1, 119));
         this.x1 = new wb((byte) 9, context, this);
         this.y1 = new wb((byte) 9, context, this);
         ou4 ou4Var = new ou4(context, this.H0);
@@ -114,7 +114,7 @@ public final class gr2 extends ry0 implements tw7, nb4, ei3 {
         this.v1 = vk4Var;
         vk4Var.setVisibility(8);
         vk4Var.setBackground(null);
-        vk4Var.setChatPreviewDelegate(new klf((byte) 15));
+        vk4Var.setChatPreviewDelegate(new llf((byte) 15));
         vk4Var.setUiCallback(new d65(this));
         vk4Var.b.setClipToPadding(false);
         this.B1 = new View(getContext());

@@ -52,7 +52,7 @@ public final class dh8 extends ry0 {
         imageView.setOnClickListener(new v17(this, (byte) 14));
         int M2 = bm.M(8.0f);
         imageView.setPadding(M2, M2, M2, M2);
-        frameLayout.addView(imageView, n6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
         oc6 oc6Var = new oc6(context, pj5Var, this, true, z);
         this.k1 = oc6Var;
         oc6Var.setPermanent(true);
@@ -100,11 +100,11 @@ public final class dh8 extends ry0 {
         r1c.j(textView3, h0, null, g, null);
         textView3.setLetterSpacing(0.025f);
         textView3.setOnClickListener(new p25(this, chatFull, pj5Var, (byte) 15));
-        linearLayout.addView((View) imageView2, n6f.t(90, 90, 1, 0, 33, 0, 0));
-        linearLayout.addView(textView, n6f.t(-1, -2, 1, 60, 10, 60, 0));
-        linearLayout.addView(textView2, n6f.t(-1, -2, 1, 28, 7, 28, 2));
-        linearLayout.addView(oc6Var, n6f.o(-1, -2));
-        linearLayout.addView(textView3, n6f.t(-1, 48, 1, 14, -2, 14, 6));
+        linearLayout.addView((View) imageView2, o6f.t(90, 90, 1, 0, 33, 0, 0));
+        linearLayout.addView(textView, o6f.t(-1, -2, 1, 60, 10, 60, 0));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 1, 28, 7, 28, 2));
+        linearLayout.addView(oc6Var, o6f.o(-1, -2));
+        linearLayout.addView(textView3, o6f.t(-1, 48, 1, 14, -2, 14, 6));
         NestedScrollView nestedScrollView = new NestedScrollView(context);
         nestedScrollView.setVerticalScrollBarEnabled(false);
         nestedScrollView.addView(frameLayout);

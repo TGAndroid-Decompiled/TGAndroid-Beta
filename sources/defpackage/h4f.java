@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class h4f {
-    public static final y3f a = new Object();
-    public static final y3f b;
+public final class h4f implements m08 {
+    public static final h4f a = new Object();
 
     static {
-        y3f y3fVar = null;
-        try {
-            y3fVar = (y3f) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        b = y3fVar;
+        throw new ClassCastException();
     }
 }

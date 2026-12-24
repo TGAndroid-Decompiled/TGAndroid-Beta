@@ -60,7 +60,7 @@ public final class h81 extends FrameLayout implements tw7 {
         } else {
             f2 = 21.0f;
         }
-        addView(textView, n6f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
         jo joVar = new jo(context, true, true, !wi6.a0);
         this.d = joVar;
         joVar.b(0.55f, 320L, a73.h);
@@ -89,11 +89,11 @@ public final class h81 extends FrameLayout implements tw7 {
         } else {
             f4 = 21.0f;
         }
-        addView(joVar, n6f.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
+        addView(joVar, o6f.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.getAvatarDrawable().p = 0.8f;
-        addView(mf0Var, n6f.d(38, 38.0f, (wi6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+        addView(mf0Var, o6f.d(38, 38.0f, (wi6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
     @Override

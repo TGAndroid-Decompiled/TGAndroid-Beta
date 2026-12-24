@@ -1,23 +1,40 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
 public abstract class pkf {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = i4e.b;
+    public void a(bjf bjfVar, bjf bjfVar2) {
+        bjfVar.b = bjfVar2;
+    }
+
+    public void b(bjf bjfVar, Thread thread) {
+        bjfVar.a = thread;
+    }
+
+    public boolean c(bof bofVar, ive iveVar, ive iveVar2) {
+        synchronized (bofVar) {
+            if (bofVar.b == iveVar) {
+                bofVar.b = iveVar2;
+                return true;
             }
-        } else if (collection instanceof b3e) {
-            obj = ((b3e) collection).s;
-        } else {
             return false;
         }
-        return comparator.equals(obj);
+    }
+
+    public boolean d(bof bofVar, Object obj, Object obj2) {
+        synchronized (bofVar) {
+            if (bofVar.a == obj) {
+                bofVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean e(bof bofVar, bjf bjfVar, bjf bjfVar2) {
+        synchronized (bofVar) {
+            if (bofVar.c == bjfVar) {
+                bofVar.c = bjfVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

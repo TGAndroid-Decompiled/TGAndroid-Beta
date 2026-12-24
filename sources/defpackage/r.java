@@ -149,7 +149,7 @@ public final class r implements dqc {
                     return Boolean.TRUE;
                 } else if (num.intValue() == 5) {
                     zArr[0] = false;
-                    haf.c(2131624124, 2131746895, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new w85(l78Var, a78Var, (byte) 21), true), true));
+                    iaf.c(2131624124, 2131746895, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new w85(l78Var, a78Var, (byte) 21), true), true));
                     return Boolean.FALSE;
                 } else if (num.intValue() == 6) {
                     qd1 qd1Var = l78Var.N1;
@@ -233,7 +233,7 @@ public final class r implements dqc {
                 textView.setBackground(Z);
                 r1c.j(textView, Z, K, null, k0cVar2);
                 textView.setText(fbb.S0(fbb.L0(l.longValue()) + " 💎", 0.75f));
-                bdf.a(textView);
+                cdf.a(textView);
                 textView.setOnClickListener(new b09((EditTextBoldCursor) obj2, (Long) obj, (byte) 17));
                 return textView;
         }

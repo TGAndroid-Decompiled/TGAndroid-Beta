@@ -36,7 +36,7 @@ public final class xtf extends xxf {
                 }
                 return new xtf();
             }
-            return new uzf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", bm2.y, "zzf", nm5.y, "zzg", jpf.class, "zzh", jpf.class, "zzi", bm2.r});
+            return new uzf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", bm2.y, "zzf", nm5.y, "zzg", kpf.class, "zzh", kpf.class, "zzi", bm2.r});
         }
         return (byte) 1;
     }

@@ -137,7 +137,7 @@ public final class zl8 extends ed1 {
             this.N.getAdapter().f0 = false;
         }
         this.N.getAdapter().g0 = false;
-        this.N.setLayoutParams(n6f.e(-1, -1, 51));
+        this.N.setLayoutParams(o6f.e(-1, -1, 51));
     }
 
     @Override

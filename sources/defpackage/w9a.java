@@ -23,8 +23,8 @@ public final class w9a {
         } else {
             z = false;
         }
-        uaf.f(z);
-        uaf.f(j2 >= 0);
+        vaf.f(z);
+        vaf.f(j2 >= 0);
         this.a = j;
         this.b = j2;
     }

@@ -36,9 +36,9 @@ public final class jdb extends LinearLayout implements h0c {
                 i7.addView(this.b[i8]);
                 i6.addView(i7);
                 i6.addView(this.c[i8]);
-                i4.addView(i6, n6f.l(1.0f, -1, -2));
+                i4.addView(i6, o6f.l(1.0f, -1, -2));
             }
-            addView(i4, n6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+            addView(i4, o6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
         }
     }
 

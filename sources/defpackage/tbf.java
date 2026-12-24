@@ -1,10 +1,12 @@
 package defpackage;
 public abstract class tbf {
-    public static fy5 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            fy5 fy5Var = fy5.d;
-            return fy5.d;
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
+            }
         }
-        return new fy5(i, i2 - 1, 1);
+        return false;
     }
 }

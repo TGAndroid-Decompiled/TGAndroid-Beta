@@ -477,7 +477,7 @@ public final class ovb extends View {
                             textPaint = null;
                             charSequence = null;
                         }
-                        yubVar = kef.b(charSequence, textPaint, ivbVar.a, ivbVar.a(), i8, max, e.e);
+                        yubVar = lef.b(charSequence, textPaint, ivbVar.a, ivbVar.a(), i8, max, e.e);
                     }
                     yubVarArr[i9] = yubVar;
                     arrayList.add(yubVar);
@@ -485,7 +485,7 @@ public final class ovb extends View {
                 i9++;
                 i7 = 0;
             }
-            int[] a3 = kef.a(this.b, size, 0, arrayList);
+            int[] a3 = lef.a(this.b, size, 0, arrayList);
             for (int i12 = 0; i12 < childCount; i12++) {
                 hvb e2 = e(i12);
                 yub yubVar2 = yubVarArr[i12];

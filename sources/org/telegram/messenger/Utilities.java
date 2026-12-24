@@ -37,14 +37,14 @@ public class Utilities {
         b = secureRandom;
         long nextLong = secureRandom.nextLong();
         ?? random = new Random(0L);
-        long a2 = y8f.a(nextLong);
+        long a2 = z8f.a(nextLong);
         random.a = a2;
-        long a3 = y8f.a(a2);
+        long a3 = z8f.a(a2);
         random.b = a3;
         if (random.a == 0 && a3 == 0) {
-            long a4 = y8f.a(3735928559L);
+            long a4 = z8f.a(3735928559L);
             random.a = a4;
-            random.b = y8f.a(a4);
+            random.b = z8f.a(a4);
         }
         c = random;
         d = new wr3("stageQueue");

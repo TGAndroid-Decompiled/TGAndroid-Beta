@@ -13,7 +13,7 @@ public final class m90 {
             this.c = file;
             return;
         }
-        hed.f("Null sessionId");
+        hed.e("Null sessionId");
         throw null;
     }
 

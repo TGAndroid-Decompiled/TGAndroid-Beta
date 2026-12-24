@@ -26,7 +26,7 @@ public final class nla extends c4 {
         if (!a46.a(this.c, nlaVar.c)) {
             return false;
         }
-        return o9f.a(this.a, nlaVar.a);
+        return p9f.a(this.a, nlaVar.a);
     }
 
     public final int hashCode() {
@@ -43,9 +43,9 @@ public final class nla extends c4 {
             jSONObject = jSONObject2.toString();
         }
         this.b = jSONObject;
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
-        ucf.l(parcel, 3, this.b);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
+        vcf.l(parcel, 3, this.b);
+        vcf.s(parcel, r);
     }
 }

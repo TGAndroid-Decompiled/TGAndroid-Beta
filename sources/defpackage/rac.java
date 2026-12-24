@@ -22,20 +22,20 @@ public final class rac extends LinearLayout implements h0c {
         mf0Var.getImageReceiver().M(1);
         mf0Var.getImageReceiver().L(1);
         mf0Var.setOnClickListener(new wsa(this, (byte) 27));
-        addView(mf0Var, n6f.t(90, 90, 17, 0, 9, 0, 9));
+        addView(mf0Var, o6f.t(90, 90, 17, 0, 9, 0, 9));
         ud6 ud6Var = new ud6(context, null);
         this.c = ud6Var;
         ud6Var.setTextSize(1, 20.0f);
         ud6Var.setGravity(17);
         ud6Var.setTypeface(bm.o());
         ud6Var.setTextAlignment(4);
-        addView(ud6Var, n6f.t(-1, -2, 17, 48, 0, 48, 10));
+        addView(ud6Var, o6f.t(-1, -2, 17, 48, 0, 48, 10));
         ud6 ud6Var2 = new ud6(context, null);
         this.d = ud6Var2;
         ud6Var2.setTextSize(1, 14.0f);
         ud6Var2.setGravity(17);
         ud6Var2.setTextAlignment(4);
-        addView(ud6Var2, n6f.t(-1, -2, 17, 48, 0, 48, 17));
+        addView(ud6Var2, o6f.t(-1, -2, 17, 48, 0, 48, 17));
         updateColors();
     }
 
@@ -120,6 +120,6 @@ public final class rac extends LinearLayout implements h0c {
         } else {
             i = 9;
         }
-        this.b.setLayoutParams(n6f.t(i4, i4, 17, 0, i, 0, 9));
+        this.b.setLayoutParams(o6f.t(i4, i4, 17, 0, i, 0, 9));
     }
 }

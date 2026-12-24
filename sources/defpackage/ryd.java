@@ -12,7 +12,7 @@ public final class ryd extends tvd {
     @Override
     public final Object get(int i) {
         wyd wydVar = this.h;
-        nof.b(i, wydVar.r ? 1 : 0);
+        oof.b(i, wydVar.r ? 1 : 0);
         int i2 = i << 1;
         Object[] objArr = wydVar.n;
         Object obj = objArr[i2];

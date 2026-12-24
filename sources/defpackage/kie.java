@@ -5,6 +5,6 @@ public final class kie implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((n08) obj2).a(b, ((j6f) obj).a);
+        ((n08) obj2).a(b, ((k6f) obj).a);
     }
 }

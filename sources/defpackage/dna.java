@@ -48,13 +48,13 @@ public final class dna extends lsb implements ow4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } else {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    icf.b(obj);
+                    jcf.b(obj);
                     jq4 data = fnaVar.b.getData();
                     final AtomicReference atomicReference = fnaVar.c;
                     kq4 kq4Var = new kq4() {
@@ -92,13 +92,13 @@ public final class dna extends lsb implements ow4 {
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 jq4 data2 = fnaVar.b.getData();
                 this.b = true;
                 Object a = k1f.a(data2, this);

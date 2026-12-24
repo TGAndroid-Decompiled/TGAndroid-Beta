@@ -105,7 +105,7 @@ public final class w81 extends r81 {
                 if (wi6.a0) {
                     i2 = 5;
                 }
-                h81Var.addView(yi2Var2, n6f.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
+                h81Var.addView(yi2Var2, o6f.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
             }
             h81Var.n.a(contains, z);
         }

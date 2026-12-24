@@ -3,7 +3,7 @@ package defpackage;
 import java.util.Map;
 import java.util.Set;
 public abstract class q0g implements mwd {
-    public transient zif a;
+    public transient ajf a;
     public transient e3 b;
 
     public final Map a() {
@@ -18,14 +18,14 @@ public abstract class q0g implements mwd {
     }
 
     public final Set b() {
-        zif zifVar = this.a;
-        if (zifVar == null) {
+        ajf ajfVar = this.a;
+        if (ajfVar == null) {
             x0g x0gVar = (x0g) this;
-            zif zifVar2 = new zif(x0gVar, x0gVar.c);
-            this.a = zifVar2;
-            return zifVar2;
+            ajf ajfVar2 = new ajf(x0gVar, x0gVar.c);
+            this.a = ajfVar2;
+            return ajfVar2;
         }
-        return zifVar;
+        return ajfVar;
     }
 
     public final boolean equals(Object obj) {

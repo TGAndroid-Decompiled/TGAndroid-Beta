@@ -19,7 +19,7 @@ public final class tr4 implements h04 {
     public mye h;
 
     public tr4(Context context, sr4 sr4Var) {
-        waf.a(context, "Context cannot be null");
+        xaf.a(context, "Context cannot be null");
         this.a = context.getApplicationContext();
         this.b = sr4Var;
     }
@@ -87,7 +87,7 @@ public final class tr4 implements h04 {
             nm4.j(ho4.n(z ? 1 : 0, "fetchFonts failed (", ")"));
             return null;
         } catch (PackageManager.NameNotFoundException e) {
-            gic.h("provider not found", e);
+            xhc.h("provider not found", e);
             return null;
         }
     }

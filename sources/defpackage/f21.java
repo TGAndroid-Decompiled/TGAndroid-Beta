@@ -605,10 +605,10 @@ public class f21 implements hg1 {
                 g21 g21Var = g21.a;
                 while (true) {
                     b2 = mg3.b(zk1Var, j2, g21Var);
-                    if (ddf.b(b2)) {
+                    if (edf.b(b2)) {
                         break;
                     }
-                    daa a = ddf.a(b2);
+                    daa a = edf.a(b2);
                     while (true) {
                         daa daaVar = (daa) cy.a.getObjectVolatile(this, j);
                         if (daaVar.d >= a.d) {
@@ -629,12 +629,12 @@ public class f21 implements hg1 {
                     }
                 }
                 zk1 zk1Var2 = null;
-                if (ddf.b(b2)) {
+                if (edf.b(b2)) {
                     t();
                     w(j2, zk1Var);
                     p(1L);
                 } else {
-                    zk1 zk1Var3 = (zk1) ddf.a(b2);
+                    zk1 zk1Var3 = (zk1) edf.a(b2);
                     long j3 = zk1Var3.d;
                     if (j3 > j2) {
                         long j4 = h21.b * j3;
@@ -716,10 +716,10 @@ public class f21 implements hg1 {
         g21 g21Var = g21.a;
         loop0: while (true) {
             b2 = mg3.b(zk1Var, j, g21Var);
-            if (ddf.b(b2)) {
+            if (edf.b(b2)) {
                 break;
             }
-            daa a = ddf.a(b2);
+            daa a = edf.a(b2);
             while (true) {
                 Unsafe unsafe2 = cy.a;
                 long j3 = E;
@@ -742,7 +742,7 @@ public class f21 implements hg1 {
             }
         }
         zk1 zk1Var4 = null;
-        if (ddf.b(b2)) {
+        if (edf.b(b2)) {
             f21Var.t();
             if (zk1Var.d * h21.b >= f21Var.m()) {
                 return null;
@@ -750,7 +750,7 @@ public class f21 implements hg1 {
             zk1Var.b();
             return null;
         }
-        zk1 zk1Var5 = (zk1) ddf.a(b2);
+        zk1 zk1Var5 = (zk1) edf.a(b2);
         long j4 = zk1Var5.d;
         if (j4 > j) {
             long j5 = j4 * h21.b;
@@ -854,7 +854,7 @@ public class f21 implements hg1 {
     }
 
     public final Object x(nz2 nz2Var, Object obj) {
-        gc1 gc1Var = new gc1(1, l4f.a(nz2Var));
+        gc1 gc1Var = new gc1(1, m4f.a(nz2Var));
         gc1Var.s();
         gc1Var.resumeWith(new ap9(n()));
         Object q = gc1Var.q();

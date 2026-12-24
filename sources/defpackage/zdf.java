@@ -1,20 +1,49 @@
 package defpackage;
-public final class zdf implements m08 {
-    public static final zdf a = new Object();
-    public static final pe4 b = new pe4("inferenceCommonLogEvent", o40.o(m0c.p(m1e.class, new gzd(1))));
-    public static final pe4 c = new pe4("imageInfo", o40.o(m0c.p(m1e.class, new gzd(2))));
-    public static final pe4 d = new pe4("subjectSegmenterOptions", o40.o(m0c.p(m1e.class, new gzd(3))));
-    public static final pe4 e = new pe4("subjectInfos", o40.o(m0c.p(m1e.class, new gzd(4))));
-    public static final pe4 f = new pe4("qualityScores", o40.o(m0c.p(m1e.class, new gzd(5))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        luf lufVar = (luf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, lufVar.a);
-        n08Var.a(c, lufVar.b);
-        n08Var.a(d, lufVar.c);
-        n08Var.a(e, lufVar.d);
-        n08Var.a(f, lufVar.e);
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class zdf {
+    public static String a(String str, Object... objArr) {
+        int indexOf;
+        String sb;
+        String valueOf = String.valueOf(str);
+        int i = 0;
+        for (int i2 = 0; i2 < objArr.length; i2++) {
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = vu8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
+            }
+            objArr[i2] = sb;
+        }
+        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
+        int i3 = 0;
+        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
+            sb2.append((CharSequence) valueOf, i3, indexOf);
+            sb2.append(objArr[i]);
+            i3 = indexOf + 2;
+            i++;
+        }
+        sb2.append((CharSequence) valueOf, i3, valueOf.length());
+        if (i < objArr.length) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

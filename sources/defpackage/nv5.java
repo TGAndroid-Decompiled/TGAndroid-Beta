@@ -12,7 +12,7 @@ public final class nv5 implements Serializable {
     }
 
     public final long a(int i) {
-        uaf.j(i, this.b);
+        vaf.j(i, this.b);
         return this.a[i];
     }
 
@@ -38,7 +38,7 @@ public final class nv5 implements Serializable {
     public final int hashCode() {
         int i = 1;
         for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + l7f.b(this.a[i2]);
+            i = (i * 31) + m7f.b(this.a[i2]);
         }
         return i;
     }

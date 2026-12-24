@@ -207,7 +207,7 @@ public final class ai1 extends oa {
                 ho4.u(14.0f, i2, 1, textView, null);
                 r1c.X(textView, p0c.s6, null);
                 textView.setGravity(17);
-                b6Var.addView(textView, n6f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
+                b6Var.addView(textView, o6f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
                 k9aVar = b6Var;
                 break;
             case 9:
@@ -242,7 +242,7 @@ public final class ai1 extends oa {
                 ci1Var.f.setCompactPills(true);
                 k9a k9aVar2 = new k9a(this, pdbVar.getParentActivity());
                 ci1Var.f.setDelegate(new vx9(this, (byte) 18));
-                k9aVar2.addView(ci1Var.f, n6f.c(48.0f, -2));
+                k9aVar2.addView(ci1Var.f, o6f.c(48.0f, -2));
                 k9aVar = k9aVar2;
                 break;
             default:

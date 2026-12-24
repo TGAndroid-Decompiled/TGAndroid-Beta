@@ -3,7 +3,7 @@ package defpackage;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
-public final class z2e extends ikf {
+public final class z2e extends jkf {
     public static final Unsafe a;
     public static final long b;
     public static final long c;
@@ -30,7 +30,7 @@ public final class z2e extends ikf {
                 cub.c(e2);
             }
         } catch (PrivilegedActionException e3) {
-            gic.h("Could not initialize intrinsics", e3.getCause());
+            xhc.h("Could not initialize intrinsics", e3.getCause());
         }
     }
 
@@ -72,16 +72,16 @@ public final class z2e extends ikf {
 
     @Override
     public final boolean e(w7e w7eVar, s2e s2eVar, s2e s2eVar2) {
-        return kkf.a(a, w7eVar, b, s2eVar, s2eVar2);
+        return lkf.a(a, w7eVar, b, s2eVar, s2eVar2);
     }
 
     @Override
     public final boolean f(g3e g3eVar, Object obj, Object obj2) {
-        return kkf.a(a, g3eVar, d, obj, obj2);
+        return lkf.a(a, g3eVar, d, obj, obj2);
     }
 
     @Override
     public final boolean g(g3e g3eVar, a3e a3eVar, a3e a3eVar2) {
-        return kkf.a(a, g3eVar, c, a3eVar, a3eVar2);
+        return lkf.a(a, g3eVar, c, a3eVar, a3eVar2);
     }
 }

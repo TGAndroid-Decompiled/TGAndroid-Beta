@@ -8,7 +8,7 @@ public abstract class arc extends zqc {
         this.a = null;
         this.c = 0;
         this.b = arcVar.b;
-        this.a = caf.e(arcVar.a);
+        this.a = daf.e(arcVar.a);
     }
 
     public yb8[] getPathData() {
@@ -20,8 +20,8 @@ public abstract class arc extends zqc {
     }
 
     public void setPathData(yb8[] yb8VarArr) {
-        if (!caf.a(this.a, yb8VarArr)) {
-            this.a = caf.e(yb8VarArr);
+        if (!daf.a(this.a, yb8VarArr)) {
+            this.a = daf.e(yb8VarArr);
             return;
         }
         yb8[] yb8VarArr2 = this.a;

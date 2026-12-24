@@ -59,7 +59,7 @@ public final class m17 extends c4 {
         if (this != obj) {
             if (obj instanceof m17) {
                 m17 m17Var = (m17) obj;
-                if (this.a == m17Var.a && TextUtils.equals(this.b, m17Var.b) && o9f.a(this.c, m17Var.c) && o9f.a(this.d, m17Var.d) && this.e == m17Var.e) {
+                if (this.a == m17Var.a && TextUtils.equals(this.b, m17Var.b) && p9f.a(this.c, m17Var.c) && p9f.a(this.d, m17Var.d) && this.e == m17Var.e) {
                     return true;
                 }
                 return false;
@@ -76,11 +76,11 @@ public final class m17 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         List unmodifiableList;
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         int i2 = this.a;
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        ucf.l(parcel, 3, this.b);
+        vcf.l(parcel, 3, this.b);
         ArrayList arrayList = this.c;
         List list = null;
         if (arrayList == null) {
@@ -88,15 +88,15 @@ public final class m17 extends c4 {
         } else {
             unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
         }
-        ucf.p(parcel, 4, unmodifiableList);
+        vcf.p(parcel, 4, unmodifiableList);
         ArrayList arrayList2 = this.d;
         if (arrayList2 != null) {
             list = DesugarCollections.unmodifiableList(arrayList2);
         }
-        ucf.p(parcel, 5, list);
+        vcf.p(parcel, 5, list);
         double d = this.e;
-        ucf.q(parcel, 6, 8);
+        vcf.q(parcel, 6, 8);
         parcel.writeDouble(d);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

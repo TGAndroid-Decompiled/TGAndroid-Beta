@@ -64,7 +64,7 @@ public final class lq7 implements Choreographer.FrameCallback {
                 if (max > min) {
                     int paragraphDirection = layout.getParagraphDirection(i);
                     float f2 = max - min;
-                    float a = t7f.a(f, 0.0f, f2);
+                    float a = u7f.a(f, 0.0f, f2);
                     float f3 = a / f2;
                     if (a > 0.0f) {
                         if (a >= f2) {

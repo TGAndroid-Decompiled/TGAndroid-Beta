@@ -98,13 +98,13 @@ public final class xw5 {
                 }
                 jya jyaVar = ml9Var.getPainting().g;
                 ir8 ir8Var = this.g;
-                float a = s7f.a((float) ir8Var.a, (float) ir8Var.b, 0.0f, 0.0f);
+                float a = t7f.a((float) ir8Var.a, (float) ir8Var.b, 0.0f, 0.0f);
                 ir8 ir8Var2 = this.g;
-                float max = Math.max(a, s7f.a((float) ir8Var2.a, (float) ir8Var2.b, jyaVar.a, 0.0f));
+                float max = Math.max(a, t7f.a((float) ir8Var2.a, (float) ir8Var2.b, jyaVar.a, 0.0f));
                 ir8 ir8Var3 = this.g;
-                float a2 = s7f.a((float) ir8Var3.a, (float) ir8Var3.b, 0.0f, jyaVar.b);
+                float a2 = t7f.a((float) ir8Var3.a, (float) ir8Var3.b, 0.0f, jyaVar.b);
                 ir8 ir8Var4 = this.g;
-                float max2 = Math.max(max, Math.max(a2, s7f.a((float) ir8Var4.a, (float) ir8Var4.b, jyaVar.a, jyaVar.b))) / 0.84f;
+                float max2 = Math.max(max, Math.max(a2, t7f.a((float) ir8Var4.a, (float) ir8Var4.b, jyaVar.a, jyaVar.b))) / 0.84f;
                 ValueAnimator valueAnimator = this.r;
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
@@ -179,7 +179,7 @@ public final class xw5 {
                     double d4 = f4;
                     double d5 = (b2.a * d2) + (ir8Var2.a * 2.0d * d4 * d) + (b.a * d3);
                     double d6 = (b2.b * d2) + (ir8Var2.b * 2.0d * d4 * d) + (b.b * d3);
-                    double V1 = ((((b2.c * d2) + ((ir8Var2.c * ((2.0f * f5) * f4)) + (b.c * pow))) - 1.0d) * bm.V1(f, 1.0f, t7f.a(this.o / 16.0f, 0.0f, 1.0f))) + 1.0d;
+                    double V1 = ((((b2.c * d2) + ((ir8Var2.c * ((2.0f * f5) * f4)) + (b.c * pow))) - 1.0d) * bm.V1(f, 1.0f, u7f.a(this.o / 16.0f, 0.0f, 1.0f))) + 1.0d;
                     ir8 ir8Var4 = new ir8(d5, d6, V1);
                     if (this.c) {
                         ir8Var4.d = true;

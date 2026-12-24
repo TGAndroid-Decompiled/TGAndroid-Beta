@@ -11,11 +11,11 @@ public final class vya extends FrameLayout {
         super(context);
         View view = new View(context);
         this.b = view;
-        addView(view, n6f.o(-1, -1));
+        addView(view, o6f.o(-1, -1));
         r1c.h(p0c.b5, k0cVar, view);
         rya ryaVar = new rya(context, k0cVar);
         this.a = ryaVar;
-        addView(ryaVar, n6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(ryaVar, o6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
         r1c.Z(this, getContext(), 2131231239, p0c.V6);
     }
 

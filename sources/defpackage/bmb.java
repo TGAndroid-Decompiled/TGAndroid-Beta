@@ -356,7 +356,7 @@ public final class bmb extends ry0 implements tw7 {
         this.h1 = ks1Var;
         int i2 = this.s0;
         ks1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(this.h1, n6f.e(-1, -1, 119));
+        this.b.addView(this.h1, o6f.e(-1, -1, 119));
     }
 
     public final void H0(boolean z) {

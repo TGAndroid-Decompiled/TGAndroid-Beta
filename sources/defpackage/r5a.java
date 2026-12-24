@@ -142,7 +142,7 @@ public abstract class r5a extends HorizontalScrollView {
             ImageView imageView = new ImageView(getContext());
             imageView.setImageDrawable(drawable);
             imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            frameLayout.addView(imageView, n6f.e(24, 24, 17));
+            frameLayout.addView(imageView, o6f.e(24, 24, 17));
             frameLayout.setFocusable(true);
             frameLayout.setOnClickListener(new m5a(this, (byte) 0));
             this.e.addView(frameLayout, i2);

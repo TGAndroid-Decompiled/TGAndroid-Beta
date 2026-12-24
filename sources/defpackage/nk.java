@@ -8,9 +8,9 @@ public final class nk {
     public volatile Object c;
 
     public nk(d48 d48Var) {
-        kif kifVar = new kif((byte) 18);
+        lif lifVar = new lif((byte) 18);
         nm5 nm5Var = new nm5((byte) 28);
-        this.c = kifVar;
+        this.c = lifVar;
         this.b = new ArrayList();
         this.a = nm5Var;
         d48Var.a(new vg(this));

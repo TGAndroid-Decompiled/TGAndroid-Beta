@@ -57,17 +57,17 @@ public final class wma extends LinearLayout implements h0c {
         if (wi6.a0) {
             xxaVar.setGravity(21);
             imageView.setScaleX(-1.0f);
-            addView(imageView, n6f.q(24, 24, 0.0f, 19, 12, 0, 0, 0));
-            addView(textView, n6f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-            addView(xxaVar, n6f.q(0, -1, 1.0f, 119, 18, 0, 0, 0));
-            addView(mf0Var, n6f.t(28, 28, 21, 18, 0, 18, 0));
+            addView(imageView, o6f.q(24, 24, 0.0f, 19, 12, 0, 0, 0));
+            addView(textView, o6f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
+            addView(xxaVar, o6f.q(0, -1, 1.0f, 119, 18, 0, 0, 0));
+            addView(mf0Var, o6f.t(28, 28, 21, 18, 0, 18, 0));
             return;
         }
         xxaVar.setGravity(19);
-        addView(mf0Var, n6f.t(28, 28, 19, 18, 0, 18, 0));
-        addView(xxaVar, n6f.q(0, -1, 1.0f, 119, 0, 0, 18, 0));
-        addView(textView, n6f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-        addView(imageView, n6f.q(24, 24, 0.0f, 21, 0, 0, 12, 0));
+        addView(mf0Var, o6f.t(28, 28, 19, 18, 0, 18, 0));
+        addView(xxaVar, o6f.q(0, -1, 1.0f, 119, 0, 0, 18, 0));
+        addView(textView, o6f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
+        addView(imageView, o6f.q(24, 24, 0.0f, 21, 0, 0, 12, 0));
     }
 
     @Override

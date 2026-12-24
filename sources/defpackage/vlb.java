@@ -79,7 +79,7 @@ public final class vlb extends FrameLayout implements View.OnClickListener, tw7 
         this.e = frameLayout;
         frameLayout.setPadding(0, bm.M(56.0f) + bm.m, 0, 0);
         frameLayout.setClipToPadding(true);
-        addView(frameLayout, n6f.e(-1, -1, 119));
+        addView(frameLayout, o6f.e(-1, -1, 119));
         bi9 bi9Var = new bi9(context, bmbVar.H0);
         this.f = bi9Var;
         bi9Var.setClipToPadding(false);
@@ -93,16 +93,16 @@ public final class vlb extends FrameLayout implements View.OnClickListener, tw7 
         bi9Var.setLayoutManager(cc6Var);
         bi9Var.setOnScrollListener(new z62(this, (byte) 2));
         bi9Var.setOnItemClickListener(new n2a(this, context, (byte) 9));
-        frameLayout.addView(bi9Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(bi9Var, o6f.c(-1.0f, -1));
         qlb qlbVar = new qlb(this);
         qlbVar.n(350L);
         qlbVar.o(a73.h);
         qlbVar.C = false;
         qlbVar.m = false;
         bi9Var.setItemAnimator(qlbVar);
-        frameLayout.addView(plbVar, n6f.e(-1, -2, 55));
-        frameLayout.addView(ec5Var, n6f.e(-1, 32, 55));
-        addView(i98Var, n6f.e(-1, -2, 55));
+        frameLayout.addView(plbVar, o6f.e(-1, -2, 55));
+        frameLayout.addView(ec5Var, o6f.e(-1, 32, 55));
+        addView(i98Var, o6f.e(-1, -2, 55));
         tlb tlbVar = new tlb(this, context);
         this.r = tlbVar;
         tlbVar.setClickable(true);
@@ -113,17 +113,17 @@ public final class vlb extends FrameLayout implements View.OnClickListener, tw7 
         this.w = l61Var;
         l61Var.setOnClickListener(new olb(this, (byte) 1));
         l61Var.f();
-        tlbVar.addView(l61Var, n6f.r(-1, 48, 87));
+        tlbVar.addView(l61Var, o6f.r(-1, 48, 87));
         l61 l61Var2 = new l61(bmbVar.H0, context, false);
         this.x = l61Var2;
         l61Var2.setOnClickListener(new olb(this, (byte) 2));
         l61Var2.f();
-        tlbVar.addView(l61Var2, n6f.t(-1, 48, 87, 0, 8, 0, 0));
+        tlbVar.addView(l61Var2, o6f.t(-1, 48, 87, 0, 8, 0, 0));
         View view = new View(context);
         this.s = view;
         r1c.h(i2, bmbVar.H0, view);
-        addView(view, n6f.d(-1, 500.0f, 87, 0.0f, 0.0f, 0.0f, -500.0f));
-        addView(tlbVar, n6f.e(-1, -2, 87));
+        addView(view, o6f.d(-1, 500.0f, 87, 0.0f, 0.0f, 0.0f, -500.0f));
+        addView(tlbVar, o6f.e(-1, -2, 87));
     }
 
     public static boolean d(String str, TLObject tLObject) {
@@ -223,7 +223,7 @@ public final class vlb extends FrameLayout implements View.OnClickListener, tw7 
         } else if (i == 1) {
             int i3 = bmb.T1;
             ArrayList D0 = bmbVar.D0();
-            for (int i4 = 0; i4 < D0.size(); i4 = odf.c(i4, 1, ((TLRPC.User) D0.get(i4)).id, arrayList)) {
+            for (int i4 = 0; i4 < D0.size(); i4 = pdf.c(i4, 1, ((TLRPC.User) D0.get(i4)).id, arrayList)) {
             }
         } else if (i == 2) {
             arrayList.addAll(bmbVar.m1);

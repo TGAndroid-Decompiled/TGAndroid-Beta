@@ -692,7 +692,7 @@ public class ActionBarLayout extends FrameLayout implements tr5, ap4 {
                     r1c.h(p0c.X5, null, view);
                 }
                 b bVar = this.s;
-                bVar.addView(view, Utilities.j(0, bVar.getChildCount(), 0), n6f.c(-1.0f, -1));
+                bVar.addView(view, Utilities.j(0, bVar.getChildCount(), 0), o6f.c(-1.0f, -1));
                 this.s.setShouldHandleBottomInsets(c0.getEdgeToEdgeSupportMode());
                 this.s.setDrawNavigationBar(c0.drawEdgeNavigationBar());
                 a aVar = c0.actionBar;
@@ -748,7 +748,7 @@ public class ActionBarLayout extends FrameLayout implements tr5, ap4 {
                 if (!c0.hasOwnBackground && view3.getBackground() == null) {
                     r1c.h(p0c.X5, null, view3);
                 }
-                this.s.addView(view3, n6f.c(-1.0f, -1));
+                this.s.addView(view3, o6f.c(-1.0f, -1));
                 this.s.setShouldHandleBottomInsets(c0.getEdgeToEdgeSupportMode());
                 this.s.setDrawNavigationBar(c0.drawEdgeNavigationBar());
                 a aVar3 = c0.actionBar;
@@ -958,7 +958,7 @@ public class ActionBarLayout extends FrameLayout implements tr5, ap4 {
                             viewGroup3.removeView(view2);
                         }
                     }
-                    this.s.addView(view2, n6f.c(-1.0f, -1));
+                    this.s.addView(view2, o6f.c(-1.0f, -1));
                     this.s.setShouldHandleBottomInsets(eVar2.getEdgeToEdgeSupportMode());
                     this.s.setDrawNavigationBar(eVar2.drawEdgeNavigationBar());
                     a aVar2 = eVar2.actionBar;
@@ -2080,7 +2080,7 @@ public class ActionBarLayout extends FrameLayout implements tr5, ap4 {
             }
             if (view.getParent() != this.x) {
                 bm.F2(view);
-                this.x.addView(view, n6f.c(-1.0f, -1));
+                this.x.addView(view, o6f.c(-1.0f, -1));
                 this.x.setShouldHandleBottomInsets(this.H.getEdgeToEdgeSupportMode());
             }
             this.H.onResume();
@@ -2115,7 +2115,7 @@ public class ActionBarLayout extends FrameLayout implements tr5, ap4 {
             e eVar = (e) xr1.p(2, this.V0);
             eVar.onSlideProgress(false, measuredWidth);
             e eVar2 = (e) xr1.p(1, this.V0);
-            float a = t7f.a(measuredWidth * 2.0f, 0.0f, 1.0f);
+            float a = u7f.a(measuredWidth * 2.0f, 0.0f, 1.0f);
             if (eVar2.isBeginToShow() && (navigationBarColor = eVar2.getNavigationBarColor()) != (navigationBarColor2 = eVar.getNavigationBarColor())) {
                 eVar2.setNavigationBarColor(fp2.f(a, navigationBarColor, navigationBarColor2));
             }
@@ -2307,7 +2307,7 @@ public class ActionBarLayout extends FrameLayout implements tr5, ap4 {
             }
             if (view.getParent() != this.x) {
                 bm.F2(view);
-                this.x.addView(view, n6f.c(-1.0f, -1));
+                this.x.addView(view, o6f.c(-1.0f, -1));
                 this.x.setShouldHandleBottomInsets(this.H.getEdgeToEdgeSupportMode());
                 this.x.setDrawNavigationBar(this.H.drawEdgeNavigationBar());
             }

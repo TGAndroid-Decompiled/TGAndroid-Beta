@@ -12,8 +12,8 @@ public final class pi0 extends c4 {
 
     public pi0(boolean z, byte[] bArr, String str) {
         if (z) {
-            raf.h(bArr);
-            raf.h(str);
+            saf.h(bArr);
+            saf.h(str);
         }
         this.a = z;
         this.b = bArr;
@@ -40,11 +40,11 @@ public final class pi0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        ucf.c(parcel, 2, this.b);
-        ucf.l(parcel, 3, this.c);
-        ucf.s(parcel, r);
+        vcf.c(parcel, 2, this.b);
+        vcf.l(parcel, 3, this.c);
+        vcf.s(parcel, r);
     }
 }

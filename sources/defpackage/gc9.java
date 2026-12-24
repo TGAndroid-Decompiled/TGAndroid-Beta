@@ -22,8 +22,8 @@ public final class gc9 implements Interpolator {
         Interpolator interpolator = this.d;
         float f4 = (f - f2) / (f3 - f2);
         if (z) {
-            return 1.0f - interpolator.getInterpolation(1.0f - t7f.a(f4, 0.0f, 1.0f));
+            return 1.0f - interpolator.getInterpolation(1.0f - u7f.a(f4, 0.0f, 1.0f));
         }
-        return interpolator.getInterpolation(t7f.a(f4, 0.0f, 1.0f));
+        return interpolator.getInterpolation(u7f.a(f4, 0.0f, 1.0f));
     }
 }

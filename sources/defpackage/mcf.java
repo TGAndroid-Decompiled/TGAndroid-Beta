@@ -1,20 +1,51 @@
 package defpackage;
-
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 public abstract class mcf {
-    public static StaticLayout a;
-
-    public static tp9 a(int i, int i2, int i3, int i4) {
-        Rect rect = new Rect(i, i2, i3, i4);
-        StaticLayout staticLayout = a;
-        if (staticLayout == null) {
-            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            a = staticLayout2;
-            staticLayout = staticLayout2;
+    public static void a(yl9 yl9Var, k0c k0cVar) {
+        boolean o;
+        if (k0cVar != null) {
+            o = k0cVar.a();
+        } else {
+            o = p0c.I.o();
         }
-        return new tp9(staticLayout, rect);
+        yl9Var.p(p0c.u0(p0c.xi, k0cVar), o);
+    }
+
+    public static int b(vl0 vl0Var) {
+        int i = 0;
+        if (vl0Var == null) {
+            return 0;
+        }
+        int c = c(vl0Var);
+        int max = Math.max(0, vl0Var.c);
+        if (max > 0) {
+            i = bm.M(xr1.l(max, 1, 24, 28));
+        }
+        return c + i;
+    }
+
+    public static int c(vl0 vl0Var) {
+        int size;
+        if (vl0Var == null) {
+            size = 0;
+        } else {
+            size = vl0Var.k.size();
+        }
+        if (size <= 0) {
+            return 0;
+        }
+        return bm.M(((size - 1) << 4) + 12);
+    }
+
+    public static int d(vl0 vl0Var) {
+        int size;
+        if (vl0Var == null) {
+            size = 0;
+        } else {
+            size = vl0Var.k.size();
+        }
+        if (size <= 0) {
+            return 0;
+        }
+        return bm.M(((size - 1) << 4) + 8);
     }
 }

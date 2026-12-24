@@ -34,7 +34,7 @@ public final class dw extends FrameLayout implements pyb, ax {
         bw bwVar = new bw(this, activity, up5Var);
         this.d = bwVar;
         bwVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        addView(bwVar, n6f.c(-2.0f, -1));
+        addView(bwVar, o6f.c(-2.0f, -1));
         cw cwVar = new cw(this, activity, up5Var, ayVar);
         this.e = cwVar;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);

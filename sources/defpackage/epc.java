@@ -89,12 +89,12 @@ public abstract class epc {
         textView.setGravity(17);
         textView.setPadding(0, 0, 0, bm.M(4.0f));
         textView.setBackground(gradientDrawable);
-        y19Var.addView(textView, n6f.d(56, 56.0f, 49, -48.0f, 24.0f, 0.0f, -3.67f));
+        y19Var.addView(textView, o6f.d(56, 56.0f, 49, -48.0f, 24.0f, 0.0f, -3.67f));
         ImageView imageView = new ImageView(activity);
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setImageResource(2131232073);
         imageView.setColorFilter(new PorterDuffColorFilter(p0c.p1(0.5f, p0c.u0(p0c.s6, k0cVar)), PorterDuff.Mode.SRC_IN));
-        y19Var.addView(imageView, n6f.d(28, 28.0f, 49, 0.0f, 38.0f, 0.0f, 0.0f));
+        y19Var.addView(imageView, o6f.d(28, 28.0f, 49, 0.0f, 38.0f, 0.0f, 0.0f));
         mf0 mf0Var = new mf0(activity);
         mf0Var.setRoundRadius(bm.M(28.0f));
         if (tLObject == null) {
@@ -104,7 +104,7 @@ public abstract class epc {
             ad0Var.o(tLObject);
             mf0Var.g(tLObject, ad0Var);
         }
-        y19Var.addView(mf0Var, n6f.d(56, 56.0f, 49, 48.0f, 24.0f, 0.0f, -3.67f));
+        y19Var.addView(mf0Var, o6f.d(56, 56.0f, 49, 48.0f, 24.0f, 0.0f, -3.67f));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, activity);
         de deVar = alertDialog$Builder.a;
         deVar.M0 = -1.0f;

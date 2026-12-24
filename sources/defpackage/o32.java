@@ -357,7 +357,7 @@ public abstract class o32 extends FrameLayout {
                         f6 = (f4 - f8) / f7;
                     }
                     if (z) {
-                        o32Var.r = t7f.a(o32Var.r - (Math.max(0.0f, f7) * f6), (-o32Var.f) + o32Var.e, (o32Var.getHeight() - o32Var.f) + o32Var.e);
+                        o32Var.r = u7f.a(o32Var.r - (Math.max(0.0f, f7) * f6), (-o32Var.f) + o32Var.e, (o32Var.getHeight() - o32Var.f) + o32Var.e);
                     }
                     l1b l1bVar5 = o32Var.H;
                     if (l1bVar5 != null) {
@@ -377,7 +377,7 @@ public abstract class o32 extends FrameLayout {
         }
         this.f = f;
         if (z) {
-            this.r = t7f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+            this.r = u7f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
         }
         c();
     }

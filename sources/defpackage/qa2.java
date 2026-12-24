@@ -367,7 +367,7 @@ public final class qa2 extends e implements tw7 {
     }
 
     public final void j0(float f) {
-        float a = t7f.a(f, 0.0f, 1.0f);
+        float a = u7f.a(f, 0.0f, 1.0f);
         kd kdVar = this.c;
         if (kdVar != null && this.w != null) {
             kdVar.setTranslationY((1.0f - a) * kdVar.getMeasuredHeight());
@@ -577,11 +577,11 @@ public final class qa2 extends e implements tw7 {
                     oa2Var.setAnimationsEnabled(false);
                     this.b.setClipChildren(false);
                     r1c.h(p0c.X5, null, this.b);
-                    this.c.addView(this.b, n6f.e(-1, -2, 80));
+                    this.c.addView(this.b, o6f.e(-1, -2, 80));
                     se0 se0Var = new se0(getParentActivity(), getResourceProvider());
                     this.d = se0Var;
                     se0Var.setOnBackspace(new ja2(this, (byte) 1));
-                    this.c.addView(this.d, n6f.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
+                    this.c.addView(this.d, o6f.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
                     ArrayList arrayList = this.J;
                     int size = arrayList.size();
                     int i = 0;

@@ -30,10 +30,10 @@ public final class j7d extends FrameLayout {
         imageView.setImageResource(2131231970);
         imageView.setScaleX(0.7407407f);
         imageView.setScaleY(0.7407407f);
-        addView(imageView, n6f.c(-1.0f, -1));
+        addView(imageView, o6f.c(-1.0f, -1));
         w2d w2dVar = new w2d(this, context, new j6d(this, (byte) 1));
         this.b = w2dVar;
-        addView(w2dVar, n6f.c(-1.0f, -1));
+        addView(w2dVar, o6f.c(-1.0f, -1));
     }
 
     public final void a(float f) {

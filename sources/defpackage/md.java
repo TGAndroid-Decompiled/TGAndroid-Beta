@@ -30,7 +30,7 @@ public final class md extends FrameLayout {
         } else {
             i = 3;
         }
-        addView(imageView, n6f.e(-2, 40, i | 16));
+        addView(imageView, o6f.e(-2, 40, i | 16));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setLines(1);
@@ -39,7 +39,7 @@ public final class md extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         r1c.X(textView, p0c.d5, k0cVar);
         textView.setTextSize(1, 16.0f);
-        addView(textView, n6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
+        addView(textView, o6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(int i, CharSequence charSequence) {

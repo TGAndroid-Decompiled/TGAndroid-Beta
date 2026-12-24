@@ -105,7 +105,7 @@ public abstract class i8a extends owc implements uk4, tw7, vp5 {
         if (i2 == 15) {
             ArrayList o3 = om3Var.o3(i8, i2, i3, true);
             ArrayList arrayList = new ArrayList();
-            for (int i9 = 0; i9 < o3.size(); i9 = odf.c(i9, 1, ((TLRPC.Dialog) o3.get(i9)).id, arrayList)) {
+            for (int i9 = 0; i9 < o3.size(); i9 = pdf.c(i9, 1, ((TLRPC.Dialog) o3.get(i9)).id, arrayList)) {
             }
             this.e0.r0 = arrayList;
         }
@@ -687,7 +687,7 @@ public abstract class i8a extends owc implements uk4, tw7, vp5 {
                             int i5 = p0c.t8;
                             r1c.R(imageView2, p0c.d0(p0c.v0(null, i5, false), 1, -1), null, r1c.M(i5), null);
                             this.z0.setOnClickListener(new aw8(this, (byte) 22));
-                            this.I0.addView(this.z0, n6f.p(54, 54, 0.0f, 16));
+                            this.I0.addView(this.z0, o6f.p(54, 54, 0.0f, 16));
                         }
                         ?? numberTextView = new NumberTextView(this.I0.getContext());
                         this.A0 = numberTextView;
@@ -712,7 +712,7 @@ public abstract class i8a extends owc implements uk4, tw7, vp5 {
                         } else {
                             i4 = 72;
                         }
-                        s6Var.addView(f8aVar2, n6f.m(1.0f, 0, -1, i4, 0, 0));
+                        s6Var.addView(f8aVar2, o6f.m(1.0f, 0, -1, i4, 0, 0));
                         this.A0.setOnTouchListener(new s52((byte) 19));
                         t7 g = this.I0.g(203, 2131230882, bm.M(54.0f), wi6.M0(2131754796, null));
                         this.E0 = g;

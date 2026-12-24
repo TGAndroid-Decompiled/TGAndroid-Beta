@@ -23,7 +23,7 @@ public final class umd extends n65 {
             if (byteArrayExtra == null) {
                 a = null;
             } else {
-                a = xcf.a(byteArrayExtra, creator);
+                a = ycf.a(byteArrayExtra, creator);
             }
             Status status2 = (Status) a;
             if (status2 != null) {
@@ -31,7 +31,7 @@ public final class umd extends n65 {
                     Parcelable.Creator<dwa> creator2 = dwa.CREATOR;
                     byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
                     if (byteArrayExtra2 != null) {
-                        j3aVar = xcf.a(byteArrayExtra2, creator2);
+                        j3aVar = ycf.a(byteArrayExtra2, creator2);
                     }
                     dwa dwaVar = (dwa) j3aVar;
                     if (dwaVar != null) {

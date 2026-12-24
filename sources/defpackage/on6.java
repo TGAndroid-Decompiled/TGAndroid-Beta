@@ -43,7 +43,7 @@ public final class on6 extends uya {
         this.a = imageView;
         imageView.setAutoRepeat(true);
         imageView.f(2131624188, 120, 120, null);
-        frameLayout.addView((View) imageView, n6f.e(120, 120, 1));
+        frameLayout.addView((View) imageView, o6f.e(120, 120, 1));
         Point point = bm.q;
         if (point.x > point.y && !bm.S1()) {
             i = 8;
@@ -51,7 +51,7 @@ public final class on6 extends uya {
             i = 0;
         }
         frameLayout.setVisibility(i);
-        linearLayout.addView(frameLayout, n6f.e(-1, -2, 1));
+        linearLayout.addView(frameLayout, o6f.e(-1, -2, 1));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 18.0f);
@@ -59,27 +59,27 @@ public final class on6 extends uya {
         textView.setText(wi6.M0(2131745706, null));
         textView.setGravity(17);
         textView.setLineSpacing(bm.M(2.0f), 1.0f);
-        linearLayout.addView(textView, n6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        linearLayout.addView(textView, o6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-        linearLayout.addView(textView2, n6f.t(-2, -2, 1, 12, 8, 12, 0));
-        addView(linearLayout, n6f.l(1.0f, -1, 0));
+        linearLayout.addView(textView2, o6f.t(-2, -2, 1, 12, 8, 12, 0));
+        addView(linearLayout, o6f.l(1.0f, -1, 0));
         TextView textView3 = new TextView(context);
         this.f = textView3;
         nu9.q(textView3, 1, "ResetAccountStatus", 2131745702);
         textView3.setTextSize(1, 14.0f);
         textView3.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView3, n6f.t(-2, -2, 49, 0, 24, 0, 0));
+        addView(textView3, o6f.t(-2, -2, 49, 0, 24, 0, 0));
         TextView textView4 = new TextView(context);
         this.e = textView4;
         textView4.setGravity(1);
         textView4.setTextSize(1, 20.0f);
         textView4.setTypeface(bm.o());
         textView4.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView4, n6f.t(-2, -2, 1, 0, 8, 0, 0));
+        addView(textView4, o6f.t(-2, -2, 1, 0, 8, 0, 0));
         TextView textView5 = new TextView(context);
         this.d = textView5;
         textView5.setGravity(17);
@@ -89,7 +89,7 @@ public final class on6 extends uya {
         textView5.setLineSpacing(bm.M(2.0f), 1.0f);
         textView5.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         textView5.setTextColor(-1);
-        addView(textView5, n6f.t(-1, 50, 1, 16, 32, 16, 48));
+        addView(textView5, o6f.t(-1, 50, 1, 16, 32, 16, 48));
         textView5.setOnClickListener(new uf5(this, (byte) 26));
     }
 

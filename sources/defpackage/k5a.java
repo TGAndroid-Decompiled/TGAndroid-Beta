@@ -9,7 +9,7 @@ public final class k5a {
         if (Build.VERSION.SDK_INT >= 35) {
             this.a = new i5a(nestedScrollView);
         } else {
-            this.a = new qof((byte) 25);
+            this.a = new rof((byte) 25);
         }
     }
 }

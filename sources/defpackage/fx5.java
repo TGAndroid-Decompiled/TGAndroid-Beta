@@ -11,7 +11,7 @@ public final class fx5 {
     public final int d;
 
     public fx5(int i, Bitmap bitmap) {
-        raf.h(bitmap);
+        saf.h(bitmap);
         this.a = bitmap;
         this.b = bitmap.getWidth();
         this.c = bitmap.getHeight();
@@ -19,30 +19,30 @@ public final class fx5 {
         if (i != 0 && i != 90 && i != 180 && i != 270) {
             z = false;
         }
-        raf.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        saf.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
         this.d = i;
     }
 
     public static fx5 a(int i, Bitmap bitmap) {
-        hkf a;
+        ikf a;
         String a2;
         long elapsedRealtime = SystemClock.elapsedRealtime();
         fx5 fx5Var = new fx5(i, bitmap);
         int height = bitmap.getHeight();
         int width = bitmap.getWidth();
         int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (clf.class) {
-            a = clf.a(new Object());
+        synchronized (dlf.class) {
+            a = dlf.a(new Object());
         }
         long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        w4f w4fVar = w4f.INPUT_IMAGE_CONSTRUCTION;
+        x4f x4fVar = x4f.INPUT_IMAGE_CONSTRUCTION;
         Task task = a.e;
         long elapsedRealtime3 = SystemClock.elapsedRealtime();
         HashMap hashMap = a.i;
-        if (hashMap.get(w4fVar) != null && elapsedRealtime3 - ((Long) hashMap.get(w4fVar)).longValue() <= 30000) {
+        if (hashMap.get(x4fVar) != null && elapsedRealtime3 - ((Long) hashMap.get(x4fVar)).longValue() <= 30000) {
             return fx5Var;
         }
-        hashMap.put(w4fVar, Long.valueOf(elapsedRealtime3));
+        hashMap.put(x4fVar, Long.valueOf(elapsedRealtime3));
         ?? obj = new Object();
         obj.c = p2f.BITMAP;
         obj.b = q3f.BITMAP;
@@ -51,9 +51,9 @@ public final class fx5 {
         obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
         obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
         obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
-        z3f z3fVar = new z3f(obj);
+        a4f a4fVar = new a4f(obj);
         b0e b0eVar = new b0e((byte) 11);
-        b0eVar.d = z3fVar;
+        b0eVar.d = a4fVar;
         zob zobVar = new zob(b0eVar);
         if (task.isSuccessful()) {
             a2 = (String) task.getResult();

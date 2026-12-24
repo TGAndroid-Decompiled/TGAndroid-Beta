@@ -98,17 +98,17 @@ public abstract class wea extends FrameLayout implements h0c, tw7 {
         int u0 = p0c.u0(i, n83Var);
         this.b0 = u0;
         view.setBackground(new GradientDrawable(orientation, new int[]{u0, 0}));
-        frameLayout.addView(view, n6f.d(-1, 8.0f, 0, 0.0f, this.e - 8, 0.0f, 0.0f));
+        frameLayout.addView(view, o6f.d(-1, 8.0f, 0, 0.0f, this.e - 8, 0.0f, 0.0f));
         View view2 = new View(getContext());
         this.b = view2;
         r1c.h(i, n83Var, view2);
-        frameLayout.addView(view2, n6f.d(-1, 10.0f, 0, 0.0f, this.e - 17, 0.0f, 0.0f));
+        frameLayout.addView(view2, o6f.d(-1, 10.0f, 0, 0.0f, this.e - 17, 0.0f, 0.0f));
         frameLayout.addView(oeaVar);
         frameLayout.addView(textView);
         jea jeaVar = new jea(this, getContext(), n83Var);
         this.M = jeaVar;
         jeaVar.setHint(wi6.M0(2131745426, null));
-        frameLayout.addView(jeaVar, n6f.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
+        frameLayout.addView(jeaVar, o6f.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
         addView(frameLayout);
     }
 

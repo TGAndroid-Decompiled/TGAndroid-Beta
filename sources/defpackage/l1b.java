@@ -71,7 +71,7 @@ public final class l1b {
             }
             return;
         }
-        gic.g("Error: Update listeners must be added beforethe animation.");
+        xhc.g("Error: Update listeners must be added beforethe animation.");
     }
 
     public final void c(float f) {
@@ -208,13 +208,13 @@ public final class l1b {
                     }
                     throw new AndroidRuntimeException("Animations may only be started on the main thread");
                 }
-                gic.g("Final position of the spring cannot be less than the min value.");
+                xhc.g("Final position of the spring cannot be less than the min value.");
                 return;
             }
-            gic.g("Final position of the spring cannot be greater than the max value.");
+            xhc.g("Final position of the spring cannot be greater than the max value.");
             return;
         }
-        gic.g("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
+        xhc.g("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
     }
 
     public l1b(Object obj, ro4 ro4Var, float f) {

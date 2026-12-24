@@ -57,7 +57,7 @@ public final class og5 extends FrameLayout implements h0c, oi5 {
         mf0 mf0Var = new mf0(context);
         this.d = mf0Var;
         mf0Var.setRoundRadius(bm.M(20.0f));
-        addView(mf0Var, n6f.d(40, 40.0f, 1, 0.0f, 9.0f, 0.0f, 9.0f));
+        addView(mf0Var, o6f.d(40, 40.0f, 1, 0.0f, 9.0f, 0.0f, 9.0f));
         setWillNotDraw(false);
         paint.setColor(p0c.v0(null, p0c.ch, false));
         paint2.setColor(p0c.v0(null, p0c.Zg, false));
@@ -67,7 +67,7 @@ public final class og5 extends FrameLayout implements h0c, oi5 {
         lj1 lj1Var = new lj1((byte) 2, context, this);
         this.G = lj1Var;
         lj1Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(lj1Var, n6f.c(24.0f, 24));
+        addView(lj1Var, o6f.c(24.0f, 24));
     }
 
     private void setSelectedProgress(float f) {

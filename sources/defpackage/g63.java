@@ -43,21 +43,21 @@ public abstract class g63 extends FrameLayout {
         addView(y53Var);
         FrameLayout frameLayout = new FrameLayout(context);
         this.f = frameLayout;
-        addView(frameLayout, n6f.e(-1, -1, 119));
+        addView(frameLayout, o6f.e(-1, -1, 119));
         j63 j63Var = new j63(context);
         this.n = j63Var;
         j63Var.setListener(new z53(this, (byte) 1));
-        frameLayout.addView(j63Var, n6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        frameLayout.addView(j63Var, o6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.r = frameLayout2;
-        frameLayout.addView(frameLayout2, n6f.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, o6f.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         xu2.r(textView, 1, 14.0f);
         textView.setBackground(p0c.d0(-12763843, 0, -1));
         textView.setTextColor(-1);
         textView.setText(wi6.M0(2131752564, null));
         textView.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView, n6f.e(-2, -1, 115));
+        frameLayout2.addView(textView, o6f.e(-2, -1, 115));
         textView.setOnClickListener(new View.OnClickListener(this) {
             public final g63 b;
 
@@ -105,7 +105,7 @@ public abstract class g63 extends FrameLayout {
         textView2.setTextColor(-1);
         textView2.setText(wi6.M0(2131751652, null));
         textView2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView2, n6f.e(-2, -1, 113));
+        frameLayout2.addView(textView2, o6f.e(-2, -1, 113));
         textView2.setOnClickListener(new View.OnClickListener(this) {
             public final g63 b;
 
@@ -153,7 +153,7 @@ public abstract class g63 extends FrameLayout {
         textView3.setTextColor(-15098625);
         textView3.setText(wi6.M0(2131744166, null));
         textView3.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView3, n6f.e(-2, -1, 117));
+        frameLayout2.addView(textView3, o6f.e(-2, -1, 117));
         textView3.setOnClickListener(new View.OnClickListener(this) {
             public final g63 b;
 

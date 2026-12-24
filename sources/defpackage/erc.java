@@ -254,10 +254,10 @@ public final class erc extends as2 {
         }
         crc crcVar = this.c;
         crcVar.b = new brc();
-        TypedArray d = lgf.d(resources, theme, attributeSet, af0.b);
+        TypedArray d = mgf.d(resources, theme, attributeSet, af0.b);
         crc crcVar2 = this.c;
         brc brcVar = crcVar2.b;
-        if (!lgf.c(xmlPullParser, "tintMode")) {
+        if (!mgf.c(xmlPullParser, "tintMode")) {
             i = -1;
         } else {
             i = d.getInt(6, -1);
@@ -374,7 +374,7 @@ public final class erc extends as2 {
                                     Paint.Join join2 = Paint.Join.MITER;
                                     arcVar.m = join2;
                                     arcVar.n = 4.0f;
-                                    TypedArray d2 = lgf.d(resources, theme, attributeSet, af0.d);
+                                    TypedArray d2 = mgf.d(resources, theme, attributeSet, af0.d);
                                     if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "pathData") != null) {
                                         String string2 = d2.getString(0);
                                         if (string2 != null) {
@@ -382,9 +382,9 @@ public final class erc extends as2 {
                                         }
                                         String string3 = d2.getString(2);
                                         if (string3 != null) {
-                                            arcVar.a = caf.c(string3);
+                                            arcVar.a = daf.c(string3);
                                         }
-                                        arcVar.f = lgf.a(d2, xmlPullParser, theme, "fillColor", 1);
+                                        arcVar.f = mgf.a(d2, xmlPullParser, theme, "fillColor", 1);
                                         float f3 = arcVar.h;
                                         if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "fillAlpha") != null) {
                                             f3 = d2.getFloat(12, f3);
@@ -435,7 +435,7 @@ public final class erc extends as2 {
                                             f4 = d2.getFloat(10, f4);
                                         }
                                         arcVar.n = f4;
-                                        arcVar.d = lgf.a(d2, xmlPullParser, theme, "strokeColor", 3);
+                                        arcVar.d = mgf.a(d2, xmlPullParser, theme, "strokeColor", 3);
                                         float f5 = arcVar.g;
                                         if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "strokeAlpha") != null) {
                                             f5 = d2.getFloat(11, f5);
@@ -477,16 +477,16 @@ public final class erc extends as2 {
                                 } else if ("clip-path".equals(name)) {
                                     arc arcVar2 = new arc();
                                     if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "pathData") != null) {
-                                        TypedArray d3 = lgf.d(resources, theme, attributeSet, af0.e);
+                                        TypedArray d3 = mgf.d(resources, theme, attributeSet, af0.e);
                                         String string4 = d3.getString(0);
                                         if (string4 != null) {
                                             arcVar2.b = string4;
                                         }
                                         String string5 = d3.getString(1);
                                         if (string5 != null) {
-                                            arcVar2.a = caf.c(string5);
+                                            arcVar2.a = daf.c(string5);
                                         }
-                                        if (!lgf.c(xmlPullParser, "fillType")) {
+                                        if (!mgf.c(xmlPullParser, "fillType")) {
                                             i4 = 0;
                                         } else {
                                             i4 = d3.getInt(2, 0);
@@ -501,7 +501,7 @@ public final class erc extends as2 {
                                     crcVar3.a = crcVar3.a;
                                 } else if ("group".equals(name)) {
                                     yqc yqcVar3 = new yqc();
-                                    TypedArray d4 = lgf.d(resources, theme, attributeSet, af0.c);
+                                    TypedArray d4 = mgf.d(resources, theme, attributeSet, af0.c);
                                     float f10 = yqcVar3.c;
                                     if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", "rotation") != null) {
                                         f10 = d4.getFloat(5, f10);

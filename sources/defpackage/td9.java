@@ -22,7 +22,7 @@ public abstract class td9 {
                         if (bundle.getInt(str, -1) != 3) {
                             z2 = false;
                         }
-                        uaf.f(z2);
+                        vaf.f(z2);
                         if (bundle.getBoolean(f4c.d, false)) {
                             return new f4c(bundle.getBoolean(f4c.e, false));
                         }
@@ -35,7 +35,7 @@ public abstract class td9 {
                 if (bundle.getInt(str, -1) == 2) {
                     z = true;
                 }
-                uaf.f(z);
+                vaf.f(z);
                 int i2 = bundle.getInt(w6b.d, 5);
                 float f = bundle.getFloat(w6b.e, -1.0f);
                 if (f == -1.0f) {
@@ -47,7 +47,7 @@ public abstract class td9 {
             if (bundle.getInt(str, -1) == 1) {
                 z = true;
             }
-            uaf.f(z);
+            vaf.f(z);
             float f2 = bundle.getFloat(bh8.c, -1.0f);
             if (f2 == -1.0f) {
                 return new bh8();
@@ -58,7 +58,7 @@ public abstract class td9 {
         if (bundle.getInt(str, -1) != 0) {
             z2 = false;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         if (bundle.getBoolean(sm5.d, false)) {
             return new sm5(bundle.getBoolean(sm5.e, false));
         }

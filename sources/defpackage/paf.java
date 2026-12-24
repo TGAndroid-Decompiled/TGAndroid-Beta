@@ -1,17 +1,17 @@
 package defpackage;
+public final class paf implements m08 {
+    public static final paf a = new Object();
 
-import java.util.ArrayList;
-public abstract class paf {
-    public static final void a(int i, int i2, nja njaVar) {
-        njaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(njaVar.g(i4));
-            }
-            i3 >>>= 1;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        throw new do7(njaVar.a(), arrayList);
+        throw new ClassCastException();
     }
 }

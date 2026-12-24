@@ -29,8 +29,8 @@ public final class fg9 extends FrameLayout implements h0c {
         paint2.setColor(p0c.v0(null, i, false));
         this.b = hwVar;
         hwVar.setAlpha(0.0f);
-        addView(mf0Var, n6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(hwVar, n6f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        addView(mf0Var, o6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(hwVar, o6f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
         paint.setColor(p0c.v0(null, i, false));
     }
 

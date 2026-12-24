@@ -54,7 +54,7 @@ public final class xc5 implements rh9, l18, NativeInstance.AudioLevelsCallback, 
                     hf9 hf9Var2 = new hf9(1, jg5Var.a, jg5Var.H0, jg5Var.getContext(), R);
                     jg5Var.z1 = hf9Var2;
                     hf9Var2.setDelegate(new of5(jg5Var));
-                    jg5Var.b.addView(jg5Var.z1, n6f.e(-2, 52, 81));
+                    jg5Var.b.addView(jg5Var.z1, o6f.e(-2, 52, 81));
                     jg5Var.z1.m(null, null, false);
                     jg5Var.v1.bringToFront();
                     jg5Var.u1.bringToFront();

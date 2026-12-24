@@ -103,7 +103,7 @@ public class q9a extends FrameLayout implements h0c {
         g30 g30Var = new g30(this, context, context, (byte) 2);
         this.P = g30Var;
         g30Var.y = true;
-        addView(g30Var, n6f.c(-2.0f, -1));
+        addView(g30Var, o6f.c(-2.0f, -1));
         setImportantForAccessibility(1);
         w7 w7Var = new w7(this, z);
         this.b = w7Var;

@@ -131,7 +131,7 @@ public final class lv2 {
         bundle.putBundle(str3, mq8Var2.b());
         bundle.putBundle(u, this.e);
         bundle.putBundle(v, this.f);
-        bundle.putBundle(w, this.g.e(e8f.a(mq8Var, mq8Var2), false, false).f(i));
+        bundle.putBundle(w, this.g.e(f8f.a(mq8Var, mq8Var2), false, false).f(i));
         bundle.putInt(x, 10);
         MediaSession.Token token = this.j;
         if (token != null) {

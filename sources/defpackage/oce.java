@@ -11,6 +11,6 @@ public final class oce extends t43 {
     public final Object a(Object obj) {
         uxf b = cyf.b();
         eo7 eo7Var = this.b;
-        return new x5f(eo7Var, (rqb) obj, b, new zob(eo7Var.b()));
+        return new y5f(eo7Var, (rqb) obj, b, new zob(eo7Var.b()));
     }
 }

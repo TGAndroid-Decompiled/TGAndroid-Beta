@@ -11,7 +11,7 @@ public final class ayd implements Serializable {
 
     public final boolean equals(Object obj) {
         if (obj instanceof ayd) {
-            return qjf.a(this.a, ((ayd) obj).a);
+            return rjf.a(this.a, ((ayd) obj).a);
         }
         return false;
     }

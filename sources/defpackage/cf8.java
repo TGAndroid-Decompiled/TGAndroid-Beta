@@ -47,7 +47,7 @@ public final class cf8 implements Runnable {
                         } else {
                             f = 56.0f;
                         }
-                        cg8Var.addView(in5Var3, n6f.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, f));
+                        cg8Var.addView(in5Var3, o6f.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, f));
                     }
                     vg8Var.i0.x();
                     hqa.I(true);

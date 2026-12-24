@@ -112,7 +112,7 @@ public abstract class mo2 {
     public static int a(String str, boolean z) {
         Pattern pattern;
         int parseInt;
-        uaf.f(!TextUtils.isEmpty(str));
+        vaf.f(!TextUtils.isEmpty(str));
         String replace = str.replace(" ", "");
         if (replace.charAt(0) == '#') {
             int parseLong = (int) Long.parseLong(replace.substring(1), 16);

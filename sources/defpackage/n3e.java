@@ -32,7 +32,7 @@ public final class n3e extends hid {
                     return false;
                 }
                 wzd.b(parcel);
-                nef.a((Status) wzd.a(parcel, Status.CREATOR), (Location) wzd.a(parcel, Location.CREATOR), taskCompletionSource);
+                oef.a((Status) wzd.a(parcel, Status.CREATOR), (Location) wzd.a(parcel, Location.CREATOR), taskCompletionSource);
                 return true;
             default:
                 if (i != 1) {
@@ -43,7 +43,7 @@ public final class n3e extends hid {
                 Status status = xk6Var.a;
                 ?? obj = new Object();
                 obj.a = xk6Var;
-                nef.a(status, obj, taskCompletionSource);
+                oef.a(status, obj, taskCompletionSource);
                 return true;
         }
     }

@@ -163,7 +163,7 @@ public final class ai5 implements wo8 {
                     String sb2 = sb.toString();
                     if (!sb2.equals(ai5Var3.d)) {
                         ai5Var3.d = sb2;
-                        ai5Var3.c = s8f.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
+                        ai5Var3.c = t8f.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
                     }
                 }
             }

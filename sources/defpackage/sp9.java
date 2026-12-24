@@ -32,7 +32,7 @@ public abstract class sp9 extends FrameLayout {
         int i2;
         int i3;
         int i4;
-        int d2 = lcf.d(this.a);
+        int d2 = mcf.d(this.a);
         int i5 = 0;
         if (i <= 0 && d2 <= 0) {
             d = 0;

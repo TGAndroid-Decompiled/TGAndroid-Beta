@@ -138,7 +138,7 @@ public final class o94 implements qq8 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
             obj.h = new ei0[d.length];
             int i2 = 0;
             while (true) {
@@ -574,7 +574,7 @@ public final class o94 implements qq8 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         int size = this.p.size();
         int min = Math.min(i2, size);
         if (i < size && i != min) {
@@ -626,7 +626,7 @@ public final class o94 implements qq8 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         int min = Math.min(i, this.p.size());
         if (this.p0.a.p()) {
             if (this.q0 == -1) {
@@ -761,7 +761,7 @@ public final class o94 implements qq8 {
                 } else {
                     z = false;
                 }
-                uaf.f(z);
+                vaf.f(z);
                 a.h = l;
             }
             td9 td9Var = x07Var.i;
@@ -1160,7 +1160,7 @@ public final class o94 implements qq8 {
         } else {
             z = true;
         }
-        uaf.f(z);
+        vaf.f(z);
         y4c y4cVar2 = aq8Var.a;
         long V0 = V0(aq8Var);
         aq8 j2 = aq8Var.j(y4cVar);
@@ -1210,7 +1210,7 @@ public final class o94 implements qq8 {
                 return c3;
             }
             f77 f77Var4 = f77Var;
-            uaf.p(!f77Var4.c());
+            vaf.p(!f77Var4.c());
             long max = Math.max(0L, j2.r - (longValue - T2));
             long j3 = j2.q;
             if (j2.k.equals(j2.b)) {
@@ -1221,7 +1221,7 @@ public final class o94 implements qq8 {
             return d;
         }
         f77 f77Var5 = f77Var;
-        uaf.p(!f77Var5.c());
+        vaf.p(!f77Var5.c());
         if (!equals) {
             tecVar = tec.d;
             bs6Var = this.b;
@@ -1374,7 +1374,7 @@ public final class o94 implements qq8 {
             }
             Locale locale = Locale.US;
             aq8 aq8Var3 = this.p0;
-            uaf.o(String.format(locale, "periodUid %s not found in timeline %s with size %d", aq8Var3.b.a, aq8Var3.a.getClass().getName(), Integer.valueOf(this.p0.a.o())), z2);
+            vaf.o(String.format(locale, "periodUid %s not found in timeline %s with size %d", aq8Var3.b.a, aq8Var3.a.getClass().getName(), Integer.valueOf(this.p0.a.o())), z2);
         }
     }
 
@@ -1528,7 +1528,7 @@ public final class o94 implements qq8 {
             } else {
                 z2 = false;
             }
-            uaf.f(z2);
+            vaf.f(z2);
             y4c y4cVar = this.p0.a;
             if (!y4cVar.p() && i >= y4cVar.o()) {
                 return;
@@ -1637,9 +1637,9 @@ public final class o94 implements qq8 {
         for (ei0 ei0Var : this.g) {
             if (i == -1 || ei0Var.b == i) {
                 zq8 U0 = U0(ei0Var);
-                uaf.p(!U0.f);
+                vaf.p(!U0.f);
                 U0.c = i2;
-                uaf.p(!U0.f);
+                vaf.p(!U0.f);
                 U0.d = obj;
                 U0.b();
             }
@@ -1647,9 +1647,9 @@ public final class o94 implements qq8 {
         for (ei0 ei0Var2 : this.h) {
             if (ei0Var2 != null && (i == -1 || ei0Var2.b == i)) {
                 zq8 U02 = U0(ei0Var2);
-                uaf.p(!U02.f);
+                vaf.p(!U02.f);
                 U02.c = i2;
-                uaf.p(!U02.f);
+                vaf.p(!U02.f);
                 U02.d = obj;
                 U02.b();
             }
@@ -1775,7 +1775,7 @@ public final class o94 implements qq8 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
         }
         CopyOnWriteArraySet copyOnWriteArraySet = jf6Var.d;
         Iterator it = copyOnWriteArraySet.iterator();
@@ -1871,7 +1871,7 @@ public final class o94 implements qq8 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         ArrayList arrayList = this.p;
         int size = arrayList.size();
         if (i > size) {
@@ -1996,7 +1996,7 @@ public final class o94 implements qq8 {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         ArrayList arrayList = this.p;
         int size = arrayList.size();
         int min = Math.min(i2, size);
@@ -2177,13 +2177,13 @@ public final class o94 implements qq8 {
             return 100;
         }
         String str = spc.a;
-        long d = k7f.d(b0, 100L);
+        long d = l7f.d(b0, 100L);
         if (d != Long.MAX_VALUE && d != Long.MIN_VALUE) {
             j = d / duration;
         } else {
             j = b0 / (duration / 100);
         }
-        return spc.i(o4f.d(j), 0, 100);
+        return spc.i(p4f.d(j), 0, 100);
     }
 
     @Override
@@ -2224,7 +2224,7 @@ public final class o94 implements qq8 {
             } else {
                 z5 = false;
             }
-            uaf.o(String.format(Locale.US, "periodUid %s not found in timeline %s with size %d", aq8Var.b.a, aq8Var.a.getClass().getName(), Integer.valueOf(aq8Var.a.o())), z5);
+            vaf.o(String.format(Locale.US, "periodUid %s not found in timeline %s with size %d", aq8Var.b.a, aq8Var.a.getClass().getName(), Integer.valueOf(aq8Var.a.o())), z5);
         }
         boolean equals = aq8Var2.a.equals(aq8Var.a);
         x4c x4cVar = this.a;

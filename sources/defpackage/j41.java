@@ -966,7 +966,7 @@ public final class j41 {
         ud6Var.setEllipsize(TextUtils.TruncateAt.END);
         ud6Var.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
         i31Var.b.setVisibility(8);
-        i31Var.addView(ud6Var, n6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        i31Var.addView(ud6Var, o6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
         int i3 = p0c.qj;
         i31Var.setTextColor(i31Var.getThemedColor(i3));
         if (fc7.L4(document)) {
@@ -1242,7 +1242,7 @@ public final class j41 {
             i31Var.setButton(z31Var);
         }
         i31Var.setTextColor(p0c.u0(p0c.qj, k0cVar));
-        i31Var.addView(i31Var.b, n6f.i(-2.0f, -2.0f, 8388627, 56.0f, 2.0f, 8.0f, 0.0f));
+        i31Var.addView(i31Var.b, o6f.i(-2.0f, -2.0f, 8388627, 56.0f, 2.0f, 8.0f, 0.0f));
         return b(i31Var, 2750);
     }
 

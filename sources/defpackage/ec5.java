@@ -42,7 +42,7 @@ public final class ec5 extends FrameLayout implements h0c {
         }
         int i6 = i3 | 48;
         float f = i;
-        addView(anVar, n6f.d(-1, -1.0f, i6, f, 0.0f, f, 0.0f));
+        addView(anVar, o6f.d(-1, -1.0f, i6, f, 0.0f, f, 0.0f));
         mj mjVar = new mj(getContext(), true, true, true, (byte) 2);
         this.b = mjVar;
         mjVar.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
@@ -55,7 +55,7 @@ public final class ec5 extends FrameLayout implements h0c {
             i4 = 5;
         }
         mjVar.setGravity(i4);
-        FrameLayout.LayoutParams d = n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
+        FrameLayout.LayoutParams d = o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
         this.c = d;
         addView(mjVar, d);
         WeakHashMap weakHashMap = cvc.a;

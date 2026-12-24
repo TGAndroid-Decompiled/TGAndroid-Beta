@@ -24,14 +24,14 @@ public abstract class e45 extends ry0 {
         imageView.setAutoRepeat(true);
         imageView.f(2131624322, 120, 120, null);
         imageView.d();
-        k.addView((View) imageView, n6f.t(160, 160, 49, 17, 30, 17, 0));
+        k.addView((View) imageView, o6f.t(160, 160, 49, 17, 30, 17, 0));
         TextView textView = new TextView(activity);
         vu8.w(textView, 1, 24.0f);
         vu8.y(textView, p0c.d5, null, null, 2131749243);
-        k.addView(textView, n6f.t(-2, -2, 49, 17, 18, 17, 0));
+        k.addView(textView, o6f.t(-2, -2, 49, 17, 18, 17, 0));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        k.addView(linearLayout, n6f.t(-2, -2, 1, 0, 12, 0, 0));
+        k.addView(linearLayout, o6f.t(-2, -2, 1, 0, 12, 0, 0));
         int i3 = 0;
         while (true) {
             if (i3 < 3) {
@@ -41,7 +41,7 @@ public abstract class e45 extends ry0 {
                 } else {
                     i = 3;
                 }
-                linearLayout.addView(k2, n6f.t(-2, -2, i, 0, 8, 0, 0));
+                linearLayout.addView(k2, o6f.t(-2, -2, i, 0, 8, 0, 0));
                 ImageView imageView2 = new ImageView(activity);
                 int i4 = p0c.l5;
                 r1c.s(imageView2, i4, null, PorterDuff.Mode.MULTIPLY);
@@ -64,11 +64,11 @@ public abstract class e45 extends ry0 {
                     textView2.setText(wi6.M0(2131749247, null));
                 }
                 if (wi6.a0) {
-                    k2.addView(textView2, n6f.o(-2, -2));
-                    k2.addView(imageView2, n6f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
+                    k2.addView(textView2, o6f.o(-2, -2));
+                    k2.addView(imageView2, o6f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
                 } else {
-                    k2.addView(imageView2, n6f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
-                    k2.addView(textView2, n6f.o(-2, -2));
+                    k2.addView(imageView2, o6f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                    k2.addView(textView2, o6f.o(-2, -2));
                 }
                 i3++;
                 i2 = i5;
@@ -81,7 +81,7 @@ public abstract class e45 extends ry0 {
                 float[] fArr = new float[1];
                 fArr[i6] = 4.0f;
                 view.setBackground(g0c.f(i7, fArr));
-                frameLayout.addView(view, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                frameLayout.addView(view, o6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
                 TextView textView3 = new TextView(activity);
                 frameLayout.b = textView3;
                 textView3.setLines(1);
@@ -90,16 +90,16 @@ public abstract class e45 extends ry0 {
                 textView3.setEllipsize(TextUtils.TruncateAt.END);
                 textView3.setGravity(17);
                 xu2.s(textView3, p0c.Bi, null, 1, 14.0f);
-                frameLayout.addView(textView3, n6f.e(-2, -2, 17));
+                frameLayout.addView(textView3, o6f.e(-2, -2, 17));
                 frameLayout.setBackground(null);
                 frameLayout.setText(wi6.M0(2131749244, null));
                 view.setOnClickListener(new p25(this, activity, eVar, (byte) 2));
-                k.addView((View) frameLayout, n6f.t(-1, 50, 51, 0, 29, 0, 0));
+                k.addView((View) frameLayout, o6f.t(-1, 50, 51, 0, 29, 0, 0));
                 TextView textView4 = new TextView(activity);
                 textView4.setTextSize(1, 14.0f);
                 vu8.y(textView4, p0c.h5, null, null, 2131749249);
                 textView4.setGravity(17);
-                k.addView(textView4, n6f.t(-2, 48, 49, 17, 0, 17, 16));
+                k.addView(textView4, o6f.t(-2, 48, 49, 17, 0, 17, 16));
                 textView4.setOnClickListener(new th3(this, (byte) 29));
                 return;
             }

@@ -10,7 +10,7 @@ public final class syd {
         this.b = obj;
     }
 
-    public final String a(jqf jqfVar) {
+    public final String a(kqf kqfVar) {
         String str;
         r1e r1eVar = (r1e) this.b;
         byte b = this.a;
@@ -39,7 +39,7 @@ public final class syd {
                 } else {
                     str = "LAUNCH_BILLING_FLOW";
                 }
-                b1e b1eVar = new b1e(jqfVar);
+                b1e b1eVar = new b1e(kqfVar);
                 jsd jsdVar = (jsd) ftdVar;
                 Parcel X = jsdVar.X();
                 X.writeString(packageName);
@@ -54,7 +54,7 @@ public final class syd {
         } catch (Exception e) {
             r1eVar.E(95, 28, w2e.p);
             d0e.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            jqfVar.a(0);
+            kqfVar.a(0);
             return "billingOverrideService.getBillingOverride";
         }
     }

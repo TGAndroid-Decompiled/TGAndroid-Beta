@@ -65,7 +65,7 @@ public abstract class k7a extends FrameLayout implements tw7 {
         this.e = sy0Var;
         r6aVar.setAdapter(sy0Var);
         r6aVar.setOverScrollMode(2);
-        addView(r6aVar, n6f.c(-1.0f, -1));
+        addView(r6aVar, o6f.c(-1.0f, -1));
         r6aVar.setOnItemClickListener(new tv8(this, i, eVar, (byte) 1));
         r6aVar.setOnItemLongClickListener(new ao(this, i, eVar, k0cVar, (byte) 9));
         qe3 qe3Var = new qe3();
@@ -145,8 +145,8 @@ public abstract class k7a extends FrameLayout implements tw7 {
         r1c.X(textView, i3, k0cVar);
         textView.setTextSize(1, 16.0f);
         textView.setText(wi6.M0(2131745470, null));
-        i4.addView(textView, n6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        i4.addView(e7aVar, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        i4.addView(textView, o6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        i4.addView(e7aVar, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder2.n(i4);
         deVar.a = bm.M(292.0f);
         alertDialog$Builder2.j(wi6.M0(2131745536, null), new wf(e7aVar, i, reaction, (byte) 15));
@@ -399,7 +399,7 @@ public abstract class k7a extends FrameLayout implements tw7 {
                 this.f = linearLayout;
                 linearLayout.setOnClickListener(new aw8(this, (byte) 21));
                 this.f.setOrientation(0);
-                bdf.b(this.f, 0.03f, 1.25f);
+                cdf.b(this.f, 0.03f, 1.25f);
                 c7a c7aVar = new c7a(this, getContext());
                 int i6 = p0c.i6;
                 k0c k0cVar = this.c;
@@ -439,11 +439,11 @@ public abstract class k7a extends FrameLayout implements tw7 {
                 spannableStringBuilder2.append((CharSequence) spannableString2);
                 textView.setText(spannableStringBuilder2);
                 textView.setPadding(bm.M(5.66f), bm.M(4.0f), bm.M(9.0f), bm.M(4.0f));
-                this.f.addView(c7aVar, n6f.r(-2, -2, 16));
-                this.f.addView(textView, n6f.r(-2, -2, 16));
+                this.f.addView(c7aVar, o6f.r(-2, -2, 16));
+                this.f.addView(textView, o6f.r(-2, -2, 16));
                 this.f.setPadding(bm.M(7.0f), 0, 0, 0);
                 this.f.setClipToPadding(false);
-                addView(this.f, n6f.d(-2, -1.0f, 19, 5.0f, 0.0f, 5.0f, 0.0f));
+                addView(this.f, o6f.d(-2, -1.0f, 19, 5.0f, 0.0f, 5.0f, 0.0f));
             }
             if (!z) {
                 this.f.setVisibility(0);

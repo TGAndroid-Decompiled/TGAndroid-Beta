@@ -314,7 +314,7 @@ public final class bm2 implements zz2, qdd, ct2, vie, xfc, l40, xz1, r40, v79, r
                         shortBuffer2.put(s2);
                         shortBuffer2.put(s3);
                     } else if (i2 == 1) {
-                        shortBuffer2.put(klf.x3(s2, s3));
+                        shortBuffer2.put(llf.x3(s2, s3));
                     }
                 }
                 return;
@@ -463,7 +463,7 @@ public final class bm2 implements zz2, qdd, ct2, vie, xfc, l40, xz1, r40, v79, r
     }
 
     @Override
-    public final nma g0(kif kifVar, JSONObject jSONObject) {
+    public final nma g0(lif lifVar, JSONObject jSONObject) {
         p40 p40Var;
         long currentTimeMillis;
         jSONObject.optInt("settings_version", 0);

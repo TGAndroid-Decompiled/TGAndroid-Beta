@@ -102,7 +102,7 @@ public abstract class lyf extends dsd implements List, RandomAccess {
 
     @Override
     public lyf subList(int i, int i2) {
-        mmf.b(i, i2, size());
+        nmf.b(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;
@@ -140,7 +140,7 @@ public abstract class lyf extends dsd implements List, RandomAccess {
             }
             return new uvf(this, i);
         }
-        xu3.e(mmf.c(i, size, "index"));
+        xu3.e(nmf.c(i, size, "index"));
         return null;
     }
 

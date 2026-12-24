@@ -233,7 +233,7 @@ public final class ka9 extends FrameLayout {
         ka9Var.setPlainButton(true);
         ka9Var.setAccept(dqcVar);
         ka9Var.setOnGallery(new zz8(lmcVar, ka9Var, dqcVar, cqcVar, (byte) 5));
-        frameLayout.addView(ka9Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(ka9Var, o6f.c(-1.0f, -1));
         return ka9Var;
     }
 
@@ -244,7 +244,7 @@ public final class ka9 extends FrameLayout {
             Context context = a.b;
             ?? obj = new Object();
             obj.a = 256;
-            jg0Var = new jg0(new pud(context, (bbf) obj));
+            jg0Var = new jg0(new pud(context, (cbf) obj));
         } catch (Throwable th) {
             zf4.g(th, true);
             jg0Var = null;

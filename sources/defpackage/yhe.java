@@ -19,7 +19,7 @@ public final class yhe extends rnd {
     public final boolean a() {
         IBinder iBinder = this.g;
         try {
-            raf.h(iBinder);
+            saf.h(iBinder);
             String interfaceDescriptor = iBinder.getInterfaceDescriptor();
             rh0 rh0Var = this.h;
             String l = rh0Var.l();

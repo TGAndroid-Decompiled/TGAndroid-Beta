@@ -99,13 +99,13 @@ public final class dg implements View.OnClickListener {
                 k0c k0cVar = mo8Var.r;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232595, 0, k0cVar, activity);
                 t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, 2131232071, wi6.M0(2131753742, null), false, mo8Var.r).setOnClickListener(new v17(mo8Var, (byte) 23));
-                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(activity, k0cVar), n6f.o(-1, 8));
+                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(activity, k0cVar), o6f.o(-1, 8));
                 for (int i3 = 0; i3 < arrayList2.size(); i3++) {
                     View view2 = (View) arrayList2.get(i3);
                     view2.setBackground(p0c.d0(p0c.p1(0.12f, p0c.u0(p0c.y8, k0cVar)), 2, -1));
                     view2.setMinimumWidth(bm.M(220.0f));
                     view2.setOnClickListener(new lo8(mo8Var, (Runnable) arrayList3.get(i3), (byte) 1));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, n6f.o(-1, 44));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, o6f.o(-1, 44));
                 }
                 actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(actionBarPopupWindow$ActionBarPopupWindowLayout.b(actionBarPopupWindow$ActionBarPopupWindowLayout2));
                 return;

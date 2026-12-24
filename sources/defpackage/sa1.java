@@ -35,7 +35,7 @@ public final class sa1 extends FrameLayout implements h0c {
         d69Var.setPadding(i, 0, M, 0);
         d69Var.b0 = 0;
         d69Var.c0 = -bm.M(4.0f);
-        addView(d69Var, n6f.c(-1.0f, -1));
+        addView(d69Var, o6f.c(-1.0f, -1));
         w69Var.setText(M0);
         w69Var.setTextSize(1, 14.0f);
         r1c.X(w69Var, p0c.Bi, null);
@@ -49,7 +49,7 @@ public final class sa1 extends FrameLayout implements h0c {
         w69Var.setBackground(background);
         r1c.j(w69Var, background, M2, null, null);
         w69Var.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
-        addView(w69Var, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+        addView(w69Var, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
     }
 
     @Override

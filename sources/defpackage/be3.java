@@ -77,10 +77,10 @@ public final class be3 implements sh6 {
         while (it.hasNext()) {
             z3 |= !((lo5) it.next()).b(uri, qdVar, false);
         }
-        klf klfVar = de3Var.c;
+        llf llfVar = de3Var.c;
         if (z3) {
-            klfVar.getClass();
-            long w3 = klf.w3(qdVar);
+            llfVar.getClass();
+            long w3 = llf.w3(qdVar);
             if (w3 != -9223372036854775807L) {
                 th6Var = new th6(0, w3);
             } else {
@@ -91,7 +91,7 @@ public final class be3 implements sh6 {
         boolean a = th6Var2.a();
         de3Var.f.t(qh6Var, b, iOException, !a);
         if (!a) {
-            klfVar.getClass();
+            llfVar.getClass();
         }
         return th6Var2;
     }
@@ -111,7 +111,7 @@ public final class be3 implements sh6 {
                     if (co5Var3.n != -9223372036854775807L) {
                         lv5 lv5Var = co5Var3.s;
                         int size = lv5Var.size();
-                        if (!lv5Var.isEmpty() && ((xn5) s4f.b(lv5Var)).y) {
+                        if (!lv5Var.isEmpty() && ((xn5) t4f.b(lv5Var)).y) {
                             size--;
                         }
                         buildUpon.appendQueryParameter("_HLS_part", String.valueOf(size));
@@ -136,7 +136,7 @@ public final class be3 implements sh6 {
         de3 de3Var = this.y;
         q88 e = de3Var.b.e(de3Var.w, this.e);
         Map map = Collections.EMPTY_MAP;
-        uaf.l(uri, "The uri must be set.");
+        vaf.l(uri, "The uri must be set.");
         yja yjaVar = new yja(this.d, new da3(uri, 1, null, map, 0L, -1L, null, 1), e);
         rn5 rn5Var = de3Var.y;
         String str = null;
@@ -149,7 +149,7 @@ public final class be3 implements sh6 {
                     str = str2;
                 }
             }
-            str = (String) s4f.a(hashSet, null);
+            str = (String) t4f.a(hashSet, null);
         }
         yjaVar.b = str;
         r88 r88Var = new r88(yjaVar);

@@ -776,23 +776,23 @@ public final class fbb extends s75 implements tw7 {
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        i3.addView(frameLayout, n6f.t(-1, 150, 7, 0, 0, 0, 10));
+        i3.addView(frameLayout, o6f.t(-1, 150, 7, 0, 0, 0, 10));
         lab labVar = new lab(context, 70, 0);
-        frameLayout.addView(labVar, n6f.c(-1.0f, -1));
+        frameLayout.addView(labVar, o6f.c(-1.0f, -1));
         ox4 ox4Var = new ox4(context, 1, 2);
         ex4 ex4Var = ox4Var.b;
         ex4Var.z = p0c.Ok;
         ex4Var.A = p0c.Pk;
         ex4Var.b();
         ox4Var.setStarParticlesView(labVar);
-        frameLayout.addView(ox4Var, n6f.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        frameLayout.addView(ox4Var, o6f.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
         ox4Var.setPaused(false);
         TextView textView = new TextView(context);
         xu2.s(textView, p0c.d5, k0cVar, 1, 20.0f);
         textView.setGravity(17);
         ry0[] ry0VarArr = new ry0[1];
         textView.setText(wi6.H(' ', "BoostStars", (int) boost.stars));
-        TextView j2 = nu9.j(i3, textView, n6f.t(-1, -2, 17, 20, 0, 20, 4), context);
+        TextView j2 = nu9.j(i3, textView, o6f.t(-1, -2, 17, 20, 0, 20, 4), context);
         j2.setBackground(p0c.Z(bm.M(20.0f), -6915073));
         j2.setTextColor(-1);
         j2.setTextSize(1, 11.33f);
@@ -809,7 +809,7 @@ public final class fbb extends s75 implements tw7 {
         gp2Var.s = bm.M(0.66f);
         spannableStringBuilder.setSpan(gp2Var, 0, 1, 33);
         j2.setText(spannableStringBuilder);
-        i3.addView(j2, n6f.t(-2, 20, 17, 20, 4, 20, 4));
+        i3.addView(j2, o6f.t(-2, 20, 17, 20, 4, 20, 4));
         vvb vvbVar = new vvb(context, k0cVar);
         vvbVar.o(wi6.M0(2131753614, null), i, j, new i9b(ry0VarArr, j, (byte) 6));
         vvbVar.g(wi6.M0(2131753613, null), wi6.G((int) boost.stars, "BoostStars", new Object[0]), null, null);
@@ -837,18 +837,18 @@ public final class fbb extends s75 implements tw7 {
         objArr2[0] = format3;
         objArr2[i2] = format4;
         vvbVar.g(M04, wi6.a0(null, null, 2131742157, objArr2), null, null);
-        i3.addView(vvbVar, n6f.k(16.0f, 17.0f, 16.0f, 0.0f, -1, -2));
+        i3.addView(vvbVar, o6f.k(16.0f, 17.0f, 16.0f, 0.0f, -1, -2));
         ud6 ud6Var = new ud6(context, k0cVar);
         r1c.X(ud6Var, p0c.t6, k0cVar);
         r1c.G(ud6Var, p0c.Rc, k0cVar);
         ud6Var.setTextSize(i2, 14.0f);
         ud6Var.setText(bm.R2(wi6.M0(2131744407, null), -1, 0, new gh1(context, (byte) 17), null));
         ud6Var.setGravity(17);
-        i3.addView(ud6Var, n6f.k(14.0f, 15.0f, 14.0f, 7.0f, -1, -2));
+        i3.addView(ud6Var, o6f.k(14.0f, 15.0f, 14.0f, 7.0f, -1, -2));
         l61 l61Var = new l61(k0cVar, context, true);
         l61Var.i(wi6.M0(2131747424, null), false, true);
         l61Var.setOnClickListener(new g5(ry0VarArr, (byte) 5));
-        i3.addView(l61Var, n6f.k(16.0f, 8.0f, 16.0f, 0.0f, -1, 48));
+        i3.addView(l61Var, o6f.k(16.0f, 8.0f, 16.0f, 0.0f, -1, 48));
         g.N = i3;
         ry0VarArr[0] = g;
         g.R0 = false;
@@ -898,7 +898,7 @@ public final class fbb extends s75 implements tw7 {
         textView.setTextSize(1, 20.0f);
         int i3 = p0c.A6;
         r1c.X(textView, i3, k0cVar);
-        linearLayout.addView(textView, n6f.k(4.0f, 0.0f, 4.0f, 18.0f, -1, -2));
+        linearLayout.addView(textView, o6f.k(4.0f, 0.0f, 4.0f, 18.0f, -1, -2));
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         n48 n48Var = new n48(context, k0cVar);
         n48Var.setForceForceUseCenter(true);
@@ -929,21 +929,21 @@ public final class fbb extends s75 implements tw7 {
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         imageView.setImageResource(2131232790);
-        linearLayout2.addView(imageView, n6f.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
-        linearLayout2.addView(editTextBoldCursor, n6f.p(-1, -2, 1.0f, 119));
+        linearLayout2.addView(imageView, o6f.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
+        linearLayout2.addView(editTextBoldCursor, o6f.p(-1, -2, 1.0f, 119));
         n48Var.e(editTextBoldCursor);
-        n48Var.addView(linearLayout2, n6f.e(-1, -2, 48));
-        linearLayout.addView(n48Var, n6f.o(-1, -2));
+        n48Var.addView(linearLayout2, o6f.e(-1, -2, 48));
+        linearLayout.addView(n48Var, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 16.0f);
         r1c.X(textView2, p0c.u6, null);
-        n48Var.addView(textView2, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
+        n48Var.addView(textView2, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
         ud6 ud6Var = new ud6(context, null);
         ud6Var.setText(bm.H2(bm.R2(wi6.M0(2131747328, null), -1, 0, new gh1(context, (byte) 18), null), true));
         ud6Var.setTextSize(1, 12.0f);
         r1c.X(ud6Var, p0c.t6, k0cVar);
         r1c.G(ud6Var, p0c.Rc, k0cVar);
-        linearLayout.addView(ud6Var, n6f.k(14.0f, 3.0f, 14.0f, 24.0f, -1, -2));
+        linearLayout.addView(ud6Var, o6f.k(14.0f, 3.0f, 14.0f, 24.0f, -1, -2));
         final l61 i4 = m0c.i(24, k0cVar, context, true);
         int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         if (i5 > 0) {
@@ -952,11 +952,11 @@ public final class fbb extends s75 implements tw7 {
             i2 = 2131747330;
         }
         i4.i(wi6.M0(i2, null), false, true);
-        linearLayout.addView(i4, n6f.o(-1, 48));
+        linearLayout.addView(i4, o6f.o(-1, 48));
         if (i5 > 0 && z) {
             l61 i6 = m0c.i(24, k0cVar, context, false);
             i6.i(wi6.M0(2131747329, null), false, false);
-            linearLayout.addView(i6, n6f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, 48));
+            linearLayout.addView(i6, o6f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, 48));
             l61Var = i6;
         }
         g.N = linearLayout;
@@ -1220,7 +1220,7 @@ public final class fbb extends s75 implements tw7 {
         this.X = view;
         view.setAlpha(0.0f);
         bwa bwaVar3 = this.V;
-        bwaVar3.addView(this.X, bwaVar3.indexOfChild(frameLayout), n6f.e(-1, 0, 48));
+        bwaVar3.addView(this.X, bwaVar3.indexOfChild(frameLayout), o6f.e(-1, 0, 48));
         this.X.setBackground(getBaseSimpleGlass().b(this.X));
         e9b e9bVar = new e9b(this, (byte) 0);
         a73 a73Var = a73.h;
@@ -1256,7 +1256,7 @@ public final class fbb extends s75 implements tw7 {
         ex4Var.A = p0c.Pk;
         ex4Var.b();
         this.T.setStarParticlesView(this.e);
-        this.S.addView(this.T, n6f.d(190, 190.0f, 17, 0.0f, 12.0f, 0.0f, 24.0f));
+        this.S.addView(this.T, o6f.d(190, 190.0f, 17, 0.0f, 12.0f, 0.0f, 24.0f));
         j0(wi6.M0(2131743692, null), bm.H2(bm.R2(wi6.M0(2131743689, null), -1, 0, new gh1(context, (byte) 15), null), true), this.S, null);
         this.c.setOverScrollMode(2);
         qe3 qe3Var = new qe3();
@@ -1268,7 +1268,7 @@ public final class fbb extends s75 implements tw7 {
         this.c.setOnItemClickListener(new fe9(this, (byte) 12));
         on4 on4Var = new on4(getParentActivity());
         this.i0 = on4Var;
-        this.s.addView(on4Var, n6f.c(-1.0f, -1));
+        this.s.addView(on4Var, o6f.c(-1.0f, -1));
         a9b v = a9b.v(this.currentAccount, false);
         LinearLayout linearLayout = new LinearLayout(getParentActivity());
         this.j0 = linearLayout;
@@ -1289,14 +1289,14 @@ public final class fbb extends s75 implements tw7 {
         nu5Var.f = false;
         nu5Var.h = -bm.M(3.0f);
         this.k0.setSpan(nu5Var, 0, 1, 33);
-        this.j0.addView(this.l0, n6f.d(-1, 40.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+        this.j0.addView(this.l0, o6f.d(-1, 40.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
         TextView textView = new TextView(getParentActivity());
         this.m0 = textView;
         textView.setTextSize(1, 14.0f);
         this.m0.setGravity(17);
         this.m0.setText(wi6.M0(2131742164, null));
         r1c.X(this.m0, p0c.t6, this.resourceProvider);
-        this.j0.addView(this.m0, n6f.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+        this.j0.addView(this.m0, o6f.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
         FrameLayout frameLayout3 = new FrameLayout(getParentActivity());
         bm6 bm6Var = new bm6((byte) 26, getParentActivity(), this);
         this.o0 = bm6Var;
@@ -1327,7 +1327,7 @@ public final class fbb extends s75 implements tw7 {
                 }
             }
         });
-        this.o0.addView(this.p0, n6f.e(-1, 48, 119));
+        this.o0.addView(this.p0, o6f.e(-1, 48, 119));
         d1c d1cVar = new d1c((byte) 18, getParentActivity(), this);
         this.q0 = d1cVar;
         frameLayout3.addView(d1cVar);
@@ -1360,7 +1360,7 @@ public final class fbb extends s75 implements tw7 {
                 }
             }
         });
-        this.q0.addView(this.r0, n6f.q(-1, 48, 17.0f, 1, 0, 0, 8, 0));
+        this.q0.addView(this.r0, o6f.q(-1, 48, 17.0f, 1, 0, 0, 8, 0));
         l61 l61Var3 = new l61(this.resourceProvider, getParentActivity(), true);
         this.n0 = l61Var3;
         l61Var3.f();
@@ -1389,8 +1389,8 @@ public final class fbb extends s75 implements tw7 {
                 }
             }
         });
-        this.q0.addView(this.n0, n6f.q(-1, 48, 17.0f, 1, 0, 0, 0, 0));
-        this.j0.addView(frameLayout3, n6f.d(-1, 48.0f, 17, 20.0f, 17.0f, 20.0f, 0.0f));
+        this.q0.addView(this.n0, o6f.q(-1, 48, 17.0f, 1, 0, 0, 0, 0));
+        this.j0.addView(frameLayout3, o6f.d(-1, 48.0f, 17, 20.0f, 17.0f, 20.0f, 0.0f));
         l61 l61Var4 = new l61(this.resourceProvider, getParentActivity(), false);
         this.s0 = l61Var4;
         l61Var4.f();
@@ -1420,7 +1420,7 @@ public final class fbb extends s75 implements tw7 {
                 }
             }
         });
-        this.j0.addView(this.s0, n6f.d(-1, 48.0f, 17, 20.0f, 8.0f, 20.0f, 0.0f));
+        this.j0.addView(this.s0, o6f.d(-1, 48.0f, 17, 20.0f, 8.0f, 20.0f, 0.0f));
         q1();
         zb zbVar = this.v0;
         if (zbVar != null) {
@@ -1487,13 +1487,13 @@ public final class fbb extends s75 implements tw7 {
 
     @Override
     public final void i0() {
-        this.s.addView(this.V, n6f.c(-1.0f, -1));
+        this.s.addView(this.V, o6f.c(-1.0f, -1));
         this.V.v(this.c, new e9b(this, (byte) 3));
         bwa bwaVar = this.V;
         ebb ebbVar = this.U;
         bwaVar.y(ebbVar, ebbVar.b, new ila((byte) 17));
         this.V.z(this.U.d);
-        this.U.d.setLayoutParams(n6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        this.U.d.setLayoutParams(o6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         F0();
     }
 

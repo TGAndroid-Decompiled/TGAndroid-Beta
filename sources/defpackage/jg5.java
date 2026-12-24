@@ -452,21 +452,21 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
             xxaVar.setTypeface(bm.o());
             xxaVar.setTextSize(18);
             xxaVar.k(wi6.L0(2131742908));
-            jg5Var.b.addView(xxaVar, n6f.d(-2, -2.0f, 49, 21.0f, 0.0f, 21.0f, 311.0f));
+            jg5Var.b.addView(xxaVar, o6f.d(-2, -2.0f, 49, 21.0f, 0.0f, 21.0f, 311.0f));
             qf5 qf5Var = new qf5(jg5Var, launchActivity);
             jg5Var.K1 = qf5Var;
             qf5Var.setGravity(17);
             qf5Var.setTextColor(-1);
             qf5Var.setTypeface(bm.o());
             qf5Var.setTextSize(60);
-            jg5Var.b.addView(qf5Var, n6f.d(-2, -2.0f, 49, 21.0f, 0.0f, 21.0f, 231.0f));
+            jg5Var.b.addView(qf5Var, o6f.d(-2, -2.0f, 49, 21.0f, 0.0f, 21.0f, 231.0f));
             xxa xxaVar2 = new xxa(launchActivity);
             jg5Var.L1 = xxaVar2;
             xxaVar2.setGravity(17);
             xxaVar2.setTextColor(-1);
             xxaVar2.setTypeface(bm.o());
             xxaVar2.setTextSize(18);
-            jg5Var.b.addView(xxaVar2, n6f.d(-2, -2.0f, 49, 21.0f, 0.0f, 21.0f, 201.0f));
+            jg5Var.b.addView(xxaVar2, o6f.d(-2, -2.0f, 49, 21.0f, 0.0f, 21.0f, 201.0f));
         }
         rf5 rf5Var = new rf5(jg5Var, launchActivity);
         jg5Var.F1 = rf5Var;
@@ -491,7 +491,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         ph4Var.O = kd5Var;
         rf5Var.i(new ld5(jg5Var));
         ph4Var.W = false;
-        jg5Var.b.addView(rf5Var, n6f.d(-1, -1.0f, 51, 14.0f, 14.0f, 14.0f, 231.0f));
+        jg5Var.b.addView(rf5Var, o6f.d(-1, -1.0f, 51, 14.0f, 14.0f, 14.0f, 231.0f));
         rf5Var.setAdapter(eg5Var);
         rf5Var.setTopBottomSelectorRadius(13);
         r1c.I(p0c.Ng, rf5Var);
@@ -499,7 +499,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         rf5Var.setOnItemLongClickListener(new xc5(jg5Var, (byte) 3));
         bi9 bi9Var = new bi9(launchActivity);
         jg5Var.b4 = bi9Var;
-        jg5Var.b.addView(bi9Var, n6f.d(-1, -1.0f, 51, 14.0f, 14.0f, 324.0f, 14.0f));
+        jg5Var.b.addView(bi9Var, o6f.d(-1, -1.0f, 51, 14.0f, 14.0f, 324.0f, 14.0f));
         qi5 qi5Var = new qi5(ze2Var, jg5Var.a, jg5Var);
         jg5Var.c4 = qi5Var;
         bi9Var.setAdapter(qi5Var);
@@ -590,7 +590,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         f0dVar3.setTextSize(12);
         f0dVar3.d(false, false);
         ?? imageView = new ImageView(launchActivity);
-        f0dVar3.addView((View) imageView, n6f.d(32, 32.0f, 1, 0.0f, 10.0f, 0.0f, 0.0f));
+        f0dVar3.addView((View) imageView, o6f.d(32, 32.0f, 1, 0.0f, 10.0f, 0.0f, 0.0f));
         cd9 cd9Var2 = new cd9(2131623962, bm.M(24.0f), bm.M(24.0f), true, null);
         jg5Var.s4 = cd9Var2;
         imageView.setAnimation(cd9Var2);
@@ -609,7 +609,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         imageView2.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         imageView2.setScaleX(1.11f);
         imageView2.setScaleY(1.11f);
-        f0dVar4.addView(imageView2, n6f.d(30, 30.0f, 1, 0.0f, 11.0f, 0.0f, 0.0f));
+        f0dVar4.addView(imageView2, o6f.d(30, 30.0f, 1, 0.0f, 11.0f, 0.0f, 0.0f));
         f0dVar4.setOnClickListener(new uc5(jg5Var, (byte) 10));
         qd5Var.a(f0dVar4);
         qd5Var.a(f0dVar2);
@@ -703,7 +703,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         f0dVar7.setDrawBackground(false);
         f0dVar7.setTextSize(12);
         f0dVar7.c(0, 0, 0, 1.0f, true, "Text", false, false);
-        f0dVar7.addView(rd5Var, n6f.e(50, 50, 49));
+        f0dVar7.addView(rd5Var, o6f.e(50, 50, 49));
         qd5Var.a(f0dVar7);
         f0dVar7.setOnClickListener(new td5(jg5Var));
         qd5Var.a(f0dVar6);
@@ -770,28 +770,28 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         jg5Var.W2 = linearLayout;
         linearLayout.setOrientation(0);
         TLRPC.InputPeer inputPeer2 = groupCallPeer;
-        linearLayout.addView(ud5Var, n6f.l(1.0f, 0, -2));
-        linearLayout.addView(xd5Var, n6f.k(6.0f, 4.0f, 0.0f, 0.0f, -2, 18));
-        jg5Var.b.addView((View) view, n6f.d(-1, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        jg5Var.b.addView(linearLayout, n6f.d(-2, -2.0f, 51, 23.0f, 0.0f, 48.0f, 0.0f));
-        jg5Var.b.addView(bf5Var, n6f.d(-1, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        linearLayout.addView(ud5Var, o6f.l(1.0f, 0, -2));
+        linearLayout.addView(xd5Var, o6f.k(6.0f, 4.0f, 0.0f, 0.0f, -2, 18));
+        jg5Var.b.addView((View) view, o6f.d(-1, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        jg5Var.b.addView(linearLayout, o6f.d(-2, -2.0f, 51, 23.0f, 0.0f, 48.0f, 0.0f));
+        jg5Var.b.addView(bf5Var, o6f.d(-1, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(launchActivity);
         jg5Var.q3 = linearLayout2;
         linearLayout2.setOrientation(0);
-        linearLayout2.addView(t7Var3, n6f.o(48, 48));
-        linearLayout2.addView(t7Var2, n6f.o(48, 48));
-        linearLayout2.addView(t7Var, n6f.o(48, 48));
-        jg5Var.b.addView(linearLayout2, n6f.e(-2, 48, 53));
+        linearLayout2.addView(t7Var3, o6f.o(48, 48));
+        linearLayout2.addView(t7Var2, o6f.o(48, 48));
+        linearLayout2.addView(t7Var, o6f.o(48, 48));
+        jg5Var.b.addView(linearLayout2, o6f.e(-2, 48, 53));
         View view2 = new View(launchActivity);
         jg5Var.V1 = view2;
         view2.setAlpha(0.0f);
         r1c.h(p0c.P5, null, view2);
-        jg5Var.b.addView(view2, n6f.c(1.0f, -1));
+        jg5Var.b.addView(view2, o6f.c(1.0f, -1));
         for (int i8 = 0; i8 < 2; i8++) {
             jg5Var.Y1[i8] = new yd5(jg5Var, launchActivity);
             jg5Var.Y1[i8].setAdditionalTranslationY(bm.M(10.0f));
             jg5Var.Y1[i8].setTranslationZ(bm.M(5.0f));
-            jg5Var.b.addView(jg5Var.Y1[i8], n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            jg5Var.b.addView(jg5Var.Y1[i8], o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         }
         l5 l5Var = new l5(launchActivity, true);
         jg5Var.Z1 = l5Var;
@@ -835,11 +835,11 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         int i11 = (wi6.a0 ? 3 : 5) | 16;
         ImageView rightIcon = f3.getRightIcon();
         boolean z2 = wi6.a0;
-        rightIcon.setLayoutParams(n6f.d(40, 40.0f, i11, z2 ? 4.0f : 0.0f, 0.0f, z2 ? 0.0f : 4.0f, 0.0f));
+        rightIcon.setLayoutParams(o6f.d(40, 40.0f, i11, z2 ? 4.0f : 0.0f, 0.0f, z2 ? 0.0f : 4.0f, 0.0f));
         View view3 = new View(launchActivity);
         view3.setBackgroundColor(fp2.f(0.3f, p0c.t0(p0c.Pg), -16777216));
         boolean z3 = wi6.a0;
-        FrameLayout.LayoutParams d3 = n6f.d(-1, 28.0f, i11, z3 ? 52.0f : 0.0f, 0.0f, z3 ? 0.0f : 52.0f, 0.0f);
+        FrameLayout.LayoutParams d3 = o6f.d(-1, 28.0f, i11, z3 ? 52.0f : 0.0f, 0.0f, z3 ? 0.0f : 52.0f, 0.0f);
         d3.width = 1;
         view3.setLayoutParams(d3);
         f3.addView(view3);
@@ -979,7 +979,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         je5 je5Var = new je5(jg5Var, launchActivity);
         jg5Var.Q3 = je5Var;
         jg5Var.b.addView(de5Var);
-        de5Var.addView(zd5Var, n6f.d(-1, 80.0f, 80, 0.0f, 0.0f, 0.0f, 100.0f));
+        de5Var.addView(zd5Var, o6f.d(-1, 80.0f, 80, 0.0f, 0.0f, 0.0f, 100.0f));
         jg5Var.k1.setWillNotDraw(false);
         View view5 = new View(launchActivity);
         jg5Var.v4 = view5;
@@ -989,11 +989,11 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, jg5Var.y4);
         jg5Var.x4 = gradientDrawable;
         view5.setBackground(gradientDrawable);
-        jg5Var.b.addView(view5, n6f.e(-1, 60, 83));
+        jg5Var.b.addView(view5, o6f.e(-1, 60, 83));
         View view6 = new View(launchActivity);
         jg5Var.w4 = view6;
         view6.setBackgroundColor(jg5Var.y4[0]);
-        jg5Var.b.addView(view6, n6f.e(-1, 0, 83));
+        jg5Var.b.addView(view6, o6f.e(-1, 0, 83));
         dh5 dh5Var = new dh5(launchActivity);
         jg5Var.R1 = dh5Var;
         dh5Var.setDelegate(new ke5(jg5Var));
@@ -1002,11 +1002,11 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         if (ze2Var2 != null) {
             dh5Var.J0(jg5Var.j1.a, ze2Var2.h(false));
         }
-        jg5Var.b.addView(dh5Var, n6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        jg5Var.b.addView(dh5Var, o6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
         cg6 cg6Var = new cg6(launchActivity);
         jg5Var.g3 = cg6Var;
         cg6Var.setOnContentHeightChanged(new wc5(jg5Var, (byte) 1));
-        jg5Var.b.addView(cg6Var, n6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        jg5Var.b.addView(cg6Var, o6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
         jg5Var.h3 = new zf6(new me5(jg5Var));
         jo joVar = new jo(launchActivity, false, true, true);
         jg5Var.B1 = joVar;
@@ -1026,13 +1026,13 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         ne5Var.v();
         pe5 pe5Var = new pe5(jg5Var, launchActivity);
         jg5Var.v1 = pe5Var;
-        jg5Var.b.addView(pe5Var, n6f.c(-1.0f, -1));
+        jg5Var.b.addView(pe5Var, o6f.c(-1.0f, -1));
         ?? frameLayout = new FrameLayout(launchActivity);
         jg5Var.u1 = frameLayout;
-        frameLayout.addView(ne5Var, n6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 48.0f, 0.0f));
-        frameLayout.addView(joVar, n6f.d(52, 16.0f, 85, 0.0f, 0.0f, 0.0f, 32.0f));
+        frameLayout.addView(ne5Var, o6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 48.0f, 0.0f));
+        frameLayout.addView(joVar, o6f.d(52, 16.0f, 85, 0.0f, 0.0f, 0.0f, 32.0f));
         joVar.setTranslationY(-bm.M(20.0f));
-        jg5Var.b.addView((View) frameLayout, n6f.e(-1, -2, 80));
+        jg5Var.b.addView((View) frameLayout, o6f.e(-1, -2, 80));
         ImageView imageView3 = new ImageView(launchActivity);
         jg5Var.y1 = imageView3;
         int i15 = p0c.c6;
@@ -1052,12 +1052,12 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         imageView4.setScaleType(scaleType);
         imageView4.setImageResource(2131231468);
         imageView4.setOnClickListener(new uc5(jg5Var, (byte) 4));
-        frameLayout.addView(imageView3, n6f.e(48, 48, 85));
-        frameLayout.addView(imageView4, n6f.e(48, 48, 85));
+        frameLayout.addView(imageView3, o6f.e(48, 48, 85));
+        frameLayout.addView(imageView4, o6f.e(48, 48, 85));
         jg5Var.b.addView(je5Var);
-        he5Var.addView(fe5Var, n6f.c(-1.0f, -1));
-        he5Var.addView(ee5Var, n6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-        jg5Var.b.addView(he5Var, n6f.d(-1, -1.0f, 0, 14.0f, 14.0f, 14.0f, 14.0f));
+        he5Var.addView(fe5Var, o6f.c(-1.0f, -1));
+        he5Var.addView(ee5Var, o6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        jg5Var.b.addView(he5Var, o6f.d(-1, -1.0f, 0, 14.0f, 14.0f, 14.0f, 14.0f));
         jg5Var.z0(false);
         jg5Var.E1.f();
         if (r5) {
@@ -1073,7 +1073,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
             if (bf2.T(jg5Var.O2) && (chat2 = jg5Var.O2) != null && !chat2.megagroup) {
                 textView.setTag(1);
             }
-            jg5Var.b.addView(textView, n6f.d(-2, -2.0f, 81, 21.0f, 0.0f, 21.0f, 100.0f));
+            jg5Var.b.addView(textView, o6f.d(-2, -2.0f, 81, 21.0f, 0.0f, 21.0f, 100.0f));
             uz7 uz7Var = new uz7(launchActivity);
             uz7Var.setTextColor(-1);
             uz7Var.setSelectorColor(-9598483);
@@ -1098,20 +1098,20 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
             ue5Var.setTextColor(-1);
             ue5Var.setTypeface(bm.o());
             ue5Var.setTextSize(1, 14.0f);
-            jg5Var.b.addView(ue5Var, n6f.d(-1, 48.0f, 81, 21.0f, 0.0f, 21.0f, 20.5f));
+            jg5Var.b.addView(ue5Var, o6f.d(-1, 48.0f, 81, 21.0f, 0.0f, 21.0f, 20.5f));
             launchActivity2 = launchActivity;
             ue5Var.setOnClickListener(new yc5(jg5Var, uz7Var, uz7Var2, uz7Var3, chat, k5Var, inputPeer2, (byte) 0));
             we5 we5Var = new we5(launchActivity2, uz7Var, uz7Var2, uz7Var3);
             jg5Var.G1 = we5Var;
             we5Var.setWeightSum(1.0f);
             we5Var.setOrientation(0);
-            jg5Var.b.addView(we5Var, n6f.d(-1, 270.0f, 51, 0.0f, 50.0f, 0.0f, 0.0f));
+            jg5Var.b.addView(we5Var, o6f.d(-1, 270.0f, 51, 0.0f, 50.0f, 0.0f, 0.0f));
             long currentTimeMillis = System.currentTimeMillis();
             Calendar calendar = Calendar.getInstance();
             calendar.setTimeInMillis(currentTimeMillis);
             int i17 = calendar.get(1);
             int i18 = calendar.get(6);
-            we5Var.addView(uz7Var, n6f.l(0.5f, 0, 270));
+            we5Var.addView(uz7Var, o6f.l(0.5f, 0, 270));
             uz7Var.setMinValue(0);
             uz7Var.setMaxValue(365);
             uz7Var.setWrapSelectorWheel(false);
@@ -1120,14 +1120,14 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
             uz7Var.setOnValueChangedListener(muVar);
             uz7Var2.setMinValue(0);
             uz7Var2.setMaxValue(23);
-            we5Var.addView((View) uz7Var2, n6f.l(0.2f, 0, 270));
+            we5Var.addView((View) uz7Var2, o6f.l(0.2f, 0, 270));
             uz7Var2.setFormatter(new ad5((byte) 0));
             uz7Var2.setOnValueChangedListener(muVar);
             uz7Var3.setMinValue(0);
             uz7Var3.setMaxValue(59);
             uz7Var3.setValue(0);
             uz7Var3.setFormatter(new ad5((byte) 1));
-            we5Var.addView((View) uz7Var3, n6f.l(0.3f, 0, 270));
+            we5Var.addView((View) uz7Var3, o6f.l(0.3f, 0, 270));
             uz7Var3.setOnValueChangedListener(muVar);
             calendar.setTimeInMillis(currentTimeMillis + 10800000);
             calendar.set(12, 0);
@@ -1225,16 +1225,16 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
         jg5Var.H1(false, false);
         jg5Var.q1(0.0f);
         jg5Var.I1();
-        jg5Var.b.addView(new FrameLayout(launchActivity2), n6f.e(-1, 200, 87));
+        jg5Var.b.addView(new FrameLayout(launchActivity2), o6f.e(-1, 200, 87));
         jg5Var.q1.setOnClickListener(new uc5(jg5Var, (byte) 5));
         jg5Var.F0();
-        bdf.a(jg5Var.n1);
-        bdf.a(jg5Var.o1);
-        bdf.a(jg5Var.l1);
-        bdf.a(jg5Var.m1);
-        bdf.a(jg5Var.r1);
-        bdf.a(jg5Var.p1);
-        bdf.a(jg5Var.q1);
+        cdf.a(jg5Var.n1);
+        cdf.a(jg5Var.o1);
+        cdf.a(jg5Var.l1);
+        cdf.a(jg5Var.m1);
+        cdf.a(jg5Var.r1);
+        cdf.a(jg5Var.p1);
+        cdf.a(jg5Var.q1);
         ViewGroup viewGroup2 = jg5Var.b;
         xc5 xc5Var = new xc5(jg5Var, (byte) 1);
         WeakHashMap weakHashMap = cvc.a;
@@ -1397,7 +1397,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
                         M2 = bm.M(16.0f);
                     }
                     dj2Var2.setPadding(M, 0, M2, 0);
-                    i.addView(dj2VarArr[0], n6f.o(-1, -2));
+                    i.addView(dj2VarArr[0], o6f.o(-1, -2));
                     dj2VarArr[0].setOnClickListener(new df(dj2VarArr, (byte) 2));
                 }
                 alertDialog$Builder.n(i);
@@ -4050,7 +4050,7 @@ public final class jg5 extends ry0 implements tw7, VoIPService.StateListener, nb
             jn5Var.setAlpha(0.0f);
             this.b2.setVisibility(4);
             this.b2.setShowingDuration(3000L);
-            this.b.addView(this.b2, n6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+            this.b.addView(this.b2, o6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
             boolean W = bf2.W(this.O2);
             jn5 jn5Var2 = this.b2;
             if (W) {

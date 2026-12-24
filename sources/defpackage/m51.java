@@ -144,8 +144,8 @@ public final class m51 extends lmc implements tw7 {
         j51 j51Var = new j51(context, (byte) 0);
         j51Var.setScaleType(ImageView.ScaleType.MATRIX);
         j51Var.setImageDrawable(cx8.d(null, this.currentAccount, getUserConfig().e(), p0c.I.o()));
-        this.h.addView(j51Var, n6f.e(-1, -1, 119));
-        this.h.addView(this.n, n6f.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
+        this.h.addView(j51Var, o6f.e(-1, -1, 119));
+        this.h.addView(this.n, o6f.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
         k51 k51Var = new k51(this, context, wi6.M0(2131752693, null), getMessagesController().n4.z2.f(), this.resourceProvider, (byte) 0);
         this.s = k51Var;
         k51Var.r = true;

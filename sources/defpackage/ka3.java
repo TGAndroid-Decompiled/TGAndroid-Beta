@@ -44,13 +44,13 @@ public final class ka3 extends lsb implements ow4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } else {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.b = true;
                     if (((eb3) obj2).e(this) == j03Var) {
                         return j03Var;
@@ -61,13 +61,13 @@ public final class ka3 extends lsb implements ow4 {
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } else {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    icf.b(obj);
+                    jcf.b(obj);
                     jq4 data = ((b26) obj2).c.a.getData();
                     this.b = true;
                     obj = k1f.b(data, this);

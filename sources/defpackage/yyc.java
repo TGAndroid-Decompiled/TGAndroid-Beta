@@ -86,12 +86,12 @@ public final class yyc implements VoIPService.StateListener, tw7 {
             imageView.setImageResource(2131232572);
             imageView.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
             imageView.setContentDescription(wi6.M0(2131751997, null));
-            xycVar.addView(imageView, n6f.d(40, 40.0f, 53, 4.0f, 4.0f, 4.0f, 0.0f));
+            xycVar.addView(imageView, o6f.d(40, 40.0f, 53, 4.0f, 4.0f, 4.0f, 0.0f));
             ImageView imageView2 = new ImageView(context);
             imageView2.setImageResource(2131232573);
             imageView2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
             imageView2.setContentDescription(wi6.M0(2131747410, null));
-            xycVar.addView(imageView2, n6f.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
+            xycVar.addView(imageView2, o6f.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
             imageView.setOnClickListener(new f20((byte) 18));
             imageView2.setOnClickListener(new sub(this, context, (byte) 18));
         }
@@ -267,7 +267,7 @@ public final class yyc implements VoIPService.StateListener, tw7 {
 
     public final void e() {
         VoIPService sharedInstance;
-        if (!this.e && !jaf.a(a.b) && (sharedInstance = VoIPService.getSharedInstance()) != null && this.H) {
+        if (!this.e && !kaf.a(a.b) && (sharedInstance = VoIPService.getSharedInstance()) != null && this.H) {
             sharedInstance.setVideoState(false, 1);
         }
     }

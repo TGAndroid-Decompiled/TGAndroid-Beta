@@ -32,7 +32,7 @@ public final class hw8 extends LinearLayout {
         } else {
             i = 190;
         }
-        addView(frameLayout, n6f.r(i, i, 1));
+        addView(frameLayout, o6f.r(i, i, 1));
         boolean z2 = premiumPreviewFragment.i0;
         if (z) {
             i2 = 1;
@@ -41,7 +41,7 @@ public final class hw8 extends LinearLayout {
         }
         dc4 dc4Var = new dc4(this, context, z2 ? 1 : 0, i2, context);
         this.d = dc4Var;
-        frameLayout.addView(dc4Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(dc4Var, o6f.c(-1.0f, -1));
         frameLayout.setClipChildren(false);
         setClipChildren(false);
         TextView textView = new TextView(context);
@@ -54,13 +54,13 @@ public final class hw8 extends LinearLayout {
         } else {
             i3 = 20;
         }
-        addView(textView, n6f.q(-2, -2, 0.0f, 1, 16, i3, 16, 0));
+        addView(textView, o6f.q(-2, -2, 0.0f, 1, 16, i3, 16, 0));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
         textView2.setGravity(1);
-        addView(textView2, n6f.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
+        addView(textView2, o6f.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
         ew8 ew8Var = new ew8(this, context);
         this.e = ew8Var;
         ew8Var.setOverScrollMode(2);
@@ -70,7 +70,7 @@ public final class hw8 extends LinearLayout {
         ew8Var.setSelectorTransformer(new gw0(this, new Path(), new float[8], (byte) 2));
         setClipChildren(false);
         setClipToPadding(false);
-        addView(ew8Var, n6f.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
+        addView(ew8Var, o6f.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
         a();
         b();
     }

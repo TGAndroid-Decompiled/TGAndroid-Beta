@@ -32,7 +32,7 @@ public final class mzf {
     public final ComponentName g;
     public final ko2 h;
     public final ko2 i;
-    public final eof j;
+    public final fof j;
     public final yj9 k;
     public final uvd l;
     public final euf m;
@@ -58,9 +58,9 @@ public final class mzf {
         this.b = ve1Var;
         this.c = vvdVar;
         ql6 ql6Var = se1.l;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         se1 se1Var = se1.n;
-        eof eofVar = null;
+        fof fofVar = null;
         if (se1Var != null) {
             flaVar = se1Var.b();
         } else {
@@ -104,7 +104,7 @@ public final class mzf {
         this.i = ko2Var2;
         ko2Var2.f = new yfe(this);
         this.k = new yj9(Looper.getMainLooper(), (byte) 3);
-        ql6 ql6Var2 = eof.u;
+        ql6 ql6Var2 = fof.u;
         te1 te1Var2 = ve1Var.f;
         if (te1Var2 != null && (dy7Var2 = te1Var2.d) != null) {
             hce hceVar = dy7Var2.W;
@@ -133,9 +133,9 @@ public final class mzf {
                     Log.e(ql6Var2.a, ql6Var2.d(kw7.class.getSimpleName().concat(" doesn't provide any action."), new Object[0]));
                 }
             }
-            eofVar = new eof(context);
+            fofVar = new fof(context);
         }
-        this.j = eofVar;
+        this.j = fofVar;
         this.l = new uvd(this, (byte) 6);
     }
 
@@ -210,7 +210,7 @@ public final class mzf {
                 sk9 sk9Var = this.n;
                 if (sk9Var != null && sk9Var.h()) {
                     t77 e = sk9Var.e();
-                    raf.h(e);
+                    saf.h(e);
                     if ((e.n & 128) == 0 && e.G == 0) {
                         Integer num = (Integer) e.O.get(e.c);
                         if (num != null && num.intValue() > 0) {
@@ -227,7 +227,7 @@ public final class mzf {
             sk9 sk9Var2 = this.n;
             if (sk9Var2 != null && sk9Var2.h()) {
                 t77 e2 = sk9Var2.e();
-                raf.h(e2);
+                saf.h(e2);
                 if ((e2.n & 64) == 0 && e2.G == 0) {
                     Integer num2 = (Integer) e2.O.get(e2.c);
                     if (num2 != null && num2.intValue() < e2.H.size() - 1) {
@@ -323,13 +323,13 @@ public final class mzf {
     }
 
     public final void h() {
-        eof eofVar = this.j;
-        if (eofVar != null) {
+        fof fofVar = this.j;
+        if (fofVar != null) {
             v.b("Stopping media notification.", new Object[0]);
-            ko2 ko2Var = eofVar.i;
+            ko2 ko2Var = fofVar.i;
             ko2Var.I();
             ko2Var.f = null;
-            NotificationManager notificationManager = eofVar.b;
+            NotificationManager notificationManager = fofVar.b;
             if (notificationManager != null) {
                 notificationManager.cancel("castMediaNotification", 1);
             }

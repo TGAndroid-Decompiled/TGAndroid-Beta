@@ -40,7 +40,7 @@ public final class mwa extends e implements tw7 {
         l61Var.setRoundRadius(24);
         l61Var.i(str, false, true);
         l61Var.setOnClickListener(new xn3(runnable, (byte) 9));
-        linearLayout.addView(l61Var, n6f.o(-1, 48));
+        linearLayout.addView(l61Var, o6f.o(-1, 48));
         return l61Var;
     }
 
@@ -169,7 +169,7 @@ public final class mwa extends e implements tw7 {
         frameLayout.setBackgroundColor(p0c.v0(null, p0c.X5, false));
         ScrollView scrollView = new ScrollView(context);
         scrollView.setFillViewport(true);
-        frameLayout.addView(scrollView, n6f.c(-1.0f, -1));
+        frameLayout.addView(scrollView, o6f.c(-1.0f, -1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setPadding(bm.M(32.0f), bm.M(32.0f) + bm.m, bm.M(32.0f), bm.M(16.0f));
@@ -177,33 +177,33 @@ public final class mwa extends e implements tw7 {
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         linearLayout2.setGravity(17);
-        linearLayout.addView(linearLayout2, n6f.l(1.0f, -1, -2));
+        linearLayout.addView(linearLayout2, o6f.l(1.0f, -1, -2));
         LinearLayout i = nu9.i(context, 1);
-        linearLayout.addView(i, n6f.k(0.0f, 24.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(i, o6f.k(0.0f, 24.0f, 0.0f, 0.0f, -1, -2));
         ?? imageView = new ImageView(context);
         this.a = imageView;
         imageView.setAutoRepeat(true);
         this.a.f(2131624317, 160, 160, null);
         this.a.d();
-        linearLayout2.addView(this.a, n6f.t(160, 160, 1, 0, 0, 0, 20));
+        linearLayout2.addView(this.a, o6f.t(160, 160, 1, 0, 0, 0, 20));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextColor(p0c.v0(null, p0c.A6, false));
         this.b.setTextSize(1, 22.0f);
         this.b.setTypeface(bm.o());
         this.b.setGravity(17);
-        TextView j = nu9.j(linearLayout2, this.b, n6f.t(-2, -2, 1, 0, 0, 0, 12), context);
+        TextView j = nu9.j(linearLayout2, this.b, o6f.t(-2, -2, 1, 0, 0, 0, 12), context);
         this.c = j;
         j.setTextColor(p0c.v0(null, p0c.x6, false));
         this.c.setTextSize(1, 15.0f);
         this.c.setGravity(17);
         this.c.setLineSpacing(bm.M(2.0f), 1.0f);
-        linearLayout2.addView(this.c, n6f.t(-2, -2, 1, 0, 0, 0, 28));
+        linearLayout2.addView(this.c, o6f.t(-2, -2, 1, 0, 0, 0, 28));
         l61 i2 = m0c.i(24, null, context, true);
         this.d = i2;
         i2.i(wi6.M0(2131744880, null), false, true);
         this.d.setOnClickListener(new wsa(this, (byte) 3));
-        linearLayout2.addView(this.d, n6f.o(-1, 48));
+        linearLayout2.addView(this.d, o6f.o(-1, 48));
         this.e = Z(i, wi6.M0(2131744901, null), new lwa(this, (byte) 0));
         Z(i, wi6.M0(2131751411, null), new lwa(this, (byte) 1));
         this.f = Z(i, wi6.M0(2131744883, null), new lwa(this, (byte) 2));

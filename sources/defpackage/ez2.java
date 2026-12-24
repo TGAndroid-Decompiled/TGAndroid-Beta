@@ -19,7 +19,7 @@ public final class ez2 extends LinearLayout {
         xxaVar.setTextSize(16);
         xxaVar.setTextColor(-1);
         setOrientation(0);
-        addView(mf0Var, n6f.t(24, 24, 17, 17, 0, 17, 0));
-        addView(xxaVar, n6f.t(-2, -2, 17, 0, 0, 12, 0));
+        addView(mf0Var, o6f.t(24, 24, 17, 17, 0, 17, 0));
+        addView(xxaVar, o6f.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

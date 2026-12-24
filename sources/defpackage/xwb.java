@@ -16,7 +16,7 @@ public final class xwb implements xo {
         if (!(obj instanceof xwb)) {
             return false;
         }
-        return o9f.a(this.a, ((xwb) obj).a);
+        return p9f.a(this.a, ((xwb) obj).a);
     }
 
     public final int hashCode() {

@@ -78,7 +78,7 @@ public final class pb5 {
         r1c.j(i, Z, M2, null, k0cVar);
         jm5 jm5Var = new jm5(context, k0cVar);
         jm5Var.setText(str);
-        i.addView(jm5Var, n6f.o(-1, -2));
+        i.addView(jm5Var, o6f.o(-1, -2));
         return i;
     }
 
@@ -170,7 +170,7 @@ public final class pb5 {
         imageView.setBackground(gradientDrawable);
         imageView.setImageResource(2131231969);
         imageView.setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
-        linearLayout.addView(imageView, n6f.q(46, 46, 0.0f, 16, 0, 0, 12, 0));
+        linearLayout.addView(imageView, o6f.q(46, 46, 0.0f, 16, 0, 0, 12, 0));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         linearLayout2.setGravity(48);
@@ -181,7 +181,7 @@ public final class pb5 {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
         textView.setText(charSequence);
-        LinearLayout.LayoutParams o = n6f.o(-1, -2);
+        LinearLayout.LayoutParams o = o6f.o(-1, -2);
         o.weight = 0.0f;
         linearLayout2.addView(textView, o);
         if (!TextUtils.isEmpty(charSequence2)) {
@@ -191,7 +191,7 @@ public final class pb5 {
             textView2.setSingleLine(true);
             textView2.setEllipsize(TextUtils.TruncateAt.END);
             textView2.setText(charSequence2);
-            linearLayout2.addView(textView2, n6f.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout2.addView(textView2, o6f.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
         }
         if (!TextUtils.isEmpty(str)) {
             TextView textView3 = new TextView(context);
@@ -204,9 +204,9 @@ public final class pb5 {
             r1c.X(textView3, i, k0cVar);
             textView3.setMaxLines(2);
             textView3.setText(str);
-            linearLayout2.addView(textView3, n6f.k(0.0f, 6.0f, 0.0f, 0.0f, -2, -2));
+            linearLayout2.addView(textView3, o6f.k(0.0f, 6.0f, 0.0f, 0.0f, -2, -2));
         }
-        linearLayout.addView(linearLayout2, n6f.p(0, -2, 1.0f, 16));
+        linearLayout.addView(linearLayout2, o6f.p(0, -2, 1.0f, 16));
         if (!TextUtils.isEmpty(spannableStringBuilder)) {
             TextView textView4 = new TextView(context);
             textView4.setTypeface(bm.o());
@@ -217,7 +217,7 @@ public final class pb5 {
                 i = p0c.dk;
             }
             r1c.X(textView4, i, k0cVar);
-            linearLayout.addView(textView4, n6f.q(-2, -2, 0.0f, 16, 8, 0, 0, 0));
+            linearLayout.addView(textView4, o6f.q(-2, -2, 0.0f, 16, 8, 0, 0, 0));
         }
         return linearLayout;
     }

@@ -3,16 +3,16 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 public final class mhc implements vpc {
     public final byte a;
-    public final aic b;
+    public final bic b;
     public final zpc c;
     public final boolean d;
     public final int e;
     public final String f;
     public final long g;
 
-    public mhc(aic aicVar, zpc zpcVar, boolean z, int i, String str, long j, byte b) {
+    public mhc(bic bicVar, zpc zpcVar, boolean z, int i, String str, long j, byte b) {
         this.a = b;
-        this.b = aicVar;
+        this.b = bicVar;
         this.c = zpcVar;
         this.d = z;
         this.e = i;
@@ -29,7 +29,7 @@ public final class mhc implements vpc {
         int i2 = this.e;
         boolean z = this.d;
         zpc zpcVar = this.c;
-        aic aicVar = this.b;
+        bic bicVar = this.b;
         switch (b) {
             case 0:
                 String str2 = (String) obj;
@@ -40,7 +40,7 @@ public final class mhc implements vpc {
                     zpcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
                     return;
                 }
-                aicVar.L(j, false);
+                bicVar.L(j, false);
                 xw7 e = xw7.e();
                 if (bool.booleanValue()) {
                     i = 2131743424;
@@ -56,7 +56,7 @@ public final class mhc implements vpc {
                     zpcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
                     return;
                 }
-                aicVar.L(j, false);
+                bicVar.L(j, false);
                 xw7 e2 = xw7.e();
                 if (bool2.booleanValue()) {
                     i = 2131743424;

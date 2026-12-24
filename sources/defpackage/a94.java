@@ -47,8 +47,8 @@ public final class a94 extends Exception {
         this.c = bundle2;
         this.b = j;
         boolean z2 = false;
-        uaf.f(!z || i2 == 1);
-        uaf.f((th != null || i2 == 3) ? true : z2);
+        vaf.f(!z || i2 == 1);
+        vaf.f((th != null || i2 == 3) ? true : z2);
         this.d = i2;
         this.e = str2;
         this.f = i3;

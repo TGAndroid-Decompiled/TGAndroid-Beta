@@ -33,7 +33,7 @@ public final class jyb extends FrameLayout {
         } else {
             i2 = 3;
         }
-        addView(textView, n6f.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 16.0f);
@@ -48,7 +48,7 @@ public final class jyb extends FrameLayout {
             i3 = 5;
         }
         textView2.setGravity(i3 | 16);
-        addView(textView2, n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public final void a(String str, String str2, boolean z) {

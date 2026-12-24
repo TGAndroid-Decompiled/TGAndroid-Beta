@@ -22,7 +22,7 @@ public final class z27 extends cj9 {
         this.x = progressBar;
         this.y = (TextView) view.findViewById(2131296523);
         g37 g37Var = e37Var.x;
-        this.z = d8f.c(g37Var.E);
-        d8f.i(g37Var.E, progressBar);
+        this.z = e8f.c(g37Var.E);
+        e8f.i(g37Var.E, progressBar);
     }
 }

@@ -42,8 +42,8 @@ public final class s0 extends sz0 {
         n1c K = r1c.K(0.1f, i);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, K, k0cVar);
-        this.k1.addView(imageView, n6f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
-        bdf.b(imageView, 0.1f, 1.5f);
+        this.k1.addView(imageView, o6f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
+        cdf.b(imageView, 0.1f, 1.5f);
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final s0 b;
 
@@ -79,12 +79,12 @@ public final class s0 extends sz0 {
         n1c M2 = r1c.M(i2);
         frameLayout2.setBackground(I);
         r1c.j(frameLayout2, I, M2, null, k0cVar);
-        bdf.a(frameLayout2);
-        frameLayout.addView(frameLayout2, n6f.e(100, 100, 17));
+        cdf.a(frameLayout2);
+        frameLayout.addView(frameLayout2, o6f.e(100, 100, 17));
         mf0 mf0Var = new mf0(context);
         this.Q1 = mf0Var;
         W0();
-        frameLayout2.addView(mf0Var, n6f.e(64, 64, 17));
+        frameLayout2.addView(mf0Var, o6f.e(64, 64, 17));
         frameLayout2.setOnClickListener(new View.OnClickListener(this) {
             public final s0 b;
 
@@ -132,11 +132,11 @@ public final class s0 extends sz0 {
         yi2Var.setDrawUnchecked(true);
         yi2Var.a(false, false);
         yi2Var.setDrawBackgroundAsArc(10);
-        linearLayout.addView(yi2Var, n6f.t(26, 26, 16, 0, 0, 0, 0));
+        linearLayout.addView(yi2Var, o6f.t(26, 26, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         r1c.X(textView, p0c.k5, k0cVar);
         xu2.p(14.0f, 1, 2131754979, textView, null);
-        linearLayout.addView(textView, n6f.t(-2, -2, 16, 9, 0, 0, 0));
+        linearLayout.addView(textView, o6f.t(-2, -2, 16, 9, 0, 0, 0));
         linearLayout.setOnClickListener(new View.OnClickListener(this) {
             public final s0 b;
 
@@ -164,7 +164,7 @@ public final class s0 extends sz0 {
         });
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.T1 = frameLayout3;
-        frameLayout3.addView(linearLayout, n6f.d(-2, -2.0f, 17, 2.0f, 2.0f, 2.0f, 2.0f));
+        frameLayout3.addView(linearLayout, o6f.d(-2, -2.0f, 17, 2.0f, 2.0f, 2.0f, 2.0f));
         int i4 = p0c.U6;
         this.a0 = i4;
         p0(p0c.u0(i4, this.H0));
@@ -189,7 +189,7 @@ public final class s0 extends sz0 {
         this.V1 = frameLayout4;
         frameLayout4.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(12.0f));
         frameLayout4.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{p0c.p1(0.0f, p0c.u0(i4, this.H0)), p0c.u0(i4, this.H0), p0c.u0(i4, this.H0)}));
-        FrameLayout.LayoutParams e = n6f.e(-1, -2, 80);
+        FrameLayout.LayoutParams e = o6f.e(-1, -2, 80);
         int i6 = e.leftMargin;
         int i7 = this.s0;
         e.leftMargin = i6 + i7;
@@ -197,7 +197,7 @@ public final class s0 extends sz0 {
         this.b.addView(frameLayout4, e);
         FrameLayout frameLayout5 = new FrameLayout(context);
         this.W1 = frameLayout5;
-        FrameLayout.LayoutParams d = n6f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 60.0f);
         int i8 = d.leftMargin;
         int i9 = this.s0;
         d.leftMargin = i8 + i9;
@@ -207,7 +207,7 @@ public final class s0 extends sz0 {
         this.X1 = i10;
         i10.setText(wi6.M0(2131754978, null));
         i10.setOnClickListener(new t(this, k0cVar, (byte) 1));
-        frameLayout4.addView(i10, n6f.e(-1, 48, 119));
+        frameLayout4.addView(i10, o6f.e(-1, 48, 119));
         V0();
         this.e2.O(false);
     }

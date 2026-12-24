@@ -747,9 +747,9 @@ public class qyb extends czb {
             eyb eybVar = this.m0;
             bm.r(eybVar);
             bm.g3(eybVar);
-            tef tefVar = this.D;
-            if (tefVar != null) {
-                tefVar.a(true);
+            uef uefVar = this.D;
+            if (uefVar != null) {
+                uefVar.a(true);
             }
         }
     }
@@ -792,9 +792,9 @@ public class qyb extends czb {
         eyb eybVar = this.m0;
         bm.r(eybVar);
         bm.g3(eybVar);
-        tef tefVar = this.D;
-        if (tefVar != null) {
-            tefVar.a(true);
+        uef uefVar = this.D;
+        if (uefVar != null) {
+            uefVar.a(true);
         }
         pybVar.invalidate();
         return true;

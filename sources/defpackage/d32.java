@@ -18,20 +18,20 @@ public final class d32 extends FrameLayout implements h0c {
         setTag(-33024);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.r(-1, -2, 17));
+        addView(linearLayout, o6f.r(-1, -2, 17));
         mf0 mf0Var = new mf0(context);
         mf0Var.setImageDrawable(new cd9(2131624319, bm.M(120.0f), bm.M(120.0f)));
-        linearLayout.addView(mf0Var, n6f.t(120, 120, 17, 0, 0, 0, 0));
+        linearLayout.addView(mf0Var, o6f.t(120, 120, 17, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
         textView.setGravity(17);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 17, 32, 12, 32, 8), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 17, 32, 12, 32, 8), context);
         this.c = j;
         j.setTextSize(1, 14.0f);
         j.setGravity(17);
-        linearLayout.addView(j, n6f.t(-1, -2, 17, 32, 0, 32, 0));
+        linearLayout.addView(j, o6f.t(-1, -2, 17, 32, 0, 32, 0));
         updateColors();
     }
 

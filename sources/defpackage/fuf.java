@@ -19,7 +19,7 @@ public final class fuf extends LruCache {
         if (!z) {
             return;
         }
-        raf.h(arrayList);
+        saf.h(arrayList);
         arrayList.add(num);
     }
 }

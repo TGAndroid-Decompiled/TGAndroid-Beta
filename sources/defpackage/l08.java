@@ -43,7 +43,7 @@ public abstract class l08 {
 
     public static bh0 a(int i, ByteBuffer byteBuffer) {
         bh0 bh0Var;
-        int i2 = p4f.i(byteBuffer);
+        int i2 = q4f.i(byteBuffer);
         Integer valueOf = Integer.valueOf(i);
         HashMap hashMap = b;
         Map map = (Map) hashMap.get(valueOf);
@@ -65,11 +65,11 @@ public abstract class l08 {
             bh0Var = new Object();
         }
         bh0Var.a = i2;
-        int a2 = p4f.a(byteBuffer.get());
+        int a2 = q4f.a(byteBuffer.get());
         bh0Var.b = a2 & 127;
         int i3 = 1;
         while ((a2 >>> 7) == 1) {
-            a2 = p4f.a(byteBuffer.get());
+            a2 = q4f.a(byteBuffer.get());
             i3++;
             bh0Var.b = (bh0Var.b << 7) | (a2 & 127);
         }

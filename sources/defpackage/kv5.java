@@ -15,7 +15,7 @@ public final class kv5 extends lv5 {
 
     @Override
     public final Object get(int i) {
-        uaf.j(i, this.d);
+        vaf.j(i, this.d);
         return this.e.get(i + this.c);
     }
 
@@ -56,7 +56,7 @@ public final class kv5 extends lv5 {
 
     @Override
     public final lv5 subList(int i, int i2) {
-        uaf.n(i, i2, this.d);
+        vaf.n(i, i2, this.d);
         int i3 = this.c;
         return this.e.subList(i + i3, i2 + i3);
     }

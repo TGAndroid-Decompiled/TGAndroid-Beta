@@ -13,7 +13,7 @@ public final class opd extends wpd {
 
     @Override
     public final Object get(int i) {
-        wof.a(i, this.s);
+        xof.a(i, this.s);
         return this.w.get(i + this.r);
     }
 
@@ -39,7 +39,7 @@ public final class opd extends wpd {
 
     @Override
     public final wpd subList(int i, int i2) {
-        wof.c(i, i2, this.s);
+        xof.c(i, i2, this.s);
         int i3 = this.r;
         return this.w.subList(i + i3, i2 + i3);
     }

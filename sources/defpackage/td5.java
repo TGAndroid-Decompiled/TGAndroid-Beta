@@ -81,7 +81,7 @@ public final class td5 implements View.OnClickListener {
                             if (b2 == 0) {
                                 LaunchActivity launchActivity = jg5Var.X1;
                                 if (launchActivity != null && launchActivity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                                    haf.c(2131624125, 2131742756, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new hn0((byte) 15));
+                                    iaf.c(2131624125, 2131742756, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new hn0((byte) 15));
                                     return;
                                 }
                                 jg5Var.D1(1, true);

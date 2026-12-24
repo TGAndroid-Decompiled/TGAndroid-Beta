@@ -209,7 +209,7 @@ public class hf9 extends FrameLayout implements tw7, h0c {
         cvVar.i(new ve9(this, (byte) 1));
         cvVar.setOnItemClickListener(new fe9(this, (byte) 1));
         cvVar.setOnItemLongClickListener(new rc3(this, i));
-        addView(cvVar, n6f.c(-1.0f, -1));
+        addView(cvVar, o6f.c(-1.0f, -1));
         setClipChildren(false);
         setClipToPadding(false);
         h();
@@ -1131,7 +1131,7 @@ public class hf9 extends FrameLayout implements tw7, h0c {
                 this.S0.setAlpha(0.5f);
             }
             this.S0.setGravity(1);
-            addView(this.S0, n6f.d(-1, -2.0f, 0, 0.0f, 6.0f, 0.0f, 0.0f));
+            addView(this.S0, o6f.d(-1, -2.0f, 0, 0.0f, 6.0f, 0.0f, 0.0f));
         }
         this.S0.setText(charSequence);
         this.g1 = false;

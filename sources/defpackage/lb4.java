@@ -144,7 +144,7 @@ public final class lb4 {
         hb4Var.addTextChangedListener(new jb4(f, hb4Var, textViewArr, V0));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        linearLayout.addView(hb4Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        linearLayout.addView(hb4Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder2.b();
         alertDialog$Builder2.n(linearLayout);
         deVar.a = bm.M(292.0f);

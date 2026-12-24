@@ -36,10 +36,10 @@ public final class e37 extends gi9 {
         this.x = g37Var;
         Context context = g37Var.E;
         this.d = LayoutInflater.from(context);
-        this.e = d8f.d(context, 2130968868);
-        this.f = d8f.d(context, 2130968877);
-        this.h = d8f.d(context, 2130968874);
-        this.n = d8f.d(context, 2130968873);
+        this.e = e8f.d(context, 2130968868);
+        this.f = e8f.d(context, 2130968877);
+        this.h = e8f.d(context, 2130968874);
+        this.n = e8f.d(context, 2130968873);
         this.s = context.getResources().getInteger(2131361803);
         this.w = new AccelerateDecelerateInterpolator();
         G();

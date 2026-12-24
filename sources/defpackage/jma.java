@@ -18,14 +18,14 @@ public class jma extends AbstractCollection implements Set {
 
     @Override
     public final boolean add(Object obj) {
-        uaf.f(this.b.apply(obj));
+        vaf.f(this.b.apply(obj));
         return this.a.add(obj);
     }
 
     @Override
     public final boolean addAll(Collection collection) {
         for (Object obj : collection) {
-            uaf.f(this.b.apply(obj));
+            vaf.f(this.b.apply(obj));
         }
         return this.a.addAll(collection);
     }
@@ -46,10 +46,10 @@ public class jma extends AbstractCollection implements Set {
                         try {
                             list.set(i, obj);
                         } catch (IllegalArgumentException unused) {
-                            s4f.c(list, cu8Var, i, i2);
+                            t4f.c(list, cu8Var, i, i2);
                             return;
                         } catch (UnsupportedOperationException unused2) {
-                            s4f.c(list, cu8Var, i, i2);
+                            t4f.c(list, cu8Var, i, i2);
                             return;
                         }
                     }
@@ -96,19 +96,19 @@ public class jma extends AbstractCollection implements Set {
 
     @Override
     public final boolean equals(Object obj) {
-        return jdf.a(this, obj);
+        return kdf.a(this, obj);
     }
 
     @Override
     public final int hashCode() {
-        return jdf.c(this);
+        return kdf.c(this);
     }
 
     @Override
     public final boolean isEmpty() {
         Iterator it = this.a.iterator();
         cu8 cu8Var = this.b;
-        uaf.l(cu8Var, "predicate");
+        vaf.l(cu8Var, "predicate");
         boolean z = false;
         int i = 0;
         while (true) {

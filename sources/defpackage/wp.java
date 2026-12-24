@@ -143,7 +143,7 @@ public final class wp implements Window.Callback {
                 p.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    gic.e();
+                    xhc.e();
                     return false;
                 }
             }
@@ -167,7 +167,7 @@ public final class wp implements Window.Callback {
                     p.l = false;
                     if (arrayList.size() > 0) {
                         arrayList.get(0).getClass();
-                        gic.e();
+                        xhc.e();
                     }
                 }
             }

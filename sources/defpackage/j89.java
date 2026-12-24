@@ -67,7 +67,7 @@ public final class j89 extends FrameLayout implements h0c {
         } else {
             i4 = 56;
         }
-        addView(textView, n6f.d(-2, -2.0f, i9, f, 10.0f, i4, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i9, f, 10.0f, i4, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 13.0f);
@@ -95,7 +95,7 @@ public final class j89 extends FrameLayout implements h0c {
         } else {
             i7 = 21;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i10, i7, 35.0f, z2 ? 21 : 56, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i10, i7, 35.0f, z2 ? 21 : 56, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setImageResource(2131232199);
@@ -107,14 +107,14 @@ public final class j89 extends FrameLayout implements h0c {
         } else {
             i8 = 5;
         }
-        addView(imageView, n6f.d(48, 48.0f, i8 | 48, 8.0f, 8.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, i8 | 48, 8.0f, 8.0f, 8.0f, 0.0f));
         imageView.setOnClickListener(new aw8(this, (byte) 9));
         yi2 yi2Var = new yi2(21, null, context);
         this.f = yi2Var;
         yi2Var.b(p0c.c7, p0c.a7, p0c.e7);
         yi2Var.setDrawBackgroundAsArc(14);
         yi2Var.setVisibility(8);
-        addView(yi2Var, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 8.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 8.0f, 0.0f));
         setWillNotDraw(false);
     }
 

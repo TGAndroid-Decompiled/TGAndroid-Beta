@@ -49,10 +49,10 @@ public abstract class d0e {
         bundle.putString("SKU_DETAILS_RESPONSE_FORMAT", "PRODUCT_DETAILS");
         xxd xxdVar = jyd.b;
         Object[] objArr = {"subs", "inapp"};
-        ckf.a(2, objArr);
+        dkf.a(2, objArr);
         bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_MULTIPLE_OFFERS", new ArrayList<>(jyd.o(2, objArr)));
         Object[] objArr2 = {"inapp"};
-        ckf.a(1, objArr2);
+        dkf.a(1, objArr2);
         bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_RENT_OFFERS", new ArrayList<>(jyd.o(1, objArr2)));
         bundle.putBoolean("SHOULD_RETURN_UNFETCHED_PRODUCTS", true);
         ArrayList arrayList2 = new ArrayList();
@@ -63,7 +63,7 @@ public abstract class d0e {
             arrayList2.add(null);
             arrayList4.add(null);
             if (((lb9) arrayList.get(i)).b.equals("first_party")) {
-                hed.f("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
+                hed.e("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
                 return null;
             }
         }

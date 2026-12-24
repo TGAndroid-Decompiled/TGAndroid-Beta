@@ -19,13 +19,13 @@ public final class ec3 extends bh0 {
     @Override
     public final void b(ByteBuffer byteBuffer) {
         bh0 a;
-        this.d = p4f.a(byteBuffer.get());
-        int a2 = p4f.a(byteBuffer.get());
+        this.d = q4f.a(byteBuffer.get());
+        int a2 = q4f.a(byteBuffer.get());
         this.e = a2 >>> 2;
         this.f = (a2 >> 1) & 1;
-        this.g = p4f.a(byteBuffer.get()) + (p4f.f(byteBuffer) << 8);
-        this.h = p4f.g(byteBuffer);
-        this.i = p4f.g(byteBuffer);
+        this.g = q4f.a(byteBuffer.get()) + (q4f.f(byteBuffer) << 8);
+        this.h = q4f.g(byteBuffer);
+        this.i = q4f.g(byteBuffer);
         int remaining = byteBuffer.remaining();
         Logger logger = m;
         if (remaining > 2) {

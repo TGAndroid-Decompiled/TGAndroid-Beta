@@ -91,7 +91,7 @@ public final class vc1 implements TextWatcher {
                     c.q(v7e.i(ad1Var.a));
                     wc1Var2.setBackgroundDrawable(c);
                 }
-                ad1Var.b.addView(ad1Var.N, n6f.e(-1, -1, 83));
+                ad1Var.b.addView(ad1Var.N, o6f.e(-1, -1, 83));
                 ad1Var.w();
             }
             if (ad1Var.N.getAdapter() != null) {

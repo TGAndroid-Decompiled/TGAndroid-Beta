@@ -21,15 +21,15 @@ public final class vd8 extends FrameLayout {
         r35 r35Var = new r35(k0cVar, frameLayout, false);
         this.e = r35Var;
         frameLayout.setBackground(r35Var);
-        addView(frameLayout, n6f.e(-1, -1, 119));
-        bdf.b(frameLayout, 0.025f, 1.25f);
+        addView(frameLayout, o6f.e(-1, -1, 119));
+        cdf.b(frameLayout, 0.025f, 1.25f);
         mf0 mf0Var = new mf0(context);
         this.f = mf0Var;
-        frameLayout.addView(mf0Var, n6f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        frameLayout.addView(mf0Var, o6f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
         if (z) {
             v35 v35Var = new v35(context);
             this.h = v35Var;
-            addView(v35Var, n6f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+            addView(v35Var, o6f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
             return;
         }
         this.h = null;

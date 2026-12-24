@@ -19,7 +19,7 @@ public final class wae extends qae {
 
     @Override
     public final Object get(int i) {
-        rkf.a(i, this.d);
+        skf.a(i, this.d);
         Object obj = this.c[i];
         obj.getClass();
         return obj;

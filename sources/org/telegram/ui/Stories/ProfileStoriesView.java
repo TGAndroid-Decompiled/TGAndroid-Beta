@@ -734,7 +734,7 @@ public class ProfileStoriesView extends View implements tw7 {
         }
         if (motionEvent.getAction() == 1) {
             bm.r(i69Var);
-            if (z && System.currentTimeMillis() - this.q0 <= ViewConfiguration.getTapTimeout() && s7f.a(this.r0, this.s0, motionEvent.getX(), motionEvent.getY()) <= bm.M(12.0f)) {
+            if (z && System.currentTimeMillis() - this.q0 <= ViewConfiguration.getTapTimeout() && t7f.a(this.r0, this.s0, motionEvent.getX(), motionEvent.getY()) <= bm.M(12.0f)) {
                 yhb yhbVar = this.N;
                 long j = this.d;
                 if (yhbVar.L(j) || yhbVar.J(j) || !this.x.isEmpty()) {

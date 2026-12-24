@@ -8,7 +8,7 @@ public interface nja {
 
     int d(String str);
 
-    gdf e();
+    hdf e();
 
     int f();
 

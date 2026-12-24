@@ -147,7 +147,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return (byte) 0;
             }
-            gic.h("read byte error", e);
+            xhc.h("read byte error", e);
             return (byte) 0;
         }
     }
@@ -186,7 +186,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return null;
             }
-            gic.h("read byte array error", e);
+            xhc.h("read byte array error", e);
             return null;
         }
     }
@@ -210,7 +210,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return;
             }
-            gic.h("read bytes error", e);
+            xhc.h("read bytes error", e);
         }
     }
 
@@ -234,7 +234,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return 0.0d;
             }
-            gic.h("read double error", e);
+            xhc.h("read double error", e);
             return 0.0d;
         }
     }
@@ -252,7 +252,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return 0.0f;
             }
-            gic.h("read float error", e);
+            xhc.h("read float error", e);
             return 0.0f;
         }
     }
@@ -272,7 +272,7 @@ public class SerializedData extends AbstractSerializedData {
                     }
                     return 0;
                 }
-                gic.h("read int32 error", e);
+                xhc.h("read int32 error", e);
                 return 0;
             }
         }
@@ -294,7 +294,7 @@ public class SerializedData extends AbstractSerializedData {
                     }
                     return 0L;
                 }
-                gic.h("read int64 error", e);
+                xhc.h("read int64 error", e);
                 return 0L;
             }
         }
@@ -335,7 +335,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return null;
             }
-            gic.h("read string error", e);
+            xhc.h("read string error", e);
             return null;
         }
     }

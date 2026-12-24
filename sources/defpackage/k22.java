@@ -20,13 +20,13 @@ public final class k22 extends l22 {
         textView.setTextSize(1, 11.0f);
         textView.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         b65Var.b(false);
-        b65Var.b.setLayoutParams(n6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        b65Var.b.setLayoutParams(o6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
         b65Var.x = p0c.u0(p0c.Ll, k0cVar);
         b65Var.s = p0c.u0(p0c.Jl, k0cVar);
         b65Var.w = p0c.u0(p0c.Kl, k0cVar);
         b65Var.a();
         this.a = b65Var;
-        addView(b65Var, n6f.c(-1.0f, -1));
+        addView(b65Var, o6f.c(-1.0f, -1));
     }
 
     public final void a(int i, String str, a65 a65Var) {

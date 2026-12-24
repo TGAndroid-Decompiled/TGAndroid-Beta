@@ -30,10 +30,10 @@ public final class gy7 extends ry0 implements tw7 {
         n1c M2 = r1c.M(i3);
         imageView.setBackground(I);
         r1c.j(imageView, I, M2, null, null);
-        frameLayout.addView((View) imageView, n6f.e(72, 72, 17));
+        frameLayout.addView((View) imageView, o6f.e(72, 72, 17));
         fy7 fy7Var = new fy7(context);
         this.h1 = fy7Var;
-        frameLayout.addView(fy7Var, n6f.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
+        frameLayout.addView(fy7Var, o6f.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
         fy7Var.a(0);
         frameLayout.setOnClickListener(new View.OnClickListener(this) {
             public final gy7 b;
@@ -66,7 +66,7 @@ public final class gy7 extends ry0 implements tw7 {
                 }
             }
         });
-        i2.addView(frameLayout, n6f.o(-1, 110));
+        i2.addView(frameLayout, o6f.o(-1, 110));
         TextView textView = new TextView(context);
         int i4 = p0c.d5;
         r1c.X(textView, i4, null);
@@ -75,17 +75,17 @@ public final class gy7 extends ry0 implements tw7 {
         textView.setGravity(1);
         textView.setText(wi6.M0(2131747479, null));
         textView.setPadding(bm.M(30.0f), 0, bm.M(30.0f), 0);
-        i2.addView(textView, n6f.o(-1, -2));
+        i2.addView(textView, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         r1c.X(textView2, i4, null);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
         textView2.setText(wi6.M0(2131747480, null));
         textView2.setPadding(bm.M(30.0f), bm.M(10.0f), bm.M(30.0f), bm.M(21.0f));
-        i2.addView(textView2, n6f.o(-1, -2));
-        i2.addView(new b6(2131232239, context, wi6.M0(2131747483, null)), n6f.o(-1, -2));
-        i2.addView(new b6(2131232235, context, wi6.M0(2131747482, null)), n6f.o(-1, -2));
-        i2.addView(new b6(2131232121, context, wi6.M0(2131747481, null)), n6f.o(-1, -2));
+        i2.addView(textView2, o6f.o(-1, -2));
+        i2.addView(new b6(2131232239, context, wi6.M0(2131747483, null)), o6f.o(-1, -2));
+        i2.addView(new b6(2131232235, context, wi6.M0(2131747482, null)), o6f.o(-1, -2));
+        i2.addView(new b6(2131232121, context, wi6.M0(2131747481, null)), o6f.o(-1, -2));
         this.N = i2;
         H(p0c.b5);
         TextView textView3 = new TextView(context);
@@ -135,7 +135,7 @@ public final class gy7 extends ry0 implements tw7 {
                 }
             }
         });
-        i2.addView(textView3, n6f.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
+        i2.addView(textView3, o6f.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
         for (int i5 = 0; i5 < 4; i5++) {
             try {
                 xw7.f(i5).b(this, 2);

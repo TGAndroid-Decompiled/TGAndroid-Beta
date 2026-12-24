@@ -1,4 +1,4 @@
 package defpackage;
 public abstract class fsd {
-    public static final kif a = new kif((byte) 19);
+    public static final lif a = new lif((byte) 19);
 }

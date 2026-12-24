@@ -22,8 +22,8 @@ public final class bq8 {
         } else {
             z = false;
         }
-        uaf.f(z);
-        uaf.f(f3 > 0.0f);
+        vaf.f(z);
+        vaf.f(f3 > 0.0f);
         this.a = f2;
         this.b = f3;
         this.c = Math.round(f2 * 1000.0f);

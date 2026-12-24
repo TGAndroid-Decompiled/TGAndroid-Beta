@@ -42,7 +42,7 @@ public final class p83 implements dk4 {
         }
         this.m = q;
         if (list != null && !list.isEmpty()) {
-            Uri uri = ((ej6) s4f.b(list)).a;
+            Uri uri = ((ej6) t4f.b(list)).a;
         }
     }
 

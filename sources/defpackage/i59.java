@@ -125,9 +125,9 @@ public class i59 extends FrameLayout {
                         trim = trim.split("@bottom", 2)[0].trim();
                     }
                     try {
-                        yb8[] c = caf.c(trim);
+                        yb8[] c = daf.c(trim);
                         Path path = new Path();
-                        caf.f(c, path);
+                        daf.f(c, path);
                         Matrix matrix = new Matrix();
                         if (endsWith) {
                             matrix.postScale(f2, f2);
@@ -198,7 +198,7 @@ public class i59 extends FrameLayout {
     public void setHideProgress(float f) {
         boolean z;
         setPullProgress(f);
-        setBlurIntensity(Math.min((t7f.a(f, 0.2f, 0.7f) - 0.2f) / 0.5f, 0.75f));
+        setBlurIntensity(Math.min((u7f.a(f, 0.2f, 0.7f) - 0.2f) / 0.5f, 0.75f));
         int i = 0;
         if (f > 0.0f && f < 1.0f) {
             z = true;

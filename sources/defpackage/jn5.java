@@ -74,7 +74,7 @@ public class jn5 extends FrameLayout {
             } else {
                 f5 = 6.0f;
             }
-            addView(acVar, n6f.d(-2, 30.0f, 51, 0.0f, f4, 0.0f, f5));
+            addView(acVar, o6f.d(-2, 30.0f, 51, 0.0f, f4, 0.0f, f5));
         } else {
             acVar.setGravity(51);
             int M3 = bm.M(10.0f);
@@ -99,7 +99,7 @@ public class jn5 extends FrameLayout {
             } else {
                 f3 = 6.0f;
             }
-            addView(acVar, n6f.d(-2, -2.0f, 51, 0.0f, f2, 0.0f, f3));
+            addView(acVar, o6f.d(-2, -2.0f, 51, 0.0f, f2, 0.0f, f3));
         }
         if (i == 0) {
             acVar.setText(wi6.M0(2131753748, null));
@@ -107,7 +107,7 @@ public class jn5 extends FrameLayout {
             imageView.setImageResource(2131232826);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             r1c.s(imageView, i5, k0cVar, PorterDuff.Mode.MULTIPLY);
-            addView(imageView, n6f.d(38, 34.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
+            addView(imageView, o6f.d(38, 34.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
         }
         ImageView imageView2 = new ImageView(context);
         this.b = imageView2;
@@ -123,7 +123,7 @@ public class jn5 extends FrameLayout {
         } else {
             i4 = 80;
         }
-        addView(imageView2, n6f.d(14, 6.0f, i4 | 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView2, o6f.d(14, 6.0f, i4 | 3, 0.0f, 0.0f, 0.0f, 0.0f));
     }
 
     public final void a() {

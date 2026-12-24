@@ -46,8 +46,8 @@ public final class eg1 extends FrameLayout {
         r1c.G(dg1Var, i3, null);
         r1c.C(dg1Var, i4, null);
         dg1Var.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
-        addView(ud6Var, n6f.e(-1, -2, 48));
-        addView(dg1Var, n6f.e(-1, -2, 48));
+        addView(ud6Var, o6f.e(-1, -2, 48));
+        addView(dg1Var, o6f.e(-1, -2, 48));
         if (fg1Var.y != 0) {
             String M0 = wi6.M0(2131752913, null);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);

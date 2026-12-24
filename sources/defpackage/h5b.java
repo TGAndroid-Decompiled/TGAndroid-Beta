@@ -55,7 +55,7 @@ public final class h5b extends FrameLayout {
         android.opengl.Matrix.setIdentityM(fArr, 0);
         this.a = viewArr;
         for (View view : viewArr) {
-            addView(view, n6f.e(108, 108, 17));
+            addView(view, o6f.e(108, 108, 17));
         }
     }
 
@@ -381,7 +381,7 @@ public final class h5b extends FrameLayout {
         }
         bm.F2(frameLayout);
         int childCount = getChildCount();
-        addView(frameLayout, n6f.e(64, 64, 17));
+        addView(frameLayout, o6f.e(64, 64, 17));
         this.w.add(Integer.valueOf(i));
         this.x.put(Integer.valueOf(childCount), Integer.valueOf(i));
     }

@@ -6133,7 +6133,7 @@ public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
             }
             yd2Var.fa = f;
             yd2Var.ga = f2;
-            ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(t7f.a(yd2Var.ha * 0.3f, 250.0f, 550.0f));
+            ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(u7f.a(yd2Var.ha * 0.3f, 250.0f, 550.0f));
             duration.setInterpolator(a73.j);
             duration.addUpdateListener(new a02(yd2Var, (byte) 8));
             duration.addListener(new qd2(yd2Var, (byte) 0));

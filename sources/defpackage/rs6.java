@@ -145,20 +145,20 @@ public abstract class rs6 {
     public static synchronized int f(Context context) {
         String str;
         synchronized (rs6.class) {
-            raf.i(context, "Context is null");
+            saf.i(context, "Context is null");
             Log.d("rs6", "preferredRenderer: null");
             if (a) {
                 return 0;
             }
             try {
-                lce a2 = gkf.a(context);
+                lce a2 = hkf.a(context);
                 try {
                     nud Z = a2.Z();
-                    raf.h(Z);
+                    saf.h(Z);
                     l9e.a = Z;
                     r0f b0 = a2.b0();
                     if (j7e.a == null) {
-                        raf.i(b0, "delegate must not be null");
+                        saf.i(b0, "delegate must not be null");
                         j7e.a = b0;
                     }
                     a = true;

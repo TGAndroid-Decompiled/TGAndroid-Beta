@@ -236,14 +236,14 @@ public final class gi4 extends ai9 {
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             imageView.d();
             imageView.setImportantForAccessibility(2);
-            frameLayout.addView(imageView, n6f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+            frameLayout.addView(imageView, o6f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
             j1b j1bVar = new j1b(parentActivity);
             frameLayout.a = j1bVar;
             r1c.X(j1bVar, p0c.v6, null);
             j1bVar.setTextSize(1, 14.0f);
             j1bVar.setGravity(17);
             j1bVar.setLines(2);
-            frameLayout.addView(j1bVar, n6f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+            frameLayout.addView(j1bVar, o6f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
             view = frameLayout;
         } else {
             if (i == 2) {

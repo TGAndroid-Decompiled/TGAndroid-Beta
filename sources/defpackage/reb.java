@@ -59,7 +59,7 @@ public class reb extends FrameLayout implements tw7, ci9 {
         qv8Var.setImageReceiver(qebVar);
         qv8Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         qv8Var.setImageReceiver(qebVar);
-        addView(qv8Var, n6f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(qv8Var, o6f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.K = imageView;
         imageView.setImageResource(2131231978);
@@ -71,7 +71,7 @@ public class reb extends FrameLayout implements tw7, ci9 {
         imageView.setBackground(Z);
         r1c.j(imageView, Z, M2, null, k0cVar);
         imageView.setAlpha(0.0f);
-        addView(imageView, n6f.e(-2, -2, 5));
+        addView(imageView, o6f.e(-2, -2, 5));
         setFocusable(true);
     }
 

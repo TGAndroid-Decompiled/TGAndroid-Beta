@@ -22,14 +22,14 @@ public final class k6e extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 2, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        ucf.o(parcel, 3, this.b, i);
-        ucf.q(parcel, 4, 4);
+        vcf.o(parcel, 3, this.b, i);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.c);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

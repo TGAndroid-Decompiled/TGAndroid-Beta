@@ -155,7 +155,7 @@ public abstract class wz1 extends zw3 {
             } else {
                 wx3.b(editorInfo, null);
             }
-            return j4f.a(onCreateInputConnection, editorInfo, new bf1(this, (byte) 13));
+            return k4f.a(onCreateInputConnection, editorInfo, new bf1(this, (byte) 13));
         } catch (Throwable th) {
             zf4.g(th, true);
             return onCreateInputConnection;

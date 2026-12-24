@@ -21,7 +21,7 @@ public final class on2 extends FrameLayout {
         exVar.setVisibility(8);
         exVar.setWillNotDraw(false);
         exVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(exVar, n6f.c(56.0f, -1));
+        addView(exVar, o6f.c(56.0f, -1));
     }
 
     public final void a(boolean z, boolean z2) {

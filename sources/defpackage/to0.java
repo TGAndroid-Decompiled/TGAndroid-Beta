@@ -82,13 +82,13 @@ public final class to0 implements RequestDelegate {
                 bm.g3(new uo0(tLObject, (jz8) obj6, (pj0) obj4, (vpc) ((xg2) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGiveaway) obj), (List) obj5, tL_error, (byte) 11));
                 return;
             case 7:
-                final aic aicVar = (aic) obj6;
+                final bic bicVar = (bic) obj6;
                 final TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj5;
                 final String str = (String) obj4;
-                final yhc yhcVar = (yhc) obj3;
+                final zhc zhcVar = (zhc) obj3;
                 final hu huVar = (hu) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                aicVar.getClass();
+                bicVar.getClass();
                 if (tLObject instanceof TLRPC.TL_messages_translateResult) {
                     ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
                     if (arrayList.size() <= 0) {
@@ -97,24 +97,24 @@ public final class to0 implements RequestDelegate {
                             public final void run() {
                                 byte b2 = r6;
                                 hu huVar2 = huVar;
-                                yhc yhcVar2 = yhcVar;
+                                zhc zhcVar2 = zhcVar;
                                 String str2 = str;
                                 TL_stories.StoryItem storyItem2 = storyItem;
-                                aic aicVar2 = aicVar;
-                                aicVar2.getClass();
+                                bic bicVar2 = bicVar;
+                                bicVar2.getClass();
                                 switch (b2) {
                                     case 0:
                                         storyItem2.translatedLng = str2;
                                         storyItem2.translatedText = null;
-                                        aicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
-                                        aicVar2.L.remove(yhcVar2);
+                                        bicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
+                                        bicVar2.L.remove(zhcVar2);
                                         huVar2.run();
                                         return;
                                     default:
                                         storyItem2.translatedLng = str2;
                                         storyItem2.translatedText = null;
-                                        aicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
-                                        aicVar2.L.remove(yhcVar2);
+                                        bicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
+                                        bicVar2.L.remove(zhcVar2);
                                         huVar2.run();
                                         return;
                                 }
@@ -122,7 +122,7 @@ public final class to0 implements RequestDelegate {
                         });
                         return;
                     } else {
-                        bm.g3(new li7(aicVar, storyItem, str, tL_textWithEntities, arrayList.get(0), yhcVar, huVar, (byte) 21));
+                        bm.g3(new li7(bicVar, storyItem, str, tL_textWithEntities, arrayList.get(0), zhcVar, huVar, (byte) 21));
                         return;
                     }
                 }
@@ -131,24 +131,24 @@ public final class to0 implements RequestDelegate {
                     public final void run() {
                         byte b2 = r6;
                         hu huVar2 = huVar;
-                        yhc yhcVar2 = yhcVar;
+                        zhc zhcVar2 = zhcVar;
                         String str2 = str;
                         TL_stories.StoryItem storyItem2 = storyItem;
-                        aic aicVar2 = aicVar;
-                        aicVar2.getClass();
+                        bic bicVar2 = bicVar;
+                        bicVar2.getClass();
                         switch (b2) {
                             case 0:
                                 storyItem2.translatedLng = str2;
                                 storyItem2.translatedText = null;
-                                aicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
-                                aicVar2.L.remove(yhcVar2);
+                                bicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
+                                bicVar2.L.remove(zhcVar2);
                                 huVar2.run();
                                 return;
                             default:
                                 storyItem2.translatedLng = str2;
                                 storyItem2.translatedText = null;
-                                aicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
-                                aicVar2.L.remove(yhcVar2);
+                                bicVar2.getMessagesController().Q1().k.h(storyItem2.dialogId, storyItem2);
+                                bicVar2.L.remove(zhcVar2);
                                 huVar2.run();
                                 return;
                         }

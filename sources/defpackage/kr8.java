@@ -61,7 +61,7 @@ public final class kr8 extends FrameLayout implements ViewTreeObserver.OnPreDraw
         n1c M = r1c.M(i);
         es1Var.setBackground(d0);
         r1c.j(es1Var, d0, null, M, k0cVar);
-        bdf.a(es1Var);
+        cdf.a(es1Var);
         lr8 lr8Var = new lr8(getContext(), 36);
         this.c = lr8Var;
         tx9 d02 = p0c.d0(p0c.u0(i, k0cVar), 1, -1);
@@ -69,7 +69,7 @@ public final class kr8 extends FrameLayout implements ViewTreeObserver.OnPreDraw
         lr8Var.setBackground(d02);
         r1c.j(lr8Var, d02, null, M2, k0cVar);
         lr8Var.setOnClickListener(new sy5(this, zv1Var, (byte) 26));
-        bdf.a(lr8Var);
+        cdf.a(lr8Var);
         xxa xxaVar = new xxa(getContext());
         this.f = xxaVar;
         xxaVar.setTextSize(13);
@@ -81,11 +81,11 @@ public final class kr8 extends FrameLayout implements ViewTreeObserver.OnPreDraw
         addView(b6Var, layoutParams);
         b6 b6Var2 = new b6(activity, (byte) 27);
         this.w = b6Var2;
-        b6Var.addView(b6Var2, n6f.c(-2.0f, -1));
-        b6Var2.addView(xxaVar, n6f.e(54, 24, 53));
-        b6Var2.addView(es1Var, n6f.e(44, 44, 51));
-        b6Var2.addView(lr8Var, n6f.d(44, 44.0f, 53, 0.0f, 0.0f, 5.0f, 0.0f));
-        b6Var2.addView(b00Var, n6f.d(-1, -2.0f, 119, 39.0f, 0.0f, 47.0f, 0.0f));
+        b6Var.addView(b6Var2, o6f.c(-2.0f, -1));
+        b6Var2.addView(xxaVar, o6f.e(54, 24, 53));
+        b6Var2.addView(es1Var, o6f.e(44, 44, 51));
+        b6Var2.addView(lr8Var, o6f.d(44, 44.0f, 53, 0.0f, 0.0f, 5.0f, 0.0f));
+        b6Var2.addView(b00Var, o6f.d(-1, -2.0f, 119, 39.0f, 0.0f, 47.0f, 0.0f));
         b00Var.setPadding(bm.M(5.0f), bm.M(11.0f), bm.M(5.0f), bm.M(11.0f));
     }
 

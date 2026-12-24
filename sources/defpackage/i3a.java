@@ -22,7 +22,7 @@ public final class i3a implements Runnable {
                     runnable.run();
                     return;
                 } catch (Exception e) {
-                    f7f.b("Executor", "Background execution failure.", e);
+                    g7f.b("Executor", "Background execution failure.", e);
                     return;
                 }
             case 1:
@@ -34,7 +34,7 @@ public final class i3a implements Runnable {
                 return;
             case 3:
                 Deque deque = (Deque) go7.b.get();
-                raf.h(deque);
+                saf.h(deque);
                 deque.add(runnable);
                 if (deque.size() <= 1) {
                     do {

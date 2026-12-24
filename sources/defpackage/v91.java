@@ -399,7 +399,7 @@ public final class v91 extends e implements tw7 {
         } else {
             f = 0.0f;
         }
-        j91Var2.addView(cvVar3, n6f.d(-1, -1.0f, 0, 0.0f, 36.0f, 0.0f, f));
+        j91Var2.addView(cvVar3, o6f.d(-1, -1.0f, 0, 0.0f, 36.0f, 0.0f, f));
         k91 k91Var = new k91(this, context, new String[]{wi6.M0(2131752615, null), wi6.M0(2131752611, null), wi6.M0(2131752610, null), wi6.M0(2131752612, null), wi6.M0(2131752616, null), wi6.M0(2131752614, null), wi6.M0(2131752613, null)}, (byte) 0);
         this.k0 = k91Var;
         k91Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
@@ -472,7 +472,7 @@ public final class v91 extends e implements tw7 {
                                     v91Var2.P = in5Var;
                                     in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                                     v91Var2.P.l(v91Var2.getBaseSimpleGlass().c);
-                                    v91Var2.a.addView(v91Var2.P, n6f.e(-1, 150, 55));
+                                    v91Var2.a.addView(v91Var2.P, o6f.e(-1, 150, 55));
                                     v91Var2.P.u(wi6.M0(2131745243, null));
                                 }
                                 v91Var2.P.z(v91Var2.c0, true);
@@ -484,7 +484,7 @@ public final class v91 extends e implements tw7 {
                 }
             });
             this.h.setText(wi6.M0(2131745244, null));
-            this.c0.addView(this.h, n6f.e(-2, 38, 17));
+            this.c0.addView(this.h, o6f.e(-2, 38, 17));
             TextView textView2 = new TextView(context);
             this.n = textView2;
             textView2.setGravity(17);
@@ -523,7 +523,7 @@ public final class v91 extends e implements tw7 {
                                     v91Var2.P = in5Var;
                                     in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                                     v91Var2.P.l(v91Var2.getBaseSimpleGlass().c);
-                                    v91Var2.a.addView(v91Var2.P, n6f.e(-1, 150, 55));
+                                    v91Var2.a.addView(v91Var2.P, o6f.e(-1, 150, 55));
                                     v91Var2.P.u(wi6.M0(2131745243, null));
                                 }
                                 v91Var2.P.z(v91Var2.c0, true);
@@ -535,8 +535,8 @@ public final class v91 extends e implements tw7 {
                 }
             });
             this.n.setVisibility(8);
-            this.c0.addView(this.n, n6f.e(-2, 38, 17));
-            this.a.addView(this.c0, n6f.e(-1, 50, 80));
+            this.c0.addView(this.n, o6f.e(-2, 38, 17));
+            this.a.addView(this.c0, o6f.e(-1, 50, 80));
             this.c0.a(this.h, false);
             int M = bm.M(19.0f);
             TextView textView3 = this.h;
@@ -550,9 +550,9 @@ public final class v91 extends e implements tw7 {
         }
         View view = new View(context);
         this.l0 = view;
-        this.a.addView(view, n6f.e(-1, 0, 48));
+        this.a.addView(view, o6f.e(-1, 0, 48));
         this.l0.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.mSystemInsets.b;
-        this.a.addView(this.k0, n6f.d(-1, 56.0f, 0, -4.0f, 0.0f, -4.0f, 0.0f));
+        this.a.addView(this.k0, o6f.d(-1, 56.0f, 0, -4.0f, 0.0f, -4.0f, 0.0f));
         return this.fragmentView;
     }
 

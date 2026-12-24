@@ -20,7 +20,7 @@ public final class xpe extends oqe {
 
     @Override
     public final void a(StringBuilder sb, byte[] bArr, int i) {
-        ujf.b(0, i, bArr.length);
+        vjf.b(0, i, bArr.length);
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = bArr[i2] & 255;
             char[] cArr = this.e;

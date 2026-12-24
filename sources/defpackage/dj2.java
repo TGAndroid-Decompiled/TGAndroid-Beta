@@ -90,7 +90,7 @@ public final class dj2 extends FrameLayout {
             }
             if (i == 3) {
                 bj2Var.setGravity(19);
-                addView(bj2Var, n6f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
+                addView(bj2Var, o6f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
                 bj2Var.setPadding(0, 0, 0, bm.M(3.0f));
             } else {
                 bj2Var.setRightPadding(bm.M(i2));
@@ -119,7 +119,7 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i30 = 8;
                     }
-                    addView(bj2Var, n6f.d(-1, -2.0f, i31, f, 0.0f, i30, 0.0f));
+                    addView(bj2Var, o6f.d(-1, -2.0f, i31, f, 0.0f, i30, 0.0f));
                 } else {
                     if (a()) {
                         i24 = 56;
@@ -145,7 +145,7 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i27 = i2;
                     }
-                    addView(bj2Var, n6f.d(-1, -2.0f, i32, f2, 0.0f, i27, 0.0f));
+                    addView(bj2Var, o6f.d(-1, -2.0f, i32, f2, 0.0f, i27, 0.0f));
                 }
             }
             this.e = bj2Var;
@@ -169,7 +169,7 @@ public final class dj2 extends FrameLayout {
             }
             if (i == 3) {
                 dg1Var.setGravity(19);
-                addView(dg1Var, n6f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
+                addView(dg1Var, o6f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
                 dg1Var.setPadding(0, 0, 0, bm.M(3.0f));
             } else {
                 if (wi6.a0) {
@@ -197,7 +197,7 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i12 = 8;
                     }
-                    addView(dg1Var, n6f.d(-1, -2.0f, i33, f3, 0.0f, i12, 0.0f));
+                    addView(dg1Var, o6f.d(-1, -2.0f, i33, f3, 0.0f, i12, 0.0f));
                 } else {
                     if (a()) {
                         i5 = 56;
@@ -229,7 +229,7 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i9 = i2;
                     }
-                    addView(dg1Var, n6f.d(i34, -2.0f, i35, f4, 0.0f, i9, 0.0f));
+                    addView(dg1Var, o6f.d(i34, -2.0f, i35, f4, 0.0f, i9, 0.0f));
                 }
             }
             this.e = dg1Var;
@@ -260,7 +260,7 @@ public final class dj2 extends FrameLayout {
         }
         int i36 = i15 | 48;
         float f5 = i2;
-        addView(textView, n6f.d(-2, -1.0f, i36, f5, 0.0f, f5, 0.0f));
+        addView(textView, o6f.d(-2, -1.0f, i36, f5, 0.0f, f5, 0.0f));
         if (a()) {
             yi2 yi2Var = new yi2(21, k0cVar, context);
             this.r = yi2Var;
@@ -282,7 +282,7 @@ public final class dj2 extends FrameLayout {
             } else {
                 i21 = 0;
             }
-            addView(yi2Var, n6f.d(21, 21.0f, i37, f6, 16.0f, i21, 0.0f));
+            addView(yi2Var, o6f.d(21, 21.0f, i37, f6, 16.0f, i21, 0.0f));
         } else {
             if (i != 1 && i != 5) {
                 z2 = false;
@@ -305,13 +305,13 @@ public final class dj2 extends FrameLayout {
                 } else {
                     i19 = 0;
                 }
-                addView(checkBoxSquare, n6f.d(18, 18.0f, i38, f7, 0.0f, i19, 0.0f));
+                addView(checkBoxSquare, o6f.d(18, 18.0f, i38, f7, 0.0f, i19, 0.0f));
             } else if (i == 3) {
-                addView(checkBoxSquare, n6f.d(18, 18.0f, 51, 0.0f, 15.0f, 0.0f, 0.0f));
+                addView(checkBoxSquare, o6f.d(18, 18.0f, 51, 0.0f, 15.0f, 0.0f, 0.0f));
             } else {
                 boolean z9 = wi6.a0;
                 if (i == 2) {
-                    addView(checkBoxSquare, n6f.d(18, 18.0f, (z9 ? 5 : 3) | 48, 0.0f, 15.0f, 0.0f, 0.0f));
+                    addView(checkBoxSquare, o6f.d(18, 18.0f, (z9 ? 5 : 3) | 48, 0.0f, 15.0f, 0.0f, 0.0f));
                 } else {
                     int i39 = (z9 ? 5 : 3) | 48;
                     if (z9) {
@@ -325,24 +325,24 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i17 = 0;
                     }
-                    addView(checkBoxSquare, n6f.d(18, 18.0f, i39, f8, 16.0f, i17, 0.0f));
+                    addView(checkBoxSquare, o6f.d(18, 18.0f, i39, f8, 16.0f, i17, 0.0f));
                 }
             }
         }
         if (i == 6) {
             cj2 cj2Var = new cj2(this, context, 2131232174);
             this.w = cj2Var;
-            addView(cj2Var, n6f.i(-2.0f, -2.0f, 8388629, f5, 0.0f, i2 - 11, 0.0f));
+            addView(cj2Var, o6f.i(-2.0f, -2.0f, 8388629, f5, 0.0f, i2 - 11, 0.0f));
         } else if (i == 8) {
             cj2 cj2Var2 = new cj2(this, context, 0);
             this.w = cj2Var2;
-            addView(cj2Var2, n6f.i(-2.0f, -2.0f, 8388629, f5, 0.0f, i2 - 11, 0.0f));
+            addView(cj2Var2, o6f.i(-2.0f, -2.0f, 8388629, f5, 0.0f, i2 - 11, 0.0f));
         } else if (i == 7) {
             this.y = new ad0((k0c) null);
             mf0 mf0Var = new mf0(context);
             this.x = mf0Var;
             mf0Var.setRoundRadius(bm.M(17.0f));
-            addView(mf0Var, n6f.i(34.0f, 34.0f, 8388627, 56.0f, 0.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.i(34.0f, 34.0f, 8388627, 56.0f, 0.0f, 0.0f, 0.0f));
         }
         g();
     }
@@ -390,7 +390,7 @@ public final class dj2 extends FrameLayout {
                 n1c M = r1c.M(i2);
                 view2.setBackground(d0);
                 r1c.j(view2, d0, null, M, k0cVar);
-                addView(this.J, n6f.e(-1, -1, 119));
+                addView(this.J, o6f.e(-1, -1, 119));
             }
             this.J.setOnClickListener(k1Var);
         }
@@ -411,7 +411,7 @@ public final class dj2 extends FrameLayout {
             } else {
                 i = 3;
             }
-            addView(view4, n6f.e(56, -1, i));
+            addView(view4, o6f.e(56, -1, i));
         }
         this.K.setOnClickListener(tVar);
     }
@@ -655,7 +655,7 @@ public final class dj2 extends FrameLayout {
             Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
             r1c.x(this, mutate, p0c.A6, this.b, PorterDuff.Mode.MULTIPLY);
             this.s.setBackground(mutate);
-            addView(this.s, n6f.e(16, 16, 16));
+            addView(this.s, o6f.e(16, 16, 16));
         }
         f();
         this.s.animate().cancel();

@@ -9,7 +9,7 @@ public final class yb8 {
     public yb8(yb8 yb8Var) {
         this.a = yb8Var.a;
         float[] fArr = yb8Var.b;
-        this.b = caf.b(fArr.length, fArr);
+        this.b = daf.b(fArr.length, fArr);
     }
 
     public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {

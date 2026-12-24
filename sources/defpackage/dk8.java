@@ -47,7 +47,7 @@ public final class dk8 extends e74 {
         this.x0 = jyaVar;
         bm6 bm6Var = new bm6(this, context);
         this.B0 = bm6Var;
-        addView(bm6Var, n6f.c(-1.0f, -1));
+        addView(bm6Var, o6f.c(-1.0f, -1));
         a73 a73Var = a73.h;
         this.w0 = new gn(bm6Var, 0L, 500L, a73Var);
         this.A0 = new gn(bm6Var, 0L, 350L, a73Var);
@@ -188,7 +188,7 @@ public final class dk8 extends e74 {
         if (!this.E0 && !this.D0 && bitmap != null && Build.VERSION.SDK_INT >= 24) {
             r10 r10Var = new r10();
             r10Var.a = true;
-            p6e a = eef.a(new rqb(r10Var));
+            p6e a = fef.a(new rqb(r10Var));
             this.D0 = true;
             a.d(fx5.a(this.y0, bitmap)).addOnSuccessListener(new e78(this, (byte) 8)).addOnFailureListener(new if8(this, bitmap, (byte) 4));
         }
@@ -221,7 +221,7 @@ public final class dk8 extends e74 {
         this.x0 = jyaVar;
         bm6 bm6Var = new bm6(this, context);
         this.B0 = bm6Var;
-        addView(bm6Var, n6f.c(-1.0f, -1));
+        addView(bm6Var, o6f.c(-1.0f, -1));
         a73 a73Var = a73.h;
         this.w0 = new gn(bm6Var, 0L, 500L, a73Var);
         this.A0 = new gn(bm6Var, 0L, 350L, a73Var);

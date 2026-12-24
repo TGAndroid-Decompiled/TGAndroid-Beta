@@ -1,304 +1,764 @@
 package defpackage;
-public enum rof implements z0e {
-    UNKNOWN_EVENT(0),
-    ON_DEVICE_FACE_DETECT(1),
-    ON_DEVICE_FACE_CREATE(2),
-    ON_DEVICE_FACE_CLOSE(3),
-    ON_DEVICE_FACE_LOAD(4),
-    ON_DEVICE_TEXT_DETECT(11),
-    ON_DEVICE_TEXT_CREATE(12),
-    ON_DEVICE_TEXT_CLOSE(13),
-    ON_DEVICE_TEXT_LOAD(14),
-    ON_DEVICE_BARCODE_DETECT(21),
-    ON_DEVICE_BARCODE_CREATE(22),
-    ON_DEVICE_BARCODE_CLOSE(23),
-    ON_DEVICE_BARCODE_LOAD(24),
-    ON_DEVICE_IMAGE_LABEL_DETECT(141),
-    ON_DEVICE_IMAGE_LABEL_CREATE(142),
-    ON_DEVICE_IMAGE_LABEL_CLOSE(143),
-    ON_DEVICE_IMAGE_LABEL_LOAD(144),
-    ON_DEVICE_SMART_REPLY_DETECT(151),
-    ON_DEVICE_SMART_REPLY_CREATE(152),
-    ON_DEVICE_SMART_REPLY_CLOSE(153),
-    ON_DEVICE_SMART_REPLY_BLACKLIST_UPDATE(154),
-    ON_DEVICE_SMART_REPLY_LOAD(155),
-    ON_DEVICE_LANGUAGE_IDENTIFICATION_DETECT(161),
-    ON_DEVICE_LANGUAGE_IDENTIFICATION_CREATE(162),
-    ON_DEVICE_LANGUAGE_IDENTIFICATION_LOAD(164),
-    ON_DEVICE_LANGUAGE_IDENTIFICATION_CLOSE(163),
-    ON_DEVICE_TRANSLATOR_TRANSLATE(171),
-    ON_DEVICE_TRANSLATOR_CREATE(172),
-    ON_DEVICE_TRANSLATOR_LOAD(173),
-    ON_DEVICE_TRANSLATOR_CLOSE(174),
-    ON_DEVICE_TRANSLATOR_DOWNLOAD(175),
-    ON_DEVICE_ENTITY_EXTRACTION_ANNOTATE(241),
-    ON_DEVICE_ENTITY_EXTRACTION_CREATE(242),
-    ON_DEVICE_ENTITY_EXTRACTION_LOAD(243),
-    ON_DEVICE_ENTITY_EXTRACTION_CLOSE(244),
-    ON_DEVICE_ENTITY_EXTRACTION_DOWNLOAD(245),
-    ON_DEVICE_OBJECT_CREATE(191),
-    ON_DEVICE_OBJECT_LOAD(192),
-    ON_DEVICE_OBJECT_INFERENCE(193),
-    ON_DEVICE_OBJECT_CLOSE(194),
-    ON_DEVICE_DI_CREATE(311),
-    ON_DEVICE_DI_LOAD(312),
-    ON_DEVICE_DI_DOWNLOAD(313),
-    ON_DEVICE_DI_RECOGNIZE(314),
-    ON_DEVICE_DI_CLOSE(315),
-    ON_DEVICE_POSE_CREATE(321),
-    ON_DEVICE_POSE_LOAD(322),
-    ON_DEVICE_POSE_INFERENCE(323),
-    ON_DEVICE_POSE_CLOSE(324),
-    ON_DEVICE_POSE_PRELOAD(325),
-    ON_DEVICE_SEGMENTATION_CREATE(331),
-    ON_DEVICE_SEGMENTATION_LOAD(332),
-    ON_DEVICE_SEGMENTATION_INFERENCE(333),
-    ON_DEVICE_SEGMENTATION_CLOSE(334),
-    CUSTOM_OBJECT_CREATE(341),
-    CUSTOM_OBJECT_LOAD(342),
-    CUSTOM_OBJECT_INFERENCE(343),
-    CUSTOM_OBJECT_CLOSE(344),
-    CUSTOM_IMAGE_LABEL_CREATE(351),
-    CUSTOM_IMAGE_LABEL_LOAD(352),
-    CUSTOM_IMAGE_LABEL_DETECT(353),
-    CUSTOM_IMAGE_LABEL_CLOSE(354),
-    CLOUD_FACE_DETECT(31),
-    CLOUD_FACE_CREATE(32),
-    CLOUD_FACE_CLOSE(33),
-    CLOUD_CROP_HINTS_CREATE(41),
-    CLOUD_CROP_HINTS_DETECT(42),
-    CLOUD_CROP_HINTS_CLOSE(43),
-    CLOUD_DOCUMENT_TEXT_CREATE(51),
-    CLOUD_DOCUMENT_TEXT_DETECT(52),
-    CLOUD_DOCUMENT_TEXT_CLOSE(53),
-    CLOUD_IMAGE_PROPERTIES_CREATE(61),
-    CLOUD_IMAGE_PROPERTIES_DETECT(62),
-    CLOUD_IMAGE_PROPERTIES_CLOSE(63),
-    CLOUD_IMAGE_LABEL_CREATE(71),
-    CLOUD_IMAGE_LABEL_DETECT(72),
-    CLOUD_IMAGE_LABEL_CLOSE(73),
-    CLOUD_LANDMARK_CREATE(81),
-    CLOUD_LANDMARK_DETECT(82),
-    CLOUD_LANDMARK_CLOSE(83),
-    CLOUD_LOGO_CREATE(91),
-    CLOUD_LOGO_DETECT(92),
-    CLOUD_LOGO_CLOSE(93),
-    CLOUD_SAFE_SEARCH_CREATE(111),
-    CLOUD_SAFE_SEARCH_DETECT(112),
-    CLOUD_SAFE_SEARCH_CLOSE(113),
-    CLOUD_TEXT_CREATE(121),
-    CLOUD_TEXT_DETECT(122),
-    CLOUD_TEXT_CLOSE(123),
-    CLOUD_WEB_SEARCH_CREATE(131),
-    CLOUD_WEB_SEARCH_DETECT(132),
-    CLOUD_WEB_SEARCH_CLOSE(133),
-    CUSTOM_MODEL_RUN(102),
-    CUSTOM_MODEL_CREATE(103),
-    CUSTOM_MODEL_CLOSE(104),
-    CUSTOM_MODEL_LOAD(105),
-    AUTOML_IMAGE_LABELING_RUN(181),
-    AUTOML_IMAGE_LABELING_CREATE(182),
-    AUTOML_IMAGE_LABELING_CLOSE(183),
-    AUTOML_IMAGE_LABELING_LOAD(184),
-    MODEL_DOWNLOAD(100),
-    MODEL_UPDATE(101),
-    REMOTE_MODEL_IS_DOWNLOADED(251),
-    REMOTE_MODEL_DELETE_ON_DEVICE(252),
-    ACCELERATION_ANALYTICS(260),
-    PIPELINE_ACCELERATION_ANALYTICS(261),
-    AGGREGATED_AUTO_ML_IMAGE_LABELING_INFERENCE(200),
-    AGGREGATED_CUSTOM_MODEL_INFERENCE(201),
-    AGGREGATED_ON_DEVICE_BARCODE_DETECTION(202),
-    AGGREGATED_ON_DEVICE_FACE_DETECTION(203),
-    AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION(204),
-    AGGREGATED_ON_DEVICE_OBJECT_INFERENCE(205),
-    AGGREGATED_ON_DEVICE_TEXT_DETECTION(206),
-    AGGREGATED_ON_DEVICE_POSE_DETECTION(207),
-    AGGREGATED_ON_DEVICE_SEGMENTATION(208),
-    AGGREGATED_CUSTOM_OBJECT_INFERENCE(209),
-    AGGREGATED_CUSTOM_IMAGE_LABEL_DETECTION(210),
-    AGGREGATED_ON_DEVICE_EXPLICIT_CONTENT_DETECTION(211),
-    AGGREGATED_ON_DEVICE_FACE_MESH_DETECTION(212),
-    AGGREGATED_ON_DEVICE_IMAGE_QUALITY_ANALYSIS_DETECTION(213),
-    AGGREGATED_ON_DEVICE_IMAGE_CAPTIONING_INFERENCE(214),
-    AGGREGATED_ON_DEVICE_DOCUMENT_DETECT_PROCESS(215),
-    AGGREGATED_ON_DEVICE_DOCUMENT_CROP_PROCESS(216),
-    AGGREGATED_ON_DEVICE_DOCUMENT_ENHANCE_PROCESS(217),
-    AGGREGATED_ON_DEVICE_STAIN_REMOVAL_PROCESS(218),
-    AGGREGATED_ON_DEVICE_SHADOW_REMOVAL_PROCESS(219),
-    AGGREGATED_ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE(220),
-    REMOTE_CONFIG_FETCH(271),
-    REMOTE_CONFIG_ACTIVATE(272),
-    REMOTE_CONFIG_LOAD(273),
-    REMOTE_CONFIG_FRC_FETCH(281),
-    INSTALLATION_ID_INIT(291),
-    INSTALLATION_ID_REGISTER_NEW_ID(292),
-    INSTALLATION_ID_REFRESH_TEMPORARY_TOKEN(293),
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(301),
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(302),
-    INPUT_IMAGE_CONSTRUCTION(361),
-    HANDLE_LEAKED(371),
-    CAMERA_SOURCE(381),
-    OPTIONAL_MODULE_IMAGE_LABELING(391),
-    OPTIONAL_MODULE_LANGUAGE_ID(401),
-    OPTIONAL_MODULE_LANGUAGE_ID_CREATE(402),
-    OPTIONAL_MODULE_LANGUAGE_ID_INIT(403),
-    OPTIONAL_MODULE_LANGUAGE_ID_INFERENCE(404),
-    OPTIONAL_MODULE_LANGUAGE_ID_RELEASE(405),
-    OPTIONAL_MODULE_NLCLASSIFIER(411),
-    OPTIONAL_MODULE_NLCLASSIFIER_CREATE(412),
-    OPTIONAL_MODULE_NLCLASSIFIER_INIT(413),
-    OPTIONAL_MODULE_NLCLASSIFIER_INFERENCE(414),
-    OPTIONAL_MODULE_NLCLASSIFIER_RELEASE(415),
-    NLCLASSIFIER_CLIENT_LIBRARY(421),
-    NLCLASSIFIER_CLIENT_LIBRARY_CREATE(422),
-    NLCLASSIFIER_CLIENT_LIBRARY_CLASSIFY(423),
-    NLCLASSIFIER_CLIENT_LIBRARY_CLOSE(424),
-    OPTIONAL_MODULE_FACE_DETECTION(441),
-    OPTIONAL_MODULE_FACE_DETECTION_CREATE(461),
-    OPTIONAL_MODULE_FACE_DETECTION_INIT(462),
-    OPTIONAL_MODULE_FACE_DETECTION_INFERENCE(463),
-    OPTIONAL_MODULE_FACE_DETECTION_RELEASE(464),
-    ACCELERATION_ALLOWLIST_GET(431),
-    ACCELERATION_ALLOWLIST_FETCH(432),
-    ODML_IMAGE(442),
-    OPTIONAL_MODULE_BARCODE_DETECTION(443),
-    OPTIONAL_MODULE_BARCODE_DETECTION_CREATE(471),
-    OPTIONAL_MODULE_BARCODE_DETECTION_INIT(472),
-    OPTIONAL_MODULE_BARCODE_DETECTION_INFERENCE(473),
-    OPTIONAL_MODULE_BARCODE_DETECTION_RELEASE(474),
-    OPTIONAL_MODULE_BARCODE_DETECTION_INFERENCE_AFTER_RELEASE(475),
-    TOXICITY_DETECTION_CREATE_EVENT(451),
-    TOXICITY_DETECTION_LOAD_EVENT(452),
-    TOXICITY_DETECTION_INFERENCE_EVENT(453),
-    TOXICITY_DETECTION_DOWNLOAD_EVENT(454),
-    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_CREATE(481),
-    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_INIT(482),
-    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_INFERENCE(483),
-    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_RELEASE(484),
-    CODE_SCANNER_SCAN_API(491),
-    CODE_SCANNER_OPTIONAL_MODULE(492),
-    ON_DEVICE_EXPLICIT_CONTENT_CREATE(501),
-    ON_DEVICE_EXPLICIT_CONTENT_LOAD(502),
-    ON_DEVICE_EXPLICIT_CONTENT_DETECT(503),
-    ON_DEVICE_EXPLICIT_CONTENT_CLOSE(504),
-    ON_DEVICE_FACE_MESH_CREATE(511),
-    ON_DEVICE_FACE_MESH_LOAD(512),
-    ON_DEVICE_FACE_MESH_DETECT(513),
-    ON_DEVICE_FACE_MESH_CLOSE(514),
-    OPTIONAL_MODULE_SMART_REPLY_CREATE(521),
-    OPTIONAL_MODULE_SMART_REPLY_INIT(522),
-    OPTIONAL_MODULE_SMART_REPLY_INFERENCE(523),
-    OPTIONAL_MODULE_SMART_REPLY_RELEASE(524),
-    OPTIONAL_MODULE_TEXT_CREATE(531),
-    OPTIONAL_MODULE_TEXT_INIT(532),
-    OPTIONAL_MODULE_TEXT_INFERENCE(533),
-    OPTIONAL_MODULE_TEXT_RELEASE(534),
-    ON_DEVICE_IMAGE_QUALITY_ANALYSIS_CREATE(541),
-    ON_DEVICE_IMAGE_QUALITY_ANALYSIS_LOAD(542),
-    ON_DEVICE_IMAGE_QUALITY_ANALYSIS_DETECT(543),
-    ON_DEVICE_IMAGE_QUALITY_ANALYSIS_CLOSE(544),
-    OPTIONAL_MODULE_DOCUMENT_DETECT_CREATE(551),
-    OPTIONAL_MODULE_DOCUMENT_DETECT_INIT(552),
-    OPTIONAL_MODULE_DOCUMENT_DETECT_PROCESS(553),
-    OPTIONAL_MODULE_DOCUMENT_DETECT_RELEASE(554),
-    OPTIONAL_MODULE_DOCUMENT_CROP_CREATE(561),
-    OPTIONAL_MODULE_DOCUMENT_CROP_INIT(562),
-    OPTIONAL_MODULE_DOCUMENT_CROP_PROCESS(563),
-    OPTIONAL_MODULE_DOCUMENT_CROP_RELEASE(564),
-    OPTIONAL_MODULE_DOCUMENT_ENHANCE_CREATE(571),
-    OPTIONAL_MODULE_DOCUMENT_ENHANCE_INIT(572),
-    OPTIONAL_MODULE_DOCUMENT_ENHANCE_PROCESS(573),
-    OPTIONAL_MODULE_DOCUMENT_ENHANCE_RELEASE(574),
-    OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_CREATE(581),
-    OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_INIT(582),
-    OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_INFERENCE(583),
-    OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_RELEASE(584),
-    OPTIONAL_MODULE_IMAGE_CAPTIONING_CREATE(591),
-    OPTIONAL_MODULE_IMAGE_CAPTIONING_INIT(592),
-    OPTIONAL_MODULE_IMAGE_CAPTIONING_INFERENCE(593),
-    OPTIONAL_MODULE_IMAGE_CAPTIONING_RELEASE(594),
-    ON_DEVICE_IMAGE_CAPTIONING_CREATE(601),
-    ON_DEVICE_IMAGE_CAPTIONING_LOAD(602),
-    ON_DEVICE_IMAGE_CAPTIONING_INFERENCE(603),
-    ON_DEVICE_IMAGE_CAPTIONING_CLOSE(604),
-    ON_DEVICE_IMAGE_CAPTIONING_MODEL_DOWNLOAD(605),
-    ON_DEVICE_DOCUMENT_DETECT_CREATE(611),
-    ON_DEVICE_DOCUMENT_DETECT_LOAD(612),
-    ON_DEVICE_DOCUMENT_DETECT_PROCESS(613),
-    ON_DEVICE_DOCUMENT_DETECT_CLOSE(614),
-    ON_DEVICE_DOCUMENT_CROP_CREATE(621),
-    ON_DEVICE_DOCUMENT_CROP_LOAD(622),
-    ON_DEVICE_DOCUMENT_CROP_PROCESS(623),
-    ON_DEVICE_DOCUMENT_CROP_CLOSE(624),
-    ON_DEVICE_DOCUMENT_ENHANCE_CREATE(631),
-    ON_DEVICE_DOCUMENT_ENHANCE_LOAD(632),
-    ON_DEVICE_DOCUMENT_ENHANCE_PROCESS(633),
-    ON_DEVICE_DOCUMENT_ENHANCE_CLOSE(634),
-    OPTIONAL_MODULE_IMAGE_LABELING_CREATE(641),
-    OPTIONAL_MODULE_IMAGE_LABELING_INIT(642),
-    OPTIONAL_MODULE_IMAGE_LABELING_INFERENCE(643),
-    OPTIONAL_MODULE_IMAGE_LABELING_RELEASE(644),
-    SCANNER_AUTO_ZOOM_START(651),
-    SCANNER_AUTO_ZOOM_PAUSE(652),
-    SCANNER_AUTO_ZOOM_RESUME(659),
-    SCANNER_AUTO_ZOOM_SCAN_SUCCESS(653),
-    SCANNER_AUTO_ZOOM_SCAN_FAILED(654),
-    SCANNER_AUTO_ZOOM_FIRST_ATTEMPT(655),
-    SCANNER_AUTO_ZOOM_AUTO_ZOOM(656),
-    SCANNER_AUTO_ZOOM_AUTO_RESET(657),
-    SCANNER_AUTO_ZOOM_MANUAL_ZOOM(658),
-    LOW_LIGHT_BUNDLED_AUTO_EXPOSURE_COMPUTATION(671),
-    LOW_LIGHT_BUNDLED_FRAME_PROCESS(672),
-    LOW_LIGHT_BUNDLED_SCENE_DETECTION(673),
-    ON_DEVICE_STAIN_REMOVAL_CREATE(681),
-    ON_DEVICE_STAIN_REMOVAL_LOAD(682),
-    ON_DEVICE_STAIN_REMOVAL_PROCESS(683),
-    ON_DEVICE_STAIN_REMOVAL_CLOSE(684),
-    OPTIONAL_MODULE_STAIN_REMOVAL_CREATE(691),
-    OPTIONAL_MODULE_STAIN_REMOVAL_INIT(692),
-    OPTIONAL_MODULE_STAIN_REMOVAL_INFERENCE(693),
-    OPTIONAL_MODULE_STAIN_REMOVAL_CLOSE(694),
-    ON_DEVICE_SHADOW_REMOVAL_CREATE(701),
-    ON_DEVICE_SHADOW_REMOVAL_LOAD(702),
-    ON_DEVICE_SHADOW_REMOVAL_PROCESS(703),
-    ON_DEVICE_SHADOW_REMOVAL_CLOSE(704),
-    OPTIONAL_MODULE_SHADOW_REMOVAL_CREATE(711),
-    OPTIONAL_MODULE_SHADOW_REMOVAL_INIT(712),
-    OPTIONAL_MODULE_SHADOW_REMOVAL_INFERENCE(713),
-    OPTIONAL_MODULE_SHADOW_REMOVAL_CLOSE(714),
-    ON_DEVICE_DIGITAL_INK_SEGMENTATION_CREATE(721),
-    ON_DEVICE_DIGITAL_INK_SEGMENTATION_LOAD(722),
-    ON_DEVICE_DIGITAL_INK_SEGMENTATION_DOWNLOAD(723),
-    ON_DEVICE_DIGITAL_INK_SEGMENTATION_PROCESS(724),
-    ON_DEVICE_DIGITAL_INK_SEGMENTATION_CLOSE(725),
-    ON_DEVICE_DOCUMENT_SCANNER_START(731),
-    ON_DEVICE_DOCUMENT_SCANNER_FINISH(732),
-    ON_DEVICE_DOCUMENT_SCANNER_UI_START(733),
-    ON_DEVICE_DOCUMENT_SCANNER_UI_FINISH(734),
-    ON_DEVICE_DOCUMENT_SCANNER_UI_CREATE(735),
-    OPTIONAL_MODULE_DOCUMENT_SCANNER_UI_SESSION_START(741),
-    OPTIONAL_MODULE_DOCUMENT_SCANNER_UI_SESSION_FINISH(742),
-    OPTIONAL_MODULE_DOCUMENT_SCANNER_UI_SCREEN_VIEW(743),
-    OPTIONAL_MODULE_DOCUMENT_SCANNER_UI_SCREEN_CLICK(744),
-    OPTIONAL_MODULE_DOCUMENT_SCANNER_UI_SCREEN_ERROR(745),
-    ON_DEVICE_SUBJECT_SEGMENTATION_CREATE(751),
-    ON_DEVICE_SUBJECT_SEGMENTATION_LOAD(752),
-    ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE(753),
-    ON_DEVICE_SUBJECT_SEGMENTATION_CLOSE(754),
-    OPTIONAL_MODULE_SUBJECT_SEGMENTATION_CREATE(761),
-    OPTIONAL_MODULE_SUBJECT_SEGMENTATION_INIT(762),
-    OPTIONAL_MODULE_SUBJECT_SEGMENTATION_INFERENCE(763),
-    OPTIONAL_MODULE_SUBJECT_SEGMENTATION_RELEASE(764);
-    
-    public final short a;
 
-    rof(int i) {
-        this.a = i;
+import android.graphics.RectF;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.text.style.CharacterStyle;
+import android.util.Base64;
+import com.google.firebase.components.ComponentRegistrar;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ShortBuffer;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.Executor;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
+public final class rof implements ct2, lza, xfc, v61, dt2, ica, gna, y40, v93, qu6, bb4, rd2, j5a, j18, fm1 {
+    public static rof F;
+    public static rof b;
+    public final byte a;
+    public static final rof c = new rof((byte) 1);
+    public static final rof d = new rof((byte) 2);
+    public static final rof e = new rof((byte) 3);
+    public static final rof f = new rof((byte) 4);
+    public static final rof h = new rof((byte) 5);
+    public static final rof n = new rof((byte) 6);
+    public static final rof r = new rof((byte) 7);
+    public static final rof s = new rof((byte) 8);
+    public static final rof w = new rof((byte) 9);
+    public static final rof x = new rof((byte) 10);
+    public static final rof y = new rof((byte) 11);
+    public static final rof E = new rof((byte) 12);
+
+    public rof(byte b2) {
+        this.a = b2;
+    }
+
+    public static synchronized void C0() {
+        synchronized (rof.class) {
+            if (b == null) {
+                b = new rof((byte) 0);
+            }
+        }
+    }
+
+    public static String m0() {
+        UUID randomUUID = UUID.randomUUID();
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[17]);
+        wrap.putLong(randomUUID.getMostSignificantBits());
+        wrap.putLong(randomUUID.getLeastSignificantBits());
+        byte[] array = wrap.array();
+        byte b2 = array[0];
+        array[16] = b2;
+        array[0] = (byte) ((15 & b2) | 112);
+        return new String(Base64.encode(array, 11), Charset.defaultCharset()).substring(0, 22);
+    }
+
+    public static nma o0(lif lifVar) {
+        return new nma(System.currentTimeMillis() + 3600000, new p40(8), new r10(true, false, false), 10.0d, 1.2d, 60);
+    }
+
+    public static String y0(gp5 gp5Var) {
+        String str = gp5Var.a;
+        if ("br".equals(str)) {
+            return "\n";
+        }
+        if ("img".equals(str)) {
+            String str2 = (String) gp5Var.a().get("alt");
+            if (str2 != null && str2.length() != 0) {
+                return str2;
+            }
+            return "￼";
+        } else if ("iframe".equals(str)) {
+            return " ";
+        } else {
+            return null;
+        }
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final boolean A0(yd2 yd2Var) {
+        return false;
+    }
+
+    @Override
+    public final int B0() {
+        return 0;
+    }
+
+    @Override
+    public final boolean D(String str, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        return false;
+    }
+
+    @Override
+    public final void D1(yd2 yd2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        s11.u(yd2Var.getContext(), str);
+    }
+
+    @Override
+    public final boolean E(yd2 yd2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override
+    public final int F() {
+        return MediaCodecList.getCodecCount();
+    }
+
+    @Override
+    public final boolean F1() {
+        return false;
+    }
+
+    @Override
+    public final boolean G0(long j) {
+        return false;
+    }
+
+    @Override
+    public final Object K(ko2 ko2Var) {
+        switch (this.a) {
+            case 1:
+                Object j = ko2Var.j(new kb9(xl0.class, Executor.class));
+                j.getClass();
+                return new l84((Executor) j);
+            case 2:
+            default:
+                return new o6e((nce) ko2Var.b(nce.class), (m84) ko2Var.b(m84.class));
+            case 3:
+                return new oce((eo7) ko2Var.b(eo7.class));
+        }
+    }
+
+    @Override
+    public final boolean K1(bn bnVar) {
+        return false;
+    }
+
+    @Override
+    public final boolean N() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean Q0(yd2 yd2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean R(im1 im1Var, float f2, float f3) {
+        return false;
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final int U() {
+        return 0;
+    }
+
+    @Override
+    public final qo8 V1() {
+        return null;
+    }
+
+    @Override
+    public final int W(yd2 yd2Var) {
+        return 0;
+    }
+
+    @Override
+    public final String X0(yd2 yd2Var) {
+        return null;
+    }
+
+    @Override
+    public final boolean X1(long j) {
+        return false;
+    }
+
+    @Override
+    public final jw1 Y() {
+        return null;
+    }
+
+    @Override
+    public final boolean Z0(yd2 yd2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final Object apply(Object obj) {
+        cnf cnfVar = (cnf) obj;
+        try {
+            int i = cnfVar.i();
+            byte[] bArr = new byte[i];
+            jxf jxfVar = new jxf(i, bArr);
+            vzf a = szf.c.a(cnf.class);
+            yfe yfeVar = jxfVar.a;
+            yfe yfeVar2 = yfeVar;
+            if (yfeVar == null) {
+                ?? obj2 = new Object();
+                Charset charset = gyf.a;
+                obj2.a = jxfVar;
+                jxfVar.a = obj2;
+                yfeVar2 = obj2;
+            }
+            a.g(cnfVar, yfeVar2);
+            if (i - jxfVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            xhc.h(ho4.x("Serializing ", cnfVar.getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final x93 createDataSource() {
+        return new ah0(false);
+    }
+
+    @Override
+    public final MediaCodecInfo d(int i) {
+        return MediaCodecList.getCodecInfoAt(i);
+    }
+
+    @Override
+    public final List e(ComponentRegistrar componentRegistrar) {
+        ArrayList arrayList = new ArrayList();
+        for (os2 os2Var : componentRegistrar.getComponents()) {
+            String str = os2Var.a;
+            if (str != null) {
+                g92 g92Var = new g92(str, os2Var, (byte) 9);
+                Set set = os2Var.b;
+                Set set2 = os2Var.c;
+                byte b2 = os2Var.d;
+                boolean z = os2Var.e;
+                os2Var = new os2(str, set, set2, b2, z ? 1 : 0, g92Var, os2Var.g);
+            }
+            arrayList.add(os2Var);
+        }
+        return arrayList;
+    }
+
+    @Override
+    public final boolean e0() {
+        return false;
+    }
+
+    @Override
+    public final boolean e2(fc7 fc7Var) {
+        return true;
+    }
+
+    @Override
+    public final byte[] f(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
+    }
+
+    @Override
+    public final CharacterStyle f0(yd2 yd2Var) {
+        return null;
+    }
+
+    @Override
+    public final long g(sd3 sd3Var) {
+        return -1L;
+    }
+
+    @Override
+    public final nma g0(lif lifVar, JSONObject jSONObject) {
+        return o0(lifVar);
+    }
+
+    @Override
+    public final void h(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3) {
+        if (i >= i2) {
+            if (i3 != 1 && i3 != 2) {
+                vi6.i(nu9.k(i3, "Illegal use of DownsampleAudioResampler. Channels:"));
+                return;
+            }
+            int remaining = shortBuffer.remaining() / i3;
+            int ceil = (int) Math.ceil((i2 / i) * remaining);
+            int i4 = remaining - ceil;
+            float f2 = ceil;
+            float f3 = f2 / f2;
+            float f4 = i4;
+            float f5 = f4 / f4;
+            while (ceil > 0 && i4 > 0) {
+                if (f3 >= f5) {
+                    shortBuffer2.put(shortBuffer.get());
+                    if (i3 == 2) {
+                        shortBuffer2.put(shortBuffer.get());
+                    }
+                    ceil--;
+                    f3 = ceil / f2;
+                } else {
+                    shortBuffer.position(shortBuffer.position() + i3);
+                    i4--;
+                    f5 = i4 / f4;
+                }
+            }
+            return;
+        }
+        vi6.i("Illegal use of DownsampleAudioResampler");
+    }
+
+    @Override
+    public final boolean h0() {
+        return false;
+    }
+
+    @Override
+    public final boolean h2(yd2 yd2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        byte b2 = this.a;
+        return true;
+    }
+
+    @Override
+    public final boolean j2(yd2 yd2Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean p(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        if ("secure-playback".equals(str) && "video/avc".equals(str2)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean p0(yd2 yd2Var, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final e q() {
+        return null;
+    }
+
+    @Override
+    public final boolean q1() {
+        return false;
+    }
+
+    @Override
+    public final wec r0(int i, int i2) {
+        return new sr3();
+    }
+
+    @Override
+    public final boolean r1(fc7 fc7Var) {
+        return xr1.a(fc7Var);
+    }
+
+    @Override
+    public final boolean s1(yd2 yd2Var, int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean t0(yd2 yd2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                return "NoDeclaredBrand";
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override
+    public final boolean u2(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean v2(yd2 yd2Var, fc7 fc7Var) {
+        return false;
+    }
+
+    @Override
+    public final String w(long j) {
+        return null;
+    }
+
+    @Override
+    public final v9a x() {
+        return new zd0(-9223372036854775807L);
+    }
+
+    @Override
+    public final boolean x0(yd2 yd2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override
+    public final ryb x2() {
+        return null;
+    }
+
+    @Override
+    public final void J1() {
+    }
+
+    @Override
+    public final void a1() {
+    }
+
+    @Override
+    public final void j0() {
+    }
+
+    @Override
+    public final void k() {
+    }
+
+    @Override
+    public final void q2() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void w0() {
+    }
+
+    @Override
+    public final void w2() {
+    }
+
+    @Override
+    public final void A(im1 im1Var) {
+    }
+
+    @Override
+    public final void C(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void E1(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void H(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void I(im1 im1Var) {
+    }
+
+    @Override
+    public final void J(im1 im1Var) {
+    }
+
+    @Override
+    public final void L0(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void S(long j) {
+    }
+
+    @Override
+    public final void S1(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void U0(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void U1(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void V(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void X(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void Y0(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void Z(fc7 fc7Var) {
+    }
+
+    @Override
+    public final void a2(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void b1(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void d0(int i) {
+    }
+
+    @Override
+    public final void e1(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void g1(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void i0(fc7 fc7Var) {
+    }
+
+    @Override
+    public final void j(im1 im1Var) {
+    }
+
+    @Override
+    public final void k0(String str) {
+    }
+
+    @Override
+    public final void n(im1 im1Var) {
+    }
+
+    @Override
+    public final void n0(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void o(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void p1(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void r2(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void s(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void u0(v9a v9aVar) {
+    }
+
+    @Override
+    public final void v1(cc7 cc7Var) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void y2(yd2 yd2Var) {
+    }
+
+    @Override
+    public final void A1(yd2 yd2Var, int i) {
+    }
+
+    @Override
+    public final void G1(yd2 yd2Var, pr0 pr0Var) {
+    }
+
+    @Override
+    public final void J0(yd2 yd2Var, boolean z) {
+    }
+
+    @Override
+    public final void R0(yd2 yd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override
+    public final void W1(String str, String str2) {
+    }
+
+    @Override
+    public final void a0(yd2 yd2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override
+    public final void b0(yd2 yd2Var, n68 n68Var) {
+    }
+
+    @Override
+    public final void g2(yd2 yd2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override
+    public final void l(im1 im1Var, String str) {
+    }
+
+    @Override
+    public final void l0(yd2 yd2Var, int i) {
+    }
+
+    @Override
+    public final void q0(yd2 yd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override
+    public final void t1(yd2 yd2Var, boolean z) {
+    }
+
+    @Override
+    public final void v(im1 im1Var, int i) {
+    }
+
+    @Override
+    public final void z0(yd2 yd2Var, long j) {
+    }
+
+    @Override
+    public final void B1(yd2 yd2Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void G(yd2 yd2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override
+    public final void M(ub2 ub2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void O(yd2 yd2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override
+    public final void Q(im1 im1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void Q1(yd2 yd2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override
+    public final void V0(yd2 yd2Var, float f2, float f3) {
+    }
+
+    @Override
+    public final void m(im1 im1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void o1(yd2 yd2Var, float f2, float f3) {
+    }
+
+    @Override
+    public final void p2(yd2 yd2Var, float f2, float f3) {
+    }
+
+    @Override
+    public final void s0(yd2 yd2Var, int i, int i2) {
+    }
+
+    @Override
+    public final void t2(yd2 yd2Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void z(yd2 yd2Var, float f2, float f3) {
+    }
+
+    @Override
+    public final void B(yd2 yd2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override
+    public final void c0(yd2 yd2Var, TLRPC.User user, float f2, float f3) {
+    }
+
+    @Override
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+    }
+
+    @Override
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+    }
+
+    @Override
+    public final void r(yd2 yd2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override
+    public final void v0(yd2 yd2Var, float f2, float f3, boolean z) {
+    }
+
+    @Override
+    public final void L(yd2 yd2Var, int i, float f2, float f3, boolean z) {
+    }
+
+    @Override
+    public final void c1(yd2 yd2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
+    }
+
+    @Override
+    public final void j1(yd2 yd2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void u(im1 im1Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
+    }
+
+    @Override
+    public final void f2(yd2 yd2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
+    }
+
+    @Override
+    public final void C1(fc7 fc7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

@@ -66,10 +66,10 @@ public abstract class ea9 extends FrameLayout implements tw7 {
         bi9Var.setVerticalScrollBarEnabled(false);
         bi9Var.setClipToPadding(false);
         bi9Var.l(new eq7(qa9Var, (byte) 10));
-        addView((View) bi9Var, n6f.c(-1.0f, -1));
+        addView((View) bi9Var, o6f.c(-1.0f, -1));
         da9 da9Var = new da9(qa9Var, activity);
         this.h = da9Var;
-        addView(da9Var, n6f.e(-1, 36, 48));
+        addView(da9Var, o6f.e(-1, 36, 48));
         e();
     }
 

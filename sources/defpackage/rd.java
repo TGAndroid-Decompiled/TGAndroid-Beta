@@ -365,7 +365,7 @@ public final class rd implements cqc {
                         M2 = bm.M(16.0f);
                     }
                     dj2Var.setPadding(M, 0, M2, 0);
-                    frameLayout.addView(dj2Var, n6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                    frameLayout.addView(dj2Var, o6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                     dj2Var.setOnClickListener(new xe(zArr, (byte) 9));
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jv1Var.a.getResourceProvider(), jv1Var.a.getParentActivity());
@@ -439,7 +439,7 @@ public final class rd implements cqc {
                         i31Var.b.setTextSize(1, 15.0f);
                         i31Var.b.setEllipsize(TextUtils.TruncateAt.END);
                         i31Var.b.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-                        i31Var.addView(i31Var.b, n6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+                        i31Var.addView(i31Var.b, o6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
                         i31Var.b.setText(fbb.T0(spannableStringBuilder2, 0.9f, 0.0f, 1.0f));
                         r1c.G(i31Var.b, p0c.pj, zv1Var3.getResourceProvider());
                         i31Var.setTextColor(p0c.u0(p0c.qj, zv1Var3.getResourceProvider()));

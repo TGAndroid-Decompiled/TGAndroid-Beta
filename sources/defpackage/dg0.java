@@ -14,14 +14,14 @@ public final class dg0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.l(parcel, 6, this.e);
-        ucf.l(parcel, 7, this.f);
-        ucf.l(parcel, 8, this.h);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.l(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.l(parcel, 6, this.e);
+        vcf.l(parcel, 7, this.f);
+        vcf.l(parcel, 8, this.h);
+        vcf.s(parcel, r);
     }
 }

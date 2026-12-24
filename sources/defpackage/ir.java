@@ -176,7 +176,7 @@ public class ir {
                 return obj;
             }
         }
-        hed.f("key == null");
+        hed.e("key == null");
         return null;
     }
 
@@ -243,7 +243,7 @@ public class ir {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         Object[] objArr = (Object[]) this.d;
         int i = this.a;
         Object obj = objArr[i];
@@ -280,7 +280,7 @@ public class ir {
             u(this.b, str);
             return put;
         }
-        hed.f("key == null || value == null");
+        hed.e("key == null || value == null");
         return null;
     }
 
@@ -337,7 +337,7 @@ public class ir {
             }
             return;
         }
-        hed.f("key == null");
+        hed.e("key == null");
     }
 
     public final int r(Object obj, String str) {

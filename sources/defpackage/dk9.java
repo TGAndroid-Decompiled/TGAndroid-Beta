@@ -16,19 +16,19 @@ public final class dk9 {
         } else {
             z = false;
         }
-        raf.a("Must set register function", z);
+        saf.a("Must set register function", z);
         if (this.b != null) {
             z2 = true;
         } else {
             z2 = false;
         }
-        raf.a("Must set unregister function", z2);
+        saf.a("Must set unregister function", z2);
         if (this.c != null) {
             z3 = true;
         }
-        raf.a("Must set holder", z3);
+        saf.a("Must set holder", z3);
         df6 df6Var = this.c.b;
-        raf.i(df6Var, "Key must not be null");
+        saf.i(df6Var, "Key must not be null");
         return new xq4(new lld(this, this.c, this.d, this.e, this.f), new awb(this, df6Var, (byte) 7), (byte) 22);
     }
 }

@@ -12,13 +12,13 @@ public final class ln9 extends LinearLayout {
         setOrientation(1);
         mf0 mf0Var = new mf0(context);
         mf0Var.setImageDrawable(new cd9(2131624319, bm.M(130.0f), bm.M(130.0f)));
-        addView(mf0Var, n6f.t(64, 64, 17, 0, 32, 0, 0));
+        addView(mf0Var, o6f.t(64, 64, 17, 0, 32, 0, 0));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, p0c.u6, k0cVar);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
-        addView(textView, n6f.t(-1, -2, 7, 12, 12, 12, 24));
+        addView(textView, o6f.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
     @Override

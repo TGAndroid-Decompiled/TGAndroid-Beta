@@ -29,7 +29,7 @@ public final class c47 {
         applicationContext.getClass();
         this.a = applicationContext;
         this.b = qq8Var;
-        uaf.f(qq8Var.N());
+        vaf.f(qq8Var.N());
         this.c = "";
         this.d = eyfVar;
         this.e = new Bundle();
@@ -42,7 +42,7 @@ public final class c47 {
     }
 
     public final i47 a() {
-        uaf.p(!this.k);
+        vaf.p(!this.k);
         this.k = true;
         Object obj = i47.c;
         int intValue = ((Integer) i57.C.get()).intValue();

@@ -133,7 +133,7 @@ public final class sx3 extends ai9 {
                     } else {
                         i2 = 5;
                     }
-                    xj5Var.addView(k, n6f.d(40, -1.0f, i2 | 16, 10.0f, 0.0f, 10.0f, 0.0f));
+                    xj5Var.addView(k, o6f.d(40, -1.0f, i2 | 16, 10.0f, 0.0f, 10.0f, 0.0f));
                     k.setOnTouchListener(new h8(this, xj5Var, (byte) 2));
                     r1c.s(k, p0c.V8, null, PorterDuff.Mode.MULTIPLY);
                     ux3Var = xj5Var;

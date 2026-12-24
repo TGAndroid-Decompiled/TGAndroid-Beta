@@ -7,8 +7,8 @@ public final class ff6 {
 
     public ff6(Looper looper, Object obj, String str) {
         this.a = new kl5(looper);
-        raf.i(obj, "Listener must not be null");
-        raf.f(str);
+        saf.i(obj, "Listener must not be null");
+        saf.f(str);
         this.b = new df6(obj, str);
     }
 

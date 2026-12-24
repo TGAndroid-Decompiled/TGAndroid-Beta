@@ -27,7 +27,7 @@ public final class tn5 implements h17, lo5 {
     public final ufc d;
     public final qu3 e;
     public final nu3 f;
-    public final klf h;
+    public final llf h;
     public final kq n;
     public final ue3 r;
     public final IdentityHashMap s;
@@ -35,14 +35,14 @@ public final class tn5 implements h17, lo5 {
     public final mo7 x;
     public final boolean y;
 
-    public tn5(yd3 yd3Var, de3 de3Var, mnd mndVar, ufc ufcVar, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, ue3 ue3Var, mo7 mo7Var, boolean z, int i, vq8 vq8Var) {
+    public tn5(yd3 yd3Var, de3 de3Var, mnd mndVar, ufc ufcVar, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, ue3 ue3Var, mo7 mo7Var, boolean z, int i, vq8 vq8Var) {
         this.a = yd3Var;
         this.b = de3Var;
         this.c = mndVar;
         this.d = ufcVar;
         this.e = qu3Var;
         this.f = nu3Var;
-        this.h = klfVar;
+        this.h = llfVar;
         this.n = kqVar;
         this.r = ue3Var;
         this.x = mo7Var;
@@ -138,7 +138,7 @@ public final class tn5 implements h17, lo5 {
             qn5 qn5Var = so5Var.d;
             ArrayList arrayList = so5Var.E;
             if (!arrayList.isEmpty()) {
-                sn5 sn5Var = (sn5) s4f.b(arrayList);
+                sn5 sn5Var = (sn5) t4f.b(arrayList);
                 int c = qn5Var.c(sn5Var);
                 int i = sn5Var.F;
                 boolean z = true;
@@ -147,7 +147,7 @@ public final class tn5 implements h17, lo5 {
                         if (i == -1) {
                             z = false;
                         }
-                        uaf.p(z);
+                        vaf.p(z);
                         co5 b = qn5Var.g.b(sn5Var.y, false);
                         b.getClass();
                         lv5 lv5Var2 = b.r;
@@ -210,7 +210,7 @@ public final class tn5 implements h17, lo5 {
                     if (!z) {
                         nh6 a = qn5Var.a(uri);
                         so5Var.r.getClass();
-                        oh6Var = klf.u3(a, qdVar);
+                        oh6Var = llf.u3(a, qdVar);
                     } else {
                         oh6Var = null;
                     }

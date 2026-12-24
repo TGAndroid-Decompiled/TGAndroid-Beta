@@ -108,7 +108,7 @@ public final class h6 implements View.OnClickListener {
                 jo joVar2 = vg2Var.P1;
                 int i8 = p0c.xi;
                 r1c.U(joVar2, i8, vg2Var.H0);
-                vg2Var.O1.addView(vg2Var.P1, n6f.e(-1, -2, 17));
+                vg2Var.O1.addView(vg2Var.P1, o6f.e(-1, -2, 17));
                 k9a k9aVar = vg2Var.O1;
                 int M = bm.M(0.0f);
                 int i9 = p0c.X5;
@@ -116,7 +116,7 @@ public final class h6 implements View.OnClickListener {
                 int p = fp2.p(p0c.u0(i8, vg2Var.H0), 76);
                 r1c.R(k9aVar, p0c.h0(M, M, M, M, u0, p, p), r1c.M(i9), r1c.g(i8, 76), vg2Var.H0);
                 vg2Var.O1.setOnClickListener(new gg2(vg2Var, (byte) 0));
-                vg2Var.N1.y2.addView(vg2Var.O1, n6f.e(-1, -2, 80));
+                vg2Var.N1.y2.addView(vg2Var.O1, o6f.e(-1, -2, 80));
                 return;
             case 5:
                 boolean[] zArr = new boolean[1];
@@ -128,7 +128,7 @@ public final class h6 implements View.OnClickListener {
                 linearLayout.setPadding(bm.M(21.0f), 0, bm.M(21.0f), 0);
                 ImageView imageView = new ImageView(n54Var.getContext());
                 imageView.setImageResource(2131232767);
-                linearLayout.addView(imageView, n6f.t(-2, -2, 49, 0, 15, 0, 0));
+                linearLayout.addView(imageView, o6f.t(-2, -2, 49, 0, 15, 0, 0));
                 TextView textView = new TextView(n54Var.getContext());
                 ho4.u(15.0f, 2131751120, 1, textView, null);
                 r1c.X(textView, p0c.h5, n54Var.a2);
@@ -140,7 +140,7 @@ public final class h6 implements View.OnClickListener {
                 }
                 textView.setGravity(i);
                 textView.setTypeface(bm.o());
-                linearLayout.addView(textView, n6f.t(-2, -2, 51, 0, 24, 0, 0));
+                linearLayout.addView(textView, o6f.t(-2, -2, 51, 0, 24, 0, 0));
                 TextView textView2 = new TextView(n54Var.getContext());
                 textView2.setText(bm.W2(wi6.M0(2131751119, null)));
                 textView2.setTextSize(1, 15.0f);
@@ -151,7 +151,7 @@ public final class h6 implements View.OnClickListener {
                     i2 = 3;
                 }
                 textView2.setGravity(i2);
-                linearLayout.addView(textView2, n6f.t(-2, -2, 51, 0, 11, 0, 0));
+                linearLayout.addView(textView2, o6f.t(-2, -2, 51, 0, 11, 0, 0));
                 TextView textView3 = new TextView(n54Var.getContext());
                 Object obj = n44Var.x;
                 if (obj == null) {
@@ -164,7 +164,7 @@ public final class h6 implements View.OnClickListener {
                     i10 = 5;
                 }
                 textView3.setGravity(i10);
-                linearLayout.addView(textView3, n6f.t(-2, -2, 51, 0, 18, 0, 16));
+                linearLayout.addView(textView3, o6f.t(-2, -2, 51, 0, 18, 0, 16));
                 textView3.setOnClickListener(new k44(this, zArr, mndVar));
                 ((ry0) mndVar.b).N = linearLayout;
                 mndVar.i1();
@@ -244,7 +244,7 @@ public final class h6 implements View.OnClickListener {
                     cub.b("There is no currently selected dynamic group route.");
                     return;
                 }
-                hed.f("route must not be null");
+                hed.e("route must not be null");
                 return;
             case 12:
                 d37 d37Var = (d37) this.b;
@@ -271,7 +271,7 @@ public final class h6 implements View.OnClickListener {
                             return;
                         }
                     } else {
-                        hed.f("route must not be null");
+                        hed.e("route must not be null");
                         return;
                     }
                 } else {
@@ -297,7 +297,7 @@ public final class h6 implements View.OnClickListener {
                             return;
                         }
                     } else {
-                        hed.f("route must not be null");
+                        hed.e("route must not be null");
                         return;
                     }
                 }

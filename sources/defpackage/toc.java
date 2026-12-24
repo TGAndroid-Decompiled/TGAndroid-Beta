@@ -95,13 +95,13 @@ public final class toc extends sz0 implements tw7 {
         this.R1 = g19Var;
         ViewGroup viewGroup = this.b;
         int i3 = this.s0;
-        viewGroup.addView(bq7Var, 0, n6f.f(-2.0f, -1, 55, i3, 0, i3, 0));
+        viewGroup.addView(bq7Var, 0, o6f.f(-2.0f, -1, 55, i3, 0, i3, 0));
         ViewGroup viewGroup2 = this.b;
         int i4 = this.s0;
-        viewGroup2.addView(cq7Var, n6f.f(-2.0f, -1, 55, i4, 0, i4, 0));
+        viewGroup2.addView(cq7Var, o6f.f(-2.0f, -1, 55, i4, 0, i4, 0));
         ViewGroup viewGroup3 = this.b;
         int i5 = this.s0;
-        viewGroup3.addView(g19Var, n6f.f(1.0f, -1, 55, i5, 0, i5, 0));
+        viewGroup3.addView(g19Var, o6f.f(1.0f, -1, 55, i5, 0, i5, 0));
         is0 is0Var = new is0(getContext(), m83Var, (bi9) null);
         this.U1 = is0Var;
         is0Var.setClickable(true);
@@ -123,12 +123,12 @@ public final class toc extends sz0 implements tw7 {
         yi2Var.setDrawUnchecked(true);
         yi2Var.a(false, false);
         yi2Var.setDrawBackgroundAsArc(10);
-        linearLayout.addView(yi2Var, n6f.t(26, 26, 16, 0, 0, 0, 0));
+        linearLayout.addView(yi2Var, o6f.t(26, 26, 16, 0, 0, 0, 0));
         TextView textView = new TextView(activity);
         r1c.X(textView, p0c.d5, m83Var);
         xu2.p(14.0f, 1, 2131751781, textView, null);
-        linearLayout.addView(textView, n6f.t(-2, -2, 16, 9, 0, 0, 0));
-        bdf.b(linearLayout, 0.025f, 1.5f);
+        linearLayout.addView(textView, o6f.t(-2, -2, 16, 9, 0, 0, 0));
+        cdf.b(linearLayout, 0.025f, 1.5f);
         linearLayout.setOnClickListener(new View.OnClickListener(this) {
             public final toc b;
 
@@ -192,7 +192,7 @@ public final class toc extends sz0 implements tw7 {
                 }
             }
         });
-        is0Var.addView(linearLayout, n6f.t(-2, -2, 17, 0, 0, 0, 8));
+        is0Var.addView(linearLayout, o6f.t(-2, -2, 17, 0, 0, 0, 8));
         dq7 dq7Var = new dq7(this, getContext(), m83Var, (byte) 1);
         this.P1 = dq7Var;
         is0Var.setAlpha(0.0f);
@@ -260,14 +260,14 @@ public final class toc extends sz0 implements tw7 {
                 }
             }
         });
-        is0Var.addView(dq7Var, n6f.r(-1, 48, 87));
+        is0Var.addView(dq7Var, o6f.r(-1, 48, 87));
         ViewGroup viewGroup4 = this.b;
         int i7 = this.s0;
-        viewGroup4.addView(is0Var, n6f.f(-2.0f, -1, 87, i7, 0, i7, 0));
+        viewGroup4.addView(is0Var, o6f.f(-2.0f, -1, 87, i7, 0, i7, 0));
         FrameLayout frameLayout = new FrameLayout(getContext());
         ViewGroup viewGroup5 = this.b;
         int i8 = this.s0;
-        viewGroup5.addView(frameLayout, n6f.f(300.0f, -1, 87, i8, 0, i8, bm.M(68.0f)));
+        viewGroup5.addView(frameLayout, o6f.f(300.0f, -1, 87, i8, 0, i8, bm.M(68.0f)));
         jda jdaVar2 = this.f2;
         bi9 bi9Var = this.j1;
         jdaVar2.n = arrayList;

@@ -40,17 +40,17 @@ public final class yl3 implements uu5 {
         r31 r31Var = new r31(w21Var, parentActivity);
         w21Var.b = r31Var;
         r31Var.setWillNotDraw(false);
-        w21Var.addView(r31Var, n6f.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        w21Var.addView(r31Var, o6f.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
         mf0 mf0Var = new mf0(parentActivity);
         w21Var.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(14.0f));
-        r31Var.addView(mf0Var, n6f.e(28, 28, 17));
+        r31Var.addView(mf0Var, o6f.e(28, 28, 17));
         jo joVar = new jo(parentActivity, false, false, false);
         w21Var.d = joVar;
         joVar.setTypeface(Typeface.SANS_SERIF);
         joVar.setTextSize(bm.M(15.0f));
         joVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        w21Var.addView(joVar, n6f.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        w21Var.addView(joVar, o6f.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
         w21Var.setTextColor(w21Var.getThemedColor(p0c.qj));
         w21Var.setBackground(w21Var.getThemedColor(p0c.oj));
         if (z) {

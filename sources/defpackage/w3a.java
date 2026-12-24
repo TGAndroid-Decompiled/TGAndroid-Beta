@@ -20,10 +20,10 @@ public final class w3a extends h2 {
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        int a = v9e.a(p4f.g(byteBuffer));
+        int a = v9e.a(q4f.g(byteBuffer));
         this.e = new ArrayList(a);
         for (int i = 0; i < a; i++) {
-            this.e.add(new v3a(p4f.g(byteBuffer), p4f.g(byteBuffer), p4f.g(byteBuffer)));
+            this.e.add(new v3a(q4f.g(byteBuffer), q4f.g(byteBuffer), q4f.g(byteBuffer)));
         }
     }
 

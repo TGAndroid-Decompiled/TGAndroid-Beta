@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class wcf {
-    public static final kcf a;
-    public static final kcf b;
+public final class wcf implements m08 {
+    public static final wcf a = new Object();
 
     static {
-        kcf kcfVar = null;
-        try {
-            kcfVar = (kcf) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        a = kcfVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

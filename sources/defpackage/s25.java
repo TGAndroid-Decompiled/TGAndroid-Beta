@@ -114,7 +114,7 @@ public final class s25 extends ry0 {
         textView.setGravity(8388627);
         int i4 = p0c.A6;
         r1c.X(textView, i4, k0cVar);
-        i3.addView(textView, n6f.k(22.0f, 0.0f, 22.0f, 4.0f, -1, 52));
+        i3.addView(textView, o6f.k(22.0f, 0.0f, 22.0f, 4.0f, -1, 52));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.n1 = editTextBoldCursor;
         if (z2) {
@@ -124,27 +124,27 @@ public final class s25 extends ry0 {
             arrayList.add(wi6.M0(2131743854, null));
             arrayList.add(wi6.M0(2131743853, null));
             wo5Var.b(arrayList, new jg1(this, (byte) 2));
-            i3.addView(wo5Var, n6f.k(16.0f, 0.0f, 16.0f, 14.0f, -1, -2));
+            i3.addView(wo5Var, o6f.k(16.0f, 0.0f, 16.0f, 14.0f, -1, -2));
         } else {
             this.l1 = null;
         }
         LinearLayout z0 = q38.z0(context, k0cVar);
-        i3.addView(z0, n6f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
+        i3.addView(z0, o6f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
         TextView textView2 = new TextView(context);
         this.m1 = textView2;
         xu2.r(textView2, 1, 15.0f);
         r1c.X(textView2, p0c.F6, k0cVar);
-        z0.addView(textView2, n6f.k(18.0f, 15.0f, 18.0f, 0.0f, -1, -2));
+        z0.addView(textView2, o6f.k(18.0f, 15.0f, 18.0f, 0.0f, -1, -2));
         FrameLayout frameLayout = new FrameLayout(context);
-        z0.addView(frameLayout, n6f.k(0.0f, 2.0f, 0.0f, 4.0f, -1, 52));
+        z0.addView(frameLayout, o6f.k(0.0f, 2.0f, 0.0f, 4.0f, -1, 52));
         ImageView imageView = new ImageView(context);
         this.t1 = imageView;
         imageView.setImageResource(2131232790);
-        frameLayout.addView(imageView, n6f.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.u1 = imageView2;
         imageView2.setImageResource(2131231970);
-        frameLayout.addView(imageView2, n6f.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(imageView2, o6f.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
         editTextBoldCursor.setCursorSize(bm.M(22.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setImeOptions(268435462);
@@ -158,38 +158,38 @@ public final class s25 extends ry0 {
         editTextBoldCursor.setHintText("0");
         editTextBoldCursor.setHintColor(p0c.u0(p0c.B6, k0cVar));
         r1c.X(editTextBoldCursor, i4, k0cVar);
-        frameLayout.addView(editTextBoldCursor, n6f.d(-1, -1.0f, 119, 50.0f, 0.0f, 120.0f, 0.0f));
+        frameLayout.addView(editTextBoldCursor, o6f.d(-1, -1.0f, 119, 50.0f, 0.0f, 120.0f, 0.0f));
         jo joVar = new jo(context, false, false, false);
         this.s1 = joVar;
         int i6 = p0c.s6;
         r1c.U(joVar, i6, k0cVar);
         joVar.setTextSize(bm.M(17.0f));
         joVar.setGravity(5);
-        frameLayout.addView(joVar, n6f.d(-2, -1.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        frameLayout.addView(joVar, o6f.d(-2, -1.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
         TextView textView3 = new TextView(context);
         this.o1 = textView3;
         textView3.setTextSize(1, 14.0f);
-        i3.addView(textView3, n6f.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
+        i3.addView(textView3, o6f.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
         LinearLayout z02 = q38.z0(context, k0cVar);
         z02.setOrientation(0);
         z02.setGravity(16);
-        i3.addView(z02, n6f.k(12.0f, 20.0f, 12.0f, 0.0f, -1, 50));
+        i3.addView(z02, o6f.k(12.0f, 20.0f, 12.0f, 0.0f, -1, 50));
         TextView textView4 = new TextView(context);
         ho4.u(16.0f, 2131749608, 1, textView4, null);
         r1c.X(textView4, i4, k0cVar);
-        TextView j6 = nu9.j(z02, textView4, n6f.q(0, -2, 1.0f, 16, 18, 0, 8, 0), context);
+        TextView j6 = nu9.j(z02, textView4, o6f.q(0, -2, 1.0f, 16, 18, 0, 8, 0), context);
         this.p1 = j6;
         j6.setTextSize(1, 16.0f);
         j6.setGravity(16);
         j6.setCompoundDrawablePadding(bm.M(4.0f));
         r1c.X(j6, i5, k0cVar);
-        z02.addView(j6, n6f.t(-2, -1, 16, 0, 0, 14, 0));
+        z02.addView(j6, o6f.t(-2, -1, 16, 0, 0, 14, 0));
         z02.setOnClickListener(new th3(this, (byte) 27));
         TextView textView5 = new TextView(context);
         this.q1 = textView5;
         textView5.setTextSize(1, 14.0f);
         r1c.X(textView5, i6, k0cVar);
-        i3.addView(textView5, n6f.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
+        i3.addView(textView5, o6f.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
         l61 i7 = m0c.i(24, k0cVar, context, true);
         this.r1 = i7;
         i7.setOnClickListener(new View.OnClickListener() {
@@ -234,7 +234,7 @@ public final class s25 extends ry0 {
                             textView6.setText(wi6.M0(2131749610, null));
                             int i11 = p0c.d5;
                             xu2.s(textView6, i11, s25Var2.H0, 1, 20.0f);
-                            linearLayout.addView(textView6, n6f.t(-1, -2, 48, 24, 4, 24, 14));
+                            linearLayout.addView(textView6, o6f.t(-1, -2, 48, 24, 4, 24, 14));
                             TextView textView7 = new TextView(s25Var2.getContext());
                             r1c.X(textView7, i11, s25Var2.H0);
                             textView7.setTextSize(1, 16.0f);
@@ -244,7 +244,7 @@ public final class s25 extends ry0 {
                                 a0 = wi6.a0(null, null, 2131749560, d, qi3.s(j8), str);
                             }
                             textView7.setText(bm.W2(a0));
-                            linearLayout.addView(textView7, n6f.t(-1, -2, 48, 24, 4, 24, 4));
+                            linearLayout.addView(textView7, o6f.t(-1, -2, 48, 24, 4, 24, 4));
                             vvb vvbVar = new vvb(s25Var2.getContext(), s25Var2.H0);
                             final long O1 = pk7.u1(s25Var2.a).O1(j8);
                             final ik h3 = ik.h(O1, jkVar5);
@@ -257,7 +257,7 @@ public final class s25 extends ry0 {
                                 i8 = 0;
                             }
                             vvbVar.g(wi6.M0(2131749584, null), wi6.G(s25Var2.x1 / 3600, "GiftOfferHours", new Object[i8]), null, null);
-                            linearLayout.addView(vvbVar, n6f.t(-1, -2, 48, 23, 16, 23, 4));
+                            linearLayout.addView(vvbVar, o6f.t(-1, -2, 48, 23, 16, 23, 4));
                             pia.B(s25Var2.a);
                             final long D = pia.D();
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -338,13 +338,13 @@ public final class s25 extends ry0 {
                 }
             }
         });
-        i3.addView(i7, n6f.k(12.0f, 22.0f, 12.0f, 12.0f, -1, 48));
+        i3.addView(i7, o6f.k(12.0f, 22.0f, 12.0f, 12.0f, -1, 48));
         this.N = i3;
         rf0 rf0Var = new rf0(i, k0cVar, context);
         this.h1 = rf0Var;
-        bdf.a(rf0Var);
+        cdf.a(rf0Var);
         rf0Var.setOnClickListener(new p25(this, context, k0cVar, (byte) 0));
-        this.c.addView(rf0Var, n6f.d(-2, -2.0f, 49, 0.0f, (bm.m / bm.p) + 8.0f, 0.0f, 0.0f));
+        this.c.addView(rf0Var, o6f.d(-2, -2.0f, 49, 0.0f, (bm.m / bm.p) + 8.0f, 0.0f, 0.0f));
         A0(ik.j(0L, jkVar), false, true, false);
         B0(86400, false);
         editTextBoldCursor.addTextChangedListener(new r25(this));

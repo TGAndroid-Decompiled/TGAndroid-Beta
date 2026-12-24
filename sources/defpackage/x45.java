@@ -148,7 +148,7 @@ public final class x45 {
                 ArrayList arrayList2 = pvcVar2.a;
                 if (!arrayList2.contains(p45Var)) {
                     arrayList2.add(p45Var);
-                    if (view.isAttachedToWindow() && (a = ghf.a(view, pvcVar2)) != null) {
+                    if (view.isAttachedToWindow() && (a = hhf.a(view, pvcVar2)) != null) {
                         ((oj9) a.a.b).add(p45Var);
                     }
                 }

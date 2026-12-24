@@ -11,8 +11,8 @@ public final class urd extends c4 {
     public urd(String str, ArrayList arrayList) {
         this.a = str;
         this.b = arrayList;
-        raf.h(str);
-        raf.h(arrayList);
+        saf.h(str);
+        saf.h(arrayList);
     }
 
     public final boolean equals(Object obj) {
@@ -69,9 +69,9 @@ public final class urd extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.p(parcel, 3, this.b);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.p(parcel, 3, this.b);
+        vcf.s(parcel, r);
     }
 }

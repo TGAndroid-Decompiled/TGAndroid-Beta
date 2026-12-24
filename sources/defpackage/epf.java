@@ -1,35 +1,57 @@
 package defpackage;
-public final class epf extends xxf {
-    private static final epf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private dmf zzg;
-
-    static {
-        ?? xxfVar = new xxf();
-        zzb = xxfVar;
-        xxf.e(epf.class, xxfVar);
-    }
-
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+public abstract class epf {
+    public static String a(zwf zwfVar) {
+        StringBuilder sb = new StringBuilder(zwfVar.j());
+        for (int i = 0; i < zwfVar.j(); i++) {
+            byte c = zwfVar.c(i);
+            if (c != 34) {
+                if (c != 39) {
+                    if (c != 92) {
+                        switch (c) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (c >= 32 && c <= 126) {
+                                    sb.append((char) c);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((c >>> 6) & 3) + 48));
+                                    sb.append((char) (((c >>> 3) & 7) + 48));
+                                    sb.append((char) ((c & 7) + 48));
+                                    break;
+                                }
+                                break;
                         }
-                        return zzb;
+                    } else {
+                        sb.append("\\\\");
                     }
-                    return new wxf(zzb);
+                } else {
+                    sb.append("\\'");
                 }
-                return new xxf();
+            } else {
+                sb.append("\\\"");
             }
-            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", gxf.n, "zzf", "zzg"});
         }
-        return (byte) 1;
+        return sb.toString();
     }
 }

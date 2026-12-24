@@ -73,7 +73,7 @@ public final class a implements cqc {
         settings.setAllowUniversalAccessFromFileURLs(false);
         webView.setWebViewClient(new ybd(dcdVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        y19Var.addView(webView, n6f.c(-1.0f, -1));
+        y19Var.addView(webView, o6f.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface

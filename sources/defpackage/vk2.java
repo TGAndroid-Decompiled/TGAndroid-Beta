@@ -45,7 +45,7 @@ public final class vk2 {
                     cub.c(e);
                     return;
                 } catch (InvocationTargetException e2) {
-                    gic.h("Failed to call observer method", e2.getCause());
+                    xhc.h("Failed to call observer method", e2.getCause());
                     return;
                 }
             }

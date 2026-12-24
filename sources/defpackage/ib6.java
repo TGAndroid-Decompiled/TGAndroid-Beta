@@ -311,7 +311,7 @@ public final class ib6 extends ai9 {
                 textView.setTextSize(1, 16.0f);
                 textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
                 textView.setSingleLine(true);
-                nbVar.addView(textView, n6f.d(-1, -2.0f, 0, 11.0f, 0.0f, 11.0f, 0.0f));
+                nbVar.addView(textView, o6f.d(-1, -2.0f, 0, 11.0f, 0.0f, 11.0f, 0.0f));
                 int M3 = bm.M(8.0f);
                 int i6 = p0c.Y6;
                 int u0 = p0c.u0(i6, qb6Var.H0);
@@ -368,7 +368,7 @@ public final class ib6 extends ai9 {
                     k0c k0cVar2 = qb6Var.H0;
                     imageView.setBackground(h02);
                     r1c.j(imageView, h02, null, g2, k0cVar2);
-                    nbVar.addView(imageView, n6f.d(40, 40.0f, 21, 15.0f, 0.0f, 15.0f, 0.0f));
+                    nbVar.addView(imageView, o6f.d(40, 40.0f, 21, 15.0f, 0.0f, 15.0f, 0.0f));
                     imageView.setOnClickListener(new View.OnClickListener(this) {
                         public final ib6 b;
 
@@ -509,14 +509,14 @@ public final class ib6 extends ai9 {
                         }
                     });
                     LinearLayout linearLayout2 = new LinearLayout(context);
-                    linearLayout2.addView(qb6Var.x2, n6f.q(-1, 44, 1.0f, 0, 0, 0, 4, 0));
-                    linearLayout2.addView(l61Var, n6f.q(-1, 44, 1.0f, 0, 4, 0, 0, 0));
-                    linearLayout.addView(linearLayout2, n6f.k(12.0f, 12.0f, 12.0f, 8.0f, -1, 44));
+                    linearLayout2.addView(qb6Var.x2, o6f.q(-1, 44, 1.0f, 0, 0, 0, 4, 0));
+                    linearLayout2.addView(l61Var, o6f.q(-1, 44, 1.0f, 0, 4, 0, 0, 0));
+                    linearLayout.addView(linearLayout2, o6f.k(12.0f, 12.0f, 12.0f, 8.0f, -1, 44));
                 } else {
-                    linearLayout.addView(qb6Var.w2, n6f.k(12.0f, 12.0f, 12.0f, 8.0f, -1, 48));
+                    linearLayout.addView(qb6Var.w2, o6f.k(12.0f, 12.0f, 12.0f, 8.0f, -1, 48));
                 }
-                linearLayout.addView(dp6Var, n6f.k(0.0f, -5.0f, 0.0f, 0.0f, -1, 48));
-                linearLayout.addView(ud6Var, n6f.k(12.0f, -6.0f, 12.0f, 17.0f, -1, -2));
+                linearLayout.addView(dp6Var, o6f.k(0.0f, -5.0f, 0.0f, 0.0f, -1, 48));
+                linearLayout.addView(ud6Var, o6f.k(12.0f, -6.0f, 12.0f, 17.0f, -1, -2));
                 ob6Var = linearLayout;
                 break;
             case 9:

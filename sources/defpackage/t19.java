@@ -128,7 +128,7 @@ public final class t19 extends d6 {
                         linearLayout.setClipChildren(false);
                         linearLayout.setClipToPadding(false);
                         ?? imageView = new ImageView(context);
-                        linearLayout.addView((View) imageView, n6f.t(110, 110, 17, 0, 21, 0, 11));
+                        linearLayout.addView((View) imageView, o6f.t(110, 110, 17, 0, 21, 0, 11));
                         imageView.f(2131624177, 110, 110, null);
                         imageView.setAutoRepeat(false);
                         imageView.d();
@@ -139,7 +139,7 @@ public final class t19 extends d6 {
                         textView2.setTextSize(1, 20.0f);
                         int i12 = p0c.A6;
                         r1c.X(textView2, i12, k0cVar);
-                        linearLayout.addView(textView2, n6f.t(-1, -2, 17, 20, 0, 20, 14));
+                        linearLayout.addView(textView2, o6f.t(-1, -2, 17, 20, 0, 20, 14));
                         mv8 mv8Var = new mv8(context, k0cVar);
                         mv8Var.a.l(wi6.M0(2131751377, null), false);
                         mv8Var.b.setText(wi6.M0(2131751374, null));
@@ -148,7 +148,7 @@ public final class t19 extends d6 {
                         imageView2.setImageResource(2131231859);
                         PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
                         r1c.s(imageView2, i12, k0cVar, mode);
-                        linearLayout.addView(mv8Var, n6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+                        linearLayout.addView(mv8Var, o6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
                         mv8 mv8Var2 = new mv8(context, k0cVar);
                         mv8Var2.a.l(wi6.M0(2131751376, null), false);
                         mv8Var2.b.setText(wi6.M0(2131751373, null));
@@ -156,7 +156,7 @@ public final class t19 extends d6 {
                         ImageView imageView3 = mv8Var2.c;
                         imageView3.setImageResource(2131231891);
                         r1c.s(imageView3, i12, k0cVar, mode);
-                        linearLayout.addView(mv8Var2, n6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+                        linearLayout.addView(mv8Var2, o6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
                         mv8 mv8Var3 = new mv8(context, k0cVar);
                         mv8Var3.a.l(wi6.M0(2131751375, null), false);
                         mv8Var3.b.setText(wi6.M0(2131751372, null));
@@ -164,12 +164,12 @@ public final class t19 extends d6 {
                         ImageView imageView4 = mv8Var3.c;
                         imageView4.setImageResource(2131231800);
                         r1c.s(imageView4, i12, k0cVar, mode);
-                        linearLayout.addView(mv8Var3, n6f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
+                        linearLayout.addView(mv8Var3, o6f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
                         l61 l61Var = new l61(k0cVar, context, true);
                         l61Var.setOnClickListener(new t(zArr, ey0Var, (byte) 16));
                         l61Var.f();
                         l61Var.i(wi6.M0(2131751379, null), false, true);
-                        linearLayout.addView(l61Var, n6f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
+                        linearLayout.addView(l61Var, o6f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
                         g.N = linearLayout;
                         g.show();
                         g.n(new ch2(zArr, zm8Var, (byte) 24));

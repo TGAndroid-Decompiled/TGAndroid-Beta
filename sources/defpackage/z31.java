@@ -47,8 +47,8 @@ public final class z31 extends v21 implements h0c {
                 f2 = f;
                 f = 12.0f;
             }
-            fhf.a(textView, f2, 8.0f, f, 8.0f);
-            addView(textView, n6f.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
+            ghf.a(textView, f2, 8.0f, f, 8.0f);
+            addView(textView, o6f.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
         if (z2) {
             ImageView imageView = new ImageView(getContext());
@@ -58,8 +58,8 @@ public final class z31 extends v21 implements h0c {
                 imageView.setBackground(p0c.d0((v0 & 16777215) | 419430400, 1, -1));
                 this.n = imageView.getBackground();
             }
-            fhf.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
-            addView(imageView, n6f.h(56.0f, 48.0f, 16));
+            ghf.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, o6f.h(56.0f, 48.0f, 16));
         }
         setOnClickListener(new k1(this, (byte) 25));
     }

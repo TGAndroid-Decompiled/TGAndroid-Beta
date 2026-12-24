@@ -14,7 +14,7 @@ public final class q1e extends jyd {
 
     @Override
     public final Object get(int i) {
-        ojf.a(i, this.e);
+        pjf.a(i, this.e);
         Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
         Objects.requireNonNull(obj);
         return obj;

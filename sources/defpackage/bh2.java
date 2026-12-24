@@ -35,7 +35,7 @@ public final class bh2 implements Runnable {
     private final void b() {
         int i = ChatActivityEnterView.V7;
         ((kz1) this.d).run();
-        ndf.c(((ChatActivityEnterView) this.c).R, this.b);
+        odf.c(((ChatActivityEnterView) this.c).R, this.b);
     }
 
     private final void c() {

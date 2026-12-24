@@ -92,7 +92,7 @@ public abstract class l97 extends FrameLayout implements tw7 {
         this.e = gi9Var;
         k97Var.setAdapter(gi9Var);
         k97Var.setTranslationY(bm.M(6.0f));
-        addView(k97Var, n6f.c(-1.0f, -1));
+        addView(k97Var, o6f.c(-1.0f, -1));
         setReversed(false);
     }
 

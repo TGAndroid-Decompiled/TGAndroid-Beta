@@ -167,7 +167,7 @@ public final class zu3 implements dy3 {
                                 b2 = bArr[c2];
                             }
                             i2 = b2 & 60;
-                            this.k = o4f.b(spc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
+                            this.k = p4f.b(spc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
                             m88Var2.N(0);
                             this.f.e(18, m88Var2);
                             this.g = (byte) 6;
@@ -177,7 +177,7 @@ public final class zu3 implements dy3 {
                             b = bArr[4];
                         }
                         i2 = b & 252;
-                        this.k = o4f.b(spc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
+                        this.k = p4f.b(spc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
                         m88Var2.N(0);
                         this.f.e(18, m88Var2);
                         this.g = (byte) 6;
@@ -350,7 +350,7 @@ public final class zu3 implements dy3 {
                         } else {
                             z2 = false;
                         }
-                        uaf.p(z2);
+                        vaf.p(z2);
                         int i34 = this.m;
                         int i35 = this.o;
                         if (i35 == 2) {
@@ -407,7 +407,7 @@ public final class zu3 implements dy3 {
                         } else {
                             z = false;
                         }
-                        uaf.p(z);
+                        vaf.p(z);
                         long j6 = this.s;
                         this.f.a(j6, 1, this.n, 0, null);
                         this.s += this.k;

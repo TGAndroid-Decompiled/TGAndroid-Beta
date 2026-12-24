@@ -133,7 +133,7 @@ public final class jo5 implements q88 {
             String k2 = k(str, pattern, hashMap, xv4Var);
             byte[] decode = Base64.decode(k2.substring(k2.indexOf(44)), 0);
             UUID uuid2 = x61.f;
-            return new hu3(uuid2, null, "video/mp4", nbf.a(uuid2, null, decode));
+            return new hu3(uuid2, null, "video/mp4", obf.a(uuid2, null, decode));
         }
     }
 

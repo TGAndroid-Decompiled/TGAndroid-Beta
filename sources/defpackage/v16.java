@@ -46,7 +46,7 @@ public final class v16 extends y1 {
                 }
             }
             int i4 = this.c;
-            if (i == i4 && z9f.b(' ', str, i2 + i4, length) == length) {
+            if (i == i4 && aaf.b(' ', str, i2 + i4, length) == length) {
                 return new an2(-1, -1, true);
             }
         }

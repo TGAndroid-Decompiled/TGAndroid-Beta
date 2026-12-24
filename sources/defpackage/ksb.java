@@ -16,16 +16,16 @@ public final class ksb implements Runnable {
         SurfaceTextureHelper surfaceTextureHelper = this.b;
         switch (b) {
             case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
+                SurfaceTextureHelper.c(surfaceTextureHelper);
                 return;
             case 1:
-                surfaceTextureHelper.lambda$dispose$6();
+                SurfaceTextureHelper.b(surfaceTextureHelper);
                 return;
             case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
+                SurfaceTextureHelper.a(surfaceTextureHelper);
                 return;
             default:
-                surfaceTextureHelper.lambda$forceFrame$3();
+                SurfaceTextureHelper.g(surfaceTextureHelper);
                 return;
         }
     }

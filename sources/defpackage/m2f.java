@@ -10,7 +10,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 public abstract class m2f {
     public static ne4 a(Context context, GoogleSignInOptions googleSignInOptions) {
-        raf.h(googleSignInOptions);
+        saf.h(googleSignInOptions);
         return new n65(context, y50.a, googleSignInOptions, new m65(new gxf((byte) 13), Looper.getMainLooper()));
     }
 

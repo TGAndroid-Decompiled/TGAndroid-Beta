@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.lang.ref.WeakReference;
-public final class pkd extends hif {
+public final class pkd extends iif {
     public final WeakReference a;
 
     public pkd(qkd qkdVar) {

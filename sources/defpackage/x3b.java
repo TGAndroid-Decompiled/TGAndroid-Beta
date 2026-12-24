@@ -111,21 +111,21 @@ public final class x3b implements Runnable {
     }
 
     private final void b() {
-        aic aicVar = (aic) this.b;
+        bic bicVar = (bic) this.b;
         fc7 fc7Var = (fc7) this.c;
         b31 b31Var = (b31) this.d;
         fc7Var.k.originalLanguage = "und";
-        aicVar.getMessagesStorage().c2(b31Var.a, fc7Var.k);
-        aicVar.M.remove(b31Var);
+        bicVar.getMessagesStorage().c2(b31Var.a, fc7Var.k);
+        bicVar.M.remove(b31Var);
         ((ir2) this.e).a("und");
     }
 
     private final void c() {
-        aic aicVar = (aic) this.b;
+        bic bicVar = (bic) this.b;
         TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.c;
         storyItem.detectedLng = (String) this.d;
-        aicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
-        aicVar.K.remove((yhc) this.e);
+        bicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
+        bicVar.K.remove((zhc) this.e);
     }
 
     private final void d() {

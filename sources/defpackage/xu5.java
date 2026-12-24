@@ -26,7 +26,7 @@ public final class xu5 extends FrameLayout {
         wu5Var.e = true;
         mf0 mf0Var = new mf0(activity);
         this.b = mf0Var;
-        addView(mf0Var, n6f.e(135, 135, 17));
+        addView(mf0Var, o6f.e(135, 135, 17));
         setWillNotDraw(false);
         AnimatorSet animatorSet = new AnimatorSet();
         this.c = animatorSet;

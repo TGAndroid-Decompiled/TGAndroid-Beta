@@ -405,7 +405,7 @@ public final class xo6 implements Runnable {
                 ResultReceiver resultReceiver = (ResultReceiver) this.c;
                 try {
                     mlaVar = (mla) zu5Var.a;
-                    uaf.l(mlaVar, "SessionResult must not be null");
+                    vaf.l(mlaVar, "SessionResult must not be null");
                 } catch (InterruptedException e6) {
                     e = e6;
                     rtd.g("MediaSessionLegacyStub", "Custom command failed", e);

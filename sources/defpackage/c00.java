@@ -125,7 +125,7 @@ public final class c00 implements TextWatcher {
                 ap2 ap2Var = (ap2) obj;
                 dp2 dp2Var = ap2Var.f;
                 if (!ap2Var.e && ((String) this.b) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.b).toString(), editable.toString())) {
-                    int b3 = t7f.b(Integer.parseInt(editable.toString()), 0, 255);
+                    int b3 = u7f.b(Integer.parseInt(editable.toString()), 0, 255);
                     byte b4 = ap2Var.d;
                     if (b4 != 1) {
                         if (b4 != 2) {

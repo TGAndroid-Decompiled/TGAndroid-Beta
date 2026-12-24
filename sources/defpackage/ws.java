@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Looper;
-public final class ws extends mef {
+public final class ws extends nef {
     public static volatile ws b;
     public final pf3 a = new pf3();
 

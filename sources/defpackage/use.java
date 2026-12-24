@@ -9,6 +9,6 @@ public abstract class use {
 
     public static final Object b(ow4 ow4Var, nz2 nz2Var) {
         d5a d5aVar = new d5a(nz2Var, nz2Var.getContext());
-        return tgf.a(d5aVar, d5aVar, ow4Var);
+        return ugf.a(d5aVar, d5aVar, ow4Var);
     }
 }

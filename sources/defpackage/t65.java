@@ -49,7 +49,7 @@ public final class t65 implements Handler.Callback {
         PackageManager packageManager = context.getPackageManager();
         Boolean bool = twe.d;
         if (bool == null) {
-            bool = Boolean.valueOf((maf.a() && packageManager.hasSystemFeature("android.hardware.type.automotive")) ? z : false);
+            bool = Boolean.valueOf((naf.a() && packageManager.hasSystemFeature("android.hardware.type.automotive")) ? z : false);
             twe.d = bool;
         }
         if (bool.booleanValue()) {
@@ -85,7 +85,7 @@ public final class t65 implements Handler.Callback {
         synchronized (H) {
             t65Var = I;
             if (t65Var == null) {
-                Looper looper = lsf.a().getLooper();
+                Looper looper = msf.a().getLooper();
                 Context applicationContext = context.getApplicationContext();
                 Object obj = o65.d;
                 t65 t65Var2 = new t65(applicationContext, looper);

@@ -63,7 +63,7 @@ public final class jxb extends FrameLayout {
         } else {
             f2 = 64.0f;
         }
-        addView(textView, n6f.d(-2, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        addView(textView, o6f.d(-2, -1.0f, i5, f, 0.0f, f2, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -96,11 +96,11 @@ public final class jxb extends FrameLayout {
         } else {
             f4 = 64.0f;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i6, f3, 35.0f, f4, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i6, f3, 35.0f, f4, 0.0f));
         Switch r2 = new Switch(context, null);
         this.d = r2;
         r2.setDrawIconType(1);
-        addView(r2, n6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        addView(r2, o6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
     }
 
     public final void a(Runnable runnable, String str, boolean z) {
@@ -119,15 +119,15 @@ public final class jxb extends FrameLayout {
             r1c.U(joVar2, i2, null);
             this.h.setTypeface(bm.o());
             this.h.b(0.4f, 320L, a73.h);
-            this.f.addView(this.h, n6f.c(20.0f, -2));
+            this.f.addView(this.h, o6f.c(20.0f, -2));
             this.n = new View(getContext());
             Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
             r1c.x(this, mutate, i2, null, PorterDuff.Mode.MULTIPLY);
             this.n.setBackground(mutate);
-            this.f.addView(this.n, n6f.r(16, 16, 16));
+            this.f.addView(this.n, o6f.r(16, 16, 16));
             this.f.setClipChildren(false);
             setClipChildren(false);
-            addView(this.f, n6f.e(-2, -2, 16));
+            addView(this.f, o6f.e(-2, -2, 16));
             i82 i82Var = new i82(getContext(), (byte) 27);
             this.r = i82Var;
             i82Var.setBackground(p0c.d0(p0c.v0(null, p0c.c6, false), 2, -1));
@@ -137,7 +137,7 @@ public final class jxb extends FrameLayout {
             } else {
                 i = 5;
             }
-            addView(i82Var2, n6f.e(76, -1, i));
+            addView(i82Var2, o6f.e(76, -1, i));
         }
         this.h.setText(str);
         this.n.animate().cancel();

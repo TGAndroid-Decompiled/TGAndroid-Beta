@@ -349,7 +349,7 @@ public final class n29 extends ai9 {
                 l61Var.f();
                 l61Var.i(wi6.M0(2131746300, null), false, true);
                 l61Var.setOnClickListener(new a29(this, (byte) 0));
-                frameLayout.addView(l61Var, n6f.d(-1, 48.0f, 119, 18.0f, 14.0f, 18.0f, 14.0f));
+                frameLayout.addView(l61Var, o6f.d(-1, 48.0f, 119, 18.0f, 14.0f, 18.0f, 14.0f));
                 h29Var = frameLayout;
                 jm5Var = h29Var;
                 break;

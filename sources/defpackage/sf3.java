@@ -41,7 +41,7 @@ public final class sf3 extends LinearLayout implements h0c {
         this.n = i;
         setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, n6f.c(-2.0f, -1));
+        addView(frameLayout, o6f.c(-2.0f, -1));
         int currentAccount = eVar.getCurrentAccount();
         if (i != 0 && i != -1) {
             i2 = 1;
@@ -67,11 +67,11 @@ public final class sf3 extends LinearLayout implements h0c {
         po4Var.setViewType(14);
         po4Var.setVisibility(0);
         if (i != 0 && i != -1) {
-            frameLayout.addView(po4Var, n6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(f1cVar, n6f.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(po4Var, o6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(f1cVar, o6f.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
         } else {
-            frameLayout.addView(po4Var, n6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(f1cVar, n6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(po4Var, o6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(f1cVar, o6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
         }
         f1cVar.setEmptyView(po4Var);
         f1cVar.X1 = true;
@@ -89,11 +89,11 @@ public final class sf3 extends LinearLayout implements h0c {
             n1c M = r1c.M(i3);
             gxbVar.setBackground(d0);
             r1c.j(gxbVar, d0, null, M, null);
-            addView(gxbVar, n6f.c(-2.0f, -1));
+            addView(gxbVar, o6f.c(-2.0f, -1));
             gxb gxbVar2 = new gxb(context);
             this.f = gxbVar2;
             gxbVar2.o(2131232111, wi6.M0(2131745075, null), false);
-            addView(gxbVar2, n6f.c(-2.0f, -1));
+            addView(gxbVar2, o6f.c(-2.0f, -1));
             gxbVar.setOnClickListener(new qf3(this, eVar, (byte) 0));
             cd9Var.h = true;
             gxbVar2.setOnClickListener(new u81(eVar, (byte) 28));

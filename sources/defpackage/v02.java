@@ -146,9 +146,9 @@ public final class v02 extends FrameLayout implements nb4 {
             dw1 dw1Var = new dw1(context, k0cVar);
             cw1 d = cw1.d(context, this.d, this.c, k0cVar, i8, i7);
             dw1Var.b = d;
-            dw1Var.addView(d, n6f.e(i2, i2, 80));
+            dw1Var.addView(d, o6f.e(i2, i2, 80));
             d.setIconPadding(bm.M(2.0f));
-            bdf.b(dw1Var, 0.13f, 2.0f);
+            cdf.b(dw1Var, 0.13f, 2.0f);
             float f = i2 / 2.0f;
             dw1Var.setPivotX(bm.M(f));
             dw1Var.setPivotY(bm.M(f + 8.0f));
@@ -241,7 +241,7 @@ public final class v02 extends FrameLayout implements nb4 {
                     s03Var.setReverse(true);
                 }
             }
-            addView(dw1Var, n6f.e(i2, i2 + 8, this.r));
+            addView(dw1Var, o6f.e(i2, i2 + 8, this.r));
             b57VarArr[i] = new b57(dw1Var, mn0Var, mn0Var2, false, (byte) 18);
             u02 u02Var = this.f[i];
             if (u02Var != null) {

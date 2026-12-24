@@ -205,10 +205,10 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         ioVar.u(-1);
         ioVar.w(bm.M(14.0f));
         ioVar.x(bm.o());
-        addView(this.r, n6f.d(-1, 36.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(this.r, o6f.d(-1, 36.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         View view = new View(context);
         this.w = view;
-        this.r.addView(view, n6f.c(-1.0f, -1));
+        this.r.addView(view, o6f.c(-1.0f, -1));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -223,7 +223,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         this.c = zp8Var;
         imageView3.setImageDrawable(zp8Var);
         this.b.setBackground(p0c.d0(p0c.u0(i2, k0cVar) & 436207615, 1, bm.M(14.0f)));
-        addView(this.b, n6f.e(36, 36, 51));
+        addView(this.b, o6f.e(36, 36, 51));
         this.b.setOnClickListener(new View.OnClickListener(this) {
             public final FragmentContextView b;
 
@@ -468,13 +468,13 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         this.x.setAutoRepeat(true);
         this.x.f(2131624067, 30, 30, null);
         r1c.B(this.x, p0c.I(bm.M(22.0f), p0c.u0(i2, k0cVar)), r1c.M(i2), k0cVar);
-        addView(this.x, n6f.d(22, 22.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
+        addView(this.x, o6f.d(22, 22.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
         qt4 qt4Var = new qt4(this, context, context, (byte) 0);
         this.d = qt4Var;
-        addView(qt4Var, n6f.d(-1, 36.0f, 51, 35.0f, 0.0f, 36.0f, 0.0f));
+        addView(qt4Var, o6f.d(-1, 36.0f, 51, 35.0f, 0.0f, 36.0f, 0.0f));
         qt4 qt4Var2 = new qt4(this, context, context, (byte) 1);
         this.e = qt4Var2;
-        addView(qt4Var2, n6f.d(-1, 36.0f, 51, 35.0f, 10.0f, 36.0f, 0.0f));
+        addView(qt4Var2, o6f.d(-1, 36.0f, 51, 35.0f, 10.0f, 36.0f, 0.0f));
         qf1 qf1Var = new qf1();
         this.O = qf1Var;
         qf1Var.g = 1.0f;
@@ -494,7 +494,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         this.M.setTypeface(bm.o());
         this.M.setGravity(17);
         this.M.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
-        addView(this.M, n6f.d(-2, 28.0f, 53, 0.0f, 10.0f, 14.0f, 0.0f));
+        addView(this.M, o6f.d(-2, 28.0f, 53, 0.0f, 10.0f, 14.0f, 0.0f));
         this.M.setOnClickListener(new View.OnClickListener(this) {
             public final FragmentContextView b;
 
@@ -743,12 +743,12 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         ImageView imageView6 = this.L;
         int i5 = p0c.r7;
         r1c.s(imageView6, i5, k0cVar, mode);
-        this.K.addView(this.L, n6f.e(20, 20, 17));
+        this.K.addView(this.L, o6f.e(20, 20, 17));
         this.K.setBackground(p0c.d0(p0c.u0(i5, k0cVar) & 436207615, 1, bm.M(14.0f)));
         this.K.setContentDescription(wi6.M0(2131743326, null));
         this.K.setOnClickListener(new f20((byte) 7));
         this.K.setVisibility(8);
-        addView(this.K, n6f.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
+        addView(this.K, o6f.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
         if (!this.o0) {
             h();
         }
@@ -757,7 +757,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         sd0Var.setAvatarsTextSize(bm.M(21.0f));
         this.b0.setDelegate(new mt4(this, (byte) 1));
         this.b0.setVisibility(8);
-        addView(this.b0, n6f.e(108, 36, 51));
+        addView(this.b0, o6f.e(108, 36, 51));
         this.E = new cd9(2131624332, bm.M(16.0f), bm.M(20.0f), true, null);
         st4 st4Var = new st4(this, context);
         this.y = st4Var;
@@ -766,7 +766,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         this.y.setAnimation(this.E);
         this.y.setScaleType(scaleType);
         this.y.setVisibility(8);
-        addView(this.y, n6f.d(36, 36.0f, 53, 0.0f, 0.0f, 2.0f, 0.0f));
+        addView(this.y, o6f.d(36, 36.0f, 53, 0.0f, 0.0f, 2.0f, 0.0f));
         this.y.setOnClickListener(new View.OnClickListener(this) {
             public final FragmentContextView b;
 
@@ -1011,7 +1011,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         r1c.s(this.F, i5, k0cVar, mode);
         this.F.setBackground(p0c.d0(p0c.u0(i5, k0cVar) & 436207615, 1, bm.M(14.0f)));
         this.F.setScaleType(scaleType);
-        addView(this.F, n6f.d(36, 36.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
+        addView(this.F, o6f.d(36, 36.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
         this.F.setOnClickListener(new View.OnClickListener(this) {
             public final FragmentContextView b;
 
@@ -1252,7 +1252,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
         });
         b6 b6Var = new b6(getContext(), (byte) 14);
         this.s = b6Var;
-        addView(b6Var, n6f.d(-1, -2.0f, 48, 96.0f, 3.0f, 96.0f, 0.0f));
+        addView(b6Var, o6f.d(-1, -2.0f, 48, 96.0f, 3.0f, 96.0f, 0.0f));
         setOnClickListener(new View.OnClickListener(this) {
             public final FragmentContextView b;
 
@@ -2294,7 +2294,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
             this.G.setPadding(0, 1, 0, 0);
         }
         this.G.setAdditionalXOffset(bm.M(8.0f));
-        addView(this.G, n6f.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
+        addView(this.G, o6f.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
         this.G.setOnClickListener(new bh3(this, fArr, (byte) 14));
         this.G.setOnLongClickListener(new yt(this, (byte) 4));
         q(false);
@@ -2452,12 +2452,12 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
                 } else {
                     i2 = 36;
                 }
-                qt4Var2.setLayoutParams(n6f.d(-1, 20.0f, 51, f2, 5.0f, i2, 0.0f));
+                qt4Var2.setLayoutParams(o6f.d(-1, 20.0f, 51, f2, 5.0f, i2, 0.0f));
                 qt4 qt4Var3 = this.e;
                 if (ze2Var.k()) {
                     i11 = 90;
                 }
-                qt4Var3.setLayoutParams(n6f.d(-1, 20.0f, 51, f2, 25.0f, i11, 0.0f));
+                qt4Var3.setLayoutParams(o6f.d(-1, 20.0f, 51, f2, 25.0f, i11, 0.0f));
                 return;
             }
             return;
@@ -2821,9 +2821,9 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
             sd0 sd0Var = this.b0;
             if (sd0Var != null) {
                 sd0Var.setStyle(this.U);
-                this.b0.setLayoutParams(n6f.e(108, getStyleHeight(), 51));
+                this.b0.setLayoutParams(o6f.e(108, getStyleHeight(), 51));
             }
-            this.r.setLayoutParams(n6f.d(-1, getStyleHeight(), 51, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.r.setLayoutParams(o6f.d(-1, getStyleHeight(), 51, 0.0f, 0.0f, 0.0f, 0.0f));
             float f = this.S;
             if (f > 0.0f && f != bm.N(getStyleHeight())) {
                 setTopPadding(bm.N(getStyleHeight()));
@@ -2858,7 +2858,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
                         }
                         i7++;
                     } else {
-                        qt4Var5.setLayoutParams(n6f.d(-2, -2.0f, 17, 0.0f, -1.0f, 0.0f, 0.0f));
+                        qt4Var5.setLayoutParams(o6f.d(-2, -2.0f, 17, 0.0f, -1.0f, 0.0f, 0.0f));
                         return;
                     }
                 }
@@ -2900,7 +2900,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
                     t7Var.setVisibility(8);
                     this.G.setTag(null);
                 }
-                this.d.setLayoutParams(n6f.d(-1, 36.0f, 51, 35.0f, 0.0f, 36.0f, 0.0f));
+                this.d.setLayoutParams(o6f.d(-1, 36.0f, 51, 35.0f, 0.0f, 36.0f, 0.0f));
             } else if (i != 0 && i != 2) {
                 if (i == 4) {
                     this.w.setBackground(p0c.L0(false));
@@ -3036,7 +3036,7 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
                     this.b.setVisibility(8);
                     this.e.setVisibility(8);
                     this.M.setVisibility(8);
-                    this.d.setLayoutParams(n6f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
+                    this.d.setLayoutParams(o6f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
                     this.d.setPadding(bm.M(88.0f), 0, bm.M(88.0f) + this.N, 0);
                     t7 t7Var3 = this.G;
                     if (t7Var3 != null) {
@@ -3078,12 +3078,12 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
                 qt4Var.setTag(Integer.valueOf(p0c.o7));
                 ImageView imageView = this.b;
                 if (i == 6) {
-                    imageView.setLayoutParams(n6f.d(36, 36.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
-                    this.d.setLayoutParams(n6f.d(-1, 36.0f, 51, 51.0f, 0.0f, 36.0f, 0.0f));
+                    imageView.setLayoutParams(o6f.d(36, 36.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
+                    this.d.setLayoutParams(o6f.d(-1, 36.0f, 51, 51.0f, 0.0f, 36.0f, 0.0f));
                     this.F.setVisibility(8);
                 } else if (i == 0) {
-                    imageView.setLayoutParams(n6f.d(36, 36.0f, 51, 3.0f, 0.0f, 0.0f, 0.0f));
-                    this.d.setLayoutParams(n6f.d(-1, 36.0f, 51, 37.0f, 0.0f, 36.0f, 0.0f));
+                    imageView.setLayoutParams(o6f.d(36, 36.0f, 51, 3.0f, 0.0f, 0.0f, 0.0f));
+                    this.d.setLayoutParams(o6f.d(-1, 36.0f, 51, 37.0f, 0.0f, 36.0f, 0.0f));
                     h();
                     t7 t7Var4 = this.G;
                     if (t7Var4 != null) {
@@ -3092,8 +3092,8 @@ public class FragmentContextView extends FrameLayout implements tw7, VoIPService
                     }
                     this.F.setContentDescription(wi6.M0(2131754896, null));
                 } else {
-                    imageView.setLayoutParams(n6f.d(36, 36.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
-                    this.d.setLayoutParams(n6f.d(-1, 36.0f, 51, 51.0f, 0.0f, 36.0f, 0.0f));
+                    imageView.setLayoutParams(o6f.d(36, 36.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
+                    this.d.setLayoutParams(o6f.d(-1, 36.0f, 51, 51.0f, 0.0f, 36.0f, 0.0f));
                     this.F.setContentDescription(wi6.M0(2131754750, null));
                 }
             }

@@ -24,13 +24,13 @@ public final class s3a extends h2 {
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        this.e = p4f.g(byteBuffer);
-        int a = v9e.a(p4f.g(byteBuffer));
+        this.e = q4f.g(byteBuffer);
+        int a = v9e.a(q4f.g(byteBuffer));
         this.h = a;
         if (this.e == 0) {
             this.f = new long[a];
             for (int i = 0; i < this.h; i++) {
-                this.f[i] = p4f.g(byteBuffer);
+                this.f[i] = q4f.g(byteBuffer);
             }
         }
     }

@@ -44,7 +44,7 @@ public abstract class nf1 implements wqb {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -63,7 +63,7 @@ public abstract class nf1 implements wqb {
         } else {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         lf1 lf1Var = (lf1) brbVar;
         if (!lf1Var.isEndOfStream()) {
             long j = lf1Var.e;

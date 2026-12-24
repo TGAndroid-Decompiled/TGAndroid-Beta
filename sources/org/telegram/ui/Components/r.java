@@ -120,7 +120,7 @@ public final class r extends zx5 {
         no4Var.o = 0.5f;
         no4Var.n = no4.f(0.5f);
         no4Var.g();
-        addView(no4Var.b, n6f.e(-1, -1, 119));
+        addView(no4Var.b, o6f.e(-1, -1, 119));
         sx5 sx5Var = new sx5(this, context);
         this.w = sx5Var;
         gz9 gz9Var = new gz9(context);
@@ -134,30 +134,30 @@ public final class r extends zx5 {
         rx5Var.setOutlineProvider(new sj((byte) 6));
         rx5Var.setClipToOutline(true);
         this.E = rx5Var;
-        frameLayout.addView(rx5Var, n6f.e(-1, -1, 119));
+        frameLayout.addView(rx5Var, o6f.e(-1, -1, 119));
         Paint paint = new Paint(1);
         paint.setColor(671088640);
         qx5 qx5Var = new qx5(this, context, paint);
         this.F = qx5Var;
         qx5Var.setOutlineProvider(new sj((byte) 5));
         qx5Var.setClipToOutline(true);
-        frameLayout.addView(qx5Var, n6f.e(-1, -1, 119));
-        gz9Var.addView(frameLayout, n6f.d(-1, -1.0f, 119, 14.0f, 14.0f, 14.0f, 14.0f));
-        sx5Var.addView(gz9Var, n6f.e(-1, -1, 119));
+        frameLayout.addView(qx5Var, o6f.e(-1, -1, 119));
+        gz9Var.addView(frameLayout, o6f.d(-1, -1.0f, 119, 14.0f, 14.0f, 14.0f, 14.0f));
+        sx5Var.addView(gz9Var, o6f.e(-1, -1, 119));
         int i = bm.v;
         addView(sx5Var, new FrameLayout.LayoutParams(i, i, 17));
-        addView(no4Var.c, n6f.e(-1, -1, 119));
+        addView(no4Var.c, o6f.e(-1, -1, 119));
         LinearLayout linearLayout = new LinearLayout(context);
         this.G = linearLayout;
         linearLayout.setOrientation(0);
         linearLayout.setPadding(bm.M(6.0f), bm.M(6.0f), bm.M(6.0f), bm.M(6.0f));
-        addView(linearLayout, n6f.d(-2, 56.0f, 83, 1.0f, 0.0f, 0.0f, 0.0f));
+        addView(linearLayout, o6f.d(-2, 56.0f, 83, 1.0f, 0.0f, 0.0f, 0.0f));
         ?? imageView = new ImageView(context);
         this.H = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setContentDescription(wi6.M0(2131754747, null));
-        linearLayout.addView((View) imageView, n6f.o(44, 44));
+        linearLayout.addView((View) imageView, o6f.o(44, 44));
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final r b;
 
@@ -241,7 +241,7 @@ public final class r extends zx5 {
         ?? imageView2 = new ImageView(context);
         this.I = imageView2;
         imageView2.setScaleType(scaleType);
-        linearLayout.addView((View) imageView2, n6f.o(44, 44));
+        linearLayout.addView((View) imageView2, o6f.o(44, 44));
         imageView2.setOnClickListener(new View.OnClickListener(this) {
             public final r b;
 
@@ -347,7 +347,7 @@ public final class r extends zx5 {
         imageView3.setScaleType(scaleType);
         imageView3.setImageResource(2131232834);
         imageView3.setAlpha(0.0f);
-        addView(imageView3, n6f.e(48, 48, 17));
+        addView(imageView3, o6f.e(48, 48, 17));
         rx5Var.setOnTouchListener(new c7(this, (byte) 6));
         super.setVisibility(4);
     }

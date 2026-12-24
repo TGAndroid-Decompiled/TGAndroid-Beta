@@ -17,7 +17,7 @@ public abstract class JLatexMathAndroid {
         if (context != null) {
             return context;
         }
-        hed.f("Please call `#init(Context)` method to initialize jLatexMath");
+        hed.e("Please call `#init(Context)` method to initialize jLatexMath");
         return null;
     }
 

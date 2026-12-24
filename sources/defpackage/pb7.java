@@ -167,7 +167,7 @@ public abstract class pb7 extends e74 {
         }
         ib7 ib7Var = new ib7(c78Var, context);
         this.s0 = ib7Var;
-        addView(ib7Var, n6f.c(-1.0f, -1));
+        addView(ib7Var, o6f.c(-1.0f, -1));
         jb7 jb7Var = new jb7(c78Var, context, this.F0);
         this.t0 = jb7Var;
         jb7Var.setAdapter(new lb7(c78Var, context, an0Var, v10Var, z));
@@ -175,7 +175,7 @@ public abstract class pb7 extends e74 {
         mb7Var.O = new es0(c78Var, (byte) 9);
         jb7Var.setLayoutManager(mb7Var);
         jb7Var.i(new ej3((byte) 7));
-        ib7Var.addView(jb7Var, n6f.c(-1.0f, -1));
+        ib7Var.addView(jb7Var, o6f.c(-1.0f, -1));
         if (v10Var != null && v10Var.g) {
             zh3 zh3Var = new zh3(c78Var, (byte) 28);
             ny4 ny4Var2 = new ny4(c78Var, (byte) 18);

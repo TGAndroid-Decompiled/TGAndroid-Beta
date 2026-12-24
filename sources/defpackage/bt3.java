@@ -17,15 +17,15 @@ public final class bt3 extends LinearLayout {
         this.a = textView;
         xu2.r(textView, 1, 15.0f);
         r1c.X(textView, p0c.A6, k0cVar);
-        addView(textView, n6f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        addView(textView, o6f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.s6, k0cVar);
         textView2.setTextSize(1, 14.0f);
-        addView(textView2, n6f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        addView(textView2, o6f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
         LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, k0cVar);
         this.c = limitPreviewView;
-        addView(limitPreviewView, n6f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+        addView(limitPreviewView, o6f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
     public final void a(at3 at3Var) {

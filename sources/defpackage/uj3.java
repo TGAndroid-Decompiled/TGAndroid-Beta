@@ -153,7 +153,7 @@ public final class uj3 implements Runnable {
                         }
                         String str3 = str2;
                         ArrayList arrayList4 = new ArrayList();
-                        for (int i6 = 0; i6 < arrayList3.size(); i6 = odf.c(i6, 1, ((TLRPC.User) arrayList3.get(i6)).id, arrayList4)) {
+                        for (int i6 = 0; i6 < arrayList3.size(); i6 = pdf.c(i6, 1, ((TLRPC.User) arrayList3.get(i6)).id, arrayList4)) {
                         }
                         en7 a0 = en7.a0(i5);
                         a0.a.b(new rh7(en3Var, a0, arrayList4, currentTimeMillis, str3, (byte) 5));

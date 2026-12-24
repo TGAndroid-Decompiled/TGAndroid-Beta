@@ -23,18 +23,18 @@ public final class cw3 extends bh0 {
     public final void b(ByteBuffer byteBuffer) {
         int i;
         int i2;
-        this.d = p4f.f(byteBuffer);
-        int a = p4f.a(byteBuffer.get());
+        this.d = q4f.f(byteBuffer);
+        int a = q4f.a(byteBuffer.get());
         int i3 = a >>> 7;
         this.e = i3;
         this.f = (a >>> 6) & 1;
         this.g = (a >>> 5) & 1;
         this.h = a & 31;
         if (i3 == 1) {
-            this.k = p4f.f(byteBuffer);
+            this.k = q4f.f(byteBuffer);
         }
         if (this.f == 1) {
-            int a2 = p4f.a(byteBuffer.get());
+            int a2 = q4f.a(byteBuffer.get());
             this.i = a2;
             byte[] bArr = new byte[a2];
             byteBuffer.get(bArr);
@@ -45,7 +45,7 @@ public final class cw3 extends bh0 {
             }
         }
         if (this.g == 1) {
-            this.l = p4f.f(byteBuffer);
+            this.l = q4f.f(byteBuffer);
         }
         int i4 = this.c + 4;
         int i5 = 0;
@@ -122,7 +122,7 @@ public final class cw3 extends bh0 {
             if (h50Var.e == 2) {
                 i2 = 4;
             } else {
-                gic.g("can't serialize that yet");
+                xhc.g("can't serialize that yet");
                 return 0;
             }
         }

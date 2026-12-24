@@ -52,16 +52,16 @@ public final class yk9 extends lsb implements ow4 {
         if (b != 0) {
             if (b != 1 && b != 2) {
                 if (b == 3) {
-                    icf.b(obj);
+                    jcf.b(obj);
                 } else {
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
             } else {
-                icf.b(obj);
+                jcf.b(obj);
             }
         } else {
-            icf.b(obj);
+            jcf.b(obj);
             URLConnection openConnection = this.b.a().openConnection();
             openConnection.getClass();
             HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;

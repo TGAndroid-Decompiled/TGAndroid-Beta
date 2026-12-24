@@ -53,7 +53,7 @@ public final class yd extends ce {
         this.k = new FrameLayout(deVar.getContext());
         FrameLayout frameLayout = new FrameLayout(deVar.getContext());
         this.l = frameLayout;
-        this.k.addView(frameLayout, n6f.c(-1.0f, -1));
+        this.k.addView(frameLayout, o6f.c(-1.0f, -1));
         this.k.setOnClickListener(new View.OnClickListener(this) {
             public final yd b;
 
@@ -83,7 +83,7 @@ public final class yd extends ce {
         if (deVar.X0 == null) {
             rf0 rf0Var = new rf0(znc.t0, deVar.P0, deVar.getContext());
             deVar.X0 = rf0Var;
-            bdf.a(rf0Var);
+            cdf.a(rf0Var);
             deVar.X0.setOnClickListener(new View.OnClickListener(this) {
                 public final yd b;
 
@@ -116,9 +116,9 @@ public final class yd extends ce {
         FrameLayout frameLayout2 = new FrameLayout(deVar.getContext());
         this.m = frameLayout2;
         frameLayout2.setClipChildren(false);
-        this.m.addView(deVar.X0, n6f.c(-2.0f, -2));
-        this.l.addView(deVar.Y0, n6f.e(-2, -2, 17));
-        this.l.addView(this.m, n6f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        this.m.addView(deVar.X0, o6f.c(-2.0f, -2));
+        this.l.addView(deVar.Y0, o6f.e(-2, -2, 17));
+        this.l.addView(this.m, o6f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
         wd wdVar = this.k;
         m0 m0Var = new m0(this, (byte) 8);
         WeakHashMap weakHashMap = cvc.a;
@@ -148,7 +148,7 @@ public final class yd extends ce {
 
     @Override
     public final void l(Window window, boolean z) {
-        whf chdVar;
+        xhf chdVar;
         boolean z2;
         if (z) {
             bm.T(window);

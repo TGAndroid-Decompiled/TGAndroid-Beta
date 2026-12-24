@@ -39,7 +39,7 @@ public final class gub extends sz0 implements tw7 {
         this.Q1 = frameLayout;
         l61 l61Var = new l61(this.H0, getContext(), true);
         l61Var.setRoundRadius(24);
-        frameLayout.addView(l61Var, n6f.t(-1, 48, 17, 20, 24, 20, 20));
+        frameLayout.addView(l61Var, o6f.t(-1, 48, 17, 20, 24, 20, 20));
         l61Var.i(wi6.M0(2131751997, null), false, true);
         l61Var.setOnClickListener(new wsa(this, (byte) 22));
         jmc jmcVar = this.T1;

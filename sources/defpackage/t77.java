@@ -36,7 +36,7 @@ public final class t77 extends c4 {
     public final SparseArray O = new SparseArray();
 
     static {
-        raf.g("MediaStatus", "The log tag cannot be null or empty.");
+        saf.g("MediaStatus", "The log tag cannot be null or empty.");
         CREATOR = new nzd((byte) 16);
     }
 
@@ -115,7 +115,7 @@ public final class t77 extends c4 {
                 } else {
                     z2 = true;
                 }
-                if (z != z2 || this.b != t77Var.b || this.c != t77Var.c || this.d != t77Var.d || this.e != t77Var.e || this.f != t77Var.f || this.h != t77Var.h || this.r != t77Var.r || this.s != t77Var.s || this.x != t77Var.x || this.y != t77Var.y || this.G != t77Var.G || !Arrays.equals(this.w, t77Var.w) || !af1.d(Long.valueOf(this.n), Long.valueOf(t77Var.n)) || !af1.d(this.H, t77Var.H) || !af1.d(this.a, t77Var.a) || (((jSONObject = this.F) != null && (jSONObject2 = t77Var.F) != null && !a46.a(jSONObject, jSONObject2)) || this.I != t77Var.I || !af1.d(this.J, t77Var.J) || !af1.d(this.K, t77Var.K) || !af1.d(this.L, t77Var.L) || !o9f.a(this.M, t77Var.M) || this.N != t77Var.N)) {
+                if (z != z2 || this.b != t77Var.b || this.c != t77Var.c || this.d != t77Var.d || this.e != t77Var.e || this.f != t77Var.f || this.h != t77Var.h || this.r != t77Var.r || this.s != t77Var.s || this.x != t77Var.x || this.y != t77Var.y || this.G != t77Var.G || !Arrays.equals(this.w, t77Var.w) || !af1.d(Long.valueOf(this.n), Long.valueOf(t77Var.n)) || !af1.d(this.H, t77Var.H) || !af1.d(this.a, t77Var.a) || (((jSONObject = this.F) != null && (jSONObject2 = t77Var.F) != null && !a46.a(jSONObject, jSONObject2)) || this.I != t77Var.I || !af1.d(this.J, t77Var.J) || !af1.d(this.K, t77Var.K) || !af1.d(this.L, t77Var.L) || !p9f.a(this.M, t77Var.M) || this.N != t77Var.N)) {
                 }
             }
             return false;
@@ -137,54 +137,54 @@ public final class t77 extends c4 {
             jSONObject = jSONObject2.toString();
         }
         this.E = jSONObject;
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
         long j = this.b;
-        ucf.q(parcel, 3, 8);
+        vcf.q(parcel, 3, 8);
         parcel.writeLong(j);
         int i2 = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(i2);
         double d = this.d;
-        ucf.q(parcel, 5, 8);
+        vcf.q(parcel, 5, 8);
         parcel.writeDouble(d);
         int i3 = this.e;
-        ucf.q(parcel, 6, 4);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(i3);
         int i4 = this.f;
-        ucf.q(parcel, 7, 4);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(i4);
         long j2 = this.h;
-        ucf.q(parcel, 8, 8);
+        vcf.q(parcel, 8, 8);
         parcel.writeLong(j2);
         long j3 = this.n;
-        ucf.q(parcel, 9, 8);
+        vcf.q(parcel, 9, 8);
         parcel.writeLong(j3);
         double d2 = this.r;
-        ucf.q(parcel, 10, 8);
+        vcf.q(parcel, 10, 8);
         parcel.writeDouble(d2);
         boolean z = this.s;
-        ucf.q(parcel, 11, 4);
+        vcf.q(parcel, 11, 4);
         parcel.writeInt(z ? 1 : 0);
-        ucf.j(parcel, 12, this.w);
+        vcf.j(parcel, 12, this.w);
         int i5 = this.x;
-        ucf.q(parcel, 13, 4);
+        vcf.q(parcel, 13, 4);
         parcel.writeInt(i5);
         int i6 = this.y;
-        ucf.q(parcel, 14, 4);
+        vcf.q(parcel, 14, 4);
         parcel.writeInt(i6);
-        ucf.l(parcel, 15, this.E);
+        vcf.l(parcel, 15, this.E);
         int i7 = this.G;
-        ucf.q(parcel, 16, 4);
+        vcf.q(parcel, 16, 4);
         parcel.writeInt(i7);
-        ucf.p(parcel, 17, this.H);
+        vcf.p(parcel, 17, this.H);
         boolean z2 = this.I;
-        ucf.q(parcel, 18, 4);
+        vcf.q(parcel, 18, 4);
         parcel.writeInt(z2 ? 1 : 0);
-        ucf.k(parcel, 19, this.J, i);
-        ucf.k(parcel, 20, this.K, i);
-        ucf.k(parcel, 21, this.L, i);
-        ucf.k(parcel, 22, this.M, i);
-        ucf.s(parcel, r);
+        vcf.k(parcel, 19, this.J, i);
+        vcf.k(parcel, 20, this.K, i);
+        vcf.k(parcel, 21, this.L, i);
+        vcf.k(parcel, 22, this.M, i);
+        vcf.s(parcel, r);
     }
 }

@@ -16,7 +16,7 @@ public class r47 extends q47 {
             vi6.i("packageName should be nonempty");
             return null;
         }
-        hed.f("package shouldn't be null");
+        hed.e("package shouldn't be null");
         return null;
     }
 

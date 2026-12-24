@@ -25,14 +25,14 @@ public final class j22 extends l22 {
         b65Var.b(false);
         mf0 mf0Var = new mf0(context);
         b65Var.c = mf0Var;
-        b65Var.addView(mf0Var, n6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        b65Var.addView(mf0Var, o6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
         b65Var.x = p0c.u0(p0c.Ll, k0cVar);
         b65Var.s = p0c.u0(p0c.Jl, k0cVar);
         b65Var.w = p0c.u0(p0c.Kl, k0cVar);
         b65Var.a();
         this.a = b65Var;
         b65Var.getBackupImageView().a.h1 = new yn0((byte) 29);
-        addView(this.a, n6f.c(-1.0f, -1));
+        addView(this.a, o6f.c(-1.0f, -1));
     }
 
     public final void a(boolean z) {

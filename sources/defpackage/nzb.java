@@ -80,7 +80,7 @@ public final class nzb {
             allocateDirect.putInt(((-16711936) & pixel) | ((pixel & 255) << 16) | ((pixel >> 16) & 255)).position(0);
             GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
         }
-        dhf.a();
+        ehf.a();
         return this.b;
     }
 }

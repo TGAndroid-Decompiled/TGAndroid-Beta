@@ -65,9 +65,9 @@ public final class ww3 implements ActionMode.Callback {
                             }
                             czbVar.t();
                             czbVar.e(true);
-                            tef tefVar = czbVar.D;
-                            if (tefVar != null) {
-                                tefVar.b();
+                            uef uefVar = czbVar.D;
+                            if (uefVar != null) {
+                                uefVar.b();
                             }
                         }
                     } else if (itemId == 16908319) {
@@ -210,7 +210,7 @@ public final class ww3 implements ActionMode.Callback {
                 }
                 czb czbVar4 = (czb) this.c;
                 if (czbVar4.k0 != null && czbVar4.q() != null) {
-                    e6f.b(((czb) this.c).q().toString(), new oyb(this, menu), new oyb(this, menu), false);
+                    f6f.b(((czb) this.c).q().toString(), new oyb(this, menu), new oyb(this, menu), false);
                 } else {
                     this.b = null;
                     b(menu);

@@ -1,17 +1,12 @@
 package defpackage;
-public final class tff implements m08 {
-    public static final tff a = new Object();
+public final class tff {
+    public final oaf a;
+    public final ngf b;
+    public final w9f c;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public tff(b0e b0eVar) {
+        this.a = (oaf) b0eVar.b;
+        this.b = (ngf) b0eVar.c;
+        this.c = (w9f) b0eVar.d;
     }
 }

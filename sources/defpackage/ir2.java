@@ -138,13 +138,13 @@ public final class ir2 implements cqc {
                 return;
             case 5:
                 PhotoViewer photoViewer = (PhotoViewer) obj4;
-                aic aicVar = (aic) obj3;
+                bic bicVar = (bic) obj3;
                 fc7 fc7Var = (fc7) obj2;
                 String str3 = (String) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 if (i == photoViewer.P4) {
                     photoViewer.n5 = str3;
-                    if (aicVar.s() && aicVar.b(fc7Var, photoViewer.n5)) {
+                    if (bicVar.s() && bicVar.b(fc7Var, photoViewer.n5)) {
                         boolean z2 = photoViewer.m5;
                         t7 t7Var = photoViewer.p0;
                         if (z2) {

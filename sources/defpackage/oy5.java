@@ -113,11 +113,11 @@ public final class oy5 {
                 return new zod(p2dVar.a, eh4Var, q65Var, r65Var, context, looper);
             case 13:
                 qe1 qe1Var = (qe1) obj;
-                raf.i(qe1Var, "Setting the API options is required.");
+                saf.i(qe1Var, "Setting the API options is required.");
                 return new n0g(context, looper, eh4Var, qe1Var.a, qe1Var.c, qe1Var.d, q65Var, r65Var);
             case 16:
                 qe1 qe1Var2 = (qe1) obj;
-                raf.i(qe1Var2, "Setting the API options is required.");
+                saf.i(qe1Var2, "Setting the API options is required.");
                 return new a0g(context, looper, eh4Var, qe1Var2.a, qe1Var2.b, qe1Var2.c, q65Var, r65Var);
             case 18:
                 zad zadVar = (zad) obj;

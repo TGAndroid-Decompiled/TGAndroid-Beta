@@ -317,7 +317,7 @@ public class ry0 extends Dialog implements jh0 {
             this.X0.p = new jc0(this, (byte) 2);
             mxa mxaVar = new mxa(getContext());
             this.W0 = mxaVar;
-            iy0Var.addView(mxaVar, n6f.c(-1.0f, -1));
+            iy0Var.addView(mxaVar, o6f.c(-1.0f, -1));
         }
         return this.W0;
     }
@@ -439,11 +439,11 @@ public class ry0 extends Dialog implements jh0 {
             viewGroup.setPadding(i5, i6, i7, i4);
         }
         this.b.setVisibility(4);
-        iy0Var.addView(this.b, 0, n6f.e(-1, -2, 80));
+        iy0Var.addView(this.b, 0, o6f.e(-1, -2, 80));
         if (this.E == null) {
             FrameLayout frameLayout = new FrameLayout(getContext());
             this.E = frameLayout;
-            iy0Var.addView(frameLayout, iy0Var.indexOfChild(this.b) + 1, n6f.e(-1, -2, 80));
+            iy0Var.addView(frameLayout, iy0Var.indexOfChild(this.b) + 1, o6f.e(-1, -2, 80));
         }
         if (this.O != null) {
             jy0 jy0Var = new jy0((byte) 0, getContext(), this);
@@ -494,7 +494,7 @@ public class ry0 extends Dialog implements jh0 {
             } else {
                 f2 = 48.0f;
             }
-            viewGroup2.addView(jy0Var6, n6f.c(f2, -1));
+            viewGroup2.addView(jy0Var6, o6f.c(f2, -1));
             this.k0.setOnTouchListener(new s8((byte) 18));
             i = 48;
         } else {
@@ -513,10 +513,10 @@ public class ry0 extends Dialog implements jh0 {
                 iy0Var.setClipToPadding(false);
                 iy0Var.setClipChildren(false);
                 float f4 = i;
-                this.b.addView(this.N, n6f.d(-1, -2.0f, this.S0, 0.0f, f4, 0.0f, 0.0f));
+                this.b.addView(this.N, o6f.d(-1, -2.0f, this.S0, 0.0f, f4, 0.0f, 0.0f));
                 ((ViewGroup.MarginLayoutParams) this.N.getLayoutParams()).topMargin = bm.M(f4) + (-this.r0);
             } else {
-                viewGroup4.addView(this.N, n6f.d(-1, -2.0f, this.S0, 0.0f, i, 0.0f, 0.0f));
+                viewGroup4.addView(this.N, o6f.d(-1, -2.0f, this.S0, 0.0f, i, 0.0f, 0.0f));
             }
         } else if (this.L != null) {
             int i8 = 0;
@@ -535,7 +535,7 @@ public class ry0 extends Dialog implements jh0 {
                         i2 = 0;
                     }
                     ly0Var.a(charSequence, i2, null, this.P);
-                    this.b.addView(ly0Var, n6f.d(-1, 48.0f, 51, 0.0f, i, 0.0f, 0.0f));
+                    this.b.addView(ly0Var, o6f.d(-1, 48.0f, 51, 0.0f, i, 0.0f, 0.0f));
                     i += 48;
                     ly0Var.setTag(Integer.valueOf(i8));
                     ly0Var.setOnClickListener(new lh(this, (byte) 1));

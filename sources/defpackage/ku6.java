@@ -9,7 +9,7 @@ import android.util.Range;
 import j$.util.Objects;
 import java.util.HashSet;
 public final class ku6 {
-    public static final zrb m = gef.a(new u50((byte) 4));
+    public static final zrb m = hef.a(new u50((byte) 4));
     public final String a;
     public final String b;
     public final String c;
@@ -239,7 +239,7 @@ public final class ku6 {
         }
         an2 d = bn2.d(is4Var);
         if (d != null && (z = d.c)) {
-            uaf.p(z);
+            vaf.p(z);
             if (d.a == 42) {
                 return true;
             }
@@ -263,7 +263,7 @@ public final class ku6 {
         }
         int i4 = Build.VERSION.SDK_INT;
         if (i4 >= 29) {
-            if (i4 >= 29 && ((bool = x7f.a) == null || !bool.booleanValue())) {
+            if (i4 >= 29 && ((bool = y7f.a) == null || !bool.booleanValue())) {
                 i3 = td.a(videoCapabilities, i, i2, d);
             } else {
                 i3 = 0;

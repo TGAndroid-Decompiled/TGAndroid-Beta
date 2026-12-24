@@ -56,7 +56,7 @@ public final class aea extends qg0 implements h0c {
             } else {
                 f3 = 40.0f;
             }
-            addView(yi2Var, n6f.d(24, 24.0f, i5, f3, 33.0f, z4 ? 39.0f : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, i5, f3, 33.0f, z4 ? 39.0f : 0.0f, 0.0f));
             d();
         } else if (z) {
             yi2 yi2Var2 = new yi2(21, k0cVar, context);
@@ -75,7 +75,7 @@ public final class aea extends qg0 implements h0c {
             } else {
                 i = 3;
             }
-            yi2Var2.setLayoutParams(n6f.d(24, 24.0f, i | 16, 13.0f, 0.0f, 14.0f, 0.0f));
+            yi2Var2.setLayoutParams(o6f.d(24, 24.0f, i | 16, 13.0f, 0.0f, 14.0f, 0.0f));
             d();
         } else {
             this.w = null;
@@ -93,7 +93,7 @@ public final class aea extends qg0 implements h0c {
         } else {
             i2 = 5;
         }
-        addView(imageView, n6f.d(32, 32.0f, i2 | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, i2 | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.E = imageView2;
         imageView2.setScaleType(scaleType);
@@ -117,14 +117,14 @@ public final class aea extends qg0 implements h0c {
         } else {
             f2 = 52.0f;
         }
-        addView(imageView2, n6f.d(32, 32.0f, i8, f, 0.0f, f2, 0.0f));
+        addView(imageView2, o6f.d(32, 32.0f, i8, f, 0.0f, f2, 0.0f));
         imageView2.setVisibility(8);
         ImageView imageView3 = new ImageView(context);
         this.G = imageView3;
         imageView3.setScaleType(scaleType);
         imageView3.setImageResource(2131231927);
         r1c.s(imageView3, i7, k0cVar, mode);
-        addView(imageView3, n6f.d(32, 32.0f, (wi6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView3, o6f.d(32, 32.0f, (wi6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         imageView3.setVisibility(8);
     }
 

@@ -399,7 +399,7 @@ public final class ke7 implements Runnable {
                                 GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) v78Var.n);
                                 GLES20.glEnableVertexAttribArray(1);
                                 GLES20.glDrawArrays(5, 0, 4);
-                                dhf.a();
+                                ehf.a();
                             }
                             i = v78Var.q;
                             if (i != 0 && v78Var.d != null && v78Var.I > 0.0f) {

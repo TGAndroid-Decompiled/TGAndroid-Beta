@@ -30,10 +30,10 @@ public final class c02 extends FrameLayout {
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setTextSize(2, 16.0f);
@@ -44,7 +44,7 @@ public final class c02 extends FrameLayout {
         } else {
             i = 0;
         }
-        linearLayout.addView(textView, n6f.t(-1, -2, 0, 0, 0, i, 0));
+        linearLayout.addView(textView, o6f.t(-1, -2, 0, 0, 0, i, 0));
         TextView textView2 = new TextView(activity);
         this.e = textView2;
         textView2.setTextSize(2, 13.0f);
@@ -55,13 +55,13 @@ public final class c02 extends FrameLayout {
         } else {
             i2 = 0;
         }
-        linearLayout.addView(textView2, n6f.t(-1, -2, 0, 0, 4, i2, 0));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 0, 0, 4, i2, 0));
         setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
         if (z) {
             Switch r3 = new Switch(activity, null);
             this.f = r3;
             r3.setDrawIconType(1);
-            addView(r3, n6f.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+            addView(r3, o6f.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
@@ -181,13 +181,13 @@ public final class c02 extends FrameLayout {
         this.b = false;
         xxa xxaVar = new xxa(activity);
         this.c = xxaVar;
-        addView(xxaVar, n6f.c(-1.0f, -1));
+        addView(xxaVar, o6f.c(-1.0f, -1));
         setWillNotDraw(false);
         Drawable drawable = activity.getDrawable(2131232249);
         this.f = drawable;
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         setClipToPadding(false);
         setClipChildren(false);
-        bdf.a(this);
+        cdf.a(this);
     }
 }

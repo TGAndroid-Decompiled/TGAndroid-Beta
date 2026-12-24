@@ -76,7 +76,7 @@ public final class vkd implements dld, q65 {
             ap apVar = (ap) it.next();
             printWriter.append((CharSequence) str).append((CharSequence) apVar.c).println(":");
             k65 k65Var = (k65) this.f.get(apVar.b);
-            raf.h(k65Var);
+            saf.h(k65Var);
             k65Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
         }
     }

@@ -29,7 +29,7 @@ public abstract class jyd extends sxd implements List, RandomAccess, j$.util.Lis
         }
         Object[] array2 = list.toArray();
         int length = array2.length;
-        ckf.a(length, array2);
+        dkf.a(length, array2);
         return o(length, array2);
     }
 
@@ -145,7 +145,7 @@ public abstract class jyd extends sxd implements List, RandomAccess, j$.util.Lis
 
     @Override
     public jyd subList(int i, int i2) {
-        ojf.c(i, i2, size());
+        pjf.c(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;
@@ -158,7 +158,7 @@ public abstract class jyd extends sxd implements List, RandomAccess, j$.util.Lis
 
     @Override
     public final xxd listIterator(int i) {
-        ojf.b(i, size());
+        pjf.b(i, size());
         if (isEmpty()) {
             return b;
         }

@@ -25,7 +25,7 @@ public final class ez5 extends FrameLayout {
         c.r(bm.M(6.0f));
         this.a = c;
         setWillNotDraw(false);
-        addView(gz5Var.e, n6f.c(-1.0f, -1));
+        addView(gz5Var.e, o6f.c(-1.0f, -1));
     }
 
     @Override

@@ -71,7 +71,7 @@ public final class yv7 {
         if (!TextUtils.isEmpty(str)) {
             return i(str);
         }
-        String j = aic.j();
+        String j = bic.j();
         if (j == null) {
             return "en";
         }
@@ -102,7 +102,7 @@ public final class yv7 {
         arrayList2.add(runnable);
         hashMap2.put(g, arrayList2);
         try {
-            e6f.b(message.message, new sv7(pv0Var), new sv7(pv0Var), false);
+            f6f.b(message.message, new sv7(pv0Var), new sv7(pv0Var), false);
         } catch (Exception unused) {
             pv0Var.a("");
         }

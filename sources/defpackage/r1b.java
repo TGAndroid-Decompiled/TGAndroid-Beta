@@ -82,10 +82,10 @@ public final class r1b {
             } else {
                 z = false;
             }
-            uaf.f(z);
-            int b = o4f.b(((parseLong >> 24) & 255) ^ 255);
-            int b2 = o4f.b((parseLong >> 16) & 255);
-            return Integer.valueOf(Color.argb(b, o4f.b(parseLong & 255), o4f.b((parseLong >> 8) & 255), b2));
+            vaf.f(z);
+            int b = p4f.b(((parseLong >> 24) & 255) ^ 255);
+            int b2 = p4f.b((parseLong >> 16) & 255);
+            return Integer.valueOf(Color.argb(b, p4f.b(parseLong & 255), p4f.b((parseLong >> 8) & 255), b2));
         } catch (IllegalArgumentException e) {
             rtd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
             return null;

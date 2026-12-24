@@ -12,7 +12,7 @@ public final class ql6 {
     public ql6(String str, String str2) {
         boolean z;
         String x;
-        raf.g(str, "The log tag cannot be null or empty.");
+        saf.g(str, "The log tag cannot be null or empty.");
         this.a = str;
         if (str.length() <= 23) {
             z = true;

@@ -12,7 +12,7 @@ public final class jae extends qae {
 
     @Override
     public final Object get(int i) {
-        rkf.a(i, this.d);
+        skf.a(i, this.d);
         return this.e.get(i + this.c);
     }
 
@@ -33,7 +33,7 @@ public final class jae extends qae {
 
     @Override
     public final qae subList(int i, int i2) {
-        rkf.b(i, i2, this.d);
+        skf.b(i, i2, this.d);
         int i3 = this.c;
         return this.e.subList(i + i3, i2 + i3);
     }

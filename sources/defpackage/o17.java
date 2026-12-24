@@ -191,26 +191,26 @@ public final class o17 extends c4 {
             jSONObject = jSONObject2.toString();
         }
         this.n = jSONObject;
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
         int i2 = this.b;
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(i2);
         boolean z = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(z ? 1 : 0);
         double d = this.d;
-        ucf.q(parcel, 5, 8);
+        vcf.q(parcel, 5, 8);
         parcel.writeDouble(d);
         double d2 = this.e;
-        ucf.q(parcel, 6, 8);
+        vcf.q(parcel, 6, 8);
         parcel.writeDouble(d2);
         double d3 = this.f;
-        ucf.q(parcel, 7, 8);
+        vcf.q(parcel, 7, 8);
         parcel.writeDouble(d3);
-        ucf.j(parcel, 8, this.h);
-        ucf.l(parcel, 9, this.n);
-        ucf.s(parcel, r);
+        vcf.j(parcel, 8, this.h);
+        vcf.l(parcel, 9, this.n);
+        vcf.s(parcel, r);
     }
 
     public o17(JSONObject jSONObject) {

@@ -119,7 +119,7 @@ public abstract class l37 {
                 try {
                     xv3Var = xv3.c(this.a, xv3.b, concat);
                 } catch (uv3 e) {
-                    p5f.a(e, "Error loading optional module %s", concat);
+                    q5f.a(e, "Error loading optional module %s", concat);
                     if (!this.b) {
                         String str = (String) this.h;
                         if (Log.isLoggable("Vision", 3)) {

@@ -153,7 +153,7 @@ public final class u84 {
             q(inputStream);
             return;
         }
-        hed.f("inputStream cannot be null");
+        hed.e("inputStream cannot be null");
         throw null;
     }
 
@@ -376,7 +376,7 @@ public final class u84 {
                 mediaMetadataRetriever.release();
             }
         }
-        gic.g("Reading EXIF from HEIF files is supported from SDK 28 and above");
+        xhc.g("Reading EXIF from HEIF files is supported from SDK 28 and above");
     }
 
     public final void f(defpackage.p84 r23, int r24, int r25) {
@@ -693,7 +693,7 @@ public final class u84 {
                 th = th2;
             }
         } else {
-            hed.f("filename cannot be null");
+            hed.e("filename cannot be null");
         }
     }
 
@@ -771,7 +771,7 @@ public final class u84 {
             }
             return;
         }
-        hed.f("inputstream shouldn't be null");
+        hed.e("inputstream shouldn't be null");
     }
 
     public final void r(t84 t84Var) {
@@ -1026,7 +1026,7 @@ public final class u84 {
         if (str != null) {
             o(str);
         } else {
-            hed.f("filename cannot be null");
+            hed.e("filename cannot be null");
             throw null;
         }
     }
@@ -1039,7 +1039,7 @@ public final class u84 {
         if (file != null) {
             o(file.getAbsolutePath());
         } else {
-            hed.f("file cannot be null");
+            hed.e("file cannot be null");
             throw null;
         }
     }

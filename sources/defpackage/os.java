@@ -25,7 +25,7 @@ public final class os extends bi9 implements tw7 {
         getAdapter().f();
         e0();
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (m6f.a((k96) arrayList.get(i2))) {
+            if (n6f.a((k96) arrayList.get(i2))) {
                 this.g3.g1(i2, bm.M(16.0f));
                 return;
             }

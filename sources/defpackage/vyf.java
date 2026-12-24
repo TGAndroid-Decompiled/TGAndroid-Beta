@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.ArrayList;
 public final class vyf extends c4 {
-    public static final Parcelable.Creator<vyf> CREATOR = new ejf((byte) 29);
+    public static final Parcelable.Creator<vyf> CREATOR = new fjf((byte) 29);
     public final ArrayList a;
     public final float[] b;
     public final Bitmap c;
@@ -20,25 +20,25 @@ public final class vyf extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.p(parcel, 1, this.a);
+        int r = vcf.r(parcel, 20293);
+        vcf.p(parcel, 1, this.a);
         float[] fArr = this.b;
         if (fArr != null) {
-            int r2 = ucf.r(parcel, 2);
+            int r2 = vcf.r(parcel, 2);
             parcel.writeFloatArray(fArr);
-            ucf.s(parcel, r2);
+            vcf.s(parcel, r2);
         }
-        ucf.k(parcel, 3, this.c, i);
+        vcf.k(parcel, 3, this.c, i);
         ArrayList arrayList = this.d;
         if (arrayList != null) {
-            int r3 = ucf.r(parcel, 4);
+            int r3 = vcf.r(parcel, 4);
             int size = arrayList.size();
             parcel.writeInt(size);
             for (int i2 = 0; i2 < size; i2++) {
                 parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
             }
-            ucf.s(parcel, r3);
+            vcf.s(parcel, r3);
         }
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

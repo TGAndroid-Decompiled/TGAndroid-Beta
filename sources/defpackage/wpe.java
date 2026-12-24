@@ -13,7 +13,7 @@ public final class wpe extends yme {
 
     @Override
     public final Object get(int i) {
-        ykf.a(i, this.w);
+        zkf.a(i, this.w);
         Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
         obj.getClass();
         return obj;

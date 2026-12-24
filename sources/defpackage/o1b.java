@@ -20,7 +20,7 @@ public final class o1b implements frb {
         if (list != null && !list.isEmpty()) {
             this.a = true;
             String r = spc.r((byte[]) list.get(0));
-            uaf.f(r.startsWith("Format:"));
+            vaf.f(r.startsWith("Format:"));
             jv3 a = jv3.a(r);
             a.getClass();
             this.b = a;

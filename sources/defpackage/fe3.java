@@ -50,12 +50,12 @@ public final class fe3 extends q1f implements Map {
 
     @Override
     public final Set entrySet() {
-        return jdf.b(this.b.entrySet(), new ee3((byte) 0));
+        return kdf.b(this.b.entrySet(), new ee3((byte) 0));
     }
 
     @Override
     public final boolean equals(Object obj) {
-        if (obj != null && o7f.b(this, obj)) {
+        if (obj != null && p7f.b(this, obj)) {
             return true;
         }
         return false;
@@ -71,7 +71,7 @@ public final class fe3 extends q1f implements Map {
 
     @Override
     public final int hashCode() {
-        return jdf.c(entrySet());
+        return kdf.c(entrySet());
     }
 
     @Override
@@ -85,7 +85,7 @@ public final class fe3 extends q1f implements Map {
 
     @Override
     public final Set keySet() {
-        return jdf.b(this.b.keySet(), new ee3((byte) 1));
+        return kdf.b(this.b.keySet(), new ee3((byte) 1));
     }
 
     @Override

@@ -160,7 +160,7 @@ public abstract class vw0 extends FrameLayout implements tw7, h0c {
         this.q0 = h;
         vc0Var.setColorFilter(new PorterDuffColorFilter(h, PorterDuff.Mode.SRC_IN));
         vc0Var.getImageReceiver().S0 = true;
-        addView(vc0Var, n6f.e(-1, -2, 48));
+        addView(vc0Var, o6f.e(-1, -2, 48));
         TextView textView = new TextView(context);
         this.f = textView;
         textView.setText(wi6.M0(2131752888, null));
@@ -170,7 +170,7 @@ public abstract class vw0 extends FrameLayout implements tw7, h0c {
         textView.setVisibility(8);
         int M = bm.M(16.0f);
         textView.setPadding(M, M, M, M);
-        addView(textView, n6f.e(-1, -2, 17));
+        addView(textView, o6f.e(-1, -2, 17));
         setFocusable(false);
     }
 
@@ -502,26 +502,26 @@ public abstract class vw0 extends FrameLayout implements tw7, h0c {
                         ad0 ad0Var = new ad0((k0c) null);
                         ad0Var.q(Z1);
                         mf0Var.g(Z1, ad0Var);
-                        i.addView(mf0Var, n6f.t(80, 80, 49, 0, 21, 0, 13));
+                        i.addView(mf0Var, o6f.t(80, 80, 49, 0, 21, 0, 13));
                         int i2 = p0c.A6;
-                        TextView b = sef.b(context, 20.0f, i2, true, null);
+                        TextView b = tef.b(context, 20.0f, i2, true, null);
                         b.setText(wi6.M0(2131752965, null));
                         b.setGravity(17);
-                        i.addView(b, n6f.t(-1, -2, 7, 32, 0, 32, 10));
-                        TextView b2 = sef.b(context, 14.0f, i2, false, null);
+                        i.addView(b, o6f.t(-1, -2, 7, 32, 0, 32, 10));
+                        TextView b2 = tef.b(context, 14.0f, i2, false, null);
                         nu9.r(null, null, 2131752966, new Object[]{qi3.G(null, null, Z1)}, b2);
                         b2.setGravity(17);
-                        i.addView(b2, n6f.t(-1, -2, 7, 32, 0, 32, 19));
+                        i.addView(b2, o6f.t(-1, -2, 7, 32, 0, 32, 19));
                         wxb wxbVar = new wxb(context, k0cVar);
                         int i3 = -1;
                         ColorDrawable colorDrawable = new ColorDrawable(-1);
                         wxbVar.setBackground(new jp2(colorDrawable, p0c.W0(context, 2131231237, p0c.u0(p0c.V6, k0cVar))));
                         r1c.x(wxbVar, colorDrawable, p0c.U6, k0cVar, PorterDuff.Mode.SRC_IN);
                         wxbVar.setFixedSize(12);
-                        i.addView(wxbVar, n6f.t(-1, 12, 7, 0, 0, 0, 0));
+                        i.addView(wxbVar, o6f.t(-1, 12, 7, 0, 0, 0, 0));
                         jm5 jm5Var = new jm5(context, k0cVar);
                         jm5Var.setText(wi6.M0(2131752967, null));
-                        i.addView(jm5Var, n6f.t(-1, -2, 7, 0, 0, 0, 0));
+                        i.addView(jm5Var, o6f.t(-1, -2, 7, 0, 0, 0, 0));
                         l61 l61Var = new l61(k0cVar, context, true);
                         ArrayList arrayList = new ArrayList();
                         int i4 = 0;
@@ -542,7 +542,7 @@ public abstract class vw0 extends FrameLayout implements tw7, h0c {
                             r1c.j(ru0Var, d0, null, M, k0cVar);
                             int i6 = i3;
                             ru0Var.setOnClickListener(new wg(strArr, su0Var, arrayList, l61Var, (byte) 5));
-                            i.addView(ru0Var, n6f.o(i6, 56));
+                            i.addView(ru0Var, o6f.o(i6, 56));
                             arrayList.add(ru0Var);
                             i4++;
                             mv0Var = mv0Var2;
@@ -557,7 +557,7 @@ public abstract class vw0 extends FrameLayout implements tw7, h0c {
                             z = false;
                         }
                         l61Var.setEnabled(z);
-                        i.addView(l61Var, n6f.t(-1, 48, 7, 8, 8, 8, 4));
+                        i.addView(l61Var, o6f.t(-1, 48, 7, 8, 8, 8, 4));
                         g.N = i;
                         g.H(p0c.b5);
                         l61Var.setOnClickListener(new wg(zArr, mv0Var3, strArr, g, (byte) 6));
@@ -688,7 +688,7 @@ public abstract class vw0 extends FrameLayout implements tw7, h0c {
                         qw0Var3.T = new wh8((ScriptHandlerBoundaryInterface) uz0.a(ScriptHandlerBoundaryInterface.class, kdd.c(qw0Var3).a.addDocumentStartJavaScript("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};", (String[]) singleton.toArray(new String[0]))), (byte) 14);
                         return;
                     }
-                    gic.g("This method is not supported by the current version of the framework and the current WebView APK");
+                    xhc.g("This method is not supported by the current version of the framework and the current WebView APK");
                 }
             }
         }

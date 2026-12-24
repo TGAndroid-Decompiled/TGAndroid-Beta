@@ -98,7 +98,7 @@ public final class xw implements Runnable {
                                 oVar.D0.setTypeface(bm.o());
                                 oVar.D0.setText(wi6.M0(2131751723, null).toUpperCase());
                                 oVar.D0.setOnClickListener(new vt(oVar, (byte) 5));
-                                oVar.C0.addView(oVar.D0, n6f.c(48.0f, -2));
+                                oVar.C0.addView(oVar.D0, o6f.c(48.0f, -2));
                                 o8 o8Var2 = new o8(oVar.C0, -2, -2);
                                 oVar.I = o8Var2;
                                 o8Var2.b = false;

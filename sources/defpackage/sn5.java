@@ -161,7 +161,7 @@ public final class sn5 extends cu6 {
     }
 
     public final int g(int i) {
-        uaf.p(!this.c0);
+        vaf.p(!this.c0);
         gk9 gk9Var = this.Z;
         if (i >= gk9Var.d) {
             return 0;

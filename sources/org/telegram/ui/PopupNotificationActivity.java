@@ -332,7 +332,7 @@ public class PopupNotificationActivity extends Activity implements tw7 {
                         textView.setTag(keyboardInlineButton);
                         textView.setGravity(17);
                         textView.setBackgroundDrawable(p0c.L0(true));
-                        linearLayout2.addView(textView, n6f.l(100.0f / i2, -1, -1));
+                        linearLayout2.addView(textView, o6f.l(100.0f / i2, -1, -1));
                         textView.setOnClickListener(new w0(i7, fc7Var));
                     } else {
                         arrayList = arrayList4;
@@ -695,11 +695,11 @@ public class PopupNotificationActivity extends Activity implements tw7 {
         setContentView(ha1Var);
         ha1Var.setBackgroundColor(-1728053248);
         RelativeLayout relativeLayout = new RelativeLayout(this);
-        ha1Var.addView(relativeLayout, n6f.c(-1.0f, -1));
+        ha1Var.addView(relativeLayout, o6f.c(-1.0f, -1));
         nt8 nt8Var = new nt8(this, this);
         this.F = nt8Var;
         r1c.h(p0c.X5, null, nt8Var);
-        relativeLayout.addView(this.F, n6f.v(12, -1.0f, 12, 240.0f, 13));
+        relativeLayout.addView(this.F, o6f.v(12, -1.0f, 12, 240.0f, 13));
         ChatActivityEnterView chatActivityEnterView = this.b;
         if (chatActivityEnterView != null) {
             chatActivityEnterView.g1();
@@ -707,7 +707,7 @@ public class PopupNotificationActivity extends Activity implements tw7 {
         ChatActivityEnterView chatActivityEnterView2 = new ChatActivityEnterView(this, ha1Var, null, false, null);
         this.b = chatActivityEnterView2;
         chatActivityEnterView2.setId(1000);
-        this.F.addView(this.b, n6f.v(0, -1.0f, 0, -2.0f, 12));
+        this.F.addView(this.b, o6f.v(0, -1.0f, 0, -2.0f, 12));
         this.b.setDelegate(new ot8(this));
         bm6 bm6Var = new bm6((byte) 11, this, this);
         this.n = bm6Var;
@@ -730,7 +730,7 @@ public class PopupNotificationActivity extends Activity implements tw7 {
         r1c.X(textView, i2, null);
         this.h.setTextSize(1, 14.0f);
         this.h.setGravity(17);
-        f.addView(this.h, n6f.c(-1.0f, 56));
+        f.addView(this.h, o6f.c(-1.0f, 56));
         FrameLayout frameLayout = new FrameLayout(this);
         this.f = frameLayout;
         frameLayout.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);

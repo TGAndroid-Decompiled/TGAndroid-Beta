@@ -2,14 +2,14 @@ package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
 public final class nhc implements g66, f66 {
-    public final aic a;
+    public final bic a;
     public final TL_stories.StoryItem b;
-    public final yhc c;
+    public final zhc c;
 
-    public nhc(aic aicVar, TL_stories.StoryItem storyItem, yhc yhcVar) {
-        this.a = aicVar;
+    public nhc(bic bicVar, TL_stories.StoryItem storyItem, zhc zhcVar) {
+        this.a = bicVar;
         this.b = storyItem;
-        this.c = yhcVar;
+        this.c = zhcVar;
     }
 
     @Override

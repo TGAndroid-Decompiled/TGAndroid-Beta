@@ -29,7 +29,7 @@ public final class c75 {
             Q.recycle();
             return new xq5(latLng.a, latLng.b);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -44,7 +44,7 @@ public final class c75 {
             xzd.b(R, latLng);
             t0gVar.V(R, 3);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -57,7 +57,7 @@ public final class c75 {
             R.writeFloat(f);
             t0gVar.V(R, 22);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 }

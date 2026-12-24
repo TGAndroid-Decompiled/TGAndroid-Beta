@@ -256,7 +256,7 @@ public final class se2 {
         FrameLayout frameLayout = new FrameLayout(context);
         this.m = frameLayout;
         r1c.h(p0c.B8, k0cVar, frameLayout);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, n6f.o(-1, 8));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, o6f.o(-1, 8));
         TextView textView = new TextView(context);
         this.n = textView;
         textView.setPadding(bm.M(13.0f), bm.M(8.0f), bm.M(13.0f), bm.M(8.0f));
@@ -264,7 +264,7 @@ public final class se2 {
         r1c.X(textView, p0c.y8, k0cVar);
         frameLayout.setTag(2131296439, 1);
         textView.setTag(2131296439, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, n6f.o(-2, -2));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, o6f.o(-2, -2));
         int i3 = p0c.C5;
         tx9 W = p0c.W(p0c.u0(i3, k0cVar), 0, 6);
         n1c M = r1c.M(i3);

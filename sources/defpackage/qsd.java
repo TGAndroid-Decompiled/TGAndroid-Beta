@@ -15,7 +15,7 @@ public final class qsd extends xmc implements ListIterator {
             this.d = gtdVar;
             return;
         }
-        xu3.e(cmf.c(i, size, "index"));
+        xu3.e(dmf.c(i, size, "index"));
         throw null;
     }
 

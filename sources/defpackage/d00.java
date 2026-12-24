@@ -37,10 +37,10 @@ public final class d00 extends LinearLayout implements tw7 {
         r1c.U(joVar3, i, k0cVar);
         joVar3.setTypeface(bm.o());
         joVar3.setGravity(17);
-        addView(joVar3, n6f.p(66, -2, 0.0f, 16));
-        addView(mf0Var, n6f.p(32, 32, 0.0f, 16));
-        addView(joVar, n6f.p(0, -2, 1.0f, 16));
-        addView(joVar2, n6f.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+        addView(joVar3, o6f.p(66, -2, 0.0f, 16));
+        addView(mf0Var, o6f.p(32, 32, 0.0f, 16));
+        addView(joVar, o6f.p(0, -2, 1.0f, 16));
+        addView(joVar2, o6f.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
     }
 
     public final void a(int i, boolean z, boolean z2) {

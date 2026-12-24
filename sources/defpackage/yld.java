@@ -24,9 +24,9 @@ public final class yld extends c4 implements cp9 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.n(parcel, 1, this.a);
-        ucf.l(parcel, 2, this.b);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.n(parcel, 1, this.a);
+        vcf.l(parcel, 2, this.b);
+        vcf.s(parcel, r);
     }
 }

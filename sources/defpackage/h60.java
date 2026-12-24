@@ -48,7 +48,7 @@ public final class h60 extends c4 {
             }
             return jSONObject;
         } catch (JSONException e2) {
-            gic.h("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
+            xhc.h("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
             return null;
         }
     }
@@ -58,7 +58,7 @@ public final class h60 extends c4 {
             return false;
         }
         h60 h60Var = (h60) obj;
-        if (!o9f.a(this.a, h60Var.a) || !o9f.a(this.b, h60Var.b) || !o9f.a(this.c, h60Var.c) || !o9f.a(this.d, h60Var.d) || !o9f.a(this.e, h60Var.e)) {
+        if (!p9f.a(this.a, h60Var.a) || !p9f.a(this.b, h60Var.b) || !p9f.a(this.c, h60Var.c) || !p9f.a(this.d, h60Var.d) || !p9f.a(this.e, h60Var.e)) {
             return false;
         }
         return true;
@@ -74,12 +74,12 @@ public final class h60 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.k(parcel, 2, this.b, i);
-        ucf.k(parcel, 3, this.c, i);
-        ucf.k(parcel, 4, this.d, i);
-        ucf.l(parcel, 5, this.e);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.k(parcel, 2, this.b, i);
+        vcf.k(parcel, 3, this.c, i);
+        vcf.k(parcel, 4, this.d, i);
+        vcf.l(parcel, 5, this.e);
+        vcf.s(parcel, r);
     }
 }

@@ -14,7 +14,7 @@ public final class c7c extends c4 {
     }
 
     public c7c(String str, String str2) {
-        raf.h(str);
+        saf.h(str);
         try {
             this.a = a7c.a(str);
             this.b = str2;
@@ -28,7 +28,7 @@ public final class c7c extends c4 {
             return false;
         }
         c7c c7cVar = (c7c) obj;
-        if (!qjf.a(this.a, c7cVar.a) || !qjf.a(this.b, c7cVar.b)) {
+        if (!rjf.a(this.a, c7cVar.a) || !rjf.a(this.b, c7cVar.b)) {
             return false;
         }
         return true;
@@ -40,9 +40,9 @@ public final class c7c extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.s(parcel, r);
     }
 }

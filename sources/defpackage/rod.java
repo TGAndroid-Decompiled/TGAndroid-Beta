@@ -41,24 +41,24 @@ public final class rod extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         double d = this.a;
-        ucf.q(parcel, 2, 8);
+        vcf.q(parcel, 2, 8);
         parcel.writeDouble(d);
         boolean z = this.b;
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(z ? 1 : 0);
         int i2 = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(i2);
-        ucf.k(parcel, 5, this.d, i);
+        vcf.k(parcel, 5, this.d, i);
         int i3 = this.e;
-        ucf.q(parcel, 6, 4);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(i3);
-        ucf.k(parcel, 7, this.f, i);
+        vcf.k(parcel, 7, this.f, i);
         double d2 = this.h;
-        ucf.q(parcel, 8, 8);
+        vcf.q(parcel, 8, 8);
         parcel.writeDouble(d2);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

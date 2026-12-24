@@ -25,20 +25,20 @@ public final class xn8 extends FrameLayout {
         aVar.K(-1, false);
         aVar.J(587202559, false);
         aVar.setActionBarMenuOnItemClick(new bz5(this, (byte) 23));
-        addView(aVar, n6f.e(-1, -2, 55));
+        addView(aVar, o6f.e(-1, -2, 55));
         m5c m5cVar = new m5c(context, null, null, k0cVar, an0Var);
         this.a = m5cVar;
         m5cVar.Y0 = true;
-        addView(m5cVar, n6f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
+        addView(m5cVar, o6f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
         l61 l61Var = new l61(k0cVar, context, true);
         this.b = l61Var;
         l61Var.i(wi6.M0(2131751162, null), false, true);
         l61Var.f();
-        addView(l61Var, n6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
+        addView(l61Var, o6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
         mw3 mw3Var = new mw3(context, wi6.M0(2131751163, null));
         this.c = mw3Var;
         mw3Var.setOnClickListener(new p25(this, context, k0cVar, (byte) 16));
-        addView(mw3Var, n6f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
+        addView(mw3Var, o6f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
         m5cVar.setDelegate(new xq4(this));
     }
 

@@ -32,7 +32,7 @@ public final class sw8 extends FrameLayout {
         imageReceiver.u0 = false;
         imageReceiver2.u0 = false;
         setClipChildren(false);
-        addView(rw8Var, n6f.e(-1, -2, 21));
+        addView(rw8Var, o6f.e(-1, -2, 21));
     }
 
     public final void a(boolean z, boolean z2, boolean z3) {

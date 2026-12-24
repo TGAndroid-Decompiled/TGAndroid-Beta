@@ -106,7 +106,7 @@ public final class zj8 extends e {
         scrollSlidingTextTabStrip2.M = i2;
         scrollSlidingTextTabStrip2.N = i3;
         scrollSlidingTextTabStrip2.updateColors();
-        this.actionBar.addView(this.h, n6f.e(-1, 44, 83));
+        this.actionBar.addView(this.h, o6f.e(-1, 44, 83));
         this.h.setDelegate(new en4(this, (byte) 21));
         this.y = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
         xj8 xj8Var = new xj8(this, context);
@@ -155,7 +155,7 @@ public final class zj8 extends e {
             yj8 yj8Var = new yj8(this, context);
             yj8VarArr[i5] = yj8Var;
             float f2 = f;
-            xj8Var.addView(yj8Var, n6f.c(-1.0f, -1));
+            xj8Var.addView(yj8Var, o6f.c(-1.0f, -1));
             if (i5 == 0) {
                 yj8 yj8Var2 = yj8VarArr[i5];
                 yj8Var2.a = rj8Var;
@@ -173,19 +173,19 @@ public final class zj8 extends e {
             yj8 yj8Var5 = yj8VarArr[i5];
             yj8Var5.c = yj8Var5.a.getActionBar();
             yj8 yj8Var6 = yj8VarArr[i5];
-            yj8Var6.addView(yj8Var6.b, n6f.c(-1.0f, -1));
+            yj8Var6.addView(yj8Var6.b, o6f.c(-1.0f, -1));
             yj8 yj8Var7 = yj8VarArr[i5];
-            yj8Var7.addView(yj8Var7.c, n6f.c(-2.0f, -1));
+            yj8Var7.addView(yj8Var7.c, o6f.c(-2.0f, -1));
             yj8VarArr[i5].c.setVisibility(8);
             yj8VarArr[i5].d.setOnScrollListener(new lk1(this, yj8VarArr[i5].d.getOnScrollListener(), (byte) 6));
             i5++;
             f = f2;
         }
         float f3 = f;
-        xj8Var.addView(this.actionBar, n6f.c(-2.0f, -1));
-        xj8Var.addView(rj8Var.a0, n6f.e(-1, 48, 83));
-        xj8Var.addView(rj8Var.b0, n6f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
-        xj8Var.addView(rj8Var.c0, n6f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
+        xj8Var.addView(this.actionBar, o6f.c(-2.0f, -1));
+        xj8Var.addView(rj8Var.a0, o6f.e(-1, 48, 83));
+        xj8Var.addView(rj8Var.b0, o6f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
+        xj8Var.addView(rj8Var.c0, o6f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip3 = this.h;
         if (scrollSlidingTextTabStrip3 != null) {
             scrollSlidingTextTabStrip3.a(0, wi6.M0(2131748942, null), null);

@@ -52,7 +52,7 @@ public abstract class my8 extends FrameLayout implements VoIPService.StateListen
         yvcVar.setAdapter(new ei5(this, (byte) 3));
         yvcVar.setPageMargin(0);
         yvcVar.setOffscreenPageLimit(1);
-        addView(yvcVar, n6f.c(-1.0f, -1));
+        addView(yvcVar, o6f.c(-1.0f, -1));
         yvcVar.b(new ky8(this));
         c0d c0dVar = new c0d(launchActivity, false, false);
         this.h = c0dVar;
@@ -64,7 +64,7 @@ public abstract class my8 extends FrameLayout implements VoIPService.StateListen
         b0dVar.setAlpha(0.0f);
         b0dVar.setRotateTextureWithScreen(true);
         b0dVar.setUseCameraRotation(true);
-        addView(c0dVar, n6f.c(-1.0f, -1));
+        addView(c0dVar, o6f.c(-1.0f, -1));
         a aVar = new a(launchActivity, null);
         aVar.setBackButtonDrawable(new pe0(false));
         aVar.setBackgroundColor(0);
@@ -87,10 +87,10 @@ public abstract class my8 extends FrameLayout implements VoIPService.StateListen
         w8Var.setForeground(p0c.h0(M, M, M, M, 0, p, p));
         w8Var.setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
         w8Var.setOnClickListener(new aw8(this, (byte) 6));
-        addView(w8Var, n6f.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
+        addView(w8Var, o6f.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
         LinearLayout linearLayout = new LinearLayout(launchActivity);
         this.d = linearLayout;
-        addView(linearLayout, n6f.e(-2, 64, 80));
+        addView(linearLayout, o6f.e(-2, 64, 80));
         int i4 = 0;
         while (true) {
             TextView[] textViewArr = this.f;
@@ -104,7 +104,7 @@ public abstract class my8 extends FrameLayout implements VoIPService.StateListen
             this.f[i4].setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
             this.f[i4].setGravity(16);
             this.f[i4].setSingleLine(true);
-            this.d.addView(this.f[i4], n6f.o(-2, -1));
+            this.d.addView(this.f[i4], o6f.o(-2, -1));
             if (i4 == 0) {
                 if (this.E) {
                     this.f[i4].setText(wi6.M0(2131742732, null));
@@ -148,7 +148,7 @@ public abstract class my8 extends FrameLayout implements VoIPService.StateListen
         }
         cd9Var.I(i2);
         imageView.setOnClickListener(new sy5(this, cd9Var, (byte) 29));
-        addView((View) imageView, n6f.d(48, 48.0f, 83, 24.0f, 0.0f, 0.0f, 136.0f));
+        addView((View) imageView, o6f.d(48, 48.0f, 83, 24.0f, 0.0f, 0.0f, 136.0f));
     }
 
     public final void a(boolean z, boolean z2) {

@@ -10,7 +10,7 @@ public final class ukc extends ReplacementSpan {
     public float c = 1.0f;
 
     public ukc(r04 r04Var) {
-        waf.a(r04Var, "metadata cannot be null");
+        xaf.a(r04Var, "metadata cannot be null");
         this.b = r04Var;
     }
 

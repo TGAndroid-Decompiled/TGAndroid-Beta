@@ -40,7 +40,7 @@ public final class o48 extends Dialog implements pr5 {
         }
         n98 n98Var = new n98(context);
         this.c = n98Var;
-        frameLayout.addView(n98Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(n98Var, o6f.c(-1.0f, -1));
         setContentView(frameLayout);
     }
 

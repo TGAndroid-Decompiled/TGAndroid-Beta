@@ -288,7 +288,7 @@ public final class hh2 extends zg0 {
                     if (j.pattern) {
                         z2 = w9d.b(mp5.c(u9d.b(j))).exists();
                     } else {
-                        z2 = phf.a(phf.c(j.id)).exists();
+                        z2 = qhf.a(qhf.c(j.id)).exists();
                     }
                 } else {
                     z2 = true;

@@ -218,10 +218,10 @@ public final class ve8 implements NativeLifecycleLock.NativeCallable, cn7, im3, 
                 FrameLayout frameLayout = new FrameLayout(context);
                 g.N = frameLayout;
                 LinearLayout i2 = nu9.i(context, 1);
-                frameLayout.addView(i2, n6f.e(-1, -1, 119));
-                TextView b = sef.b(context, 20.0f, p0c.d5, true, k0cVar);
+                frameLayout.addView(i2, o6f.e(-1, -1, 119));
+                TextView b = tef.b(context, 20.0f, p0c.d5, true, k0cVar);
                 nu9.q(b, 17, null, 2131742321);
-                i2.addView(b, n6f.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
+                i2.addView(b, o6f.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(0);
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
@@ -240,12 +240,12 @@ public final class ve8 implements NativeLifecycleLock.NativeCallable, cn7, im3, 
                     } else {
                         f = 5.0f;
                     }
-                    linearLayout.addView(imageView, n6f.k(f, 0.0f, 0.0f, 0.0f, 80, 80));
+                    linearLayout.addView(imageView, o6f.k(f, 0.0f, 0.0f, 0.0f, 80, 80));
                 }
-                i2.addView(linearLayout, n6f.t(-2, -2, 49, 32, 12, 32, 12));
+                i2.addView(linearLayout, o6f.t(-2, -2, 49, 32, 12, 32, 12));
                 l61 i5 = m0c.i(24, k0cVar, context, true);
                 i5.setText(wi6.M0(2131742320, null));
-                i2.addView(i5, n6f.t(-1, 48, 7, 12, 12, 12, 8));
+                i2.addView(i5, o6f.t(-1, 48, 7, 12, 12, 12, 8));
                 int i6 = p0c.U6;
                 g.q0(i6);
                 g.H(i6);

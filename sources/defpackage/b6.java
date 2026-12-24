@@ -20,10 +20,10 @@ public final class b6 extends FrameLayout {
         int i2 = p0c.A6;
         r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.SRC_IN);
         imageView.setImageResource(i);
-        addView(imageView, n6f.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
         ud6 ud6Var = new ud6(context, null);
         ud6Var.setTypeface(bm.o());
         ud6Var.setTextSize(1, 14.0f);
@@ -31,13 +31,13 @@ public final class b6 extends FrameLayout {
         int i3 = p0c.Rc;
         r1c.G(ud6Var, i3, k0cVar);
         ud6Var.setText(str);
-        linearLayout.addView(ud6Var, n6f.t(-1, -2, 55, 0, 0, 0, 2));
+        linearLayout.addView(ud6Var, o6f.t(-1, -2, 55, 0, 0, 0, 2));
         ud6 ud6Var2 = new ud6(context, null);
         ud6Var2.setTextSize(1, 14.0f);
         r1c.X(ud6Var2, p0c.s6, k0cVar);
         r1c.G(ud6Var2, i3, k0cVar);
         ud6Var2.setText(charSequence);
-        linearLayout.addView(ud6Var2, n6f.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout.addView(ud6Var2, o6f.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     @Override
@@ -230,14 +230,14 @@ public final class b6 extends FrameLayout {
         int i2 = p0c.d5;
         r1c.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
         boolean z = wi6.a0;
-        addView(k, n6f.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
+        addView(k, o6f.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
         TextView textView = new TextView(context);
         r1c.X(textView, i2, null);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(wi6.a0 ? 5 : 3);
         textView.setText(str);
         boolean z2 = wi6.a0;
-        addView(textView, n6f.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
     }
 
     public b6(Context context, byte b) {

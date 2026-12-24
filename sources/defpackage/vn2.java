@@ -28,13 +28,13 @@ public final class vn2 extends FrameLayout {
         joVar.setGravity(i);
         joVar.setImportantForAccessibility(2);
         joVar.setOnWidthUpdatedListener(new pe2(this, (byte) 9));
-        addView(joVar, n6f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        addView(joVar, o6f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
         View view = new View(context);
         this.b = view;
         Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
         r1c.x(this, mutate, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
         view.setBackground(mutate);
-        addView(view, n6f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+        addView(view, o6f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
     public final void a() {

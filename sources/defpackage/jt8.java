@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class jt8 extends gdf {
+public abstract class jt8 extends hdf {
 }

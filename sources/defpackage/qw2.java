@@ -186,7 +186,7 @@ public final class qw2 extends e implements tw7, uu5 {
         } else {
             i2 = 3;
         }
-        frameLayout3.addView(mf0Var2, n6f.d(64, 64.0f, i2 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        frameLayout3.addView(mf0Var2, o6f.d(64, 64.0f, i2 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         Paint paint = new Paint(1);
         paint.setColor(1426063360);
         k91 k91Var = new k91(this, context, paint, (byte) 5);
@@ -197,7 +197,7 @@ public final class qw2 extends e implements tw7, uu5 {
         } else {
             i3 = 3;
         }
-        frameLayout4.addView(k91Var, n6f.d(64, 64.0f, i3 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        frameLayout4.addView(k91Var, o6f.d(64, 64.0f, i3 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.s = radialProgressView;
         radialProgressView.setSize(bm.M(30.0f));
@@ -210,7 +210,7 @@ public final class qw2 extends e implements tw7, uu5 {
         } else {
             i4 = 3;
         }
-        frameLayout5.addView(radialProgressView2, n6f.d(64, 64.0f, i4 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        frameLayout5.addView(radialProgressView2, o6f.d(64, 64.0f, i4 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         i0(false, false);
         TextView textView = new TextView(context);
         this.f = textView;
@@ -249,7 +249,7 @@ public final class qw2 extends e implements tw7, uu5 {
         } else {
             f2 = 0.0f;
         }
-        TextView m = vu8.m(frameLayout6, textView4, n6f.d(-2, -2.0f, i10, f, 25.66f, f2, 0.0f), context);
+        TextView m = vu8.m(frameLayout6, textView4, o6f.d(-2, -2.0f, i10, f, 25.66f, f2, 0.0f), context);
         this.h = m;
         r1c.X(m, p0c.u6, k0cVar);
         this.h.setTextSize(1, 14.0f);
@@ -281,7 +281,7 @@ public final class qw2 extends e implements tw7, uu5 {
         } else {
             f4 = 0.0f;
         }
-        frameLayout7.addView(textView6, n6f.d(-2, -2.0f, i11, f3, 49.66f, f4, 0.0f));
+        frameLayout7.addView(textView6, o6f.d(-2, -2.0f, i11, f3, 49.66f, f4, 0.0f));
         bx3 bx3Var = new bx3(context, wi6.M0(2131750645, null), false, false, -1, this.r);
         this.b = bx3Var;
         bx3Var.d.setImeOptions(5);
@@ -657,7 +657,7 @@ public final class qw2 extends e implements tw7, uu5 {
                 this.n = ad0Var;
             }
             this.V.g(Z1.photo, ad0Var);
-            this.F.addView(this.V, n6f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+            this.F.addView(this.V, o6f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
             this.F.k(wi6.M0(2131745677, null), false);
             this.F.getImageView().setVisibility(0);
             this.F.setBackground(p0c.K0(k0cVar, true));
@@ -686,7 +686,7 @@ public final class qw2 extends e implements tw7, uu5 {
         pmcVar.z1();
         this.X.setSectionsDrawBackground(true);
         this.X.setOnScrollListener(new lk1(this, frameLayout, (byte) 2));
-        frameLayout.addView(this.X, n6f.e(-1, -1, 119));
+        frameLayout.addView(this.X, o6f.e(-1, -1, 119));
         if (this.J && this.L) {
             this.Y = true;
         }

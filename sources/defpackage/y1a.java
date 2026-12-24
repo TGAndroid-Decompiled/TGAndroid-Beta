@@ -218,19 +218,19 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
         TextureView textureView = new TextureView(launchActivity);
         this.n = textureView;
         textureView.setSurfaceTextureListener(new p1a(this));
-        frameLayout.addView(textureView, n6f.e(-1, -1, 17));
+        frameLayout.addView(textureView, o6f.e(-1, -1, 17));
         RadialProgressView radialProgressView = new RadialProgressView(launchActivity, null);
         this.w = radialProgressView;
         radialProgressView.setSize(bm.M(36.0f));
         radialProgressView.setProgressColor(-1);
-        frameLayout.addView(radialProgressView, n6f.e(48, 48, 17));
+        frameLayout.addView(radialProgressView, o6f.e(48, 48, 17));
         TextView textView = new TextView(launchActivity);
         this.x = textView;
         textView.setTextColor(fp2.p(-1, 204));
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
         textView.setVisibility(8);
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
         x1aVar.addView(frameLayout);
         View view = new View(launchActivity);
         this.y = view;
@@ -524,9 +524,9 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
                 }
             }
         });
-        linearLayout.addView(cj2Var, n6f.o(104, 92));
-        linearLayout.addView(cj2Var2, n6f.o(104, 92));
-        linearLayout.addView(cj2Var3, n6f.o(104, 92));
+        linearLayout.addView(cj2Var, o6f.o(104, 92));
+        linearLayout.addView(cj2Var2, o6f.o(104, 92));
+        linearLayout.addView(cj2Var3, o6f.o(104, 92));
         x1aVar.addView(linearLayout);
         UndoView undoView = new UndoView(launchActivity);
         this.J = undoView;
@@ -628,7 +628,7 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
         editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
-        linearLayout.addView(editTextBoldCursor, n6f.t(-1, 36, 51, 24, 6, 24, 12));
+        linearLayout.addView(editTextBoldCursor, o6f.t(-1, 36, 51, 24, 6, 24, 12));
         alertDialog$Builder.n(linearLayout);
         return editTextBoldCursor;
     }
@@ -948,7 +948,7 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
 
     @Override
     public final void onCreate(Bundle bundle) {
-        whf chdVar;
+        xhf chdVar;
         super.onCreate(bundle);
         Window window = getWindow();
         window.setWindowAnimations(2131755178);
@@ -980,7 +980,7 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
             window.setNavigationBarContrastEnforced(false);
             window.setStatusBarContrastEnforced(false);
         }
-        shf.a(window);
+        thf.a(window);
         if ((this.a.getWindow().getDecorView().getSystemUiVisibility() & 8192) != 0) {
             z2 = true;
         }
@@ -1217,7 +1217,7 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
     }
 
     public final void t() {
-        whf chdVar;
+        xhf chdVar;
         boolean z;
         Window window = getWindow();
         if (window == null) {

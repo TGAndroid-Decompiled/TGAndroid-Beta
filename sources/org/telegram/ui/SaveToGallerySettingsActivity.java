@@ -57,7 +57,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
         if (b4aVar != null) {
             return b4aVar;
         }
-        return ycf.a(this.a);
+        return zcf.a(this.a);
     }
 
     @Override
@@ -119,9 +119,9 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             textView.setGravity(17);
             textView.setTypeface(bm.o());
             r1c.X(textView, p0c.Bi, null);
-            frameLayout2.addView(textView, n6f.e(-2, -2, 17));
+            frameLayout2.addView(textView, o6f.e(-2, -2, 17));
             frameLayout2.setOnClickListener(new aw8(this, (byte) 15));
-            frameLayout.addView(frameLayout2, n6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
+            frameLayout.addView(frameLayout2, o6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
         }
         e0();
         return this.fragmentView;
@@ -138,7 +138,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             getUserConfig().z(this.a, l);
             return;
         }
-        ycf.f(this.a);
+        zcf.f(this.a);
     }
 
     public final void e0() {
@@ -239,7 +239,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             if (b4aVar == null) {
                 this.d = true;
                 this.c = new c4a();
-                d4a a = ycf.a(this.a);
+                d4a a = zcf.a(this.a);
                 b4a b4aVar2 = this.c;
                 b4aVar2.a = a.a;
                 b4aVar2.b = a.b;

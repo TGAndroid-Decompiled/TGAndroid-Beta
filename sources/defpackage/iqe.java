@@ -30,7 +30,7 @@ public final class iqe extends une {
         if (obj != null) {
             Object[] objArr = this.x;
             if (objArr.length != 0) {
-                int a = elf.a(obj.hashCode());
+                int a = flf.a(obj.hashCode());
                 while (true) {
                     int i = a & this.y;
                     Object obj2 = objArr[i];

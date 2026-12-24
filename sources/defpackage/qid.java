@@ -13,7 +13,7 @@ public final class qid extends rid {
 
     @Override
     public final Object get(int i) {
-        dif.a(i, this.s);
+        eif.a(i, this.s);
         return this.w.get(i + this.r);
     }
 
@@ -39,7 +39,7 @@ public final class qid extends rid {
 
     @Override
     public final rid subList(int i, int i2) {
-        dif.b(i, i2, this.s);
+        eif.b(i, i2, this.s);
         int i3 = this.r;
         return this.w.subList(i + i3, i2 + i3);
     }

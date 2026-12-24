@@ -152,8 +152,8 @@ public final class oc2 extends e implements tw7 {
             i = 2;
         }
         bi9Var3.setVerticalScrollbarPosition(i);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new u(this, (byte) 10));
         g0();
         return this.fragmentView;
@@ -317,7 +317,7 @@ public final class oc2 extends e implements tw7 {
         } else {
             i2 = 3;
         }
-        frameLayout.addView(mf0Var, n6f.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
+        frameLayout.addView(mf0Var, o6f.d(40, 40.0f, i2 | 48, 22.0f, 5.0f, 22.0f, 0.0f));
         TextView textView2 = new TextView(getParentActivity());
         xu2.s(textView2, p0c.y8, null, 1, 20.0f);
         textView2.setLines(1);
@@ -348,11 +348,11 @@ public final class oc2 extends e implements tw7 {
         if (!z2) {
             i8 = 21;
         }
-        frameLayout.addView(textView2, n6f.d(-1, -2.0f, i7, f, 11.0f, i8, 0.0f));
+        frameLayout.addView(textView2, o6f.d(-1, -2.0f, i7, f, 11.0f, i8, 0.0f));
         if (wi6.a0) {
             i6 = 5;
         }
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, i6 | 48, 24.0f, 57.0f, 24.0f, 9.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, i6 | 48, 24.0f, 57.0f, 24.0f, 9.0f));
         ad0Var.p(chat);
         mf0Var.g(chat, ad0Var);
         alertDialog$Builder.j(wi6.M0(2131751336, null), new cf(this, N0, chat, (byte) 28));

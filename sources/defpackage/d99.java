@@ -11,19 +11,19 @@ public final class d99 extends c4 {
     public final String d;
 
     public d99(String str, byte[] bArr, String str2, String str3) {
-        raf.h(bArr);
+        saf.h(bArr);
         this.a = ste.o(bArr.length, bArr);
-        raf.h(str);
+        saf.h(str);
         this.b = str;
         this.c = str2;
-        raf.h(str3);
+        saf.h(str3);
         this.d = str3;
     }
 
     public final boolean equals(Object obj) {
         if (obj instanceof d99) {
             d99 d99Var = (d99) obj;
-            if (o9f.a(this.a, d99Var.a) && o9f.a(this.b, d99Var.b) && o9f.a(this.c, d99Var.c) && o9f.a(this.d, d99Var.d)) {
+            if (p9f.a(this.a, d99Var.a) && p9f.a(this.b, d99Var.b) && p9f.a(this.c, d99Var.c) && p9f.a(this.d, d99Var.d)) {
                 return true;
             }
             return false;
@@ -46,11 +46,11 @@ public final class d99 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.c(parcel, 2, this.a.p());
-        ucf.l(parcel, 3, this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.c(parcel, 2, this.a.p());
+        vcf.l(parcel, 3, this.b);
+        vcf.l(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.s(parcel, r);
     }
 }

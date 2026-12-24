@@ -12,7 +12,7 @@ public final class bid implements aaa {
         this.a = j;
         this.b = i;
         this.c = j2;
-        this.d = t8f.a(j3 - i, j2);
+        this.d = u8f.a(j3 - i, j2);
         this.e = j3;
         this.g = jArr;
         this.f = j3 != -1 ? j + j3 : -1L;

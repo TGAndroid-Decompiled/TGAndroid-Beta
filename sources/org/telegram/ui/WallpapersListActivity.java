@@ -594,7 +594,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         ys ysVar = new ys((byte) 19, 1, false);
         this.J = ysVar;
         bi9Var3.setLayoutManager(ysVar);
-        frameLayout.addView(this.G, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.G, o6f.e(-1, -1, 51));
         bi9 bi9Var4 = this.G;
         mad madVar = new mad(this, context);
         this.H = madVar;
@@ -610,7 +610,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         r1c.h(i, null, this.L);
         this.L.setText(wi6.M0(2131747764, null));
         this.G.setEmptyView(this.L);
-        frameLayout.addView(this.L, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.L, o6f.c(-1.0f, -1));
         I0();
         return this.fragmentView;
     }

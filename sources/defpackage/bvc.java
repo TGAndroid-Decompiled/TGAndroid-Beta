@@ -28,7 +28,7 @@ public final class bvc {
             ArrayList arrayList = (ArrayList) view.getTag(2131296697);
             if (arrayList != null && arrayList.size() - 1 >= 0) {
                 arrayList.get(size).getClass();
-                gic.e();
+                xhc.e();
             }
         }
         return null;

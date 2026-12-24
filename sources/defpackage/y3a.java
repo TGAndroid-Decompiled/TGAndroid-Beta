@@ -186,16 +186,16 @@ public final class y3a extends oa {
                 a4a a4aVar = new a4a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
                 a4aVar.setTextSize(bm.M(13.0f));
                 a4aVar.setText(bm.j0(524288L, true, false));
-                frameLayout.addView(a4aVar, n6f.e(-2, -2, 83));
+                frameLayout.addView(a4aVar, o6f.e(-2, -2, 83));
                 a4a a4aVar2 = new a4a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
                 a4aVar2.setTextSize(bm.M(13.0f));
-                frameLayout.addView(a4aVar2, n6f.e(-2, -2, 81));
+                frameLayout.addView(a4aVar2, o6f.e(-2, -2, 81));
                 a4a a4aVar3 = new a4a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
                 a4aVar3.setTextSize(bm.M(13.0f));
                 a4aVar3.setText(bm.j0(4194304000L, true, false));
-                frameLayout.addView(a4aVar3, n6f.e(-2, -2, 85));
-                linearLayout2.addView(frameLayout, n6f.t(-1, 20, 0, 21, 10, 21, 0));
-                linearLayout2.addView(q9aVar, n6f.t(-1, 38, 0, 5, 0, 5, 4));
+                frameLayout.addView(a4aVar3, o6f.e(-2, -2, 85));
+                linearLayout2.addView(frameLayout, o6f.t(-1, 20, 0, 21, 10, 21, 0));
+                linearLayout2.addView(q9aVar, o6f.t(-1, 38, 0, 5, 0, 5, 4));
                 long j = saveToGallerySettingsActivity.c0().c;
                 if (j < 0 || j > 4194304000L) {
                     j = 4194304000L;

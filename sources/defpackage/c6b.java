@@ -153,7 +153,7 @@ public final class c6b extends as2 {
                                         if (pointF5 != null) {
                                             i4 = ceil;
                                             pointF = pointF3;
-                                            if (s7f.a(pointF5.x, pointF5.y, pointF4.x, pointF4.y) < f3) {
+                                            if (t7f.a(pointF5.x, pointF5.y, pointF4.x, pointF4.y) < f3) {
                                                 break;
                                             }
                                         } else {

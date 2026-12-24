@@ -18,7 +18,7 @@ public final class bh8 extends td9 {
         } else {
             z = false;
         }
-        uaf.e("percent must be in the range of [0, 100]", z);
+        vaf.e("percent must be in the range of [0, 100]", z);
         this.b = f;
     }
 

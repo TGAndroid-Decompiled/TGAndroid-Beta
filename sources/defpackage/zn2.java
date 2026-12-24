@@ -33,11 +33,11 @@ public final class zn2 extends FrameLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(8.0f));
-        addView(mf0Var, n6f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(16);
-        addView(linearLayout, n6f.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setSingleLine(true);
@@ -47,7 +47,7 @@ public final class zn2 extends FrameLayout implements h0c {
         textView.setGravity(16);
         textView.setTextSize(1, 16.0f);
         textView.setTypeface(bm.r1("fonts/rmedium.ttf"));
-        linearLayout.addView(textView, n6f.o(-1, 20));
+        linearLayout.addView(textView, o6f.o(-1, 20));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setSingleLine(true);
@@ -55,7 +55,7 @@ public final class zn2 extends FrameLayout implements h0c {
         textView2.setIncludeFontPadding(false);
         textView2.setGravity(16);
         textView2.setTextSize(1, 14.0f);
-        linearLayout.addView(textView2, n6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
+        linearLayout.addView(textView2, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
         updateColors();
     }
 
@@ -94,9 +94,9 @@ public final class zn2 extends FrameLayout implements h0c {
         }
         this.f = z;
         if (z) {
-            d = n6f.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
+            d = o6f.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
         } else {
-            d = n6f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
+            d = o6f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
         }
         mf0 mf0Var = this.b;
         mf0Var.setLayoutParams(d);

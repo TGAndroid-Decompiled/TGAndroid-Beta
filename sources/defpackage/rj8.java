@@ -254,7 +254,7 @@ public final class rj8 extends e implements tw7 {
         this.N = jc5Var;
         bi9Var2.setLayoutManager(jc5Var);
         this.N.O = new es0(this, (byte) 13);
-        this.g0.addView(this.L, n6f.e(-1, -1, 51));
+        this.g0.addView(this.L, o6f.e(-1, -1, 51));
         bi9 bi9Var3 = this.L;
         o82 o82Var = new o82(this, context, (byte) 11);
         this.M = o82Var;
@@ -287,7 +287,7 @@ public final class rj8 extends e implements tw7 {
             tebVar2.d.setText(wi6.M0(2131747766, null));
         }
         this.O.e(false, false);
-        this.g0.addView(this.O, n6f.d(-1, -1.0f, 51, 0.0f, 126.0f, 0.0f, 0.0f));
+        this.g0.addView(this.O, o6f.d(-1, -1.0f, 51, 0.0f, 126.0f, 0.0f, 0.0f));
         this.L.setOnScrollListener(new eq7(this, (byte) 3));
         if (mv6Var == null) {
             p0();
@@ -297,13 +297,13 @@ public final class rj8 extends e implements tw7 {
             this.d0 = view;
             view.setBackgroundResource(2131231246);
             this.d0.setTranslationY(bm.M(48.0f));
-            this.g0.addView(this.d0, n6f.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
+            this.g0.addView(this.d0, o6f.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
             FrameLayout frameLayout = new FrameLayout(context);
             this.a0 = frameLayout;
             r1c.h(i, null, frameLayout);
             this.a0.setVisibility(4);
             this.a0.setTranslationY(bm.M(48.0f));
-            this.g0.addView(this.a0, n6f.e(-1, 48, 83));
+            this.g0.addView(this.a0, o6f.e(-1, 48, 83));
             this.a0.setOnTouchListener(new s52((byte) 16));
             nx3 nx3Var = this.e0;
             if (nx3Var != null) {
@@ -316,7 +316,7 @@ public final class rj8 extends e implements tw7 {
             zw3 editText = this.e0.getEditText();
             editText.setMaxLines(1);
             editText.setSingleLine(true);
-            this.a0.addView(this.e0, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 84.0f, 0.0f));
+            this.a0.addView(this.e0, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 84.0f, 0.0f));
             Editable editable = this.d;
             if (editable != null) {
                 this.e0.setText(editable);
@@ -330,7 +330,7 @@ public final class rj8 extends e implements tw7 {
             this.b0.setScaleX(0.2f);
             this.b0.setScaleY(0.2f);
             this.b0.setAlpha(0.0f);
-            this.g0.addView(this.b0, n6f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
+            this.g0.addView(this.b0, o6f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
             this.f0 = new ImageView(context);
             this.f0.setBackgroundDrawable(p0c.g0(bm.M(56.0f), p0c.v0(null, p0c.M5, false), p0c.v0(null, p0c.N5, false)));
             this.f0.setImageResource(2131230879);
@@ -338,7 +338,7 @@ public final class rj8 extends e implements tw7 {
             r1c.s(this.f0, p0c.O5, null, PorterDuff.Mode.MULTIPLY);
             this.f0.setScaleType(ImageView.ScaleType.CENTER);
             this.f0.setOutlineProvider(new sj((byte) 9));
-            this.b0.addView(this.f0, n6f.d(56, 56.0f, 51, 2.0f, 0.0f, 0.0f, 0.0f));
+            this.b0.addView(this.f0, o6f.d(56, 56.0f, 51, 2.0f, 0.0f, 0.0f, 0.0f));
             this.f0.setOnClickListener(new v17(this, (byte) 18));
             this.f0.setOnLongClickListener(new yt(this, (byte) 9));
             TextPaint textPaint = this.i0;
@@ -349,7 +349,7 @@ public final class rj8 extends e implements tw7 {
             wbVar.setAlpha(0.0f);
             this.c0.setScaleX(0.2f);
             this.c0.setScaleY(0.2f);
-            this.g0.addView(this.c0, n6f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
+            this.g0.addView(this.c0, o6f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
             if (this.U != 0) {
                 this.e0.setVisibility(8);
             }

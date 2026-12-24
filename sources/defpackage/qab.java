@@ -104,9 +104,9 @@ public final class qab extends sz0 implements tw7 {
         }, null));
         ud6Var2.setGravity(17);
         ud6Var2.setMaxWidth(in5.a(ud6Var2.getText(), ud6Var2.getPaint()));
-        frameLayout.addView(ud6Var2, n6f.e(-2, -1, 17));
+        frameLayout.addView(ud6Var2, o6f.e(-2, -1, 17));
         r1c.h(p0c.b5, k0cVar, frameLayout);
-        this.b.addView(new on4(getContext()), n6f.c(-1.0f, -1));
+        this.b.addView(new on4(getContext()), o6f.c(-1.0f, -1));
         jmc jmcVar = this.S1;
         if (jmcVar != null) {
             jmcVar.O(false);

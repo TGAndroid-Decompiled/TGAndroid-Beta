@@ -31,7 +31,7 @@ public final class fi4 extends zh4 {
         frameLayout.setBackground(h0);
         r1c.j(frameLayout, h0, M2, p, null);
         frameLayout.setOnClickListener(new wh4(this, (byte) 0));
-        addView(frameLayout, n6f.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        addView(frameLayout, o6f.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
         xxa xxaVar = new xxa(activity);
         this.b = xxaVar;
         xxaVar.setTextSize(16);
@@ -43,14 +43,14 @@ public final class fi4 extends zh4 {
         spannableString.setSpan(new hzb(obj, 0), 0, spannableString.length(), 33);
         xxaVar.l(spannableString, false);
         xxaVar.setAlpha(1.0f);
-        frameLayout.addView(xxaVar, n6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        frameLayout.addView(xxaVar, o6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
         xxa xxaVar2 = new xxa(activity);
         this.c = xxaVar2;
         xxaVar2.setTextSize(16);
         r1c.W(xxaVar2, i3, null);
         xxaVar2.l(spannableString, false);
         xxaVar2.setAlpha(0.0f);
-        frameLayout.addView(xxaVar2, n6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        frameLayout.addView(xxaVar2, o6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
         ImageView imageView = new ImageView(activity);
         this.d = imageView;
         imageView.setImageDrawable(getContext().getResources().getDrawable(2131231252));
@@ -60,10 +60,10 @@ public final class fi4 extends zh4 {
         imageView.setVisibility(8);
         imageView.setContentDescription(wi6.M0(2131754834, null));
         imageView.setOnClickListener(new wh4(this, (byte) 1));
-        frameLayout.addView(imageView, n6f.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        frameLayout.addView(imageView, o6f.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
         yh4 yh4Var = new yh4(activity);
         this.e = yh4Var;
-        addView(yh4Var, n6f.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        addView(yh4Var, o6f.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
         ac acVar = new ac(activity, (byte) 19);
         this.f = acVar;
         acVar.setGravity(17);
@@ -81,7 +81,7 @@ public final class fi4 extends zh4 {
         acVar.setOnClickListener(new wh4(this, (byte) 2));
         acVar.setAlpha(0.0f);
         acVar.setVisibility(8);
-        yh4Var.addView(acVar, n6f.e(-1, -1, 3));
+        yh4Var.addView(acVar, o6f.e(-1, -1, 3));
         ac acVar2 = new ac(activity, (byte) 20);
         this.h = acVar2;
         acVar2.setGravity(17);
@@ -98,7 +98,7 @@ public final class fi4 extends zh4 {
         acVar2.setOnClickListener(new wh4(this, (byte) 3));
         acVar2.setAlpha(0.0f);
         acVar2.setVisibility(8);
-        yh4Var.addView(acVar2, n6f.e(-1, -1, 5));
+        yh4Var.addView(acVar2, o6f.e(-1, -1, 5));
         TextView textView = new TextView(activity);
         this.n = textView;
         textView.setGravity(17);
@@ -110,6 +110,6 @@ public final class fi4 extends zh4 {
         textView.setOnClickListener(new f20(this, (byte) 6));
         textView.setAlpha(1.0f);
         textView.setVisibility(0);
-        yh4Var.addView(textView, n6f.c(-1.0f, -1));
+        yh4Var.addView(textView, o6f.c(-1.0f, -1));
     }
 }

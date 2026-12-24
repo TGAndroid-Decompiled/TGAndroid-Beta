@@ -78,7 +78,7 @@ public final class t41 implements af6, p08, qu6, atc, ob9 {
     }
 
     public final void b(int i) {
-        uaf.p(!this.b);
+        vaf.p(!this.b);
         ((SparseBooleanArray) this.c).append(i, true);
     }
 
@@ -105,7 +105,7 @@ public final class t41 implements af6, p08, qu6, atc, ob9 {
     }
 
     public final go4 f() {
-        uaf.p(!this.b);
+        vaf.p(!this.b);
         this.b = true;
         return new go4((SparseBooleanArray) this.c);
     }
@@ -250,13 +250,13 @@ public final class t41 implements af6, p08, qu6, atc, ob9 {
         fl1Var.c = i4 + 1;
     }
 
-    public final void o(v7f v7fVar) {
+    public final void o(w7f w7fVar) {
         if (this.b) {
             d0e.h("BillingLogger", "Skipping logging since initialization failed.");
             return;
         }
         try {
-            ((hic) this.c).a(ya0.a(v7fVar), new gic((byte) 0));
+            ((hic) this.c).a(ya0.a(w7fVar), new xhc((byte) 1));
         } catch (Throwable unused) {
             d0e.h("BillingLogger", "logging failed.");
         }

@@ -325,7 +325,7 @@ public final class ei8 extends e implements tw7 {
         this.r.setVerticalScrollBarEnabled(false);
         this.r.setLayoutManager(new cc6(1, false));
         this.r.setDrawingCacheEnabled(false);
-        this.S.addView(this.r, n6f.e(-1, -1, 51));
+        this.S.addView(this.r, o6f.e(-1, -1, 51));
         bi9 bi9Var2 = this.r;
         o82 o82Var = new o82(this, context, (byte) 9);
         this.s = o82Var;
@@ -338,26 +338,26 @@ public final class ei8 extends e implements tw7 {
         this.x.setGravity(17);
         this.x.setVisibility(8);
         this.x.setText(wi6.M0(2131747777, null));
-        this.S.addView(this.x, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+        this.S.addView(this.x, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
         this.x.setOnTouchListener(new s52((byte) 14));
         FrameLayout frameLayout = new FrameLayout(context);
         this.w = frameLayout;
         frameLayout.setVisibility(8);
-        this.S.addView(this.w, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+        this.S.addView(this.w, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         radialProgressView.setProgressColor(-11371101);
-        this.w.addView(radialProgressView, n6f.e(-2, -2, 17));
+        this.w.addView(radialProgressView, o6f.e(-2, -2, 17));
         View view = new View(context);
         this.U = view;
         view.setBackgroundResource(2131231246);
         this.U.setTranslationY(bm.M(48.0f));
-        this.S.addView(this.U, n6f.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
+        this.S.addView(this.U, o6f.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.O = frameLayout2;
         r1c.h(i, null, frameLayout2);
         this.O.setVisibility(4);
         this.O.setTranslationY(bm.M(48.0f));
-        this.S.addView(this.O, n6f.e(-1, 48, 83));
+        this.S.addView(this.O, o6f.e(-1, 48, 83));
         this.O.setOnTouchListener(new s52((byte) 15));
         nx3 nx3Var = this.P;
         if (nx3Var != null) {
@@ -369,7 +369,7 @@ public final class ei8 extends e implements tw7 {
         zw3 editText = this.P.getEditText();
         editText.setMaxLines(1);
         editText.setSingleLine(true);
-        this.O.addView(this.P, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 84.0f, 0.0f));
+        this.O.addView(this.P, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 84.0f, 0.0f));
         Editable editable = this.a;
         if (editable != null) {
             this.P.setText(editable);
@@ -382,7 +382,7 @@ public final class ei8 extends e implements tw7 {
         this.Q.setScaleX(0.2f);
         this.Q.setScaleY(0.2f);
         this.Q.setAlpha(0.0f);
-        this.S.addView(this.Q, n6f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
+        this.S.addView(this.Q, o6f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
         this.R = new ImageView(context);
         this.R.setBackgroundDrawable(p0c.g0(bm.M(56.0f), p0c.v0(null, p0c.M5, false), p0c.v0(null, p0c.N5, false)));
         this.R.setImageResource(2131230879);
@@ -390,7 +390,7 @@ public final class ei8 extends e implements tw7 {
         r1c.s(this.R, p0c.O5, null, PorterDuff.Mode.MULTIPLY);
         this.R.setScaleType(ImageView.ScaleType.CENTER);
         this.R.setOutlineProvider(new sj((byte) 8));
-        this.Q.addView(this.R, n6f.d(56, 56.0f, 51, 2.0f, 0.0f, 0.0f, 0.0f));
+        this.Q.addView(this.R, o6f.d(56, 56.0f, 51, 2.0f, 0.0f, 0.0f, 0.0f));
         this.R.setOnClickListener(new v17(this, (byte) 15));
         this.R.setOnLongClickListener(new yt(this, (byte) 8));
         TextPaint textPaint = this.V;
@@ -401,7 +401,7 @@ public final class ei8 extends e implements tw7 {
         wbVar.setAlpha(0.0f);
         this.T.setScaleX(0.2f);
         this.T.setScaleY(0.2f);
-        this.S.addView(this.T, n6f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
+        this.S.addView(this.T, o6f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
         if (this.E != 0) {
             this.P.setVisibility(8);
         }

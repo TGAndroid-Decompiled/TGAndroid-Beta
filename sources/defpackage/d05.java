@@ -11,7 +11,7 @@ import android.os.RemoteException;
 import android.util.Log;
 import com.google.android.gms.common.api.Scope;
 public final class d05 extends c4 {
-    public static final Parcelable.Creator<d05> CREATOR = new ejf((byte) 1);
+    public static final Parcelable.Creator<d05> CREATOR = new fjf((byte) 1);
     public static final Scope[] F = new Scope[0];
     public static final vb4[] G = new vb4[0];
     public final String E;
@@ -105,6 +105,6 @@ public final class d05 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        ejf.a(this, parcel, i);
+        fjf.a(this, parcel, i);
     }
 }

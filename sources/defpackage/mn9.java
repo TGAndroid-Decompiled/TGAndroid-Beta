@@ -20,7 +20,7 @@ public final class mn9 extends TextView {
         setPadding(bm.M(11.0f), 0, bm.M(11.0f), 0);
         setGravity(17);
         setTypeface(bm.o());
-        bdf.a(this);
+        cdf.a(this);
         gp2 gp2Var = new gp2(2131230876, 0);
         this.a = gp2Var;
         gp2Var.H = 0.8f;

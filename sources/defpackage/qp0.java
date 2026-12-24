@@ -31,13 +31,13 @@ public final class qp0 extends FrameLayout {
 
     public qp0(ta1 ta1Var, Context context, po4 po4Var) {
         super(context);
-        addView(po4Var, n6f.c(-1.0f, -1));
+        addView(po4Var, o6f.c(-1.0f, -1));
         this.d = po4Var;
         ?? imageView = new ImageView(context);
         this.e = imageView;
         imageView.f(2131624316, 110, 110, null);
         imageView.setAutoRepeat(false);
-        addView((View) imageView, n6f.d(110, 110.0f, 17, 52.0f, 17.0f, 52.0f, 60.0f));
+        addView((View) imageView, o6f.d(110, 110.0f, 17, 52.0f, 17.0f, 52.0f, 60.0f));
         imageView.setOnClickListener(new u81(this, (byte) 2));
         TextView textView = new TextView(context);
         this.b = textView;
@@ -45,7 +45,7 @@ public final class qp0 extends FrameLayout {
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
         textView.setGravity(17);
-        addView(textView, n6f.d(-1, -2.0f, 17, 17.0f, 40.0f, 17.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 17, 17.0f, 40.0f, 17.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         String a0 = wi6.a0(null, null, 2131748367, Integer.valueOf(ta1Var.getMessagesController().n4.L3.f()));
@@ -57,7 +57,7 @@ public final class qp0 extends FrameLayout {
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(17);
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView2, n6f.d(-1, -2.0f, 17, 17.0f, 80.0f, 17.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 17, 17.0f, 80.0f, 17.0f, 0.0f));
         po4Var.setAlpha(0.0f);
         imageView.setAlpha(0.0f);
         textView.setAlpha(0.0f);
@@ -88,7 +88,7 @@ public final class qp0 extends FrameLayout {
         } else {
             f2 = 22.0f;
         }
-        textView.setLayoutParams(n6f.d(-1, -2.0f, 55, f, 14.0f, f2, 12.0f));
+        textView.setLayoutParams(o6f.d(-1, -2.0f, 55, f, 14.0f, f2, 12.0f));
     }
 
     public final void b(int i, String str) {
@@ -563,10 +563,10 @@ public final class qp0 extends FrameLayout {
             rd9 rd9Var = ((rd9[]) this.d)[i];
             rd9Var.d = new if8(this, activity, (byte) 21);
             rd9Var.f = i;
-            ((FrameLayout) this.b).addView(rd9Var, n6f.d(-2, -2.0f, 51, i * 41, 0.0f, 0.0f, 0.0f));
+            ((FrameLayout) this.b).addView(rd9Var, o6f.d(-2, -2.0f, 51, i * 41, 0.0f, 0.0f, 0.0f));
         }
-        addView((k9a) this.c, n6f.d(300, 152.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView((FrameLayout) this.b, n6f.d(201, 100.0f, 49, 0.0f, 90.0f, 0.0f, 0.0f));
+        addView((k9a) this.c, o6f.d(300, 152.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView((FrameLayout) this.b, o6f.d(201, 100.0f, 49, 0.0f, 90.0f, 0.0f, 0.0f));
     }
 
     public qp0(f13 f13Var, k0c k0cVar, Context context) {
@@ -591,7 +591,7 @@ public final class qp0 extends FrameLayout {
         this.d = pe0Var;
         imageView.setImageDrawable(pe0Var);
         pe0Var.a(-1);
-        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 16.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 16.0f, 16.0f, 0.0f));
         imageView.setOnClickListener(new aw8(this, (byte) 12));
         a(true);
         setMinimumHeight(bm.M(56.0f));
@@ -609,8 +609,8 @@ public final class qp0 extends FrameLayout {
         textView.setTextColor(-1);
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 12.0f);
-        addView(imageView, n6f.e(-2, -2, 1));
-        addView(textView, n6f.d(-2, -2.0f, 1, 0.0f, 25.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.e(-2, -2, 1));
+        addView(textView, o6f.d(-2, -2.0f, 1, 0.0f, 25.0f, 0.0f, 0.0f));
         setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
         setMinimumWidth(bm.M(100.0f));
         int M = bm.M(10.0f);
@@ -625,7 +625,7 @@ public final class qp0 extends FrameLayout {
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232230);
-        addView(imageView, n6f.d(48, 48.0f, 19, 6.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, 19, 6.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
@@ -637,15 +637,15 @@ public final class qp0 extends FrameLayout {
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
         textView.setText(wi6.M0(2131750657, null));
-        linearLayout.addView(textView, n6f.r(-2, -2, 1));
+        linearLayout.addView(textView, o6f.r(-2, -2, 1));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setSingleLine();
         textView2.setEllipsize(truncateAt);
         textView2.setText(wi6.M0(2131750650, null));
-        linearLayout.addView(textView2, n6f.t(-2, -2, 1, 0, 1, 0, 0));
-        addView(linearLayout, n6f.d(-1, -2.0f, 17, 56.0f, 0.0f, 56.0f, 0.0f));
+        linearLayout.addView(textView2, o6f.t(-2, -2, 1, 0, 1, 0, 0));
+        addView(linearLayout, o6f.d(-1, -2.0f, 17, 56.0f, 0.0f, 56.0f, 0.0f));
         setContentDescription(wi6.M0(2131750657, null) + ", " + wi6.M0(2131750650, null));
         setOnClickListener(new th3(this, (byte) 16));
         e();

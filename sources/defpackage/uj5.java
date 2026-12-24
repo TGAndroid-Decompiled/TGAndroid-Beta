@@ -308,7 +308,7 @@ public final class uj5 extends e implements tw7, uu5 {
             this.J = new ArrayList(longArray.length);
             int i = 0;
             while (i < longArray.length) {
-                i = odf.c(i, 1, longArray[i], this.J);
+                i = pdf.c(i, 1, longArray[i], this.J);
             }
         }
         ArrayList arrayList = new ArrayList();

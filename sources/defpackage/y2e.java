@@ -1,5 +1,5 @@
 package defpackage;
-public final class y2e extends ikf {
+public final class y2e extends jkf {
     @Override
     public final s2e a(w7e w7eVar) {
         s2e s2eVar;

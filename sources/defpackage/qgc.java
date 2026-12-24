@@ -106,7 +106,7 @@ public abstract class qgc extends ry0 implements tw7 {
         int u0 = p0c.u0(p0c.gg, this.H0);
         this.z1 = u0;
         try {
-            if (Build.VERSION.SDK_INT >= 29 && !aif.b()) {
+            if (Build.VERSION.SDK_INT >= 29 && !bif.b()) {
                 Drawable textSelectHandleLeft = ud6Var.getTextSelectHandleLeft();
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
                 textSelectHandleLeft.setColorFilter(u0, mode);
@@ -119,7 +119,7 @@ public abstract class qgc extends ry0 implements tw7 {
             }
         } catch (Exception unused) {
         }
-        this.u1.addView(this.v1, n6f.c(-1.0f, -1));
+        this.u1.addView(this.v1, o6f.c(-1.0f, -1));
         if (this.m1 != null) {
             su9 su9Var = new su9(this.a, null, context);
             this.n1 = su9Var;
@@ -153,7 +153,7 @@ public abstract class qgc extends ry0 implements tw7 {
         dgcVar.n(180L);
         dgcVar.o(new LinearInterpolator());
         bgcVar.setItemAnimator(dgcVar);
-        this.b.addView(bgcVar, n6f.e(-1, -2, 80));
+        this.b.addView(bgcVar, o6f.e(-1, -2, 80));
         qyb qybVar = new qyb();
         this.E1 = qybVar;
         qybVar.Q(bgcVar);
@@ -161,21 +161,21 @@ public abstract class qgc extends ry0 implements tw7 {
         bzb m = qybVar.m(context);
         this.F1 = m;
         bm.F2(m);
-        this.b.addView(m, n6f.e(-1, -1, 119));
+        this.b.addView(m, o6f.e(-1, -1, 119));
         su9 su9Var3 = this.o1;
         if (su9Var3 != null) {
             su9Var3.setTextSelectionHelper(qybVar);
         }
         ngc ngcVar = new ngc(this, context);
         this.s1 = ngcVar;
-        this.b.addView(ngcVar, n6f.e(-1, 78, 55));
+        this.b.addView(ngcVar, o6f.e(-1, 78, 55));
         FrameLayout frameLayout = new FrameLayout(context);
         r1c.h(p0c.b5, null, frameLayout);
         View view2 = new View(context);
         this.G1 = view2;
         r1c.h(p0c.P5, null, view2);
         view2.setAlpha(0.0f);
-        frameLayout.addView(view2, n6f.a(-1.0f, bm.i1() / bm.O(1.0f), 55));
+        frameLayout.addView(view2, o6f.a(-1.0f, bm.i1() / bm.O(1.0f), 55));
         TextView textView = new TextView(context);
         this.H1 = textView;
         textView.setLines(1);
@@ -191,8 +191,8 @@ public abstract class qgc extends ry0 implements tw7 {
         this.y1 = v0;
         textView.setBackground(g0c.e(v0, 24.0f));
         textView.setOnClickListener(new wsa(this, (byte) 28));
-        frameLayout.addView(textView, n6f.d(-1, 48.0f, 87, 16.0f, 16.0f, 16.0f, 16.0f));
-        this.b.addView(frameLayout, n6f.e(-1, -2, 87));
+        frameLayout.addView(textView, o6f.d(-1, 48.0f, 87, 16.0f, 16.0f, 16.0f, 16.0f));
+        this.b.addView(frameLayout, o6f.e(-1, -2, 87));
         P0();
     }
 
@@ -482,7 +482,7 @@ public abstract class qgc extends ry0 implements tw7 {
 
     public static void z0(String str, String str2, String str3, vpc vpcVar) {
         if (str2 == null) {
-            e6f.b(str, new zfc(vpcVar, str, str3), new zfc(vpcVar, str, str3), false);
+            f6f.b(str, new zfc(vpcVar, str, str3), new zfc(vpcVar, str, str3), false);
             return;
         }
         String encode = Uri.encode(str);
@@ -631,7 +631,7 @@ public abstract class qgc extends ry0 implements tw7 {
             tLMethod_messages_translateRichMessage.flags |= 1;
             tLMethod_messages_translateRichMessage.peer = this.j1;
             tLMethod_messages_translateRichMessage.id.add(Integer.valueOf(this.k1));
-            tLMethod_messages_translateRichMessage.to_lang = aic.E(str);
+            tLMethod_messages_translateRichMessage.to_lang = bic.E(str);
             this.h1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_messages_translateRichMessage, new mca(this, (byte) 16)));
             return;
         }
@@ -647,7 +647,7 @@ public abstract class qgc extends ry0 implements tw7 {
             TLMethod_messages_summarizeText tLMethod_messages_summarizeText = new TLMethod_messages_summarizeText();
             tLMethod_messages_summarizeText.peer = this.j1;
             tLMethod_messages_summarizeText.id = this.k1;
-            tLMethod_messages_summarizeText.to_lang = aic.E(str);
+            tLMethod_messages_summarizeText.to_lang = bic.E(str);
             this.h1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod_messages_summarizeText, new tc((byte) 0), new ji7(this, tL_textWithEntities, (byte) 16)));
             return;
         }
@@ -662,7 +662,7 @@ public abstract class qgc extends ry0 implements tw7 {
             tLMethod_messages_translateText.flags = i | 2;
             tLMethod_messages_translateText.text.add(tL_textWithEntities);
         }
-        tLMethod_messages_translateText.to_lang = aic.E(str);
+        tLMethod_messages_translateText.to_lang = bic.E(str);
         this.h1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_messages_translateText, new nwa(this, tL_textWithEntities, (byte) 23)));
     }
 

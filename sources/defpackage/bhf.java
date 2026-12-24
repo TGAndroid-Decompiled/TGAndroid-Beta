@@ -1,21 +1,17 @@
 package defpackage;
+public final class bhf implements m08 {
+    public static final bhf a = new Object();
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-public final class bhf {
-    public final ne4 a;
-    public final AtomicLong b;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+    }
 
-    public bhf(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new n65(context, ne4.o, new xwb("mlkit:vision"), m65.c);
-                return;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new n65(context, ne4.o, new xwb("mlkit:natural_language"), m65.c);
-                return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

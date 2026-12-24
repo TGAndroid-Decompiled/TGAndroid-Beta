@@ -22,7 +22,7 @@ public final class ibd extends e74 {
         tk6Var.d(i, str);
         tk6Var.setText(a);
         m();
-        addView(tk6Var, n6f.e(-2, -2, 51));
+        addView(tk6Var, o6f.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         k();

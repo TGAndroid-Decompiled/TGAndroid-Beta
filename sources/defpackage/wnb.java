@@ -170,7 +170,7 @@ public final class wnb extends oya {
             i6 = 0;
         }
         int i7 = xnbVar.T;
-        int b = t7f.b((measuredWidth - i7) / 2, xnbVar.Z, (measuredWidth - xnbVar.b0) - i7);
+        int b = u7f.b((measuredWidth - i7) / 2, xnbVar.Z, (measuredWidth - xnbVar.b0) - i7);
         int i8 = xnbVar.T + b;
         if (xnbVar.W) {
             i5 = xnbVar.U;

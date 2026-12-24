@@ -87,15 +87,15 @@ public final class wj3 implements Runnable {
                     return;
                 }
             case 3:
-                aic aicVar = (aic) obj7;
+                bic bicVar = (bic) obj7;
                 fc7 fc7Var = (fc7) obj6;
                 b31 b31Var = (b31) obj2;
-                aicVar.getClass();
+                bicVar.getClass();
                 TLRPC.Message message = fc7Var.k;
                 message.translatedToLanguage = (String) obj5;
                 message.translatedText = qgc.I0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
-                aicVar.getMessagesStorage().c2(b31Var.a, fc7Var.k);
-                aicVar.N.remove(b31Var);
+                bicVar.getMessagesStorage().c2(b31Var.a, fc7Var.k);
+                bicVar.N.remove(b31Var);
                 bm.h3((xk8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
                 return;
             default:
@@ -116,9 +116,9 @@ public final class wj3 implements Runnable {
         this.r = charSequence;
     }
 
-    public wj3(aic aicVar, fc7 fc7Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, b31 b31Var, xk8 xk8Var, long j) {
+    public wj3(bic bicVar, fc7 fc7Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, b31 b31Var, xk8 xk8Var, long j) {
         this.a = (byte) 3;
-        this.c = aicVar;
+        this.c = bicVar;
         this.d = fc7Var;
         this.e = str;
         this.f = tL_textWithEntities;

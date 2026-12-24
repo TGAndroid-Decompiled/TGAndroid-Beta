@@ -78,7 +78,7 @@ public final class v67 implements f47 {
 
     @Override
     public final void e() {
-        hdf.a(this.a);
+        idf.a(this.a);
     }
 
     public final boolean equals(Object obj) {
@@ -140,7 +140,7 @@ public final class v67 implements f47 {
         } else {
             z3 = false;
         }
-        uaf.p(z3);
+        vaf.p(z3);
         if (!z && mq8Var.a(17)) {
             r3 = 0;
         } else {

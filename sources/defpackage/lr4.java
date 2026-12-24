@@ -111,7 +111,7 @@ public final class lr4 extends FrameLayout implements h0c {
         paint3.setShader(linearGradient2);
         paint3.setXfermode(new PorterDuffXfermode(mode));
         this.c = view;
-        addView((View) view, n6f.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
+        addView((View) view, o6f.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
         an anVar = new an(context);
         this.d = anVar;
         int i5 = p0c.A6;
@@ -131,7 +131,7 @@ public final class lr4 extends FrameLayout implements h0c {
         }
         anVar.setCacheType(i2);
         anVar.setEmojiColor(p0c.u0(p0c.xi, mr4Var.H0));
-        addView(anVar, n6f.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
+        addView(anVar, o6f.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
         an anVar2 = new an(context);
         this.e = anVar2;
         r1c.X(anVar2, i5, null);
@@ -139,7 +139,7 @@ public final class lr4 extends FrameLayout implements h0c {
         anVar2.setLines(2);
         anVar2.setGravity(17);
         anVar2.setLineSpacing(0.0f, 1.15f);
-        addView(anVar2, n6f.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
+        addView(anVar2, o6f.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
         a();
     }
 

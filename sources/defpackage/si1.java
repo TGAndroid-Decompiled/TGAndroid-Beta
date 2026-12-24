@@ -318,7 +318,7 @@ public final class si1 extends ai9 {
             frameLayout.a = xxaVar;
             xxaVar.setTextSize(16);
             r1c.W(xxaVar, p0c.A6, k0cVar6);
-            frameLayout.addView(xxaVar, n6f.d(-1, -2.0f, 23, 23.0f, 0.0f, 48.0f, 0.0f));
+            frameLayout.addView(xxaVar, o6f.d(-1, -2.0f, 23, 23.0f, 0.0f, 48.0f, 0.0f));
             frameLayout.c = new om(bm.M(24.0f), 13, frameLayout, false);
             dj1Var = frameLayout;
         } else if (i == 3) {

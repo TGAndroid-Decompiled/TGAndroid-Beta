@@ -13,13 +13,13 @@ public class n31 extends w21 {
         this.a = mf0Var;
         TextView textView = new TextView(getContext());
         this.b = textView;
-        addView(mf0Var, n6f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        addView(mf0Var, o6f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
         textView.setGravity(8388611);
         textView.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
         r1c.X(textView, p0c.qj, k0cVar);
         textView.setTextSize(1, 15.0f);
         textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, n6f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView, o6f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override

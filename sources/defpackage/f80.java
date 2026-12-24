@@ -154,14 +154,14 @@ public final class f80 extends e implements tw7 {
         FrameLayout frameLayout2 = new FrameLayout(context);
         ueb uebVar = new ueb(context, this.currentAccount);
         uebVar.setStickerNum(10);
-        frameLayout2.addView(uebVar, n6f.e(130, 130, 17));
+        frameLayout2.addView(uebVar, o6f.e(130, 130, 17));
         frameLayout2.setTag(-33024);
-        u1Var.addView(frameLayout2, n6f.o(-1, 170));
+        u1Var.addView(frameLayout2, o6f.o(-1, 170));
         LinearLayout linearLayout = new LinearLayout(getParentActivity());
         this.f = linearLayout;
         linearLayout.setOrientation(1);
         r1c.h(p0c.X5, null, this.f);
-        u1Var.addView(this.f, n6f.o(-1, -2));
+        u1Var.addView(this.f, o6f.o(-1, -2));
         jm5 jm5Var = new jm5(getParentActivity());
         jm5Var.setText(wi6.M0(2131748256, null));
         this.f.addView(jm5Var);
@@ -204,7 +204,7 @@ public final class f80 extends e implements tw7 {
         c0();
         wxb wxbVar = new wxb(12, this.resourceProvider, context);
         wxbVar.setText(bm.R2(wi6.M0(2131749225, null), -1, 0, new p1(this, (byte) 6), null));
-        u1Var.addView(wxbVar, n6f.o(-1, -2));
+        u1Var.addView(wxbVar, o6f.o(-1, -2));
         a0(this.n, false);
         return this.fragmentView;
     }

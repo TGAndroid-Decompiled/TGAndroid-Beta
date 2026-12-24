@@ -23,7 +23,7 @@ public final class p5 extends sz0 {
         l61 l61Var = new l61(k0cVar, context, true);
         l61Var.setOnClickListener(new k1(this, (byte) 2));
         l61Var.i(wi6.M0(2131747424, null), false, true);
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
         int i = d.leftMargin;
         int i2 = this.s0;
         d.leftMargin = i + i2;

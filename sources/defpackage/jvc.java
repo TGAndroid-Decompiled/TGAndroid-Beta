@@ -18,7 +18,7 @@ public final class jvc extends nm5 {
         if (application != null) {
             return l(cls, application);
         }
-        gic.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        xhc.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
         return null;
     }
 
@@ -33,7 +33,7 @@ public final class jvc extends nm5 {
             return l(cls, application);
         }
         if (!cm.class.isAssignableFrom(cls)) {
-            return i5f.a(cls);
+            return j5f.a(cls);
         }
         vi6.i("CreationExtras must have an application by `APPLICATION_KEY`");
         return null;
@@ -59,6 +59,6 @@ public final class jvc extends nm5 {
                 return null;
             }
         }
-        return i5f.a(cls);
+        return j5f.a(cls);
     }
 }

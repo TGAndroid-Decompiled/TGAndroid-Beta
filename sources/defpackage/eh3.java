@@ -328,7 +328,7 @@ public final class eh3 extends sz0 {
                     ((mf0) m91Var.b).g(M02, new ad0(M02));
                     m91Var.setBackground(p0c.L0(z3));
                     m91Var.setOnClickListener(new xg(deVarArr, zg3Var, longValue, (byte) 0));
-                    i4.addView(m91Var, n6f.o(-1, -2));
+                    i4.addView(m91Var, o6f.o(-1, -2));
                     deVar = deVar2;
                     z5 = z3;
                     z4 = true;

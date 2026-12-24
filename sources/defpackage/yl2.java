@@ -58,7 +58,7 @@ public final class yl2 extends whd {
     @Override
     public final void o(h17 h17Var) {
         ArrayList arrayList = this.l;
-        uaf.p(arrayList.remove(h17Var));
+        vaf.p(arrayList.remove(h17Var));
         this.k.o(((vl2) h17Var).a);
         if (arrayList.isEmpty() && !this.n.e) {
             wl2 wl2Var = this.o;

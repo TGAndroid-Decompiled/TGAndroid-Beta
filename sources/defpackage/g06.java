@@ -92,7 +92,7 @@ public final class g06 extends ai9 {
                     if (wi6.a0) {
                         i3 = 5;
                     }
-                    frameLayout.addView(textView, n6f.d(-1, -1.0f, i3 | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+                    frameLayout.addView(textView, o6f.d(-1, -1.0f, i3 | 48, 16.0f, 0.0f, 16.0f, 0.0f));
                     view = frameLayout;
                 } else {
                     view = new View(context);

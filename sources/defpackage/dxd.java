@@ -32,7 +32,7 @@ public final class dxd {
             ql6Var.b("skip transferring as CastSession is null", new Object[0]);
             return null;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         return c.j;
     }
 
@@ -51,27 +51,27 @@ public final class dxd {
         i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
         Iterator it = new HashSet(this.b).iterator();
         while (it.hasNext()) {
-            a6f a6fVar = (a6f) it.next();
+            b6f b6fVar = (b6f) it.next();
             byte b = this.e;
-            switch (a6fVar.a) {
+            switch (b6fVar.a) {
                 case 0:
-                    gbf.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
-                    gbf gbfVar = (gbf) a6fVar.b;
-                    gbfVar.c();
-                    zmf b2 = gbfVar.c.b(gbfVar.g);
-                    nmf m = omf.m(b2.d());
+                    hbf.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
+                    hbf hbfVar = (hbf) b6fVar.b;
+                    hbfVar.c();
+                    anf b2 = hbfVar.c.b(hbfVar.g);
+                    omf m = pmf.m(b2.d());
                     m.c();
-                    omf.v((omf) m.b, b);
+                    pmf.v((pmf) m.b, b);
                     m.c();
-                    omf.w((omf) m.b, i2);
-                    b2.e((omf) m.a());
-                    gbfVar.a.a((bnf) b2.a(), 232);
-                    gbfVar.i = false;
+                    pmf.w((pmf) m.b, i2);
+                    b2.e((pmf) m.a());
+                    hbfVar.a.a((cnf) b2.a(), 232);
+                    hbfVar.i = false;
                     break;
                 default:
                     cp8 cp8Var = new cp8(11);
                     cp8Var.b = Integer.valueOf(i2);
-                    ko2 ko2Var = (ko2) a6fVar.b;
+                    ko2 ko2Var = (ko2) b6fVar.b;
                     if (((upd) ko2Var.c).c == 2) {
                         z = true;
                     } else {

@@ -47,7 +47,7 @@ public final class bzb extends View {
         if (czbVar.w() && !czbVar.i) {
             int action = motionEvent.getAction();
             if (action != 0) {
-                if (action == 1 && System.currentTimeMillis() - this.d < 200 && s7f.b((int) this.b, (int) this.c, (int) motionEvent.getX(), (int) motionEvent.getY()) < czbVar.m) {
+                if (action == 1 && System.currentTimeMillis() - this.d < 200 && t7f.b((int) this.b, (int) this.c, (int) motionEvent.getX(), (int) motionEvent.getY()) < czbVar.m) {
                     czbVar.J(motionEvent.getRawX(), motionEvent.getRawY());
                     czbVar.t();
                     czbVar.e(false);

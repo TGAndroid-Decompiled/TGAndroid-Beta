@@ -45,7 +45,7 @@ public abstract class j30 extends FrameLayout {
                 this.a[i].setAlpha(0.0f);
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], n6f.c(-1.0f, -2));
+            addView(this.a[i], o6f.c(-1.0f, -2));
         }
         this.d = new Matrix();
         Paint paint = new Paint(1);

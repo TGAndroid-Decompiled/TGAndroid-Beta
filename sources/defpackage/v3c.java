@@ -81,9 +81,9 @@ public class v3c extends FrameLayout implements tw7, h0c {
         mf0Var.getImageReceiver().v0 = false;
         mf0Var.getImageReceiver().L(0);
         if (i2 != 0 && i2 != 3 && i2 != 2) {
-            addView(mf0Var, n6f.d(36, 36.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
+            addView(mf0Var, o6f.d(36, 36.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
         } else {
-            addView(mf0Var, n6f.d(28, 28.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
+            addView(mf0Var, o6f.d(28, 28.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
         }
         paint.setStrokeWidth(bm.M(2.0f));
         paint.setStyle(Paint.Style.STROKE);

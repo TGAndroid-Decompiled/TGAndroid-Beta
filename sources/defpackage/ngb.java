@@ -361,10 +361,10 @@ public class ngb extends ry0 implements tw7 {
         fe9 fe9Var = new fe9(this, (byte) 18);
         this.x1 = fe9Var;
         this.i1.setOnItemClickListener(fe9Var);
-        this.b.addView(this.i1, n6f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 48.0f));
+        this.b.addView(this.i1, o6f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 48.0f));
         bm6 bm6Var = new bm6((byte) 28, context, this);
         this.A1 = bm6Var;
-        this.b.addView(bm6Var, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+        this.b.addView(bm6Var, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
         this.i1.setEmptyView(this.A1);
         this.A1.setOnTouchListener(new s52((byte) 22));
         ud6 ud6Var = new ud6(context, null);
@@ -378,7 +378,7 @@ public class ngb extends ry0 implements tw7 {
         this.m1.setPadding(bm.M(18.0f), bm.M(6.0f), bm.M(18.0f), bm.M(6.0f));
         this.m1.setGravity(16);
         this.m1.setTypeface(bm.o());
-        this.b.addView(this.m1, n6f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
+        this.b.addView(this.m1, o6f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
         t7 t7Var = new t7(context, null, 0, p0c.u0(p0c.sj, this.H0), false, this.H0);
         this.n1 = t7Var;
         t7Var.setLongClickEnabled(false);
@@ -387,7 +387,7 @@ public class ngb extends ry0 implements tw7 {
         t7 t7Var2 = this.n1;
         int i4 = p0c.wj;
         r1c.R(t7Var2, p0c.d0(p0c.u0(i4, this.H0), 1, -1), null, r1c.M(i4), this.H0);
-        this.b.addView(this.n1, n6f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
+        this.b.addView(this.n1, o6f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
         this.n1.e(1, 2131232377, wi6.M0(2131744327, null));
         this.n1.e(2, 2131232217, wi6.M0(2131751718, null));
         this.n1.setOnClickListener(new yfb(this, (byte) 1));
@@ -400,7 +400,7 @@ public class ngb extends ry0 implements tw7 {
             i = 8;
         }
         t7Var3.setVisibility(i);
-        this.A1.addView(new RadialProgressView(context, null), n6f.e(-2, -2, 17));
+        this.A1.addView(new RadialProgressView(context, null), o6f.e(-2, -2, 17));
         FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-1, bm.i1(), 83);
         layoutParams2.bottomMargin = bm.M(48.0f);
         View view2 = new View(context);
@@ -428,18 +428,18 @@ public class ngb extends ry0 implements tw7 {
         this.p1.setGravity(17);
         FrameLayout frameLayout = new FrameLayout(context);
         this.r1 = frameLayout;
-        frameLayout.addView(this.p1, n6f.c(48.0f, -1));
-        this.b.addView(this.r1, n6f.e(-1, -2, 83));
+        frameLayout.addView(this.p1, o6f.c(48.0f, -1));
+        this.b.addView(this.r1, o6f.e(-1, -2, 83));
         cv8 cv8Var = new cv8(bm.M(24.0f), this.H0, context, false);
         this.q1 = cv8Var;
         cv8Var.setIcon(2131624314);
         this.q1.setVisibility(4);
-        this.b.addView(this.q1, n6f.d(-1, 48.0f, 87, 8.0f, 0.0f, 8.0f, 8.0f));
+        this.b.addView(this.q1, o6f.d(-1, 48.0f, 87, 8.0f, 0.0f, 8.0f, 8.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.s1 = frameLayout2;
         frameLayout2.setVisibility(8);
         this.s1.setSoundEffectsEnabled(false);
-        this.b.addView(this.s1, n6f.c(-1.0f, -1));
+        this.b.addView(this.s1, o6f.c(-1.0f, -1));
         this.s1.setOnClickListener(new yfb(this, (byte) 2));
         mf0 mf0Var = new mf0(context);
         this.v1 = mf0Var;
@@ -459,7 +459,7 @@ public class ngb extends ry0 implements tw7 {
         this.t1.setGravity(17);
         this.t1.setPadding(bm.M(29.0f), 0, bm.M(29.0f), 0);
         this.t1.setTypeface(bm.o());
-        this.s1.addView(this.t1, n6f.e(-1, 48, 83));
+        this.s1.addView(this.t1, o6f.e(-1, 48, 83));
         this.t1.setOnClickListener(new yfb(this, (byte) 3));
         FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(-1, bm.i1(), 83);
         layoutParams3.bottomMargin = bm.M(48.0f);
@@ -1011,21 +1011,21 @@ public class ngb extends ry0 implements tw7 {
             this.t1.setText(wi6.M0(2131748900, null));
             r1c.X(this.t1, p0c.k7, this.H0);
             float f = min;
-            this.v1.setLayoutParams(n6f.d(min, f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
-            this.w1.setLayoutParams(n6f.d(min, f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+            this.v1.setLayoutParams(o6f.d(min, f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+            this.w1.setLayoutParams(o6f.d(min, f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
             this.t1.setVisibility(0);
             this.u1.setVisibility(0);
         } else if (this.R1 != null && ((tL_messages_stickerSet = this.I1) == null || !tL_messages_stickerSet.set.masks)) {
             this.t1.setText(wi6.M0(2131745173, null));
             float f2 = min;
-            this.v1.setLayoutParams(n6f.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));
-            this.w1.setLayoutParams(n6f.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+            this.v1.setLayoutParams(o6f.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+            this.w1.setLayoutParams(o6f.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));
             this.t1.setVisibility(0);
             this.u1.setVisibility(0);
         } else {
             this.t1.setText(wi6.M0(2131751997, null));
-            this.v1.setLayoutParams(n6f.e(min, min, 17));
-            this.w1.setLayoutParams(n6f.e(min, min, 17));
+            this.v1.setLayoutParams(o6f.e(min, min, 17));
+            this.w1.setLayoutParams(o6f.e(min, min, 17));
             this.t1.setVisibility(8);
             this.u1.setVisibility(8);
         }

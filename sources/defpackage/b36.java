@@ -176,7 +176,7 @@ public final class b36 extends ry0 {
         x26Var.setOnScrollListener(new y26(ry0Var));
         x26Var.setOnItemClickListener(new l0(ry0Var, M0, (byte) 14));
         if (i != 0) {
-            w26Var.addView(x26Var, n6f.d(-1, -1.0f, 51, 0.0f, 100.0f, 0.0f, 80.0f));
+            w26Var.addView(x26Var, o6f.d(-1, -1.0f, 51, 0.0f, 100.0f, 0.0f, 80.0f));
         } else {
             x26Var.setSelectorDrawableColor(0);
             x26Var.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
@@ -184,7 +184,7 @@ public final class b36 extends ry0 {
             imageView.setAutoRepeat(true);
             imageView.f(2131624327, 120, 120, null);
             imageView.d();
-            w26Var.addView(imageView, n6f.t(160, 160, 49, 17, 8, 17, 0));
+            w26Var.addView(imageView, o6f.t(160, 160, 49, 17, 8, 17, 0));
         }
         TextView textView = new TextView(context);
         ry0Var.m1 = textView;
@@ -202,7 +202,7 @@ public final class b36 extends ry0 {
             } else {
                 textView.setText(wi6.M0(2131744381, null));
             }
-            w26Var.addView(textView, n6f.t(-2, -2, 49, 23, 16, 23, 0));
+            w26Var.addView(textView, o6f.t(-2, -2, 49, 23, 16, 23, 0));
         } else {
             if (i == 2) {
                 textView.setText(wi6.M0(2131742859, null));
@@ -211,7 +211,7 @@ public final class b36 extends ry0 {
             } else {
                 textView.setText(wi6.M0(2131742841, null));
             }
-            w26Var.addView(textView, n6f.d(-2, -2.0f, 51, 23.0f, 8.0f, 23.0f, 0.0f));
+            w26Var.addView(textView, o6f.d(-2, -2.0f, 51, 23.0f, 8.0f, 23.0f, 0.0f));
         }
         TextView textView2 = new TextView(ry0Var.getContext());
         ry0Var.n1 = textView2;
@@ -250,7 +250,7 @@ public final class b36 extends ry0 {
             }
             ry0Var.n1.setText(sb);
             ry0Var.n1.setGravity(49);
-            w26Var.addView(ry0Var.n1, n6f.t(-2, -2, 49, 23, 0, 23, 5));
+            w26Var.addView(ry0Var.n1, o6f.t(-2, -2, 49, 23, 0, 23, 5));
         } else {
             TextView textView3 = ry0Var.n1;
             if (z) {
@@ -265,7 +265,7 @@ public final class b36 extends ry0 {
                 i4 = 3;
             }
             textView4.setGravity(i4 | 48);
-            w26Var.addView(ry0Var.n1, n6f.d(-2, -2.0f, 51, 23.0f, 0.0f, 23.0f, 5.0f));
+            w26Var.addView(ry0Var.n1, o6f.d(-2, -2.0f, 51, 23.0f, 0.0f, 23.0f, 5.0f));
         }
         if (i == 0) {
             x26 x26Var2 = ry0Var.l1;
@@ -274,13 +274,13 @@ public final class b36 extends ry0 {
             } else {
                 i5 = -1;
             }
-            w26Var.addView(x26Var2, n6f.t(i5, 95, 49, 0, 6, 0, 0));
+            w26Var.addView(x26Var2, o6f.t(i5, 95, 49, 0, 6, 0, 0));
         }
         qc2 qc2Var = new qc2(ry0Var, context, false);
         ry0Var.k1 = qc2Var;
         ((View) qc2Var.d).setOnClickListener(new sy5(ry0Var, z26Var, (byte) 3));
         if (ry0Var.r1 == 0) {
-            w26Var.addView(qc2Var, n6f.t(-1, 50, 51, 0, 0, 0, 0));
+            w26Var.addView(qc2Var, o6f.t(-1, 50, 51, 0, 0, 0, 0));
             qc2 qc2Var2 = new qc2(ry0Var, context, true);
             if (bf2.W(M0)) {
                 qc2Var2.a(wi6.M0(2131742935, null), false);
@@ -288,9 +288,9 @@ public final class b36 extends ry0 {
                 qc2Var2.a(wi6.M0(2131742814, null), false);
             }
             ((View) qc2Var2.d).setOnClickListener(new uf5(ry0Var, (byte) 16));
-            w26Var.addView(qc2Var2, n6f.t(-1, 50, 51, 0, 0, 0, 0));
+            w26Var.addView(qc2Var2, o6f.t(-1, 50, 51, 0, 0, 0, 0));
         } else {
-            w26Var.addView(qc2Var, n6f.d(-1, 50.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            w26Var.addView(qc2Var, o6f.d(-1, 50.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         }
         ry0Var.C0(M0, false);
         if (eVar != 0) {

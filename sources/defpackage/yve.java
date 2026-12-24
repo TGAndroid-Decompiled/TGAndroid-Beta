@@ -9,10 +9,10 @@ public final class yve implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        dgf dgfVar = (dgf) obj;
+        egf egfVar = (egf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, dgfVar.a);
-        n08Var.a(c, dgfVar.b);
+        n08Var.a(b, egfVar.a);
+        n08Var.a(c, egfVar.b);
         n08Var.a(d, null);
         n08Var.a(e, null);
         n08Var.a(f, null);

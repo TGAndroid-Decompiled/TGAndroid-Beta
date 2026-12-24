@@ -129,7 +129,7 @@ public final class cw1 extends FrameLayout implements nb4, h0c {
             ImageView imageView = new ImageView(getContext());
             this.c = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, n6f.e(i2, i2, 17));
+            addView(this.c, o6f.e(i2, i2, 17));
             a();
         }
         this.c.setImageResource(i);

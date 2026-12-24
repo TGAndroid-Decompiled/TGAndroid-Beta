@@ -31,7 +31,7 @@ public final class jkd extends ukd {
                     kv2 kv2Var = gmdVar.b;
                     if (kv2Var.d()) {
                         pmd pmdVar = gmdVar.c;
-                        raf.h(pmdVar);
+                        saf.h(pmdVar);
                         kv2 kv2Var2 = pmdVar.c;
                         if (!kv2Var2.d()) {
                             String valueOf = String.valueOf(kv2Var2);
@@ -52,7 +52,7 @@ public final class jkd extends ukd {
                                 iidVar = new iid(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
                             }
                         }
-                        raf.h(iidVar);
+                        saf.h(iidVar);
                         nkdVar.F = iidVar;
                         nkdVar.G = pmdVar.d;
                         nkdVar.H = pmdVar.e;

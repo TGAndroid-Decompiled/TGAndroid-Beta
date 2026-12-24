@@ -88,7 +88,7 @@ public abstract class j1e implements Map, Serializable, j$.util.Map {
 
     @Override
     public final int hashCode() {
-        return lkf.a(entrySet());
+        return mkf.a(entrySet());
     }
 
     @Override

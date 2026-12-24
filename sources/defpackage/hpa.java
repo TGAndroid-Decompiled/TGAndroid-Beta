@@ -34,10 +34,10 @@ public final class hpa extends FrameLayout {
         k0c k0cVar = tpaVar.H0;
         view.setBackground(Z);
         r1c.j(view, Z, M2, null, k0cVar);
-        addView(view, n6f.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(view, o6f.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
         g19 g19Var = new g19((byte) 8, context, this);
         this.d = g19Var;
-        addView(g19Var, n6f.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(g19Var, o6f.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
         int i3 = p0c.Wg;
@@ -46,7 +46,7 @@ public final class hpa extends FrameLayout {
         xxaVar.setLeftDrawable(2131232410);
         xxaVar.l(wi6.M0(2131742848, null), false);
         xxaVar.setGravity(17);
-        addView(xxaVar, n6f.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
         xxaVar.setOnClickListener(new View.OnClickListener(this) {
             public final hpa b;
 
@@ -75,7 +75,7 @@ public final class hpa extends FrameLayout {
         xxaVar2.setLeftDrawable(2131232411);
         xxaVar2.l(wi6.M0(2131742847, null), false);
         xxaVar2.setGravity(17);
-        addView(xxaVar2, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
+        addView(xxaVar2, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
         xxaVar2.setOnClickListener(new View.OnClickListener(this) {
             public final hpa b;
 

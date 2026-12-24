@@ -83,7 +83,7 @@ public final class z1d extends FrameLayout {
         n7Var.setHint("Nothing recognised — type here");
         n7Var.setVisibility(8);
         n7Var.setAlpha(0.0f);
-        addView(n7Var, n6f.d(-1, -2.0f, 51, 10.0f, 40.0f, 6.0f, 11.0f));
+        addView(n7Var, o6f.d(-1, -2.0f, 51, 10.0f, 40.0f, 6.0f, 11.0f));
         int u0 = p0c.u0(p0c.Je, k0cVar);
         int i = p0c.Fe;
         n7Var.setTextColor(p0c.u0(i, k0cVar));

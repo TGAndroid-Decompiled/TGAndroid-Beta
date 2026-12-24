@@ -13,7 +13,7 @@ public final class xod extends lyf {
 
     @Override
     public final Object get(int i) {
-        mmf.a(i, this.r ? 1 : 0);
+        nmf.a(i, this.r ? 1 : 0);
         Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
         obj.getClass();
         return obj;

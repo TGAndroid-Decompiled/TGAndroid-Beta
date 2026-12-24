@@ -93,7 +93,7 @@ public final class v27 extends dq {
         setContentView(2131492932);
         View decorView = getWindow().getDecorView();
         Context context = this.n;
-        if (d8f.h(context)) {
+        if (e8f.h(context)) {
             i = 2131099761;
         } else {
             i = 2131099760;
@@ -110,7 +110,7 @@ public final class v27 extends dq {
         if (!context.getResources().getBoolean(2131034115)) {
             a = -1;
         } else {
-            a = c8f.a(context);
+            a = d8f.a(context);
         }
         if (context.getResources().getBoolean(2131034115)) {
             i2 = -2;

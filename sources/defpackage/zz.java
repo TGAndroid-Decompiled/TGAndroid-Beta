@@ -51,7 +51,7 @@ public final class zz extends tbb {
         b00Var.addTextChangedListener(new c00(f00Var, viewArr, (byte) 0));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(b00Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        linearLayout.addView(b00Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder.b();
         alertDialog$Builder.n(linearLayout);
         deVar.a = bm.M(300.0f);

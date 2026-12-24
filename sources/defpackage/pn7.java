@@ -42,7 +42,7 @@ public final class pn7 {
     }
 
     public final int hashCode() {
-        return l7f.b(this.b) + (Arrays.hashCode(this.a) * 31);
+        return m7f.b(this.b) + (Arrays.hashCode(this.a) * 31);
     }
 
     public final String toString() {

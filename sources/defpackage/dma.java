@@ -403,7 +403,7 @@ public final class dma extends ai9 {
                                 if (z2) {
                                     i20 = 49;
                                 }
-                                frameLayout2.addView(linearLayout, n6f.d(-1, 30.0f, i23, f6, 11.0f, i20, 0.0f));
+                                frameLayout2.addView(linearLayout, o6f.d(-1, 30.0f, i23, f6, 11.0f, i20, 0.0f));
                                 ad0 ad0Var = new ad0((k0c) null);
                                 frameLayout2.n = ad0Var;
                                 ad0Var.s(bm.M(10.0f));
@@ -426,7 +426,7 @@ public final class dma extends ai9 {
                                 if (z3) {
                                     i18 = 21;
                                 }
-                                frameLayout2.addView(mf0Var, n6f.d(20, 20.0f, i24, f7, 13.0f, i18, 0.0f));
+                                frameLayout2.addView(mf0Var, o6f.d(20, 20.0f, i24, f7, 13.0f, i18, 0.0f));
                             } else {
                                 mf0 mf0Var2 = new mf0(context);
                                 frameLayout2.f = mf0Var2;
@@ -449,7 +449,7 @@ public final class dma extends ai9 {
                                 } else {
                                     i4 = 0;
                                 }
-                                frameLayout2.addView(mf0Var2, n6f.d(42, 42.0f, i25, f8, 9.0f, i4, 0.0f));
+                                frameLayout2.addView(mf0Var2, o6f.d(42, 42.0f, i25, f8, 9.0f, i4, 0.0f));
                                 frameLayout2.n = new ad0((k0c) null);
                                 mf0 mf0Var3 = new mf0(context);
                                 frameLayout2.h = mf0Var3;
@@ -470,7 +470,7 @@ public final class dma extends ai9 {
                                 if (z5) {
                                     i18 = 16;
                                 }
-                                frameLayout2.addView(mf0Var3, n6f.d(42, 42.0f, i26, f9, 9.0f, i18, 0.0f));
+                                frameLayout2.addView(mf0Var3, o6f.d(42, 42.0f, i26, f9, 9.0f, i18, 0.0f));
                                 boolean z6 = wi6.a0;
                                 if (z6) {
                                     i7 = 5;
@@ -487,7 +487,7 @@ public final class dma extends ai9 {
                                 if (z6) {
                                     i20 = 72;
                                 }
-                                frameLayout2.addView(linearLayout, n6f.d(-1, 30.0f, i27, f10, 6.333f, i20, 0.0f));
+                                frameLayout2.addView(linearLayout, o6f.d(-1, 30.0f, i27, f10, 6.333f, i20, 0.0f));
                             }
                             TextView textView = new TextView(context);
                             frameLayout2.b = textView;
@@ -527,11 +527,11 @@ public final class dma extends ai9 {
                             }
                             textView2.setGravity(i10 | 48);
                             if (wi6.a0) {
-                                linearLayout.addView(textView2, n6f.t(-2, -1, 51, 0, 2, 0, 0));
-                                linearLayout.addView(textView, n6f.q(0, -1, 1.0f, 53, 10, 0, 0, 0));
+                                linearLayout.addView(textView2, o6f.t(-2, -1, 51, 0, 2, 0, 0));
+                                linearLayout.addView(textView, o6f.q(0, -1, 1.0f, 53, 10, 0, 0, 0));
                             } else {
-                                linearLayout.addView(textView, n6f.q(0, -1, 1.0f, 51, 0, 0, 10, 0));
-                                linearLayout.addView(textView2, n6f.t(-2, -1, 53, 0, 2, 0, 0));
+                                linearLayout.addView(textView, o6f.q(0, -1, 1.0f, 51, 0, 0, 10, 0));
+                                linearLayout.addView(textView2, o6f.t(-2, -1, 53, 0, 2, 0, 0));
                             }
                             if (wi6.a0) {
                                 if (z) {
@@ -574,7 +574,7 @@ public final class dma extends ai9 {
                                 f4 = 36.0f;
                             }
                             float f13 = i19;
-                            frameLayout2.addView(textView3, n6f.d(-1, -2.0f, i29, f12, f4, f13, 0.0f));
+                            frameLayout2.addView(textView3, o6f.d(-1, -2.0f, i29, f12, f4, f13, 0.0f));
                             TextView textView4 = new TextView(context);
                             frameLayout2.e = textView4;
                             r1c.X(textView4, p0c.u6, null);
@@ -599,7 +599,7 @@ public final class dma extends ai9 {
                             } else {
                                 f5 = 59.0f;
                             }
-                            frameLayout2.addView(textView4, n6f.d(-1, -2.0f, i30, f12, f5, f13, 0.0f));
+                            frameLayout2.addView(textView4, o6f.d(-1, -2.0f, i30, f12, f5, f13, 0.0f));
                             frameLayout = frameLayout2;
                         } else {
                             frameLayout = new fzb(context);

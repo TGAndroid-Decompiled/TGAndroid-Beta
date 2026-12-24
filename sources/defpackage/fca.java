@@ -79,10 +79,10 @@ public abstract class fca extends Dialog {
         setContentView(bm6Var, new ViewGroup.LayoutParams(-1, -1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(new g19((byte) 5, context, yaaVar), n6f.t(160, 160, 17, 0, 0, 0, 16));
+        linearLayout.addView(new g19((byte) 5, context, yaaVar), o6f.t(160, 160, 17, 0, 0, 0, 16));
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232595, 0, k0cVar, context);
         this.w = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, n6f.t(-2, -2, 17, 0, 0, 0, 0));
+        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, o6f.t(-2, -2, 17, 0, 0, 0, 0));
         t7.c(true, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, wi6.M0(2131745116, null), false, k0cVar).setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
@@ -168,7 +168,7 @@ public abstract class fca extends Dialog {
             }
         });
         t7.c(false, true, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, wi6.M0(2131745111, null), false, k0cVar).setOnClickListener(new b09(yaaVar, context, (byte) 9));
-        bm6Var.addView(linearLayout, n6f.e(-2, -2, 17));
+        bm6Var.addView(linearLayout, o6f.e(-2, -2, 17));
         Window window = getWindow();
         if (window != null) {
             window.setWindowAnimations(2131755178);

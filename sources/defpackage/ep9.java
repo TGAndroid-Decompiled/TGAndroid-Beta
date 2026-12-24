@@ -9,7 +9,7 @@ public abstract class ep9 {
     }
 
     public static float a(ep9 ep9Var, ep9 ep9Var2) {
-        return s7f.a(ep9Var.a, ep9Var.b, ep9Var2.a, ep9Var2.b);
+        return t7f.a(ep9Var.a, ep9Var.b, ep9Var2.a, ep9Var2.b);
     }
 
     public final boolean equals(Object obj) {

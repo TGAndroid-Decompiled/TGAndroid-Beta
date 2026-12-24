@@ -43,7 +43,7 @@ public final class aw5 extends ry0 implements tw7 {
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 17.0f, 20.0f, 17.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 17.0f, 20.0f, 17.0f, 0.0f));
         cd9 cd9Var = new cd9(2131624065, bm.M(120.0f), bm.M(120.0f), false, null);
         this.o1 = cd9Var;
         cd9Var.F(true);
@@ -52,19 +52,19 @@ public final class aw5 extends ry0 implements tw7 {
         imageView.setAutoRepeat(true);
         imageView.f(2131624066, 120, 120, null);
         imageView.d();
-        frameLayout.addView((View) imageView, n6f.d(160, 160.0f, 49, 17.0f, 79.0f, 17.0f, 0.0f));
+        frameLayout.addView((View) imageView, o6f.d(160, 160.0f, 49, 17.0f, 79.0f, 17.0f, 0.0f));
         imageView.getAnimatedDrawable().O(178, ya5Var);
         TextView textView2 = new TextView(context);
         this.i1 = textView2;
         vu8.w(textView2, 1, 24.0f);
         r1c.X(textView2, i, k0cVar);
-        frameLayout.addView(textView2, n6f.d(-2, -2.0f, 49, 17.0f, 262.0f, 17.0f, 0.0f));
+        frameLayout.addView(textView2, o6f.d(-2, -2.0f, 49, 17.0f, 262.0f, 17.0f, 0.0f));
         sb6 sb6Var = new sb6(getContext());
         this.j1 = sb6Var;
         int i2 = p0c.xi;
         sb6Var.setProgressColor(p0c.u0(i2, this.H0));
         sb6Var.setBackColor(p0c.u0(p0c.A5, this.H0));
-        frameLayout.addView(sb6Var, n6f.d(-1, 4.0f, 51, 50.0f, 307.0f, 50.0f, 0.0f));
+        frameLayout.addView(sb6Var, o6f.d(-1, 4.0f, 51, 50.0f, 307.0f, 50.0f, 0.0f));
         ?? frameLayout2 = new FrameLayout(context);
         View view = new View(context);
         frameLayout2.a = view;
@@ -77,11 +77,11 @@ public final class aw5 extends ry0 implements tw7 {
         n1c M3 = r1c.M(i3);
         view.setBackground(h0);
         r1c.j(view, h0, M2, M3, k0cVar);
-        frameLayout2.addView(view, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        frameLayout2.addView(view, o6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         frameLayout2.d = linearLayout;
         linearLayout.setOrientation(0);
-        frameLayout2.addView(linearLayout, n6f.e(-2, -2, 17));
+        frameLayout2.addView(linearLayout, o6f.e(-2, -2, 17));
         ?? imageView2 = new ImageView(context);
         frameLayout2.c = imageView2;
         int M4 = bm.M(20.0f);
@@ -95,7 +95,7 @@ public final class aw5 extends ry0 implements tw7 {
         imageView2.f(2131624064, 26, 26, null);
         imageView2.setScaleX(0.8f);
         imageView2.setScaleY(0.8f);
-        linearLayout.addView((View) imageView2, n6f.r(20, 20, 16));
+        linearLayout.addView((View) imageView2, o6f.r(20, 20, 16));
         TextView textView3 = new TextView(context);
         frameLayout2.b = textView3;
         textView3.setLines(1);
@@ -104,7 +104,7 @@ public final class aw5 extends ry0 implements tw7 {
         textView3.setEllipsize(truncateAt);
         textView3.setGravity(17);
         xu2.s(textView3, i4, k0cVar, 1, 14.0f);
-        linearLayout.addView(textView3, n6f.t(-2, -2, 16, 10, 0, 0, 0));
+        linearLayout.addView(textView3, o6f.t(-2, -2, 16, 10, 0, 0, 0));
         this.m1 = frameLayout2;
         frameLayout2.setBackground(null);
         frameLayout2.setText(wi6.M0(2131748934, null));
@@ -112,18 +112,18 @@ public final class aw5 extends ry0 implements tw7 {
         view.setOnClickListener(new uf5(this, (byte) 13));
         view.setPivotY(bm.M(48.0f));
         view.setScaleY(0.04f);
-        frameLayout.addView((View) frameLayout2, n6f.d(-1, 50.0f, 51, 34.0f, 247.0f, 34.0f, 0.0f));
+        frameLayout.addView((View) frameLayout2, o6f.d(-1, 50.0f, 51, 34.0f, 247.0f, 34.0f, 0.0f));
         for (int i5 = 0; i5 < 2; i5++) {
             this.h1[i5] = new TextView(context);
             this.h1[i5].setTextSize(1, 16.0f);
             this.h1[i5].setTypeface(bm.o());
             r1c.X(this.h1[i5], p0c.d5, k0cVar);
-            frameLayout.addView(this.h1[i5], n6f.d(-2, -2.0f, 49, 17.0f, 340.0f, 17.0f, 0.0f));
+            frameLayout.addView(this.h1[i5], o6f.d(-2, -2.0f, 49, 17.0f, 340.0f, 17.0f, 0.0f));
             this.p1[i5] = new TextView(context);
             this.p1[i5].setTextSize(1, 14.0f);
             r1c.X(this.p1[i5], p0c.l5, k0cVar);
             this.p1[i5].setGravity(1);
-            frameLayout.addView(this.p1[i5], n6f.d(-2, -2.0f, 49, 30.0f, 368.0f, 30.0f, 44.0f));
+            frameLayout.addView(this.p1[i5], o6f.d(-2, -2.0f, 49, 30.0f, 368.0f, 30.0f, 44.0f));
             TextView[] textViewArr = this.p1;
             if (i5 == 0) {
                 textViewArr[i5].setText(wi6.M0(2131748919, null));

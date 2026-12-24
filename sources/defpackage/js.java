@@ -184,13 +184,13 @@ public final class js extends gi9 {
                 ms msVar = new ms(context);
                 linearLayout.c = msVar;
                 msVar.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-                linearLayout.addView(msVar, n6f.r(58, 58, 1));
+                linearLayout.addView(msVar, o6f.r(58, 58, 1));
                 TextView textView = new TextView(context);
                 linearLayout.d = textView;
                 textView.setSingleLine();
                 textView.setTextSize(1, 13.0f);
                 textView.setTextColor(p0c.v0(null, p0c.A6, false));
-                linearLayout.addView(textView, n6f.t(-2, -2, 1, 0, 4, 0, 0));
+                linearLayout.addView(textView, o6f.t(-2, -2, 1, 0, 4, 0, 0));
                 paint.setStyle(Paint.Style.STROKE);
                 paint.setStrokeWidth(Math.max(2, bm.M(0.5f)));
                 paint2.setColor(-1);
@@ -223,7 +223,7 @@ public final class js extends gi9 {
                 ud6Var.setSingleLine();
                 ud6Var.setMaxLines(1);
                 ud6Var.setLayoutParams(new oi9(-2, bm.M(28.0f)));
-                bdf.b(ud6Var, 0.075f, 1.4f);
+                cdf.b(ud6Var, 0.075f, 1.4f);
                 return new cj9(ud6Var);
         }
     }

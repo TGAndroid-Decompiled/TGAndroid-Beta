@@ -31,7 +31,7 @@ public final class lvd implements pk9 {
                 if (fydVar.G != 2) {
                     z2 = false;
                 }
-                raf.j("Not connected to device", z2);
+                saf.j("Not connected to device", z2);
                 cqd cqdVar = (cqd) n0gVar.k();
                 Parcel R = cqdVar.R();
                 R.writeString(str);
@@ -57,7 +57,7 @@ public final class lvd implements pk9 {
                 if (fydVar2.G == 2) {
                     z = true;
                 }
-                raf.j("Not connected to device", z);
+                saf.j("Not connected to device", z);
                 try {
                     hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
                     cqd cqdVar2 = (cqd) n0gVar2.k();

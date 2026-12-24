@@ -12,7 +12,7 @@ public abstract class uye implements Comparable {
         bArr.getClass();
         jze jzeVar = new jze(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
         try {
-            return ulf.a(jzeVar);
+            return vlf.a(jzeVar);
         } finally {
             try {
                 jzeVar.close();

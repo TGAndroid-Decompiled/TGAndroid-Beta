@@ -85,7 +85,7 @@ public final class ca4 extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof ca4) {
             ca4 ca4Var = (ca4) obj;
-            if (inf.a(this.a, ca4Var.a) && Arrays.equals(this.b, ca4Var.b) && inf.a(d(this.c), d(ca4Var.c)) && inf.a(d(this.d), d(ca4Var.d)) && inf.a(d(this.e), d(ca4Var.e)) && inf.a(d(this.f), d(ca4Var.f)) && inf.a(b(this.h), b(ca4Var.h)) && inf.a(d(this.n), d(ca4Var.n))) {
+            if (jnf.a(this.a, ca4Var.a) && Arrays.equals(this.b, ca4Var.b) && jnf.a(d(this.c), d(ca4Var.c)) && jnf.a(d(this.d), d(ca4Var.d)) && jnf.a(d(this.e), d(ca4Var.e)) && jnf.a(d(this.f), d(ca4Var.f)) && jnf.a(b(this.h), b(ca4Var.h)) && jnf.a(d(this.n), d(ca4Var.n))) {
                 return true;
             }
         }
@@ -153,15 +153,15 @@ public final class ca4 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.c(parcel, 3, this.b);
-        ucf.d(parcel, 4, this.c);
-        ucf.d(parcel, 5, this.d);
-        ucf.d(parcel, 6, this.e);
-        ucf.d(parcel, 7, this.f);
-        ucf.g(parcel, 8, this.h);
-        ucf.d(parcel, 9, this.n);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.c(parcel, 3, this.b);
+        vcf.d(parcel, 4, this.c);
+        vcf.d(parcel, 5, this.d);
+        vcf.d(parcel, 6, this.e);
+        vcf.d(parcel, 7, this.f);
+        vcf.g(parcel, 8, this.h);
+        vcf.d(parcel, 9, this.n);
+        vcf.s(parcel, r);
     }
 }

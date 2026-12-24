@@ -68,11 +68,11 @@ public final class hn8 extends j1b {
             }
         };
         this.V = zybVar;
-        fhf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
+        ghf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
         setLinkTextColor(-8796932);
         setTextColor(-1);
         setHighlightColor(872415231);
-        setGravity(n6f.y() | 16);
+        setGravity(o6f.y() | 16);
         setTextSize(1, 16.0f);
         setOnClickListener(new v17(fn8Var, (byte) 20));
     }
@@ -113,7 +113,7 @@ public final class hn8 extends j1b {
             if (z) {
                 i = 32;
             }
-            fhf.a(this, 16.0f, 8.0f, i + 16, 8.0f);
+            ghf.a(this, 16.0f, 8.0f, i + 16, 8.0f);
             this.b0 = getLayout();
         }
     }

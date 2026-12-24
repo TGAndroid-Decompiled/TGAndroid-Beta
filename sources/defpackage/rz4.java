@@ -24,7 +24,7 @@ public final class rz4 implements ecb {
                 this.b.setResult(new ib0(rb0Var.e, rb0Var.f, str));
                 return true;
             }
-            hed.f("Null token");
+            hed.e("Null token");
         }
         return false;
     }

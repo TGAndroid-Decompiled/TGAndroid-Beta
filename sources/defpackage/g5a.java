@@ -54,7 +54,7 @@ public final class g5a extends Dialog {
         oya oyaVar = new oya(context, null);
         this.w = oyaVar;
         oyaVar.setClipToPadding(false);
-        bm6Var.addView(oyaVar, n6f.e(-1, -1, 119));
+        bm6Var.addView(oyaVar, o6f.e(-1, -1, 119));
         t55 t55Var = new t55();
         this.h = t55Var;
         sm0 sm0Var = new sm0(t55Var, t55Var, t55Var);
@@ -118,8 +118,8 @@ public final class g5a extends Dialog {
         this.E = g16Var.H;
         FrameLayout frameLayout = new FrameLayout(this.a);
         this.y = frameLayout;
-        frameLayout.addView(this.E, n6f.c(-2.0f, -2));
-        this.w.addView(this.y, n6f.c(-2.0f, -2));
+        frameLayout.addView(this.E, o6f.c(-2.0f, -2));
+        this.w.addView(this.y, o6f.c(-2.0f, -2));
     }
 
     public final void f(defpackage.yd2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {

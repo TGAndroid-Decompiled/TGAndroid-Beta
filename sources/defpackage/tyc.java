@@ -25,12 +25,12 @@ public final class tyc extends FrameLayout {
         dxcVar.a(this);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
-        addView(imageView, n6f.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
+        addView(imageView, o6f.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextColor(-1);
         textView.setTextSize(1, 14.0f);
-        addView(textView, n6f.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+        addView(textView, o6f.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
     @Override

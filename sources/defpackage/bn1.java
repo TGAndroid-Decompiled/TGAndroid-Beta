@@ -50,7 +50,7 @@ public final class bn1 implements View.OnClickListener {
                     LinearLayout linearLayout = new LinearLayout(zv1Var.getParentActivity());
                     linearLayout.setOrientation(1);
                     TextView textView = new TextView(zv1Var.getParentActivity());
-                    linearLayout.addView(textView, n6f.t(-1, -1, 0, 21, 0, 21, 8));
+                    linearLayout.addView(textView, o6f.t(-1, -1, 0, 21, 0, 21, 8));
                     r1c.X(textView, p0c.A6, null);
                     textView.setTextSize(1, 16.0f);
                     textView.setText(bm.W2(wi6.a0("ChatWithAdminMessage", null, 2131752148, str, wi6.s(i3, false))));
@@ -71,7 +71,7 @@ public final class bn1 implements View.OnClickListener {
                     n1c M3 = r1c.M(i5);
                     textView2.setBackground(h0);
                     r1c.j(textView2, h0, M2, M3, null);
-                    linearLayout.addView(textView2, n6f.t(-1, 48, 0, 16, 12, 16, 8));
+                    linearLayout.addView(textView2, o6f.t(-1, 48, 0, 16, 12, 16, 8));
                     j.N = linearLayout;
                     j.show();
                     textView2.setOnClickListener(new lh(j, (byte) 0));

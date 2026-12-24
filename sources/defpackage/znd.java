@@ -15,10 +15,10 @@ public final class znd extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.o(parcel, 2, this.a, i);
-        ucf.q(parcel, 3, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.o(parcel, 2, this.a, i);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.b);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

@@ -60,7 +60,7 @@ public final class f59 implements h59 {
         Paint paint = i59Var2.a;
         Bitmap bitmap = this.a;
         if (bitmap != null && !bitmap.isRecycled()) {
-            int a = (int) ((1.0f - ((t7f.a(i59Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
+            int a = (int) ((1.0f - ((u7f.a(i59Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
             float width = (i59Var2.getWidth() - this.f) / 2.0f;
             canvas.save();
             canvas.translate(0.0f, -bm.M(32.0f));

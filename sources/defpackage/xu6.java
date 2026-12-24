@@ -1245,7 +1245,7 @@ public class xu6 extends nu6 {
         } else {
             z3 = true;
         }
-        uaf.p(z3);
+        vaf.p(z3);
         if (this.O1 != z4) {
             this.O1 = z4;
             t0();
@@ -1271,7 +1271,7 @@ public class xu6 extends nu6 {
                 itb itbVar = this.h;
                 itbVar.getClass();
                 sp3Var.g = itbVar;
-                uaf.p(!sp3Var.b);
+                vaf.p(!sp3Var.b);
                 if (((iq8) sp3Var.f) == null) {
                     sp3Var.f = new iq8();
                 }

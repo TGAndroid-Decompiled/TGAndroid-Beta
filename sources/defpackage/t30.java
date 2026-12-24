@@ -61,7 +61,7 @@ public final class t30 implements sxf {
             } else {
                 z = false;
             }
-            uaf.f(z);
+            vaf.f(z);
         }
         return new u30(this);
     }
@@ -70,10 +70,10 @@ public final class t30 implements sxf {
     public final oy zza() {
         long j = this.a;
         qac qacVar = new qac((byte) 4);
-        qacVar.d = xnf.TYPE_THIN;
+        qacVar.d = ynf.TYPE_THIN;
         b0e b0eVar = new b0e((byte) 14);
-        b0eVar.d = ((x5f) this.b).e.a();
-        b0eVar.b = (oof) this.c;
+        b0eVar.d = ((y5f) this.b).e.a();
+        b0eVar.b = (pof) this.c;
         b0eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
         qacVar.f = new ouf(b0eVar);
         return new oy(qacVar, 0);

@@ -6,10 +6,10 @@ public final class die implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        g5f g5fVar = (g5f) obj;
+        h5f h5fVar = (h5f) obj;
         n08 n08Var = (n08) obj2;
-        g5fVar.getClass();
+        h5fVar.getClass();
         n08Var.a(b, null);
-        n08Var.a(c, g5fVar.a);
+        n08Var.a(c, h5fVar.a);
     }
 }

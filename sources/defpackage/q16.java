@@ -32,6 +32,6 @@ public final class q16 implements Iterator {
 
     @Override
     public final void remove() {
-        uaf.o("no calls to next() since the last call to remove()", false);
+        vaf.o("no calls to next() since the last call to remove()", false);
     }
 }

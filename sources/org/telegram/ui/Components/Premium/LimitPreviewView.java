@@ -78,7 +78,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
         this.e0 = true;
         this.n0 = -1;
         this.T = k0cVar;
-        this.a = t7f.a(f, 0.1f, 0.9f);
+        this.a = u7f.a(f, 0.1f, 0.9f);
         this.r = i;
         this.b = i2;
         setOrientation(1);
@@ -90,7 +90,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
             this.e = wa6Var;
             j(i2, false);
             wa6Var.setPadding(bm.M(19.0f), bm.M(6.0f), bm.M(19.0f), bm.M(14.0f));
-            addView(wa6Var, n6f.p(-2, -2, 0.0f, 3));
+            addView(wa6Var, o6f.p(-2, -2, 0.0f, 3));
         }
         zl3 zl3Var = new zl3(this, context, true);
         this.g0 = zl3Var;
@@ -108,11 +108,11 @@ public class LimitPreviewView extends LinearLayout implements h0c {
         textView.setGravity(16);
         r1c.X(textView, p0c.A6, k0cVar);
         if (wi6.a0) {
-            zl3Var.addView(joVar, n6f.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
-            zl3Var.addView(textView, n6f.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+            zl3Var.addView(joVar, o6f.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            zl3Var.addView(textView, o6f.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
         } else {
-            zl3Var.addView(joVar, n6f.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
-            zl3Var.addView(textView, n6f.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            zl3Var.addView(joVar, o6f.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+            zl3Var.addView(textView, o6f.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
         }
         zl3 zl3Var2 = new zl3(this, context, false);
         this.h0 = zl3Var2;
@@ -130,17 +130,17 @@ public class LimitPreviewView extends LinearLayout implements h0c {
         joVar2.setGravity(21);
         setPremiumCountColor(true);
         if (wi6.a0) {
-            zl3Var2.addView(textView2, n6f.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
-            zl3Var2.addView(joVar2, n6f.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+            zl3Var2.addView(textView2, o6f.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            zl3Var2.addView(joVar2, o6f.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
         } else {
-            zl3Var2.addView(textView2, n6f.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
-            zl3Var2.addView(joVar2, n6f.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            zl3Var2.addView(textView2, o6f.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+            zl3Var2.addView(joVar2, o6f.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
         }
         qp0 qp0Var = new qp0(this, context, k0cVar);
         this.J = qp0Var;
-        qp0Var.addView(zl3Var, n6f.c(30.0f, -1));
-        qp0Var.addView(zl3Var2, n6f.c(30.0f, -1));
-        addView(qp0Var, n6f.q(-1, 30, 0.0f, 0, 14, i != 0 ? 12 : 0, 14, 0));
+        qp0Var.addView(zl3Var, o6f.c(30.0f, -1));
+        qp0Var.addView(zl3Var2, o6f.c(30.0f, -1));
+        addView(qp0Var, o6f.q(-1, 30, 0.0f, 0, 14, i != 0 ? 12 : 0, 14, 0));
     }
 
     public float getGlobalXOffset() {
@@ -224,7 +224,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
                     joVar.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating2.level)));
                 } else {
                     long j3 = tl_starsRating2.current_level_stars;
-                    this.a = t7f.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
+                    this.a = u7f.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
                     joVar2.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating2.level)));
                     joVar.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating2.level + 1)));
                 }
@@ -393,7 +393,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
             } else {
                 long j3 = tl_starsRating.current_level_stars;
                 z = false;
-                this.a = t7f.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
+                this.a = u7f.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
                 joVar2.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating.level)));
                 joVar.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating.level + 1)));
                 setArrowX(0.0f);
@@ -468,7 +468,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
             } else {
                 long j3 = tl_starsRating.current_level_stars;
                 z = false;
-                this.a = t7f.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
+                this.a = u7f.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
                 joVar2.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating.level)));
                 joVar.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating.level + 1)));
                 setArrowX(1.0f);
@@ -523,7 +523,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
             joVar.setText(wi6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level - 1)));
             joVar2.setText(wi6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level)));
         } else {
-            this.a = t7f.a((i3 - i2) / (i - i2), 0.0f, 1.0f);
+            this.a = u7f.a((i3 - i2) / (i - i2), 0.0f, 1.0f);
             joVar.setText(wi6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level)));
             joVar2.setText(wi6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level + 1)));
         }
@@ -667,7 +667,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
     }
 
     public void setBagePosition(float f) {
-        this.y = t7f.a(f, 0.1f, 0.9f);
+        this.y = u7f.a(f, 0.1f, 0.9f);
     }
 
     public void setDarkGradientProvider(xa6 xa6Var) {
@@ -707,7 +707,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
                 joVar.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating.level - 1)));
                 joVar2.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating.level)));
             } else {
-                this.a = t7f.a(((float) (j2 - j)) / ((float) (j3 - j)), 0.0f, 1.0f);
+                this.a = u7f.a(((float) (j2 - j)) / ((float) (j3 - j)), 0.0f, 1.0f);
                 joVar.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating.level)));
                 joVar2.setText(wi6.a0(null, null, 2131744655, Integer.valueOf(tl_starsRating.level + 1)));
             }
@@ -733,7 +733,7 @@ public class LimitPreviewView extends LinearLayout implements h0c {
             z = false;
         }
         this.b = i;
-        this.a = t7f.a(i / i2, 0.0f, 1.0f);
+        this.a = u7f.a(i / i2, 0.0f, 1.0f);
         if (z) {
             this.a0 = true;
             this.b0 = this.n;

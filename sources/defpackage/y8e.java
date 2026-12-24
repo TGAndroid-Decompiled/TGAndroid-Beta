@@ -24,10 +24,10 @@ public abstract class y8e {
         } else {
             a = ese.a(context, a03Var, false);
         }
-        x4f.a(a);
+        y4f.a(a);
         if (a == context) {
             d5a d5aVar = new d5a(nz2Var, a);
-            return tgf.a(d5aVar, d5aVar, ow4Var);
+            return ugf.a(d5aVar, d5aVar, ow4Var);
         }
         bm2 bm2Var = bm2.b;
         if (ry5.a(a.get(bm2Var), context.get(bm2Var))) {
@@ -35,14 +35,14 @@ public abstract class y8e {
             a03 a03Var2 = vlcVar.d;
             Object c = qwd.c(a03Var2, null);
             try {
-                return tgf.a(vlcVar, vlcVar, ow4Var);
+                return ugf.a(vlcVar, vlcVar, ow4Var);
             } finally {
                 qwd.a(a03Var2, c);
             }
         }
         d5a d5aVar2 = new d5a(nz2Var, a);
         try {
-            k88.b(l4f.a(((yg0) ow4Var).create(d5aVar2, d5aVar2)), emc.a);
+            k88.b(m4f.a(((yg0) ow4Var).create(d5aVar2, d5aVar2)), emc.a);
             do {
                 unsafe = cy.a;
                 j = cs3.f;

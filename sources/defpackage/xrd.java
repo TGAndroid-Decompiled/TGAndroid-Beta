@@ -15,7 +15,7 @@ public final class xrd extends wpd {
 
     @Override
     public final Object get(int i) {
-        wof.a(i, this.w);
+        xof.a(i, this.w);
         Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
         Objects.requireNonNull(obj);
         return obj;

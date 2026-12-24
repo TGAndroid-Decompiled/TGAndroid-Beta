@@ -18,7 +18,7 @@ public final class hv5 implements Serializable {
         } else {
             z = false;
         }
-        uaf.e("the total number of elements must fit in an int", z);
+        vaf.e("the total number of elements must fit in an int", z);
         int length = iArr.length + 1;
         int[] iArr2 = new int[length];
         iArr2[0] = 0;
@@ -46,7 +46,7 @@ public final class hv5 implements Serializable {
     }
 
     public final int b(int i) {
-        uaf.j(i, this.b);
+        vaf.j(i, this.b);
         return this.a[i];
     }
 

@@ -1,5 +1,5 @@
 package defpackage;
-public final class dje extends clf {
+public final class dje extends dlf {
     public final byte b;
 
     @Override

@@ -139,15 +139,15 @@ public class BubbleActivity extends di0 implements pr5 {
         this.U = gu3Var;
         setContentView(gu3Var, new ViewGroup.LayoutParams(-1, -1));
         RelativeLayout relativeLayout = new RelativeLayout(this);
-        this.U.addView(relativeLayout, n6f.c(-1.0f, -1));
-        relativeLayout.addView(this.T.getView(), n6f.w(-1, -1));
+        this.U.addView(relativeLayout, o6f.c(-1.0f, -1));
+        relativeLayout.addView(this.T.getView(), o6f.w(-1, -1));
         this.U.setParentActionBarLayout(this.T);
         this.T.setDrawerLayoutContainer(this.U);
         this.T.setFragmentStack(this.R);
         this.T.setDelegate(this);
         n98 n98Var = new n98(this);
         this.S = n98Var;
-        this.U.addView(n98Var, n6f.c(-1.0f, -1));
+        this.U.addView(n98Var, o6f.c(-1.0f, -1));
         xw7.e().k(xw7.s4, this);
         this.T.Y();
         Intent intent = getIntent();

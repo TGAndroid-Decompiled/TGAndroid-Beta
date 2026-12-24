@@ -60,7 +60,7 @@ public final class ahc extends sz0 {
         c8Var.d(p0c.u0(i, this.H0), p0c.u0(i2, this.H0));
         c8Var.setSelectorColor(p0c.p1(0.12f, p0c.u0(i, this.H0)));
         c8Var.setOnClickListener(new q(g16Var, z, runnable, (byte) 1));
-        linearLayout.addView(c8Var, n6f.o(-1, -2));
+        linearLayout.addView(c8Var, o6f.o(-1, -2));
     }
 
     public final void V0() {

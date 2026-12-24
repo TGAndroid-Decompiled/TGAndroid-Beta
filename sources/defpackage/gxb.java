@@ -86,7 +86,7 @@ public class gxb extends FrameLayout implements h0c {
         }
         xxaVar.setGravity(i3);
         xxaVar.setImportantForAccessibility(2);
-        addView(xxaVar, n6f.c(-1.0f, -2));
+        addView(xxaVar, o6f.c(-1.0f, -2));
         xxa xxaVar2 = new xxa(context);
         this.b = xxaVar2;
         if (z) {
@@ -103,7 +103,7 @@ public class gxb extends FrameLayout implements h0c {
         }
         xxaVar2.setGravity(i5);
         xxaVar2.setImportantForAccessibility(2);
-        addView(xxaVar2, n6f.c(-1.0f, -2));
+        addView(xxaVar2, o6f.c(-1.0f, -2));
         jo joVar = new jo(context, false, true, true);
         this.c = joVar;
         if (z) {
@@ -172,7 +172,7 @@ public class gxb extends FrameLayout implements h0c {
             int i12 = p0c.H6;
             int i13 = p0c.X5;
             r3.d(i11, i12, i13, i13);
-            addView(this.f, n6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+            addView(this.f, o6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         }
         setFocusable(true);
     }
@@ -545,7 +545,7 @@ public class gxb extends FrameLayout implements h0c {
             } else {
                 i3 = 5;
             }
-            addView(r112, n6f.d(37, 20.0f, i3 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+            addView(r112, o6f.d(37, 20.0f, i3 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         }
         Switch r113 = this.f;
         if (r113 != null) {

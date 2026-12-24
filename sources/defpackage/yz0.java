@@ -14,7 +14,7 @@ public final class yz0 implements j18 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         this.a = j;
         this.b = j + i;
     }
@@ -104,7 +104,7 @@ public final class yz0 implements j18 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         return new zd0((bo4) this.c, this.a, (byte) 1);
     }
 

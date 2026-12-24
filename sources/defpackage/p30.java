@@ -178,11 +178,11 @@ public final class p30 extends ry0 implements tw7, mt3 {
         r1c.l(e30Var, 6, p0c.yj, k0cVar);
         e30Var.setOccupyStatusBar(true);
         s6 w = e30Var.w();
-        w.setLayoutParams(n6f.e(-1, -1, 119));
+        w.setLayoutParams(o6f.e(-1, -1, 119));
         View view = new View(activity);
         this.h1 = view;
         r1c.h(p0c.b5, k0cVar, view);
-        e30Var.addView(view, 0, n6f.e(-1, -1, 119));
+        e30Var.addView(view, 0, o6f.e(-1, -1, 119));
         view.setAlpha(0.0f);
         e30Var.setAlpha(0.0f);
         e30Var.setActionBarMenuOnItemClick(new u8(this, (byte) 3));
@@ -197,19 +197,19 @@ public final class p30 extends ry0 implements tw7, mt3 {
         this.t1 = s20Var;
         f30 f30Var = new f30(this, activity);
         this.x1 = f30Var;
-        s20Var.addView(f30Var, n6f.d(44, 44.0f, 53, 0.0f, 20.0f, 20.0f, 0.0f));
+        s20Var.addView(f30Var, o6f.d(44, 44.0f, 53, 0.0f, 20.0f, 20.0f, 0.0f));
         g30 g30Var = new g30(this, activity, activity, (byte) 0);
         this.y1 = g30Var;
-        s20Var.addView(g30Var, n6f.d(-1, -2.0f, 51, 20.0f, 20.0f, 20.0f, 0.0f));
+        s20Var.addView(g30Var, o6f.d(-1, -2.0f, 51, 20.0f, 20.0f, 20.0f, 0.0f));
         g30 g30Var2 = new g30(this, activity, activity, (byte) 1);
         this.B1 = g30Var2;
-        s20Var.addView(g30Var2, n6f.d(-1, -2.0f, 51, 14.0f, 47.0f, 20.0f, 0.0f));
+        s20Var.addView(g30Var2, o6f.d(-1, -2.0f, 51, 14.0f, 47.0f, 20.0f, 0.0f));
         h30 h30Var = new h30(this, activity, k0cVar);
         this.I1 = h30Var;
         h30Var.setLineWidth(4);
         h30Var.setDelegate(new vx9(this, (byte) 8));
         h30Var.setReportChanges(true);
-        s20Var.addView(h30Var, n6f.d(-1, 44.0f, 51, 5.0f, 67.0f, 5.0f, 0.0f));
+        s20Var.addView(h30Var, o6f.d(-1, 44.0f, 51, 5.0f, 67.0f, 5.0f, 0.0f));
         l1b l1bVar = new l1b(new to4(0.0f));
         m1b m1bVar = new m1b();
         m1bVar.b(750.0f);
@@ -222,7 +222,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         sb6Var.setVisibility(4);
         r1c.h(p0c.Cj, k0cVar, sb6Var);
         sb6Var.setProgressColor(p0c.u0(p0c.Ej, this.H0));
-        s20Var.addView(sb6Var, n6f.d(-1, 2.0f, 51, 21.0f, 90.0f, 21.0f, 0.0f));
+        s20Var.addView(sb6Var, o6f.d(-1, 2.0f, 51, 21.0f, 90.0f, 21.0f, 0.0f));
         xxa xxaVar = new xxa(activity);
         this.J1 = xxaVar;
         xxaVar.setTextSize(12);
@@ -230,14 +230,14 @@ public final class p30 extends ry0 implements tw7, mt3 {
         int i7 = p0c.Bj;
         r1c.W(xxaVar, i7, k0cVar);
         xxaVar.setImportantForAccessibility(2);
-        s20Var.addView(xxaVar, n6f.d(100, -2.0f, 51, 20.0f, 98.0f, 0.0f, 0.0f));
+        s20Var.addView(xxaVar, o6f.d(100, -2.0f, 51, 20.0f, 98.0f, 0.0f, 0.0f));
         TextView textView = new TextView(activity);
         this.P1 = textView;
         textView.setTextSize(1, 12.0f);
         r1c.X(textView, i7, k0cVar);
         textView.setGravity(17);
         textView.setImportantForAccessibility(2);
-        s20Var.addView(textView, n6f.d(-2, -2.0f, 53, 0.0f, 96.0f, 20.0f, 0.0f));
+        s20Var.addView(textView, o6f.d(-2, -2.0f, 53, 0.0f, 96.0f, 20.0f, 0.0f));
         t7 t7Var = new t7(activity, null, 0, p0c.u0(i7, this.H0), false, k0cVar);
         this.K1 = t7Var;
         t7Var.setLongClickEnabled(false);
@@ -266,12 +266,12 @@ public final class p30 extends ry0 implements tw7, mt3 {
         t7Var.setAdditionalXOffset(bm.M(8.0f));
         t7Var.setAdditionalYOffset(-bm.M(400.0f));
         t7Var.setShowedFromBottom(true);
-        s20Var.addView(t7Var, n6f.d(36, 36.0f, 53, 0.0f, 86.0f, 20.0f, 0.0f));
+        s20Var.addView(t7Var, o6f.d(36, 36.0f, 53, 0.0f, 86.0f, 20.0f, 0.0f));
         t7Var.setOnClickListener(new t(this, fArr, (byte) 19));
         t7Var.setOnLongClickListener(new v0(this, k0cVar, (byte) 1));
         R0(false);
         s20 s20Var2 = new s20(this, activity, (byte) 0);
-        s20Var.addView(s20Var2, n6f.d(-1, 66.0f, 51, 0.0f, 111.0f, 0.0f, 0.0f));
+        s20Var.addView(s20Var2, o6f.d(-1, 66.0f, 51, 0.0f, 111.0f, 0.0f, 0.0f));
         t7 t7Var2 = new t7(activity, null, 0, 0, false, k0cVar);
         this.Q1 = t7Var2;
         viewArr[0] = t7Var2;
@@ -283,7 +283,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         n1c M = r1c.M(i8);
         t7Var2.setBackground(d0);
         r1c.j(t7Var2, d0, null, M, k0cVar);
-        s20Var2.addView(t7Var2, n6f.e(48, 48, 51));
+        s20Var2.addView(t7Var2, o6f.e(48, 48, 51));
         t7Var2.setOnClickListener(new View.OnClickListener(this) {
             public final p30 b;
 
@@ -327,7 +327,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
                                 c8Var.k(wi6.M0(2131743066, null), 2131231924, null);
                                 p30Var.E1.setOnClickListener(new t(p30Var, J, (byte) 20));
                                 bm.F2(w20Var);
-                                p30Var.E1.addView(w20Var, 0, n6f.c(-1.0f, -1));
+                                p30Var.E1.addView(w20Var, 0, o6f.c(-1.0f, -1));
                                 p30Var.updateColors();
                             }
                             J.m(2131232122, new k20(p30Var, J, (byte) 3), wi6.M0(2131746237, null), p30Var.E0(), true);
@@ -363,7 +363,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         n1c M2 = r1c.M(i8);
         u20Var.setBackground(d02);
         r1c.j(u20Var, d02, null, M2, k0cVar);
-        s20Var2.addView(u20Var, n6f.e(48, 48, 51));
+        s20Var2.addView(u20Var, o6f.e(48, 48, 51));
         u20Var.setContentDescription(wi6.M0(2131754795, null));
         ImageView imageView = new ImageView(activity);
         this.V1 = imageView;
@@ -378,7 +378,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         n1c M3 = r1c.M(i8);
         imageView.setBackground(d03);
         r1c.j(imageView, d03, null, M3, k0cVar);
-        s20Var2.addView(imageView, n6f.e(48, 48, 51));
+        s20Var2.addView(imageView, o6f.e(48, 48, 51));
         imageView.setOnClickListener(new f20((byte) 0));
         v20 v20Var = new v20(this, activity, scaledTouchSlop);
         this.A1 = v20Var;
@@ -393,7 +393,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         n1c M4 = r1c.M(i8);
         v20Var.setBackground(d04);
         r1c.j(v20Var, d04, null, M4, k0cVar);
-        s20Var2.addView(v20Var, n6f.e(48, 48, 51));
+        s20Var2.addView(v20Var, o6f.e(48, 48, 51));
         v20Var.setContentDescription(wi6.M0(2131747847, null));
         t7 t7Var3 = new t7(activity, null, 0, u0, false, k0cVar);
         this.C1 = t7Var3;
@@ -450,7 +450,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
                                 c8Var.k(wi6.M0(2131743066, null), 2131231924, null);
                                 p30Var.E1.setOnClickListener(new t(p30Var, J, (byte) 20));
                                 bm.F2(w20Var);
-                                p30Var.E1.addView(w20Var, 0, n6f.c(-1.0f, -1));
+                                p30Var.E1.addView(w20Var, 0, o6f.c(-1.0f, -1));
                                 p30Var.updateColors();
                             }
                             J.m(2131232122, new k20(p30Var, J, (byte) 3), wi6.M0(2131746237, null), p30Var.E0(), true);
@@ -462,7 +462,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
                 }
             }
         });
-        s20Var2.addView(t7Var3, n6f.e(48, 48, 51));
+        s20Var2.addView(t7Var3, o6f.e(48, 48, 51));
         w20 w20Var = new w20(this, activity, (byte) 0);
         this.F1 = w20Var;
         this.G1 = true;
@@ -485,12 +485,12 @@ public final class p30 extends ry0 implements tw7, mt3 {
         linearLayout.setOrientation(1);
         linearLayout.setGravity(17);
         linearLayout.setVisibility(8);
-        this.b.addView(linearLayout, n6f.c(-1.0f, -1));
+        this.b.addView(linearLayout, o6f.c(-1.0f, -1));
         linearLayout.setOnTouchListener(new s8((byte) 15));
         ImageView imageView2 = new ImageView(activity);
         imageView2.setImageResource(2131232455);
         r1c.s(imageView2, p0c.Q5, k0cVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView2, n6f.o(-2, -2));
+        linearLayout.addView(imageView2, o6f.o(-2, -2));
         TextView textView2 = new TextView(activity);
         this.r1 = textView2;
         int i10 = p0c.R5;
@@ -500,14 +500,14 @@ public final class p30 extends ry0 implements tw7, mt3 {
         textView2.setTypeface(bm.o());
         textView2.setTextSize(1, 17.0f);
         textView2.setPadding(bm.M(40.0f), 0, bm.M(40.0f), 0);
-        linearLayout.addView(textView2, n6f.t(-2, -2, 17, 0, 11, 0, 0));
+        linearLayout.addView(textView2, o6f.t(-2, -2, 17, 0, 11, 0, 0));
         TextView textView3 = new TextView(activity);
         this.s1 = textView3;
         r1c.X(textView3, i10, k0cVar);
         textView3.setGravity(17);
         textView3.setTextSize(1, 15.0f);
         textView3.setPadding(bm.M(40.0f), 0, bm.M(40.0f), 0);
-        linearLayout.addView(textView3, n6f.t(-2, -2, 17, 0, 6, 0, 0));
+        linearLayout.addView(textView3, o6f.t(-2, -2, 17, 0, 6, 0, 0));
         x20 x20Var = new x20(this, activity);
         this.n1 = x20Var;
         x20Var.setClipToPadding(false);
@@ -517,7 +517,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         x20Var.setLayoutManager(cc6Var);
         x20Var.setHorizontalScrollBarEnabled(false);
         x20Var.setVerticalScrollBarEnabled(false);
-        this.b.addView(x20Var, n6f.e(-1, -1, 51));
+        this.b.addView(x20Var, o6f.e(-1, -1, 51));
         o30 o30Var = new o30(this, activity);
         this.p1 = o30Var;
         x20Var.setAdapter(o30Var);
@@ -567,7 +567,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
                 }
             }
         });
-        this.t1.addView(l61Var, n6f.d(-1, 42.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        this.t1.addView(l61Var, o6f.d(-1, 42.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
         l61 l61Var2 = new l61(k0cVar, activity, true);
         l61Var2.setRoundRadius(24);
         l61Var2.e();
@@ -607,7 +607,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
                 }
             }
         });
-        this.t1.addView(l61Var2, n6f.d(-1, 42.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        this.t1.addView(l61Var2, o6f.d(-1, 42.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
         kk7 kk7Var = MediaController.y().R0;
         this.l2 = kk7Var;
         if (kk7Var != null) {
@@ -719,7 +719,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         } else {
             i2 = 0;
         }
-        viewGroup2.addView(s20Var3, n6f.e(-1, i2 + 179, 83));
+        viewGroup2.addView(s20Var3, o6f.e(-1, i2 + 179, 83));
         this.b.addView(this.k1, new FrameLayout.LayoutParams(-1, bm.i1(), 83));
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.t1.getLayoutParams();
         if (!E0() && !this.o2) {
@@ -729,7 +729,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         }
         layoutParams.height = bm.M(i3 + 179);
         ((FrameLayout.LayoutParams) this.k1.getLayoutParams()).bottomMargin = bm.M(179 + ((E0() || this.o2) ? 0 : 0));
-        this.b.addView(this.j1, n6f.c(3.0f, -1));
+        this.b.addView(this.j1, o6f.c(3.0f, -1));
         this.b.addView(this.i1);
         s20 s20Var4 = new s20(this, activity, (byte) 1);
         this.X1 = s20Var4;
@@ -742,7 +742,7 @@ public final class p30 extends ry0 implements tw7, mt3 {
         mf0Var.setRoundRadius(bm.M(8.0f));
         mf0Var.setScaleX(0.9f);
         mf0Var.setScaleY(0.9f);
-        s20Var4.addView(mf0Var, n6f.d(-1, -1.0f, 51, 30.0f, 30.0f, 30.0f, 30.0f));
+        s20Var4.addView(mf0Var, o6f.d(-1, -1.0f, 51, 30.0f, 30.0f, 30.0f, 30.0f));
         W0(false);
         T0();
         if (this.m1 && o30Var.b() == 0) {

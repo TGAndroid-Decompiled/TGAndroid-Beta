@@ -12,7 +12,7 @@ public final class oza {
     public boolean f;
     public Socket g;
 
-    public oza(SocketFactory socketFactory, ua uaVar, int i, kbf kbfVar, SSLSocketFactory sSLSocketFactory) {
+    public oza(SocketFactory socketFactory, ua uaVar, int i, lbf lbfVar, SSLSocketFactory sSLSocketFactory) {
         this.a = socketFactory;
         this.b = uaVar;
         this.c = i;

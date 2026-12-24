@@ -25,17 +25,17 @@ public final class xz5 extends FrameLayout implements h0c {
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         imageView.setImageResource(2131231618);
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, n6f.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         xu2.r(textView, 1, 16.0f);
         r1c.X(textView, p0c.A6, null);
-        addView(textView, n6f.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.s6, null);
-        addView(textView2, n6f.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
     }
 
     @Override

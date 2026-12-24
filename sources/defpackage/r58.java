@@ -60,7 +60,7 @@ public final class r58 extends FrameLayout implements tw7 {
                 }
             }
         });
-        addView(view, n6f.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(view, o6f.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
         ?? imageView = new ImageView(context);
         this.b = imageView;
         imageView.f(2131624138, 24, 24, null);
@@ -101,7 +101,7 @@ public final class r58 extends FrameLayout implements tw7 {
             }
         });
         imageView.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
-        addView((View) imageView, n6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView((View) imageView, o6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setImageResource(2131232413);
@@ -136,7 +136,7 @@ public final class r58 extends FrameLayout implements tw7 {
                 }
             }
         });
-        addView(imageView2, n6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView2, o6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
         ImageView imageView3 = new ImageView(context);
         this.d = imageView3;
         imageView3.setImageResource(2131232056);
@@ -173,7 +173,7 @@ public final class r58 extends FrameLayout implements tw7 {
             }
         });
         imageView3.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
-        addView(imageView3, n6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView3, o6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
         q58 q58Var = new q58(context);
         this.f = q58Var;
         q58Var.setCurrent(true);
@@ -207,7 +207,7 @@ public final class r58 extends FrameLayout implements tw7 {
                 }
             }
         });
-        addView(q58Var, n6f.p(-2, -2, 0.0f, 21));
+        addView(q58Var, o6f.p(-2, -2, 0.0f, 21));
     }
 
     public final void a(int i) {

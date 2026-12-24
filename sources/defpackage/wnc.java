@@ -113,7 +113,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             } else {
                 f14 = 14.0f;
             }
-            addView(textView, n6f.d(-2, 28.0f, i20, f13, 15.0f, f14, 0.0f));
+            addView(textView, o6f.d(-2, 28.0f, i20, f13, 15.0f, f14, 0.0f));
             i3 = (int) Math.ceil((vu8.e(textView, textView.getPaint()) + bm.M(48.0f)) / bm.p);
         } else {
             i3 = 0;
@@ -141,7 +141,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         } else {
             f2 = 0.0f;
         }
-        addView(vc0Var, n6f.d(46, 46.0f, i21, f, 6.0f, f2, 0.0f));
+        addView(vc0Var, o6f.d(46, 46.0f, i21, f, 6.0f, f2, 0.0f));
         setClipChildren(false);
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
@@ -177,7 +177,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         } else {
             i8 = (i2 != 2 ? 0 : 18) + 28 + i3;
         }
-        addView(xxaVar, n6f.d(-1, 20.0f, i22, f15, 10.0f, i8, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, i22, f15, 10.0f, i8, 0.0f));
         this.w = new om(bm.M(20.0f), xxaVar);
         this.x = new om(bm.M(20.0f), xxaVar);
         xxa xxaVar2 = new xxa(context);
@@ -207,7 +207,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         } else {
             i12 = i3 + 28;
         }
-        addView(xxaVar2, n6f.d(-1, 20.0f, i23, f16, 32.0f, i12, 0.0f));
+        addView(xxaVar2, o6f.d(-1, 20.0f, i23, f16, 32.0f, i12, 0.0f));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -233,7 +233,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         } else {
             f4 = 0.0f;
         }
-        addView(imageView, n6f.d(-2, -2.0f, i25, f3, 0.0f, f4, 0.0f));
+        addView(imageView, o6f.d(-2, -2.0f, i25, f3, 0.0f, f4, 0.0f));
         if (i2 == 2) {
             CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
             this.f = checkBoxSquare;
@@ -254,7 +254,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             } else {
                 f12 = 19.0f;
             }
-            addView(checkBoxSquare, n6f.d(18, 18.0f, i26, f11, 0.0f, f12, 0.0f));
+            addView(checkBoxSquare, o6f.d(18, 18.0f, i26, f11, 0.0f, f12, 0.0f));
         } else if (i2 == 1) {
             yi2 yi2Var = new yi2(21, k0cVar, context);
             this.e = yi2Var;
@@ -278,7 +278,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             } else {
                 f8 = 0.0f;
             }
-            addView(yi2Var, n6f.d(24, 24.0f, i27, f7, 36.0f, f8, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, i27, f7, 36.0f, f8, 0.0f));
         } else if (i2 == 3) {
             ImageView imageView2 = new ImageView(context);
             this.h = imageView2;
@@ -303,12 +303,12 @@ public class wnc extends FrameLayout implements tw7, h0c {
             } else {
                 f6 = i + 10;
             }
-            addView(imageView2, n6f.d(24, 24.0f, i28, f5, 0.0f, f6, 0.0f));
+            addView(imageView2, o6f.d(24, 24.0f, i28, f5, 0.0f, f6, 0.0f));
         }
         if (z) {
             TextView textView2 = new TextView(context);
             this.n = textView2;
-            bdf.b(textView2, 0.05f, 1.2f);
+            cdf.b(textView2, 0.05f, 1.2f);
             textView2.setTextSize(1, 14.0f);
             r1c.X(textView2, p0c.di, k0cVar);
             textView2.setImportantForAccessibility(2);
@@ -329,7 +329,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             } else {
                 f10 = 23.0f;
             }
-            addView(textView2, n6f.d(-2, -2.0f, i29, f9, 10.0f, f10, 0.0f));
+            addView(textView2, o6f.d(-2, -2.0f, i29, f9, 10.0f, f10, 0.0f));
         }
         setFocusable(true);
     }
@@ -879,7 +879,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         } else {
             f2 = 30.0f;
         }
-        xxaVar.setLayoutParams(n6f.d(-1, 20.0f, i6, f, 10.0f, f2, 0.0f));
+        xxaVar.setLayoutParams(o6f.d(-1, 20.0f, i6, f, 10.0f, f2, 0.0f));
         xxa xxaVar2 = this.c;
         xxaVar2.setTextSize(13);
         boolean z2 = wi6.a0;
@@ -897,7 +897,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         if (z2) {
             f7 = i + 66;
         }
-        xxaVar2.setLayoutParams(n6f.d(-1, 20.0f, i7, f3, 32.0f, f7, 0.0f));
+        xxaVar2.setLayoutParams(o6f.d(-1, 20.0f, i7, f3, 32.0f, f7, 0.0f));
         int M = bm.M(22.0f);
         vc0 vc0Var = this.a;
         vc0Var.setRoundRadius(M);
@@ -919,7 +919,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         } else {
             f5 = 0.0f;
         }
-        vc0Var.setLayoutParams(n6f.d(44, 44.0f, i8, f4, 6.0f, f5, 0.0f));
+        vc0Var.setLayoutParams(o6f.d(44, 44.0f, i8, f4, 6.0f, f5, 0.0f));
         yi2 yi2Var = this.e;
         if (yi2Var != null) {
             boolean z4 = wi6.a0;
@@ -935,7 +935,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             if (z4) {
                 f8 = i + 37;
             }
-            yi2Var.setLayoutParams(n6f.d(24, 24.0f, i9, f6, 32.0f, f8, 0.0f));
+            yi2Var.setLayoutParams(o6f.d(24, 24.0f, i9, f6, 32.0f, f8, 0.0f));
         }
     }
 
@@ -962,7 +962,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             ImageView imageView2 = new ImageView(getContext());
             this.y = imageView2;
             imageView2.setScaleType(ImageView.ScaleType.CENTER);
-            bdf.a(this.y);
+            cdf.a(this.y);
             this.y.setImageResource(2131231277);
             ImageView imageView3 = this.y;
             int i = p0c.u6;
@@ -989,7 +989,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             } else {
                 f2 = 14.0f;
             }
-            addView(imageView5, n6f.d(30, 30.0f, i4, f, 0.0f, f2, 0.0f));
+            addView(imageView5, o6f.d(30, 30.0f, i4, f, 0.0f, f2, 0.0f));
         }
         this.y.setOnClickListener(onClickListener);
     }

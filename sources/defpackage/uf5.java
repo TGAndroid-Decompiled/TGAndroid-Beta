@@ -250,7 +250,7 @@ public final class uf5 implements View.OnClickListener {
                 HashSet hashSet = new HashSet();
                 HashMap hashMap = new HashMap();
                 String str2 = l21.h;
-                raf.f(str2);
+                saf.f(str2);
                 hashSet.add(GoogleSignInOptions.x);
                 if (hashSet.contains(GoogleSignInOptions.F)) {
                     Scope scope = GoogleSignInOptions.E;

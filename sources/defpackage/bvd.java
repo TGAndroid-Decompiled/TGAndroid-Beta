@@ -7,7 +7,7 @@ public final class bvd {
     public final yj9 b;
 
     public bvd(dxd dxdVar) {
-        raf.h(dxdVar);
+        saf.h(dxdVar);
         this.a = dxdVar;
         this.b = new yj9(Looper.getMainLooper(), (byte) 3);
     }

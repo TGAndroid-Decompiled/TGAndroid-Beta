@@ -9,7 +9,7 @@ public final class q61 extends OutputStream {
     @Override
     public final void write(byte[] bArr, int i, int i2) {
         bArr.getClass();
-        uaf.n(i, i2 + i, bArr.length);
+        vaf.n(i, i2 + i, bArr.length);
     }
 
     @Override

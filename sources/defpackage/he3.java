@@ -11,7 +11,7 @@ public final class he3 extends k84 implements Executor {
         if (64 >= i) {
             i = 64;
         }
-        d = tmcVar.f(jef.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+        d = tmcVar.f(kef.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override

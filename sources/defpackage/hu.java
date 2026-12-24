@@ -172,8 +172,8 @@ public final class hu implements Runnable {
                         dj2Var.setOnClickListener(new le(dj2Var, (byte) 1));
                         LinearLayout linearLayout = new LinearLayout(context);
                         linearLayout.setOrientation(1);
-                        linearLayout.addView(m52Var, n6f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
-                        linearLayout.addView(dj2Var, n6f.t(-1, -2, 83, 8, 0, 8, 0));
+                        linearLayout.addView(m52Var, o6f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
+                        linearLayout.addView(dj2Var, o6f.t(-1, -2, 83, 8, 0, 8, 0));
                         deVar.H = (byte) 6;
                         alertDialog$Builder.n(linearLayout);
                         deVar.a = bm.M(292.0f);
@@ -221,7 +221,7 @@ public final class hu implements Runnable {
                 dk.I(l92Var.d.k1.getParentActivity(), j, new cq6(l92Var, (byte) 16), l92Var.c);
                 return;
             case 9:
-                bm.g3(new jc2((vu0) obj, phf.b(phf.c(j)), (byte) 12));
+                bm.g3(new jc2((vu0) obj, qhf.b(qhf.c(j)), (byte) 12));
                 return;
             case 10:
                 gr2 gr2Var = (gr2) obj;

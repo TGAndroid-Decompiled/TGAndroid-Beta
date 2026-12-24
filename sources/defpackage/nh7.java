@@ -157,12 +157,12 @@ public final class nh7 implements RequestDelegate {
                 });
                 return;
             default:
-                final aic aicVar = (aic) obj5;
+                final bic bicVar = (bic) obj5;
                 final fc7 fc7Var = (fc7) obj4;
                 final b31 b31Var = (b31) obj3;
                 final xk8 xk8Var = (xk8) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                aicVar.getClass();
+                bicVar.getClass();
                 boolean z = tLObject instanceof TLRPC.TL_messages_translateResult;
                 final String str5 = this.c;
                 final long j2 = this.d;
@@ -178,23 +178,23 @@ public final class nh7 implements RequestDelegate {
                                 b31 b31Var2 = b31Var;
                                 String str6 = str5;
                                 fc7 fc7Var2 = fc7Var;
-                                aic aicVar2 = aicVar;
-                                aicVar2.getClass();
+                                bic bicVar2 = bicVar;
+                                bicVar2.getClass();
                                 switch (b2) {
                                     case 0:
                                         TLRPC.Message message = fc7Var2.k;
                                         message.translatedToLanguage = str6;
                                         message.translatedText = null;
-                                        aicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                        aicVar2.N.remove(b31Var2);
+                                        bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
+                                        bicVar2.N.remove(b31Var2);
                                         bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
                                         return;
                                     default:
                                         TLRPC.Message message2 = fc7Var2.k;
                                         message2.translatedToLanguage = str6;
                                         message2.translatedText = null;
-                                        aicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                        aicVar2.N.remove(b31Var2);
+                                        bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
+                                        bicVar2.N.remove(b31Var2);
                                         bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
                                         return;
                                 }
@@ -202,7 +202,7 @@ public final class nh7 implements RequestDelegate {
                         });
                         return;
                     } else {
-                        bm.g3(new wj3(aicVar, fc7Var, str5, tL_textWithEntities, arrayList.get(0), b31Var, xk8Var, j2));
+                        bm.g3(new wj3(bicVar, fc7Var, str5, tL_textWithEntities, arrayList.get(0), b31Var, xk8Var, j2));
                         return;
                     }
                 }
@@ -215,23 +215,23 @@ public final class nh7 implements RequestDelegate {
                         b31 b31Var2 = b31Var;
                         String str6 = str5;
                         fc7 fc7Var2 = fc7Var;
-                        aic aicVar2 = aicVar;
-                        aicVar2.getClass();
+                        bic bicVar2 = bicVar;
+                        bicVar2.getClass();
                         switch (b2) {
                             case 0:
                                 TLRPC.Message message = fc7Var2.k;
                                 message.translatedToLanguage = str6;
                                 message.translatedText = null;
-                                aicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                aicVar2.N.remove(b31Var2);
+                                bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
+                                bicVar2.N.remove(b31Var2);
                                 bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
                                 return;
                             default:
                                 TLRPC.Message message2 = fc7Var2.k;
                                 message2.translatedToLanguage = str6;
                                 message2.translatedText = null;
-                                aicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                aicVar2.N.remove(b31Var2);
+                                bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
+                                bicVar2.N.remove(b31Var2);
                                 bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
                                 return;
                         }
@@ -261,8 +261,8 @@ public final class nh7 implements RequestDelegate {
         this.d = j;
     }
 
-    public nh7(aic aicVar, fc7 fc7Var, String str, b31 b31Var, xk8 xk8Var, long j, TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.b = aicVar;
+    public nh7(bic bicVar, fc7 fc7Var, String str, b31 b31Var, xk8 xk8Var, long j, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.b = bicVar;
         this.e = fc7Var;
         this.c = str;
         this.f = b31Var;

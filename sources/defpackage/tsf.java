@@ -1,37 +1,41 @@
 package defpackage;
+public final class tsf extends xxf {
+    private static final tsf zzb;
+    private int zzd;
+    private fyf zze;
+    private fyf zzf;
+    private itf zzg;
 
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-public final class tsf {
-    public static void a() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
+    static {
+        tsf tsfVar = new tsf();
+        zzb = tsfVar;
+        xxf.e(tsf.class, tsfVar);
     }
 
-    public static void b(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
+    public tsf() {
+        tzf tzfVar = tzf.d;
+        this.zze = tzfVar;
+        this.zzf = tzfVar;
     }
 
-    public static void c(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void d(int i, Object obj) {
-        String obj2 = obj.toString();
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
-    }
-
-    public static void e(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static void f(String str) {
-        throw new zzsx(str);
-    }
-
-    public static void g(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    @Override
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new tsf();
+            }
+            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", rtf.class, "zzf", fpf.class, "zzg"});
+        }
+        return (byte) 1;
     }
 }

@@ -1048,13 +1048,13 @@ public final class b97 extends ai9 implements tw7 {
                                     frameLayout.a = mf0Var;
                                     mf0Var.setAspectFit(true);
                                     mf0Var.setLayerNum(1);
-                                    frameLayout.addView(mf0Var, n6f.d(66, 66.0f, 1, 0.0f, 5.0f, 0.0f, 0.0f));
+                                    frameLayout.addView(mf0Var, o6f.d(66, 66.0f, 1, 0.0f, 5.0f, 0.0f, 0.0f));
                                     frameLayout.setFocusable(true);
                                     qv8 qv8Var = new qv8(1, null, context);
                                     frameLayout.n = qv8Var;
                                     qv8Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
                                     qv8Var.setImageReceiver(mf0Var.getImageReceiver());
-                                    frameLayout.addView(qv8Var, n6f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+                                    frameLayout.addView(qv8Var, o6f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
                                     textView = frameLayout;
                                 } else {
                                     View i82Var = new i82(context, (byte) 13);
@@ -1104,7 +1104,7 @@ public final class b97 extends ai9 implements tw7 {
                     if (!wi6.a0) {
                         i3 = 3;
                     }
-                    frameLayout2.addView(textView3, n6f.d(-2, -2.0f, i3 | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+                    frameLayout2.addView(textView3, o6f.d(-2, -2.0f, i3 | 16, 14.0f, 0.0f, 14.0f, 0.0f));
                     textView = frameLayout2;
                 }
             } else {

@@ -209,7 +209,7 @@ public abstract class nf6 {
             int intExtra = intent.getIntExtra("level", -1);
             int intExtra2 = intent.getIntExtra("scale", -1);
             if (intExtra >= 0 && intExtra2 > 0) {
-                int b2 = t7f.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+                int b2 = u7f.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
                 l = SystemClock.elapsedRealtime();
                 if (k != b2) {
                     k = b2;

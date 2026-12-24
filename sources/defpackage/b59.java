@@ -669,7 +669,7 @@ public abstract class b59 extends FrameLayout implements tw7 {
         } else {
             f = 0.0f;
         }
-        nwcVar.setAlpha(t7f.a(f, 0.0f, 1.0f) * l);
+        nwcVar.setAlpha(u7f.a(f, 0.0f, 1.0f) * l);
     }
 
     public void setButtonOffset(int i) {

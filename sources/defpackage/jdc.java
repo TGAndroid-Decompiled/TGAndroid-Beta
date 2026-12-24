@@ -28,10 +28,10 @@ public final class jdc extends FrameLayout {
         this.c = new RectF();
         this.d = new gn(this, 0L, 260L, a73.h);
         setWillNotDraw(false);
-        bdf.a(this);
+        cdf.a(this);
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
-        addView(mf0Var, n6f.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
     }
 
     public final void a(boolean r7) {

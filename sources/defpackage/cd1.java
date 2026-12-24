@@ -302,7 +302,7 @@ public final class cd1 implements View.OnClickListener {
                 i8.addView(jm5Var);
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
-                i8.addView(linearLayout, n6f.o(-1, -2));
+                i8.addView(linearLayout, o6f.o(-1, -2));
                 id9[] id9VarArr = new id9[2];
                 int i9 = 0;
                 while (i9 < i2) {
@@ -317,7 +317,7 @@ public final class cd1 implements View.OnClickListener {
                     } else {
                         id9VarArr[i9].b(wi6.M0(2131752188, "ChatHistoryHidden"), wi6.M0(2131752186, "ChatHistoryHiddenInfo2"), false, eb2Var.L0);
                     }
-                    linearLayout.addView(id9VarArr[i9], n6f.o(-1, -2));
+                    linearLayout.addView(id9VarArr[i9], o6f.o(-1, -2));
                     id9VarArr[i9].setOnClickListener(new c0(eb2Var, id9VarArr, mndVar, (byte) 22));
                     i9++;
                     i2 = 2;
@@ -424,7 +424,7 @@ public final class cd1 implements View.OnClickListener {
                                     frameLayout = ((bnb) oyVar4.d).w0;
                                     break;
                             }
-                            frameLayout.addView(so2Var, n6f.c(-1.0f, -1));
+                            frameLayout.addView(so2Var, o6f.c(-1.0f, -1));
                             oy oyVar5 = dp2Var.n1;
                             Objects.requireNonNull(oyVar5);
                             so2Var.setColorListener(new dx(oyVar5, (byte) 7));

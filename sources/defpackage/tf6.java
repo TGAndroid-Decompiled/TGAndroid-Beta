@@ -54,7 +54,7 @@ public final class tf6 extends FrameLayout implements h0c {
         }
         textView.setGravity(i2);
         textView.setText(wi6.N0("LiteBatteryTitle"));
-        linearLayout.addView(textView, n6f.r(-2, -2, 16));
+        linearLayout.addView(textView, o6f.r(-2, -2, 16));
         bj2 bj2Var = new bj2(context, true, false, false);
         bj2Var.w = p0c.Z(bm.M(4.0f), p0c.p1(0.15f, p0c.v0(null, i3, false)));
         this.c = bj2Var;
@@ -62,15 +62,15 @@ public final class tf6 extends FrameLayout implements h0c {
         bj2Var.setPadding(bm.M(5.33f), bm.M(2.0f), bm.M(5.33f), bm.M(2.0f));
         bj2Var.setTextSize(bm.M(12.0f));
         r1c.U(bj2Var, i3, null);
-        linearLayout.addView(bj2Var, n6f.t(-2, 17, 16, 6, 1, 0, 0));
-        addView(linearLayout, n6f.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
+        linearLayout.addView(bj2Var, o6f.t(-2, 17, 16, 6, 1, 0, 0));
+        addView(linearLayout, o6f.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
         q9a q9aVar = new q9a(null, context, true);
         this.h = q9aVar;
         q9aVar.setReportChanges(true);
         q9aVar.setDelegate(new en4(this, (byte) 10));
         q9aVar.setProgress(nf6.c() / 100.0f);
         q9aVar.setImportantForAccessibility(2);
-        addView(q9aVar, n6f.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
+        addView(q9aVar, o6f.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setImportantForAccessibility(4);
         TextView textView2 = new TextView(context);
@@ -80,14 +80,14 @@ public final class tf6 extends FrameLayout implements h0c {
         textView2.setTextColor(p0c.v0(null, i4, false));
         textView2.setGravity(3);
         textView2.setText(wi6.M0(2131748543, null));
-        frameLayout.addView(textView2, n6f.e(-2, -2, 19));
+        frameLayout.addView(textView2, o6f.e(-2, -2, 19));
         bj2 bj2Var2 = new bj2(this, context);
         this.e = bj2Var2;
         bj2Var2.b(0.45f, 240L, a73.h);
         bj2Var2.setGravity(1);
         bj2Var2.setTextSize(bm.M(13.0f));
         r1c.U(bj2Var2, p0c.h6, null);
-        frameLayout.addView(bj2Var2, n6f.e(-2, -2, 17));
+        frameLayout.addView(bj2Var2, o6f.e(-2, -2, 17));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("b");
         this.b = spannableStringBuilder;
         mi0 mi0Var = new mi0();
@@ -102,8 +102,8 @@ public final class tf6 extends FrameLayout implements h0c {
         textView3.setTextColor(p0c.v0(null, i4, false));
         textView3.setGravity(5);
         textView3.setText(wi6.M0(2131748542, null));
-        frameLayout.addView(textView3, n6f.e(-2, -2, 21));
-        addView(frameLayout, n6f.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
+        frameLayout.addView(textView3, o6f.e(-2, -2, 21));
+        addView(frameLayout, o6f.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
         this.n = new rf6(this, (byte) 0);
         a();
     }

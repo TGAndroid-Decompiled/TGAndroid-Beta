@@ -1,5 +1,5 @@
 package defpackage;
-public enum mke implements d7f {
+public enum mke implements e7f {
     CLASSIFICATION_UNKNOWN(0),
     CLASSIFICATION_NONE(1),
     CLASSIFICATION_ALL(2);

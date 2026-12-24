@@ -10,13 +10,13 @@ public final class sne implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        v8f v8fVar = (v8f) obj;
+        w8f w8fVar = (w8f) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, v8fVar.a);
-        n08Var.a(c, v8fVar.b);
-        n08Var.a(d, v8fVar.c);
-        n08Var.a(e, v8fVar.d);
-        n08Var.a(f, v8fVar.e);
-        n08Var.a(g, v8fVar.f);
+        n08Var.a(b, w8fVar.a);
+        n08Var.a(c, w8fVar.b);
+        n08Var.a(d, w8fVar.c);
+        n08Var.a(e, w8fVar.d);
+        n08Var.a(f, w8fVar.e);
+        n08Var.a(g, w8fVar.f);
     }
 }

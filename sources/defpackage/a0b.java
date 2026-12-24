@@ -11,7 +11,7 @@ public final class a0b extends SpannableStringBuilder {
     public a0b(Class cls, CharSequence charSequence) {
         super(charSequence);
         this.b = new ArrayList();
-        waf.a(cls, "watcherClass cannot be null");
+        xaf.a(cls, "watcherClass cannot be null");
         this.a = cls;
     }
 
@@ -285,7 +285,7 @@ public final class a0b extends SpannableStringBuilder {
     public a0b(Class cls, a0b a0bVar, int i, int i2) {
         super(a0bVar, i, i2);
         this.b = new ArrayList();
-        waf.a(cls, "watcherClass cannot be null");
+        xaf.a(cls, "watcherClass cannot be null");
         this.a = cls;
     }
 }

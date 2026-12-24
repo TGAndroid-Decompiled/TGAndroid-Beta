@@ -103,7 +103,7 @@ public abstract class FormatCache<F extends Format> {
             }
             return f;
         }
-        hed.f("pattern must not be null");
+        hed.e("pattern must not be null");
         return null;
     }
 

@@ -220,7 +220,7 @@ public final class z6a extends Drawable {
             }
             float f13 = (d2 * f4) + (d7 * f3) + (d6 * f2);
             float e2 = e(0.5f);
-            if (s7f.a(f12, e, f13, e2) <= this.p * 0.075f) {
+            if (t7f.a(f12, e, f13, e2) <= this.p * 0.075f) {
                 f6 = f4;
                 f7 = 0.0f;
                 f8 = 0.5f;
@@ -247,7 +247,7 @@ public final class z6a extends Drawable {
             float e3 = e(f8);
             float d9 = (d(0.2452f) * f3) + d3;
             float V15 = bm.V1(e(f8), e(0.75f), f3);
-            if (Math.max(s7f.a(d8, V14, d3, e3), s7f.a(d9, V15, d3, e3)) > this.p * 0.075f) {
+            if (Math.max(t7f.a(d8, V14, d3, e3), t7f.a(d9, V15, d3, e3)) > this.p * 0.075f) {
                 this.c.rewind();
                 this.c.moveTo(d8, V14);
                 this.c.lineTo(d3, e3);

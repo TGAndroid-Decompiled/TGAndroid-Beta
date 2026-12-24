@@ -93,7 +93,7 @@ public class Vector<T extends TLObject> extends TLObject {
             TLParseException.doThrowOrLog(inputSerializedData, "StarGift", i, z);
             return null;
         }
-        Vector<Int> vector = new Vector<>(new gic((byte) 10));
+        Vector<Int> vector = new Vector<>(new xhc((byte) 11));
         vector.readParams(inputSerializedData, z);
         return vector;
     }
@@ -103,7 +103,7 @@ public class Vector<T extends TLObject> extends TLObject {
             TLParseException.doThrowOrLog(inputSerializedData, "Vector", i, z);
             return null;
         }
-        Vector<Long> vector = new Vector<>(new gic((byte) 11));
+        Vector<Long> vector = new Vector<>(new xhc((byte) 12));
         vector.readParams(inputSerializedData, z);
         return vector;
     }

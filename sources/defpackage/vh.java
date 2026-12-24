@@ -257,7 +257,7 @@ public final class vh implements vd, al9, qh9, Continuation, ax2, NativeLifecycl
     public final Object then(Task task) {
         Context context = (Context) this.c;
         Intent intent = (Intent) this.d;
-        if (maf.a() && ((Integer) task.getResult()).intValue() == 402) {
+        if (naf.a() && ((Integer) task.getResult()).intValue() == 402) {
             return a57.b(context, intent, this.b).continueWith(new tc((byte) 1), new xu3((byte) 20));
         }
         return task;

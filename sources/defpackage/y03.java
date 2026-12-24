@@ -120,8 +120,8 @@ public final class y03 extends e {
             i2 = 2;
         }
         bi9Var2.setVerticalScrollbarPosition(i2);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         this.a.setOnItemClickListener(new u(this, (byte) 17));
         this.a.setOnScrollListener(new zq2(this, (byte) 3));
         return this.fragmentView;

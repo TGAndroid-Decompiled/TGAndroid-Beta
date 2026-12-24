@@ -1621,7 +1621,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
         this.D1 = si8Var;
         si8Var.setVisibility(8);
         this.D1.a();
-        this.f0.addView(this.D1, this.f0.indexOfChild(this.Y7) - 1, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+        this.f0.addView(this.D1, this.f0.indexOfChild(this.Y7) - 1, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
         this.D1.setDelegate(new dl8(this));
     }
 
@@ -1805,7 +1805,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
         if (indexOfChild < 0) {
             indexOfChild = this.f0.getChildCount();
         }
-        this.f0.addView(this.O1, indexOfChild, n6f.c(-1.0f, -1));
+        this.f0.addView(this.O1, indexOfChild, o6f.c(-1.0f, -1));
         this.P1 = false;
     }
 
@@ -2340,7 +2340,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             qm0 c = this.Z.c(sm8Var.D0, null, false);
             c.q(v7e.i(this.w2));
             sm8Var.setBlurredBackgroundDrawableForTools(c);
-            this.f0.addView(this.M1.getView(), n6f.c(-1.0f, -1));
+            this.f0.addView(this.M1.getView(), o6f.c(-1.0f, -1));
             this.M1.setOnDoneButtonClickedListener(new gk8(this, (byte) 12));
             this.M1.getCancelView().setOnClickListener(new hk8(this, (byte) 9));
             this.M1.q0(bm.M(126.0f));
@@ -2495,14 +2495,14 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
     public final void I() {
         wn8 wn8Var = new wn8(this.f0.getContext(), this);
         this.i3 = wn8Var;
-        this.f0.addView(wn8Var, n6f.e(-1, 48, 83));
+        this.f0.addView(wn8Var, o6f.e(-1, 48, 83));
         hm8 hm8Var = new hm8(this, (byte) 0);
         im8 im8Var = new im8(this, hm8Var);
         wb wbVar = new wb((byte) 27, this.f0.getContext(), this);
         this.r3 = wbVar;
         wbVar.setAccessibilityDelegate(im8Var);
         this.r3.setImportantForAccessibility(1);
-        this.i3.addView(this.r3, n6f.c(-1.0f, -1));
+        this.i3.addView(this.r3, o6f.c(-1.0f, -1));
         mtc mtcVar = new mtc(this.r3);
         this.q3 = mtcVar;
         mtcVar.z = bm.M(2.0f);
@@ -2516,14 +2516,14 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
         km8 km8Var = new km8(this, this.f0.getContext(), new nk8(this));
         this.s3 = km8Var;
         km8Var.setAlpha(0.0f);
-        this.f0.addView(this.s3, n6f.d(-2, -2.0f, 83, 0.0f, 0.0f, 0.0f, 58.0f));
+        this.f0.addView(this.s3, o6f.d(-2, -2.0f, 83, 0.0f, 0.0f, 0.0f, 58.0f));
         xxa xxaVar = new xxa(this.f0.getContext());
         this.o3 = xxaVar;
         xxaVar.setTextColor(-1);
         this.o3.setGravity(53);
         this.o3.setTextSize(14);
         this.o3.setImportantForAccessibility(2);
-        this.i3.addView(this.o3, n6f.d(-2, -2.0f, 53, 0.0f, 15.0f, 12.0f, 0.0f));
+        this.i3.addView(this.o3, o6f.d(-2, -2.0f, 53, 0.0f, 15.0f, 12.0f, 0.0f));
         ImageView imageView = new ImageView(this.f0.getContext());
         this.p3 = imageView;
         imageView.setImageResource(2131232266);
@@ -2531,7 +2531,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
         this.p3.setScaleType(ImageView.ScaleType.CENTER);
         this.p3.setBackground(p0c.d0(1090519039, 1, -1));
         this.p3.setVisibility(4);
-        this.i3.addView(this.p3, n6f.e(48, 48, 53));
+        this.i3.addView(this.p3, o6f.e(48, 48, 53));
         this.p3.setOnClickListener(new wk8(this, (byte) 6));
     }
 
@@ -2627,7 +2627,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.z2 = om8Var;
             om8Var.setWillNotDraw(false);
             this.z2.setVisibility(4);
-            this.f0.addView(this.z2, 0, n6f.e(-1, -1, 17));
+            this.f0.addView(this.z2, 0, o6f.e(-1, -1, 17));
             this.E2 = false;
             if (this.g7.isEmpty()) {
                 if (this.b && this.T2 == null) {
@@ -2670,22 +2670,22 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
                 textureView.setPivotX(0.0f);
                 this.C2.setPivotY(0.0f);
                 this.C2.setOpaque(false);
-                this.z2.addView(this.C2, n6f.e(-1, -1, 17));
+                this.z2.addView(this.C2, o6f.e(-1, -1, 17));
             } else {
-                this.z2.addView(this.D2, n6f.e(-1, -1, 17));
+                this.z2.addView(this.D2, o6f.e(-1, -1, 17));
             }
             ln8 ln8Var = new ln8(this.E, this);
             this.F2 = ln8Var;
             ln8Var.setPivotX(0.0f);
             this.F2.setPivotY(0.0f);
             this.F2.setScaleType(ImageView.ScaleType.FIT_XY);
-            this.z2.addView(this.F2, n6f.e(-1, -1, 17));
+            this.z2.addView(this.F2, o6f.e(-1, -1, 17));
             if (this.d2 == 1) {
                 View view = new View(this.E);
                 this.A2 = view;
                 view.setBackgroundColor(-1);
                 this.A2.setAlpha(0.0f);
-                this.z2.addView(this.A2, n6f.e(-1, -1, 17));
+                this.z2.addView(this.A2, o6f.e(-1, -1, 17));
             }
         }
     }
@@ -2853,7 +2853,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
                             frameLayout.removeView(this.R1);
                         }
                         this.R1.setMeasureAllChildren(false);
-                        this.Q0.addView(this.R1, n6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 76.0f, 48.0f));
+                        this.Q0.addView(this.R1, o6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 76.0f, 48.0f));
                     }
                 } else {
                     if (this.U1 == null) {
@@ -2865,7 +2865,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
                         this.R1.setScrollView(tm8Var);
                         this.a2.setClipChildren(false);
                         this.U1.addView(this.a2, new ViewGroup.LayoutParams(-1, -2));
-                        this.f0.addView(this.U1, n6f.e(-1, -1, 80));
+                        this.f0.addView(this.U1, o6f.e(-1, -1, 80));
                     }
                     if (this.R1.getParent() != this.a2) {
                         this.Q0.removeView(this.R1);
@@ -2878,18 +2878,18 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
                             FrameLayout frameLayout3 = new FrameLayout(this.F);
                             this.S1 = frameLayout3;
                             frameLayout3.setBackground(p0c.X(620756991, 369098751, 8, 8));
-                            bdf.b(this.S1, 0.05f, 1.25f);
+                            cdf.b(this.S1, 0.05f, 1.25f);
                             TextView textView = new TextView(this.F);
                             this.T1 = textView;
                             textView.setTextSize(1, 14.0f);
                             this.T1.setTextColor(-1);
                             this.T1.setTypeface(bm.o());
-                            this.S1.addView(this.T1, n6f.e(-2, -2, 17));
+                            this.S1.addView(this.T1, o6f.e(-2, -2, 17));
                             this.S1.setOnClickListener(new hk8(this, (byte) 4));
                         }
                         bm.F2(this.S1);
                         this.T1.setText(fc7Var.Y0);
-                        this.a2.addView(this.S1, n6f.d(-1, 44.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
+                        this.a2.addView(this.S1, o6f.d(-1, 44.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
                         this.R1.setPadding(0, 0, 0, bm.M(64.0f));
                         this.S1.bringToFront();
                     } else {
@@ -3422,7 +3422,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
                 textView.setTextSize(1, 14.0f);
                 int i4 = -1;
                 textView.setTextColor(-1);
-                this.y0.addView(textView, n6f.o(-1, -2));
+                this.y0.addView(textView, o6f.o(-1, -2));
                 final int i5 = -1;
                 while (i5 < this.G2.Y()) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -3577,7 +3577,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
                 l8 l8Var = new l8(p0c.B8, this.w2, this.F);
                 l8Var.setTag(2131296439, 1);
                 l8Var.setColor(-15198184);
-                this.y0.addView(l8Var, n6f.o(-1, 8));
+                this.y0.addView(l8Var, o6f.o(-1, 8));
             } else {
                 zscVar2 = zscVar;
                 i = T2;
@@ -4217,7 +4217,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             clippingImageView.O = this.j4;
             clippingImageView.L = false;
             clippingImageView.N = false;
-            this.h0.addView(clippingImageView, n6f.c(40.0f, 40));
+            this.h0.addView(clippingImageView, o6f.c(40.0f, 40));
             mn8 mn8Var = new mn8(this, parentActivity, parentActivity);
             this.f0 = mn8Var;
             mn8Var.setFocusable(false);
@@ -4241,7 +4241,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             sm0Var.e(new rwc(this.f0), this.f0);
             this.Z.g = this.b0;
             this.d0 = new en0(this.c0, this.f0);
-            this.h0.addView(this.f0, n6f.e(-1, -1, 51));
+            this.h0.addView(this.f0, o6f.e(-1, -1, 51));
             mn8 mn8Var2 = this.f0;
             nk8 nk8Var = new nk8(this);
             WeakHashMap weakHashMap = cvc.a;
@@ -4259,13 +4259,13 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             y78 y78Var = new y78(this.E);
             this.x4 = y78Var;
             y78Var.setVideoPosition(new nk8(this));
-            this.f0.addView(this.x4, n6f.c(-2.0f, -2));
+            this.f0.addView(this.x4, o6f.c(-2.0f, -2));
             y78 y78Var2 = new y78(this.E);
             this.y4 = y78Var2;
-            this.f0.addView(y78Var2, n6f.c(-2.0f, -2));
+            this.f0.addView(y78Var2, o6f.c(-2.0f, -2));
             y78 y78Var3 = new y78(this.E);
             this.z4 = y78Var3;
-            this.f0.addView(y78Var3, n6f.c(-2.0f, -2));
+            this.f0.addView(y78Var3, o6f.c(-2.0f, -2));
             e30 e30Var = new e30((byte) 2, parentActivity, this);
             this.G = e30Var;
             e30Var.setOverlayTitleAnimation(true);
@@ -4282,11 +4282,11 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.J = null;
             pn8 pn8Var = new pn8(parentActivity);
             this.N = pn8Var;
-            this.G.addView(pn8Var, n6f.e(-1, -1, 119));
-            this.f0.addView(this.G, n6f.c(-2.0f, -1));
+            this.G.addView(pn8Var, o6f.e(-1, -1, 119));
+            this.f0.addView(this.G, o6f.c(-2.0f, -1));
             on8 on8Var = new on8(parentActivity);
             this.O = on8Var;
-            this.f0.addView(on8Var, n6f.e(-1, -2, 55));
+            this.f0.addView(on8Var, o6f.e(-1, -2, 55));
             this.G.setActionBarMenuOnItemClick(new pl8(this, k0cVar));
             s6 w = this.G.w();
             this.B0 = w;
@@ -4294,7 +4294,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             t7 a = this.B0.a(26, 2131231797);
             this.F0 = a;
             a.setContentDescription(wi6.L0(2131751554));
-            bdf.a(this.F0);
+            cdf.a(this.F0);
             S1(this.F0, false, false);
             t7 a2 = this.B0.a(11, 2131232231);
             this.E0 = a2;
@@ -4324,7 +4324,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.s0.setTextColor(-1);
             this.s0.setLabel(wi6.L0(2131743061));
             this.s0.setOnValueChange(new ok8(this, (byte) 1));
-            this.q0.getPopupLayout().a(this.s0, n6f.o(-1, 44));
+            this.q0.getPopupLayout().a(this.s0, o6f.o(-1, 44));
             l8 a5 = this.q0.a(-1);
             this.A0 = a5;
             a5.setColor(-15198184);
@@ -4354,7 +4354,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
                 this.G0 = e3;
                 e3.g(false);
                 this.G0.setSelectorColor(268435455);
-                this.G0.addView(this.H0, 0, n6f.c(-1.0f, -1));
+                this.G0.addView(this.H0, 0, o6f.c(-1.0f, -1));
             }
             this.q0.I(-115203550);
             this.q0.setOnMenuDismiss(new mk8(this, (byte) 9));
@@ -4391,11 +4391,11 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             int i3 = (wi6.a0 ? 3 : 5) | 16;
             ImageView rightIcon = this.p7.getRightIcon();
             boolean z2 = wi6.a0;
-            rightIcon.setLayoutParams(n6f.d(40, 40.0f, i3, z2 ? 4.0f : 0.0f, 0.0f, z2 ? 0.0f : 4.0f, 0.0f));
+            rightIcon.setLayoutParams(o6f.d(40, 40.0f, i3, z2 ? 4.0f : 0.0f, 0.0f, z2 ? 0.0f : 4.0f, 0.0f));
             View view = new View(this.F);
             view.setBackgroundColor(536870911);
             boolean z3 = wi6.a0;
-            FrameLayout.LayoutParams d = n6f.d(-1, 28.0f, i3, z3 ? 52.0f : 0.0f, 0.0f, z3 ? 0.0f : 52.0f, 0.0f);
+            FrameLayout.LayoutParams d = o6f.d(-1, 28.0f, i3, z3 ? 52.0f : 0.0f, 0.0f, z3 ? 0.0f : 52.0f, 0.0f);
             d.width = 1;
             view.setLayoutParams(d);
             this.p7.addView(view);
@@ -4439,18 +4439,18 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             b6 b6Var = new b6(this.F, (byte) 24);
             this.j0 = b6Var;
             b6Var.setBackgroundColor(2130706432);
-            this.f0.addView(this.j0, n6f.e(-1, 48, 83));
+            this.f0.addView(this.j0, o6f.e(-1, 48, 83));
             View view3 = new View(this.F);
             this.k0 = view3;
             view3.setBackgroundColor(this.d2 == 11 ? -16777216 : 2130706432);
-            this.h0.addView(this.k0, n6f.a(-1.0f, this.l0 / bm.p, 87));
+            this.h0.addView(this.k0, o6f.a(-1.0f, this.l0 / bm.p, 87));
             this.w1[0] = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{838860800, 0});
             this.w1[0].setShape(0);
             this.w1[1] = new GradientDrawable(GradientDrawable.Orientation.RIGHT_LEFT, new int[]{838860800, 0});
             this.w1[1].setShape(0);
             tk5 tk5Var = new tk5(this.F, bm.M(10.0f));
             this.m1 = tk5Var;
-            this.f0.addView(tk5Var, n6f.e(-1, 68, 83));
+            this.f0.addView(tk5Var, o6f.e(-1, 68, 83));
             this.m1.setDelegate(new sl8(this));
             for (int i6 = 0; i6 < 3; i6++) {
                 this.y3[i6] = new ImageView(this.E);
@@ -4460,7 +4460,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
                 this.y3[i6].setBackground(p0c.d0(1090519039, 1, -1));
                 this.y3[i6].setVisibility(4);
                 this.y3[i6].setAlpha(1.0f);
-                this.f0.addView(this.y3[i6], n6f.c(48.0f, 48));
+                this.f0.addView(this.y3[i6], o6f.c(48.0f, 48));
                 this.y3[i6].setOnClickListener(new wk8(this, (byte) 8));
             }
             this.R = new tl8(null, new n83(), (byte) 0);
@@ -4483,14 +4483,14 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.Y0.setBackgroundResource(2131231011);
             this.Y0.setVisibility(4);
             this.Y0.setAlpha(0.0f);
-            this.f0.addView(this.Y0, n6f.e(64, 64, 17));
+            this.f0.addView(this.Y0, o6f.e(64, 64, 17));
             I();
             RadialProgressView radialProgressView = new RadialProgressView(this.E, k0cVar);
             this.X7 = radialProgressView;
             radialProgressView.setProgressColor(-1);
             this.X7.setBackgroundResource(2131231011);
             this.X7.setVisibility(4);
-            this.f0.addView(this.X7, n6f.e(54, 54, 17));
+            this.f0.addView(this.X7, o6f.e(54, 54, 17));
             qc2 qc2Var = new qc2(this.E, (byte) 3);
             this.W7 = qc2Var;
             qc2Var.setBackgroundColor(2130706432);
@@ -4499,7 +4499,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             ((TextView) this.W7.b).setText(wi6.M0(2131751310, "Done").toUpperCase());
             int i10 = p0c.ig;
             r1c.X((TextView) this.W7.b, i10, k0cVar);
-            this.f0.addView(this.W7, n6f.e(-1, 48, 83));
+            this.f0.addView(this.W7, o6f.e(-1, 48, 83));
             ((TextView) this.W7.d).setOnClickListener(new hk8(this, (byte) 2));
             ((TextView) this.W7.b).setOnClickListener(new hk8(this, (byte) 3));
             jsc jscVar = new jsc(false);
@@ -4513,11 +4513,11 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             sn8Var.setTranslationY(bm.M(120.0f));
             this.V7.setVisibility(4);
             this.V7.setBackgroundColor(2130706432);
-            this.f0.addView(this.V7, n6f.d(-1, 70.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
+            this.f0.addView(this.V7, o6f.d(-1, 70.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
             new Paint().setColor(2130706432);
             qp0 qp0Var = new qp0(this, this.F);
             this.Q0 = qp0Var;
-            this.f0.addView(qp0Var, n6f.e(-1, -2, 83));
+            this.f0.addView(qp0Var, o6f.e(-1, -2, 83));
             TextView textView = new TextView(this.f0.getContext());
             this.m0 = textView;
             textView.setTextSize(1, 15.0f);
@@ -4529,7 +4529,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             textView2.setEllipsize(truncateAt);
             this.m0.setTextColor(-1);
             this.m0.setGravity(3);
-            this.Q0.addView(this.m0, n6f.d(-1, -2.0f, 51, 20.0f, 23.0f, 84.0f, 0.0f));
+            this.Q0.addView(this.m0, o6f.d(-1, -2.0f, 51, 20.0f, 23.0f, 84.0f, 0.0f));
             TextView textView3 = new TextView(this.f0.getContext());
             this.n0 = textView3;
             textView3.setTextSize(1, 14.0f);
@@ -4538,7 +4538,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.n0.setEllipsize(truncateAt);
             this.n0.setTextColor(-1);
             this.n0.setGravity(3);
-            this.Q0.addView(this.n0, n6f.d(-1, -2.0f, 51, 20.0f, 46.0f, 84.0f, 0.0f));
+            this.Q0.addView(this.n0, o6f.d(-1, -2.0f, 51, 20.0f, 46.0f, 84.0f, 0.0f));
             TextView textView4 = new TextView(this.f0.getContext());
             this.o0 = textView4;
             int i11 = p0c.xi;
@@ -4555,7 +4555,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.o0.setTypeface(bm.o());
             this.o0.setOnClickListener(new hk8(this, (byte) 7));
             this.o0.setVisibility(8);
-            this.Q0.addView(this.o0, n6f.d(-1, 48.0f, 51, 20.0f, 0.0f, 20.0f, 64.0f));
+            this.Q0.addView(this.o0, o6f.d(-1, 48.0f, 51, 20.0f, 0.0f, 20.0f, 64.0f));
             vl8 vl8Var = new vl8(this.E, this);
             this.Z7 = vl8Var;
             vl8Var.setTimeHintContainer(this.f0);
@@ -4563,9 +4563,9 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             FrameLayout frameLayout = new FrameLayout(this.E);
             this.Y7 = frameLayout;
             frameLayout.setClipChildren(false);
-            this.Y7.addView(this.Z7, n6f.e(-1, 54, 83));
+            this.Y7.addView(this.Z7, o6f.e(-1, 54, 83));
             n2(false, false);
-            this.f0.addView(this.Y7, n6f.d(-1, 54.0f, 83, 0.0f, 8.0f, 0.0f, 0.0f));
+            this.f0.addView(this.Y7, o6f.d(-1, 54.0f, 83, 0.0f, 8.0f, 0.0f, 0.0f));
             t7 t7Var = this.F0;
             if (t7Var != null) {
                 qm0 a8 = this.Z.a(t7Var);
@@ -4579,20 +4579,20 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             qm0 a9 = this.Z.a(mw3Var);
             a9.q(v7e.i(k0cVar));
             mw3Var.setBlurredBackgroundDrawable(a9);
-            bdf.a(this.h1);
+            cdf.a(this.h1);
             this.h1.setOnClickListener(new hk8(this, (byte) 8));
-            this.f0.addView(this.h1, n6f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 0.0f));
+            this.f0.addView(this.h1, o6f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 0.0f));
             xn8 xn8Var = new xn8(this.E, k0cVar, this.c0);
             this.p5 = xn8Var;
             mw3 mw3Var2 = xn8Var.c;
             qm0 a10 = this.Z.a(mw3Var2);
             a10.q(v7e.i(k0cVar));
             mw3Var2.setBlurredBackgroundDrawable(a10);
-            bdf.a(this.p5.c);
+            cdf.a(this.p5.c);
             this.p5.setVisibility(8);
             this.p5.setAlpha(0.0f);
             this.p5.setOnClose(new gk8(this, (byte) 13));
-            this.f0.addView(this.p5, n6f.e(-1, -1, 119));
+            this.f0.addView(this.p5, o6f.e(-1, -1, 119));
             this.p5.b.setOnClickListener(new hk8(this, (byte) 10));
             this.p5.setOnGalleryImage(new mk8(this, (byte) 4));
             e7 e7Var = new e7((byte) 3, this.E, this);
@@ -4610,13 +4610,13 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             a11.r(bm.M(4.0f));
             a11.s(bm.M(16.0f));
             e7Var3.setBackground(a11);
-            bdf.a(this.f1);
-            this.f0.addView(this.f1, n6f.d(40, 40.0f, 83, 8.0f, 0.0f, 0.0f, -4.0f));
+            cdf.a(this.f1);
+            this.f0.addView(this.f1, o6f.d(40, 40.0f, 83, 8.0f, 0.0f, 0.0f, -4.0f));
             this.f1.setOnClickListener(new hk8(this, (byte) 11));
             ah6 ah6Var = new ah6(this.f0.getContext());
             this.g1 = ah6Var;
             ah6Var.setOnClickListener(new hk8(this, (byte) 12));
-            this.f0.addView(this.g1, n6f.d(45, 45.0f, 83, 8.0f, 0.0f, 0.0f, -4.0f));
+            this.f0.addView(this.g1, o6f.d(45, 45.0f, 83, 8.0f, 0.0f, 0.0f, -4.0f));
             Context context = this.f0.getContext();
             z zVar2 = this.h0;
             mn8 mn8Var4 = this.f0;
@@ -4641,12 +4641,12 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             am8 am8Var = new am8(this, this.F);
             this.r5 = am8Var;
             am8Var.setVisibility(8);
-            this.f0.addView(this.r5, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.f0.addView(this.r5, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
             gfb gfbVar2 = new gfb(this.F, k0cVar);
             this.o5 = gfbVar2;
             gfbVar2.setCurrentAccount(this.U);
             mn8 mn8Var6 = this.f0;
-            mn8Var6.addView(this.o5, mn8Var6.indexOfChild(this.G) - 1, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+            mn8Var6.addView(this.o5, mn8Var6.indexOfChild(this.G) - 1, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
             en8 en8Var = new en8(this);
             this.s5 = en8Var;
             en8Var.setRad(18);
@@ -4654,7 +4654,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.o5.setStickerCutOutBtn(this.s5);
             this.s5.setOnClickListener(new hk8(this, (byte) 15));
             this.s5.setCutOutState(false);
-            this.f0.addView(this.s5, n6f.e(-1, 36, 17));
+            this.f0.addView(this.s5, o6f.e(-1, 36, 17));
             LinearLayout linearLayout2 = new LinearLayout(this.E);
             this.t5 = linearLayout2;
             linearLayout2.setOrientation(0);
@@ -4664,16 +4664,16 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             en8Var2.setRad(18);
             this.u5.setEraseState(false);
             this.u5.setOnClickListener(new hk8(this, (byte) 16));
-            this.t5.addView(this.u5, n6f.o(-2, 36));
-            this.t5.addView(new Space(this.E), n6f.o(12, -1));
+            this.t5.addView(this.u5, o6f.o(-2, 36));
+            this.t5.addView(new Space(this.E), o6f.o(12, -1));
             en8 en8Var3 = new en8(this);
             this.v5 = en8Var3;
             en8Var3.s0 = true;
             en8Var3.setRad(18);
             this.v5.setRestoreState(false);
             this.v5.setOnClickListener(new hk8(this, (byte) 17));
-            this.t5.addView(this.v5, n6f.o(-2, 36));
-            this.f0.addView(this.t5, n6f.e(-2, 36, 17));
+            this.t5.addView(this.v5, o6f.o(-2, 36));
+            this.f0.addView(this.t5, o6f.e(-2, 36, 17));
             en8 en8Var4 = new en8(this);
             this.w5 = en8Var4;
             en8Var4.setUndoState(false);
@@ -4681,7 +4681,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             en8 en8Var5 = this.w5;
             en8Var5.s0 = true;
             en8Var5.setOnClickListener(new hk8(this, (byte) 18));
-            this.f0.addView(this.w5, n6f.e(-2, 36, 17));
+            this.f0.addView(this.w5, o6f.e(-2, 36, 17));
             en8 en8Var6 = new en8(this);
             this.x5 = en8Var6;
             en8Var6.setOutlineState(false);
@@ -4689,23 +4689,23 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             en8 en8Var7 = this.x5;
             en8Var7.s0 = true;
             en8Var7.setOnClickListener(new hk8(this, (byte) 19));
-            this.f0.addView(this.x5, n6f.e(-2, 36, 17));
+            this.f0.addView(this.x5, o6f.e(-2, 36, 17));
             g2(false, false);
             l2(false, false);
             bm6 bm6Var = new bm6((byte) 10, this.E, this);
             this.Y1 = bm6Var;
-            bm6Var.addView(this.V1, n6f.e(-1, -1, 83));
-            this.f0.addView(this.Y1, n6f.d(-1, -1.0f, 83, 0.0f, 8.0f, 0.0f, 0.0f));
+            bm6Var.addView(this.V1, o6f.e(-1, -1, 83));
+            this.f0.addView(this.Y1, o6f.d(-1, -1.0f, 83, 0.0f, 8.0f, 0.0f, 0.0f));
             FrameLayout frameLayout2 = new FrameLayout(this.E);
             this.Z1 = frameLayout2;
-            frameLayout2.addView(this.W1, n6f.e(-1, -1, 51));
-            this.f0.addView(this.Z1, n6f.d(-1, -1.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
+            frameLayout2.addView(this.W1, o6f.e(-1, -1, 51));
+            this.f0.addView(this.Z1, o6f.d(-1, -1.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
             FrameLayout frameLayout3 = new FrameLayout(this.E);
             this.R0 = frameLayout3;
-            this.f0.addView(frameLayout3, n6f.d(-1, 120.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.f0.addView(frameLayout3, o6f.d(-1, 120.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
             FrameLayout frameLayout4 = new FrameLayout(this.E);
             this.S0 = frameLayout4;
-            this.f0.addView(frameLayout4, n6f.d(-1, 120.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.f0.addView(frameLayout4, o6f.d(-1, 120.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
             TextView textView6 = new TextView(this.E);
             this.a8 = textView6;
             textView6.setSingleLine(true);
@@ -4714,7 +4714,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.a8.setGravity(1);
             this.a8.setTextSize(1, 14.0f);
             this.a8.setTextColor(-7566196);
-            this.f0.addView(this.a8, n6f.d(-1, -2.0f, 83, 0.0f, 8.0f, 0.0f, 0.0f));
+            this.f0.addView(this.a8, o6f.d(-1, -2.0f, 83, 0.0f, 8.0f, 0.0f, 0.0f));
             xk3 xk3Var = new xk3(this, this.E, k0cVar);
             this.T0 = xk3Var;
             int M = bm.M(52.0f);
@@ -4726,9 +4726,9 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             qm0 a12 = this.Z.a(xk3Var2);
             a12.q(v7e.i(k0cVar));
             xk3Var2.setBlurredBackgroundDrawable(a12);
-            this.f0.addView(this.T0, n6f.d(120, 120.0f, 85, 0.0f, 0.0f, 8.0f, 2.0f));
+            this.f0.addView(this.T0, o6f.d(120, 120.0f, 85, 0.0f, 0.0f, 8.0f, 2.0f));
             this.T0.setContentDescription(wi6.M0(2131745224, "Send"));
-            bdf.a(this.T0);
+            cdf.a(this.T0);
             this.T0.setOnClickListener(new hk8(this, (byte) 20));
             this.T0.setOnLongClickListener(new yt(this, (byte) 10));
             lf5 lf5Var = new lf5(this.E);
@@ -4748,7 +4748,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.U0.setVisibility(8);
             this.U0.b.setOnClickListener(new hk8(this, (byte) 21));
             this.U0.c.setOnClickListener(new hk8(this, (byte) 22));
-            this.f0.addView(this.U0, n6f.e(-1, 56, 80));
+            this.f0.addView(this.U0, o6f.e(-1, 56, 80));
             d1c d1cVar2 = new d1c((byte) 8, this.E, this);
             this.I0 = d1cVar2;
             d1cVar2.setOrientation(0);
@@ -4759,7 +4759,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             a15.r(bm.M(2.0f));
             a15.s(bm.M(22.0f));
             d1cVar3.setBackground(a15);
-            this.Q0.addView(this.I0, n6f.d(-2, 48.0f, 81, 0.0f, 3.0f, 63.0f, 0.0f));
+            this.Q0.addView(this.I0, o6f.d(-2, 48.0f, 81, 0.0f, 3.0f, 63.0f, 0.0f));
             ImageView imageView = new ImageView(this.E);
             this.a1 = imageView;
             imageView.setScaleType(scaleType);
@@ -4768,7 +4768,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             int M3 = bm.M(4.0f);
             int M4 = bm.M(6.0f);
             imageView2.setBackground(p0c.U(bm.M(22.0f), 285212671, M3, M4, M3, M4));
-            this.I0.addView(this.a1, n6f.o(48, 48));
+            this.I0.addView(this.a1, o6f.o(48, 48));
             this.a1.setOnClickListener(new hk8(this, (byte) 23));
             this.a1.setContentDescription(wi6.M0(2131751654, "CropImage"));
             ImageView imageView3 = new ImageView(this.E);
@@ -4779,7 +4779,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             int M5 = bm.M(4.0f);
             int M6 = bm.M(6.0f);
             imageView4.setBackground(p0c.U(bm.M(22.0f), 285212671, M5, M6, M5, M6));
-            this.I0.addView(this.c1, n6f.o(48, 48));
+            this.I0.addView(this.c1, o6f.o(48, 48));
             this.c1.setOnClickListener(new hk8(this, (byte) 24));
             this.c1.setContentDescription(wi6.M0(2131754778, "AccDescrRotate"));
             ImageView imageView5 = new ImageView(this.E);
@@ -4790,7 +4790,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             int M7 = bm.M(4.0f);
             int M8 = bm.M(6.0f);
             imageView6.setBackground(p0c.U(bm.M(22.0f), 285212671, M7, M8, M7, M8));
-            this.I0.addView(this.b1, n6f.o(48, 48));
+            this.I0.addView(this.b1, o6f.o(48, 48));
             this.b1.setOnClickListener(new hk8(this, (byte) 25));
             this.b1.setContentDescription(wi6.M0(2131754835, "AccDescrMirror"));
             ImageView imageView7 = new ImageView(this.E);
@@ -4801,7 +4801,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             int M9 = bm.M(4.0f);
             int M10 = bm.M(6.0f);
             imageView8.setBackground(p0c.U(bm.M(22.0f), 285212671, M9, M10, M9, M10));
-            this.I0.addView(this.Z0, n6f.o(48, 48));
+            this.I0.addView(this.Z0, o6f.o(48, 48));
             this.Z0.setOnClickListener(new hk8(this, (byte) 26));
             this.Z0.setContentDescription(wi6.M0(2131754805, "AccDescrPhotoEditor"));
             zrc zrcVar = new zrc(this.E);
@@ -4814,7 +4814,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.f8 = F1();
             this.k1.a(Math.min(this.l8, this.m8), this.r8 && this.g8 > 1, this.r);
             this.k1.setContentDescription(wi6.M0(2131754730, "AccDescrVideoQuality"));
-            this.I0.addView(this.k1, n6f.o(48, 48));
+            this.I0.addView(this.k1, o6f.o(48, 48));
             this.k1.setOnClickListener(new sy5(this, parentActivity, (byte) 25));
             ImageView imageView9 = new ImageView(this.E);
             this.d1 = imageView9;
@@ -4824,7 +4824,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             int M13 = bm.M(4.0f);
             int M14 = bm.M(6.0f);
             imageView10.setBackground(p0c.U(bm.M(22.0f), 285212671, M13, M14, M13, M14));
-            this.I0.addView(this.d1, n6f.o(48, 48));
+            this.I0.addView(this.d1, o6f.o(48, 48));
             this.d1.setOnClickListener(new hk8(this, (byte) 27));
             this.d1.setContentDescription(wi6.M0(2131754806, "AccDescrPhotoAdjust"));
             qc2 qc2Var2 = new qc2(this.F, (byte) 3);
@@ -4832,7 +4832,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             qc2Var2.setBackgroundColor(-872415232);
             this.V0.b();
             this.V0.setVisibility(8);
-            this.f0.addView(this.V0, n6f.e(-1, 48, 83));
+            this.f0.addView(this.V0, o6f.e(-1, 48, 83));
             ((TextView) this.V0.d).setOnClickListener(new hk8(this, (byte) 28));
             ((TextView) this.V0.b).setOnClickListener(new hk8(this, (byte) 29));
             TextView textView7 = new TextView(this.F);
@@ -4846,7 +4846,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.W0.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
             this.W0.setText(wi6.L0(2131751652).toUpperCase());
             this.W0.setTypeface(bm.o());
-            this.V0.addView(this.W0, n6f.e(-2, -1, 49));
+            this.V0.addView(this.W0, o6f.e(-2, -1, 49));
             this.W0.setOnClickListener(new wk8(this, (byte) 0));
             oz4 oz4Var = new oz4(this.f0.getContext(), this);
             this.q6 = oz4Var;
@@ -4878,14 +4878,14 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             this.O0.setCheckOffset(bm.M(1.0f));
             this.O0.c(z0(i10), -1);
             this.O0.setVisibility(8);
-            this.f0.addView(this.O0, n6f.d(34, 34.0f, 53, 0.0f, (rotation == 3 || rotation == 1) ? 61.0f : 71.0f, 11.0f, 0.0f));
+            this.f0.addView(this.O0, o6f.d(34, 34.0f, 53, 0.0f, (rotation == 3 || rotation == 1) ? 61.0f : 71.0f, 11.0f, 0.0f));
             if (!this.s) {
                 ((FrameLayout.LayoutParams) this.O0.getLayoutParams()).topMargin += bm.m;
             }
             this.O0.setOnClickListener(new wk8(this, (byte) 1));
             CounterView counterView = new CounterView(this.E);
             this.P0 = counterView;
-            this.f0.addView(counterView, n6f.d(40, 40.0f, 53, 0.0f, (rotation == 3 || rotation == 1) ? 58.0f : 68.0f, 64.0f, 0.0f));
+            this.f0.addView(counterView, o6f.d(40, 40.0f, 53, 0.0f, (rotation == 3 || rotation == 1) ? 58.0f : 68.0f, 64.0f, 0.0f));
             if (!this.s) {
                 ((FrameLayout.LayoutParams) this.P0.getLayoutParams()).topMargin += bm.m;
             }
@@ -4899,20 +4899,20 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
             o82 o82Var = new o82(this, this.E, (byte) 12);
             this.q1 = o82Var;
             vn8Var2.setAdapter(o82Var);
-            this.f0.addView(this.p1, n6f.e(-1, 103, 51));
+            this.f0.addView(this.p1, o6f.e(-1, 103, 51));
             this.p1.setOnItemClickListener(new wk4(this, (byte) 20));
             UndoView undoView = new UndoView(this.F, null, false, k0cVar);
             this.o1 = undoView;
             undoView.setAdditionalTranslationY(bm.M(112.0f));
             this.o1.h(-115203550, -1);
-            this.f0.addView(this.o1, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            this.f0.addView(this.o1, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
             if (bm.E1()) {
                 View view4 = new View(this.F);
                 this.T3 = view4;
                 view4.setContentDescription(wi6.M0(2131754925, "AccActionPlay"));
                 this.T3.setFocusable(true);
                 this.T3.setOnClickListener(new wk8(this, (byte) 3));
-                this.f0.addView(this.T3, n6f.e(64, 64, 17));
+                this.f0.addView(this.T3, o6f.e(64, 64, 17));
             }
             r1c.R(this.o0, g0c.e(z0(i11), 6.0f), r1c.M(i11), r1c.e(i11), k0cVar);
             r1c.X(this.o0, i12, k0cVar);
@@ -7391,7 +7391,7 @@ public class PhotoViewer implements tw7, nz4, mz4, nb4 {
         }
         ImageView imageView = this.H;
         if (z) {
-            bdf.a(imageView);
+            cdf.a(imageView);
             this.H.setBackground(this.J);
             return;
         }

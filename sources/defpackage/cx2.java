@@ -173,7 +173,7 @@ public abstract class cx2 extends wh9 {
             xu2.r(textView, 1, 22.0f);
             r1c.X(textView, p0c.v6, null);
             textView.setGravity(17);
-            frameLayout.addView(textView, n6f.d(-1, -1.0f, 119, 12.0f, 0.0f, 0.0f, 0.0f));
+            frameLayout.addView(textView, o6f.d(-1, -1.0f, 119, 12.0f, 0.0f, 0.0f, 0.0f));
             this.O.add(frameLayout);
             view2 = frameLayout;
         }
@@ -478,7 +478,7 @@ public abstract class cx2 extends wh9 {
                             }
                         } else {
                             FrameLayout k9aVar = new k9a(this, context, viewGroup, (byte) 10);
-                            k9aVar.addView(new zx2(context), n6f.e(-1, -2, 17));
+                            k9aVar.addView(new zx2(context), o6f.e(-1, -2, 17));
                             k9aVar.setLayoutParams(new oi9(-1, -2));
                             k9aVar.setTag(-33024);
                             view = k9aVar;

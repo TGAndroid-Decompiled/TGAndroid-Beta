@@ -132,8 +132,8 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
         r6a r6aVar2 = this.b;
         r6aVar2.X1 = true;
         r6aVar2.Y1 = false;
-        frameLayout.addView(r6aVar2, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.c, n6f.e(-1, -1, 17));
+        frameLayout.addView(r6aVar2, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.e(-1, -1, 17));
         this.b.setAdapter(this.a);
         qe3 qe3Var = new qe3();
         qe3Var.n(350L);
@@ -144,7 +144,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
         if (!z) {
             zla zlaVar = new zla(this, context);
             this.r = zlaVar;
-            frameLayout.addView(zlaVar, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            frameLayout.addView(zlaVar, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         }
         s0();
         return this.fragmentView;
@@ -375,17 +375,17 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
                     ry0Var.j1 = imageView;
                     imageView.setOnClickListener(new bka(ry0Var));
                     imageView.setScaleType(ImageView.ScaleType.CENTER);
-                    linearLayout2.addView((View) imageView, n6f.t(70, 70, 1, 0, 16, 0, 0));
+                    linearLayout2.addView((View) imageView, o6f.t(70, 70, 1, 0, 16, 0, 0));
                     TextView textView2 = new TextView(parentActivity);
                     xu2.r(textView2, 2, 20.0f);
                     r1c.X(textView2, p0c.A6, null);
                     textView2.setGravity(17);
-                    linearLayout2.addView(textView2, n6f.t(-1, -2, 1, 21, 12, 21, 0));
+                    linearLayout2.addView(textView2, o6f.t(-1, -2, 1, 21, 12, 21, 0));
                     TextView textView3 = new TextView(parentActivity);
                     r1c.X(textView3, p0c.s6, null);
                     textView3.setTextSize(2, 13.0f);
                     textView3.setGravity(17);
-                    linearLayout2.addView(textView3, n6f.t(-1, -2, 1, 21, 4, 21, 21));
+                    linearLayout2.addView(textView3, o6f.t(-1, -2, 1, 21, 4, 21, 21));
                     if ((tL_authorization.flags & 1) != 0) {
                         x = wi6.M0(2131747419, null);
                     } else {
@@ -602,7 +602,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
                         n1c g = r1c.g(i20, 120);
                         textView4.setBackground(h0);
                         r1c.j(textView4, h0, M9, g, null);
-                        linearLayout2.addView(textView4, n6f.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
+                        linearLayout2.addView(textView4, o6f.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
                         textView4.setOnClickListener(new ika(ry0Var, amaVar, tL_authorization, this));
                     }
                     ScrollView scrollView = new ScrollView(parentActivity);
@@ -646,7 +646,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
                     M2 = bm.M(16.0f);
                 }
                 dj2Var.setPadding(M, 0, M2, 0);
-                frameLayout.addView(dj2Var, n6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout.addView(dj2Var, o6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                 dj2Var.setOnClickListener(new xe(zArr, (byte) 13));
                 deVar3.H = (byte) 16;
                 alertDialog$Builder3.n(frameLayout);

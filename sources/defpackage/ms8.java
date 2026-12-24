@@ -95,7 +95,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             } else {
                 f4 = 54.0f;
             }
-            addView(b00Var, n6f.d(-1, -2.0f, i13, f3, 0.0f, f4, 0.0f));
+            addView(b00Var, o6f.d(-1, -2.0f, i13, f3, 0.0f, f4, 0.0f));
             ImageView imageView = new ImageView(context);
             this.h = imageView;
             imageView.setFocusable(false);
@@ -110,7 +110,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             } else {
                 i8 = 3;
             }
-            addView(imageView, n6f.d(48, 48.0f, i8 | 48, 6.0f, 2.0f, 6.0f, 0.0f));
+            addView(imageView, o6f.d(48, 48.0f, i8 | 48, 6.0f, 2.0f, 6.0f, 0.0f));
             ImageView imageView2 = new ImageView(context);
             this.f = imageView2;
             imageView2.setFocusable(false);
@@ -141,7 +141,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             } else {
                 f6 = 3.0f;
             }
-            addView(imageView2, n6f.d(48, 50.0f, i16, f5, 0.0f, f6, 0.0f));
+            addView(imageView2, o6f.d(48, 50.0f, i16, f5, 0.0f, f6, 0.0f));
             xxa xxaVar = new xxa(context);
             this.n = xxaVar;
             xxaVar.setTextSize(13);
@@ -170,7 +170,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             } else {
                 f8 = 20.0f;
             }
-            addView(view, n6f.d(48, 24.0f, i17, f7, 43.0f, f8, 0.0f));
+            addView(view, o6f.d(48, 24.0f, i17, f7, 43.0f, f8, 0.0f));
             yi2 yi2Var = new yi2(21, k0cVar, context);
             this.r = yi2Var;
             yi2Var.b(-1, i14, p0c.e7);
@@ -184,7 +184,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             } else {
                 i12 = 3;
             }
-            addView(yi2Var, n6f.d(48, 48.0f, i12 | 48, 6.0f, 2.0f, 6.0f, 0.0f));
+            addView(yi2Var, o6f.d(48, 48.0f, i12 | 48, 6.0f, 2.0f, 6.0f, 0.0f));
             yi2Var.setOnClickListener(new View.OnClickListener(this) {
                 public final ms8 b;
 
@@ -228,7 +228,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             } else {
                 f = 19.0f;
             }
-            addView(b00Var, n6f.d(-1, -2.0f, i18, f, 0.0f, z4 ? 19.0f : i2, 0.0f));
+            addView(b00Var, o6f.d(-1, -2.0f, i18, f, 0.0f, z4 ? 19.0f : i2, 0.0f));
         }
         if (i == 1) {
             i02 i02Var = new i02(context);
@@ -251,7 +251,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
                 f2 = 0.0f;
                 i5 = 5;
             }
-            addView(i02Var, n6f.d(48, 48.0f, i5, f2, 0.0f, z5 ? 0.0f : i4, 0.0f));
+            addView(i02Var, o6f.d(48, 48.0f, i5, f2, 0.0f, z5 ? 0.0f : i4, 0.0f));
             int i19 = p0c.Ei;
             tx9 d02 = p0c.d0(p0c.u0(i19, k0cVar), 1, -1);
             n1c M3 = r1c.M(i19);
@@ -312,7 +312,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
         int i5 = p0c.Ei;
         k0c k0cVar = this.c;
         r1c.R(lr8Var2, p0c.d0(p0c.u0(i5, k0cVar), 1, -1), null, r1c.M(i5), k0cVar);
-        bdf.a(this.e);
+        cdf.a(this.e);
         lr8 lr8Var3 = this.e;
         boolean z = wi6.a0;
         int i6 = 5;
@@ -332,7 +332,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
         } else {
             f2 = 4.0f;
         }
-        addView(lr8Var3, n6f.d(48, 50.0f, i7, f, 0.0f, f2, 0.0f));
+        addView(lr8Var3, o6f.d(48, 50.0f, i7, f, 0.0f, f2, 0.0f));
         i02 i02Var = this.E;
         if (i02Var != null) {
             boolean z2 = wi6.a0;
@@ -352,7 +352,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             } else {
                 f5 = 44.0f;
             }
-            i02Var.setLayoutParams(n6f.d(48, 48.0f, i8, f4, 1.0f, f5, 0.0f));
+            i02Var.setLayoutParams(o6f.d(48, 48.0f, i8, f4, 1.0f, f5, 0.0f));
         }
         b00 b00Var = this.d;
         if (b00Var != null) {
@@ -381,7 +381,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             if (!z3) {
                 f6 = i9;
             }
-            b00Var.setLayoutParams(n6f.d(-1, -2.0f, i10, f3, 0.0f, f6, 0.0f));
+            b00Var.setLayoutParams(o6f.d(-1, -2.0f, i10, f3, 0.0f, f6, 0.0f));
         }
         return this.e;
     }
@@ -427,7 +427,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
         } else {
             f2 = 20.0f;
         }
-        addView(xxaVar3, n6f.d(48, 24.0f, i3, f, 17.0f, f2, 0.0f));
+        addView(xxaVar3, o6f.d(48, 24.0f, i3, f, 17.0f, f2, 0.0f));
     }
 
     public boolean f() {

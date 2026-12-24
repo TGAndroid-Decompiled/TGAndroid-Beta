@@ -140,7 +140,7 @@ public final class b69 extends e implements tw7 {
         this.b = bi9Var;
         bi9Var.z1();
         this.b.setSectionsDrawBackground(true);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         bi9 bi9Var2 = this.b;
         z59 z59Var = new z59(this, context);
         this.c = z59Var;
@@ -301,7 +301,7 @@ public final class b69 extends e implements tw7 {
         super.onViewCreated(view);
         bm.F2(this.w.e);
         if (!this.n) {
-            this.a.addView(this.w.e, n6f.e(42, 42, 53));
+            this.a.addView(this.w.e, o6f.e(42, 42, 53));
         }
         bm.z3(this.w.e, 0, ((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() - bm.M(42.0f)) / 2) + this.mSystemInsets.b, bm.M(6.0f), 0);
     }
@@ -622,21 +622,21 @@ public final class b69 extends e implements tw7 {
                             ui uiVar = new ui(parentActivity2, uz7Var, uz7Var2, uz7Var3, (byte) 5);
                             uiVar.setOrientation(1);
                             FrameLayout frameLayout = new FrameLayout(parentActivity2);
-                            uiVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+                            uiVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
                             TextView textView2 = new TextView(parentActivity2);
                             textView2.setText(wi6.M0(2131747714, null));
                             textView2.setTextColor(v0);
                             xu2.r(textView2, 1, 20.0f);
-                            frameLayout.addView(textView2, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                            frameLayout.addView(textView2, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                             textView2.setOnTouchListener(new s8((byte) 5));
                             LinearLayout linearLayout = new LinearLayout(parentActivity2);
                             linearLayout.setOrientation(0);
                             linearLayout.setWeightSum(1.0f);
-                            uiVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+                            uiVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
                             ac acVar = new ac(parentActivity2, (byte) 5);
-                            linearLayout.addView(uz7Var, n6f.l(0.4f, 0, 270));
-                            linearLayout.addView(uz7Var3, n6f.p(0, -2, 0.2f, 16));
-                            linearLayout.addView(uz7Var2, n6f.l(0.4f, 0, 270));
+                            linearLayout.addView(uz7Var, o6f.l(0.4f, 0, 270));
+                            linearLayout.addView(uz7Var3, o6f.p(0, -2, 0.2f, 16));
+                            linearLayout.addView(uz7Var2, o6f.l(0.4f, 0, 270));
                             acVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                             acVar.setGravity(17);
                             acVar.setTextColor(v03);
@@ -645,7 +645,7 @@ public final class b69 extends e implements tw7 {
                             int M = bm.M(8.0f);
                             acVar.setBackgroundDrawable(p0c.h0(M, M, M, M, i7, i8, i8));
                             acVar.setText(wi6.M0(2131753852, null));
-                            uiVar.addView(acVar, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+                            uiVar.addView(acVar, o6f.t(-1, 48, 83, 16, 15, 16, 16));
                             vg vgVar = new vg((byte) 18);
                             uz7Var.setOnValueChangedListener(vgVar);
                             uz7Var2.setOnValueChangedListener(vgVar);

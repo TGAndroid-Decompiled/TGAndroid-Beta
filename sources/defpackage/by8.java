@@ -60,11 +60,11 @@ public final class by8 extends FrameLayout {
         i5 = ((e) privacyControlActivity).currentAccount;
         yd2 yd2Var = new yd2(context, i5);
         this.b = yd2Var;
-        yd2Var.setDelegate(new qof((byte) 23));
+        yd2Var.setDelegate(new rof((byte) 23));
         yd2Var.i6 = false;
         yd2Var.setFullyDraw(true);
         yd2Var.L3(fc7Var, null, false, false, false, false);
-        addView(yd2Var, n6f.o(-1, -2));
+        addView(yd2Var, o6f.o(-1, -2));
     }
 
     @Override

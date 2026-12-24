@@ -39,7 +39,7 @@ public final class im5 extends FrameLayout {
         ex4Var.z = i2;
         ex4Var.A = p0c.uk;
         ex4Var.b();
-        i.addView(dc4Var, n6f.r(160, 160, 1));
+        i.addView(dc4Var, o6f.r(160, 160, 1));
         fm5 fm5Var = new fm5(this, context);
         this.b = fm5Var;
         this.h = new Paint[20];
@@ -58,7 +58,7 @@ public final class im5 extends FrameLayout {
         int i3 = p0c.A6;
         r1c.X(textView, i3, k0cVar);
         textView.setGravity(1);
-        i.addView(textView, n6f.t(-2, -2, 1, 24, -8, 24, 0));
+        i.addView(textView, o6f.t(-2, -2, 1, 24, -8, 24, 0));
         rd6 rd6Var = new rd6(this);
         this.f = rd6Var;
         ud6 ud6Var = new ud6(context, rd6Var, k0cVar);
@@ -69,9 +69,9 @@ public final class im5 extends FrameLayout {
         ud6Var.setMovementMethod(LinkMovementMethod.getInstance());
         r1c.G(ud6Var, p0c.D6, k0cVar);
         ud6Var.setImportantForAccessibility(2);
-        i.addView(ud6Var, n6f.d(-1, -2.0f, 17, 24.0f, 8.0f, 24.0f, 18.0f));
+        i.addView(ud6Var, o6f.d(-1, -2.0f, 17, 24.0f, 8.0f, 24.0f, 18.0f));
         setClipChildren(false);
-        addView(fm5Var, n6f.e(-1, 234, 48));
+        addView(fm5Var, o6f.e(-1, 234, 48));
         addView(i);
         setWillNotDraw(false);
     }

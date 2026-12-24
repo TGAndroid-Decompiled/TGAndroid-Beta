@@ -1,24 +1,53 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class mgf {
-    public final Float a;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class mgf {
+    public static kq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        kq kqVar;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i2 = typedValue.type;
+            if (i2 >= 28 && i2 <= 31) {
+                return new kq((Object) null, (Object) null, typedValue.data, (byte) 3);
+            }
+            try {
+                kqVar = kq.f(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                kqVar = null;
+            }
+            if (kqVar != null) {
+                return kqVar;
+            }
+        }
+        return new kq((Object) null, (Object) null, 0, (byte) 3);
+    }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
         }
-        if (!(obj instanceof mgf)) {
-            return false;
-        }
-        mgf mgfVar = (mgf) obj;
-        if (o9f.a(null, null) && o9f.a(this.a, mgfVar.a) && o9f.a(null, null)) {
+        return null;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        if (theme == null) {
+            return resources.obtainAttributes(attributeSet, iArr);
+        }
+        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

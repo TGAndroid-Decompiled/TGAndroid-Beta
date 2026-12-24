@@ -31,31 +31,31 @@ public final class ux3 extends FrameLayout {
         setWillNotDraw(false);
         setPadding(0, bm.M(24.0f), 0, bm.M(24.0f));
         LinearLayout i2 = nu9.i(context, 1);
-        addView(i2, n6f.e(-2, -2, 17));
+        addView(i2, o6f.e(-2, -2, 17));
         im1 im1Var = new im1(context);
         im1Var.setCustomText(wi6.M0(2131742243, null));
-        i2.addView(im1Var, n6f.t(-2, -2, 17, 0, 0, 0, 4));
+        i2.addView(im1Var, o6f.t(-2, -2, 17, 0, 0, 0, 4));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setBackgroundResource(2131232899);
-        i2.addView(linearLayout, n6f.t(-2, -2, 17, 10, 0, 10, 0));
+        i2.addView(linearLayout, o6f.t(-2, -2, 17, 10, 0, 10, 0));
         vx3Var.d = new ImageView(context);
         int i3 = vx3Var.x;
         if (i3 == 0) {
             while (i < 2) {
                 this.n[i] = (ViewGroup) vx3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
-                linearLayout.addView(this.n[i], n6f.o(-1, -2));
+                linearLayout.addView(this.n[i], o6f.o(-1, -2));
                 i++;
             }
-            linearLayout.addView(vx3Var.d, n6f.r(218, 160, 17));
+            linearLayout.addView(vx3Var.d, o6f.r(218, 160, 17));
             vx3Var.d.setImageResource(2131231008);
         } else if (i3 == 1) {
             while (i < 2) {
                 this.n[i] = (ViewGroup) vx3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
-                linearLayout.addView(this.n[i], n6f.o(160, -2));
+                linearLayout.addView(this.n[i], o6f.o(160, -2));
                 i++;
             }
-            linearLayout.addView(vx3Var.d, n6f.r(160, 160, 17));
+            linearLayout.addView(vx3Var.d, o6f.r(160, 160, 17));
             vx3Var.d.setImageResource(2131231036);
         }
         a();

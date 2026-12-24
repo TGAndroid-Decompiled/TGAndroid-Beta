@@ -21,12 +21,12 @@ public final class gh4 extends z1 {
 
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = p4f.b(byteBuffer);
-        this.b = p4f.g(byteBuffer);
+        this.a = q4f.b(byteBuffer);
+        this.b = q4f.g(byteBuffer);
         int remaining = byteBuffer.remaining() / 4;
         this.c = new LinkedList();
         for (int i = 0; i < remaining; i++) {
-            this.c.add(p4f.b(byteBuffer));
+            this.c.add(q4f.b(byteBuffer));
         }
     }
 

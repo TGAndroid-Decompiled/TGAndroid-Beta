@@ -8,10 +8,10 @@ public final class voe implements m08 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        v9f v9fVar = (v9f) obj;
+        w9f w9fVar = (w9f) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, v9fVar.a);
-        n08Var.a(c, v9fVar.b);
+        n08Var.a(b, w9fVar.a);
+        n08Var.a(c, w9fVar.b);
         n08Var.a(d, null);
         n08Var.a(e, null);
     }

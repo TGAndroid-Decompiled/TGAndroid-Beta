@@ -126,7 +126,7 @@ public final class bf1 implements jc3, vd, aqc, f66, me9, vm7, jr0, cx5, rh9, Ca
         InputStream inputStream;
         df1 df1Var = (df1) this.b;
         URL url = (URL) b57Var.b;
-        String c = f7f.c("CctTransportBackend");
+        String c = g7f.c("CctTransportBackend");
         if (Log.isLoggable(c, 4)) {
             Log.i(c, String.format("Making request to: %s", url));
         }
@@ -161,12 +161,12 @@ public final class bf1 implements jc3, vd, aqc, f66, me9, vm7, jr0, cx5, rh9, Ca
                 }
                 int responseCode = httpURLConnection.getResponseCode();
                 Integer valueOf = Integer.valueOf(responseCode);
-                String c2 = f7f.c("CctTransportBackend");
+                String c2 = g7f.c("CctTransportBackend");
                 if (Log.isLoggable(c2, 4)) {
                     Log.i(c2, String.format("Status Code: %d", valueOf));
                 }
-                f7f.a(httpURLConnection.getHeaderField("Content-Type"), "CctTransportBackend", "Content-Type: %s");
-                f7f.a(httpURLConnection.getHeaderField("Content-Encoding"), "CctTransportBackend", "Content-Encoding: %s");
+                g7f.a(httpURLConnection.getHeaderField("Content-Type"), "CctTransportBackend", "Content-Type: %s");
+                g7f.a(httpURLConnection.getHeaderField("Content-Encoding"), "CctTransportBackend", "Content-Encoding: %s");
                 if (responseCode != 302 && responseCode != 301 && responseCode != 307) {
                     if (responseCode != 200) {
                         return new cf1(responseCode, null, 0L);
@@ -210,19 +210,19 @@ public final class bf1 implements jc3, vd, aqc, f66, me9, vm7, jr0, cx5, rh9, Ca
             }
         } catch (ConnectException e) {
             e = e;
-            f7f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
+            g7f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
             return new cf1(500, null, 0L);
         } catch (UnknownHostException e2) {
             e = e2;
-            f7f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
+            g7f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
             return new cf1(500, null, 0L);
         } catch (IOException e3) {
             e = e3;
-            f7f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
+            g7f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new cf1(400, null, 0L);
         } catch (n64 e4) {
             e = e4;
-            f7f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
+            g7f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new cf1(400, null, 0L);
         }
     }

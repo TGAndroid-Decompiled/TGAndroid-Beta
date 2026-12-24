@@ -52,7 +52,7 @@ public abstract class w5a extends HorizontalScrollView {
                     return;
                 }
             }
-            a(t7f.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
+            a(u7f.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
         }
     }
 

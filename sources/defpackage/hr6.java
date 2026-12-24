@@ -14,7 +14,7 @@ public final class hr6 extends LinearLayout implements tw7 {
         setOrientation(1);
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
-        addView(mf0Var, n6f.t(104, 104, 49, 0, 2, 0, 0));
+        addView(mf0Var, o6f.t(104, 104, 49, 0, 2, 0, 0));
     }
 
     public final void a() {

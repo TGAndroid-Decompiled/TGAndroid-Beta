@@ -57,9 +57,9 @@ public final class cc4 extends FrameLayout implements h0c {
         textView.setEllipsize(truncateAt);
         textView.setSingleLine(true);
         if (z) {
-            d = n6f.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f);
+            d = o6f.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f);
         } else {
-            d = n6f.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f);
+            d = o6f.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f);
         }
         addView(textView, d);
         TextView textView2 = new TextView(context);
@@ -69,9 +69,9 @@ public final class cc4 extends FrameLayout implements h0c {
         textView2.setEllipsize(truncateAt);
         textView2.setSingleLine(true);
         if (z) {
-            d2 = n6f.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f);
+            d2 = o6f.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f);
         } else {
-            d2 = n6f.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f);
+            d2 = o6f.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f);
         }
         addView(textView2, d2);
         if (z2) {
@@ -80,9 +80,9 @@ public final class cc4 extends FrameLayout implements h0c {
             r1c.X(w69Var, p0c.Bi, k0cVar);
             w69Var.setText(wi6.M0(2131754479, null));
             if (z) {
-                d3 = n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
+                d3 = o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
             } else {
-                d3 = n6f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f);
+                d3 = o6f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f);
             }
             addView(w69Var, d3);
             TextView textView3 = new TextView(context);
@@ -91,9 +91,9 @@ public final class cc4 extends FrameLayout implements h0c {
             xu2.s(textView3, p0c.Ai, k0cVar, 1, 14.0f);
             textView3.setText(wi6.M0(2131744336, null));
             if (z) {
-                d4 = n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
+                d4 = o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
             } else {
-                d4 = n6f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f);
+                d4 = o6f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f);
             }
             addView(textView3, d4);
         }

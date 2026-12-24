@@ -82,7 +82,7 @@ public abstract class lpd {
             } else {
                 str = null;
             }
-            if (daf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+            if (eaf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
                 z = true;
             }
             h = Boolean.valueOf(z);

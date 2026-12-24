@@ -143,20 +143,20 @@ public final class ag implements vd, im3, e4c, ResultCallback {
         ad0 ad0Var = new ad0((k0c) null);
         ad0Var.k(user2);
         mf0Var.g(user2, ad0Var);
-        frameLayout.addView(mf0Var, n6f.e(28, 28, 51));
+        frameLayout.addView(mf0Var, o6f.e(28, 28, 51));
         mf0 mf0Var2 = new mf0(activity);
         mf0Var2.setEmojiColorFilter(new PorterDuffColorFilter(p0c.v0(null, p0c.t9, false), PorterDuff.Mode.SRC_IN));
         int i7 = 3;
         mf0Var2.setAnimatedEmojiDrawable(qm.m(i4, botVerifierSettings.icon, null, 3));
-        frameLayout.addView(mf0Var2, n6f.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(mf0Var2, o6f.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
         xxa xxaVar = new xxa(activity);
         r1c.W(xxaVar, p0c.d5, null);
         xxaVar.setTextSize(13);
         xxaVar.setEllipsizeByGradient(true);
         xxaVar.l(str2, false);
         xxaVar.setWidthWrapContent(true);
-        frameLayout.addView(xxaVar, n6f.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        k.addView(frameLayout, n6f.t(-2, -2, 1, 16, 0, 16, 0));
+        frameLayout.addView(xxaVar, o6f.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
+        k.addView(frameLayout, o6f.t(-2, -2, 1, 16, 0, 16, 0));
         TextView textView = new TextView(activity);
         int i8 = p0c.A6;
         r1c.X(textView, i8, null);
@@ -172,14 +172,14 @@ public final class ag implements vd, im3, e4c, ResultCallback {
             textView.setText(wi6.M0(2131752898, null));
         }
         textView.setTypeface(bm.o());
-        k.addView(textView, n6f.k(24.0f, 21.0f, 24.0f, 8.33f, -1, -2));
+        k.addView(textView, o6f.k(24.0f, 21.0f, 24.0f, 8.33f, -1, -2));
         TextView textView2 = new TextView(activity);
         r1c.X(textView2, i8, null);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(17);
         xw7.i(textView2);
         textView2.setText(sy3.m(bm.W2(wi6.a0(null, null, 2131752897, str2)), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-        k.addView(textView2, n6f.k(24.0f, 0.0f, 24.0f, 22.0f, -1, -2));
+        k.addView(textView2, o6f.k(24.0f, 0.0f, 24.0f, 22.0f, -1, -2));
         final int f = pk7.u1(i4).n4.U2.f();
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
         final n48 n48Var = new n48(activity, null);
@@ -203,8 +203,8 @@ public final class ag implements vd, im3, e4c, ResultCallback {
         editTextBoldCursor.setGravity(i7);
         editTextBoldCursor.setOnFocusChangeListener(new wu0(n48Var, editTextBoldCursor, (byte) 0));
         n48Var.e(editTextBoldCursor);
-        n48Var.addView(editTextBoldCursor, n6f.d(-1, -2.0f, 48, 12.0f, 4.0f, 12.0f, 4.0f));
-        k.addView(n48Var, n6f.o(-1, -2));
+        n48Var.addView(editTextBoldCursor, o6f.d(-1, -2.0f, 48, 12.0f, 4.0f, 12.0f, 4.0f));
+        k.addView(n48Var, o6f.o(-1, -2));
         editTextBoldCursor.addTextChangedListener(new aj());
         editTextBoldCursor.addTextChangedListener(new zu0(editTextBoldCursor, f, n48Var));
         TLRPC.TL_textWithEntities tL_textWithEntities = botVerifierSettings.custom_description;
@@ -229,13 +229,13 @@ public final class ag implements vd, im3, e4c, ResultCallback {
             }
             textView3.setText(wi6.M0(i3, null));
             textView3.setPadding(bm.M(14.0f), bm.M(7.0f), bm.M(14.0f), bm.M(27.0f));
-            k.addView(textView3, n6f.c(-2.0f, -1));
+            k.addView(textView3, o6f.c(-2.0f, -1));
         } else {
-            k.addView(new View(activity), n6f.c(12.0f, -1));
+            k.addView(new View(activity), o6f.c(12.0f, -1));
         }
         final l61 l61Var = new l61(null, activity, true);
         l61Var.i(textView.getText(), false, true);
-        k.addView(l61Var, n6f.o(-1, 48));
+        k.addView(l61Var, o6f.o(-1, 48));
         j3.N = k;
         l61Var.setOnClickListener(new View.OnClickListener() {
             @Override

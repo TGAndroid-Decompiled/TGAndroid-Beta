@@ -298,7 +298,7 @@ public final class eg5 extends ai9 {
                     } else {
                         f2 = 0.0f;
                     }
-                    frameLayout.addView(mf0Var, n6f.d(46, 46.0f, i9, f, 6.0f, f2, 0.0f));
+                    frameLayout.addView(mf0Var, o6f.d(46, 46.0f, i9, f, 6.0f, f2, 0.0f));
                     xxa xxaVar = new xxa(launchActivity);
                     frameLayout.b = xxaVar;
                     r1c.W(xxaVar, p0c.Wg, null);
@@ -327,7 +327,7 @@ public final class eg5 extends ai9 {
                     } else {
                         f4 = 54.0f;
                     }
-                    frameLayout.addView(xxaVar, n6f.d(-1, 20.0f, i10, f3, 10.0f, f4, 0.0f));
+                    frameLayout.addView(xxaVar, o6f.d(-1, 20.0f, i10, f3, 10.0f, f4, 0.0f));
                     xxa xxaVar2 = new xxa(launchActivity);
                     frameLayout.c = xxaVar2;
                     xxaVar2.setTextSize(15);
@@ -356,7 +356,7 @@ public final class eg5 extends ai9 {
                     } else {
                         f6 = 54.0f;
                     }
-                    frameLayout.addView(xxaVar2, n6f.d(-1, 20.0f, i11, f5, 32.0f, f6, 0.0f));
+                    frameLayout.addView(xxaVar2, o6f.d(-1, 20.0f, i11, f5, 32.0f, f6, 0.0f));
                     ImageView imageView = new ImageView(launchActivity);
                     frameLayout.d = imageView;
                     imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -367,7 +367,7 @@ public final class eg5 extends ai9 {
                     if (!wi6.a0) {
                         i8 = 5;
                     }
-                    frameLayout.addView(imageView, n6f.d(48, -1.0f, i8 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+                    frameLayout.addView(imageView, o6f.d(48, -1.0f, i8 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
                     frameLayout.setWillNotDraw(false);
                     frameLayout.setFocusable(true);
                     i82Var = frameLayout;

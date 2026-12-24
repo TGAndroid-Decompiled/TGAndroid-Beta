@@ -6,7 +6,7 @@ public final class s2a extends bh0 {
 
     @Override
     public final void b(ByteBuffer byteBuffer) {
-        this.d = p4f.a(byteBuffer.get());
+        this.d = q4f.a(byteBuffer.get());
     }
 
     public final boolean equals(Object obj) {

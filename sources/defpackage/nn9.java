@@ -12,10 +12,10 @@ public final class nn9 extends FrameLayout {
     public nn9(Context context, dn9 dn9Var, k0c k0cVar) {
         super(context);
         LinearLayout i = nu9.i(context, 1);
-        addView(i, n6f.e(-1, -2, 23));
+        addView(i, o6f.e(-1, -2, 23));
         mf0 mf0Var = new mf0(context);
         mf0Var.setImageDrawable(new cd9(2131624319, bm.M(130.0f), bm.M(130.0f)));
-        i.addView(mf0Var, n6f.r(130, 130, 17));
+        i.addView(mf0Var, o6f.r(130, 130, 17));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, p0c.A6, k0cVar);
@@ -23,7 +23,7 @@ public final class nn9 extends FrameLayout {
         textView.setGravity(17);
         textView.setTypeface(bm.o());
         textView.setText(wi6.M0(2131749911, null));
-        i.addView(textView, n6f.t(-2, -2, 17, 32, 12, 32, 9));
+        i.addView(textView, o6f.t(-2, -2, 17, 32, 12, 32, 9));
         ud6 ud6Var = new ud6(context, null);
         this.b = ud6Var;
         r1c.X(ud6Var, p0c.u6, k0cVar);
@@ -32,7 +32,7 @@ public final class nn9 extends FrameLayout {
         ud6Var.setGravity(17);
         ud6Var.setText(wi6.M0(2131749912, null));
         ud6Var.setMaxWidth(bm.M(200.0f));
-        i.addView(ud6Var, n6f.t(-2, -2, 17, 32, 0, 32, 12));
+        i.addView(ud6Var, o6f.t(-2, -2, 17, 32, 0, 32, 12));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         int i2 = p0c.xi;
@@ -44,8 +44,8 @@ public final class nn9 extends FrameLayout {
         textView2.setGravity(17);
         textView2.setText(wi6.M0(2131749913, null));
         textView2.setPadding(bm.M(13.0f), 0, bm.M(13.0f), 0);
-        bdf.a(textView2);
-        i.addView(textView2, n6f.t(-2, 27, 17, 32, 0, 32, 12));
+        cdf.a(textView2);
+        i.addView(textView2, o6f.t(-2, 27, 17, 32, 0, 32, 12));
         textView2.setOnClickListener(dn9Var);
     }
 

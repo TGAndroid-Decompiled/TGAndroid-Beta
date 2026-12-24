@@ -58,7 +58,7 @@ public abstract class ehc extends FrameLayout implements h0c {
         mjVar.n = false;
         final bt1 bt1Var = (bt1) this;
         mjVar.setOnClickListener(new wsa(bt1Var, (byte) 29));
-        addView(mjVar, n6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 34.0f, 0.0f));
+        addView(mjVar, o6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 34.0f, 0.0f));
         Drawable mutate = getContext().getResources().getDrawable(2131232422).mutate();
         this.f = mutate;
         mutate.setBounds(0, bm.M(-6.0f), bm.M(20.0f), bm.M(14.0f));
@@ -87,7 +87,7 @@ public abstract class ehc extends FrameLayout implements h0c {
                     return;
                 }
                 int i3 = bt1Var2.a;
-                aic aicVar = pk7.u1(i3).l4;
+                bic bicVar = pk7.u1(i3).l4;
                 Context context = bt1Var2.getContext();
                 k0c k0cVar2 = bt1Var2.d;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232597, 1, k0cVar2, context);
@@ -105,23 +105,23 @@ public abstract class ehc extends FrameLayout implements h0c {
                 c8 c8Var = new c8(0, bt1Var2.d, bt1Var2.getContext(), true, false);
                 c8Var.k(wi6.M0(2131743430, null), 2131232422, null);
                 long j = bt1Var2.b;
-                c8Var.setSubtext(qgc.B0(qgc.G0(aicVar.m(j), null, null)));
+                c8Var.setSubtext(qgc.B0(qgc.G0(bicVar.m(j), null, null)));
                 c8Var.setItemHeight(56);
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
                 c8 c8Var2 = new c8(0, bt1Var2.d, bt1Var2.getContext(), true, false);
                 c8Var2.k(wi6.M0(2131753742, null), 2131231248, null);
                 c8Var2.setOnClickListener(new kp1(actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 3));
                 linearLayout.addView(c8Var2);
-                linearLayout.addView((View) scrollView, n6f.o(-1, 420));
-                String str = (String) aicVar.e.get(Long.valueOf(j));
+                linearLayout.addView((View) scrollView, o6f.o(-1, 420));
+                String str = (String) bicVar.e.get(Long.valueOf(j));
                 qgc.G0(str, null, null);
                 boolean[] zArr = bt1Var2.r;
                 String G0 = qgc.G0(str, zArr, null);
-                String m = aicVar.m(j);
-                ArrayList o = aic.o(m);
-                ArrayList n = aic.n();
-                linearLayout2.addView(new l8(bt1Var2.getContext(), k0cVar2), n6f.o(-1, 8));
-                c8Var.setOnClickListener(new ue(new la5(bt1Var2, new boolean[1], m, linearLayout2, o, str, aicVar, o8Var, n), actionBarPopupWindow$ActionBarPopupWindowLayout, b, (byte) 19));
+                String m = bicVar.m(j);
+                ArrayList o = bic.o(m);
+                ArrayList n = bic.n();
+                linearLayout2.addView(new l8(bt1Var2.getContext(), k0cVar2), o6f.o(-1, 8));
+                c8Var.setOnClickListener(new ue(new la5(bt1Var2, new boolean[1], m, linearLayout2, o, str, bicVar, o8Var, n), actionBarPopupWindow$ActionBarPopupWindowLayout, b, (byte) 19));
                 if (znc.h(i3).p() && G0 != null) {
                     c8 c8Var3 = new c8(0, bt1Var2.d, bt1Var2.getContext(), false, false);
                     if (zArr[0]) {
@@ -131,14 +131,14 @@ public abstract class ehc extends FrameLayout implements h0c {
                     }
                     c8Var3.setMultiline(false);
                     c8Var3.k(in5.b(a0, c8Var3.getTextView().getPaint()), 2131232082, null);
-                    c8Var3.setOnClickListener(new hi(bt1Var2, str, aicVar, G0, o8Var, (byte) 15));
+                    c8Var3.setOnClickListener(new hi(bt1Var2, str, bicVar, G0, o8Var, (byte) 15));
                     actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var3);
                 }
                 c8 c8Var4 = new c8(0, bt1Var2.d, bt1Var2.getContext(), false, false);
                 c8Var4.k(wi6.M0(2131748997, null), 2131232101, null);
-                c8Var4.setOnClickListener(new p25(bt1Var2, aicVar, o8Var, (byte) 25));
+                c8Var4.setOnClickListener(new p25(bt1Var2, bicVar, o8Var, (byte) 25));
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var4);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.a(new l8(bt1Var2.getContext(), k0cVar2), n6f.o(-1, 8));
+                actionBarPopupWindow$ActionBarPopupWindowLayout.a(new l8(bt1Var2.getContext(), k0cVar2), o6f.o(-1, 8));
                 ud6 ud6Var = new ud6(bt1Var2.getContext(), null);
                 ud6Var.setPadding(bm.M(13.0f), bm.M(8.33f), bm.M(13.0f), bm.M(8.33f));
                 ud6Var.setDisablePaddingsOffsetY(true);
@@ -171,7 +171,7 @@ public abstract class ehc extends FrameLayout implements h0c {
                 o8Var.showAsDropDown(imageView2, 0, (-imageView2.getMeasuredHeight()) - bm.M(8.0f));
             }
         });
-        addView(imageView, n6f.d(30, 30.0f, 21, 0.0f, 0.0f, 7.0f, 0.0f));
+        addView(imageView, o6f.d(30, 30.0f, 21, 0.0f, 0.0f, 7.0f, 0.0f));
         updateColors();
     }
 
@@ -191,14 +191,14 @@ public abstract class ehc extends FrameLayout implements h0c {
         frameLayout.setBackground(gradientDrawable);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, n6f.e(-1, -1, 119));
+        frameLayout.addView(linearLayout, o6f.e(-1, -1, 119));
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         imageView.setImageResource(2131231012);
-        linearLayout.addView(imageView, n6f.t(132, 132, 49, 0, 33, 0, 0));
+        linearLayout.addView(imageView, o6f.t(132, 132, 49, 0, 33, 0, 0));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(2131231013);
-        linearLayout.addView(imageView2, n6f.t(-2, -2, 49, 32, 12, 32, 0));
+        linearLayout.addView(imageView2, o6f.t(-2, -2, 49, 32, 12, 32, 0));
         TextView textView = new TextView(context);
         textView.setTextColor(-4666897);
         textView.setTextSize(1, 13.0f);
@@ -209,14 +209,14 @@ public abstract class ehc extends FrameLayout implements h0c {
             W2.setSpan(new ForegroundColorSpan(-1), W2.getSpanStart(vkcVarArr[i2]), W2.getSpanEnd(vkcVarArr[i2]), W2.getSpanFlags(vkcVarArr[i2]));
         }
         textView.setText(W2);
-        linearLayout.addView(textView, n6f.d(-1, -2.0f, 49, 32.0f, 14.0f, 32.0f, 20.0f));
-        i.addView(frameLayout, n6f.c(-2.0f, -1));
-        i.addView(new b6(context, 2131231872, wi6.M0(2131751990, null), bm.R2(wi6.M0(2131751992, null), -1, 0, new m9b(ry0VarArr, context, (byte) 1), null), k0cVar), n6f.t(-1, -2, 49, 32, 16, 32, 16));
-        i.addView(new b6(context, 2131232392, wi6.M0(2131751988, null), wi6.M0(2131751989, null), k0cVar), n6f.t(-1, -2, 49, 32, 0, 32, 16));
-        i.addView(new b6(context, 2131231839, wi6.M0(2131751985, null), bm.R2(wi6.M0(2131751987, null), -1, 0, new m9b(ry0VarArr, context, (byte) 2), null), k0cVar), n6f.t(-1, -2, 49, 32, 0, 32, 16));
+        linearLayout.addView(textView, o6f.d(-1, -2.0f, 49, 32.0f, 14.0f, 32.0f, 20.0f));
+        i.addView(frameLayout, o6f.c(-2.0f, -1));
+        i.addView(new b6(context, 2131231872, wi6.M0(2131751990, null), bm.R2(wi6.M0(2131751992, null), -1, 0, new m9b(ry0VarArr, context, (byte) 1), null), k0cVar), o6f.t(-1, -2, 49, 32, 16, 32, 16));
+        i.addView(new b6(context, 2131232392, wi6.M0(2131751988, null), wi6.M0(2131751989, null), k0cVar), o6f.t(-1, -2, 49, 32, 0, 32, 16));
+        i.addView(new b6(context, 2131231839, wi6.M0(2131751985, null), bm.R2(wi6.M0(2131751987, null), -1, 0, new m9b(ry0VarArr, context, (byte) 2), null), k0cVar), o6f.t(-1, -2, 49, 32, 0, 32, 16));
         View view = new View(context);
         r1c.h(p0c.X6, k0cVar, view);
-        i.addView(view, n6f.n(1.0f / bm.p, -1, 7, 24, 0, 24, 0));
+        i.addView(view, o6f.n(1.0f / bm.p, -1, 7, 24, 0, 24, 0));
         ud6 ud6Var = new ud6(context, null);
         ud6Var.setTextSize(1, 12.0f);
         r1c.X(ud6Var, p0c.s6, k0cVar);
@@ -225,11 +225,11 @@ public abstract class ehc extends FrameLayout implements h0c {
         ud6Var.setText(bm.R2(wi6.M0(2131751984, null), -1, 0, new m9b(ry0VarArr, context, (byte) 3), null));
         ud6Var.setPadding(0, bm.M(18.0f), 0, bm.M(18.0f));
         ud6Var.setDisablePaddingsOffsetY(true);
-        i.addView(ud6Var, n6f.t(-1, -2, 7, 32, 0, 32, 0));
+        i.addView(ud6Var, o6f.t(-1, -2, 7, 32, 0, 32, 0));
         l61 i3 = m0c.i(24, k0cVar, context, true);
         i3.setText(o6b.k2(wi6.M0(2131743365, null)));
         i3.setOnClickListener(new g5(ry0VarArr, (byte) 7));
-        i.addView(i3, n6f.t(-1, 48, 7, 16, 0, 16, 16));
+        i.addView(i3, o6f.t(-1, 48, 7, 16, 0, 16, 16));
         g.N = i;
         ry0VarArr[0] = g;
         g.F();
@@ -246,22 +246,22 @@ public abstract class ehc extends FrameLayout implements h0c {
         String a0;
         int i;
         int i2 = this.a;
-        aic aicVar = pk7.u1(i2).l4;
+        bic bicVar = pk7.u1(i2).l4;
         pk7 u1 = pk7.u1(i2);
         long j = this.b;
         TLRPC.Chat M0 = u1.M0(Long.valueOf(-j));
-        boolean B = aicVar.B(j);
+        boolean B = bicVar.B(j);
         mj mjVar = this.e;
         SpannableString spannableString = this.h;
         if (B) {
-            String G0 = qgc.G0((String) aicVar.e.get(Long.valueOf(j)), null, null);
+            String G0 = qgc.G0((String) bicVar.e.get(Long.valueOf(j)), null, null);
             if (!TextUtils.isEmpty(G0)) {
                 mjVar.setText(TextUtils.concat(spannableString, " ", wi6.a0(null, null, 2131744917, G0)));
             } else {
                 mjVar.setText(TextUtils.concat(spannableString, " ", wi6.M0(2131744918, null)));
             }
         } else {
-            String m = aicVar.m(j);
+            String m = bicVar.m(j);
             if (m == null) {
                 m = "en";
             }

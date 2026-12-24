@@ -37,7 +37,7 @@ public final class o08 extends hid implements xr5 {
             }
         }
         if (i == 1) {
-            raf.h(field);
+            saf.h(field);
             if (!field.isAccessible()) {
                 field.setAccessible(true);
                 try {
@@ -52,7 +52,7 @@ public final class o08 extends hid implements xr5 {
             return null;
         }
         int length = declaredFields.length;
-        tsf.c(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
+        v3f.c(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
         return null;
     }
 }

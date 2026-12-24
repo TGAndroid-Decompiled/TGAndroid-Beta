@@ -13,13 +13,13 @@ public final class bv8 extends FrameLayout {
     public bv8(Context context, k0c k0cVar) {
         super(context);
         LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, n6f.e(-1, -2, 80));
+        addView(linearLayout, o6f.e(-1, -2, 80));
         linearLayout.setOrientation(1);
         TextView textView = new TextView(context);
         r1c.Y(textView, r1c.g(p0c.A6, 100), k0cVar);
         textView.setTextSize(1, 13.0f);
         nu9.q(textView, 17, null, 2131743333);
-        linearLayout.addView(textView, n6f.t(-1, -2, 0, 16, 17, 17, 16));
+        linearLayout.addView(textView, o6f.t(-1, -2, 0, 16, 17, 17, 16));
         cv8 cv8Var = new cv8(k0cVar, context, false);
         this.b = cv8Var;
         String M0 = wi6.M0(2131743334, null);
@@ -27,7 +27,7 @@ public final class bv8 extends FrameLayout {
         spannableStringBuilder.append((CharSequence) "d ").setSpan(new gp2(0, context.getDrawable(2131232323)), 0, 1, 0);
         spannableStringBuilder.append((CharSequence) M0);
         cv8Var.n.setText(spannableStringBuilder);
-        linearLayout.addView(cv8Var, n6f.t(-1, 48, 0, 16, 0, 16, 16));
+        linearLayout.addView(cv8Var, o6f.t(-1, 48, 0, 16, 0, 16, 16));
     }
 
     @Override

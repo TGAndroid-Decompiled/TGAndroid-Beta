@@ -29,7 +29,7 @@ public final class ek2 {
         if (a != 1 && a != 2) {
             z2 = false;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         if (a == 2) {
             i2 = 1667497984;
         } else {

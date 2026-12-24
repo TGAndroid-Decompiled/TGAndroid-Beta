@@ -14,7 +14,7 @@ public final class cl1 implements al1 {
         } else {
             z2 = true;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         this.a = j;
         this.b = j2;
         this.c = z;
@@ -47,7 +47,7 @@ public final class cl1 implements al1 {
 
     public final int hashCode() {
         int i;
-        int b = (((l7f.b(this.b) + ((l7f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        int b = (((m7f.b(this.b) + ((m7f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
         z56 z56Var = this.d;
         if (z56Var != null) {
             i = z56Var.hashCode();

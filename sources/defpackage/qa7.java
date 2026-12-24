@@ -184,7 +184,7 @@ public final class qa7 implements h17, g17 {
                     if (t3aVarArr3[i6] != null) {
                         z2 = false;
                     }
-                    uaf.p(z2);
+                    vaf.p(z2);
                 }
             }
             if (z) {
@@ -198,7 +198,7 @@ public final class qa7 implements h17, g17 {
         int i7 = i;
         System.arraycopy(t3aVarArr2, i7, t3aVarArr, i7, length2);
         this.n = (h17[]) arrayList.toArray(new h17[i7]);
-        this.r = new st2(arrayList, e7f.b(arrayList, new v41((byte) 16)));
+        this.r = new st2(arrayList, f7f.b(arrayList, new v41((byte) 16)));
         return j2;
     }
 

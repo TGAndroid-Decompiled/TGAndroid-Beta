@@ -25,13 +25,13 @@ public final class ita extends FrameLayout implements h0c {
         n1c M = r1c.M(i4);
         d69Var.setBackground(d0);
         r1c.j(d69Var, d0, null, M, k0cVar);
-        addView(d69Var, n6f.c(-2.0f, -1));
+        addView(d69Var, o6f.c(-2.0f, -1));
         View view = new View(context);
         this.c = view;
         GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
         int i5 = p0c.X5;
         view.setBackground(new GradientDrawable(orientation, new int[]{p0c.p1(0.4f, p0c.u0(i5, k0cVar)), p0c.u0(i5, k0cVar)}));
-        addView(view, n6f.c(60.0f, -1));
+        addView(view, o6f.c(60.0f, -1));
         l61 l61Var = new l61(k0cVar, context, true);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         if (z) {
@@ -45,7 +45,7 @@ public final class ita extends FrameLayout implements h0c {
         spannableString.setSpan(new gp2(2131232256, 0), 0, 1, 33);
         spannableStringBuilder.append((CharSequence) spannableString);
         l61Var.i(spannableStringBuilder, false, true);
-        addView(l61Var, n6f.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        addView(l61Var, o6f.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
         l61Var.setOnClickListener(new wsa(jhaVar, (byte) 1));
         ud6 ud6Var = new ud6(context, k0cVar);
         ud6Var.setTextSize(1, 13.0f);
@@ -63,7 +63,7 @@ public final class ita extends FrameLayout implements h0c {
         SpannableString spannableString2 = new SpannableString(String.valueOf(pk7.u1(i).n4.g2.f()));
         spannableString2.setSpan(new vkc(bm.o()), 0, spannableString2.length(), 33);
         ud6Var.setText(bm.K2(R2, spannableString2, "%s"));
-        addView(ud6Var, n6f.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
+        addView(ud6Var, o6f.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
     @Override

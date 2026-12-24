@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class ws1 extends tef {
+public final class ws1 extends uef {
     public final byte a;
     public final Object b;
 

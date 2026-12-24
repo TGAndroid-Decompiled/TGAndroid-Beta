@@ -124,7 +124,7 @@ public class qb6 extends sz0 implements tw7 {
         if (i == 32 || d1()) {
             on4 on4Var = new on4(getContext());
             this.G2 = on4Var;
-            this.c.addView(on4Var, n6f.c(-1.0f, -1));
+            this.c.addView(on4Var, o6f.c(-1.0f, -1));
         }
         if (i == 18 || i == 20 || i == 24 || i == 25 || i == 26 || i == 29 || i == 22 || i == 23 || i == 21 || i == 27 || i == 28 || i == 30 || i == 35 || i == 31) {
             ((ViewGroup) this.v2.getParent()).removeView(this.v2);
@@ -161,7 +161,7 @@ public class qb6 extends sz0 implements tw7 {
             l61Var.k();
             l61Var.i(wi6.M0(2131753612, null), false, true);
             l61Var.setOnClickListener(new ya6(this, (byte) 1));
-            this.b.addView(l61Var, n6f.d(-1, 48.0f, 80, 16.0f, 2.0f, 16.0f, 12.0f));
+            this.b.addView(l61Var, o6f.d(-1, 48.0f, 80, 16.0f, 2.0f, 16.0f, 12.0f));
             this.b.post(new ab6(this, (byte) 3));
         }
         if (i != 19 && i != 18) {
@@ -413,16 +413,16 @@ public class qb6 extends sz0 implements tw7 {
         this.x2.setOnClickListener(new ya6(this, (byte) 2));
         eb6 eb6Var = new eb6(this, context, this.H0);
         this.v2 = eb6Var;
-        bdf.b(eb6Var, 0.02f, 1.2f);
+        cdf.b(eb6Var, 0.02f, 1.2f);
         if (!this.o1 && (i = this.Y1) != 18 && i != 20 && i != 24 && i != 25 && i != 26 && i != 29 && i != 22 && i != 23 && i != 21 && i != 27 && i != 28 && i != 30 && i != 35) {
             wb wbVar = new wb((byte) 20, context, this);
             this.C2 = wbVar;
             r1c.h(p0c.b5, this.H0, wbVar);
-            oyaVar.addView(this.C2, n6f.d(-1, 72.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+            oyaVar.addView(this.C2, o6f.d(-1, 72.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         }
         eb6 eb6Var2 = this.v2;
         float f = (this.s0 / bm.p) + 16.0f;
-        oyaVar.addView(eb6Var2, n6f.d(-1, 48.0f, 80, f, 0.0f, f, 12.0f));
+        oyaVar.addView(eb6Var2, o6f.d(-1, 48.0f, 80, f, 0.0f, f, 12.0f));
         int M = bm.M(72.0f);
         bi9 bi9Var = this.j1;
         bi9Var.setPadding(0, 0, 0, M);
@@ -855,7 +855,7 @@ public class qb6 extends sz0 implements tw7 {
         int i2 = tL_premium_boostsStatus.boosts;
         int i3 = tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.current_level_boosts;
         nb6Var.b++;
-        nb6Var.a = t7f.a((i2 - i) / i3, 0.0f, 1.0f);
+        nb6Var.a = u7f.a((i2 - i) / i3, 0.0f, 1.0f);
         nb6Var.a0 = true;
         nb6Var.b0 = nb6Var.n;
         nb6Var.j(i2, true);
@@ -922,9 +922,9 @@ public class qb6 extends sz0 implements tw7 {
             ob6Var.d = linearLayout;
             linearLayout.setOrientation(0);
             ob6Var.d.setWeightSum(1.0f);
-            ob6Var.d.addView(ob6Var.a, n6f.p(-2, -2, 1.0f, 0));
-            ob6Var.d.addView(tn0Var, n6f.t(-2, -2, 48, 0, 2, 0, 0));
-            ob6Var.addView(ob6Var.d, indexOfChild2, n6f.t(-2, -2, 1, 25, 22, 12, 9));
+            ob6Var.d.addView(ob6Var.a, o6f.p(-2, -2, 1.0f, 0));
+            ob6Var.d.addView(tn0Var, o6f.t(-2, -2, 48, 0, 2, 0, 0));
+            ob6Var.addView(ob6Var.d, indexOfChild2, o6f.t(-2, -2, 1, 25, 22, 12, 9));
         } else {
             int indexOfChild3 = ob6Var.indexOfChild(ob6Var.a);
             ob6Var.removeView(ob6Var.a);
@@ -934,7 +934,7 @@ public class qb6 extends sz0 implements tw7 {
             ob6Var.a.setTextSize(1, 20.0f);
             r1c.X(ob6Var.a, p0c.A6, qb6Var.H0);
             ob6Var.a.setGravity(17);
-            ob6Var.addView(ob6Var.a, indexOfChild3, n6f.t(-2, -2, 1, 0, 22, 0, 0));
+            ob6Var.addView(ob6Var.a, indexOfChild3, o6f.t(-2, -2, 1, 0, 22, 0, 0));
         }
         ob6Var.removeView(ob6Var.b);
         TextView textView2 = new TextView(ob6Var.getContext());
@@ -944,7 +944,7 @@ public class qb6 extends sz0 implements tw7 {
         textView3.setLineSpacing(textView3.getLineSpacingExtra(), ob6Var.b.getLineSpacingMultiplier() * 1.1f);
         ob6Var.b.setGravity(1);
         r1c.X(ob6Var.b, p0c.A6, qb6Var.H0);
-        ob6Var.addView(ob6Var.b, indexOfChild, n6f.t(-2, -2, 1, 24, -2, 24, 17));
+        ob6Var.addView(ob6Var.b, indexOfChild, o6f.t(-2, -2, 1, 24, -2, 24, 17));
         this.U1.a.setText(Z0());
         TextView textView4 = this.U1.b;
         gs gsVar = pk7.u1(this.a).n4;
@@ -1433,7 +1433,7 @@ public class qb6 extends sz0 implements tw7 {
                 r03Var.v = i4;
                 r03Var.b = 0.8f;
                 eb6Var2.setClipChildren(false);
-                eb6Var2.addView(eb6Var2.L, n6f.e(-1, 24, 16));
+                eb6Var2.addView(eb6Var2.L, o6f.e(-1, 24, 16));
             }
             if (!this.P1) {
                 this.v2.c(wi6.M0(2131751997, null), true, true);

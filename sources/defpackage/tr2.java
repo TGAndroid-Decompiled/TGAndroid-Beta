@@ -19,7 +19,7 @@ public final class tr2 extends n3 {
         int i = this.c;
         Object obj = this.b;
         ur2 ur2Var = this.d;
-        if (i != -1 && i < ur2Var.size() && n9f.a(obj, ur2Var.g(this.c))) {
+        if (i != -1 && i < ur2Var.size() && o9f.a(obj, ur2Var.g(this.c))) {
             return;
         }
         Object obj2 = ur2.w;

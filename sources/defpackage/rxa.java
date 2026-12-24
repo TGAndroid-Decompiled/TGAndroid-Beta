@@ -47,7 +47,7 @@ public abstract class rxa implements dc3 {
             } else {
                 z = true;
             }
-            uaf.p(z);
+            vaf.p(z);
             this.n = j;
         }
     }
@@ -64,7 +64,7 @@ public abstract class rxa implements dc3 {
                 } else {
                     z = false;
                 }
-                uaf.p(z);
+                vaf.p(z);
                 int i = this.g;
                 if (i == 0) {
                     ic3Var = null;
@@ -228,7 +228,7 @@ public abstract class rxa implements dc3 {
                 } else {
                     z = false;
                 }
-                uaf.f(z);
+                vaf.f(z);
                 this.c.addLast(ic3Var);
                 if (!this.c.isEmpty() && this.h > 0) {
                     this.b.notify();
@@ -310,7 +310,7 @@ public abstract class rxa implements dc3 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         for (ic3 ic3Var : ic3VarArr) {
             ic3Var.c(i);
         }

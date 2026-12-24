@@ -1,30 +1,118 @@
 package defpackage;
 
-import android.content.Context;
+import android.content.ComponentName;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Message;
 import android.util.Log;
-public abstract class iof {
-    public static final q6e a;
-    public static final q6e b;
-    public static Context c;
+import android.util.SparseArray;
+public final class iof implements Handler.Callback {
+    public final byte a;
+    public final Object b;
 
-    static {
-        new q6e(y5f.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
-        new q6e(y5f.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
-        new q6e(y5f.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
-        new q6e(y5f.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
-        a = new q6e(y5f.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
-        b = new q6e(y5f.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
+    public iof(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static synchronized void a(Context context) {
-        synchronized (iof.class) {
-            if (c == null) {
-                if (context != null) {
-                    c = context.getApplicationContext();
-                }
-                return;
+    private final boolean a(Message message) {
+        int i = message.arg1;
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 30);
+            sb.append("Received response to request: ");
+            sb.append(i);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        oqf oqfVar = (oqf) this.b;
+        synchronized (oqfVar) {
+            SparseArray sparseArray = oqfVar.e;
+            guf gufVar = (guf) sparseArray.get(i);
+            if (gufVar == 0) {
+                StringBuilder sb2 = new StringBuilder(String.valueOf(i).length() + 39);
+                sb2.append("Received response for unknown request: ");
+                sb2.append(i);
+                Log.w("MessengerIpcClient", sb2.toString());
+                return true;
             }
-            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
+            sparseArray.remove(i);
+            oqfVar.d();
+            Bundle data = message.getData();
+            if (data.getBoolean("unsupported", false)) {
+                gufVar.c(new Exception("Not supported by GmsCore", null));
+                return true;
+            }
+            switch (gufVar.e) {
+                case 0:
+                    if (data.getBoolean("ack", false)) {
+                        gufVar.b(null);
+                        return true;
+                    }
+                    gufVar.c(new Exception("Invalid response to one way request", null));
+                    return true;
+                default:
+                    Bundle bundle = data.getBundle("data");
+                    if (bundle == null) {
+                        bundle = Bundle.EMPTY;
+                    }
+                    gufVar.b(bundle);
+                    return true;
+            }
+        }
+    }
+
+    @Override
+    public final boolean handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                return a(message);
+            default:
+                int i = message.what;
+                if (i != 0) {
+                    if (i != 1) {
+                        return false;
+                    }
+                    msf msfVar = (msf) this.b;
+                    synchronized (msfVar.a) {
+                        amf amfVar = (amf) message.obj;
+                        kof kofVar = (kof) msfVar.a.get(amfVar);
+                        if (kofVar != null && kofVar.b == 3) {
+                            String valueOf = String.valueOf(amfVar);
+                            StringBuilder sb = new StringBuilder(valueOf.length() + 47);
+                            sb.append("Timeout waiting for ServiceConnection callback ");
+                            sb.append(valueOf);
+                            Log.e("GmsClientSupervisor", sb.toString(), new Exception());
+                            ComponentName componentName = kofVar.f;
+                            if (componentName == null) {
+                                amfVar.getClass();
+                                componentName = null;
+                            }
+                            if (componentName == null) {
+                                String str = amfVar.b;
+                                saf.h(str);
+                                componentName = new ComponentName(str, "unknown");
+                            }
+                            kofVar.onServiceDisconnected(componentName);
+                        }
+                    }
+                } else {
+                    msf msfVar2 = (msf) this.b;
+                    synchronized (msfVar2.a) {
+                        amf amfVar2 = (amf) message.obj;
+                        kof kofVar2 = (kof) msfVar2.a.get(amfVar2);
+                        if (kofVar2 != null && kofVar2.a.isEmpty()) {
+                            if (kofVar2.c) {
+                                amf amfVar3 = kofVar2.e;
+                                msf msfVar3 = kofVar2.h;
+                                msfVar3.c.removeMessages(1, amfVar3);
+                                msfVar3.d.F(msfVar3.b, kofVar2);
+                                kofVar2.c = false;
+                                kofVar2.b = (byte) 2;
+                            }
+                            msfVar2.a.remove(amfVar2);
+                        }
+                    }
+                }
+                return true;
         }
     }
 }

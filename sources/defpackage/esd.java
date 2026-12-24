@@ -133,7 +133,7 @@ public final class esd {
             if (i != 0) {
                 jSONObject.put("jump", i);
             }
-            String b = y7f.b(num);
+            String b = z7f.b(num);
             if (b != null) {
                 jSONObject.put("repeatMode", b);
             }
@@ -245,7 +245,7 @@ public final class esd {
                     }
                     throw null;
                 }
-                gic.e();
+                xhc.e();
                 return;
             }
             Iterator it2 = sk9Var.h.iterator();

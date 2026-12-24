@@ -59,8 +59,8 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
     }
 
     public final int A(Context context, k65 k65Var) {
-        raf.h(context);
-        raf.h(k65Var);
+        saf.h(context);
+        saf.h(k65Var);
         int i = 0;
         if (!k65Var.v()) {
             return 0;
@@ -127,7 +127,7 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
 
     public final void D(h0f h0fVar) {
         try {
-            K(h0fVar, (n4f) this.b);
+            K(h0fVar, (o4f) this.b);
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
@@ -135,18 +135,18 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
 
     public final void E(h0f h0fVar, int i, long j) {
         try {
-            c4f c4fVar = (c4f) ((n4f) this.b).g();
-            c4fVar.b();
-            n4f.p((n4f) c4fVar.b, i);
-            n4f n4fVar = (n4f) c4fVar.a();
-            this.b = n4fVar;
+            d4f d4fVar = (d4f) ((o4f) this.b).g();
+            d4fVar.b();
+            o4f.p((o4f) d4fVar.b, i);
+            o4f o4fVar = (o4f) d4fVar.a();
+            this.b = o4fVar;
             if (j != 0) {
-                c4f c4fVar2 = (c4f) n4fVar.g();
-                c4fVar2.b();
-                n4f.r((n4f) c4fVar2.b, j);
-                n4fVar = (n4f) c4fVar2.a();
+                d4f d4fVar2 = (d4f) o4fVar.g();
+                d4fVar2.b();
+                o4f.r((o4f) d4fVar2.b, j);
+                o4fVar = (o4f) d4fVar2.a();
             }
-            K(h0fVar, n4fVar);
+            K(h0fVar, o4fVar);
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
@@ -155,21 +155,21 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
     public final void F(h0f h0fVar, long j, boolean z) {
         try {
             vze vzeVar = (vze) h0fVar.g();
-            h6f h6fVar = (h6f) h0fVar.o().g();
-            h6fVar.b();
-            h7f.n((h7f) h6fVar.b, z);
+            i6f i6fVar = (i6f) h0fVar.o().g();
+            i6fVar.b();
+            i7f.n((i7f) i6fVar.b, z);
             vzeVar.b();
-            h0f.r((h0f) vzeVar.b, (h7f) h6fVar.a());
+            h0f.r((h0f) vzeVar.b, (i7f) i6fVar.a());
             h0f h0fVar2 = (h0f) vzeVar.a();
             int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            n4f n4fVar = (n4f) this.b;
+            o4f o4fVar = (o4f) this.b;
             if (i != 0) {
-                c4f c4fVar = (c4f) n4fVar.g();
-                c4fVar.b();
-                n4f.r((n4f) c4fVar.b, j);
-                n4fVar = (n4f) c4fVar.a();
+                d4f d4fVar = (d4f) o4fVar.g();
+                d4fVar.b();
+                o4f.r((o4f) d4fVar.b, j);
+                o4fVar = (o4f) d4fVar.a();
             }
-            K(h0fVar2, n4fVar);
+            K(h0fVar2, o4fVar);
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
@@ -177,26 +177,26 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
 
     public final void G(h0f h0fVar, int i, long j, boolean z) {
         try {
-            c4f c4fVar = (c4f) ((n4f) this.b).g();
-            c4fVar.b();
-            n4f.p((n4f) c4fVar.b, i);
-            this.b = (n4f) c4fVar.a();
+            d4f d4fVar = (d4f) ((o4f) this.b).g();
+            d4fVar.b();
+            o4f.p((o4f) d4fVar.b, i);
+            this.b = (o4f) d4fVar.a();
             vze vzeVar = (vze) h0fVar.g();
-            h6f h6fVar = (h6f) h0fVar.o().g();
-            h6fVar.b();
-            h7f.n((h7f) h6fVar.b, z);
+            i6f i6fVar = (i6f) h0fVar.o().g();
+            i6fVar.b();
+            i7f.n((i7f) i6fVar.b, z);
             vzeVar.b();
-            h0f.r((h0f) vzeVar.b, (h7f) h6fVar.a());
+            h0f.r((h0f) vzeVar.b, (i7f) i6fVar.a());
             h0f h0fVar2 = (h0f) vzeVar.a();
             int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            n4f n4fVar = (n4f) this.b;
+            o4f o4fVar = (o4f) this.b;
             if (i2 != 0) {
-                c4f c4fVar2 = (c4f) n4fVar.g();
-                c4fVar2.b();
-                n4f.r((n4f) c4fVar2.b, j);
-                n4fVar = (n4f) c4fVar2.a();
+                d4f d4fVar2 = (d4f) o4fVar.g();
+                d4fVar2.b();
+                o4f.r((o4f) d4fVar2.b, j);
+                o4fVar = (o4f) d4fVar2.a();
             }
-            K(h0fVar2, n4fVar);
+            K(h0fVar2, o4fVar);
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
@@ -204,65 +204,65 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
 
     public final void H(x2f x2fVar) {
         try {
-            n7f t = v7f.t();
-            t.c((n4f) this.b);
+            o7f t = w7f.t();
+            t.c((o4f) this.b);
             t.b();
-            v7f.p((v7f) t.b, x2fVar);
-            ((t41) this.c).o((v7f) t.a());
+            w7f.p((w7f) t.b, x2fVar);
+            ((t41) this.c).o((w7f) t.a());
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
     }
 
-    public final void I(b9f b9fVar) {
+    public final void I(c9f c9fVar) {
         try {
-            n7f t = v7f.t();
-            t.c((n4f) this.b);
+            o7f t = w7f.t();
+            t.c((o4f) this.b);
             t.b();
-            v7f.r((v7f) t.b, b9fVar);
-            ((t41) this.c).o((v7f) t.a());
+            w7f.r((w7f) t.b, c9fVar);
+            ((t41) this.c).o((w7f) t.a());
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
     }
 
-    public final void J(q9f q9fVar) {
-        if (q9fVar == null) {
+    public final void J(r9f r9fVar) {
+        if (r9fVar == null) {
             return;
         }
         try {
-            n7f t = v7f.t();
-            t.c((n4f) this.b);
+            o7f t = w7f.t();
+            t.c((o4f) this.b);
             t.b();
-            v7f.s((v7f) t.b, q9fVar);
-            ((t41) this.c).o((v7f) t.a());
+            w7f.s((w7f) t.b, r9fVar);
+            ((t41) this.c).o((w7f) t.a());
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
     }
 
-    public final void K(h0f h0fVar, n4f n4fVar) {
+    public final void K(h0f h0fVar, o4f o4fVar) {
         if (h0fVar == null) {
             return;
         }
         try {
-            n7f t = v7f.t();
-            t.c(n4fVar);
+            o7f t = w7f.t();
+            t.c(o4fVar);
             t.b();
-            v7f.n((v7f) t.b, h0fVar);
-            ((t41) this.c).o((v7f) t.a());
+            w7f.n((w7f) t.b, h0fVar);
+            ((t41) this.c).o((w7f) t.a());
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
     }
 
-    public final void L(h1f h1fVar, n4f n4fVar) {
+    public final void L(h1f h1fVar, o4f o4fVar) {
         try {
-            n7f t = v7f.t();
-            t.c(n4fVar);
+            o7f t = w7f.t();
+            t.c(o4fVar);
             t.b();
-            v7f.o((v7f) t.b, h1fVar);
-            ((t41) this.c).o((v7f) t.a());
+            w7f.o((w7f) t.b, h1fVar);
+            ((t41) this.c).o((w7f) t.a());
         } catch (Throwable th) {
             d0e.i("BillingLogger", "Unable to log.", th);
         }
@@ -303,8 +303,8 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
                 q1dVar.y(fr3Var, str);
             }
             q1dVar.f = null;
-            if (jhf.a == q1dVar) {
-                jhf.a = null;
+            if (khf.a == q1dVar) {
+                khf.a = null;
             }
             q1dVar.d = null;
             q1dVar.e = null;
@@ -336,7 +336,7 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
                 if (fydVar.G == 2) {
                     z = true;
                 }
-                raf.j("Not connected to device", z);
+                saf.j("Not connected to device", z);
                 cqd cqdVar = (cqd) n0gVar.k();
                 Parcel R = cqdVar.R();
                 R.writeString(str);
@@ -521,11 +521,11 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
                     Log.i(ql6Var.a, ql6Var.d("media transfer = %b, session transfer = %b, transfer to local = %b, in-app output switcher = %b", Boolean.valueOf(vvdVar.f), Boolean.valueOf(z2), Boolean.valueOf(z4), Boolean.valueOf(z5)));
                     if (z4) {
                         dxd dxdVar = vvdVar.e;
-                        raf.h(dxdVar);
+                        saf.h(dxdVar);
                         bvd bvdVar = new bvd(dxdVar);
                         u37.b();
                         u37.c().f = bvdVar;
-                        kof.a(mkf.CAST_TRANSFER_TO_LOCAL_ENABLED);
+                        lof.a(nkf.CAST_TRANSFER_TO_LOCAL_ENABLED);
                         return;
                     }
                     return;
@@ -572,9 +572,9 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
     public final void r(Bitmap bitmap) {
         awb awbVar = (awb) this.b;
         awbVar.c = bitmap;
-        eof eofVar = (eof) this.c;
-        eofVar.l = awbVar;
-        eofVar.b();
+        fof fofVar = (fof) this.c;
+        fofVar.l = awbVar;
+        fofVar.b();
     }
 
     public final java.lang.Integer s(java.lang.String r4) {
@@ -719,7 +719,7 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
         this.b = new n65(context, ne4.o, new xwb("mlkit:vision"), m65.c);
     }
 
-    public zob(Context context, n4f n4fVar) {
+    public zob(Context context, o4f o4fVar) {
         this.a = (byte) 17;
         t41 t41Var = new t41((byte) 12);
         try {
@@ -729,7 +729,7 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
             t41Var.b = true;
         }
         this.c = t41Var;
-        this.b = n4fVar;
+        this.b = o4fVar;
     }
 
     public zob(IBinder iBinder) {
@@ -751,13 +751,13 @@ public final class zob implements f9a, er3, frb, nb4, pk9, lsd, OnCompleteListen
         this.a = (byte) 22;
         this.c = new Object();
         this.b = b0eVar;
-        klf.M3();
+        llf.M3();
     }
 
     public zob(p65 p65Var) {
         this.a = (byte) 10;
         this.b = new SparseIntArray();
-        raf.h(p65Var);
+        saf.h(p65Var);
         this.c = p65Var;
     }
 

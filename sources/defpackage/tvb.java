@@ -18,7 +18,7 @@ public final class tvb extends FrameLayout {
         if (!z) {
             setPadding(bm.M(12.66f), bm.M(9.33f), bm.M(12.66f), bm.M(9.33f));
         }
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
     }
 
     @Override

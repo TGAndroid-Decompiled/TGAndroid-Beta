@@ -28,7 +28,7 @@ public final class zg9 extends FrameLayout {
         } else {
             i = 3;
         }
-        addView(checkBoxSquare, n6f.d(18, 18.0f, i | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(checkBoxSquare, o6f.d(18, 18.0f, i | 16, 21.0f, 0.0f, 21.0f, 0.0f));
         rd6 rd6Var = new rd6(this);
         this.a = rd6Var;
         ud6 ud6Var = new ud6(context, rd6Var, k0cVar);
@@ -56,7 +56,7 @@ public final class zg9 extends FrameLayout {
         } else {
             f2 = 16.0f;
         }
-        addView(ud6Var, n6f.d(-1, -1.0f, i3, f, 21.0f, f2, 21.0f));
+        addView(ud6Var, o6f.d(-1, -1.0f, i3, f, 21.0f, f2, 21.0f));
         setWillNotDraw(false);
     }
 

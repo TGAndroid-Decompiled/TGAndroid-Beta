@@ -94,7 +94,7 @@ public final class d5e extends b3e {
             collection = ((h4e) collection).zza();
         }
         Comparator comparator = this.s;
-        if (pkf.a(comparator, collection) && collection.size() > 1) {
+        if (qkf.a(comparator, collection) && collection.size() > 1) {
             izd listIterator = this.x.listIterator(0);
             Iterator it = collection.iterator();
             if (listIterator.hasNext()) {
@@ -138,7 +138,7 @@ public final class d5e extends b3e {
                 if (d1eVar.size() == set.size()) {
                     if (!isEmpty()) {
                         Comparator comparator = this.s;
-                        if (pkf.a(comparator, set)) {
+                        if (qkf.a(comparator, set)) {
                             Iterator it = set.iterator();
                             try {
                                 izd listIterator = d1eVar.listIterator(0);

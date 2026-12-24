@@ -113,11 +113,11 @@ public final class kf7 implements Runnable {
     }
 
     private final void d() {
-        aic aicVar = (aic) this.b;
+        bic bicVar = (bic) this.b;
         fc7 fc7Var = (fc7) this.e;
         fc7Var.k.originalLanguage = "und";
-        aicVar.getMessagesStorage().c2(this.c, fc7Var.k);
-        aicVar.x.remove(Integer.valueOf(this.d));
+        bicVar.getMessagesStorage().c2(this.c, fc7Var.k);
+        bicVar.x.remove(Integer.valueOf(this.d));
     }
 
     @Override

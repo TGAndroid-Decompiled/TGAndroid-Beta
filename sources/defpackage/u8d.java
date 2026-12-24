@@ -138,27 +138,27 @@ public final class u8d extends lmc implements tw7 {
         k0c resourceProvider = getResourceProvider();
         frameLayout2.setBackground(Z);
         r1c.j(frameLayout2, Z, M2, null, resourceProvider);
-        frameLayout.addView(this.r, n6f.d(-1, -2.0f, 48, 16.0f, 8.0f, 16.0f, 0.0f));
+        frameLayout.addView(this.r, o6f.d(-1, -2.0f, 48, 16.0f, 8.0f, 16.0f, 0.0f));
         t0();
         ImageView g = x8d.g(context, 40);
         this.s = g;
-        this.r.addView(g, n6f.d(40, 40.0f, 19, 12.0f, 10.0f, 0.0f, 10.0f));
+        this.r.addView(g, o6f.d(40, 40.0f, 19, 12.0f, 10.0f, 0.0f, 10.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        this.r.addView(linearLayout, n6f.d(-1, -2.0f, 19, 64.0f, 10.0f, 48.0f, 10.0f));
+        this.r.addView(linearLayout, o6f.d(-1, -2.0f, 19, 64.0f, 10.0f, 48.0f, 10.0f));
         TextView textView = new TextView(context);
         this.w = textView;
         textView.setTextSize(1, 15.0f);
         this.w.setTypeface(bm.o());
         r1c.X(this.w, p0c.A6, getResourceProvider());
-        linearLayout.addView(this.w, n6f.o(-1, -2));
+        linearLayout.addView(this.w, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.x = textView2;
         textView2.setTextSize(1, 14.0f);
         TextView textView3 = this.x;
         int i4 = p0c.t6;
         r1c.X(textView3, i4, getResourceProvider());
-        linearLayout.addView(this.x, n6f.k(0.0f, 1.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(this.x, o6f.k(0.0f, 1.0f, 0.0f, 0.0f, -1, -2));
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232196);
@@ -170,16 +170,16 @@ public final class u8d extends lmc implements tw7 {
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, M3, resourceProvider2);
         imageView.setOnClickListener(new sub(this, context, (byte) 22));
-        this.r.addView(imageView, n6f.d(40, 40.0f, 21, 0.0f, 0.0f, 6.0f, 0.0f));
+        this.r.addView(imageView, o6f.d(40, 40.0f, 21, 0.0f, 0.0f, 6.0f, 0.0f));
         d1c d1cVar = new d1c((byte) 23, context, this);
         this.n = d1cVar;
         d1cVar.setOrientation(1);
         this.n.setClipChildren(false);
         this.n.setClipToPadding(false);
-        frameLayout.addView(this.n, n6f.e(-1, -2, 17));
+        frameLayout.addView(this.n, o6f.e(-1, -2, 17));
         d8d d8dVar = new d8d(0, getResourceProvider(), context);
         this.f = d8dVar;
-        this.n.addView(d8dVar, n6f.t(-1, 64, 49, 16, 0, 16, 0));
+        this.n.addView(d8dVar, o6f.t(-1, 64, 49, 16, 0, 16, 0));
         this.f.d(c.F(this.currentAccount), false);
         EditTextBoldCursor editText = this.f.getEditText();
         this.h = editText;
@@ -195,7 +195,7 @@ public final class u8d extends lmc implements tw7 {
         this.y.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
         r1c.Y(this.y, r1c.p(i2, i4), getResourceProvider());
         this.y.setBackground(p0c.Z(bm.M(14.0f), p0c.p1(0.08f, getThemedColor(i4))));
-        this.n.addView(this.y, n6f.t(-2, 28, 49, 0, 8, 0, 0));
+        this.n.addView(this.y, o6f.t(-2, 28, 49, 0, 8, 0, 0));
         ud6 ud6Var = new ud6(context, getResourceProvider());
         this.E = ud6Var;
         r1c.X(ud6Var, p0c.k7, getResourceProvider());
@@ -207,7 +207,7 @@ public final class u8d extends lmc implements tw7 {
         this.E.setTypeface(bm.o());
         this.E.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
         this.E.setAlpha(0.0f);
-        this.n.addView(this.E, n6f.t(-1, -2, 49, 16, 10, 16, 0));
+        this.n.addView(this.E, o6f.t(-1, -2, 49, 16, 10, 16, 0));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.F = linearLayout2;
         linearLayout2.setOrientation(1);
@@ -226,7 +226,7 @@ public final class u8d extends lmc implements tw7 {
             i = 2131742458;
         }
         textView6.setText(wi6.M0(i, null));
-        bdf.a(this.G);
+        cdf.a(this.G);
         this.G.setOnClickListener(new View.OnClickListener(this) {
             public final u8d b;
 
@@ -248,19 +248,19 @@ public final class u8d extends lmc implements tw7 {
                 }
             }
         });
-        TextView j = nu9.j(this.F, this.G, n6f.t(-2, -2, 1, 0, 0, 0, 4), context);
+        TextView j = nu9.j(this.F, this.G, o6f.t(-2, -2, 1, 0, 0, 0, 4), context);
         this.H = j;
         j.setTextSize(1, 14.0f);
         this.H.setGravity(17);
         r1c.X(this.H, i4, getResourceProvider());
-        TextView j2 = nu9.j(this.F, this.H, n6f.k(16.0f, 0.0f, 16.0f, 0.0f, -1, -2), context);
+        TextView j2 = nu9.j(this.F, this.H, o6f.k(16.0f, 0.0f, 16.0f, 0.0f, -1, -2), context);
         this.I = j2;
         j2.setTextSize(1, 13.0f);
         this.I.setGravity(17);
         r1c.X(this.I, i4, getResourceProvider());
         this.I.setText(wi6.M0(2131742401, null));
         this.I.setVisibility(8);
-        this.F.addView(this.I, n6f.k(16.0f, 4.0f, 16.0f, 0.0f, -1, -2));
+        this.F.addView(this.I, o6f.k(16.0f, 4.0f, 16.0f, 0.0f, -1, -2));
         l61 l61Var = new l61(getResourceProvider(), context, true);
         l61Var.setRoundRadius(24);
         this.J = l61Var;
@@ -285,8 +285,8 @@ public final class u8d extends lmc implements tw7 {
                 }
             }
         });
-        this.F.addView(this.J, n6f.t(-1, 48, 87, 0, 14, 0, 0));
-        frameLayout.addView(this.F, n6f.e(-1, -2, 87));
+        this.F.addView(this.J, o6f.t(-1, 48, 87, 0, 14, 0, 0));
+        frameLayout.addView(this.F, o6f.e(-1, -2, 87));
         s0();
         oh0 baseSimpleGlass = getBaseSimpleGlass();
         baseSimpleGlass.k(frameLayout, this.simpleActionBar, getResourceProvider());

@@ -32,7 +32,7 @@ public final class l06 extends FrameLayout implements h0c {
         } else {
             i = 3;
         }
-        addView(mf0Var, n6f.d(46, 46.0f, i | 48, 13.0f, 6.0f, 13.0f, 6.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, i | 48, 13.0f, 6.0f, 13.0f, 6.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         boolean z2 = wi6.a0;
@@ -41,9 +41,9 @@ public final class l06 extends FrameLayout implements h0c {
         } else {
             i2 = 72;
         }
-        addView(linearLayout, n6f.d(-1, -1.0f, 119, i2, 0.0f, z2 ? 72 : 0, 0.0f));
+        addView(linearLayout, o6f.d(-1, -1.0f, 119, i2, 0.0f, z2 ? 72 : 0, 0.0f));
         FrameLayout frameLayout = new FrameLayout(context);
-        linearLayout.addView(frameLayout, n6f.l(1.0f, 0, 58));
+        linearLayout.addView(frameLayout, o6f.l(1.0f, 0, 58));
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
         r1c.W(xxaVar, p0c.A6, null);
@@ -60,7 +60,7 @@ public final class l06 extends FrameLayout implements h0c {
         } else {
             i4 = 3;
         }
-        frameLayout.addView(xxaVar, n6f.d(-1, 20.0f, i4 | 48, 0.0f, 9.0f, 0.0f, 0.0f));
+        frameLayout.addView(xxaVar, o6f.d(-1, 20.0f, i4 | 48, 0.0f, 9.0f, 0.0f, 0.0f));
         xxa xxaVar2 = new xxa(context);
         this.c = xxaVar2;
         xxaVar2.setTextSize(13);
@@ -75,7 +75,7 @@ public final class l06 extends FrameLayout implements h0c {
         } else {
             i6 = 3;
         }
-        frameLayout.addView(xxaVar2, n6f.d(-1, 20.0f, i6 | 48, 0.0f, 33.0f, 0.0f, 0.0f));
+        frameLayout.addView(xxaVar2, o6f.d(-1, 20.0f, i6 | 48, 0.0f, 33.0f, 0.0f, 0.0f));
         if (z) {
             yi2 yi2Var = new yi2(21, null, context);
             this.e = yi2Var;
@@ -89,7 +89,7 @@ public final class l06 extends FrameLayout implements h0c {
             } else {
                 f = 40.0f;
             }
-            addView(yi2Var, n6f.d(24, 24.0f, i7, f, 32.0f, z3 ? 39.0f : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, i7, f, 32.0f, z3 ? 39.0f : 0.0f, 0.0f));
             return;
         }
         this.e = null;
@@ -105,7 +105,7 @@ public final class l06 extends FrameLayout implements h0c {
         w69Var.setBackground(e);
         r1c.j(w69Var, e, M, e2, null);
         w69Var.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
-        linearLayout.addView(w69Var, n6f.q(-2, 28, 0.0f, 16, 18, 0, 18, 0));
+        linearLayout.addView(w69Var, o6f.q(-2, 28, 0.0f, 16, 18, 0, 18, 0));
         w69Var.setOnClickListener(new uf5(this, (byte) 15));
     }
 

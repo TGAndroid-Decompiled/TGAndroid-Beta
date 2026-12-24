@@ -1120,7 +1120,7 @@ public abstract class cx8 extends FrameLayout {
                     f = 1.0f;
                 }
                 bscVar4.setAlpha(f);
-                addView(this.n, n6f.e(-2, -2, 51));
+                addView(this.n, o6f.e(-2, -2, 51));
             }
             qc7 qc7Var = new qc7(this, (byte) 19);
             gkb gkbVar = hkbVar.d1;
@@ -1271,7 +1271,7 @@ public abstract class cx8 extends FrameLayout {
             if (z) {
                 pointF2.x = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
                 pointF2.y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
-                f = s7f.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
+                f = t7f.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
                 d = Math.atan2(motionEvent.getY(1) - motionEvent.getY(0), motionEvent.getX(1) - motionEvent.getX(0));
             } else {
                 pointF2.x = motionEvent.getX(0);

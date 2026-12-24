@@ -8,8 +8,8 @@ public abstract class nub {
     public int d;
 
     public nub() {
-        if (qof.F == null) {
-            qof.F = new qof((byte) 28);
+        if (rof.F == null) {
+            rof.F = new rof((byte) 28);
         }
     }
 

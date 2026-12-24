@@ -155,7 +155,7 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements h
         }
         textView.setText(sy3.m(charSequence, textView.getPaint().getFontMetricsInt(), false, null, 0));
         int M = bm.M(32.0f) + ((int) Math.ceil(in5.h(m, textView.getPaint())));
-        this.a.addView(textView, n6f.o(0, -1));
+        this.a.addView(textView, o6f.o(0, -1));
         this.s += M;
         this.S.put(i2, M);
         updateColors();

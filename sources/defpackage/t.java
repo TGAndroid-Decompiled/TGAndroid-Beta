@@ -513,7 +513,7 @@ public final class t implements View.OnClickListener {
                         p30Var.E2 = jn5Var;
                         jn5Var.setExtraTranslationY(bm.M(6.0f));
                         p30Var.E2.setText(wi6.M0(2131744750, null));
-                        p30Var.t1.addView(p30Var.E2, n6f.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
+                        p30Var.t1.addView(p30Var.E2, o6f.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
                         p30Var.E2.c(p30Var.K1);
                     }
                 }

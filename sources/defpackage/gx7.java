@@ -13,7 +13,7 @@ public abstract class gx7 {
         Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
         IconCompat iconCompat = ix7Var.b;
         iconCompat.getClass();
-        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(d4f.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(e4f.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
         boolean z2 = true;
         if ((ix7Var.d & 1) != 0) {
             z = true;

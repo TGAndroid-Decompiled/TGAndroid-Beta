@@ -553,7 +553,7 @@ public class nua extends FrameLayout implements mc5 {
         this.k0 = f;
         this.l0 = f2;
         this.m0 = (float) Math.sqrt(Math.pow(getHeight(), 2.0d) + Math.pow(getWidth(), 2.0d));
-        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(t7f.a(this.m0 * 0.3f, 250.0f, 550.0f));
+        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(u7f.a(this.m0 * 0.3f, 250.0f, 550.0f));
         duration.setInterpolator(a73.j);
         duration.addUpdateListener(new bca(this, (byte) 10));
         duration.addListener(new o29(this, (byte) 24));

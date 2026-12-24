@@ -70,7 +70,7 @@ public final class q00 extends sz0 implements k05 {
         U0(aVar, context, k0cVar, starGift);
         FrameLayout frameLayout = new FrameLayout(context);
         this.R1 = frameLayout;
-        frameLayout.addView(aVar, n6f.o(-1, -2));
+        frameLayout.addView(aVar, o6f.o(-1, -2));
         linearLayout.addView(frameLayout);
         u35 u35Var = new u35(this.a, k0cVar, context);
         u35Var.e0 = true;
@@ -78,7 +78,7 @@ public final class q00 extends sz0 implements k05 {
         u35Var.setImageSize(bm.M(100.0f));
         u35Var.setImageLayer(7);
         u35Var.K.setVisibility(8);
-        frameLayout.addView(u35Var, n6f.d(130, 130.0f, 17, 0.0f, 18.0f, 0.0f, 14.0f));
+        frameLayout.addView(u35Var, o6f.d(130, 130.0f, 17, 0.0f, 18.0f, 0.0f, 14.0f));
         TextView textView = new TextView(context);
         textView.setTypeface(bm.o());
         textView.setGravity(17);
@@ -86,7 +86,7 @@ public final class q00 extends sz0 implements k05 {
         textView.setTextSize(1, 20.0f);
         int i3 = p0c.A6;
         r1c.X(textView, i3, k0cVar);
-        linearLayout.addView(textView, n6f.t(-1, -2, 17, 20, 0, 20, 6));
+        linearLayout.addView(textView, o6f.t(-1, -2, 17, 20, 0, 20, 6));
         ud6 ud6Var = new ud6(context, null);
         this.b2 = ud6Var;
         ud6Var.setGravity(17);
@@ -95,7 +95,7 @@ public final class q00 extends sz0 implements k05 {
         r1c.X(ud6Var, i3, k0cVar);
         int i4 = p0c.D6;
         r1c.G(ud6Var, i4, k0cVar);
-        linearLayout.addView(ud6Var, n6f.t(-1, -2, 17, 20, 0, 20, 4));
+        linearLayout.addView(ud6Var, o6f.t(-1, -2, 17, 20, 0, 20, 4));
         vvb vvbVar = new vvb(context, k0cVar);
         String M0 = wi6.M0(2131750237, null);
         h61[] h61VarArr = g2;
@@ -106,7 +106,7 @@ public final class q00 extends sz0 implements k05 {
         FrameLayout frameLayout2 = new FrameLayout(getContext());
         frameLayout2.setClipChildren(false);
         frameLayout2.setClipToPadding(false);
-        frameLayout2.addView(vvbVar, n6f.e(-1, -2, 119));
+        frameLayout2.addView(vvbVar, o6f.e(-1, -2, 119));
         this.Y1 = new p(this, new in5[1], frameLayout2, (byte) 3);
         TableRow g = vvbVar.g(wi6.M0(2131749278, null), "", null, h61VarArr);
         this.Z1 = g;
@@ -136,7 +136,7 @@ public final class q00 extends sz0 implements k05 {
         vvbVar.g("", "", uvbVarArr, h61VarArr);
         this.W1 = h61VarArr[0];
         this.X1 = uvbVarArr[0];
-        linearLayout.addView(frameLayout2, n6f.k(16.0f, 16.0f, 14.0f, 18.0f, -1, -2));
+        linearLayout.addView(frameLayout2, o6f.k(16.0f, 16.0f, 14.0f, 18.0f, -1, -2));
         ud6 ud6Var2 = new ud6(context, k0cVar);
         this.c2 = ud6Var2;
         ud6Var2.setGravity(17);
@@ -144,7 +144,7 @@ public final class q00 extends sz0 implements k05 {
         r1c.X(ud6Var2, i4, k0cVar);
         r1c.G(ud6Var2, i4, k0cVar);
         ud6Var2.setOnClickListener(new c0(this, new boolean[1], k0cVar, (byte) 9));
-        bdf.b(ud6Var2, 0.02f, 1.5f);
+        cdf.b(ud6Var2, 0.02f, 1.5f);
         if (starGift.sticker != null) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
             z = false;
@@ -159,7 +159,7 @@ public final class q00 extends sz0 implements k05 {
         l61Var.f();
         final int i5 = z;
         l61Var.setOnClickListener(new l00(this, j, context, k0cVar, g35Var, (byte) 0));
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
         int i6 = d.leftMargin;
         int i7 = this.s0;
         d.leftMargin = i6 + i7;
@@ -234,7 +234,7 @@ public final class q00 extends sz0 implements k05 {
             o00Var.d(new q5b(1, 1));
             o00Var.setPreviewingAttributes(this.d2.h);
             o00Var.removeView(o00Var.R);
-            this.R1.addView(o00Var, i5, n6f.e(-1, 288, 48));
+            this.R1.addView(o00Var, i5, o6f.e(-1, 288, 48));
             TextView textView2 = new TextView(context);
             this.S1 = textView2;
             textView2.setGravity(17);
@@ -251,13 +251,13 @@ public final class q00 extends sz0 implements k05 {
             }
             textView2.setBackground(p0c.X(i5, 285212671, 13, 13));
             textView2.setPadding(bm.M(12.0f), i5, bm.M(12.0f), i5);
-            TextView m = vu8.m(this.R1, textView2, n6f.d(-2, 26.0f, 81, 16.0f, 0.0f, 16.0f, 77.0f), context);
+            TextView m = vu8.m(this.R1, textView2, o6f.d(-2, 26.0f, 81, 16.0f, 0.0f, 16.0f, 77.0f), context);
             m.setTypeface(bm.o());
             m.setTextSize(1, 21.0f);
             m.setText(str2);
             m.setGravity(17);
             m.setTextColor(-1);
-            TextView m2 = vu8.m(this.R1, m, n6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 40.0f), context);
+            TextView m2 = vu8.m(this.R1, m, o6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 40.0f), context);
             m2.setTextSize(1, 13.0f);
             m2.setText(bm.I2(wi6.M0(2131750264, null), i5, bm.M(2.6666667f), bm.M(1.0f)));
             m2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
@@ -284,8 +284,8 @@ public final class q00 extends sz0 implements k05 {
                     }
                 }
             });
-            bdf.b(m2, 0.02f, 1.5f);
-            this.R1.addView(m2, n6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
+            cdf.b(m2, 0.02f, 1.5f);
+            this.R1.addView(m2, o6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
             u35Var.setVisibility(8);
             textView.setVisibility(8);
             this.b2.setVisibility(8);
@@ -296,8 +296,8 @@ public final class q00 extends sz0 implements k05 {
             r1c.X(ud6Var3, i14, k0cVar);
             r1c.G(ud6Var3, i14, k0cVar);
             ud6Var3.setOnClickListener(new c0(this, context, k0cVar, (byte) 8));
-            bdf.b(ud6Var3, 0.02f, 1.5f);
-            this.Q1.addView(ud6Var3, n6f.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
+            cdf.b(ud6Var3, 0.02f, 1.5f);
+            this.Q1.addView(ud6Var3, o6f.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
             pf0 pf0Var = new pf0(c6c.c(TL_stars.starGiftAttributeModel.class, this.d2.h));
             long j3 = starGift.upgrade_variants;
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
@@ -314,7 +314,7 @@ public final class q00 extends sz0 implements k05 {
             objArr5[1] = E3;
             ud6Var3.setText(bm.I2(wi6.V(null, null, 2131750232, objArr5), true, bm.M(2.6666667f), bm.M(1.0f)));
         }
-        this.Q1.addView(this.c2, n6f.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
+        this.Q1.addView(this.c2, o6f.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
         Y0(i5);
     }
 
@@ -362,7 +362,7 @@ public final class q00 extends sz0 implements k05 {
             n1c M = r1c.M(i);
             imageView.setBackground(shapeDrawable);
             r1c.j(imageView, shapeDrawable, M, null, k0cVar);
-            linearLayout.addView(imageView, n6f.t(80, 80, 17, 0, 21, 0, 16));
+            linearLayout.addView(imageView, o6f.t(80, 80, 17, 0, 21, 0, 16));
             TextView textView = new TextView(context);
             textView.setTypeface(bm.o());
             textView.setGravity(17);
@@ -370,12 +370,12 @@ public final class q00 extends sz0 implements k05 {
             textView.setTextSize(1, 20.0f);
             int i2 = p0c.A6;
             r1c.X(textView, i2, k0cVar);
-            linearLayout.addView(textView, n6f.t(-1, -2, 17, 20, 0, 20, 6));
+            linearLayout.addView(textView, o6f.t(-1, -2, 17, 20, 0, 20, 6));
             TextView textView2 = new TextView(context);
             textView2.setGravity(17);
             ho4.u(14.0f, 2131749717, 1, textView2, null);
             r1c.X(textView2, i2, k0cVar);
-            linearLayout.addView(textView2, n6f.t(-1, -2, 17, 20, 0, 20, 16));
+            linearLayout.addView(textView2, o6f.t(-1, -2, 17, 20, 0, 20, 16));
             mv8 mv8Var = new mv8(context, k0cVar);
             int i3 = starGift.gifts_per_round;
             mv8Var.a.l(wi6.G(i3, "GiftAuctionInfo1Header", Integer.valueOf(i3)), false);
@@ -386,7 +386,7 @@ public final class q00 extends sz0 implements k05 {
             imageView2.setImageResource(2131231915);
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
             r1c.s(imageView2, i2, k0cVar, mode);
-            linearLayout.addView(mv8Var, n6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            linearLayout.addView(mv8Var, o6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
             mv8 mv8Var2 = new mv8(context, k0cVar);
             mv8Var2.a.l(wi6.M0(2131749724, null), false);
             mv8Var2.b.setText(wi6.G(starGift.gifts_per_round, "GiftAuctionInfo2Text", new Object[0]));
@@ -394,7 +394,7 @@ public final class q00 extends sz0 implements k05 {
             ImageView imageView3 = mv8Var2.c;
             imageView3.setImageResource(2131231785);
             r1c.s(imageView3, i2, k0cVar, mode);
-            linearLayout.addView(mv8Var2, n6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            linearLayout.addView(mv8Var2, o6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
             mv8 mv8Var3 = new mv8(context, k0cVar);
             mv8Var3.a.l(wi6.M0(2131749720, null), false);
             mv8Var3.b.setText(wi6.M0(2131749719, null));
@@ -402,11 +402,11 @@ public final class q00 extends sz0 implements k05 {
             ImageView imageView4 = mv8Var3.c;
             imageView4.setImageResource(2131231778);
             r1c.s(imageView4, i2, k0cVar, mode);
-            linearLayout.addView(mv8Var3, n6f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
+            linearLayout.addView(mv8Var3, o6f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
             l61 l61Var = new l61(k0cVar, context, true);
             l61Var.setOnClickListener(new i00(ey0Var, (byte) 0));
             l61Var.i(o6b.k2(wi6.M0(2131743365, null)), false, true);
-            linearLayout.addView(l61Var, n6f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
+            linearLayout.addView(l61Var, o6f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
             g.N = linearLayout;
             g.show();
         }

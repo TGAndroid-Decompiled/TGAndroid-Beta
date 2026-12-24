@@ -109,29 +109,29 @@ public final class ua5 implements vpc {
                             r1c.j(k, d0, null, M, k0cVar);
                             k.setContentDescription(wi6.M0(2131751997, null));
                             k.setOnClickListener(new bh3(lb5Var, ls7Var, (byte) 25));
-                            linearLayout2.addView(k, n6f.q(48, 48, 0.0f, 16, 4, 0, 12, 0));
+                            linearLayout2.addView(k, o6f.q(48, 48, 0.0f, 16, 4, 0, 12, 0));
                             mf0 mf0Var = new mf0(context);
                             mf0Var.setRoundRadius(bm.M(22.0f));
                             TLRPC.WebDocument webDocument = tonconnectsession2.manifest.icon;
                             if (webDocument != null) {
                                 mf0Var.q(gu5.p(vbd.c(webDocument)), "44_44", null, tonconnectsession2.manifest);
                             }
-                            linearLayout2.addView(mf0Var, n6f.q(44, 44, 0.0f, 16, 0, 0, 12, 0));
+                            linearLayout2.addView(mf0Var, o6f.q(44, 44, 0.0f, 16, 0, 0, 12, 0));
                             LinearLayout linearLayout3 = new LinearLayout(context);
                             linearLayout3.setOrientation(1);
                             TextView v = pb5.v(context, wi6.M0(2131742461, null), 18, k0cVar);
                             v.setTypeface(bm.o());
                             v.setGravity(3);
-                            linearLayout3.addView(v, n6f.o(-1, -2));
+                            linearLayout3.addView(v, o6f.o(-1, -2));
                             TextView v2 = pb5.v(context, bm.L0(tonconnectsession2.manifest.url, false), 14, k0cVar);
                             int i14 = p0c.t6;
                             r1c.X(v2, i14, k0cVar);
                             v2.setGravity(3);
                             v2.setSingleLine(true);
                             v2.setEllipsize(TextUtils.TruncateAt.END);
-                            linearLayout3.addView(v2, n6f.o(-1, -2));
-                            linearLayout2.addView(linearLayout3, n6f.m(1.0f, 0, -2, 0, 16, 0));
-                            linearLayout.addView(linearLayout2, n6f.o(-1, 56));
+                            linearLayout3.addView(v2, o6f.o(-1, -2));
+                            linearLayout2.addView(linearLayout3, o6f.m(1.0f, 0, -2, 0, 16, 0));
+                            linearLayout.addView(linearLayout2, o6f.o(-1, 56));
                             LinearLayout linearLayout4 = new LinearLayout(context);
                             linearLayout4.setOrientation(1);
                             linearLayout4.setPadding(bm.M(20.0f), bm.M(16.0f), bm.M(20.0f), bm.M(16.0f));
@@ -156,7 +156,7 @@ public final class ua5 implements vpc {
                                 v4.setGravity(3);
                                 v4.setTypeface(bm.o());
                                 r1c.X(v4, p0c.F6, k0cVar);
-                                linearLayout4.addView(v4, n6f.k(0.0f, 0.0f, 0.0f, 12.0f, -1, -2));
+                                linearLayout4.addView(v4, o6f.k(0.0f, 0.0f, 0.0f, 12.0f, -1, -2));
                                 v3.setTypeface(Typeface.MONOSPACE);
                                 i8 = -1;
                                 i9 = -2;
@@ -172,31 +172,31 @@ public final class ua5 implements vpc {
                                 n1c M5 = r1c.M(i16);
                                 v5.setBackground(Z2);
                                 r1c.j(v5, Z2, M5, null, k0cVar);
-                                linearLayout5.addView(v5, n6f.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
+                                linearLayout5.addView(v5, o6f.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
                                 TextView v6 = pb5.v(context, wi6.M0(2131742656, null), 14, k0cVar);
                                 v6.setGravity(3);
                                 v6.setTypeface(bm.o());
                                 i8 = -1;
                                 i9 = -2;
-                                linearLayout5.addView(v6, n6f.o(-1, -2));
-                                linearLayout4.addView(linearLayout5, n6f.k(0.0f, 0.0f, 0.0f, 4.0f, -1, -2));
+                                linearLayout5.addView(v6, o6f.o(-1, -2));
+                                linearLayout4.addView(linearLayout5, o6f.k(0.0f, 0.0f, 0.0f, 4.0f, -1, -2));
                             }
-                            linearLayout4.addView(v3, n6f.o(i8, i9));
+                            linearLayout4.addView(v3, o6f.o(i8, i9));
                             if (equals) {
                                 v3.setOnClickListener(new p25(jSONObject, ls7Var, k0cVar, (byte) 3));
                             }
                             nl3 nl3Var = new nl3(context, (byte) 1);
                             nl3Var.addView(linearLayout4);
-                            linearLayout.addView(nl3Var, n6f.k(12.0f, 4.0f, 12.0f, 0.0f, -1, -2));
+                            linearLayout.addView(nl3Var, o6f.k(12.0f, 4.0f, 12.0f, 0.0f, -1, -2));
                             ks7 ks7Var = new ks7(context);
-                            ks7Var.getContent().addView(linearLayout, n6f.c(-2.0f, -1));
+                            ks7Var.getContent().addView(linearLayout, o6f.c(-2.0f, -1));
                             ls7Var.z0(ks7Var);
                             LinearLayout i17 = nu9.i(context, 1);
                             if (equals) {
                                 TextView v7 = pb5.v(context, wi6.M0(2131742479, null), 14, k0cVar);
                                 v7.setGravity(3);
                                 r1c.X(v7, i14, k0cVar);
-                                i17.addView(v7, n6f.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
+                                i17.addView(v7, o6f.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
                             }
                             LinearLayout linearLayout6 = new LinearLayout(context);
                             linearLayout6.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
@@ -207,8 +207,8 @@ public final class ua5 implements vpc {
                             l61 i18 = m0c.i(24, k0cVar, context, true);
                             i18.setText(wi6.M0(2131742462, null));
                             i18.setEnabled(false);
-                            linearLayout6.addView(l61Var, n6f.m(1.0f, 0, 44, 0, 6, 0));
-                            linearLayout6.addView(i18, n6f.m(1.0f, 0, 44, 6, 0, 0));
+                            linearLayout6.addView(l61Var, o6f.m(1.0f, 0, 44, 0, 6, 0));
+                            linearLayout6.addView(i18, o6f.m(1.0f, 0, 44, 6, 0, 0));
                             i17.addView(linearLayout6);
                             ls7Var.B0(i17);
                             ls7Var.x0 = new qu(lb5Var, (byte) 1);
@@ -311,7 +311,7 @@ public final class ua5 implements vpc {
                         i = i10;
                         z = equals2;
                     }
-                    linearLayout7.addView(mf0Var2, n6f.t(76, 76, 1, 0, 24, 0, 0));
+                    linearLayout7.addView(mf0Var2, o6f.t(76, 76, 1, 0, 24, 0, 0));
                     if (z) {
                         i2 = 2131742668;
                     } else {
@@ -319,10 +319,10 @@ public final class ua5 implements vpc {
                     }
                     TextView v8 = pb5.v(context, wi6.V(null, null, i2, tonconnectsession2.manifest.name), 20, k0cVar);
                     v8.setTypeface(bm.o());
-                    linearLayout7.addView(v8, n6f.k(24.0f, 12.0f, 24.0f, 0.0f, -1, -2));
+                    linearLayout7.addView(v8, o6f.k(24.0f, 12.0f, 24.0f, 0.0f, -1, -2));
                     String L0 = bm.L0(tonconnectsession2.manifest.url, false);
                     if (!TextUtils.isEmpty(L0)) {
-                        linearLayout7.addView(pb5.g(context, L0, k0cVar), n6f.t(-2, -2, 1, 36, 6, 36, 12));
+                        linearLayout7.addView(pb5.g(context, L0, k0cVar), o6f.t(-2, -2, 1, 36, 6, 36, 12));
                     }
                     f5d f5dVar = new f5d(context, 2131232849, 24);
                     f5dVar.getCardHolderView().setMaxLines(2);
@@ -332,7 +332,7 @@ public final class ua5 implements vpc {
                     f5dVar.setCardHolder(b7d.a0(((nb5) list.get(0)).a));
                     f5dVar.getBalanceView().setText(pb5.j(j));
                     f5dVar.getUsdBalanceView().setText(F.s(j, false));
-                    linearLayout7.addView(f5dVar, n6f.o(-1, -2));
+                    linearLayout7.addView(f5dVar, o6f.o(-1, -2));
                     f5dVar.setCardOnClickListener(new View.OnClickListener() {
                         @Override
                         public final void onClick(View view) {
@@ -369,11 +369,11 @@ public final class ua5 implements vpc {
                         }
                     });
                     ks7 ks7Var2 = new ks7(context);
-                    ks7Var2.getContent().addView(linearLayout7, n6f.c(-2.0f, -1));
+                    ks7Var2.getContent().addView(linearLayout7, o6f.c(-2.0f, -1));
                     ls7Var2.z0(ks7Var2);
                     ViewGroup i19 = nu9.i(context, 1);
                     LinearLayout i20 = nu9.i(context, 0);
-                    i19.addView(i20, n6f.o(-1, 56));
+                    i19.addView(i20, o6f.o(-1, 56));
                     ImageView imageView = new ImageView(context);
                     imageView.setImageResource(2131231248);
                     imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -384,8 +384,8 @@ public final class ua5 implements vpc {
                     r1c.j(imageView, d02, null, M6, k0cVar);
                     int i22 = p0c.A6;
                     r1c.s(imageView, i22, k0cVar, PorterDuff.Mode.SRC_IN);
-                    bdf.a(imageView);
-                    i20.addView(imageView, n6f.q(48, 48, 0.0f, 19, 4, 0, 0, 0));
+                    cdf.a(imageView);
+                    i20.addView(imageView, o6f.q(48, 48, 0.0f, 19, 4, 0, 0, 0));
                     mf0 mf0Var3 = new mf0(context);
                     mf0Var3.setRoundRadius(bm.M(22.0f));
                     TLRPC.WebDocument webDocument3 = tonconnectsession2.manifest.icon;
@@ -395,22 +395,22 @@ public final class ua5 implements vpc {
                     } else {
                         viewGroup = i19;
                     }
-                    i20.addView(mf0Var3, n6f.t(44, 44, 19, 12, 0, 11, 0));
+                    i20.addView(mf0Var3, o6f.t(44, 44, 19, 12, 0, 11, 0));
                     LinearLayout linearLayout8 = new LinearLayout(context);
                     linearLayout8.setOrientation(1);
-                    i20.addView(linearLayout8, n6f.q(0, 44, 1.0f, 23, 0, 0, 12, 0));
+                    i20.addView(linearLayout8, o6f.q(0, 44, 1.0f, 23, 0, 0, 12, 0));
                     TextView textView = new TextView(context);
                     textView.setTypeface(bm.o());
                     r1c.X(textView, i22, k0cVar);
                     textView.setTextSize(1, 18.0f);
-                    linearLayout8.addView(textView, n6f.o(-1, -2));
+                    linearLayout8.addView(textView, o6f.o(-1, -2));
                     textView.setText(wi6.M0(2131742638, null));
                     if (!TextUtils.isEmpty(L0)) {
                         TextView textView2 = new TextView(context);
                         r1c.X(textView2, p0c.t6, k0cVar);
                         i3 = 1;
                         textView2.setTextSize(1, 14.0f);
-                        linearLayout8.addView(textView2, n6f.o(-1, -2));
+                        linearLayout8.addView(textView2, o6f.o(-1, -2));
                         textView2.setText(L0);
                     } else {
                         i3 = 1;
@@ -466,8 +466,8 @@ public final class ua5 implements vpc {
                         objArr2[0] = C;
                         V = wi6.V(null, null, 2131742364, objArr2);
                     }
-                    F2.addView(pb5.b(context, y, V, null, null, k0cVar), n6f.o(-1, -2));
-                    linearLayout9.addView(F2, n6f.k(12.0f, 4.0f, 12.0f, 6.0f, -1, -2));
+                    F2.addView(pb5.b(context, y, V, null, null, k0cVar), o6f.o(-1, -2));
+                    linearLayout9.addView(F2, o6f.k(12.0f, 4.0f, 12.0f, 6.0f, -1, -2));
                     LinearLayout F3 = pb5.F(context, wi6.M0(2131742679, null), k0cVar);
                     for (nb5 nb5Var : list) {
                         if (nb5Var.b != null && nb5Var.d == null) {
@@ -477,16 +477,16 @@ public final class ua5 implements vpc {
                             str = null;
                             i6 = 2131742369;
                         }
-                        F3.addView(pb5.b(context, wi6.M0(i6, str), wi6.V(str, str, 2131742364, pb5.C(nb5Var.a)), pb5.a(-nb5Var.e), nb5Var.d, k0cVar), n6f.o(-1, -2));
+                        F3.addView(pb5.b(context, wi6.M0(i6, str), wi6.V(str, str, 2131742364, pb5.C(nb5Var.a)), pb5.a(-nb5Var.e), nb5Var.d, k0cVar), o6f.o(-1, -2));
                     }
-                    linearLayout9.addView(F3, n6f.k(12.0f, 6.0f, 12.0f, 12.0f, -1, -2));
+                    linearLayout9.addView(F3, o6f.k(12.0f, 6.0f, 12.0f, 12.0f, -1, -2));
                     nl3 nl3Var2 = new nl3(context, (byte) 2);
                     nl3Var2.setFillViewport(false);
                     nl3Var2.addView(linearLayout9);
                     ViewGroup viewGroup2 = viewGroup;
-                    viewGroup2.addView(nl3Var2, n6f.o(-1, -2));
+                    viewGroup2.addView(nl3Var2, o6f.o(-1, -2));
                     ks7 ks7Var3 = new ks7(context);
-                    ks7Var3.getContent().addView(viewGroup2, n6f.c(-2.0f, -1));
+                    ks7Var3.getContent().addView(viewGroup2, o6f.c(-2.0f, -1));
                     ls7Var2.z0(ks7Var3);
                     LinearLayout i23 = nu9.i(context, 1);
                     TextView v9 = pb5.v(context, null, 14, k0cVar);
@@ -500,14 +500,14 @@ public final class ua5 implements vpc {
                     }
                     v9.setVisibility(i4);
                     r1c.X(v9, p0c.t6, k0cVar);
-                    i23.addView(v9, n6f.k(20.0f, 16.0f, 20.0f, 16.0f, -1, -2));
+                    i23.addView(v9, o6f.k(20.0f, 16.0f, 20.0f, 16.0f, -1, -2));
                     LinearLayout linearLayout10 = new LinearLayout(context);
                     linearLayout10.setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(16.0f));
                     l61 l61Var2 = new l61(k0cVar, context, true);
                     l61Var2.setRoundRadius(24);
                     l61Var2.e();
                     l61Var2.setText(wi6.M0(2131742614, null));
-                    linearLayout10.addView(l61Var2, n6f.m(1.0f, 0, 44, 0, 6, 0));
+                    linearLayout10.addView(l61Var2, o6f.m(1.0f, 0, 44, 0, 6, 0));
                     l61 i24 = m0c.i(24, k0cVar, context, true);
                     if (z) {
                         i5 = 2131742462;
@@ -516,7 +516,7 @@ public final class ua5 implements vpc {
                     }
                     i24.setText(wi6.M0(i5, null));
                     i24.setEnabled(false);
-                    linearLayout10.addView(i24, n6f.m(1.0f, 0, 44, 6, 0, 0));
+                    linearLayout10.addView(i24, o6f.m(1.0f, 0, 44, 6, 0, 0));
                     i23.addView(linearLayout10);
                     ls7Var2.B0(i23);
                     final boolean[] zArr2 = {false};

@@ -12,9 +12,9 @@ public final class mkd implements q65, r65 {
     @Override
     public final void onConnected(Bundle bundle) {
         nkd nkdVar = this.a;
-        raf.h(nkdVar.I);
+        saf.h(nkdVar.I);
         cwa cwaVar = nkdVar.w;
-        raf.h(cwaVar);
+        saf.h(cwaVar);
         cwaVar.B(new lkd(nkdVar));
     }
 

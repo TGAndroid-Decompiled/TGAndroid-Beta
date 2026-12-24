@@ -12,7 +12,7 @@ public final class do5 extends bi0 {
     public final mnd j;
     public final mo7 k;
     public final qu3 l;
-    public final klf m;
+    public final llf m;
     public final boolean n;
     public final boolean o;
     public final de3 p;
@@ -25,14 +25,14 @@ public final class do5 extends bi0 {
         q07.a("media3.exoplayer.hls");
     }
 
-    public do5(p07 p07Var, mnd mndVar, yd3 yd3Var, mo7 mo7Var, qu3 qu3Var, klf klfVar, de3 de3Var, long j, boolean z, int i) {
+    public do5(p07 p07Var, mnd mndVar, yd3 yd3Var, mo7 mo7Var, qu3 qu3Var, llf llfVar, de3 de3Var, long j, boolean z, int i) {
         this.t = p07Var;
         this.r = p07Var.c;
         this.j = mndVar;
         this.i = yd3Var;
         this.k = mo7Var;
         this.l = qu3Var;
-        this.m = klfVar;
+        this.m = llfVar;
         this.p = de3Var;
         this.q = j;
         this.n = z;
@@ -123,14 +123,14 @@ public final class do5 extends bi0 {
         de3Var.r = this;
         de3Var.s = bd3Var;
         Map map = Collections.EMPTY_MAP;
-        uaf.l(uri, "The uri must be set.");
+        vaf.l(uri, "The uri must be set.");
         r88 r88Var = new r88(((v93) de3Var.a.b).createDataSource(), new da3(uri, 1, null, map, 0L, -1L, null, 1), 4, de3Var.b.q());
         if (de3Var.h == null) {
             z = true;
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         b57 b57Var = new b57("DefaultHlsPlaylistTracker:MultivariantPlaylist");
         de3Var.h = b57Var;
         b57Var.x0(r88Var, de3Var, de3Var.c.v3(r88Var.c));
@@ -204,7 +204,7 @@ public final class do5 extends bi0 {
         }
         de3 de3Var = this.p;
         de3Var.w.getClass();
-        klf klfVar = new klf((byte) 20);
+        llf llfVar = new llf((byte) 20);
         if (de3Var.L) {
             bo5 bo5Var = co5Var.v;
             long j13 = bo5Var.c;
@@ -285,7 +285,7 @@ public final class do5 extends bi0 {
             if (b == 2 && co5Var.f) {
                 z5 = true;
             }
-            zxaVar = new zxa(j2, j, j4, co5Var.u, j15, j9, true, !z4, z5, klfVar, i(), this.r);
+            zxaVar = new zxa(j2, j, j4, co5Var.u, j15, j9, true, !z4, z5, llfVar, i(), this.r);
         } else {
             if (j11 != -9223372036854775807L && !lv5Var.isEmpty()) {
                 if (!z3 && j11 != j10) {
@@ -296,7 +296,7 @@ public final class do5 extends bi0 {
                 j3 = 0;
             }
             long j19 = co5Var.u;
-            zxaVar = new zxa(j2, j, j19, j19, 0L, j3, true, false, true, klfVar, i(), null);
+            zxaVar = new zxa(j2, j, j19, j19, 0L, j3, true, false, true, llfVar, i(), null);
         }
         n(zxaVar);
     }

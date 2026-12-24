@@ -1,51 +1,45 @@
 package defpackage;
-public abstract class lcf {
-    public static void a(yl9 yl9Var, k0c k0cVar) {
-        boolean o;
-        if (k0cVar != null) {
-            o = k0cVar.a();
-        } else {
-            o = p0c.I.o();
+
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class lcf {
+    public static dcf a(Object obj, Object obj2) {
+        dcf dcfVar = (dcf) obj;
+        dcf dcfVar2 = (dcf) obj2;
+        if (!dcfVar2.isEmpty()) {
+            if (!dcfVar.a) {
+                if (dcfVar.isEmpty()) {
+                    dcfVar = new dcf();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(dcfVar);
+                    linkedHashMap.a = true;
+                    dcfVar = linkedHashMap;
+                }
+            }
+            dcfVar.c();
+            if (!dcfVar2.isEmpty()) {
+                dcfVar.putAll(dcfVar2);
+            }
         }
-        yl9Var.p(p0c.u0(p0c.xi, k0cVar), o);
+        return dcfVar;
     }
 
-    public static int b(vl0 vl0Var) {
-        int i = 0;
-        if (vl0Var == null) {
-            return 0;
+    public static void b(Object obj, Object obj2) {
+        dcf dcfVar = (dcf) obj;
+        if (obj2 == null) {
+            if (!dcfVar.isEmpty()) {
+                Iterator it = dcfVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
+            }
+            return;
         }
-        int c = c(vl0Var);
-        int max = Math.max(0, vl0Var.c);
-        if (max > 0) {
-            i = bm.M(xr1.l(max, 1, 24, 28));
-        }
-        return c + i;
-    }
-
-    public static int c(vl0 vl0Var) {
-        int size;
-        if (vl0Var == null) {
-            size = 0;
-        } else {
-            size = vl0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return bm.M(((size - 1) << 4) + 12);
-    }
-
-    public static int d(vl0 vl0Var) {
-        int size;
-        if (vl0Var == null) {
-            size = 0;
-        } else {
-            size = vl0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return bm.M(((size - 1) << 4) + 8);
+        xhc.e();
     }
 }

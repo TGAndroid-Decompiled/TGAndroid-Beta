@@ -24,7 +24,7 @@ public final class l60 extends m60 {
             return false;
         }
         l60 l60Var = (l60) obj;
-        if (!o9f.a(this.a, l60Var.a) || !o9f.a(this.b, l60Var.b) || !o9f.a(Integer.valueOf(this.c), Integer.valueOf(l60Var.c))) {
+        if (!p9f.a(this.a, l60Var.a) || !p9f.a(this.b, l60Var.b) || !p9f.a(Integer.valueOf(this.c), Integer.valueOf(l60Var.c))) {
             return false;
         }
         return true;
@@ -51,13 +51,13 @@ public final class l60 extends m60 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         byte b = this.a.a;
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(b);
-        ucf.l(parcel, 3, this.b);
-        ucf.q(parcel, 4, 4);
+        vcf.l(parcel, 3, this.b);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.c);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

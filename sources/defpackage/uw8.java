@@ -65,7 +65,7 @@ public class uw8 extends ViewGroup {
         } else {
             i = 3;
         }
-        addView(textView, n6f.d(-2, -2.0f, i | 48, 0.0f, 8.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i | 48, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.r = textView2;
         textView2.setTextSize(1, 14.0f);
@@ -77,7 +77,7 @@ public class uw8 extends ViewGroup {
         } else {
             i2 = 3;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i2 | 80, 0.0f, 0.0f, 0.0f, 8.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i2 | 80, 0.0f, 0.0f, 0.0f, 8.0f));
         TextView textView3 = new TextView(context);
         this.d = textView3;
         textView3.setTextSize(1, 14.0f);
@@ -90,19 +90,19 @@ public class uw8 extends ViewGroup {
         } else {
             i3 = 3;
         }
-        addView(textView3, n6f.d(-2, -2.0f, i3 | 80, 0.0f, 0.0f, 0.0f, 8.0f));
+        addView(textView3, o6f.d(-2, -2.0f, i3 | 80, 0.0f, 0.0f, 0.0f, 8.0f));
         TextView textView4 = new TextView(context);
         this.e = textView4;
         textView4.setTextSize(1, 14.0f);
         r1c.X(textView4, i5, null);
         textView4.setSingleLine();
-        addView(textView4, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
+        addView(textView4, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
         TextView textView5 = new TextView(context);
         this.c = textView5;
         textView5.setTextSize(1, 15.0f);
         r1c.X(textView5, i5, null);
         textView5.setSingleLine();
-        addView(textView5, n6f.e(-2, -2, 8388613));
+        addView(textView5, o6f.e(-2, -2, 8388613));
         setPadding(bm.M(4.0f), bm.M(8.0f), bm.M(4.0f), bm.M(8.0f));
         setClipToPadding(false);
         setWillNotDraw(false);

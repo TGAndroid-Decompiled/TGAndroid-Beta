@@ -23,9 +23,9 @@ public final class jod extends hid {
         }
         int callingUid = Binder.getCallingUid();
         if (callingUid != this.b) {
-            if (v4f.a(this.c).b() && sgf.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
+            if (w4f.a(this.c).b() && tgf.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
                 this.b = callingUid;
-            } else if (sgf.a(this.c, callingUid)) {
+            } else if (tgf.a(this.c, callingUid)) {
                 this.b = callingUid;
             } else {
                 Log.e("WearableLS", "Caller is not GooglePlayServices; caller UID: " + callingUid);
@@ -84,7 +84,7 @@ public final class jod extends hid {
                         T(new pw(this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
                         return true;
                     case 6:
-                        Object obj4 = (off) h0e.a(parcel, off.CREATOR);
+                        Object obj4 = (pff) h0e.a(parcel, pff.CREATOR);
                         h0e.b(parcel);
                         T(new pw(this, obj4, (byte) 21), "onNotificationReceived", obj4);
                         return true;

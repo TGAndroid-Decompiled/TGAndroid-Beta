@@ -54,13 +54,13 @@ public final class ju8 extends lsb implements ow4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } else {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.b = true;
                     obj = ow4Var.invoke((ir7) this.c, this);
                     if (obj == j03Var) {
@@ -76,13 +76,13 @@ public final class ju8 extends lsb implements ow4 {
                 if (z2) {
                     if (z2) {
                         ir7 ir7Var2 = (ir7) this.c;
-                        icf.b(obj);
+                        jcf.b(obj);
                         return ir7Var2;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 ir7 ir7Var3 = new ir7(new LinkedHashMap(((ir7) this.c).a()), false);
                 this.c = ir7Var3;
                 this.b = true;

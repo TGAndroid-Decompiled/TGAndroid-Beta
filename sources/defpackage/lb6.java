@@ -30,7 +30,7 @@ public final class lb6 extends FrameLayout {
         } else {
             i = 3;
         }
-        addView(imageView, n6f.d(24, 24.0f, i | 16, 24.0f, 0.0f, 24.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, i | 16, 24.0f, 0.0f, 24.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
         xxaVar.setWidthWrapContent(true);
@@ -48,7 +48,7 @@ public final class lb6 extends FrameLayout {
         } else {
             f2 = 30.0f;
         }
-        addView(xxaVar, n6f.d(-2, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        addView(xxaVar, o6f.d(-2, -2.0f, i4, f, 0.0f, f2, 0.0f));
         xxa xxaVar2 = new xxa(context);
         this.d = xxaVar2;
         xxaVar2.setTextColor(-1);
@@ -58,8 +58,8 @@ public final class lb6 extends FrameLayout {
         qp0 qp0Var = new qp0(this, context, k0cVar);
         this.c = qp0Var;
         qp0Var.setWillNotDraw(false);
-        qp0Var.addView(xxaVar2, n6f.e(-2, -2, 17));
-        addView(qp0Var, n6f.c(-1.0f, -1));
+        qp0Var.addView(xxaVar2, o6f.e(-2, -2, 17));
+        addView(qp0Var, o6f.c(-1.0f, -1));
     }
 
     @Override

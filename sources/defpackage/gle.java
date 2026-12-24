@@ -63,13 +63,13 @@ public abstract class gle extends vae {
         try {
             return method.invoke(gleVar, objArr);
         } catch (IllegalAccessException e) {
-            gic.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            xhc.h("Couldn't use Java reflection to implement protocol message reflection.", e);
             return null;
         } catch (InvocationTargetException e2) {
             Throwable cause = e2.getCause();
             if (!(cause instanceof RuntimeException)) {
                 if (!(cause instanceof Error)) {
-                    gic.h("Unexpected exception thrown by generated accessor method.", cause);
+                    xhc.h("Unexpected exception thrown by generated accessor method.", cause);
                     return null;
                 }
                 throw ((Error) cause);

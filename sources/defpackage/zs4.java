@@ -23,7 +23,7 @@ public final class zs4 extends FrameLayout implements h0c {
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232071);
-        addView(imageView, n6f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setText(wi6.M0(2131751122, null));
@@ -31,7 +31,7 @@ public final class zs4 extends FrameLayout implements h0c {
         textView.setTypeface(bm.o());
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, n6f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
         updateColors();
     }
 

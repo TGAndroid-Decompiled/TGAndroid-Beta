@@ -169,7 +169,7 @@ public final class l0b extends FrameLayout {
         yi2Var.setDrawUnchecked(false);
         yi2Var.b(-1, -1, p0c.xi);
         yi2Var.setDrawBackgroundAsArc(-1);
-        addView(yi2Var, n6f.d(26, 26.0f, (wi6.a0 ? 3 : 5) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
+        addView(yi2Var, o6f.d(26, 26.0f, (wi6.a0 ? 3 : 5) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
         yi2Var.setImportantForAccessibility(2);
         View view2 = this.v0;
         if (view2 != null) {

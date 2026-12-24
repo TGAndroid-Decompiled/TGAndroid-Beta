@@ -75,7 +75,7 @@ public final class bl4 extends FrameLayout implements h0c {
         } else {
             i = 3;
         }
-        addView(imageView, n6f.d(48, 48.0f, i | 16, 7.0f, 0.0f, 6.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, i | 16, 7.0f, 0.0f, 6.0f, 0.0f));
         View view = new View(context);
         this.f = view;
         if (wi6.a0) {
@@ -83,7 +83,7 @@ public final class bl4 extends FrameLayout implements h0c {
         } else {
             i2 = 3;
         }
-        addView(view, n6f.d(20, 20.0f, i2 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        addView(view, o6f.d(20, 20.0f, i2 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.a = xxaVar;
         xxaVar.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
@@ -119,7 +119,7 @@ public final class bl4 extends FrameLayout implements h0c {
         } else {
             f2 = 80.0f;
         }
-        addView(xxaVar, n6f.d(-1, -2.0f, i11, f, 10.0f, f2, 0.0f));
+        addView(xxaVar, o6f.d(-1, -2.0f, i11, f, 10.0f, f2, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         r1c.X(textView, p0c.t6, null);
@@ -152,7 +152,7 @@ public final class bl4 extends FrameLayout implements h0c {
         } else {
             f4 = 80.0f;
         }
-        addView(textView, n6f.d(-2, -2.0f, i12, f3, 35.0f, f4, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i12, f3, 35.0f, f4, 0.0f));
         textView.setVisibility(8);
         ci6 ci6Var = new ci6();
         this.s = ci6Var;
@@ -195,7 +195,7 @@ public final class bl4 extends FrameLayout implements h0c {
         } else {
             f6 = 52.0f;
         }
-        addView(al4Var, n6f.d(40, 40.0f, i14, f5, 0.0f, f6, 0.0f));
+        addView(al4Var, o6f.d(40, 40.0f, i14, f5, 0.0f, f6, 0.0f));
         al4Var.setOnClickListener(new th3(this, (byte) 17));
         ImageView imageView2 = new ImageView(context);
         this.h = imageView2;
@@ -213,7 +213,7 @@ public final class bl4 extends FrameLayout implements h0c {
         } else {
             i8 = 5;
         }
-        addView(imageView2, n6f.d(40, 40.0f, i8 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+        addView(imageView2, o6f.d(40, 40.0f, i8 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
     }
 
     public vj7 getCurrentFilter() {

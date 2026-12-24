@@ -1,16 +1,13 @@
 package defpackage;
+
+import sun.misc.Unsafe;
 public abstract class lkf {
-    public static int a(s1e s1eVar) {
-        int i;
-        int i2 = 0;
-        for (Object obj : s1eVar) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
+    public static boolean a(Unsafe unsafe, g3e g3eVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(g3eVar, j, obj, obj2)) {
+            if (unsafe.getObject(g3eVar, j) != obj && unsafe.getObject(g3eVar, j) != obj) {
+                return false;
             }
-            i2 += i;
         }
-        return i2;
+        return true;
     }
 }

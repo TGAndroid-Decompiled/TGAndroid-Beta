@@ -30,7 +30,7 @@ public final class l7d extends FrameLayout {
         frameLayout.setDuplicateParentStateEnabled(true);
         frameLayout.setPivotX(0.0f);
         frameLayout.setPivotY(0.0f);
-        addView(frameLayout, n6f.c(-1.0f, -1));
+        addView(frameLayout, o6f.c(-1.0f, -1));
         int i = p0c.U6;
         int u0 = p0c.u0(i, k0cVar);
         int u02 = p0c.u0(i, k0cVar);
@@ -40,11 +40,11 @@ public final class l7d extends FrameLayout {
         n1c p = r1c.p(i, i2);
         frameLayout.setBackground(X);
         r1c.j(frameLayout, X, M, p, k0cVar);
-        bdf.b(this, 0.02f, 1.2f);
+        cdf.b(this, 0.02f, 1.2f);
         mf0 mf0Var = new mf0(context);
         this.d = mf0Var;
         mf0Var.setRoundRadius(bm.M(18.0f));
-        frameLayout.addView(mf0Var, n6f.d(34, 34.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(mf0Var, o6f.d(34, 34.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.f = textView;
         textView.setTextSize(1, 14.0f);
@@ -52,10 +52,10 @@ public final class l7d extends FrameLayout {
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTypeface(bm.o());
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 51, 60.0f, 7.0f, 52.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 51, 60.0f, 7.0f, 52.0f, 0.0f));
         k7d k7dVar = new k7d(this, context);
         this.h = k7dVar;
-        frameLayout.addView(k7dVar, n6f.d(-1, -2.0f, 51, 60.0f, 26.0f, 52.0f, 0.0f));
+        frameLayout.addView(k7dVar, o6f.d(-1, -2.0f, 51, 60.0f, 26.0f, 52.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.n = imageView;
         imageView.setImageResource(2131232042);
@@ -63,7 +63,7 @@ public final class l7d extends FrameLayout {
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setScaleX(0.9f);
         imageView.setScaleY(0.9f);
-        frameLayout.addView(imageView, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
         setOnClickListener(new wg(this, k0cVar, runnable, runnable2, (byte) 21));
     }
 

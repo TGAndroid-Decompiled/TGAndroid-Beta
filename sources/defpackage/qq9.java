@@ -75,7 +75,7 @@ public final class qq9 extends sp9 implements h0c, pyb, cq9, mt3 {
         imageReceiver.o0(bm.M(6.0f));
         bq9 bq9Var = new bq9(context, k0cVar, new oq9(this, (byte) 0));
         this.G = bq9Var;
-        addView(bq9Var.a, n6f.e(-2, -2, 51));
+        addView(bq9Var.a, o6f.e(-2, -2, 51));
         updateColors();
     }
 

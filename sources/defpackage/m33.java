@@ -20,9 +20,9 @@ public final class m33 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.k(parcel, 2, this.b, i);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.k(parcel, 2, this.b, i);
+        vcf.s(parcel, r);
     }
 }

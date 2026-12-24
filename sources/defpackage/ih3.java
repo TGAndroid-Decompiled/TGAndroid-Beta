@@ -5,7 +5,7 @@ public final class ih3 {
     public final byte c;
 
     public ih3(kb9 kb9Var, int i, int i2) {
-        vaf.a(kb9Var, "Null dependency anInterface.");
+        waf.a(kb9Var, "Null dependency anInterface.");
         this.a = kb9Var;
         this.b = i;
         this.c = i2;

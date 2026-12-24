@@ -56,7 +56,7 @@ public final class qz9 implements Runnable {
                     c0aVar2.b.setTransform(c0aVar2.h);
                     b94 b94Var = new b94(c0aVar2.a);
                     int i = ctc.n0;
-                    uaf.p(!b94Var.A);
+                    vaf.p(!b94Var.A);
                     b94Var.C = false;
                     o94 a = b94Var.a();
                     c0aVar2.X = a;
@@ -75,7 +75,7 @@ public final class qz9 implements Runnable {
                     } else {
                         z = true;
                     }
-                    uaf.p(z);
+                    vaf.p(z);
                     if (fromFile != null) {
                         if (g07Var.a != null) {
                             h07Var = new h07(g07Var);

@@ -1,20 +1,19 @@
 package defpackage;
+public final class qff {
+    public static final ql6 k = new ql6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final upd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qff extends c4 {
-    public static final Parcelable.Creator<qff> CREATOR = new ejf((byte) 3);
-    public final int a;
-
-    public qff(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        ucf.s(parcel, r);
+    public qff(upd updVar) {
+        this.a = updVar;
     }
 }

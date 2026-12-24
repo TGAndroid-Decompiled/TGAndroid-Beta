@@ -38,12 +38,12 @@ public final class v0f extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 2, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 4, this.c);
+        vcf.s(parcel, r);
     }
 }

@@ -14,7 +14,7 @@ public final class knd extends ind {
 
     @Override
     public final Object get(int i) {
-        iif.a(i, this.s ? 1 : 0);
+        jif.a(i, this.s ? 1 : 0);
         Object obj = this.r[i];
         Objects.requireNonNull(obj);
         return obj;

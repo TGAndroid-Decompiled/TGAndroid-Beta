@@ -56,16 +56,16 @@ public final class bv extends FrameLayout implements pyb, h0c {
         textView.setTypeface(bm.o());
         textView.setText(wi6.M0(2131752360, null));
         textView.setGravity(19);
-        addView(textView, n6f.e(-2, 39, 53));
+        addView(textView, o6f.e(-2, 39, 53));
         textView.setOnClickListener(new t(this, up5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(2131231631);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.e(39, 39, 53));
+        addView(imageView, o6f.e(39, 39, 53));
         kz2 kz2Var = new kz2(context, 0);
         this.d = kz2Var;
-        addView(kz2Var, n6f.e(39, 39, 53));
+        addView(kz2Var, o6f.e(39, 39, 53));
     }
 
     public final void a(int i, boolean z) {

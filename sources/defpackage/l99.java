@@ -20,14 +20,14 @@ public final class l99 extends FrameLayout {
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, n6f.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 12.0f);
         textView.setTextColor(-1);
         textView.setGravity(17);
-        addView(textView, n6f.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
     }
 
     public final void a(int i, CharSequence charSequence, boolean z) {

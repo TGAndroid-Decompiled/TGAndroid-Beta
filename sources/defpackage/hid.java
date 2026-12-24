@@ -116,7 +116,7 @@ public abstract class hid extends Binder implements IInterface {
                             vi0 vi0Var2 = gid.l;
                             Log.w(vi0Var2.b, vi0Var2.b("Failed to get verification support info. Status: " + createFromParcel2, new Object[0]));
                         }
-                        nef.a(createFromParcel2, createFromParcel3, bkdVar.b);
+                        oef.a(createFromParcel2, createFromParcel3, bkdVar.b);
                         return true;
                     }
                     throw new BadParcelableException(nu9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
@@ -280,7 +280,7 @@ public abstract class hid extends Binder implements IInterface {
                         status8.getClass();
                         switch (b) {
                             case 1:
-                                nef.a(status8, wg8Var, taskCompletionSource);
+                                oef.a(status8, wg8Var, taskCompletionSource);
                                 return true;
                             default:
                                 throw new UnsupportedOperationException();
@@ -322,7 +322,7 @@ public abstract class hid extends Binder implements IInterface {
                         status9.getClass();
                         switch (b) {
                             case 0:
-                                nef.a(status9, m33Var, taskCompletionSource);
+                                oef.a(status9, m33Var, taskCompletionSource);
                                 return true;
                             default:
                                 throw new UnsupportedOperationException();
@@ -404,9 +404,9 @@ public abstract class hid extends Binder implements IInterface {
                 } else {
                     parcel.enforceInterface(getInterfaceDescriptor());
                 }
-                gsf gsfVar = (gsf) this;
+                hsf hsfVar = (hsf) this;
                 if (i == 1) {
-                    gsfVar.b.a(new kqf((Status) f0e.a(parcel, Status.CREATOR), (xnd) f0e.a(parcel, xnd.CREATOR)));
+                    hsfVar.b.a(new lqf((Status) f0e.a(parcel, Status.CREATOR), (xnd) f0e.a(parcel, xnd.CREATOR)));
                     return true;
                 }
                 if (i == 2) {
@@ -540,7 +540,7 @@ public abstract class hid extends Binder implements IInterface {
                         return true;
                     case 10:
                         Status status23 = (Status) g0e.a(parcel, Status.CREATOR);
-                        cbf cbfVar = (cbf) g0e.a(parcel, cbf.CREATOR);
+                        dbf dbfVar = (dbf) g0e.a(parcel, dbf.CREATOR);
                         Bundle bundle9 = (Bundle) g0e.a(parcel, Bundle.CREATOR);
                         return true;
                     case 11:
@@ -562,17 +562,17 @@ public abstract class hid extends Binder implements IInterface {
                         return true;
                     case 15:
                         Status status27 = (Status) g0e.a(parcel, Status.CREATOR);
-                        hsf hsfVar = (hsf) g0e.a(parcel, hsf.CREATOR);
+                        isf isfVar = (isf) g0e.a(parcel, isf.CREATOR);
                         Bundle bundle14 = (Bundle) g0e.a(parcel, Bundle.CREATOR);
                         return true;
                     case 16:
                         Status status28 = (Status) g0e.a(parcel, Status.CREATOR);
-                        cjf cjfVar = (cjf) g0e.a(parcel, cjf.CREATOR);
+                        djf djfVar = (djf) g0e.a(parcel, djf.CREATOR);
                         Bundle bundle15 = (Bundle) g0e.a(parcel, Bundle.CREATOR);
                         return true;
                     case 17:
                         Status status29 = (Status) g0e.a(parcel, Status.CREATOR);
-                        cof cofVar = (cof) g0e.a(parcel, cof.CREATOR);
+                        dof dofVar = (dof) g0e.a(parcel, dof.CREATOR);
                         Bundle bundle16 = (Bundle) g0e.a(parcel, Bundle.CREATOR);
                         return true;
                     case 18:

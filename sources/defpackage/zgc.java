@@ -43,7 +43,7 @@ public final class zgc extends FrameLayout implements h0c {
         wgcVar.setMaxLines(1);
         wgcVar.setSingleLine();
         wgcVar.setEllipsize(TextUtils.TruncateAt.END);
-        addView(wgcVar, n6f.c(-2.0f, -1));
+        addView(wgcVar, o6f.c(-2.0f, -1));
         TextView textView = new TextView(context);
         this.d = textView;
         ho4.u(14.0f, 2131751417, 1, textView, null);
@@ -61,7 +61,7 @@ public final class zgc extends FrameLayout implements h0c {
             i = 0;
         }
         textView.setPadding(M, i, bm.M(8.0f), A <= 0.0f ? 0 : round);
-        bdf.a(textView);
+        cdf.a(textView);
         Paint.FontMetrics fontMetrics2 = wgcVar.getPaint().getFontMetrics();
         wgcVar.getPaint().getTextBounds("x", 0, 1, rect);
         if (wgcVar.getIncludeFontPadding()) {
@@ -69,13 +69,13 @@ public final class zgc extends FrameLayout implements h0c {
         } else {
             f = fontMetrics2.ascent;
         }
-        addView(textView, n6f.d(-2, 18.0f, 53, 0.0f, Math.max(0.0f, (((rect.top / 2.0f) + (-f)) - bm.M(9.0f)) / bm.p), 0.0f, 0.0f));
+        addView(textView, o6f.d(-2, 18.0f, 53, 0.0f, Math.max(0.0f, (((rect.top / 2.0f) + (-f)) - bm.M(9.0f)) / bm.p), 0.0f, 0.0f));
         ?? j1bVar = new j1b(context);
         this.f = j1bVar;
         xw7.i(j1bVar);
         j1bVar.setTextSize(1, 16.0f);
         j1bVar.setTextIsSelectable(true);
-        FrameLayout.LayoutParams c = n6f.c(-2.0f, -1);
+        FrameLayout.LayoutParams c = o6f.c(-2.0f, -1);
         this.e = c;
         addView((View) j1bVar, c);
         ImageView imageView = new ImageView(context);
@@ -83,8 +83,8 @@ public final class zgc extends FrameLayout implements h0c {
         imageView.setImageResource(2131232117);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setContentDescription(wi6.M0(2131751723, null));
-        bdf.a(imageView);
-        addView(imageView, n6f.d(38, 38.0f, 85, 0.0f, 0.0f, -16.0f, -12.0f));
+        cdf.a(imageView);
+        addView(imageView, o6f.d(38, 38.0f, 85, 0.0f, 0.0f, -16.0f, -12.0f));
         imageView.setVisibility(8);
         updateColors();
     }
@@ -155,7 +155,7 @@ public final class zgc extends FrameLayout implements h0c {
 
     public void setHandlesColor(int i) {
         xgc xgcVar = this.f;
-        if (Build.VERSION.SDK_INT >= 29 && !aif.b()) {
+        if (Build.VERSION.SDK_INT >= 29 && !bif.b()) {
             try {
                 Drawable textSelectHandleLeft = xgcVar.getTextSelectHandleLeft();
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;

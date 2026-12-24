@@ -53,7 +53,7 @@ public final class b34 extends w34 {
         TLMethod_messages_reorderStickerSets tLMethod_messages_reorderStickerSets = new TLMethod_messages_reorderStickerSets();
         tLMethod_messages_reorderStickerSets.masks = false;
         tLMethod_messages_reorderStickerSets.emojis = false;
-        for (int i7 = n54Var.f0; i7 < arrayList.size(); i7 = odf.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tLMethod_messages_reorderStickerSets.order)) {
+        for (int i7 = n54Var.f0; i7 < arrayList.size(); i7 = pdf.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tLMethod_messages_reorderStickerSets.order)) {
         }
         ConnectionsManager.getInstance(i6).sendRequest(tLMethod_messages_reorderStickerSets, new eh2((byte) 0));
         xw7.f(i6).k(xw7.z0, 0, Boolean.TRUE);

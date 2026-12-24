@@ -12,17 +12,17 @@ public final class dwf {
     public final Integer j;
     public final Integer k;
 
-    public dwf(rbf rbfVar) {
-        this.a = rbfVar.a;
-        this.b = rbfVar.b;
-        this.c = rbfVar.c;
-        this.d = rbfVar.d;
-        this.e = (zwd) rbfVar.k;
-        this.f = rbfVar.e;
-        this.g = rbfVar.f;
-        this.h = rbfVar.g;
-        this.i = rbfVar.h;
-        this.j = rbfVar.i;
-        this.k = rbfVar.j;
+    public dwf(sbf sbfVar) {
+        this.a = sbfVar.a;
+        this.b = sbfVar.b;
+        this.c = sbfVar.c;
+        this.d = sbfVar.d;
+        this.e = (zwd) sbfVar.k;
+        this.f = sbfVar.e;
+        this.g = sbfVar.f;
+        this.h = sbfVar.g;
+        this.i = sbfVar.h;
+        this.j = sbfVar.i;
+        this.k = sbfVar.j;
     }
 }

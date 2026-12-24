@@ -16,7 +16,7 @@ public final class rk6 extends FrameLayout implements h0c {
         FrameLayout frameLayout = new FrameLayout(context);
         this.b = frameLayout;
         frameLayout.setBackground(g0c.e(p0c.u0(p0c.xi, k0cVar), 8.0f));
-        addView(frameLayout, n6f.d(-1, 48.0f, 51, 16.0f, 10.0f, 16.0f, 0.0f));
+        addView(frameLayout, o6f.d(-1, 48.0f, 51, 16.0f, 10.0f, 16.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         xxaVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         xxaVar.setGravity(17);
@@ -26,10 +26,10 @@ public final class rk6 extends FrameLayout implements h0c {
         xxaVar.l(wi6.M0(2131751392, null), false);
         xxaVar.setLeftDrawable(2131231109);
         xxaVar.setTypeface(bm.o());
-        frameLayout.addView(xxaVar, n6f.c(-1.0f, -1));
+        frameLayout.addView(xxaVar, o6f.c(-1.0f, -1));
         frameLayout.setOutlineProvider(svc.b);
         frameLayout.setClipToOutline(true);
-        bdf.b(frameLayout, 0.02f, 1.2f);
+        cdf.b(frameLayout, 0.02f, 1.2f);
     }
 
     @Override

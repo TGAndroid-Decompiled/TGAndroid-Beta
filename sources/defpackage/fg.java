@@ -34,7 +34,7 @@ public final class fg implements vd, gf6, ku5, w67, z67, cn7, cw2 {
         grb grbVar = (grb) this.d;
         f73 f73Var = (f73) obj;
         grbVar.h.getClass();
-        byte[] l3 = klf.l3(f73Var.a, f73Var.c);
+        byte[] l3 = llf.l3(f73Var.a, f73Var.c);
         m88 m88Var = grbVar.c;
         m88Var.L(l3.length, l3);
         grbVar.a.e(l3.length, m88Var);
@@ -48,7 +48,7 @@ public final class fg implements vd, gf6, ku5, w67, z67, cn7, cw2 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
         } else {
             long j3 = is4Var.y;
             if (j3 == Long.MAX_VALUE) {

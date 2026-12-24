@@ -13,7 +13,7 @@ public final class ca3 {
     public byte h;
 
     public final da3 a() {
-        uaf.l(this.a, "The uri must be set.");
+        vaf.l(this.a, "The uri must be set.");
         return new da3(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

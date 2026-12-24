@@ -2,7 +2,7 @@ package defpackage;
 public abstract class pwe {
     public static final Object a(long j, nz2 nz2Var) {
         if (j > 0) {
-            gc1 gc1Var = new gc1(1, l4f.a(nz2Var));
+            gc1 gc1Var = new gc1(1, m4f.a(nz2Var));
             gc1Var.s();
             if (j < Long.MAX_VALUE) {
                 b(gc1Var.e).b(j, gc1Var);

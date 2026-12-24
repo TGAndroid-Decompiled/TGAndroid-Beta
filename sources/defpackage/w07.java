@@ -345,13 +345,13 @@ public final class w07 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.p(parcel, 2, this.a);
-        ucf.b(parcel, 3, this.b);
+        int r = vcf.r(parcel, 20293);
+        vcf.p(parcel, 2, this.a);
+        vcf.b(parcel, 3, this.b);
         int i2 = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(i2);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 
     public w07(ArrayList arrayList, Bundle bundle, int i) {

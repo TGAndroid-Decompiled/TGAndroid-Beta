@@ -18,7 +18,7 @@ public final class mdd extends dp {
                 if (ndd.b.b()) {
                     return odd.a.getStatics().isMultiProcessEnabled();
                 }
-                gic.g("This method is not supported by the current version of the framework and the current WebView APK");
+                xhc.g("This method is not supported by the current version of the framework and the current WebView APK");
                 return false;
             default:
                 if (!ndd.a("MULTI_PROFILE")) {

@@ -20,7 +20,7 @@ public final class d75 {
         xq4Var.getClass();
         at6 at6Var = null;
         try {
-            raf.i(bt6Var, "MarkerOptions must not be null.");
+            saf.i(bt6Var, "MarkerOptions must not be null.");
             epe epeVar = (epe) xq4Var.b;
             Parcel R = epeVar.R();
             xzd.b(R, bt6Var);
@@ -45,7 +45,7 @@ public final class d75 {
             this.b.put(at6Var, c75Var);
             return c75Var;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -55,14 +55,14 @@ public final class d75 {
         dl0 dl0Var = ((a75) pq5Var).a;
         xq4Var.getClass();
         try {
-            raf.i(dl0Var, "CameraUpdate must not be null.");
+            saf.i(dl0Var, "CameraUpdate must not be null.");
             epe epeVar = (epe) xq4Var.b;
             xr5 xr5Var = dl0Var.a;
             Parcel R = epeVar.R();
             xzd.c(R, xr5Var);
             epeVar.V(R, 5);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -71,7 +71,7 @@ public final class d75 {
         dl0 dl0Var = ((a75) pq5Var).a;
         xq4Var.getClass();
         try {
-            raf.i(dl0Var, "CameraUpdate must not be null.");
+            saf.i(dl0Var, "CameraUpdate must not be null.");
             epe epeVar = (epe) xq4Var.b;
             xr5 xr5Var = dl0Var.a;
             Parcel R = epeVar.R();
@@ -80,7 +80,7 @@ public final class d75 {
             xzd.c(R, null);
             epeVar.V(R, 7);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -108,7 +108,7 @@ public final class d75 {
             obj.a = f;
             return obj;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -123,7 +123,7 @@ public final class d75 {
             Q.recycle();
             return readFloat;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return 0.0f;
         }
     }
@@ -138,7 +138,7 @@ public final class d75 {
             Q.recycle();
             return readFloat;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return 0.0f;
         }
     }
@@ -171,7 +171,7 @@ public final class d75 {
             obj.a = k59Var;
             return obj;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -181,14 +181,14 @@ public final class d75 {
         dl0 dl0Var = ((a75) pq5Var).a;
         xq4Var.getClass();
         try {
-            raf.i(dl0Var, "CameraUpdate must not be null.");
+            saf.i(dl0Var, "CameraUpdate must not be null.");
             epe epeVar = (epe) xq4Var.b;
             xr5 xr5Var = dl0Var.a;
             Parcel R = epeVar.R();
             xzd.c(R, xr5Var);
             epeVar.V(R, 4);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -209,7 +209,7 @@ public final class d75 {
             Q.readInt();
             Q.recycle();
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -239,7 +239,7 @@ public final class d75 {
             R.writeInt(z ? 1 : 0);
             epeVar.V(R, 22);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -254,7 +254,7 @@ public final class d75 {
             xzd.c(R, wndVar);
             epeVar.V(R, 96);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -269,7 +269,7 @@ public final class d75 {
             xzd.c(R, wndVar);
             epeVar.V(R, 30);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -285,7 +285,7 @@ public final class d75 {
             R.writeInt(i4);
             epeVar.V(R, 39);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 }

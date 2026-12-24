@@ -43,7 +43,7 @@ public final class d87 extends FrameLayout {
         } else {
             i = 3;
         }
-        addView(mf0Var, n6f.d(46, 46.0f, i, 12.0f, 8.0f, 12.0f, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, i, 12.0f, 8.0f, 12.0f, 0.0f));
         if (wi6.a0) {
             i2 = 5;
         } else {
@@ -65,7 +65,7 @@ public final class d87 extends FrameLayout {
         } else {
             f2 = 12.0f;
         }
-        addView(xxaVar, n6f.d(-1, -2.0f, 48, f, 12.0f, f2, 0.0f));
+        addView(xxaVar, o6f.d(-1, -2.0f, 48, f, 12.0f, f2, 0.0f));
         if (wi6.a0) {
             i3 = 5;
         } else {
@@ -86,7 +86,7 @@ public final class d87 extends FrameLayout {
         } else {
             f4 = 12.0f;
         }
-        addView(xxaVar2, n6f.d(-1, -2.0f, 48, f3, 36.0f, f4, 0.0f));
+        addView(xxaVar2, o6f.d(-1, -2.0f, 48, f3, 36.0f, f4, 0.0f));
         int M2 = bm.M(17.0f);
         TextView textView = new TextView(getContext());
         textView.setBackground(g0c.f(p0c.xi, 16.0f));
@@ -150,7 +150,7 @@ public final class d87 extends FrameLayout {
         } else {
             f6 = 0.0f;
         }
-        addView(textView, n6f.d(-2, 32.0f, i6, f5, 62.0f, f6, 0.0f));
+        addView(textView, o6f.d(-2, 32.0f, i6, f5, 62.0f, f6, 0.0f));
         float e = vu8.e(textView, textView.getPaint()) + (M2 << 1);
         TextView textView2 = new TextView(getContext());
         int M3 = bm.M(16.0f);

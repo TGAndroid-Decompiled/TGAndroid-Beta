@@ -21,7 +21,7 @@ public abstract class fqd extends oid implements List, RandomAccess, j$.util.Lis
             }
             return new mpd(this, i);
         }
-        xu3.e(onf.c(i, size, "index"));
+        xu3.e(pnf.c(i, size, "index"));
         return null;
     }
 
@@ -164,7 +164,7 @@ public abstract class fqd extends oid implements List, RandomAccess, j$.util.Lis
 
     @Override
     public fqd subList(int i, int i2) {
-        onf.b(i, i2, size());
+        pnf.b(i, i2, size());
         int i3 = i2 - i;
         if (i3 == size()) {
             return this;

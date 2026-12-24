@@ -20,7 +20,7 @@ public final class u0g extends lyf {
 
     @Override
     public final Object get(int i) {
-        mmf.a(i, this.n);
+        nmf.a(i, this.n);
         Object obj = this.h[i];
         obj.getClass();
         return obj;

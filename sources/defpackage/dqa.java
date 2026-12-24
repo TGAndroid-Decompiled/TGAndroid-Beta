@@ -23,7 +23,7 @@ public final class dqa extends FrameLayout {
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(28.0f));
-        addView(mf0Var, n6f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         r1c.X(textView, p0c.d5, k0cVar);
@@ -32,7 +32,7 @@ public final class dqa extends FrameLayout {
         textView.setGravity(49);
         textView.setLines(2);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, n6f.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
         this.b = new upa(this, k0cVar, (byte) 1);
         int i = p0c.c6;
         Drawable W = p0c.W(p0c.v0(null, i, false), bm.M(2.0f), bm.M(2.0f));

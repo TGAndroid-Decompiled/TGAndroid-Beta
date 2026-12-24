@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class suf extends qnf {
+public final class suf extends rnf {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -38,16 +38,16 @@ public final class suf extends qnf {
 
     @Override
     public final boolean e(xuf xufVar, ruf rufVar, ruf rufVar2) {
-        return tnf.a(this.d, xufVar, rufVar, rufVar2);
+        return unf.a(this.d, xufVar, rufVar, rufVar2);
     }
 
     @Override
     public final boolean f(xuf xufVar, Object obj, Object obj2) {
-        return tnf.a(this.e, xufVar, obj, obj2);
+        return unf.a(this.e, xufVar, obj, obj2);
     }
 
     @Override
     public final boolean g(xuf xufVar, vuf vufVar, vuf vufVar2) {
-        return tnf.a(this.c, xufVar, vufVar, vufVar2);
+        return unf.a(this.c, xufVar, vufVar, vufVar2);
     }
 }

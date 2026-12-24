@@ -46,20 +46,20 @@ public final class ni2 extends sz0 {
         mf0Var.setRoundRadius(bm.M(40.0f));
         ad0Var.q(Z1);
         mf0Var.g(Z1, ad0Var);
-        linearLayout.addView(mf0Var, n6f.t(80, 80, 1, 0, 0, 0, 0));
+        linearLayout.addView(mf0Var, o6f.t(80, 80, 1, 0, 0, 0, 0));
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 20.0f);
         r1c.X(textView, p0c.A6, k0cVar);
         textView.setGravity(17);
         textView.setTypeface(bm.o());
         textView.setText(moc.r(Z1));
-        linearLayout.addView(textView, n6f.s(-1, -2, 1, 32.0f, 15.66f, 32.0f, 3.66f));
+        linearLayout.addView(textView, o6f.s(-1, -2, 1, 32.0f, 15.66f, 32.0f, 3.66f));
         this.k1.setTitle(moc.r(Z1));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.s6, k0cVar);
         nu9.q(textView2, 17, null, 2131745144);
-        linearLayout.addView(textView2, n6f.s(-1, -2, 1, 32.0f, 0.0f, 32.0f, 3.66f));
+        linearLayout.addView(textView2, o6f.s(-1, -2, 1, 32.0f, 0.0f, 32.0f, 3.66f));
         String p = moc.p(Z1);
         if (!TextUtils.isEmpty(p)) {
             TextView textView3 = new TextView(activity);
@@ -67,7 +67,7 @@ public final class ni2 extends sz0 {
             r1c.X(textView3, p0c.Rc, k0cVar);
             textView3.setText("@" + p);
             textView3.setGravity(17);
-            linearLayout.addView(textView3, n6f.t(-1, -2, 1, 32, 0, 32, 18));
+            linearLayout.addView(textView3, o6f.t(-1, -2, 1, 32, 0, 32, 18));
         }
         int i = p0c.U6;
         p0(p0c.u0(i, this.H0));
@@ -90,15 +90,15 @@ public final class ni2 extends sz0 {
         l61Var.setColor(u0);
         l61Var.setText(wi6.M0(2131743682, null));
         l61Var.setOnClickListener(new c0(this, tL_connectedBot, cm7Var, (byte) 23));
-        frameLayout.addView(l61Var, n6f.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(l61Var, o6f.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
         l61 l61Var2 = new l61(k0cVar, activity, true);
         l61Var2.setRoundRadius(24);
         this.U1 = l61Var2;
         l61Var2.setText(wi6.M0(2131752760, null));
         l61Var2.setOnClickListener(new cd1(this, tL_connectedBot, (byte) 21));
-        frameLayout.addView(l61Var2, n6f.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(l61Var2, o6f.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
         U0(false);
-        FrameLayout.LayoutParams e = n6f.e(-1, -2, 80);
+        FrameLayout.LayoutParams e = o6f.e(-1, -2, 80);
         int i3 = e.leftMargin;
         int i4 = this.s0;
         e.leftMargin = i3 + i4;

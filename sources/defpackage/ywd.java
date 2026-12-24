@@ -17,15 +17,15 @@ public abstract class ywd {
         String concat2 = str.concat(":Directory");
         do {
             xmlPullParser.next();
-            if (bif.c(xmlPullParser, concat)) {
+            if (cif.c(xmlPullParser, concat)) {
                 String concat3 = str2.concat(":Mime");
                 String concat4 = str2.concat(":Semantic");
                 String concat5 = str2.concat(":Length");
                 String concat6 = str2.concat(":Padding");
-                String a2 = bif.a(xmlPullParser, concat3);
-                String a3 = bif.a(xmlPullParser, concat4);
-                String a4 = bif.a(xmlPullParser, concat5);
-                String a5 = bif.a(xmlPullParser, concat6);
+                String a2 = cif.a(xmlPullParser, concat3);
+                String a3 = cif.a(xmlPullParser, concat4);
+                String a4 = cif.a(xmlPullParser, concat5);
+                String a5 = cif.a(xmlPullParser, concat6);
                 if (a2 != null && a3 != null) {
                     long j2 = 0;
                     if (a4 != null) {
@@ -41,7 +41,7 @@ public abstract class ywd {
                     return gk9.e;
                 }
             }
-        } while (!bif.b(xmlPullParser, concat2));
+        } while (!cif.b(xmlPullParser, concat2));
         return p.f();
     }
 }

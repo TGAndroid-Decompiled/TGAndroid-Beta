@@ -96,7 +96,7 @@ public class fqa extends FrameLayout implements mt3, tw7, h0c {
         } else {
             f = 38.1f;
         }
-        addView(yi2Var, n6f.d(24, 24.0f, i3, f, 32.1f, z ? 6.0f : 0.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, i3, f, 32.1f, z ? 6.0f : 0.0f, 0.0f));
         if (i == 1) {
             TextPaint textPaint = new TextPaint(1);
             this.b0 = textPaint;

@@ -193,14 +193,14 @@ public final class by0 extends Dialog implements tw7, iz0 {
         ay0 ay0Var = new ay0(this, context);
         this.f = ay0Var;
         ay0Var.setDelegate(new cx0(this, (byte) 0));
-        FrameLayout.LayoutParams e = n6f.e(-1, -1, 49);
+        FrameLayout.LayoutParams e = o6f.e(-1, -1, 49);
         this.y = e;
         ay0Var.addView(sx0Var, e);
         xx0 xx0Var = new xx0(this, getContext(), k0cVar);
         this.n0 = xx0Var;
         xx0Var.setOnButtonClickListener(new dx0(this, (byte) 0));
         xx0Var.setOnResizeListener(new ax0(this, (byte) 3));
-        ay0Var.addView(xx0Var, n6f.e(-1, -2, 81));
+        ay0Var.addView(xx0Var, o6f.e(-1, -2, 81));
         fr0 fr0Var = new fr0(getContext());
         this.o0 = fr0Var;
         fr0Var.setAlpha(0.0f);
@@ -217,13 +217,13 @@ public final class by0 extends Dialog implements tw7, iz0 {
             obj = null;
         }
         fr0Var.setParentRenderNode(obj);
-        ay0Var.addView(fr0Var, n6f.e(-1, -1, 119));
+        ay0Var.addView(fr0Var, o6f.e(-1, -1, 119));
         fr0Var.setOnCloseClickListener(new ax0(this, (byte) 4));
         fr0Var.setOnCollapseClickListener(new ax0(this, (byte) 5));
         fr0Var.setOnMenuClickListener(new ax0(this, (byte) 6));
         FrameLayout frameLayout = new FrameLayout(context);
         this.r0 = frameLayout;
-        FrameLayout.LayoutParams e2 = n6f.e(-1, 200, 55);
+        FrameLayout.LayoutParams e2 = o6f.e(-1, 200, 55);
         this.s0 = e2;
         ay0Var.addView(frameLayout, e2);
         this.a0 = getContext().getDrawable(2131231245).mutate();
@@ -234,21 +234,21 @@ public final class by0 extends Dialog implements tw7, iz0 {
         F();
         aVar.setActionBarMenuOnItemClick(new lx0(this, (byte) 1));
         aVar.setAlpha(0.0f);
-        FrameLayout.LayoutParams e3 = n6f.e(-1, -2, 49);
+        FrameLayout.LayoutParams e3 = o6f.e(-1, -2, 49);
         this.Z = e3;
         ay0Var.addView((View) aVar, e3);
         ?? j32Var = new j32(context, k0cVar);
         this.F = j32Var;
-        ay0Var.addView((View) j32Var, n6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+        ay0Var.addView((View) j32Var, o6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
         tx0Var.setWebViewProgressListener(new dx(this, (byte) 1));
-        sx0Var.addView(tx0Var, n6f.c(-1.0f, -1));
+        sx0Var.addView(tx0Var, o6f.c(-1.0f, -1));
         sx0Var.setScrollListener(new ax0(this, (byte) 7));
         sx0Var.setScrollEndListener(new ax0(this, (byte) 8));
         sx0Var.setDelegate(new bx0(this));
         sx0Var.setIsKeyboardVisible(new bx0(this));
         n98 n98Var = new n98(context);
         this.u0 = n98Var;
-        ay0Var.addView(n98Var, n6f.c(-1.0f, -1));
+        ay0Var.addView(n98Var, o6f.c(-1.0f, -1));
         setContentView(ay0Var, new ViewGroup.LayoutParams(-1, -1));
         I();
         LaunchActivity launchActivity = LaunchActivity.L1;
@@ -1076,7 +1076,7 @@ public final class by0 extends Dialog implements tw7, iz0 {
         if (this.Z0 == null) {
             zw zwVar = new zw(getContext());
             this.Z0 = zwVar;
-            this.x.addView(zwVar, n6f.c(-1.0f, -1));
+            this.x.addView(zwVar, o6f.c(-1.0f, -1));
             this.Z0.setTranslationY(-1.0f);
             this.Z0.h.setOnClickListener(new fx0(this, (byte) 0));
             this.Z0.setBackgroundColor(this.R.getColor());

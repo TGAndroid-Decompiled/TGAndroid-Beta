@@ -81,7 +81,7 @@ public final class k4b implements cqc {
                         ad0 ad0Var = new ad0((k0c) null);
                         ad0Var.q(f);
                         mf0Var.g(f, ad0Var);
-                        frameLayout.addView(mf0Var, n6f.d(42, 42.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+                        frameLayout.addView(mf0Var, o6f.d(42, 42.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
                         TextView textView2 = new TextView(o6bVar.getContext());
                         xu2.r(textView2, 1, 16.0f);
                         r1c.X(textView2, i3, o6bVar.H0);
@@ -89,7 +89,7 @@ public final class k4b implements cqc {
                         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
                         textView2.setEllipsize(truncateAt);
                         textView2.setText(sy3.m(moc.r(f), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-                        frameLayout.addView(textView2, n6f.d(-1, -2.0f, 51, 66.0f, 11.0f, 12.0f, 0.0f));
+                        frameLayout.addView(textView2, o6f.d(-1, -2.0f, 51, 66.0f, 11.0f, 12.0f, 0.0f));
                         TextView textView3 = new TextView(o6bVar.getContext());
                         textView3.setTextSize(1, 14.0f);
                         r1c.X(textView3, i2, o6bVar.H0);
@@ -103,20 +103,20 @@ public final class k4b implements cqc {
                                 textView3.setText("@" + moc.p(f));
                             }
                         }
-                        frameLayout.addView(textView3, n6f.d(-1, -2.0f, 51, 66.0f, 33.0f, 12.0f, 0.0f));
-                        linearLayout.addView(frameLayout, n6f.k(20.0f, 0.0f, 20.0f, 16.0f, -1, 62));
+                        frameLayout.addView(textView3, o6f.d(-1, -2.0f, 51, 66.0f, 33.0f, 12.0f, 0.0f));
+                        linearLayout.addView(frameLayout, o6f.k(20.0f, 0.0f, 20.0f, 16.0f, -1, 62));
                         TextView textView4 = new TextView(o6bVar.getContext());
                         textView4.setTextSize(1, 15.0f);
                         r1c.X(textView4, i3, o6bVar.H0);
                         nu9.q(textView4, 17, null, 2131750020);
-                        linearLayout.addView(textView4, n6f.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
+                        linearLayout.addView(textView4, o6f.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
                         LinearLayout linearLayout2 = new LinearLayout(o6bVar.getContext());
                         linearLayout2.setOrientation(0);
                         linearLayout2.setGravity(16);
                         o6bVar.Y0(linearLayout2, 2131232280, 14, i2, wi6.M0(2131747964, null), true);
                         o6bVar.Y0(linearLayout2, 2131231839, 14, i2, wi6.M0(2131746268, null), false);
-                        linearLayout.addView(linearLayout2, n6f.t(-2, -2, 1, 0, 7, 0, 3));
-                        linearLayout.addView(textView, n6f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
+                        linearLayout.addView(linearLayout2, o6f.t(-2, -2, 1, 0, 7, 0, 3));
+                        linearLayout.addView(textView, o6f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
                         alertDialog$Builder.n(linearLayout);
                         deVar.H = (byte) 20;
                         alertDialog$Builder.j(wi6.M0(2131750021, null), new up1(o6bVar, e, stargiftdepositpayloadArr, jArr, e35Var2));

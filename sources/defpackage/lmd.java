@@ -13,7 +13,7 @@ public final class lmd implements q65, r65 {
 
     @Override
     public final void onConnected(Bundle bundle) {
-        raf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        saf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
         this.c.onConnected(bundle);
     }
 
@@ -21,7 +21,7 @@ public final class lmd implements q65, r65 {
     public final void onConnectionFailed(kv2 kv2Var) {
         ap apVar = this.a;
         boolean z = this.b;
-        raf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        saf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
         vkd vkdVar = this.c;
         vkdVar.a.lock();
         try {
@@ -33,7 +33,7 @@ public final class lmd implements q65, r65 {
 
     @Override
     public final void onConnectionSuspended(int i) {
-        raf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        saf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
         this.c.onConnectionSuspended(i);
     }
 }

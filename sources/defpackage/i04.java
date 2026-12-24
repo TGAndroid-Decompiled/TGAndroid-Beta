@@ -129,7 +129,7 @@ public final class i04 {
     }
 
     public final void f(f04 f04Var) {
-        waf.a(f04Var, "initCallback cannot be null");
+        xaf.a(f04Var, "initCallback cannot be null");
         this.a.writeLock().lock();
         try {
             if (this.c != 1 && this.c != 2) {

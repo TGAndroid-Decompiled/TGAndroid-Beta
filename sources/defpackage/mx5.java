@@ -60,7 +60,7 @@ public abstract class mx5 {
                 return bool2.booleanValue();
             }
             b = null;
-            if (maf.a()) {
+            if (naf.a()) {
                 bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
                 b = bool;
             } else {

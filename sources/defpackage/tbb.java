@@ -475,7 +475,7 @@ public abstract class tbb extends View {
                 return true;
             }
         } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (!this.l0 && motionEvent.getPointerId(0) == this.k0 && s7f.a(this.h0, this.i0, motionEvent.getX(), motionEvent.getY()) < bm.e && ((float) (System.currentTimeMillis() - this.j0)) <= ViewConfiguration.getTapTimeout() * 1.5f) {
+            if (!this.l0 && motionEvent.getPointerId(0) == this.k0 && t7f.a(this.h0, this.i0, motionEvent.getX(), motionEvent.getY()) < bm.e && ((float) (System.currentTimeMillis() - this.j0)) <= ViewConfiguration.getTapTimeout() * 1.5f) {
                 float x2 = motionEvent.getX();
                 motionEvent.getY();
                 if (!d(x2)) {

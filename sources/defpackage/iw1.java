@@ -42,7 +42,7 @@ public abstract class iw1 extends FrameLayout {
                 yr1Var.setPadding(0, i, 0, 0);
             }
             hw1Var.Fa();
-            addView(this.c, n6f.c(-1.0f, -1));
+            addView(this.c, o6f.c(-1.0f, -1));
             if (this.e) {
                 hw1Var.onResume();
             }

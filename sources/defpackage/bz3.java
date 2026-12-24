@@ -38,49 +38,49 @@ public final class bz3 extends FrameLayout {
         this.b = linearLayout;
         linearLayout.setOrientation(0);
         linearLayout.setBackground(p0c.Y(p0c.u0(p0c.c6, k0cVar), 20, 20, 6, 6));
-        bdf.b(linearLayout, 0.02f, 1.2f);
-        addView(linearLayout, n6f.d(-1, -1.0f, 119, 4.0f, 4.0f, 4.0f, 4.0f));
+        cdf.b(linearLayout, 0.02f, 1.2f);
+        addView(linearLayout, o6f.d(-1, -1.0f, 119, 4.0f, 4.0f, 4.0f, 4.0f));
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(imageView, p0c.ef, k0cVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView, n6f.r(40, 38, 51));
+        linearLayout.addView(imageView, o6f.r(40, 38, 51));
         FrameLayout frameLayout = new FrameLayout(activity);
         this.h = frameLayout;
-        linearLayout.addView(frameLayout, n6f.t(-2, -1, 115, 6, 0, 0, 0));
+        linearLayout.addView(frameLayout, o6f.t(-2, -1, 115, 6, 0, 0, 0));
         this.n = new mf0[3];
         for (int i = 2; i >= 0; i--) {
             ((mf0[]) this.n)[i] = new mf0(activity);
             ((mf0[]) this.n)[i].setRoundRadius(bm.M(6.0f));
             ((mf0[]) this.n)[i].setVisibility(8);
             int i2 = 32 - (i << 2);
-            ((FrameLayout) this.h).addView(((mf0[]) this.n)[i], n6f.d(i2, i2, 19, i * 12, 0.0f, 0.0f, 0.0f));
+            ((FrameLayout) this.h).addView(((mf0[]) this.n)[i], o6f.d(i2, i2, 19, i * 12, 0.0f, 0.0f, 0.0f));
         }
         mf0 mf0Var = new mf0(activity);
         this.r = mf0Var;
         mf0Var.setRoundRadius(bm.M(4.0f));
         mf0Var.setVisibility(8);
-        ((LinearLayout) this.b).addView(mf0Var, n6f.t(34, 34, 19, 6, 0, 0, 0));
+        ((LinearLayout) this.b).addView(mf0Var, o6f.t(34, 34, 19, 6, 0, 0, 0));
         FrameLayout frameLayout2 = new FrameLayout(activity);
-        ((LinearLayout) this.b).addView(frameLayout2, n6f.p(0, -1, 1.0f, 119));
+        ((LinearLayout) this.b).addView(frameLayout2, o6f.p(0, -1, 1.0f, 119));
         xxa xxaVar = new xxa(activity);
         this.d = xxaVar;
         xxaVar.setTextSize(14);
         xxaVar.setTypeface(bm.o());
         r1c.W(xxaVar, p0c.gf, k0cVar);
-        frameLayout2.addView(xxaVar, n6f.d(-1, 18.0f, 51, 8.0f, 2.0f, 8.0f, 0.0f));
+        frameLayout2.addView(xxaVar, o6f.d(-1, 18.0f, 51, 8.0f, 2.0f, 8.0f, 0.0f));
         xxa xxaVar2 = new xxa(activity);
         this.e = xxaVar2;
         xxaVar2.setTextSize(14);
         int i3 = p0c.Gl;
         r1c.W(xxaVar2, i3, k0cVar);
-        frameLayout2.addView(xxaVar2, n6f.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
+        frameLayout2.addView(xxaVar2, o6f.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
         xxa xxaVar3 = new xxa(activity);
         this.f = xxaVar3;
         xxaVar3.setTextSize(14);
         r1c.W(xxaVar3, i3, k0cVar);
         xxaVar3.setAlpha(0.0f);
-        frameLayout2.addView(xxaVar3, n6f.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
+        frameLayout2.addView(xxaVar3, o6f.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
         ImageView imageView2 = new ImageView(activity);
         this.s = imageView2;
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
@@ -89,7 +89,7 @@ public final class bz3 extends FrameLayout {
         imageView2.setBackground(p0c.d0(p0c.u0(p0c.c6, k0cVar), 1, bm.M(18.0f)));
         imageView2.setVisibility(8);
         imageView2.setOnClickListener(new aw8(this, (byte) 29));
-        ((LinearLayout) this.b).addView(imageView2, n6f.t(36, 36, 21, 0, 0, 4, 0));
+        ((LinearLayout) this.b).addView(imageView2, o6f.t(36, 36, 21, 0, 0, 4, 0));
     }
 
     @Override

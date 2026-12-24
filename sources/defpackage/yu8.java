@@ -58,7 +58,7 @@ public final class yu8 extends FrameLayout implements z48 {
         u6bVar.P = p0c.Ik;
         u6bVar.c();
         paint.setColor(-1);
-        msVar.setLayoutParams(n6f.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
+        msVar.setLayoutParams(o6f.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
         msVar.setForeground(k96Var.c);
         msVar.setBackgroundResource(k96Var.b);
         msVar.setPadding(bm.M(8.0f));

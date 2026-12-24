@@ -9,7 +9,7 @@ public final class gpd extends xmc implements ListIterator {
     public gpd(wpd wpdVar, int i) {
         super((byte) 6);
         int size = wpdVar.size();
-        wof.b(i, size);
+        xof.b(i, size);
         this.b = size;
         this.c = i;
         this.d = wpdVar;

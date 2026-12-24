@@ -56,8 +56,8 @@ public final class oea extends FrameLayout {
         textView2.setTypeface(bm.o());
         textView2.setPadding(bm.M(12.0f), bm.M(4.0f), bm.M(12.0f), bm.M(4.0f));
         linearLayout.setPadding(0, bm.M(6.0f), 0, bm.M(6.0f));
-        linearLayout.addView(textView, n6f.t(-2, -2, 0, 13, 0, 0, 0));
-        linearLayout.addView(textView2, n6f.t(-2, -2, 0, 0, 0, 0, 0));
+        linearLayout.addView(textView, o6f.t(-2, -2, 0, 13, 0, 0, 0));
+        linearLayout.addView(textView2, o6f.t(-2, -2, 0, 0, 0, 0, 0));
         LinearLayout linearLayout2 = new LinearLayout(getContext());
         this.a = linearLayout2;
         linearLayout2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
@@ -74,12 +74,12 @@ public final class oea extends FrameLayout {
         imageView.setScaleType(ImageView.ScaleType.FIT_XY);
         imageView.setImageDrawable(vl9Var);
         imageView.setPadding(bm.M(1.0f), bm.M(1.0f), bm.M(1.0f), bm.M(1.0f));
-        linearLayout2.addView(imageView, n6f.o(26, 26));
+        linearLayout2.addView(imageView, o6f.o(26, 26));
         ImageView imageView2 = new ImageView(getContext());
         imageView2.setImageResource(2131230874);
-        linearLayout2.addView(imageView2, n6f.o(16, 26));
-        addView(linearLayout, n6f.c(-2.0f, -2));
-        addView(linearLayout2, n6f.d(-2, -2.0f, 5, 13.0f, 6.0f, 13.0f, 6.0f));
+        linearLayout2.addView(imageView2, o6f.o(16, 26));
+        addView(linearLayout, o6f.c(-2.0f, -2));
+        addView(linearLayout2, o6f.d(-2, -2.0f, 5, 13.0f, 6.0f, 13.0f, 6.0f));
         textView.setOnClickListener(new View.OnClickListener(this) {
             public final oea b;
 

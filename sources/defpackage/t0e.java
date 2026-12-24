@@ -21,7 +21,7 @@ public final class t0e extends jyd {
 
     @Override
     public final Object get(int i) {
-        ojf.a(i, this.d);
+        pjf.a(i, this.d);
         Object obj = this.c[i];
         Objects.requireNonNull(obj);
         return obj;

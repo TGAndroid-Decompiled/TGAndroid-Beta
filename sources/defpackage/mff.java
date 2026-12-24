@@ -1,3 +1,3 @@
 package defpackage;
-public final class mff extends iid {
+public final class mff extends pkf {
 }

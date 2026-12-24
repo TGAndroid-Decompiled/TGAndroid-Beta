@@ -200,7 +200,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
         this.a.setLayoutAnimation(null);
         this.a.setLayoutManager(new ys((byte) 9, 1, false));
         this.a.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         bi9 bi9Var2 = this.a;
         o82 o82Var = new o82(this, context, (byte) 7);
         this.c = o82Var;

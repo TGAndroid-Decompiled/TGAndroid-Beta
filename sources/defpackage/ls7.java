@@ -29,7 +29,7 @@ public final class ls7 extends ry0 {
         this.h1 = ks1Var;
         int i = this.s0;
         ks1Var.setPadding(i, 0, i, bm.n);
-        js7Var.addView(ks1Var, n6f.e(-1, -1, 119));
+        js7Var.addView(ks1Var, o6f.e(-1, -1, 119));
     }
 
     @Override
@@ -54,11 +54,11 @@ public final class ls7 extends ry0 {
             this.k1 = frameLayout2;
             frameLayout2.setClipChildren(false);
             this.k1.setClipToPadding(false);
-            this.b.addView(this.k1, n6f.e(-1, -2, 80));
+            this.b.addView(this.k1, o6f.e(-1, -2, 80));
         } else {
             frameLayout.removeAllViews();
         }
-        this.k1.addView(linearLayout, n6f.e(-1, -2, 80));
+        this.k1.addView(linearLayout, o6f.e(-1, -2, 80));
         ks1 ks1Var = this.h1;
         int i = this.s0;
         ks1Var.setPadding(i, 0, i, 0);

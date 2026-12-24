@@ -63,7 +63,7 @@ public final class djc extends FrameLayout implements tw7 {
         sic sicVar = new sic(this, context, k0cVar);
         this.h = sicVar;
         sicVar.setHint(wi6.M0(2131745295, null));
-        frameLayout.addView(sicVar, n6f.e(-1, -1, 48));
+        frameLayout.addView(sicVar, o6f.e(-1, -1, 48));
         tic ticVar = new tic(this, context, ajcVar);
         this.n = ticVar;
         final fe9 fe9Var = new fe9(this, (byte) 28);
@@ -85,7 +85,7 @@ public final class djc extends FrameLayout implements tw7 {
         ticVar.setOnScrollListener(new wic(this));
         ticVar.setAdapter(cjcVar);
         ticVar.setOnItemClickListener(fe9Var);
-        addView(ticVar, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(ticVar, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         View view = new View(context);
         this.f = view;
         r1c.h(p0c.P5, k0cVar, view);
@@ -93,7 +93,7 @@ public final class djc extends FrameLayout implements tw7 {
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.i1());
         layoutParams.topMargin = bm.M(58.0f);
         addView(view, layoutParams);
-        addView(frameLayout, n6f.e(-1, 58, 51));
+        addView(frameLayout, o6f.e(-1, 58, 51));
         d();
         xw7 f = xw7.f(i);
         f.b(this, xw7.z0);

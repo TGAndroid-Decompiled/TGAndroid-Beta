@@ -8,14 +8,14 @@ public final class si0 extends c4 {
     public final PendingIntent a;
 
     public si0(PendingIntent pendingIntent) {
-        raf.h(pendingIntent);
+        saf.h(pendingIntent);
         this.a = pendingIntent;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.s(parcel, r);
     }
 }

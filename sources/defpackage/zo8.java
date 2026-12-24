@@ -287,7 +287,7 @@ public final class zo8 {
             tp4Var.k = new lp4(tp4Var, activity2, (byte) 1);
             sp4 sp4Var = new sp4(tp4Var, activity2);
             tp4Var.j = sp4Var;
-            sp4Var.addView(tp4Var.k, n6f.c(-1.0f, -1));
+            sp4Var.addView(tp4Var.k, o6f.c(-1.0f, -1));
             lp4 lp4Var = tp4Var.k;
             if (z2) {
                 lp4Var.setOutlineProvider(svc.a);
@@ -301,11 +301,11 @@ public final class zo8 {
             tp4Var.n = imageView;
             imageView.setScaleType(ImageView.ScaleType.FIT_XY);
             tp4Var.n.setVisibility(8);
-            tp4Var.k.addView(tp4Var.n, n6f.c(-1.0f, -1));
+            tp4Var.k.addView(tp4Var.n, o6f.c(-1.0f, -1));
             if (z2) {
                 rp4 rp4Var = new rp4(tp4Var, activity2);
                 tp4Var.r = rp4Var;
-                tp4Var.k.addView(rp4Var, n6f.c(-1.0f, -1));
+                tp4Var.k.addView(rp4Var, o6f.c(-1.0f, -1));
                 xe3Var = xe3Var2;
                 f3 = -1.0f;
                 i3 = -1;
@@ -319,7 +319,7 @@ public final class zo8 {
                 tp4Var.o.setAlpha(0.0f);
                 View view = new View(activity2);
                 view.setBackgroundColor(1275068416);
-                tp4Var.o.addView(view, n6f.c(-1.0f, -1));
+                tp4Var.o.addView(view, o6f.c(-1.0f, -1));
                 int M2 = bm.M(8.0f);
                 ImageView imageView2 = new ImageView(activity2);
                 imageView2.setImageResource(2131232577);
@@ -373,7 +373,7 @@ public final class zo8 {
                         }
                     }
                 });
-                tp4Var.o.addView(imageView2, n6f.d(38, 38.0f, 5, 0.0f, 4.0f, 4.0f, 0.0f));
+                tp4Var.o.addView(imageView2, o6f.d(38, 38.0f, 5, 0.0f, 4.0f, 4.0f, 0.0f));
                 ImageView imageView3 = new ImageView(activity2);
                 imageView3.setImageResource(2131232578);
                 r1c.s(imageView3, i4, null, mode);
@@ -422,7 +422,7 @@ public final class zo8 {
                         }
                     }
                 });
-                tp4Var.o.addView(imageView3, n6f.d(38, 38.0f, 5, 0.0f, 4.0f, 48.0f, 0.0f));
+                tp4Var.o.addView(imageView3, o6f.d(38, 38.0f, 5, 0.0f, 4.0f, 48.0f, 0.0f));
                 ImageView imageView4 = new ImageView(activity2);
                 tp4Var.p = imageView4;
                 r1c.s(imageView4, i4, null, mode);
@@ -474,7 +474,7 @@ public final class zo8 {
                     i = 8;
                 }
                 imageView5.setVisibility(i);
-                tp4Var.o.addView(tp4Var.p, n6f.e(38, 38, 17));
+                tp4Var.o.addView(tp4Var.p, o6f.e(38, 38, 17));
                 es1 es1Var = new es1(tp4Var, activity2);
                 tp4Var.q = es1Var;
                 if (wo8Var.x0()) {
@@ -485,14 +485,14 @@ public final class zo8 {
                 es1Var.setVisibility(i2);
                 f3 = -1.0f;
                 i3 = -1;
-                tp4Var.o.addView(tp4Var.q, n6f.c(-1.0f, -1));
-                tp4Var.k.addView(tp4Var.o, n6f.c(-1.0f, -1));
+                tp4Var.o.addView(tp4Var.q, o6f.c(-1.0f, -1));
+                tp4Var.k.addView(tp4Var.o, o6f.c(-1.0f, -1));
             }
             View O = wo8Var.O();
             tp4Var.m = O;
             if (O != null) {
                 bm.F2(O);
-                tp4Var.k.addView(tp4Var.m, 0, n6f.c(f3, i3));
+                tp4Var.k.addView(tp4Var.m, 0, o6f.c(f3, i3));
             } else {
                 ap8 ap8Var = new ap8(activity2);
                 tp4Var.l = ap8Var;
@@ -500,7 +500,7 @@ public final class zo8 {
                     ap8Var.setScaleX(1.0166667f);
                     tp4Var.l.setScaleY(1.0166667f);
                 }
-                tp4Var.k.addView(tp4Var.l, 0, n6f.c(-1.0f, -1));
+                tp4Var.k.addView(tp4Var.l, 0, o6f.c(-1.0f, -1));
             }
             if (bitmap != null && tp4Var.l != null) {
                 tp4Var.n.setImageBitmap(bitmap);
@@ -527,7 +527,7 @@ public final class zo8 {
             xe3Var.d();
             return ap8Var2;
         }
-        hed.d(this.c, "startFloating in state ");
+        hed.c(this.c, "startFloating in state ");
         return null;
     }
 }

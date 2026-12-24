@@ -27,9 +27,9 @@ public final class m91 extends FrameLayout implements nb4 {
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(23.0f));
-        addView(mf0Var, n6f.d(46, 46.0f, 19, 21.0f, 6.0f, 0.0f, 6.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, 19, 21.0f, 6.0f, 0.0f, 6.0f));
         if (z) {
-            addView(new up2(context, k0cVar), n6f.b(22.66f, 22.66f, 83, 48.66f, 0.0f, 0.0f, 3.6599998f));
+            addView(new up2(context, k0cVar), o6f.b(22.66f, 22.66f, 83, 48.66f, 0.0f, 0.0f, 3.6599998f));
         }
         TextView textView = new TextView(context);
         this.c = textView;
@@ -38,14 +38,14 @@ public final class m91 extends FrameLayout implements nb4 {
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        addView(textView, n6f.d(-1, -2.0f, 51, 80.0f, 7.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 51, 80.0f, 7.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.t6, k0cVar);
         textView2.setSingleLine(true);
         textView2.setEllipsize(truncateAt);
-        addView(textView2, n6f.d(-1, -2.0f, 51, 80.0f, 30.33f, 0.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 51, 80.0f, 30.33f, 0.0f, 0.0f));
     }
 
     public final void a(TextView textView, boolean z) {
@@ -333,18 +333,18 @@ public final class m91 extends FrameLayout implements nb4 {
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         r1c.s(imageView, p0c.xi, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, n6f.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTypeface(bm.o());
         r1c.X(textView, p0c.A6, ydbVar.H0);
         textView.setTextSize(1, 14.0f);
-        addView(textView, n6f.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         r1c.X(textView2, p0c.s6, ydbVar.H0);
         textView2.setTextSize(1, 14.0f);
-        addView(textView2, n6f.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
     }
 
     public m91(v91 v91Var, Context context) {
@@ -367,13 +367,13 @@ public final class m91 extends FrameLayout implements nb4 {
         mc6 mc6Var = new mc6(this, context);
         this.c = mc6Var;
         LinearLayout i = nu9.i(context, 0);
-        addView(i, n6f.e(-2, -1, 1));
+        addView(i, o6f.e(-2, -1, 1));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(bm.o());
-        i.addView(mc6Var, n6f.o(-2, -1));
-        i.addView(textView, n6f.r(-2, -2, 16));
+        i.addView(mc6Var, o6f.o(-2, -1));
+        i.addView(textView, o6f.r(-2, -2, 16));
         setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
         mc6Var.a(false);
     }

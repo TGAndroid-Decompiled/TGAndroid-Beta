@@ -388,16 +388,16 @@ public final class wf2 extends ai9 {
                 }
                 sb.append(wi6.M0(i2, null));
                 joVar2.setText(sb.toString());
-                xf2Var.e.addView(xf2Var.f, n6f.e(-2, -2, 17));
+                xf2Var.e.addView(xf2Var.f, o6f.e(-2, -2, 17));
                 xf2Var.e.setBackground(g0c.f(p0c.xi, 4.0f));
                 xf2Var.e.setOnClickListener(new u81(this, (byte) 15));
-                xf2Var.d.addView(xf2Var.e, n6f.d(-1, 48.0f, 119, 14.0f, 28.0f, 14.0f, 14.0f));
+                xf2Var.d.addView(xf2Var.e, o6f.d(-1, 48.0f, 119, 14.0f, 28.0f, 14.0f, 14.0f));
                 xf2Var.d.setLayoutParams(new oi9(-1, -2));
                 View view = new View(context);
                 r1c.h(i4, null, view);
                 xf2Var.d.setClipChildren(false);
                 xf2Var.d.setClipToPadding(false);
-                xf2Var.d.addView(view, n6f.d(-1, 800.0f, 87, 0.0f, 0.0f, 0.0f, -800.0f));
+                xf2Var.d.addView(view, o6f.d(-1, 800.0f, 87, 0.0f, 0.0f, 0.0f, -800.0f));
                 vncVar = xf2Var.d;
                 break;
             case 10:

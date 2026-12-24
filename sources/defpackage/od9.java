@@ -14,10 +14,10 @@ public final class od9 {
     public final od9 a(od9 od9Var, String str) {
         od9 od9Var2;
         long j;
-        String c = xgf.c(str, this.c);
+        String c = ygf.c(str, this.c);
         if (od9Var != null) {
             long j2 = od9Var.b;
-            if (c.equals(xgf.c(str, od9Var.c))) {
+            if (c.equals(ygf.c(str, od9Var.c))) {
                 long j3 = this.b;
                 long j4 = -1;
                 if (j3 != -1) {

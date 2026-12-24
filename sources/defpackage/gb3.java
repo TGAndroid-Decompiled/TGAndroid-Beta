@@ -29,7 +29,7 @@ public final class gb3 extends FrameLayout {
         } else {
             i = 3;
         }
-        addView(imageView, n6f.d(28, 28.0f, i | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        addView(imageView, o6f.d(28, 28.0f, i | 16, 18.0f, 0.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(2.0f);
@@ -38,7 +38,7 @@ public final class gb3 extends FrameLayout {
         } else {
             i2 = 3;
         }
-        addView(linearLayout, n6f.i(-1.0f, -2.0f, i2 | 16, 64.0f, 0.0f, 20.0f, 0.0f));
+        addView(linearLayout, o6f.i(-1.0f, -2.0f, i2 | 16, 64.0f, 0.0f, 20.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         if (wi6.a0) {
@@ -61,11 +61,11 @@ public final class gb3 extends FrameLayout {
         imageView2.setTranslationY(bm.M(1.0f));
         imageView2.setVisibility(8);
         if (wi6.a0) {
-            linearLayout2.addView(imageView2, n6f.t(16, 16, 21, 3, 0, 0, 0));
-            linearLayout2.addView(textView, n6f.r(-2, -2, 21));
+            linearLayout2.addView(imageView2, o6f.t(16, 16, 21, 3, 0, 0, 0));
+            linearLayout2.addView(textView, o6f.r(-2, -2, 21));
         } else {
-            linearLayout2.addView(textView, n6f.r(-2, -2, 16));
-            linearLayout2.addView(imageView2, n6f.t(16, 16, 16, 3, 0, 0, 0));
+            linearLayout2.addView(textView, o6f.r(-2, -2, 16));
+            linearLayout2.addView(imageView2, o6f.t(16, 16, 16, 3, 0, 0, 0));
         }
         TextView textView2 = new TextView(context);
         this.d = textView2;
@@ -73,12 +73,12 @@ public final class gb3 extends FrameLayout {
         r1c.X(textView2, p0c.i6, null);
         textView2.setGravity(wi6.a0 ? 3 : 5);
         if (wi6.a0) {
-            linearLayout.addView(textView2, n6f.r(-2, -2, 19));
-            linearLayout.addView(linearLayout2, n6f.p(0, -2, 2.0f, 21));
+            linearLayout.addView(textView2, o6f.r(-2, -2, 19));
+            linearLayout.addView(linearLayout2, o6f.p(0, -2, 2.0f, 21));
             return;
         }
-        linearLayout.addView(linearLayout2, n6f.p(0, -2, 2.0f, 16));
-        linearLayout.addView(textView2, n6f.r(-2, -2, 21));
+        linearLayout.addView(linearLayout2, o6f.p(0, -2, 2.0f, 16));
+        linearLayout.addView(textView2, o6f.r(-2, -2, 21));
     }
 
     @Override

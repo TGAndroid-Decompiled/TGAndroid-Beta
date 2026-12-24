@@ -112,7 +112,7 @@ public abstract class kxc implements VideoSink {
                     it.remove();
                     throw null;
                 }
-                gic.e();
+                xhc.e();
             }
         }
     }

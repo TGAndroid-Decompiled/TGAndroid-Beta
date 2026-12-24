@@ -10,13 +10,13 @@ public class w61 implements Iterable, Serializable {
     public final byte[] b;
 
     static {
-        v61 qofVar;
+        v61 rofVar;
         if (rk.a()) {
-            qofVar = new gxf((byte) 14);
+            rofVar = new gxf((byte) 14);
         } else {
-            qofVar = new qof((byte) 14);
+            rofVar = new rof((byte) 14);
         }
-        d = qofVar;
+        d = rofVar;
     }
 
     public w61(byte[] bArr) {
@@ -74,10 +74,10 @@ public class w61 implements Iterable, Serializable {
                                     }
                                     return true;
                                 }
-                                hed.e(w61Var.size(), nu9.m(size, "Ran off end of other: 0, ", ", "));
+                                hed.d(w61Var.size(), nu9.m(size, "Ran off end of other: 0, ", ", "));
                                 return false;
                             }
-                            tsf.b(size, size());
+                            v3f.b(size, size());
                             return false;
                         }
                     } else {
@@ -138,7 +138,7 @@ public class w61 implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int size = size();
         if (size() <= 50) {
-            concat = pef.a(this);
+            concat = qef.a(this);
         } else {
             int i = i(0, 47, size());
             if (i == 0) {
@@ -146,7 +146,7 @@ public class w61 implements Iterable, Serializable {
             } else {
                 u61Var = new u61(this.b, l(), i);
             }
-            concat = pef.a(u61Var).concat("...");
+            concat = qef.a(u61Var).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

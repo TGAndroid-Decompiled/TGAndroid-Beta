@@ -473,7 +473,7 @@ public final class sj7 implements Runnable {
                                             try {
                                             } catch (Throwable th) {
                                                 th = th;
-                                                pcf.c(file3);
+                                                qcf.c(file3);
                                                 throw th;
                                             }
                                         } catch (Throwable th2) {
@@ -489,7 +489,7 @@ public final class sj7 implements Runnable {
                                 i7 = 2;
                             }
                             c0aVar.u(file2, i6, 0L, min, z18, i7);
-                            pcf.c(file2);
+                            qcf.c(file2);
                             c0aVar = c0aVar;
                         } catch (Throwable th3) {
                             th = th3;

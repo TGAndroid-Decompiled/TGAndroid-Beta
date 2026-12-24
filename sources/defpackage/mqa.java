@@ -131,7 +131,7 @@ public final class mqa extends FrameLayout implements h0c {
         } else {
             f2 = 0.0f;
         }
-        addView(yi2Var, n6f.d(24, 24.0f, i3, f, 44.0f, f2, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, i3, f, 44.0f, f2, 0.0f));
         if (i == 1) {
             TextPaint textPaint3 = new TextPaint(1);
             this.f0 = textPaint3;

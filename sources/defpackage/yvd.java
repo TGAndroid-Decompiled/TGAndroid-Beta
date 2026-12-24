@@ -16,7 +16,7 @@ public abstract class yvd {
             mvc mvcVar = (mvc) t43Var.b(b);
             if (mvcVar != null) {
                 Bundle bundle2 = (Bundle) t43Var.b(c);
-                String str = (String) t43Var.b(kif.e);
+                String str = (String) t43Var.b(lif.e);
                 if (str != null) {
                     o4a d = p4aVar.g().d();
                     if (d instanceof k4a) {
@@ -44,7 +44,7 @@ public abstract class yvd {
                             if (bundle5 != null && bundle5.isEmpty()) {
                                 k4aVar.c = null;
                             }
-                            i4a a2 = zcf.a(bundle, bundle2);
+                            i4a a2 = adf.a(bundle, bundle2);
                             linkedHashMap.put(str, a2);
                             return a2;
                         }
@@ -76,7 +76,7 @@ public abstract class yvd {
 
     public static final l4a c(mvc mvcVar) {
         t43 t43Var;
-        kif kifVar = new kif((byte) 25);
+        lif lifVar = new lif((byte) 25);
         lvc f = mvcVar.f();
         if (mvcVar instanceof ml5) {
             t43Var = ((ml5) mvcVar).d();
@@ -85,6 +85,6 @@ public abstract class yvd {
         }
         f.getClass();
         t43Var.getClass();
-        return (l4a) new on9(f, kifVar, t43Var).D(pj9.a(l4a.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
+        return (l4a) new on9(f, lifVar, t43Var).D(pj9.a(l4a.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
     }
 }

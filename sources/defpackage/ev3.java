@@ -38,7 +38,7 @@ public final class ev3 extends qg0 {
         } else {
             f2 = 20.0f;
         }
-        xxaVar2.setLayoutParams(n6f.d(-1, -2.0f, i3, f, 0.0f, f2, 0.0f));
+        xxaVar2.setLayoutParams(o6f.d(-1, -2.0f, i3, f, 0.0f, f2, 0.0f));
     }
 
     @Override

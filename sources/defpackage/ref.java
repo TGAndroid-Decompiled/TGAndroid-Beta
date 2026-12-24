@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class ref {
-    public static final vef a;
-    public static final vef b;
+public final class ref implements m08 {
+    public static final ref a = new Object();
 
     static {
-        vef vefVar = null;
-        try {
-            vefVar = (vef) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        a = vefVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

@@ -20,7 +20,7 @@ public final class xd6 extends e74 {
         m();
         this.u0 = 3;
         md6Var.c(3, this.t0);
-        addView(md6Var, n6f.e(-2, -2, 51));
+        addView(md6Var, o6f.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         k();

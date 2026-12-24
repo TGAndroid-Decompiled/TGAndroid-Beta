@@ -209,7 +209,7 @@ public final class jda extends oa {
                 FrameLayout frameLayout = (FrameLayout) view;
                 if (frameLayout.getChildCount() != 1 || frameLayout.getChildAt(0) != idaVar.p) {
                     bm.F2(idaVar.p);
-                    frameLayout.addView(idaVar.p, n6f.c(-2.0f, -1));
+                    frameLayout.addView(idaVar.p, o6f.c(-2.0f, -1));
                 }
             }
         }

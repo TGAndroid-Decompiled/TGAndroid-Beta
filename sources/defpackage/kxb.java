@@ -90,7 +90,7 @@ public class kxb extends FrameLayout {
         } else {
             f2 = 70.0f;
         }
-        addView(textView, n6f.d(-1, -1.0f, i8, f, 0.0f, f2, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, i8, f, 0.0f, f2, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         if (z) {
@@ -123,14 +123,14 @@ public class kxb extends FrameLayout {
         } else {
             f3 = i;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i9, f3, 35.0f, z3 ? i : 70.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i9, f3, 35.0f, z3 ? i : 70.0f, 0.0f));
         Switch r1 = new Switch(context, k0cVar);
         this.e = r1;
         int i10 = p0c.G6;
         int i11 = p0c.H6;
         int i12 = p0c.X5;
         r1.d(i10, i11, i12, i12);
-        addView(r1, n6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        addView(r1, o6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         setClipChildren(false);
         this.I = wi6.a0;
     }
@@ -200,7 +200,7 @@ public class kxb extends FrameLayout {
             } else {
                 i3 = 3;
             }
-            addView(fd9Var, n6f.d(29, 29.0f, i3 | 16, 19.0f, 0.0f, 19.0f, 0.0f));
+            addView(fd9Var, o6f.d(29, 29.0f, i3 | 16, 19.0f, 0.0f, 19.0f, 0.0f));
             this.F = bm.M(65.0f);
             TextView textView = this.c;
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) textView.getLayoutParams();

@@ -681,7 +681,7 @@ public final class jv1 implements rd2 {
                 alertDialog$Builder.j(wi6.M0(2131751560, null), new o(y0Var, editText, (byte) 4));
                 alertDialog$Builder.g(wi6.M0(2131752564, null), null);
                 deVar.O = new rf(editText, (byte) 0);
-                frameLayout.addView(editText, n6f.d(-1, -2.0f, 0, 23.0f, 0.0f, 23.0f, 21.0f));
+                frameLayout.addView(editText, o6f.d(-1, -2.0f, 0, 23.0f, 0.0f, 23.0f, 21.0f));
                 editText.requestFocus();
                 bm.h3(new c1(editText, (byte) 13), 100L);
                 zv1Var.showDialog(deVar);
@@ -1138,7 +1138,7 @@ public final class jv1 implements rd2 {
             if (zv1Var.Ba == null) {
                 jc9 jc9Var = new jc9(zv1Var.getParentActivity());
                 zv1Var.Ba = jc9Var;
-                zv1Var.n1.addView(jc9Var, n6f.e(-1, -1, 48));
+                zv1Var.n1.addView(jc9Var, o6f.e(-1, -1, 48));
             }
             jc9 jc9Var2 = zv1Var.Ba;
             HashMap hashMap = jc9Var2.a;
@@ -2321,7 +2321,7 @@ public final class jv1 implements rd2 {
                 float f5 = (f2 - rectF.top) + ic9Var.W;
                 int floor = (int) Math.floor((f4 - (bm.M(9.0f) - (bm.M(11.0f) / 2.0f))) / bm.M(53.0f));
                 if ((-bm.M(37.0f)) < f5 && f5 < rectF.height()) {
-                    i = t7f.b(floor, 0, fc9VarArr.length - 1);
+                    i = u7f.b(floor, 0, fc9VarArr.length - 1);
                 } else {
                     i = -1;
                 }
@@ -2757,7 +2757,7 @@ public final class jv1 implements rd2 {
             in5Var2.r0 = new ek1(this, in5Var2, (byte) 21);
             in5Var2.u(bm.W2(wi6.a0(null, null, 2131750804, str)));
             zv1Var.Q1.l(zv1Var.M);
-            zv1Var.n1.addView(zv1Var.Q1, n6f.d(-1, 520.0f, 55, 16.0f, 0.0f, 16.0f, 0.0f));
+            zv1Var.n1.addView(zv1Var.Q1, o6f.d(-1, 520.0f, 55, 16.0f, 0.0f, 16.0f, 0.0f));
             zv1Var.n1.post(new cr1(this, yd2Var, i2, i, (byte) 2));
         }
     }
@@ -3115,7 +3115,7 @@ public final class jv1 implements rd2 {
                     e9aVar2.R = false;
                     TextureView textureView2 = new TextureView(activity);
                     e9aVar2.Q = textureView2;
-                    c9aVar.addView(textureView2, 0, n6f.c(i, i));
+                    c9aVar.addView(textureView2, 0, o6f.c(i, i));
                 }
                 ctc ctcVar = MediaController.y().j0;
                 if (ctcVar != null) {
@@ -3240,9 +3240,9 @@ public final class jv1 implements rd2 {
                     in5 in5Var9 = e9aVar2.y;
                     yd2 yd2Var6 = e9aVar2.P;
                     if (z6) {
-                        c9aVar.addView(in5Var9, n6f.d((int) ((yd2Var6.getWidth() / bm.p) * 0.6f), 150.0f, 17, 0.0f, (-75.0f) - (((e9aVar2.P.getHeight() + e9aVar2.L) / bm.p) / 2.0f), 0.0f, 0.0f));
+                        c9aVar.addView(in5Var9, o6f.d((int) ((yd2Var6.getWidth() / bm.p) * 0.6f), 150.0f, 17, 0.0f, (-75.0f) - (((e9aVar2.P.getHeight() + e9aVar2.L) / bm.p) / 2.0f), 0.0f, 0.0f));
                     } else {
-                        c9aVar.addView(in5Var9, n6f.d((int) ((yd2Var6.getWidth() / bm.p) * 0.6f), 150.0f, 17, ((((e9aVar2.P.getWidth() * (-0.39999998f)) / 2.0f) + e9aVar2.P.getBoundsLeft()) / bm.p) + 1.0f, ((-75.0f) - ((e9aVar2.P.getHeight() / bm.p) / 2.0f)) - 8.0f, 0.0f, 0.0f));
+                        c9aVar.addView(in5Var9, o6f.d((int) ((yd2Var6.getWidth() / bm.p) * 0.6f), 150.0f, 17, ((((e9aVar2.P.getWidth() * (-0.39999998f)) / 2.0f) + e9aVar2.P.getBoundsLeft()) / bm.p) + 1.0f, ((-75.0f) - ((e9aVar2.P.getHeight() / bm.p) / 2.0f)) - 8.0f, 0.0f, 0.0f));
                     }
                     e9aVar2.y.x();
                 }
@@ -3263,7 +3263,7 @@ public final class jv1 implements rd2 {
                     textView3.setBackground(p0c.h0(64, 64, 64, 64, 771751936, 1140850688, 1140850688));
                 }
                 e9aVar2.E.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(6.0f));
-                bdf.a(e9aVar2.E);
+                cdf.a(e9aVar2.E);
                 TextView textView4 = e9aVar2.E;
                 if (z2) {
                     i2 = 2131742993;
@@ -3272,7 +3272,7 @@ public final class jv1 implements rd2 {
                 }
                 textView4.setText(wi6.M0(i2, null));
                 e9aVar2.E.setOnClickListener(new a9a(e9aVar2, (byte) 1));
-                c9aVar.addView(e9aVar2.E, n6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 18.0f));
+                c9aVar.addView(e9aVar2.E, o6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 18.0f));
                 if (!z2 && (d9aVar = e9aVar2.O) != null && d9aVar.getMessageObject() != null && e9aVar2.O.getMessageObject().k != null) {
                     e9aVar2.O.getMessageObject().k.media_unread = false;
                     e9aVar2.O.invalidate();

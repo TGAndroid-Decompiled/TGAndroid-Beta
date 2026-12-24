@@ -19,7 +19,7 @@ public final class m92 extends i22 {
         a64Var.setText(wi6.M0(2131747777, null));
         a64Var.setOnTouchListener(null);
         a64Var.setTextSize(16);
-        addView(a64Var, n6f.c(-2.0f, -1));
+        addView(a64Var, o6f.c(-2.0f, -1));
         a64Var.a(2131624090, 150, 150);
         TLRPC.Chat g0 = this.d.g0();
         if (i == 1) {
@@ -43,7 +43,7 @@ public final class m92 extends i22 {
         bi9Var.setAdapter(jsVar);
         bi9Var.setPadding(0, 0, 0, bm.M(48.0f));
         bi9Var.setOnScrollListener(new y(this, (byte) 24));
-        addView(bi9Var, n6f.c(-1.0f, -1));
+        addView(bi9Var, o6f.c(-1.0f, -1));
         a(bi9Var);
     }
 

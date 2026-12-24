@@ -28,7 +28,7 @@ public final class ex8 implements nja {
     }
 
     @Override
-    public final gdf e() {
+    public final hdf e() {
         return this.b;
     }
 

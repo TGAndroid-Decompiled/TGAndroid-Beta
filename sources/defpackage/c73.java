@@ -84,7 +84,7 @@ public final class c73 {
             } else {
                 z3 = false;
             }
-            uaf.f(z3);
+            vaf.f(z3);
         }
         if (charSequence instanceof Spanned) {
             this.a = SpannedString.valueOf(charSequence);

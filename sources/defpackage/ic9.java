@@ -173,7 +173,7 @@ public final class ic9 extends Drawable implements Animator.AnimatorListener {
         RectF rectF2 = this.h;
         rectF.set(rectF2);
         rectF.offset(0.0f, -((hc9.h.getInterpolation(this.H) - hc9.i.getInterpolation(this.H)) * bm.M(13.0f)));
-        float h = h(rectF.height(), (bm.M(2.0f) * interpolation) + bm.M(qbf.a), hc9.l.getInterpolation(this.H)) / 2.0f;
+        float h = h(rectF.height(), (bm.M(2.0f) * interpolation) + bm.M(rbf.a), hc9.l.getInterpolation(this.H)) / 2.0f;
         gc9 gc9Var = hc9.m;
         float h2 = h(rectF.width(), (bm.M(10.0f) * interpolation) + i(), gc9Var.getInterpolation(this.H));
         float f2 = h * 2.0f;

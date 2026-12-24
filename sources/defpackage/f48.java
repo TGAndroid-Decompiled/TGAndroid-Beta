@@ -26,7 +26,7 @@ public final class f48 extends apb {
         if (bArr.length > 1) {
             b = bArr[1];
         }
-        return (this.i * u9f.b(b2, b)) / 1000000;
+        return (this.i * v9f.b(b2, b)) / 1000000;
     }
 
     @Override
@@ -34,7 +34,7 @@ public final class f48 extends apb {
         if (e(m88Var, o)) {
             byte[] copyOf = Arrays.copyOf(m88Var.a, m88Var.c);
             int i = copyOf[9] & 255;
-            ArrayList a = u9f.a(copyOf);
+            ArrayList a = v9f.a(copyOf);
             if (((is4) zobVar.b) == null) {
                 hs4 hs4Var = new hs4();
                 hs4Var.r = yn7.n("audio/ogg");
@@ -53,7 +53,7 @@ public final class f48 extends apb {
                 if (!this.n) {
                     this.n = true;
                     m88Var.O(8);
-                    pn7 a2 = k2d.a(lv5.r((String[]) mhf.b(m88Var, false, false).b));
+                    pn7 a2 = k2d.a(lv5.r((String[]) nhf.b(m88Var, false, false).b));
                     if (a2 != null) {
                         hs4 a3 = ((is4) zobVar.b).a();
                         a3.l = a2.b(((is4) zobVar.b).m);

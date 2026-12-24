@@ -174,14 +174,14 @@ public class nwc extends FrameLayout implements h0c {
                 i5 = 1;
                 i4 = -1;
             } else {
-                addView(r6aVar, n6f.c(-1.0f, -1));
+                addView(r6aVar, o6f.c(-1.0f, -1));
                 return;
             }
         } else {
             i4 = -1;
             i5 = 1;
         }
-        addView(r6aVar, n6f.e(-2, i4, i5));
+        addView(r6aVar, o6f.e(-2, i4, i5));
     }
 
     public final void a(int i, CharSequence charSequence) {

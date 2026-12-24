@@ -58,9 +58,9 @@ public final class sgc implements View.OnClickListener {
                 }
                 View l8Var = new l8(ahcVar2.getContext(), ahcVar2.H0);
                 l8Var.setTag(2131296439, 1);
-                linearLayout.addView(l8Var, n6f.o(-1, 8));
-                ArrayList o = aic.o(null);
-                ArrayList n = aic.n();
+                linearLayout.addView(l8Var, o6f.o(-1, 8));
+                ArrayList o = bic.o(null);
+                ArrayList n = bic.n();
                 if (!TextUtils.isEmpty(ahcVar2.W1)) {
                     ahcVar2.U0(I, linearLayout, true, qgc.B0(qgc.G0(ahcVar2.W1, null, null)), null);
                 }
@@ -99,7 +99,7 @@ public final class sgc implements View.OnClickListener {
                 }
                 View l8Var2 = new l8(ahcVar2.getContext(), ahcVar2.H0);
                 l8Var2.setTag(2131296439, 1);
-                linearLayout.addView(l8Var2, n6f.o(-1, 8));
+                linearLayout.addView(l8Var2, o6f.o(-1, 8));
                 int size2 = n.size();
                 while (i < size2) {
                     Object obj = n.get(i);

@@ -14,7 +14,7 @@ public final class fq2 extends FrameLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(20.0f));
-        addView(mf0Var, n6f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+        addView(mf0Var, o6f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
     }
 
     @Override

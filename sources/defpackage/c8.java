@@ -86,7 +86,7 @@ public class c8 extends FrameLayout implements h0c {
         } else {
             i2 = 3;
         }
-        addView((View) imageView, n6f.e(-2, 40, i2 | 16));
+        addView((View) imageView, o6f.e(-2, 40, i2 | 16));
         an anVar = new an(context);
         this.a = anVar;
         anVar.setLines(1);
@@ -95,7 +95,7 @@ public class c8 extends FrameLayout implements h0c {
         anVar.setEllipsize(TextUtils.TruncateAt.END);
         anVar.setTextColor(this.n);
         anVar.setTextSize(1, 16.0f);
-        addView(anVar, n6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
+        addView(anVar, o6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
         this.d = wi6.a0;
         a(i);
     }
@@ -120,7 +120,7 @@ public class c8 extends FrameLayout implements h0c {
                 if (z) {
                     i4 = 5;
                 }
-                addView(yi2Var2, n6f.e(26, -1, i4 | 16));
+                addView(yi2Var2, o6f.e(26, -1, i4 | 16));
                 if (!wi6.a0) {
                     i3 = bm.M(34.0f);
                 } else {
@@ -138,7 +138,7 @@ public class c8 extends FrameLayout implements h0c {
             if (!wi6.a0) {
                 i4 = 5;
             }
-            addView(yi2Var3, n6f.e(26, -1, i4 | 16));
+            addView(yi2Var3, o6f.e(26, -1, i4 | 16));
             if (wi6.a0) {
                 i2 = bm.M(34.0f);
             } else {
@@ -384,7 +384,7 @@ public class c8 extends FrameLayout implements h0c {
             } else {
                 i = 3;
             }
-            addView(mf0Var2, n6f.e(28, 28, i | 16));
+            addView(mf0Var2, o6f.e(28, 28, i | 16));
         }
         this.c.setVisibility(4);
         this.h.n(gu5Var, str, tsbVar, tL_attachMenuBot);
@@ -524,7 +524,7 @@ public class c8 extends FrameLayout implements h0c {
             } else {
                 i4 = 5;
             }
-            addView(imageView2, n6f.e(24, -1, i4 | 16));
+            addView(imageView2, o6f.e(24, -1, i4 | 16));
         }
         an anVar = this.a;
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) anVar.getLayoutParams();
@@ -614,7 +614,7 @@ public class c8 extends FrameLayout implements h0c {
             if (wi6.a0) {
                 i4 = 5;
             }
-            addView(textView3, n6f.d(-2, -2.0f, i4 | 16, 0.0f, 10.0f, 0.0f, 0.0f));
+            addView(textView3, o6f.d(-2, -2.0f, i4 | 16, 0.0f, 10.0f, 0.0f, 0.0f));
         }
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         boolean z2 = !isEmpty;

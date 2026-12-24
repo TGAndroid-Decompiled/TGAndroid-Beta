@@ -20,7 +20,7 @@ public final class bl6 extends e74 {
         tk6Var.setMaxWidth(i2);
         r(i, messageMedia, mediaArea);
         tk6Var.e(0, this.u0);
-        addView(tk6Var, n6f.e(-2, -2, 51));
+        addView(tk6Var, o6f.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         k();

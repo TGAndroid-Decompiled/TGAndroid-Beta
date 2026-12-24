@@ -26,7 +26,7 @@ public final class vgb {
     }
 
     public static vgb a(Context context) {
-        raf.h(context);
+        saf.h(context);
         ReentrantLock reentrantLock = c;
         reentrantLock.lock();
         try {
@@ -58,8 +58,8 @@ public final class vgb {
     }
 
     public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
-        raf.h(googleSignInAccount);
-        raf.h(googleSignInOptions);
+        saf.h(googleSignInAccount);
+        saf.h(googleSignInOptions);
         String str = googleSignInAccount.n;
         d("defaultGoogleSignInAccount", str);
         String f = f("googleSignInAccount", str);

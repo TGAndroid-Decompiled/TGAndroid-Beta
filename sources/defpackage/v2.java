@@ -7,7 +7,7 @@ public abstract class v2 extends xmc implements ListIterator {
 
     public v2(int i, int i2) {
         super((byte) 0);
-        uaf.m(i2, i);
+        vaf.m(i2, i);
         this.b = i;
         this.c = i2;
     }

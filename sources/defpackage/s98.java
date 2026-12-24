@@ -30,24 +30,24 @@ public final class s98 extends FrameLayout implements h0c {
         this.d = k0cVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
-        addView(frameLayout, n6f.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, o6f.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.f = mf0Var;
         mf0Var.setImageResource(2131232046);
         a();
-        frameLayout.addView(mf0Var, n6f.e(36, 36, 17));
-        TextView b = sef.b(context, 15.0f, p0c.A6, true, null);
+        frameLayout.addView(mf0Var, o6f.e(36, 36, 17));
+        TextView b = tef.b(context, 15.0f, p0c.A6, true, null);
         this.h = b;
         b.setSingleLine();
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         b.setEllipsize(truncateAt);
-        addView(b, n6f.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        addView(b, o6f.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
         int i2 = p0c.s6;
-        TextView b2 = sef.b(context, 13.0f, i2, false, null);
+        TextView b2 = tef.b(context, 13.0f, i2, false, null);
         this.n = b2;
         b2.setSingleLine();
         b2.setEllipsize(truncateAt);
-        addView(b2, n6f.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        addView(b2, o6f.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.r = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -58,7 +58,7 @@ public final class s98 extends FrameLayout implements h0c {
         n1c M = r1c.M(i3);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, M, k0cVar);
-        addView(imageView, n6f.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
     }
 
     public final void a() {

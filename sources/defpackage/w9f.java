@@ -1,17 +1,30 @@
 package defpackage;
-public final class w9f implements m08 {
-    public static final w9f a = new Object();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+import java.util.Arrays;
+public final class w9f {
+    public final m9f a;
+    public final Integer b;
+
+    public w9f(awb awbVar) {
+        this.a = (m9f) awbVar.b;
+        this.b = (Integer) awbVar.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof w9f)) {
+            return false;
+        }
+        w9f w9fVar = (w9f) obj;
+        if (p9f.a(this.a, w9fVar.a) && p9f.a(this.b, w9fVar.b) && p9f.a(null, null) && p9f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

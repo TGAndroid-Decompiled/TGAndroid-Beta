@@ -96,7 +96,7 @@ public final class brc {
                     path.reset();
                     yb8[] yb8VarArr = arcVar.a;
                     if (yb8VarArr != null) {
-                        caf.f(yb8VarArr, path);
+                        daf.f(yb8VarArr, path);
                     }
                     Path path2 = this.a;
                     this.b.reset();

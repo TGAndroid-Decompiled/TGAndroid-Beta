@@ -20,7 +20,7 @@ public final class zwd extends gtd {
 
     @Override
     public final Object get(int i) {
-        cmf.a(i, this.n);
+        dmf.a(i, this.n);
         Object obj = this.h[i];
         obj.getClass();
         return obj;

@@ -36,7 +36,7 @@ public final class i98 extends FrameLayout {
             textView.setAlpha(0.0f);
             textView.setPivotX(bm.M(25.0f));
             textView.setPivotY(bm.M(25.0f));
-            addView(textView, n6f.e(50, 50, 51));
+            addView(textView, o6f.e(50, 50, 51));
             ((ArrayList) this.b).add(textView);
             TextView textView2 = new TextView(context);
             textView2.setTextColor(-1);
@@ -47,7 +47,7 @@ public final class i98 extends FrameLayout {
             textView2.setText("•");
             textView2.setPivotX(bm.M(25.0f));
             textView2.setPivotY(bm.M(25.0f));
-            addView(textView2, n6f.e(50, 50, 51));
+            addView(textView2, o6f.e(50, 50, 51));
             ((ArrayList) this.c).add(textView2);
         }
     }
@@ -213,7 +213,7 @@ public final class i98 extends FrameLayout {
         } else {
             f2 = 22.0f;
         }
-        textView.setLayoutParams(n6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        textView.setLayoutParams(o6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
     }
 
     @Override
@@ -301,7 +301,7 @@ public final class i98 extends FrameLayout {
         textView.setGravity(wi6.a0 ? 5 : 3);
         r1c.X(textView, p0c.d5, k0cVar);
         boolean z = wi6.a0;
-        addView(textView, n6f.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         pe0 pe0Var = new pe0(false);
@@ -310,7 +310,7 @@ public final class i98 extends FrameLayout {
         pe0Var.a(-1);
         pe0Var.b(-1);
         pe0Var.k = 220.0f;
-        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
         imageView.setOnClickListener(new wsa(this, (byte) 20));
     }
 }

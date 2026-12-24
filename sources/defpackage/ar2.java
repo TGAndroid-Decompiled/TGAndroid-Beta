@@ -25,7 +25,7 @@ public final class ar2 extends er2 {
                 pmcVar2.setClipToPadding(false);
                 this.d.setPadding(0, 0, 0, bm.M(60.0f) + bm.n);
                 this.d.l(new zq2(this, (byte) 2));
-                this.c.addView(this.d, 0, n6f.c(-1.0f, -1));
+                this.c.addView(this.d, 0, o6f.c(-1.0f, -1));
                 a aVar = new a(context, gr2Var.H0);
                 this.a = aVar;
                 aVar.setOccupyStatusBar(false);
@@ -38,7 +38,7 @@ public final class ar2 extends er2 {
                 this.a.setTitle(wi6.M0(2131751842, null));
                 this.a.getTitleTextView().setTranslationX(-bm.M(18.0f));
                 this.a.setActionBarMenuOnItemClick(new ui2(this, (byte) 6));
-                this.c.addView(this.a, n6f.e(-1, 56, 48));
+                this.c.addView(this.a, o6f.e(-1, 56, 48));
                 LinearLayout i3 = nu9.i(context, 0);
                 i3.setPadding(bm.M(7.0f), 0, bm.M(7.0f), bm.M(12.0f));
                 l61 l61Var = new l61(gr2Var.H0, context, true);
@@ -83,7 +83,7 @@ public final class ar2 extends er2 {
                         }
                     }
                 });
-                i3.addView(l61Var, n6f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+                i3.addView(l61Var, o6f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
                 l61 l61Var2 = new l61(gr2Var.H0, context, true);
                 l61Var2.setText(wi6.M0(2131751858, null));
                 l61Var2.f();
@@ -108,8 +108,8 @@ public final class ar2 extends er2 {
                         }
                     }
                 });
-                i3.addView(l61Var2, n6f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
-                this.c.addView(i3, n6f.f(-2.0f, -1, 80, 0, 0, 0, bm.n));
+                i3.addView(l61Var2, o6f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+                this.c.addView(i3, o6f.f(-2.0f, -1, 80, 0, 0, 0, bm.n));
                 a();
                 return;
             default:
@@ -122,9 +122,9 @@ public final class ar2 extends er2 {
                 pmcVar4.g3.r = false;
                 pmcVar4.setClipToPadding(false);
                 this.d.setPadding(0, 0, 0, bm.M(60.0f) + bm.n);
-                this.c.addView(gr2Var.w1, n6f.g());
-                this.c.addView(this.d, 0, n6f.c(-1.0f, -1));
-                this.c.addView(gr2Var.y1, n6f.g());
+                this.c.addView(gr2Var.w1, o6f.g());
+                this.c.addView(this.d, 0, o6f.c(-1.0f, -1));
+                this.c.addView(gr2Var.y1, o6f.g());
                 a aVar3 = new a(context, gr2Var.H0);
                 this.a = aVar3;
                 aVar3.setOccupyStatusBar(false);
@@ -142,8 +142,8 @@ public final class ar2 extends er2 {
                 this.a.setTitle(wi6.M0(2131751944, null));
                 this.a.getTitleTextView().setTranslationX(-bm.M(18.0f));
                 this.a.setActionBarMenuOnItemClick(new ui2(this, (byte) 4));
-                this.c.addView(this.a, n6f.e(-1, 56, 48));
-                this.c.addView(gr2Var.u1, n6f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+                this.c.addView(this.a, o6f.e(-1, 56, 48));
+                this.c.addView(gr2Var.u1, o6f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
                 s6 w = this.a.w();
                 w.setGlassMode(true);
                 w.setTranslationX(-bm.M(7.0f));
@@ -156,7 +156,7 @@ public final class ar2 extends er2 {
                 if (z) {
                     gr2Var.o1.setVisibility(8);
                 }
-                this.c.addView(gr2Var.o1, n6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
+                this.c.addView(gr2Var.o1, o6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
                 a();
                 return;
         }

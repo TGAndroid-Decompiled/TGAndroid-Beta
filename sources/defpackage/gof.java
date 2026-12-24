@@ -1,42 +1,24 @@
 package defpackage;
+public final class gof implements b48 {
+    public final byte a;
+    public final vb4[] b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class gof extends k65 {
+    public gof(vb4[] vb4VarArr, byte b) {
+        this.a = b;
+        this.b = vb4VarArr;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final vb4[] a() {
+        byte b = this.a;
+        vb4[] vb4VarArr = this.b;
+        switch (b) {
+            case 0:
+                vb4[] vb4VarArr2 = c48.a;
+                return vb4VarArr;
+            default:
+                vb4[] vb4VarArr3 = c48.a;
+                return vb4VarArr;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        if (queryLocalInterface instanceof sqd) {
-            return (sqd) queryLocalInterface;
-        }
-        return new iid(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
-    }
-
-    @Override
-    public final vb4[] f() {
-        return pxd.e;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

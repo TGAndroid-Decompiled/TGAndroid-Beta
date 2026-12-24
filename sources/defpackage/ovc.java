@@ -7,7 +7,7 @@ public final class ovc implements View.OnAttachStateChangeListener {
     public final void onViewAttachedToWindow(View view) {
         nvc a;
         pvc pvcVar = (pvc) view.getTag(2131296699);
-        if (pvcVar != null && (a = ghf.a(view, pvcVar)) != null) {
+        if (pvcVar != null && (a = hhf.a(view, pvcVar)) != null) {
             ArrayList arrayList = pvcVar.a;
             int size = arrayList.size();
             int i = 0;

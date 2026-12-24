@@ -25,7 +25,7 @@ public final class lm9 extends FrameLayout implements h0c {
         this.e = frameLayout;
         frameLayout.setPadding(0, bm.m, 0, 0);
         frameLayout.setClipToPadding(true);
-        addView(frameLayout, n6f.e(-1, -1, 119));
+        addView(frameLayout, o6f.e(-1, -1, 119));
         int i = mm9.r1;
         qp0 qp0Var = new qp0(context, mm9Var.H0);
         TextView textView = (TextView) qp0Var.b;
@@ -40,13 +40,13 @@ public final class lm9 extends FrameLayout implements h0c {
         }
         ((pe0) qp0Var.d).a(p0c.u0(p0c.A6, mm9Var.H0));
         r1c.h(p0c.b5, mm9Var.H0, qp0Var);
-        addView(qp0Var, n6f.e(-1, -2, 55));
+        addView(qp0Var, o6f.e(-1, -2, 55));
         pmc pmcVar = new pmc(context, mm9Var.a, 0, true, new ys8(this, (byte) 9), new gh9(this, (byte) 2), null, mm9Var.H0);
         this.f = pmcVar;
         pmcVar.setClipToPadding(false);
         pmcVar.f3.j1(true);
         pmcVar.setOnScrollListener(new eq7(this, (byte) 13));
-        frameLayout.addView(pmcVar, n6f.c(-1.0f, -1));
+        frameLayout.addView(pmcVar, o6f.c(-1.0f, -1));
     }
 
     public final void a(int i) {

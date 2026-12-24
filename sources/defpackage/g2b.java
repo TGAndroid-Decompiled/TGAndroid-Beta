@@ -38,8 +38,8 @@ public final class g2b extends sz0 {
         rf0Var.setScaleX(0.6f);
         rf0Var.setScaleY(0.6f);
         rf0Var.setAlpha(0.0f);
-        this.c.addView(rf0Var, 0, n6f.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
-        bdf.a(rf0Var);
+        this.c.addView(rf0Var, 0, o6f.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
+        cdf.a(rf0Var);
         rf0Var.setOnClickListener(new wz(context, k0cVar, (byte) 2));
         TLRPC.EmojiGameInfo emojiGameInfo = pk7.u1(i).q5;
         if (!(emojiGameInfo instanceof TLRPC.TL_emojiGameDiceInfo)) {
@@ -54,9 +54,9 @@ public final class g2b extends sz0 {
         linearLayout.setClipToPadding(false);
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(2131231066);
-        linearLayout.addView(imageView, n6f.t(80, 80, 1, 0, 0, 0, 8));
+        linearLayout.addView(imageView, o6f.t(80, 80, 1, 0, 0, 0, 8));
         int i4 = p0c.d5;
-        TextView b = sef.b(context, 20.0f, i4, true, null);
+        TextView b = tef.b(context, 20.0f, i4, true, null);
         b.setGravity(17);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(wi6.M0(2131744719, null));
         spannableStringBuilder.append((CharSequence) " ");
@@ -64,17 +64,17 @@ public final class g2b extends sz0 {
         spannableStringBuilder.append((CharSequence) wi6.M0(2131744718, null));
         spannableStringBuilder.setSpan(new mg6(k0cVar), length, spannableStringBuilder.length(), 33);
         b.setText(spannableStringBuilder);
-        linearLayout.addView(b, n6f.k(32.0f, 0.0f, 32.0f, 8.0f, -1, -2));
-        TextView b2 = sef.b(context, 14.0f, i4, false, null);
+        linearLayout.addView(b, o6f.k(32.0f, 0.0f, 32.0f, 8.0f, -1, -2));
+        TextView b2 = tef.b(context, 14.0f, i4, false, null);
         nu9.q(b2, 17, null, 2131744720);
-        linearLayout.addView(b2, n6f.k(32.0f, 0.0f, 32.0f, 12.0f, -1, -2));
+        linearLayout.addView(b2, o6f.k(32.0f, 0.0f, 32.0f, 12.0f, -1, -2));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
-        TextView b3 = sef.b(context, 14.0f, p0c.F6, true, null);
+        TextView b3 = tef.b(context, 14.0f, p0c.F6, true, null);
         b3.setText(wi6.M0(2131744722, null));
-        linearLayout2.addView(b3, n6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
+        linearLayout2.addView(b3, o6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         vvb vvbVar = new vvb(context, k0cVar);
-        linearLayout2.addView(vvbVar, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout2.addView(vvbVar, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         TableRow tableRow = new TableRow(context);
         vvbVar.addView(tableRow);
         TableRow tableRow2 = new TableRow(context);
@@ -89,7 +89,7 @@ public final class g2b extends sz0 {
             tableRow2.addView((View) muVar.i(6, Float.valueOf(tL_emojiGameDiceInfo.params.get(5).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
             tableRow2.addView((View) muVar.i(7, Float.valueOf(tL_emojiGameDiceInfo.params.get(6).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 2.0f));
         }
-        TextView b4 = sef.b(context, 14.0f, p0c.s6, false, null);
+        TextView b4 = tef.b(context, 14.0f, p0c.s6, false, null);
         b4.setGravity(17);
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("🎲");
         gp2 gp2Var = new gp2(2131231066, 0);
@@ -98,8 +98,8 @@ public final class g2b extends sz0 {
         gp2Var.J = 0.8f;
         spannableStringBuilder2.setSpan(gp2Var, 0, spannableStringBuilder2.length(), 33);
         b4.setText(bm.M2(wi6.M0(2131744721, null), spannableStringBuilder2, "🎲"));
-        linearLayout2.addView(b4, n6f.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
-        linearLayout.addView(linearLayout2, n6f.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
+        linearLayout2.addView(b4, o6f.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
+        linearLayout.addView(linearLayout2, o6f.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
         LinearLayout linearLayout3 = new LinearLayout(context);
         this.Q1 = linearLayout3;
         linearLayout3.setOrientation(1);
@@ -135,15 +135,15 @@ public final class g2b extends sz0 {
         ImageView imageView2 = new ImageView(context);
         imageView2.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         imageView2.setImageResource(2131231059);
-        linearLayout4.addView(imageView2, n6f.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
-        linearLayout4.addView(editTextBoldCursor, n6f.p(-1, -2, 1.0f, 119));
+        linearLayout4.addView(imageView2, o6f.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
+        linearLayout4.addView(editTextBoldCursor, o6f.p(-1, -2, 1.0f, 119));
         n48Var.e(editTextBoldCursor);
-        n48Var.addView(linearLayout4, n6f.e(-1, -2, 48));
-        linearLayout3.addView(n48Var, n6f.o(-1, -2));
+        n48Var.addView(linearLayout4, o6f.e(-1, -2, 48));
+        linearLayout3.addView(n48Var, o6f.o(-1, -2));
         TextView textView = new TextView(context);
         textView.setTextSize(1, 16.0f);
         r1c.X(textView, p0c.u6, null);
-        n48Var.addView(textView, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
+        n48Var.addView(textView, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
         long j = tL_emojiGameDiceInfo.prev_stake;
         j = j <= 0 ? 1000000000L : j;
         editTextBoldCursor.setText(fbb.L0(j));
@@ -176,12 +176,12 @@ public final class g2b extends sz0 {
                         } else {
                             i3 = 6;
                         }
-                        i7.addView(view, n6f.q(0, 26, 1.0f, 112, 0, 0, i3, 0));
+                        i7.addView(view, o6f.q(0, 26, 1.0f, 112, 0, 0, i3, 0));
                         i8++;
                         i6 = 3;
                     }
                 }
-                this.Q1.addView(i7, n6f.k(0.0f, 7.0f, 0.0f, 0.0f, -1, -2));
+                this.Q1.addView(i7, o6f.k(0.0f, 7.0f, 0.0f, 0.0f, -1, -2));
                 i5++;
                 f = f2;
             } else {
@@ -194,10 +194,10 @@ public final class g2b extends sz0 {
                 l61Var.i(spannableStringBuilder3, false, true);
                 l61Var.setOnClickListener(new yu4(this, editTextBoldCursor, i, n48Var, iArr, context, k0cVar, y0Var));
                 FrameLayout frameLayout = new FrameLayout(context);
-                frameLayout.addView(l61Var, n6f.t(-1, 48, 87, 16, 0, 16, 10));
+                frameLayout.addView(l61Var, o6f.t(-1, 48, 87, 16, 0, 16, 10));
                 ViewGroup viewGroup = this.b;
                 int i10 = this.s0;
-                viewGroup.addView(frameLayout, n6f.f(-2.0f, -1, 87, i10, 0, i10, 0));
+                viewGroup.addView(frameLayout, o6f.f(-2.0f, -1, 87, i10, 0, i10, 0));
                 bi9 bi9Var = this.j1;
                 int i11 = this.s0;
                 bi9Var.setPadding(i11, 0, i11, bm.M(68.0f));

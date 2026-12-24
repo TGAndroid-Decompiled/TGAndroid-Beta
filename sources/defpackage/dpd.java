@@ -9,7 +9,7 @@ public final class dpd implements Continuation, xfc, byf {
 
     @Override
     public final Object apply(Object obj) {
-        return ((v7f) obj).a();
+        return ((w7f) obj).a();
     }
 
     @Override

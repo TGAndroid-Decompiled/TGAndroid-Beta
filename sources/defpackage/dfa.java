@@ -51,8 +51,8 @@ public final class dfa extends FrameLayout {
         afa afaVar = new afa(this, qobVar, context);
         this.a = afaVar;
         yeaVar.setAdapter(afaVar);
-        bfaVar.addView(yeaVar, n6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(xeaVar, n6f.c(-1.0f, -1));
+        bfaVar.addView(yeaVar, o6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(xeaVar, o6f.c(-1.0f, -1));
         addView(bfaVar);
         setVisibility(4);
     }

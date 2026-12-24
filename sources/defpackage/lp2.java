@@ -63,7 +63,7 @@ public final class lp2 {
             if (((lka) kp2Var.d) != null) {
                 z = false;
             }
-            uaf.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", z);
+            vaf.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", z);
             kp2Var.a = parseInt;
             kp2Var.g = k(h(parseInt), g);
             return kp2Var.a();
@@ -80,7 +80,7 @@ public final class lp2 {
         if (kp2Var2.a != -1) {
             z = false;
         }
-        uaf.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", z);
+        vaf.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", z);
         kp2Var2.d = lkaVar2;
         if (lkaVar2.a == 40010) {
             i3 = 5;
@@ -218,31 +218,31 @@ public final class lp2 {
                 if (obj instanceof Integer) {
                     obj = Long.valueOf(((Integer) obj).longValue());
                 }
-                uaf.e("Parameter has incorrect type.", obj instanceof Long);
+                vaf.e("Parameter has incorrect type.", obj instanceof Long);
                 return obj;
             case 2:
-                uaf.e("Parameter has incorrect type.", obj instanceof Integer);
+                vaf.e("Parameter has incorrect type.", obj instanceof Integer);
                 return obj;
             case 3:
-                uaf.e("Parameter has incorrect type.", obj instanceof Boolean);
+                vaf.e("Parameter has incorrect type.", obj instanceof Boolean);
                 return obj;
             case 4:
                 if (obj instanceof Double) {
                     obj = Float.valueOf(((Double) obj).floatValue());
                 }
-                uaf.e("Parameter has incorrect type.", obj instanceof Float);
+                vaf.e("Parameter has incorrect type.", obj instanceof Float);
                 return obj;
             case 5:
-                uaf.e("Parameter has incorrect type.", obj instanceof td9);
+                vaf.e("Parameter has incorrect type.", obj instanceof td9);
                 return obj;
             case 6:
-                uaf.e("Parameter has incorrect type.", obj instanceof p07);
+                vaf.e("Parameter has incorrect type.", obj instanceof p07);
                 return obj;
             case 7:
-                uaf.e("Parameter has incorrect type.", obj instanceof x07);
+                vaf.e("Parameter has incorrect type.", obj instanceof x07);
                 return obj;
             case 8:
-                uaf.e("Parameter has incorrect type.", obj instanceof bfc);
+                vaf.e("Parameter has incorrect type.", obj instanceof bfc);
                 return obj;
             default:
                 return null;

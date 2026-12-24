@@ -80,10 +80,10 @@ public class l61 extends FrameLayout implements rh6, h0c {
         this.h0 = 255;
         this.s = z;
         this.a = k0cVar;
-        bdf.b(this, 0.02f, 1.2f);
+        cdf.b(this, 0.02f, 1.2f);
         View view = new View(context);
         this.r = view;
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         if (z) {
             int M = bm.M(8.0f);
             int i = p0c.xi;

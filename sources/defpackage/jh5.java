@@ -161,18 +161,18 @@ public final class jh5 extends FrameLayout implements oi5 {
         xxaVar.setBuildFullLayout(true);
         FrameLayout frameLayout = new FrameLayout(ki5Var.getContext());
         this.K = frameLayout;
-        frameLayout.addView(xxaVar, n6f.d(-1, -2.0f, 19, 32.0f, 0.0f, 8.0f, 0.0f));
-        addView(frameLayout, n6f.c(32.0f, -1));
+        frameLayout.addView(xxaVar, o6f.d(-1, -2.0f, 19, 32.0f, 0.0f, 8.0f, 0.0f));
+        addView(frameLayout, o6f.c(32.0f, -1));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(2.0f));
         paint.setColor(p0c.v0(null, p0c.Zg, false));
         frameLayout.setClipChildren(false);
         ?? imageView = new ImageView(ki5Var.getContext());
         this.U = imageView;
-        addView((View) imageView, n6f.d(24, 24.0f, 0, 4.0f, 6.0f, 4.0f, 0.0f));
+        addView((View) imageView, o6f.d(24, 24.0f, 0, 4.0f, 6.0f, 4.0f, 0.0f));
         ImageView imageView2 = new ImageView(ki5Var.getContext());
         this.V = imageView2;
-        addView(imageView2, n6f.d(24, 24.0f, 0, 4.0f, 6.0f, 4.0f, 0.0f));
+        addView(imageView2, o6f.d(24, 24.0f, 0, 4.0f, 6.0f, 4.0f, 0.0f));
         imageView2.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         imageView2.setImageDrawable(ki5Var.getContext().getDrawable(2131232844));
         imageView2.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
@@ -189,7 +189,7 @@ public final class jh5 extends FrameLayout implements oi5 {
         jy0Var.setBackground(h0);
         jy0Var.setGravity(17);
         jy0Var.setOnClickListener(new uf5(this, (byte) 1));
-        addView(jy0Var, n6f.e(-2, 38, 51));
+        addView(jy0Var, o6f.e(-2, 38, 51));
     }
 
     public static jh5 c(ArrayList arrayList, de5 de5Var, qg5 qg5Var, og5 og5Var, qg5 qg5Var2, af2 af2Var, ze2 ze2Var, jg5 jg5Var) {

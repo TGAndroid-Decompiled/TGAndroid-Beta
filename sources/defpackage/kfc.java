@@ -10,12 +10,12 @@ public final class kfc extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         int i2 = this.a;
-        ucf.q(parcel, 1, 4);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(i2);
-        ucf.l(parcel, 2, this.b);
-        ucf.l(parcel, 3, this.c);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 2, this.b);
+        vcf.l(parcel, 3, this.c);
+        vcf.s(parcel, r);
     }
 }

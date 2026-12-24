@@ -72,7 +72,7 @@ public final class c63 implements ScaleGestureDetector.OnScaleGestureListener {
                 return true;
             default:
                 tp4 tp4Var = (tp4) obj;
-                tp4Var.C = t7f.a(scaleGestureDetector.getScaleFactor() * tp4Var.C, 0.75f, tp4Var.D);
+                tp4Var.C = u7f.a(scaleGestureDetector.getScaleFactor() * tp4Var.C, 0.75f, tp4Var.D);
                 tp4Var.A = (int) (tp4Var.i() * tp4Var.C);
                 wo8 wo8Var = tp4Var.b;
                 int X = wo8Var.X();

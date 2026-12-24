@@ -69,7 +69,7 @@ public final class qkd extends s65 implements cld {
             q65 q65Var = (q65) obj;
             hmd hmdVar = this.c;
             hmdVar.getClass();
-            raf.h(q65Var);
+            saf.h(q65Var);
             synchronized (hmdVar.r) {
                 ArrayList arrayList4 = hmdVar.b;
                 if (arrayList4.contains(q65Var)) {
@@ -197,14 +197,14 @@ public final class qkd extends s65 implements cld {
                 } else {
                     z = false;
                 }
-                raf.j("Sign-in mode should have been set explicitly by auto-manage.", z);
+                saf.j("Sign-in mode should have been set explicitly by auto-manage.", z);
             } else if (num == null) {
                 this.M = Integer.valueOf(g(this.F.values(), false));
             } else if (num.intValue() == 2) {
                 throw new IllegalStateException("Cannot call connect() when SignInMode is set to SIGN_IN_MODE_OPTIONAL. Call connect(SIGN_IN_MODE_OPTIONAL) instead.");
             }
             Integer num2 = this.M;
-            raf.h(num2);
+            saf.h(num2);
             int intValue = num2.intValue();
             reentrantLock.lock();
             if (intValue != 3 && intValue != 1) {
@@ -213,7 +213,7 @@ public final class qkd extends s65 implements cld {
                     StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 22);
                     sb.append("Illegal sign-in mode: ");
                     sb.append(i2);
-                    raf.a(sb.toString(), z2);
+                    saf.a(sb.toString(), z2);
                     i(i2);
                     j();
                     reentrantLock.unlock();
@@ -225,7 +225,7 @@ public final class qkd extends s65 implements cld {
             StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 22);
             sb2.append("Illegal sign-in mode: ");
             sb2.append(i2);
-            raf.a(sb2.toString(), z2);
+            saf.a(sb2.toString(), z2);
             i(i2);
             j();
             reentrantLock.unlock();
@@ -363,7 +363,7 @@ public final class qkd extends s65 implements cld {
                         nxaVar2.put((yo) entry.getKey(), k65Var3);
                     }
                 }
-                raf.j("CompositeGoogleApiClient should not be used without any APIs that require sign-in.", !nxaVar.isEmpty());
+                saf.j("CompositeGoogleApiClient should not be used without any APIs that require sign-in.", !nxaVar.isEmpty());
                 ?? nxaVar3 = new nxa(0);
                 ?? nxaVar4 = new nxa(0);
                 pt ptVar2 = this.I;
@@ -419,7 +419,7 @@ public final class qkd extends s65 implements cld {
     public final void j() {
         this.c.e = true;
         dld dldVar = this.d;
-        raf.h(dldVar);
+        saf.h(dldVar);
         dldVar.a();
     }
 

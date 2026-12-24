@@ -10,7 +10,7 @@ public final class kx5 implements v79 {
         if (obj != null) {
             return new kx5(obj);
         }
-        hed.f("instance cannot be null");
+        hed.e("instance cannot be null");
         return null;
     }
 

@@ -75,7 +75,7 @@ public class bx3 extends FrameLayout implements h0c {
         ax3Var.setCursorWidth(1.5f);
         ax3Var.addTextChangedListener(new aj(this, i, z));
         ax3Var.setOnFocusChangeListener(new pw3(this, (byte) 1));
-        addView(ax3Var, n6f.e(-1, -1, 48));
+        addView(ax3Var, o6f.e(-1, -1, 48));
         c();
     }
 

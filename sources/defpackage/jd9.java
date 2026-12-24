@@ -39,7 +39,7 @@ public class jd9 extends FrameLayout {
         } else {
             i2 = 3;
         }
-        addView(textView, n6f.d(-1, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
         RadioButton radioButton = new RadioButton(context);
         this.b = radioButton;
         radioButton.setSize(bm.M(20.0f));
@@ -51,7 +51,7 @@ public class jd9 extends FrameLayout {
         } else {
             i3 = 0;
         }
-        addView(radioButton, n6f.d(22, 22.0f, i4, i3, 14.0f, z ? 0 : 22, 0.0f));
+        addView(radioButton, o6f.d(22, 22.0f, i4, i3, 14.0f, z ? 0 : 22, 0.0f));
     }
 
     public final void a(boolean z, boolean z2) {

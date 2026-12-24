@@ -15,7 +15,7 @@ public final class vxf implements fzf {
                     try {
                         return (uzf) xxf.k(cls.asSubclass(xxf.class)).h(3, null);
                     } catch (Exception e) {
-                        gic.h("Unable to get message info for ".concat(cls.getName()), e);
+                        xhc.h("Unable to get message info for ".concat(cls.getName()), e);
                         return null;
                     }
                 }

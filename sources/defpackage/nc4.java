@@ -74,7 +74,7 @@ public final class nc4 extends xkc {
                 nd4Var2.setCompoundDrawablePadding(bm.M(5.0f));
             }
             nd4Var2.a(oc4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            bdf.a(nd4Var2);
+            cdf.a(nd4Var2);
             nd4Var2.setContentDescription(interestCategory.title);
             nd4Var2.setOnClickListener(new bh3(oc4Var, interestCategory, (byte) 11));
             arrayList.add(nd4Var2);

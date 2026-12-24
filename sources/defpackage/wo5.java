@@ -35,7 +35,7 @@ public final class wo5 extends HorizontalScrollView {
         this.d = linearLayout;
         linearLayout.setLayerType(0, null);
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.x(-1, -1, 8388611));
+        addView(linearLayout, o6f.x(-1, -1, 8388611));
         textPaint.setTextSize(bm.M(13.0f));
         textPaint.setTypeface(bm.o());
         gn gnVar = new gn(new Runnable(this) {
@@ -131,7 +131,7 @@ public final class wo5 extends HorizontalScrollView {
             wbVar.setDrawingCacheEnabled(false);
             wbVar.setOnClickListener(new ue(this, i, xm7Var, (byte) 8));
             wbVar.setPadding(bm.M(12.0f), bm.M(5.0f), bm.M(12.0f), bm.M(5.0f));
-            LinearLayout.LayoutParams o = n6f.o(-2, -2);
+            LinearLayout.LayoutParams o = o6f.o(-2, -2);
             if (i < arrayList.size() - 1) {
                 o.rightMargin = bm.M(4.0f);
             }

@@ -18,11 +18,11 @@ public final class n8e extends c4 {
         this.a = uri;
         HashMap hashMap = new HashMap();
         ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        raf.h(classLoader);
+        saf.h(classLoader);
         bundle.setClassLoader(classLoader);
         for (String str : bundle.keySet()) {
             Parcelable parcelable = bundle.getParcelable(str);
-            raf.h(parcelable);
+            saf.h(parcelable);
             hashMap.put(str, (DataItemAssetParcelable) parcelable);
         }
         this.b = hashMap;
@@ -60,17 +60,17 @@ public final class n8e extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
         Bundle bundle = new Bundle();
         ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        raf.h(classLoader);
+        saf.h(classLoader);
         bundle.setClassLoader(classLoader);
         for (Map.Entry entry : this.b.entrySet()) {
             bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
         }
-        ucf.b(parcel, 4, bundle);
-        ucf.c(parcel, 5, this.c);
-        ucf.s(parcel, r);
+        vcf.b(parcel, 4, bundle);
+        vcf.c(parcel, 5, this.c);
+        vcf.s(parcel, r);
     }
 }

@@ -1,28 +1,20 @@
 package defpackage;
-public final class rff {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final myf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
 
-    public rff(rbf rbfVar) {
-        this.a = rbfVar.a;
-        this.b = rbfVar.b;
-        this.c = rbfVar.c;
-        this.d = rbfVar.d;
-        this.e = (myf) rbfVar.k;
-        this.f = rbfVar.e;
-        this.g = rbfVar.f;
-        this.h = rbfVar.g;
-        this.i = rbfVar.h;
-        this.j = rbfVar.i;
-        this.k = rbfVar.j;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rff extends c4 {
+    public static final Parcelable.Creator<rff> CREATOR = new fjf((byte) 3);
+    public final int a;
+
+    public rff(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        vcf.s(parcel, r);
     }
 }

@@ -130,14 +130,14 @@ public final class gv4 extends FrameLayout {
                 SpannableString spannableString = new SpannableString(o40.j("@", str));
                 spannableString.setSpan(new CharacterStyle(), 0, 1, 33);
                 textView.setText(spannableString);
-                addView(textView, n6f.d(-1, -2.0f, 48, 0.0f, 61.9f, 0.0f, 0.0f));
+                addView(textView, o6f.d(-1, -2.0f, 48, 0.0f, 61.9f, 0.0f, 0.0f));
                 TextView textView2 = new TextView(activity);
                 this.n = textView2;
                 textView2.setTextColor(this.M[3]);
                 textView2.setTextSize(1, 14.0f);
                 textView2.setGravity(17);
                 textView2.setText(wi6.M0(2131750449, null));
-                addView(textView2, n6f.d(-1, -2.0f, 48, 20.0f, 122.4f, 20.0f, 0.0f));
+                addView(textView2, o6f.d(-1, -2.0f, 48, 20.0f, 122.4f, 20.0f, 0.0f));
                 return;
             }
         }

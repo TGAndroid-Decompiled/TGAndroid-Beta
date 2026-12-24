@@ -26,7 +26,7 @@ public final class a26 extends lsb implements ow4 {
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        icf.b(obj);
+        jcf.b(obj);
         ir7 ir7Var = (ir7) this.a;
         ir7Var.getClass();
         ir7Var.d(this.b, this.c);

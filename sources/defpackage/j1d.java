@@ -42,8 +42,8 @@ public final class j1d implements cqc {
                         bm.r(q1dVar.p0);
                         bm.r(q1dVar.o0);
                         Drawable drawable = null;
-                        if (jhf.a == q1dVar) {
-                            jhf.a = null;
+                        if (khf.a == q1dVar) {
+                            khf.a = null;
                         }
                         fr3 fr3Var = q1dVar.f;
                         if (fr3Var != null) {

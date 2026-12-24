@@ -63,7 +63,7 @@ public final class w41 implements y97, tud {
         }
         if (((h6e) this.e) != null) {
             Bitmap bitmap = fx5Var.a;
-            raf.h(bitmap);
+            saf.h(bitmap);
             int i = fx5Var.d;
             int i2 = fx5Var.b;
             int i3 = fx5Var.c;
@@ -76,16 +76,16 @@ public final class w41 implements y97, tud {
             }
             try {
                 h6e h6eVar = (h6e) this.e;
-                raf.h(h6eVar);
+                saf.h(h6eVar);
                 o08 o08Var = new o08(createBitmap);
                 Parcel R = h6eVar.R();
                 int i4 = a0e.a;
                 R.writeStrongBinder(o08Var);
                 R.writeInt(1);
-                int r = ucf.r(R, 20293);
-                ucf.q(R, 2, 4);
+                int r = vcf.r(R, 20293);
+                vcf.q(R, 2, 4);
                 R.writeInt(-1);
-                ucf.s(R, r);
+                vcf.s(R, r);
                 Parcel T = h6eVar.T(R, 1);
                 fve[] fveVarArr = (fve[]) T.createTypedArray(fve.CREATOR);
                 T.recycle();
@@ -247,7 +247,7 @@ public final class w41 implements y97, tud {
                         iidVar = new iid(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
                     }
                 }
-                h6e Z = ((jce) iidVar).Z(new o08(context), (s5f) this.c);
+                h6e Z = ((jce) iidVar).Z(new o08(context), (t5f) this.c);
                 this.e = Z;
                 if (Z == null && !this.a) {
                     Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
@@ -287,7 +287,7 @@ public final class w41 implements y97, tud {
     public w41(Context context, it5 it5Var) {
         this.b = context;
         Locale.getDefault().getLanguage().equals(Locale.ENGLISH.getLanguage());
-        this.c = new s5f(1, -1, it5Var.a, 1);
+        this.c = new t5f(1, -1, it5Var.a, 1);
         p65.b.getClass();
         this.d = i75.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
     }

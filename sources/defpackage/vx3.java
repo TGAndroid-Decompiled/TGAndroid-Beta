@@ -91,7 +91,7 @@ public final class vx3 extends e {
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setAdapter(this.a);
         ((qe3) this.b.getItemAnimator()).C = false;
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         m16 m16Var = new m16(new tx3(this));
         this.c = m16Var;
         m16Var.h(this.b);

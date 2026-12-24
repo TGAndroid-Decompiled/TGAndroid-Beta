@@ -93,7 +93,7 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
         m16 m16Var = new m16(new bk4(this));
         this.c = m16Var;
         m16Var.h(this.a);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         cv cvVar2 = this.a;
         fl4 fl4Var = new fl4(this, context);
         this.b = fl4Var;
@@ -115,7 +115,7 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
         if (this.d == null) {
             UndoView undoView = new UndoView(getParentActivity());
             this.d = undoView;
-            ((FrameLayout) this.fragmentView).addView(undoView, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            ((FrameLayout) this.fragmentView).addView(undoView, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
             this.d.setTranslationY(-getBottomInset());
         }
         return this.d;

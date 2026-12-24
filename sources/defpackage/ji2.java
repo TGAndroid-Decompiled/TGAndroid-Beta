@@ -627,10 +627,10 @@ public final class ji2 extends e implements tw7 {
         int i4 = p0c.A8;
         int i5 = p0c.c6;
         po4Var3.e(i4, i5, i5);
-        frameLayout2.addView(this.C1, n6f.d(-1, -1.0f, 0, 12.0f, 30.0f, 12.0f, 0.0f));
+        frameLayout2.addView(this.C1, o6f.d(-1, -1.0f, 0, 12.0f, 30.0f, 12.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.D1 = radialProgressView;
-        frameLayout2.addView(radialProgressView, n6f.e(-2, -2, 17));
+        frameLayout2.addView(radialProgressView, o6f.e(-2, -2, 17));
         this.C1.setVisibility(8);
         this.D1.setVisibility(8);
         teb tebVar = new teb(context, frameLayout2, 1, null);
@@ -666,8 +666,8 @@ public final class ji2 extends e implements tw7 {
             i = 2;
         }
         cvVar4.setVerticalScrollbarPosition(i);
-        frameLayout.addView(this.c, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         this.c.setOnItemClickListener(new mh2(this, (byte) 3));
         this.c.setOnItemLongClickListener(new mh2(this, (byte) 4));
         if (this.f != null) {
@@ -675,7 +675,7 @@ public final class ji2 extends e implements tw7 {
         }
         UndoView undoView = new UndoView(context);
         this.h = undoView;
-        frameLayout.addView(undoView, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        frameLayout.addView(undoView, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         G0();
         this.c.setEmptyView(this.b);
         cv cvVar5 = this.c;

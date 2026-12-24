@@ -223,13 +223,13 @@ public final class xh5 extends ViewGroup {
         } else {
             f = this.n;
         }
-        zo7 a = s8f.a(fArr, fArr2, 0.45f, 2.35f, iArr, f);
+        zo7 a = t8f.a(fArr, fArr2, 0.45f, 2.35f, iArr, f);
         int width = getWidth();
         int height = getHeight();
         float f5 = 0.001f;
         if (Math.abs(a.a - this.n) <= 0.001f && width > 0 && height > 0 && !e(width, height) && b()) {
             float f6 = width / height;
-            a = s8f.a(fArr, fArr2, f6, f6, iArr, 0.0f);
+            a = t8f.a(fArr, fArr2, f6, f6, iArr, 0.0f);
             z2 = true;
         } else {
             z2 = false;

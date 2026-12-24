@@ -227,7 +227,7 @@ public final class yfb implements View.OnClickListener {
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
                 alertDialog$Builder.n(linearLayout);
-                linearLayout.addView(frameLayout, n6f.t(-1, 36, 51, 24, 6, 24, 0));
+                linearLayout.addView(frameLayout, o6f.t(-1, 36, 51, 24, 6, 24, 0));
                 TextView textView = new TextView(context);
                 TextView textView2 = new TextView(context);
                 textView2.setTextSize(1, 16.0f);
@@ -241,7 +241,7 @@ public final class yfb implements View.OnClickListener {
                 textView2.setVisibility(4);
                 textView2.setImeOptions(6);
                 textView2.setPadding(0, bm.M(4.0f), 0, 0);
-                frameLayout.addView(textView2, n6f.e(-2, 36, 51));
+                frameLayout.addView(textView2, o6f.e(-2, 36, 51));
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
                 editTextBoldCursor.setBackground(null);
                 r1c.F(editTextBoldCursor, p0c.o5, p0c.p5, p0c.k7, null);
@@ -258,7 +258,7 @@ public final class yfb implements View.OnClickListener {
                 editTextBoldCursor.setCursorWidth(1.5f);
                 editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
                 editTextBoldCursor.addTextChangedListener(new la8(ngbVar2, iArr, textView, editTextBoldCursor));
-                frameLayout.addView(editTextBoldCursor, n6f.e(-1, 36, 51));
+                frameLayout.addView(editTextBoldCursor, o6f.e(-1, 36, 51));
                 editTextBoldCursor.setOnEditorActionListener(new bi4(alertDialog$Builder, (byte) 3));
                 editTextBoldCursor.setSelection(editTextBoldCursor.length());
                 alertDialog$Builder.g(wi6.M0(2131752564, null), new ai4(editTextBoldCursor, (byte) 5));
@@ -266,7 +266,7 @@ public final class yfb implements View.OnClickListener {
                 textView.setTextSize(1, 14.0f);
                 textView.setPadding(bm.M(23.0f), bm.M(12.0f), bm.M(23.0f), bm.M(6.0f));
                 r1c.X(textView, p0c.k5, ngbVar2.H0);
-                linearLayout.addView(textView, n6f.o(-1, -2));
+                linearLayout.addView(textView, o6f.o(-1, -2));
                 deVar.setOnShowListener(new ci4(editTextBoldCursor, (byte) 3));
                 deVar.show();
                 editTextBoldCursor.requestFocus();

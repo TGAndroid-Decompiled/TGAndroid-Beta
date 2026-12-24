@@ -145,8 +145,8 @@ public final class q1d implements er3 {
             p.append(" (the voice recording goes on)");
             zf4.b(p.toString());
             this.f = null;
-            if (jhf.a == this) {
-                jhf.a = null;
+            if (khf.a == this) {
+                khf.a = null;
             }
             this.d = null;
             this.e = null;
@@ -424,8 +424,8 @@ public final class q1d implements er3 {
             DictationAsr.t0(this.r0);
             bm.r(this.p0);
             bm.r(this.o0);
-            if (jhf.a == this) {
-                jhf.a = null;
+            if (khf.a == this) {
+                khf.a = null;
             }
             fr3 fr3Var2 = this.f;
             if (fr3Var2 != null) {
@@ -720,9 +720,9 @@ public final class q1d implements er3 {
             }
             h1d h1dVar = this.O;
             if (i >= 0) {
-                oyaVar.addView(h1dVar, i, n6f.c(-1.0f, -1));
+                oyaVar.addView(h1dVar, i, o6f.c(-1.0f, -1));
             } else {
-                oyaVar.addView(h1dVar, n6f.c(-1.0f, -1));
+                oyaVar.addView(h1dVar, o6f.c(-1.0f, -1));
             }
         }
         this.O.L();
@@ -995,7 +995,7 @@ public final class q1d implements er3 {
                     }
                     this.d = new tp3();
                     this.e = new swb((byte) 1);
-                    jhf.a = this;
+                    khf.a = this;
                     this.c = (byte) 2;
                     u();
                     h1d h1dVar4 = this.O;
@@ -1019,7 +1019,7 @@ public final class q1d implements er3 {
                 }
             }
             ChatActivityEnterView chatActivityEnterView = cVar.a;
-            if (!ihf.a()) {
+            if (!jhf.a()) {
                 if (this.c != 0) {
                     l("unavailable", true);
                 }
@@ -1038,8 +1038,8 @@ public final class q1d implements er3 {
                             j = 0;
                         }
                         this.S = this.R + j;
-                        if (jhf.a == this) {
-                            jhf.a = null;
+                        if (khf.a == this) {
+                            khf.a = null;
                         }
                         fr3 fr3Var2 = this.f;
                         if (fr3Var2 != null) {
@@ -1142,7 +1142,7 @@ public final class q1d implements er3 {
                     this.r = SystemClock.elapsedRealtime();
                     b5 = 1;
                     this.c = (byte) 1;
-                    jhf.a = this;
+                    khf.a = this;
                     bm.r(this.p0);
                     bm.h3(this.p0, 250L);
                     zf4.b("VoiceLive: buffering: recorder tap on");
@@ -1195,9 +1195,9 @@ public final class q1d implements er3 {
                                 }
                                 t1d t1dVar = this.h;
                                 if (i2 >= 0) {
-                                    oyaVar.addView(t1dVar, i2, n6f.e(-1, -1, 80));
+                                    oyaVar.addView(t1dVar, i2, o6f.e(-1, -1, 80));
                                 } else {
-                                    oyaVar.addView(t1dVar, n6f.e(-1, -1, 80));
+                                    oyaVar.addView(t1dVar, o6f.e(-1, -1, 80));
                                     zf4.l("VoiceLive: composer isn't a direct child of the root: overlay on top");
                                 }
                             }

@@ -1,46 +1,26 @@
 package defpackage;
-public final class znf extends hqf {
-    public final transient int h;
-    public final transient int n;
-    public final hqf r;
 
-    public znf(hqf hqfVar, int i, int i2) {
-        super((byte) 2);
-        this.r = hqfVar;
-        this.h = i;
-        this.n = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+public final class znf extends c4 implements cp9 {
+    public static final Parcelable.Creator<znf> CREATOR = new fjf((byte) 12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
+
+    @Override
+    public final Status a() {
+        return this.a;
     }
 
     @Override
-    public final Object get(int i) {
-        zkf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final hqf subList(int i, int i2) {
-        zkf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.p(parcel, 2, this.b);
+        vcf.m(parcel, 3, this.c);
+        vcf.s(parcel, r);
     }
 }

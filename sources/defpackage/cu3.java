@@ -256,7 +256,7 @@ public final class cu3 {
                             if (nativeByteBuffer.remaining() > 0) {
                                 this.f0 = TLRPC.InputPeer.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true);
                             }
-                            if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 1137015880) {
+                            if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 884090137) {
                                 this.X = nativeByteBuffer.readString(true);
                                 this.Z = nativeByteBuffer.readInt64(true);
                                 this.a0 = nativeByteBuffer.readInt64(true);
@@ -633,7 +633,7 @@ public final class cu3 {
         if (TextUtils.isEmpty(str6)) {
             nativeByteBuffer.writeInt32(1450380236);
         } else {
-            nativeByteBuffer.writeInt32(1137015880);
+            nativeByteBuffer.writeInt32(884090137);
             nativeByteBuffer.writeString(str6);
             nativeByteBuffer.writeInt64(this.Z);
             nativeByteBuffer.writeInt64(this.a0);

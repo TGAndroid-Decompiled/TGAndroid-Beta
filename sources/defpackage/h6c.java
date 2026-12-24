@@ -246,9 +246,9 @@ public final class h6c implements Runnable {
                     boolean equals = "1".equals(str4);
                     if (ffdVar.z != equals) {
                         ffdVar.z = equals;
-                        kif kifVar = ffdVar.d;
-                        if (kifVar != null) {
-                            kifVar.getClass();
+                        lif lifVar = ffdVar.d;
+                        if (lifVar != null) {
+                            lifVar.getClass();
                             zed.E();
                             return;
                         }

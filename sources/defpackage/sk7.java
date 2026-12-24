@@ -48,7 +48,7 @@ public final class sk7 extends FrameLayout {
                 i = 8;
             }
             textView.setVisibility(i);
-            addView(this.c[i2], n6f.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
+            addView(this.c[i2], o6f.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
             this.d[i2] = new TextView(context);
             r1c.X(this.d[i2], p0c.t6, k0cVar);
             this.d[i2].setTextSize(1, 12.0f);
@@ -57,11 +57,11 @@ public final class sk7 extends FrameLayout {
                 i3 = 0;
             }
             textView2.setVisibility(i3);
-            addView(this.d[i2], n6f.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
+            addView(this.d[i2], o6f.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
         }
         ImageView k = ho4.k(context, 2131232073);
         r1c.s(k, p0c.J5, k0cVar, PorterDuff.Mode.SRC_IN);
-        addView(k, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
+        addView(k, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
     }
 
     public final boolean a(mhb mhbVar) {

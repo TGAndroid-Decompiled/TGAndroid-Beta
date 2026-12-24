@@ -22,7 +22,7 @@ public final class rx4 extends LinearLayout {
         mf0 mf0Var = new mf0(context);
         mf0Var.setImageDrawable(new cd9(2131624321, bm.M(110.0f), bm.M(110.0f)));
         if (!bm.S1()) {
-            addView(mf0Var, n6f.r(110, 110, 49));
+            addView(mf0Var, o6f.r(110, 110, 49));
         }
         TextView textView = new TextView(context);
         textView.setTextSize(1, 20.0f);
@@ -30,7 +30,7 @@ public final class rx4 extends LinearLayout {
         textView.setGravity(1);
         textView.setText(wi6.M0(2131750397, null));
         textView.setTypeface(bm.o());
-        addView(textView, n6f.t(-2, -2, 49, 0, 15, 0, 7));
+        addView(textView, o6f.t(-2, -2, 49, 0, 15, 0, 7));
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.W6, null);
@@ -43,12 +43,12 @@ public final class rx4 extends LinearLayout {
         textView2.setText(wi6.M0(i2, null));
         textView2.setMaxWidth(bm.M(260.0f));
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView2, n6f.t(-2, -2, 49, 0, 0, 0, 14));
+        addView(textView2, o6f.t(-2, -2, 49, 0, 0, 0, 14));
         l61 l61Var = new l61(null, context, true);
         this.a = l61Var;
         l61Var.f();
         l61Var.i(wi6.M0(2131750396, null), false, true);
-        addView(l61Var, n6f.r(-2, 44, 49));
+        addView(l61Var, o6f.r(-2, 44, 49));
         l61 l61Var2 = new l61(null, context, false);
         this.b = l61Var2;
         l61Var2.f();
@@ -56,7 +56,7 @@ public final class rx4 extends LinearLayout {
         spannableStringBuilder.setSpan(new gp2(2131232507, 0), 0, 1, 33);
         spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) wi6.M0(2131750394, null));
         l61Var2.i(spannableStringBuilder, false, true);
-        addView(l61Var2, n6f.t(-2, 44, 49, 0, 8, 0, 0));
+        addView(l61Var2, o6f.t(-2, 44, 49, 0, 8, 0, 0));
         l61 l61Var3 = new l61(null, context, false);
         this.c = l61Var3;
         l61Var3.f();
@@ -73,7 +73,7 @@ public final class rx4 extends LinearLayout {
         }
         spannableStringBuilder2.append((CharSequence) wi6.M0(2131743274, null));
         l61Var3.i(spannableStringBuilder2, false, true);
-        addView(l61Var3, n6f.t(-2, 44, 49, 0, 1, 0, 0));
+        addView(l61Var3, o6f.t(-2, 44, 49, 0, 1, 0, 0));
     }
 
     @Override

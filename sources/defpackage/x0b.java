@@ -26,7 +26,7 @@ public final class x0b implements Iterator {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         int F = vu8.F(this.a);
         if (F == 0) {
             return true;
@@ -40,7 +40,7 @@ public final class x0b implements Iterator {
                     ll1 ll1Var = (ll1) this.h.b;
                     CharSequence charSequence = this.c;
                     int length = charSequence.length();
-                    uaf.m(i3, length);
+                    vaf.m(i3, length);
                     while (true) {
                         if (i3 < length) {
                             if (ll1Var.b(charSequence.charAt(i3))) {

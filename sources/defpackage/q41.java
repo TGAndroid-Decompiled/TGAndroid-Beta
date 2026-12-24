@@ -29,7 +29,7 @@ public final class q41 {
                 if (a.isEmpty()) {
                     return spc.b;
                 }
-                byte[] byteArray = ((Bundle) s4f.b(a)).getByteArray("bytes");
+                byte[] byteArray = ((Bundle) t4f.b(a)).getByteArray("bytes");
                 if (byteArray != null) {
                     int size = a.size() - 1;
                     int i = b;

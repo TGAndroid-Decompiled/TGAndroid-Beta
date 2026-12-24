@@ -109,7 +109,7 @@ public final class mmb implements CameraView.CameraViewDelegate, vd, asc, fkb, l
             default:
                 String[] strArr = z4 ? new String[0] : new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
                 final xnb xnbVar2 = this.b;
-                haf.b(strArr, strArr, new cqc() {
+                iaf.b(strArr, strArr, new cqc() {
                     @Override
                     public final void a(Object obj2) {
                         boolean z5;

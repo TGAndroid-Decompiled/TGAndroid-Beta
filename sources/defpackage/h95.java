@@ -66,22 +66,22 @@ public final class h95 {
             byte[] bArr2 = tL_payments_starGiftOnchainOfferTxInitState.code;
             byte[] bArr3 = tL_payments_starGiftOnchainOfferTxInitState.data;
             if (bArr2 != null && bArr2.length > 0) {
-                hs6Var = dff.b(bArr2);
+                hs6Var = eff.b(bArr2);
             } else {
                 hs6Var = null;
             }
             if (bArr3 != null && bArr3.length > 0) {
-                hs6Var2 = dff.b(bArr3);
+                hs6Var2 = eff.b(bArr3);
             }
             ArrayList arrayList = new ArrayList();
             ?? obj = new Object();
             arrayList.add(obj);
             ArrayList arrayList2 = new ArrayList();
             if (hs6Var != null) {
-                arrayList2.add(Integer.valueOf(dff.a(arrayList, hs6Var)));
+                arrayList2.add(Integer.valueOf(eff.a(arrayList, hs6Var)));
             }
             if (hs6Var2 != null) {
-                arrayList2.add(Integer.valueOf(dff.a(arrayList, hs6Var2)));
+                arrayList2.add(Integer.valueOf(eff.a(arrayList, hs6Var2)));
             }
             if (hs6Var != null) {
                 i = 4;
@@ -126,14 +126,14 @@ public final class h95 {
             }
             int max = Math.max(1, i7);
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            dff.d(byteArrayOutputStream, -1242653582, 4);
+            eff.d(byteArrayOutputStream, -1242653582, 4);
             byteArrayOutputStream.write(i4 | 64);
             byteArrayOutputStream.write(max);
-            dff.d(byteArrayOutputStream, arrayList.size(), i4);
-            dff.d(byteArrayOutputStream, 1, i4);
-            dff.d(byteArrayOutputStream, 0, i4);
-            dff.d(byteArrayOutputStream, i5, max);
-            dff.d(byteArrayOutputStream, 0, i4);
+            eff.d(byteArrayOutputStream, arrayList.size(), i4);
+            eff.d(byteArrayOutputStream, 1, i4);
+            eff.d(byteArrayOutputStream, 0, i4);
+            eff.d(byteArrayOutputStream, i5, max);
+            eff.d(byteArrayOutputStream, 0, i4);
             int size3 = arrayList.size();
             int i8 = 0;
             while (i8 < size3) {
@@ -145,11 +145,11 @@ public final class h95 {
                 byte[] bArr4 = v9cVar2.c;
                 byteArrayOutputStream.write(bArr4, 0, bArr4.length);
                 for (int i9 : v9cVar2.d) {
-                    dff.d(byteArrayOutputStream, i9, i4);
+                    eff.d(byteArrayOutputStream, i9, i4);
                 }
             }
             byte[] byteArray = byteArrayOutputStream.toByteArray();
-            if (dff.a == null) {
+            if (eff.a == null) {
                 int[] iArr2 = new int[256];
                 for (int i10 = 0; i10 < 256; i10++) {
                     int i11 = i10;
@@ -162,11 +162,11 @@ public final class h95 {
                     }
                     iArr2[i10] = i11;
                 }
-                dff.a = iArr2;
+                eff.a = iArr2;
             }
             int i14 = -1;
             for (byte b : byteArray) {
-                i14 = (i14 >>> 8) ^ dff.a[(b ^ i14) & 255];
+                i14 = (i14 >>> 8) ^ eff.a[(b ^ i14) & 255];
             }
             int i15 = ~i14;
             byte[] bArr5 = new byte[byteArray.length + 4];

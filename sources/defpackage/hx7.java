@@ -12,7 +12,7 @@ public abstract class hx7 {
         PendingIntent pendingIntent = ix7Var.a;
         IconCompat iconCompat = ix7Var.b;
         iconCompat.getClass();
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, d4f.a(iconCompat, null));
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, e4f.a(iconCompat, null));
         Notification.BubbleMetadata.Builder deleteIntent = builder.setDeleteIntent(null);
         boolean z2 = true;
         if ((ix7Var.d & 1) != 0) {

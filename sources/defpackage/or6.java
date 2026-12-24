@@ -174,7 +174,7 @@ public final class or6 extends e implements tw7 {
             i = 1;
         }
         bi9Var3.setVerticalScrollbarPosition(i);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new l0(this, context, (byte) 15));
         this.b.setOnItemLongClickListener(new cr6(this));
         this.Z = context.getDrawable(2131232219);

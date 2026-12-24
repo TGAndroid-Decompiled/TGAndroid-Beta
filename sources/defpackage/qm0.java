@@ -76,7 +76,7 @@ public class qm0 extends n45 implements h0c {
     }
 
     public static void l(Outline outline, Rect rect, float[] fArr) {
-        if (sbf.a(fArr)) {
+        if (tbf.a(fArr)) {
             outline.setRoundRect(rect, Math.min(fArr[0], Math.min(rect.width(), rect.height()) / 2.0f));
             return;
         }

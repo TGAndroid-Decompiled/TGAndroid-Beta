@@ -300,7 +300,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new cub((byte) 11), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new cub((byte) 12), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -414,7 +414,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z) & (-13);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new cub((byte) 11), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new cub((byte) 12), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -508,7 +508,7 @@ public class TL_wallet {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.rates = Vector.deserialize(inputSerializedData, new cub((byte) 12), z);
+            this.rates = Vector.deserialize(inputSerializedData, new cub((byte) 13), z);
         }
 
         @Override
@@ -861,7 +861,7 @@ public class TL_wallet {
                 this.lottie = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 128)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new cub((byte) 13), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new cub((byte) 14), z);
             }
             if (TLObject.hasFlag(readInt32, 256)) {
                 this.extra = TLRPC.TL_dataJSON.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -998,7 +998,7 @@ public class TL_wallet {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
-            this.items = Vector.deserialize(inputSerializedData, new cub((byte) 14), z);
+            this.items = Vector.deserialize(inputSerializedData, new cub((byte) 15), z);
             if (TLObject.hasFlag(readInt32, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -1201,7 +1201,7 @@ public class TL_wallet {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.session = tonConnectSession.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.requests = Vector.deserialize(inputSerializedData, new cub((byte) 15), z);
+            this.requests = Vector.deserialize(inputSerializedData, new cub((byte) 16), z);
         }
 
         @Override
@@ -1375,7 +1375,7 @@ public class TL_wallet {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.sessions = Vector.deserialize(inputSerializedData, new cub((byte) 16), z);
+            this.sessions = Vector.deserialize(inputSerializedData, new cub((byte) 17), z);
         }
 
         @Override
@@ -1402,7 +1402,7 @@ public class TL_wallet {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.addresses = Vector.deserialize(inputSerializedData, new cub((byte) 17), z);
+            this.addresses = Vector.deserialize(inputSerializedData, new cub((byte) 18), z);
             this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
@@ -2353,7 +2353,7 @@ public class TL_wallet {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
             this.balance = inputSerializedData.readInt64(z);
-            this.transactions = Vector.deserialize(inputSerializedData, new cub((byte) 18), z);
+            this.transactions = Vector.deserialize(inputSerializedData, new cub((byte) 19), z);
             if (TLObject.hasFlag(readInt32, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }

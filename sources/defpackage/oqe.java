@@ -22,7 +22,7 @@ public class oqe {
         if (ch != null) {
             byte[] bArr = rpeVar.g;
             if (bArr.length > 61 && bArr[61] != -1) {
-                vi6.i(vjf.a("Padding character %s was already in alphabet", ch));
+                vi6.i(wjf.a("Padding character %s was already in alphabet", ch));
                 throw null;
             }
         }
@@ -31,7 +31,7 @@ public class oqe {
 
     public void a(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        ujf.b(0, i, bArr.length);
+        vjf.b(0, i, bArr.length);
         while (i2 < i) {
             rpe rpeVar = this.a;
             b(i2, Math.min(rpeVar.f, i - i2), sb, bArr);
@@ -40,7 +40,7 @@ public class oqe {
     }
 
     public final void b(int i, int i2, StringBuilder sb, byte[] bArr) {
-        ujf.b(i, i + i2, bArr.length);
+        vjf.b(i, i + i2, bArr.length);
         rpe rpeVar = this.a;
         int i3 = rpeVar.f;
         int i4 = rpeVar.d;
@@ -68,11 +68,11 @@ public class oqe {
     }
 
     public final String c(int i, byte[] bArr) {
-        ujf.b(0, i, bArr.length);
+        vjf.b(0, i, bArr.length);
         rpe rpeVar = this.a;
         int i2 = rpeVar.f;
         RoundingMode roundingMode = RoundingMode.CEILING;
-        StringBuilder sb = new StringBuilder(rpeVar.e * mlf.a(i, i2));
+        StringBuilder sb = new StringBuilder(rpeVar.e * nlf.a(i, i2));
         try {
             a(sb, bArr, i);
             return sb.toString();

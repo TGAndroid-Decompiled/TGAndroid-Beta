@@ -199,7 +199,7 @@ public final class kn0 extends lmc {
         tebVar.e.setVisibility(8);
         tebVar.e(false, false);
         tebVar.setAnimateLayoutChange(true);
-        ((FrameLayout) this.fragmentView).addView(tebVar, n6f.c(-1.0f, -1));
+        ((FrameLayout) this.fragmentView).addView(tebVar, o6f.c(-1.0f, -1));
         this.a.setEmptyView(tebVar);
         return this.fragmentView;
     }

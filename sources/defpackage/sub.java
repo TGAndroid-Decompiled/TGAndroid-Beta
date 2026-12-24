@@ -67,7 +67,7 @@ public final class sub implements View.OnClickListener {
                     TextView textView = new TextView(context);
                     textView.setText(wi6.M0(2131752068, null));
                     xu2.s(textView, p0c.d5, null, 1, 20.0f);
-                    i2.addView(textView, n6f.t(-1, -2, 51, 22, 12, 22, 4));
+                    i2.addView(textView, o6f.t(-1, -2, 51, 22, 12, 22, 4));
                     textView.setOnTouchListener(new s52((byte) 26));
                     ((ry0) mndVar.b).N = i2;
                     ArrayList arrayList = new ArrayList();
@@ -81,7 +81,7 @@ public final class sub implements View.OnClickListener {
                         i++;
                     }
                     e1c e1cVar = new e1c(context, t3cVar, arrayList, new ArrayList(), mndVar);
-                    i2.addView(e1cVar, n6f.k(0.0f, 7.0f, 0.0f, 1.0f, -1, 148));
+                    i2.addView(e1cVar, o6f.k(0.0f, 7.0f, 0.0f, 1.0f, -1, 148));
                     e1cVar.I1(t3cVar.fragmentView.getMeasuredWidth());
                     t3cVar.showDialog((ry0) mndVar.b);
                     return;

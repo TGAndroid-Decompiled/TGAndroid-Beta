@@ -110,11 +110,11 @@ public final class zf3 extends bfc {
                         arrayList2.add((tec) entry.getKey());
                         arrayList.add(Integer.valueOf(keyAt));
                     } else {
-                        gic.e();
+                        xhc.e();
                         return null;
                     }
                 }
-                c.putIntArray(Q0, o4f.e(arrayList));
+                c.putIntArray(Q0, p4f.e(arrayList));
                 c.putParcelableArrayList(R0, k41.c(arrayList2, new v41((byte) 5)));
                 SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
                 if (sparseArray.size() <= 0) {

@@ -32,7 +32,7 @@ public final class jqd {
         }
         this.c = new wod(this);
         this.a = context.getApplicationContext();
-        raf.f(e);
+        saf.f(e);
         this.b = e;
         this.d = ve1Var;
         this.e = vvdVar;

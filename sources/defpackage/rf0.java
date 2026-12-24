@@ -36,13 +36,13 @@ public final class rf0 extends LinearLayout implements tw7 {
         textView.setTextSize(1, 13.0f);
         r1c.X(textView, p0c.qj, k0cVar);
         textView.setGravity(17);
-        addView(textView, n6f.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
+        addView(textView, o6f.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
         ud6 ud6Var = new ud6(context, k0cVar);
         this.d = ud6Var;
         ud6Var.setTextSize(1, 12.0f);
         ud6Var.setText(bm.I2(bm.R2(wi6.M0(2131750027, null), -1, 0, new qf0(context, k0cVar, (byte) 0), null), true, bm.M(2.6666667f), bm.M(1.0f)));
         ud6Var.setGravity(17);
-        addView(ud6Var, n6f.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
+        addView(ud6Var, o6f.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
         b();
     }
 

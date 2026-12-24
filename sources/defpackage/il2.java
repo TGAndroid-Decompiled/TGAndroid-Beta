@@ -24,7 +24,7 @@ public final class il2 extends FrameLayout {
         n1c M3 = r1c.M(i2);
         view.setBackground(h0);
         r1c.j(view, h0, M2, M3, null);
-        addView(view, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        addView(view, o6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         TextView textView = new TextView(activity);
         this.b = textView;
         textView.setLines(1);
@@ -33,7 +33,7 @@ public final class il2 extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(17);
         xu2.s(textView, p0c.Bi, null, 1, 14.0f);
-        addView(textView, n6f.e(-2, -2, 17));
+        addView(textView, o6f.e(-2, -2, 17));
     }
 
     @Override

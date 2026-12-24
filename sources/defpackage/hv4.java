@@ -51,7 +51,7 @@ public abstract class hv4 {
         n1c M2 = r1c.M(i5);
         frameLayout.setBackground(I);
         r1c.j(frameLayout, I, M2, null, k0cVar);
-        linearLayout.addView(frameLayout, n6f.t(80, 80, 1, 0, 16, 0, 16));
+        linearLayout.addView(frameLayout, o6f.t(80, 80, 1, 0, 16, 0, 16));
         ?? imageView = new ImageView(activity);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         if (i == 0) {
@@ -70,7 +70,7 @@ public abstract class hv4 {
         } else {
             imageView.setTranslationY(bm.M(2.0f));
         }
-        frameLayout.addView((View) imageView, n6f.r(-1, -1, 17));
+        frameLayout.addView((View) imageView, o6f.r(-1, -1, 17));
         if (tLObject instanceof TLRPC.User) {
             str2 = moc.r((TLRPC.User) tLObject);
         } else if (!(tLObject instanceof TLRPC.Chat)) {
@@ -129,7 +129,7 @@ public abstract class hv4 {
         r1c.G(ud6Var, p0c.i6, k0cVar);
         ud6Var.setTextSize(1, 16.0f);
         ud6Var.setText(R2);
-        linearLayout.addView(ud6Var, n6f.t(-1, -2, 1, 42, 0, 42, 0));
+        linearLayout.addView(ud6Var, o6f.t(-1, -2, 1, 42, 0, 42, 0));
         FrameLayout frameLayout2 = new FrameLayout(activity);
         int M3 = bm.M(28.0f);
         int M4 = bm.M(28.0f);
@@ -143,25 +143,25 @@ public abstract class hv4 {
         ad0 ad0Var = new ad0((k0c) null);
         ad0Var.k(tLObject);
         mf0Var.g(tLObject, ad0Var);
-        frameLayout2.addView(mf0Var, n6f.e(28, 28, 51));
+        frameLayout2.addView(mf0Var, o6f.e(28, 28, 51));
         TextView textView = new TextView(activity);
         r1c.X(textView, i6, k0cVar);
         textView.setTextSize(1, 13.0f);
         textView.setSingleLine();
         textView.setText(sy3.m(str5, textView.getPaint().getFontMetricsInt(), false, null, 0));
-        frameLayout2.addView(textView, n6f.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
-        linearLayout.addView(frameLayout2, n6f.t(-2, 28, 1, 42, 10, 42, 18));
+        frameLayout2.addView(textView, o6f.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
+        linearLayout.addView(frameLayout2, o6f.t(-2, 28, 1, 42, 10, 42, 18));
         TextView textView2 = new TextView(activity);
         textView2.setGravity(17);
         r1c.X(textView2, i6, k0cVar);
         textView2.setTextSize(1, 14.0f);
         textView2.setText(K2);
-        linearLayout.addView(textView2, n6f.t(-1, -2, 1, 32, 0, 32, 19));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 1, 32, 0, 32, 19));
         l61 l61Var = new l61(k0cVar, activity, true);
         l61Var.setRoundRadius(24);
         l61Var.i(wi6.M0(2131750436, null), false, true);
         l61Var.setOnClickListener(new bh3(activity, tL_collectibleInfo, (byte) 16));
-        linearLayout.addView(l61Var, n6f.k(6.0f, 0.0f, 6.0f, 0.0f, -1, 48));
+        linearLayout.addView(l61Var, o6f.k(6.0f, 0.0f, 6.0f, 0.0f, -1, 48));
         if (fhVar != null) {
             l61 l61Var2 = new l61(k0cVar, activity, true);
             l61Var2.setRoundRadius(24);
@@ -173,7 +173,7 @@ public abstract class hv4 {
             }
             l61Var2.i(wi6.M0(i4, null), false, true);
             l61Var2.setOnClickListener(new bh3(fhVar, ry0Var, (byte) 17));
-            linearLayout.addView(l61Var2, n6f.k(6.0f, 6.0f, 6.0f, 0.0f, -1, 48));
+            linearLayout.addView(l61Var2, o6f.k(6.0f, 6.0f, 6.0f, 0.0f, -1, 48));
         }
         ry0Var.N = linearLayout;
         ry0Var.show();
@@ -207,7 +207,7 @@ public abstract class hv4 {
         LinearLayout k = xu2.k(activity, 1);
         final String o = j47.o(pk7.u1(znc.t0).P2, "/", str, new StringBuilder());
         gv4 gv4Var = new gv4(activity, str, tL_collectibleInfo.backdrop);
-        k.addView(gv4Var, n6f.o(-1, 198));
+        k.addView(gv4Var, o6f.o(-1, 198));
         ImageView imageView = new ImageView(activity);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231252);
@@ -221,7 +221,7 @@ public abstract class hv4 {
             epc.c(i2, str, ry0Var, jl0Var);
         }
         imageView.setOnClickListener(new yu4((cv4) ry0Var, imageView, k0cVar, zArr, i2, str, activity, tL_collectibleInfo));
-        gv4Var.addView(imageView, n6f.d(40, 40.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
+        gv4Var.addView(imageView, o6f.d(40, 40.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
         mj0 h = mj0.h();
         long j = tL_collectibleInfo.amount;
         String str2 = tL_collectibleInfo.currency;
@@ -280,13 +280,13 @@ public abstract class hv4 {
         vvbVar.g(wi6.M0(2131750435, null), wi6.f0(tL_collectibleInfo.purchase_date), uvbVarArr, null);
         uvbVarArr[c].setMinWidth(bm.M(102.33f));
         vvbVar.g(wi6.M0(2131750450, null), spannableStringBuilder, null, null);
-        k.addView(vvbVar, n6f.k(14.0f, 14.0f, 14.0f, 0.0f, -1, -2));
+        k.addView(vvbVar, o6f.k(14.0f, 14.0f, 14.0f, 0.0f, -1, -2));
         ud6 ud6Var = new ud6(activity, k0cVar);
         ud6Var.setTextSize(1, 12.0f);
         ud6Var.setGravity(17);
         r1c.X(ud6Var, p0c.s6, k0cVar);
         r1c.G(ud6Var, p0c.D6, k0cVar);
-        k.addView(ud6Var, n6f.k(14.0f, 12.0f, 14.0f, 2.0f, -1, -2));
+        k.addView(ud6Var, o6f.k(14.0f, 12.0f, 14.0f, 2.0f, -1, -2));
         l61 l61Var = new l61(k0cVar, activity, true);
         l61Var.setRoundRadius(24);
         l61Var.i(wi6.M0(2131750448, null), false, true);
@@ -309,7 +309,7 @@ public abstract class hv4 {
                 }
             }
         });
-        k.addView(l61Var, n6f.k(14.0f, 14.0f, 14.0f, 8.0f, -1, 48));
+        k.addView(l61Var, o6f.k(14.0f, 14.0f, 14.0f, 8.0f, -1, 48));
         ef7 ef7Var = new ef7((Object) ry0Var, gv4Var, i, ud6Var, k0cVar, (byte) 14);
         ry0Var.i1 = ef7Var;
         ef7Var.run();

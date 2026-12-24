@@ -37,7 +37,7 @@ public final class dm4 {
         this.i = copyOnWriteArrayList;
         this.j = new CopyOnWriteArrayList();
         this.a = context;
-        raf.f(str);
+        saf.f(str);
         this.b = str;
         this.c = sm4Var;
         wb0 wb0Var = FirebaseInitProvider.a;
@@ -55,11 +55,11 @@ public final class dm4 {
         arrayList2.add(os2.c(context, Context.class, new Class[0]));
         arrayList2.add(os2.c(this, dm4.class, new Class[0]));
         arrayList2.add(os2.c(sm4Var, sm4.class, new Class[0]));
-        qof qofVar = new qof((byte) 15);
+        rof rofVar = new rof((byte) 15);
         if ((Build.VERSION.SDK_INT >= 24 ? ui0.k(context) : true) && FirebaseInitProvider.b.get()) {
             arrayList2.add(os2.c(wb0Var, wb0.class, new Class[0]));
         }
-        gt2 gt2Var = new gt2(ilcVar, arrayList, arrayList2, qofVar);
+        gt2 gt2Var = new gt2(ilcVar, arrayList, arrayList2, rofVar);
         this.d = gt2Var;
         Trace.endSection();
         this.g = new m96(new ft2(this, context, (byte) 2));
@@ -124,8 +124,8 @@ public final class dm4 {
         }
         synchronized (k) {
             pt ptVar = l;
-            raf.j("FirebaseApp name [DEFAULT] already exists!", !ptVar.containsKey("[DEFAULT]"));
-            raf.i(context, "Application context cannot be null.");
+            saf.j("FirebaseApp name [DEFAULT] already exists!", !ptVar.containsKey("[DEFAULT]"));
+            saf.i(context, "Application context cannot be null.");
             dm4Var = new dm4(context, "[DEFAULT]", sm4Var);
             ptVar.put("[DEFAULT]", dm4Var);
         }
@@ -134,7 +134,7 @@ public final class dm4 {
     }
 
     public final void a() {
-        raf.j("FirebaseApp was deleted", !this.f.get());
+        saf.j("FirebaseApp was deleted", !this.f.get());
     }
 
     public final Object b(Class cls) {

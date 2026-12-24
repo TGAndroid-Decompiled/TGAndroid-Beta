@@ -47,7 +47,7 @@ public final class ga2 extends qg0 implements h0c {
         } else {
             f2 = 3.0f;
         }
-        addView(imageView, n6f.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
+        addView(imageView, o6f.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
         og0 og0Var = this.d;
         if (wi6.a0) {
             f3 = 24.0f;

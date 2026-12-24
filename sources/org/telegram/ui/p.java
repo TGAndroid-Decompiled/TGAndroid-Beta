@@ -978,24 +978,24 @@ public final class p extends org.telegram.ui.ActionBar.e implements tw7 {
         } else {
             frameLayout3.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
         }
-        this.P.addView(this.Q, n6f.c(48.0f, -1));
+        this.P.addView(this.Q, o6f.c(48.0f, -1));
         this.Q.setOnClickListener(new hc8(this, (byte) 14));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setWeightSum(2.0f);
         linearLayout.setGravity(16);
         linearLayout.setOrientation(1);
         linearLayout.setDuplicateParentStateEnabled(true);
-        this.Q.addView(linearLayout, n6f.c(-1.0f, -1));
+        this.Q.addView(linearLayout, o6f.c(-1.0f, -1));
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setDuplicateParentStateEnabled(true);
         imageView.setImageResource(2131230912);
-        linearLayout.addView(imageView, n6f.l(1.0f, -1, 0));
+        linearLayout.addView(imageView, o6f.l(1.0f, -1, 0));
         ImageView imageView2 = new ImageView(context);
         imageView2.setScaleType(ImageView.ScaleType.FIT_XY);
         imageView2.setDuplicateParentStateEnabled(true);
         imageView2.setImageResource(2131231232);
-        this.Q.addView(imageView2, n6f.c(-1.0f, -1));
+        this.Q.addView(imageView2, o6f.c(-1.0f, -1));
     }
 
     public final void c0(String str) {
@@ -1667,7 +1667,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements tw7 {
             }
             String jSONObject = ((JSONObject) empty.get()).toString();
             ?? obj = new Object();
-            raf.i(jSONObject, "isReadyToPayRequestJson cannot be null!");
+            saf.i(jSONObject, "isReadyToPayRequestJson cannot be null!");
             obj.f = jSONObject;
             ne4 ne4Var = this.e;
             ne4Var.getClass();

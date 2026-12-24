@@ -224,7 +224,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         } else {
             z = true;
         }
-        uaf.f(z);
+        vaf.f(z);
         obj.b = sl4Var;
         obj.c = uri;
         obj.a = z3;
@@ -248,26 +248,26 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         }
         HashMap hashMap = new HashMap();
         int i = x61.a;
-        klf klfVar = new klf((byte) 17);
+        llf llfVar = new llf((byte) 17);
         UUID uuid = h07Var.a;
         uuid.getClass();
         boolean z4 = h07Var.d;
         boolean z5 = h07Var.e;
-        int[] e2 = o4f.e(h07Var.g);
+        int[] e2 = p4f.e(h07Var.g);
         for (int i2 : e2) {
             if (i2 != 2 && i2 != 1) {
                 z2 = false;
             } else {
                 z2 = true;
             }
-            uaf.f(z2);
+            vaf.f(z2);
         }
-        md3 md3Var = new md3(uuid, obj, hashMap, z4, (int[]) e2.clone(), z5, klfVar);
+        md3 md3Var = new md3(uuid, obj, hashMap, z4, (int[]) e2.clone(), z5, llfVar);
         byte[] bArr2 = h07Var.h;
         if (bArr2 != null) {
             bArr = Arrays.copyOf(bArr2, bArr2.length);
         }
-        uaf.p(md3Var.x.isEmpty());
+        vaf.p(md3Var.x.isEmpty());
         md3Var.L = bArr;
         return md3Var;
     }
@@ -316,9 +316,9 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
     public final Object C(Class cls, HashSet hashSet) {
         Object obj;
         HashMap hashMap = (HashMap) this.b;
-        if (cgf.b()) {
+        if (dgf.b()) {
             try {
-                cgf.a(cls.getSimpleName());
+                dgf.a(cls.getSimpleName());
             } finally {
                 Trace.endSection();
             }
@@ -356,7 +356,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
             } else {
                 z = false;
             }
-            uaf.p(z);
+            vaf.p(z);
         }
     }
 
@@ -810,7 +810,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
             } else {
                 z = false;
             }
-            uaf.e("Use contains(Command) for custom command", z);
+            vaf.e("Use contains(Command) for custom command", z);
             for (lka lkaVar : mkaVar.a) {
                 if (lkaVar.a == i) {
                     return true;
@@ -1084,7 +1084,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         if (str != null) {
             this.b = str;
         } else {
-            hed.f("Null backendName");
+            hed.e("Null backendName");
         }
     }
 
@@ -1161,7 +1161,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         uj2 uj2Var2 = (uj2) this.d;
         if (uj2Var2 != null) {
             sk9 sk9Var = uj2Var2.a;
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             sk9Var.i.remove(uj2Var2);
         }
         if (uj2Var != null) {
@@ -1316,7 +1316,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         } else {
             z = false;
         }
-        uaf.p(z);
+        vaf.p(z);
         this.c = uh6Var;
         uh6Var.b();
     }
@@ -1429,17 +1429,17 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
 
     public b57(CastDevice castDevice, w0g w0gVar) {
         this.a = (byte) 15;
-        raf.i(castDevice, "CastDevice parameter cannot be null");
+        saf.i(castDevice, "CastDevice parameter cannot be null");
         this.b = castDevice;
         this.c = w0gVar;
     }
 
-    public b57(gic gicVar) {
+    public b57(xhc xhcVar) {
         this.a = (byte) 9;
         ?? obj = new Object();
         obj.c = true;
         this.b = obj;
-        this.c = gicVar;
+        this.c = xhcVar;
     }
 
     public b57(ExecutorService executorService, ExecutorService executorService2) {

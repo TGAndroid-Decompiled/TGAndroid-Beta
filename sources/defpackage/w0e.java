@@ -13,7 +13,7 @@ public final class w0e extends d1e {
 
     @Override
     public final Object get(int i) {
-        ujf.a(i, this.s);
+        vjf.a(i, this.s);
         return this.w.get(i + this.r);
     }
 
@@ -39,7 +39,7 @@ public final class w0e extends d1e {
 
     @Override
     public final d1e subList(int i, int i2) {
-        ujf.b(i, i2, this.s);
+        vjf.b(i, i2, this.s);
         int i3 = this.r;
         return this.w.subList(i + i3, i2 + i3);
     }

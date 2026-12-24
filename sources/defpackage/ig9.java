@@ -41,10 +41,10 @@ public final class ig9 extends sz0 {
         o75Var.k();
         o75Var.setCounterColor(-6785796);
         o75Var.setOnClickListener(new b09(this, chat, (byte) 6));
-        is0Var.addView(o75Var, n6f.r(-1, 48, 87));
+        is0Var.addView(o75Var, o6f.r(-1, 48, 87));
         ViewGroup viewGroup = this.b;
         int i2 = this.s0;
-        viewGroup.addView(is0Var, n6f.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        viewGroup.addView(is0Var, o6f.f(-2.0f, -1, 87, i2, 0, i2, 0));
         bi9 bi9Var = this.j1;
         int i3 = this.s0;
         bi9Var.setPadding(i3, 0, i3, bm.M(64.0f));

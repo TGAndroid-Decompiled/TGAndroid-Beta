@@ -337,7 +337,7 @@ public final class qob implements tw7, jh0 {
             gob gobVar2 = new gob(this, this.h, context, this, this.E);
             this.o0 = gobVar2;
             gobVar2.setDelegate(new hob(this, rhbVar, arrayList, context));
-            this.w.addView(this.o0, n6f.e(-1, -1, 1));
+            this.w.addView(this.o0, o6f.e(-1, -1, 1));
             this.z0 = new gy(context);
             if (this.a) {
                 SurfaceView surfaceView = new SurfaceView(context);
@@ -362,7 +362,7 @@ public final class qob implements tw7, jh0 {
             view.e = new gn((View) view);
             paint.setColor(-1);
             this.d1 = view;
-            this.w.addView((View) view, n6f.d(-1, -1.0f, 0, 4.0f, 0.0f, 4.0f, 0.0f));
+            this.w.addView((View) view, o6f.d(-1, -1.0f, 0, 4.0f, 0.0f, 4.0f, 0.0f));
         }
         fh6 fh6Var2 = this.E0;
         if (fh6Var2 != null) {

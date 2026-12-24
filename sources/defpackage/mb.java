@@ -91,10 +91,10 @@ public final class mb extends sz0 {
         l61Var.f();
         l61Var.i(wi6.M0(2131750959, null), false, true);
         l61Var.setOnClickListener(new k1(this, (byte) 6));
-        is0Var.addView(l61Var, n6f.r(-1, 48, 87));
+        is0Var.addView(l61Var, o6f.r(-1, 48, 87));
         ViewGroup viewGroup = this.b;
         int i2 = this.s0;
-        viewGroup.addView(is0Var, n6f.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        viewGroup.addView(is0Var, o6f.f(-2.0f, -1, 87, i2, 0, i2, 0));
         bi9 bi9Var = this.j1;
         int i3 = this.s0;
         bi9Var.setPadding(i3, 0, i3, bm.M(68.0f));

@@ -23,7 +23,7 @@ public final class tbd extends FrameLayout implements h0c {
         super(context);
         ImageView imageView = new ImageView(context);
         this.a = imageView;
-        addView(imageView, n6f.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         r1c.X(textView, p0c.A6, null);
@@ -31,7 +31,7 @@ public final class tbd extends FrameLayout implements h0c {
         textView.setMaxLines(1);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        addView(textView, n6f.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
         jy0 jy0Var = new jy0((byte) 12, context, this);
         this.c = jy0Var;
         r1c.X(jy0Var, p0c.s6, null);
@@ -39,12 +39,12 @@ public final class tbd extends FrameLayout implements h0c {
         jy0Var.setMaxLines(1);
         jy0Var.setEllipsize(truncateAt);
         jy0Var.setPivotX(0.0f);
-        addView(jy0Var, n6f.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
+        addView(jy0Var, o6f.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
         imageView2.setImageResource(2131231252);
         r1c.s(imageView2, p0c.u6, null, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, n6f.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        addView(imageView2, o6f.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
     @Override

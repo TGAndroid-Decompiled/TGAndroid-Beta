@@ -153,7 +153,7 @@ public final class u2b extends sz0 {
         o2bVar.d(new q5b(1, 1));
         o2bVar.setPreviewingAttributes(arrayList);
         o2bVar.removeView(o2bVar.R);
-        frameLayout.addView(o2bVar, n6f.c(-1.0f, -1));
+        frameLayout.addView(o2bVar, o6f.c(-1.0f, -1));
         int i4 = this.s0;
         frameLayout.setPadding(i4, 0, i4, 0);
         ImageView imageView = new ImageView(context);
@@ -164,16 +164,16 @@ public final class u2b extends sz0 {
         imageView.setScaleType(scaleType);
         int i5 = 5;
         imageView.setOnClickListener(new wsa(this, (byte) 5));
-        bdf.a(imageView);
-        frameLayout.addView(imageView, n6f.d(32, 32.0f, 51, 12.0f, 14.0f, 0.0f, 0.0f));
+        cdf.a(imageView);
+        frameLayout.addView(imageView, o6f.d(32, 32.0f, 51, 12.0f, 14.0f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.e2 = imageView2;
         imageView2.setBackground(p0c.X(0, 285212671, 16, 16));
         imageView2.setImageResource(2131231119);
         imageView2.setScaleType(scaleType);
         imageView2.setOnClickListener(new b09(this, arrayList, (byte) 18));
-        bdf.a(imageView2);
-        frameLayout.addView(imageView2, n6f.d(32, 32.0f, 53, 0.0f, 14.0f, 12.0f, 0.0f));
+        cdf.a(imageView2);
+        frameLayout.addView(imageView2, o6f.d(32, 32.0f, 53, 0.0f, 14.0f, 12.0f, 0.0f));
         TextView textView = new TextView(context);
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 21.0f);
@@ -181,13 +181,13 @@ public final class u2b extends sz0 {
         int i6 = 17;
         textView.setGravity(17);
         textView.setTextColor(-1);
-        TextView m = vu8.m(frameLayout, textView, n6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 102.0f), context);
+        TextView m = vu8.m(frameLayout, textView, o6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 102.0f), context);
         this.g2 = m;
         xu2.p(13.0f, 1, 2131749972, m, null);
         m.setGravity(17);
         int i7 = -1879048193;
         m.setTextColor(-1879048193);
-        frameLayout.addView(m, n6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 82.0f));
+        frameLayout.addView(m, o6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 82.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.P1 = linearLayout;
         linearLayout.setOrientation(0);
@@ -206,13 +206,13 @@ public final class u2b extends sz0 {
                 joVar.setTextSize(bm.M(13.0f));
                 joVar.setTextColor(-1);
                 joVar.setGravity(i6);
-                m91Var.addView(joVar, n6f.d(-1, 16.0f, 49, 4.0f, 6.0f, 4.0f, 0.0f));
+                m91Var.addView(joVar, o6f.d(-1, 16.0f, 49, 4.0f, 6.0f, 4.0f, 0.0f));
                 TextView textView2 = new TextView(context);
                 m91Var.b = textView2;
                 textView2.setTextSize(1, 12.0f);
                 textView2.setTextColor(i7);
                 textView2.setGravity(i6);
-                m91Var.addView(textView2, n6f.d(-1, -2.0f, 49, 4.0f, 20.0f, 4.0f, 0.0f));
+                m91Var.addView(textView2, o6f.d(-1, -2.0f, 49, 4.0f, 20.0f, 4.0f, 0.0f));
                 jo joVar2 = new jo(context, false, false, false);
                 m91Var.d = joVar2;
                 joVar2.setTypeface(bm.o());
@@ -222,7 +222,7 @@ public final class u2b extends sz0 {
                 joVar2.setTextSize(bm.M(11.0f));
                 joVar2.setPadding(bm.M(4.0f), bm.M(1.0f), bm.M(4.0f), bm.M(1.0f));
                 joVar2.setSizeableBackground(new b6b(bm.M(10.0f), 285212671));
-                m91Var.addView(joVar2, n6f.d(-1, 16.0f, 53, 0.0f, -9.0f, -4.0f, 0.0f));
+                m91Var.addView(joVar2, o6f.d(-1, 16.0f, 53, 0.0f, -9.0f, -4.0f, 0.0f));
                 m91VarArr[i8] = m91Var;
                 if (i8 != 0) {
                     if (i8 != 1) {
@@ -235,7 +235,7 @@ public final class u2b extends sz0 {
                 } else {
                     ((TextView) this.Q1[i8].b).setText(wi6.M0(2131749345, null));
                 }
-                bdf.a(this.Q1[i8]);
+                cdf.a(this.Q1[i8]);
                 this.Q1[i8].setOnClickListener(new w0(this, i8, (byte) 26));
                 this.Q1[i8].setBackground(p0c.X(0, 285212671, 10, 10));
                 LinearLayout linearLayout2 = this.P1;
@@ -246,20 +246,20 @@ public final class u2b extends sz0 {
                 } else {
                     i2 = 0;
                 }
-                linearLayout2.addView(m91Var2, n6f.q(0, 42, 1.0f, 7, 0, 0, i2, 0));
+                linearLayout2.addView(m91Var2, o6f.q(0, 42, 1.0f, 7, 0, 0, i2, 0));
                 i8++;
                 i6 = 17;
                 i7 = -1879048193;
                 i5 = 5;
             } else {
-                this.c2.addView(this.P1, n6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 18.0f));
-                this.b.addView(this.c2, n6f.e(-1, 315, 55));
+                this.c2.addView(this.P1, o6f.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 18.0f));
+                this.b.addView(this.c2, o6f.e(-1, 315, 55));
                 int U02 = U0();
                 View view = new View(context);
                 this.h2 = view;
                 view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{fp2.p(U02, 160), U02 & 16777215}));
                 view.setAlpha(0.0f);
-                FrameLayout.LayoutParams e = n6f.e(-1, 0, 48);
+                FrameLayout.LayoutParams e = o6f.e(-1, 0, 48);
                 e.height = bm.m;
                 this.b.addView(view, e);
                 this.a2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
@@ -268,7 +268,7 @@ public final class u2b extends sz0 {
                 c3.s(bm.M(28.0f));
                 c3.q(new jm0(p0c.X5, k0cVar));
                 this.a2.setBackground(c3);
-                this.b.addView(this.a2, n6f.d(268, 64.0f, 81, 0.0f, 0.0f, 0.0f, 5.0f));
+                this.b.addView(this.a2, o6f.d(268, 64.0f, 81, 0.0f, 0.0f, 0.0f, 5.0f));
                 this.k2 = new q2b((TL_stars.starGiftAttributeBackdrop) c6c.d(arrayList, TL_stars.starGiftAttributeBackdrop.class), (TL_stars.starGiftAttributePattern) c6c.d(arrayList, TL_stars.starGiftAttributePattern.class), (TL_stars.starGiftAttributeModel) c6c.d(arrayList, TL_stars.starGiftAttributeModel.class));
                 this.b2.O(false);
                 Y0(false);

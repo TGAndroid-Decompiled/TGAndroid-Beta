@@ -23,7 +23,7 @@ public final class p98 extends Dialog {
         uuc.i(frameLayout, ut7Var);
         o98 o98Var = new o98(this, launchActivity);
         this.b = o98Var;
-        frameLayout.addView(o98Var, n6f.e(-1, -1, 119));
+        frameLayout.addView(o98Var, o6f.e(-1, -1, 119));
     }
 
     public static void a(p98 p98Var) {

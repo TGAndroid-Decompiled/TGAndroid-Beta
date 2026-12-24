@@ -1494,7 +1494,7 @@ public final class a9b {
                 LinearLayout i2 = nu9.i(context2, 1);
                 i2.setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(8.0f));
                 FrameLayout frameLayout = new FrameLayout(context2);
-                frameLayout.addView(new lab(context2, 40, 0), n6f.c(-1.0f, -1));
+                frameLayout.addView(new lab(context2, 40, 0), o6f.c(-1.0f, -1));
                 mf0 mf0Var = new mf0(context2);
                 mf0Var.setRoundRadius(bm.M(80.0f));
                 ad0 ad0Var = new ad0((k0c) null);
@@ -1510,35 +1510,35 @@ public final class a9b {
                 } else {
                     mf0Var.setImageDrawable(ad0Var);
                 }
-                frameLayout.addView(mf0Var, n6f.e(80, 80, 17));
+                frameLayout.addView(mf0Var, o6f.e(80, 80, 17));
                 Drawable drawable = context2.getResources().getDrawable(2131232791);
                 int i3 = p0c.b5;
                 r1c.x(frameLayout, drawable, i3, F, PorterDuff.Mode.SRC_IN);
                 Drawable drawable2 = context2.getResources().getDrawable(2131232790);
                 ImageView imageView = new ImageView(context2);
                 imageView.setImageDrawable(drawable);
-                frameLayout.addView(imageView, n6f.e(26, 26, 17));
+                frameLayout.addView(imageView, o6f.e(26, 26, 17));
                 imageView.setTranslationX(bm.M(26.0f));
                 imageView.setTranslationY(bm.M(26.0f));
                 imageView.setScaleX(1.2f);
                 imageView.setScaleY(1.2f);
                 ImageView imageView2 = new ImageView(context2);
                 imageView2.setImageDrawable(drawable2);
-                frameLayout.addView(imageView2, n6f.e(26, 26, 17));
+                frameLayout.addView(imageView2, o6f.e(26, 26, 17));
                 imageView2.setTranslationX(bm.M(26.0f));
                 imageView2.setTranslationY(bm.M(26.0f));
                 tab tabVar = new tab(i, F, context2);
-                bdf.a(tabVar);
+                cdf.a(tabVar);
                 tabVar.setOnClickListener(new z9b(tabVar, (byte) 0));
-                frameLayout.addView(tabVar, n6f.d(-2, -2.0f, 53, 0.0f, 0.0f, -8.0f, 0.0f));
-                i2.addView(frameLayout, n6f.r(-1, 117, 7));
+                frameLayout.addView(tabVar, o6f.d(-2, -2.0f, 53, 0.0f, 0.0f, -8.0f, 0.0f));
+                i2.addView(frameLayout, o6f.r(-1, 117, 7));
                 TextView textView = new TextView(context2);
                 textView.setTextSize(1, 20.0f);
                 textView.setTypeface(bm.o());
                 int i4 = p0c.d5;
                 vu8.y(textView, i4, F, null, 2131744493);
                 textView.setGravity(17);
-                TextView j2 = nu9.j(i2, textView, n6f.t(-2, -2, 1, 0, 8, 0, 0), context2);
+                TextView j2 = nu9.j(i2, textView, o6f.t(-2, -2, 1, 0, 8, 0, 0), context2);
                 j2.setTextSize(1, 14.0f);
                 r1c.X(j2, i4, F);
                 TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = chatInvite.subscription_pricing;
@@ -1555,25 +1555,25 @@ public final class a9b {
                 }
                 j2.setMaxWidth(in5.a(j2.getText(), j2.getPaint()));
                 j2.setGravity(17);
-                i2.addView(j2, n6f.t(-2, -2, 1, 0, 6, 0, 22));
+                i2.addView(j2, o6f.t(-2, -2, 1, 0, 6, 0, 22));
                 if (!TextUtils.isEmpty(chatInvite.about)) {
                     TextView textView2 = new TextView(context2);
                     textView2.setTextSize(1, 14.0f);
                     r1c.X(textView2, i4, F);
                     textView2.setText(sy3.m(chatInvite.about, textView2.getPaint().getFontMetricsInt(), false, null, 0));
                     textView2.setGravity(17);
-                    i2.addView(textView2, n6f.t(-2, -2, 1, 0, 6, 0, 22));
+                    i2.addView(textView2, o6f.t(-2, -2, 1, 0, 6, 0, 22));
                 }
                 l61 l61Var = new l61(F, context2, true);
                 l61Var.i(wi6.M0(2131744502, null), false, true);
-                i2.addView(l61Var, n6f.o(-1, 48));
+                i2.addView(l61Var, o6f.o(-1, 48));
                 ud6 ud6Var = new ud6(context2, F);
                 ud6Var.setText(bm.R2(wi6.M0(2131744501, null), -1, 0, new gh1(context2, (byte) 19), null));
                 ud6Var.setGravity(17);
                 ud6Var.setTextSize(1, 13.0f);
                 r1c.X(ud6Var, p0c.v6, F);
                 r1c.G(ud6Var, p0c.Rc, F);
-                i2.addView(ud6Var, n6f.t(-1, -2, 49, 14, 14, 14, 6));
+                i2.addView(ud6Var, o6f.t(-1, -2, 49, 14, 14, 14, 6));
                 g.N = i2;
                 l61Var.setOnClickListener(new p25(n8bVar, g, l61Var, (byte) 22));
                 g.setOnDismissListener(new qk8(c7bVar, (byte) 9));

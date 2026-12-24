@@ -35,13 +35,13 @@ public final class na3 extends lsb implements qw4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } else {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.b = true;
                     if (((eb3) this.c).b(this) == j03Var) {
                         return j03Var;
@@ -52,13 +52,13 @@ public final class na3 extends lsb implements qw4 {
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 jg4 jg4Var = (jg4) this.c;
                 this.b = true;
                 jg4Var.getClass();

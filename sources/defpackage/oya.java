@@ -177,7 +177,7 @@ public class oya extends FrameLayout implements h0c {
         if (this.M == null) {
             lya lyaVar = new lya(this, getContext(), (byte) 0);
             this.M = lyaVar;
-            addView(lyaVar, 0, n6f.c(-1.0f, -1));
+            addView(lyaVar, 0, o6f.c(-1.0f, -1));
             mya myaVar = new mya(this, getContext());
             this.N = myaVar;
             addView(myaVar, 1, new FrameLayout.LayoutParams(0, 0, 51));

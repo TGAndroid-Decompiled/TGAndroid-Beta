@@ -15,7 +15,7 @@ public class t31 extends w21 {
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         r1c.s(imageView, i, k0cVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, n6f.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(imageView, o6f.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
         ud6 ud6Var = new ud6(context, null);
         this.b = ud6Var;
         ud6Var.setDisablePaddingsOffsetY(true);
@@ -23,7 +23,7 @@ public class t31 extends w21 {
         r1c.X(ud6Var, i, k0cVar);
         ud6Var.setTypeface(Typeface.SANS_SERIF);
         ud6Var.setTextSize(1, 15.0f);
-        addView(ud6Var, n6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        addView(ud6Var, o6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override

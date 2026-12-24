@@ -36,7 +36,7 @@ public abstract class r4a {
         } catch (InstantiationException e2) {
             throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
         } catch (InvocationTargetException e3) {
-            gic.h("An exception happened in constructor of " + cls, e3.getCause());
+            xhc.h("An exception happened in constructor of " + cls, e3.getCause());
             return null;
         }
     }

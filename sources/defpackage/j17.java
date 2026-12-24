@@ -19,17 +19,17 @@ public final class j17 {
         } else {
             z5 = true;
         }
-        uaf.f(z5);
+        vaf.f(z5);
         if (z3 && !z2) {
             z6 = false;
         } else {
             z6 = true;
         }
-        uaf.f(z6);
+        vaf.f(z6);
         if (z && (z2 || z3 || z4)) {
             z7 = false;
         }
-        uaf.f(z7);
+        vaf.f(z7);
         this.a = f77Var;
         this.b = j;
         this.c = j2;

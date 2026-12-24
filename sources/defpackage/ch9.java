@@ -65,9 +65,9 @@ public final class ch9 implements View.OnLayoutChangeListener {
                         ((mr5) view2).b(false, false);
                     }
                     arrayList.remove(view2);
-                    ybf ybfVar = (ybf) q37Var.i;
-                    if (ybfVar != null) {
-                        ybfVar.d(view2);
+                    zbf zbfVar = (zbf) q37Var.i;
+                    if (zbfVar != null) {
+                        zbfVar.d(view2);
                     }
                     int top = childAt.getTop() - view2.getTop();
                     if (top != 0) {
@@ -108,9 +108,9 @@ public final class ch9 implements View.OnLayoutChangeListener {
         } else {
             i9 = i17;
         }
-        ybf ybfVar2 = (ybf) q37Var.i;
-        if (ybfVar2 != null) {
-            ybfVar2.b();
+        zbf zbfVar2 = (zbf) q37Var.i;
+        if (zbfVar2 != null) {
+            zbfVar2.b();
         }
         if (arrayList.isEmpty()) {
             i10 = Math.abs(i14);

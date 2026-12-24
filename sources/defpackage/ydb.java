@@ -33,14 +33,14 @@ public final class ydb extends ry0 {
         imageView.setBackground(I);
         r1c.j(imageView, I, M2, null, null);
         imageView.setImageResource(2131231625);
-        q15Var.addView(imageView, n6f.d(80, 80.0f, 1, 0.0f, 18.0f, 0.0f, 0.0f));
+        q15Var.addView(imageView, o6f.d(80, 80.0f, 1, 0.0f, 18.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
-        q15Var.addView(linearLayout, n6f.d(-1, -2.0f, 0, 0.0f, 116.0f, 0.0f, 0.0f));
+        q15Var.addView(linearLayout, o6f.d(-1, -2.0f, 0, 0.0f, 116.0f, 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         xu2.r(textView, 1, 20.0f);
         vu8.y(textView, p0c.A6, k0cVar, null, 2131744359);
-        linearLayout.addView(textView, n6f.r(-2, -2, 1));
+        linearLayout.addView(textView, o6f.r(-2, -2, 1));
         xxa xxaVar = new xxa(getContext());
         xxaVar.setTextSize(14);
         xxaVar.setAlignment(Layout.Alignment.ALIGN_CENTER);
@@ -51,23 +51,23 @@ public final class ydb extends ry0 {
         } else {
             xxaVar.l(wi6.M0(2131744360, null), false);
         }
-        linearLayout.addView(xxaVar, n6f.t(-2, -2, 1, 36, 10, 36, 0));
+        linearLayout.addView(xxaVar, o6f.t(-2, -2, 1, 36, 10, 36, 0));
         m91 m91Var = new m91(this, getContext());
         ((ImageView) m91Var.d).setImageResource(2131232394);
         ((TextView) m91Var.b).setText(wi6.M0(2131748983, null));
         ((TextView) m91Var.c).setText(wi6.M0(2131748982, null));
-        linearLayout.addView(m91Var, n6f.t(-1, -2, 0, 0, 20, 0, 0));
+        linearLayout.addView(m91Var, o6f.t(-1, -2, 0, 0, 20, 0, 0));
         m91 m91Var2 = new m91(this, getContext());
         ((ImageView) m91Var2.d).setImageResource(2131232393);
         ((TextView) m91Var2.b).setText(wi6.M0(2131748990, null));
         ((TextView) m91Var2.c).setText(wi6.M0(2131748989, null));
-        linearLayout.addView(m91Var2, n6f.t(-1, -2, 0, 0, 10, 0, 0));
+        linearLayout.addView(m91Var2, o6f.t(-1, -2, 0, 0, 10, 0, 0));
         cv8 cv8Var = new cv8(bm.M(8.0f), k0cVar, context, true);
         this.h1 = cv8Var;
         cv8Var.M = false;
         cv8Var.r.getDrawable().E = false;
         cv8Var.setIcon(2131624314);
-        bdf.a(cv8Var);
+        cdf.a(cv8Var);
         TLRPC.User f2 = znc.h(this.a).f();
         if (!f2.premium) {
             cv8Var.setIcon(2131624314);
@@ -75,7 +75,7 @@ public final class ydb extends ry0 {
         } else {
             A0(false);
         }
-        linearLayout.addView(cv8Var, n6f.t(-1, 48, 80, 14, 24, 14, 16));
+        linearLayout.addView(cv8Var, o6f.t(-1, 48, 80, 14, 24, 14, 16));
         this.N = q15Var;
         cv8Var.setOnClickListener(new u93(this, f2, i, k0cVar));
     }

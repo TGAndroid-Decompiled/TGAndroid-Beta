@@ -1,20 +1,40 @@
 package defpackage;
-
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
 public abstract class j4f {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, cx5 cx5Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new ax5(inputConnection, cx5Var);
+    public static void a(exb exbVar, exb exbVar2, int i) {
+        if (exbVar != null && exbVar2 != null && exbVar != exbVar2) {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append(exbVar.g);
+            jq6 jq6Var = (jq6) exbVar2.f;
+            for (jq6 jq6Var2 = (jq6) exbVar.f; jq6Var2 != jq6Var; jq6Var2 = (jq6) jq6Var2.f) {
+                sb.append(((exb) jq6Var2).g);
+                jq6Var2.g();
             }
-            if (wx3.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new bx5(inputConnection, cx5Var);
+            exbVar.g = sb.toString();
         }
-        hed.f("editorInfo must be non-null");
-        return null;
+    }
+
+    public static void b(jq6 jq6Var, jq6 jq6Var2) {
+        exb exbVar = null;
+        exb exbVar2 = null;
+        int i = 0;
+        while (jq6Var != null) {
+            if (jq6Var instanceof exb) {
+                exbVar2 = (exb) jq6Var;
+                if (exbVar == null) {
+                    exbVar = exbVar2;
+                }
+                i = exbVar2.g.length() + i;
+            } else {
+                a(exbVar, exbVar2, i);
+                exbVar = null;
+                exbVar2 = null;
+                i = 0;
+            }
+            if (jq6Var == jq6Var2) {
+                break;
+            }
+            jq6Var = (jq6) jq6Var.f;
+        }
+        a(exbVar, exbVar2, i);
     }
 }

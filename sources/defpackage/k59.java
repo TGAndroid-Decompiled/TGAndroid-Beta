@@ -426,10 +426,10 @@ public final class k59 implements l59, ja9, atc, bk, ku5, w79, ltc, v79, jta, im
                     Uri uri2 = bebVar.c;
                     if (uri2 != null) {
                         String uri3 = uri2.toString();
-                        if (uri3 != null && xgf.a(uri3)[0] != -1) {
+                        if (uri3 != null && ygf.a(uri3)[0] != -1) {
                             uri = uri2;
                         } else {
-                            uri = xgf.d(uri.toString(), uri2.toString());
+                            uri = ygf.d(uri.toString(), uri2.toString());
                         }
                     }
                     debVar2.d = uri;

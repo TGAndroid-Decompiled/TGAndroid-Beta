@@ -67,7 +67,7 @@ public final class b56 implements Runnable {
                         w56Var.setSelected(false);
                         w56Var.setOnClickListener(new uf5(ga5Var, (byte) 19));
                         w56Var.setOnLongClickListener(new yt(y56Var, (byte) 5));
-                        y56Var.u1.a(w56Var, n6f.o(-1, 48));
+                        y56Var.u1.a(w56Var, o6f.o(-1, 48));
                         i++;
                     } else {
                         return;

@@ -21,7 +21,7 @@ public final class wv4 implements z84 {
     public wv4(UUID uuid) {
         UUID uuid2;
         uuid.getClass();
-        uaf.e("Use C.CLEARKEY_UUID instead", !x61.c.equals(uuid));
+        vaf.e("Use C.CLEARKEY_UUID instead", !x61.c.equals(uuid));
         this.a = uuid;
         MediaDrm mediaDrm = new MediaDrm((Build.VERSION.SDK_INT >= 27 || !uuid.equals(x61.d)) ? uuid : uuid2);
         this.b = mediaDrm;

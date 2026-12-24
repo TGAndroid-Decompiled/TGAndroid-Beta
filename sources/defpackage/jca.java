@@ -417,7 +417,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         int i2 = -1;
         View view = this.n0;
         if (view != null) {
-            float interpolation = a73.g.getInterpolation(t7f.a((((f * 800.0f) - 0.0f) / 120.0f) / 1.0f, 0.0f, 1.0f));
+            float interpolation = a73.g.getInterpolation(u7f.a((((f * 800.0f) - 0.0f) / 120.0f) / 1.0f, 0.0f, 1.0f));
             view.setAlpha(interpolation);
             view.setScaleX(interpolation);
             if (l()) {
@@ -429,7 +429,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         }
         i82 i82Var = this.o0;
         if (i82Var != null) {
-            float a = t7f.a((((f * 800.0f) - 30.0f) / 120.0f) / 1.0f, 0.0f, 1.0f);
+            float a = u7f.a((((f * 800.0f) - 30.0f) / 120.0f) / 1.0f, 0.0f, 1.0f);
             i82Var.setAlpha(a);
             i82Var.setScaleX(a);
             if (!l()) {
@@ -439,10 +439,10 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         }
         float f2 = 800.0f * f;
         float f3 = f2 - 40.0f;
-        float a2 = t7f.a(f3 / 700.0f, 0.0f, 1.0f);
-        float a3 = t7f.a((f2 - 80.0f) / 700.0f, 0.0f, 1.0f);
-        float a4 = t7f.a(f3 / 750.0f, 0.0f, 1.0f);
-        float a5 = t7f.a((f2 - 30.0f) / 120.0f, 0.0f, 1.0f);
+        float a2 = u7f.a(f3 / 700.0f, 0.0f, 1.0f);
+        float a3 = u7f.a((f2 - 80.0f) / 700.0f, 0.0f, 1.0f);
+        float a4 = u7f.a(f3 / 750.0f, 0.0f, 1.0f);
+        float a5 = u7f.a((f2 - 30.0f) / 120.0f, 0.0f, 1.0f);
         a73 a73Var = a73.h;
         float interpolation2 = a73Var.getInterpolation(a2);
         float interpolation3 = a73Var.getInterpolation(a3);

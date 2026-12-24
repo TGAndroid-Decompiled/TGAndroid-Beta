@@ -208,7 +208,7 @@ public final class oh0 {
     public final void l(FrameLayout frameLayout, View view, k0c k0cVar) {
         if (view != null) {
             bm.F2(view);
-            frameLayout.addView(view, n6f.e(-1, -2, 48));
+            frameLayout.addView(view, o6f.e(-1, -2, 48));
             boolean z = view instanceof dxa;
             sm0 sm0Var = this.c;
             if (z) {

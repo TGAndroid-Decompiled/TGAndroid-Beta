@@ -34,7 +34,7 @@ public final class jgc extends FrameLayout implements h0c {
         qgc qgcVar = this.d;
         boolean z2 = true;
         float C0 = qgcVar.C0(true);
-        float Y1 = bm.Y1(t7f.a(C0 / bm.O(24.0f), 0.0f, 1.0f), 0, bm.M(12.0f));
+        float Y1 = bm.Y1(u7f.a(C0 / bm.O(24.0f), 0.0f, 1.0f), 0, bm.M(12.0f));
         qgcVar.s1.setTranslationY(Math.max(bm.m, C0));
         if (C0 <= bm.m / 2.0f) {
             z = true;

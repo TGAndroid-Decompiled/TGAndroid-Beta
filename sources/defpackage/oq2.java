@@ -55,7 +55,7 @@ public final class oq2 extends FrameLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(52.0f) / 2);
-        addView(mf0Var, n6f.d(52, 52.0f, 51, 11.0f, 9.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(52, 52.0f, 51, 11.0f, 9.0f, 0.0f, 0.0f));
         gp2 gp2Var = new gp2(2131231991, 0);
         this.s = gp2Var;
         gp2Var.r = bm.M(2.0f);
@@ -67,8 +67,8 @@ public final class oq2 extends FrameLayout implements h0c {
         textView.setTextColor(-1);
         textView.setGravity(17);
         textView.setPadding(bm.M(1.0f), 0, bm.M(5.0f), 0);
-        frameLayout.addView(textView, n6f.e(-2, -1, 81));
-        addView(frameLayout, n6f.n(14.33f, 52, 48, 11, 48, 0, 0));
+        frameLayout.addView(textView, o6f.e(-2, -1, 81));
+        addView(frameLayout, o6f.n(14.33f, 52, 48, 11, 48, 0, 0));
         qm0 c = sm0Var.c(textView, null, false);
         vm0 vm0Var = new vm0(k0cVar);
         vm0Var.e = new sz((byte) 22);
@@ -95,7 +95,7 @@ public final class oq2 extends FrameLayout implements h0c {
         textView2.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, n6f.k(0.0f, 10.0f, 0.0f, 1.33f, -1, -2));
+        linearLayout.addView(textView2, o6f.k(0.0f, 10.0f, 0.0f, 1.33f, -1, -2));
         mf0 mf0Var2 = new mf0(context);
         this.e = mf0Var2;
         mf0Var2.setRoundRadius(bm.M(8.0f));
@@ -152,7 +152,7 @@ public final class oq2 extends FrameLayout implements h0c {
                 }
             }
         });
-        addView(mf0Var2, n6f.d(16, 16.0f, 51, 75.0f, 35.0f, 0.0f, 0.0f));
+        addView(mf0Var2, o6f.d(16, 16.0f, 51, 75.0f, 35.0f, 0.0f, 0.0f));
         TextView textView3 = new TextView(context);
         this.h = textView3;
         textView3.setTextSize(1, 13.0f);
@@ -211,7 +211,7 @@ public final class oq2 extends FrameLayout implements h0c {
                 }
             }
         });
-        TextView j = nu9.j(linearLayout, textView3, n6f.k(20.0f, 0.0f, 0.0f, 1.33f, -1, -2), context);
+        TextView j = nu9.j(linearLayout, textView3, o6f.k(20.0f, 0.0f, 0.0f, 1.33f, -1, -2), context);
         this.n = j;
         j.setTextSize(1, 13.0f);
         int M = bm.M(12.0f);
@@ -228,7 +228,7 @@ public final class oq2 extends FrameLayout implements h0c {
         spannableStringBuilder.append((CharSequence) wi6.M0(2131751855, null));
         j.setText(spannableStringBuilder);
         j.setVisibility(8);
-        linearLayout.addView(j, n6f.k(0.0f, 7.0f, 0.0f, 1.33f, -2, -2));
+        linearLayout.addView(j, o6f.k(0.0f, 7.0f, 0.0f, 1.33f, -2, -2));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         linearLayout2.setClipChildren(false);
@@ -301,7 +301,7 @@ public final class oq2 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout2.addView(l61Var, n6f.q(-2, 30, 0.0f, 16, 0, 0, 4, 0));
+        linearLayout2.addView(l61Var, o6f.q(-2, 30, 0.0f, 16, 0, 0, 4, 0));
         l61 l61Var2 = new l61(k0cVar, context, true);
         l61Var2.setUseWrapContent(true);
         l61Var2.setPadding(bm.M(15.0f), 0, bm.M(15.0f), 0);
@@ -360,9 +360,9 @@ public final class oq2 extends FrameLayout implements h0c {
                 }
             }
         });
-        linearLayout2.addView(l61Var2, n6f.q(-2, 30, 0.0f, 16, 4, 0, 0, 0));
-        linearLayout.addView(linearLayout2, n6f.t(-1, -2, 0, 0, 10, 0, 0));
-        addView(linearLayout, n6f.d(-1, -2.0f, 48, 75.0f, 0.0f, 0.0f, 13.0f));
+        linearLayout2.addView(l61Var2, o6f.q(-2, 30, 0.0f, 16, 4, 0, 0, 0));
+        linearLayout.addView(linearLayout2, o6f.t(-1, -2, 0, 0, 10, 0, 0));
+        addView(linearLayout, o6f.d(-1, -2.0f, 48, 75.0f, 0.0f, 0.0f, 13.0f));
         updateColors();
     }
 

@@ -1,17 +1,21 @@
 package defpackage;
-public final class ugf implements m08 {
-    public static final ugf a = new Object();
-
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            n08 n08Var = (n08) obj2;
-            throw null;
+public abstract class ugf {
+    public static final Object a(d5a d5aVar, d5a d5aVar2, ow4 ow4Var) {
+        Object hs2Var;
+        Object C;
+        try {
+            nkc.a(2, ow4Var);
+            hs2Var = ow4Var.invoke(d5aVar2, d5aVar);
+        } catch (Throwable th) {
+            hs2Var = new hs2(th, false);
         }
-        throw new ClassCastException();
+        j03 j03Var = j03.a;
+        if (hs2Var != j03Var && (C = d5aVar.C(hs2Var)) != ltd.b) {
+            if (!(C instanceof hs2)) {
+                return ltd.a(C);
+            }
+            throw ((hs2) C).a;
+        }
+        return j03Var;
     }
 }

@@ -57,9 +57,9 @@ public final class ok1 extends LinearLayout {
         this.e = frameLayout;
         frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         n.setWrapContent(true);
-        frameLayout.addView(n, n6f.e(-2, 48, 48));
-        kdVar.addView(frameLayout, n6f.e(-2, -2, 49));
-        addView(kk1Var, n6f.o(-1, -1));
+        frameLayout.addView(n, o6f.e(-2, 48, 48));
+        kdVar.addView(frameLayout, o6f.e(-2, -2, 49));
+        addView(kk1Var, o6f.o(-1, -1));
         c(1);
         c(0);
     }

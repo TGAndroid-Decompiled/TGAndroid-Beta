@@ -45,7 +45,7 @@ public final class pa1 extends FrameLayout {
         }
         d69Var.b0 = bm.M(f);
         d69Var.c0 = -bm.M(7.0f);
-        addView(d69Var, n6f.c(-1.0f, -1));
+        addView(d69Var, o6f.c(-1.0f, -1));
         sd0 sd0Var = new sd0(context, false);
         this.b = sd0Var;
         sd0Var.setAvatarsTextSize(bm.M(18.0f));
@@ -58,7 +58,7 @@ public final class pa1 extends FrameLayout {
         } else {
             i3 = 3;
         }
-        addView(sd0Var, n6f.d(72, -1.0f, i3, -2.0f, 0.0f, 0.0f, 0.0f));
+        addView(sd0Var, o6f.d(72, -1.0f, i3, -2.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         r1c.s(imageView, p0c.Rl, null, PorterDuff.Mode.SRC_IN);
@@ -74,7 +74,7 @@ public final class pa1 extends FrameLayout {
         } else {
             i4 = 5;
         }
-        addView(imageView, n6f.d(48, 48.0f, i4 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, i4 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
         yi2 yi2Var = new yi2(21, null, context);
         this.e = yi2Var;
         CheckBoxBase checkBoxBase = yi2Var.getCheckBoxBase();
@@ -86,6 +86,6 @@ public final class pa1 extends FrameLayout {
         yi2Var.b(-1, p0c.X5, p0c.e7);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(3);
-        addView(yi2Var, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
     }
 }

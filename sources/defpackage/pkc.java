@@ -9,7 +9,7 @@ import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-public class pkc extends ogf {
+public class pkc extends pgf {
     public static Class a = null;
     public static Constructor b = null;
     public static Method c = null;
@@ -60,12 +60,12 @@ public class pkc extends ogf {
         try {
             Object newInstance = b.newInstance(null);
             for (bs4 bs4Var : as4Var.a) {
-                File c2 = pgf.c(context);
+                File c2 = qgf.c(context);
                 if (c2 == null) {
                     return null;
                 }
                 try {
-                    if (pgf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
+                    if (qgf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
                         c2.delete();
                     }
                 } catch (RuntimeException unused) {

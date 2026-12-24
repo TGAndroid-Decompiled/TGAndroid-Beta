@@ -8,7 +8,7 @@ public final class ewa implements xo {
         if (obj == this) {
             return true;
         }
-        if ((obj instanceof ewa) && o9f.a(null, null) && o9f.a(null, null) && o9f.a(null, null) && o9f.a(null, null) && o9f.a(null, null)) {
+        if ((obj instanceof ewa) && p9f.a(null, null) && p9f.a(null, null) && p9f.a(null, null) && p9f.a(null, null) && p9f.a(null, null)) {
             return true;
         }
         return false;

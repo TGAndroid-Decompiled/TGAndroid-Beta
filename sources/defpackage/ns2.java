@@ -20,7 +20,7 @@ public final class ns2 {
         this.g = new HashSet();
         hashSet.add(kb9.a(cls));
         for (Class cls2 : clsArr) {
-            vaf.a(cls2, "Null interface");
+            waf.a(cls2, "Null interface");
             this.b.add(kb9.a(cls2));
         }
     }
@@ -75,7 +75,7 @@ public final class ns2 {
         this.g = new HashSet();
         hashSet.add(kb9Var);
         for (kb9 kb9Var2 : kb9VarArr) {
-            vaf.a(kb9Var2, "Null interface");
+            waf.a(kb9Var2, "Null interface");
         }
         Collections.addAll(this.b, kb9VarArr);
     }

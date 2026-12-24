@@ -77,7 +77,7 @@ public final class kva {
         if (i4 >= 29) {
             if (shortcutInfo.getLocusId() != null) {
                 LocusId locusId = shortcutInfo.getLocusId();
-                waf.a(locusId, "locusId cannot be null");
+                xaf.a(locusId, "locusId cannot be null");
                 String id = locusId.getId();
                 if (!TextUtils.isEmpty(id)) {
                     hl6Var = new hl6(id);

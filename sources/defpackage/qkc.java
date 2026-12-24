@@ -16,7 +16,7 @@ import java.nio.ByteBuffer;
 import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 import java.util.List;
-public final class qkc extends ogf {
+public final class qkc extends pgf {
     public static final Class a;
     public static final Constructor b;
     public static final Method c;
@@ -77,10 +77,10 @@ public final class qkc extends ogf {
         if (obj != null) {
             for (bs4 bs4Var : as4Var.a) {
                 int i2 = bs4Var.f;
-                File c2 = pgf.c(context);
+                File c2 = qgf.c(context);
                 if (c2 != null) {
                     try {
-                        if (pgf.a(c2, resources, i2)) {
+                        if (qgf.a(c2, resources, i2)) {
                             try {
                                 FileInputStream fileInputStream = new FileInputStream(c2);
                                 try {
@@ -127,7 +127,7 @@ public final class qkc extends ogf {
                     Uri uri = es4Var.a;
                     ByteBuffer byteBuffer = (ByteBuffer) nxaVar.get(uri);
                     if (byteBuffer == null) {
-                        byteBuffer = pgf.d(context, uri);
+                        byteBuffer = qgf.d(context, uri);
                         nxaVar.put(uri, byteBuffer);
                     }
                     if (byteBuffer == null || !f(obj, byteBuffer, es4Var.b, es4Var.c, es4Var.d)) {

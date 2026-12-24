@@ -9,7 +9,7 @@ public final class g90 {
             this.b = j;
             return;
         }
-        hed.f("Null status");
+        hed.e("Null status");
         throw null;
     }
 

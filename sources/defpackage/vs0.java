@@ -95,7 +95,7 @@ public final class vs0 extends e implements tw7 {
         mh0 mh0Var = new mh0(this, (byte) 12);
         WeakHashMap weakHashMap = cvc.a;
         uuc.i(k9aVar, mh0Var);
-        this.c.addView(this.d, n6f.c(-1.0f, -1));
+        this.c.addView(this.d, o6f.c(-1.0f, -1));
         this.fragmentView = this.c;
         oh0 baseSimpleGlass = getBaseSimpleGlass();
         baseSimpleGlass.k(this.c, this.simpleActionBar, getResourceProvider());
@@ -103,7 +103,7 @@ public final class vs0 extends e implements tw7 {
         this.simpleActionBar.setBackground(null);
         us0 us0Var = new us0(this, context, baseSimpleGlass);
         this.e = us0Var;
-        this.c.addView(us0Var, n6f.c(-1.0f, -1));
+        this.c.addView(us0Var, o6f.c(-1.0f, -1));
         qm0 qm0Var = this.e.a;
         qm0Var.q(v7e.m(getResourceProvider()));
         qm0Var.r(bm.M(6.0f));

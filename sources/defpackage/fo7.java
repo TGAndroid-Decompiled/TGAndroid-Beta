@@ -4,13 +4,13 @@ public final class fo7 extends Exception {
 
     public fo7(String str, Throwable th) {
         super(str, th);
-        raf.g(str, "Provided message must not be empty.");
+        saf.g(str, "Provided message must not be empty.");
         this.a = (byte) 13;
     }
 
     public fo7(String str, int i) {
         super(str);
-        raf.g(str, "Provided message must not be empty.");
+        saf.g(str, "Provided message must not be empty.");
         this.a = i;
     }
 }

@@ -7,7 +7,7 @@ public final class g79 extends bi0 {
     public final v93 i;
     public final e78 j;
     public final qu3 k;
-    public final klf l;
+    public final llf l;
     public final int m;
     public final is4 n;
     public boolean o = true;
@@ -18,12 +18,12 @@ public final class g79 extends bi0 {
     public ufc t;
     public p07 u;
 
-    public g79(p07 p07Var, v93 v93Var, e78 e78Var, qu3 qu3Var, klf klfVar, int i, is4 is4Var) {
+    public g79(p07 p07Var, v93 v93Var, e78 e78Var, qu3 qu3Var, llf llfVar, int i, is4 is4Var) {
         this.u = p07Var;
         this.i = v93Var;
         this.j = e78Var;
         this.k = qu3Var;
-        this.l = klfVar;
+        this.l = llfVar;
         this.m = i;
         this.n = is4Var;
     }

@@ -93,7 +93,7 @@ public class ctc implements oq8, usc, pk, tw7 {
         this.m0 = new ArrayList();
         this.e0 = z2;
         this.h = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
-        eg3 eg3Var = new eg3(a.b, new qof((byte) 13));
+        eg3 eg3Var = new eg3(a.b, new rof((byte) 13));
         this.f = eg3Var;
         if (z2) {
             zf3 zf3Var = eg3Var.f;
@@ -559,14 +559,14 @@ public class ctc implements oq8, usc, pk, tw7 {
             }
             gf3Var.c = true;
             b94 b94Var = new b94(a.b);
-            uaf.p(!b94Var.A);
+            vaf.p(!b94Var.A);
             b94Var.c = new ze3(gf3Var, (byte) 3);
             eg3 eg3Var = this.f;
-            uaf.p(!b94Var.A);
+            vaf.p(!b94Var.A);
             eg3Var.getClass();
             b94Var.e = new ze3(eg3Var, (byte) 2);
             b94Var.b(we3Var);
-            uaf.p(!b94Var.A);
+            vaf.p(!b94Var.A);
             b94Var.C = false;
             o94 a = b94Var.a();
             this.d = a;
@@ -604,11 +604,11 @@ public class ctc implements oq8, usc, pk, tw7 {
         if (this.y && this.e == null) {
             b94 b94Var2 = new b94(a.b);
             eg3 eg3Var2 = this.f;
-            uaf.p(!b94Var2.A);
+            vaf.p(!b94Var2.A);
             eg3Var2.getClass();
             b94Var2.e = new ze3(eg3Var2, (byte) 2);
             b94Var2.b(we3Var);
-            uaf.p(!b94Var2.A);
+            vaf.p(!b94Var2.A);
             b94Var2.C = false;
             o94 a2 = b94Var2.a();
             this.e = a2;
@@ -1058,7 +1058,7 @@ public class ctc implements oq8, usc, pk, tw7 {
         } else {
             z = true;
         }
-        uaf.p(z);
+        vaf.p(z);
         if (uri != null) {
             if (g07Var.a != null) {
                 h07Var = new h07(g07Var);
@@ -1076,7 +1076,7 @@ public class ctc implements oq8, usc, pk, tw7 {
             f12 f12Var = new f12(this, j, (byte) 16);
             e78 e78Var = new e78(new td3(), (byte) 24);
             Object obj = new Object();
-            klf klfVar = new klf((byte) 17);
+            llf llfVar = new llf((byte) 17);
             p07Var.b.getClass();
             p07Var.b.getClass();
             h07 h07Var2 = p07Var.b.c;
@@ -1093,7 +1093,7 @@ public class ctc implements oq8, usc, pk, tw7 {
                 }
                 qu3Var2 = qu3Var;
             }
-            return new g79(p07Var, f12Var, e78Var, qu3Var2, klfVar, 1048576, null);
+            return new g79(p07Var, f12Var, e78Var, qu3Var2, llfVar, 1048576, null);
         }
         str.getClass();
         if (!str.equals("hls")) {
@@ -1113,7 +1113,7 @@ public class ctc implements oq8, usc, pk, tw7 {
                     public final v93 b;
                     public final b57 c;
                     public final mo7 d;
-                    public final klf e;
+                    public final llf e;
                     public final short f;
                     public final int g;
 
@@ -1122,7 +1122,7 @@ public class ctc implements oq8, usc, pk, tw7 {
                         this.a = a57Var;
                         this.b = extendedDefaultDataSourceFactory;
                         this.c = new b57();
-                        this.e = new klf((byte) 17);
+                        this.e = new llf((byte) 17);
                         this.f = (short) 30000;
                         this.g = 5000000;
                         this.d = new mo7((byte) 17);
@@ -1174,9 +1174,9 @@ public class ctc implements oq8, usc, pk, tw7 {
                 public yd3 b;
                 public gxf c;
                 public final b57 i = new b57();
-                public final kif f = new kif((byte) 17);
+                public final lif f = new lif((byte) 17);
                 public final tc3 g = de3.N;
-                public final klf j = new klf((byte) 17);
+                public final llf j = new llf((byte) 17);
                 public final mo7 h = new mo7((byte) 17);
                 public final boolean l = true;
                 public final long m = -9223372036854775807L;
@@ -1234,8 +1234,8 @@ public class ctc implements oq8, usc, pk, tw7 {
                     qu3 G = this.i.G(p07Var2);
                     this.g.getClass();
                     mnd mndVar = this.a;
-                    klf klfVar2 = this.j;
-                    return new do5(p07Var2, mndVar, yd3Var3, this.h, G, klfVar2, new de3(mndVar, klfVar2, ko5Var), this.m, this.k, this.l ? 1 : 0);
+                    llf llfVar2 = this.j;
+                    return new do5(p07Var2, mndVar, yd3Var3, this.h, G, llfVar2, new de3(mndVar, llfVar2, ko5Var), this.m, this.k, this.l ? 1 : 0);
                 }
             };
             this.b0 = r12;

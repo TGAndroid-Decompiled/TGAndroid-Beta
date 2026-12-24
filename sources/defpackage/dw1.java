@@ -19,7 +19,7 @@ public final class dw1 extends FrameLayout {
             s03 s03Var = new s03(getContext(), this.a);
             this.c = s03Var;
             s03Var.setReverse(this.d);
-            addView(this.c, n6f.e(-1, 28, 48));
+            addView(this.c, o6f.e(-1, 28, 48));
         }
         this.c.a.c(i, z);
     }
@@ -42,7 +42,7 @@ public final class dw1 extends FrameLayout {
             cw1Var.d = imageView;
             imageView.setBackground(cw1Var.e);
             cw1Var.d.setVisibility(8);
-            cw1Var.addView(cw1Var.d, n6f.e(46, 46, 17));
+            cw1Var.addView(cw1Var.d, o6f.e(46, 46, 17));
         }
         mn0 mn0Var = cw1Var.a;
         if (!mn0Var.f && mn0Var.e == 0.0f) {

@@ -15,8 +15,8 @@ public final class sjd extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = ucf.r(parcel, 20293);
-        ucf.h(parcel, 1, this.a);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.h(parcel, 1, this.a);
+        vcf.s(parcel, r);
     }
 }

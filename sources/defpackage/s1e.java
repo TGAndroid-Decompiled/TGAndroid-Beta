@@ -34,7 +34,7 @@ public abstract class s1e extends oid implements Set, j$.util.Set {
                             }
                         }
                     } else {
-                        hed.f(nu9.k(i5, "at index "));
+                        hed.e(nu9.k(i5, "at index "));
                         return null;
                     }
                 }
@@ -121,6 +121,6 @@ public abstract class s1e extends oid implements Set, j$.util.Set {
 
     @Override
     public int hashCode() {
-        return lkf.a(this);
+        return mkf.a(this);
     }
 }

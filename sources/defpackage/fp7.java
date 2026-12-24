@@ -38,10 +38,10 @@ public final class fp7 implements nn7 {
     }
 
     public final int hashCode() {
-        int b = l7f.b(this.b);
-        int b2 = l7f.b(this.c);
-        int b3 = l7f.b(this.d);
-        return l7f.b(this.e) + ((b3 + ((b2 + ((b + ((l7f.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+        int b = m7f.b(this.b);
+        int b2 = m7f.b(this.c);
+        int b3 = m7f.b(this.d);
+        return m7f.b(this.e) + ((b3 + ((b2 + ((b + ((m7f.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
     }
 
     public final String toString() {

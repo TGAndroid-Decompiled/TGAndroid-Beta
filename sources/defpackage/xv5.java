@@ -22,7 +22,7 @@ public abstract class xv5 extends fv5 implements Set, j$.util.Set {
         if (max >= 1073741824) {
             z = false;
         }
-        uaf.e("collection too large", z);
+        vaf.e("collection too large", z);
         return 1073741824;
     }
 
@@ -55,7 +55,7 @@ public abstract class xv5 extends fv5 implements Set, j$.util.Set {
                             }
                         }
                     } else {
-                        hed.f(nu9.k(i5, "at index "));
+                        hed.e(nu9.k(i5, "at index "));
                         return null;
                     }
                 }
@@ -99,7 +99,7 @@ public abstract class xv5 extends fv5 implements Set, j$.util.Set {
         } else {
             z = false;
         }
-        uaf.e("the total number of elements must fit in an int", z);
+        vaf.e("the total number of elements must fit in an int", z);
         int length = objArr.length + 6;
         Object[] objArr2 = new Object[length];
         objArr2[0] = obj;
@@ -131,12 +131,12 @@ public abstract class xv5 extends fv5 implements Set, j$.util.Set {
         if ((obj instanceof xv5) && (this instanceof nk9) && (((xv5) obj) instanceof nk9) && ((nk9) this).e != obj.hashCode()) {
             return false;
         }
-        return jdf.a(this, obj);
+        return kdf.a(this, obj);
     }
 
     @Override
     public int hashCode() {
-        return jdf.c(this);
+        return kdf.c(this);
     }
 
     public lv5 r() {

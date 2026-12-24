@@ -80,20 +80,20 @@ public abstract class g91 extends FrameLayout implements h0c, vs7 {
         } else {
             f = 0.0f;
         }
-        addView(ei9Var, n6f.d(-1, -1.0f, 48, 0.0f, f, 0.0f, 0.0f));
+        addView(ei9Var, o6f.d(-1, -1.0f, 48, 0.0f, f, 0.0f, 0.0f));
         nwc n = ei9Var.n(x45Var != null ? -2 : 3, true);
         this.d = n;
-        frameLayout.addView(n, n6f.c(48.0f, -1));
+        frameLayout.addView(n, o6f.c(48.0f, -1));
         if (x45Var != null) {
             frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         }
-        addView(frameLayout, n6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        addView(frameLayout, o6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         ei9Var.setAdapter(new q81(this, context, x45Var, eVar, bwaVar));
         LinearLayout linearLayout = new LinearLayout(context);
         r1c.h(p0c.X5, null, linearLayout);
         linearLayout.setAlpha(0.0f);
         linearLayout.setClickable(true);
-        addView(linearLayout, n6f.c(48.0f, -1));
+        addView(linearLayout, o6f.c(48.0f, -1));
         bm.X3(linearLayout, false, 1.0f, true, false);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -135,7 +135,7 @@ public abstract class g91 extends FrameLayout implements h0c, vs7 {
         joVar.setTextSize(bm.M(18.0f));
         joVar.setTypeface(bm.o());
         r1c.U(joVar, i2, null);
-        linearLayout.addView(joVar, n6f.m(1.0f, 0, -1, 18, 0, 0));
+        linearLayout.addView(joVar, o6f.m(1.0f, 0, -1, 18, 0, 0));
         this.b.add(joVar);
         t7 t7Var = new t7(context, null, p0c.v0(null, i3, false), p0c.v0(null, i2, false), false, null);
         t7Var.setIcon(2131232106);

@@ -94,7 +94,7 @@ public final class hq extends EditText implements d28, b6c {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return wef.d(super.getCustomSelectionActionModeCallback());
+        return xef.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
@@ -151,7 +151,7 @@ public final class hq extends EditText implements d28, b6c {
         m5e.a(editorInfo, onCreateInputConnection, this);
         if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = cvc.g(this)) != null) {
             wx3.b(editorInfo, g);
-            onCreateInputConnection = j4f.a(onCreateInputConnection, editorInfo, new c45(this, (byte) 13));
+            onCreateInputConnection = k4f.a(onCreateInputConnection, editorInfo, new c45(this, (byte) 13));
         }
         return this.e.D(onCreateInputConnection, editorInfo);
     }
@@ -260,7 +260,7 @@ public final class hq extends EditText implements d28, b6c {
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(wef.e(callback, this));
+        super.setCustomSelectionActionModeCallback(xef.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {

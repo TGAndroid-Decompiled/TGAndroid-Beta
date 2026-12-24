@@ -18,7 +18,7 @@ public final class sid extends rid {
 
     @Override
     public final Object get(int i) {
-        dif.a(i, 0);
+        eif.a(i, 0);
         Object obj = this.r[i];
         Objects.requireNonNull(obj);
         return obj;

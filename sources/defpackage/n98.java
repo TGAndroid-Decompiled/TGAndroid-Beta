@@ -95,7 +95,7 @@ public class n98 extends FrameLayout implements tw7 {
         k9a k9aVar = new k9a(this, context);
         this.w = k9aVar;
         k9aVar.setWillNotDraw(false);
-        addView(k9aVar, n6f.c(-1.0f, -1));
+        addView(k9aVar, o6f.c(-1.0f, -1));
         sm0Var.h = new rwc(k9aVar);
         sm0Var.i = k9aVar;
         sm0Var.g = oj9Var;
@@ -103,10 +103,10 @@ public class n98 extends FrameLayout implements tw7 {
         this.N = imageView;
         imageView.f(2131624116, 58, 58, null);
         imageView.setAutoRepeat(false);
-        addView((View) imageView, n6f.e(58, 58, 51));
+        addView((View) imageView, o6f.e(58, 58, 51));
         FrameLayout frameLayout = new FrameLayout(context);
         this.h = frameLayout;
-        k9aVar.addView(frameLayout, n6f.c(-1.0f, -1));
+        k9aVar.addView(frameLayout, o6f.c(-1.0f, -1));
         TextView textView = new TextView(context);
         this.x = textView;
         textView.setTextColor(-1);
@@ -114,16 +114,16 @@ public class n98 extends FrameLayout implements tw7 {
         textView.setGravity(1);
         textView.setTypeface(bm.o());
         textView.setAlpha(0.0f);
-        TextView m = vu8.m(frameLayout, textView, n6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 128.0f), context);
+        TextView m = vu8.m(frameLayout, textView, o6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 128.0f), context);
         this.y = m;
         m.setTextColor(-1);
         m.setTextSize(1, 15.0f);
         m.setGravity(1);
         m.setVisibility(4);
-        k9aVar.addView(m, n6f.e(-2, -2, 17));
+        k9aVar.addView(m, o6f.e(-2, -2, 17));
         i98 i98Var = new i98(this, context);
         this.s = i98Var;
-        frameLayout.addView(i98Var, n6f.d(-1, -2.0f, 81, 70.0f, 0.0f, 70.0f, 46.0f));
+        frameLayout.addView(i98Var, o6f.d(-1, -2.0f, 81, 70.0f, 0.0f, 70.0f, 46.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.r = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 36.0f);
@@ -137,7 +137,7 @@ public class n98 extends FrameLayout implements tw7 {
         editTextBoldCursor.setBackgroundDrawable(null);
         editTextBoldCursor.setCursorColor(-1);
         editTextBoldCursor.setCursorSize(bm.M(32.0f));
-        frameLayout.addView(editTextBoldCursor, n6f.d(-1, -2.0f, 81, 70.0f, 0.0f, 70.0f, 0.0f));
+        frameLayout.addView(editTextBoldCursor, o6f.d(-1, -2.0f, 81, 70.0f, 0.0f, 70.0f, 0.0f));
         editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 18));
         editTextBoldCursor.addTextChangedListener(new fn6(this, (byte) 7));
         editTextBoldCursor.setCustomSelectionActionModeCallback(new z88((byte) 1));
@@ -147,7 +147,7 @@ public class n98 extends FrameLayout implements tw7 {
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView2.setScaleType(scaleType);
         imageView2.setBackgroundResource(2131230884);
-        frameLayout.addView(imageView2, n6f.d(60, 60.0f, 85, 0.0f, 0.0f, 10.0f, 4.0f));
+        frameLayout.addView(imageView2, o6f.d(60, 60.0f, 85, 0.0f, 0.0f, 10.0f, 4.0f));
         imageView2.setContentDescription(wi6.M0(2131751310, null));
         imageView2.setOnClickListener(new View.OnClickListener(this) {
             public final n98 b;
@@ -458,7 +458,7 @@ public class n98 extends FrameLayout implements tw7 {
         imageView3.setImageResource(2131231197);
         imageView3.setScaleType(scaleType);
         imageView3.setBackgroundResource(2131230884);
-        frameLayout.addView(imageView3, n6f.d(60, 60.0f, 83, 10.0f, 0.0f, 0.0f, 4.0f));
+        frameLayout.addView(imageView3, o6f.d(60, 60.0f, 83, 10.0f, 0.0f, 0.0f, 4.0f));
         imageView3.setContentDescription(wi6.M0(2131754877, null));
         imageView3.setOnClickListener(new View.OnClickListener(this) {
             public final n98 b;
@@ -767,36 +767,36 @@ public class n98 extends FrameLayout implements tw7 {
         View view = new View(context);
         this.G = view;
         view.setBackgroundColor(822083583);
-        frameLayout.addView(view, n6f.a(-1.0f, 1.0f / bm.p, 87));
+        frameLayout.addView(view, o6f.a(-1.0f, 1.0f / bm.p, 87));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.d = frameLayout2;
         frameLayout2.setClipChildren(false);
-        k9aVar.addView(frameLayout2, n6f.e(-1, -1, 51));
+        k9aVar.addView(frameLayout2, o6f.e(-1, -1, 51));
         b6 b6Var = new b6(context, (byte) 22);
         this.e = b6Var;
         b6Var.setClipChildren(false);
-        frameLayout2.addView(b6Var, n6f.e(-2, -2, 17));
+        frameLayout2.addView(b6Var, o6f.e(-2, -2, 17));
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.b = frameLayout3;
-        b6Var.addView(frameLayout3, n6f.e(-2, -2, 49));
+        b6Var.addView(frameLayout3, o6f.e(-2, -2, 49));
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
         textView2.setTypeface(bm.o());
         textView2.setTextColor(-1);
         textView2.setText(M0);
-        TextView m2 = vu8.m(frameLayout3, textView2, n6f.d(-2, -2.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f), context);
+        TextView m2 = vu8.m(frameLayout3, textView2, o6f.d(-2, -2.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f), context);
         this.c = m2;
         m2.setTextSize(1, 14.0f);
         m2.setTextColor(-1);
         m2.setText((CharSequence) null);
-        frameLayout3.addView(m2, n6f.d(-2, -2.0f, 49, 0.0f, 23.0f, 0.0f, 0.0f));
+        frameLayout3.addView(m2, o6f.d(-2, -2.0f, 49, 0.0f, 23.0f, 0.0f, 0.0f));
         this.f = new ArrayList(10);
         while (true) {
             if (i2 >= 12) {
                 break;
             }
             k98 k98Var = new k98(context);
-            bdf.b(k98Var, 0.15f, 1.5f);
+            cdf.b(k98Var, 0.15f, 1.5f);
             k98Var.setTag(Integer.valueOf(i2));
             int[] iArr = j0;
             if (i2 == 11) {
@@ -1149,7 +1149,7 @@ public class n98 extends FrameLayout implements tw7 {
             i2++;
         }
         for (i = 11; i >= 0; i--) {
-            this.e.addView((FrameLayout) this.f.get(i), n6f.e(60, 60, 51));
+            this.e.addView((FrameLayout) this.f.get(i), o6f.e(60, 60, 51));
         }
         c();
     }

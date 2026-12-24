@@ -280,7 +280,7 @@ public final class he8 extends FrameLayout {
             }
         });
         yd8Var.l(new be8(this, i));
-        addView(yd8Var, n6f.c(-1.0f, -1));
+        addView(yd8Var, o6f.c(-1.0f, -1));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("l");
         spannableStringBuilder.setSpan(new gp2(2131232256, 0), 0, 1, 33);
         if (oe8Var.a) {
@@ -305,7 +305,7 @@ public final class he8 extends FrameLayout {
         ym0Var.b(-bm.M(24.0f), true);
         ym0Var.H = 220;
         view.setBackground(ym0Var);
-        addView(view, n6f.e(-1, 72, 55));
+        addView(view, o6f.e(-1, 72, 55));
         if (i == 0) {
             this.a = new me8(oe8.z0(oe8Var), 0L, oe8.b0(oe8Var), getContext());
             j(false);
@@ -315,7 +315,7 @@ public final class he8 extends FrameLayout {
             ym0 ym0Var2 = new ym0(sm0Var.c(view2, null, false));
             ym0Var2.b(-bm.M(16.0f), false);
             view2.setBackground(ym0Var2);
-            addView(view2, n6f.e(-1, 16, 55));
+            addView(view2, o6f.e(-1, 16, 55));
             ce8 ce8Var = new ce8(getContext(), oe8.c0(oe8Var), 3, 0L, oe8.d0(oe8Var));
             this.w = ce8Var;
             ce8Var.setImportantForAccessibility(4);
@@ -323,7 +323,7 @@ public final class he8 extends FrameLayout {
             ce8Var.setClipToOutline(true);
             sj sjVar = svc.a;
             ce8Var.setOutlineProvider(new qvc(0, bm.M(16.0f)));
-            addView(ce8Var, n6f.d(-1, -2.0f, 55, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(ce8Var, o6f.d(-1, -2.0f, 55, 12.0f, 0.0f, 12.0f, 0.0f));
         }
         ne8 ne8Var = new ne8(getContext(), oe8.e0(oe8Var));
         this.F = ne8Var;
@@ -340,10 +340,10 @@ public final class he8 extends FrameLayout {
         ne8Var.H = c;
         ne8Var.G = new xd8(this, (byte) 0);
         ne8Var.setVisibility(4);
-        addView(ne8Var, n6f.d(-1, 36.0f, 55, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(ne8Var, o6f.d(-1, 36.0f, 55, 12.0f, 0.0f, 12.0f, 0.0f));
         View view3 = this.a;
         if (view3 != null) {
-            addView(view3, n6f.e(-1, -2, 55));
+            addView(view3, o6f.e(-1, -2, 55));
         }
         g();
         k();

@@ -82,7 +82,7 @@ public abstract class st extends x5e {
                 ArrayList arrayList = new ArrayList(jArr.length);
                 int length2 = jArr.length;
                 while (i < length2) {
-                    i = odf.c(i, 1, jArr[i], arrayList);
+                    i = pdf.c(i, 1, jArr[i], arrayList);
                 }
                 return arrayList;
             }

@@ -1,60 +1,64 @@
 package defpackage;
-public final class rnf extends xxf {
-    private static final rnf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        ?? xxfVar = new xxf();
-        zzb = xxfVar;
-        xxf.e(rnf.class, xxfVar);
-    }
-
-    public static pnf l() {
-        return (pnf) zzb.j();
-    }
-
-    public static void m(rnf rnfVar, int i) {
-        rnfVar.zzd |= 2;
-        rnfVar.zzf = i;
-    }
-
-    public static void n(rnf rnfVar, int i) {
-        rnfVar.zzd |= 4;
-        rnfVar.zzg = i;
-    }
-
-    public static void o(rnf rnfVar, int i) {
-        rnfVar.zzd |= 8;
-        rnfVar.zzh = i;
-    }
-
-    public static void p(rnf rnfVar, int i) {
-        rnfVar.zze = i - 1;
-        rnfVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new wxf(zzb);
-                }
-                return new xxf();
+public abstract class rnf {
+    public ruf a(xuf xufVar) {
+        ruf rufVar;
+        ruf rufVar2 = ruf.d;
+        synchronized (xufVar) {
+            rufVar = xufVar.b;
+            if (rufVar != rufVar2) {
+                xufVar.b = rufVar2;
             }
-            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", nm5.x, "zzf", "zzg", "zzh"});
         }
-        return (byte) 1;
+        return rufVar;
+    }
+
+    public vuf b(xuf xufVar) {
+        vuf vufVar;
+        vuf vufVar2 = vuf.c;
+        synchronized (xufVar) {
+            vufVar = xufVar.c;
+            if (vufVar != vufVar2) {
+                xufVar.c = vufVar2;
+            }
+        }
+        return vufVar;
+    }
+
+    public void c(vuf vufVar, vuf vufVar2) {
+        vufVar.b = vufVar2;
+    }
+
+    public void d(vuf vufVar, Thread thread) {
+        vufVar.a = thread;
+    }
+
+    public boolean e(xuf xufVar, ruf rufVar, ruf rufVar2) {
+        synchronized (xufVar) {
+            if (xufVar.b == rufVar) {
+                xufVar.b = rufVar2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean f(xuf xufVar, Object obj, Object obj2) {
+        synchronized (xufVar) {
+            if (xufVar.a == obj) {
+                xufVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean g(xuf xufVar, vuf vufVar, vuf vufVar2) {
+        synchronized (xufVar) {
+            if (xufVar.c == vufVar) {
+                xufVar.c = vufVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

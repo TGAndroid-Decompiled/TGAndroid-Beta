@@ -21,7 +21,7 @@ public abstract class c65 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.c(-1.0f, -1));
+        addView(linearLayout, o6f.c(-1.0f, -1));
     }
 
     public void setLensVisibility(float f) {

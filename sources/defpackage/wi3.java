@@ -93,7 +93,7 @@ public final class wi3 extends FrameLayout {
             if (!z) {
                 f3 = this.f;
             }
-            d = n6f.d(-1, -1.0f, i4, f2, 0.0f, f3, 0.0f);
+            d = o6f.d(-1, -1.0f, i4, f2, 0.0f, f3, 0.0f);
         } else {
             if (z) {
                 i = 5;
@@ -109,7 +109,7 @@ public final class wi3 extends FrameLayout {
             if (z) {
                 f3 = this.f;
             }
-            d = n6f.d(-1, -1.0f, i5, f, 0.0f, f3, 0.0f);
+            d = o6f.d(-1, -1.0f, i5, f, 0.0f, f3, 0.0f);
         }
         textView.setLayoutParams(d);
         RadioButton radioButton = this.d;
@@ -119,12 +119,12 @@ public final class wi3 extends FrameLayout {
             if (z2) {
                 i3 = 5;
             }
-            d2 = n6f.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+            d2 = o6f.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
         } else {
             if (!z2) {
                 i3 = 5;
             }
-            d2 = n6f.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+            d2 = o6f.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
         }
         radioButton.setLayoutParams(d2);
     }

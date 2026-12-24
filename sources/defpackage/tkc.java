@@ -11,7 +11,7 @@ import android.os.ParcelFileDescriptor;
 import android.util.Log;
 import java.io.IOException;
 import java.util.List;
-public final class tkc extends ogf {
+public final class tkc extends pgf {
     public static Font f(FontFamily fontFamily, int i) {
         int i2;
         int i3;

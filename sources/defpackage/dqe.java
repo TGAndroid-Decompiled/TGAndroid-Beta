@@ -7,7 +7,7 @@ public final class dqe extends oqe {
     @Override
     public final void a(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        ujf.b(0, i, bArr.length);
+        vjf.b(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
             rpe rpeVar = this.a;

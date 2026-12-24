@@ -19,13 +19,13 @@ public final class klb extends LinearLayout {
         } else {
             i = 13;
         }
-        addView(textView, n6f.t(-1, -2, 55, 27, 16, 27, i));
+        addView(textView, o6f.t(-1, -2, 55, 27, 16, 27, i));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.k5, k0cVar);
         textView2.setTextSize(1, 14.0f);
         if (z) {
-            addView(textView2, n6f.t(-1, -2, 55, 27, 0, 27, 13));
+            addView(textView2, o6f.t(-1, -2, 55, 27, 0, 27, 13));
         }
     }
 }

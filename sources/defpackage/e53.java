@@ -80,7 +80,7 @@ public final class e53 extends g53 {
                     String optString = jSONObject.optString("rpId", "");
                     optString.getClass();
                     if (optString.length() != 0) {
-                        pi0Var2 = new pi0(true, obf.a(jSONObject), optString);
+                        pi0Var2 = new pi0(true, pbf.a(jSONObject), optString);
                     } else {
                         throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
                     }
@@ -93,7 +93,7 @@ public final class e53 extends g53 {
         } else {
             z = false;
         }
-        umd a = e4f.a(context);
+        umd a = f4f.a(context);
         new ni0(false, null, null, true, null, null, false);
         ri0 ri0Var = new ri0(qi0Var, ni0Var, a.l, false, 0, pi0Var2, oi0Var2, z);
         kwb b = lwb.b();

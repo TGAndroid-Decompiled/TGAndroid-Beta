@@ -99,10 +99,10 @@ public final class ci1 extends FrameLayout {
         textView2.setTag(Integer.valueOf(i3));
         textView2.setText(wi6.M0(2131748445, null));
         textView2.setGravity(1);
-        this.I.addView((View) imageView, n6f.t(120, 120, 1, 0, 0, 0, 20));
-        this.I.addView(textView, n6f.t(-2, -2, 1, 0, 0, 0, 10));
-        this.I.addView(textView2, n6f.r(-2, -2, 1));
-        addView(this.I, n6f.d(240, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        this.I.addView((View) imageView, o6f.t(120, 120, 1, 0, 0, 0, 20));
+        this.I.addView(textView, o6f.t(-2, -2, 1, 0, 0, 0, 10));
+        this.I.addView(textView2, o6f.r(-2, -2, 1));
+        addView(this.I, o6f.d(240, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         this.I.setAlpha(0.0f);
         this.I.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
         a9b.v(i, false).s();

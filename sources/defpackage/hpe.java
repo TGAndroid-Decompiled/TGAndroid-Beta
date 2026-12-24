@@ -19,7 +19,7 @@ public final class hpe extends it2 {
 
     @Override
     public final void d() {
-        raf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
+        saf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
         if (this.d == null) {
             this.f.getClass();
             ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
@@ -30,7 +30,7 @@ public final class hpe extends it2 {
 
     @Override
     public final void e() {
-        raf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
+        saf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
         ThickLanguageIdentifier thickLanguageIdentifier = this.d;
         if (thickLanguageIdentifier != null) {
             thickLanguageIdentifier.c();
@@ -45,7 +45,7 @@ public final class hpe extends it2 {
         }
         if (!str.isEmpty()) {
             ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-            raf.h(thickLanguageIdentifier);
+            saf.h(thickLanguageIdentifier);
             ArrayList a = thickLanguageIdentifier.a(str);
             int size = a.size();
             int i = 0;

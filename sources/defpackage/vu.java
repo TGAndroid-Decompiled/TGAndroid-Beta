@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class vu extends tef {
+public final class vu extends uef {
     public final byte a;
     public final o b;
 

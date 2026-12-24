@@ -51,15 +51,15 @@ public class m99 extends ry0 {
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setBackgroundColor(-1);
         l99 l99Var = new l99(this, context, j51Var);
-        l99Var.addView(j51Var, n6f.c(-1.0f, -1));
-        l99Var.addView((View) imageView, n6f.e(60, 60, 17));
-        linearLayout.addView(l99Var, n6f.t(220, 220, 1, 30, 0, 30, 0));
+        l99Var.addView(j51Var, o6f.c(-1.0f, -1));
+        l99Var.addView((View) imageView, o6f.e(60, 60, 17));
+        linearLayout.addView(l99Var, o6f.t(220, 220, 1, 30, 0, 30, 0));
         TextView textView = new TextView(context);
         this.i1 = textView;
         textView.setTextSize(1, 14.0f);
         textView.setText(str3);
         textView.setGravity(1);
-        linearLayout.addView(textView, n6f.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
+        linearLayout.addView(textView, o6f.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
         TextView textView2 = new TextView(context);
         this.j1 = textView2;
         textView2.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
@@ -68,7 +68,7 @@ public class m99 extends ry0 {
         textView2.setTypeface(bm.o());
         textView2.setText(wi6.M0(2131745032, null));
         textView2.setOnClickListener(new b09(this, context, (byte) 4));
-        linearLayout.addView(textView2, n6f.t(-1, 48, 80, 16, 15, 16, 3));
+        linearLayout.addView(textView2, o6f.t(-1, 48, 80, 16, 15, 16, 3));
         if (z) {
             TextView textView3 = new TextView(context);
             this.k1 = textView3;
@@ -77,7 +77,7 @@ public class m99 extends ry0 {
             textView3.setTextSize(1, 14.0f);
             textView3.setText(wi6.M0(2131745042, null));
             textView3.setOnClickListener(new b09(str2, context, (byte) 5));
-            linearLayout.addView(textView3, n6f.t(-1, 48, 80, 16, 3, 16, 16));
+            linearLayout.addView(textView3, o6f.t(-1, 48, 80, 16, 3, 16, 16));
         }
         updateColors();
         ScrollView scrollView = new ScrollView(context);

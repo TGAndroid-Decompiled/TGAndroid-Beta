@@ -32,7 +32,7 @@ public final class uo2 extends View {
 
     public final void b(float f) {
         float M = bm.M(6.0f);
-        float a = t7f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float a = u7f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         this.c = a;
         dp2 dp2Var = this.d;
         dp2Var.A0(fp2.p(dp2Var.l1, (int) (a * 255.0f)), 1);

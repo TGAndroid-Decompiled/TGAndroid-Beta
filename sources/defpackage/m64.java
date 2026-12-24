@@ -6,7 +6,7 @@ public final class m64 {
         if (str != null) {
             this.a = str;
         } else {
-            hed.f("name is null");
+            hed.e("name is null");
             throw null;
         }
     }

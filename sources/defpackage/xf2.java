@@ -866,7 +866,7 @@ public class xf2 extends e implements tw7 {
             i = 1;
         }
         cvVar3.setVerticalScrollbarPosition(i);
-        j91Var.addView(this.b, n6f.c(-1.0f, -1));
+        j91Var.addView(this.b, o6f.c(-1.0f, -1));
         this.b.z1();
         this.b.setOnScrollListener(new y(this, (byte) 25));
         this.b.setSectionsDrawBackground(true);
@@ -1176,10 +1176,10 @@ public class xf2 extends e implements tw7 {
                     } else {
                         nu9.r("EditAdminTransferAlertText", null, 2131751257, new Object[]{moc.k(user, true)}, textView);
                     }
-                    linearLayout.addView(textView, n6f.o(-1, -2));
+                    linearLayout.addView(textView, o6f.o(-1, -2));
                     LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
                     linearLayout2.setOrientation(0);
-                    linearLayout.addView(linearLayout2, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                    linearLayout.addView(linearLayout2, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                     ImageView imageView = new ImageView(getParentActivity());
                     imageView.setImageResource(2131231632);
                     if (wi6.a0) {
@@ -1207,15 +1207,15 @@ public class xf2 extends e implements tw7 {
                     textView2.setGravity(i3 | 48);
                     textView2.setText(bm.W2(wi6.M0(2131751256, null)));
                     if (wi6.a0) {
-                        linearLayout2.addView(textView2, n6f.o(-1, -2));
-                        linearLayout2.addView(imageView, n6f.r(-2, -2, 5));
+                        linearLayout2.addView(textView2, o6f.o(-1, -2));
+                        linearLayout2.addView(imageView, o6f.r(-2, -2, 5));
                     } else {
-                        linearLayout2.addView(imageView, n6f.o(-2, -2));
-                        linearLayout2.addView(textView2, n6f.o(-1, -2));
+                        linearLayout2.addView(imageView, o6f.o(-2, -2));
+                        linearLayout2.addView(textView2, o6f.o(-1, -2));
                     }
                     LinearLayout linearLayout3 = new LinearLayout(getParentActivity());
                     linearLayout3.setOrientation(0);
-                    linearLayout.addView(linearLayout3, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                    linearLayout.addView(linearLayout3, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                     ImageView imageView2 = new ImageView(getParentActivity());
                     imageView2.setImageResource(2131231632);
                     if (wi6.a0) {
@@ -1242,13 +1242,13 @@ public class xf2 extends e implements tw7 {
                     textView3.setGravity(i5 | 48);
                     textView3.setText(bm.W2(wi6.M0(2131751255, null)));
                     if (wi6.a0) {
-                        linearLayout3.addView(textView3, n6f.o(-1, -2));
+                        linearLayout3.addView(textView3, o6f.o(-1, -2));
                         i6 = 5;
-                        linearLayout3.addView(imageView2, n6f.r(-2, -2, 5));
+                        linearLayout3.addView(imageView2, o6f.r(-2, -2, 5));
                     } else {
                         i6 = 5;
-                        linearLayout3.addView(imageView2, n6f.o(-2, -2));
-                        linearLayout3.addView(textView3, n6f.o(-1, -2));
+                        linearLayout3.addView(imageView2, o6f.o(-2, -2));
+                        linearLayout3.addView(textView3, o6f.o(-1, -2));
                     }
                     if ("PASSWORD_MISSING".equals(tL_error.text)) {
                         alertDialog$Builder2.j(wi6.M0(2131751247, null), new of2(this, (byte) 6));
@@ -1263,7 +1263,7 @@ public class xf2 extends e implements tw7 {
                             i7 = 3;
                         }
                         nu9.q(textView4, i7 | 48, null, 2131751254);
-                        linearLayout.addView(textView4, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                        linearLayout.addView(textView4, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                         alertDialog$Builder2.g(wi6.M0(2131747424, null), null);
                     }
                     showDialog(deVar2);

@@ -87,7 +87,7 @@ public final class a83 extends ViewGroup {
             if (i2 < viewArr.length) {
                 View view = viewArr[i2];
                 if (view != null) {
-                    bdf.b(view, 0.02f, 1.2f);
+                    cdf.b(view, 0.02f, 1.2f);
                     a(i2, view);
                 }
                 i2++;

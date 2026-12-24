@@ -120,7 +120,7 @@ public final class yj5 extends ai9 {
                 if (wi6.a0) {
                     i3 = 5;
                 }
-                frameLayout2.addView(textView, n6f.d(-1, -2.0f, i3 | 48, 23.0f, 10.0f, 23.0f, 10.0f));
+                frameLayout2.addView(textView, o6f.d(-1, -2.0f, i3 | 48, 23.0f, 10.0f, 23.0f, 10.0f));
                 r1c.h(p0c.X5, null, frameLayout2);
                 frameLayout = frameLayout2;
             } else {

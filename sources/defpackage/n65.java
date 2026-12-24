@@ -22,11 +22,11 @@ public abstract class n65 {
 
     public n65(Context context, ap apVar, xo xoVar, m65 m65Var) {
         String str;
-        raf.i(context, "Null context is not permitted.");
-        raf.i(apVar, "Api must not be null.");
-        raf.i(m65Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
+        saf.i(context, "Null context is not permitted.");
+        saf.i(apVar, "Api must not be null.");
+        saf.i(m65Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
         Context applicationContext = context.getApplicationContext();
-        raf.i(applicationContext, "The provided context did not have an application context.");
+        saf.i(applicationContext, "The provided context did not have an application context.");
         this.a = applicationContext;
         int i = Build.VERSION.SDK_INT;
         if (i >= 30 && i >= 30) {
@@ -65,9 +65,9 @@ public abstract class n65 {
     }
 
     public final Task b(xq4 xq4Var) {
-        raf.i(((lld) xq4Var.b).a.b, "Listener has already been released.");
+        saf.i(((lld) xq4Var.b).a.b, "Listener has already been released.");
         awb awbVar = (awb) xq4Var.c;
-        raf.i((df6) awbVar.b, "Listener has already been released.");
+        saf.i((df6) awbVar.b, "Listener has already been released.");
         lld lldVar = (lld) xq4Var.b;
         t65 t65Var = this.k;
         t65Var.getClass();
@@ -80,7 +80,7 @@ public abstract class n65 {
     }
 
     public final Task c(df6 df6Var, int i) {
-        raf.i(df6Var, "Listener key cannot be null.");
+        saf.i(df6Var, "Listener key cannot be null.");
         t65 t65Var = this.k;
         t65Var.getClass();
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();

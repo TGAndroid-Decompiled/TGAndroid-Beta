@@ -21,7 +21,7 @@ public final class mj6 implements Runnable {
                 if (ck6Var.H != null && ck6Var.getParentActivity() != null) {
                     try {
                         ((ko2) uq5Var).w();
-                        ((kif) a.j()).initializeMaps(a.b);
+                        ((lif) a.j()).initializeMaps(a.b);
                         ((ko2) ck6Var.H).p(new dx(ck6Var, (byte) 9));
                         ck6Var.x0 = true;
                         if (ck6Var.y0) {

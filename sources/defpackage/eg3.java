@@ -16,7 +16,7 @@ public final class eg3 {
     public bd3 b;
     public xy4 c;
     public final Context d;
-    public final qof e;
+    public final rof e;
     public zf3 f;
     public zf3 g;
     public volatile Thread h;
@@ -24,7 +24,7 @@ public final class eg3 {
     public z00 j;
     public Boolean k;
 
-    public eg3(Context context, qof qofVar) {
+    public eg3(Context context, rof rofVar) {
         Context context2;
         zf3 zf3Var = zf3.F0;
         if (context != null) {
@@ -33,7 +33,7 @@ public final class eg3 {
             context2 = null;
         }
         this.d = context2;
-        this.e = qofVar;
+        this.e = rofVar;
         if (zf3Var == null) {
             zf3Var.getClass();
             yf3 yf3Var = new yf3(zf3Var);
@@ -56,7 +56,7 @@ public final class eg3 {
             if (map != null && map.containsKey(tecVar)) {
                 Map map2 = (Map) zf3Var.D0.get(i2);
                 if (map2 != null && map2.get(tecVar) != null) {
-                    gic.e();
+                    xhc.e();
                     return;
                 }
                 z94VarArr[i2] = null;
@@ -88,7 +88,7 @@ public final class eg3 {
                 sec secVar = yecVar.a;
                 lv5 lv5Var = yecVar.b;
                 if (!lv5Var.isEmpty() && tecVarArr[i3].b(secVar) != -1) {
-                    z94Var = new z94(secVar, o4f.e(lv5Var));
+                    z94Var = new z94(secVar, p4f.e(lv5Var));
                 } else {
                     z94Var = null;
                 }

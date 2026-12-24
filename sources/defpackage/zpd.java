@@ -13,7 +13,7 @@ public final class zpd extends fqd {
 
     @Override
     public final Object get(int i) {
-        onf.a(i, this.s);
+        pnf.a(i, this.s);
         return this.w.get(i + this.r);
     }
 
@@ -39,7 +39,7 @@ public final class zpd extends fqd {
 
     @Override
     public final fqd subList(int i, int i2) {
-        onf.b(i, i2, this.s);
+        pnf.b(i, i2, this.s);
         int i3 = this.r;
         return this.w.subList(i + i3, i2 + i3);
     }

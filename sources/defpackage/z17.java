@@ -250,7 +250,7 @@ public final class z17 extends dq {
                 listView.setAdapter((ListAdapter) this.J);
                 this.I.setOnItemClickListener(this.J);
                 this.I.setEmptyView(findViewById(16908292));
-                getWindow().setLayout(c8f.a(getContext()), -2);
+                getWindow().setLayout(d8f.a(getContext()), -2);
                 getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
             }
         }
@@ -263,7 +263,7 @@ public final class z17 extends dq {
         listView2.setAdapter((ListAdapter) this.J);
         this.I.setOnItemClickListener(this.J);
         this.I.setEmptyView(findViewById(16908292));
-        getWindow().setLayout(c8f.a(getContext()), -2);
+        getWindow().setLayout(d8f.a(getContext()), -2);
         getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
     }
 

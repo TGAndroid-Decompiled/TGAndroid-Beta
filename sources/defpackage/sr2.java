@@ -126,7 +126,7 @@ public abstract class sr2 implements Iterator {
                     if (this.d >= 0) {
                         z = true;
                     }
-                    uaf.o("no calls to next() since the last call to remove()", z);
+                    vaf.o("no calls to next() since the last call to remove()", z);
                     this.b += 32;
                     int i = this.d;
                     Object obj = ur2.w;

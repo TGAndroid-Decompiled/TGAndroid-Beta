@@ -82,7 +82,7 @@ public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
                 se1 c = se1.c(a.b);
                 i32 i32Var = new i32((byte) 12);
                 c.getClass();
-                raf.e("Must be called from the main thread.");
+                saf.e("Must be called from the main thread.");
                 fla flaVar = c.c;
                 flaVar.getClass();
                 try {
@@ -716,7 +716,7 @@ public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
 
     @Override
     public final q88 e(go5 go5Var, co5 co5Var) {
-        ((kif) this.b).getClass();
+        ((lif) this.b).getClass();
         return new a57(new jo5(go5Var, co5Var), (List) this.c, false, (byte) 27);
     }
 
@@ -725,14 +725,14 @@ public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
         String M0;
         b57 b57Var = (b57) this.b;
         if (we1Var != null) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             sk9 sk9Var = we1Var.j;
             String a = we1Var.a();
             if (!TextUtils.isEmpty(a) && sk9Var != null) {
                 uj2 uj2Var = (uj2) b57Var.d;
                 if (uj2Var == null || !TextUtils.equals(uj2Var.c.a(), a)) {
                     b57Var.q0(new uj2(we1Var, (fla) this.c, sk9Var));
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     CastDevice castDevice = we1Var.k;
                     if (castDevice != null) {
                         str = castDevice.d;
@@ -862,7 +862,7 @@ public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
 
     @Override
     public final q88 q() {
-        return new a57(((kif) this.b).q(), (List) this.c, false, (byte) 27);
+        return new a57(((lif) this.b).q(), (List) this.c, false, (byte) 27);
     }
 
     @Override
