@@ -1,38 +1,19 @@
 package defpackage;
-public enum ogc extends rhc {
-    public ogc() {
-        super("CommentStart", 44);
+public final class ogc implements Runnable {
+    public final byte a;
+    public final pgc b;
+    public final String c;
+    public final int d;
+
+    public ogc(pgc pgcVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = pgcVar;
+        this.c = str;
+        this.d = i;
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        rec recVar = bfcVar.n;
-        char d = on1Var.d();
-        qgc qgcVar = rhc.n0;
-        if (d != 0) {
-            if (d != '-') {
-                mfc mfcVar = rhc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        recVar.e.append(d);
-                        bfcVar.c = qgcVar;
-                        return;
-                    }
-                    bfcVar.l(this);
-                    bfcVar.i();
-                    bfcVar.c = mfcVar;
-                    return;
-                }
-                bfcVar.m(this);
-                bfcVar.i();
-                bfcVar.c = mfcVar;
-                return;
-            }
-            bfcVar.c = rhc.m0;
-            return;
-        }
-        bfcVar.m(this);
-        recVar.e.append((char) 65533);
-        bfcVar.c = qgcVar;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ogc.run():void");
     }
 }

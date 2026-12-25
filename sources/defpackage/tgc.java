@@ -1,17 +1,24 @@
 package defpackage;
-public enum tgc extends rhc {
-    public tgc() {
-        super("CharacterReferenceInRcdata", 3);
+
+import android.view.View;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
+public abstract class tgc {
+    public static OnBackInvokedDispatcher a(View view) {
+        return view.findOnBackInvokedDispatcher();
     }
 
-    @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        int[] c = bfcVar.c(null, false);
-        if (c == null) {
-            bfcVar.f('&');
-        } else {
-            bfcVar.h(new String(c, 0, c.length));
-        }
-        bfcVar.c = rhc.c;
+    public static OnBackInvokedCallback b(Runnable runnable) {
+        Objects.requireNonNull(runnable);
+        return new vq(runnable, (byte) 5);
+    }
+
+    public static void c(Object obj, Object obj2) {
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
+    }
+
+    public static void d(Object obj, Object obj2) {
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

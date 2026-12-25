@@ -1,72 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class z54 extends gda {
-    public int h;
-    public boolean n;
-    public float r;
-    public final a64 s;
+import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
+import android.widget.TextView;
+public final class z54 extends n7f {
+    public final TextView a;
+    public final p44 b;
+    public boolean c = true;
 
-    public z54(a64 a64Var, Context context) {
-        super(context);
-        float f;
-        this.s = a64Var;
-        boolean z = a64Var.h;
-        this.n = z;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.r = f;
-        setSmoothScrollingEnabled(true);
-        setHorizontalScrollBarEnabled(false);
-        setVerticalScrollBarEnabled(false);
-        setNestedScrollingEnabled(true);
-        z8c z8cVar = new z8c((byte) 5, context, this);
-        this.b = z8cVar;
-        z8cVar.setOrientation(0);
-        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
-        for (int i = 0; i < 8; i++) {
-            int i2 = a64.h0[i];
-            y54 y54Var = new y54(this, context, a64.i0[i]);
-            y54Var.setContentDescription(a64.f(i));
-            this.b.addView(y54Var);
-        }
+    public z54(TextView textView) {
+        this.a = textView;
+        this.b = new p44(textView);
     }
 
-    public final void d(MotionEvent motionEvent) {
-        if (this.n && !this.d) {
-            int action = motionEvent.getAction();
-            if (action != 0) {
-                if (action != 1) {
-                    if (action != 2) {
-                        return;
-                    }
-                } else {
-                    this.a = false;
-                    return;
+    @Override
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof p44) {
+                    sparseArray.put(i, inputFilter);
                 }
             }
-            this.a = true;
-            if (!this.d) {
-                this.e = -1;
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
             }
-            this.s.requestDisallowInterceptTouchEvent(true);
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
+                }
+            }
+            return inputFilterArr2;
+        }
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            p44 p44Var = this.b;
+            if (i4 < length2) {
+                if (inputFilterArr[i4] == p44Var) {
+                    return inputFilterArr;
+                }
+                i4++;
+            } else {
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = p44Var;
+                return inputFilterArr3;
+            }
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.Y1(this.r, cn.M(30.0f), cn.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(30.0f), 1073741824));
+    public final void b(boolean z) {
+        if (z) {
+            d();
+        }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    public final void c(boolean z) {
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof g64) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new g64(transformationMethod);
+            }
+        } else if (transformationMethod instanceof g64) {
+            transformationMethod = ((g64) transformationMethod).a;
+        }
+        textView.setTransformationMethod(transformationMethod);
     }
 }

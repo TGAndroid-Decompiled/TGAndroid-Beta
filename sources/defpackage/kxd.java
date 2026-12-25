@@ -1,97 +1,55 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class kxd extends Fragment implements lg6 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final ov8 a = new ov8();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class kxd extends c4 {
+    public static final Parcelable.Creator<kxd> CREATOR = new jwd((byte) 12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    @Override
-    public final void a(String str, hg6 hg6Var) {
-        this.a.a(str, hg6Var);
+    public kxd(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override
-    public final hg6 b(Class cls, String str) {
-        return (hg6) cls.cast(((Map) this.a.b).get(str));
-    }
-
-    @Override
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        for (hg6 hg6Var : ((Map) this.a.b).values()) {
-            hg6Var.dump(str, fileDescriptor, printWriter, strArr);
+    public final boolean equals(Object obj) {
+        if (obj instanceof kxd) {
+            kxd kxdVar = (kxd) obj;
+            if (this.a == kxdVar.a && this.b == kxdVar.b && this.c == kxdVar.c && this.d == kxdVar.d) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder p = yw2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        p.append(this.d);
+        p.append(" system time ms: ");
+        p.append(this.c);
+        return p.toString();
     }
 
     @Override
-    public final Activity e() {
-        return getActivity();
-    }
-
-    @Override
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        for (hg6 hg6Var : ((Map) this.a.b).values()) {
-            hg6Var.onActivityResult(i, i2, intent);
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
-    }
-
-    @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        ov8 ov8Var = this.a;
-        ov8Var.a = (byte) 5;
-        for (hg6 hg6Var : ((Map) ov8Var.b).values()) {
-            hg6Var.onDestroy();
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        ov8 ov8Var = this.a;
-        ov8Var.a = (byte) 3;
-        for (hg6 hg6Var : ((Map) ov8Var.b).values()) {
-            hg6Var.onResume();
-        }
-    }
-
-    @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        ov8 ov8Var = this.a;
-        ov8Var.a = (byte) 2;
-        for (hg6 hg6Var : ((Map) ov8Var.b).values()) {
-            hg6Var.onStart();
-        }
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        ov8 ov8Var = this.a;
-        ov8Var.a = (byte) 4;
-        for (hg6 hg6Var : ((Map) ov8Var.b).values()) {
-            hg6Var.onStop();
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        nlf.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        nlf.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        nlf.s(parcel, r);
     }
 }

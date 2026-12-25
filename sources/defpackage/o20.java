@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class o20 implements vzb {
+public final class o20 implements oyb {
     public final byte a;
     public final Context b;
 
@@ -18,15 +18,15 @@ public final class o20 implements vzb {
             case 0:
                 return b30.e(context);
             case 1:
-                return new di3(context, new yg3());
+                return new bi3(context, new wg3());
             case 2:
-                return new ki3(context);
+                return new ii3(context);
             case 3:
-                return new di3(context, new yg3());
+                return new bi3(context, new wg3());
             case 4:
-                return new kj3(context);
+                return new ij3(context);
             default:
-                return yf3.d(context);
+                return wf3.d(context);
         }
     }
 }

@@ -1,15 +1,15 @@
 package defpackage;
-public final class v9f implements y68 {
+public final class v9f implements k68 {
     public static final v9f a = new Object();
 
     static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            z68 z68Var = (z68) obj2;
+            l68 l68Var = (l68) obj2;
             throw null;
         }
         throw new ClassCastException();

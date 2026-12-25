@@ -1,88 +1,87 @@
 package defpackage;
-public final class uv3 extends wv3 implements u23, x13 {
-    public static final long n = ez.a.objectFieldOffset(uv3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile Object _reusableCancellableContinuation$volatile;
-    public final n23 d;
-    public final y13 e;
-    public Object f;
-    public final Object h;
 
-    public uv3(n23 n23Var, y13 y13Var) {
-        super(-1);
-        this.d = n23Var;
-        this.e = y13Var;
-        this.f = we8.a;
-        this.h = g6e.b(y13Var.getContext());
+import java.util.concurrent.CancellationException;
+public abstract class uv3 extends y2c {
+    public int c;
+
+    public uv3(int i) {
+        super(0L, false);
+        this.c = i;
     }
 
-    @Override
-    public final u23 getCallerFrame() {
-        return this.e;
-    }
+    public abstract v13 d();
 
-    @Override
-    public final k23 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override
-    public final Object i() {
-        Object obj = this.f;
-        this.f = we8.a;
-        return obj;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        Object ru2Var;
-        Throwable a = uv9.a(obj);
-        if (a == null) {
-            ru2Var = obj;
+    public Throwable f(Object obj) {
+        pu2 pu2Var;
+        if (obj instanceof pu2) {
+            pu2Var = (pu2) obj;
         } else {
-            ru2Var = new ru2(a, false);
+            pu2Var = null;
         }
-        y13 y13Var = this.e;
-        k23 context = y13Var.getContext();
-        n23 n23Var = this.d;
-        if (n23Var.e(context)) {
-            this.f = ru2Var;
-            this.c = 0;
-            n23Var.d(y13Var.getContext(), this);
-            return;
+        if (pu2Var == null) {
+            return null;
         }
-        bc4 a2 = vbc.a();
-        if (a2.c >= 4294967296L) {
-            this.f = ru2Var;
-            this.c = 0;
-            lu luVar = a2.e;
-            if (luVar == null) {
-                luVar = new lu();
-                a2.e = luVar;
-            }
-            luVar.addLast(this);
-            return;
-        }
-        a2.j(true);
-        try {
-            k23 context2 = y13Var.getContext();
-            Object c = g6e.c(context2, this.h);
-            y13Var.resumeWith(obj);
-            g6e.a(context2, c);
-            do {
-            } while (a2.m());
-        } finally {
-            try {
-            } finally {
-            }
-        }
+        return pu2Var.a;
     }
 
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + qe3.d(this.e) + ']';
+    public final void h(Throwable th) {
+        m2f.a(d().getContext(), new Error("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
     }
+
+    public abstract Object i();
 
     @Override
-    public final x13 d() {
-        return this;
+    public final void run() {
+        vsc vscVar;
+        try {
+            v13 d = d();
+            d.getClass();
+            sv3 sv3Var = (sv3) d;
+            w13 w13Var = sv3Var.e;
+            Object obj = sv3Var.h;
+            i23 context = w13Var.getContext();
+            Object c = y4e.c(context, obj);
+            e86 e86Var = null;
+            if (c != y4e.a) {
+                vscVar = w1f.c(w13Var, context, c);
+            } else {
+                vscVar = null;
+            }
+            i23 context2 = w13Var.getContext();
+            Object i = i();
+            Throwable f = f(i);
+            if (f == null) {
+                int i2 = this.c;
+                boolean z = true;
+                if (i2 != 1 && i2 != 2) {
+                    z = false;
+                }
+                if (z) {
+                    e86Var = (e86) context2.get(zt7.b);
+                }
+            }
+            if (e86Var != null && !e86Var.isActive()) {
+                CancellationException cancellationException = e86Var.getCancellationException();
+                c(cancellationException);
+                w13Var.resumeWith(blf.a(cancellationException));
+            } else if (f != null) {
+                w13Var.resumeWith(new tu9(f));
+            } else {
+                w13Var.resumeWith(g(i));
+            }
+            if (vscVar != null && !vscVar.S()) {
+                return;
+            }
+            y4e.a(context, c);
+        } catch (Throwable th) {
+            h(th);
+        }
+    }
+
+    public void c(CancellationException cancellationException) {
+    }
+
+    public Object g(Object obj) {
+        return obj;
     }
 }

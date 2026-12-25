@@ -1,16 +1,37 @@
 package defpackage;
-public class sh3 {
-    public final vp9 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public abstract class sh3 {
+    public static final int[] a;
 
-    public sh3(vp9 vp9Var, int i, int i2, int i3, int i4) {
-        this.a = vp9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    static {
+        int[] iArr = new int[ag6.values().length];
+        try {
+            iArr[ag6.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ag6.ON_START.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[ag6.ON_RESUME.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[ag6.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[ag6.ON_STOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[ag6.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[ag6.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

@@ -1,50 +1,46 @@
 package defpackage;
+public final class c34 extends tkf {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import android.view.View;
-public final class c34 extends r5d {
-    public final boolean a;
-    public final Context b;
-    public final d44 c;
-
-    public c34(d44 d44Var, boolean z, Context context) {
-        this.c = d44Var;
-        this.a = z;
-        this.b = context;
+    public c34(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        n34 n34Var = (n34) view;
-        if (this.a) {
-            i = 1;
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((f34) obj).m3 = false;
+                return;
+            case 1:
+                ((o08) obj).m2();
+                return;
+            case 2:
+                ((lg9) obj).w = false;
+                return;
+            default:
+                ((xia) obj).B1 = false;
+                return;
         }
-        n34Var.a(i);
     }
 
     @Override
-    public final View d(int i) {
-        Context context = this.b;
-        d44 d44Var = this.c;
-        if (i == 1) {
-            return new m34(d44Var, context);
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((f34) obj).m3 = true;
+                return;
+            case 3:
+                ((xia) obj).B1 = true;
+                return;
+            default:
+                return;
         }
-        return new s34(d44Var, context);
-    }
-
-    @Override
-    public final int e() {
-        if (this.a) {
-            return 1;
-        }
-        return 3;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i != 0 && i != 1) {
-            return 1;
-        }
-        return 0;
     }
 }

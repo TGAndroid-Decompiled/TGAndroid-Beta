@@ -1,3 +1,5 @@
 package defpackage;
-public final class xwd extends yrd {
+
+import android.os.IInterface;
+public interface xwd extends IInterface {
 }

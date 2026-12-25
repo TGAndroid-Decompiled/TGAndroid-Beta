@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class hb0 extends z43 {
+public final class hb0 extends x43 {
     public final String a;
     public final String b;
     public final String c;
@@ -50,8 +50,8 @@ public final class hb0 extends z43 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof z43) {
-                hb0 hb0Var = (hb0) ((z43) obj);
+            if (obj instanceof x43) {
+                hb0 hb0Var = (hb0) ((x43) obj);
                 if (this.a.equals(hb0Var.a) && this.b.equals(hb0Var.b)) {
                     String str = hb0Var.c;
                     String str2 = this.c;
@@ -207,6 +207,6 @@ public final class hb0 extends z43 {
         sb.append(", events=");
         sb.append(this.k);
         sb.append(", generatorType=");
-        return xyb.i(sb, this.l, "}");
+        return bxb.j(sb, this.l, "}");
     }
 }

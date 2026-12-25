@@ -1,54 +1,43 @@
 package defpackage;
-public final class rcb implements s41 {
-    public final int[] a = new int[2];
-    public final zz0 b;
-    public final meb c;
 
-    public rcb(meb mebVar, zz0 zz0Var) {
-        this.c = mebVar;
-        this.b = zz0Var;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class rcb extends FrameLayout {
+    public final scb a;
+
+    public rcb(scb scbVar, Context context) {
+        super(context);
+        this.a = scbVar;
     }
 
     @Override
-    public final boolean a() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        zz0 zz0Var = this.b;
-        int[] iArr = this.a;
-        zz0Var.getLocationInWindow(iArr);
-        int i2 = iArr[1];
-        xcb xcbVar = this.c.S1;
-        xcbVar.getLocationInWindow(iArr);
-        return cn.M(4.0f) + (((zz0Var.getHeight() + i2) - zz0Var.getPaddingBottom()) - ((int) (xcbVar.b() + iArr[1])));
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(w51 w51Var) {
-    }
-
-    @Override
-    public final void g(w51 w51Var) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        View childAt;
+        super.onLayout(z, i, i2, i3, i4);
+        scb scbVar = this.a;
+        gu5 gu5Var = scbVar.i;
+        if (gu5Var != null && gu5Var.d.getChildCount() >= 2 && scbVar.u != null && scbVar.n != null) {
+            View childAt2 = gu5Var.d.getChildAt(1);
+            float f = 0.0f;
+            float f2 = 0.0f;
+            while (childAt2 != null) {
+                if (childAt2 != scbVar.n) {
+                    f += childAt2.getLeft() - childAt2.getScrollX();
+                    f2 += childAt2.getTop() - childAt2.getScrollY();
+                    if (childAt2.getParent() instanceof View) {
+                        childAt2 = (View) childAt2.getParent();
+                    } else {
+                        childAt2 = null;
+                    }
+                } else {
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) scbVar.u.getLayoutParams();
+                    scbVar.u.setTranslationY(((f2 - scbVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - scbVar.u.getMeasuredHeight());
+                    scbVar.u.q(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + ((f - scbVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - cn.M(12.0f));
+                    return;
+                }
+            }
+        }
     }
 }

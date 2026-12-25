@@ -1,83 +1,94 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class wn4 extends xr5 {
-    public final go4 H;
-    public final TextView r;
-    public final vn4 s;
-    public int w;
-    public final gn x;
-    public boolean y;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class wn4 extends na {
+    public View.OnClickListener c;
+    public String d;
+    public String e;
+    public boolean f;
+    public boolean g;
+    public long h;
+    public String i;
+    public short j;
+    public int k;
+    public boolean l;
+    public TL_chatlists.TL_exportedChatlistInvite m;
 
-    public wn4(defpackage.go4 r12, android.content.Context r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn4.<init>(go4, android.content.Context):void");
+    public static wn4 b(int i, String str, boolean z) {
+        ?? naVar = new na(4, false);
+        naVar.k = i;
+        naVar.d = str;
+        naVar.l = z;
+        return naVar;
     }
 
-    public final void d(int i, boolean z) {
-        int i2;
-        boolean z2;
-        float f;
-        go4 go4Var = this.H;
-        if (go4Var.getUserConfig().p()) {
-            i2 = 2131750538;
+    public static wn4 c(int i, String str, String str2, boolean z) {
+        ?? naVar = new na(1, false);
+        naVar.g = z;
+        naVar.d = str;
+        naVar.i = str2;
+        naVar.j = i;
+        return naVar;
+    }
+
+    public static wn4 d(String str) {
+        int i;
+        if (TextUtils.isEmpty(str)) {
+            i = 3;
         } else {
-            i2 = 2131750537;
+            i = 6;
         }
-        String M0 = xo6.M0(i2, null);
-        TextView textView = this.r;
-        textView.setText(M0);
-        int i3 = 0;
-        if (i < 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (!z2) {
-            int[] iArr = l8c.l8;
-            i3 = go4Var.getThemedColor(iArr[i % iArr.length]);
-        }
-        this.w = i3;
-        vn4 vn4Var = this.s;
-        if (!z2) {
-            vn4Var.setEmojiColor(i3);
-        }
-        if (!z) {
-            this.x.a(this.w, true);
-        }
-        if (z2 != this.y) {
-            this.y = z2;
-            ViewPropertyAnimator animate = textView.animate();
-            float f2 = 0.0f;
-            if (z2) {
-                f = 1.0f;
+        ?? naVar = new na(i, false);
+        naVar.d = str;
+        return naVar;
+    }
+
+    public final boolean equals(Object obj) {
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
+        if (this != obj) {
+            if (obj != null && wn4.class == obj.getClass()) {
+                wn4 wn4Var = (wn4) obj;
+                int i = this.a;
+                if (i == wn4Var.a) {
+                    if (i == 11) {
+                        if (!TextUtils.equals(this.d, wn4Var.d) || !TextUtils.equals(this.e, wn4Var.e)) {
+                            return false;
+                        }
+                    } else if ((i != 0 && i != 1 && i != 3 && i != 4) || TextUtils.equals(this.d, wn4Var.d)) {
+                        int i2 = this.a;
+                        if (i2 == 0) {
+                            if (this.f != wn4Var.f) {
+                                return false;
+                            }
+                        } else if (i2 == 1) {
+                            if (this.h != wn4Var.h || !TextUtils.equals(this.i, wn4Var.i) || this.j != wn4Var.j) {
+                                return false;
+                            }
+                        } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = wn4Var.m)) {
+                            if (TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
+                                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
+                                boolean z = tL_exportedChatlistInvite3.revoked;
+                                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = wn4Var.m;
+                                if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != wn4Var.m.peers.size()) {
+                                    return false;
+                                }
+                            } else {
+                                return false;
+                            }
+                        }
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
             } else {
-                f = 0.0f;
+                return false;
             }
-            ViewPropertyAnimator duration = animate.alpha(f).setDuration(320L);
-            m93 m93Var = m93.h;
-            duration.setInterpolator(m93Var).start();
-            ViewPropertyAnimator animate2 = vn4Var.animate();
-            if (!z2) {
-                f2 = 1.0f;
-            }
-            animate2.alpha(f2).setDuration(320L).setInterpolator(m93Var).start();
         }
-    }
-
-    public final void e(CharSequence charSequence, boolean z) {
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        boolean z2 = false;
-        if (charSequence.length() > 12) {
-            charSequence = charSequence.subSequence(0, 12);
-        }
-        vn4 vn4Var = this.s;
-        CharSequence m = u24.m(charSequence, vn4Var.getPaint().getFontMetricsInt(), false, null, 0);
-        if (z && !xo6.a0) {
-            z2 = true;
-        }
-        vn4Var.c(m, z2, true);
+        return true;
     }
 }

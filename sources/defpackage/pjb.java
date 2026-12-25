@@ -1,7 +1,12 @@
 package defpackage;
-public final class pjb {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public long d;
+
+import android.graphics.Canvas;
+public final class pjb extends yjb {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(d7c.v0(null, d7c.X5, false));
+        }
+        super.onDraw(canvas);
+    }
 }

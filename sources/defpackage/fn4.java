@@ -1,53 +1,32 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class fn4 implements Comparator {
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class fn4 implements cxc {
     public final byte a;
-    public final LongSparseIntArray b;
+    public final eo4 b;
 
-    public fn4(LongSparseIntArray longSparseIntArray, byte b) {
+    public fn4(eo4 eo4Var, byte b) {
         this.a = b;
-        this.b = longSparseIntArray;
+        this.b = eo4Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void a(Object obj) {
         byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
+        eo4 eo4Var = this.b;
         switch (b) {
             case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i > i2) {
-                    return 1;
-                }
-                if (i >= i2) {
-                    return 0;
-                }
-                return -1;
+                Boolean bool = (Boolean) obj;
+                eo4Var.finishFragment();
+                return;
             case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 > i4) {
-                    return 1;
-                }
-                if (i3 >= i4) {
-                    return 0;
-                }
-                return -1;
+            case 3:
+                eo4Var.A0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
+            case 2:
             default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 < i6) {
-                    return 1;
-                }
-                if (i5 <= i6) {
-                    return 0;
-                }
-                return -1;
+                eo4Var.z0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
         }
     }
 }

@@ -1,9 +1,10 @@
 package defpackage;
-public abstract class crf {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
-        }
-        return false;
+public final class crf {
+    public static final crf c = new Object();
+    public volatile Thread a;
+    public volatile crf b;
+
+    public crf() {
+        dwf.f.b(this, Thread.currentThread());
     }
 }

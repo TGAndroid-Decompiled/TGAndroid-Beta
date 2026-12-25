@@ -1,34 +1,31 @@
 package defpackage;
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class mk3 implements qk3 {
+import java.util.concurrent.Callable;
+import org.telegram.ui.Dictation.DictationLid;
+public final class mk3 implements Callable {
     public final byte a;
-    public final pk3 b;
-    public final Runnable c;
-    public final long d;
-    public final long e;
-    public final TimeUnit f;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public mk3(pk3 pk3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+    public mk3(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = pk3Var;
-        this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final ScheduledFuture b(ew6 ew6Var) {
+    public final Object call() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        pk3 pk3Var = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                return pk3Var.b.scheduleAtFixedRate(new nk3(pk3Var, runnable, ew6Var, (byte) 0), this.d, this.e, this.f);
+                return ((nk3) obj3).a.submit(new bk3((Callable) obj2, (bw6) obj, (byte) 1));
             default:
-                return pk3Var.b.scheduleWithFixedDelay(new nk3(pk3Var, runnable, ew6Var, (byte) 2), this.d, this.e, this.f);
+                return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
         }
     }
 }

@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class i05 implements ar5, yba, x4d {
-    public abstract void a();
+public final class i05 {
+    public final long a;
+    public final boolean b;
+    public final int c;
+
+    public i05(int i, long j, boolean z) {
+        this.a = j;
+        this.b = z;
+        this.c = i;
+    }
 }

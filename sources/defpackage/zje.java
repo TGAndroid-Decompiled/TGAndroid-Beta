@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class zje {
-    public static int a(long j) {
-        if (j <= 2147483647L && j >= -2147483648L) {
-            return (int) j;
+public final class zje implements k68 {
+    public static final zje a = new Object();
+
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        jr4.h(j19.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
-        return 0;
+        throw new ClassCastException();
     }
 }

@@ -1,69 +1,50 @@
 package defpackage;
-public final class vz6 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public int E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public byte[] P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public long U;
-    public long V;
-    public mrc W;
-    public boolean X;
-    public boolean Y;
-    public boolean Z;
-    public boolean a;
-    public boolean a0;
-    public String b;
-    public boolean b0;
-    public String c;
-    public String c0;
-    public int d;
-    public vmc d0;
-    public long e;
-    public ix4 e0;
-    public int f;
-    public int f0;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public byte[] k;
-    public umc l;
-    public byte[] m;
-    public dy3 n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public float v;
-    public float w;
-    public float x;
-    public byte[] y;
-    public int z;
 
-    public final byte[] a(String str) {
-        byte[] bArr = this.m;
-        if (bArr != null) {
-            return bArr;
-        }
-        throw bf8.a("Missing CodecPrivate for codec " + str, null);
-    }
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public interface vz6 {
+    void c(int i, g93 g93Var, long j, int i2);
+
+    void e(int i, int i2, int i3, long j);
+
+    void f(int i);
+
+    void flush();
+
+    void g();
+
+    ByteBuffer getInputBuffer(int i);
+
+    ByteBuffer getOutputBuffer(int i);
+
+    MediaFormat getOutputFormat();
+
+    boolean h(mo4 mo4Var);
+
+    void i(int i, long j);
+
+    int j();
+
+    int k(MediaCodec.BufferInfo bufferInfo);
+
+    void l(tac tacVar);
+
+    void m(int i);
+
+    void n(Surface surface);
+
+    void o(ArrayList arrayList);
+
+    void p(m07 m07Var, Handler handler);
+
+    void q(ArrayList arrayList);
+
+    void release();
+
+    void setParameters(Bundle bundle);
 }

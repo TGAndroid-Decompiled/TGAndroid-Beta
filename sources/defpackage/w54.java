@@ -1,18 +1,18 @@
 package defpackage;
-public final class w54 extends e29 {
-    @Override
-    public final void invalidate() {
-        if (cv5.b(this)) {
-            return;
-        }
-        super.invalidate();
+
+import android.content.Context;
+import android.view.MotionEvent;
+public final class w54 extends v54 {
+    public final x54 S;
+
+    public w54(x54 x54Var, Context context, int i) {
+        super(x54Var.s, context, i);
+        this.S = x54Var;
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (cv5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.S.d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

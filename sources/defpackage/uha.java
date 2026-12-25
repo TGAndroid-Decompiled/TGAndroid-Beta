@@ -1,69 +1,104 @@
 package defpackage;
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
+import android.content.Context;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-public final class uha extends sha {
-    public final xh8 j;
-    public final xh8 k;
-    public final long l;
+public final class uha extends zha {
+    public final int o3;
+    public final xia p3;
 
-    public uha(ik9 ik9Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, xh8 xh8Var, xh8 xh8Var2, long j7, long j8) {
-        super(ik9Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = xh8Var;
-        this.k = xh8Var2;
-        this.l = j4;
+    public uha(xia xiaVar, Context context, int i) {
+        super(xiaVar, context);
+        this.p3 = xiaVar;
+        this.o3 = i;
     }
 
     @Override
-    public final xha a() {
-        return new uha(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    public final void p0(int i) {
+        int i2;
+        xia xiaVar = this.p3;
+        oha ohaVar = xiaVar.j0;
+        if (i == 0) {
+            xiaVar.B1 = false;
+            if (xiaVar.a != -1 && ohaVar.getVisibility() == 0 && ohaVar.getTranslationY() > (-cn.M(51.0f))) {
+                if (ohaVar.getTranslationY() > (-cn.M(16.0f))) {
+                    i2 = 0;
+                } else {
+                    i2 = 1;
+                }
+                xiaVar.t(i2, 0);
+            }
+        }
     }
 
     @Override
-    public final ik9 b(nt9 nt9Var) {
-        xh8 xh8Var = this.j;
-        if (xh8Var != null) {
-            ix4 ix4Var = nt9Var.a;
-            return new ik9(0L, -1L, xh8Var.u(ix4Var.k, 0L, 0L, ix4Var.a));
+    public final void q0(int i) {
+        int i2;
+        b84 b84Var;
+        int min;
+        int i3;
+        int i4;
+        xia xiaVar = this.p3;
+        xiaVar.f();
+        boolean z = false;
+        if (!xiaVar.B1) {
+            int H0 = xiaVar.v0.H0();
+            ArrayList arrayList = xiaVar.H0;
+            SparseIntArray sparseIntArray = xiaVar.A0;
+            if (H0 != -1) {
+                int i5 = 40;
+                if (arrayList.size() <= 40 || xiaVar.G0) {
+                    i5 = arrayList.size() + (xiaVar.R0 ? 1 : 0);
+                }
+                if (H0 > i5 && H0 > xiaVar.M0.size()) {
+                    int i6 = 0;
+                    while (true) {
+                        if (i6 >= sparseIntArray.size()) {
+                            break;
+                        }
+                        int keyAt = sparseIntArray.keyAt(i6);
+                        int valueAt = sparseIntArray.valueAt(i6);
+                        if (valueAt >= 0) {
+                            b84Var = (b84) xiaVar.Q0.get(valueAt);
+                        } else {
+                            b84Var = null;
+                        }
+                        if (b84Var != null) {
+                            boolean z2 = b84Var.h;
+                            ArrayList arrayList2 = b84Var.c;
+                            if (z2) {
+                                min = arrayList2.size();
+                            } else {
+                                min = Math.min(24, arrayList2.size());
+                            }
+                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
+                                y54 y54Var = xiaVar.h0;
+                                if (y54Var.y != null) {
+                                    i3 = 1;
+                                } else {
+                                    i3 = 0;
+                                }
+                                if (y54Var.H != null && y54Var.e0) {
+                                    i4 = 1;
+                                } else {
+                                    i4 = 0;
+                                }
+                                y54Var.j(i4 + i3 + valueAt, true);
+                            }
+                        }
+                        i6++;
+                    }
+                } else {
+                    xiaVar.h0.j(0, true);
+                }
+            }
         }
-        return this.a;
-    }
-
-    @Override
-    public final long e(long j) {
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return arrayList.size();
+        xiaVar.B();
+        pha phaVar = xiaVar.i0;
+        if (xiaVar.l0.computeVerticalScrollOffset() != 0 || (i2 = this.o3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
+            z = true;
         }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
-        }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = pk0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
-    }
-
-    @Override
-    public final ik9 i(lt9 lt9Var, long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((vha) arrayList.get((int) j3)).a;
-        } else {
-            j2 = j3 * this.e;
-        }
-        long j4 = j2;
-        ix4 ix4Var = lt9Var.a;
-        String str = ix4Var.a;
-        return new ik9(0L, -1L, this.k.u(ix4Var.k, j, j4, str));
+        cn.X3(phaVar, z, 1.0f, true, true);
+        xiaVar.k();
     }
 }

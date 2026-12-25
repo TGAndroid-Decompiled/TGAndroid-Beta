@@ -1,4 +1,4 @@
 package defpackage;
-public interface fyc {
-    void a(Object obj, Object obj2, Object obj3);
+public abstract class fyc extends mu9 {
+    public static final int a = 0;
 }

@@ -1,48 +1,61 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-public final class nm0 {
-    public final byte[] a;
+import android.util.SparseArray;
+import java.lang.reflect.Array;
+public final class nm0 implements q11 {
+    public final byte a = 2;
     public int b;
     public int c;
+    public final Object d;
 
-    public nm0(byte[] bArr, int i, int i2) {
-        this.a = bArr;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final int a() {
-        return ((this.a.length - this.b) << 3) - this.c;
-    }
-
-    public final int b() {
-        int i = this.b;
-        byte[] bArr = this.a;
-        int i2 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-        this.b = i + 4;
-        return i2;
-    }
-
-    public final int[] c() {
-        int g = (int) g();
-        int i = this.b + g;
-        int[] iArr = new int[Math.max(4, g)];
-        int i2 = 0;
-        while (this.b < i) {
-            iArr[i2] = (int) g();
-            i2++;
+    public nm0(av7 av7Var, gx4 gx4Var) {
+        yd8 yd8Var = av7Var.e;
+        this.d = yd8Var;
+        yd8Var.N(12);
+        int E = yd8Var.E();
+        if ("audio/raw".equals(gx4Var.t)) {
+            int w = swc.w(gx4Var.Q) * gx4Var.N;
+            if (E % w != 0) {
+                b2e.g("BoxParsers", "Audio sample size mismatch. stsd sample size: " + w + ", stsz sample size: " + E);
+                E = w;
+            }
         }
-        int[] iArr2 = new int[i2];
-        System.arraycopy(iArr, 0, iArr2, 0, i2);
-        return iArr2;
+        this.b = E == 0 ? -1 : E;
+        this.c = yd8Var.E();
     }
 
-    public final int d(int i) {
+    @Override
+    public final int a() {
+        return this.b;
+    }
+
+    @Override
+    public final int b() {
+        return this.c;
+    }
+
+    @Override
+    public final int c() {
+        int i = this.b;
+        if (i == -1) {
+            return ((yd8) this.d).E();
+        }
+        return i;
+    }
+
+    public final int d() {
+        return ((((byte[]) this.d).length - this.b) << 3) - this.c;
+    }
+
+    public final byte e(int i, int i2) {
+        return ((byte[][]) this.d)[i2][i];
+    }
+
+    public final int f(int i) {
+        byte[] bArr = (byte[]) this.d;
         int i2 = 0;
-        if (i >= 1 && i <= 32 && i <= a()) {
+        if (i >= 1 && i <= 32 && i <= d()) {
             int i3 = this.c;
-            byte[] bArr = this.a;
             if (i3 > 0) {
                 int i4 = 8 - i3;
                 int min = Math.min(i, i4);
@@ -75,59 +88,55 @@ public final class nm0 {
             }
             return i2;
         }
-        wo6.j(String.valueOf(i));
+        to6.k(String.valueOf(i));
         return 0;
     }
 
-    public final void e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i == 5) {
-                        this.b += 4;
-                        return;
-                    } else {
-                        wo6.o(dg9.m(i, "wire type "));
-                        return;
+    public final void g(int i, int i2, int i3) {
+        ((byte[][]) this.d)[i2][i] = (byte) i3;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                int i = this.b;
+                int i2 = this.c;
+                StringBuilder sb = new StringBuilder(((i << 1) * i2) + 2);
+                for (int i3 = 0; i3 < i2; i3++) {
+                    byte[] bArr = ((byte[][]) this.d)[i3];
+                    for (int i4 = 0; i4 < i; i4++) {
+                        byte b = bArr[i4];
+                        if (b != 0) {
+                            if (b != 1) {
+                                sb.append("  ");
+                            } else {
+                                sb.append(" 1");
+                            }
+                        } else {
+                            sb.append(" 0");
+                        }
                     }
+                    sb.append('\n');
                 }
-                this.b += (int) g();
-                return;
-            }
-            this.b += 8;
-            return;
-        }
-        g();
-    }
-
-    public final String f() {
-        int g = (int) g();
-        String str = new String(this.a, this.b, g, StandardCharsets.UTF_8);
-        this.b += g;
-        return str;
-    }
-
-    public final long g() {
-        byte b;
-        int i = 0;
-        long j = 0;
-        while (true) {
-            int i2 = this.b;
-            if (i2 < this.c) {
-                this.b = i2 + 1;
-                j |= (b & Byte.MAX_VALUE) << i;
-                if ((this.a[i2] & 128) == 0) {
-                    return j;
-                }
-                i += 7;
-            } else {
-                wo6.o("truncated varint");
-                return 0L;
-            }
+                return sb.toString();
+            default:
+                return super.toString();
         }
     }
 
     public nm0(byte[] bArr) {
-        this.a = bArr;
+        this.d = bArr;
+    }
+
+    public nm0(int i, int i2, SparseArray sparseArray) {
+        this.b = i;
+        this.c = i2;
+        this.d = sparseArray;
+    }
+
+    public nm0(int i, int i2) {
+        this.d = (byte[][]) Array.newInstance(Byte.TYPE, i2, i);
+        this.b = i;
+        this.c = i2;
     }
 }

@@ -1,24 +1,21 @@
 package defpackage;
-public abstract class fnf {
-    public final byte a = 1;
 
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class fnf {
+    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.setResult(obj);
+        } else {
+            taskCompletionSource.setException(aee.a(status));
         }
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = iq9.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
+    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.trySetResult(obj);
+        } else {
+            taskCompletionSource.trySetException(aee.a(status));
         }
     }
 }

@@ -1,21 +1,48 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import org.telegram.messenger.GoogleVoiceClientService;
-public abstract class kda extends Activity {
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class kda extends FrameLayout implements w6c {
+    private final Path a;
+    public ho0 b;
+
+    public kda(Activity activity) {
+        super(activity);
+        this.a = new Path();
+    }
+
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Intent intent = new Intent(this, GoogleVoiceClientService.class);
-        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForegroundService(intent);
-        } else {
-            startService(intent);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(cn.M(9.0f), cn.M(9.0f), i - cn.M(9.0f), i2 - cn.M(9.0f), cn.M(16.0f), cn.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(ho0 ho0Var) {
+        this.b = ho0Var;
+        setBackground(ho0Var);
+    }
+
+    @Override
+    public final void updateColors() {
+        ho0 ho0Var = this.b;
+        if (ho0Var != null) {
+            ho0Var.updateColors();
         }
-        finish();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class ed0 extends m4a {
+public final class ed0 extends l3a {
     public final String b;
     public final String c;
     public final String d;
@@ -17,20 +17,20 @@ public final class ed0 extends m4a {
                     this.f = j;
                     return;
                 }
-                uod.j("Null variantId");
+                pod.j("Null variantId");
                 throw null;
             }
-            uod.j("Null parameterKey");
+            pod.j("Null parameterKey");
             throw null;
         }
-        uod.j("Null rolloutId");
+        pod.j("Null rolloutId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof m4a) {
-                ed0 ed0Var = (ed0) ((m4a) obj);
+            if (obj instanceof l3a) {
+                ed0 ed0Var = (ed0) ((l3a) obj);
                 if (this.b.equals(ed0Var.b) && this.c.equals(ed0Var.c) && this.d.equals(ed0Var.d) && this.e.equals(ed0Var.e) && this.f == ed0Var.f) {
                     return true;
                 }
@@ -56,6 +56,6 @@ public final class ed0 extends m4a {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return yz6.p(sb, this.f, "}");
+        return jz6.q(sb, this.f, "}");
     }
 }

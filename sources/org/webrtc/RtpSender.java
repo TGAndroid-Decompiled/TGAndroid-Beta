@@ -101,7 +101,7 @@ public class RtpSender {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new jk9(this, (byte) 23));
+        this.lifecycleLock.dispose(new zj9(this, (byte) 22));
     }
 
     public DtmfSender dtmf() {
@@ -113,27 +113,27 @@ public class RtpSender {
     }
 
     public RtpParameters getParameters() {
-        return (RtpParameters) this.lifecycleLock.call(new ov9((byte) 13));
+        return (RtpParameters) this.lifecycleLock.call(new ou9((byte) 13));
     }
 
     public List<String> getStreams() {
-        return (List) this.lifecycleLock.call(new ov9((byte) 14));
+        return (List) this.lifecycleLock.call(new ou9((byte) 14));
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new ov9((byte) 12));
+        return (String) this.lifecycleLock.call(new ou9((byte) 12));
     }
 
     public void setFrameEncryptor(FrameEncryptor frameEncryptor) {
-        this.lifecycleLock.run(new jk9(frameEncryptor, (byte) 21));
+        this.lifecycleLock.run(new zj9(frameEncryptor, (byte) 20));
     }
 
     public boolean setParameters(RtpParameters rtpParameters) {
-        return ((Boolean) this.lifecycleLock.call(new jk9(rtpParameters, (byte) 22))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new zj9(rtpParameters, (byte) 21))).booleanValue();
     }
 
     public void setStreams(List<String> list) {
-        this.lifecycleLock.run(new v9a(list));
+        this.lifecycleLock.run(new v8a(list));
     }
 
     public boolean setTrack(MediaStreamTrack mediaStreamTrack, boolean z) {

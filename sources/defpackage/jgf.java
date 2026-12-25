@@ -1,34 +1,17 @@
 package defpackage;
-public final class jgf extends sue {
-    private static final jgf zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+public final class jgf implements k68 {
+    public static final jgf a = new Object();
 
     static {
-        jgf jgfVar = new jgf();
-        zzb = jgfVar;
-        sue.k(jgf.class, jgfVar);
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new use(zzb);
-                }
-                return new jgf();
-            }
-            return new j3f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", oje.h, "zzf"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

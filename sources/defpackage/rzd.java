@@ -1,4 +1,5 @@
 package defpackage;
-public interface rzd {
-    int zza();
+
+import android.os.IInterface;
+public interface rzd extends IInterface {
 }

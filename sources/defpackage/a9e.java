@@ -1,45 +1,17 @@
 package defpackage;
-
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class a9e {
-    public static final int a = 0;
+public final class a9e implements k68 {
+    public static final a9e a = new Object();
 
     static {
-        a9e.class.getClassLoader();
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(dg9.m(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void d(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+        throw new ClassCastException();
     }
 }

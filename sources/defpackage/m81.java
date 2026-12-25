@@ -1,57 +1,44 @@
 package defpackage;
+public final class m81 extends o81 {
+    public final int e;
+    public final int f;
 
-import java.io.InputStream;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-public abstract class m81 {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
-        }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+    public m81(byte[] bArr, int i, int i2) {
+        super(bArr);
+        o81.g(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    public static byte[] b(InputStream inputStream) {
-        int i;
-        inputStream.getClass();
-        ArrayDeque arrayDeque = new ArrayDeque(20);
-        int i2 = 128;
-        int i3 = 0;
-        while (i3 < 2147483639) {
-            int min = Math.min(i2, 2147483639 - i3);
-            byte[] bArr = new byte[min];
-            arrayDeque.add(bArr);
-            int i4 = 0;
-            while (i4 < min) {
-                int read = inputStream.read(bArr, i4, min - i4);
-                if (read == -1) {
-                    return a(arrayDeque, i3);
-                }
-                i4 += read;
-                i3 += read;
+    @Override
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(bxb.i(i, "Index < 0: "));
             }
-            if (i2 < 4096) {
-                i = 4;
-            } else {
-                i = 2;
-            }
-            i2 = oef.e(i2 * i);
+            throw new ArrayIndexOutOfBoundsException(y50.h(i, i2, "Index > length: ", ", "));
         }
-        if (inputStream.read() == -1) {
-            return a(arrayDeque, 2147483639);
-        }
-        throw new OutOfMemoryError("input is too large to fit in a byte array");
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.e, bArr, 0, i);
+    }
+
+    @Override
+    public final int l() {
+        return this.e;
+    }
+
+    @Override
+    public final byte m(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int size() {
+        return this.f;
     }
 }

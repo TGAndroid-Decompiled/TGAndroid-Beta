@@ -5,13 +5,13 @@ import org.telegram.tgnet.tl.TL_stars;
 public final class o10 implements Runnable {
     public final byte a;
     public final Context b;
-    public final h8c c;
+    public final z6c c;
     public final TL_stars.StarGift d;
 
-    public o10(Context context, h8c h8cVar, TL_stars.StarGift starGift, byte b) {
+    public o10(Context context, z6c z6cVar, TL_stars.StarGift starGift, byte b) {
         this.a = b;
         this.b = context;
-        this.c = h8cVar;
+        this.c = z6cVar;
         this.d = starGift;
     }
 

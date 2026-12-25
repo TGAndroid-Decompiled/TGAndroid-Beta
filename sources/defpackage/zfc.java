@@ -1,39 +1,35 @@
 package defpackage;
-public enum zfc extends rhc {
+public enum zfc extends hgc {
     public zfc() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+        super("DoctypeSystemIdentifier_singleQuoted", 63);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        char d = on1Var.d();
-        wfc wfcVar = rhc.V;
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        idc idcVar = rdcVar.m;
+        char d = mn1Var.d();
         if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        if (d != 65535) {
-                            bfcVar.f(d);
-                            bfcVar.c = wfcVar;
-                            return;
-                        }
-                        bfcVar.l(this);
-                        bfcVar.c = rhc.a;
+            if (d != '\'') {
+                cec cecVar = hgc.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        idcVar.g.append(d);
                         return;
                     }
-                    bfcVar.f(d);
-                    bfcVar.c = rhc.f;
+                    rdcVar.l(this);
+                    rdcVar.j();
+                    rdcVar.c = cecVar;
                     return;
                 }
-                bfcVar.f(d);
-                bfcVar.c = rhc.Y;
+                rdcVar.m(this);
+                rdcVar.j();
+                rdcVar.c = cecVar;
                 return;
             }
-            bfcVar.f(d);
+            rdcVar.c = hgc.F0;
             return;
         }
-        bfcVar.m(this);
-        bfcVar.f((char) 65533);
-        bfcVar.c = wfcVar;
+        rdcVar.m(this);
+        idcVar.g.append((char) 65533);
     }
 }

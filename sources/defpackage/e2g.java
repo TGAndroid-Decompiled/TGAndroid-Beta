@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class e2g {
+
+import android.os.IInterface;
+public interface e2g extends IInterface {
 }

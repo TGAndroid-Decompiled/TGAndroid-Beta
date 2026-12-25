@@ -1,25 +1,37 @@
 package defpackage;
 public final class so9 {
-    public static final so9 a;
-    public static final so9 b;
-    public static final so9[] c;
-    so9 EF0;
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-    static {
-        Enum r0 = new Enum("FULL_BACKGROUND", 0);
-        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
-        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
-        a = r3;
-        ?? r5 = new Enum("DRAW_VERTICES", 3);
-        b = r5;
-        c = new so9[]{r0, r1, r3, r5};
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
+        }
+        String binaryString = Integer.toBinaryString(i);
+        String binaryString2 = Integer.toBinaryString(this.d);
+        throw new IllegalStateException("Layout state should be one of " + binaryString + " but it is " + binaryString2);
     }
 
-    public static so9 valueOf(String str) {
-        return (so9) Enum.valueOf(so9.class, str);
+    public final int b() {
+        if (this.g) {
+            return this.b - this.c;
+        }
+        return this.e;
     }
 
-    public static so9[] values() {
-        return (so9[]) c.clone();
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

@@ -1,59 +1,69 @@
 package defpackage;
+public final class g9a extends w13 implements hv4 {
+    public final hv4 a;
+    public final i23 b;
+    public final int c;
+    public i23 d;
+    public v13 e;
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class g9a implements VideoSink {
-    public volatile jv8 a;
-    public volatile p9d b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final hy9 f = new hy9(this, (byte) 15);
-    public final j9a h;
-
-    public g9a(j9a j9aVar) {
-        this.h = j9aVar;
-    }
-
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (this.e < j) {
-            if (elapsedRealtime - j >= 700) {
-                return false;
-            }
-            return true;
-        } else if (elapsedRealtime - this.e >= 5000) {
-            return false;
-        } else {
-            return true;
-        }
+    public g9a(hv4 hv4Var, i23 i23Var) {
+        super(ou2.c, t94.a);
+        this.a = hv4Var;
+        this.b = i23Var;
+        this.c = ((Number) i23Var.fold(0, new or2((byte) 5))).intValue();
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.e > 5000) {
-            z = true;
-        } else {
-            z = false;
+    public final Object c(Object obj, v13 v13Var) {
+        try {
+            Object d = d(v13Var, obj);
+            if (d == r23.a) {
+                return d;
+            }
+            return etc.a;
+        } catch (Throwable th) {
+            this.d = new px3(v13Var.getContext(), th);
+            throw th;
         }
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            cn.g3(this.f);
+    }
+
+    public final java.lang.Object d(defpackage.v13 r14, java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g9a.d(v13, java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final s23 getCallerFrame() {
+        v13 v13Var = this.e;
+        if (v13Var instanceof s23) {
+            return (s23) v13Var;
         }
-        jv8 jv8Var = this.a;
-        p9d p9dVar = this.b;
-        if (jv8Var != null) {
-            jv8Var.onFrame(videoFrame);
+        return null;
+    }
+
+    @Override
+    public final i23 getContext() {
+        i23 i23Var = this.d;
+        if (i23Var == null) {
+            return t94.a;
         }
-        if (p9dVar != null) {
-            p9dVar.onFrame(videoFrame);
+        return i23Var;
+    }
+
+    @Override
+    public final StackTraceElement getStackTraceElement() {
+        return null;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        Throwable a = uu9.a(obj);
+        if (a != null) {
+            this.d = new px3(getContext(), a);
         }
+        v13 v13Var = this.e;
+        if (v13Var != null) {
+            v13Var.resumeWith(obj);
+        }
+        return r23.a;
     }
 }

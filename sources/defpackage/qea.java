@@ -1,33 +1,26 @@
 package defpackage;
-public final class qea extends k7f {
-    public final uea a;
 
-    public qea(uea ueaVar) {
-        this.a = ueaVar;
+import androidx.recyclerview.widget.RecyclerView;
+public final class qea extends lo9 {
+    public final byte a;
+    public final zp0 b;
+
+    public qea(zp0 zp0Var, byte b) {
+        this.a = b;
+        this.b = zp0Var;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        uea ueaVar = this.a;
-        return ((rea) ueaVar.n.get(i)).equals(ueaVar.r.get(i2));
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        uea ueaVar = this.a;
-        if (((rea) ueaVar.n.get(i)).a.h == ((rea) ueaVar.r.get(i2)).a.h) {
-            return true;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        zp0 zp0Var = this.b;
+        switch (b) {
+            case 0:
+                ((lp3) zp0Var.c).T();
+                return;
+            default:
+                ((lp3) zp0Var.c).T();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override
-    public final int d() {
-        return this.a.n.size();
     }
 }

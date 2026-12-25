@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class c6g {
+public interface c6g {
 }

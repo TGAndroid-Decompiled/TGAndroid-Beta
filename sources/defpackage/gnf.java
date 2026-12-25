@@ -1,19 +1,17 @@
 package defpackage;
+public final class gnf implements k68 {
+    public static final gnf a = new Object();
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class gnf {
-    public static void a(rw5 rw5Var) {
-        if (rw5Var != null) {
-            try {
-                qw5 qw5Var = (qw5) rw5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                qw5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

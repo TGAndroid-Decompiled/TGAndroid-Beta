@@ -1,40 +1,83 @@
 package defpackage;
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-public final class v0e extends bzd {
-    public final Object i;
-    public String j;
-    public u3f k;
+import java.util.ListIterator;
+public final class v0e extends wtc implements ListIterator {
+    public final int b;
+    public int c;
+    public final l1e d;
 
-    public v0e(xh8 xh8Var, String str, u3f u3fVar) {
-        super(xh8Var, str, u3fVar);
-        this.i = new Object();
+    public v0e(l1e l1eVar, int i) {
+        super((byte) 7);
+        int size = l1eVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = l1eVar;
+            return;
+        }
+        fv3.g(pvf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Object d(String str) {
-        u3f u3fVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    u3f g = u3f.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                u3fVar = this.k;
-            }
-            return u3fVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        bf5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        bf5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

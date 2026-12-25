@@ -17,9 +17,9 @@ import org.telegram.utils.recorder.audio.b;
 import org.telegram.utils.recorder.audio.c;
 import org.telegram.utils.recorder.audio.d;
 public final class a60 {
-    public static final nu7 H = new Object();
+    public static final zt7 H = new Object();
     public static final AtomicLong I = new AtomicLong(1);
-    public ae4 A;
+    public yd4 A;
     public byte[] B;
     public e50 C;
     public final r50 D;
@@ -29,8 +29,8 @@ public final class a60 {
     public final short c;
     public final w50 d;
     public final boolean e;
-    public final bm2 f;
-    public final ab7 g;
+    public final zl2 f;
+    public final la7 g;
     public final i50 h;
     public d n;
     public long o;
@@ -65,8 +65,8 @@ public final class a60 {
         w50 w50Var = (w50) u50Var.d;
         this.d = w50Var;
         this.e = u50Var.a;
-        this.f = (bm2) u50Var.e;
-        this.g = (ab7) u50Var.f;
+        this.f = (zl2) u50Var.e;
+        this.g = (la7) u50Var.f;
         i50 i50Var = new i50((v50) u50Var.g);
         this.h = i50Var;
         this.D = new Runnable(this) {
@@ -78,7 +78,7 @@ public final class a60 {
 
             @Override
             public final void run() {
-                ae4 ae4Var;
+                yd4 yd4Var;
                 byte b = r2;
                 a60 a60Var = this.b;
                 switch (b) {
@@ -93,15 +93,15 @@ public final class a60 {
                         }
                         return;
                     default:
-                        if (a60Var.G == 5 && (ae4Var = a60Var.A) != null && a60Var.u) {
-                            long k = ae4Var.k();
+                        if (a60Var.G == 5 && (yd4Var = a60Var.A) != null && a60Var.u) {
+                            long k = yd4Var.k();
                             long j = a60Var.r;
                             if (k < j || k >= a60Var.s) {
                                 a60Var.A.l1(j);
                             }
-                            bm2 bm2Var = a60Var.f;
+                            zl2 zl2Var = a60Var.f;
                             a60Var.k();
-                            bm2Var.getClass();
+                            zl2Var.getClass();
                             a60Var.i.postDelayed(a60Var.E, 32L);
                             return;
                         }
@@ -118,7 +118,7 @@ public final class a60 {
 
             @Override
             public final void run() {
-                ae4 ae4Var;
+                yd4 yd4Var;
                 byte b = r2;
                 a60 a60Var = this.b;
                 switch (b) {
@@ -133,15 +133,15 @@ public final class a60 {
                         }
                         return;
                     default:
-                        if (a60Var.G == 5 && (ae4Var = a60Var.A) != null && a60Var.u) {
-                            long k = ae4Var.k();
+                        if (a60Var.G == 5 && (yd4Var = a60Var.A) != null && a60Var.u) {
+                            long k = yd4Var.k();
                             long j = a60Var.r;
                             if (k < j || k >= a60Var.s) {
                                 a60Var.A.l1(j);
                             }
-                            bm2 bm2Var = a60Var.f;
+                            zl2 zl2Var = a60Var.f;
                             a60Var.k();
-                            bm2Var.getClass();
+                            zl2Var.getClass();
                             a60Var.i.postDelayed(a60Var.E, 32L);
                             return;
                         }
@@ -156,7 +156,7 @@ public final class a60 {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return;
         }
-        w5c.h("AudioRecordingSession must be used on the main thread");
+        qac.g("AudioRecordingSession must be used on the main thread");
     }
 
     public static long t(long j) {
@@ -230,7 +230,7 @@ public final class a60 {
             this.k.execute(new n50(this, x50Var, f, (byte) 1));
         }
         i50 i50Var = this.h;
-        StringBuilder o = j19.o(j, "output generation started: id=", ", file=");
+        StringBuilder o = k09.o(j, "output generation started: id=", ", file=");
         o.append(f.getName());
         i50Var.b(o.toString());
         return x50Var;
@@ -272,10 +272,10 @@ public final class a60 {
             if (x50Var != null) {
                 this.k.execute(new p50(this, x50Var, exc));
             }
-            MediaController mediaController = ((l17) this.f.b).a;
+            MediaController mediaController = ((w07) this.f.b).a;
             ConcurrentHashMap concurrentHashMap = MediaController.N1;
-            tk4.e("AudioRecorderV2 failed", exc);
-            j38.f(mediaController.j1).k(j38.o2, Integer.valueOf(mediaController.i1));
+            rk4.e("AudioRecorderV2 failed", exc);
+            v28.f(mediaController.j1).k(v28.o2, Integer.valueOf(mediaController.i1));
             mediaController.s(false);
             d dVar = this.n;
             if (dVar != null) {
@@ -368,8 +368,8 @@ public final class a60 {
         if (k < this.c) {
             i50 i50Var = this.h;
             i50Var.b("recording rejected as too short: durationMs=" + k);
-            MediaController mediaController = ((l17) this.f.b).a;
-            j38.f(mediaController.j1).k(j38.u2, Integer.valueOf(mediaController.i1), Boolean.FALSE, Integer.valueOf((int) k));
+            MediaController mediaController = ((w07) this.f.b).a;
+            v28.f(mediaController.j1).k(v28.u2, Integer.valueOf(mediaController.i1), Boolean.FALSE, Integer.valueOf((int) k));
             mediaController.s(false);
             l(2);
             u(10);
@@ -421,7 +421,7 @@ public final class a60 {
             return;
         }
         this.y = true;
-        StringBuilder p = j19.p("session summary: terminal=", str, ", durationMs=");
+        StringBuilder p = k09.p("session summary: terminal=", str, ", durationMs=");
         p.append(t(this.p + this.q));
         p.append(", generations=");
         p.append(this.t - 1);
@@ -430,11 +430,11 @@ public final class a60 {
 
     public final void n() {
         boolean z;
-        bm2 bm2Var = this.f;
+        zl2 zl2Var = this.f;
         z50 e = e();
-        bm2Var.getClass();
+        zl2Var.getClass();
         int i = e.a;
-        m50 m50Var = (m50) bm2Var.c;
+        m50 m50Var = (m50) zl2Var.c;
         int i2 = m50Var.f;
         m50Var.f = i;
         if (i != 2 && i != 3 && i != 6) {
@@ -444,24 +444,24 @@ public final class a60 {
         }
         m50Var.g = z;
         if (i == 3) {
-            if (!((m50) bm2Var.c).h) {
+            if (!((m50) zl2Var.c).h) {
                 if (i2 == 2) {
-                    MediaController mediaController = ((l17) bm2Var.b).a;
+                    MediaController mediaController = ((w07) zl2Var.b).a;
                     if (!mediaController.C1) {
-                        j38.f(mediaController.j1).k(j38.n2, Integer.valueOf(mediaController.i1), Boolean.TRUE);
+                        v28.f(mediaController.j1).k(v28.n2, Integer.valueOf(mediaController.i1), Boolean.TRUE);
                     }
                 } else if (i2 == 6) {
-                    MediaController mediaController2 = ((l17) bm2Var.b).a;
+                    MediaController mediaController2 = ((w07) zl2Var.b).a;
                     mediaController2.W(true);
-                    j38.f(mediaController2.j1).k(j38.r2, new Object[0]);
+                    v28.f(mediaController2.j1).k(v28.r2, new Object[0]);
                 }
             }
-            m50 m50Var2 = (m50) bm2Var.c;
+            m50 m50Var2 = (m50) zl2Var.c;
             if (m50Var2.h && (i == 3 || i == 5)) {
                 m50Var2.h = false;
                 m50Var2.b.i();
             }
-            m50 m50Var3 = (m50) bm2Var.c;
+            m50 m50Var3 = (m50) zl2Var.c;
             if (m50Var3.j && !m50Var3.h) {
                 m50Var3.j = false;
                 m50Var3.b.o();
@@ -512,9 +512,9 @@ public final class a60 {
     public final void r() {
         this.i.removeCallbacks(this.E);
         this.u = false;
-        ae4 ae4Var = this.A;
-        if (ae4Var != null) {
-            ae4Var.p0(this.F);
+        yd4 yd4Var = this.A;
+        if (yd4Var != null) {
+            yd4Var.p0(this.F);
             this.A.h1();
             this.A = null;
         }

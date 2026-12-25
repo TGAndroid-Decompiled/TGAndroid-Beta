@@ -1,55 +1,48 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class tyd extends c4 {
-    public static final Parcelable.Creator<tyd> CREATOR = new sxd((byte) 12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+import java.util.Map;
+import java.util.Set;
+public abstract class tyd implements z5e {
+    public transient swd a;
+    public transient e3 b;
 
-    public tyd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var == null) {
+            vyd vydVar = (vyd) this;
+            e3 e3Var2 = new e3(vydVar, vydVar.c, (byte) 2);
+            this.b = e3Var2;
+            return e3Var2;
+        }
+        return e3Var;
+    }
+
+    public final Set b() {
+        swd swdVar = this.a;
+        if (swdVar == null) {
+            vyd vydVar = (vyd) this;
+            swd swdVar2 = new swd(vydVar, vydVar.c);
+            this.a = swdVar2;
+            return swdVar2;
+        }
+        return swdVar;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof tyd) {
-            tyd tydVar = (tyd) obj;
-            if (this.a == tydVar.a && this.b == tydVar.b && this.c == tydVar.c && this.d == tydVar.d) {
-                return true;
-            }
+        if (obj == this) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof z5e)) {
+            return false;
+        }
+        return a().equals(((tyd) ((z5e) obj)).a());
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+        return ((cu2) ((e3) a()).d).hashCode();
     }
 
     public final String toString() {
-        StringBuilder p = ax2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        umf.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        umf.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        umf.s(parcel, r);
+        return ((cu2) ((e3) a()).d).toString();
     }
 }

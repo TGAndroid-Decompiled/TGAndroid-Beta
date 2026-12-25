@@ -1,46 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class wd8 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public float a0;
-    public float b0;
-    public final v71 c0;
-    public boolean d0;
+import android.os.Bundle;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
+public abstract class wd8 {
+    public static final j77 a = new j77((byte) 5);
 
-    public wd8(xd8 xd8Var, Context context) {
-        super(context, xd8Var.m1);
-        this.c0 = new v71(this);
-        this.d0 = true;
+    public static defpackage.rr2 a(defpackage.f6f r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wd8.a(f6f, boolean):rr2");
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.c0.a(0.05f);
-        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
-        if (i < 0) {
-            canvas.save();
-            canvas.scale(a, a, this.a0, this.b0);
+    public static nyc b(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 != null) {
+                bundle2.setClassLoader(wd8.class.getClassLoader());
+                Parcelable parcelable = bundle2.getParcelable("a");
+                if (parcelable instanceof ParcelImpl) {
+                    return ((ParcelImpl) parcelable).a;
+                }
+                throw new IllegalArgumentException("Invalid parcel");
+            }
+            return null;
+        } catch (RuntimeException unused) {
+            return null;
         }
-        super.dispatchDraw(canvas);
-        if (i < 0) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        v71 v71Var = this.c0;
-        if (action == 0) {
-            this.a0 = motionEvent.getX();
-            this.b0 = motionEvent.getY();
-            v71Var.c(this.d0);
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            v71Var.c(false);
-        }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

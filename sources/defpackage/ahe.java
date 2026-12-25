@@ -1,35 +1,17 @@
 package defpackage;
+public final class ahe implements k68 {
+    public static final ahe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.location.LocationRequest;
-public final class ahe extends c4 {
-    public static final Parcelable.Creator<ahe> CREATOR = new z8e((byte) 28);
-    public final LocationRequest a;
-
-    public ahe(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ahe.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ahe) {
-            return tjf.a(this.a, ((ahe) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.k(parcel, 1, this.a, i);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,25 +1,27 @@
 package defpackage;
+public final class tn7 implements Runnable {
+    public final byte a;
+    public final my2 b;
+    public final int c;
 
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.function.Consumer;
-public final class tn7 implements Consumer {
-    public final pq7 a;
-    public final long b;
-
-    public tn7(pq7 pq7Var, long j) {
-        this.a = pq7Var;
-        this.b = j;
+    public tn7(my2 my2Var, int i, byte b) {
+        this.a = b;
+        this.b = my2Var;
+        this.c = i;
     }
 
     @Override
-    public final void accept(Object obj) {
-        pq7 pq7Var = this.a;
-        pq7Var.getClass();
-        cn.g3(new jl7(pq7Var, (ArrayList) obj, this.b, (byte) 2));
-    }
-
-    public final Consumer andThen(Consumer consumer) {
-        return Consumer$CC.$default$andThen(this, consumer);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        my2 my2Var = this.b;
+        switch (b) {
+            case 0:
+                my2Var.accept(Integer.valueOf(i));
+                return;
+            default:
+                my2Var.accept(Integer.valueOf(i));
+                return;
+        }
     }
 }

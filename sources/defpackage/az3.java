@@ -1,11 +1,14 @@
 package defpackage;
+public final class az3 {
+    public final int a;
+    public final int[] b;
+    public final int[] c;
+    public final int[] d;
 
-import androidx.car.app.model.DurationSpan;
-import j$.time.Duration;
-import j$.util.Objects;
-public abstract class az3 {
-    public static DurationSpan a(Duration duration) {
-        Objects.requireNonNull(duration);
-        return new DurationSpan(duration.getSeconds());
+    public az3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
+        this.a = i;
+        this.b = iArr;
+        this.c = iArr2;
+        this.d = iArr3;
     }
 }

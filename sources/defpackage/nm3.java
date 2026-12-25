@@ -1,314 +1,323 @@
 package defpackage;
 
 import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.util.Property;
-import android.util.SparseIntArray;
+import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
-import android.view.VelocityTracker;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class nm3 extends FrameLayout {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public VelocityTracker f;
-    public boolean h;
-    public final pm3 n;
+import org.telegram.ui.ContactsActivity;
+public final class nm3 extends e {
+    public static final km3 y = new km3((byte) 0);
+    public eq3 a;
+    public ContactsActivity b;
+    public t7 c;
+    public Paint d;
+    public ScrollSlidingTextTabStrip e;
+    public mm3[] f;
+    public AnimatorSet h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public int w;
+    public boolean x;
 
-    public nm3(pm3 pm3Var, Context context) {
-        super(context);
-        this.n = pm3Var;
+    public static a l0(nm3 nm3Var) {
+        return nm3Var.actionBar;
     }
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nm3.a():boolean");
-    }
-
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        int i;
-        a aVar;
-        pm3 pm3Var = this.n;
-        om3[] om3VarArr = pm3Var.f;
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = pm3Var.e;
-        SparseIntArray sparseIntArray = scrollSlidingTextTabStrip.S;
-        int i2 = scrollSlidingTextTabStrip.n;
-        if (z) {
-            i = 1;
-        } else {
-            i = -1;
-        }
-        int i3 = sparseIntArray.get(i2 + i, -1);
-        if (i3 < 0) {
-            return false;
-        }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.c = false;
-        this.b = true;
-        this.d = (int) motionEvent.getX();
-        aVar = ((e) pm3Var).actionBar;
-        aVar.setEnabled(false);
-        pm3Var.e.setEnabled(false);
-        om3 om3Var = om3VarArr[1];
-        om3Var.f = i3;
-        om3Var.setVisibility(0);
-        pm3Var.r = z;
-        pm3Var.z0(true);
-        if (z) {
-            om3VarArr[1].setTranslationX(om3VarArr[0].getMeasuredWidth());
-            return true;
-        }
-        om3VarArr[1].setTranslationX(-om3VarArr[0].getMeasuredWidth());
-        return true;
+    public static a m0(nm3 nm3Var) {
+        return nm3Var.actionBar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        hx5 hx5Var;
-        hx5 hx5Var2;
-        a aVar;
-        a aVar2;
-        super.dispatchDraw(canvas);
-        pm3 pm3Var = this.n;
-        hx5Var = ((e) pm3Var).parentLayout;
-        if (hx5Var != null) {
-            hx5Var2 = ((e) pm3Var).parentLayout;
-            aVar = ((e) pm3Var).actionBar;
-            int measuredHeight = aVar.getMeasuredHeight();
-            aVar2 = ((e) pm3Var).actionBar;
-            ((ActionBarLayout) hx5Var2).o(canvas, 255, measuredHeight + ((int) aVar2.getTranslationY()));
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(d7c.n8));
+        hashSet.add(Integer.valueOf(d7c.u8));
+        hashSet.add(Integer.valueOf(d7c.p8));
+        hashSet.add(Integer.valueOf(d7c.m8));
+        hashSet.add(Integer.valueOf(d7c.X5));
+        eq3 eq3Var = this.a;
+        if (eq3Var != null) {
+            eq3Var.addThemeColorKeys(hashSet);
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.addThemeColorKeys(hashSet);
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        a aVar2;
-        pm3 pm3Var = this.n;
-        Paint paint = pm3Var.d;
-        paint.setColor(l8c.v0(null, l8c.X5, false));
-        aVar = ((e) pm3Var).actionBar;
-        aVar2 = ((e) pm3Var).actionBar;
-        canvas.drawRect(0.0f, aVar2.getTranslationY() + aVar.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight(), paint);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!a() && !this.n.e.L && !onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        pm3 pm3Var = this.n;
-        om3[] om3VarArr = pm3Var.f;
-        aVar = ((e) pm3Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        aVar2 = ((e) pm3Var).actionBar;
-        int measuredHeight = aVar2.getMeasuredHeight();
-        this.h = true;
-        for (int i3 = 0; i3 < om3VarArr.length; i3++) {
-            om3 om3Var = om3VarArr[i3];
-            if (om3Var != null) {
-                uo9 uo9Var = om3Var.d;
-                if (uo9Var != null) {
-                    om3VarArr[i3].d.setPadding(0, measuredHeight - ((ViewGroup.MarginLayoutParams) uo9Var.getLayoutParams()).topMargin, 0, 0);
-                }
-                bea beaVar = om3VarArr[i3].e;
-                if (beaVar != null) {
-                    beaVar.setPadding(0, measuredHeight, 0, 0);
-                }
-            }
-        }
-        gq3 gq3Var = pm3Var.a;
-        gq3Var.t4 = measuredHeight;
-        gq3Var.j3(true);
-        this.h = false;
-        int childCount = getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            View childAt = getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                aVar3 = ((e) pm3Var).actionBar;
-                if (childAt != aVar3) {
-                    measureChildWithMargins(childAt, i, 0, i2, 0);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        hx5 hx5Var;
+    public final View createView(Context context) {
         float f;
-        float f2;
-        a aVar;
-        boolean z;
-        float measuredWidth;
-        om3 om3Var;
-        om3 om3Var2;
-        int measuredWidth2;
-        om3 om3Var3;
-        om3 om3Var4;
-        boolean z2;
-        boolean z3;
-        int i;
-        pm3 pm3Var = this.n;
-        om3[] om3VarArr = pm3Var.f;
-        hx5Var = ((e) pm3Var).parentLayout;
-        boolean z4 = false;
-        if (((ActionBarLayout) hx5Var).i() || a()) {
-            return false;
+        FrameLayout simpleActionBar;
+        un9 un9Var;
+        bda bdaVar;
+        ContactsActivity contactsActivity = this.b;
+        eq3 eq3Var = this.a;
+        mm3[] mm3VarArr = this.f;
+        this.actionBar.setBackButtonImage(2131231249);
+        this.actionBar.setTitle(uo6.M0(2131753641, null));
+        dx5 dx5Var = this.parentLayout;
+        boolean z = false;
+        if (dx5Var != null && ((ActionBarLayout) dx5Var).W0) {
+            this.actionBar.setOccupyStatusBar(false);
         }
-        if (motionEvent != null) {
-            VelocityTracker velocityTracker = this.f;
-            if (velocityTracker == null) {
-                velocityTracker = VelocityTracker.obtain();
-                this.f = velocityTracker;
-            }
-            velocityTracker.addMovement(motionEvent);
-        }
-        if (motionEvent != null && motionEvent.getAction() == 0 && !this.b && !this.c) {
-            this.a = motionEvent.getPointerId(0);
-            this.c = true;
-            this.d = (int) motionEvent.getX();
-            this.e = (int) motionEvent.getY();
-            this.f.clear();
-        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.a) {
-            int x = (int) (motionEvent.getX() - this.d);
-            int abs = Math.abs(((int) motionEvent.getY()) - this.e);
-            if (this.b && (!pm3Var.r ? x < 0 : x > 0)) {
-                if (x < 0) {
-                    z3 = true;
+        float f2 = 44.0f;
+        this.actionBar.setExtraHeight(cn.M(44.0f));
+        this.actionBar.setAllowOverlayTitle(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setClipContent(true);
+        this.actionBar.setActionBarMenuOnItemClick(new zk2(this, (byte) 12));
+        this.hasOwnBackground = true;
+        t7 a = this.actionBar.z().a(0, 2131232517);
+        a.N();
+        a.L = new j40(this, (byte) 9);
+        this.c = a;
+        a.setSearchFieldHint(uo6.M0(2131745398, null));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
+        this.e = scrollSlidingTextTabStrip;
+        scrollSlidingTextTabStrip.setUseSameWidth(true);
+        this.actionBar.addView(this.e, eff.e(-1, 44, 83));
+        this.e.setDelegate(new bw6(this));
+        this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
+        lm3 lm3Var = new lm3(this, context);
+        this.fragmentView = lm3Var;
+        lm3Var.setWillNotDraw(false);
+        eq3Var.setParentFragment(this);
+        contactsActivity.setParentFragment(this);
+        int i = 0;
+        while (i < mm3VarArr.length) {
+            mm3 mm3Var = new mm3(this, context);
+            mm3VarArr[i] = mm3Var;
+            lm3Var.addView(mm3Var, eff.c(-1.0f, -1));
+            if (i == 0) {
+                mm3 mm3Var2 = mm3VarArr[i];
+                mm3Var2.a = eq3Var;
+                f = f2;
+                mm3Var2.d = eq3Var.i0[0].a;
+                eq3Var.p3();
+                lp3 lp3Var = eq3Var.G0;
+                if (lp3Var != null) {
+                    bdaVar = lp3Var.e0;
                 } else {
-                    z3 = false;
+                    bdaVar = null;
                 }
-                if (!b(motionEvent, z3)) {
-                    this.c = true;
-                    this.b = false;
-                    om3VarArr[0].setTranslationX(0.0f);
-                    om3 om3Var5 = om3VarArr[1];
-                    if (pm3Var.r) {
-                        i = om3VarArr[0].getMeasuredWidth();
-                    } else {
-                        i = -om3VarArr[0].getMeasuredWidth();
-                    }
-                    om3Var5.setTranslationX(i);
-                    pm3Var.e.j(0.0f, om3VarArr[1].f);
-                }
-            }
-            if (this.c && !this.b) {
-                if (Math.abs(x) >= cn.d1(true, 0.3f) && Math.abs(x) > abs) {
-                    if (x < 0) {
-                        z4 = true;
-                    }
-                    b(motionEvent, z4);
-                }
-            } else if (this.b) {
-                om3VarArr[0].setTranslationX(x);
-                if (pm3Var.r) {
-                    om3VarArr[1].setTranslationX(om3VarArr[0].getMeasuredWidth() + x);
-                } else {
-                    om3VarArr[1].setTranslationX(x - om3VarArr[0].getMeasuredWidth());
-                }
-                pm3Var.e.j(Math.abs(x) / om3VarArr[0].getMeasuredWidth(), om3VarArr[1].f);
-            }
-        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.a && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-            this.f.computeCurrentVelocity(1000, pm3Var.w);
-            if (motionEvent != null && motionEvent.getAction() != 3) {
-                f = this.f.getXVelocity();
-                f2 = this.f.getYVelocity();
-                if (!this.b && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
-                    if (f < 0.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    b(motionEvent, z2);
-                }
+                mm3Var2.e = bdaVar;
             } else {
-                f = 0.0f;
-                f2 = 0.0f;
+                f = f2;
+                if (i == 1) {
+                    mm3 mm3Var3 = mm3VarArr[i];
+                    mm3Var3.a = contactsActivity;
+                    mm3Var3.d = contactsActivity.d;
+                    mm3Var3.setVisibility(8);
+                }
             }
-            if (this.b) {
-                float x2 = om3VarArr[0].getX();
-                pm3Var.h = new AnimatorSet();
-                if (Math.abs(x2) < om3VarArr[0].getMeasuredWidth() / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2))) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                pm3Var.s = z;
-                Property property = View.TRANSLATION_X;
-                if (z) {
-                    measuredWidth = Math.abs(x2);
-                    boolean z5 = pm3Var.r;
-                    AnimatorSet animatorSet = pm3Var.h;
-                    if (z5) {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(om3VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(om3VarArr[1], property, om3Var4.getMeasuredWidth()));
-                    } else {
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(om3VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(om3VarArr[1], property, -om3Var3.getMeasuredWidth()));
-                    }
-                } else {
-                    measuredWidth = om3VarArr[0].getMeasuredWidth() - Math.abs(x2);
-                    boolean z6 = pm3Var.r;
-                    AnimatorSet animatorSet2 = pm3Var.h;
-                    if (z6) {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(om3VarArr[0], property, -om3Var2.getMeasuredWidth()), ObjectAnimator.ofFloat(om3VarArr[1], property, 0.0f));
-                    } else {
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(om3VarArr[0], property, om3Var.getMeasuredWidth()), ObjectAnimator.ofFloat(om3VarArr[1], property, 0.0f));
-                    }
-                }
-                pm3Var.h.setInterpolator(pm3.y);
-                int measuredWidth3 = getMeasuredWidth();
-                float f3 = measuredWidth3 / 2;
-                float J = (cn.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth3)) * f3) + f3;
-                float abs2 = Math.abs(f);
-                if (abs2 > 0.0f) {
-                    measuredWidth2 = Math.round(Math.abs(J / abs2) * 1000.0f) << 2;
-                } else {
-                    measuredWidth2 = (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f);
-                }
-                pm3Var.h.setDuration(Math.max(150, Math.min(measuredWidth2, 600)));
-                pm3Var.h.addListener(new zi2(this, (byte) 10));
-                pm3Var.h.start();
-                pm3Var.n = true;
-                this.b = false;
+            mm3VarArr[i].d.setScrollingTouchSlop(1);
+            mm3 mm3Var4 = mm3VarArr[i];
+            mm3Var4.b = (FrameLayout) mm3Var4.a.getFragmentView();
+            mm3 mm3Var5 = mm3VarArr[i];
+            if (mm3Var5.a.getActionBar() != null) {
+                simpleActionBar = mm3VarArr[i].a.getActionBar();
             } else {
-                this.c = false;
-                aVar = ((e) pm3Var).actionBar;
-                aVar.setEnabled(true);
-                pm3Var.e.setEnabled(true);
+                simpleActionBar = mm3VarArr[i].a.getSimpleActionBar();
             }
-            VelocityTracker velocityTracker2 = this.f;
-            if (velocityTracker2 != null) {
-                velocityTracker2.recycle();
-                this.f = null;
+            mm3Var5.c = simpleActionBar;
+            mm3 mm3Var6 = mm3VarArr[i];
+            mm3Var6.addView(mm3Var6.b, eff.c(-1.0f, -1));
+            cn.F2(mm3VarArr[i].c);
+            mm3 mm3Var7 = mm3VarArr[i];
+            mm3Var7.addView(mm3Var7.c, eff.c(-2.0f, -1));
+            mm3VarArr[i].c.setVisibility(8);
+            for (int i2 = 0; i2 < 2; i2++) {
+                if (i2 == 0) {
+                    un9Var = mm3VarArr[i].d;
+                } else {
+                    un9Var = mm3VarArr[i].e;
+                }
+                if (un9Var != null) {
+                    un9Var.setClipToPadding(false);
+                    un9Var.setOnScrollListener(new gm1(this, un9Var.getOnScrollListener(), (byte) 3));
+                }
             }
+            i++;
+            f2 = f;
         }
-        return this.b;
+        float f3 = f2;
+        lm3Var.addView(this.actionBar, eff.c(-2.0f, -1));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
+        if (scrollSlidingTextTabStrip2 != null) {
+            scrollSlidingTextTabStrip2.a(0, uo6.M0(2131753644, null), null);
+            this.e.a(1, uo6.M0(2131753643, null), null);
+            this.e.setVisibility(0);
+            this.actionBar.setExtraHeight(cn.M(f3));
+            int currentTabId = this.e.getCurrentTabId();
+            if (currentTabId >= 0) {
+                mm3VarArr[0].f = currentTabId;
+            }
+            this.e.c();
+        }
+        z0(false);
+        if (this.e.getCurrentTabId() == this.e.getFirstTabId()) {
+            z = true;
+        }
+        this.x = z;
+        return this.fragmentView;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.h) {
-            return;
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new h8c(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (g8c) null, d7c.C8));
+        arrayList.add(new h8c(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (g8c) null, d7c.D8));
+        arrayList.add(new h8c(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (g8c) null, d7c.E8));
+        arrayList.add(new h8c((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (g8c) null, d7c.F8));
+        arrayList.addAll(this.a.getThemeDescriptions());
+        arrayList.addAll(this.b.getThemeDescriptions());
+        return arrayList;
+    }
+
+    @Override
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return this.x;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        eq3 eq3Var = this.a;
+        if (eq3Var != null) {
+            eq3Var.onFragmentDestroy();
         }
-        super.requestLayout();
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onFragmentDestroy();
+        }
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final void onPause() {
+        super.onPause();
+        eq3 eq3Var = this.a;
+        if (eq3Var != null) {
+            eq3Var.onPause();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onPause();
+        }
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        eq3 eq3Var = this.a;
+        if (eq3Var != null) {
+            eq3Var.onResume();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onResume();
+        }
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            eq3 eq3Var = this.a;
+            if (eq3Var != null && eq3Var.fragmentView != null) {
+                eq3Var.onThemeColorsChanged();
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+        try {
+            ContactsActivity contactsActivity = this.b;
+            if (contactsActivity != null && contactsActivity.fragmentView != null) {
+                contactsActivity.onThemeColorsChanged();
+            }
+        } catch (Exception e2) {
+            rk4.g(e2, true);
+        }
+    }
+
+    public final void w0(TLRPC.User user) {
+        if (cq7.O2(user)) {
+            el.t0(uo6.M0(2131751028, null), this);
+        } else {
+            cq7.w1(this.currentAccount).u(user.id);
+            el.t0(uo6.M0(2131743210, null), this);
+        }
+        finishFragment();
+    }
+
+    public final void x0(float f) {
+        mm3[] mm3VarArr = this.f;
+        this.actionBar.setTranslationY(f);
+        for (int i = 0; i < mm3VarArr.length; i++) {
+            int i2 = (int) f;
+            mm3VarArr[i].d.setPinnedSectionOffsetY(i2);
+            bda bdaVar = mm3VarArr[i].e;
+            if (bdaVar != null) {
+                bdaVar.setPinnedSectionOffsetY(i2);
+            }
+        }
+        this.fragmentView.invalidate();
+    }
+
+    public final void y0(TLRPC.User user) {
+        if (user != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = uo6.M0(2131753646, null);
+            ef efVar = alertDialog$Builder.a;
+            efVar.V = M0;
+            efVar.X = cn.W2(uo6.a0("AreYouSureBlockContact2", null, 2131754072, h03.m(0, user.first_name, user.last_name)));
+            alertDialog$Builder.j(uo6.M0(2131753647, null), new jb2(this, user, (byte) 24));
+            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+            showDialog(efVar);
+            TextView textView = (TextView) efVar.d(-1);
+            if (textView != null) {
+                f8c.X(textView, d7c.k7, null);
+            }
+        }
+    }
+
+    public final void z0(boolean z) {
+        un9 un9Var;
+        mm3[] mm3VarArr = this.f;
+        for (int i = 0; i < mm3VarArr.length; i++) {
+            mm3VarArr[i].d.I0();
+            bda bdaVar = mm3VarArr[i].e;
+            if (bdaVar != null) {
+                bdaVar.I0();
+            }
+        }
+        for (int i2 = 0; i2 < 2; i2++) {
+            if (i2 == 0) {
+                un9Var = mm3VarArr[z ? 1 : 0].d;
+            } else {
+                un9Var = mm3VarArr[z ? 1 : 0].e;
+            }
+            if (un9Var != null) {
+                un9Var.getAdapter();
+                un9Var.setPinnedHeaderShadowDrawable(null);
+                if (this.actionBar.getTranslationY() != 0.0f) {
+                    ((bi6) un9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
+                }
+            }
+        }
     }
 }

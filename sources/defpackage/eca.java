@@ -1,41 +1,47 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class eca extends gca {
-    public final TLRPC.User b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class eca extends bo {
+    public final io d;
+    public final int e;
+    public final ScrollSlidingTextTabStrip f;
 
-    public eca(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
+    public eca(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
+        super(context);
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new io(360L, this, k93.h);
     }
 
     @Override
-    public final String b() {
-        return uwc.r(this.b);
-    }
-
-    @Override
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id == hwc.h(hwc.w0).e()) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", user.id);
-            bundle.putBoolean("my_profile", true);
-            eVar.presentFragment(new ProfileActivity(bundle, null));
-            return;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.d.e(this.f.s0);
+        int i = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (cn.V1(1.0f, 0.5f, e) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
-        eVar.presentFragment(ProfileActivity.m3(user.id));
+        super.onDraw(canvas2);
+        if (i > 0) {
+            canvas2.restore();
+        }
     }
 
     @Override
-    public final void d(ImageReceiver imageReceiver) {
-        le0 le0Var = new le0((h8c) null);
-        TLRPC.User user = this.b;
-        le0Var.q(user);
-        imageReceiver.T(user, le0Var, null);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f.r == this.e) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
     }
 }

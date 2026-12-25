@@ -1,12 +1,17 @@
 package defpackage;
-public final class jle {
-    public final zke a;
-    public final Integer b;
-    public final qvf c;
+public final class jle implements k68 {
+    public static final jle a = new Object();
 
-    public jle(g5e g5eVar) {
-        this.a = (zke) g5eVar.b;
-        this.b = (Integer) g5eVar.c;
-        this.c = (qvf) g5eVar.d;
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

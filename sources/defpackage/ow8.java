@@ -1,58 +1,61 @@
 package defpackage;
+public final class ow8 extends lbc {
+    public static final Object j = new Object();
+    public final d67 e;
+    public final boolean f;
+    public final boolean g;
+    public final x57 h;
+    public final long i;
 
-import java.util.Locale;
-public final class ow8 {
-    public static final ow8 d = new ow8(1.0f);
-    public static final String e;
-    public static final String f;
-    public final float a;
-    public final float b;
-    public final int c;
-
-    static {
-        String str = ayc.a;
-        e = "0";
-        f = "1";
-    }
-
-    public ow8(float f2, float f3) {
-        boolean z;
-        if (f2 > 0.0f) {
-            z = true;
+    public ow8(pw8 pw8Var) {
+        x57 x57Var;
+        this.e = pw8Var.u();
+        this.f = pw8Var.c0();
+        this.g = pw8Var.u0();
+        if (pw8Var.P0()) {
+            x57Var = x57.f;
         } else {
-            z = false;
+            x57Var = null;
         }
-        alf.f(z);
-        alf.f(f3 > 0.0f);
-        this.a = f2;
-        this.b = f3;
-        this.c = Math.round(f2 * 1000.0f);
+        this.h = x57Var;
+        this.i = swc.X(pw8Var.z());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final int b(Object obj) {
+        if (j != obj) {
+            return -1;
         }
-        if (obj != null && ow8.class == obj.getClass()) {
-            ow8 ow8Var = (ow8) obj;
-            if (this.a == ow8Var.a && this.b == ow8Var.b) {
-                return true;
-            }
-        }
-        return false;
+        return 0;
     }
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    @Override
+    public final ibc f(int i, ibc ibcVar, boolean z) {
+        ha haVar = ha.c;
+        Object obj = j;
+        ibcVar.h(obj, obj, 0, this.i, 0L, false);
+        return ibcVar;
     }
 
-    public final String toString() {
-        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
-        String str = ayc.a;
-        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    @Override
+    public final int h() {
+        return 1;
     }
 
-    public ow8(float f2) {
-        this(f2, 1.0f);
+    @Override
+    public final Object l(int i) {
+        return j;
+    }
+
+    @Override
+    public final kbc m(int i, kbc kbcVar, long j2) {
+        kbcVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        kbcVar.j = false;
+        return kbcVar;
+    }
+
+    @Override
+    public final int o() {
+        return 1;
     }
 }

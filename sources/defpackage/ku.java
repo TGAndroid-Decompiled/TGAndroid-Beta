@@ -192,7 +192,7 @@ public final class ku implements Collection {
         switch (this.a) {
             case 0:
                 objArr.getClass();
-                return qe3.c(this, objArr);
+                return oe3.c(this, objArr);
             default:
                 ru ruVar = (ru) this.b;
                 int i = ruVar.c;

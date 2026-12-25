@@ -2,7 +2,7 @@ package defpackage;
 
 import android.app.Activity;
 import android.view.accessibility.AccessibilityNodeInfo;
-public final class g40 extends yj9 {
+public final class g40 extends yi9 {
     public final a50 H;
     public float r;
     public float s;

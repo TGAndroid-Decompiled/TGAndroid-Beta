@@ -1,80 +1,54 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_keyboard;
 public final class vr0 {
-    public final Runnable a;
-    public boolean b;
-    public float c;
-    public int d;
-    public float e;
-    public int f;
-    public int g;
-    public z4c h;
-    public TL_keyboard.KeyboardInlineButton i;
-    public ht0 j;
-    public ft0 k;
-    public boolean l;
-    public boolean m;
-    private final Path n = new Path();
-    public final Paint o = new Paint(1);
-    public final RectF p = new RectF();
-    public final float[] q = new float[8];
-    public do6 r;
-    public l4a s;
-    public Drawable t;
-    public rn u;
-    public boolean v;
-    public float w;
-    public ValueAnimator x;
+    public final RectF a = new RectF();
+    public final io b;
+    public final io c;
+    public final io d;
+    public final io e;
+    public final gn f;
+    public final gn g;
+    public final io h;
+    public final io i;
+    public final t71 j;
+    public final Paint k;
+    public final jp l;
+    public int m;
+    public final k3a n;
+    public final rm2 o;
+    public final hh1 p;
 
-    public vr0(Runnable runnable) {
-        this.a = runnable;
-    }
-
-    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.h8c r23, defpackage.ora r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, h8c, ora):boolean");
-    }
-
-    public final float b() {
-        if (this.v) {
-            float f = this.w;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / cn.r) / 100.0f) + f;
-                this.w = min;
-                this.w = Utilities.i(min, 1.0f, 0.0f);
-                this.a.run();
-            }
-        }
-        return rl4.z(1.0f, this.w, 0.04f, 0.96f);
-    }
-
-    public final void c(boolean z) {
-        ValueAnimator valueAnimator;
-        if (this.v != z) {
-            this.v = z;
-            this.a.run();
-            if (z && (valueAnimator = this.x) != null) {
-                valueAnimator.removeAllListeners();
-                this.x.cancel();
-            }
-            if (!z) {
-                float f = this.w;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.x = ofFloat;
-                    ofFloat.addUpdateListener(new f0(this, (byte) 18));
-                    this.x.addListener(new g0(this, (byte) 26));
-                    y50.p(2.0f, this.x);
-                    this.x.setDuration(350L);
-                    this.x.start();
-                }
-            }
-        }
+    public vr0(xr0 xr0Var) {
+        k93 k93Var = k93.h;
+        this.b = new io(xr0Var, 0L, 320L, k93Var);
+        this.c = new io(xr0Var, 0L, 320L, k93Var);
+        this.d = new io(xr0Var, 0L, 320L, k93Var);
+        this.e = new io(xr0Var, 0L, 320L, k93Var);
+        this.f = new gn(xr0Var, 320L, k93Var, 0);
+        this.g = new gn(xr0Var, 320L, k93Var, 0);
+        this.h = new io(xr0Var, 0L, 320L, k93Var);
+        this.i = new io(xr0Var, 0L, 320L, k93Var);
+        this.j = new t71(xr0Var);
+        this.k = new Paint(1);
+        jp jpVar = new jp(true, false, true);
+        this.l = jpVar;
+        k3a W = d7c.W(0, 9, 9);
+        this.n = W;
+        rm2 rm2Var = new rm2(-1);
+        this.o = rm2Var;
+        hh1 hh1Var = new hh1();
+        this.p = hh1Var;
+        jpVar.b = 17;
+        jpVar.w(cn.M(14.0f));
+        jpVar.x(cn.o());
+        jpVar.N = cn.q.x << 2;
+        jpVar.q(true);
+        jpVar.setCallback(xr0Var);
+        rm2Var.setCallback(xr0Var);
+        W.setCallback(xr0Var);
+        hh1Var.l = true;
+        hh1Var.m = 2.0f;
     }
 }

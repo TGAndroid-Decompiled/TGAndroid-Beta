@@ -1,121 +1,134 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class bs1 implements Runnable {
-    public final byte a;
-    public final yx1 b;
-
-    public bs1(yx1 yx1Var, byte b) {
-        this.a = b;
-        this.b = yx1Var;
+public abstract class bs1 {
+    public static boolean a(qh7 qh7Var) {
+        if (qh7Var != null && qh7.E0(qh7Var.k) == 1271266957) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        lu1 lu1Var;
-        eg2 eg2Var;
-        fi7 primaryMessageObject;
-        TLRPC.Message message;
-        byte b = this.a;
-        eg2 eg2Var2 = null;
-        yx1 yx1Var = this.b;
-        switch (b) {
-            case 0:
-                yx1Var.h6 = null;
-                if (yx1Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yx1Var.Ma, yx1Var.getParentActivity());
-                    boolean T = hh2.T(yx1Var.e);
-                    ef efVar = alertDialog$Builder.a;
-                    if (T && !yx1Var.e.megagroup) {
-                        efVar.X = xo6.M0(2131748724, null);
-                        efVar.V = xo6.M0(2131748723, null);
-                    } else {
-                        efVar.X = xo6.M0(2131748722, null);
-                        efVar.V = xo6.M0(2131748721, null);
-                    }
-                    alertDialog$Builder.j(xo6.M0(2131748720, null), new ho1(yx1Var, (byte) 5));
-                    alertDialog$Builder.g(xo6.M0(2131752532, null), new ho1(yx1Var, (byte) 6));
-                    yx1Var.showDialog(efVar);
-                    return;
-                }
-                return;
-            case 1:
-                yx1Var.q5();
-                return;
-            case 2:
-                yx1Var.c5();
-                return;
-            case 3:
-                if (!e.hasSheets(yx1Var) && (lu1Var = yx1Var.e0) != null) {
-                    lu1Var.setFieldFocused(true);
-                    yx1Var.e0.u1();
-                    return;
-                }
-                return;
-            case 4:
-                yx1Var.Rd();
-                yx1Var.T7();
-                cn.e0(yx1Var.E0, new io1(yx1Var, (byte) 5));
-                yx1Var.M5();
-                cu1 cu1Var = yx1Var.q3;
-                if (cu1Var != null) {
-                    cu1Var.setTranslationX(yx1Var.u7() / 2.0f);
-                }
-                bu1 bu1Var = yx1Var.r3;
-                if (bu1Var != null) {
-                    bu1Var.setTranslationX(yx1Var.u7() / 2.0f);
-                }
-                FrameLayout frameLayout = yx1Var.j1;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationX(yx1Var.u7() / 2.0f);
-                }
-                yx1Var.k5();
-                yx1Var.L5();
-                return;
-            case 5:
-                wic m0 = wic.m0(-yx1Var.p6, 0L);
-                m0.H = yx1Var;
-                yx1Var.presentFragment(m0);
-                return;
-            case 6:
-                FrameLayout.LayoutParams e = mgf.e(-1, -2, 87);
-                e.bottomMargin = yx1Var.e0.getMeasuredHeight();
-                yx1Var.q1.addView(yx1Var.R1, e);
-                yx1Var.R1.setTranslationY(-cn.n);
-                yx1Var.R1.q(0.0f, yx1Var.e0.getEmojiButton().getX() + cn.M(22.0f));
-                yx1Var.R1.y();
-                return;
-            case 7:
-                int i = yx1.Xd;
-                yx1Var.r5();
-                return;
-            case 8:
-                int i2 = yx1.Xd;
-                if (yx1Var.S1 == null) {
-                    for (int childCount = yx1Var.E0.getChildCount() - 1; childCount >= 0; childCount--) {
-                        View childAt = yx1Var.E0.getChildAt(childCount);
-                        if ((childAt instanceof eg2) && (primaryMessageObject = (eg2Var = (eg2) childAt).getPrimaryMessageObject()) != null && (message = primaryMessageObject.k) != null && message.via_business_bot_id != 0) {
-                            eg2Var2 = eg2Var;
-                        }
-                    }
-                    yx1Var.gc(eg2Var2);
-                    return;
-                }
-                return;
-            case 9:
-                int i3 = yx1.Xd;
-                yx1Var.ob();
-                return;
-            default:
-                if (yx1Var.getParentLayout() != null) {
-                    qkc.U0(yx1Var);
-                    return;
-                }
-                return;
+    public static qw2 b() {
+        return new sw2();
+    }
+
+    public static tw2 c() {
+        ?? sw2Var = new sw2();
+        sw2Var.e = -1.7976931348623157E308d;
+        sw2Var.f = Double.MAX_VALUE;
+        return sw2Var;
+    }
+
+    public static ww2 d() {
+        return new sw2();
+    }
+
+    public static float e(float f, float f2, float f3) {
+        return (cn.O(f) * f2) + f3;
+    }
+
+    public static float f(float f, float f2, float f3, float f4) {
+        return f4 - ((f * f2) * f3);
+    }
+
+    public static float g(float f, float f2, float f3, float f4, float f5) {
+        return (((f * f2) + f3) * f4) + f5;
+    }
+
+    public static int h(float f, int i, int i2) {
+        return (i - cn.M(f)) + i2;
+    }
+
+    public static int i(int i, int i2, int i3, int i4) {
+        return ((i - i2) * i3) + i4;
+    }
+
+    public static int j(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicHeight() / i) + i2;
+    }
+
+    public static i8b k(float f, float f2, float f3) {
+        i8b i8bVar = new i8b(f);
+        i8bVar.b(f2);
+        i8bVar.a(f3);
+        return i8bVar;
+    }
+
+    public static SharedPreferences l(StringBuilder sb, int i, Context context, int i2) {
+        sb.append(i);
+        return context.getSharedPreferences(sb.toString(), i2);
+    }
+
+    public static Integer m(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
+        arrayList.add(uo6.M0(i, null));
+        arrayList2.add(Integer.valueOf(i2));
+        return Integer.valueOf(i3);
+    }
+
+    public static Object n(int i, List list) {
+        return list.get(list.size() - i);
+    }
+
+    public static String o(int i, String str) {
+        return i + str;
+    }
+
+    public static void p(int i, HashMap hashMap, String str, int i2, String str2) {
+        hashMap.put(str, Integer.valueOf(i));
+        hashMap.put(str2, Integer.valueOf(i2));
+    }
+
+    public static void q(qqa qqaVar) {
+        ss9.a().getClass();
+        ss9.b(qqaVar);
+    }
+
+    public static void r(Paint paint, Paint.Style style, float f) {
+        paint.setStyle(style);
+        paint.setStrokeWidth(cn.O(f));
+    }
+
+    public static void s(String str, String str2, String str3) {
+        b2e.g(str3, str + str2);
+    }
+
+    public static boolean t(String str) {
+        return new File(str).exists();
+    }
+
+    public static boolean u(TLRPC.TL_game tL_game) {
+        if (tL_game != null) {
+            return true;
         }
+        return false;
+    }
+
+    public static float v(float f, float f2, float f3, float f4) {
+        return Math.max(f4, f3 - (f / f2));
+    }
+
+    public static int w(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicWidth() / i) + i2;
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return ((f - f2) / f3) + f4;
+    }
+
+    public static int y(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicHeight() / i);
+    }
+
+    public static int z(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicWidth() / i);
     }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class mse implements y68 {
-    public static final mse a = new Object();
+public enum mse implements gff {
+    RESULT_UNKNOWN(0),
+    RESULT_SUCCESS(1),
+    RESULT_FAIL(2),
+    RESULT_SKIPPED(3);
+    
+    public final byte a;
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)));
+    mse(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + mse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

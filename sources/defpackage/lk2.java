@@ -1,56 +1,58 @@
 package defpackage;
-public final class lk2 implements xw6, k6b {
-    public final byte a;
-    public final mk2 b;
 
-    public lk2(mk2 mk2Var, byte b) {
-        this.a = b;
-        this.b = mk2Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lk2 implements vw6, vca {
+    public final nk2 a;
+
+    public lk2(nk2 nk2Var) {
+        this.a = nk2Var;
     }
 
     @Override
-    public final boolean c(yw6 yw6Var, boolean z) {
-        qk2 qk2Var = this.b.d;
-        return qk2Var.p0(qk2Var.a.E(((Integer) yw6Var.getTag()).intValue()), !z, yw6Var);
+    public final jv6 G0() {
+        return null;
     }
 
     @Override
-    public final void j(int i) {
-        byte b = this.a;
-        boolean z = true;
-        mk2 mk2Var = this.b;
-        switch (b) {
-            case 1:
-                qk2 qk2Var = mk2Var.d;
-                if (qk2Var.r != null) {
-                    int i2 = qk2Var.s1;
-                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
-                        z = false;
-                    }
-                    qk2Var.s1 = i;
-                    if (z) {
-                        kk2 I0 = qk2Var.I0();
-                        qk2Var.N0();
-                        qk2Var.L0(I0);
-                    }
-                    qk2Var.a.g(qk2Var.S0);
-                    return;
-                }
-                return;
-            default:
-                mk2Var.d.v1 = i + 1;
-                return;
+    public final boolean c(ww6 ww6Var, boolean z) {
+        int intValue = ((Integer) ww6Var.getTag()).intValue();
+        nk2 nk2Var = this.a;
+        TLObject E = nk2Var.E(intValue);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            return nk2Var.H.p0((TLRPC.ChannelParticipant) E, !z, ww6Var);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean h1(int i) {
+        return true;
+    }
+
+    @Override
+    public final void l(int i) {
+        nk2 nk2Var = this.a;
+        ok2 ok2Var = nk2Var.H;
+        if (!nk2Var.h.e()) {
+            int i2 = nk2Var.r;
+            nk2Var.f();
+            if (nk2Var.r > i2) {
+                ok2Var.K0(i2);
+            }
+            if (!nk2Var.s && nk2Var.r == 0 && i != 0) {
+                ok2Var.b.e(false, true);
+            }
         }
     }
 
     @Override
-    public final void o() {
-        byte b = this.a;
+    public final jv6 t0() {
+        return null;
     }
 
-    private final void a() {
-    }
-
-    private final void b() {
+    @Override
+    public final void k1(ArrayList arrayList) {
     }
 }

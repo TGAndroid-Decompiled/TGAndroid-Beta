@@ -1,42 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_channels_getMessageAuthor;
-public final class ss1 extends wg7 {
-    public final yx1 f;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class ss1 implements View.OnTouchListener {
+    public final byte a;
+    public final int[] b;
+    public final Rect c;
+    public final Object d;
 
-    public ss1(yx1 yx1Var, Context context, int i, fi7 fi7Var) {
-        super(context);
-        this.f = yx1Var;
-        this.a = null;
-        if (!fi7Var.s4()) {
-            fi7Var.b5();
+    public ss1(ul5 ul5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = ul5Var;
+        this.c = rect;
+        this.b = new int[2];
+    }
+
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        yk5 yk5Var;
+        byte b = this.a;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
+        switch (b) {
+            case 0:
+                wx1 wx1Var = (wx1) obj;
+                if (motionEvent.getActionMasked() == 0) {
+                    o8 o8Var = wx1Var.o9;
+                    if (o8Var != null && o8Var.isShowing()) {
+                        View contentView = wx1Var.o9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            wx1Var.S5(true);
+                        }
+                    }
+                } else if (motionEvent.getActionMasked() == 4) {
+                    wx1Var.S5(true);
+                }
+                return false;
+            default:
+                ul5 ul5Var = (ul5) obj;
+                if (motionEvent.getActionMasked() == 0) {
+                    yk5 yk5Var2 = ul5Var.T4;
+                    if (yk5Var2 != null && yk5Var2.isShowing()) {
+                        View contentView2 = ul5Var.T4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            ul5Var.T4.dismiss();
+                        }
+                    }
+                } else if (motionEvent.getActionMasked() == 4 && (yk5Var = ul5Var.T4) != null && yk5Var.isShowing()) {
+                    ul5Var.T4.dismiss();
+                }
+                return false;
         }
-        pt4 pt4Var = new pt4(context, null);
-        this.c = pt4Var;
-        pt4Var.e(l8c.A8, l8c.c6, -1);
-        pt4Var.setViewType(13);
-        pt4Var.setIsSingleCell(false);
-        addView(pt4Var, mgf.c(-1.0f, -2));
-        vj6 vj6Var = new vj6(context, null);
-        this.b = vj6Var;
-        vj6Var.setTextSize(1, 14.0f);
-        vj6Var.setGravity(19);
-        n9c.X(vj6Var, l8c.y8, null);
-        n9c.G(vj6Var, l8c.Rc, null);
-        vj6Var.setEllipsize(TextUtils.TruncateAt.END);
-        vj6Var.setSingleLine();
-        vj6Var.setLines(1);
-        vj6Var.setMaxLines(1);
-        addView(vj6Var, mgf.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        TLMethod_channels_getMessageAuthor tLMethod_channels_getMessageAuthor = new TLMethod_channels_getMessageAuthor();
-        tLMethod_channels_getMessageAuthor.channel = pq7.v1(i).i1(-fi7.E0(fi7Var.k));
-        tLMethod_channels_getMessageAuthor.id = fi7Var.i1();
-        vj6Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_channels_getMessageAuthor, new n52(this, i, (byte) 3));
-        setBackground(l8c.W(l8c.v0(null, l8c.C5, false), 6, 0));
-        setEnabled(false);
+    }
+
+    public ss1(wx1 wx1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = wx1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

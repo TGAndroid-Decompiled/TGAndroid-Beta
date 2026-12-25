@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class ub0 extends n43 {
+public final class ub0 extends l43 {
     public final String a;
     public final int b;
     public final List c;
@@ -16,8 +16,8 @@ public final class ub0 extends n43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof n43) {
-            ub0 ub0Var = (ub0) ((n43) obj);
+        if (obj instanceof l43) {
+            ub0 ub0Var = (ub0) ((l43) obj);
             if (this.a.equals(ub0Var.a) && this.b == ub0Var.b && this.c.equals(ub0Var.c)) {
                 return true;
             }

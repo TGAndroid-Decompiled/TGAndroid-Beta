@@ -1,21 +1,16 @@
 package defpackage;
-
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
 public abstract class btf {
-    public static Map a(String str, Bundle bundle) {
-        Map map = (Map) bundle.getSerializable(str);
-        if (map == null) {
-            return oze.n;
-        }
-        HashMap hashMap = new HashMap();
-        for (Map.Entry entry : map.entrySet()) {
-            if (entry != null && entry.getKey() != null && entry.getValue() != null) {
-                hashMap.put((Integer) entry.getKey(), (Integer) entry.getValue());
+    public static int a(v9e v9eVar) {
+        int i;
+        int i2 = 0;
+        for (Object obj : v9eVar) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
             }
+            i2 += i;
         }
-        return DesugarCollections.unmodifiableMap(hashMap);
+        return i2;
     }
 }

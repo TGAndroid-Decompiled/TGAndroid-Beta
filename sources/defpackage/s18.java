@@ -1,103 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
-public final class s18 implements RequestDelegate {
+public final class s18 implements Runnable {
     public final byte a;
-    public final int b;
-    public final kyc c;
+    public final u18 b;
 
-    public s18(int i, kyc kycVar, byte b) {
+    public s18(u18 u18Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = kycVar;
+        this.b = u18Var;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
+        int i;
         byte b = this.a;
-        final kyc kycVar = this.c;
-        final int i = this.b;
+        u18 u18Var = this.b;
         switch (b) {
             case 0:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        TL_feed.FeedSettings feedSettings;
-                        boolean z;
-                        byte b2 = r4;
-                        kyc kycVar2 = kycVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_feed.FeedMessages) {
-                                    feedSettings = u18.p((TL_feed.FeedMessages) tLObject2);
-                                } else {
-                                    feedSettings = null;
-                                }
-                                u18.a(i2, feedSettings);
-                                if (feedSettings != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                kycVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z2) {
-                                    u18.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (kycVar2 != null) {
-                                    kycVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                u18Var.f = null;
+                Utilities.e.b(new t18(u18Var, new ArrayList(u18Var.b.entrySet()), (byte) 0));
                 return;
             default:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        TL_feed.FeedSettings feedSettings;
-                        boolean z;
-                        byte b2 = r4;
-                        kyc kycVar2 = kycVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_feed.FeedMessages) {
-                                    feedSettings = u18.p((TL_feed.FeedMessages) tLObject2);
-                                } else {
-                                    feedSettings = null;
-                                }
-                                u18.a(i2, feedSettings);
-                                if (feedSettings != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                kycVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z2) {
-                                    u18.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (kycVar2 != null) {
-                                    kycVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                try {
+                    File a = u18Var.a();
+                    if (a.exists()) {
+                        SerializedData serializedData = new SerializedData(a);
+                        if (serializedData.readInt32(false) == 1) {
+                            i = serializedData.readInt32(false);
+                        } else {
+                            i = 0;
                         }
+                        for (int i2 = 0; i2 < i; i2++) {
+                            String readString = serializedData.readString(false);
+                            ?? obj = new Object();
+                            obj.a = serializedData.readString(false);
+                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                            obj.b = TLdeserialize;
+                            if (readString != null && TLdeserialize != null) {
+                                linkedHashMap.put(readString, obj);
+                            }
+                        }
+                        serializedData.cleanup();
                     }
-                });
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                }
+                cn.g3(new t18(u18Var, linkedHashMap, (byte) 1));
                 return;
         }
     }

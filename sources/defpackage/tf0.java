@@ -1,5 +1,5 @@
 package defpackage;
-public final class tf0 extends y13 {
+public final class tf0 extends w13 {
     public Object[] a;
     public int b;
     public int c;
@@ -10,6 +10,6 @@ public final class tf0 extends y13 {
     public final Object invokeSuspend(Object obj) {
         this.d = obj;
         this.e |= Integer.MIN_VALUE;
-        return wge.c(null, this);
+        return ufe.c(null, this);
     }
 }

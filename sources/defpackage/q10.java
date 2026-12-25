@@ -12,10 +12,10 @@ public final class q10 implements View.OnClickListener {
     public final Object e;
     public final Object f;
 
-    public q10(Context context, h8c h8cVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
+    public q10(Context context, z6c z6cVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
         this.a = (byte) 2;
         this.c = context;
-        this.d = h8cVar;
+        this.d = z6cVar;
         this.b = j;
         this.f = starGift;
         this.e = arrayList;
@@ -26,9 +26,9 @@ public final class q10 implements View.OnClickListener {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.q10.onClick(android.view.View):void");
     }
 
-    public q10(k11 k11Var, long j, Context context, Object obj, Object obj2, byte b) {
+    public q10(j11 j11Var, long j, Context context, Object obj, Object obj2, byte b) {
         this.a = b;
-        this.f = k11Var;
+        this.f = j11Var;
         this.b = j;
         this.c = context;
         this.d = obj;

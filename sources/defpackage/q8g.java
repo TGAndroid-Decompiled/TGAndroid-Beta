@@ -1,172 +1,54 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-public abstract class q8g {
-    public static final char[] a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
+public final class q8g extends c4 {
+    public static final Parcelable.Creator<q8g> CREATOR = new a7g((byte) 14);
+    public final a9f a;
+    public final long b;
+    public final int c;
+    public final String d;
+    public final cxe e;
+    public final boolean f;
+    public final int h;
+    public final int n;
+    public final String r;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public q8g(a9f a9fVar, long j, int i, String str, cxe cxeVar, boolean z, int i2, int i3, String str2) {
+        this.a = a9fVar;
+        this.b = j;
+        this.c = i;
+        this.d = str;
+        this.e = cxeVar;
+        this.f = z;
+        this.h = i2;
+        this.n = i3;
+        this.r = str2;
     }
 
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            b(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                sb.append(hzf.a(new j6g(((String) obj).getBytes(q7g.a))));
-                sb.append('\"');
-            } else if (obj instanceof j6g) {
-                sb.append(": \"");
-                sb.append(hzf.a((j6g) obj));
-                sb.append('\"');
-            } else if (obj instanceof h7g) {
-                sb.append(" {");
-                c((h7g) obj, sb, i + 2);
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                int i3 = i + 2;
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                a(sb, i3, "key", entry2.getKey());
-                a(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
-        }
+    public final String toString() {
+        Locale locale = Locale.US;
+        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
     }
 
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void c(h7g h7gVar, StringBuilder sb, int i) {
-        int i2;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = h7gVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i3++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                a(sb, i, substring.substring(0, substring.length() - 4), h7g.c(method2, h7gVar, new Object[0]));
-            } else if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), h7g.c(method, h7gVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object c = h7g.c(method4, h7gVar, new Object[0]);
-                    if (method5 == null) {
-                        if (c instanceof Boolean) {
-                            if (!((Boolean) c).booleanValue()) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Integer) {
-                            if (((Integer) c).intValue() == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Float) {
-                            if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Double) {
-                            if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else {
-                            if (c instanceof String) {
-                                equals = c.equals("");
-                            } else if (c instanceof j6g) {
-                                equals = c.equals(j6g.c);
-                            } else if (c instanceof v5g) {
-                                if (c == ((h7g) ((h7g) ((v5g) c)).h(6, null))) {
-                                }
-                                a(sb, i, substring, c);
-                            } else {
-                                if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
-                                }
-                                a(sb, i, substring, c);
-                            }
-                            if (equals) {
-                            }
-                            a(sb, i, substring, c);
-                        }
-                    } else {
-                        if (!((Boolean) h7g.c(method5, h7gVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    }
-                }
-            }
-            i2 = 3;
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.q(parcel, 2, 8);
+        parcel.writeLong(this.b);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        nlf.l(parcel, 4, this.d);
+        nlf.k(parcel, 5, this.e, i);
+        nlf.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        nlf.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        nlf.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        nlf.l(parcel, 9, this.r);
+        nlf.s(parcel, r);
     }
 }

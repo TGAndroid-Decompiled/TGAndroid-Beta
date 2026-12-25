@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
-public final class wdb extends tdb {
-    public final boolean c;
-    public final ImageReceiver d;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class wdb implements Runnable {
+    public final byte a;
+    public final zdb b;
 
-    public wdb(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        djb.m1(imageReceiver, stargiftattributemodel.document, 160);
+    public wdb(zdb zdbVar, byte b) {
+        this.a = b;
+        this.b = zdbVar;
     }
 
     @Override
-    public final void a() {
-        if (this.c) {
-            this.d.J();
+    public final void run() {
+        byte b = this.a;
+        zdb zdbVar = this.b;
+        switch (b) {
+            case 0:
+                zdbVar.invalidate();
+                cn.g3(new wdb(zdbVar, (byte) 1));
+                return;
+            default:
+                ydb ydbVar = zdbVar.e;
+                if (ydbVar != null) {
+                    zdbVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((h59) ydbVar).b;
+                    RectF rectF = ProfileActivity.o7;
+                    profileActivity.r.setTranslationX(profileActivity.u2(profileActivity.Q6, profileActivity.S6));
+                    profileActivity.r.setTranslationY(profileActivity.v2(profileActivity.T6));
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final boolean b() {
-        if (this.d.x() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public wdb(yg0 yg0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = yg0Var.getImageReceiver();
     }
 }

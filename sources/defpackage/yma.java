@@ -1,9 +1,37 @@
 package defpackage;
-public abstract class yma {
-    public static final int a = iof.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final e36 b = new e36("PERMIT", (byte) 2);
-    public static final e36 c = new e36("TAKEN", (byte) 2);
-    public static final e36 d = new e36("BROKEN", (byte) 2);
-    public static final e36 e = new e36("CANCELLED", (byte) 2);
-    public static final int f = iof.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_update;
+public final class yma implements Runnable {
+    public final byte a;
+    public final epa b;
+    public final TL_update.TL_updateNewChannelMessage c;
+    public final long d;
+
+    public yma(epa epaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
+        this.a = b;
+        this.b = epaVar;
+        this.c = tL_updateNewChannelMessage;
+        this.d = j;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        epa epaVar = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
+                epaVar.getMessagesStorage().i2(-j, arrayList, true, -1, 0, false, null);
+                return;
+            default:
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
+                epaVar.getMessagesStorage().i2(-j, arrayList2, true, -1, 0, false, null);
+                return;
+        }
+    }
 }

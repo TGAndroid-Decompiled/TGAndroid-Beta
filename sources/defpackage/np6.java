@@ -1,62 +1,98 @@
 package defpackage;
-public final class np6 implements Runnable {
-    public final byte a;
-    public final eq6 b;
 
-    public np6(eq6 eq6Var, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class np6 implements RequestDelegate {
+    public final byte a;
+    public final aq6 b;
+
+    public np6(aq6 aq6Var, byte b) {
         this.a = b;
-        this.b = eq6Var;
+        this.b = aq6Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        eq6 eq6Var = this.b;
+        final aq6 aq6Var = this.b;
         switch (b) {
             case 0:
-                eq6Var.C0();
-                return;
-            case 1:
-                dw5 dw5Var = eq6Var.J;
-                if (dw5Var != null) {
-                    eq6Var.I.h(dw5Var);
-                    eq6Var.J = null;
-                    return;
-                }
-                return;
-            case 2:
-                eq6Var.F0();
-                return;
-            case 3:
-                eq6Var.getLocationController().o(0, eq6Var.p0, true);
-                eq6Var.y = false;
-                return;
-            case 4:
-                sc5 sc5Var = eq6Var.I;
-                if (sc5Var != null) {
-                    sc5Var.n(cn.M(70.0f), 0, cn.M(70.0f), eq6Var.w0());
-                }
-                if (!eq6Var.R.getRadiusSet()) {
-                    double d = eq6Var.P;
-                    int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
-                    aj4 aj4Var = eq6Var.O;
-                    if (i > 0) {
-                        aj4Var.C(d);
-                    } else if (aj4Var != null) {
-                        aj4Var.z();
-                        eq6Var.O = null;
+                aq6Var.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        aq6 aq6Var2 = aq6Var;
+                        switch (b2) {
+                            case 0:
+                                aq6Var2.b.b(false);
+                                if (tL_error2 != null) {
+                                    b61.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    bxb.v(null, 2131743328, b61.b0(aq6Var2), null);
+                                    return;
+                                } else {
+                                    aq6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (tL_error2 != null) {
+                                    aq6Var2.b.b(false);
+                                    b61.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    aq6Var2.b.b(false);
+                                    bxb.v(null, 2131743328, b61.b0(aq6Var2), null);
+                                    return;
+                                } else {
+                                    aq6Var2.finishFragment();
+                                    return;
+                                }
+                        }
                     }
-                }
-                eq6Var.R = null;
-                return;
-            case 5:
-                eq6Var.L0();
-                return;
-            case 6:
-                eq6Var.L0();
+                });
                 return;
             default:
-                cn.g3(new np6(eq6Var, (byte) 1));
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        aq6 aq6Var2 = aq6Var;
+                        switch (b2) {
+                            case 0:
+                                aq6Var2.b.b(false);
+                                if (tL_error2 != null) {
+                                    b61.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    bxb.v(null, 2131743328, b61.b0(aq6Var2), null);
+                                    return;
+                                } else {
+                                    aq6Var2.finishFragment();
+                                    return;
+                                }
+                            default:
+                                if (tL_error2 != null) {
+                                    aq6Var2.b.b(false);
+                                    b61.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    aq6Var2.b.b(false);
+                                    bxb.v(null, 2131743328, b61.b0(aq6Var2), null);
+                                    return;
+                                } else {
+                                    aq6Var2.finishFragment();
+                                    return;
+                                }
+                        }
+                    }
+                });
                 return;
         }
     }

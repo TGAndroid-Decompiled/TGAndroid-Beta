@@ -1,3 +1,9 @@
 package defpackage;
-public final class fx1 extends eq6 {
+
+import org.telegram.tgnet.TLRPC;
+public final class fx1 extends qh7 {
+    @Override
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
+    }
 }

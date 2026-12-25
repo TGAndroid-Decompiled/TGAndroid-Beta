@@ -1,9 +1,9 @@
 package defpackage;
-public final class zl extends c2 implements i23 {
+public final class zl extends c2 implements g23 {
     private volatile Object _preHandler;
 
     public zl() {
-        super(nu7.a);
+        super(zt7.a);
         this._preHandler = this;
     }
 

@@ -15,8 +15,8 @@ public final class fv implements Runnable {
     public final Object h;
     public final Object n;
 
-    public fv(l31 l31Var, ef[] efVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = l31Var;
+    public fv(j31 j31Var, ef[] efVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+        this.e = j31Var;
         this.f = efVarArr;
         this.b = tLObject;
         this.c = i;
@@ -30,12 +30,12 @@ public final class fv implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.fv.run():void");
     }
 
-    public fv(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, fi7 fi7Var, boolean z, String str) {
+    public fv(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, qh7 qh7Var, boolean z, String str) {
         this.e = oVar;
         this.b = tLObject;
         this.c = i;
         this.f = webPage;
-        this.h = fi7Var;
+        this.h = qh7Var;
         this.d = z;
         this.n = str;
     }

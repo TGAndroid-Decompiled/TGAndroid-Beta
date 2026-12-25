@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class ane {
-    public static int a(int i) {
-        if (i != 0) {
-            if (i != 90) {
-                if (i != 180) {
-                    if (i == 270) {
-                        return 3;
-                    }
-                    wo6.j(dg9.m(i, "Invalid rotation: "));
-                    return 0;
-                }
-                return 2;
-            }
-            return 1;
+public final class ane implements k68 {
+    public static final ane a = new Object();
+
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return 0;
+        throw new ClassCastException();
     }
 }

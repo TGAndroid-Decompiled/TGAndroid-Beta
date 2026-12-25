@@ -1,33 +1,28 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class ig9 {
-    public static final ig9 a;
-    public static final ig9[] b;
+import java.util.ArrayList;
+public final class ig9 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("UNMETERED_ONLY", 1);
-        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
-        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
-        Enum r7 = new Enum("NEVER", 4);
-        Enum r9 = new Enum("UNRECOGNIZED", 5);
-        b = new ig9[]{r0, r1, r3, r5, r7, r9};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(-1, r9);
+    public ig9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    public static ig9 valueOf(String str) {
-        return (ig9) Enum.valueOf(ig9.class, str);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig9.run():void");
     }
 
-    public static ig9[] values() {
-        return (ig9[]) b.clone();
+    public ig9(Object obj, ArrayList arrayList, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = arrayList;
+        this.c = obj2;
     }
 }

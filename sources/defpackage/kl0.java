@@ -1,10 +1,10 @@
 package defpackage;
-public final class kl0 extends xec {
+public final class kl0 extends ndc {
     public final int c;
     public final int d;
 
-    public kl0(xec xecVar, int i, int i2) {
-        super(xecVar);
+    public kl0(ndc ndcVar, int i, int i2) {
+        super(ndcVar);
         this.c = i;
         this.d = i2;
     }

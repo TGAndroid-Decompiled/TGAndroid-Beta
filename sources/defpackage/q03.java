@@ -1,3 +1,3 @@
 package defpackage;
-public final class q03 extends pc3 {
+public interface q03 {
 }

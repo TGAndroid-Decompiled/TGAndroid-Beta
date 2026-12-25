@@ -7,21 +7,21 @@ import android.os.HandlerThread;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
-public final class wz implements m07 {
+public final class wz implements xz6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
     public final HandlerThread b;
     public c1 c;
     public final AtomicReference d;
-    public final nw2 e;
+    public final lw2 e;
     public boolean f;
 
     public wz(MediaCodec mediaCodec, HandlerThread handlerThread) {
-        nw2 nw2Var = new nw2();
+        lw2 lw2Var = new lw2();
         this.a = mediaCodec;
         this.b = handlerThread;
-        this.e = nw2Var;
+        this.e = lw2Var;
         this.d = new AtomicReference();
     }
 
@@ -43,16 +43,16 @@ public final class wz implements m07 {
     }
 
     @Override
-    public final void c(int i, i93 i93Var, long j, int i2) {
-        i1();
+    public final void c(int i, g93 g93Var, long j, int i2) {
+        h1();
         vz a = a();
         a.a = i;
         a.b = 0;
         a.d = j;
         a.e = i2;
         MediaCodec.CryptoInfo cryptoInfo = a.c;
-        cryptoInfo.numSubSamples = i93Var.f;
-        int[] iArr = i93Var.d;
+        cryptoInfo.numSubSamples = g93Var.f;
+        int[] iArr = g93Var.d;
         int[] iArr2 = cryptoInfo.numBytesOfClearData;
         if (iArr != null) {
             if (iArr2 != null && iArr2.length >= iArr.length) {
@@ -62,7 +62,7 @@ public final class wz implements m07 {
             }
         }
         cryptoInfo.numBytesOfClearData = iArr2;
-        int[] iArr3 = i93Var.e;
+        int[] iArr3 = g93Var.e;
         int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
         if (iArr3 != null) {
             if (iArr4 != null && iArr4.length >= iArr3.length) {
@@ -72,7 +72,7 @@ public final class wz implements m07 {
             }
         }
         cryptoInfo.numBytesOfEncryptedData = iArr4;
-        byte[] bArr = i93Var.b;
+        byte[] bArr = g93Var.b;
         byte[] bArr2 = cryptoInfo.key;
         if (bArr != null) {
             if (bArr2 != null && bArr2.length >= bArr.length) {
@@ -83,7 +83,7 @@ public final class wz implements m07 {
         }
         bArr2.getClass();
         cryptoInfo.key = bArr2;
-        byte[] bArr3 = i93Var.a;
+        byte[] bArr3 = g93Var.a;
         byte[] bArr4 = cryptoInfo.iv;
         if (bArr3 != null) {
             if (bArr4 != null && bArr4.length >= bArr3.length) {
@@ -94,25 +94,25 @@ public final class wz implements m07 {
         }
         bArr4.getClass();
         cryptoInfo.iv = bArr4;
-        cryptoInfo.mode = i93Var.c;
+        cryptoInfo.mode = g93Var.c;
         if (Build.VERSION.SDK_INT >= 24) {
-            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(i93Var.g, i93Var.h));
+            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(g93Var.g, g93Var.h));
         }
         c1 c1Var = this.c;
-        String str = ayc.a;
+        String str = swc.a;
         c1Var.obtainMessage(2, a).sendToTarget();
     }
 
     @Override
     public final void e(int i, int i2, int i3, long j) {
-        i1();
+        h1();
         vz a = a();
         a.a = i;
         a.b = i2;
         a.d = j;
         a.e = i3;
         c1 c1Var = this.c;
-        String str = ayc.a;
+        String str = swc.a;
         c1Var.obtainMessage(1, a).sendToTarget();
     }
 
@@ -123,21 +123,21 @@ public final class wz implements m07 {
                 c1 c1Var = this.c;
                 c1Var.getClass();
                 c1Var.removeCallbacksAndMessages(null);
-                nw2 nw2Var = this.e;
-                nw2Var.d();
+                lw2 lw2Var = this.e;
+                lw2Var.d();
                 c1 c1Var2 = this.c;
                 c1Var2.getClass();
                 c1Var2.obtainMessage(3).sendToTarget();
-                nw2Var.a();
+                lw2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                vga.q(e);
+                wfa.q(e);
             }
         }
     }
 
     @Override
-    public final void i1() {
+    public final void h1() {
         RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
         if (runtimeException == null) {
             return;
@@ -147,9 +147,9 @@ public final class wz implements m07 {
 
     @Override
     public final void setParameters(Bundle bundle) {
-        i1();
+        h1();
         c1 c1Var = this.c;
-        String str = ayc.a;
+        String str = swc.a;
         c1Var.obtainMessage(4, bundle).sendToTarget();
     }
 

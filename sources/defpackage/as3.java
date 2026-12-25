@@ -1,8 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class as3 {
-    public TLObject a;
-    public int b;
-    public CharSequence c;
+import java.util.ArrayList;
+public interface as3 {
+    void a(jv6 jv6Var, ArrayList arrayList);
 }

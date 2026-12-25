@@ -1,11 +1,19 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
-public interface zw5 extends IInterface {
-    void C(vw5 vw5Var);
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public interface zw5 {
+    void a(float f);
 
-    void F(vw5 vw5Var);
+    void b(ActionBarLayout actionBarLayout, boolean z);
 
-    PlaybackStateCompat h();
+    void e(int[] iArr);
+
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
+
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, ax5 ax5Var);
 }

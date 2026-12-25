@@ -1,30 +1,19 @@
 package defpackage;
-public final class oi4 implements Runnable {
-    public final byte a;
-    public final String b;
-    public final xi4 c;
 
-    public oi4(String str, xi4 xi4Var, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = xi4Var;
+import android.os.SystemClock;
+public final class oi4 implements ex4 {
+    @Override
+    public final void a() {
+        si4.b = SystemClock.elapsedRealtime();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xi4 xi4Var = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                ui4.h(str).b(xi4Var);
-                return;
-            default:
-                zi4 h = ui4.h(str);
-                h.c();
-                h.l = xi4Var;
-                h.d();
-                return;
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = si4.b;
+        if (j != 0 && elapsedRealtime - j > 300000) {
+            si4.c = elapsedRealtime;
         }
+        si4.b = 0L;
     }
 }

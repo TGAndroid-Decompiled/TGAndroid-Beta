@@ -1,17 +1,12 @@
 package defpackage;
-public final class p6f implements y68 {
-    public static final p6f a = new Object();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+public abstract class p6f {
+    public static Exception a(h1 h1Var, String str, Exception exc) {
+        if (exc instanceof q63) {
+            return new q63(h1Var, str);
         }
-        throw new ClassCastException();
+        if (exc instanceof a55) {
+            return new a55(h1Var, str);
+        }
+        throw new Exception();
     }
 }

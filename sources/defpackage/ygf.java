@@ -1,17 +1,18 @@
 package defpackage;
-public final class ygf implements y68 {
-    public static final ygf a = new Object();
+public final class ygf {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ygf(mgf mgfVar) {
+        this.a = mgfVar.a;
+        this.b = mgfVar.b;
+        this.c = mgfVar.c;
+        this.d = mgfVar.d;
+        this.e = mgfVar.e;
+        this.f = mgfVar.f;
     }
 }

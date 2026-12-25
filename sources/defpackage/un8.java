@@ -1,29 +1,37 @@
 package defpackage;
-public final class un8 implements f38 {
-    public final int a;
-    public final kyc b;
-    public final f38[] c;
 
-    public un8(int i, kyc kycVar, f38[] f38VarArr) {
-        this.a = i;
-        this.b = kycVar;
-        this.c = f38VarArr;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class un8 extends yg0 {
+    public final Paint K;
+    public long L;
+    public Drawable M;
+    public Drawable N;
+    public final yn8 O;
+
+    public un8(yn8 yn8Var, Context context) {
+        super(context);
+        this.O = yn8Var;
+        this.K = new Paint(1);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = j38.y5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                kyc kycVar = this.b;
-                if (kycVar != null) {
-                    kycVar.a(iArr);
-                }
-                j38.e().n(this.c[0], i3);
-            }
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.un8.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        super.onMeasure(i, i2);
+        yn8 yn8Var = this.O;
+        l17 l17Var = yn8Var.N;
+        if (l17Var != null && l17Var.M) {
+            z = true;
+        } else {
+            z = false;
         }
+        yn8Var.l(z);
     }
 }

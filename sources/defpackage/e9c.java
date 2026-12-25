@@ -1,33 +1,24 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class e9c implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final g9c b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class e9c extends AnimatorListenerAdapter {
+    public final y9c a;
 
-    public e9c(g9c g9cVar, byte b) {
-        this.a = b;
-        this.b = g9cVar;
+    public e9c(y9c y9cVar) {
+        this.a = y9cVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        g9c g9cVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g9cVar.a.setStyleMorphProgress(floatValue);
-                g9cVar.x = floatValue;
-                g9cVar.requestLayout();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g9cVar.s = floatValue2;
-                g9cVar.x = floatValue2;
-                g9cVar.requestLayout();
-                g9cVar.invalidate();
-                return;
+    public final void onAnimationEnd(Animator animator) {
+        char c;
+        y9c y9cVar = this.a;
+        thd[] thdVarArr = y9cVar.O0;
+        if (y9cVar.b1 != null) {
+            c = 0;
+        } else {
+            c = 2;
         }
+        thdVarArr[c].setVisibility(4);
     }
 }

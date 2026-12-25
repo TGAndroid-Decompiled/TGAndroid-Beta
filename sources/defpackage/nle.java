@@ -1,17 +1,10 @@
 package defpackage;
-public final class nle implements y68 {
-    public static final nle a = new Object();
+public final class nle {
+    public final eae a;
+    public final ole b;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public nle(eae eaeVar, String str, Object[] objArr) {
+        this.a = eaeVar;
+        this.b = new ole(eaeVar.getClass(), str, objArr);
     }
 }

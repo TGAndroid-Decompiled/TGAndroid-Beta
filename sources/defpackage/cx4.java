@@ -1,16 +1,19 @@
 package defpackage;
-public final class cx4 implements zw4 {
-    public final sw4 a;
-    public final sw4 b;
-    public final int c;
-    public final int d;
-    public final String e;
 
-    public cx4(sw4 sw4Var, sw4 sw4Var2, int i, int i2, String str) {
-        this.a = sw4Var;
-        this.b = sw4Var2;
-        this.d = i;
+import android.net.Uri;
+public final class cx4 {
+    public final Uri a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final int e;
+
+    public cx4(Uri uri, int i, int i2, boolean z, int i3) {
+        uri.getClass();
+        this.a = uri;
+        this.b = i;
         this.c = i2;
-        this.e = str;
+        this.d = z;
+        this.e = i3;
     }
 }

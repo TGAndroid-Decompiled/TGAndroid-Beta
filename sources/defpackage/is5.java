@@ -1,204 +1,102 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.List;
-public final class is5 implements tf4 {
-    public final byte a;
-    public final x5b b;
-    public vf4 c;
-    public tf4 d;
-    public Pair e;
-    public final tf4 f;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedList;
+public final class is5 {
+    public static final String[] a = {"UPPER", "LOWER", "DIGIT", "MIXED", "PUNCT"};
+    public static final int[][] b = {new int[]{0, 327708, 327710, 327709, 656318}, new int[]{590318, 0, 327710, 327709, 656318}, new int[]{262158, 590300, 0, 590301, 932798}, new int[]{327709, 327708, 656318, 0, 327710}, new int[]{327711, 656380, 656382, 656381, 0}};
+    public static final int[][] c;
+    public static final int[][] d;
 
-    public is5(int i, byte b) {
-        q96 q96Var;
-        hs5 hs5Var;
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new x5b(65496, 2, "image/jpeg");
-                if ((i & 1) == 0) {
-                    q96Var = new q96();
+    static {
+        int[][] iArr;
+        int[][] iArr2;
+        int[][] iArr3;
+        Class cls = Integer.TYPE;
+        int[][] iArr4 = (int[][]) Array.newInstance(cls, 5, 256);
+        c = iArr4;
+        iArr4[0][32] = 1;
+        int i = 65;
+        while (true) {
+            iArr = c;
+            if (i > 90) {
+                break;
+            }
+            iArr[0][i] = i - 63;
+            i++;
+        }
+        iArr[1][32] = 1;
+        int i2 = 97;
+        while (true) {
+            iArr2 = c;
+            if (i2 > 122) {
+                break;
+            }
+            iArr2[1][i2] = i2 - 95;
+            i2++;
+        }
+        iArr2[2][32] = 1;
+        int i3 = 48;
+        while (true) {
+            iArr3 = c;
+            if (i3 > 57) {
+                break;
+            }
+            iArr3[2][i3] = i3 - 46;
+            i3++;
+        }
+        int[] iArr5 = iArr3[2];
+        iArr5[44] = 12;
+        iArr5[46] = 13;
+        int[] iArr6 = {0, 32, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 27, 28, 29, 30, 31, 64, 92, 94, 95, 96, 124, 126, 127};
+        for (int i4 = 0; i4 < 28; i4++) {
+            c[3][iArr6[i4]] = i4;
+        }
+        int[] iArr7 = {0, 13, 0, 0, 0, 0, 33, 39, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 91, 93, 123, 125};
+        for (int i5 = 0; i5 < 31; i5++) {
+            int i6 = iArr7[i5];
+            if (i6 > 0) {
+                c[4][i6] = i5;
+            }
+        }
+        int[][] iArr8 = (int[][]) Array.newInstance(cls, 6, 6);
+        d = iArr8;
+        for (int[] iArr9 : iArr8) {
+            Arrays.fill(iArr9, -1);
+        }
+        int[][] iArr10 = d;
+        iArr10[0][4] = 0;
+        int[] iArr11 = iArr10[1];
+        iArr11[4] = 0;
+        iArr11[0] = 28;
+        iArr10[3][4] = 0;
+        int[] iArr12 = iArr10[2];
+        iArr12[4] = 0;
+        iArr12[0] = 15;
+    }
+
+    public static LinkedList a(LinkedList linkedList) {
+        LinkedList linkedList2 = new LinkedList();
+        Iterator it = linkedList.iterator();
+        while (it.hasNext()) {
+            yib yibVar = (yib) it.next();
+            Iterator it2 = linkedList2.iterator();
+            while (true) {
+                if (it2.hasNext()) {
+                    yib yibVar2 = (yib) it2.next();
+                    if (!yibVar2.c(yibVar)) {
+                        if (yibVar.c(yibVar2)) {
+                            it2.remove();
+                        }
+                    }
                 } else {
-                    q96Var = null;
+                    linkedList2.addFirst(yibVar);
+                    break;
                 }
-                this.f = q96Var;
-                return;
-            default:
-                this.b = new x5b(-1, -1, "image/heif");
-                if ((i & 1) != 0) {
-                    hs5Var = null;
-                } else {
-                    hs5Var = new hs5();
-                }
-                this.f = hs5Var;
-                return;
+            }
         }
-    }
-
-    @Override
-    public final tf4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int b(uf4 uf4Var, w41 w41Var) {
-        byte b = this.a;
-        tf4 tf4Var = this.b;
-        boolean z = true;
-        tf4 tf4Var2 = this.f;
-        switch (b) {
-            case 0:
-                tf4 tf4Var3 = this.d;
-                if (tf4Var3 == null) {
-                    tf4 tf4Var4 = (hs5) tf4Var2;
-                    if (tf4Var3 != null) {
-                        z = false;
-                    }
-                    alf.q(z);
-                    tf4Var4.getClass();
-                    if (tf4Var4.c(uf4Var)) {
-                        tf4Var = tf4Var4;
-                    }
-                    this.d = tf4Var;
-                    ((xg3) uf4Var).f = 0;
-                    Pair pair = this.e;
-                    if (pair != null) {
-                        tf4Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
-                        this.e = null;
-                    }
-                    tf4 tf4Var5 = this.d;
-                    vf4 vf4Var = this.c;
-                    vf4Var.getClass();
-                    tf4Var5.f(vf4Var);
-                }
-                return this.d.b(uf4Var, w41Var);
-            default:
-                tf4 tf4Var6 = this.d;
-                if (tf4Var6 == null) {
-                    tf4 tf4Var7 = (q96) tf4Var2;
-                    if (tf4Var6 != null) {
-                        z = false;
-                    }
-                    alf.q(z);
-                    tf4Var7.getClass();
-                    if (tf4Var7.c(uf4Var)) {
-                        tf4Var = tf4Var7;
-                    }
-                    this.d = tf4Var;
-                    ((xg3) uf4Var).f = 0;
-                    Pair pair2 = this.e;
-                    if (pair2 != null) {
-                        tf4Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
-                        this.e = null;
-                    }
-                    tf4 tf4Var8 = this.d;
-                    vf4 vf4Var2 = this.c;
-                    vf4Var2.getClass();
-                    tf4Var8.f(vf4Var2);
-                }
-                return this.d.b(uf4Var, w41Var);
-        }
-    }
-
-    @Override
-    public final boolean c(uf4 uf4Var) {
-        byte b = this.a;
-        tf4 tf4Var = this.f;
-        switch (b) {
-            case 0:
-                if (((hs5) tf4Var) != null && ucf.a((xg3) uf4Var, true)) {
-                    return true;
-                }
-                xg3 xg3Var = (xg3) uf4Var;
-                xg3Var.f = 0;
-                return ucf.a(xg3Var, false);
-            default:
-                q96 q96Var = (q96) tf4Var;
-                if (q96Var != null && q96Var.c(uf4Var)) {
-                    return true;
-                }
-                ((xg3) uf4Var).f = 0;
-                return this.b.c(uf4Var);
-        }
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        switch (this.a) {
-            case 0:
-                tf4 tf4Var = this.d;
-                if (tf4Var != null) {
-                    tf4Var.d(j, j2);
-                    return;
-                } else {
-                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
-                    return;
-                }
-            default:
-                tf4 tf4Var2 = this.d;
-                if (tf4Var2 != null) {
-                    tf4Var2.d(j, j2);
-                    return;
-                } else {
-                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final List e() {
-        byte b = this.a;
-        bw4 bw4Var = b16.b;
-        return zq9.e;
-    }
-
-    @Override
-    public final void f(vf4 vf4Var) {
-        byte b = this.a;
-        x5b x5bVar = this.b;
-        tf4 tf4Var = this.f;
-        switch (b) {
-            case 0:
-                this.c = vf4Var;
-                if (((hs5) tf4Var) == null) {
-                    this.d = x5bVar;
-                    x5bVar.f(vf4Var);
-                    return;
-                }
-                return;
-            default:
-                this.c = vf4Var;
-                if (((q96) tf4Var) == null) {
-                    this.d = x5bVar;
-                    x5bVar.f(vf4Var);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void release() {
-        byte b = this.a;
-        tf4 tf4Var = this.f;
-        switch (b) {
-            case 0:
-                hs5 hs5Var = (hs5) tf4Var;
-                if (hs5Var != null) {
-                    hs5Var.release();
-                    return;
-                }
-                return;
-            default:
-                q96 q96Var = (q96) tf4Var;
-                if (q96Var != null) {
-                    q96Var.release();
-                    return;
-                }
-                return;
-        }
+        return linkedList2;
     }
 }

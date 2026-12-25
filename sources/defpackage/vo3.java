@@ -1,24 +1,19 @@
 package defpackage;
+public final class vo3 extends bi6 {
+    public final dq3 I;
+    public final wo3 J;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class vo3 extends en3 {
-    public final gq3 S0;
-
-    public vo3(gq3 gq3Var, Context context, gq3 gq3Var2, int i, int i2) {
-        super(context, gq3Var2, i, i2);
-        this.S0 = gq3Var;
+    public vo3(wo3 wo3Var, dq3 dq3Var) {
+        this.J = wo3Var;
+        this.I = dq3Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        aVar = ((e) this.S0).actionBar;
-        if (!aVar.D() && super.dispatchTouchEvent(motionEvent)) {
-            return true;
+    public final int Q0() {
+        dq3 dq3Var = this.I;
+        if (dq3Var.s == 0 && this.J.d0.F3() && dq3Var.w == 2) {
+            return 1;
         }
-        return false;
+        return 0;
     }
 }

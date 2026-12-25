@@ -1,12 +1,8 @@
 package defpackage;
-public final class je4 {
-    public final wcc a;
-    public final int b;
-    public final long c;
+public final class je4 extends RuntimeException {
+    public final byte a;
 
-    public je4(wcc wccVar, int i, long j) {
-        this.a = wccVar;
-        this.b = i;
-        this.c = j;
+    public je4(int r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.je4.<init>(int):void");
     }
 }

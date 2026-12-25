@@ -1,31 +1,29 @@
 package defpackage;
+public final class aed implements Runnable {
+    public final byte a;
+    public final ded b;
 
-import android.content.Context;
-import android.view.View;
-public final class aed extends gtc {
-    public static final int b = 0;
-
-    static {
-        gtc.h(new gtc());
+    public aed(ded dedVar, byte b) {
+        this.a = b;
+        this.b = dedVar;
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((bed) view).a(htcVar.k, htcVar.m, htcVar.n);
-    }
-
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new bed(context, h8cVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
+    public final void run() {
+        byte b = this.a;
+        ded dedVar = this.b;
+        switch (b) {
+            case 0:
+                dedVar.i();
+                return;
+            default:
+                Runnable runnable = dedVar.g0;
+                dedVar.g0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+        }
     }
 }

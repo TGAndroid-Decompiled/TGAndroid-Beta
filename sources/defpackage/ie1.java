@@ -1,43 +1,23 @@
 package defpackage;
 
-import com.google.android.gms.tasks.OnFailureListener;
-public final class ie1 implements OnFailureListener {
-    public final byte a;
-    public final ke1 b;
+import org.telegram.tgnet.ConnectionsManager;
+public final class ie1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public boolean d;
 
-    public ie1(ke1 ke1Var, byte b) {
-        this.a = b;
-        this.b = ke1Var;
+    public ie1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        String str = "MSG_NULL";
-        ke1 ke1Var = this.b;
-        switch (b) {
-            case 0:
-                tk4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb.append(str);
-                ke1Var.a(sb.toString());
-                return;
-            default:
-                tk4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb2.append(str);
-                ke1Var.a(sb2.toString());
-                return;
+    public final void a(String str) {
+        if (this.d) {
+            return;
         }
+        this.d = true;
+        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

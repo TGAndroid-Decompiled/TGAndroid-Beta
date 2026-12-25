@@ -1,36 +1,56 @@
 package defpackage;
 
-import android.util.Base64;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.List;
-public abstract class ybd {
-    public static final y06 a = new y06(new int[]{0, 2, 1}, 3);
-    public static final y06 b = new y06(new int[]{0, 2, 1, 3, 4}, 5);
-    public static final y06 c = new y06(new int[]{0, 2, 1, 5, 3, 4}, 6);
-    public static final y06 d = y06.c(2, 1, 6, 5, 3, 4);
-    public static final y06 e = y06.c(2, 1, 7, 5, 6, 3, 4);
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ybd extends g4d {
+    public final ArrayList a;
+    public final Context b;
+    public final z6c c;
+    public final Rect d;
+    public final int e;
+    public final az7[] f;
 
-    public static qt7 a(List list) {
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list.size(); i++) {
-            String str = (String) list.get(i);
-            String str2 = ayc.a;
-            String[] split = str.split("=", 2);
-            if (split.length != 2) {
-                j3e.g("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
-            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
-                try {
-                    arrayList.add(pu8.d(new ye8(Base64.decode(split[1], 0))));
-                } catch (RuntimeException e2) {
-                    j3e.h("VorbisUtil", "Failed to parse vorbis picture", e2);
-                }
-            } else {
-                arrayList.add(new vbd(split[0], split[1]));
-            }
-        }
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        return new qt7(arrayList);
+    public ybd(ArrayList arrayList, Context context, z6c z6cVar, Rect rect, int i, az7[] az7VarArr) {
+        this.a = arrayList;
+        this.b = context;
+        this.c = z6cVar;
+        this.d = rect;
+        this.e = i;
+        this.f = az7VarArr;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
+        FrameLayout frameLayout = (FrameLayout) view;
+        frameLayout.removeAllViews();
+        az7[] az7VarArr = this.f;
+        frameLayout.addView(ycd.r0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, az7VarArr, true), eff.c(-2.0f, -1));
+    }
+
+    @Override
+    public final View d(int i) {
+        FrameLayout frameLayout = new FrameLayout(this.b);
+        int M = cn.M(20.0f);
+        int i2 = d7c.X5;
+        z6c z6cVar = this.c;
+        ShapeDrawable a0 = d7c.a0(M, 0, d7c.u0(i2, z6cVar));
+        Rect rect = this.d;
+        InsetDrawable insetDrawable = new InsetDrawable((Drawable) a0, rect.left, 0, rect.right, 0);
+        b8c M2 = f8c.M(i2);
+        frameLayout.setBackground(insetDrawable);
+        f8c.j(frameLayout, insetDrawable, M2, null, z6cVar);
+        return frameLayout;
+    }
+
+    @Override
+    public final int e() {
+        return this.a.size();
     }
 }

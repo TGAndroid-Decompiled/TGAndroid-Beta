@@ -1,49 +1,17 @@
 package defpackage;
+public final class ure implements k68 {
+    public static final ure a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class ure extends AbstractList implements gfe, RandomAccess {
-    public final vee a;
-
-    public ure(vee veeVar) {
-        this.a = veeVar;
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
     @Override
-    public final List d() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        w4e w4eVar = new w4e((byte) 2);
-        w4eVar.b = this.a.iterator();
-        return w4eVar;
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        vre vreVar = new vre((byte) 0);
-        vreVar.b = this.a.listIterator(i);
-        return vreVar;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override
-    public final gfe j() {
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

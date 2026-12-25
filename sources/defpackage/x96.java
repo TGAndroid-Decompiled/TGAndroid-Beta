@@ -1,3 +1,8 @@
 package defpackage;
-public final class x96 extends z96 {
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface x96 {
+    String[] names();
 }

@@ -1,59 +1,24 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class m04 extends ShapeDrawable {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
+import android.text.Editable;
+public final class m04 implements cxc {
+    public final r04 a;
+    public final int b;
+    public final int c;
 
-    public m04(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    public m04(r04 r04Var, int i, int i2) {
+        this.a = r04Var;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                super.draw(canvas);
-                editTextBoldCursor.K0 = true;
-                return;
-            default:
-                if (editTextBoldCursor.h1) {
-                    editTextBoldCursor.K0 = true;
-                    return;
-                } else {
-                    super.draw(canvas);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return cn.M(this.b.m0 + 20);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return cn.M(this.b.I0);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    public m04(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+    public final void a(Object obj) {
+        CharSequence charSequence = (CharSequence) obj;
+        r04 r04Var = this.a;
+        Editable text = r04Var.getText();
+        int i = this.b;
+        text.replace(i, this.c, charSequence);
+        r04Var.setSelection(i, charSequence.length() + i);
     }
 }

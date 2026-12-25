@@ -1,53 +1,17 @@
 package defpackage;
-public final class rte extends bgf {
-    private static final rte zzg;
-    private static volatile qof zzh;
-    private int zzc;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+public final class rte implements k68 {
+    public static final rte a = new Object();
 
     static {
-        rte rteVar = new rte();
-        zzg = rteVar;
-        bgf.g(rte.class, rteVar);
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object d(int i) {
-        qof qofVar;
-        switch (bve.a[i - 1]) {
-            case 1:
-                return new rte();
-            case 2:
-                return new xff(zzg);
-            case 3:
-                return new fpf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", rve.h, "zze", rve.i, "zzf"});
-            case 4:
-                return zzg;
-            case 5:
-                qof qofVar2 = zzh;
-                if (qofVar2 == null) {
-                    synchronized (rte.class) {
-                        qof qofVar3 = zzh;
-                        qofVar = qofVar3;
-                        if (qofVar3 == null) {
-                            ?? obj = new Object();
-                            zzh = obj;
-                            qofVar = obj;
-                        }
-                    }
-                    return qofVar;
-                }
-                return qofVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                uod.b();
-                break;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

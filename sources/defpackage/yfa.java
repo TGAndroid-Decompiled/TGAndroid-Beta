@@ -1,40 +1,52 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class yfa implements Runnable {
-    public final byte a;
-    public final bga b;
-    public final ArrayList c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+public final class yfa extends View {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
 
-    public yfa(bga bgaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = bgaVar;
-        this.c = arrayList;
+    public yfa(Context context) {
+        super(context);
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new RectF();
+        path.moveTo(41.0f, 2.15f);
+        path.quadTo(50.0f, -1.3f, 59.0f, 2.15f);
+        path.lineTo(93.7f, 15.5f);
+        path.quadTo(100.0f, 17.9f, 100.0f, 25.0f);
+        path.lineTo(100.0f, 60.0f);
+        path.cubicTo(100.0f, 82.0f, 66.0f, 112.3f, 50.0f, 112.3f);
+        path.cubicTo(34.0f, 112.3f, 0.0f, 82.0f, 0.0f, 60.0f);
+        path.lineTo(0.0f, 25.0f);
+        path.quadTo(0.0f, 17.9f, 6.3f, 15.5f);
+        path.close();
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, 112.6f, -157382, -103875, Shader.TileMode.CLAMP));
+        paint2.setColor(-1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        bga bgaVar = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    fi7 fi7Var = new fi7(bgaVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    fi7Var.C0 = true;
-                    bgaVar.getSendMessagesHelper().j0(0L, fi7Var, true);
-                }
-                return;
-            default:
-                bgaVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    fi7 fi7Var2 = (fi7) bgaVar.getMessagesController().Y.f(((Long) arrayList.get(i2)).longValue());
-                    if (fi7Var2 != null) {
-                        fi7Var2.Z = true;
-                    }
-                }
-                return;
-        }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.scale(getWidth() / 100.0f, getHeight() / 112.6f);
+        canvas.drawPath(this.a, this.b);
+        RectF rectF = this.d;
+        rectF.set(43.9f, 22.8f, 56.1f, 65.3f);
+        Paint paint = this.c;
+        canvas.drawRoundRect(rectF, 6.1f, 6.1f, paint);
+        canvas.drawCircle(50.0f, 79.1f, 5.8f, paint);
+        canvas.restore();
     }
 }

@@ -1,17 +1,26 @@
 package defpackage;
-public final class ypf implements y68 {
-    public static final ypf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
+import java.io.UnsupportedEncodingException;
+public abstract class ypf {
+    public static byte[] a(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public static int b(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8").length;
+            } catch (UnsupportedEncodingException unused) {
+                throw new RuntimeException();
+            }
         }
-        throw new ClassCastException();
+        return 0;
     }
 }

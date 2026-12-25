@@ -1,25 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-public final class bme extends f73 {
-    public final fu7 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class bme extends c4 {
+    public static final Parcelable.Creator<bme> CREATOR = new yge((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
 
-    public bme(fu7 fu7Var) {
-        super((byte) 4);
-        this.b = fu7Var;
+    public bme(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
     }
 
     @Override
-    public final Object a(Object obj) {
-        g4e q61Var;
-        zy5 zy5Var = (zy5) obj;
-        Context b = this.b.b();
-        dc5.b.getClass();
-        if (xc5.a(b) >= 204700000) {
-            q61Var = new ccd(b, zy5Var);
-        } else {
-            q61Var = new q61(b, zy5Var);
-        }
-        return new y4f(zy5Var, q61Var, zxf.c());
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.o(parcel, 3, this.b, i);
+        nlf.s(parcel, r);
     }
 }

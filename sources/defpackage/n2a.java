@@ -1,97 +1,82 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-public final class n2a extends p1a implements Drawable.Callback {
-    public final pvc c0;
-    public final int d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public q6g h0;
-    public Bitmap i0;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.CheckBoxBase;
+public final class n2a implements View.OnClickListener {
+    public final byte a;
+    public final v2a b;
 
-    public n2a(t2a t2aVar, Rect rect, int i, int i2, int i3) {
-        super(t2aVar, rect, i);
-        this.f0 = i2;
-        this.g0 = i3;
-        pvc pvcVar = new pvc();
-        this.c0 = pvcVar;
-        pvcVar.setCallback(this);
-        pvcVar.n = xo6.M0(2131743277, null);
-        pvcVar.o = xo6.M0(2131743278, null);
-        pvcVar.p = xo6.M0(2131743272, null);
-        pvcVar.j = new hy9(t2aVar, (byte) 5);
-        int i4 = this.c;
-        this.d0 = i4;
-        this.e0 = pvcVar.a(i4);
+    public n2a(v2a v2aVar, byte b) {
+        this.a = b;
+        this.b = v2aVar;
     }
 
     @Override
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.e0 + rect.bottom;
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.b0;
-        if (view != null) {
-            return this.c0.i.a(view, motionEvent);
+    public final void onClick(View view) {
+        Set set;
+        byte b = this.a;
+        v2a v2aVar = this.b;
+        switch (b) {
+            case 0:
+                mn0 mn0Var = v2aVar.y;
+                if (mn0Var != null && mn0Var.e) {
+                    boolean z = !mn0Var.f;
+                    mn0Var.f = z;
+                    ((CheckBoxBase) v2aVar.e.b).f(-1, z, true);
+                    s2a s2aVar = v2aVar.H;
+                    if (s2aVar != null) {
+                        mn0 mn0Var2 = v2aVar.y;
+                        boolean z2 = mn0Var2.f;
+                        az9 az9Var = ((jy9) s2aVar).a;
+                        mn0Var2.f = z2;
+                        ox9 ox9Var = az9Var.U3;
+                        if (ox9Var != null) {
+                            ox9Var.d();
+                            az9Var.U3.h();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                s2a s2aVar2 = v2aVar.H;
+                if (s2aVar2 != null) {
+                    mn0 mn0Var3 = v2aVar.y;
+                    az9 az9Var2 = ((jy9) s2aVar2).a;
+                    if (mn0Var3 != null && (mn0Var3.b instanceof TL_iv.pageBlockPreformatted) && (set = ap2.a.r) != null) {
+                        ArrayList arrayList = new ArrayList(set);
+                        Collections.sort(arrayList);
+                        TL_iv.pageBlockPreformatted pageblockpreformatted = (TL_iv.pageBlockPreformatted) mn0Var3.b;
+                        d76 W = az9Var2.s3.W(view);
+                        W.Z(d7c.Z(cn.M(3.0f), d7c.u0(d7c.X5, az9Var2.r3)));
+                        W.r0 = true;
+                        W.p0 = cn.M(350.0f);
+                        W.h(new vx9(az9Var2, mn0Var3, (byte) 22), uo6.M0(2131753952, null), TextUtils.isEmpty(pageblockpreformatted.language));
+                        if (!TextUtils.isEmpty(pageblockpreformatted.language)) {
+                            W.h(null, nh7.b(pageblockpreformatted.language), true);
+                        }
+                        W.k();
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj = arrayList.get(i);
+                            i++;
+                            String str = (String) obj;
+                            W.h(new ig9(az9Var2, mn0Var3, str, (byte) 9), nh7.b(str), TextUtils.equals(str, pageblockpreformatted.language));
+                        }
+                        W.c0();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.b0;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final float j0(lg2 lg2Var) {
-        int i;
-        if (lg2Var != null) {
-            t2a t2aVar = this.a;
-            if (t2aVar.s || t2aVar.u) {
-                i = cn.Y1(Math.max(0.0f, Math.min(1.0f, lg2Var.N1)), this.V, this.T);
-                return i;
-            }
-        }
-        i = this.T;
-        return i;
-    }
-
-    public final float k0(lg2 lg2Var) {
-        if (lg2Var != null) {
-            t2a t2aVar = this.a;
-            if (t2aVar.s || t2aVar.u) {
-                return cn.V1(this.U, this.S, Math.max(0.0f, Math.min(1.0f, lg2Var.N1)));
-            }
-        }
-        return this.S;
-    }
-
-    @Override
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        pvc pvcVar = this.c0;
-        pvcVar.setBounds(i, i2, this.d0 + i, this.e0 + i2);
-        pvcVar.draw(canvas);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

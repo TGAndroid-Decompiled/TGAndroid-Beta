@@ -1,24 +1,83 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class txd extends c4 {
-    public static final Parcelable.Creator<txd> CREATOR = new z8e((byte) 4);
-    public final PointF[] a;
+import java.util.ListIterator;
+public final class txd extends wtc implements ListIterator {
     public final int b;
+    public int c;
+    public final myd d;
 
-    public txd(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    public txd(myd mydVar, int i) {
+        super((byte) 5);
+        int size = mydVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = mydVar;
+            return;
+        }
+        fv3.g(oxf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.o(parcel, 2, this.a, i);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        umf.s(parcel, r);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        bf5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        bf5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

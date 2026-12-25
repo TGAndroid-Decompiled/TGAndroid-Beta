@@ -1,6 +1,6 @@
 package defpackage;
 public interface tm0 {
-    dl6 J(a77 a77Var);
+    bl6 J(l67 l67Var);
 
-    dl6 Z(byte[] bArr);
+    bl6 Y(byte[] bArr);
 }

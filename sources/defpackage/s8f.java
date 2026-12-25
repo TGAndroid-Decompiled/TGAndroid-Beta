@@ -1,10 +1,3 @@
 package defpackage;
-
-import android.text.InputFilter;
-public abstract class s8f {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
-
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+public final class s8f extends lre {
 }

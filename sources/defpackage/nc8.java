@@ -1,93 +1,80 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.graphics.fonts.Font;
-import java.io.RandomAccessFile;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import org.telegram.messenger.Utilities;
-public final class nc8 {
-    public static final nc8 e;
-    public static final List f;
-    public static final List g;
-    public static ArrayList h;
-    public static boolean i;
-    public final String a;
-    public final String b;
-    public final String c;
-    public final ct4 d;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Build;
+public final class nc8 extends b44 {
+    public final int C1;
+    public final xc8 D1;
 
-    static {
-        nc8 nc8Var = new nc8("roboto", "PhotoEditorTypefaceRoboto", new ct4(new ft7((byte) 22), (byte) 17));
-        e = nc8Var;
-        f = Arrays.asList(nc8Var, new nc8("italic", "PhotoEditorTypefaceItalic", new ct4(new ft7((byte) 23), (byte) 17)), new nc8("serif", "PhotoEditorTypefaceSerif", new ct4(new ft7((byte) 24), (byte) 17)), new nc8("condensed", "PhotoEditorTypefaceCondensed", new ct4(new ft7((byte) 25), (byte) 17)), new nc8("mono", "PhotoEditorTypefaceMono", new ct4(new ft7((byte) 26), (byte) 17)), new nc8("mw_bold", "PhotoEditorTypefaceMerriweather", new ct4(new ft7((byte) 27), (byte) 17)));
-        g = Arrays.asList("Google Sans", "Dancing Script", "Carrois Gothic SC", "Cutive Mono", "Droid Sans Mono", "Coming Soon");
+    public nc8(xc8 xc8Var, Context context, bx5 bx5Var, int i) {
+        super(bx5Var, context, false, false);
+        this.D1 = xc8Var;
+        this.C1 = i;
     }
 
-    public nc8(final Font font, String str) {
-        this.a = str;
-        this.c = str;
-        this.b = null;
-        this.d = new ct4(new lc8() {
-            @Override
-            public final Typeface a() {
-                Typeface createFromFile;
-                createFromFile = Typeface.createFromFile(font.getFile());
-                return createFromFile;
+    @Override
+    public final boolean A0(java.lang.Integer r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc8.A0(java.lang.Integer):boolean");
+    }
+
+    @Override
+    public final boolean B0(Runnable runnable) {
+        uub uubVar = ((ytb) this.D1).k2;
+        Activity activity = uubVar.b;
+        if (activity != null) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") != 0) {
+                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, 115);
+                    uubVar.C2 = (l53) runnable;
+                    return false;
+                }
+                return true;
+            } else if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
+                activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 115);
+                uubVar.C2 = (l53) runnable;
+                return false;
+            } else {
+                return true;
             }
-        }, (byte) 17);
+        }
+        return true;
     }
 
-    public static List a() {
-        ArrayList arrayList = h;
-        if (arrayList == null) {
-            if (arrayList == null && !i) {
-                i = true;
-                Utilities.i.b(new hz6((byte) 10));
+    @Override
+    public final void g0() {
+        this.D1.L0(this.C1);
+    }
+
+    @Override
+    public final boolean z0(Integer num) {
+        tc8 tc8Var = this.D1.v0;
+        if (num.intValue() == 3) {
+            int i = 0;
+            for (int i2 = 0; i2 < tc8Var.getChildCount(); i2++) {
+                if (tc8Var.getChildAt(i2) instanceof nk9) {
+                    i++;
+                }
             }
-            return f;
+            int f = cq7.w1(this.a).r4.M1.f();
+            yz0 yz0Var = this.c;
+            if (i >= f && !yuc.h(this.a).p()) {
+                String G = uo6.G(cq7.w1(this.a).r4.N1.f(), "StoryPremiumWidgets2", new Object[0]);
+                try {
+                    yz0Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                new b61(yz0Var, this.K0).I(2131624228, uo6.M0(2131748841, null), cn.R2(G, d7c.Rc, 0, new b24(this, (byte) 4), this.K0)).k(true);
+                return false;
+            } else if (i >= cq7.w1(this.a).r4.N1.f()) {
+                try {
+                    yz0Var.performHapticFeedback(3);
+                } catch (Exception unused2) {
+                }
+                new b61(yz0Var, this.K0).I(2131623982, uo6.M0(2131748617, "LimitReached"), uo6.G(cq7.w1(this.a).r4.N1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
+                return false;
+            }
         }
-        return arrayList;
-    }
-
-    public static void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc8.c():void");
-    }
-
-    public static String e(RandomAccessFile randomAccessFile, int i2, mc8 mc8Var) {
-        Charset charset;
-        if (mc8Var == null) {
-            return null;
-        }
-        randomAccessFile.seek(i2 + mc8Var.d);
-        byte[] bArr = new byte[mc8Var.c];
-        randomAccessFile.read(bArr);
-        if (mc8Var.a == 1) {
-            charset = StandardCharsets.UTF_16BE;
-        } else {
-            charset = StandardCharsets.UTF_8;
-        }
-        return new String(bArr, charset);
-    }
-
-    public final Typeface b() {
-        ct4 ct4Var = this.d;
-        Typeface typeface = (Typeface) ct4Var.c;
-        if (typeface == null) {
-            Typeface a = ((lc8) ct4Var.b).a();
-            ct4Var.c = a;
-            return a;
-        }
-        return typeface;
-    }
-
-    public nc8(String str, String str2, ct4 ct4Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = null;
-        this.d = ct4Var;
+        return true;
     }
 }

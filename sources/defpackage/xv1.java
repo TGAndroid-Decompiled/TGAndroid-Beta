@@ -1,61 +1,47 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-import android.view.View;
-public final class xv1 extends l31 {
-    public final byte d = 0;
-    public final View e;
-    public final Object f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_photos_updateProfilePhoto;
+public final class xv1 extends ws8 {
+    public final qh7 a;
+    public final l17 b;
+    public final yv1 c;
 
-    public xv1(aw1 aw1Var, fo1 fo1Var) {
-        this.f = aw1Var;
-        this.e = fo1Var;
+    public xv1(yv1 yv1Var, qh7 qh7Var, l17 l17Var) {
+        this.c = yv1Var;
+        this.a = qh7Var;
+        this.b = l17Var;
     }
 
     @Override
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    cn.h3(new dl1(this, (fo1) view, (byte) 22), 250L);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    cn.h3(new j57((vj6) view, (byte) 27), 240L);
-                    return;
-                }
-                return;
+    public final void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
+        ew1 ew1Var = this.c.a;
+        qh7 qh7Var = this.a;
+        qh7Var.q = true;
+        l17 l17Var = this.b;
+        if (l17Var.h == null && !l17Var.b) {
+            TLMethod_photos_updateProfilePhoto tLMethod_photos_updateProfilePhoto = new TLMethod_photos_updateProfilePhoto();
+            TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+            tLMethod_photos_updateProfilePhoto.id = tL_inputPhoto;
+            TLRPC.Photo photo = qh7Var.k.action.photo;
+            tL_inputPhoto.id = photo.id;
+            tL_inputPhoto.access_hash = photo.access_hash;
+            tL_inputPhoto.file_reference = photo.file_reference;
+            ew1Var.U.getConnectionsManager().sendRequest(tLMethod_photos_updateProfilePhoto, new ln(this, qh7Var, (byte) 17));
+            return;
         }
+        wx1 wx1Var = ew1Var.U;
+        wv1 wv1Var = new wv1(qh7Var, (byte) 0);
+        dx5 parentLayout = wx1Var.getParentLayout();
+        int currentAccount = wx1Var.getCurrentAccount();
+        i06 i06Var = new i06(0, true, true);
+        i06Var.a = wx1Var;
+        i06Var.s(l17Var);
+        i06Var.b = new cp(currentAccount, wv1Var, parentLayout, i06Var);
     }
 
     @Override
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                gw1 gw1Var = ((aw1) obj).a;
-                fo1 fo1Var = (fo1) view;
-                gw1Var.U.Fc = fo1Var.getMessageObject().i1();
-                yx1 yx1Var = gw1Var.U;
-                yx1Var.Gc = 4;
-                yx1Var.Hc = null;
-                fo1Var.getMessageObject().r = true;
-                fo1Var.invalidate();
-                return;
-            default:
-                ((vj6) view).setLoading((CharacterStyle) obj);
-                return;
-        }
-    }
-
-    public xv1(vj6 vj6Var, CharacterStyle characterStyle) {
-        this.e = vj6Var;
-        this.f = characterStyle;
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.U.ob.M(this.a, fileLocation, i, z, false);
     }
 }

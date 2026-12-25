@@ -15,8 +15,8 @@ public final class nv implements RequestDelegate {
     public final Object f;
     public final Object g;
 
-    public nv(l31 l31Var, ef[] efVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = l31Var;
+    public nv(j31 j31Var, ef[] efVarArr, int i, Uri uri, Context context, boolean z) {
+        this.d = j31Var;
         this.e = efVarArr;
         this.b = i;
         this.f = uri;
@@ -33,19 +33,19 @@ public final class nv implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                cn.g3(new fv((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (fi7) obj2, this.c, (String) obj));
+                cn.g3(new fv((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (qh7) obj2, this.c, (String) obj));
                 return;
             default:
-                cn.g3(new fv((l31) obj4, (ef[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                cn.g3(new fv((j31) obj4, (ef[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
                 return;
         }
     }
 
-    public nv(o oVar, int i, TLRPC.WebPage webPage, fi7 fi7Var, boolean z, String str) {
+    public nv(o oVar, int i, TLRPC.WebPage webPage, qh7 qh7Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = fi7Var;
+        this.f = qh7Var;
         this.c = z;
         this.g = str;
     }

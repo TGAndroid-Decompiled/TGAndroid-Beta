@@ -1,56 +1,32 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pl7 implements RequestDelegate {
+public final class pl7 implements Runnable {
     public final byte a;
-    public final pq7 b;
+    public final int b;
     public final long c;
     public final long d;
+    public final int e;
+    public final Object f;
 
-    public pl7(pq7 pq7Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = pq7Var;
+    public pl7(int i, long j, long j2, int i2, qt2 qt2Var) {
+        this.a = (byte) 1;
+        this.b = i;
         this.c = j;
         this.d = j2;
+        this.e = i2;
+        this.f = qt2Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        switch (b) {
-            case 0:
-                pq7 pq7Var = this.b;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    pq7Var.a4(tL_messages_affectedMessages.pts, tL_messages_affectedMessages.pts_count, j2);
-                }
-                if (j != 0) {
-                    pq7Var.getMessagesStorage().u1(j);
-                    return;
-                }
-                return;
-            default:
-                pq7 pq7Var2 = this.b;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
-                    if (!tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
-                        tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
-                        tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
-                        tL_messages_dialogs.users.addAll(tL_messages_peerDialogs.users);
-                        tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
-                        pq7Var2.Y3(tL_messages_dialogs, null, null, ((TLRPC.TL_dialog) tL_messages_peerDialogs.dialogs.get(0)).folder_id, 0, 1, pq7Var2.N4, false, false, false);
-                    }
-                }
-                if (j2 != 0) {
-                    pq7Var2.getMessagesStorage().u1(j2);
-                }
-                pq7Var2.Y0.e(j);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl7.run():void");
+    }
+
+    public pl7(li0 li0Var, long j, long j2, int i, int i2, byte b) {
+        this.a = b;
+        this.f = li0Var;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.e = i2;
     }
 }

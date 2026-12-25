@@ -1,3 +1,3 @@
 package defpackage;
-public interface uh5 extends uaa, p88 {
+public abstract class uh5 {
 }

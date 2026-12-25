@@ -1,15 +1,17 @@
 package defpackage;
+public final class rpa implements hv4 {
+    public final y49 a;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLMethod;
-public final class rpa {
-    public TLMethod a;
-    public fi7 b;
-    public ArrayList c;
-    public String d;
-    public ArrayList e;
-    public ArrayList f;
-    public qpa g;
-    public Object h;
-    public boolean i;
+    public rpa(y49 y49Var) {
+        this.a = y49Var;
+    }
+
+    @Override
+    public final Object c(Object obj, v13 v13Var) {
+        Object a = this.a.e.a(v13Var, obj);
+        if (a == r23.a) {
+            return a;
+        }
+        return etc.a;
+    }
 }

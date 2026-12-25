@@ -1,35 +1,45 @@
 package defpackage;
-public final class kyf extends h7g {
-    private static final kyf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
 
-    static {
-        kyf kyfVar = new kyf();
-        zzb = kyfVar;
-        h7g.e(kyf.class, kyfVar);
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+public final class kyf implements Iterator {
+    public Map.Entry a;
+    public final Iterator b;
+
+    public kyf(brf brfVar, Iterator it) {
+        this.b = it;
     }
 
     @Override
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new g7g(zzb);
-                }
-                return new kyf();
-            }
-            return new e9g(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+    public final boolean hasNext() {
+        return this.b.hasNext();
+    }
+
+    @Override
+    public final Object next() {
+        Map.Entry entry = (Map.Entry) this.b.next();
+        this.a = entry;
+        return entry.getKey();
+    }
+
+    @Override
+    public final void remove() {
+        boolean z;
+        Map.Entry entry = this.a;
+        if (entry != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return (byte) 1;
+        if (z) {
+            Collection collection = (Collection) entry.getValue();
+            this.b.remove();
+            collection.size();
+            collection.clear();
+            this.a = null;
+            return;
+        }
+        qac.g("no calls to next() since the last call to remove()");
     }
 }

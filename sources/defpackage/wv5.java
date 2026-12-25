@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class wv5 extends xrd implements xv5 {
-    public static final int b = 0;
+
+import android.location.Location;
+public interface wv5 {
+    void onLocationChanged(Location location);
 }

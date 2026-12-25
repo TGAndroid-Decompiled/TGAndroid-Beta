@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class z4e {
-    public static final fra[] a = new fra[0];
+
+import java.io.Serializable;
+public abstract class z4e implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+    }
+
+    public boolean b() {
+        return false;
+    }
 }

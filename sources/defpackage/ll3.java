@@ -1,35 +1,25 @@
 package defpackage;
+
+import java.util.TreeMap;
 public final class ll3 {
-    public static final ll3 c = new ll3(new ho2((byte) 19));
-    public static final String d;
-    public static final String e;
-    public final int a = 0;
-    public final int b = 0;
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
 
-    static {
-        String str = ayc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public ll3(ho2 ho2Var) {
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ll3) {
-                ll3 ll3Var = (ll3) obj;
-                if (this.a == ll3Var.a && this.b == ll3Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return (((16337 + this.a) * 31) + this.b) * 31;
+    public ll3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

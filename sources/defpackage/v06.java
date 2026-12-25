@@ -1,22 +1,21 @@
 package defpackage;
-public abstract class v06 {
-    public static int b(int i, int i2) {
-        if (i2 >= 0) {
-            if (i2 <= i) {
-                return i;
-            }
-            int i3 = i + (i >> 1) + 1;
-            if (i3 < i2) {
-                i3 = Integer.highestOneBit(i2 - 1) << 1;
-            }
-            if (i3 < 0) {
-                return Integer.MAX_VALUE;
-            }
-            return i3;
-        }
-        wo6.j("cannot store more than MAX_VALUE elements");
-        return 0;
+public final class v06 extends q06 {
+    @Override
+    public final r06 a(Object obj) {
+        c(obj);
+        return this;
     }
 
-    public abstract v06 a(Object obj);
+    public final void f(Object... objArr) {
+        int length = objArr.length;
+        fif.a(length, objArr);
+        e(length);
+        System.arraycopy(objArr, 0, this.a, this.b, length);
+        this.b += length;
+    }
+
+    public final zp9 g() {
+        this.c = true;
+        return x06.o(this.b, this.a);
+    }
 }

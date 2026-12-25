@@ -1,46 +1,28 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d92 implements ip9 {
-    public final byte a;
-    public final Object b;
+public final class d92 extends ci6 {
+    public final u52 r;
 
-    public d92(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public d92(u52 u52Var, Context context) {
+        super(context);
+        this.r = u52Var;
     }
 
     @Override
-    public final void b(View view) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                ((ka5) this.b).i++;
-                return;
-        }
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.T.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
     }
 
     @Override
-    public final void c(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                if ((view instanceof yo8) && (view.getTag() instanceof Integer)) {
-                    chatAttachAlertPhotoLayout.V.L((yo8) view, ((Integer) view.getTag()).intValue());
-                }
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.V0(view, chatAttachAlertPhotoLayout.r0());
-                return;
-            default:
-                ((ka5) obj).i++;
-                return;
-        }
-    }
-
-    private final void a(View view) {
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

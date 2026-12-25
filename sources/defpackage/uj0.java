@@ -5,27 +5,27 @@ import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-public abstract class uj0 implements o03, Iterator, Closeable {
+public abstract class uj0 implements m03, Iterator, Closeable {
     public static final tj0 c = new y1("eof ");
-    public n11 a;
+    public m11 a;
     public ArrayList b;
 
     static {
-        rr6.a(uj0.class);
+        or6.a(uj0.class);
     }
 
-    public final void a(n11 n11Var) {
-        if (n11Var != null) {
+    public final void a(m11 m11Var) {
+        if (m11Var != null) {
             this.b = new ArrayList(this.b);
-            n11Var.setParent(this);
-            this.b.add(n11Var);
+            m11Var.setParent(this);
+            this.b.add(m11Var);
         }
     }
 
     public final long b() {
         long j = 0;
         for (int i = 0; i < this.b.size(); i++) {
-            j += ((n11) this.b.get(i)).getSize();
+            j += ((m11) this.b.get(i)).getSize();
         }
         return j;
     }
@@ -42,23 +42,23 @@ public abstract class uj0 implements o03, Iterator, Closeable {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((n11) obj).getBox(writableByteChannel);
+            ((m11) obj).getBox(writableByteChannel);
         }
     }
 
     @Override
     public final boolean hasNext() {
-        n11 n11Var = this.a;
+        m11 m11Var = this.a;
         tj0 tj0Var = c;
-        if (n11Var == tj0Var) {
+        if (m11Var == tj0Var) {
             return false;
         }
-        if (n11Var != null) {
+        if (m11Var != null) {
             return true;
         }
         try {
-            if (n11Var != null && n11Var != tj0Var) {
-                this.a = n11Var;
+            if (m11Var != null && m11Var != tj0Var) {
+                this.a = m11Var;
                 return true;
             }
             this.a = tj0Var;
@@ -71,14 +71,14 @@ public abstract class uj0 implements o03, Iterator, Closeable {
 
     @Override
     public final Object next() {
-        n11 n11Var = this.a;
+        m11 m11Var = this.a;
         tj0 tj0Var = c;
-        if (n11Var != null && n11Var != tj0Var) {
+        if (m11Var != null && m11Var != tj0Var) {
             this.a = null;
-            return n11Var;
+            return m11Var;
         }
         this.a = tj0Var;
-        ff5.o();
+        bf5.n();
         return null;
     }
 
@@ -94,7 +94,7 @@ public abstract class uj0 implements o03, Iterator, Closeable {
             if (i > 0) {
                 sb.append(";");
             }
-            sb.append(((n11) this.b.get(i)).toString());
+            sb.append(((m11) this.b.get(i)).toString());
         }
         sb.append("]");
         return sb.toString();

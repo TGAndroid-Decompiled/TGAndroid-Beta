@@ -1,18 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface x5d {
-    void I();
+import org.webrtc.RendererCommon;
+public final class x5d implements RendererCommon.RendererEvents {
+    public final h6d a;
 
-    void a(float f);
+    public x5d(h6d h6dVar) {
+        this.a = h6dVar;
+    }
 
-    boolean b();
+    @Override
+    public final void onFirstFrameRendered() {
+        cn.g3(new ulc(this, (byte) 28));
+    }
 
-    void d(int i, boolean z);
-
-    void e();
-
-    boolean j(int i);
-
-    void x(ArrayList arrayList);
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    }
 }

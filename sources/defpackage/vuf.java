@@ -1,36 +1,53 @@
 package defpackage;
-public final class vuf extends h7g {
-    private static final l7g zzb = new Object();
-    private static final vuf zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private k7g zzh = i7g.d;
 
-    static {
-        vuf vufVar = new vuf();
-        zzd = vufVar;
-        h7g.e(vuf.class, vufVar);
-    }
-
-    @Override
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
+import java.math.RoundingMode;
+public abstract class vuf {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
         if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+            int i3 = i / i2;
+            int i4 = i - (i2 * i3);
+            if (i4 != 0) {
+                int i5 = ((i ^ i2) >> 31) | 1;
+                switch (yye.a[roundingMode.ordinal()]) {
+                    case 1:
+                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                    case 2:
+                        return i3;
+                    case 3:
+                        if (i5 >= 0) {
+                            return i3;
                         }
-                        return zzd;
-                    }
-                    return new g7g(zzd);
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        if (i5 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int abs = Math.abs(i4);
+                        int abs2 = abs - (Math.abs(i2) - abs);
+                        if (abs2 == 0) {
+                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                            return i3;
+                        } else if (abs2 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    default:
+                        bf5.i();
+                        return 0;
                 }
-                return new vuf();
+                return i3 + i5;
             }
-            return new e9g(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", cyf.H});
+            return i3;
         }
-        return (byte) 1;
+        throw new ArithmeticException("/ by zero");
     }
 }

@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 public final class gr {
     public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
     public static gr c;
-    public hv9 a;
+    public hu9 a;
 
     public static synchronized gr a() {
         gr grVar;
@@ -24,7 +24,7 @@ public final class gr {
             if (c == null) {
                 ?? obj = new Object();
                 c = obj;
-                obj.a = hv9.d();
+                obj.a = hu9.d();
                 c.a.l(new fr((byte) 0));
             }
         }

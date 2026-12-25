@@ -1,25 +1,42 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-public final class oo5 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final FrameLayout a;
-    public final qo5 b;
+import android.view.View;
+public final class oo5 implements View.OnClickListener {
+    public final byte a;
+    public final ap5 b;
 
-    public oo5(qo5 qo5Var, FrameLayout frameLayout) {
-        this.b = qo5Var;
-        this.a = frameLayout;
+    public oo5(ap5 ap5Var, byte b) {
+        this.a = b;
+        this.b = ap5Var;
     }
 
     @Override
-    public final void onGlobalLayout() {
-        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        qo5 qo5Var = this.b;
-        tk1 tk1Var = qo5Var.D0;
-        if (tk1Var == null) {
-            tk1Var = (tk1) qo5Var.K0(qo5Var.d0);
-            qo5Var.D0 = tk1Var;
+    public final void onClick(View view) {
+        byte b = this.a;
+        ap5 ap5Var = this.b;
+        switch (b) {
+            case 0:
+                ap5Var.b0 = null;
+                ap5Var.d0.b();
+                ap5Var.h.b();
+                ap5Var.t0();
+                ap5Var.E0();
+                ap5Var.F0();
+                return;
+            case 1:
+                ap5Var.f.r.clearFocus();
+                ap5Var.f.r.requestFocus();
+                cn.I3(ap5Var.f.r);
+                return;
+            case 2:
+                ap5Var.A0();
+                return;
+            case 3:
+                ap5Var.z0(ap5Var.w0());
+                return;
+            default:
+                ap5Var.z0(ap5Var.w0());
+                return;
         }
-        tk1Var.f.setOnClickListener(new e95(this, (byte) 8));
     }
 }

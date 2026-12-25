@@ -1,16 +1,16 @@
 package defpackage;
 public final class pm0 {
-    public final lx5 a;
+    public final hx5 a;
 
-    public pm0(lx5 lx5Var, byte b) {
+    public pm0(hx5 hx5Var, byte b) {
         switch (b) {
             case 1:
-                zkf.h(lx5Var);
-                this.a = lx5Var;
+                rjf.h(hx5Var);
+                this.a = hx5Var;
                 return;
             default:
-                zkf.h(lx5Var);
-                this.a = lx5Var;
+                rjf.h(hx5Var);
+                this.a = hx5Var;
                 return;
         }
     }

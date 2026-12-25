@@ -1,42 +1,42 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class tr6 implements Runnable {
-    public final byte a;
-    public final ev6 b;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
+public final class tr6 implements OnSuccessListener {
+    public final byte a = 0;
+    public final bv6 b;
+    public final String c;
+    public final TLRPC.auth_SentCode d;
+    public final Bundle e;
+    public final boolean f;
 
-    public tr6(ev6 ev6Var, byte b) {
-        this.a = b;
-        this.b = ev6Var;
+    public tr6(bv6 bv6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = bv6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ev6 ev6Var = this.b;
-        switch (b) {
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                ev6Var.g0 = false;
-                return;
-            case 1:
-                ev6Var.E0 = false;
-                ev6Var.e2(true, true);
-                return;
-            case 2:
-                if (ev6Var.getParentActivity() != null && !ev6Var.getParentActivity().isFinishing() && ev6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ev6Var.getParentActivity());
-                    String M0 = xo6.M0(2131745629, null);
-                    ef efVar = alertDialog$Builder.a;
-                    efVar.V = M0;
-                    efVar.X = xo6.M0(2131745508, null);
-                    alertDialog$Builder.j(xo6.M0(2131747393, null), new vr6(ev6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    return;
-                }
+                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 return;
             default:
-                ev6Var.finishFragment();
+                this.b.K1(this.c, this.d, this.e, this.f, (t9a) obj);
                 return;
         }
+    }
+
+    public tr6(bv6 bv6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = bv6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

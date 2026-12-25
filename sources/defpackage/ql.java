@@ -1,22 +1,22 @@
 package defpackage;
 public interface ql {
-    void a(w67 w67Var);
+    void a(h67 h67Var);
 
-    void i(ye3 ye3Var);
+    void i(we3 we3Var);
 
     void k(pl plVar, int i, long j);
 
-    void m(l3d l3dVar);
+    void m(a2d a2dVar);
 
-    void o(jd4 jd4Var);
+    void o(hd4 hd4Var);
 
     void onRenderedFirstFrame(pl plVar);
 
     void onSeekStarted(pl plVar);
 
-    void t(pl plVar, w67 w67Var);
+    void t(pl plVar, h67 h67Var);
 
     void v(pl plVar, int i);
 
-    void x(ae4 ae4Var, bm2 bm2Var);
+    void x(yd4 yd4Var, zl2 zl2Var);
 }

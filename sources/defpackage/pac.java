@@ -1,51 +1,73 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-public final class pac extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
-    public final hbc e;
+import sun.misc.Unsafe;
+public final class pac extends i86 {
+    public static final long h = ez.a.objectFieldOffset(pac.class.getDeclaredField("_state$volatile"));
+    private volatile int _state$volatile;
+    public final Thread e = Thread.currentThread();
+    public yv3 f;
 
-    public pac(hbc hbcVar, boolean z, int i, int i2, boolean z2) {
-        this.e = hbcVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    public static void n(int i) {
+        throw new IllegalStateException(("Illegal state " + i).toString());
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        hbc hbcVar = this.e;
-        hbcVar.w1 = null;
-        FrameLayout[] frameLayoutArr = hbcVar.Q0;
-        int i = this.c;
-        boolean z = this.b;
-        if (this.a) {
-            if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-                frameLayoutArr[z ? 1 : 0].setVisibility(4);
-            }
-        } else {
-            frameLayoutArr[i].setVisibility(4);
-        }
-        byte b = hbcVar.b;
-        char c = 2;
-        if (b != 1 && b != 2) {
-            if (i == 1) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        while (true) {
+            Unsafe unsafe = ez.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
+                    n(intVolatile);
+                    throw null;
+                }
                 return;
             }
-            return;
+            pac pacVar = this;
+            if (unsafe.compareAndSwapInt(pacVar, h, intVolatile, 2)) {
+                pacVar.e.interrupt();
+                unsafe.putIntVolatile(pacVar, j, 3);
+                return;
+            }
+            this = pacVar;
         }
-        djd[] djdVarArr = hbcVar.O0;
-        if (this.d) {
-            c = 0;
+    }
+
+    public final void m() {
+        pac pacVar;
+        while (true) {
+            Unsafe unsafe = ez.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile != 2) {
+                    if (intVolatile == 3) {
+                        Thread.interrupted();
+                        return;
+                    } else {
+                        n(intVolatile);
+                        throw null;
+                    }
+                }
+                pacVar = this;
+            } else {
+                pacVar = this;
+                if (unsafe.compareAndSwapInt(pacVar, j, intVolatile, 1)) {
+                    yv3 yv3Var = pacVar.f;
+                    if (yv3Var != null) {
+                        yv3Var.dispose();
+                        return;
+                    }
+                    return;
+                }
+            }
+            this = pacVar;
         }
-        djdVarArr[c].setVisibility(4);
     }
 }

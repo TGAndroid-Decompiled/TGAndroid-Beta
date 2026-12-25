@@ -12,14 +12,14 @@ public final class j60 extends d4 {
         writableByteChannel.write(e());
         ByteBuffer allocate = ByteBuffer.allocate(28);
         allocate.position(6);
-        uef.d(1, allocate);
-        uef.d(0, allocate);
-        uef.d(0, allocate);
+        odf.d(1, allocate);
+        odf.d(0, allocate);
+        odf.d(0, allocate);
         allocate.putInt(0);
-        uef.d(this.f, allocate);
-        uef.d(this.h, allocate);
-        uef.d(0, allocate);
-        uef.d(0, allocate);
+        odf.d(this.f, allocate);
+        odf.d(this.h, allocate);
+        odf.d(0, allocate);
+        odf.d(0, allocate);
         boolean equals = this.e.equals("mlpa");
         long j = this.n;
         if (equals) {

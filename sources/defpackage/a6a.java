@@ -1,24 +1,11 @@
 package defpackage;
+public enum a6a {
+    FPS_30(30),
+    FPS_60(60);
+    
+    public final byte a;
 
-import android.opengl.GLES20;
-public class a6a extends lf0 {
-    public final int d;
-
-    public a6a(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                return;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                return;
-        }
-    }
-
-    public a6a() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", e6a.J);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    a6a(int i) {
+        this.a = i;
     }
 }

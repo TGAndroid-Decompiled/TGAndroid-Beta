@@ -1,19 +1,19 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class p5c {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final n16 e = n16.p(2, "auto", "none");
-    public static final n16 f = n16.p(3, "dot", "sesame", "circle");
-    public static final n16 g = n16.p(2, "filled", "open");
-    public static final n16 h = n16.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+import android.graphics.Rect;
+import android.text.Layout;
+public interface p5c {
+    Layout a();
 
-    public p5c(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+    Rect c();
+
+    CharSequence getPrefix();
+
+    int getRow();
+
+    CharSequence getText();
+
+    int getX();
+
+    int getY();
 }

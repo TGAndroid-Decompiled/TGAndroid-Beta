@@ -1,38 +1,20 @@
 package defpackage;
+public final class p2d {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class p2d implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
-
-    public p2d(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
+    public p2d(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerHolderBase.k(videoPlayerHolderBase);
-                return;
-            case 1:
-                VideoPlayerHolderBase.j(videoPlayerHolderBase);
-                return;
-            case 2:
-                VideoPlayerHolderBase.h(videoPlayerHolderBase);
-                return;
-            case 3:
-                VideoPlayerHolderBase.g(videoPlayerHolderBase);
-                return;
-            case 4:
-                VideoPlayerHolderBase.a(videoPlayerHolderBase);
-                return;
-            default:
-                VideoPlayerHolderBase.f(videoPlayerHolderBase);
-                return;
-        }
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p2d.a(android.view.View, java.lang.Object):void");
     }
 }

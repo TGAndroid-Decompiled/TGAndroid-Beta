@@ -37,7 +37,7 @@ public final class vr implements ViewTreeObserver.OnGlobalLayoutListener {
             case 1:
                 ds dsVar = (ds) obj;
                 gs gsVar2 = dsVar.a0;
-                WeakHashMap weakHashMap = m4d.a;
+                WeakHashMap weakHashMap = b3d.a;
                 if (gsVar2.isAttachedToWindow() && gsVar2.getGlobalVisibleRect(dsVar.Y)) {
                     dsVar.r();
                     dsVar.g();
@@ -46,20 +46,20 @@ public final class vr implements ViewTreeObserver.OnGlobalLayoutListener {
                 dsVar.dismiss();
                 return;
             case 2:
-                kg1 kg1Var = (kg1) obj;
-                ArrayList arrayList = kg1Var.n;
-                if (kg1Var.a() && arrayList.size() > 0 && !((jg1) arrayList.get(0)).a.R) {
-                    View view = kg1Var.I;
+                ig1 ig1Var = (ig1) obj;
+                ArrayList arrayList = ig1Var.n;
+                if (ig1Var.a() && arrayList.size() > 0 && !((hg1) arrayList.get(0)).a.R) {
+                    View view = ig1Var.I;
                     if (view != null && view.isShown()) {
                         int size = arrayList.size();
                         while (i < size) {
                             Object obj2 = arrayList.get(i);
                             i++;
-                            ((jg1) obj2).a.g();
+                            ((hg1) obj2).a.g();
                         }
                         return;
                     }
-                    kg1Var.dismiss();
+                    ig1Var.dismiss();
                     return;
                 }
                 return;
@@ -73,22 +73,22 @@ public final class vr implements ViewTreeObserver.OnGlobalLayoutListener {
                 }
                 return;
             case 4:
-                l87 l87Var = (l87) obj;
-                l87Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-                HashSet hashSet = l87Var.b0;
+                w77 w77Var = (w77) obj;
+                w77Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+                HashSet hashSet = w77Var.b0;
                 if (hashSet != null && hashSet.size() != 0) {
-                    b87 b87Var = new b87(l87Var, (byte) 0);
-                    int firstVisiblePosition = l87Var.Y.getFirstVisiblePosition();
+                    m77 m77Var = new m77(w77Var, (byte) 0);
+                    int firstVisiblePosition = w77Var.Y.getFirstVisiblePosition();
                     boolean z = false;
-                    while (i < l87Var.Y.getChildCount()) {
-                        View childAt = l87Var.Y.getChildAt(i);
-                        if (l87Var.b0.contains((t97) l87Var.Z.getItem(firstVisiblePosition + i))) {
+                    while (i < w77Var.Y.getChildCount()) {
+                        View childAt = w77Var.Y.getChildAt(i);
+                        if (w77Var.b0.contains((e97) w77Var.Z.getItem(firstVisiblePosition + i))) {
                             AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
-                            alphaAnimation.setDuration(l87Var.C0);
+                            alphaAnimation.setDuration(w77Var.C0);
                             alphaAnimation.setFillEnabled(true);
                             alphaAnimation.setFillAfter(true);
                             if (!z) {
-                                alphaAnimation.setAnimationListener(b87Var);
+                                alphaAnimation.setAnimationListener(m77Var);
                                 z = true;
                             }
                             childAt.clearAnimation();
@@ -98,25 +98,25 @@ public final class vr implements ViewTreeObserver.OnGlobalLayoutListener {
                     }
                     return;
                 }
-                l87Var.j(true);
+                w77Var.j(true);
                 return;
             case 5:
-                pb8 pb8Var = (pb8) obj;
-                pb8Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                int currentItem = pb8Var.e.getCurrentItem();
-                pb8Var.h = currentItem;
-                pb8Var.d(currentItem, 0);
+                qa8 qa8Var = (qa8) obj;
+                qa8Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                int currentItem = qa8Var.e.getCurrentItem();
+                qa8Var.h = currentItem;
+                qa8Var.d(currentItem, 0);
                 return;
             default:
-                eab eabVar = (eab) obj;
-                ig7 ig7Var = eabVar.n;
-                if (eabVar.a() && !ig7Var.R) {
-                    View view2 = eabVar.y;
+                f9b f9bVar = (f9b) obj;
+                tf7 tf7Var = f9bVar.n;
+                if (f9bVar.a() && !tf7Var.R) {
+                    View view2 = f9bVar.y;
                     if (view2 != null && view2.isShown()) {
-                        ig7Var.g();
+                        tf7Var.g();
                         return;
                     } else {
-                        eabVar.dismiss();
+                        f9bVar.dismiss();
                         return;
                     }
                 }

@@ -1,33 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class th8 extends View implements e8c {
-    public Paint a;
-    public Paint b;
-    public float c;
+import org.telegram.ui.p;
+public final class th8 implements Runnable {
+    public final byte a;
+    public final p b;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = (int) (getMeasuredWidth() * this.c);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
+    public th8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(l8c.v0(null, l8c.Pi, false));
-            this.b.setColor(l8c.v0(null, l8c.Qi, false));
-            invalidate();
-        } catch (Exception e) {
-            tk4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.f[0].requestFocus();
+                cn.I3(pVar.f[0]);
+                return;
+            case 1:
+                if (pVar.h0 != null) {
+                    pVar.I0();
+                    pVar.h0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                pVar.p0();
+                return;
+            default:
+                pVar.getMessagesController().h4 = null;
+                if (pVar.j1 == 3 && !pVar.isFinishing()) {
+                    pVar.j1 = 4;
+                    vi8 vi8Var = pVar.d1;
+                    if (vi8Var != null) {
+                        vi8Var.c(4);
+                    }
+                    pVar.finishFragment();
+                    return;
+                } else if (pVar.j1 == 1 && !pVar.isFinishing()) {
+                    pVar.finishFragment();
+                    return;
+                } else {
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

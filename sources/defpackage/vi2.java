@@ -1,47 +1,34 @@
 package defpackage;
 
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-public final class vi2 implements zac {
-    public final cj2 a;
+public final class vi2 implements ResultCallback {
+    public final mj2 a;
+    public final aj2 b;
 
-    public vi2(cj2 cj2Var) {
-        this.a = cj2Var;
+    public vi2(aj2 aj2Var, mj2 mj2Var) {
+        this.b = aj2Var;
+        this.a = mj2Var;
     }
 
     @Override
-    public final boolean a() {
-        return this.a.F1;
+    public final void onComplete(Object obj) {
+        List list = (List) obj;
+        ArrayList d = this.a.d(7);
+        aj2 aj2Var = this.b;
+        v28.f(aj2Var.a).d(new je2(this, d, (byte) 9));
+        aj2Var.T1 = false;
     }
 
     @Override
-    public final boolean o() {
-        return true;
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
     }
 
     @Override
-    public final void u(boolean z) {
-        TLRPC.WallPaper wallPaper;
-        cj2 cj2Var = this.a;
-        yx1 yx1Var = cj2Var.t1;
-        cj2Var.F1 = !cj2Var.F1;
-        if (cj2Var.E1 != null) {
-            cj2Var.H1 = true;
-            yx1Var.A7 = true;
-            if (cj2Var.F0()) {
-                wallPaper = null;
-            } else {
-                wallPaper = cj2Var.q1.g;
-            }
-            TLRPC.WallPaper wallPaper2 = wallPaper;
-            h64 h64Var = cj2Var.E1.a;
-            boolean z2 = h64Var.a;
-            wx1 wx1Var = cj2Var.q1;
-            if (z2) {
-                wx1Var.s(null, wallPaper2, z, Boolean.valueOf(cj2Var.F1), false);
-            } else {
-                wx1Var.s(h64Var, wallPaper2, z, Boolean.valueOf(cj2Var.F1), false);
-            }
-            yx1Var.A7 = false;
-        }
+    public final void onError(Throwable th) {
     }
 }

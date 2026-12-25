@@ -1,313 +1,457 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class l92 extends fp9 {
-    public int d;
+public final class l92 extends cn9 {
+    public final Context c;
+    public final boolean d;
+    public boolean e;
+    public boolean f;
     public int n;
-    public final ChatAttachAlertPhotoLayout r;
-    public final Paint a = new Paint();
-    public final Paint b = new Paint();
-    public float[] c = new float[64];
-    public float[] e = new float[32];
-    public int[] f = new int[16];
-    public float[] h = new float[32];
+    public int r;
+    public int s;
+    public boolean w;
+    public final ChatAttachAlertPhotoLayout y;
+    public final ArrayList h = new ArrayList(8);
+    public final bo0 x = new bo0(this, (byte) 5);
 
-    public l92(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.r = chatAttachAlertPhotoLayout;
+    public l92(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z) {
+        this.y = chatAttachAlertPhotoLayout;
+        this.c = context;
+        this.d = z;
     }
 
     @Override
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        float f;
-        float[] fArr;
-        int h;
-        float f2;
-        float f3;
-        float f4;
-        int i;
-        boolean z;
-        int gridSquareColor;
-        boolean z2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.r;
-        a52 a52Var = chatAttachAlertPhotoLayout.d;
-        if (a52Var.t4) {
-            f = a52Var.u4;
-        } else {
-            f = Float.NaN;
+    public final boolean D(vo9 vo9Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean E(un9 un9Var) {
+        p25 p25Var;
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        if (!chatAttachAlertPhotoLayout.C0()) {
+            if ((!ChatAttachAlertPhotoLayout.U1.isEmpty() || ((p25Var = chatAttachAlertPhotoLayout.o1) != null && p25Var.e.length > 0)) && chatAttachAlertPhotoLayout.d.V0 && b() > 30) {
+                return true;
+            }
+            return false;
         }
-        float f5 = f;
-        float width = recyclerView.getWidth();
-        float height = recyclerView.getHeight();
-        boolean z3 = ChatAttachAlertPhotoLayout.T1;
-        boolean C0 = chatAttachAlertPhotoLayout.C0();
-        Paint paint = this.a;
-        if (C0) {
-            int childCount = recyclerView.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = recyclerView.getChildAt(i2);
-                if (childAt instanceof yo8) {
-                    ((yo8) childAt).setSquareFilledByGrid(false);
-                }
-            }
-            if (!Float.isNaN(f5) && f5 < height) {
-                paint.setColor(a52Var.i4);
-                canvas.drawRect(0.0f, f5, width, height, paint);
-            }
-        } else if (!Float.isNaN(f5) && f5 < height) {
-            paint.setColor(a52Var.i4);
-            this.d = 0;
-            int childCount2 = recyclerView.getChildCount();
-            int i3 = 0;
-            while (i3 < childCount2) {
-                View childAt2 = recyclerView.getChildAt(i3);
-                if (!(childAt2 instanceof yo8)) {
-                    i = childCount2;
+        return false;
+    }
+
+    @Override
+    public final String F(int i) {
+        l17 N = N(i);
+        if (N == null) {
+            int i2 = this.r;
+            ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+            if (i <= i2) {
+                ArrayList arrayList = ChatAttachAlertPhotoLayout.U1;
+                if (!arrayList.isEmpty()) {
+                    N = (l17) arrayList.get(0);
                 } else {
-                    yo8 yo8Var = (yo8) childAt2;
-                    float x = childAt2.getX();
-                    float y = childAt2.getY();
-                    float width2 = x + childAt2.getWidth();
-                    float width3 = childAt2.getWidth() + y;
-                    uo8 uo8Var = yo8Var.a;
-                    if6 if6Var = yo8Var.b;
-                    i = childCount2;
-                    if (yo8Var.H && yo8Var.getVisibility() == 0 && yo8Var.getAlpha() == 1.0f && yo8Var.getScaleX() == 1.0f && yo8Var.getScaleY() == 1.0f && if6Var.getVisibility() == 0 && if6Var.getAlpha() == 1.0f && if6Var.getScaleX() == 1.0f && if6Var.getScaleY() == 1.0f && if6Var.getTranslationX() == 0.0f && if6Var.getTranslationY() == 0.0f && uo8Var.getVisibility() == 0 && uo8Var.getAlpha() == 1.0f && uo8Var.getLeft() == 0 && uo8Var.getTop() == 0 && uo8Var.getWidth() >= yo8Var.getWidth() && uo8Var.getHeight() >= yo8Var.getWidth()) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        gridSquareColor = 0;
-                    } else {
-                        gridSquareColor = yo8Var.getGridSquareColor();
-                    }
-                    if (gridSquareColor != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    yo8Var.setSquareFilledByGrid(z2);
-                    if (z || gridSquareColor != 0) {
-                        if (childAt2.getClipToOutline()) {
-                            y += cn.M(16.0f);
-                        }
-                        float max = Math.max(y, f5);
-                        float min = Math.min(width3, height);
-                        if (min > max && width2 > x) {
-                            if (gridSquareColor != 0) {
-                                Paint paint2 = this.b;
-                                paint2.setColor(gridSquareColor);
-                                canvas.drawRect(x, y, width2, Math.min(width3, height), paint2);
-                            }
-                            float[] fArr2 = this.c;
-                            int i4 = (this.d + 1) << 2;
-                            if (fArr2.length < i4) {
-                                fArr2 = Arrays.copyOf(fArr2, Math.max(i4, fArr2.length << 1));
-                            }
-                            this.c = fArr2;
-                            int i5 = this.d;
-                            int i6 = i5 << 2;
-                            fArr2[i6] = x;
-                            fArr2[i6 + 1] = max;
-                            fArr2[i6 + 2] = width2;
-                            fArr2[i6 + 3] = min;
-                            this.d = i5 + 1;
+                    p25 p25Var = chatAttachAlertPhotoLayout.o1;
+                    if (p25Var != null) {
+                        s25[] s25VarArr = p25Var.e;
+                        if (s25VarArr.length > 0) {
+                            N = ChatAttachAlertPhotoLayout.Y1.B(s25VarArr[0]);
                         }
                     }
                 }
-                i3++;
-                childCount2 = i;
-            }
-            int i7 = this.d;
-            if (i7 == 0) {
-                canvas.drawRect(0.0f, f5, width, height, paint);
-                return;
-            }
-            float[] fArr3 = this.e;
-            int i8 = i7 << 1;
-            if (fArr3.length < i8) {
-                fArr3 = Arrays.copyOf(fArr3, Math.max(i8, fArr3.length << 1));
-            }
-            this.e = fArr3;
-            float f6 = Float.MAX_VALUE;
-            float f7 = -3.4028235E38f;
-            int i9 = 0;
-            int i10 = 0;
-            while (true) {
-                int i11 = this.d;
-                fArr = this.e;
-                if (i9 >= i11) {
-                    break;
-                }
-                int i12 = i10 + 1;
-                float[] fArr4 = this.c;
-                int i13 = i9 << 2;
-                int i14 = i13 + 1;
-                fArr[i10] = fArr4[i14];
-                i10 += 2;
-                int i15 = i13 + 3;
-                fArr[i12] = fArr4[i15];
-                f6 = Math.min(f6, fArr4[i14]);
-                f7 = Math.max(f7, this.c[i15]);
-                i9++;
-            }
-            Arrays.sort(fArr, 0, i10);
-            if (f6 > f5) {
-                canvas.drawRect(0.0f, f5, width, f6 + 1.0f, paint);
-            }
-            if (f7 < height) {
-                canvas.drawRect(0.0f, f7 - 1.0f, width, height, paint);
-                width = width;
-                paint = paint;
-            }
-            this.n = 0;
-            int i16 = 0;
-            while (true) {
-                int i17 = i16 + 1;
-                if (i17 >= i10) {
-                    break;
-                }
-                float[] fArr5 = this.e;
-                float f8 = fArr5[i16];
-                float f9 = fArr5[i17];
-                if (f9 > f8 && (h = h(f8, f9)) != 0) {
-                    float f10 = 0.0f;
-                    for (int i18 = 0; i18 <= h; i18++) {
-                        if (i18 < h) {
-                            f2 = this.c[this.f[i18] << 2];
-                        } else {
-                            f2 = width;
-                        }
-                        if (f2 > f10) {
-                            if (f10 == 0.0f) {
-                                f3 = 0.0f;
-                            } else {
-                                f3 = f10 - 1.0f;
-                            }
-                            if (f2 < width) {
-                                f4 = f2 + 1.0f;
-                            } else {
-                                f4 = width;
-                            }
-                            int i19 = 0;
-                            while (true) {
-                                int i20 = this.n;
-                                float[] fArr6 = this.h;
-                                if (i19 < i20) {
-                                    int i21 = i19 << 2;
-                                    if (fArr6[i21] == f3 && fArr6[i21 + 1] == f4 && fArr6[i21 + 2] <= f8) {
-                                        fArr6[i21 + 3] = f9;
-                                        break;
-                                    }
-                                    i19++;
-                                } else {
-                                    int i22 = (i20 + 1) << 2;
-                                    if (fArr6.length < i22) {
-                                        fArr6 = Arrays.copyOf(fArr6, Math.max(i22, fArr6.length << 1));
-                                    }
-                                    this.h = fArr6;
-                                    int i23 = this.n;
-                                    int i24 = i23 << 2;
-                                    fArr6[i24] = f3;
-                                    fArr6[i24 + 1] = f4;
-                                    fArr6[i24 + 2] = f8;
-                                    fArr6[i24 + 3] = f9;
-                                    this.n = i23 + 1;
-                                }
-                            }
-                        }
-                        if (i18 < h) {
-                            f10 = Math.max(f10, this.c[(this.f[i18] << 2) + 2]);
-                        }
+            } else {
+                p25 p25Var2 = chatAttachAlertPhotoLayout.o1;
+                if (p25Var2 != null) {
+                    s25[] s25VarArr2 = p25Var2.e;
+                    if (s25VarArr2.length > 0) {
+                        N = ChatAttachAlertPhotoLayout.Y1.B(s25VarArr2[s25VarArr2.length - 1]);
                     }
-                    int i25 = 0;
-                    for (int i26 = 0; i26 < this.n; i26++) {
-                        float[] fArr7 = this.h;
-                        int i27 = i26 << 2;
-                        float f11 = fArr7[i27 + 3];
-                        if (f11 < f9) {
-                            Paint paint3 = paint;
-                            canvas.drawRect(fArr7[i27], fArr7[i27 + 2], fArr7[i27 + 1], f11, paint3);
-                            paint = paint3;
-                        } else {
-                            if (i25 != i26) {
-                                System.arraycopy(fArr7, i27, fArr7, i25 << 2, 4);
-                            }
-                            i25++;
-                        }
-                    }
-                    this.n = i25;
-                }
-                i16 = i17;
-            }
-            for (int i28 = 0; i28 < this.n; i28++) {
-                float[] fArr8 = this.h;
-                int i29 = i28 << 2;
-                Paint paint4 = paint;
-                canvas.drawRect(fArr8[i29], fArr8[i29 + 2], fArr8[i29 + 1], fArr8[i29 + 3], paint4);
-                paint = paint4;
-            }
-            int i30 = 0;
-            while (true) {
-                int i31 = i30 + 1;
-                if (i31 < i10) {
-                    float[] fArr9 = this.e;
-                    float f12 = fArr9[i30];
-                    float f13 = fArr9[i31];
-                    if (f13 > f12 && h(f12, f13) == 0) {
-                        float f14 = width;
-                        Paint paint5 = paint;
-                        canvas.drawRect(0.0f, f12 - 1.0f, f14, f13 + 1.0f, paint5);
-                        width = f14;
-                        paint = paint5;
-                    }
-                    i30 = i31;
-                } else {
-                    return;
                 }
             }
-        } else {
-            int childCount3 = recyclerView.getChildCount();
-            for (int i32 = 0; i32 < childCount3; i32++) {
-                View childAt3 = recyclerView.getChildAt(i32);
-                if (childAt3 instanceof yo8) {
-                    ((yo8) childAt3).setSquareFilledByGrid(false);
-                }
+        }
+        if (N != null) {
+            long j = N.D;
+            if (Build.VERSION.SDK_INT <= 28) {
+                j /= 1000;
             }
+            return uo6.e0(j, true);
+        }
+        return "";
+    }
+
+    @Override
+    public final void G(un9 un9Var, float f, int[] iArr) {
+        int i;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        int N0 = chatAttachAlertPhotoLayout.d.N0();
+        float ceil = (((int) (Math.ceil(b() / chatAttachAlertPhotoLayout.a1) * i)) - (un9Var.getMeasuredHeight() - N0)) * f;
+        float f2 = chatAttachAlertPhotoLayout.Z0 + chatAttachAlertPhotoLayout.b1.b;
+        iArr[0] = ((int) (ceil / f2)) * chatAttachAlertPhotoLayout.a1;
+        int paddingTop = un9Var.getPaddingTop() + ((int) (ceil % f2)) + ((int) ((1.0f - f) * N0));
+        iArr[1] = paddingTop;
+        if (iArr[0] == 0 && paddingTop < chatAttachAlertPhotoLayout.getListTopPadding()) {
+            iArr[1] = chatAttachAlertPhotoLayout.getListTopPadding() + N0;
         }
     }
 
-    public final int h(float f, float f2) {
-        int i = 0;
-        for (int i2 = 0; i2 < this.d; i2++) {
-            float[] fArr = this.c;
-            int i3 = i2 << 2;
-            if (fArr[i3 + 1] <= f && fArr[i3 + 3] >= f2) {
-                int[] iArr = this.f;
-                int i4 = i + 1;
-                if (iArr.length < i4) {
-                    iArr = Arrays.copyOf(iArr, Math.max(i4, iArr.length << 1));
-                }
-                this.f = iArr;
-                while (i > 0) {
-                    float[] fArr2 = this.c;
-                    int[] iArr2 = this.f;
-                    int i5 = iArr2[i - 1];
-                    if (fArr2[i5 << 2] <= fArr2[i3]) {
-                        break;
-                    }
-                    iArr2[i] = i5;
-                    i--;
-                }
-                this.f[i] = i2;
-                i = i4;
+    @Override
+    public final float H(un9 un9Var) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        int i = chatAttachAlertPhotoLayout.a1;
+        int ceil = (int) Math.ceil(this.n / i);
+        if (un9Var.getChildCount() != 0) {
+            int i2 = chatAttachAlertPhotoLayout.Z0 + chatAttachAlertPhotoLayout.b1.b;
+            View childAt = un9Var.getChildAt(0);
+            int U = RecyclerView.U(childAt);
+            if (U >= 0) {
+                return Utilities.i((((U / i) * i2) - childAt.getTop()) / ((ceil * i2) - (un9Var.getMeasuredHeight() - chatAttachAlertPhotoLayout.d.N0())), 1.0f, 0.0f);
             }
         }
+        return 0.0f;
+    }
+
+    @Override
+    public final void J(un9 un9Var) {
+        l17 l17Var;
+        this.w = false;
+        int childCount = un9Var.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = un9Var.getChildAt(i);
+            if (childAt instanceof yn8) {
+                yn8 yn8Var = (yn8) childAt;
+                if (yn8Var.s && (l17Var = yn8Var.N) != null) {
+                    l17Var.j(yn8Var.w, false);
+                }
+            }
+            childAt.invalidate();
+        }
+    }
+
+    @Override
+    public final void K() {
+        this.w = true;
+    }
+
+    public final void L(yn8 yn8Var, int i) {
+        int O = O(i);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        if (this == chatAttachAlertPhotoLayout.V && !chatAttachAlertPhotoLayout.C0() && (O == 0 || O == chatAttachAlertPhotoLayout.a1 - 1)) {
+            yn8Var.setOutlineProvider(this.x);
+            yn8Var.setClipToOutline(true);
+            yn8Var.invalidateOutline();
+            return;
+        }
+        yn8Var.setClipToOutline(false);
+        yn8Var.setOutlineProvider(null);
+    }
+
+    public final en9 M() {
+        yn8 yn8Var = new yn8(this.c, this.y.c);
+        yn8Var.setFastScrollDelegate(new ye1(this, (byte) 19));
+        yn8Var.setDelegate(new e31(this, yn8Var, (byte) 26));
+        return new vo9(yn8Var);
+    }
+
+    public final l17 N(int i) {
+        boolean z = this.f;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        if (z && i > chatAttachAlertPhotoLayout.a1) {
+            i--;
+        }
+        if (this.d && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1) {
+            i--;
+        }
+        boolean z2 = ChatAttachAlertPhotoLayout.T1;
+        return chatAttachAlertPhotoLayout.x0(i);
+    }
+
+    public final int O(int i) {
+        boolean z = this.d;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        if (z && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1 && !chatAttachAlertPhotoLayout.j1) {
+            i++;
+        }
+        if (chatAttachAlertPhotoLayout.E1) {
+            return i + 1;
+        }
         return i;
+    }
+
+    public final java.lang.Object[] P() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l92.P():java.lang.Object[]");
+    }
+
+    public final int Q(int i) {
+        boolean z = this.f;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        if (z && i > chatAttachAlertPhotoLayout.a1) {
+            i--;
+        }
+        if (this.d && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1) {
+            i--;
+        }
+        if (chatAttachAlertPhotoLayout.E1) {
+            return i - 1;
+        }
+        return i;
+    }
+
+    @Override
+    public final int b() {
+        int i = 0;
+        this.e = false;
+        this.f = false;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        l92 l92Var = chatAttachAlertPhotoLayout.V;
+        if (!chatAttachAlertPhotoLayout.K0) {
+            return 1;
+        }
+        boolean z = chatAttachAlertPhotoLayout.k1;
+        if (z && this == l92Var) {
+            return 2;
+        }
+        if (this.d && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1) {
+            this.e = true;
+            i = 1;
+        }
+        if (chatAttachAlertPhotoLayout.E1) {
+            i++;
+        }
+        if (z && this == l92Var) {
+            i++;
+        }
+        this.r = i;
+        if (!z) {
+            i += ChatAttachAlertPhotoLayout.U1.size();
+            p25 p25Var = chatAttachAlertPhotoLayout.o1;
+            if (p25Var != null) {
+                i += p25Var.e.length;
+            }
+        }
+        this.s = i;
+        if (this.e && i > chatAttachAlertPhotoLayout.a1 && !chatAttachAlertPhotoLayout.j1) {
+            this.f = true;
+            i++;
+        }
+        if (this == l92Var) {
+            i++;
+        }
+        this.n = i;
+        return i;
+    }
+
+    @Override
+    public final int d(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l92.d(int):int");
+    }
+
+    @Override
+    public final void f() {
+        int i;
+        super.f();
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        if (this == chatAttachAlertPhotoLayout.V) {
+            aa4 aa4Var = chatAttachAlertPhotoLayout.W;
+            if ((b() == 1 && !chatAttachAlertPhotoLayout.k1 && chatAttachAlertPhotoLayout.o1 == null) || !chatAttachAlertPhotoLayout.K0) {
+                i = 0;
+            } else {
+                i = 4;
+            }
+            aa4Var.setVisibility(i);
+        }
+    }
+
+    @Override
+    public final void t(vo9 vo9Var, int i) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        y42 y42Var = chatAttachAlertPhotoLayout.d;
+        int i2 = vo9Var.f;
+        View view = vo9Var.a;
+        boolean z6 = this.d;
+        int i3 = 0;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 3) {
+                    if (i2 == 7) {
+                        ((r25) view).setUseAnEmojiVisible(chatAttachAlertPhotoLayout.E1);
+                        return;
+                    }
+                    return;
+                }
+                tn8 tn8Var = (tn8) view;
+                tn8Var.setItemSize(chatAttachAlertPhotoLayout.Z0);
+                if (!z6 || !chatAttachAlertPhotoLayout.j1 || i != 0) {
+                    i3 = 1;
+                }
+                tn8Var.setType(i3);
+                return;
+            }
+            ((sn8) view).setItemSize(chatAttachAlertPhotoLayout.Z0);
+            return;
+        }
+        int Q = Q(i);
+        yn8 yn8Var = (yn8) view;
+        if (this == chatAttachAlertPhotoLayout.V) {
+            yn8Var.f();
+        } else {
+            if (chatAttachAlertPhotoLayout.O.o) {
+                z = true;
+            } else {
+                z = false;
+            }
+            yn8Var.setIsVertical(z);
+        }
+        if (y42Var.c2 == 0 && !y42Var.f2 && !y42Var.L0) {
+            yn8Var.getCheckBox().setVisibility(0);
+        } else {
+            yn8Var.getCheckBox().setVisibility(8);
+        }
+        l17 x0 = chatAttachAlertPhotoLayout.x0(Q);
+        if (x0 == null) {
+            return;
+        }
+        int i4 = x0.C;
+        HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
+        if (hashMap.size() > 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z6 && chatAttachAlertPhotoLayout.o1 == chatAttachAlertPhotoLayout.p1) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (Q == b() - 1) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (y42Var != null && y42Var.r1) {
+            z5 = true;
+        } else {
+            z5 = false;
+        }
+        yn8Var.h(x0, z2, z3, z4, z5);
+        if ((y42Var.n1 instanceof wx1) && y42Var.a3) {
+            yn8Var.e(ChatAttachAlertPhotoLayout.W1.indexOf(Integer.valueOf(i4)), hashMap.containsKey(Integer.valueOf(i4)), false);
+        } else {
+            yn8Var.e(-1, hashMap.containsKey(Integer.valueOf(i4)), false);
+        }
+        if (!chatAttachAlertPhotoLayout.L0 && x0.b) {
+            yn8Var.setAlpha(0.3f);
+        } else if (!chatAttachAlertPhotoLayout.M0 && !x0.b) {
+            yn8Var.setAlpha(0.3f);
+        } else {
+            yn8Var.setAlpha(1.0f);
+        }
+        yn8Var.setUnderColor(y42Var.i4);
+        yn8Var.getImageView().setTag(Integer.valueOf(Q));
+        yn8Var.setTag(Integer.valueOf(Q));
+        L(yn8Var, Q);
+    }
+
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.y;
+        y42 y42Var = chatAttachAlertPhotoLayout.d;
+        z6c z6cVar = chatAttachAlertPhotoLayout.c;
+        if (i != 0) {
+            Context context = this.c;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            if (i != 7) {
+                                if (i != 8) {
+                                    ?? frameLayout = new FrameLayout(context);
+                                    ImageView imageView = new ImageView(context);
+                                    frameLayout.a = imageView;
+                                    ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+                                    imageView.setScaleType(scaleType);
+                                    int i2 = d7c.U9;
+                                    PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+                                    f8c.s(imageView, i2, z6cVar, mode);
+                                    frameLayout.addView(imageView, eff.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+                                    ImageView imageView2 = new ImageView(context);
+                                    frameLayout.b = imageView2;
+                                    imageView2.setScaleType(scaleType);
+                                    f8c.s(imageView2, d7c.V9, z6cVar, mode);
+                                    frameLayout.addView(imageView2, eff.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+                                    TextView textView = new TextView(context);
+                                    frameLayout.c = textView;
+                                    f8c.X(textView, d7c.W9, z6cVar);
+                                    textView.setTextSize(1, 12.0f);
+                                    textView.setGravity(17);
+                                    frameLayout.addView(textView, eff.d(-2, -2.0f, 17, 5.0f, 13.0f, 5.0f, 0.0f));
+                                    frameLayout.d = cn.M(80.0f);
+                                    return new vo9(frameLayout);
+                                }
+                                FrameLayout frameLayout2 = new FrameLayout(context);
+                                boolean z = ChatAttachAlertPhotoLayout.T1;
+                                frameLayout2.setLayoutParams(new ho9(-1, cn.M(56.0f)));
+                                d81 d81Var = new d81(z6cVar, context, true);
+                                d81Var.setUseWrapContent(true);
+                                d81Var.f();
+                                d81Var.setPadding(cn.M(28.0f), 0, cn.M(28.0f), 0);
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+                                spannableStringBuilder.setSpan(new nr2(2131230931, 0), 0, 1, 33);
+                                spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) uo6.M0(2131750361, null));
+                                d81Var.i(spannableStringBuilder, false, true);
+                                frameLayout2.addView(d81Var, eff.d(-2, 44.0f, 81, 10.0f, 0.0f, 10.0f, 12.0f));
+                                return new vo9(frameLayout2);
+                            }
+                            r25 r25Var = new r25(context, y42Var.Q2);
+                            r25Var.setLayoutParams(new ho9(-1, cn.M(400.0f)));
+                            r25Var.setGravity(17);
+                            r25Var.isClickable();
+                            r25Var.b.setOnClickListener(new vk3(new i82(chatAttachAlertPhotoLayout, (byte) 6), (byte) 24));
+                            r25Var.a.setOnClickListener(new vk3(new i82(chatAttachAlertPhotoLayout, (byte) 7), (byte) 25));
+                            r25Var.c.setOnClickListener(new wk3(r25Var, new fj2(this, (byte) 18), (byte) 18));
+                            return new vo9(r25Var);
+                        }
+                        return new vo9(new View(context));
+                    }
+                    y42Var.getClass();
+                    return new vo9(new ke0(context));
+                }
+                return new vo9(new wb((byte) 5, context, this));
+            }
+            ?? view = new View(context);
+            view.setFocusable(true);
+            view.a = cn.M(0.0f);
+            return new vo9(view);
+        }
+        ArrayList arrayList = this.h;
+        if (!arrayList.isEmpty()) {
+            en9 en9Var = (en9) arrayList.get(0);
+            arrayList.remove(0);
+            return en9Var;
+        }
+        return M();
+    }
+
+    @Override
+    public final void y(vo9 vo9Var) {
+        if (vo9Var.a instanceof sn8) {
+            this.y.i0.m();
+        }
     }
 }

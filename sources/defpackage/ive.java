@@ -1,17 +1,11 @@
 package defpackage;
-public final class ive implements y68 {
-    public static final ive a = new Object();
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
-    }
+import java.io.Serializable;
+public final class ive extends nve implements Serializable {
+    public final byte[] b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ive(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

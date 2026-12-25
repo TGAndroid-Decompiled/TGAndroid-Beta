@@ -1,19 +1,62 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.List;
 import org.telegram.ui.ActionBar.e;
 public interface dx5 {
-    void a(float f);
+    e getBackgroundFragment();
 
-    void b(ActionBarLayout actionBarLayout, boolean z);
+    h01 getBottomSheet();
 
-    void e(int[] iArr);
+    List getFragmentStack();
 
-    boolean h(e eVar, ActionBarLayout actionBarLayout);
+    e getLastFragment();
 
-    boolean j();
+    qg7 getMessageDrawableOutMediaStart();
 
-    boolean k(ActionBarLayout actionBarLayout);
+    qg7 getMessageDrawableOutStart();
 
-    boolean l(ActionBarLayout actionBarLayout, ex5 ex5Var);
+    FrameLayout getOverlayContainerView();
+
+    Activity getParentActivity();
+
+    List getPulledDialogs();
+
+    e getSafeLastFragment();
+
+    float getThemeAnimationValue();
+
+    ViewGroup getView();
+
+    Window getWindow();
+
+    void setBackgroundView(View view);
+
+    void setDelegate(zw5 zw5Var);
+
+    void setDrawerLayoutContainer(zx3 zx3Var);
+
+    void setFragmentPanTranslationOffset(int i);
+
+    void setFragmentStack(List list);
+
+    void setHighlightActionButtons(boolean z);
+
+    void setInBubbleMode(boolean z);
+
+    void setIsSheet(boolean z);
+
+    void setNavigationBarColor(int i);
+
+    void setPulledDialogs(List list);
+
+    void setRemoveActionBarExtraHeight(boolean z);
+
+    void setUseAlphaAnimations(boolean z);
+
+    void setWindow(Window window);
 }

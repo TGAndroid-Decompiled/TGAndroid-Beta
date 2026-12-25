@@ -1,757 +1,212 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.SurfaceHolder;
-import java.util.IdentityHashMap;
-import java.util.List;
-public final class px8 implements ex8 {
-    public final ex8 a;
-    public final IdentityHashMap b = new IdentityHashMap();
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class px8 extends d6 {
+    public final xx8 a;
 
-    public px8(ex8 ex8Var) {
-        this.a = ex8Var;
+    public px8(xx8 xx8Var) {
+        this.a = xx8Var;
     }
 
     @Override
-    public final int A() {
-        V0();
-        return this.a.A();
-    }
-
-    @Override
-    public final void A0(int i, s67 s67Var) {
-        V0();
-        this.a.A0(i, s67Var);
-    }
-
-    @Override
-    public final l3d B() {
-        V0();
-        return this.a.B();
-    }
-
-    @Override
-    public final Looper B0() {
-        return this.a.B0();
-    }
-
-    @Override
-    public final void C() {
-        V0();
-        this.a.C();
-    }
-
-    @Override
-    public final void C0() {
-        V0();
-        this.a.C0();
-    }
-
-    @Override
-    public final float D() {
-        V0();
-        return this.a.D();
-    }
-
-    @Override
-    public final void D0(s67 s67Var) {
-        V0();
-        this.a.D0(s67Var);
-    }
-
-    @Override
-    public final void E() {
-        V0();
-        this.a.E();
-    }
-
-    @Override
-    public final void E0() {
-        V0();
-        this.a.E0();
-    }
-
-    @Override
-    public final e20 F() {
-        V0();
-        return this.a.F();
-    }
-
-    @Override
-    public final boolean F0() {
-        V0();
-        return this.a.F0();
-    }
-
-    @Override
-    public final void G(int i, boolean z) {
-        V0();
-        this.a.G(i, z);
-    }
-
-    @Override
-    public final anc G0() {
-        V0();
-        return this.a.G0();
-    }
-
-    @Override
-    public final ll3 H() {
-        V0();
-        return this.a.H();
-    }
-
-    @Override
-    public final long H0() {
-        V0();
-        return this.a.H0();
-    }
-
-    @Override
-    public final void I() {
-        V0();
-        this.a.I();
-    }
-
-    @Override
-    public final void I0(int i) {
-        V0();
-        this.a.I0(i);
-    }
-
-    @Override
-    public final void J(int i, int i2) {
-        V0();
-        this.a.J(i, i2);
-    }
-
-    @Override
-    public final void J0() {
-        V0();
-        this.a.J0();
-    }
-
-    @Override
-    public final void K(int i) {
-        V0();
-        this.a.K(i);
-    }
-
-    @Override
-    public final void K0() {
-        V0();
-        this.a.K0();
-    }
-
-    @Override
-    public final int L() {
-        V0();
-        return this.a.L();
-    }
-
-    @Override
-    public final void L0() {
-        V0();
-        this.a.L0();
-    }
-
-    @Override
-    public final void M(anc ancVar) {
-        V0();
-        this.a.M(ancVar);
-    }
-
-    @Override
-    public final a77 M0() {
-        V0();
-        return this.a.M0();
-    }
-
-    @Override
-    public final boolean N() {
-        return this.a.N();
-    }
-
-    @Override
-    public final void N0(List list) {
-        V0();
-        this.a.N0(list);
-    }
-
-    @Override
-    public final void O(int i) {
-        V0();
-        this.a.O(i);
-    }
-
-    @Override
-    public final long O0() {
-        V0();
-        return this.a.O0();
-    }
-
-    @Override
-    public final void P(int i, int i2) {
-        V0();
-        this.a.P(i, i2);
-    }
-
-    @Override
-    public final boolean P0() {
-        V0();
-        return this.a.P0();
-    }
-
-    @Override
-    public final void Q(SurfaceHolder surfaceHolder) {
-        V0();
-        this.a.Q(surfaceHolder);
-    }
-
-    public final dx8 Q0() {
-        int i;
-        boolean z;
+    public final void b(int i) {
         int i2;
-        boolean z2;
-        s67 s67Var;
-        long j;
-        long j2;
         int i3;
         int i4;
-        boolean z3;
-        boolean m0 = m0(16);
-        boolean m02 = m0(17);
-        boolean z4 = false;
-        if (m02) {
-            i = l0();
-        } else {
-            i = 0;
-        }
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        alf.q(z);
-        if (m02) {
-            i2 = A();
-        } else {
-            i2 = 0;
-        }
-        if (i2 >= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        alf.q(z2);
-        if (m02) {
-            wcc y0 = y0();
-            if (!y0.p()) {
-                if (i < y0.o()) {
-                    z3 = true;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        xx8 xx8Var = this.a;
+        boolean[] zArr = xx8Var.x;
+        CharSequence[] charSequenceArr = xx8Var.w;
+        wx1 wx1Var = xx8Var.f;
+        if (i == -1) {
+            if (xx8Var.q0(true)) {
+                xx8Var.finishFragment();
+            }
+        } else if (i == 1) {
+            int i9 = 0;
+            if (xx8Var.h0) {
+                CharSequence[] charSequenceArr2 = {ta2.m0(xx8Var.I)};
+                i6 = ((e) xx8Var).currentAccount;
+                ArrayList<TLRPC.MessageEntity> Z = i57.e0(i6).Z(charSequenceArr2, true, true);
+                CharSequence charSequence = charSequenceArr2[0];
+                int size = Z.size();
+                for (int i10 = 0; i10 < size; i10++) {
+                    TLRPC.MessageEntity messageEntity = Z.get(i10);
+                    if (messageEntity.offset + messageEntity.length > charSequence.length()) {
+                        messageEntity.length = charSequence.length() - messageEntity.offset;
+                    }
+                }
+                TLRPC.TL_messageMediaToDo tL_messageMediaToDo = new TLRPC.TL_messageMediaToDo();
+                TLRPC.TodoList todoList = new TLRPC.TodoList();
+                tL_messageMediaToDo.todo = todoList;
+                todoList.others_can_append = xx8Var.L;
+                todoList.others_can_complete = xx8Var.N;
+                todoList.title = new TLRPC.TL_textWithEntities();
+                tL_messageMediaToDo.todo.title.text = charSequence.toString();
+                tL_messageMediaToDo.todo.title.entities = Z;
+                if (xx8Var.r != null) {
+                    int i11 = 0;
+                    i7 = 0;
+                    while (true) {
+                        int[] iArr = xx8Var.r;
+                        if (i11 >= iArr.length) {
+                            break;
+                        }
+                        i7 = Math.max(i7, iArr[i11]);
+                        i11++;
+                    }
                 } else {
-                    z3 = false;
+                    i7 = 0;
                 }
-                alf.q(z3);
-                vcc m = y0.m(i, new vcc(), 0L);
-                if (i2 == ayc.j(i2, m.m, m.n)) {
-                    z4 = true;
+                for (int i12 = 0; i12 < charSequenceArr.length; i12++) {
+                    if (!TextUtils.isEmpty(ta2.m0(charSequenceArr[i12]))) {
+                        CharSequence[] charSequenceArr3 = {ta2.m0(charSequenceArr[i12])};
+                        i8 = ((e) xx8Var).currentAccount;
+                        ArrayList<TLRPC.MessageEntity> Z2 = i57.e0(i8).Z(charSequenceArr3, true, true);
+                        CharSequence charSequence2 = charSequenceArr3[0];
+                        int size2 = Z2.size();
+                        for (int i13 = 0; i13 < size2; i13++) {
+                            TLRPC.MessageEntity messageEntity2 = Z2.get(i13);
+                            if (messageEntity2.offset + messageEntity2.length > charSequence2.length()) {
+                                messageEntity2.length = charSequence2.length() - messageEntity2.offset;
+                            }
+                        }
+                        TLRPC.TodoItem todoItem = new TLRPC.TodoItem();
+                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                        todoItem.title = tL_textWithEntities;
+                        tL_textWithEntities.text = charSequence2.toString();
+                        todoItem.title.entities = Z2;
+                        int[] iArr2 = xx8Var.r;
+                        if (iArr2 != null && i12 < iArr2.length) {
+                            todoItem.id = iArr2[i12];
+                        } else {
+                            i7++;
+                            todoItem.id = i7;
+                        }
+                        tL_messageMediaToDo.todo.list.add(todoItem);
+                    }
                 }
-                alf.q(z4);
+                if (wx1Var.c8()) {
+                    el.J(wx1Var.getParentActivity(), wx1Var.a(), new nk8(this, tL_messageMediaToDo, (byte) 10));
+                    return;
+                }
+                xx8Var.i0.a(tL_messageMediaToDo);
+                xx8Var.finishFragment();
+            } else if (!xx8Var.P || xx8Var.a.getAlpha() == 1.0f) {
+                CharSequence[] charSequenceArr4 = {ta2.m0(xx8Var.I)};
+                i2 = ((e) xx8Var).currentAccount;
+                ArrayList<TLRPC.MessageEntity> Z3 = i57.e0(i2).Z(charSequenceArr4, true, true);
+                CharSequence charSequence3 = charSequenceArr4[0];
+                int size3 = Z3.size();
+                for (int i14 = 0; i14 < size3; i14++) {
+                    TLRPC.MessageEntity messageEntity3 = Z3.get(i14);
+                    if (messageEntity3.offset + messageEntity3.length > charSequence3.length()) {
+                        messageEntity3.length = charSequence3.length() - messageEntity3.offset;
+                    }
+                }
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = new TLRPC.TL_messageMediaPoll();
+                TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
+                tL_messageMediaPoll.poll = tL_poll;
+                tL_poll.multiple_choice = xx8Var.O;
+                tL_poll.quiz = xx8Var.P;
+                tL_poll.public_voters = !xx8Var.K;
+                tL_poll.question = new TLRPC.TL_textWithEntities();
+                tL_messageMediaPoll.poll.question.text = charSequence3.toString();
+                tL_messageMediaPoll.poll.question.entities = Z3;
+                ArrayList arrayList = new ArrayList(xx8Var.n);
+                int i15 = 0;
+                while (i15 < charSequenceArr.length) {
+                    if (TextUtils.isEmpty(ta2.m0(charSequenceArr[i15]))) {
+                        i5 = i9;
+                    } else {
+                        CharSequence[] charSequenceArr5 = new CharSequence[1];
+                        charSequenceArr5[i9] = ta2.m0(charSequenceArr[i15]);
+                        i4 = ((e) xx8Var).currentAccount;
+                        ArrayList<TLRPC.MessageEntity> Z4 = i57.e0(i4).Z(charSequenceArr5, true, true);
+                        CharSequence charSequence4 = charSequenceArr5[i9];
+                        int size4 = Z4.size();
+                        int i16 = i9;
+                        while (i16 < size4) {
+                            TLRPC.MessageEntity messageEntity4 = Z4.get(i16);
+                            int i17 = i9;
+                            if (messageEntity4.offset + messageEntity4.length > charSequence4.length()) {
+                                messageEntity4.length = charSequence4.length() - messageEntity4.offset;
+                            }
+                            i16++;
+                            i9 = i17;
+                        }
+                        i5 = i9;
+                        TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
+                        TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                        tL_pollAnswer.text = tL_textWithEntities2;
+                        tL_textWithEntities2.text = charSequence4.toString();
+                        tL_pollAnswer.text.entities = Z4;
+                        byte[] bArr = new byte[1];
+                        tL_pollAnswer.option = bArr;
+                        bArr[i5] = (byte) (tL_messageMediaPoll.poll.answers.size() + 48);
+                        if ((xx8Var.O || xx8Var.P) && zArr[i15]) {
+                            arrayList.add(Integer.valueOf(tL_messageMediaPoll.poll.answers.size()));
+                        }
+                        tL_messageMediaPoll.poll.answers.add(tL_pollAnswer);
+                    }
+                    i15++;
+                    i9 = i5;
+                }
+                int i18 = i9;
+                tL_messageMediaPoll.results = new TLRPC.TL_pollResults();
+                CharSequence m0 = ta2.m0(xx8Var.J);
+                if (m0 != null) {
+                    tL_messageMediaPoll.results.solution = m0.toString();
+                    CharSequence[] charSequenceArr6 = new CharSequence[1];
+                    charSequenceArr6[i18] = m0;
+                    i3 = ((e) xx8Var).currentAccount;
+                    ArrayList<TLRPC.MessageEntity> Z5 = i57.e0(i3).Z(charSequenceArr6, true, true);
+                    if (Z5 != null && !Z5.isEmpty()) {
+                        tL_messageMediaPoll.results.solution_entities = Z5;
+                    }
+                    if (!TextUtils.isEmpty(tL_messageMediaPoll.results.solution)) {
+                        tL_messageMediaPoll.results.flags |= 16;
+                    }
+                }
+                if (wx1Var.c8()) {
+                    el.J(wx1Var.getParentActivity(), wx1Var.a(), new nk8(this, tL_messageMediaPoll, arrayList));
+                    return;
+                }
+                xx8Var.i0.a(tL_messageMediaPoll);
+                xx8Var.finishFragment();
+            } else {
+                int i19 = 0;
+                while (i9 < zArr.length) {
+                    if (!TextUtils.isEmpty(ta2.m0(charSequenceArr[i9])) && zArr[i9]) {
+                        i19++;
+                    }
+                    i9++;
+                }
+                if (i19 <= 0) {
+                    for (int i20 = xx8Var.r0; i20 < xx8Var.r0 + xx8Var.H; i20++) {
+                        vo9 N = xx8Var.c.N(i20);
+                        if (N != null) {
+                            View view = N.a;
+                            if (view instanceof ay8) {
+                                ay8 ay8Var = (ay8) view;
+                                if (ay8Var.getTop() > cn.M(40.0f)) {
+                                    xx8Var.h.c(ay8Var.getCheckBox());
+                                    return;
+                                }
+                            } else {
+                                continue;
+                            }
+                        }
+                    }
+                }
             }
         }
-        if (m0) {
-            s67Var = u();
-        } else {
-            s67Var = null;
-        }
-        s67 s67Var2 = s67Var;
-        if (m0) {
-            long k = k();
-            long Y = Y();
-            int k0 = k0();
-            i4 = L();
-            j = k;
-            j2 = Y;
-            i3 = k0;
-        } else {
-            j = 0;
-            j2 = 0;
-            i3 = -1;
-            i4 = -1;
-        }
-        return new dx8(null, i, s67Var2, null, i2, j, j2, i3, i4);
-    }
-
-    @Override
-    public final void R(float f) {
-        V0();
-        this.a.R(f);
-    }
-
-    public final zsa R0() {
-        boolean z;
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        int i;
-        boolean z2;
-        long j5;
-        long j6;
-        long j7;
-        boolean m0 = m0(16);
-        dx8 Q0 = Q0();
-        if (m0 && m()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (m0) {
-            long duration = getDuration();
-            long b0 = b0();
-            int w = w();
-            j3 = o();
-            j = n();
-            j2 = z();
-            j4 = H0();
-            i = w;
-            z2 = z;
-            j5 = elapsedRealtime;
-            j6 = duration;
-            j7 = b0;
-        } else {
-            j = -9223372036854775807L;
-            j2 = -9223372036854775807L;
-            j3 = 0;
-            j4 = 0;
-            i = 0;
-            z2 = z;
-            j5 = elapsedRealtime;
-            j6 = -9223372036854775807L;
-            j7 = 0;
-        }
-        return new zsa(Q0, z2, j5, j6, j7, i, j3, j, j2, j4);
-    }
-
-    @Override
-    public final void S() {
-        V0();
-        this.a.S();
-    }
-
-    public final s67 S0() {
-        if (m0(16)) {
-            return u();
-        }
-        return null;
-    }
-
-    @Override
-    public final void T(List list, int i, long j) {
-        V0();
-        this.a.T(list, i, j);
-    }
-
-    public final wcc T0() {
-        if (m0(17)) {
-            return y0();
-        }
-        if (S0() != null) {
-            return new ox8(this);
-        }
-        return wcc.a;
-    }
-
-    @Override
-    public final jd4 U() {
-        V0();
-        return this.a.U();
-    }
-
-    public final a77 U0() {
-        if (m0(18)) {
-            return M0();
-        }
-        return a77.M;
-    }
-
-    @Override
-    public final void V(boolean z) {
-        V0();
-        this.a.V(z);
-    }
-
-    public final void V0() {
-        boolean z;
-        if (Looper.myLooper() == this.a.B0()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        alf.q(z);
-    }
-
-    @Override
-    public final void W(int i) {
-        V0();
-        this.a.W(i);
-    }
-
-    @Override
-    public final long X() {
-        V0();
-        return this.a.X();
-    }
-
-    @Override
-    public final long Y() {
-        V0();
-        return this.a.Y();
-    }
-
-    @Override
-    public final void Z(int i, List list) {
-        V0();
-        this.a.Z(i, list);
-    }
-
-    @Override
-    public final void a() {
-        V0();
-        this.a.a();
-    }
-
-    @Override
-    public final void a0() {
-        V0();
-        this.a.a0();
-    }
-
-    @Override
-    public final void b(ow8 ow8Var) {
-        V0();
-        this.a.b(ow8Var);
-    }
-
-    @Override
-    public final long b0() {
-        V0();
-        return this.a.b0();
-    }
-
-    @Override
-    public final void c(long j) {
-        V0();
-        this.a.c(j);
-    }
-
-    @Override
-    public final boolean c0() {
-        V0();
-        return this.a.c0();
-    }
-
-    @Override
-    public final void d() {
-        V0();
-        this.a.d();
-    }
-
-    @Override
-    public final void d0() {
-        V0();
-        this.a.d0();
-    }
-
-    @Override
-    public final void e(float f) {
-        V0();
-        this.a.e(f);
-    }
-
-    @Override
-    public final void e0(int i) {
-        V0();
-        this.a.e0(i);
-    }
-
-    @Override
-    public final boolean f() {
-        V0();
-        return this.a.f();
-    }
-
-    @Override
-    public final cnc f0() {
-        V0();
-        return this.a.f0();
-    }
-
-    @Override
-    public final boolean g() {
-        V0();
-        return this.a.g();
-    }
-
-    @Override
-    public final a77 g0() {
-        V0();
-        return this.a.g0();
-    }
-
-    @Override
-    public final long getDuration() {
-        V0();
-        return this.a.getDuration();
-    }
-
-    @Override
-    public final int h() {
-        V0();
-        return this.a.h();
-    }
-
-    @Override
-    public final p93 h0() {
-        V0();
-        return this.a.h0();
-    }
-
-    @Override
-    public final void i() {
-        V0();
-        this.a.i();
-    }
-
-    @Override
-    public final void i0(e20 e20Var, boolean z) {
-        this.a.i0(e20Var, z);
-    }
-
-    @Override
-    public final ow8 j() {
-        V0();
-        return this.a.j();
-    }
-
-    @Override
-    public final void j0(a77 a77Var) {
-        V0();
-        this.a.j0(a77Var);
-    }
-
-    @Override
-    public final long k() {
-        V0();
-        return this.a.k();
-    }
-
-    @Override
-    public final int k0() {
-        V0();
-        return this.a.k0();
-    }
-
-    @Override
-    public final int l() {
-        V0();
-        return this.a.l();
-    }
-
-    @Override
-    public final int l0() {
-        V0();
-        return this.a.l0();
-    }
-
-    @Override
-    public final boolean m() {
-        V0();
-        return this.a.m();
-    }
-
-    @Override
-    public final boolean m0(int i) {
-        V0();
-        return this.a.m0(i);
-    }
-
-    @Override
-    public final long n() {
-        V0();
-        return this.a.n();
-    }
-
-    @Override
-    public final void n0(int i) {
-        V0();
-        this.a.n0(i);
-    }
-
-    @Override
-    public final long o() {
-        V0();
-        return this.a.o();
-    }
-
-    @Override
-    public final void o0(boolean z) {
-        V0();
-        this.a.o0(z);
-    }
-
-    @Override
-    public final void p(int i, long j) {
-        V0();
-        this.a.p(i, j);
-    }
-
-    @Override
-    public final void p0(cx8 cx8Var) {
-        V0();
-        synchronized (this.b) {
-            cx8 cx8Var2 = (cx8) this.b.remove(cx8Var);
-            ex8 ex8Var = this.a;
-            if (cx8Var2 != null) {
-                cx8Var = cx8Var2;
-            }
-            ex8Var.p0(cx8Var);
-        }
-    }
-
-    @Override
-    public final ax8 q() {
-        V0();
-        return this.a.q();
-    }
-
-    @Override
-    public final void q0(s67 s67Var) {
-        V0();
-        this.a.q0(s67Var);
-    }
-
-    @Override
-    public final void r(s67 s67Var, long j) {
-        V0();
-        this.a.r(s67Var, j);
-    }
-
-    @Override
-    public final void r0(List list, int i, int i2) {
-        V0();
-        this.a.r0(list, i, i2);
-    }
-
-    @Override
-    public final boolean s() {
-        V0();
-        return this.a.s();
-    }
-
-    @Override
-    public final void s0(int i, int i2) {
-        V0();
-        this.a.s0(i, i2);
-    }
-
-    @Override
-    public final void stop() {
-        V0();
-        this.a.stop();
-    }
-
-    @Override
-    public final void t() {
-        V0();
-        this.a.t();
-    }
-
-    @Override
-    public final void t0(int i, int i2, int i3) {
-        V0();
-        this.a.t0(i, i2, i3);
-    }
-
-    @Override
-    public final s67 u() {
-        V0();
-        return this.a.u();
-    }
-
-    @Override
-    public final boolean u0() {
-        V0();
-        return this.a.u0();
-    }
-
-    @Override
-    public final void v(boolean z) {
-        V0();
-        this.a.v(z);
-    }
-
-    @Override
-    public final int v0() {
-        V0();
-        return this.a.v0();
-    }
-
-    @Override
-    public final int w() {
-        V0();
-        return this.a.w();
-    }
-
-    @Override
-    public final void w0(List list) {
-        V0();
-        this.a.w0(list);
-    }
-
-    @Override
-    public final long x() {
-        V0();
-        return this.a.x();
-    }
-
-    @Override
-    public final int x0() {
-        V0();
-        return this.a.x0();
-    }
-
-    @Override
-    public final void y(cx8 cx8Var) {
-        V0();
-        synchronized (this.b) {
-            tx4 tx4Var = (tx4) this.b.get(cx8Var);
-            if (tx4Var == null) {
-                tx4Var = new tx4(this, cx8Var);
-            }
-            this.a.y(tx4Var);
-            this.b.put(cx8Var, tx4Var);
-        }
-    }
-
-    @Override
-    public final wcc y0() {
-        V0();
-        return this.a.y0();
-    }
-
-    @Override
-    public final long z() {
-        V0();
-        return this.a.z();
-    }
-
-    @Override
-    public final boolean z0() {
-        V0();
-        return this.a.z0();
     }
 }

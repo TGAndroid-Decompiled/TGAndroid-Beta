@@ -1,33 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gf7 extends zq {
-    public final mf7 c;
+import android.view.ActionProvider;
+public final class gf7 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public jo4 b;
 
-    public gf7(mf7 mf7Var) {
-        this.c = mf7Var;
+    public gf7(jf7 jf7Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
     }
 
     @Override
-    public final int i(int i) {
-        mf7 mf7Var = this.c;
-        cf7 cf7Var = mf7Var.f;
-        if (i != 0) {
-            int i2 = i - 1;
-            Object J = cf7Var.J(i2);
-            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-                return 100;
-            }
-            if (J instanceof TLRPC.Document) {
-                return 20;
-            }
-            if (cf7Var.I() != null || cf7Var.Y != null) {
-                i = i2;
-            }
-            ff7 ff7Var = mf7Var.d;
-            ff7Var.z1();
-            return ff7Var.R.get(i);
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        jo4 jo4Var = this.b;
+        if (jo4Var != null) {
+            bf7 bf7Var = ((ff7) jo4Var.b).n;
+            bf7Var.h = true;
+            bf7Var.p(true);
         }
-        return 100;
     }
 }

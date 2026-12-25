@@ -1,13 +1,9 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.os.IBinder;
-public final class l48 {
-    public final ComponentName a;
-    public final IBinder b;
-
-    public l48(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+import android.graphics.ImageDecoder;
+public final class l48 implements ImageDecoder.OnHeaderDecodedListener {
+    @Override
+    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
+        imageDecoder.setPostProcessor(new Object());
     }
 }

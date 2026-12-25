@@ -1,6 +1,6 @@
 package defpackage;
-
-import android.view.GestureDetector;
-public abstract class r45 extends GestureDetector.SimpleOnGestureListener {
-    public abstract boolean a();
+public final class r45 extends u45 {
+    public r45(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_USER_CANCELED");
+    }
 }

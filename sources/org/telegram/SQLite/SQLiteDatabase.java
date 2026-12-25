@@ -12,7 +12,7 @@ public class SQLiteDatabase {
 
     public void beginTransaction() {
         if (this.inTransaction) {
-            boolean z = g41.a;
+            boolean z = e41.a;
             commitTransaction();
         }
         this.inTransaction = true;
@@ -34,8 +34,8 @@ public class SQLiteDatabase {
                 commitTransaction();
                 closedb(this.sqliteHandle);
             } catch (SQLiteException e) {
-                if (g41.a) {
-                    tk4.e(e.getMessage(), e);
+                if (e41.a) {
+                    rk4.e(e.getMessage(), e);
                 }
             }
             this.isOpen = false;
@@ -82,7 +82,7 @@ public class SQLiteDatabase {
                 sb.append(query.stringValue(i));
                 sb.append(", ");
             }
-            tk4.b("EXPLAIN QUERY PLAN ".concat(sb.toString()));
+            rk4.b("EXPLAIN QUERY PLAN ".concat(sb.toString()));
         }
         query.dispose();
     }

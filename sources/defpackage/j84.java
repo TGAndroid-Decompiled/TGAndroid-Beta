@@ -1,50 +1,60 @@
 package defpackage;
 
+import android.os.Handler;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class j84 extends mb8 {
-    public final p94 c;
+public final class j84 implements View.OnTouchListener {
+    public final byte a;
+    public final Object b;
 
-    public j84(p94 p94Var) {
-        this.c = p94Var;
+    public j84(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(j5d j5dVar, Object obj) {
-        j5dVar.removeView((View) obj);
-    }
-
-    @Override
-    public final int b() {
-        return this.c.e.size();
-    }
-
-    @Override
-    public final CharSequence d(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                n94 n94Var = ((n84) obj).J;
+                if (motionEvent.getAction() == 0) {
+                    n94Var.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    n94Var.f = false;
                 }
-                return xo6.M0(2131754751, null);
-            }
-            return xo6.M0(2131754875, null);
+                return false;
+            case 1:
+                n94 n94Var2 = ((b94) obj).K;
+                if (motionEvent.getAction() == 0) {
+                    n94Var2.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    n94Var2.f = false;
+                }
+                return false;
+            case 2:
+                n94 n94Var3 = ((i94) obj).U;
+                if (motionEvent.getAction() == 0) {
+                    n94Var3.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    n94Var3.f = false;
+                }
+                return false;
+            default:
+                wk6 wk6Var = (wk6) obj;
+                uk6 uk6Var = wk6Var.K;
+                Handler handler = wk6Var.O;
+                or orVar = wk6Var.S;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && orVar != null && orVar.isShowing() && x >= 0 && x < orVar.getWidth() && y >= 0 && y < orVar.getHeight()) {
+                    handler.postDelayed(uk6Var, 250L);
+                } else if (action == 1) {
+                    handler.removeCallbacks(uk6Var);
+                }
+                return false;
         }
-        return xo6.M0(2131751119, null);
-    }
-
-    @Override
-    public final Object e(j5d j5dVar, int i) {
-        FrameLayout frameLayout = ((l94) this.c.e.get(i)).b;
-        j5dVar.addView(frameLayout);
-        return frameLayout;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
     }
 }

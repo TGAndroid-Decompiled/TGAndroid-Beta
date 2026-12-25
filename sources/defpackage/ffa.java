@@ -1,53 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-public final class ffa extends omb {
-    public final byte O;
-    public final np3 P;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
+public final class ffa extends Fade {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public ffa(np3 np3Var, Activity activity, pt4 pt4Var, byte b) {
-        super(activity, pt4Var, 1, null);
-        this.O = b;
-        this.P = np3Var;
+    public ffa(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.O;
-        np3 np3Var = this.P;
-        switch (b) {
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
             case 0:
-                if (np3Var.S0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.b0) {
+                    onAppear.addListener(new k49(this, (byte) 15));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new j69(this, (byte) 27));
                 }
-            case 1:
-                if (np3Var.S0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            case 2:
-                if (np3Var.S0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
+                return onAppear;
             default:
-                if (np3Var.S0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.b0) {
+                    onDisappear.addListener(new k49(this, (byte) 16));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new j69(this, (byte) 28));
                 }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

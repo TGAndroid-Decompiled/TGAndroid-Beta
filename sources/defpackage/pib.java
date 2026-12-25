@@ -1,127 +1,222 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-public final class pib extends FrameLayout {
-    public final h8c a;
-    public final Drawable b;
-    public final Drawable c;
-    public final TextView d;
-    public final kp e;
-    public SpannableString f;
-    public boolean h;
-    public int n;
-    public final io r;
+public final class pib {
+    public final byte a;
+    public final ArrayList b;
+    public final Bitmap d;
+    public int e;
+    public int j;
+    public rlc l;
+    public final Paint m;
+    public long n;
+    public long o;
+    public final RectF c = new RectF();
+    public final Paint f = new Paint(3);
+    public final Rect g = new Rect();
+    public float h = 1.0f;
+    public final float i = 1.0f;
+    public boolean k = true;
 
-    public pib(Context context, h8c h8cVar) {
-        super(context);
-        int i;
-        this.r = new io(this, 0L, 500L, m93.h);
-        this.a = h8cVar;
-        Drawable e = y50.e(context, 2131232792);
-        this.b = e;
-        n9c.x(this, e, l8c.b5, h8cVar, PorterDuff.Mode.SRC_IN);
-        this.c = y50.e(context, 2131232791);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.d = textView;
-        j19.w(textView, 1, 15.0f);
-        n9c.X(textView, l8c.A6, h8cVar);
-        addView(textView, mgf.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
-        kp kpVar = new kp(context, false, false, false);
-        this.e = kpVar;
-        kpVar.setTextSize(cn.M(15.0f));
-        n9c.U(kpVar, l8c.t6, h8cVar);
-        if (xo6.a0) {
-            i = 3;
-        } else {
-            i = 5;
+    public pib(int i, int i2) {
+        this.a = i;
+        this.j = i2;
+        this.b = new ArrayList(i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            this.b.add(new oib(this));
         }
-        kpVar.setGravity(i);
-        addView(kpVar, mgf.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+        int M = cn.M(10.0f);
+        Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
+        this.d = createBitmap;
+        Path path = new Path();
+        float f = M >> 1;
+        int i4 = (int) (0.85f * f);
+        path.moveTo(0.0f, f);
+        float f2 = i4;
+        path.lineTo(f2, f2);
+        path.lineTo(f, 0.0f);
+        float f3 = M - i4;
+        path.lineTo(f3, f2);
+        float f4 = M;
+        path.lineTo(f4, f);
+        path.lineTo(f3, f3);
+        path.lineTo(f, f4);
+        path.lineTo(f2, f3);
+        path.lineTo(0.0f, f);
+        path.close();
+        Canvas canvas = new Canvas(createBitmap);
+        Paint paint = new Paint();
+        paint.setColor(d7c.q1(0.75f, -1));
+        canvas.drawPath(path, paint);
+        if (Build.VERSION.SDK_INT >= 29) {
+            rlc rlcVar = new rlc(i2);
+            this.l = rlcVar;
+            float width = createBitmap.getWidth();
+            float height = createBitmap.getHeight();
+            for (int i5 = 0; i5 < rlcVar.b; i5++) {
+                rlc.d(0.0f, 0.0f, width, height, i5, (float[]) rlcVar.d);
+            }
+            this.m = t4.a(createBitmap);
+            return;
+        }
+        this.l = null;
+        this.m = null;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public final void a(Canvas canvas, int i) {
+        b(canvas, i, 1.0f);
+    }
+
+    public final void b(Canvas canvas, int i, float f) {
+        if (!ml6.e(131072)) {
+            return;
+        }
+        int i2 = this.j;
+        ArrayList arrayList = this.b;
+        int min = Math.min(i2, arrayList.size());
+        float f2 = 2.0f;
+        if (this.l != null) {
+            Bitmap bitmap = this.d;
+            float width = bitmap.getWidth();
+            float height = bitmap.getHeight();
+            for (int i3 = 0; i3 < min; i3++) {
+                oib oibVar = (oib) arrayList.get(i3);
+                float f3 = oibVar.i * oibVar.e * f;
+                float f4 = (width / 2.0f) * f3;
+                float f5 = (height / 2.0f) * f3;
+                rlc rlcVar = this.l;
+                float f6 = oibVar.a;
+                float f7 = oibVar.b;
+                rlc.d(f6 - f4, f7 - f5, f4 + f6, f5 + f7, i3, (float[]) rlcVar.c);
+                this.l.t(i3, mr2.p(i, (int) (Utilities.l(oibVar.h * f) * 255.0f)));
+            }
+            t4.b(canvas, this.l, min, this.m);
+        } else {
+            if (this.e != i) {
+                this.e = i;
+                this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            }
+            int i4 = 0;
+            while (i4 < min) {
+                oib oibVar2 = (oib) arrayList.get(i4);
+                float f8 = oibVar2.h * f;
+                pib pibVar = oibVar2.j;
+                Paint paint = pibVar.f;
+                Rect rect = pibVar.g;
+                Bitmap bitmap2 = pibVar.d;
+                paint.setAlpha((int) (f8 * 255.0f));
+                float f9 = f2;
+                rect.set((int) bs1.f((bitmap2.getWidth() / f2) * oibVar2.i, oibVar2.e, f8, oibVar2.a), (int) bs1.f((bitmap2.getHeight() / f2) * oibVar2.i, oibVar2.e, f8, oibVar2.b), (int) y50.y((bitmap2.getWidth() / f2) * oibVar2.i, oibVar2.e, f8, oibVar2.a), (int) y50.y((bitmap2.getHeight() / f9) * oibVar2.i, oibVar2.e, f8, oibVar2.b));
+                canvas.drawBitmap(bitmap2, (Rect) null, rect, pibVar.f);
+                i4++;
+                f2 = f9;
+            }
+        }
+        this.k = false;
+    }
+
+    public final void c(oib oibVar, long j, boolean z) {
+        long j2;
+        oibVar.f = j;
+        jqd jqdVar = Utilities.c;
+        oibVar.g = cn.Y1(jqdVar.nextFloat(), 500, 2500) * this.i;
+        if (z) {
+            oibVar.f -= Utilities.l(jqdVar.nextFloat()) * ((float) j2);
+        }
+        RectF rectF = this.c;
+        oibVar.a = cn.V1(rectF.left, rectF.right, jqdVar.nextFloat());
+        oibVar.b = cn.V1(rectF.top, rectF.bottom, jqdVar.nextFloat());
+        if (this.a == 0) {
+            oibVar.c = cn.M(cn.V1(-7.0f, -18.0f, jqdVar.nextFloat()));
+            oibVar.d = cn.M(cn.V1(-2.0f, 2.0f, jqdVar.nextFloat()));
+        } else {
+            oibVar.c = rectF.centerX() - oibVar.a;
+            oibVar.d = rectF.centerY() - oibVar.b;
+            float f = oibVar.c;
+            float f2 = oibVar.d;
+            float M = cn.M(cn.V1(1.0f, 4.0f, jqdVar.nextFloat())) / ((float) Math.sqrt((f2 * f2) + (f * f)));
+            oibVar.c *= M;
+            oibVar.d *= M;
+        }
+        oibVar.i = cn.V1(0.4f, 1.0f, jqdVar.nextFloat());
+        oibVar.e = cn.V1(0.8f, 1.2f, jqdVar.nextFloat()) * 0.7f;
+    }
+
+    public final boolean d() {
         float f;
-        float M;
-        float f2;
-        Paint paint;
-        int i;
-        super.onDraw(canvas);
-        float f3 = this.r.f(false, this.n);
-        if (xo6.a0) {
-            f = -1.0f;
-        } else {
-            f = 1.0f;
+        if (ml6.e(131072)) {
+            long currentTimeMillis = System.currentTimeMillis();
+            float min = (((float) Math.min(this.o - currentTimeMillis, 16L)) / 1000.0f) * this.h;
+            int i = 0;
+            while (true) {
+                int i2 = this.j;
+                ArrayList arrayList = this.b;
+                if (i >= Math.min(i2, arrayList.size())) {
+                    break;
+                }
+                oib oibVar = (oib) arrayList.get(i);
+                long j = oibVar.g;
+                if (j <= 0) {
+                    f = 2.0f;
+                } else {
+                    f = ((float) (currentTimeMillis - oibVar.f)) / ((float) j);
+                }
+                if (f > 1.0f) {
+                    c(oibVar, currentTimeMillis, this.k);
+                    f = 0.0f;
+                }
+                oibVar.a = (oibVar.c * min) + oibVar.a;
+                oibVar.b = (oibVar.d * min) + oibVar.b;
+                float f2 = 4.0f * f;
+                oibVar.h = f2 - (f * f2);
+                i++;
+            }
+            this.o = currentTimeMillis;
+            long j2 = this.n;
+            if (j2 == 0 || j2 - currentTimeMillis >= 66) {
+                this.n = currentTimeMillis;
+                return true;
+            }
         }
-        float M2 = cn.M(24.0f);
-        float M3 = cn.M(24.0f);
-        float M4 = cn.M(2.5f);
-        if (xo6.a0) {
-            M = (getWidth() - cn.M(19.0f)) - M2;
-        } else {
-            M = cn.M(19.0f);
-        }
-        int ceil = (int) Math.ceil(f3);
-        while (true) {
-            ceil--;
-            f2 = 0.0f;
-            if (ceil < 0) {
-                break;
+        return false;
+    }
+
+    public final void e() {
+        if (this.a == 2) {
+            long currentTimeMillis = System.currentTimeMillis();
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.b;
+                if (i < arrayList.size()) {
+                    oib oibVar = (oib) arrayList.get(i);
+                    if (!this.c.contains((int) oibVar.a, (int) oibVar.b)) {
+                        c(oibVar, currentTimeMillis, this.k);
+                    }
+                    i++;
+                } else {
+                    return;
+                }
             }
-            float i2 = Utilities.i(f3 - ceil, 1.0f, 0.0f);
-            float f4 = (((ceil - 1) - (1.0f - i2)) * M4 * f) + M;
-            float measuredHeight = (getMeasuredHeight() - M3) / 2.0f;
-            int i3 = (int) f4;
-            int i4 = (int) measuredHeight;
-            int i5 = (int) (f4 + M2);
-            int i6 = (int) (measuredHeight + M3);
-            Drawable drawable = this.b;
-            drawable.setBounds(i3, i4, i5, i6);
-            int i7 = (int) (i2 * 255.0f);
-            drawable.setAlpha(i7);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i3, i4, i5, i6);
-            drawable2.setAlpha(i7);
-            drawable2.draw(canvas);
-        }
-        if (this.h) {
-            h8c h8cVar = this.a;
-            if (h8cVar != null) {
-                paint = h8cVar.c("paintDivider");
-            } else {
-                paint = null;
-            }
-            if (paint == null) {
-                paint = l8c.h0;
-            }
-            Paint paint2 = paint;
-            if (!xo6.a0) {
-                f2 = cn.M(22.0f);
-            }
-            float measuredHeight2 = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (xo6.a0) {
-                i = cn.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight(), paint2);
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), 1073741824));
+    public final void f(int i, int i2, int i3, int i4) {
+        this.c.set(i, i2, i3, i4);
+        e();
+    }
+
+    public final void g(RectF rectF) {
+        this.c.set(rectF);
+        e();
     }
 }

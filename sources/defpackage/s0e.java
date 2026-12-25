@@ -1,4 +1,4 @@
 package defpackage;
-public interface s0e {
-    int zza();
+public abstract class s0e {
+    public static final zt7 a = new Object();
 }

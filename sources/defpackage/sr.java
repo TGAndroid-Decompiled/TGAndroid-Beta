@@ -10,7 +10,7 @@ public class sr extends SeekBar {
 
     public sr(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968924);
-        ubc.a(getContext(), this);
+        lac.a(getContext(), this);
         tr trVar = new tr(this);
         this.a = trVar;
         trVar.V(attributeSet, 2130968924);

@@ -1,31 +1,32 @@
 package defpackage;
-
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-public final class gkc extends lp9 {
+public final class gkc implements Runnable {
     public final byte a;
-    public final qkc b;
+    public final ykc b;
 
-    public gkc(qkc qkcVar, byte b) {
+    public gkc(ykc ykcVar, byte b) {
         this.a = b;
-        this.b = qkcVar;
+        this.b = ykcVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        qx3 qx3Var;
+    public final void run() {
         byte b = this.a;
-        qkc qkcVar = this.b;
+        ykc ykcVar = this.b;
         switch (b) {
             case 0:
-                qkcVar.H0();
-                return;
-            default:
-                if (Build.VERSION.SDK_INT >= 31 && (qx3Var = qkcVar.l1) != null) {
-                    qx3Var.f(i, i2);
-                    qkcVar.G0();
+                if (ykcVar.i()) {
+                    ykcVar.j();
                     return;
                 }
+                return;
+            default:
+                okc okcVar = ykcVar.N;
+                okcVar.I1(true);
+                mkc mkcVar = ykcVar.y;
+                mkcVar.I1(true);
+                ykcVar.Q.a(true, true);
+                cn.Z3(mkcVar);
+                cn.Z3(okcVar);
                 return;
         }
     }

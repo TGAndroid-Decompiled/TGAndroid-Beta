@@ -1,18 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class loc extends voc {
-    public final Runnable S1;
+import org.telegram.tgnet.tl.TL_stories;
+public final class loc implements ec6, dc6 {
+    public final yoc a;
+    public final TL_stories.StoryItem b;
+    public final woc c;
 
-    public loc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.S1 = runnable;
+    public loc(yoc yocVar, TL_stories.StoryItem storyItem, woc wocVar) {
+        this.a = yocVar;
+        this.b = storyItem;
+        this.c = wocVar;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    public final void a(String str) {
+        cn.g3(new bab(this.a, this.b, str, this.c, (byte) 20));
+    }
+
+    @Override
+    public final void j(Exception exc) {
+        cn.g3(new gob(this.a, this.b, this.c, (byte) 20));
     }
 }

@@ -1,22 +1,45 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xo5 implements Comparator {
-    public static String a(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) tLObject;
-            return j03.m(0, user.first_name, user.last_name);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            return ((TLRPC.Chat) tLObject).title;
-        } else {
-            return "";
+import android.content.Context;
+import android.view.View;
+public final class xo5 extends plb {
+    public final byte O;
+
+    public xo5(Context context, View view, int i, z6c z6cVar, byte b) {
+        super(context, view, i, z6cVar);
+        this.O = b;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.O) {
+            case 0:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().v0(false);
+                return;
+            case 1:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().v0(false);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
         }
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return a((TLObject) obj).compareTo(a((TLObject) obj2));
+    public final void setVisibility(int i) {
+        switch (this.O) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
     }
 }

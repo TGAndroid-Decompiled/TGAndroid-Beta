@@ -1,41 +1,49 @@
 package defpackage;
 
-import java.util.List;
-public abstract class wyb extends df3 implements pyb {
-    public pyb a;
-    public long b;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
+public interface wyb extends MenuItem {
+    wyb a(gf7 gf7Var);
+
+    gf7 b();
 
     @Override
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
+    int getAlphabeticModifiers();
 
     @Override
-    public final int d(long j) {
-        pyb pybVar = this.a;
-        pybVar.getClass();
-        return pybVar.d(j - this.b);
-    }
+    CharSequence getContentDescription();
 
     @Override
-    public final long j(int i) {
-        pyb pybVar = this.a;
-        pybVar.getClass();
-        return pybVar.j(i) + this.b;
-    }
+    ColorStateList getIconTintList();
 
     @Override
-    public final List p(long j) {
-        pyb pybVar = this.a;
-        pybVar.getClass();
-        return pybVar.p(j - this.b);
-    }
+    PorterDuff.Mode getIconTintMode();
 
     @Override
-    public final int q() {
-        pyb pybVar = this.a;
-        pybVar.getClass();
-        return pybVar.q();
-    }
+    int getNumericModifiers();
+
+    @Override
+    CharSequence getTooltipText();
+
+    @Override
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override
+    wyb setContentDescription(CharSequence charSequence);
+
+    @Override
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override
+    wyb setTooltipText(CharSequence charSequence);
 }

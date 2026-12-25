@@ -1,76 +1,69 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.Build;
-public final class xx4 extends f81 implements hg4 {
-    public final fp0 p0;
-    public final h8c q0;
-    public boolean r0;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class xx4 extends FrameLayout implements w6c {
+    public final z6c a;
+    public final ImageView b;
+    public final TextView c;
+    public int d;
+    public boolean e;
 
-    public xx4(Context context, h8c h8cVar) {
-        super(h8cVar, context, true);
-        this.p0 = new fp0(0, this, m93.h, 320L, true);
-        this.q0 = h8cVar;
-        f();
-        setOutlineProvider(d5d.b);
+    public xx4(Context context, z6c z6cVar) {
+        super(context);
+        this.a = z6cVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131232072);
+        addView(imageView, eff.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setText(uo6.M0(2131751089, null));
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(cn.o());
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, eff.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
+        updateColors();
     }
 
-    public final int m(int i) {
-        h8c h8cVar = this.q0;
-        if (h8cVar != null) {
-            return h8cVar.h(i);
-        }
-        return l8c.v0(null, i, false);
+    public final int a(float f) {
+        return mr2.p(d7c.u0(d7c.Fl, this.a), (int) (f * 255.0f));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.Fl));
+    }
+
+    public void setOnBackClickListener(View.OnClickListener onClickListener) {
+        this.b.setOnClickListener(onClickListener);
     }
 
     @Override
     public final void updateColors() {
-        super.updateColors();
-        fp0 fp0Var = this.p0;
-        if (fp0Var != null && this.r0) {
-            try {
-                float f = fp0Var.e;
-                int f2 = or2.f(f, m(l8c.X5), m(l8c.xi));
-                Drawable background = getBackground();
-                if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
-                    ((ShapeDrawable) background).getPaint().setColor(f2);
-                    background.invalidateSelf();
-                }
-                setTextColor(or2.f(f, m(l8c.k7), m(l8c.Bi)));
-            } catch (Exception e) {
-                tk4.g(e, true);
-            }
+        this.c.setTextColor(a(0.6f));
+        int a = a(1.0f);
+        if (this.e && a == this.d) {
+            return;
         }
-    }
-
-    @Override
-    public final void w(int i, float f, float f2, ig4 ig4Var) {
-        boolean o;
-        this.r0 = true;
-        h8c h8cVar = this.q0;
-        if (h8cVar != null) {
-            o = h8cVar.a();
+        this.e = true;
+        this.d = a;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
+        ImageView imageView = this.b;
+        imageView.setColorFilter(porterDuffColorFilter);
+        if (imageView.getBackground() != null) {
+            d7c.G1(imageView.getBackground(), a(0.1f), true);
         } else {
-            o = l8c.I.o();
+            imageView.setBackground(d7c.d0(a(0.1f), 1, -1));
         }
-        float f3 = this.p0.e;
-        setElevation((1.0f - f3) * cn.M(1.0f));
-        setColor(or2.f(f3, m(l8c.X5), m(l8c.xi)));
-        setTextColor(or2.f(f3, m(l8c.k7), m(l8c.Bi)));
-        if (Build.VERSION.SDK_INT >= 28) {
-            if (o) {
-                setOutlineAmbientShadowColor(553648127);
-                setOutlineSpotShadowColor(553648127);
-                return;
-            }
-            setOutlineAmbientShadowColor(1610612736);
-            setOutlineSpotShadowColor(1610612736);
-        }
-    }
-
-    @Override
-    public final void v0(float f, int i) {
     }
 }

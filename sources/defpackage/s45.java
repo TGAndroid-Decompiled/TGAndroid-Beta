@@ -1,31 +1,20 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class s45 implements ckb {
-    public final oyc a;
-    public final TaskCompletionSource b;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+public final class s45 extends q73 {
+    public final Context e;
+    public g73 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final o63 i;
 
-    public s45(oyc oycVar, TaskCompletionSource taskCompletionSource) {
-        this.a = oycVar;
-        this.b = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override
-    public final boolean b(cd0 cd0Var) {
-        if (cd0Var.b == 4 && !this.a.a(cd0Var)) {
-            String str = cd0Var.c;
-            if (str != null) {
-                this.b.setResult(new tc0(cd0Var.e, cd0Var.f, str));
-                return true;
-            }
-            uod.j("Null token");
-        }
-        return false;
+    public s45(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new o63(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

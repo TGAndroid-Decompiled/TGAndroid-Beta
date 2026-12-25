@@ -1,31 +1,48 @@
 package defpackage;
-public abstract class pfe {
-    public static final int a(tu tuVar, Object obj, int i) {
-        int i2 = tuVar.c;
-        if (i2 == 0) {
-            return -1;
-        }
-        try {
-            int a = mx3.a(i2, i, tuVar.a);
-            if (a < 0 || q46.a(obj, tuVar.b[a])) {
-                return a;
-            }
-            int i3 = a + 1;
-            while (i3 < i2 && tuVar.a[i3] == i) {
-                if (q46.a(obj, tuVar.b[i3])) {
-                    return i3;
+
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+public final class pfe extends ConnectivityManager.NetworkCallback {
+    public final wfe a;
+
+    public pfe(wfe wfeVar) {
+        this.a = wfeVar;
+    }
+
+    @Override
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override
+    public final void onLost(Network network) {
+        wfe wfeVar = this.a;
+        synchronized (wfeVar.h) {
+            if (wfeVar.d != null && wfeVar.e != null) {
+                wfe.j.b("the network is lost", new Object[0]);
+                if (wfeVar.e.remove(network)) {
+                    wfeVar.d.remove(network);
                 }
-                i3++;
+                wfeVar.b();
             }
-            for (int i4 = a - 1; i4 >= 0 && tuVar.a[i4] == i; i4--) {
-                if (q46.a(obj, tuVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            wh.b();
-            return 0;
         }
+    }
+
+    @Override
+    public final void onUnavailable() {
+        wfe wfeVar = this.a;
+        synchronized (wfeVar.h) {
+            if (wfeVar.d != null && wfeVar.e != null) {
+                wfe.j.b("all networks are unavailable.", new Object[0]);
+                wfeVar.d.clear();
+                wfeVar.e.clear();
+                wfeVar.b();
+            }
+        }
+    }
+
+    @Override
+    public final void onAvailable(Network network) {
     }
 }

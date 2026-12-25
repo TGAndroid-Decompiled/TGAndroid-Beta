@@ -1,49 +1,38 @@
 package defpackage;
+public final class tx0 implements Runnable {
+    public final byte a;
+    public final ux0 b;
 
-import android.view.View;
-import android.webkit.WebView;
-public final class tx0 implements View.OnLongClickListener {
-    public final hy0 a;
-
-    public tx0(hy0 hy0Var) {
-        this.a = hy0Var;
+    public tx0(ux0 ux0Var, byte b) {
+        this.a = b;
+        this.b = ux0Var;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
-        if (hitTestResult.getType() == 7) {
-            final String extra = hitTestResult.getExtra();
-            cn.g3(new Runnable(this) {
-                public final tx0 b;
-
-                {
-                    this.b = this;
+    public final void run() {
+        byte b = this.a;
+        ux0 ux0Var = this.b;
+        switch (b) {
+            case 0:
+                gy0 gy0Var = ux0Var.e;
+                ly0 ly0Var = gy0Var.U;
+                if (ly0Var != null) {
+                    gy0Var.h = false;
+                    ly0Var.B(false, null);
+                    return;
                 }
-
-                @Override
-                public final void run() {
-                    throw new UnsupportedOperationException("Method not decompiled: defpackage.rx0.run():void");
+                return;
+            case 1:
+                gy0 gy0Var2 = ux0Var.e;
+                ly0 ly0Var2 = gy0Var2.U;
+                if (ly0Var2 != null) {
+                    ly0Var2.G(!gy0Var2.canGoBack(), !gy0Var2.canGoForward());
+                    return;
                 }
-            });
-            return true;
-        } else if (hitTestResult.getType() != 5) {
-            return false;
-        } else {
-            final String extra2 = hitTestResult.getExtra();
-            cn.g3(new Runnable(this) {
-                public final tx0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    throw new UnsupportedOperationException("Method not decompiled: defpackage.rx0.run():void");
-                }
-            });
-            return true;
+                return;
+            default:
+                k31.u(ux0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
         }
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class b9f {
+public final class b9f extends pqd implements ljf {
 }

@@ -18,17 +18,17 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
-public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
+public final class vh implements we, ks7, fj3, ks3, op7, gpc {
     public final byte a;
     public final boolean b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public vh(lob lobVar, dyc dycVar, Context context, boolean z) {
+    public vh(mnb mnbVar, vwc vwcVar, Context context, boolean z) {
         this.a = (byte) 8;
-        this.d = lobVar;
-        this.e = dycVar;
+        this.d = mnbVar;
+        this.e = vwcVar;
         this.c = context;
         this.b = z;
     }
@@ -41,7 +41,7 @@ public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
 
     @Override
     public final void c(Exception exc) {
-        kt9 kt9Var = (kt9) this.c;
+        ks9 ks9Var = (ks9) this.c;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
         xa0 xa0Var = (xa0) this.e;
         if (exc != null) {
@@ -51,8 +51,8 @@ public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
         if (this.b) {
             boolean z = true;
             CountDownLatch countDownLatch = new CountDownLatch(1);
-            new Thread(new bh9(kt9Var, countDownLatch, (byte) 21)).start();
-            ExecutorService executorService = pyc.a;
+            new Thread(new jg9(ks9Var, countDownLatch, (byte) 18)).start();
+            ExecutorService executorService = hxc.a;
             boolean z2 = false;
             try {
                 long j = 2000000000;
@@ -88,60 +88,60 @@ public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
     @Override
     public final void d(TLRPC.TL_error tL_error, String str) {
         boolean z;
-        ut3 ut3Var = (ut3) this.c;
-        ns3 ns3Var = (ns3) this.d;
-        ns3 ns3Var2 = (ns3) this.e;
-        if (ut3Var.r != 4) {
+        st3 st3Var = (st3) this.c;
+        ls3 ls3Var = (ls3) this.d;
+        ls3 ls3Var2 = (ls3) this.e;
+        if (st3Var.r != 4) {
             return;
         }
         if (str == null) {
-            ut3Var.J(3);
-            ut3Var.N = ns3Var;
-            ut3Var.I.f(false);
-            ut3Var.j(0L, 240L);
+            st3Var.J(3);
+            st3Var.N = ls3Var;
+            st3Var.I.f(false);
+            st3Var.j(0L, 240L);
             if (!this.b) {
-                ut3Var.M = null;
+                st3Var.M = null;
             }
-            ut3Var.w.e(ns3Var.a(), false);
-            ku3 ku3Var = ut3Var.w;
-            if (ut3Var.M != null) {
+            st3Var.w.e(ls3Var.a(), false);
+            iu3 iu3Var = st3Var.w;
+            if (st3Var.M != null) {
                 z = true;
             } else {
                 z = false;
             }
-            ku3Var.setRevert(z);
-            ut3Var.G(false);
-            ut3.K(tL_error);
+            iu3Var.setRevert(z);
+            st3Var.G(false);
+            st3.K(tL_error);
             return;
         }
-        cn.h3(new x33(ut3Var, str, ns3Var2, (byte) 10), Math.max(0L, (ut3Var.Z + 1200) - SystemClock.uptimeMillis()));
+        cn.h3(new v33(st3Var, str, ls3Var2, (byte) 10), Math.max(0L, (st3Var.Z + 1200) - SystemClock.uptimeMillis()));
     }
 
     @Override
-    public final zq9 e(int i, rmc rmcVar, int[] iArr) {
-        kj3 kj3Var = (kj3) this.c;
-        fj3 fj3Var = (fj3) this.d;
-        kj3Var.getClass();
-        zi3 zi3Var = new zi3(kj3Var, fj3Var);
+    public final zp9 e(int i, hlc hlcVar, int[] iArr) {
+        ij3 ij3Var = (ij3) this.c;
+        dj3 dj3Var = (dj3) this.d;
+        ij3Var.getClass();
+        xi3 xi3Var = new xi3(ij3Var, dj3Var);
         int i2 = ((int[]) this.e)[i];
-        z06 p = b16.p();
-        for (int i3 = 0; i3 < rmcVar.a; i3++) {
-            p.c(new bj3(i, rmcVar, i3, fj3Var, iArr[i3], this.b, zi3Var, i2));
+        v06 p = x06.p();
+        for (int i3 = 0; i3 < hlcVar.a; i3++) {
+            p.c(new zi3(i, hlcVar, i3, dj3Var, iArr[i3], this.b, xi3Var, i2));
         }
         return p.g();
     }
 
     @Override
     public final void run(long j) {
-        js2 js2Var = (js2) this.c;
+        hs2 hs2Var = (hs2) this.c;
         String str = (String) this.e;
         ((ef) this.d).dismiss();
         if (j == 0) {
             return;
         }
-        js2Var.b = -j;
-        js2Var.c = js2Var.getMessagesController().N0(Long.valueOf(j));
-        js2Var.g0(str, this.b);
+        hs2Var.b = -j;
+        hs2Var.c = hs2Var.getMessagesController().O0(Long.valueOf(j));
+        hs2Var.g0(str, this.b);
     }
 
     @Override
@@ -151,13 +151,13 @@ public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
         long j;
         TL_keyboard.PageButton pageButton2;
         TL_keyboard.InlineButtonType inlineButtonType2 = null;
-        cb3 cb3Var = null;
+        ab3 ab3Var = null;
         switch (this.a) {
             case 0:
                 boolean z = this.b;
                 Context context = (Context) this.c;
                 AtomicBoolean atomicBoolean = (AtomicBoolean) this.d;
-                oy2 oy2Var = (oy2) this.e;
+                my2 my2Var = (my2) this.e;
                 if (z) {
                     try {
                         Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
@@ -165,35 +165,35 @@ public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
                         context.startActivity(intent);
                         return;
                     } catch (Exception e) {
-                        tk4.g(e, true);
+                        rk4.g(e, true);
                         return;
                     }
                 }
                 atomicBoolean.set(true);
-                oy2Var.accept(Boolean.TRUE);
+                my2Var.accept(Boolean.TRUE);
                 return;
             case 1:
-                yx1 yx1Var = (yx1) this.c;
+                wx1 wx1Var = (wx1) this.c;
                 boolean z2 = this.b;
-                yx1Var.getClass();
-                ((pq7) this.d).E2 = 1;
-                pq7.f1().edit().putInt("secretWebpage2", yx1Var.getMessagesController().E2).commit();
-                yx1Var.d6 = null;
-                yx1Var.Bb((CharSequence) this.e, z2);
+                wx1Var.getClass();
+                ((cq7) this.d).E2 = 1;
+                cq7.g1().edit().putInt("secretWebpage2", wx1Var.getMessagesController().E2).commit();
+                wx1Var.d6 = null;
+                wx1Var.Cb((CharSequence) this.e, z2);
                 return;
             case 7:
                 boolean z3 = this.b;
-                sp7 sp7Var = (sp7) this.c;
+                fp7 fp7Var = (fp7) this.c;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.d;
-                yz9 yz9Var = (yz9) this.e;
-                int i2 = yz9Var.b;
+                xy9 xy9Var = (xy9) this.e;
+                int i2 = xy9Var.b;
                 if (!z3) {
-                    sp7Var.run();
+                    fp7Var.run();
                     return;
                 }
                 String trim = editTextBoldCursor.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim)) {
-                    TL_iv.pageBlockButtonRow d = yz9Var.d();
+                    TL_iv.pageBlockButtonRow d = xy9Var.d();
                     if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
                         pageButton = d.buttons.get(i2);
                     } else {
@@ -212,7 +212,7 @@ public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
                     }
                     if (j > 0) {
                         TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-                        TL_iv.pageBlockButtonRow d2 = yz9Var.d();
+                        TL_iv.pageBlockButtonRow d2 = xy9Var.d();
                         if (d2 != null && i2 >= 0 && i2 < d2.buttons.size()) {
                             pageButton2 = d2.buttons.get(i2);
                         } else {
@@ -225,32 +225,32 @@ public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
                             j2 = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType2).user_id;
                         }
                         tL_inlineButtonTypeUserProfile.user_id = j2;
-                        yz9Var.a(trim, tL_inlineButtonTypeUserProfile);
+                        xy9Var.a(trim, tL_inlineButtonTypeUserProfile);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                lob lobVar = (lob) this.d;
-                dyc dycVar = (dyc) this.e;
+                mnb mnbVar = (mnb) this.d;
+                vwc vwcVar = (vwc) this.e;
                 Context context2 = (Context) this.c;
                 boolean z4 = this.b;
-                String trim2 = lobVar.getText().toString().trim();
+                String trim2 = mnbVar.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim2) && !TextUtils.isEmpty(cn.M3(trim2.toString()))) {
-                    cn.x1(lobVar);
+                    cn.x1(mnbVar);
                     if (!z4) {
-                        cb3Var = new cb3();
+                        ab3Var = new ab3();
                     }
-                    ef efVar2 = new ef(3, cb3Var, context2);
+                    ef efVar2 = new ef(3, ab3Var, context2);
                     efVar2.r(250L);
-                    dycVar.a(trim2, new n18(efVar2, efVar, lobVar, (byte) 15));
+                    vwcVar.a(trim2, new z08(efVar2, efVar, mnbVar, (byte) 15));
                     return;
                 }
-                lobVar.setErrorText(".");
-                cn.E3(-6.0f, lobVar, null);
-                tz0.APP_ERROR.a();
-                cn.I3(lobVar);
+                mnbVar.setErrorText(".");
+                cn.E3(-6.0f, mnbVar, null);
+                sz0.APP_ERROR.a();
+                cn.I3(mnbVar);
                 return;
         }
     }
@@ -263,10 +263,10 @@ public final class vh implements we, ys7, hj3, ms3, bq7, pqc {
         this.e = obj3;
     }
 
-    public vh(e eVar, f38 f38Var, CharSequence charSequence, boolean z, byte b) {
+    public vh(e eVar, r28 r28Var, CharSequence charSequence, boolean z, byte b) {
         this.a = b;
         this.c = eVar;
-        this.d = f38Var;
+        this.d = r28Var;
         this.e = charSequence;
         this.b = z;
     }

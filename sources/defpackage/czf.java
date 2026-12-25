@@ -1,47 +1,34 @@
 package defpackage;
-public abstract class czf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                wo6.j(dg9.m(i2, "negative size: "));
-                return;
-            }
-            a = fzf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = fzf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
+public final class czf extends y5g {
+    private static final czf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+
+    static {
+        ?? y5gVar = new y5g();
+        zzb = y5gVar;
+        y5g.e(czf.class, y5gVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = fzf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
+    @Override
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new x5g(zzb);
+                }
+                return new y5g();
             }
-        } else {
-            c = c(i, i3, "start index");
+            return new v7g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", xr5.n, "zzf"});
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return fzf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return fzf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        wo6.j(dg9.m(i2, "negative size: "));
-        return null;
+        return (byte) 1;
     }
 }

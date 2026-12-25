@@ -15,10 +15,10 @@ public abstract class ha0 {
 
     public static void a(Task task, Activity activity) {
         ?? obj = new Object();
-        int incrementAndGet = v9e.f.incrementAndGet();
+        int incrementAndGet = m8e.f.incrementAndGet();
         obj.a = incrementAndGet;
-        v9e.e.put(incrementAndGet, obj);
-        v9e.d.postDelayed(obj, 600000L);
+        m8e.e.put(incrementAndGet, obj);
+        m8e.d.postDelayed(obj, 600000L);
         task.addOnCompleteListener(obj);
         FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
         int i = obj.a;

@@ -1,8 +1,14 @@
 package defpackage;
+public final class aqa extends t2 {
+    public final int n;
+    public final csa r;
 
-import android.location.Location;
-public interface aqa {
-    void D1(Location location);
+    public aqa(int i, csa csaVar) {
+        this.n = i;
+        this.r = csaVar;
+    }
 
-    void n1();
+    public final void o() {
+        super.l(this.r);
+    }
 }

@@ -1,47 +1,30 @@
 package defpackage;
 public abstract class ysf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                wo6.j(dg9.m(i2, "negative size: "));
-                return;
-            }
-            a = zsf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = zsf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
+    public vae a(age ageVar) {
+        return (vae) abe.d.getAndSet(ageVar, vae.d);
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = zsf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
+    public dbe b(age ageVar) {
+        return (dbe) abe.c.getAndSet(ageVar, dbe.c);
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return zsf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return zsf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        wo6.j(dg9.m(i2, "negative size: "));
-        return null;
+    public void c(dbe dbeVar, dbe dbeVar2) {
+        abe.b.lazySet(dbeVar, dbeVar2);
+    }
+
+    public void d(dbe dbeVar, Thread thread) {
+        abe.a.lazySet(dbeVar, thread);
+    }
+
+    public boolean e(age ageVar, vae vaeVar, vae vaeVar2) {
+        return zsf.a(abe.d, ageVar, vaeVar, vaeVar2);
+    }
+
+    public boolean f(jbe jbeVar, Object obj, Object obj2) {
+        return zsf.a(abe.e, jbeVar, obj, obj2);
+    }
+
+    public boolean g(jbe jbeVar, dbe dbeVar, dbe dbeVar2) {
+        return zsf.a(abe.c, jbeVar, dbeVar, dbeVar2);
     }
 }

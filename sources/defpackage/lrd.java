@@ -1,29 +1,21 @@
 package defpackage;
 
-import android.content.Context;
+import android.util.Log;
 public final class lrd {
-    public static final lrd b;
-    public zl0 a;
-
     static {
-        ?? obj = new Object();
-        obj.a = null;
-        b = obj;
-    }
-
-    public static zl0 a(Context context) {
-        zl0 zl0Var;
-        lrd lrdVar = b;
-        synchronized (lrdVar) {
-            zl0Var = lrdVar.a;
-            if (zl0Var == null) {
-                if (context.getApplicationContext() != null) {
-                    context = context.getApplicationContext();
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
                 }
-                zl0Var = new zl0(context, false);
-                lrdVar.a = zl0Var;
+                sb.append(str);
             }
+            sb.append("] ");
         }
-        return zl0Var;
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
 }

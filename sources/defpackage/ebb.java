@@ -1,80 +1,186 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.content.SharedPreferences;
+import android.os.Debug;
+import android.util.Log;
+import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_updateStarGiftOnchainPrice;
-public final class ebb implements kyc {
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.utils.twidget.WidgetEngineService;
+import org.telegram.utils.twidget.z;
+public final class ebb implements Runnable {
     public final byte a;
-    public final meb b;
-    public final fa8[] c;
-    public final TL_stars.TL_starGiftUnique d;
-
-    public ebb(meb mebVar, fa8[] fa8VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = mebVar;
-        this.c = fa8VarArr;
-        this.d = tL_starGiftUnique;
-    }
 
     @Override
-    public final void a(Object obj) {
-        Boolean bool;
-        byte b = this.a;
-        fa8[] fa8VarArr = this.c;
-        meb mebVar = this.b;
-        Long l = (Long) obj;
-        switch (b) {
+    public final void run() {
+        b61 Y;
+        e j0;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                fa8VarArr[0].dismiss();
-                Context context = mebVar.getContext();
-                int i = mebVar.a;
-                long longValue = l.longValue();
-                h8c h8cVar = mebVar.K0;
-                f81 f81Var = mebVar.e2;
-                Objects.requireNonNull(f81Var);
-                sj7 sj7Var = new sj7(f81Var, (byte) 7);
-                d61 j = mebVar.j();
-                tab tabVar = new tab(mebVar, (byte) 11);
-                HashMap hashMap = z98.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                    TLMethod_payments_updateStarGiftOnchainPrice tLMethod_payments_updateStarGiftOnchainPrice = new TLMethod_payments_updateStarGiftOnchainPrice();
-                    tLMethod_payments_updateStarGiftOnchainPrice.slug = tL_starGiftUnique.slug;
-                    tLMethod_payments_updateStarGiftOnchainPrice.amount = longValue;
-                    String j2 = z98.j(tL_starGiftUnique);
-                    if (tL_starGiftUnique.onchain_sale) {
-                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-                    } else {
-                        bool = null;
+                e T = LaunchActivity.T();
+                if ((T instanceof b4d) && (j0 = ((b4d) T).j0()) != null) {
+                    T = j0;
+                }
+                if (T != null) {
+                    Y = b61.b0(T);
+                } else {
+                    Y = b61.Y();
+                }
+                u51 Q = Y.Q(2131624068, 36, uo6.M0(2131750094, null));
+                Q.u = true;
+                Q.j();
+                return;
+            case 1:
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    ycd ycdVar = new ycd();
+                    ufd ufdVar = ycdVar.r0;
+                    if (ufdVar != null) {
+                        ufdVar.b(false);
                     }
-                    z98.s(context, i, tLMethod_payments_updateStarGiftOnchainPrice, bool, h8cVar, sj7Var, j, new n98(longValue, tL_starGiftUnique, context, i, h8cVar, j2, tabVar), null);
+                    if (!ycdVar.o0) {
+                        ycdVar.Q0 = true;
+                    } else {
+                        ycdVar.Q0 = false;
+                        ycdVar.n0 = 1;
+                        eu1 eu1Var = ycdVar.A0;
+                        if (eu1Var != null) {
+                            eu1Var.setPosition(1);
+                        }
+                    }
+                    T2.presentFragment(ycdVar);
                     return;
                 }
                 return;
+            case 2:
+                sz0.APP_ERROR.a();
+                return;
+            case 3:
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    T3.presentFragment(new eib());
+                    return;
+                }
+                return;
+            case 4:
+                v28.f(yuc.w0).m(222, new Object[0]);
+                return;
+            case 5:
+                cq7.g1().edit().putInt("storydualhint", cq7.g1().getInt("storydualhint", 0) + 1).apply();
+                return;
+            case 6:
+                jzb.x = null;
+                return;
+            case 7:
+                SharedPreferences.Editor edit = cq7.g1().edit();
+                m6c.f = Boolean.TRUE;
+                edit.putBoolean("nothanos", true).apply();
+                return;
+            case 8:
+                SharedPreferences.Editor edit2 = cq7.g1().edit();
+                m6c.f = Boolean.TRUE;
+                edit2.putBoolean("nothanos", true).apply();
+                return;
+            case 9:
+                d7c.N = false;
+                d7c.B(false);
+                return;
+            case 10:
+                jmc.X = null;
+                HashMap hashMap = jmc.W;
+                ArrayList arrayList = new ArrayList(hashMap.values());
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    jmc.B((qh7) obj);
+                }
+                hashMap.clear();
+                return;
+            case 11:
+                if (VoIPService.getSharedState() != null) {
+                    VoIPService.getSharedState().acceptIncomingCall();
+                    return;
+                }
+                return;
+            case 12:
+                z6d.b();
+                return;
+            case 13:
+                a7d.d();
+                return;
+            case 14:
+                VoIPPreNotificationService.d();
+                return;
+            case 15:
+                VoIPService.lambda$startConferenceGroupCall$38();
+                return;
+            case 16:
+                VoIPService.lambda$startOutgoingCall$6();
+                return;
+            case 17:
+                VoIPService.lambda$startGroupCall$27();
+                return;
+            case 18:
+                VoIPService.lambda$onDestroy$94();
+                return;
+            case 19:
+                VoIPService.lambda$acceptIncomingCall$97();
+                return;
+            case 20:
+                VoIPService.lambda$configureDeviceForCall$107();
+                return;
+            case 21:
+                PhotoViewer.r0().C(false, false);
+                return;
+            case 22:
+                return;
+            case 23:
+                break;
+            case 24:
+                gnd.i();
+                return;
             default:
-                fa8VarArr[0].dismiss();
-                Context context2 = mebVar.getContext();
-                int i2 = mebVar.a;
-                long longValue2 = l.longValue();
-                h8c h8cVar2 = mebVar.K0;
-                f81 f81Var2 = mebVar.e2;
-                Objects.requireNonNull(f81Var2);
-                sj7 sj7Var2 = new sj7(f81Var2, (byte) 7);
-                d61 j3 = mebVar.j();
-                tab tabVar2 = new tab(mebVar, (byte) 9);
-                HashMap hashMap2 = z98.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
-                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
-                    TLMethod_payments_updateStarGiftOnchainPrice tLMethod_payments_updateStarGiftOnchainPrice2 = new TLMethod_payments_updateStarGiftOnchainPrice();
-                    tLMethod_payments_updateStarGiftOnchainPrice2.slug = tL_starGiftUnique2.slug;
-                    tLMethod_payments_updateStarGiftOnchainPrice2.amount = longValue2;
-                    z98.s(context2, i2, tLMethod_payments_updateStarGiftOnchainPrice2, Boolean.TRUE, h8cVar2, sj7Var2, j3, new n98(tL_starGiftUnique2, longValue2, context2, i2, h8cVar2, z98.j(tL_starGiftUnique2), tabVar2), null);
+                if (z.a()) {
+                    gnd.f.clear();
+                    for (dnd dndVar : gnd.a.values()) {
+                        mnd mndVar = dndVar.v;
+                        if (mndVar != null && mndVar.e != null) {
+                            mndVar.n();
+                        }
+                    }
                     return;
                 }
                 return;
         }
+        while (true) {
+            try {
+                synchronized (d5e.a) {
+                    while (d5e.b == 0) {
+                        d5e.a.wait();
+                    }
+                }
+                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
+                if (nativeHeapAllocatedSize > 419430400) {
+                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
+                    WidgetEngineService.exitNow(1);
+                }
+                Thread.sleep(500L);
+            } catch (InterruptedException unused) {
+                return;
+            }
+        }
+    }
+
+    public ebb(byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
     }
 }

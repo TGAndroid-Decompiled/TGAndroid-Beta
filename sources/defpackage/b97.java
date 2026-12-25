@@ -1,12 +1,16 @@
 package defpackage;
+public final class b97 implements Runnable {
+    public final byte a;
+    public final c97 b;
 
-import android.view.View;
-import android.widget.TextView;
-public final class b97 extends vp9 {
-    public final TextView v;
+    public b97(c97 c97Var, byte b) {
+        this.a = b;
+        this.b = c97Var;
+    }
 
-    public b97(View view) {
-        super(view);
-        this.v = (TextView) view.findViewById(2131296525);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        this.b.b();
     }
 }

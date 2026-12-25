@@ -1,14 +1,18 @@
 package defpackage;
-public final class x6a {
-    public final y6a a;
-    public final y6a b;
-    public final int c;
-    public final float d;
 
-    public x6a(y6a y6aVar, y6a y6aVar2, int i, float f) {
-        this.a = y6aVar;
-        this.b = y6aVar2;
-        this.c = i;
-        this.d = f;
+import org.telegram.messenger.voip.NativeInstance;
+public final class x6a implements Runnable {
+    public final byte a;
+    public final NativeInstance b;
+
+    public x6a(NativeInstance nativeInstance, byte b) {
+        this.a = b;
+        this.b = nativeInstance;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        this.b.stopGroup();
     }
 }

@@ -1,70 +1,83 @@
 package defpackage;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
-public final class pvd extends wud {
-    public final g4c b;
-    public final TaskCompletionSource c;
-    public final tlb d;
+import java.util.ListIterator;
+public final class pvd extends wtc implements ListIterator {
+    public final int b;
+    public int c;
+    public final svd d;
 
-    public pvd(int i, g4c g4cVar, TaskCompletionSource taskCompletionSource, tlb tlbVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = g4cVar;
-        this.d = tlbVar;
-        if (i == 2 && g4cVar.b) {
-            wo6.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
+    public pvd(svd svdVar, int i) {
+        super((byte) 2);
+        int size = svdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = svdVar;
+            return;
         }
+        fv3.g(qrf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void a(Status status) {
-        this.c.trySetException(this.d.d(status));
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
-    }
-
-    @Override
-    public final void c(s8b s8bVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        TaskCompletionSource taskCompletionSource = this.c;
-        ((Map) s8bVar.c).put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new e6b(s8bVar, taskCompletionSource));
-    }
-
-    @Override
-    public final void d(oud oudVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
-        try {
-            this.b.c(oudVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(rvd.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final pg4[] f(oud oudVar) {
-        return this.b.a;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final boolean g(oud oudVar) {
-        return this.b.b;
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        bf5.n();
+        return null;
     }
 
     @Override
-    public final int h(oud oudVar) {
-        return this.b.c;
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        bf5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

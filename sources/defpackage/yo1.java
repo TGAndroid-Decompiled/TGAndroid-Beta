@@ -1,114 +1,93 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class yo1 implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final e d;
-    public final Serializable e;
+import org.telegram.tgnet.tl.TL_stars;
+public final class yo1 implements Predicate {
+    public final byte a;
+    public final Object b;
 
-    public yo1(yx1 yx1Var, TLRPC.User user, String str, boolean z, int i) {
-        this.d = yx1Var;
-        this.e = str;
-        this.b = z;
-        this.c = i;
+    public yo1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        int i2;
+    public final boolean test(Object obj) {
+        boolean z;
         byte b = this.a;
-        Serializable serializable = this.e;
-        int i3 = this.c;
-        boolean z = this.b;
-        e eVar = this.d;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                yx1 yx1Var = (yx1) eVar;
-                String str = (String) serializable;
-                Pattern pattern = el.a;
-                if (yx1Var.getParentActivity() != null) {
-                    i01 j = j19.j(yx1Var.getParentActivity(), false, 1, null);
-                    if (z) {
-                        i = 2131752117;
-                    } else {
-                        i = 2131752116;
+                return ((wx1) obj2).v8((TLRPC.MessageEntity) obj);
+            case 1:
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
+                TLRPC.Peer peer = ((qh7) obj).k.from_id;
+                if (inputPeer == null) {
+                    if (peer != null) {
+                        return false;
                     }
-                    j.R = xo6.M0(i, null);
-                    j.S = true;
-                    LinearLayout linearLayout = new LinearLayout(yx1Var.getParentActivity());
-                    linearLayout.setOrientation(1);
-                    TextView textView = new TextView(yx1Var.getParentActivity());
-                    linearLayout.addView(textView, mgf.t(-1, -1, 0, 21, 0, 21, 8));
-                    n9c.X(textView, l8c.A6, null);
-                    textView.setTextSize(1, 16.0f);
-                    textView.setText(cn.W2(xo6.a0("ChatWithAdminMessage", null, 2131752115, str, xo6.s(i3, false))));
-                    TextView textView2 = new TextView(yx1Var.getParentActivity());
-                    textView2.setPadding(cn.M(34.0f), 0, cn.M(34.0f), 0);
-                    textView2.setGravity(17);
-                    textView2.setTextSize(1, 14.0f);
-                    textView2.setTypeface(cn.o());
-                    textView2.setText(xo6.M0(2131748913, null));
-                    n9c.X(textView2, l8c.Bi, null);
-                    int M = cn.M(8.0f);
-                    int i4 = l8c.xi;
-                    int v0 = l8c.v0(null, i4, false);
-                    int i5 = l8c.zi;
-                    int v02 = l8c.v0(null, i5, false);
-                    l4a h0 = l8c.h0(M, M, M, M, v0, v02, v02);
-                    j9c M2 = n9c.M(i4);
-                    j9c M3 = n9c.M(i5);
-                    textView2.setBackground(h0);
-                    n9c.j(textView2, h0, M2, M3, null);
-                    linearLayout.addView(textView2, mgf.t(-1, 48, 0, 16, 12, 16, 8));
-                    j.Q = linearLayout;
-                    j.show();
-                    textView2.setOnClickListener(new mi(j, (byte) 0));
-                    return;
-                }
-                return;
-            default:
-                gq3 gq3Var = (gq3) eVar;
-                ArrayList arrayList = (ArrayList) serializable;
-                String M0 = xo6.M0(2131743353, null);
-                int i6 = l8c.pj;
-                SpannableStringBuilder R2 = cn.R2(M0, i6, 0, new rn3(gq3Var, (byte) 19), null);
-                SpannableString spannableString = new SpannableString(">");
-                pr2 pr2Var = new pr2(2131230879, 0);
-                pr2Var.y = l8c.v0(null, i6, false);
-                pr2Var.L = 0.7f;
-                pr2Var.M = 0.7f;
-                pr2Var.I = cn.M(12.0f);
-                spannableString.setSpan(pr2Var, 0, spannableString.length(), 33);
-                cn.K2(R2, spannableString, ">");
-                d61 b0 = d61.b0(gq3Var);
-                if (z) {
-                    i2 = 2131743354;
+                } else if (peer == null) {
+                    return false;
                 } else {
-                    i2 = 2131743355;
+                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
+                        if (inputPeer.chat_id != peer.chat_id) {
+                            return false;
+                        }
+                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
+                        if (inputPeer.channel_id != peer.channel_id) {
+                            return false;
+                        }
+                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
+                        return false;
+                    }
                 }
-                b0.I(2131623990, xo6.M0(i2, null), R2).j();
-                pq7.v1(i3).U1().f(true, arrayList, new buc((byte) 0));
-                pq7.v1(i3).U1().a();
-                return;
+                return true;
+            case 2:
+                TLObject tLObject = (TLObject) obj2;
+                qh7 qh7Var = (qh7) obj;
+                if (tLObject instanceof TLRPC.User) {
+                    if (qh7Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                        return false;
+                    }
+                } else if (!(tLObject instanceof TLRPC.Chat) || qh7Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                    return false;
+                }
+                return true;
+            default:
+                b95 b95Var = (b95) obj2;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    z = b95Var.U1.disallow_unique_stargifts;
+                } else {
+                    boolean z2 = starGift.limited;
+                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = b95Var.U1;
+                    if (z2) {
+                        if (disallowedGiftsSettings.disallow_limited_stargifts && (!starGift.can_upgrade || disallowedGiftsSettings.disallow_unique_stargifts)) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    z = disallowedGiftsSettings.disallow_unlimited_stargifts;
+                }
+                return !z;
         }
-    }
-
-    public yo1(gq3 gq3Var, boolean z, int i, ArrayList arrayList) {
-        this.d = gq3Var;
-        this.b = z;
-        this.c = i;
-        this.e = arrayList;
     }
 }

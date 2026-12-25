@@ -23,13 +23,13 @@ public final class sf implements Runnable {
                 if (efVar != null) {
                     efVar.dismiss();
                 }
-                m31.u(context, xo6.M0(2131752838, null));
+                k31.u(context, uo6.M0(2131752838, null));
                 return;
             case 1:
                 if (efVar != null) {
                     efVar.dismiss();
                 }
-                m31.u(context, xo6.M0(2131752838, null));
+                k31.u(context, uo6.M0(2131752838, null));
                 return;
             default:
                 if (!((Activity) context).isFinishing()) {
@@ -37,7 +37,7 @@ public final class sf implements Runnable {
                         efVar.dismiss();
                         return;
                     } catch (Exception e) {
-                        tk4.g(e, true);
+                        rk4.g(e, true);
                         return;
                     }
                 }

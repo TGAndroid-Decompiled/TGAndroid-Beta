@@ -1,56 +1,68 @@
 package defpackage;
-public final class wi7 extends gf2 {
-    public int W;
-    public Runnable X;
-    public final aj7 Y;
 
-    public wi7(aj7 aj7Var, ew ewVar, h8c h8cVar) {
-        super(null, ewVar, h8cVar);
-        this.Y = aj7Var;
-        this.W = -1;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
+public final class wi7 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
+
+    public wi7(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            cn.r(runnable);
+    public final CharSequence a(Context context, z6c z6cVar) {
+        int M;
+        int M2;
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && cn.p == this.d) {
+            if (this.b != d7c.u0(i, z6cVar)) {
+                Drawable drawable = this.c;
+                int u0 = d7c.u0(i, z6cVar);
+                this.b = u0;
+                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
+        } else if (context == null) {
+            return null;
+        } else {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+            this.d = cn.p;
+            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+            this.c = mutate;
+            int u02 = d7c.u0(i, z6cVar);
+            this.b = u02;
+            mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+            int i2 = this.g;
+            if (i2 <= 0) {
+                M = this.c.getIntrinsicWidth();
+            } else {
+                M = cn.M(i2);
+            }
+            int i3 = this.h;
+            if (i3 <= 0) {
+                M2 = this.c.getIntrinsicHeight();
+            } else {
+                M2 = cn.M(i3);
+            }
+            int M3 = cn.M(this.i);
+            this.c.setBounds(0, M3, M, M2 + M3);
+            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+            spannableStringBuilder2.setSpan(new yl3(cn.M(2.0f)), 1, 2, 33);
+            this.a = spannableStringBuilder2;
+            return spannableStringBuilder2;
         }
-        vi7 vi7Var = new vi7(this, (byte) 0);
-        this.X = vi7Var;
-        cn.g3(vi7Var);
-        aj7 aj7Var = this.Y;
-        if (aj7Var.c0) {
-            aj7Var.c0 = false;
-            cn.g3(new vi7(this, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void W() {
-        gj7 gj7Var = this.Y.g0;
-        cn.r(gj7Var.H);
-        gj7Var.H.run();
-        if (this.W == -1) {
-            this.W = j38.f(gj7Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            cn.r(runnable);
-            this.X = null;
-        }
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            cn.r(runnable);
-        }
-        vi7 vi7Var = new vi7(this, (byte) 2);
-        this.X = vi7Var;
-        cn.g3(vi7Var);
     }
 }

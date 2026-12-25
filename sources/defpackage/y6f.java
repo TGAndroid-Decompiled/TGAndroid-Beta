@@ -1,35 +1,19 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
 public abstract class y6f {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
+    public static long a(double d) {
+        tjf.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
+        }
+        return doubleToRawLongBits | 4503599627370496L;
+    }
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
         }
-        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
-            Boolean bool2 = b;
-            if (bool2 == null) {
-                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-                b = bool2;
-            }
-            if (bool2.booleanValue()) {
-                if (!vkf.a() || Build.VERSION.SDK_INT >= 30) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+        return false;
     }
 }

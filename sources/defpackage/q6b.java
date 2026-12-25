@@ -1,349 +1,236 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import org.telegram.messenger.Utilities;
-public class q6b extends View {
-    public final jp H;
-    private final Path I;
-    private final Path J;
-    private final Path K;
-    private final Path L;
-    private final Path M;
-    public final io N;
-    public final io O;
-    public float P;
-    public long Q;
-    public float R;
-    public int S;
-    public int T;
-    public final TextPaint U;
-    public int V;
-    public final byte a;
-    public float b;
-    public float c;
-    public float d;
-    public boolean e;
-    public final io f;
-    public kyc h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final Paint x;
-    public final jp y;
+import android.graphics.Matrix;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
+public final class q6b implements p6b {
+    public int a;
+    public int b;
+    public int c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
 
-    public q6b(Context context, int i) {
-        super(context);
-        this.b = 0.0f;
-        this.c = 1.0f;
-        m93 m93Var = m93.h;
-        this.f = new io(this, 0L, 320L, m93Var);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        Paint paint3 = new Paint(1);
-        this.s = paint3;
-        Paint paint4 = new Paint(1);
-        this.w = paint4;
-        Paint paint5 = new Paint(1);
-        this.x = paint5;
-        jp jpVar = new jp(false, true, true);
-        this.y = jpVar;
-        this.I = new Path();
-        this.J = new Path();
-        this.K = new Path();
-        this.L = new Path();
-        this.M = new Path();
-        this.N = new io(this, 0L, 350L, m93Var);
-        this.O = new io(this, 0L, 350L, m93Var);
-        this.U = new TextPaint(1);
-        this.a = i;
-        jpVar.x(cn.o());
-        jpVar.n(0.3f, 40L, m93Var);
-        jpVar.setCallback(this);
-        jpVar.u(-1);
-        Point point = cn.q;
-        jpVar.N = point.x;
-        if (i == 0) {
-            jpVar.w(cn.M(15.0f));
-            this.H = null;
-            paint2.setColor(-1);
-            paint3.setColor(-1);
-            paint4.setColor(-1);
-            paint5.setColor(-1);
-            paint5.setStyle(Paint.Style.STROKE);
-            paint5.setStrokeCap(Paint.Cap.ROUND);
-        } else {
-            jpVar.w(cn.M(14.0f));
-            jpVar.b = 5;
-            jp jpVar2 = new jp(false, true, true);
-            this.H = jpVar2;
-            jpVar2.N = point.x;
-            jpVar2.w(cn.M(14.0f));
-            jpVar2.x(cn.o());
-            jpVar2.n(0.3f, 40L, m93Var);
-            jpVar2.setCallback(this);
-            jpVar2.u(-1);
-            if (i == 1) {
-                jpVar2.t(xo6.M0(2131750609, null), true, true);
-            } else if (i == 2) {
-                jpVar2.t(xo6.M0(2131750610, null), true, true);
-            } else if (i == 3) {
-                jpVar2.t(xo6.M0(2131742297, null), true, true);
-            }
-        }
-        jpVar.t("", true, true);
-        paint.setColor(-1);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.XOR));
-    }
-
-    public final void a(float f) {
-        this.e = true;
-        float f2 = this.b;
-        this.d = (f - f2) / (this.c - f2);
-        d(f);
-    }
-
-    public final void b() {
-        this.b = 0.0f;
-        this.c = 0.9f;
-    }
-
-    public final void c(float f) {
-        float f2 = this.b;
-        float f3 = (f - f2) / (this.c - f2);
-        this.d = f3;
-        this.f.f(true, f3);
-        d(f);
-    }
-
-    public final void d(float f) {
-        long j;
-        String str = Math.round(100.0f * f) + "%";
-        jp jpVar = this.y;
-        if (!TextUtils.equals(jpVar.i, str)) {
-            jpVar.a();
-            if (this.e) {
-                j = 320;
-            } else {
-                j = 40;
-            }
-            jpVar.n(0.3f, j, m93.h);
-            jpVar.t(str, true, true);
-        }
-        if (this.a == 1) {
-            this.n.setColor(nt4.f(f));
-        }
-        invalidate();
+    public q6b(Canvas canvas) {
+        this.e = new BitSet();
+        this.f = new Matrix();
+        this.g = new ArrayList();
+        this.h = new ArrayList();
+        this.d = canvas;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        boolean z;
-        super.dispatchDraw(canvas);
-        canvas.save();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, this.S, this.T);
-        this.I.rewind();
-        Path path = this.I;
-        float f3 = this.R;
-        path.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.I);
-        boolean z2 = false;
-        if (this.e) {
-            f = this.f.f(false, this.d);
-        } else {
-            f = this.d;
-        }
-        float f4 = f;
-        canvas.saveLayerAlpha(0.0f, 0.0f, this.S, this.T, 255, 31);
-        byte b = this.a;
-        jp jpVar = this.y;
-        if (b == 0) {
-            jpVar.setBounds(cn.M(42.0f), -cn.M(1.0f), this.S, this.T - cn.M(1.0f));
-            jpVar.draw(canvas);
-            canvas.drawPath(this.J, this.r);
-            canvas.drawPath(this.K, this.s);
-            float f5 = this.c;
-            float f6 = this.b;
-            float f7 = f5 - f6;
-            if (f7 != 0.0f) {
-                f2 = (f7 * this.d) + f6;
-            } else {
-                f2 = 0.0f;
-            }
-            double d = f2;
-            if (d > 0.25d) {
-                z = true;
-            } else {
-                z = false;
-            }
-            float e = this.N.e(z);
-            canvas.save();
-            canvas.translate((1.0f - e) * (-cn.O(0.33f)), 0.0f);
-            Paint paint = this.w;
-            paint.setAlpha((int) (e * 255.0f));
-            canvas.drawPath(this.L, paint);
-            canvas.restore();
-            if (d > 0.5d) {
-                z2 = true;
-            }
-            float e2 = this.O.e(z2);
-            canvas.save();
-            canvas.translate((1.0f - e2) * (-cn.O(0.66f)), 0.0f);
-            Paint paint2 = this.x;
-            paint2.setAlpha((int) (e2 * 255.0f));
-            canvas.drawPath(this.M, paint2);
-            canvas.restore();
-        } else {
-            int c = (this.S - ((int) jpVar.c())) - cn.M(6.0f);
-            int M = this.T - cn.M(1.0f);
-            jp jpVar2 = this.H;
-            jpVar2.setBounds(cn.M(12.33f), -cn.M(1.0f), c, M);
-            jpVar2.draw(canvas);
-            jpVar.setBounds(this.S - cn.M(111.0f), -cn.M(1.0f), this.S - cn.M(11.0f), this.T - cn.M(1.0f));
-            jpVar.draw(canvas);
-        }
-        canvas.save();
-        canvas.drawRect(0.0f, 0.0f, this.S * f4, this.T, this.n);
-        canvas.restore();
-        canvas.restore();
-        canvas.restore();
+    public final void a(int i, ByteBuffer byteBuffer) {
+        r6b r6bVar = (r6b) this.h;
+        byteBuffer.asShortBuffer().get((short[]) this.e, r6bVar.j * r6bVar.b, i / 2);
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
     @Override
-    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float f;
-        float i;
-        boolean z = false;
-        if (this.S <= 0) {
-            return false;
-        }
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.Q = System.currentTimeMillis();
-            this.e = false;
-        } else if (motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
-            float f2 = this.c;
-            float f3 = this.b;
-            float f4 = 0.0f;
-            if (f2 - f3 != 0.0f) {
-                f = rl4.z(f2, f3, this.d, f3);
-            } else {
-                f = 0.0f;
-            }
-            if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.Q < ViewConfiguration.getTapTimeout()) {
-                this.f.f(true, this.d);
-                i = x / this.S;
-                this.d = i;
-                this.e = true;
-            } else {
-                i = Utilities.i(((x - this.P) / this.S) + this.d, 1.0f, 0.0f);
-                this.d = i;
-                this.e = false;
-                z = true;
-            }
-            float f5 = this.c;
-            float f6 = this.b;
-            if (f5 - f6 != 0.0f) {
-                f4 = rl4.z(f5, f6, i, f6);
-            }
-            if (z) {
-                if ((f4 <= f6 && f > f4) || (f4 >= f5 && f < f4)) {
-                    try {
-                        performHapticFeedback(3, 1);
-                    } catch (Exception unused) {
-                    }
-                } else if (Math.floor(f * 5.0f) != Math.floor(5.0f * f4)) {
-                    cn.b4(this);
-                }
-            }
-            d(f4);
-            kyc kycVar = this.h;
-            if (kycVar != null) {
-                kycVar.a(Float.valueOf(f4));
-            }
-        }
-        this.P = x;
-        return true;
+    public final Object b() {
+        return (short[]) this.e;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        this.R = cn.M(12.0f);
-        TextPaint textPaint = this.U;
-        textPaint.setTextSize(cn.M(16.0f));
-        this.y.w(cn.M(15.0f));
-        int i3 = this.V;
-        byte b = this.a;
-        if (i3 > 0) {
-            this.S = i3;
-            M = cn.M(48.0f);
-            this.T = M;
-        } else if (b == 0) {
-            this.S = (int) Math.min(textPaint.measureText(xo6.M0(2131744170, null)) + cn.M(88.0f), View.MeasureSpec.getSize(i));
-            M = cn.M(48.0f);
-            this.T = M;
-        } else {
-            this.S = cn.M(190.0f);
-            M = cn.M(44.0f);
-            this.T = M;
-        }
-        setMeasuredDimension(this.S, M);
-        if (b == 0) {
-            float M2 = cn.M(25.0f);
-            float f = this.T / 2.0f;
-            this.r.setPathEffect(new CornerPathEffect(cn.O(1.33f)));
-            this.J.rewind();
-            this.J.moveTo(M2 - cn.O(8.66f), f - cn.O(2.9f));
-            this.J.lineTo(M2 - cn.O(3.0f), f - cn.O(2.9f));
-            this.J.lineTo(M2 - cn.O(3.0f), cn.O(2.9f) + f);
-            this.J.lineTo(M2 - cn.O(8.66f), cn.O(2.9f) + f);
-            this.J.close();
-            this.s.setPathEffect(new CornerPathEffect(cn.O(2.66f)));
-            this.K.rewind();
-            this.K.moveTo(M2 - cn.O(7.5f), f);
-            this.K.lineTo(M2, f - cn.O(7.33f));
-            this.K.lineTo(M2, cn.O(7.33f) + f);
-            this.K.close();
-            this.L.rewind();
-            RectF rectF = cn.P;
-            rectF.set((M2 - cn.O(0.33f)) - cn.M(4.33f), f - cn.M(4.33f), (M2 - cn.O(0.33f)) + cn.M(4.33f), cn.M(4.33f) + f);
-            this.L.arcTo(rectF, -60.0f, 120.0f);
-            this.L.close();
-            Paint.Style style = Paint.Style.STROKE;
-            Paint paint = this.x;
-            paint.setStyle(style);
-            paint.setStrokeWidth(cn.M(2.0f));
-            this.M.rewind();
-            rectF.set((M2 - cn.O(0.33f)) - cn.M(8.0f), f - cn.M(8.0f), (M2 - cn.O(0.33f)) + cn.M(8.0f), f + cn.M(8.0f));
-            this.M.arcTo(rectF, -70.0f, 140.0f);
+    public final void c(int i, ByteBuffer byteBuffer) {
+        int i2 = ((r6b) this.h).b;
+        byteBuffer.asShortBuffer().put((short[]) this.f, 0, i * i2);
+        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        for (int i3 = 0; i3 < ((r6b) this.h).b * i2; i3++) {
+            ((short[]) this.e)[i + i3] = 0;
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.y && drawable != this.H && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void e(int i, int i2) {
+        short[] sArr = (short[]) this.e;
+        r6b r6bVar = (r6b) this.h;
+        int i3 = r6bVar.h / i2;
+        int i4 = r6bVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i5; i9++) {
+                i8 += sArr[(i7 * i5) + i6 + i9];
+            }
+            ((short[]) this.d)[i7] = (short) (i8 / i5);
         }
-        return true;
+    }
+
+    @Override
+    public final int f(int i, int i2, int i3) {
+        return s((short[]) this.e, i, i2, i3);
+    }
+
+    @Override
+    public final void flush() {
+        this.c = 0;
+        this.a = 0;
+        this.b = 0;
+    }
+
+    @Override
+    public final void g() {
+        this.c = this.a;
+    }
+
+    @Override
+    public final Object h() {
+        return (short[]) this.f;
+    }
+
+    @Override
+    public final void i(int i) {
+        this.f = r((short[]) this.f, ((r6b) this.h).k, i);
+    }
+
+    @Override
+    public final boolean j() {
+        int i = this.a;
+        if (i != 0 && ((r6b) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            r6b r6bVar = (r6b) this.h;
+            int i3 = r6bVar.b;
+            if (i2 < i3) {
+                short[] sArr = (short[]) this.g;
+                int i4 = (i * i3) + i2;
+                short s = sArr[i4];
+                short s2 = sArr[i4 + i3];
+                int i5 = r6bVar.m;
+                long j3 = (i5 + 1) * j2;
+                long j4 = j3 - (r6bVar.n * j);
+                long j5 = j3 - (i5 * j2);
+                ((short[]) this.f)[(r6bVar.k * i3) + i2] = (short) ((((j5 - j4) * s2) + (s * j4)) / j5);
+                i2++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final Object l() {
+        return (short[]) this.g;
+    }
+
+    @Override
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        short[] sArr = (short[]) this.f;
+        short[] sArr2 = (short[]) this.e;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
+        }
+    }
+
+    @Override
+    public final void n(int i) {
+        this.g = r((short[]) this.g, ((r6b) this.h).l, i);
+    }
+
+    @Override
+    public final int o() {
+        return 2;
+    }
+
+    @Override
+    public final void p(int i) {
+        this.e = r((short[]) this.e, ((r6b) this.h).j, i);
+    }
+
+    @Override
+    public final int q(int i, int i2) {
+        return s((short[]) this.d, 0, i, i2);
+    }
+
+    public final short[] r(short[] sArr, int i, int i2) {
+        int length = sArr.length;
+        int i3 = ((r6b) this.h).b;
+        int i4 = length / i3;
+        if (i + i2 <= i4) {
+            return sArr;
+        }
+        return Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(short[] sArr, int i, int i2, int i3) {
+        int i4 = i * ((r6b) this.h).b;
+        int i5 = 255;
+        int i6 = 1;
+        int i7 = 0;
+        int i8 = 0;
+        while (i2 <= i3) {
+            int i9 = 0;
+            for (int i10 = 0; i10 < i2; i10++) {
+                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+            }
+            if (i9 * i7 < i6 * i2) {
+                i7 = i2;
+                i6 = i9;
+            }
+            if (i9 * i5 > i8 * i2) {
+                i5 = i2;
+                i8 = i9;
+            }
+            i2++;
+        }
+        this.a = i6 / i7;
+        this.b = i8 / i5;
+        return i7;
+    }
+
+    public final void t() {
+        ((Canvas) this.d).restore();
+        ArrayList arrayList = (ArrayList) this.g;
+        ((Matrix) this.f).set((Matrix) pl4.n(1, arrayList));
+        if (((BitSet) this.e).get(arrayList.size())) {
+            this.c--;
+        }
+        this.a--;
+    }
+
+    public final void u(boolean z) {
+        ArrayList arrayList = (ArrayList) this.g;
+        ((BitSet) this.e).set(arrayList.size(), z);
+        if (z) {
+            this.c++;
+        }
+        arrayList.add(new Matrix((Matrix) this.f));
+        this.a++;
+    }
+
+    public q6b(r6b r6bVar) {
+        this.h = r6bVar;
+        int i = r6bVar.h;
+        this.d = new short[i];
+        int i2 = i * r6bVar.b;
+        this.e = new short[i2];
+        this.f = new short[i2];
+        this.g = new short[i2];
     }
 }

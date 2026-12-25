@@ -1,145 +1,97 @@
 package defpackage;
+
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.util.AtomicFile;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.FileOutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 public abstract class xaf {
-    public static boolean a(ye8 ye8Var, dt4 dt4Var, int i, w41 w41Var) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        long C = ye8Var.C();
-        long j = C >>> 16;
-        if (j != i) {
-            return false;
+    public static int a(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
         }
-        if ((j & 1) == 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int i2 = (int) ((C >> 12) & 15);
-        int i3 = (int) ((C >> 8) & 15);
-        int i4 = (int) ((C >> 4) & 15);
-        int i5 = (int) ((C >> 1) & 7);
-        if ((C & 1) == 1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (i4 <= 7) {
-            if (i4 != dt4Var.g - 1) {
-                return false;
-            }
-        } else if (i4 > 10 || dt4Var.g != 2) {
-            return false;
-        }
-        if ((i5 != 0 && i5 != dt4Var.i) || z2) {
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        qac.g(glGetShaderInfoLog);
+        return 0;
+    }
+
+    public static boolean b(int i, AtomicFile atomicFile) {
+        DataInputStream dataInputStream;
+        if (!atomicFile.getBaseFile().isFile()) {
             return false;
         }
         try {
-            long I = ye8Var.I();
-            if (!z) {
-                I *= dt4Var.b;
-            }
-            long j2 = dt4Var.j;
-            if (j2 != 0 && I > j2) {
-                return false;
-            }
-            w41Var.a = I;
-            int b = b(i2, ye8Var);
-            long j3 = dt4Var.j;
-            if (j3 != 0 && I + b < j3) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            if (b == -1) {
-                return false;
-            }
-            if ((!z3 && b < dt4Var.a) || b > dt4Var.b) {
-                return false;
-            }
-            int i6 = dt4Var.e;
-            if (i3 != 0) {
-                if (i3 <= 11) {
-                    if (i3 != dt4Var.f) {
-                        return false;
-                    }
-                } else if (i3 == 12) {
-                    if (ye8Var.A() * 1000 != i6) {
-                        return false;
-                    }
-                } else if (i3 > 14) {
-                    return false;
-                } else {
-                    int H = ye8Var.H();
-                    if (i3 == 14) {
-                        H *= 10;
-                    }
-                    if (H != i6) {
-                        return false;
-                    }
-                }
-            }
-            int A = ye8Var.A();
-            int i7 = ye8Var.b;
-            byte[] bArr = ye8Var.a;
-            int i8 = i7 - 1;
-            int i9 = 0;
-            for (int i10 = ye8Var.b; i10 < i8; i10++) {
-                i9 = ayc.l[i9 ^ (bArr[i10] & 255)];
-            }
-            String str = ayc.a;
-            if (A != i9) {
-                return false;
-            }
-            if (ye8Var.a() != 0) {
-                int j4 = ye8Var.j();
-                if ((j4 & 128) != 0) {
-                    return false;
-                }
-                int i11 = (j4 & 126) >> 1;
-                if ((i11 >= 2 && i11 <= 7) || (i11 >= 13 && i11 <= 31)) {
-                    j3e.f("FlacFrameReader", "Ignoring frame where first subframe has a reserved type: " + i11);
-                    return false;
-                }
-            }
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
+            dataInputStream = new DataInputStream(atomicFile.openRead());
+        } catch (Exception unused) {
         }
+        if (dataInputStream.readInt() == 1145524273) {
+            int readInt = dataInputStream.readInt();
+            int readInt2 = dataInputStream.readInt();
+            if (readInt2 > 0 && readInt2 <= 16777216) {
+                int[] iArr = new int[1];
+                byte[] bArr = new byte[readInt2];
+                dataInputStream.readFully(bArr);
+                if (dataInputStream.read() == -1) {
+                    ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
+                    order.put(bArr).position(0);
+                    do {
+                    } while (GLES20.glGetError() != 0);
+                    GLES30.glProgramBinary(i, readInt, order, readInt2);
+                    int glGetError = GLES20.glGetError();
+                    GLES20.glGetProgramiv(i, 35714, iArr, 0);
+                    if (glGetError == 0 && iArr[0] != 0) {
+                        dataInputStream.close();
+                        return true;
+                    }
+                    dataInputStream.close();
+                    atomicFile.delete();
+                    return false;
+                }
+                throw new IllegalStateException("Invalid binary size");
+            }
+            throw new IllegalStateException("Invalid binary length");
+        }
+        throw new IllegalStateException("Invalid program cache");
     }
 
-    public static int b(int i, ye8 ye8Var) {
-        int i2;
-        int i3;
-        int A;
-        switch (i) {
-            case 1:
-                return 192;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-                i2 = i - 2;
-                i3 = 576;
-                return i3 << i2;
-            case 6:
-                A = ye8Var.A();
-                return A + 1;
-            case 7:
-                A = ye8Var.H();
-                return A + 1;
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-                i2 = i - 8;
-                i3 = 256;
-                return i3 << i2;
-            default:
-                return -1;
+    public static void c(int i, AtomicFile atomicFile) {
+        FileOutputStream fileOutputStream = null;
+        try {
+            int[] iArr = new int[1];
+            int[] iArr2 = new int[1];
+            GLES20.glGetProgramiv(i, 34625, iArr, 0);
+            int i2 = iArr[0];
+            if (i2 > 0 && i2 <= 16777216) {
+                ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
+                GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
+                int i3 = iArr[0];
+                if (i3 > 0) {
+                    byte[] bArr = new byte[i3];
+                    order.position(0);
+                    order.get(bArr);
+                    fileOutputStream = atomicFile.startWrite();
+                    DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
+                    dataOutputStream.writeInt(1145524273);
+                    dataOutputStream.writeInt(iArr2[0]);
+                    dataOutputStream.writeInt(i3);
+                    dataOutputStream.write(bArr);
+                    dataOutputStream.flush();
+                    atomicFile.finishWrite(fileOutputStream);
+                }
+            }
+        } catch (Exception unused) {
+            if (fileOutputStream != null) {
+                atomicFile.failWrite(fileOutputStream);
+            }
         }
     }
 }

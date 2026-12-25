@@ -1,17 +1,76 @@
 package defpackage;
-public final class kxe implements y68 {
-    public static final kxe a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
+import android.content.Context;
+import com.google.mlkit.nl.languageid.IdentifiedLanguage;
+import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+public final class kxe extends qv2 {
+    public ThickLanguageIdentifier d;
+    public final Context e;
+    public final ivd f;
+
+    public kxe(Context context, ivd ivdVar) {
+        super((byte) 1);
+        this.e = context;
+        this.f = ivdVar;
+        ivdVar.getClass();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final void h() {
+        rjf.k(Thread.currentThread().equals(((AtomicReference) ((tq4) this.a).d).get()));
+        if (this.d == null) {
+            this.f.getClass();
+            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
+            this.d = thickLanguageIdentifier;
+            thickLanguageIdentifier.b();
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final void l() {
+        rjf.k(Thread.currentThread().equals(((AtomicReference) ((tq4) this.a).d).get()));
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        if (thickLanguageIdentifier != null) {
+            thickLanguageIdentifier.c();
+            this.d = null;
+        }
+    }
+
+    public final String u(String str) {
+        String str2;
+        if (this.d == null) {
+            h();
+        }
+        if (!str.isEmpty()) {
+            ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+            rjf.h(thickLanguageIdentifier);
+            ArrayList a = thickLanguageIdentifier.a(str);
+            int size = a.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    Object obj = a.get(i);
+                    i++;
+                    IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
+                    if (!"unknown".equals(identifiedLanguage.a)) {
+                        str2 = identifiedLanguage.a;
+                        break;
+                    }
+                } else {
+                    str2 = "";
+                    break;
+                }
+            }
+            if (str2.isEmpty()) {
+                return "und";
+            }
+            if ("iw".equals(str2)) {
+                return "he";
+            }
+            return str2;
+        }
+        return "und";
     }
 }

@@ -1,61 +1,105 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sja extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final rja b;
-    public final boolean[] c;
-    public final boolean d;
-    public final rja e;
-    public final tja f;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class sja extends j11 implements r28 {
+    public final int R1;
+    public final qfb S1;
+    public final HashSet T1;
+    public final bf4 U1;
+    public final FrameLayout V1;
+    public final d81 W1;
+    public d76 X1;
+    public final fb5 Y1;
+    public final fb5 Z1;
+    public jtc a2;
+    public x26 b2;
+    public boolean c2;
+    public int d2;
 
-    public sja(tja tjaVar, boolean z, rja rjaVar, boolean[] zArr, boolean z2, rja rjaVar2) {
-        this.f = tjaVar;
-        this.a = z;
-        this.b = rjaVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = rjaVar2;
+    public sja(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.j91 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sja.<init>(org.telegram.ui.ActionBar.e, long, int, j91):void");
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        rja rjaVar;
-        tja tjaVar = this.f;
-        if6 if6Var = tjaVar.s;
-        boolean z = this.a;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        tjaVar.M = f;
-        cn.a2(tjaVar.c, tjaVar.d, f, tjaVar.e);
-        if6Var.invalidate();
-        if (!z) {
-            tjaVar.w.setAlpha(tjaVar.M);
-        }
-        if (tjaVar.M < 0.5f && !z && (rjaVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                rjaVar.run();
+    public final tn9 C0(un9 un9Var) {
+        jtc jtcVar = new jtc(un9Var, getContext(), this.a, 0, false, new my8(this, (byte) 20), this.K0);
+        this.a2 = jtcVar;
+        jtcVar.r = false;
+        return jtcVar;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        return uo6.M0(2131750127, null);
+    }
+
+    public final void U0() {
+        this.m1.setPadding(cn.M(9.0f) + this.b2.a + this.v0, 0, cn.M(9.0f) + this.b2.c + this.v0, this.b2.d);
+        x26 x26Var = this.b2;
+        int i = x26Var.a;
+        int i2 = this.v0;
+        int i3 = x26Var.d;
+        this.V1.setPadding(i + i2, 0, x26Var.c + i2, i3);
+    }
+
+    @Override
+    public final ipd V(ipd ipdVar) {
+        this.b2 = cn.J0(ipdVar, false);
+        U0();
+        return ipd.b;
+    }
+
+    public final boolean V0() {
+        un9 un9Var = this.m1;
+        if (un9Var != null && un9Var.K) {
+            for (int i = 0; i < un9Var.getChildCount(); i++) {
+                if (un9Var.getChildAt(i) instanceof nt4) {
+                    return true;
+                }
             }
         }
-        if (!z) {
-            if (this.d) {
-                tjaVar.a.b = false;
-                tjaVar.T.l0.invalidate();
+        return false;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        jtc jtcVar;
+        if (i == v28.M3 && (jtcVar = this.a2) != null) {
+            jtcVar.O(true);
+            if (V0()) {
+                this.S1.a();
             }
-            j38.e().k(j38.m1, 4);
         }
-        tjaVar.O = null;
-        if6Var.invalidate();
-        rja rjaVar2 = this.e;
-        if (rjaVar2 != null) {
-            rjaVar2.run();
+    }
+
+    @Override
+    public final void dismiss() {
+        v28.f(this.a).n(this, v28.M3);
+        super.dismiss();
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            fb5 fb5Var = this.Y1;
+            if (fb5Var != null) {
+                fb5Var.a(d7c.u0(d7c.X5, this.K0));
+            }
+            fb5 fb5Var2 = this.Z1;
+            if (fb5Var2 != null) {
+                fb5Var2.a(d7c.u0(d7c.U6, this.K0));
+            }
+            int u0 = d7c.u0(d7c.U6, this.K0);
+            if (this.c2 && u0 == this.d2) {
+                return;
+            }
+            this.c2 = true;
+            this.d2 = u0;
+            o0(u0);
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 }

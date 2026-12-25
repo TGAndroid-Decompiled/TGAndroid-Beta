@@ -1,68 +1,25 @@
 package defpackage;
+public final class a16 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-import java.util.Iterator;
-import java.util.ListIterator;
-public final class a16 extends b16 {
-    public final transient int c;
-    public final transient int d;
-    public final b16 e;
-
-    public a16(b16 b16Var, int i, int i2) {
-        this.e = b16Var;
-        this.c = i;
-        this.d = i2;
+    public a16(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final Object get(int i) {
-        alf.j(i, this.d);
-        return this.e.get(i + this.c);
-    }
-
-    @Override
-    public final Object[] h() {
-        return this.e.h();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int k() {
-        return this.e.l() + this.c + this.d;
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l() + this.c;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
-    }
-
-    @Override
-    public final b16 subList(int i, int i2) {
-        alf.n(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return listIterator(i);
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

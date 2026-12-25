@@ -1,71 +1,121 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-public class v6c extends y6c {
-    public final wqb p0;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
+public abstract class v6c {
+    public static final int a = d7c.X5;
+    public static float[] b;
 
-    public v6c(wqb wqbVar, cb3 cb3Var) {
-        this.p0 = wqbVar;
-        this.g0 = cb3Var;
-    }
-
-    public final void V(Canvas canvas) {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        int u0 = l8c.u0(l8c.xe, this.g0);
-        this.o.setColor(u0);
-        this.p.setColor(u0);
-        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
-    }
-
-    @Override
-    public final void h(int i, tn2 tn2Var, boolean z) {
-        tn2Var.d = this.p0.getStaticTextLayout();
-        tn2Var.b = 0.0f;
-        tn2Var.c = 0.0f;
-        tn2Var.a = 0;
-    }
-
-    @Override
-    public final int j(int i, int i2, int i3, int i4, t6c t6cVar, boolean z) {
-        u6c u6cVar = (u6c) t6cVar;
-        if (i2 < 0) {
-            i2 = 1;
+    public static float[] a(float... fArr) {
+        if (fArr.length == 0) {
+            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
         }
-        Layout staticTextLayout = u6cVar.getStaticTextLayout();
-        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
-            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        return fArr.length == 1 ? new float[]{cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0])} : fArr.length == 2 ? new float[]{cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[1]), cn.M(fArr[1]), cn.M(fArr[1]), cn.M(fArr[1])} : fArr.length == 3 ? new float[]{cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[1]), cn.M(fArr[1]), cn.M(fArr[2]), cn.M(fArr[2]), cn.M(fArr[2]), cn.M(fArr[2])} : fArr.length < 8 ? new float[]{cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[1]), cn.M(fArr[1]), cn.M(fArr[2]), cn.M(fArr[2]), cn.M(fArr[3]), cn.M(fArr[3])} : new float[]{cn.M(fArr[0]), cn.M(fArr[1]), cn.M(fArr[2]), cn.M(fArr[3]), cn.M(fArr[4]), cn.M(fArr[5]), cn.M(fArr[6]), cn.M(fArr[7])};
+    }
+
+    public static int b(int i) {
+        float f;
+        float f2;
+        float f3;
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
         }
-        tn2 tn2Var = this.a0;
-        Layout layout = (Layout) tn2Var.d;
-        if (layout != null) {
-            int i5 = (int) (i - tn2Var.c);
-            int i6 = 0;
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f4 = fArr2[1];
+        if (f4 > 0.01f) {
+            if (d7c.I.o()) {
+                f2 = 0.25f;
+            } else {
+                f2 = -0.25f;
+            }
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f4 + f2));
+            float[] fArr3 = b;
+            float f5 = fArr3[2];
+            if (d7c.I.o()) {
+                f3 = 0.05f;
+            } else {
+                f3 = -0.05f;
+            }
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, f5 + f3));
+        } else {
+            float f6 = fArr2[2];
+            if (d7c.I.o()) {
+                f = 0.1f;
+            } else {
+                f = -0.1f;
+            }
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, f6 + f));
+        }
+        return Color.HSVToColor(127, b);
+    }
+
+    public static k3a c(rs5 rs5Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        rs5 rs5Var2 = new rs5();
+        if (rs5.c == null) {
+            Paint paint = new Paint(1);
+            rs5.c = paint;
+            paint.setColor(-1);
+        }
+        rs5Var2.b = rs5.c;
+        return new RippleDrawable(colorStateList, rs5Var, rs5Var2);
+    }
+
+    public static k3a d(int i, int i2, float... fArr) {
+        ShapeDrawable shapeDrawable;
+        ShapeDrawable shapeDrawable2;
+        if (i != 0) {
+            int i3 = 0;
             while (true) {
-                if (i6 < layout.getLineCount()) {
-                    if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                if (i3 < Math.min(8, fArr.length)) {
+                    if (fArr[i3] > 0.0f) {
+                        ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                        shapeDrawable3.getPaint().setColor(i);
+                        shapeDrawable = shapeDrawable3;
                         break;
                     }
-                    i6++;
+                    i3++;
                 } else {
-                    i6 = -1;
+                    shapeDrawable = new ColorDrawable(i);
                     break;
                 }
             }
-            if (i6 >= 0) {
-                try {
-                    return tn2Var.a + layout.getOffsetForHorizontal(i6, i5);
-                } catch (Exception e) {
-                    tk4.g(e, true);
+        } else {
+            shapeDrawable = null;
+        }
+        int i4 = 0;
+        while (true) {
+            if (i4 < Math.min(8, fArr.length)) {
+                if (fArr[i4] > 0.0f) {
+                    shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(-1);
+                    break;
                 }
+                i4++;
+            } else {
+                shapeDrawable2 = new ShapeDrawable(new RectShape());
+                shapeDrawable2.getPaint().setColor(-1);
+                break;
             }
         }
-        return -1;
+        return new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), shapeDrawable, shapeDrawable2);
     }
 
-    @Override
-    public final int l() {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
+    public static k3a e(int i, float... fArr) {
+        return d(i, b(i), fArr);
+    }
+
+    public static k3a f(int i, float... fArr) {
+        return e(d7c.v0(null, i, false), fArr);
     }
 }

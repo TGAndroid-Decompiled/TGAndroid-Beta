@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class p5g {
+public interface p5g {
+    void a(tz tzVar);
 }

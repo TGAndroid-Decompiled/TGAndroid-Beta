@@ -1,44 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
-public final class ig7 extends yk6 implements tf7 {
-    public static final Method X;
-    public n4a W;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class ig7 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public dg2 m;
 
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                X = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
+    public final void a() {
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        float f = bounds.left - centerX;
+        float f2 = bounds.top - centerY;
+        this.g = (float) Math.ceil(Math.sqrt(pl4.z(i2, centerY, f2, f * (i - centerX))));
+    }
+
+    public final float b() {
+        float f = this.d;
+        if (f > 0.0f && f < 1.0f) {
+            if (this.e) {
+                return k93.h.getInterpolation(f);
             }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
+            return 1.0f - k93.h.getInterpolation(1.0f - f);
         }
+        return f;
     }
 
     @Override
-    public final void G(qf7 qf7Var, uf7 uf7Var) {
-        n4a n4aVar = this.W;
-        if (n4aVar != null) {
-            n4aVar.G(qf7Var, uf7Var);
-        }
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig7.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void i(qf7 qf7Var, uf7 uf7Var) {
-        n4a n4aVar = this.W;
-        if (n4aVar != null) {
-            n4aVar.i(qf7Var, uf7Var);
-        }
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final ry3 p(Context context, boolean z) {
-        hg7 hg7Var = new hg7(context, z);
-        hg7Var.setHoverListener(this);
-        return hg7Var;
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

@@ -1,37 +1,28 @@
 package defpackage;
+public final class mpa implements t41 {
+    public final u51 a;
+    public final opa b;
 
-import org.telegram.tgnet.TLRPC;
-public final class mpa implements Runnable {
-    public final byte a;
-    public final eqa b;
-    public final TLRPC.Updates c;
-    public final TLRPC.Message d;
-    public final boolean e;
-
-    public mpa(eqa eqaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = eqaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+    public mpa(opa opaVar, u51 u51Var) {
+        this.b = opaVar;
+        this.a = u51Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                eqaVar.getMessagesController().d4(updates, false);
-                cn.g3(new ioa(eqaVar, message, z, (byte) 1));
-                return;
-            default:
-                eqaVar.getMessagesController().d4(updates, false);
-                cn.g3(new ioa(eqaVar, message, z, (byte) 0));
-                return;
-        }
+    public final void a() {
+        this.b.H.add(this.a);
+    }
+
+    @Override
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void d(u51 u51Var) {
     }
 }

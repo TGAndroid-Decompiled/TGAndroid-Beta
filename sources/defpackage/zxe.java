@@ -1,12 +1,26 @@
 package defpackage;
+public final class zxe extends bve {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-import java.nio.charset.Charset;
-public abstract class zxe {
-    public static final Object a;
+    public zxe(int i, int i2, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
+    }
 
-    static {
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        a = new Object();
+    @Override
+    public final Object get(int i) {
+        ptf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

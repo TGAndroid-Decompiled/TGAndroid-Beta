@@ -1,56 +1,57 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayDeque;
-public final class yxf {
-    public final byte a;
-    public final f67 b;
-
-    public yxf(f67 f67Var, byte b) {
-        this.a = b;
-        this.b = f67Var;
-    }
-
-    public final void a(vv9 vv9Var) {
-        byte b = this.a;
-        f67 f67Var = this.b;
-        o5e o5eVar = (o5e) vv9Var;
-        switch (b) {
-            case 0:
-                Status a = o5eVar.a();
-                int i = a.a;
-                if (i != 0) {
-                    sr6 sr6Var = (sr6) f67Var.b;
-                    String str = a.b;
-                    Log.w(sr6Var.a, sr6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + str, new Object[0]));
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class yxf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String n = jz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
+                    j = y50.j("<", n, " threw ", e.getClass().getName(), ">");
                 }
-                f67Var.l = null;
-                if (!((ArrayDeque) f67Var.h).isEmpty()) {
-                    rq9 rq9Var = (rq9) f67Var.i;
-                    z34 z34Var = (z34) f67Var.j;
-                    rq9Var.removeCallbacks(z34Var);
-                    rq9Var.postDelayed(z34Var, 500L);
-                    return;
-                }
-                return;
-            default:
-                Status a2 = o5eVar.a();
-                int i2 = a2.a;
-                if (i2 != 0) {
-                    sr6 sr6Var2 = (sr6) f67Var.b;
-                    String str2 = a2.b;
-                    Log.w(sr6Var2.a, sr6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + str2, new Object[0]));
-                }
-                f67Var.k = null;
-                if (!((ArrayDeque) f67Var.h).isEmpty()) {
-                    rq9 rq9Var2 = (rq9) f67Var.i;
-                    z34 z34Var2 = (z34) f67Var.j;
-                    rq9Var2.removeCallbacks(z34Var2);
-                    rq9Var2.postDelayed(z34Var2, 500L);
-                    return;
-                }
-                return;
+            }
+            objArr[i2] = j;
+            i2++;
         }
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 }

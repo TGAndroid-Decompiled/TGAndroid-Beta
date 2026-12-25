@@ -1,235 +1,414 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
-public final class plb extends li0 {
-    public final byte[] a;
-    public long b;
-    public final long[][] c;
-    public final long[][] d;
-    public final int[][] e;
-    public final int[][] f;
-    public final long[] h;
-    public final int[] n;
-    public final RandomAccessFile r;
-    public final t06 s;
-    public final l3b w;
-    public static final pv3 x = new pv3("statsSaveQueue");
-    public static final kg4 y = new kg4((byte) 2);
-    public static volatile plb[] H = new plb[4];
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgressView;
+public class plb extends FrameLayout implements r28 {
+    public final l2b H;
+    public boolean I;
+    public int J;
+    public int K;
+    public ValueAnimator L;
+    public float M;
+    public boolean N;
+    public final r7c a;
+    public final yg0 b;
+    public final RadialProgressView c;
+    public final f8b d;
+    public final tj6 e;
+    public final d81 f;
+    public boolean h;
+    public final z6c n;
+    public int r;
+    public final View s;
+    public int w;
+    public final int x;
+    public boolean y;
 
-    public plb(int i) {
-        super(i);
-        SharedPreferences sharedPreferences;
-        RandomAccessFile randomAccessFile;
-        byte[] bArr;
-        this.a = new byte[8];
-        Class cls = Long.TYPE;
-        this.c = (long[][]) Array.newInstance(cls, 3, 8);
-        this.d = (long[][]) Array.newInstance(cls, 3, 8);
-        Class cls2 = Integer.TYPE;
-        this.e = (int[][]) Array.newInstance(cls2, 3, 8);
-        this.f = (int[][]) Array.newInstance(cls2, 3, 8);
-        this.h = new long[3];
-        this.n = new int[3];
-        this.s = new t06(32);
-        this.w = new l3b(this, (byte) 3);
-        File h = a.h();
-        if (i != 0) {
-            h = new File(a.h(), rl4.p(i, "account", "/"));
-            h.mkdirs();
+    public plb(Context context, View view, int i, z6c z6cVar) {
+        super(context);
+        this.x = yuc.w0;
+        this.H = new l2b(this, (byte) 4);
+        this.K = d7c.W6;
+        this.n = z6cVar;
+        this.s = view;
+        this.r = i;
+        r7c r7cVar = new r7c((byte) 20, context, this);
+        this.a = r7cVar;
+        r7cVar.setOrientation(1);
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.setOnClickListener(new usa(this, (byte) 16));
+        f8b f8bVar = new f8b(context);
+        this.d = f8bVar;
+        f8bVar.setTypeface(cn.o());
+        int i2 = d7c.A6;
+        f8bVar.setTag(Integer.valueOf(i2));
+        f8c.X(f8bVar, i2, z6cVar);
+        f8bVar.setTextSize(1, 20.0f);
+        f8bVar.setGravity(17);
+        tj6 tj6Var = new tj6(context, null);
+        this.e = tj6Var;
+        int i3 = d7c.s6;
+        tj6Var.setTag(Integer.valueOf(i3));
+        f8c.X(tj6Var, i3, z6cVar);
+        f8c.G(tj6Var, d7c.D6, z6cVar);
+        tj6Var.setTextSize(1, 14.0f);
+        tj6Var.setGravity(17);
+        d81 g = bxb.g(24, z6cVar, context, true);
+        this.f = g;
+        g.setVisibility(8);
+        r7cVar.addView(yg0Var, eff.r(117, 117, 1));
+        r7cVar.addView(f8bVar, eff.t(-2, -2, 1, 0, 12, 0, 0));
+        r7cVar.addView(tj6Var, eff.t(-2, -2, 1, 0, 8, 0, 0));
+        r7cVar.addView(g, eff.t(-1, 48, 1, 28, 16, 28, 0));
+        addView(r7cVar, eff.d(-2, -2.0f, 17, 46.0f, 0.0f, 46.0f, 30.0f));
+        if (view == null) {
+            RadialProgressView radialProgressView = new RadialProgressView(context, z6cVar);
+            this.c = radialProgressView;
+            radialProgressView.setAlpha(0.0f);
+            radialProgressView.setScaleY(0.5f);
+            radialProgressView.setScaleX(0.5f);
+            addView(radialProgressView, eff.e(-2, -2, 17));
         }
-        try {
-            RandomAccessFile randomAccessFile2 = new RandomAccessFile(new File(h, "stats2.dat"), "rw");
-            this.r = randomAccessFile2;
-            if (randomAccessFile2.length() > 0) {
-                boolean z = false;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    int i3 = 0;
-                    while (true) {
-                        randomAccessFile = this.r;
-                        bArr = this.a;
-                        if (i3 >= 7) {
-                            break;
-                        }
-                        randomAccessFile.readFully(bArr, 0, 8);
-                        this.c[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 8);
-                        this.d[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.e[i2][i3] = a(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.f[i2][i3] = a(this.a);
-                        i3++;
-                    }
-                    randomAccessFile.readFully(bArr, 0, 4);
-                    this.n[i2] = a(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.h[i2] = b(this.a);
-                    long[] jArr = this.h;
-                    if (jArr[i2] == 0) {
-                        jArr[i2] = System.currentTimeMillis();
-                        z = true;
-                    }
-                }
-                for (int i4 = 0; i4 < 3; i4++) {
-                    this.r.readFully(this.a, 0, 8);
-                    this.c[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.d[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.e[i4][7] = a(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.f[i4][7] = a(this.a);
-                }
-                if (z) {
-                    m();
+    }
+
+    public void a() {
+        invalidate();
+    }
+
+    public final void b(int i, boolean z) {
+        if (this.w != i) {
+            int i2 = 0;
+            if (getVisibility() != 0) {
+                z = false;
+            }
+            this.w = i;
+            int i3 = -(i >> 1);
+            if (i > 0) {
+                i2 = cn.M(20.0f);
+            }
+            float f = i3 + i2;
+            RadialProgressView radialProgressView = this.c;
+            r7c r7cVar = this.a;
+            if (z) {
+                ViewPropertyAnimator translationY = r7cVar.animate().translationY(f);
+                k93 k93Var = k93.f;
+                translationY.setInterpolator(k93Var).setDuration(250L);
+                if (radialProgressView != null) {
+                    radialProgressView.animate().translationY(f).setInterpolator(k93Var).setDuration(250L);
                     return;
                 }
                 return;
             }
-        } catch (Exception unused) {
+            r7cVar.setTranslationY(f);
+            if (radialProgressView != null) {
+                radialProgressView.setTranslationY(f);
+            }
         }
+    }
+
+    public final void c() {
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
+        int i;
+        String str;
+        int i2 = this.r;
+        yg0 yg0Var = this.b;
+        if (i2 != 0) {
+            boolean z = true;
+            if (i2 != 1) {
+                TLRPC.Document document = null;
+                int i3 = this.x;
+                if (i2 == 16) {
+                    tL_messages_stickerSet = null;
+                    document = i57.e0(i3).W("👍");
+                } else {
+                    TLRPC.TL_messages_stickerSet r0 = i57.e0(i3).r0("tg_placeholders_android");
+                    if (r0 == null) {
+                        r0 = i57.e0(i3).p0("tg_placeholders_android");
+                    }
+                    if (r0 != null && (i = this.r) >= 0 && i < r0.documents.size()) {
+                        document = r0.documents.get(this.r);
+                    }
+                    tL_messages_stickerSet = r0;
+                }
+                if (!ml6.e(3)) {
+                    str = "130_130_firstframe";
+                } else {
+                    str = "130_130";
+                }
+                String str2 = str;
+                if (document != null) {
+                    jzb d = fw3.d(document.thumbs, this.K, 0.2f, false);
+                    if (d != null) {
+                        d.d = 512;
+                        d.e = 512;
+                    }
+                    this.b.o(tz5.b(document), str2, "tgs", d, tL_messages_stickerSet);
+                    int i4 = this.r;
+                    if (i4 != 9 && i4 != 0) {
+                        yg0Var.getImageReceiver().L(2);
+                        return;
+                    } else {
+                        yg0Var.getImageReceiver().L(1);
+                        return;
+                    }
+                }
+                i57 e0 = i57.e0(i3);
+                if (tL_messages_stickerSet != null) {
+                    z = false;
+                }
+                e0.f1("tg_placeholders_android", false, z);
+                yg0Var.getImageReceiver().f();
+                return;
+            }
+        }
+        yg0Var.setImageDrawable(new vi9(2131624332, cn.M(130.0f), cn.M(130.0f)));
+    }
+
+    public final void d(int i, boolean z) {
+        boolean z2;
+        float f;
+        float f2;
         if (i == 0) {
-            sharedPreferences = a.b.getSharedPreferences("stats", 0);
+            z2 = true;
         } else {
-            sharedPreferences = a.b.getSharedPreferences("stats" + i, 0);
+            z2 = false;
         }
-        boolean z2 = false;
-        for (int i5 = 0; i5 < 3; i5++) {
-            this.n[i5] = sharedPreferences.getInt("callsTotalTime" + i5, 0);
-            this.h[i5] = sharedPreferences.getLong("resetStatsDate" + i5, 0L);
-            for (int i6 = 0; i6 < 8; i6++) {
-                this.c[i5][i6] = sharedPreferences.getLong(y50.h(i5, i6, "sentBytes", "_"), 0L);
-                this.d[i5][i6] = sharedPreferences.getLong(y50.h(i5, i6, "receivedBytes", "_"), 0L);
-                this.e[i5][i6] = sharedPreferences.getInt(y50.h(i5, i6, "sentItems", "_"), 0);
-                this.f[i5][i6] = sharedPreferences.getInt(y50.h(i5, i6, "receivedItems", "_"), 0);
+        if (this.N != z2) {
+            this.N = z2;
+            setEnabled(z2);
+            ValueAnimator valueAnimator = this.L;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.L = null;
             }
-            long[] jArr2 = this.h;
-            if (jArr2[i5] == 0) {
-                jArr2[i5] = System.currentTimeMillis();
-                z2 = true;
+            if (!z) {
+                if (z2) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = 0.0f;
+                }
+                this.M = f2;
+                a();
+            } else {
+                float f3 = this.M;
+                if (z2) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f);
+                this.L = ofFloat;
+                ofFloat.setDuration(480L);
+                this.L.setInterpolator(k93.h);
+                this.L.addUpdateListener(new nfa(this, (byte) 25));
+                this.L.start();
             }
         }
-        if (z2) {
-            m();
+        int visibility = getVisibility();
+        yg0 yg0Var = this.b;
+        RadialProgressView radialProgressView = this.c;
+        r7c r7cVar = this.a;
+        View view = this.s;
+        if (visibility != i && i == 0) {
+            if (this.h) {
+                r7cVar.animate().alpha(0.0f).scaleY(0.8f).scaleX(0.8f).setDuration(150L).start();
+                view.animate().setListener(null).cancel();
+                view.setVisibility(0);
+                view.setAlpha(1.0f);
+            } else {
+                r7cVar.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(150L).start();
+                if (view != null) {
+                    view.animate().setListener(null).cancel();
+                    view.animate().setListener(new olb(this, (byte) 0)).alpha(0.0f).setDuration(150L).start();
+                } else {
+                    radialProgressView.animate().alpha(0.0f).scaleY(0.5f).scaleX(0.5f).setDuration(150L).start();
+                }
+                yg0Var.getImageReceiver().v0(false);
+            }
+        }
+        super.setVisibility(i);
+        if (getVisibility() == 0) {
+            c();
+            return;
+        }
+        this.J = 0;
+        r7cVar.setAlpha(0.0f);
+        r7cVar.setScaleX(0.8f);
+        r7cVar.setScaleY(0.8f);
+        if (view != null) {
+            view.animate().setListener(null).cancel();
+            view.animate().setListener(new olb(this, (byte) 1)).alpha(0.0f).setDuration(150L).start();
+        } else {
+            radialProgressView.setAlpha(0.0f);
+            radialProgressView.setScaleX(0.5f);
+            radialProgressView.setScaleY(0.5f);
+        }
+        yg0Var.getImageReceiver().w0();
+        yg0Var.getImageReceiver().f();
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v28.A0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
+            c();
         }
     }
 
-    public static int a(byte[] bArr) {
-        return (bArr[0] << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
-    }
-
-    public static long b(byte[] bArr) {
-        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
-    }
-
-    public static plb c(int i) {
-        plb plbVar;
-        plb plbVar2 = H[i];
-        if (plbVar2 == null) {
-            synchronized (plb.class) {
-                plbVar = H[i];
-                if (plbVar == null) {
-                    plb[] plbVarArr = H;
-                    plb plbVar3 = new plb(i);
-                    plbVarArr[i] = plbVar3;
-                    plbVar = plbVar3;
+    public void e(boolean z, boolean z2) {
+        if (this.h != z) {
+            this.h = z;
+            if (getVisibility() == 0) {
+                RadialProgressView radialProgressView = this.c;
+                View view = this.s;
+                r7c r7cVar = this.a;
+                if (z2) {
+                    if (z) {
+                        r7cVar.animate().alpha(0.0f).scaleY(0.8f).scaleX(0.8f).setDuration(150L).start();
+                        this.H.run();
+                        return;
+                    }
+                    r7cVar.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(150L).start();
+                    if (view != null) {
+                        view.animate().setListener(null).cancel();
+                        view.animate().setListener(new olb(this, (byte) 2)).alpha(0.0f).setDuration(150L).start();
+                    } else {
+                        radialProgressView.animate().alpha(0.0f).scaleY(0.5f).scaleX(0.5f).setDuration(150L).start();
+                    }
+                    this.b.getImageReceiver().v0(false);
+                } else if (z) {
+                    r7cVar.animate().cancel();
+                    r7cVar.setAlpha(0.0f);
+                    r7cVar.setScaleX(0.8f);
+                    r7cVar.setScaleY(0.8f);
+                    if (view != null) {
+                        view.animate().setListener(null).cancel();
+                        view.setAlpha(1.0f);
+                        view.setVisibility(0);
+                        return;
+                    }
+                    radialProgressView.setAlpha(1.0f);
+                    radialProgressView.setScaleX(1.0f);
+                    radialProgressView.setScaleY(1.0f);
+                } else {
+                    r7cVar.animate().cancel();
+                    r7cVar.setAlpha(1.0f);
+                    r7cVar.setScaleX(1.0f);
+                    r7cVar.setScaleY(1.0f);
+                    if (view != null) {
+                        view.animate().setListener(null).cancel();
+                        view.setVisibility(8);
+                        return;
+                    }
+                    radialProgressView.setAlpha(0.0f);
+                    radialProgressView.setScaleX(0.5f);
+                    radialProgressView.setScaleY(0.5f);
                 }
             }
-            return plbVar;
         }
-        return plbVar2;
     }
 
-    public final long d(int i, int i2) {
-        long[][] jArr = this.d;
-        if (i2 == 1) {
-            long[] jArr2 = jArr[i];
-            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+    public float getVisibilityFactor() {
+        return this.M;
+    }
+
+    @Override
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (getVisibility() == 0) {
+            c();
         }
-        return jArr[i][i2];
+        v28.f(this.x).b(this, v28.A0);
     }
 
-    public final long e(int i, int i2) {
-        long[][] jArr = this.c;
-        if (i2 == 1) {
-            long[] jArr2 = jArr[i];
-            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        v28.f(this.x).n(this, v28.A0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        if ((this.I || this.y) && (i5 = this.J) > 0 && i5 != getMeasuredHeight()) {
+            float measuredHeight = (this.J - getMeasuredHeight()) / 2.0f;
+            r7c r7cVar = this.a;
+            r7cVar.setTranslationY(r7cVar.getTranslationY() + measuredHeight);
+            if (!this.y) {
+                r7cVar.animate().translationY(0.0f).setInterpolator(k93.f).setDuration(250L);
+            }
+            RadialProgressView radialProgressView = this.c;
+            if (radialProgressView != null) {
+                radialProgressView.setTranslationY(radialProgressView.getTranslationY() + measuredHeight);
+                if (!this.y) {
+                    radialProgressView.animate().translationY(0.0f).setInterpolator(k93.f).setDuration(250L);
+                }
+            }
         }
-        return jArr[i][i2];
+        this.J = getMeasuredHeight();
     }
 
-    public final void f(int i, int i2, long j) {
-        long[] jArr = this.d[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
+    public void setAnimateLayoutChange(boolean z) {
+        this.I = z;
     }
 
-    public final void g(int i, int i2, int i3) {
-        int[] iArr = this.f[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final void h(int i, int i2, long j) {
-        long[] jArr = this.c[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
-    }
-
-    public final void i(int i, int i2, int i3) {
-        int[] iArr = this.e[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final byte[] j(int i) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (i >>> 24);
-        bArr[1] = (byte) (i >>> 16);
-        bArr[2] = (byte) (i >>> 8);
-        bArr[3] = (byte) i;
-        return bArr;
-    }
-
-    public final byte[] k(long j) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (j >>> 56);
-        bArr[1] = (byte) (j >>> 48);
-        bArr[2] = (byte) (j >>> 40);
-        bArr[3] = (byte) (j >>> 32);
-        bArr[4] = (byte) (j >>> 24);
-        bArr[5] = (byte) (j >>> 16);
-        bArr[6] = (byte) (j >>> 8);
-        bArr[7] = (byte) j;
-        return bArr;
-    }
-
-    public final void l(int i) {
-        this.h[i] = System.currentTimeMillis();
-        for (int i2 = 0; i2 < 8; i2++) {
-            this.c[i][i2] = 0;
-            this.d[i][i2] = 0;
-            this.e[i][i2] = 0;
-            this.f[i][i2] = 0;
+    public void setPreventMoving(boolean z) {
+        this.y = z;
+        if (!z) {
+            this.a.setTranslationY(0.0f);
+            RadialProgressView radialProgressView = this.c;
+            if (radialProgressView != null) {
+                radialProgressView.setTranslationY(0.0f);
+            }
         }
-        this.n[i] = 0;
-        m();
     }
 
-    public final void m() {
-        long currentTimeMillis = System.currentTimeMillis();
-        kg4 kg4Var = y;
-        if (Math.abs(currentTimeMillis - ((Long) kg4Var.get()).longValue()) >= 2000) {
-            kg4Var.set(Long.valueOf(currentTimeMillis));
-            pv3 pv3Var = x;
-            l3b l3bVar = this.w;
-            pv3Var.a(l3bVar);
-            pv3Var.b(l3bVar);
+    public void setStickerType(int i) {
+        if (this.r != i) {
+            this.r = i;
+            c();
         }
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        int i = 0;
+        for (int i2 = 0; i2 < charSequence.length(); i2++) {
+            if (Character.isWhitespace(charSequence.charAt(i2))) {
+                i++;
+            }
+        }
+        if (i > 4 && charSequence.length() > 20) {
+            int length = charSequence.length() >> 1;
+            int i3 = 0;
+            int i4 = -1;
+            for (int i5 = 0; i5 < charSequence.length(); i5++) {
+                if (Character.isWhitespace(charSequence.charAt(i5))) {
+                    int abs = Math.abs(length - i5);
+                    if (i4 == -1 || abs < i3) {
+                        i4 = i5;
+                        i3 = abs;
+                    }
+                }
+            }
+            if (i4 > 0) {
+                charSequence = ((Object) charSequence.subSequence(0, i4)) + "\n" + ((Object) charSequence.subSequence(i4 + 1, charSequence.length()));
+            }
+        }
+        this.e.setText(charSequence);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        d(i, true);
+    }
+
+    public plb(Context context) {
+        this(context, null, 1, null);
     }
 }

@@ -1,6 +1,12 @@
 package defpackage;
-public abstract class fg6 {
-    public abstract void a(mg6 mg6Var);
 
-    public abstract void b(mg6 mg6Var);
+import android.app.Activity;
+import android.os.Bundle;
+public final class fg6 extends q94 {
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        int i = js9.b;
+        hs9.b(activity);
+    }
 }

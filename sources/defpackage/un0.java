@@ -1,142 +1,113 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class un0 extends Drawable {
-    public final byte a;
-    public final Drawable b;
-    public int c;
-    public int d;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public abstract class un0 {
+    public static final Matrix a = new Matrix();
+    public static final RectF b = new RectF();
+    public static final RectF c = new RectF();
+    public static final ArrayList d = new ArrayList();
+    public static final Matrix e = new Matrix();
+    public static int f;
 
-    public un0() {
-        this.a = (byte) 1;
-        this.d = 255;
-        this.b = y50.e(a.b, 2131232728);
+    public static void a(fv5 fv5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(fv5Var, canvas, rectF, view, viewGroup, 255);
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Drawable drawable = this.b;
-        switch (b) {
-            case 0:
-                drawable.draw(canvas);
-                return;
-            default:
-                float exactCenterX = getBounds().exactCenterX();
-                float exactCenterY = getBounds().exactCenterY();
-                int v0 = l8c.v0(null, l8c.A6, false);
-                int v02 = l8c.v0(null, l8c.X5, false);
-                if (this.c != v02) {
-                    this.c = v02;
-                    drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+    public static void b(fv5 fv5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+        boolean z;
+        if (i > 0 && fv5Var != null) {
+            RectF rectF2 = c;
+            if (r4d.c(view, viewGroup, rectF2)) {
+                float f2 = rectF2.left;
+                float f3 = rectF2.top;
+                RectF rectF3 = b;
+                rectF3.set(rectF);
+                rectF3.offset(-f2, -f3);
+                boolean z2 = true;
+                if (f2 == 0.0f && f3 == 0.0f) {
+                    z = false;
+                } else {
+                    z = true;
                 }
-                canvas.drawCircle(exactCenterX, exactCenterY, cn.M(7.6666665f), l8c.k0(or2.p(v02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, cn.M(6.6666665f), l8c.k0(or2.p(v0, this.d)));
-                yx3.d(drawable, exactCenterX, exactCenterY, 17);
-                canvas.translate(0.0f, cn.M(0.66f));
-                canvas.save();
-                canvas.rotate(90.0f, exactCenterX, exactCenterY);
-                yx3.b(canvas, drawable, 0.8f);
-                canvas.restore();
-                return;
+                if (i == 255) {
+                    z2 = false;
+                }
+                if (z) {
+                    canvas.save();
+                    canvas.translate(f2, f3);
+                }
+                if (z2) {
+                    canvas.saveLayerAlpha(rectF3, i);
+                }
+                fv5Var.e(canvas, rectF3);
+                if (z2) {
+                    canvas.restore();
+                }
+                if (z) {
+                    canvas.restore();
+                }
+            }
         }
     }
 
-    @Override
-    public final int getAlpha() {
-        switch (this.a) {
-            case 0:
-                return this.b.getAlpha();
-            default:
-                return this.d;
+    public static void c(Canvas canvas, RectF rectF, View view, l42 l42Var) {
+        if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
+            int i = f;
+            ArrayList arrayList = d;
+            if (i == arrayList.size()) {
+                arrayList.add(new RectF());
+            }
+            int i2 = f;
+            f = i2 + 1;
+            RectF rectF2 = (RectF) arrayList.get(i2);
+            int save = canvas.save();
+            try {
+                canvas.translate(view.getLeft(), view.getTop());
+                rectF2.set(rectF);
+                rectF2.offset(-view.getLeft(), -view.getTop());
+                Matrix matrix = view.getMatrix();
+                if (!matrix.isIdentity()) {
+                    canvas.concat(matrix);
+                    Matrix matrix2 = e;
+                    if (matrix.invert(matrix2)) {
+                        matrix2.mapRect(rectF2);
+                    }
+                }
+                int scrollX = view.getScrollX();
+                int scrollY = view.getScrollY();
+                if (scrollX != 0 || scrollY != 0) {
+                    canvas.translate(-scrollX, -scrollY);
+                    rectF2.offset(scrollX, scrollY);
+                }
+                float alpha = view.getAlpha();
+                if (alpha < 1.0f) {
+                    canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
+                }
+                l42Var.a(canvas, rectF2);
+            } finally {
+                canvas.restoreToCount(save);
+                f--;
+            }
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return cn.M(13.333333f);
-            default:
-                return super.getIntrinsicHeight();
+    public static void d(eb5 eb5Var, View view) {
+        Bitmap bitmap;
+        if (eb5Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = eb5Var.f) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
+            Matrix matrix = a;
+            matrix.reset();
+            matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
+            eb5Var.c(matrix);
         }
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return cn.M(13.333333f);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return this.b.getOpacity();
-            default:
-                return -3;
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 0:
-                super.onBoundsChange(rect);
-                int width = rect.width();
-                int i = this.c;
-                int i2 = (width - i) / 2;
-                int height = rect.height();
-                int i3 = this.d;
-                int i4 = (height - i3) / 2;
-                this.b.setBounds(i2, i4, i + i2, i3 + i4);
-                return;
-            default:
-                super.onBoundsChange(rect);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Drawable drawable = this.b;
-        switch (b) {
-            case 0:
-                drawable.setAlpha(i);
-                return;
-            default:
-                this.d = i;
-                drawable.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    public un0(int i, int i2, Drawable drawable) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = drawable;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
+    public static tn0 e(ho0 ho0Var, int i, int i2) {
+        return new tn0(i, i2, ho0Var);
     }
 }

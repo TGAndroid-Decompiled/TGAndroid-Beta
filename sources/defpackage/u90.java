@@ -15,22 +15,22 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.MediaController;
-public final class u90 implements g27, e25, ga7 {
+public final class u90 implements s17, c25, r97 {
     public long a;
     public Object b;
     public Object c;
     public Object d;
     public final Object e;
 
-    public u90(android.content.Context r23, defpackage.h09 r24, final defpackage.t90 r25, boolean r26, int r27, defpackage.h8c r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u90.<init>(android.content.Context, h09, t90, boolean, int, h8c):void");
+    public u90(android.content.Context r23, defpackage.iz8 r24, final defpackage.t90 r25, boolean r26, int r27, defpackage.z6c r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u90.<init>(android.content.Context, iz8, t90, boolean, int, z6c):void");
     }
 
     @Override
-    public final void a(int i, dsa dsaVar) {
+    public final void a(int i, dra draVar) {
         Bundle bundle = Bundle.EMPTY;
         boolean isEmpty = bundle.isEmpty();
-        Bundle bundle2 = dsaVar.c;
+        Bundle bundle2 = draVar.c;
         if (isEmpty) {
             bundle = bundle2;
         } else if (!bundle2.isEmpty()) {
@@ -38,75 +38,75 @@ public final class u90 implements g27, e25, ga7 {
             bundle3.putAll(bundle);
             bundle = bundle3;
         }
-        ab7 ab7Var = ((ac7) this.e).p;
-        String str = dsaVar.b;
-        ab7Var.getClass();
+        la7 la7Var = ((lb7) this.e).p;
+        String str = draVar.b;
+        la7Var.getClass();
         if (!TextUtils.isEmpty(str)) {
-            ((qa7) ab7Var.b).a.sendSessionEvent(str, bundle);
+            ((ba7) la7Var.b).a.sendSessionEvent(str, bundle);
         } else {
-            wo6.j("event cannot be null or empty");
+            to6.k("event cannot be null or empty");
         }
     }
 
     @Override
-    public final void f(int i, ax8 ax8Var) {
+    public final void f(int i, aw8 aw8Var) {
         byte b;
-        ac7 ac7Var = (ac7) this.e;
-        ib7 ib7Var = ac7Var.j;
-        ib7Var.t();
-        px8 px8Var = ib7Var.t;
-        if (px8Var.m0(20)) {
+        lb7 lb7Var = (lb7) this.e;
+        ta7 ta7Var = lb7Var.j;
+        ta7Var.t();
+        pw8 pw8Var = ta7Var.t;
+        if (pw8Var.m0(20)) {
             b = 4;
         } else {
             b = 0;
         }
-        if (ac7Var.v != b) {
-            ac7Var.v = b;
-            ((qa7) ac7Var.p.b).a.setFlags(b | 3);
+        if (lb7Var.v != b) {
+            lb7Var.v = b;
+            ((ba7) lb7Var.p.b).a.setFlags(b | 3);
         }
-        ac7Var.q0(px8Var);
+        lb7Var.q0(pw8Var);
     }
 
     @Override
     public final void g(Throwable th) {
-        if (this != ((ac7) ((u90) this.e).e).u) {
+        if (this != ((lb7) ((u90) this.e).e).u) {
             return;
         }
-        j3e.g("MediaSessionLegacyStub", "Failed to load bitmap: " + th.getMessage());
+        b2e.g("MediaSessionLegacyStub", "Failed to load bitmap: " + th.getMessage());
     }
 
     @Override
-    public final void j(int i, zsa zsaVar, boolean z, boolean z2, int i2) {
-        ac7 ac7Var = (ac7) this.e;
-        ib7 ib7Var = ac7Var.j;
-        ib7Var.t();
-        ac7Var.q0(ib7Var.t);
+    public final void j(int i, zra zraVar, boolean z, boolean z2, int i2) {
+        lb7 lb7Var = (lb7) this.e;
+        ta7 ta7Var = lb7Var.j;
+        ta7Var.t();
+        lb7Var.q0(ta7Var.t);
     }
 
     public final boolean k() {
-        return ((n0d) this.b).W;
+        return ((bzc) this.b).W;
     }
 
     public final void l(long j, float f) {
-        if (!((n0d) this.b).W) {
+        if (!((bzc) this.b).W) {
             if (j < 0) {
                 j = ((File) this.c).length();
             }
             long j2 = j;
-            if (!((n0d) this.b).Y && this.a == j2) {
+            if (!((bzc) this.b).Y && this.a == j2) {
                 return;
             }
             this.a = j2;
             MediaController mediaController = (MediaController) this.e;
-            f27 f27Var = (f27) this.d;
+            q17 q17Var = (q17) this.d;
             File file = (File) this.c;
             ConcurrentHashMap concurrentHashMap = MediaController.N1;
-            n0d n0dVar = f27Var.b;
-            boolean z = n0dVar.X;
+            bzc bzcVar = q17Var.b;
+            boolean z = bzcVar.X;
             if (z) {
-                n0dVar.X = false;
+                bzcVar.X = false;
             }
-            cn.g3(new j17(mediaController, false, false, f27Var, file, f, 0L, z, j2));
+            cn.g3(new u07(mediaController, false, false, q17Var, file, f, 0L, z, j2));
         }
     }
 
@@ -117,96 +117,96 @@ public final class u90 implements g27, e25, ga7 {
 
     public final void n() {
         e20 e20Var;
-        ac7 ac7Var = (ac7) this.e;
-        ib7 ib7Var = ac7Var.j;
-        ib7Var.t();
-        px8 px8Var = ib7Var.t;
-        px8Var.H().getClass();
-        ab7 ab7Var = ac7Var.p;
-        if (px8Var.m0(21)) {
-            e20Var = px8Var.F();
+        lb7 lb7Var = (lb7) this.e;
+        ta7 ta7Var = lb7Var.j;
+        ta7Var.t();
+        pw8 pw8Var = ta7Var.t;
+        pw8Var.H().getClass();
+        la7 la7Var = lb7Var.p;
+        if (pw8Var.m0(21)) {
+            e20Var = pw8Var.F();
         } else {
             e20Var = e20.i;
         }
-        ((qa7) ab7Var.b).a.setPlaybackToLocal(e20Var.b());
+        ((ba7) la7Var.b).a.setPlaybackToLocal(e20Var.b());
     }
 
-    public final void o(s67 s67Var) {
+    public final void o(d67 d67Var) {
         v();
-        ac7 ac7Var = (ac7) this.e;
-        ab7 ab7Var = ac7Var.p;
-        if (s67Var == null) {
-            ((qa7) ab7Var.b).a.setRatingType(0);
+        lb7 lb7Var = (lb7) this.e;
+        la7 la7Var = lb7Var.p;
+        if (d67Var == null) {
+            ((ba7) la7Var.b).a.setRatingType(0);
         } else {
-            ((qa7) ab7Var.b).a.setRatingType(sf6.e(s67Var.d.i));
+            ((ba7) la7Var.b).a.setRatingType(pf6.e(d67Var.d.i));
         }
-        ib7 ib7Var = ac7Var.j;
-        ib7Var.t();
-        ac7Var.q0(ib7Var.t);
+        ta7 ta7Var = lb7Var.j;
+        ta7Var.t();
+        lb7Var.q0(ta7Var.t);
     }
 
     @Override
     public final void onSuccess(Object obj) {
         Bitmap bitmap = (Bitmap) obj;
-        ac7 ac7Var = (ac7) ((u90) this.e).e;
-        if (this != ac7Var.u) {
+        lb7 lb7Var = (lb7) ((u90) this.e).e;
+        if (this != lb7Var.u) {
             return;
         }
-        ac7Var.p.O(sf6.b((a77) this.b, (String) this.c, (Uri) this.d, this.a, bitmap));
-        ib7 ib7Var = ac7Var.j;
-        ayc.c0(ib7Var.o, new cb7(ib7Var, (byte) 0));
+        lb7Var.p.O(pf6.b((l67) this.b, (String) this.c, (Uri) this.d, this.a, bitmap));
+        ta7 ta7Var = lb7Var.j;
+        swc.c0(ta7Var.o, new na7(ta7Var, (byte) 0));
     }
 
-    public final void p(int i, px8 px8Var) {
-        a77 a77Var;
+    public final void p(int i, pw8 pw8Var) {
+        l67 l67Var;
         byte b;
-        ac7 ac7Var = (ac7) this.e;
-        t(px8Var.T0());
-        if (px8Var.m0(18)) {
-            a77Var = px8Var.g0();
+        lb7 lb7Var = (lb7) this.e;
+        t(pw8Var.T0());
+        if (pw8Var.m0(18)) {
+            l67Var = pw8Var.g0();
         } else {
-            a77Var = a77.M;
+            l67Var = l67.M;
         }
-        q(a77Var);
-        px8Var.U0();
+        q(l67Var);
+        pw8Var.U0();
         v();
-        s(px8Var.F0());
-        r(px8Var.x0());
-        px8Var.H();
+        s(pw8Var.F0());
+        r(pw8Var.x0());
+        pw8Var.H();
         n();
-        if (px8Var.m0(20)) {
+        if (pw8Var.m0(20)) {
             b = 4;
         } else {
             b = 0;
         }
-        if (ac7Var.v != b) {
-            ac7Var.v = b;
-            ((qa7) ac7Var.p.b).a.setFlags(b | 3);
+        if (lb7Var.v != b) {
+            lb7Var.v = b;
+            ((ba7) lb7Var.p.b).a.setFlags(b | 3);
         }
-        o(px8Var.S0());
+        o(pw8Var.S0());
     }
 
-    public final void q(a77 a77Var) {
-        ac7 ac7Var = (ac7) this.e;
-        ab7 ab7Var = ac7Var.p;
-        CharSequence queueTitle = ((k27) ((up4) ab7Var.c).b).a.getQueueTitle();
-        CharSequence charSequence = a77Var.a;
+    public final void q(l67 l67Var) {
+        lb7 lb7Var = (lb7) this.e;
+        la7 la7Var = lb7Var.p;
+        CharSequence queueTitle = ((w17) ((sp4) la7Var.c).b).a.getQueueTitle();
+        CharSequence charSequence = l67Var.a;
         if (!TextUtils.equals(queueTitle, charSequence)) {
-            if (!ac7Var.l0()) {
+            if (!lb7Var.l0()) {
                 charSequence = null;
             }
-            ((qa7) ab7Var.b).a.setQueueTitle(charSequence);
+            ((ba7) la7Var.b).a.setQueueTitle(charSequence);
         }
     }
 
     public final void r(int i) {
-        ab7 ab7Var = ((ac7) this.e).p;
-        int i2 = sf6.a;
+        la7 la7Var = ((lb7) this.e).p;
+        int i2 = pf6.a;
         byte b = 0;
         if (i != 0) {
             if (i != 1) {
                 if (i != 2) {
-                    j3e.g("LegacyConversions", "Unrecognized RepeatMode: " + i + " was converted to `PlaybackStateCompat.REPEAT_MODE_NONE`");
+                    b2e.g("LegacyConversions", "Unrecognized RepeatMode: " + i + " was converted to `PlaybackStateCompat.REPEAT_MODE_NONE`");
                 } else {
                     b = 2;
                 }
@@ -214,18 +214,18 @@ public final class u90 implements g27, e25, ga7 {
                 b = 1;
             }
         }
-        qa7 qa7Var = (qa7) ab7Var.b;
-        if (qa7Var.j != b) {
-            qa7Var.j = b;
-            synchronized (qa7Var.d) {
-                int beginBroadcast = qa7Var.f.beginBroadcast() - 1;
+        ba7 ba7Var = (ba7) la7Var.b;
+        if (ba7Var.j != b) {
+            ba7Var.j = b;
+            synchronized (ba7Var.d) {
+                int beginBroadcast = ba7Var.f.beginBroadcast() - 1;
                 while (true) {
-                    RemoteCallbackList remoteCallbackList = qa7Var.f;
+                    RemoteCallbackList remoteCallbackList = ba7Var.f;
                     if (beginBroadcast >= 0) {
                         try {
-                            ((uw5) remoteCallbackList.getBroadcastItem(beginBroadcast)).g(b);
+                            ((qw5) remoteCallbackList.getBroadcastItem(beginBroadcast)).g(b);
                         } catch (RemoteException | SecurityException e) {
-                            j3e.e("MediaSessionCompat", "Dead object in setRepeatMode.", e);
+                            b2e.e("MediaSessionCompat", "Dead object in setRepeatMode.", e);
                         }
                         beginBroadcast--;
                     } else {
@@ -237,20 +237,20 @@ public final class u90 implements g27, e25, ga7 {
     }
 
     public final void s(boolean z) {
-        ab7 ab7Var = ((ac7) this.e).p;
-        int i = sf6.a;
-        qa7 qa7Var = (qa7) ab7Var.b;
-        if (qa7Var.k != z) {
-            qa7Var.k = z ? 1 : 0;
-            synchronized (qa7Var.d) {
-                int beginBroadcast = qa7Var.f.beginBroadcast() - 1;
+        la7 la7Var = ((lb7) this.e).p;
+        int i = pf6.a;
+        ba7 ba7Var = (ba7) la7Var.b;
+        if (ba7Var.k != z) {
+            ba7Var.k = z ? 1 : 0;
+            synchronized (ba7Var.d) {
+                int beginBroadcast = ba7Var.f.beginBroadcast() - 1;
                 while (true) {
-                    RemoteCallbackList remoteCallbackList = qa7Var.f;
+                    RemoteCallbackList remoteCallbackList = ba7Var.f;
                     if (beginBroadcast >= 0) {
                         try {
-                            ((uw5) remoteCallbackList.getBroadcastItem(beginBroadcast)).i(z ? 1 : 0);
+                            ((qw5) remoteCallbackList.getBroadcastItem(beginBroadcast)).i(z ? 1 : 0);
                         } catch (RemoteException | SecurityException e) {
-                            j3e.e("MediaSessionCompat", "Dead object in setShuffleMode.", e);
+                            b2e.e("MediaSessionCompat", "Dead object in setShuffleMode.", e);
                         }
                         beginBroadcast--;
                     } else {
@@ -261,8 +261,8 @@ public final class u90 implements g27, e25, ga7 {
         }
     }
 
-    public final void t(wcc wccVar) {
-        w(wccVar);
+    public final void t(lbc lbcVar) {
+        w(lbcVar);
         v();
     }
 
@@ -284,17 +284,17 @@ public final class u90 implements g27, e25, ga7 {
         Uri uri;
         long j;
         Uri uri2;
-        a77 a77Var;
+        l67 l67Var;
         Uri uri3;
-        ac7 ac7Var = (ac7) this.e;
-        ib7 ib7Var = ac7Var.j;
-        ib7Var.t();
-        px8 px8Var = ib7Var.t;
-        s67 S0 = px8Var.S0();
-        a77 U0 = px8Var.U0();
+        lb7 lb7Var = (lb7) this.e;
+        ta7 ta7Var = lb7Var.j;
+        ta7Var.t();
+        pw8 pw8Var = ta7Var.t;
+        d67 S0 = pw8Var.S0();
+        l67 U0 = pw8Var.U0();
         long j2 = -9223372036854775807L;
-        if ((!px8Var.m0(16) || !px8Var.P0()) && px8Var.m0(16)) {
-            j2 = px8Var.getDuration();
+        if ((!pw8Var.m0(16) || !pw8Var.P0()) && pw8Var.m0(16)) {
+            j2 = pw8Var.getDuration();
         }
         if (S0 != null) {
             str = S0.a;
@@ -308,69 +308,69 @@ public final class u90 implements g27, e25, ga7 {
         } else {
             uri = null;
         }
-        if (Objects.equals((a77) this.b, U0) && Objects.equals((String) this.c, str2) && Objects.equals((Uri) this.d, uri) && this.a == j2) {
+        if (Objects.equals((l67) this.b, U0) && Objects.equals((String) this.c, str2) && Objects.equals((Uri) this.d, uri) && this.a == j2) {
             return;
         }
         this.c = str2;
         this.d = uri;
         this.b = U0;
         this.a = j2;
-        dl6 J = ib7Var.m.J(U0);
+        bl6 J = ta7Var.m.J(U0);
         if (J != null) {
-            ac7Var.u = null;
+            lb7Var.u = null;
             if (J.isDone()) {
                 try {
-                    bitmap = (Bitmap) ybf.a(J);
+                    bitmap = (Bitmap) vaf.a(J);
                 } catch (CancellationException | ExecutionException e) {
-                    j3e.g("MediaSessionLegacyStub", "Failed to load bitmap: " + e.getMessage());
+                    b2e.g("MediaSessionLegacyStub", "Failed to load bitmap: " + e.getMessage());
                 }
             } else {
                 j = j2;
                 uri2 = uri;
-                a77Var = U0;
-                u90 u90Var = new u90(this, a77Var, str2, uri2, j);
+                l67Var = U0;
+                u90 u90Var = new u90(this, l67Var, str2, uri2, j);
                 str2 = str2;
-                ac7Var.u = u90Var;
-                Handler handler = ib7Var.l;
+                lb7Var.u = u90Var;
+                Handler handler = ta7Var.l;
                 Objects.requireNonNull(handler);
-                J.b(new f25(J, u90Var, (byte) 0), new b70(handler, (byte) 1));
-                ac7Var.p.O(sf6.b(a77Var, str2, uri2, j, bitmap));
+                J.b(new d25(J, u90Var, (byte) 0), new b70(handler, (byte) 1));
+                lb7Var.p.O(pf6.b(l67Var, str2, uri2, j, bitmap));
             }
         }
         j = j2;
         uri2 = uri;
-        a77Var = U0;
-        ac7Var.p.O(sf6.b(a77Var, str2, uri2, j, bitmap));
+        l67Var = U0;
+        lb7Var.p.O(pf6.b(l67Var, str2, uri2, j, bitmap));
     }
 
-    public final void w(wcc wccVar) {
-        ac7 ac7Var = (ac7) this.e;
-        ib7 ib7Var = ac7Var.j;
-        if (ac7Var.l0() && !wccVar.p()) {
-            int i = sf6.a;
+    public final void w(lbc lbcVar) {
+        lb7 lb7Var = (lb7) this.e;
+        ta7 ta7Var = lb7Var.j;
+        if (lb7Var.l0() && !lbcVar.p()) {
+            int i = pf6.a;
             ArrayList arrayList = new ArrayList();
-            vcc vccVar = new vcc();
-            for (int i2 = 0; i2 < wccVar.o(); i2++) {
-                arrayList.add(wccVar.m(i2, vccVar, 0L).b);
+            kbc kbcVar = new kbc();
+            for (int i2 = 0; i2 < lbcVar.o(); i2++) {
+                arrayList.add(lbcVar.m(i2, kbcVar, 0L).b);
             }
             ArrayList arrayList2 = new ArrayList();
-            yb7 yb7Var = new yb7(this, new AtomicInteger(0), arrayList, arrayList2, (byte) 0);
+            jb7 jb7Var = new jb7(this, new AtomicInteger(0), arrayList, arrayList2, (byte) 0);
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                byte[] bArr = ((s67) arrayList.get(i3)).d.k;
+                byte[] bArr = ((d67) arrayList.get(i3)).d.k;
                 if (bArr == null) {
                     arrayList2.add(null);
-                    yb7Var.run();
+                    jb7Var.run();
                 } else {
-                    dl6 Z = ib7Var.m.Z(bArr);
-                    arrayList2.add(Z);
-                    Handler handler = ib7Var.l;
+                    bl6 Y = ta7Var.m.Y(bArr);
+                    arrayList2.add(Y);
+                    Handler handler = ta7Var.l;
                     Objects.requireNonNull(handler);
-                    Z.b(yb7Var, new b70(handler, (byte) 1));
+                    Y.b(jb7Var, new b70(handler, (byte) 1));
                 }
             }
             return;
         }
-        ac7Var.p.Q(null);
+        lb7Var.p.Q(null);
     }
 
     @Override
@@ -382,11 +382,11 @@ public final class u90 implements g27, e25, ga7 {
     }
 
     @Override
-    public final void d(int i, zf6 zf6Var) {
+    public final void d(int i, wf6 wf6Var) {
     }
 
     @Override
-    public final void h(int i, cta ctaVar) {
+    public final void h(int i, csa csaVar) {
     }
 
     @Override
@@ -394,29 +394,29 @@ public final class u90 implements g27, e25, ga7 {
     }
 
     @Override
-    public final void i(int i, lx8 lx8Var, ax8 ax8Var, boolean z, boolean z2) {
+    public final void i(int i, lw8 lw8Var, aw8 aw8Var, boolean z, boolean z2) {
     }
 
-    public u90(ac7 ac7Var) {
-        this.e = ac7Var;
-        this.b = a77.M;
+    public u90(lb7 lb7Var) {
+        this.e = lb7Var;
+        this.b = l67.M;
         this.c = "";
         this.a = -9223372036854775807L;
     }
 
-    public u90(u90 u90Var, a77 a77Var, String str, Uri uri, long j) {
+    public u90(u90 u90Var, l67 l67Var, String str, Uri uri, long j) {
         this.e = u90Var;
-        this.b = a77Var;
+        this.b = l67Var;
         this.c = str;
         this.d = uri;
         this.a = j;
     }
 
-    public u90(MediaController mediaController, n0d n0dVar, File file, f27 f27Var) {
+    public u90(MediaController mediaController, bzc bzcVar, File file, q17 q17Var) {
         this.e = mediaController;
-        this.b = n0dVar;
+        this.b = bzcVar;
         this.c = file;
-        this.d = f27Var;
+        this.d = q17Var;
         this.a = 0L;
     }
 }

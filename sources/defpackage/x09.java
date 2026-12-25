@@ -1,95 +1,223 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class x09 extends i0c implements q15 {
+import android.view.KeyEvent;
+import java.util.ArrayList;
+public final class x09 implements w3d {
     public final byte a;
-    public boolean b;
-    public Object c;
-    public final q15 d;
+    public final Object b;
+    public final KeyEvent.Callback c;
 
-    public x09(q15 q15Var, x13 x13Var, byte b) {
-        super(2, x13Var);
+    public x09(KeyEvent.Callback callback, Object obj, byte b) {
         this.a = b;
-        this.d = q15Var;
+        this.c = callback;
+        this.b = obj;
     }
 
     @Override
-    public final x13 create(Object obj, x13 x13Var) {
+    public final void a(int i) {
         byte b = this.a;
-        q15 q15Var = this.d;
+        KeyEvent.Callback callback = this.c;
         switch (b) {
             case 0:
-                x09 x09Var = new x09(q15Var, x13Var, (byte) 0);
-                x09Var.c = obj;
-                return x09Var;
+                a19 a19Var = (a19) callback;
+                ArrayList arrayList = a19Var.m1;
+                if (((w19) arrayList.get(i)).a == 0) {
+                    a19Var.G1.setTitle(uo6.M0(2131751272, null));
+                    a19Var.G1.requestLayout();
+                } else if (((w19) arrayList.get(i)).a == 14) {
+                    a19Var.G1.setTitle(uo6.M0(2131743254, null));
+                    a19Var.G1.requestLayout();
+                } else if (((w19) arrayList.get(i)).a == 40) {
+                    a19Var.G1.setTitle(uo6.M0(2131750760, null));
+                    a19Var.G1.requestLayout();
+                } else if (((w19) arrayList.get(i)).a == 28) {
+                    a19Var.G1.setTitle(uo6.M0(2131743701, null));
+                    a19Var.G1.requestLayout();
+                }
+                d();
+                return;
             default:
-                x09 x09Var2 = new x09(q15Var, x13Var, (byte) 1);
-                x09Var2.c = obj;
-                return x09Var2;
-        }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        nuc nucVar = nuc.a;
-        qx7 qx7Var = (qx7) obj;
-        x13 x13Var = (x13) obj2;
-        switch (b) {
-            case 0:
-                return ((x09) create(qx7Var, x13Var)).invokeSuspend(nucVar);
-            default:
-                return ((x09) create(qx7Var, x13Var)).invokeSuspend(nucVar);
-        }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        q15 q15Var = this.d;
-        t23 t23Var = t23.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        jmf.b(obj);
-                    } else {
-                        w5c.h("call to 'resume' before 'invoke' with coroutine");
-                        return null;
+                nvb nvbVar = (nvb) this.b;
+                dvb dvbVar = (dvb) callback;
+                jm8 currentPeerView = dvbVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    fm8 fm8Var = dvbVar.F0;
+                    evb evbVar = (evb) fm8Var;
+                    evbVar.a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
+                    dvbVar.F();
+                    jvb jvbVar = nvbVar.x0;
+                    if (jvbVar != null) {
+                        if (i < 3) {
+                            jvbVar.h(false);
+                            return;
+                        } else if (i > dvbVar.D0.b() - 4) {
+                            nvbVar.x0.h(true);
+                            return;
+                        } else {
+                            return;
+                        }
                     }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        int i3;
+        int i4;
+        byte b = this.a;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                tz0 tz0Var = (tz0) this.b;
+                tz0Var.b = f;
+                tz0Var.c = i;
+                tz0Var.invalidate();
+                a19 a19Var = (a19) callback;
+                a19Var.z1 = i;
+                if (i2 > 0) {
+                    i3 = i + 1;
                 } else {
-                    jmf.b(obj);
-                    this.b = true;
-                    obj = q15Var.invoke((qx7) this.c, this);
-                    if (obj == t23Var) {
-                        return t23Var;
-                    }
+                    i3 = i - 1;
                 }
-                qx7 qx7Var = (qx7) obj;
-                qx7Var.getClass();
-                ((AtomicBoolean) qx7Var.b.a).set(true);
-                return qx7Var;
+                a19Var.A1 = i3;
+                a19Var.B1 = f;
+                d();
+                return;
             default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        qx7 qx7Var2 = (qx7) this.c;
-                        jmf.b(obj);
-                        return qx7Var2;
-                    }
-                    w5c.h("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+                dvb dvbVar = (dvb) callback;
+                dvbVar.M0 = i;
+                if (i2 > 0) {
+                    i4 = i + 1;
+                } else {
+                    i4 = i - 1;
                 }
-                jmf.b(obj);
-                qx7 qx7Var3 = new qx7(new LinkedHashMap(((qx7) this.c).a()), false);
-                this.c = qx7Var3;
-                this.b = true;
-                if (q15Var.invoke(qx7Var3, this) == t23Var) {
-                    return t23Var;
+                dvbVar.N0 = i4;
+                dvbVar.O0 = f;
+                long j = yuc.h(dvbVar.C0).n;
+                int i5 = dvbVar.M0;
+                if (i5 >= 0 && (dvbVar.B0 != null ? dvbVar.A0 == j : !(i5 >= dvbVar.E0.size() || ((Long) dvbVar.E0.get(dvbVar.M0)).longValue() != j))) {
+                    ((evb) dvbVar.F0).d(1.0f - dvbVar.O0);
+                    return;
                 }
-                return qx7Var3;
+                int i6 = dvbVar.N0;
+                if (i6 >= 0 && (dvbVar.B0 != null ? dvbVar.A0 == j : !(i6 >= dvbVar.E0.size() || ((Long) dvbVar.E0.get(dvbVar.N0)).longValue() != j))) {
+                    ((evb) dvbVar.F0).d(dvbVar.O0);
+                    return;
+                }
+                ((evb) dvbVar.F0).d(0.0f);
+                return;
         }
+    }
+
+    @Override
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                dvb dvbVar = (dvb) this.c;
+                ((evb) dvbVar.F0).d.U();
+                Runnable runnable = dvbVar.K0;
+                if (runnable != null && i == 0) {
+                    runnable.run();
+                    dvbVar.K0 = null;
+                }
+                dvbVar.J0 = i;
+                nvb nvbVar = dvbVar.V0;
+                if (nvbVar.r0.J0 == 1) {
+                    cn.r(nvbVar.e1);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public final void d() {
+        float f;
+        boolean z;
+        boolean z2;
+        byte b;
+        byte b2;
+        a19 a19Var = (a19) this.c;
+        w09 w09Var = a19Var.q1;
+        ArrayList arrayList = a19Var.m1;
+        int i = 0;
+        while (true) {
+            f = 0.0f;
+            if (i >= w09Var.getChildCount()) {
+                break;
+            }
+            z09 z09Var = (z09) w09Var.getChildAt(i);
+            if (!a19Var.u1 || !(z09Var.f instanceof n09)) {
+                int i2 = z09Var.a;
+                oa8 oa8Var = z09Var.e;
+                if (i2 == a19Var.z1) {
+                    f = (-z09Var.getMeasuredWidth()) * a19Var.B1;
+                    oa8Var.setOffset(f);
+                } else if (i2 == a19Var.A1) {
+                    f = ((-z09Var.getMeasuredWidth()) * a19Var.B1) + z09Var.getMeasuredWidth();
+                    oa8Var.setOffset(f);
+                } else {
+                    oa8Var.setOffset(z09Var.getMeasuredWidth());
+                }
+            }
+            if (z09Var.f instanceof n09) {
+                z09Var.setTranslationX(-f);
+                z09Var.b.setTranslationX(f);
+                z09Var.c.setTranslationX(f);
+            }
+            i++;
+        }
+        int i3 = a19Var.z1;
+        if (i3 >= 0 && i3 < arrayList.size() && ((b2 = ((w19) arrayList.get(a19Var.z1)).a) == 0 || b2 == 14 || b2 == 28)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i4 = a19Var.A1;
+        if (i4 >= 0 && i4 < arrayList.size() && ((b = ((w19) arrayList.get(a19Var.A1)).a) == 0 || b == 14 || b == 28)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z) {
+            if (z2) {
+                a19Var.o1 = 1.0f;
+                float f2 = a19Var.B1;
+                if (f2 == 0.0f) {
+                    f = 1.0f;
+                } else {
+                    f = f2;
+                }
+                a19Var.n1 = f;
+                a19Var.p1 = true;
+            } else {
+                f = 1.0f - a19Var.B1;
+                a19Var.n1 = f;
+                a19Var.o1 = f;
+                a19Var.p1 = true;
+            }
+        } else if (z2) {
+            f = a19Var.B1;
+            a19Var.n1 = f;
+            a19Var.o1 = f;
+            a19Var.p1 = false;
+        } else {
+            a19Var.n1 = 0.0f;
+            a19Var.o1 = 0.0f;
+            a19Var.p1 = true;
+        }
+        int i5 = (int) ((1.0f - f) * 255.0f);
+        if (i5 != a19Var.D1) {
+            a19Var.D1 = i5;
+            a19Var.r1.invalidate();
+            cn.g3(new uo8(this, (byte) 23));
+        }
+    }
+
+    private final void e(int i) {
     }
 }

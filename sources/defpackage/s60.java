@@ -96,10 +96,10 @@ public final class s60 extends ni0 {
         hashMap2.put(41, "SMR Main");
     }
 
-    public static int c(s78 s78Var) {
-        int a = s78Var.a(5);
+    public static int c(v68 v68Var) {
+        int a = v68Var.a(5);
         if (a == 31) {
-            return s78Var.a(6) + 32;
+            return v68Var.a(6) + 32;
         }
         return a;
     }
@@ -115,15 +115,15 @@ public final class s60 extends ni0 {
         this.d = bArr;
         slice.get(bArr);
         slice.rewind();
-        s78 s78Var = new s78(slice, (byte) 1);
-        this.e = c(s78Var);
-        int a = s78Var.a(4);
+        v68 v68Var = new v68(slice, (byte) 1);
+        this.e = c(v68Var);
+        int a = v68Var.a(4);
         this.f = a;
         int i3 = 15;
         if (a == 15) {
-            this.g = s78Var.a(24);
+            this.g = v68Var.a(24);
         }
-        this.h = s78Var.a(4);
+        this.h = v68Var.a(4);
         int i4 = this.e;
         if (i4 != 5 && i4 != 29) {
             this.i = 0;
@@ -133,15 +133,15 @@ public final class s60 extends ni0 {
             if (i4 == 29) {
                 this.k = true;
             }
-            int a2 = s78Var.a(4);
+            int a2 = v68Var.a(4);
             this.l = a2;
             if (a2 == 15) {
-                this.m = s78Var.a(24);
+                this.m = v68Var.a(24);
             }
-            int c = c(s78Var);
+            int c = c(v68Var);
             this.e = c;
             if (c == 22) {
-                this.n = s78Var.a(4);
+                this.n = v68Var.a(4);
             }
         }
         int i5 = this.e;
@@ -159,124 +159,124 @@ public final class s60 extends ni0 {
             case 22:
             case 23:
                 int i6 = this.h;
-                this.t = s78Var.a(1);
-                int a3 = s78Var.a(1);
+                this.t = v68Var.a(1);
+                int a3 = v68Var.a(1);
                 this.u = a3;
                 if (a3 == 1) {
-                    this.v = s78Var.a(14);
+                    this.v = v68Var.a(14);
                 }
-                this.w = s78Var.a(1);
+                this.w = v68Var.a(1);
                 if (i6 != 0) {
                     if (i5 == 6 || i5 == 20) {
-                        this.x = s78Var.a(3);
+                        this.x = v68Var.a(3);
                     }
                     if (this.w == 1) {
                         if (i5 == 22) {
-                            this.y = s78Var.a(5);
-                            this.z = s78Var.a(11);
+                            this.y = v68Var.a(5);
+                            this.z = v68Var.a(11);
                         }
                         if (i5 == 17 || i5 == 19 || i5 == 20 || i5 == 23) {
-                            this.A = s78Var.b();
-                            this.B = s78Var.b();
-                            this.C = s78Var.b();
+                            this.A = v68Var.b();
+                            this.B = v68Var.b();
+                            this.C = v68Var.b();
                         }
-                        this.D = s78Var.a(1);
+                        this.D = v68Var.a(1);
                     }
                     this.E = true;
                     break;
                 } else {
-                    yid.d("can't parse program_config_element yet");
+                    bid.c("can't parse program_config_element yet");
                     return;
                 }
                 break;
             case 8:
-                yid.d("can't parse CelpSpecificConfig yet");
+                bid.c("can't parse CelpSpecificConfig yet");
                 return;
             case 9:
-                yid.d("can't parse HvxcSpecificConfig yet");
+                bid.c("can't parse HvxcSpecificConfig yet");
                 return;
             case 12:
-                yid.d("can't parse TTSSpecificConfig yet");
+                bid.c("can't parse TTSSpecificConfig yet");
                 return;
             case 13:
             case 14:
             case 15:
             case 16:
-                yid.d("can't parse StructuredAudioSpecificConfig yet");
+                bid.c("can't parse StructuredAudioSpecificConfig yet");
                 return;
             case 24:
-                yid.d("can't parse ErrorResilientCelpSpecificConfig yet");
+                bid.c("can't parse ErrorResilientCelpSpecificConfig yet");
                 return;
             case 25:
-                yid.d("can't parse ErrorResilientHvxcSpecificConfig yet");
+                bid.c("can't parse ErrorResilientHvxcSpecificConfig yet");
                 return;
             case 26:
             case 27:
-                int a4 = s78Var.a(1);
+                int a4 = v68Var.a(1);
                 this.F = a4;
                 if (a4 == 1) {
-                    int a5 = s78Var.a(2);
+                    int a5 = v68Var.a(2);
                     this.G = a5;
                     if (a5 != 1) {
-                        this.I = s78Var.a(1);
-                        this.J = s78Var.a(2);
-                        int a6 = s78Var.a(1);
+                        this.I = v68Var.a(1);
+                        this.J = v68Var.a(2);
+                        int a6 = v68Var.a(1);
                         this.K = a6;
                         if (a6 == 1) {
-                            this.L = s78Var.a(1);
+                            this.L = v68Var.a(1);
                         }
                     }
                     if (this.G != 0) {
-                        this.M = s78Var.a(1);
-                        this.N = s78Var.a(8);
-                        this.O = s78Var.a(4);
-                        this.P = s78Var.a(12);
-                        this.Q = s78Var.a(2);
+                        this.M = v68Var.a(1);
+                        this.N = v68Var.a(8);
+                        this.O = v68Var.a(4);
+                        this.P = v68Var.a(12);
+                        this.Q = v68Var.a(2);
                     }
-                    this.H = s78Var.a(1);
+                    this.H = v68Var.a(1);
                     this.T = true;
                     break;
                 } else {
-                    int a7 = s78Var.a(1);
+                    int a7 = v68Var.a(1);
                     this.R = a7;
                     if (a7 == 1) {
-                        this.S = s78Var.a(2);
+                        this.S = v68Var.a(2);
                         break;
                     }
                 }
                 break;
             case 28:
-                yid.d("can't parse SSCSpecificConfig yet");
+                bid.c("can't parse SSCSpecificConfig yet");
                 return;
             case 30:
-                this.o = s78Var.a(1);
-                yid.d("can't parse SpatialSpecificConfig yet");
+                this.o = v68Var.a(1);
+                bid.c("can't parse SpatialSpecificConfig yet");
                 return;
             case 32:
             case 33:
             case 34:
-                yid.d("can't parse MPEG_1_2_SpecificConfig yet");
+                bid.c("can't parse MPEG_1_2_SpecificConfig yet");
                 return;
             case 35:
-                yid.d("can't parse DSTSpecificConfig yet");
+                bid.c("can't parse DSTSpecificConfig yet");
                 return;
             case 36:
-                this.p = s78Var.a(5);
-                yid.d("can't parse ALSSpecificConfig yet");
+                this.p = v68Var.a(5);
+                bid.c("can't parse ALSSpecificConfig yet");
                 return;
             case 37:
             case 38:
-                yid.d("can't parse SLSSpecificConfig yet");
+                bid.c("can't parse SLSSpecificConfig yet");
                 return;
             case 39:
                 int i7 = this.h;
-                s78Var.b();
-                s78Var.b();
-                s78Var.b();
-                s78Var.b();
-                if (s78Var.b()) {
-                    s78Var.b();
-                    s78Var.b();
+                v68Var.b();
+                v68Var.b();
+                v68Var.b();
+                v68Var.b();
+                if (v68Var.b()) {
+                    v68Var.b();
+                    v68Var.b();
                     switch (i7) {
                         case 1:
                         case 2:
@@ -298,46 +298,46 @@ public final class s60 extends ni0 {
                             break;
                     }
                     for (int i8 = 0; i8 < i2; i8++) {
-                        s78Var.b();
-                        s78Var.a(4);
-                        s78Var.a(4);
-                        s78Var.a(3);
-                        s78Var.a(2);
-                        boolean b = s78Var.b();
-                        boolean b2 = s78Var.b();
+                        v68Var.b();
+                        v68Var.a(4);
+                        v68Var.a(4);
+                        v68Var.a(3);
+                        v68Var.a(2);
+                        boolean b = v68Var.b();
+                        boolean b2 = v68Var.b();
                         if (b) {
-                            s78Var.a(2);
-                            s78Var.b();
-                            s78Var.a(2);
+                            v68Var.a(2);
+                            v68Var.b();
+                            v68Var.a(2);
                         }
                         if (b2) {
-                            s78Var.a(2);
-                            s78Var.a(2);
-                            s78Var.b();
+                            v68Var.a(2);
+                            v68Var.a(2);
+                            v68Var.b();
                         }
-                        s78Var.b();
+                        v68Var.b();
                     }
                 }
-                while (s78Var.a(4) != 0) {
-                    int a8 = s78Var.a(4);
+                while (v68Var.a(4) != 0) {
+                    int a8 = v68Var.a(4);
                     if (a8 == i3) {
-                        i = s78Var.a(8);
+                        i = v68Var.a(8);
                         a8 += i;
                     } else {
                         i = 0;
                     }
                     if (i == 255) {
-                        a8 += s78Var.a(16);
+                        a8 += v68Var.a(16);
                     }
                     for (int i9 = 0; i9 < a8; i9++) {
-                        s78Var.a(8);
+                        v68Var.a(8);
                     }
                     i3 = 15;
                 }
                 break;
             case 40:
             case 41:
-                yid.d("can't parse SymbolicMusicSpecificConfig yet");
+                bid.c("can't parse SymbolicMusicSpecificConfig yet");
                 return;
         }
         int i10 = this.e;
@@ -354,41 +354,41 @@ public final class s60 extends ni0 {
                 case 27:
                     break;
                 default:
-                    if (this.i == 5 && (s78Var.a.limit() << 3) - s78Var.c >= 16) {
-                        int a9 = s78Var.a(11);
+                    if (this.i == 5 && (v68Var.a.limit() << 3) - v68Var.c >= 16) {
+                        int a9 = v68Var.a(11);
                         this.s = a9;
                         if (a9 == 695) {
-                            int c2 = c(s78Var);
+                            int c2 = c(v68Var);
                             this.i = c2;
                             if (c2 == 5) {
-                                boolean b3 = s78Var.b();
+                                boolean b3 = v68Var.b();
                                 this.j = b3;
                                 if (b3) {
-                                    int a10 = s78Var.a(4);
+                                    int a10 = v68Var.a(4);
                                     this.l = a10;
                                     if (a10 == 15) {
-                                        this.m = s78Var.a(24);
+                                        this.m = v68Var.a(24);
                                     }
-                                    if ((s78Var.a.limit() << 3) - s78Var.c >= 12) {
-                                        int a11 = s78Var.a(11);
+                                    if ((v68Var.a.limit() << 3) - v68Var.c >= 12) {
+                                        int a11 = v68Var.a(11);
                                         this.s = a11;
                                         if (a11 == 1352) {
-                                            this.k = s78Var.b();
+                                            this.k = v68Var.b();
                                         }
                                     }
                                 }
                             }
                             if (this.i == 22) {
-                                boolean b4 = s78Var.b();
+                                boolean b4 = v68Var.b();
                                 this.j = b4;
                                 if (b4) {
-                                    int a12 = s78Var.a(4);
+                                    int a12 = v68Var.a(4);
                                     this.l = a12;
                                     if (a12 == 15) {
-                                        this.m = s78Var.a(24);
+                                        this.m = v68Var.a(24);
                                     }
                                 }
-                                this.n = s78Var.a(4);
+                                this.n = v68Var.a(4);
                                 return;
                             }
                             return;
@@ -398,14 +398,14 @@ public final class s60 extends ni0 {
                     return;
             }
         }
-        int a13 = s78Var.a(2);
+        int a13 = v68Var.a(2);
         this.q = a13;
         if (a13 != 2 && a13 != 3) {
             if (a13 == 3) {
-                int a14 = s78Var.a(1);
+                int a14 = v68Var.a(1);
                 this.r = a14;
                 if (a14 == 0) {
-                    jr4.h("not implemented");
+                    hr4.g("not implemented");
                     return;
                 }
             }
@@ -414,7 +414,7 @@ public final class s60 extends ni0 {
             }
             return;
         }
-        yid.d("can't parse ErrorProtectionSpecificConfig yet");
+        bid.c("can't parse ErrorProtectionSpecificConfig yet");
     }
 
     public final boolean equals(Object obj) {
@@ -444,7 +444,7 @@ public final class s60 extends ni0 {
 
     public final String toString() {
         StringBuilder sb = new StringBuilder("AudioSpecificConfig{configBytes=");
-        sb.append(z2e.a(0, this.d));
+        sb.append(v1e.a(0, this.d));
         sb.append(", audioObjectType=");
         sb.append(this.e);
         sb.append(" (");

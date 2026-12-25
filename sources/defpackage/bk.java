@@ -17,8 +17,8 @@ public final class bk implements TextWatcher {
     public boolean c;
     public Object d;
 
-    public bk(v04 v04Var, int i, boolean z) {
-        this.d = v04Var;
+    public bk(t04 t04Var, int i, boolean z) {
+        this.d = t04Var;
         this.b = i;
         this.c = z;
     }
@@ -48,16 +48,16 @@ public final class bk implements TextWatcher {
                 return;
             case 1:
                 int i2 = this.b;
-                v04 v04Var = (v04) this.d;
-                u04 u04Var = v04Var.d;
-                if (!v04Var.c) {
+                t04 t04Var = (t04) this.d;
+                s04 s04Var = t04Var.d;
+                if (!t04Var.c) {
                     if (i2 > 0 && editable != null && editable.length() > i2) {
-                        v04Var.c = true;
-                        u04Var.setText(editable.subSequence(0, i2));
-                        u04Var.setSelection(u04Var.length());
-                        v04Var.c = false;
+                        t04Var.c = true;
+                        s04Var.setText(editable.subSequence(0, i2));
+                        s04Var.setSelection(s04Var.length());
+                        t04Var.c = false;
                     }
-                    v04Var.b(editable);
+                    t04Var.b(editable);
                 }
                 if (this.c) {
                     return;
@@ -73,23 +73,23 @@ public final class bk implements TextWatcher {
             case 2:
                 return;
             default:
-                ft6 ft6Var = (ft6) this.d;
-                n7 n7Var = ft6Var.c;
+                ct6 ct6Var = (ct6) this.d;
+                n7 n7Var = ct6Var.c;
                 if (!this.c) {
-                    ft6Var.p(true);
-                    cn.r(ft6Var.c0);
-                    ft6Var.n(false);
+                    ct6Var.p(true);
+                    cn.r(ct6Var.c0);
+                    ct6Var.n(false);
                     if (TextUtils.isEmpty(editable)) {
-                        ft6Var.H = false;
+                        ct6Var.H = false;
                     }
-                    if (!ft6Var.o(editable.toString())) {
-                        ft6Var.r(true);
+                    if (!ct6Var.o(editable.toString())) {
+                        ct6Var.r(true);
                         this.c = true;
                         if (n7Var.getSelectionEnd() < n7Var.getText().length()) {
                             z = false;
                         }
-                        if (!ft6Var.H) {
-                            String str = ft6Var.O;
+                        if (!ct6Var.H) {
+                            String str = ct6Var.O;
                             n7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
                             if (z) {
                                 n7Var.setSelection(n7Var.getText().length());
@@ -111,9 +111,9 @@ public final class bk implements TextWatcher {
             case 0:
                 return;
             case 1:
-                v04 v04Var = (v04) this.d;
-                if (!v04Var.c) {
-                    v04Var.r = false;
+                t04 t04Var = (t04) this.d;
+                if (!t04Var.c) {
+                    t04Var.r = false;
                     return;
                 }
                 return;
@@ -149,8 +149,8 @@ public final class bk implements TextWatcher {
                 }
                 return;
             default:
-                if (!this.c && charSequence != null && ((ft6) this.d).O != null) {
-                    this.b = ft6.s(charSequence.toString()).length();
+                if (!this.c && charSequence != null && ((ct6) this.d).O != null) {
+                    this.b = ct6.s(charSequence.toString()).length();
                     return;
                 }
                 return;
@@ -205,8 +205,8 @@ public final class bk implements TextWatcher {
         this.d = dlVar;
     }
 
-    public bk(ft6 ft6Var) {
-        this.d = ft6Var;
+    public bk(ct6 ct6Var) {
+        this.d = ct6Var;
     }
 
     private final void a(Editable editable) {

@@ -1,22 +1,18 @@
 package defpackage;
-public final class wd4 implements kd7 {
-    public final Object a;
-    public final mz6 b;
-    public wcc c;
 
-    public wd4(Object obj, mz6 mz6Var) {
-        this.a = obj;
-        this.b = mz6Var;
-        this.c = mz6Var.o;
+import java.util.concurrent.Executor;
+public final class wd4 implements Executor {
+    public final byte a;
+    public final a0c b;
+
+    public wd4(a0c a0cVar, byte b) {
+        this.a = b;
+        this.b = a0cVar;
     }
 
     @Override
-    public final Object a() {
-        return this.a;
-    }
-
-    @Override
-    public final wcc b() {
-        return this.c;
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.f(runnable);
     }
 }

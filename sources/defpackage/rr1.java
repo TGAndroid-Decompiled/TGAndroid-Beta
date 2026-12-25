@@ -1,121 +1,60 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class rr1 implements we, jo9, l75 {
+import org.telegram.tlgen.TLMethod_messages_getDiscussionMessage;
+public final class rr1 implements Runnable {
     public final byte a;
-    public final long b;
-    public final f38 c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final wx1 b;
+    public final int c;
+    public final TLObject d;
+    public final TLRPC.TL_error e;
+    public final int f;
+    public final qh7 h;
+    public final TLMethod_messages_getDiscussionMessage n;
+    public final TLRPC.Chat r;
+    public final int s;
+    public final qh7 w;
 
-    public rr1(yx1 yx1Var, TLRPC.TL_game tL_game, fi7 fi7Var, String str, long j) {
-        this.a = (byte) 0;
-        this.c = yx1Var;
-        this.d = tL_game;
-        this.e = fi7Var;
-        this.f = str;
-        this.b = j;
+    public rr1(wx1 wx1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, qh7 qh7Var, TLMethod_messages_getDiscussionMessage tLMethod_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, qh7 qh7Var2, byte b) {
+        this.a = b;
+        this.b = wx1Var;
+        this.c = i;
+        this.d = tLObject;
+        this.e = tL_error;
+        this.f = i2;
+        this.h = qh7Var;
+        this.n = tLMethod_messages_getDiscussionMessage;
+        this.r = chat;
+        this.s = i3;
+        this.w = qh7Var2;
     }
 
     @Override
-    public final boolean G(View view) {
-        return false;
-    }
-
-    @Override
-    public final void a(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        meb mebVar = (meb) this.c;
-        m75 m75Var = (m75) this.d;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
-        kl klVar = (kl) this.f;
-        if (m75Var.E1) {
-            return;
-        }
-        mebVar.e2.setLoading(true);
-        m75Var.A0(true);
-        ygb u = ygb.u(mebVar.a, klVar);
-        long j = this.b;
-        u.E(tL_starGiftUnique, j, tL_textWithEntities, z, new dbb(mebVar, m75Var, klVar, tL_starGiftUnique, j, tL_textWithEntities, z));
-    }
-
-    @Override
-    public final void f(final float r18, final float r19, int r20, android.view.View r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr1.f(float, float, int, android.view.View):void");
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        f38 f38Var = this.c;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ((yx1) f38Var).M9((TLRPC.TL_game) obj3, (fi7) obj2, (String) obj, this.b);
-                return;
-            case 4:
-                ((meb) f38Var).i1(this.b, ((TL_stars.starGiftDepositPayload[]) obj3)[0], ((long[]) obj2)[0], efVar.h(i, true, true), (g85) obj);
+                wx1 wx1Var = this.b;
+                wx1Var.F6(new rr1(wx1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
                 return;
             default:
-                imc imcVar = (imc) f38Var;
-                ArrayList arrayList = (ArrayList) obj3;
-                HashSet hashSet = (HashSet) obj2;
-                wd wdVar = (wd) obj;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    long j = this.b;
-                    if (i2 < size) {
-                        Object obj4 = arrayList.get(i2);
-                        i2++;
-                        if (j == ((Integer) obj4).intValue()) {
-                            imcVar.k(0L, false);
-                        }
-                    } else {
-                        imcVar.o0.addAll(hashSet);
-                        imcVar.n();
-                        d61.b0(imcVar.s).U(xo6.J0(hashSet.size(), "TopicsDeleted"), false, new ti9(imcVar, hashSet, arrayList, j, (byte) 18), new y9c(imcVar, arrayList, wdVar)).j();
-                        efVar.dismiss();
+                wx1 wx1Var2 = this.b;
+                if (this.c == wx1Var2.ud) {
+                    wx1Var2.wd = -1;
+                    TLObject tLObject = this.d;
+                    if (tLObject != null) {
+                        wx1Var2.Bd = (TLRPC.messages_Messages) tLObject;
+                    } else if ("CHANNEL_PRIVATE".equals(this.e.text)) {
+                        cq7.l5(uo6.M0(2131752381, null), wx1Var2);
+                        wx1Var2.xd = 0;
+                        wx1Var2.yd = false;
+                        wx1Var2.E0.n1();
                         return;
                     }
+                    wx1Var2.Xa(wx1Var2.Ad, wx1Var2.Bd, this.f, this.h, this.n, this.r, this.s, this.w);
+                    return;
                 }
+                return;
         }
-    }
-
-    public rr1(f38 f38Var, Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.c = f38Var;
-        this.d = obj;
-        this.e = obj2;
-        this.b = j;
-        this.f = obj3;
-    }
-
-    public rr1(meb mebVar, long j, TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr, long[] jArr, g85 g85Var) {
-        this.a = (byte) 4;
-        this.c = mebVar;
-        this.b = j;
-        this.d = stargiftdepositpayloadArr;
-        this.e = jArr;
-        this.f = g85Var;
-    }
-
-    public rr1(imc imcVar, ArrayList arrayList, long j, HashSet hashSet, wd wdVar) {
-        this.a = (byte) 5;
-        this.c = imcVar;
-        this.d = arrayList;
-        this.b = j;
-        this.e = hashSet;
-        this.f = wdVar;
-    }
-
-    @Override
-    public final void x(View view, float f, float f2) {
     }
 }

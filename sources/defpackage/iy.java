@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class iy extends t52 {
+public final class iy extends r52 {
     public boolean g0;
 
     @Override

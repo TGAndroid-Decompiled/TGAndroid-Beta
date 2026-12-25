@@ -1,45 +1,10 @@
 package defpackage;
+public final class dxd {
+    public final byte a;
+    public final long b = System.currentTimeMillis();
+    public long c;
 
-import j$.util.Objects;
-public final class dxd extends bxd {
-    public static final dxd w = new dxd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
-
-    public dxd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        ysf.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
-    }
-
-    @Override
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s ? 1 : 0;
+    public dxd(q20 q20Var) {
+        this.a = q20Var.a;
     }
 }

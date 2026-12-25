@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
-public final class c3 extends cua {
+public final class c3 extends cta {
     public final byte b;
     public final AbstractMap c;
 
@@ -29,7 +29,7 @@ public final class c3 extends cua {
             } catch (ClassCastException | NullPointerException unused) {
                 obj2 = null;
             }
-            if (pjf.a(obj2, entry.getValue())) {
+            if (kif.a(obj2, entry.getValue())) {
                 if (obj2 != null || g().containsKey(key)) {
                     return true;
                 }
@@ -68,7 +68,7 @@ public final class c3 extends cua {
             case 0:
                 return (e3) abstractMap;
             default:
-                return (sy6) abstractMap;
+                return (dy6) abstractMap;
         }
     }
 
@@ -92,11 +92,11 @@ public final class c3 extends cua {
             case 0:
                 return new d3((e3) abstractMap);
             default:
-                sy6 sy6Var = (sy6) abstractMap;
-                Iterator it = sy6Var.a.entrySet().iterator();
-                ry6 ry6Var = sy6Var.b;
-                ry6Var.getClass();
-                return new p76(it, new py6(ry6Var));
+                dy6 dy6Var = (dy6) abstractMap;
+                Iterator it = dy6Var.a.entrySet().iterator();
+                cy6 cy6Var = dy6Var.b;
+                cy6Var.getClass();
+                return new m76(it, new ay6(cy6Var));
         }
     }
 
@@ -151,7 +151,7 @@ public final class c3 extends cua {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(khf.a(collection.size()));
+            HashSet hashSet = new HashSet(cgf.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());

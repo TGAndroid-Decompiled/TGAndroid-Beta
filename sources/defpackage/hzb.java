@@ -1,105 +1,222 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public final class hzb extends View {
-    public static final int h = 0;
-    public String a;
-    public Drawable b;
-    public boolean c;
-    public int d;
-    public final io e;
-    public final izb f;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.xml.sax.Attributes;
+import org.xml.sax.helpers.DefaultHandler;
+public final class hzb extends DefaultHandler {
+    public final HashMap H;
+    public boolean I;
+    public boolean J;
+    public StringBuilder K;
+    public boolean L;
+    public int M;
+    public ArrayList N;
+    public Canvas a;
+    public Bitmap b;
+    public final jzb c;
+    public final int d;
+    public final int e;
+    public float f;
+    public final Paint h;
+    public final RectF n;
+    public final RectF r;
+    public final Integer s;
+    public final float w;
+    public final int x;
+    public boolean y;
 
-    public hzb(izb izbVar, Context context) {
-        super(context);
-        this.f = izbVar;
-        this.d = 0;
-        this.e = new io(350L, this, new OvershootInterpolator(5.0f));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = ((1.0f - this.e.f(false, f)) * 0.2f) + 0.8f;
-        if (this.b != null) {
-            int height = getHeight() - getPaddingBottom();
-            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.scale(f2, f2, getWidth() / 2, (getPaddingTop() + height) / 2);
-            Drawable drawable = this.b;
-            if (drawable instanceof rn) {
-                ((rn) drawable).p(System.currentTimeMillis());
-            }
-            this.b.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof rn) {
-            ((rn) drawable).b(this);
-        }
-        this.c = true;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof rn) {
-            ((rn) drawable).o(this);
-        }
-        this.c = false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int M = cn.M(3.0f);
-        float f2 = 6.66f;
-        if (this.d == 0) {
-            f = 0.0f;
-        } else {
-            f = 6.66f;
-        }
-        int M2 = cn.M(f + 3.0f);
-        int M3 = cn.M(3.0f);
-        if (this.d != 0) {
-            f2 = 0.0f;
-        }
-        setPadding(M, M2, M3, cn.M(f2 + 3.0f));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), 1073741824));
-    }
-
-    public void setDirection(int i) {
+    public hzb(int i, int i2, Integer num, boolean z, float f, int i3) {
+        this.f = 1.0f;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        this.r = new RectF();
+        this.w = 1.0f;
+        this.y = false;
+        this.H = new HashMap();
+        this.L = false;
+        this.M = 0;
+        this.w = f;
         this.d = i;
-        invalidate();
+        this.e = i2;
+        this.s = num;
+        this.x = i3;
+        if (z) {
+            this.c = new jzb();
+        }
     }
 
-    public void setImageDrawable(Drawable drawable) {
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof rn) {
-            ((rn) drawable2).o(this);
+    public final void a(defpackage.t7b r2, java.lang.Integer r3, boolean r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hzb.a(t7b, java.lang.Integer, boolean):void");
+    }
+
+    public final boolean b(t7b t7bVar) {
+        if (!"none".equals(t7bVar.v("display"))) {
+            String v = t7bVar.v("fill");
+            if (v != null && v.startsWith("url(#")) {
+                v.substring(5, v.length() - 1);
+                return false;
+            }
+            Integer x = t7bVar.x("fill");
+            Paint paint = this.h;
+            if (x != null) {
+                a(t7bVar, x, true);
+                paint.setStyle(Paint.Style.FILL);
+                return true;
+            } else if (t7bVar.v("fill") == null && t7bVar.v("stroke") == null) {
+                paint.setStyle(Paint.Style.FILL);
+                Integer num = this.s;
+                if (num != null) {
+                    paint.setColor(num.intValue());
+                    return true;
+                }
+                paint.setColor(-16777216);
+                return true;
+            }
         }
-        this.b = drawable;
-        if ((drawable instanceof rn) && this.c) {
-            ((rn) drawable).b(this);
+        return false;
+    }
+
+    public final boolean c(defpackage.t7b r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hzb.c(t7b):boolean");
+    }
+
+    @Override
+    public final void characters(char[] cArr, int i, int i2) {
+        StringBuilder sb = this.K;
+        if (sb != null) {
+            sb.append(cArr, i, i2);
+        }
+    }
+
+    public final Bitmap d() {
+        return this.b;
+    }
+
+    public final List e() {
+        return this.N;
+    }
+
+    @Override
+    public final void endElement(String str, String str2, String str3) {
+        int indexOf;
+        if (this.L) {
+            int i = this.M - 1;
+            this.M = i;
+            if (i == 0) {
+                this.L = false;
+                return;
+            }
+            return;
+        }
+        str2.getClass();
+        char c = 65535;
+        switch (str2.hashCode()) {
+            case 103:
+                if (str2.equals("g")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 3079438:
+                if (str2.equals("defs")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 109780401:
+                if (str2.equals("style")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 917656469:
+                if (str2.equals("clipPath")) {
+                    c = 3;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+            case 1:
+            case 3:
+                this.J = false;
+                return;
+            case 2:
+                StringBuilder sb = this.K;
+                if (sb != null) {
+                    String[] split = sb.toString().split("\\}");
+                    for (int i2 = 0; i2 < split.length; i2++) {
+                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
+                        split[i2] = replace;
+                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
+                            this.H.put(split[i2].substring(1, indexOf).trim(), new izb(split[i2].substring(indexOf + 1)));
+                        }
+                    }
+                    this.K = null;
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    public final void f() {
+        if (this.y) {
+            jzb jzbVar = this.c;
+            if (jzbVar != null) {
+                int[] iArr = jzb.t;
+                jzbVar.a.add(null);
+                return;
+            }
+            this.a.restore();
+        }
+    }
+
+    public final void g(Attributes attributes) {
+        boolean z;
+        String k = kzb.k("transform", attributes);
+        if (k != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.y = z;
+        if (z) {
+            Matrix n = kzb.n(k);
+            jzb jzbVar = this.c;
+            if (jzbVar != null) {
+                int[] iArr = jzb.t;
+                jzbVar.a.add(n);
+                return;
+            }
+            this.a.save();
+            this.a.concat(n);
         }
     }
 
     @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        invalidate();
+    public final void startElement(java.lang.String r27, java.lang.String r28, java.lang.String r29, org.xml.sax.Attributes r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hzb.startElement(java.lang.String, java.lang.String, java.lang.String, org.xml.sax.Attributes):void");
+    }
+
+    @Override
+    public final void endDocument() {
+    }
+
+    @Override
+    public final void startDocument() {
+    }
+
+    public hzb(int i, int i2, Integer num, boolean z) {
+        this(i, i2, num, z, 1.0f, 1);
     }
 }

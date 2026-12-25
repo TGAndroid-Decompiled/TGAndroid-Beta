@@ -1,28 +1,45 @@
 package defpackage;
 
 import android.view.View;
-public abstract class h4d {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
+public final class h4d implements jn9, kn9 {
+    public final n4d a;
+
+    public h4d(n4d n4dVar) {
+        this.a = n4dVar;
     }
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
+    @Override
+    public final boolean G(View view) {
+        return false;
     }
 
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
+    @Override
+    public final boolean d(int i, View view) {
+        wwc wwcVar = this.a.b;
+        if (wwcVar == null) {
+            return false;
+        }
+        return ((Boolean) wwcVar.i(Integer.valueOf(((l4d) view).a.a), view)).booleanValue();
     }
 
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
+    @Override
+    public final void f(float f, float f2, int i, View view) {
+        n4d n4dVar = this.a;
+        m4d m4dVar = n4dVar.H;
+        if (m4dVar == null || m4dVar.b()) {
+            l4d l4dVar = (l4d) view;
+            if (i == n4dVar.J && n4dVar.H != null) {
+                return;
+            }
+            wwc wwcVar = n4dVar.p0;
+            if (wwcVar != null && ((Boolean) wwcVar.i(Integer.valueOf(l4dVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                return;
+            }
+            n4dVar.f(l4dVar.a.a, i);
+        }
     }
 
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    @Override
+    public final void x(View view, float f, float f2) {
     }
 }

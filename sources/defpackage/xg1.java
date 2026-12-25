@@ -1,67 +1,195 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import java.net.MalformedURLException;
-import java.net.URL;
-public final class xg1 implements kqc {
-    public final ei3 a;
-    public final ConnectivityManager b;
-    public final Context c;
-    public final URL d;
-    public final fo2 e;
-    public final fo2 f;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
+import java.util.ArrayList;
+public final class xg1 {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final StringBuilder c;
+    public int d;
+    public int e;
+    public int f;
+    public byte g;
+    public byte h;
 
-    public xg1(Context context, fo2 fo2Var, fo2 fo2Var2) {
-        w96 w96Var = new w96();
-        b80 b80Var = b80.a;
-        w96Var.c(wj0.class, b80Var);
-        w96Var.c(sa0.class, b80Var);
-        i80 i80Var = i80.a;
-        w96Var.c(or6.class, i80Var);
-        w96Var.c(xc0.class, i80Var);
-        c80 c80Var = c80.a;
-        w96Var.c(xn2.class, c80Var);
-        w96Var.c(ta0.class, c80Var);
-        a80 a80Var = a80.a;
-        w96Var.c(xl.class, a80Var);
-        w96Var.c(qa0.class, a80Var);
-        h80 h80Var = h80.a;
-        w96Var.c(lr6.class, h80Var);
-        w96Var.c(wc0.class, h80Var);
-        d80 d80Var = d80.a;
-        w96Var.c(uu2.class, d80Var);
-        w96Var.c(ua0.class, d80Var);
-        g80 g80Var = g80.a;
-        w96Var.c(pf4.class, g80Var);
-        w96Var.c(pc0.class, g80Var);
-        f80 f80Var = f80.a;
-        w96Var.c(of4.class, f80Var);
-        w96Var.c(oc0.class, f80Var);
-        j80 j80Var = j80.a;
-        w96Var.c(lz7.class, j80Var);
-        w96Var.c(zc0.class, j80Var);
-        e80 e80Var = e80.a;
-        w96Var.c(oe4.class, e80Var);
-        w96Var.c(nc0.class, e80Var);
-        w96Var.d = true;
-        this.a = new ei3(w96Var);
-        this.c = context;
-        this.b = (ConnectivityManager) context.getSystemService("connectivity");
-        this.d = b(t81.c);
-        this.e = fo2Var2;
-        this.f = fo2Var;
+    public xg1(int i, int i2) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        StringBuilder sb = new StringBuilder();
+        this.c = sb;
+        this.g = i;
+        arrayList.clear();
+        arrayList2.clear();
+        sb.setLength(0);
+        this.d = 15;
+        this.e = 0;
+        this.f = 0;
+        this.h = i2;
     }
 
-    public static URL b(String str) {
-        try {
-            return new URL(str);
-        } catch (MalformedURLException e) {
-            throw new IllegalArgumentException(y50.i("Invalid url: ", str), e);
+    public final void a(char c) {
+        StringBuilder sb = this.c;
+        if (sb.length() < 32) {
+            sb.append(c);
         }
     }
 
-    public final defpackage.lc0 a(defpackage.lc0 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xg1.a(lc0):lc0");
+    public final void b() {
+        StringBuilder sb = this.c;
+        int length = sb.length();
+        if (length > 0) {
+            sb.delete(length - 1, length);
+            ArrayList arrayList = this.a;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                wg1 wg1Var = (wg1) arrayList.get(size);
+                int i = wg1Var.c;
+                if (i == length) {
+                    wg1Var.c = i - 1;
+                } else {
+                    return;
+                }
+            }
+        }
+    }
+
+    public final m93 c(int i) {
+        float f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
+            spannableStringBuilder.append('\n');
+            i2++;
+        }
+        spannableStringBuilder.append((CharSequence) d());
+        if (spannableStringBuilder.length() == 0) {
+            return null;
+        }
+        int i3 = this.e + this.f;
+        int length = (32 - i3) - spannableStringBuilder.length();
+        int i4 = i3 - length;
+        int i5 = i;
+        if (i5 == Integer.MIN_VALUE) {
+            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
+                i5 = 1;
+            } else if (this.g == 2 && i4 > 0) {
+                i5 = 2;
+            } else {
+                i5 = 0;
+            }
+        }
+        if (i5 != 1) {
+            if (i5 != 2) {
+                f = y50.B(i3, 32.0f, 0.8f, 0.1f);
+            } else {
+                f = y50.B(32 - length, 32.0f, 0.8f, 0.1f);
+            }
+        } else {
+            f = 0.5f;
+        }
+        int i6 = this.d;
+        if (i6 > 7) {
+            i6 -= 17;
+        } else if (this.g == 1) {
+            i6 -= this.h - 1;
+        }
+        return new m93(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+    }
+
+    public final SpannableString d() {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
+        int length = spannableStringBuilder.length();
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        int i6 = -1;
+        int i7 = 0;
+        int i8 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i7 >= arrayList.size()) {
+                break;
+            }
+            wg1 wg1Var = (wg1) arrayList.get(i7);
+            boolean z2 = wg1Var.b;
+            int i9 = wg1Var.a;
+            if (i9 != 8) {
+                if (i9 == 7) {
+                    z = true;
+                } else {
+                    i6 = yg1.B[i9];
+                    z = false;
+                }
+            }
+            int i10 = wg1Var.c;
+            i7++;
+            if (i7 < arrayList.size()) {
+                i = ((wg1) arrayList.get(i7)).c;
+            } else {
+                i = length;
+            }
+            if (i10 != i) {
+                if (i3 != -1) {
+                    if (!z2) {
+                        i2 = 33;
+                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
+                        i3 = -1;
+                    } else {
+                        i2 = 33;
+                    }
+                } else {
+                    i2 = 33;
+                    if (z2) {
+                        i3 = i10;
+                    }
+                }
+                if (i4 != -1) {
+                    if (!z) {
+                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
+                        i4 = -1;
+                    }
+                } else if (z) {
+                    i4 = i10;
+                }
+                if (i6 != i5) {
+                    if (i5 != -1) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
+                    }
+                    i5 = i6;
+                    i8 = i10;
+                }
+            }
+        }
+        if (i3 != -1 && i3 != length) {
+            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
+        }
+        if (i4 != -1 && i4 != length) {
+            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
+        }
+        if (i8 != length && i5 != -1) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
+        }
+        return new SpannableString(spannableStringBuilder);
+    }
+
+    public final boolean e() {
+        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,17 +1,27 @@
 package defpackage;
+public class fcc {
+    public final String c;
+    public int d;
+    public final gcc e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class fcc {
-    public int a;
-    public float b;
-    public String[] c;
-    public float d;
-    public float e;
-    public float[] f;
-    public float g;
-    public final RectF h = new RectF();
-    public Paint i;
-    public Paint j;
-    public float k;
+    public fcc(gcc gccVar, String str) {
+        this.e = gccVar;
+        this.c = str;
+        gccVar.a++;
+    }
+
+    public String toString() {
+        String q;
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        if (this.b < 0) {
+            q = "not done";
+        } else {
+            q = jz6.q(new StringBuilder(), this.b - this.a, "ms");
+        }
+        sb.append(q);
+        return sb.toString();
+    }
 }

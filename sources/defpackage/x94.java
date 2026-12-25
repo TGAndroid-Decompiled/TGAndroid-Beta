@@ -1,52 +1,145 @@
 package defpackage;
 
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-public final class x94 implements ListIterator {
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class x94 implements Map, Serializable, j$.util.Map {
     public static final x94 a = new Object();
 
     @Override
-    public final void add(Object obj) {
+    public final void clear() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final boolean hasNext() {
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
         return false;
     }
 
     @Override
-    public final boolean hasPrevious() {
+    public final boolean containsValue(Object obj) {
         return false;
     }
 
     @Override
-    public final Object next() {
-        throw new NoSuchElementException();
+    public final Set entrySet() {
+        return z94.a;
     }
 
     @Override
-    public final int nextIndex() {
+    public final boolean equals(Object obj) {
+        if ((obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        return null;
+    }
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        return Map.CC.$default$getOrDefault(this, obj, obj2);
+    }
+
+    @Override
+    public final int hashCode() {
         return 0;
     }
 
     @Override
-    public final Object previous() {
-        throw new NoSuchElementException();
+    public final boolean isEmpty() {
+        return true;
     }
 
     @Override
-    public final int previousIndex() {
-        return -1;
+    public final Set keySet() {
+        return z94.a;
     }
 
     @Override
-    public final void remove() {
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final void set(Object obj) {
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override
+    public final Collection values() {
+        return w94.a;
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

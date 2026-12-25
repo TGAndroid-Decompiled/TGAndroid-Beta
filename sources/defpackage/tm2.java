@@ -1,115 +1,95 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public class tm2 extends Drawable {
-    public static final mg4 h = new mg4((byte) 1);
-    public float a;
-    public final float b;
-    public long c;
-    public final float[] d;
-    public final Paint e;
-    public float f;
-    public final RectF g;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class tm2 implements w3d {
+    public final byte a;
+    public int b;
+    public final View c;
 
-    public tm2(float f, float f2, int i) {
-        this.a = cn.M(18.0f);
-        this.b = cn.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        this.a = f;
-        this.b = f2;
-        b(i);
+    public tm2(View view, byte b) {
+        this.a = b;
+        this.c = view;
     }
 
-    public static void a(float f, float[] fArr) {
-        int i;
-        float f2 = (1520.0f * f) / 5400.0f;
-        fArr[0] = Math.max(0.0f, f2 - 20.0f);
-        fArr[1] = f2;
-        for (int i2 = 0; i2 < 4; i2++) {
-            mg4 mg4Var = h;
-            fArr[1] = (mg4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (mg4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
+    @Override
+    public final void a(int i) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                j89 j89Var = (j89) this.c;
+                ProfileActivity profileActivity = j89Var.n;
+                int k = profileActivity.r0.H0.k(i);
+                if (this.b != k) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                j89Var.a(z);
+                this.b = k;
+                if (profileActivity.u0 != null) {
+                    if (profileActivity.W0.y()) {
+                        cn.h3(new s69(j89Var, (byte) 2), 500L);
+                        return;
+                    } else {
+                        j89Var.c();
+                        return;
+                    }
+                }
+                return;
         }
     }
 
-    public final void b(int i) {
-        this.e.setColor(i);
-    }
-
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c < 0) {
-            this.c = SystemClock.elapsedRealtime();
+    public final void b(float f, int i, int i2) {
+        ia5 ia5Var;
+        byte b = this.a;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                if (i == ((q99) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                    d();
+                    return;
+                }
+                return;
+            default:
+                ia5Var = ((e) ((j89) view).n).glassEngine;
+                ia5Var.g();
+                return;
         }
-        float[] fArr = this.d;
-        a((float) ((SystemClock.elapsedRealtime() - this.c) % 5400), fArr);
-        float f = this.f;
-        float f2 = fArr[0];
-        Paint paint = this.e;
-        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, paint);
-        invalidateSelf();
     }
 
     @Override
-    public int getIntrinsicHeight() {
-        return (int) (this.a + this.b);
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    d();
+                }
+                this.b = i;
+                return;
+            default:
+                return;
+        }
     }
 
-    @Override
-    public int getIntrinsicWidth() {
-        return (int) (this.a + this.b);
+    public final void d() {
+        q99 q99Var = (q99) this.c;
+        if (q99Var.A0 != null) {
+            int currentItem = q99Var.getCurrentItem();
+            int k = q99Var.A0.k(currentItem) + q99Var.A0.j();
+            if (currentItem != k) {
+                q99Var.x(k, false);
+            }
+        }
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    private final void e(int i) {
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.e.setAlpha(i);
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        float f = i;
-        float f2 = i3 - i;
-        float f3 = this.b;
-        float f4 = this.a;
-        float f5 = i2;
-        float f6 = i4 - i2;
-        this.g.set(ds1.x(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
-        super.setBounds(i, i2, i3, i4);
-        this.e.setStrokeWidth(f3);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public tm2(int i) {
-        this.a = cn.M(18.0f);
-        this.b = cn.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        b(i);
+    private final void f(int i) {
     }
 }

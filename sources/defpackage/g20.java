@@ -7,16 +7,16 @@ public final class g20 {
     public static final g20 d;
     public final int a;
     public final int b;
-    public final n16 c;
+    public final j16 c;
 
     static {
         g20 g20Var;
         if (Build.VERSION.SDK_INT >= 33) {
-            ?? u06Var = new u06(4);
+            ?? q06Var = new q06(4);
             for (int i = 1; i <= 10; i++) {
-                u06Var.c(Integer.valueOf(ayc.v(i)));
+                q06Var.c(Integer.valueOf(swc.v(i)));
             }
-            g20Var = new g20(2, u06Var.h());
+            g20Var = new g20(2, q06Var.h());
         } else {
             g20Var = new g20(2, 10);
         }
@@ -25,9 +25,9 @@ public final class g20 {
 
     public g20(int i, Set set) {
         this.a = i;
-        n16 q = n16.q(set);
+        j16 q = j16.q(set);
         this.c = q;
-        fvc n = q.n();
+        wtc n = q.n();
         int i2 = 0;
         while (n.hasNext()) {
             i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
@@ -52,11 +52,11 @@ public final class g20 {
     public final int hashCode() {
         int hashCode;
         int i = ((this.a * 31) + this.b) * 31;
-        n16 n16Var = this.c;
-        if (n16Var == null) {
+        j16 j16Var = this.c;
+        if (j16Var == null) {
             hashCode = 0;
         } else {
-            hashCode = n16Var.hashCode();
+            hashCode = j16Var.hashCode();
         }
         return i + hashCode;
     }

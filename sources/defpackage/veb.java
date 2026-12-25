@@ -1,35 +1,37 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.TLRPC;
 public final class veb implements Runnable {
     public final byte a;
-    public final yeb b;
+    public final zfb b;
+    public final TLRPC.TL_payments_paymentResult c;
 
-    public veb(yeb yebVar, byte b) {
+    public veb(zfb zfbVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = yebVar;
+        this.b = zfbVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        yeb yebVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        zfb zfbVar = this.b;
         switch (b) {
             case 0:
-                yebVar.invalidate();
-                cn.g3(new veb(yebVar, (byte) 1));
+                cq7.w1(zfbVar.a).e4(tL_payments_paymentResult.updates, false);
+                return;
+            case 1:
+                cq7.w1(zfbVar.a).e4(tL_payments_paymentResult.updates, false);
+                return;
+            case 2:
+                cq7.w1(zfbVar.a).e4(tL_payments_paymentResult.updates, false);
+                return;
+            case 3:
+                cq7.w1(zfbVar.a).e4(tL_payments_paymentResult.updates, false);
                 return;
             default:
-                xeb xebVar = yebVar.e;
-                if (xebVar != null) {
-                    yebVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((g69) xebVar).b;
-                    RectF rectF = ProfileActivity.o7;
-                    profileActivity.r.setTranslationX(profileActivity.u2(profileActivity.Q6, profileActivity.S6));
-                    profileActivity.r.setTranslationY(profileActivity.v2(profileActivity.T6));
-                    return;
-                }
+                cq7.w1(zfbVar.a).e4(tL_payments_paymentResult.updates, false);
                 return;
         }
     }

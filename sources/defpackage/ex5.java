@@ -1,17 +1,11 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class ex5 {
-    public e a;
-    public boolean b;
-    public boolean c;
-    public boolean d = true;
-    public boolean e;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public boolean g;
+import android.os.IBinder;
+public final class ex5 implements gx5 {
+    public IBinder a;
 
-    public ex5(e eVar) {
-        this.a = eVar;
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

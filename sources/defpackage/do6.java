@@ -1,220 +1,108 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public class do6 extends Drawable {
-    public Rect A;
-    public final float[] B;
-    public final RectF C;
-    public boolean D;
-    public int E;
-    public Paint F;
-    public LinearGradient G;
-    public Matrix H;
-    public int I;
-    public Paint J;
-    public LinearGradient K;
-    public Matrix L;
-    public final h8c a;
-    public long b;
-    public long c;
-    public LinearGradient d;
-    public LinearGradient e;
-    public final Matrix f;
-    public final Matrix g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+public final class do6 extends ReplacementSpan {
+    public final int a;
+    public View b;
+    public final ao6 c;
+    public final int d;
+    public float e;
+    public float f;
+    public float h;
     public boolean n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Integer r;
-    public int s;
-    public float t;
-    public float u;
-    public long v;
-    public final Paint w;
-    public final Paint x;
-    private Path y;
-    private Path z;
+    public boolean r;
 
-    public do6() {
-        this.b = -1L;
-        this.c = -1L;
-        this.f = new Matrix();
-        this.g = new Matrix();
-        this.l = l8c.b5;
-        this.m = l8c.c5;
-        this.t = 1.0f;
-        this.u = 1.0f;
-        this.w = new Paint(1);
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.z = new Path();
-        this.B = new float[8];
-        this.C = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.p > 2.0f ? 2.0f : 1.0f);
-    }
-
-    public final void a() {
-        if (!c() && !d()) {
-            this.c = SystemClock.elapsedRealtime();
-        }
-    }
-
-    public void b(Canvas canvas, Path path) {
-        canvas.drawPath(path, this.w);
-        if (this.n) {
-            canvas.drawPath(path, this.x);
-        }
-    }
-
-    public final boolean c() {
-        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) >= 320.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) < 320.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.do6.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e() {
-        this.c = -1L;
-    }
-
-    public final void f(RectF rectF) {
-        super.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        this.A = null;
-    }
-
-    public final void g(int i, int i2) {
-        this.o = Integer.valueOf(i);
-        this.p = Integer.valueOf(i2);
+    public do6(View view, int i, int i2, z6c z6cVar) {
+        this.e = 1.0f;
+        this.f = -1.0f;
+        this.h = 1.0f;
         this.n = false;
+        this.b = view;
+        this.a = i;
+        this.d = i2;
+        ao6 ao6Var = new ao6(z6cVar);
+        this.c = ao6Var;
+        ao6Var.k(4.0f);
+    }
+
+    public final void a(int i, int i2) {
+        this.r = false;
+        Integer valueOf = Integer.valueOf(i);
+        ao6 ao6Var = this.c;
+        ao6Var.o = valueOf;
+        ao6Var.p = Integer.valueOf(i2);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final void h(int i, int i2, int i3, int i4) {
-        this.o = Integer.valueOf(i);
-        this.p = Integer.valueOf(i2);
-        this.n = true;
-        this.q = Integer.valueOf(i3);
-        this.r = Integer.valueOf(i4);
-    }
-
-    public final void i(float f) {
-        boolean z;
-        if (this.y != null) {
-            this.w.setPathEffect(new CornerPathEffect(f));
-            this.x.setPathEffect(new CornerPathEffect(f));
-            return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int alpha;
+        View view;
+        boolean z = this.n;
+        int i6 = this.a;
+        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
         }
-        float[] fArr = this.B;
-        if (fArr[0] == f && fArr[2] == f && fArr[4] == f && fArr[6] == f) {
-            z = false;
+        float f2 = this.f;
+        int i7 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
+        ao6 ao6Var = this.c;
+        if (i7 > 0) {
+            float f3 = (i3 + i5) / 2.0f;
+            int i8 = (int) f;
+            float f4 = f2 / 2.0f;
+            ao6Var.setBounds(i8, (int) (f3 - f4), i6 + i8, (int) (f4 + f3));
         } else {
-            z = true;
+            int i9 = (int) f;
+            float z2 = pl4.z(1.0f, this.e, jz6.z(2.0f, i5, i3) / 2.0f, i3);
+            float f5 = this.d;
+            ao6Var.setBounds(i9, (int) (z2 + f5), i6 + i9, (int) (((i5 - cn.M(2.0f)) - ((1.0f - this.e) * (jz6.z(2.0f, i5, i3) / 2.0f))) + f5));
         }
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[3] = f;
-        fArr[2] = f;
-        fArr[5] = f;
-        fArr[4] = f;
-        fArr[7] = f;
-        fArr[6] = f;
-        if (this.A != null && z) {
-            this.z.rewind();
-            Rect rect = this.A;
-            RectF rectF = this.C;
-            rectF.set(rect);
-            this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
+        if (this.r && paint != null) {
+            int color = paint.getColor();
+            ao6Var.g(d7c.q1(0.1f, color), d7c.q1(0.25f, color));
         }
-    }
-
-    public final void j(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            boolean z = false;
-            for (int i = 0; i < 8; i++) {
-                float[] fArr2 = this.B;
-                float f = fArr2[i];
-                float f2 = fArr[i];
-                if (f != f2) {
-                    fArr2[i] = f2;
-                    z = true;
-                }
-            }
-            if (this.A != null && z) {
-                this.z.rewind();
-                Rect rect = this.A;
-                RectF rectF = this.C;
-                rectF.set(rect);
-                this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
-            }
+        if (paint == null) {
+            alpha = 255;
+        } else {
+            alpha = paint.getAlpha();
         }
-    }
-
-    public final void k(float f) {
-        i(cn.M(f));
-    }
-
-    public final void l() {
-        Path path = this.y;
-        if (path != null) {
-            RectF rectF = cn.P;
-            path.computeBounds(rectF, false);
-            f(rectF);
-        }
-    }
-
-    public final void m(Path path) {
-        this.y = path;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.w.setAlpha(i);
-        this.x.setAlpha(i);
-        if (i > 0) {
-            invalidateSelf();
+        ao6Var.setAlpha((int) (alpha * this.h));
+        ao6Var.draw(canvas);
+        View view2 = this.b;
+        if (view2 != null) {
+            view2.invalidate();
         }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.w.setColorFilter(colorFilter);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        View view;
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = (int) fontMetrics.ascent;
+            fontMetricsInt.bottom = (int) fontMetrics.bottom;
+            fontMetricsInt.descent = (int) fontMetrics.descent;
+            fontMetricsInt.leading = (int) fontMetrics.leading;
+            fontMetricsInt.top = (int) fontMetrics.top;
+        }
+        boolean z = this.r;
+        ao6 ao6Var = this.c;
+        if (z || (ao6Var.o == null && ao6Var.p == null)) {
+            this.r = true;
+            int color = paint.getColor();
+            ao6Var.g(d7c.q1(0.1f, color), d7c.q1(0.25f, color));
+        }
+        boolean z2 = this.n;
+        int i3 = this.a;
+        if (z2 && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            return ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
+        }
+        return i3;
     }
 
-    public do6(h8c h8cVar) {
-        this();
-        this.a = h8cVar;
+    public do6(int i, View view) {
+        this(view, i, cn.M(2.0f), null);
     }
 }

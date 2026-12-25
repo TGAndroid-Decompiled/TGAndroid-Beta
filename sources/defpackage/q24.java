@@ -1,11 +1,6 @@
 package defpackage;
-
-import android.graphics.drawable.Drawable;
-public abstract class q24 extends Drawable {
-    public boolean a = false;
-    public int b = 268435456;
-
-    public abstract boolean a();
-
-    public abstract void b();
+public final class q24 {
+    public int a;
+    public int b;
+    public CharSequence c;
 }

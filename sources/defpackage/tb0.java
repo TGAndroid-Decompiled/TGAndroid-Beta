@@ -1,5 +1,5 @@
 package defpackage;
-public final class tb0 extends l43 {
+public final class tb0 extends j43 {
     public final String a;
     public final String b;
     public final long c;
@@ -14,8 +14,8 @@ public final class tb0 extends l43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof l43) {
-            tb0 tb0Var = (tb0) ((l43) obj);
+        if (obj instanceof j43) {
+            tb0 tb0Var = (tb0) ((j43) obj);
             if (this.a.equals(tb0Var.a) && this.b.equals(tb0Var.b) && this.c == tb0Var.c) {
                 return true;
             }
@@ -34,6 +34,6 @@ public final class tb0 extends l43 {
         sb.append(", code=");
         sb.append(this.b);
         sb.append(", address=");
-        return yz6.p(sb, this.c, "}");
+        return jz6.q(sb, this.c, "}");
     }
 }

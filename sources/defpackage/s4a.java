@@ -1,78 +1,118 @@
 package defpackage;
 
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.view.Surface;
+import android.graphics.SurfaceTexture;
+import android.util.Size;
+import java.util.concurrent.CountDownLatch;
 public final class s4a implements Runnable {
     public final byte a;
-    public final d5a b;
-    public final boolean c;
+    public final u4a b;
+    public final Size c;
+    public final int d;
+    public final boolean e;
+    public final RuntimeException[] f;
+    public final CountDownLatch h;
 
-    public s4a(d5a d5aVar, boolean z, byte b) {
+    public s4a(u4a u4aVar, Size size, int i, boolean z, RuntimeException[] runtimeExceptionArr, CountDownLatch countDownLatch, byte b) {
         this.a = b;
-        this.b = d5aVar;
-        this.c = z;
+        this.b = u4aVar;
+        this.c = size;
+        this.d = i;
+        this.e = z;
+        this.f = runtimeExceptionArr;
+        this.h = countDownLatch;
     }
 
     @Override
     public final void run() {
-        String str;
-        CameraDevice cameraDevice;
-        b5a b5aVar;
-        Surface surface;
         byte b = this.a;
-        boolean z = false;
-        boolean z2 = this.c;
+        String str = "LINEAR";
+        CountDownLatch countDownLatch = this.h;
+        RuntimeException[] runtimeExceptionArr = this.f;
+        boolean z = this.e;
+        int i = this.d;
+        Size size = this.c;
+        u4a u4aVar = this.b;
         switch (b) {
             case 0:
-                d5a d5aVar = this.b;
-                g5a g5aVar = d5aVar.j;
-                if (d5aVar.P != z2) {
-                    d5aVar.P = z2;
-                    CameraCaptureSession cameraCaptureSession = d5aVar.A;
-                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
-                    sb.append(z2);
-                    sb.append(", available=");
-                    b5a b5aVar2 = d5aVar.s0;
-                    if (b5aVar2 != null && b5aVar2.b == y6a.b && d5a.D(b5aVar2.c)) {
-                        z = true;
-                    }
-                    sb.append(z);
-                    sb.append(", standbyId=");
-                    CameraDevice cameraDevice2 = d5aVar.r0;
-                    if (cameraDevice2 != null) {
-                        str = cameraDevice2.getId();
-                    } else {
-                        str = null;
-                    }
-                    sb.append(str);
-                    g5aVar.b(sb.toString());
-                    if (d5aVar.n0 && cameraCaptureSession != null && (cameraDevice = d5aVar.r0) != null && (b5aVar = d5aVar.s0) != null && (surface = d5aVar.u) != null) {
-                        try {
-                            CaptureRequest.Builder v = d5aVar.v(cameraDevice, surface, b5aVar, false, false);
-                            d5aVar.C = v;
-                            cameraCaptureSession.setRepeatingRequest(v.build(), d5aVar.A1, d5aVar.n);
-                            return;
-                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
-                            g5aVar.b("standby torch request failed: " + e.getMessage());
-                            return;
+                u4aVar.getClass();
+                try {
+                    try {
+                        u4aVar.m = size;
+                        u4aVar.v = i;
+                        u4aVar.y = z;
+                        SurfaceTexture surfaceTexture = u4aVar.H;
+                        if (surfaceTexture != null) {
+                            surfaceTexture.setDefaultBufferSize(size.getWidth(), size.getHeight());
                         }
+                        int i2 = u4aVar.O;
+                        if (i2 != 0) {
+                            u4aVar.B(i2, i);
+                        }
+                        f4a f4aVar = u4aVar.s;
+                        StringBuilder sb = new StringBuilder("GL secondary input configured: input=");
+                        sb.append(size);
+                        sb.append(", crop=");
+                        sb.append(i);
+                        sb.append(", filter=");
+                        if (i == u4aVar.q) {
+                            str = "NEAREST";
+                        }
+                        sb.append(str);
+                        sb.append(", timestampRealtime=");
+                        sb.append(z);
+                        f4aVar.b(sb.toString());
+                    } catch (RuntimeException e) {
+                        runtimeExceptionArr[0] = e;
                     }
                     return;
+                } finally {
                 }
-                return;
             default:
-                d5a d5aVar2 = this.b;
-                d5aVar2.O = z2;
-                d5aVar2.Q = d5aVar2.G();
-                d5aVar2.R = 0;
-                d5aVar2.S = 0;
-                g5a g5aVar2 = d5aVar2.j;
-                g5aVar2.b("torch requested: enabled=" + z2 + ", available=" + d5aVar2.G() + ", cameraId=" + d5aVar2.o + ", facing=" + d5aVar2.F);
-                d5aVar2.a();
-                return;
+                try {
+                    try {
+                        u4aVar.k = size;
+                        u4aVar.l = size;
+                        u4aVar.m = size;
+                        u4aVar.t = i;
+                        u4aVar.u = i;
+                        u4aVar.v = i;
+                        u4aVar.w = z;
+                        u4aVar.x = z;
+                        u4aVar.y = z;
+                        SurfaceTexture surfaceTexture2 = u4aVar.F;
+                        if (surfaceTexture2 != null) {
+                            surfaceTexture2.setDefaultBufferSize(size.getWidth(), size.getHeight());
+                        }
+                        SurfaceTexture surfaceTexture3 = u4aVar.H;
+                        if (surfaceTexture3 != null) {
+                            surfaceTexture3.setDefaultBufferSize(size.getWidth(), size.getHeight());
+                        }
+                        u4aVar.B(u4aVar.N, u4aVar.u);
+                        int i3 = u4aVar.O;
+                        if (i3 != 0) {
+                            u4aVar.B(i3, u4aVar.v);
+                        }
+                        d5a d5aVar = u4aVar.X;
+                        if (d5aVar != null) {
+                            d5aVar.D(size, i);
+                        }
+                        f4a f4aVar2 = u4aVar.s;
+                        StringBuilder sb2 = new StringBuilder("GL input updated: input=");
+                        sb2.append(size);
+                        sb2.append(", crop=");
+                        sb2.append(i);
+                        sb2.append(", filter=");
+                        if (u4aVar.t == u4aVar.q) {
+                            str = "NEAREST";
+                        }
+                        sb2.append(str);
+                        f4aVar2.b(sb2.toString());
+                    } catch (RuntimeException e2) {
+                        runtimeExceptionArr[0] = e2;
+                    }
+                    return;
+                } finally {
+                }
         }
     }
 }

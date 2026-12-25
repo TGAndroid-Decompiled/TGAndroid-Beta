@@ -1,17 +1,20 @@
 package defpackage;
-public final class j5f implements y68 {
-    public static final j5f a = new Object();
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
+public abstract class j5f {
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                b2e.h("DefaultActionFactory", "Failed to get parcelable key event", e);
+            }
         }
-        throw new ClassCastException();
+        return null;
     }
 }

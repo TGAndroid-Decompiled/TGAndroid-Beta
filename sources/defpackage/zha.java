@@ -1,62 +1,86 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-public final class zha implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xja b;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import java.util.ArrayList;
+public abstract class zha extends un9 {
+    public final SparseArray i3;
+    public final ArrayList j3;
+    public final yha k3;
+    public boolean l3;
+    public final LongSparseArray m3;
+    public final xia n3;
 
-    public zha(xja xjaVar, byte b) {
-        this.a = b;
-        this.b = xjaVar;
+    public zha(xia xiaVar, Context context) {
+        super(context, null);
+        this.n3 = xiaVar;
+        this.i3 = new SparseArray();
+        this.j3 = new ArrayList();
+        this.k3 = new yha(this);
+        this.m3 = new LongSparseArray();
+        setDrawSelectorBehind(true);
+        setClipToPadding(false);
+        setSelectorRadius(cn.M(4.0f));
+        f8c.l(this, 20, d7c.c6, this.r2);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xja xjaVar = this.b;
-        switch (b) {
-            case 0:
-                xjaVar.getClass();
-                xjaVar.D(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                sia siaVar = xjaVar.e0;
-                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xjaVar.setTranslationY((1.0f - floatValue) * cn.M(8.0f));
-                View view = xjaVar.q0;
-                if (view != null) {
-                    view.setAlpha(floatValue);
-                }
-                na2 na2Var = xjaVar.r0;
-                if (na2Var != null) {
-                    na2Var.setAlpha(floatValue * floatValue);
-                }
-                siaVar.setAlpha(floatValue);
-                siaVar.invalidate();
-                xjaVar.invalidate();
-                return;
-            case 2:
-                xjaVar.k();
-                return;
-            default:
-                View view2 = xjaVar.x0;
-                if (view2 != null) {
-                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                }
-                int s = l8c.s(l8c.u0(l8c.A8, xjaVar.d1), or2.p(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
-                View view3 = xjaVar.q0;
-                if (view3 != null) {
-                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
-                }
-                na2 na2Var2 = xjaVar.r0;
-                if (na2Var2 != null) {
-                    na2Var2.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
-                    return;
-                }
-                return;
+    public final boolean O0(android.view.View r1, float r2, float r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zha.O0(android.view.View, float, float):boolean");
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zha.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void invalidate() {
+        if (yu5.b(this) || this.l3) {
+            return;
         }
+        this.l3 = true;
+        super.invalidate();
+    }
+
+    @Override
+    public final void n1() {
+        if (yu5.b(this)) {
+            return;
+        }
+        super.n1();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        xia xiaVar = this.n3;
+        if (this == xiaVar.l0) {
+            xiaVar.Z0.H();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        xia xiaVar = this.n3;
+        if (this == xiaVar.l0) {
+            xiaVar.Z0.J();
+        }
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        invalidate();
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (yu5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

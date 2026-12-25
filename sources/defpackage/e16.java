@@ -1,25 +1,36 @@
 package defpackage;
-public final class e16 {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public e16(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import j$.util.Objects;
+public final class e16 extends wtc {
+    public int b;
+    public Object c;
+    public final wtc d;
+
+    public e16(wtc wtcVar) {
+        super((byte) 0);
+        this.d = wtcVar;
     }
 
-    public final IllegalArgumentException a() {
-        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
-        Object obj = this.a;
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.b);
-        sb.append(" and ");
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.c);
-        return new IllegalArgumentException(sb.toString());
+    @Override
+    public final boolean hasNext() {
+        if (this.b <= 0 && !this.d.hasNext()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            g68 g68Var = (g68) this.d.next();
+            this.c = g68Var.a;
+            i = g68Var.a();
+            this.b = i;
+        }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

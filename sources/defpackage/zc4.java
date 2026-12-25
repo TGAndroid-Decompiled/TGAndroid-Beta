@@ -1,30 +1,17 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class zc4 extends vc4 {
-    public zc4(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(Integer.MAX_VALUE);
-        } else {
-            wo6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
-        }
+import android.system.Os;
+import java.io.FileDescriptor;
+public abstract class zc4 {
+    public static void a(FileDescriptor fileDescriptor) {
+        Os.close(fileDescriptor);
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
+    public static FileDescriptor b(FileDescriptor fileDescriptor) {
+        return Os.dup(fileDescriptor);
     }
 
-    public zc4(byte[] bArr) {
-        super(bArr);
-        this.a.mark(Integer.MAX_VALUE);
+    public static long c(FileDescriptor fileDescriptor, long j, int i) {
+        return Os.lseek(fileDescriptor, j, i);
     }
 }

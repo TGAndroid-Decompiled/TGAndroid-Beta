@@ -1,20 +1,17 @@
 package defpackage;
+public final class t8e implements k68 {
+    public static final t8e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class t8e extends c4 {
-    public static final Parcelable.Creator<t8e> CREATOR = new z8e((byte) 0);
-    public final int a;
-
-    public t8e(int i) {
-        this.a = i;
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,28 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class fkb implements RequestDelegate {
-    public final byte a;
-    public final llb b;
+public final class fkb implements yh2 {
+    public final TLRPC.TL_chatChannelParticipant a;
+    public final boolean b;
+    public final boolean[] c;
 
-    public fkb(llb llbVar, byte b) {
-        this.a = b;
-        this.b = llbVar;
+    public fkb(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
+        this.a = tL_chatChannelParticipant;
+        this.b = z;
+        this.c = zArr;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        llb llbVar = this.b;
-        switch (b) {
-            case 0:
-                llbVar.p0(tLObject);
-                return;
-            default:
-                llbVar.q0(tLObject);
-                return;
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
+        if (i == 0) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant.admin_rights = null;
+            channelParticipant.rank = "";
+            return;
         }
+        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
+        channelParticipant2.admin_rights = tL_chatAdminRights;
+        channelParticipant2.rank = str;
+        if (this.b) {
+            this.c[0] = true;
+        }
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

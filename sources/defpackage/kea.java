@@ -1,48 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class kea extends FrameLayout implements e8c {
-    private final Path a;
-    public io0 b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class kea extends lo9 {
+    public final byte a;
+    public final lp3 b;
 
-    public kea(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public kea(lp3 lp3Var, byte b) {
+        this.a = b;
+        this.b = lp3Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(cn.M(9.0f), cn.M(9.0f), i - cn.M(9.0f), i2 - cn.M(9.0f), cn.M(16.0f), cn.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(io0 io0Var) {
-        this.b = io0Var;
-        setBackground(io0Var);
-    }
-
-    @Override
-    public final void updateColors() {
-        io0 io0Var = this.b;
-        if (io0Var != null) {
-            io0Var.updateColors();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        lp3 lp3Var = this.b;
+        switch (b) {
+            case 0:
+                lp3Var.T();
+                return;
+            default:
+                lp3Var.T();
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

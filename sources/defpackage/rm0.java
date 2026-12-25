@@ -24,13 +24,13 @@ public final class rm0 {
         }
     }
 
-    public static m73 a(rm0 rm0Var, Object obj) {
+    public static k73 a(rm0 rm0Var, Object obj) {
         if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
             return rm0Var.c();
         }
-        if (obj instanceof y45) {
-            for (l73 l73Var : ((y45) obj).a) {
-                if (l73Var instanceof a55) {
+        if (obj instanceof w45) {
+            for (j73 j73Var : ((w45) obj).a) {
+                if (j73Var instanceof y45) {
                     return rm0Var.c();
                 }
             }
@@ -39,16 +39,16 @@ public final class rm0 {
         context.getClass();
         if (!context.getPackageManager().hasSystemFeature("android.software.leanback") && !context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
             int i = Build.VERSION.SDK_INT;
-            a83 a83Var = null;
+            y73 y73Var = null;
             if (i >= 34) {
-                a83 a83Var2 = new a83(context);
-                if (a83Var2.isAvailableOnDevice()) {
-                    a83Var = a83Var2;
+                y73 y73Var2 = new y73(context);
+                if (y73Var2.isAvailableOnDevice()) {
+                    y73Var = y73Var2;
                 }
-                if (a83Var == null) {
+                if (y73Var == null) {
                     return rm0Var.c();
                 }
-                return a83Var;
+                return y73Var;
             } else if (i > 33) {
                 return null;
             } else {
@@ -58,11 +58,11 @@ public final class rm0 {
         return rm0Var.c();
     }
 
-    public static int b(defpackage.ix4 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rm0.b(ix4):int");
+    public static int b(defpackage.gx4 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rm0.b(gx4):int");
     }
 
-    public final m73 c() {
+    public final k73 c() {
         String string;
         Context context = this.a;
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 132);
@@ -76,27 +76,27 @@ public final class rm0 {
                 }
             }
         }
-        List<String> k = jq2.k(arrayList);
+        List<String> k = hq2.k(arrayList);
         if (k.isEmpty()) {
             return null;
         }
-        m73 m73Var = null;
+        k73 k73Var = null;
         for (String str : k) {
             try {
                 Object newInstance = Class.forName(str).getConstructor(Context.class).newInstance(context);
                 newInstance.getClass();
-                m73 m73Var2 = (m73) newInstance;
-                if (!m73Var2.isAvailableOnDevice()) {
+                k73 k73Var2 = (k73) newInstance;
+                if (!k73Var2.isAvailableOnDevice()) {
                     continue;
-                } else if (m73Var != null) {
+                } else if (k73Var != null) {
                     Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
                     return null;
                 } else {
-                    m73Var = m73Var2;
+                    k73Var = k73Var2;
                 }
             } catch (Throwable unused) {
             }
         }
-        return m73Var;
+        return k73Var;
     }
 }

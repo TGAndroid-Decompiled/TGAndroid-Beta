@@ -1,11 +1,18 @@
 package defpackage;
-public final class s7e {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class s7e {
     public static final int a = 0;
 
     static {
-        try {
-            Class.forName("com.google.protobuf.Extension");
-        } catch (ClassNotFoundException unused) {
+        s7e.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

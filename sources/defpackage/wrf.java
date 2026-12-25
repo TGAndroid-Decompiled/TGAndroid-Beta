@@ -1,7 +1,13 @@
 package defpackage;
-
-import java.io.Closeable;
-public abstract class wrf implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+public abstract class wrf {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 9);
+                sb.append("at index ");
+                sb.append(i2);
+                throw new NullPointerException(sb.toString());
+            }
+        }
+    }
 }

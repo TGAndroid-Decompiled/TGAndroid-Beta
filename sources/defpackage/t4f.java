@@ -1,10 +1,17 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class t4f {
-    public static final int a = 0;
+public final class t4f implements k68 {
+    public static final t4f a = new Object();
 
     static {
-        Logger.getLogger(t4f.class.getName());
+        bxb.w(u9e.i(tbe.class, new lae(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

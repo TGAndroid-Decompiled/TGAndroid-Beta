@@ -1,0 +1,58 @@
+package defpackage;
+
+import android.os.Bundle;
+import java.util.ArrayList;
+public final class oya extends wx1 {
+    public boolean ie;
+    public final int je;
+    public final a1b ke;
+
+    public oya(a1b a1bVar, Bundle bundle, int i) {
+        super(bundle);
+        this.ke = a1bVar;
+        this.je = i;
+        this.ie = true;
+    }
+
+    @Override
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        a1b a1bVar = this.ke;
+        m0b m0bVar = a1bVar.L;
+        if (this.ie) {
+            if (this.o0 != null) {
+                Ja("");
+                this.o0.P(m0bVar.x, false);
+            }
+            uu1 uu1Var = this.H1;
+            if (uu1Var != null) {
+                uu1Var.e(m0bVar.y, false);
+            }
+            i57 mediaDataController = a1bVar.k1.getMediaDataController();
+            int classGuid = getClassGuid();
+            pl9 pl9Var = m0bVar.y;
+            String str = m0bVar.x;
+            ArrayList arrayList = m0bVar.n;
+            ArrayList arrayList2 = m0bVar.h;
+            int i = m0bVar.w;
+            boolean z3 = m0bVar.s;
+            mediaDataController.U0 = pl9Var;
+            mediaDataController.h1 = str;
+            boolean[] zArr = mediaDataController.b1;
+            zArr[0] = z3;
+            zArr[1] = true;
+            ArrayList arrayList3 = mediaDataController.d1;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            mediaDataController.e1.clear();
+            mediaDataController.e1.addAll(arrayList);
+            mediaDataController.o2();
+            int[] iArr = mediaDataController.a1;
+            iArr[0] = i;
+            iArr[1] = 0;
+            mediaDataController.i1 = this.je;
+            mediaDataController.getNotificationCenter().k(v28.J0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.f0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.i1), Integer.valueOf(mediaDataController.l0()), Boolean.TRUE);
+            this.ie = false;
+        }
+        super.onTransitionAnimationStart(z, z2);
+    }
+}

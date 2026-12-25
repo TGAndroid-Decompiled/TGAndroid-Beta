@@ -1,59 +1,45 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class b35 implements Runnable {
+import android.graphics.Bitmap;
+import android.util.LruCache;
+public final class b35 extends LruCache {
     public final byte a;
-    public final c35 b;
-    public final e35 c;
 
-    public b35(c35 c35Var, e35 e35Var, byte b) {
+    public b35(int i, byte b) {
+        super(i);
         this.a = b;
-        this.b = c35Var;
-        this.c = e35Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e35 e35Var = this.c;
-        c35 c35Var = this.b;
-        switch (b) {
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
             case 0:
-                ew ewVar = c35Var.c.d;
-                ewVar.getClass();
-                int U = RecyclerView.U(e35Var);
-                if (U != -1) {
-                    io9 io9Var = ewVar.X0;
-                    if (io9Var != null) {
-                        io9Var.d(U, e35Var);
-                        return;
-                    }
-                    jo9 jo9Var = ewVar.Y0;
-                    if (jo9Var != null) {
-                        jo9Var.f(0.0f, 0.0f, U, e35Var);
-                        return;
-                    }
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                Bitmap bitmap2 = (Bitmap) obj3;
+                if (!bitmap.isRecycled() && !c35.i0.containsKey(str)) {
+                    bitmap.recycle();
                     return;
                 }
                 return;
             default:
-                ew ewVar2 = c35Var.c.d;
-                ewVar2.getClass();
-                int U2 = RecyclerView.U(e35Var);
-                if (U2 != -1) {
-                    ko9 ko9Var = ewVar2.Z0;
-                    if (ko9Var != null) {
-                        ko9Var.d(U2, e35Var);
-                        return;
-                    }
-                    lo9 lo9Var = ewVar2.a1;
-                    if (lo9Var != null) {
-                        lo9Var.mo4f(0.0f, 0.0f, U2, e35Var);
-                        return;
-                    }
-                    return;
-                }
+                super.entryRemoved(z, obj, obj2, obj3);
                 return;
+        }
+    }
+
+    @Override
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                Long l = (Long) obj;
+                return ((wa5) obj2).d;
+            case 2:
+                Long l2 = (Long) obj;
+                pu8 pu8Var = (pu8) obj2;
+                return Math.max(1, uu8.a(pu8Var.q) + uu8.a(pu8Var.o) + uu8.a(pu8Var.n) + uu8.a(pu8Var.m) + uu8.a(pu8Var.l) + uu8.a(pu8Var.k) + uu8.a(pu8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
         }
     }
 }

@@ -1,124 +1,189 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-public final class uyb implements tf4 {
-    public final azb a;
-    public final ix4 b;
-    public final ArrayList c;
-    public vmc f;
-    public vf4 g;
-    public z16 h;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.os.Build;
+import android.util.Log;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
+public final class uyb {
+    public CharSequence A;
+    public CharSequence B;
+    public final vyb E;
+    public final Menu a;
+    public boolean h;
     public int i;
-    public byte j;
-    public long[] k;
-    public long l;
-    public byte[] e = ayc.b;
-    public final ye8 d = new ye8();
+    public int j;
+    public CharSequence k;
+    public CharSequence l;
+    public int m;
+    public char n;
+    public int o;
+    public char p;
+    public int q;
+    public int r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public String x;
+    public String y;
+    public gf7 z;
+    public ColorStateList C = null;
+    public PorterDuff.Mode D = null;
+    public int b = 0;
+    public int c = 0;
+    public int d = 0;
+    public int e = 0;
+    public boolean f = true;
+    public boolean g = true;
 
-    public uyb(azb azbVar, ix4 ix4Var) {
-        ix4 ix4Var2;
-        this.a = azbVar;
-        if (ix4Var != null) {
-            hx4 a = ix4Var.a();
-            a.s = zt7.n("application/x-media3-cues");
-            a.k = ix4Var.t;
-            a.T = azbVar.t();
-            ix4Var2 = new ix4(a);
-        } else {
-            ix4Var2 = null;
+    public uyb(vyb vybVar, Menu menu) {
+        this.E = vybVar;
+        this.a = menu;
+    }
+
+    public final Object a(String str, Class[] clsArr, Object[] objArr) {
+        try {
+            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
+            constructor.setAccessible(true);
+            return constructor.newInstance(objArr);
+        } catch (Exception e) {
+            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
+            return null;
         }
-        this.b = ix4Var2;
-        this.c = new ArrayList();
-        this.j = (byte) 0;
-        this.k = ayc.c;
-        this.l = -9223372036854775807L;
     }
 
-    @Override
-    public final int b(defpackage.uf4 r20, defpackage.w41 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uyb.b(uf4, w41):int");
-    }
-
-    @Override
-    public final boolean c(uf4 uf4Var) {
-        return true;
-    }
-
-    @Override
-    public final void d(long j, long j2) {
+    public final void b(MenuItem menuItem) {
         boolean z;
-        byte b = this.j;
-        byte b2 = 1;
-        if (b != 0 && b != 5) {
+        vyb vybVar = this.E;
+        Context context = vybVar.c;
+        MenuItem enabled = menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u);
+        boolean z2 = false;
+        if (this.r >= 1) {
             z = true;
         } else {
             z = false;
         }
-        alf.q(z);
-        this.l = j2;
-        byte b3 = this.j;
-        if (b3 == 2) {
-            this.j = (byte) 1;
-        } else {
-            b2 = b3;
+        enabled.setCheckable(z).setTitleCondensed(this.l).setIcon(this.m);
+        int i = this.v;
+        if (i >= 0) {
+            menuItem.setShowAsAction(i);
         }
-        if (b2 == 4) {
-            this.j = (byte) 3;
+        if (this.y != null) {
+            if (!context.isRestricted()) {
+                Object obj = vybVar.d;
+                if (obj == null) {
+                    obj = vyb.a(context);
+                    vybVar.d = obj;
+                }
+                String str = this.y;
+                tyb tybVar = new tyb();
+                tybVar.b = obj;
+                Class<?> cls = obj.getClass();
+                try {
+                    tybVar.c = cls.getMethod(str, tyb.d);
+                    menuItem.setOnMenuItemClickListener(tybVar);
+                } catch (Exception e) {
+                    StringBuilder p = k09.p("Couldn't resolve menu item onClick handler ", str, " in class ");
+                    p.append(cls.getName());
+                    InflateException inflateException = new InflateException(p.toString());
+                    inflateException.initCause(e);
+                    throw inflateException;
+                }
+            } else {
+                qac.g("The android:onClick attribute cannot be used within a restricted context");
+                return;
+            }
         }
-    }
-
-    @Override
-    public final List e() {
-        bw4 bw4Var = b16.b;
-        return zq9.e;
-    }
-
-    @Override
-    public final void f(vf4 vf4Var) {
-        boolean z;
-        if (this.j == 0) {
-            z = true;
-        } else {
-            z = false;
+        if (this.r >= 2) {
+            if (menuItem instanceof ff7) {
+                ff7 ff7Var = (ff7) menuItem;
+                ff7Var.x = (ff7Var.x & (-5)) | 4;
+            } else if (menuItem instanceof jf7) {
+                jf7 jf7Var = (jf7) menuItem;
+                wyb wybVar = jf7Var.c;
+                try {
+                    Method method = jf7Var.d;
+                    if (method == null) {
+                        method = wybVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
+                        jf7Var.d = method;
+                    }
+                    method.invoke(wybVar, Boolean.TRUE);
+                } catch (Exception e2) {
+                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
+                }
+            }
         }
-        alf.q(z);
-        this.g = vf4Var;
-        vmc n1 = vf4Var.n1(0, 3);
-        this.f = n1;
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            n1.g(ix4Var);
-            vf4Var.a0();
-            z16 z16Var = new z16(-9223372036854775807L, new long[]{0}, new long[]{0});
-            this.h = z16Var;
-            vf4Var.A1(z16Var);
+        String str2 = this.x;
+        if (str2 != null) {
+            menuItem.setActionView((View) a(str2, vyb.e, vybVar.a));
+            z2 = true;
         }
-        this.j = (byte) 1;
-    }
-
-    public final void g(tyb tybVar) {
-        this.f.getClass();
-        byte[] bArr = tybVar.b;
-        int length = bArr.length;
-        int length2 = bArr.length;
-        ye8 ye8Var = this.d;
-        ye8Var.L(length2, bArr);
-        this.f.e(length, ye8Var);
-        this.f.a(tybVar.a, 1, length, 0, null);
-    }
-
-    @Override
-    public final void release() {
-        if (this.j == 5) {
-            return;
+        int i2 = this.w;
+        if (i2 > 0) {
+            if (!z2) {
+                menuItem.setActionView(i2);
+            } else {
+                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
+            }
         }
-        this.a.reset();
-        this.j = (byte) 5;
-    }
-
-    @Override
-    public final tf4 a() {
-        return this;
+        gf7 gf7Var = this.z;
+        if (gf7Var != null) {
+            if (menuItem instanceof wyb) {
+                ((wyb) menuItem).a(gf7Var);
+            } else {
+                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
+            }
+        }
+        CharSequence charSequence = this.A;
+        boolean z3 = menuItem instanceof wyb;
+        if (z3) {
+            ((wyb) menuItem).setContentDescription(charSequence);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            b30.l(menuItem, charSequence);
+        }
+        CharSequence charSequence2 = this.B;
+        if (z3) {
+            ((wyb) menuItem).setTooltipText(charSequence2);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            b30.p(menuItem, charSequence2);
+        }
+        char c = this.n;
+        int i3 = this.o;
+        if (z3) {
+            ((wyb) menuItem).setAlphabeticShortcut(c, i3);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            b30.k(menuItem, c, i3);
+        }
+        char c2 = this.p;
+        int i4 = this.q;
+        if (z3) {
+            ((wyb) menuItem).setNumericShortcut(c2, i4);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            b30.o(menuItem, c2, i4);
+        }
+        PorterDuff.Mode mode = this.D;
+        if (mode != null) {
+            if (z3) {
+                ((wyb) menuItem).setIconTintMode(mode);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                b30.n(menuItem, mode);
+            }
+        }
+        ColorStateList colorStateList = this.C;
+        if (colorStateList != null) {
+            if (z3) {
+                ((wyb) menuItem).setIconTintList(colorStateList);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                b30.m(menuItem, colorStateList);
+            }
+        }
     }
 }

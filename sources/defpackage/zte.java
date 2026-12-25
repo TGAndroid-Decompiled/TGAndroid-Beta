@@ -1,18 +1,17 @@
 package defpackage;
-public enum zte implements pgf {
-    LANDMARK_UNKNOWN(0),
-    LANDMARK_NONE(1),
-    LANDMARK_ALL(2),
-    LANDMARK_CONTOUR(3);
-    
-    public final byte a;
+public final class zte implements k68 {
+    public static final zte a = new Object();
 
-    zte(int i) {
-        this.a = i;
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + zte.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

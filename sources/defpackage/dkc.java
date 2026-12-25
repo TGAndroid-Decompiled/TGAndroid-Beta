@@ -1,27 +1,49 @@
 package defpackage;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import java.util.ArrayList;
-public final class dkc extends okc {
-    public final qkc s3;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
+public final class dkc extends BroadcastReceiver {
+    public ekc a;
+    public final ekc b;
 
-    public dkc(qkc qkcVar, Context context) {
-        super(qkcVar, context);
-        this.s3 = qkcVar;
+    public dkc(ekc ekcVar, ekc ekcVar2) {
+        this.b = ekcVar;
+        this.a = ekcVar2;
     }
 
-    @Override
-    public final boolean Z0() {
-        ArrayList arrayList = this.s3.b;
-        if (getAdapter() == null || this.Z1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((jkc) arrayList.get(0)).c == null || ((jkc) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
-            return false;
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
         }
-        return true;
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.s3.H0();
+    public final synchronized void onReceive(Context context, Intent intent) {
+        boolean z;
+        ekc ekcVar = this.a;
+        if (ekcVar == null) {
+            return;
+        }
+        if (!ekcVar.d()) {
+            return;
+        }
+        if (!Log.isLoggable("FirebaseMessaging", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3))) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+        }
+        ekc ekcVar2 = this.a;
+        ekcVar2.d.e.schedule(ekcVar2, 0L, TimeUnit.SECONDS);
+        context.unregisterReceiver(this);
+        this.a = null;
     }
 }

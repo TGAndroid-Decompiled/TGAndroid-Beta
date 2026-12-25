@@ -2,7 +2,7 @@ package defpackage;
 
 import android.animation.ObjectAnimator;
 import android.graphics.drawable.AnimationDrawable;
-public final class xo extends uee {
+public final class xo extends qde {
     public final ObjectAnimator a;
     public final boolean b;
 
@@ -37,7 +37,7 @@ public final class xo extends uee {
         }
         obj.c = i3;
         ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
-        lu2.a(ofInt, true);
+        ju2.a(ofInt, true);
         ofInt.setDuration(obj.c);
         ofInt.setInterpolator(obj);
         this.b = z2;

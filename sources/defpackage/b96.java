@@ -1,6 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface b96 {
-    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class b96 extends FrameLayout {
+    public View a;
+    public TextView b;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

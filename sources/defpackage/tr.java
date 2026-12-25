@@ -7,7 +7,7 @@ import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
-public final class tr extends bm2 {
+public final class tr extends zl2 {
     public boolean H;
     public final sr r;
     public Drawable s;
@@ -29,10 +29,10 @@ public final class tr extends bm2 {
         super.V(attributeSet, 2130968924);
         sr srVar = this.r;
         Context context = srVar.getContext();
-        int[] iArr = qj9.g;
-        xh8 R = xh8.R(context, attributeSet, iArr, 2130968924);
+        int[] iArr = qi9.g;
+        xg8 R = xg8.R(context, attributeSet, iArr, 2130968924);
         TypedArray typedArray = (TypedArray) R.c;
-        m4d.k(srVar, srVar.getContext(), iArr, attributeSet, (TypedArray) R.c, 2130968924);
+        b3d.k(srVar, srVar.getContext(), iArr, attributeSet, (TypedArray) R.c, 2130968924);
         Drawable H = R.H(0);
         if (H != null) {
             srVar.setThumb(H);
@@ -53,7 +53,7 @@ public final class tr extends bm2 {
         }
         srVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = zx3.b(typedArray.getInt(3, -1), this.x);
+            this.x = xx3.b(typedArray.getInt(3, -1), this.x);
             this.H = true;
         }
         if (typedArray.hasValue(2)) {

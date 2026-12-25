@@ -18,9 +18,9 @@ public final class e00 implements Runnable {
         switch (b) {
             case 0:
                 o00Var.b.invalidate();
-                j42 j42Var = o00Var.d;
-                if (j42Var != null) {
-                    j42Var.invalidate();
+                h42 h42Var = o00Var.d;
+                if (h42Var != null) {
+                    h42Var.invalidate();
                     return;
                 }
                 return;
@@ -59,7 +59,7 @@ public final class e00 implements Runnable {
                         }
                         return;
                     } catch (Exception e) {
-                        tk4.g(e, true);
+                        rk4.g(e, true);
                         return;
                     }
                 }

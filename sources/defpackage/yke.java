@@ -1,18 +1,17 @@
 package defpackage;
+public final class yke implements k68 {
+    public static final yke a = new Object();
 
-import java.io.Closeable;
-public abstract class yke {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                i9f.a(th, th2);
-            }
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

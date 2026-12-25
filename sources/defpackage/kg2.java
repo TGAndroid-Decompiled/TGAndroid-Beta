@@ -1,356 +1,578 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.graphics.Rect;
 import android.text.StaticLayout;
-import android.util.StateSet;
-import android.view.MotionEvent;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.CheckBoxBase;
+import java.util.HashSet;
 public final class kg2 {
-    public int A;
+    public boolean A;
+    public int A1;
     public boolean B;
+    public int[] B0;
+    public boolean B1;
     public boolean C;
-    public long D;
+    public boolean C0;
+    public boolean C1;
+    public float C2;
+    public float D;
+    public boolean D0;
+    public int D1;
+    public float D2;
     public float E;
-    public boolean F;
-    public byte G = -1;
-    public float H;
-    public ff0 I;
-    public Paint J;
-    public Paint K;
-    private Path L;
-    public final eg2 a;
-    public boolean b;
-    public StaticLayout c;
-    public CharSequence d;
-    public int e;
-    public int f;
-    public int g;
-    public Drawable h;
-    public int i;
-    public z23 j;
-    public bz8 k;
-    public xx8 l;
-    public ny8 m;
-    public ny8 n;
-    public int o;
-    public int p;
-    public int q;
+    public boolean E1;
+    public int E2;
+    public int F;
+    public boolean F0;
+    public boolean F1;
+    public int F2;
+    public boolean G;
+    public boolean G0;
+    public boolean G1;
+    public boolean G2;
+    public StaticLayout H;
+    public boolean H0;
+    public boolean H1;
+    public StaticLayout H2;
+    public StaticLayout I;
+    public ArrayList I0;
+    public boolean I1;
+    public boolean I2;
+    public float J;
+    public ArrayList J0;
+    public int J1;
+    public int J2;
+    public float K;
+    public int K0;
+    public int K1;
+    public int K2;
+    public float L;
+    public boolean L0;
+    public boolean L1;
+    public int L2;
+    public float M;
+    public s1a M0;
+    public boolean M1;
+    public float M2;
+    public int N;
+    public s1a N0;
+    public boolean N2;
+    public int O;
+    public float O0;
+    public boolean O2;
+    public int P;
+    public yn P0;
+    public boolean P2;
+    public int Q;
+    public float Q0;
+    public boolean Q1;
+    public boolean Q2;
+    public boolean R;
+    public float R0;
+    public int R1;
+    public boolean R2;
+    public float S;
+    public StaticLayout S0;
+    public int S1;
+    public boolean S2;
+    public boolean T;
+    public yn T0;
+    public boolean T2;
+    public StaticLayout U;
+    public boolean U0;
+    public boolean U2;
+    public boolean V;
+    public StaticLayout V0;
+    public float V1;
+    public int V2;
+    public StaticLayout W;
+    public StaticLayout W0;
+    public float W1;
+    public int W2;
+    public float X;
+    public int X0;
+    public float X1;
+    public boolean X2;
+    public int Y;
+    public int Y0;
+    public float Y1;
+    public int Y2;
+    public int Z;
+    public int Z0;
+    public boolean Z1;
+    public int Z2;
+    public final dg2 a;
+    public int a0;
+    public boolean a1;
+    public int a2;
+    public boolean a3;
+    public float b;
+    public boolean b0;
+    public boolean b1;
+    public int b2;
+    public boolean b3;
+    public float c;
+    public boolean c0;
+    public boolean c1;
+    public boolean c2;
+    public boolean c3;
+    public float d;
+    public boolean d0;
+    public boolean d1;
+    public boolean d3;
+    public float e;
+    public float e0;
+    public oh7 e1;
+    public int e2;
+    public boolean e3;
+    public float f;
+    public String f0;
+    public oh7 f1;
+    public StaticLayout f2;
+    public HashSet f3;
+    public float g;
+    public boolean g0;
+    public boolean g1;
+    public StaticLayout g2;
+    public HashSet g3;
+    public boolean h;
+    public float h0;
+    public boolean h1;
+    public boolean h2;
+    public boolean h3;
+    public boolean i;
+    public float i0;
+    public int i1;
+    public boolean i2;
+    public boolean i3;
+    public boolean j;
+    public float j0;
+    public int j1;
+    public boolean j2;
+    public boolean j3;
+    public boolean k;
+    public float k0;
+    public boolean k1;
+    public boolean k2;
+    public boolean k3;
+    public String l;
+    public float l0;
+    public int l1;
+    public StaticLayout l2;
+    public boolean l3;
+    public float m;
+    public float m0;
+    public int m1;
+    public boolean m2;
+    public StaticLayout m3;
+    public StaticLayout n;
+    public float n0;
+    public boolean n1;
+    public boolean n2;
+    public StaticLayout n3;
+    public StaticLayout o;
+    public float o0;
+    public boolean o1;
+    public boolean o2;
+    public yn o3;
+    public boolean p;
+    public float p0;
+    public boolean p1;
+    public float p2;
+    public boolean q;
+    public float q0;
+    public boolean q1;
+    public float q2;
     public float r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
+    public float r0;
+    public float r1;
+    public float r2;
+    public float s;
+    public float s0;
+    public float s1;
+    public int s2;
+    public float t;
+    public boolean t0;
+    public float t1;
+    public int t2;
+    public float u;
+    public float u1;
+    public boolean u2;
     public boolean v;
-    public boolean w;
-    public boolean x;
-    public long y;
-    public String z;
+    public boolean v1;
+    public int v2;
+    public int w;
+    public boolean w0;
+    public int w1;
+    public boolean w2;
+    public int x;
+    public boolean x0;
+    public boolean x1;
+    public int x2;
+    public int y;
+    public boolean y0;
+    public boolean y1;
+    public int y2;
+    public boolean z;
+    public boolean z0;
+    public boolean z1;
+    public boolean z2;
+    public final int[] u0 = new int[4];
+    public float v0 = 1.0f;
+    public float A0 = 1.0f;
+    public final Rect E0 = new Rect();
+    public float N1 = 1.0f;
+    public final ArrayList O1 = new ArrayList();
+    public final ArrayList P1 = new ArrayList();
+    public float T1 = 0.0f;
+    public float U1 = 1.0f;
+    public int d2 = -1;
+    public final StaticLayout[] A2 = new StaticLayout[2];
+    public final StaticLayout[] B2 = new StaticLayout[2];
 
-    public kg2(eg2 eg2Var) {
-        this.a = eg2Var;
+    public kg2(dg2 dg2Var) {
+        this.a = dg2Var;
     }
 
-    public static void g(int i, ArrayList arrayList, boolean z) {
-        if (z && i != 0 && !arrayList.isEmpty()) {
-            Collections.sort(arrayList, new wa((byte) 24));
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size && i > 0; i2++) {
-                cg2 cg2Var = (cg2) arrayList.get(i2);
-                int i3 = cg2Var.d;
-                if (i3 > 0) {
-                    cg2Var.d = i3 + 1;
-                    i--;
-                }
-            }
-        }
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg2.a():boolean");
     }
 
-    public final boolean a(android.view.MotionEvent r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg2.a(android.view.MotionEvent):boolean");
+    public final int b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg2.b():int");
     }
 
-    public final void b(boolean z) {
+    public final void c() {
+        ArrayList arrayList;
+        int i;
+        s1a s1aVar;
+        boolean z;
         boolean z2;
         boolean z3;
         boolean z4;
-        eg2 eg2Var = this.a;
-        fi7 fi7Var = eg2Var.W5;
-        if (fi7Var != null) {
-            TLRPC.MessageMedia q1 = fi7.q1(fi7Var);
-            if (q1 instanceof TLRPC.TL_messageMediaPoll) {
-                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) q1;
-                byte b = 0;
-                if (eg2Var.n7 != null) {
-                    int min = Math.min(tL_messageMediaPoll.poll.answers.size(), eg2Var.n7.length);
-                    z2 = false;
-                    for (int i = 0; i < min; i++) {
-                        CheckBoxBase checkBoxBase = eg2Var.n7[i];
-                        if (checkBoxBase != null && checkBoxBase.q) {
-                            z2 = true;
-                        }
-                    }
-                } else {
-                    z2 = false;
-                }
-                TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-                boolean z5 = eg2Var.c5;
-                if (!z5 && !eg2Var.d5 && this.w && pollResults != null && pollResults.total_voters != 0 && tL_messageMediaPoll.poll.creator) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (!z5 && !eg2Var.d5 && !this.x) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                TLRPC.Poll poll = tL_messageMediaPoll.poll;
-                boolean z6 = poll.public_voters;
-                CharSequence charSequence = null;
-                if (this.t) {
-                    charSequence = xo6.M0(2131746738, null);
-                    b = 84;
-                } else if (z3 && (!poll.multiple_choice || !z4 || !z2)) {
-                    if (!z6) {
-                        if (fi7Var.M0) {
-                            charSequence = cn.J2(xo6.M0(2131746672, null), false, -cn.M(2.6666667f), 0.0f, 1.0f, 2131232256);
-                            b = 82;
-                        } else {
-                            charSequence = cn.H2(xo6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
-                            b = 81;
-                        }
-                    } else {
-                        charSequence = xo6.a0(null, null, 2131746666, Integer.valueOf(pollResults.total_voters));
-                        b = 80;
-                    }
-                } else if (poll.multiple_choice && z4) {
-                    charSequence = xo6.M0(2131746717, null);
-                    b = 83;
-                } else if (!eg2Var.p6 && z6 && ((z5 && (!this.v || this.w)) || (eg2Var.d5 && pollResults.total_voters != 0))) {
-                    charSequence = xo6.a0(null, null, 2131746666, Integer.valueOf(pollResults.total_voters));
-                    b = 80;
-                }
-                if (b != 0) {
-                    if (this.k == null) {
-                        bz8 bz8Var = new bz8(eg2Var, eg2Var.pc);
-                        this.k = bz8Var;
-                        bz8Var.setCallback(eg2Var);
-                        bz8Var.a.setCallback(eg2Var);
-                        bz8Var.d.setCallback(eg2Var);
-                    }
-                    eg2Var.C2 = charSequence;
-                    this.k.d.t(charSequence, z, true);
-                    eg2Var.x2 = true;
-                    eg2Var.B2 = b;
-                    eg2Var.y0();
-                }
-                eg2Var.X(z);
-            }
-        }
-    }
-
-    public final boolean c(android.view.MotionEvent r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg2.c(android.view.MotionEvent):boolean");
-    }
-
-    public final boolean d(MotionEvent motionEvent) {
-        ny8 ny8Var;
-        ny8 ny8Var2;
-        eg2 eg2Var = this.a;
-        fi7 fi7Var = eg2Var.W5;
-        if (fi7Var != null && fi7Var.D == 17 && !fi7Var.z4()) {
-            int action = motionEvent.getAction();
-            int x = (int) motionEvent.getX();
-            int S1 = (int) eg2Var.S1(motionEvent);
-            ny8 ny8Var3 = this.m;
-            if (ny8Var3 != null) {
-                if (ny8Var3.b0 && ny8Var3.a.f && ny8Var3.O.e(x - ny8Var3.P, S1 - ny8Var3.Q, action)) {
-                    if (action == 0) {
-                        eg2Var.getParent().requestDisallowInterceptTouchEvent(true);
-                    }
-                    eg2Var.j1 = true;
-                    eg2Var.invalidate();
-                    return true;
-                }
-                ny8 ny8Var4 = this.m;
-                if ((ny8Var4.b0 || ny8Var4.a0) && ny8Var4.h(x, S1, action)) {
-                    eg2Var.j1 = true;
-                    eg2Var.invalidate();
-                    return true;
-                }
-            }
-            if (eg2Var.W5.L0 && (ny8Var2 = this.n) != null) {
-                if (ny8Var2.b0 && ny8Var2.a.f && ny8Var2.O.e(x - ny8Var2.P, S1 - ny8Var2.Q, action)) {
-                    if (action == 0) {
-                        eg2Var.getParent().requestDisallowInterceptTouchEvent(true);
-                    }
-                    eg2Var.j1 = true;
-                    eg2Var.invalidate();
-                    return true;
-                }
-                ny8 ny8Var5 = this.n;
-                if ((ny8Var5.b0 || ny8Var5.a0) && ny8Var5.h(x, S1, action)) {
-                    eg2Var.j1 = true;
-                    eg2Var.invalidate();
-                    return true;
-                }
-            }
-            if (action == 0) {
-                this.G = (byte) -1;
-                ny8 ny8Var6 = this.m;
-                if (ny8Var6 != null && ny8Var6.W && ny8Var6.getBounds().contains(x, S1)) {
-                    this.G = (byte) -2;
-                    eg2Var.invalidate();
-                    return true;
-                } else if (eg2Var.W5.L0 && (ny8Var = this.n) != null && ny8Var.W && ny8Var.getBounds().contains(x, S1)) {
-                    this.G = (byte) -3;
-                    eg2Var.invalidate();
-                    return true;
-                }
-            } else if (action == 2) {
-                if (this.G != -1) {
-                    return true;
-                }
-            } else if (action == 1 && this.G != -1) {
-                eg2Var.playSoundEffect(0);
-                byte b = this.G;
-                if (b == -2) {
-                    ny8 ny8Var7 = this.m;
-                    ImageReceiver imageReceiver = ny8Var7.b;
-                    TLRPC.MessageMedia messageMedia = ny8Var7.X;
-                    xf2 xf2Var = eg2Var.rb;
-                    if (xf2Var != null) {
-                        xf2Var.o(eg2Var, null, messageMedia, -2);
-                    }
-                } else if (b == -3) {
-                    ny8 ny8Var8 = this.n;
-                    ImageReceiver imageReceiver2 = ny8Var8.b;
-                    TLRPC.MessageMedia messageMedia2 = ny8Var8.X;
-                    xf2 xf2Var2 = eg2Var.rb;
-                    if (xf2Var2 != null) {
-                        xf2Var2.o(eg2Var, null, messageMedia2, -3);
-                    }
-                }
-                this.G = (byte) -1;
-                eg2Var.invalidate();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void e(int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg2.e(int):void");
-    }
-
-    public final void f(android.graphics.Canvas r65) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg2.f(android.graphics.Canvas):void");
-    }
-
-    public final void h() {
-        ArrayList arrayList = this.a.W4;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((cg2) arrayList.get(i)).w.setState(StateSet.NOTHING);
-            }
-        }
-        xx8 xx8Var = this.l;
-        if (xx8Var != null) {
-            xx8Var.a.setState(StateSet.NOTHING);
-        }
-    }
-
-    public final void i(defpackage.fi7 r59, boolean r60) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg2.i(fi7, boolean):void");
-    }
-
-    public final void j(long j) {
-        ff0 ff0Var;
-        fi7 fi7Var;
+        boolean z5;
         float f;
-        eg2 eg2Var = this.a;
-        ArrayList arrayList = eg2Var.W4;
-        if (eg2Var.f5) {
-            int i = 360;
-            this.E = ((((float) (360 * j)) / 2000.0f) + this.E) - (((int) (f / 360.0f)) * 360);
-            float f2 = eg2Var.n5 + ((float) j);
-            eg2Var.n5 = f2;
-            if (f2 >= 500.0f) {
-                eg2Var.n5 = 500.0f;
-                f2 = 500.0f;
-            }
-            if (eg2Var.m5) {
-                eg2Var.k5 = (cn.G.getInterpolation(f2 / 500.0f) * 266.0f) + 4.0f;
-            } else {
-                if (!eg2Var.l5) {
-                    i = 270;
-                }
-                eg2Var.k5 = 4.0f - ((1.0f - cn.F.getInterpolation(f2 / 500.0f)) * i);
-            }
-            if (eg2Var.n5 == 500.0f) {
-                boolean z = eg2Var.m5;
-                if (z) {
-                    this.E += 270.0f;
-                    eg2Var.k5 = -266.0f;
-                }
-                eg2Var.m5 = !z;
-                if (eg2Var.l5) {
-                    eg2Var.l5 = false;
-                }
-                eg2Var.n5 = 0.0f;
-            }
-            eg2Var.invalidate();
+        int i2;
+        boolean z6;
+        boolean z7;
+        qm1 qm1Var;
+        boolean z8 = true;
+        this.w0 = true;
+        dg2 dg2Var = this.a;
+        ArrayList arrayList2 = dg2Var.O5;
+        rf2 rf2Var = dg2Var.X0;
+        this.b = rf2Var.O0;
+        this.c = rf2Var.P0;
+        this.d = rf2Var.Q0;
+        this.e = rf2Var.R0;
+        System.arraycopy(rf2Var.a1, 0, this.u0, 0, 4);
+        qg7 qg7Var = dg2Var.T6;
+        if (qg7Var != null) {
+            this.E0.set(qg7Var.getBounds());
         }
-        if (eg2Var.x5 && ((fi7Var = eg2Var.W5) == null || !fi7Var.L0)) {
-            float f3 = eg2Var.y5;
-            if (f3 < 1.0f) {
-                float f4 = (((float) j) / 180.0f) + f3;
-                eg2Var.y5 = f4;
-                if (f4 > 1.0f) {
-                    eg2Var.y5 = 1.0f;
-                }
-                eg2Var.invalidate();
-            }
+        this.F0 = dg2Var.g7;
+        qh7 qh7Var = dg2Var.W5;
+        HashSet hashSet = null;
+        if (qh7Var != null) {
+            arrayList = qh7Var.C2;
         } else {
-            float f5 = eg2Var.y5;
-            if (f5 > 0.0f) {
-                float f6 = f5 - (((float) j) / 180.0f);
-                eg2Var.y5 = f6;
-                if (f6 < 0.0f) {
-                    eg2Var.y5 = 0.0f;
+            arrayList = null;
+        }
+        this.J0 = arrayList;
+        if (qh7Var != null) {
+            i = qh7Var.w2;
+        } else {
+            i = 0;
+        }
+        this.K0 = i;
+        this.a1 = dg2Var.Ib;
+        if (qh7Var != null) {
+            s1aVar = qh7Var.z2;
+        } else {
+            s1aVar = null;
+        }
+        this.N0 = s1aVar;
+        this.f = dg2Var.y3;
+        this.g = dg2Var.z3;
+        this.f1 = dg2Var.s3;
+        this.d1 = dg2Var.Vd;
+        if (qh7Var != null) {
+            z = qh7Var.N2;
+        } else {
+            z = false;
+        }
+        this.g1 = z;
+        ArrayList arrayList3 = this.O1;
+        arrayList3.clear();
+        if (!arrayList2.isEmpty()) {
+            arrayList3.addAll(arrayList2);
+        }
+        this.v = dg2Var.A1;
+        this.w = dg2Var.j0;
+        this.x = dg2Var.c0;
+        this.y = dg2Var.h0;
+        if (dg2Var.W != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.z = z2;
+        if (dg2Var.e0 != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.A = z3;
+        this.J1 = dg2Var.Z1;
+        this.F1 = dg2Var.y1;
+        this.H1 = dg2Var.z1;
+        qh7 qh7Var2 = dg2Var.W5;
+        if (qh7Var2 != null && qh7Var2.D == 27 && (qm1Var = dg2Var.s) != null && qm1Var.d()) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        this.N2 = z4;
+        if (dg2Var.v7 != null) {
+            this.N = dg2Var.getRepliesCount();
+            this.O = dg2Var.D7;
+            this.U = dg2Var.v7;
+            this.P = dg2Var.y7;
+            this.Q = dg2Var.z7;
+            this.R = dg2Var.A7;
+            this.S = dg2Var.C7;
+            this.T = dg2Var.x7;
+        }
+        this.F = dg2Var.getRepliesCount();
+        this.e2 = dg2Var.getMessageObject().k.views;
+        this.H = dg2Var.Fa;
+        this.f2 = dg2Var.Ca;
+        this.B = dg2Var.w6;
+        this.f0 = dg2Var.F5;
+        this.n1 = dg2Var.O6;
+        this.p1 = dg2Var.O4;
+        this.V1 = dg2Var.Q3;
+        this.W1 = dg2Var.R3;
+        this.a2 = dg2Var.a2;
+        this.h1 = !dg2Var.ba;
+        this.i1 = dg2Var.X9;
+        this.l2 = dg2Var.U9;
+        this.Y0 = dg2Var.V9;
+        this.h2 = dg2Var.Y3();
+        this.v2 = dg2Var.getTopMediaOffset();
+        this.j2 = dg2Var.X3();
+        this.k = dg2Var.n3;
+        this.m2 = dg2Var.Yb;
+        this.p2 = dg2Var.x0;
+        this.s2 = dg2Var.t0;
+        this.S1 = dg2Var.Q5;
+        StaticLayout[] staticLayoutArr = dg2Var.L9;
+        StaticLayout staticLayout = staticLayoutArr[0];
+        StaticLayout[] staticLayoutArr2 = this.A2;
+        staticLayoutArr2[0] = staticLayout;
+        staticLayoutArr2[1] = staticLayoutArr[1];
+        qh7 qh7Var3 = dg2Var.W5;
+        if (qh7Var3 != null && qh7Var3.B5()) {
+            z5 = true;
+        } else {
+            z5 = false;
+        }
+        this.z2 = z5;
+        this.D2 = dg2Var.O9;
+        int i3 = dg2Var.tb;
+        this.y2 = i3;
+        this.K2 = i3;
+        this.F2 = dg2Var.M9;
+        this.l1 = dg2Var.getCurrentBackgroundLeft();
+        qg7 qg7Var2 = dg2Var.T6;
+        if (qg7Var2 != null) {
+            this.m1 = qg7Var2.getBounds().right;
+        }
+        qh7 qh7Var4 = dg2Var.W5;
+        if (qh7Var4 != null) {
+            f = qh7Var4.y2;
+        } else {
+            f = 0.0f;
+        }
+        this.r2 = f;
+        this.Q0 = dg2Var.i8;
+        this.H2 = dg2Var.Z7;
+        this.L2 = dg2Var.j8;
+        dg2Var.R.q();
+        if (dg2Var.Y7 != null) {
+            this.t = dg2Var.d8;
+        } else {
+            this.t = 0.0f;
+        }
+        this.P2 = dg2Var.E9;
+        this.Q2 = dg2Var.F9;
+        fg2 fg2Var = dg2Var.v0;
+        if (fg2Var != null) {
+            i2 = fg2Var.r;
+        } else {
+            i2 = 0;
+        }
+        this.V2 = i2;
+        if (dg2Var.getPrimaryMessageObject() != null && dg2Var.getPrimaryMessageObject().k3) {
+            z6 = true;
+        } else {
+            z6 = false;
+        }
+        this.b3 = z6;
+        this.T2 = dg2Var.o2();
+        this.Y2 = dg2Var.T1;
+        this.d3 = dg2Var.A8;
+        if (dg2Var.getPrimaryMessageObject() != null) {
+            hashSet = dg2Var.getPrimaryMessageObject().K0;
+        }
+        this.f3 = hashSet;
+        qh7 qh7Var5 = dg2Var.W5;
+        if (qh7Var5 != null && qh7Var5.L0) {
+            z7 = true;
+        } else {
+            z7 = false;
+        }
+        this.i3 = z7;
+        if (qh7Var5 == null || !qh7Var5.M2) {
+            z8 = false;
+        }
+        this.l3 = z8;
+        this.m3 = dg2Var.r2;
+    }
+
+    public final void d() {
+        dg2 dg2Var = this.a;
+        StaticLayout[] staticLayoutArr = dg2Var.L9;
+        StaticLayout staticLayout = staticLayoutArr[0];
+        StaticLayout[] staticLayoutArr2 = this.A2;
+        staticLayoutArr2[0] = staticLayout;
+        staticLayoutArr2[1] = staticLayoutArr[1];
+        this.z2 = dg2Var.W5.B5();
+        this.D2 = dg2Var.O9;
+        int i = dg2Var.tb;
+        this.y2 = i;
+        this.K2 = i;
+        this.F2 = dg2Var.M9;
+    }
+
+    public final void e() {
+        dg2 dg2Var = this.a;
+        rf2 rf2Var = dg2Var.X0;
+        this.h = false;
+        this.C = false;
+        this.x0 = false;
+        this.h0 = 0.0f;
+        this.i0 = 0.0f;
+        this.j0 = 0.0f;
+        this.k0 = 0.0f;
+        this.l0 = 0.0f;
+        this.m0 = 0.0f;
+        if (this.g0) {
+            float f = this.p0;
+            if (f != 0.0f) {
+                float f2 = this.q0;
+                if (f2 != 0.0f) {
+                    rf2Var.h0(this.n0, this.o0, f, f2);
                 }
-                eg2Var.invalidate();
             }
         }
-        if (this.B) {
-            float f7 = eg2Var.X4 + ((float) j);
-            eg2Var.X4 = f7;
-            if (f7 >= 300.0f) {
-                eg2Var.X4 = 300.0f;
-                f7 = 300.0f;
-            }
-            float interpolation = cn.F.getInterpolation(f7 / 300.0f);
-            this.r = interpolation;
-            if (interpolation >= 1.0f) {
-                this.r = 1.0f;
-                this.B = false;
-                this.C = false;
-                eg2Var.f5 = false;
-                if (eg2Var.h5 && eg2Var.i5 && (ff0Var = this.I) != null) {
-                    ff0Var.d(null, false);
-                }
-                eg2Var.h5 = false;
-                int size = arrayList.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    ((cg2) arrayList.get(i2)).k = false;
-                }
-            }
-            eg2Var.invalidate();
+        if (this.C0) {
+            rf2Var.r0(this.B0);
         }
+        this.n0 = 0.0f;
+        this.o0 = 0.0f;
+        this.p0 = 0.0f;
+        this.q0 = 0.0f;
+        this.g0 = false;
+        this.A0 = 1.0f;
+        this.v0 = 1.0f;
+        this.C0 = false;
+        this.N1 = 1.0f;
+        this.T1 = 0.0f;
+        this.U1 = 1.0f;
+        this.H0 = false;
+        this.L0 = false;
+        this.G0 = false;
+        this.R2 = false;
+        this.S2 = false;
+        this.I0 = null;
+        s1a s1aVar = this.M0;
+        if (s1aVar != null) {
+            s1aVar.f(dg2Var);
+        }
+        this.M0 = null;
+        this.V0 = null;
+        this.W0 = null;
+        this.U0 = false;
+        this.b1 = false;
+        this.c1 = false;
+        this.D0 = false;
+        this.e1 = null;
+        co.release(dg2Var, this.P0);
+        this.P0 = null;
+        this.t0 = false;
+        this.M1 = false;
+        this.P1.clear();
+        this.Z1 = false;
+        this.G2 = false;
+        this.Q1 = false;
+        this.c2 = false;
+        this.S0 = null;
+        this.G = false;
+        this.I = null;
+        this.V = false;
+        this.W = null;
+        this.g2 = null;
+        this.i2 = false;
+        this.k2 = false;
+        this.k1 = false;
+        this.o1 = false;
+        this.d0 = false;
+        this.v1 = false;
+        this.x1 = false;
+        this.B1 = false;
+        this.z1 = false;
+        this.C1 = false;
+        this.E1 = false;
+        this.y1 = false;
+        this.G1 = false;
+        this.I1 = false;
+        this.O2 = false;
+        this.M1 = false;
+        this.j = false;
+        this.n2 = false;
+        this.o2 = false;
+        this.u2 = false;
+        this.a3 = false;
+        this.c3 = false;
+        this.h3 = false;
+        this.k3 = false;
+        this.U2 = false;
+        this.e3 = false;
+        this.w2 = false;
+        this.I2 = false;
+        StaticLayout[] staticLayoutArr = this.B2;
+        staticLayoutArr[0] = null;
+        staticLayoutArr[1] = null;
+        this.q = false;
+        ql9 ql9Var = dg2Var.R;
+        ArrayList arrayList = ql9Var.s;
+        ArrayList arrayList2 = ql9Var.t;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((nl9) arrayList2.get(i)).b();
+        }
+        arrayList2.clear();
+        ql9Var.i = false;
+        ql9Var.j = false;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((nl9) arrayList.get(i2)).b = (byte) 0;
+        }
+        this.n3 = null;
+        co.release(dg2Var, this.o3);
+    }
+
+    public final void f() {
+        float max = Math.max(0.0f, Math.min(1.0f, this.N1));
+        this.T1 = (float) Math.pow(1.0f - max, 0.5d);
+        this.U1 = (float) Math.pow(max, 0.5d);
     }
 }

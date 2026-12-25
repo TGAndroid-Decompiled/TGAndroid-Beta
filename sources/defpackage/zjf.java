@@ -1,16 +1,17 @@
 package defpackage;
-public final class zjf {
-    public final Long a;
-    public final mlf b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class zjf implements k68 {
+    public static final zjf a = new Object();
 
-    public zjf(rq2 rq2Var) {
-        this.a = (Long) rq2Var.b;
-        this.b = (mlf) rq2Var.c;
-        this.c = (Boolean) rq2Var.d;
-        this.d = (Boolean) rq2Var.e;
-        this.e = (Boolean) rq2Var.f;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

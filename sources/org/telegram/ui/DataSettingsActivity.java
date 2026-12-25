@@ -31,7 +31,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     public int X;
     public boolean Y;
     public boolean Z;
-    public ta2 a;
+    public ra2 a;
     public boolean a0;
     public ew b;
     public long b0;
@@ -66,7 +66,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     public final void A0(int i) {
         if (this.b != null && this.a != null) {
             for (int i2 = 0; i2 < this.b.getChildCount(); i2++) {
-                vp9 W = this.b.W(this.b.getChildAt(i2));
+                vo9 W = this.b.W(this.b.getChildAt(i2));
                 if (W != null && W.b() == i) {
                     this.a.t(W, i);
                     return;
@@ -96,11 +96,11 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         this.h = i3 + 3;
         this.X = i3 + 5;
         this.f = i3 + 4;
-        ix3 downloadController = getDownloadController();
-        hx3 hx3Var = downloadController.N;
-        hx3 hx3Var2 = downloadController.P;
-        hx3 hx3Var3 = downloadController.O;
-        if (hx3Var.a(downloadController.o()) && downloadController.N.b() == downloadController.S.g && hx3Var3.a(downloadController.n()) && hx3Var3.b() == downloadController.Q.g && hx3Var2.a(downloadController.p()) && hx3Var2.b() == downloadController.R.g) {
+        gx3 downloadController = getDownloadController();
+        fx3 fx3Var = downloadController.N;
+        fx3 fx3Var2 = downloadController.P;
+        fx3 fx3Var3 = downloadController.O;
+        if (fx3Var.a(downloadController.o()) && downloadController.N.b() == downloadController.S.g && fx3Var3.a(downloadController.n()) && fx3Var3.b() == downloadController.Q.g && fx3Var2.a(downloadController.p()) && fx3Var2.b() == downloadController.R.g) {
             z2 = true;
         } else {
             z2 = false;
@@ -113,17 +113,17 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
             this.X = i + 1;
         }
         this.resetDownloadRow = i;
-        ta2 ta2Var = this.a;
-        if (ta2Var != null && !z) {
+        ra2 ra2Var = this.a;
+        if (ra2Var != null && !z) {
             if (i4 < 0) {
                 if (i >= 0) {
-                    ta2Var.g(this.f);
+                    ra2Var.g(this.f);
                     this.a.i(this.resetDownloadRow);
                 }
                 z = true;
             } else {
                 if (i < 0) {
-                    ta2Var.g(this.f);
+                    ra2Var.g(this.f);
                     this.a.s(i4);
                 }
                 z = true;
@@ -140,7 +140,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         int i6 = i5 + 8;
         this.X = i6;
         this.H = i5 + 7;
-        boolean z3 = g41.a;
+        boolean z3 = e41.a;
         this.K = i6;
         this.J = i5 + 9;
         this.L = i5 + 10;
@@ -154,74 +154,74 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         this.clearDraftsRow = i5 + 17;
         this.X = i5 + 19;
         this.U = i5 + 18;
-        ta2 ta2Var2 = this.a;
-        if (ta2Var2 != null && z) {
-            ta2Var2.f();
+        ra2 ra2Var2 = this.a;
+        if (ra2Var2 != null && z) {
+            ra2Var2.f();
         }
     }
 
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(l8c.v6));
-        hashSet.add(Integer.valueOf(l8c.t6));
-        hashSet.add(Integer.valueOf(l8c.A6));
-        hashSet.add(Integer.valueOf(l8c.F6));
-        hashSet.add(Integer.valueOf(l8c.C6));
-        hashSet.add(Integer.valueOf(l8c.X6));
-        hashSet.add(Integer.valueOf(l8c.c6));
-        hashSet.add(Integer.valueOf(l8c.n8));
-        hashSet.add(Integer.valueOf(l8c.u8));
-        hashSet.add(Integer.valueOf(l8c.p8));
-        hashSet.add(Integer.valueOf(l8c.m8));
+        hashSet.add(Integer.valueOf(d7c.v6));
+        hashSet.add(Integer.valueOf(d7c.t6));
+        hashSet.add(Integer.valueOf(d7c.A6));
+        hashSet.add(Integer.valueOf(d7c.F6));
+        hashSet.add(Integer.valueOf(d7c.C6));
+        hashSet.add(Integer.valueOf(d7c.X6));
+        hashSet.add(Integer.valueOf(d7c.c6));
+        hashSet.add(Integer.valueOf(d7c.n8));
+        hashSet.add(Integer.valueOf(d7c.u8));
+        hashSet.add(Integer.valueOf(d7c.p8));
+        hashSet.add(Integer.valueOf(d7c.m8));
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setTitle(xo6.M0(2131751600, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new bl2(this, (byte) 10));
-        hx5 hx5Var = this.parentLayout;
-        if (hx5Var != null && ((ActionBarLayout) hx5Var).X0) {
+        this.simpleActionBar.setTitle(uo6.M0(2131751600, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new zk2(this, (byte) 10));
+        dx5 dx5Var = this.parentLayout;
+        if (dx5Var != null && ((ActionBarLayout) dx5Var).X0) {
             this.simpleActionBar.setBackButtonImage(2131231250);
         }
-        this.a = new ta2(this, context, (byte) 2);
+        this.a = new ra2(this, context, (byte) 2);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         ew ewVar = new ew((byte) 14, context, this);
         this.b = ewVar;
         ewVar.z1();
         this.b.setVerticalScrollBarEnabled(false);
-        this.b.setLayoutManager(new di6(1, false));
-        frameLayout.addView(this.b, mgf.e(-1, -1, 51));
+        this.b.setLayoutManager(new bi6(1, false));
+        frameLayout.addView(this.b, eff.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setSectionsDrawBackground(true);
-        this.b.setOnItemClickListener(new lb2(this, context, (byte) 18));
-        th3 th3Var = new th3();
-        th3Var.n(350L);
-        th3Var.o(m93.h);
-        th3Var.C = false;
-        th3Var.m = false;
-        this.b.setItemAnimator(th3Var);
+        this.b.setOnItemClickListener(new jb2(this, context, (byte) 18));
+        rh3 rh3Var = new rh3();
+        rh3Var.n(350L);
+        rh3Var.o(k93.h);
+        rh3Var.C = false;
+        rh3Var.m = false;
+        this.b.setItemAnimator(rh3Var);
         return this.fragmentView;
     }
 
     @Override
-    public final uo9 getListViewForSimpleGlass() {
+    public final un9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new p9c(this.b, 16, new Class[]{b7c.class, g5c.class, xr5.class, u48.class}, (Paint) null, (Drawable[]) null, (o9c) null, l8c.X5));
-        int i = l8c.G6;
-        arrayList.add(new p9c(this.b, 0, new Class[]{u48.class}, new String[]{"checkBox"}, (Drawable[]) null, (o9c) null, i));
-        int i2 = l8c.H6;
-        arrayList.add(new p9c(this.b, 0, new Class[]{u48.class}, new String[]{"checkBox"}, (Drawable[]) null, (o9c) null, i2));
-        arrayList.add(new p9c(this.b, 0, new Class[]{g5c.class}, new String[]{"checkBox"}, (Drawable[]) null, (o9c) null, i));
-        arrayList.add(new p9c(this.b, 0, new Class[]{g5c.class}, new String[]{"checkBox"}, (Drawable[]) null, (o9c) null, i2));
+        arrayList.add(new h8c(this.b, 16, new Class[]{u5c.class, a4c.class, tr5.class, g48.class}, (Paint) null, (Drawable[]) null, (g8c) null, d7c.X5));
+        int i = d7c.G6;
+        arrayList.add(new h8c(this.b, 0, new Class[]{g48.class}, new String[]{"checkBox"}, (Drawable[]) null, (g8c) null, i));
+        int i2 = d7c.H6;
+        arrayList.add(new h8c(this.b, 0, new Class[]{g48.class}, new String[]{"checkBox"}, (Drawable[]) null, (g8c) null, i2));
+        arrayList.add(new h8c(this.b, 0, new Class[]{a4c.class}, new String[]{"checkBox"}, (Drawable[]) null, (g8c) null, i));
+        arrayList.add(new h8c(this.b, 0, new Class[]{a4c.class}, new String[]{"checkBox"}, (Drawable[]) null, (g8c) null, i2));
         return arrayList;
     }
 
@@ -232,13 +232,13 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
 
     @Override
     public final void onDialogDismiss(Dialog dialog) {
-        ix3.q(this.currentAccount).g();
+        gx3.q(this.currentAccount).g();
     }
 
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        ix3.q(this.currentAccount).s(true);
+        gx3.q(this.currentAccount).s(true);
         B0(true);
         return true;
     }
@@ -246,23 +246,23 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        da1.l0 = true;
+        ba1.l0 = true;
     }
 
     @Override
     public final void onResume() {
         super.onResume();
-        gc3 gc3Var = new gc3(this, (byte) 1);
-        cn.h3(gc3Var, 100L);
-        da1.k0(new vpc(this, gc3Var, System.currentTimeMillis(), (byte) 1));
+        ec3 ec3Var = new ec3(this, (byte) 1);
+        cn.h3(ec3Var, 100L);
+        ba1.k0(new moc(this, ec3Var, System.currentTimeMillis(), (byte) 1));
         if (this.b != null && this.a != null) {
             for (int i = 0; i < this.b.getChildCount(); i++) {
                 View childAt = this.b.getChildAt(i);
-                vp9 W = this.b.W(childAt);
+                vo9 W = this.b.W(childAt);
                 if (W != null) {
-                    ta2 ta2Var = this.a;
+                    ra2 ra2Var = this.a;
                     this.b.getClass();
-                    ta2Var.t(W, RecyclerView.U(childAt));
+                    ra2Var.t(W, RecyclerView.U(childAt));
                 }
             }
         }
@@ -275,39 +275,39 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     }
 
     public final void y0() {
-        hx3 hx3Var;
-        hx3 hx3Var2;
+        fx3 fx3Var;
+        fx3 fx3Var2;
         String str;
-        SharedPreferences.Editor edit = pq7.v1(this.currentAccount).d4.edit();
+        SharedPreferences.Editor edit = cq7.w1(this.currentAccount).d4.edit();
         for (int i = 0; i < 3; i++) {
             int i2 = this.currentAccount;
             if (i == 0) {
-                hx3Var = ix3.q(i2).Q;
-                hx3Var2 = ix3.q(this.currentAccount).O;
+                fx3Var = gx3.q(i2).Q;
+                fx3Var2 = gx3.q(this.currentAccount).O;
                 str = "mobilePreset";
             } else if (i == 1) {
-                hx3Var = ix3.q(i2).R;
-                hx3Var2 = ix3.q(this.currentAccount).P;
+                fx3Var = gx3.q(i2).R;
+                fx3Var2 = gx3.q(this.currentAccount).P;
                 str = "wifiPreset";
             } else {
-                hx3Var = ix3.q(i2).S;
-                hx3Var2 = ix3.q(this.currentAccount).N;
+                fx3Var = gx3.q(i2).S;
+                fx3Var2 = gx3.q(this.currentAccount).N;
                 str = "roamingPreset";
             }
-            hx3Var.c(hx3Var2);
-            hx3Var.g = hx3Var2.b();
-            ix3.q(this.currentAccount).T = 3;
+            fx3Var.c(fx3Var2);
+            fx3Var.g = fx3Var2.b();
+            gx3.q(this.currentAccount).T = 3;
             edit.putInt("currentMobilePreset", 3);
-            ix3.q(this.currentAccount).U = 3;
+            gx3.q(this.currentAccount).U = 3;
             edit.putInt("currentWifiPreset", 3);
-            ix3.q(this.currentAccount).V = 3;
+            gx3.q(this.currentAccount).V = 3;
             edit.putInt("currentRoamingPreset", 3);
-            edit.putString(str, hx3Var.toString());
+            edit.putString(str, fx3Var.toString());
         }
         edit.commit();
-        ix3.q(this.currentAccount).g();
+        gx3.q(this.currentAccount).g();
         for (int i3 = 0; i3 < 3; i3++) {
-            ix3.q(this.currentAccount).w(i3);
+            gx3.q(this.currentAccount).w(i3);
         }
         this.a.m(this.e, 4);
         B0(false);

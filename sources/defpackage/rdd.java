@@ -1,15 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class rdd {
-    public final TL_stars.TL_starGiftUnique a;
-    public final TL_wallet.nftItem b;
-    public final ied c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class rdd extends AnimatorListenerAdapter {
+    public final y42 a;
+    public final ded b;
+    public final sdd c;
 
-    public rdd(ied iedVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = iedVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    public rdd(sdd sddVar, y42 y42Var, ded dedVar) {
+        this.c = sddVar;
+        this.a = y42Var;
+        this.b = dedVar;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            cn.x1(this.b);
+        }
     }
 }

@@ -1,15 +1,141 @@
 package defpackage;
-public final class g8d implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public g8d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class g8d extends View {
+    public StaticLayout a;
+    public final RectF b;
+    public final Paint c;
+    public final Paint d;
+    public String e;
+    public final TextPaint f;
+    public int h;
+    public boolean n;
+    public final Drawable r;
+    public final z5d s;
+
+    public g8d(Activity activity) {
+        super(activity);
+        this.b = new RectF();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = 4;
+        this.n = false;
+        this.s = new z5d(this, (byte) 9);
+        textPaint.setTextSize(cn.M(15.0f));
+        textPaint.setColor(-1);
+        paint.setColor(mr2.p(-1, 229));
+        paint2.setColor(mr2.p(-1, 102));
+        Drawable drawable = activity.getDrawable(2131230922);
+        this.r = drawable;
+        drawable.setBounds(0, 0, cn.M(24.0f), cn.M(24.0f));
+    }
+
+    public final void a() {
+        z5d z5dVar = this.s;
+        removeCallbacks(z5dVar);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return;
+        }
+        String h0 = cn.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
+        String str = this.e;
+        if (str == null || !str.equals(h0)) {
+            this.e = h0;
+            if (this.a == null) {
+                requestLayout();
+            }
+            String str2 = this.e;
+            TextPaint textPaint = this.f;
+            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        postDelayed(z5dVar, 300L);
+        invalidate();
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g8d.run():void");
+    public final void onDraw(Canvas canvas) {
+        int M;
+        Paint paint;
+        StaticLayout staticLayout = this.a;
+        int i = 0;
+        if (staticLayout == null) {
+            M = 0;
+        } else {
+            M = cn.M(21.0f) + staticLayout.getWidth();
+        }
+        canvas.save();
+        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
+        canvas.save();
+        if (this.n) {
+            canvas.translate(-cn.M(7.0f), -cn.M(3.0f));
+            this.r.draw(canvas);
+        } else {
+            canvas.translate(0.0f, (getMeasuredHeight() - cn.M(11.0f)) / 2.0f);
+            while (i < 4) {
+                int i2 = i + 1;
+                if (i2 > this.h) {
+                    paint = this.d;
+                } else {
+                    paint = this.c;
+                }
+                float f = i;
+                float O = cn.O(2.75f);
+                RectF rectF = this.b;
+                rectF.set(cn.O(4.16f) * f, cn.O(2.75f) * (3 - i), O + (cn.O(4.16f) * f), cn.M(11.0f));
+                canvas.drawRoundRect(rectF, cn.O(0.7f), cn.O(0.7f), paint);
+                i = i2;
+            }
+        }
+        canvas.restore();
+        if (staticLayout != null) {
+            canvas.translate(cn.M(21.0f), 0.0f);
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        StaticLayout staticLayout = this.a;
+        if (staticLayout != null) {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
+        } else {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(15.0f));
+        }
+    }
+
+    public void setSignalBarCount(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        if (getVisibility() != i) {
+            if (i == 0) {
+                this.e = "00:00";
+                String str = this.e;
+                TextPaint textPaint = this.f;
+                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                a();
+            } else {
+                this.e = null;
+                this.a = null;
+            }
+        }
+        super.setVisibility(i);
     }
 }

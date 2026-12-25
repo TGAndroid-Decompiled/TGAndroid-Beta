@@ -1,14 +1,17 @@
 package defpackage;
-public enum vze {
-    DEFAULT(0),
-    UNMETERED_ONLY(1),
-    UNMETERED_OR_DAILY(2),
-    FAST_IF_RADIO_AWAKE(3),
-    NEVER(4);
-    
-    public final byte a;
+public final class vze implements k68 {
+    public static final vze a = new Object();
 
-    vze(int i) {
-        this.a = i;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

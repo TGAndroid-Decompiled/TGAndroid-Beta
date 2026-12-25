@@ -1,268 +1,222 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.lang.ref.WeakReference;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.WeakHashMap;
-public abstract class vp9 {
-    public static final List u = Collections.EMPTY_LIST;
-    public final View a;
-    public WeakReference b;
-    public int l;
-    public RecyclerView t;
-    public int c = -1;
-    public int d = -1;
-    public long e = -1;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public vp9 j = null;
-    public vp9 k = null;
-    public ArrayList m = null;
-    public List n = null;
-    public int o = 0;
-    public em2 p = null;
-    public boolean q = false;
-    public int r = 0;
-    public int s = -1;
+public final class vp9 extends w87 implements ServiceConnection {
+    public static final int K = 0;
+    public pp9 H;
+    public boolean I;
+    public zj9 J;
+    public final ComponentName r;
+    public final rp9 s;
+    public final ArrayList w;
+    public boolean x;
+    public boolean y;
 
-    public vp9(View view) {
-        if (view != null) {
-            this.a = view;
-        } else {
-            wo6.j("itemView may not be null");
-            throw null;
-        }
+    static {
+        Log.isLoggable("MediaRouteProviderProxy", 3);
     }
 
-    public final void a(int i) {
-        this.l |= i;
+    public vp9(Context context, ComponentName componentName) {
+        super(context, new jo4(componentName, (byte) 19));
+        this.w = new ArrayList();
+        this.r = componentName;
+        this.s = new Handler();
     }
 
-    public final int b() {
-        RecyclerView recyclerView = this.t;
-        if (recyclerView == null) {
-            return -1;
-        }
-        return recyclerView.Q(this);
-    }
-
-    public final int c() {
-        int i = this.g;
-        if (i == -1) {
-            return this.c;
-        }
-        return i;
-    }
-
-    public final List d() {
-        ArrayList arrayList;
-        if ((this.l & 1024) == 0 && (arrayList = this.m) != null && arrayList.size() != 0) {
-            return this.n;
-        }
-        return u;
-    }
-
-    public final boolean e(int i) {
-        if ((this.l & i) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean f() {
-        View view = this.a;
-        if (view.getParent() != null && view.getParent() != this.t) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean g() {
-        if ((this.l & 1) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean h() {
-        if ((this.l & 4) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean i() {
-        if ((this.l & 16) == 0) {
-            WeakHashMap weakHashMap = m4d.a;
-            if (!this.a.hasTransientState()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean j() {
-        if ((this.l & 8) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean k() {
-        if (this.p != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean l() {
-        if ((this.l & 256) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean m() {
-        if ((this.l & 2) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void n(int i, boolean z) {
-        if (this.d == -1) {
-            this.d = this.c;
-        }
-        int i2 = this.g;
-        if (i2 == -1) {
-            i2 = this.c;
-            this.g = i2;
-        }
-        if (z) {
-            this.g = i2 + i;
-        }
-        this.c += i;
-        View view = this.a;
-        if (view.getLayoutParams() != null) {
-            ((hp9) view.getLayoutParams()).c = true;
-        }
-    }
-
-    public final void o() {
-        this.l = 0;
-        int i = this.c;
-        if (i != -1) {
-            this.h = i;
-        }
-        this.c = -1;
-        this.d = -1;
-        this.e = -1L;
-        this.g = -1;
-        this.o = 0;
-        this.j = null;
-        this.k = null;
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            arrayList.clear();
-        }
-        this.l &= -1025;
-        this.r = 0;
-        this.s = -1;
-        RecyclerView.p(this);
-    }
-
-    public final void p(int i, int i2) {
-        this.l = (this.l & (~i2)) | (i & i2);
-    }
-
-    public final void q(boolean z) {
-        int i;
-        int i2 = this.o;
-        if (z) {
-            i = i2 - 1;
-        } else {
-            i = i2 + 1;
-        }
-        this.o = i;
-        if (i >= 0) {
-            if (!z) {
-                if (i == 1) {
-                    this.l |= 16;
-                    return;
+    @Override
+    public final u87 c(String str) {
+        if (str != null) {
+            bx4 bx4Var = (bx4) this.n;
+            if (bx4Var != null) {
+                List list = bx4Var.b;
+                int size = list.size();
+                for (int i = 0; i < size; i++) {
+                    if (((z77) list.get(i)).d().equals(str)) {
+                        tp9 tp9Var = new tp9(this, str);
+                        this.w.add(tp9Var);
+                        if (this.I) {
+                            tp9Var.b(this.H);
+                        }
+                        r();
+                        return tp9Var;
+                    }
                 }
-                return;
-            } else if (i == 0) {
-                this.l &= -17;
-                return;
+            }
+            return null;
+        }
+        to6.k("initialMemberRouteId cannot be null.");
+        return null;
+    }
+
+    @Override
+    public final v87 d(String str) {
+        if (str != null) {
+            return o(str, null);
+        }
+        to6.k("routeId cannot be null");
+        return null;
+    }
+
+    @Override
+    public final v87 e(String str, String str2) {
+        if (str != null) {
+            if (str2 != null) {
+                return o(str, str2);
+            }
+            to6.k("routeGroupId cannot be null");
+            return null;
+        }
+        to6.k("routeId cannot be null");
+        return null;
+    }
+
+    @Override
+    public final void f(b87 b87Var) {
+        Bundle bundle;
+        if (this.I) {
+            pp9 pp9Var = this.H;
+            int i = pp9Var.d;
+            pp9Var.d = i + 1;
+            if (b87Var != null) {
+                bundle = b87Var.a;
             } else {
-                return;
+                bundle = null;
+            }
+            pp9Var.b(10, i, 0, bundle, null);
+        }
+        r();
+    }
+
+    public final void n() {
+        int i;
+        if (!this.y) {
+            Intent intent = new Intent("android.media.MediaRouteProviderService");
+            intent.setComponent(this.r);
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    i = 4097;
+                } else {
+                    i = 1;
+                }
+                this.y = this.a.bindService(intent, this, i);
+            } catch (SecurityException unused) {
             }
         }
-        this.o = 0;
-        boolean z2 = g41.a;
-        w5c.g(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
     }
 
-    public final boolean r() {
-        if ((this.l & 128) != 0) {
-            return true;
+    public final up9 o(String str, String str2) {
+        bx4 bx4Var = (bx4) this.n;
+        if (bx4Var != null) {
+            List list = bx4Var.b;
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                if (((z77) list.get(i)).d().equals(str)) {
+                    up9 up9Var = new up9(this, str, str2);
+                    this.w.add(up9Var);
+                    if (this.I) {
+                        up9Var.b(this.H);
+                    }
+                    r();
+                    return up9Var;
+                }
+            }
+            return null;
         }
-        return false;
+        return null;
     }
 
-    public final boolean s() {
-        if ((this.l & 32) != 0) {
-            return true;
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        Messenger messenger;
+        if (this.y) {
+            p();
+            if (iBinder != null) {
+                messenger = new Messenger(iBinder);
+            } else {
+                messenger = null;
+            }
+            if (messenger != null) {
+                try {
+                    if (messenger.getBinder() != null) {
+                        pp9 pp9Var = new pp9(this, messenger);
+                        int i = pp9Var.d;
+                        pp9Var.d = i + 1;
+                        pp9Var.h = i;
+                        if (pp9Var.b(1, i, 4, null, null)) {
+                            try {
+                                pp9Var.a.getBinder().linkToDeath(pp9Var, 0);
+                                this.H = pp9Var;
+                                return;
+                            } catch (RemoteException unused) {
+                                pp9Var.binderDied();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } catch (NullPointerException unused2) {
+                }
+            }
+            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
         }
-        return false;
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        p();
+    }
+
+    public final void p() {
+        if (this.H != null) {
+            g(null);
+            this.I = false;
+            ArrayList arrayList = this.w;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((qp9) arrayList.get(i)).c();
+            }
+            pp9 pp9Var = this.H;
+            pp9Var.b(2, 0, 0, null, null);
+            pp9Var.b.b.clear();
+            pp9Var.a.getBinder().unlinkToDeath(pp9Var, 0);
+            pp9Var.r.s.post(new op9(pp9Var, (byte) 0));
+            this.H = null;
+        }
+    }
+
+    public final void q() {
+        if (this.y) {
+            this.y = false;
+            p();
+            try {
+                this.a.unbindService(this);
+            } catch (IllegalArgumentException e) {
+                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+            }
+        }
+    }
+
+    public final void r() {
+        if (this.x && (((b87) this.h) != null || !this.w.isEmpty())) {
+            n();
+        } else {
+            q();
+        }
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
-        if (k()) {
-            sb.append(" scrap ");
-            if (this.q) {
-                str = "[changeScrap]";
-            } else {
-                str = "[attachedScrap]";
-            }
-            sb.append(str);
-        }
-        if (h()) {
-            sb.append(" invalid");
-        }
-        if (!g()) {
-            sb.append(" unbound");
-        }
-        if ((this.l & 2) != 0) {
-            sb.append(" update");
-        }
-        if (j()) {
-            sb.append(" removed");
-        }
-        if (r()) {
-            sb.append(" ignored");
-        }
-        if (l()) {
-            sb.append(" tmpDetached");
-        }
-        if (!i()) {
-            sb.append(" not recyclable(" + this.o + ")");
-        }
-        if ((this.l & 512) != 0 || h()) {
-            sb.append(" undefined adapter position");
-        }
-        if (this.a.getParent() == null) {
-            sb.append(" no parent");
-        }
-        sb.append("}");
-        return sb.toString();
+        return "Service connection " + this.r.flattenToShortString();
     }
 }

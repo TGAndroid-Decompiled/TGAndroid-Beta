@@ -1,188 +1,59 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-public final class og7 extends zq implements Menu {
-    public final qf7 c;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public abstract class og7 {
+    public static void a(TLRPC.Message message, TLRPC.TL_message tL_message) {
+        tL_message.voiceTranscription = message.voiceTranscription;
+        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
+        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
+        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
+        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
+        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
+        tL_message.voiceTranscriptionLocal = message.voiceTranscriptionLocal;
+        tL_message.voiceTranscriptionWords = message.voiceTranscriptionWords;
+        tL_message.voiceTranscriptionExpanded = message.voiceTranscriptionExpanded;
+        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
+        tL_message.originalLanguage = message.originalLanguage;
+        tL_message.videoSpeechLanguage = message.videoSpeechLanguage;
+        tL_message.translatedToLanguage = message.translatedToLanguage;
+        tL_message.translatedPoll = message.translatedPoll;
+        tL_message.translatedText = message.translatedText;
+        tL_message.translatedRichMessage = message.translatedRichMessage;
+        tL_message.errorAllowedPriceStars = message.errorAllowedPriceStars;
+        tL_message.errorNewPriceStars = message.errorNewPriceStars;
+        tL_message.translatedVoiceTranscription = message.translatedVoiceTranscription;
+        tL_message.summarizedOpen = message.summarizedOpen;
+        tL_message.summaryText = message.summaryText;
+        tL_message.translatedSummaryText = message.translatedSummaryText;
+        tL_message.translatedSummaryLanguage = message.translatedSummaryLanguage;
+    }
 
-    public og7(Context context, qf7 qf7Var) {
-        super(context);
-        if (qf7Var != null) {
-            this.c = qf7Var;
+    public static void b(TLRPC.Message message, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
+            return;
+        }
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new ng7(message).readParams(nativeByteBuffer, true);
         } else {
-            wo6.j("Wrapped Object can not be null.");
-            throw null;
+            hr4.g(bxb.i(readInt32, "can't read params version = "));
         }
     }
 
-    @Override
-    public final MenuItem add(CharSequence charSequence) {
-        return f(this.c.a(0, 0, 0, charSequence));
-    }
-
-    @Override
-    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
-        MenuItem[] menuItemArr2;
-        if (menuItemArr != null) {
-            menuItemArr2 = new MenuItem[menuItemArr.length];
-        } else {
-            menuItemArr2 = null;
+    public static NativeByteBuffer c(TLRPC.Message message) {
+        TLRPC.MessageAction messageAction = message.action;
+        if ((!(messageAction instanceof TLRPC.TL_messageActionGramTransfer) || !((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) && message.voiceTranscription == null && message.translatedVoiceTranscription == null && !message.voiceTranscriptionOpen && !message.summarizedOpen && message.summaryText == null && message.translatedSummaryLanguage == null && message.translatedSummaryText == null && !message.voiceTranscriptionFinal && !message.voiceTranscriptionRated && !message.voiceTranscriptionForce && message.voiceTranscriptionId == 0 && !message.voiceTranscriptionLocal && message.voiceTranscriptionWords == null && !message.voiceTranscriptionExpanded && !message.premiumEffectWasPlayed && message.originalLanguage == null && message.videoSpeechLanguage == null && message.translatedToLanguage == null && message.translatedPoll == null && message.translatedText == null && message.translatedRichMessage == null && message.errorAllowedPriceStars == 0 && message.errorNewPriceStars == 0) {
+            return null;
         }
-        MenuItem[] menuItemArr3 = menuItemArr2;
-        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr3);
-        if (menuItemArr3 != null) {
-            int length = menuItemArr3.length;
-            for (int i5 = 0; i5 < length; i5++) {
-                menuItemArr[i5] = f(menuItemArr3[i5]);
-            }
+        ng7 ng7Var = new ng7(message);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(ng7Var.getObjectSize());
+            ng7Var.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
-        return addIntentOptions;
-    }
-
-    @Override
-    public final SubMenu addSubMenu(CharSequence charSequence) {
-        return this.c.addSubMenu(0, 0, 0, charSequence);
-    }
-
-    @Override
-    public final void clear() {
-        f5b f5bVar = (f5b) this.b;
-        if (f5bVar != null) {
-            f5bVar.clear();
-        }
-        this.c.clear();
-    }
-
-    @Override
-    public final void close() {
-        this.c.close();
-    }
-
-    @Override
-    public final MenuItem findItem(int i) {
-        return f(this.c.findItem(i));
-    }
-
-    @Override
-    public final MenuItem getItem(int i) {
-        return f(this.c.getItem(i));
-    }
-
-    @Override
-    public final boolean hasVisibleItems() {
-        return this.c.hasVisibleItems();
-    }
-
-    @Override
-    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
-        return this.c.isShortcutKey(i, keyEvent);
-    }
-
-    @Override
-    public final boolean performIdentifierAction(int i, int i2) {
-        return this.c.performIdentifierAction(i, i2);
-    }
-
-    @Override
-    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
-        return this.c.performShortcut(i, keyEvent, i2);
-    }
-
-    @Override
-    public final void removeGroup(int i) {
-        if (((f5b) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                f5b f5bVar = (f5b) this.b;
-                if (i2 >= f5bVar.c) {
-                    break;
-                }
-                if (((d0c) f5bVar.f(i2)).getGroupId() == i) {
-                    ((f5b) this.b).g(i2);
-                    i2--;
-                }
-                i2++;
-            }
-        }
-        this.c.removeGroup(i);
-    }
-
-    @Override
-    public final void removeItem(int i) {
-        if (((f5b) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                f5b f5bVar = (f5b) this.b;
-                if (i2 >= f5bVar.c) {
-                    break;
-                } else if (((d0c) f5bVar.f(i2)).getItemId() == i) {
-                    ((f5b) this.b).g(i2);
-                    break;
-                } else {
-                    i2++;
-                }
-            }
-        }
-        this.c.removeItem(i);
-    }
-
-    @Override
-    public final void setGroupCheckable(int i, boolean z, boolean z2) {
-        this.c.setGroupCheckable(i, z, z2);
-    }
-
-    @Override
-    public final void setGroupEnabled(int i, boolean z) {
-        this.c.setGroupEnabled(i, z);
-    }
-
-    @Override
-    public final void setGroupVisible(int i, boolean z) {
-        this.c.setGroupVisible(i, z);
-    }
-
-    @Override
-    public final void setQwertyMode(boolean z) {
-        this.c.setQwertyMode(z);
-    }
-
-    @Override
-    public final int size() {
-        return this.c.f.size();
-    }
-
-    @Override
-    public final SubMenu addSubMenu(int i) {
-        return this.c.addSubMenu(i);
-    }
-
-    @Override
-    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        return this.c.addSubMenu(i, i2, i3, charSequence);
-    }
-
-    @Override
-    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
-        return this.c.addSubMenu(i, i2, i3, i4);
-    }
-
-    @Override
-    public final MenuItem add(int i) {
-        return f(this.c.add(i));
-    }
-
-    @Override
-    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
-        return f(this.c.a(i, i2, i3, charSequence));
-    }
-
-    @Override
-    public final MenuItem add(int i, int i2, int i3, int i4) {
-        return f(this.c.add(i, i2, i3, i4));
     }
 }

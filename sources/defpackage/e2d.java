@@ -1,3 +1,7 @@
 package defpackage;
-public interface e2d {
+
+import android.graphics.Bitmap;
+public final class e2d {
+    public Bitmap a;
+    public float b;
 }

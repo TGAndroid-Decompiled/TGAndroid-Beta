@@ -1,32 +1,36 @@
 package defpackage;
-public final class cv7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
 
-    public final void a(float f, float f2, float f3, float f4) {
+import j$.util.Objects;
+public final class cv7 {
+    public final dlc a;
+    public final mlc b;
+    public final llc c;
+    public final dqc d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public gx4 h;
+
+    public cv7(dlc dlcVar, mlc mlcVar, llc llcVar) {
         boolean z;
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        if (this.b <= f4 + 0.5f) {
+        dqc dqcVar;
+        this.a = dlcVar;
+        this.b = mlcVar;
+        this.c = llcVar;
+        int i = dlcVar.b;
+        gx4 gx4Var = dlcVar.g;
+        if (i == 2) {
             z = true;
         } else {
             z = false;
         }
-        this.f = z;
-        this.e = 0.0f;
-    }
-
-    public final float b() {
-        if (this.f) {
-            return this.c;
+        this.e = z;
+        this.f = Objects.equals(gx4Var.t, "application/x-itut-t35");
+        if ("audio/true-hd".equals(gx4Var.t)) {
+            dqcVar = new dqc();
+        } else {
+            dqcVar = null;
         }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+        this.d = dqcVar;
     }
 }

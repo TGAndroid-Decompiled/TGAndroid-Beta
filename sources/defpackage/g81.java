@@ -1,42 +1,80 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class g81 extends ua8 implements Serializable {
-    public final m15 a;
-    public final ua8 b;
+import android.net.Uri;
+public final class g81 extends mi0 {
+    public final f81 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public g81(m15 m15Var, ua8 ua8Var) {
-        this.a = m15Var;
-        this.b = ua8Var;
+    public g81(byte[] bArr) {
+        super(false);
+        f81 f81Var = new f81(bArr);
+        this.a = f81Var;
+        tjf.f(bArr.length > 0);
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        m15 m15Var = this.a;
-        return this.b.compare(m15Var.apply(obj), m15Var.apply(obj2));
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof g81) {
-                g81 g81Var = (g81) obj;
-                if (this.a.equals(g81Var.a) && this.b.equals(g81Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
         }
-        return true;
+        this.b = null;
+        this.c = null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    @Override
+    public final Uri getUri() {
+        return this.b;
     }
 
-    public final String toString() {
-        return this.b + ".onResultOf(" + this.a + ")";
+    @Override
+    public final long open(qc3 qc3Var) {
+        transferInitializing(qc3Var);
+        Uri uri = qc3Var.a;
+        long j = qc3Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = qc3Var.e;
+        if (j2 <= bArr.length) {
+            int i = (int) j2;
+            this.d = i;
+            int length = bArr.length - i;
+            this.e = length;
+            int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
+            if (i2 != 0) {
+                this.e = (int) Math.min(length, j);
+            }
+            this.f = true;
+            transferStarted(qc3Var);
+            if (i2 != 0) {
+                return j;
+            }
+            return this.e;
+        }
+        throw new nc3(2008);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

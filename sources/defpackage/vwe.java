@@ -1,17 +1,29 @@
 package defpackage;
-public final class vwe implements y68 {
-    public static final vwe a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)));
+import java.util.AbstractMap;
+public final class vwe extends bve {
+    public final bxe r;
+
+    public vwe(bxe bxeVar) {
+        super((byte) 5);
+        this.r = bxeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        bxe bxeVar = this.r;
+        ptf.a(i, bxeVar.x);
+        Object[] objArr = bxeVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

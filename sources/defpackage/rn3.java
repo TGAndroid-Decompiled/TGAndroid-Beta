@@ -1,146 +1,67 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.ThemeActivity;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 public final class rn3 implements Runnable {
-    public final byte a;
-    public final gq3 b;
+    public final byte a = 0;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public final int e;
+    public final Object f;
+    public final Object h;
 
-    public rn3(gq3 gq3Var, byte b) {
-        this.a = b;
-        this.b = gq3Var;
+    public rn3(eq3 eq3Var, int i, long j, TLRPC.Chat chat, boolean z, boolean z2) {
+        this.f = eq3Var;
+        this.e = i;
+        this.b = j;
+        this.h = chat;
+        this.c = z;
+        this.d = z2;
     }
 
     @Override
     public final void run() {
-        qkc qkcVar;
-        byte b = this.a;
-        gq3 gq3Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                gq3Var.fragmentView.dispatchTouchEvent(cn.S());
-                return;
-            case 1:
-                gq3Var.presentFragment(new ThemeActivity(1));
-                return;
-            case 2:
-                gq3Var.getMessagesController().b5(gq3Var.E3(), false);
-                return;
-            case 3:
-                if (LaunchActivity.R() != null) {
-                    gq3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                    return;
-                }
-                return;
-            case 4:
-                fq3[] fq3VarArr = gq3Var.i0;
-                if (fq3VarArr != null) {
-                    for (fq3 fq3Var : fq3VarArr) {
-                        fq3Var.a.requestLayout();
-                    }
-                }
-                gq3Var.w5();
-                View view = gq3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                np3 np3Var = gq3Var.G0;
-                if (np3Var != null && np3Var.E0) {
-                    np3Var.R(false);
-                    return;
-                }
-                gq3Var.b0.r.getText().clear();
-                cn.x1(gq3Var.b0.r);
-                gq3Var.b0.r.clearFocus();
-                gq3Var.c0.b(false);
-                return;
-            case 6:
-                if (gq3Var.W0 != 10) {
-                    gq3Var.I3(false);
-                }
-                if (gq3Var.P && gq3Var.C3().H()) {
-                    gq3Var.I0.h();
-                    return;
-                } else {
-                    gq3Var.Z4(true, true);
-                    return;
-                }
-            case 7:
-                ee2 ee2Var = gq3Var.D1;
-                if (ee2Var != null) {
-                    ee2Var.d();
-                }
-                gq3Var.V2();
-                gq3Var.W2();
-                qo3 qo3Var = gq3Var.H1;
-                if (qo3Var != null) {
-                    qo3Var.setTranslationY(-gq3Var.w.d());
-                    return;
-                }
-                return;
-            case 8:
-                gq3Var.E4();
-                return;
-            case 9:
-                gq3Var.c4();
-                return;
-            case 10:
-                gq3Var.getNotificationCenter().k(24, new Object[0]);
-                return;
-            case 11:
-                gq3Var.p3();
-                return;
-            case 12:
-                gq3Var.y5();
-                return;
-            case 13:
-                gq3Var.Y3();
-                return;
-            case 14:
-                gq3Var.T3();
-                return;
-            case 15:
-                gq3Var.getMessagesController().A4(0L, "SETUP_LOGIN_EMAIL");
-                return;
-            case 16:
-                ws5 ws5Var = gq3Var.u0;
-                if (ws5Var != null) {
-                    ws5Var.f(true);
-                }
-                gq3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                return;
-            case 17:
-                gq3Var.i0[0].a.requestLayout();
-                yo3 yo3Var = gq3Var.K3;
-                if (yo3Var != null && (yo3Var.getFragment() instanceof qkc)) {
-                    qkcVar = (qkc) gq3Var.K3.getFragment();
-                } else {
-                    qkcVar = null;
-                }
-                if (qkcVar != null) {
-                    qkcVar.K0();
-                }
-                gq3Var.j3(false);
-                gq3Var.w5();
-                np3 np3Var2 = gq3Var.G0;
-                if (np3Var2 != null) {
-                    np3Var2.invalidate();
-                    return;
-                }
-                return;
-            case 18:
-                gq3Var.G5();
+                ((eq3) this.f).R4(this.e, this.b, (TLRPC.Chat) this.h, this.c, this.d);
                 return;
             default:
-                w51.e();
-                gq3Var.presentFragment(new SessionsActivity(0));
+                k3b k3bVar = (k3b) this.f;
+                long j = this.b;
+                boolean z = this.c;
+                boolean z2 = this.d;
+                String str = (String) this.h;
+                int i = this.e;
+                synchronized (k3bVar) {
+                    if (j > k3bVar.e) {
+                        k3bVar.e = j;
+                        k3bVar.z().edit().putLong("simb_seq", k3bVar.e).commit();
+                    }
+                }
+                k3bVar.R.i = k3bVar.j("login");
+                if (z) {
+                    if (z2 || k3bVar.q(k3bVar.a())) {
+                        if (!TextUtils.equals(str, k3bVar.a())) {
+                            i = -1;
+                        }
+                        k3bVar.Q = i;
+                        k3bVar.M = z2;
+                        k3bVar.u(null);
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
+    }
+
+    public rn3(k3b k3bVar, long j, boolean z, boolean z2, String str, int i) {
+        this.f = k3bVar;
+        this.b = j;
+        this.c = z;
+        this.d = z2;
+        this.h = str;
+        this.e = i;
     }
 }

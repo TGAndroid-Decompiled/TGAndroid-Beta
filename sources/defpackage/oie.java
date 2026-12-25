@@ -1,25 +1,17 @@
 package defpackage;
+public final class oie implements k68 {
+    public static final oie a = new Object();
 
-import java.util.LinkedHashMap;
-public final class oie {
-    public static bie a(Object obj, Object obj2) {
-        bie bieVar = (bie) obj;
-        bie bieVar2 = (bie) obj2;
-        if (!bieVar2.isEmpty()) {
-            if (!bieVar.a) {
-                if (bieVar.isEmpty()) {
-                    bieVar = new bie();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(bieVar);
-                    linkedHashMap.a = true;
-                    bieVar = linkedHashMap;
-                }
-            }
-            bieVar.b();
-            if (!bieVar2.isEmpty()) {
-                bieVar.putAll(bieVar2);
-            }
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return bieVar;
+        throw new ClassCastException();
     }
 }

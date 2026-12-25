@@ -1,31 +1,88 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-public final class s47 implements kyc {
+public final class s47 implements Runnable {
     public final byte a;
-    public final x57 b;
-    public final TLRPC.StickerSet c;
+    public final boolean b;
+    public final byte c;
+    public final Object d;
 
-    public s47(x57 x57Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = x57Var;
-        this.c = stickerSet;
+    public s47(jda jdaVar, int i, boolean z) {
+        this.a = (byte) 2;
+        this.d = jdaVar;
+        this.c = i;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
+        int i;
+        NativeByteBuffer byteBufferValue;
         byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        x57 x57Var = this.b;
-        ArrayList arrayList = (ArrayList) obj;
+        boolean z = this.b;
+        byte b2 = this.c;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                x57Var.i1(stickerSet.id, false);
+                i57 i57Var = (i57) obj;
+                if (z) {
+                    i = 2;
+                } else {
+                    i = 3;
+                    if (b2 != 0) {
+                        if (b2 == 1) {
+                            i = 4;
+                        } else if (b2 == 3) {
+                            i = 6;
+                        } else {
+                            i = 7;
+                            if (b2 != 5) {
+                                if (b2 == 7) {
+                                    i = 8;
+                                } else {
+                                    i = 5;
+                                }
+                            }
+                        }
+                    }
+                }
+                try {
+                    SQLiteCursor queryFinalized = i57Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    while (queryFinalized.next()) {
+                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
+                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            if (TLdeserialize != null) {
+                                arrayList.add(TLdeserialize);
+                            }
+                            byteBufferValue.reuse();
+                        }
+                    }
+                    queryFinalized.dispose();
+                    cn.g3(new y47(i57Var, z, arrayList, b2));
+                    return;
+                } catch (Throwable th) {
+                    i57Var.getMessagesStorage().p(th, true);
+                    return;
+                }
+            case 1:
+                ((nt8) obj).a.b.N2(b2, z);
                 return;
             default:
-                x57Var.j1(stickerSet.id, false);
+                jda jdaVar = (jda) obj;
+                jdaVar.o = null;
+                jdaVar.c(b2, z, true);
                 return;
         }
+    }
+
+    public s47(Object obj, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = i;
     }
 }

@@ -1,54 +1,63 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class xd3 extends na {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final CharSequence f;
-    public final String g;
-    public final int h;
+import android.content.Context;
+public final class xd3 extends a91 {
+    public final yd3 i0;
 
-    public xd3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
-        super(2, false);
-        this.h = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = charSequence;
-        this.g = str;
+    public xd3(yd3 yd3Var, Context context, int i, int[] iArr, int[] iArr2) {
+        super(context, i, iArr, 1, iArr2);
+        this.i0 = yd3Var;
     }
 
-    public static xd3 b(CharSequence charSequence, String str) {
-        return new xd3(-1, 0, 0, 0, charSequence, str);
+    @Override
+    public final int b() {
+        return 216;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof xd3)) {
-            return false;
-        }
-        xd3 xd3Var = (xd3) obj;
-        CharSequence charSequence = xd3Var.f;
-        int i = xd3Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        CharSequence charSequence2 = this.f;
-        if (i2 != 1 && i2 != 4 && i2 != 3 && i2 != 5) {
-            if (i2 != 2) {
-                return true;
+    @Override
+    public final void c(int i, boolean z) {
+        int i2;
+        ae3 ae3Var = (ae3) this.i0.e;
+        if (!z) {
+            ae3Var.u1();
+        } else if (i >= 0 && i < ae3Var.r3.length) {
+            int i3 = 0;
+            while (true) {
+                zd3[] zd3VarArr = ae3Var.r3;
+                i2 = -1;
+                if (i3 < zd3VarArr.length) {
+                    if (zd3VarArr[i3].d == i) {
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i3 = -1;
+                    break;
+                }
             }
-            if (xd3Var.h != this.h || !TextUtils.equals(charSequence2, charSequence) || xd3Var.d != this.d || xd3Var.e != this.e || xd3Var.c != this.c) {
-                return false;
+            int i4 = 0;
+            while (true) {
+                if (i4 < ae3Var.n3.size()) {
+                    vd3 vd3Var = (vd3) ae3Var.n3.get(i4);
+                    if (vd3Var != null && vd3Var.a == 2 && vd3Var.h == i3) {
+                        i2 = i4;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    break;
+                }
             }
-            return true;
+            if (i2 >= 0) {
+                ae3Var.l1(new vf(i2, (byte) 3), 0, true);
+            } else {
+                ae3Var.u1();
+            }
         }
-        return TextUtils.equals(charSequence2, charSequence);
     }
 
-    public xd3(int i, String str) {
-        super(i, false);
-        this.f = str;
+    @Override
+    public final int d() {
+        return 10;
     }
 }

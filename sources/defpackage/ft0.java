@@ -1,16 +1,42 @@
 package defpackage;
-public abstract class ft0 {
-    public int a() {
+
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class ft0 extends et0 {
+    public final TL_keyboard.KeyboardInlineButton a;
+
+    public ft0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+        this.a = keyboardInlineButton;
+    }
+
+    @Override
+    public final int a() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            if (keyboardButtonStyle.bg_success) {
+                return 3;
+            }
+            if (keyboardButtonStyle.bg_danger) {
+                return 4;
+            }
+            if (keyboardButtonStyle.bg_primary) {
+                return 2;
+            }
+            return 1;
+        }
         return 1;
     }
 
-    public long b() {
+    @Override
+    public final long b() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            return keyboardButtonStyle.icon;
+        }
         return 0L;
     }
 
-    public int c() {
-        return 0;
+    @Override
+    public final String d() {
+        return this.a.text;
     }
-
-    public abstract String d();
 }

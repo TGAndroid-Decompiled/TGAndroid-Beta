@@ -1,108 +1,33 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class uic extends FrameLayout {
+public final class uic implements Runnable {
     public final byte a;
-    public float b;
-    public boolean c;
-    public Object d;
+    public final vic b;
 
-    public uic(Context context, byte b) {
-        super(context);
+    public uic(vic vicVar, byte b) {
         this.a = b;
+        this.b = vicVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f = 1.0f;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        vic vicVar = this.b;
+        switch (b) {
             case 0:
-                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
-                canvas.save();
-                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                if (isPressed()) {
-                    float f3 = this.b;
-                    if (f3 != 1.0f) {
-                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
-                        invalidate();
-                        return;
-                    }
+                vicVar.F = null;
+                if (vicVar.G != -1) {
+                    vicVar.H.getNotificationCenter().j(vicVar.G);
+                    vicVar.G = -1;
                     return;
                 }
                 return;
             default:
-                super.dispatchDraw(canvas);
-                boolean z = this.c;
-                float f4 = this.b;
-                int i = 1;
-                if (z) {
-                    float f5 = f4 + 0.013333334f;
-                    this.b = f5;
-                    if (f5 > 1.0f) {
-                        this.c = false;
-                        this.b = 1.0f;
-                    } else {
-                        f = f5;
-                    }
-                } else {
-                    f = f4 - 0.013333334f;
-                    this.b = f;
-                    if (f < 0.0f) {
-                        this.c = true;
-                        this.b = 0.0f;
-                        f = 0.0f;
-                    }
-                }
-                TextView textView = (TextView) this.d;
-                float interpolation = m93.f.getInterpolation(f) * cn.M(8.0f);
-                if (xo6.a0) {
-                    i = -1;
-                }
-                textView.setTranslationX(interpolation * i);
-                invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        switch (this.a) {
-            case 0:
-                super.setPressed(z);
-                if (this.c != z) {
-                    this.c = z;
-                    invalidate();
-                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
-                        valueAnimator.removeAllListeners();
-                        ((ValueAnimator) this.d).cancel();
-                    }
-                    if (!z) {
-                        float f = this.b;
-                        if (f != 0.0f) {
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                            this.d = ofFloat;
-                            ofFloat.addUpdateListener(new usb(this, (byte) 11));
-                            ((ValueAnimator) this.d).addListener(new qib(this, (byte) 16));
-                            y50.p(5.0f, (ValueAnimator) this.d);
-                            ((ValueAnimator) this.d).setDuration(350L);
-                            ((ValueAnimator) this.d).start();
-                            return;
-                        }
-                        return;
-                    }
+                vicVar.F = null;
+                if (vicVar.G != -1) {
+                    vicVar.H.getNotificationCenter().j(vicVar.G);
+                    vicVar.G = -1;
                     return;
                 }
-                return;
-            default:
-                super.setPressed(z);
                 return;
         }
     }

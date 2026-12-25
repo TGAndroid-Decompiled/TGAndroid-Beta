@@ -1,39 +1,22 @@
 package defpackage;
+public interface uv9 {
+    f5c D0();
 
-import java.io.Serializable;
-public final class uv9 implements Serializable {
-    public final Object a;
+    void M0(CharSequence charSequence);
 
-    public static final Throwable a(Object obj) {
-        if (obj instanceof tv9) {
-            return ((tv9) obj).a;
-        }
-        return null;
-    }
+    e5c V0();
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof uv9) {
-            if (!q46.a(this.a, ((uv9) obj).a)) {
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
+    mn0 Z0();
 
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
-    }
+    void a(pw9 pw9Var);
 
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof tv9) {
-            return ((tv9) obj).toString();
-        }
-        return "Success(" + obj + ')';
-    }
+    boolean a1();
+
+    void c2();
+
+    void j1(int i, int i2);
+
+    void p();
+
+    void y1();
 }

@@ -1,10 +1,12 @@
 package defpackage;
+public final class anb extends ws8 {
+    @Override
+    public final boolean Q() {
+        return true;
+    }
 
-import android.graphics.Bitmap;
-public final class anb {
-    public Bitmap a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+    @Override
+    public final boolean y() {
+        return false;
+    }
 }

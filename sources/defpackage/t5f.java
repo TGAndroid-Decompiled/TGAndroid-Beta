@@ -1,17 +1,110 @@
 package defpackage;
-public final class t5f implements y68 {
-    public static final t5f a = new Object();
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class t5f extends AbstractList implements pgf {
+    public boolean a = true;
+
+    @Override
+    public boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        throw new ClassCastException();
+        pod.b();
+    }
+
+    @Override
+    public void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
     }
 }

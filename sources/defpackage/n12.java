@@ -1,21 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class n12 extends nt0 {
-    public final ChatActivityEnterView H;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+public final class n12 extends wx1 {
+    public boolean ie;
+    public final TLRPC.User je;
+    public final TLRPC.User ke;
+    public final long le;
 
-    public n12(ChatActivityEnterView chatActivityEnterView, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.H = chatActivityEnterView;
+    public n12(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
+        super(bundle);
+        this.je = user;
+        this.ke = user2;
+        this.le = j;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.Z0 != null && chatActivityEnterView.g4 == 1) {
-            chatActivityEnterView.R3.i(f);
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.ie) {
+            this.ie = true;
+            b61.b0(this).I(2131623990, uo6.a0(null, null, 2131751662, lvc.r(this.je)), cn.R2(uo6.a0(null, null, 2131751663, lvc.r(this.ke)), -1, 0, new jv(this, this.le, (byte) 6), null)).j();
         }
     }
 }

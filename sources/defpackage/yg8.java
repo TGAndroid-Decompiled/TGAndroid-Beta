@@ -1,86 +1,38 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class yg8 implements TextWatcher {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
-    public final Serializable c;
-    public final Object d;
-    public final f38 e;
+import org.telegram.tgnet.TLRPC;
+public final class yg8 implements arc {
+    public final byte a;
+    public final int b;
+    public final dxc c;
+    public final ix0 d;
+    public final dh8 e;
+    public final xwc f;
+    public final boolean h;
+    public final boolean n;
+    public final ba4 r;
 
-    public yg8(iob iobVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = iobVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public yg8(int i, dxc dxcVar, ix0 ix0Var, dh8 dh8Var, xwc xwcVar, boolean z, boolean z2, ba4 ba4Var, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = dxcVar;
+        this.d = ix0Var;
+        this.e = dh8Var;
+        this.f = xwcVar;
+        this.h = z;
+        this.n = z2;
+        this.r = ba4Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
+    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
         switch (this.a) {
             case 0:
-                wh8 wh8Var = (wh8) this.e;
-                String str = (String) this.c;
-                if (((HashMap) this.d) == wh8Var.x1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                wh8Var.X0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = wh8Var.c0[intValue];
-                if (intValue == 6) {
-                    wh8Var.Z0(true);
-                    return;
-                }
+                eh8.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
                 return;
             default:
+                eh8.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((iob) this.e).A0((TextView) this.d, this.b.getText().toString(), false);
-                    return;
-                }
-                return;
-        }
-    }
-
-    public yg8(wh8 wh8Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = wh8Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

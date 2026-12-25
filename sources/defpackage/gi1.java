@@ -1,14 +1,28 @@
 package defpackage;
-public final class gi1 implements yn9, ga5 {
-    public final aj1 a;
 
-    @Override
-    public final void e() {
-        this.a.p1();
+import android.view.View;
+import java.util.ArrayList;
+public final class gi1 implements Runnable {
+    public final yi1 a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final View e;
+    public final float f;
+    public final float h;
+
+    public gi1(yi1 yi1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+        this.a = yi1Var;
+        this.b = arrayList;
+        this.c = arrayList2;
+        this.d = arrayList3;
+        this.e = view;
+        this.f = f;
+        this.h = f2;
     }
 
     @Override
-    public final void l(int i) {
-        this.a.Z0(i);
+    public final void run() {
+        this.a.b1(this.b, this.c, this.d, this.e, this.f, this.h);
     }
 }

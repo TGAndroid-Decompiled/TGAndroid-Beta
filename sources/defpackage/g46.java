@@ -1,17 +1,12 @@
 package defpackage;
-public final class g46 {
-    public volatile boolean a;
-    public volatile int b;
+public interface g46 {
+    Object a(qd3 qd3Var);
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = xua.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
-        }
-        return this.b;
-    }
+    Object b(v13 v13Var);
+
+    Object c(a15 a15Var, v13 v13Var);
+
+    gv4 d();
+
+    Object e(o15 o15Var, v13 v13Var);
 }

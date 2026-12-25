@@ -1,125 +1,52 @@
 package defpackage;
 
-import android.media.MediaCodecInfo;
-import android.media.MediaRoute2Info;
-import android.media.metrics.MediaMetricsManager;
 import android.os.Build;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
-public final class wo6 implements w07, l45, hb7, zc7, ny2 {
-    public final byte a;
+import java.util.Locale;
+public final class wo6 {
+    public static final wo6 b = a(new Locale[0]);
+    public final yo6 a;
 
-    public static MediaCodecInfo.VideoCapabilities.PerformancePoint d(Object obj) {
-        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
+    public wo6(yo6 yo6Var) {
+        this.a = yo6Var;
     }
 
-    public static MediaRoute2Info e(Object obj) {
-        return (MediaRoute2Info) obj;
+    public static wo6 a(Locale... localeArr) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new wo6(new zo6(gk0.e(localeArr)));
+        }
+        return new wo6(new xo6(localeArr));
     }
 
-    public static MediaMetricsManager g(Object obj) {
-        return (MediaMetricsManager) obj;
-    }
-
-    public static void h(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IndexOutOfBoundsException(sb.toString());
-    }
-
-    public static void i(Object obj, String str) {
-        throw new IllegalArgumentException(str + obj);
-    }
-
-    public static void j(String str) {
-        throw new IllegalArgumentException(str);
-    }
-
-    public static void o(String str) {
-        throw new IOException(str);
-    }
-
-    @Override
-    public final int a(Object obj) {
-        String str = ((o07) obj).a;
-        if (!str.startsWith("OMX.google") && !str.startsWith("c2.android")) {
-            if (Build.VERSION.SDK_INT < 26 && str.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
-                return -1;
+    public static wo6 b(String str) {
+        if (str != null && !str.isEmpty()) {
+            String[] split = str.split(",", -1);
+            int length = split.length;
+            Locale[] localeArr = new Locale[length];
+            for (int i = 0; i < length; i++) {
+                String str2 = split[i];
+                int i2 = vo6.a;
+                localeArr[i] = Locale.forLanguageTag(str2);
             }
-            return 0;
+            return a(localeArr);
         }
-        return 1;
+        return b;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        px8 px8Var = (px8) obj;
-        switch (this.a) {
-            case 24:
-                px8Var.C0();
-                return;
-            case 25:
-                px8Var.d0();
-                return;
-            case 26:
-            default:
-                px8Var.C();
-                return;
-            case 27:
-                px8Var.E0();
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof wo6) {
+            if (this.a.equals(((wo6) obj).a)) {
+                return true;
+            }
+            return false;
         }
+        return false;
     }
 
-    @Override
-    public final void f(ga7 ga7Var, int i) {
-        switch (this.a) {
-            case 19:
-                ga7Var.getClass();
-                return;
-            case 20:
-                ga7Var.b(i);
-                return;
-            default:
-                ga7Var.getClass();
-                return;
-        }
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final Object l(Object obj) {
-        Void r1 = (Void) obj;
-        switch (this.a) {
-            case 13:
-                return new TLRPC.TL_messageEntityBold();
-            case 14:
-                return new TLRPC.TL_messageEntityItalic();
-            case 15:
-                return new TLRPC.TL_messageEntitySpoiler();
-            default:
-                return new TLRPC.TL_messageEntityStrike();
-        }
-    }
-
-    @Override
-    public final Object n(ib7 ib7Var, ha7 ha7Var, int i) {
-        switch (this.a) {
-            case 22:
-                ib7Var.getClass();
-                throw new ClassCastException();
-            case 23:
-                ib7Var.getClass();
-                throw new ClassCastException();
-            case 24:
-            case 25:
-            default:
-                ib7Var.getClass();
-                throw new ClassCastException();
-            case 26:
-                return ib7Var.m(ha7Var);
-        }
-    }
-
-    public wo6(byte b) {
-        this.a = b;
+    public final String toString() {
+        return this.a.toString();
     }
 }

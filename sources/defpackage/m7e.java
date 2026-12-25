@@ -1,26 +1,17 @@
 package defpackage;
+public final class m7e implements k68 {
+    public static final m7e a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class m7e implements Serializable {
-    public final Object a;
-
-    public m7e(Object obj) {
-        this.a = obj;
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof m7e) {
-            return stf.a(this.a, ((m7e) obj).a);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return yz6.m("Suppliers.ofInstance(", this.a.toString(), ")");
+        throw new ClassCastException();
     }
 }

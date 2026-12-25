@@ -42,7 +42,7 @@ public final class cj implements Predicate {
                         return true;
                     }
                 } else if (tLObject instanceof TLRPC.Chat) {
-                    return true ^ hh2.N((TLRPC.Chat) tLObject);
+                    return true ^ fh2.N((TLRPC.Chat) tLObject);
                 }
                 return false;
             case 1:

@@ -1,25 +1,42 @@
 package defpackage;
-public final class sb2 {
-    public final byte a;
-    public final int b;
-    public final fi7 c;
-    public final long d;
 
-    public sb2(int i, fi7 fi7Var, long j, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = fi7Var;
-        this.d = j;
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.view.View;
+import java.util.ArrayList;
+public final class sb2 {
+    public final View a;
+    public final String b;
+    public rqb c;
+    public ArrayList d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public float i;
+    public String j;
+    public float k;
+    public StaticLayout l;
+    public float m;
+    public long n;
+
+    public sb2(View view, String str) {
+        this.a = view;
+        this.b = str;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.h = uptimeMillis;
+        this.n = uptimeMillis;
     }
 
-    public final void a(String str) {
-        switch (this.a) {
-            case 0:
-                o2d.e(this.b, this.c, this.d, str);
-                return;
-            default:
-                o2d.e(this.b, this.c, this.d, str);
-                return;
+    public final void a() {
+        rqb rqbVar = this.c;
+        if (rqbVar != null) {
+            rqbVar.e();
+            this.c = null;
         }
+        this.d = null;
+        this.e = false;
+        this.l = null;
+        this.j = null;
     }
 }

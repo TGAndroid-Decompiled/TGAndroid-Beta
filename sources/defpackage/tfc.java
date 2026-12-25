@@ -1,22 +1,39 @@
 package defpackage;
-public enum tfc extends rhc {
+public enum tfc extends hgc {
     public tfc() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (on1Var.o()) {
-            bfcVar.d(false);
-            wec wecVar = bfcVar.i;
-            char i = on1Var.i();
-            wecVar.getClass();
-            wecVar.y(String.valueOf(i));
-            bfcVar.h.append(on1Var.i());
-            bfcVar.a(rhc.T);
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    cec cecVar = hgc.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            rdcVar.m(this);
+                            rdcVar.c = hgc.G0;
+                            return;
+                        }
+                        rdcVar.l(this);
+                        rdcVar.j();
+                        rdcVar.c = cecVar;
+                        return;
+                    }
+                    rdcVar.j();
+                    rdcVar.c = cecVar;
+                    return;
+                }
+                rdcVar.m(this);
+                rdcVar.c = hgc.E0;
+                return;
+            }
+            rdcVar.m(this);
+            rdcVar.c = hgc.D0;
             return;
         }
-        bfcVar.h("</");
-        bfcVar.c = rhc.O;
+        rdcVar.c = hgc.A0;
     }
 }

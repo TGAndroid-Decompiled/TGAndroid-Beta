@@ -1,283 +1,326 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
+import android.os.Bundle;
 import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewPropertyAnimator;
+import android.util.Log;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TableRow;
-import android.widget.TextView;
-import java.util.regex.Pattern;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicMarkableReference;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class bab extends k11 {
-    public static final int X1 = 0;
-    public final dh0 R1;
-    public final LinearLayout S1;
-    public final LinearLayout T1;
-    public boolean U1;
-    public boolean V1;
-    public suc W1;
+import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+public final class bab implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public bab(Context context, int i, h8c h8cVar, x0 x0Var) {
-        super(1, h8cVar, context, true);
-        int i2;
-        int i3;
-        this.a = i;
-        this.t1 = 0.2f;
-        this.R0 = true;
-        this.S0 = true;
-        dh0 dh0Var = new dh0(context, i, kl.b, h8cVar);
-        this.R1 = dh0Var;
-        dh0Var.setScaleX(0.6f);
-        dh0Var.setScaleY(0.6f);
-        dh0Var.setAlpha(0.0f);
-        this.c.addView(dh0Var, 0, mgf.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
-        anf.a(dh0Var);
-        dh0Var.setOnClickListener(new b10(context, h8cVar, (byte) 2));
-        TLRPC.EmojiGameInfo emojiGameInfo = pq7.v1(i).u5;
-        if (!(emojiGameInfo instanceof TLRPC.TL_emojiGameDiceInfo)) {
-            return;
-        }
-        TLRPC.TL_emojiGameDiceInfo tL_emojiGameDiceInfo = (TLRPC.TL_emojiGameDiceInfo) emojiGameInfo;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.S1 = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(cn.M(16.0f), cn.M(20.0f), cn.M(16.0f), cn.M(4.0f));
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(2131231067);
-        linearLayout.addView(imageView, mgf.t(80, 80, 1, 0, 0, 0, 8));
-        int i4 = l8c.d5;
-        TextView b = lpf.b(context, 20.0f, i4, true, null);
-        b.setGravity(17);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(xo6.M0(2131744688, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        int length = spannableStringBuilder.length();
-        spannableStringBuilder.append((CharSequence) xo6.M0(2131744687, null));
-        spannableStringBuilder.setSpan(new nm6(h8cVar), length, spannableStringBuilder.length(), 33);
-        b.setText(spannableStringBuilder);
-        linearLayout.addView(b, mgf.k(32.0f, 0.0f, 32.0f, 8.0f, -1, -2));
-        TextView b2 = lpf.b(context, 14.0f, i4, false, null);
-        dg9.q(b2, 17, null, 2131744689);
-        linearLayout.addView(b2, mgf.k(32.0f, 0.0f, 32.0f, 12.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        TextView b3 = lpf.b(context, 14.0f, l8c.F6, true, null);
-        b3.setText(xo6.M0(2131744691, null));
-        linearLayout2.addView(b3, mgf.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
-        r3c r3cVar = new r3c(context, h8cVar);
-        linearLayout2.addView(r3cVar, mgf.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        TableRow tableRow = new TableRow(context);
-        r3cVar.addView(tableRow);
-        TableRow tableRow2 = new TableRow(context);
-        r3cVar.addView(tableRow2);
-        ov ovVar = new ov(context, new int[]{2131231062, 2131231063, 2131231064, 2131231065, 2131231066, 2131231067, 2131231067}, h8cVar, r3cVar, (byte) 23);
-        if (tL_emojiGameDiceInfo.params.size() == 7) {
-            tableRow.addView((View) ovVar.i(1, Float.valueOf(tL_emojiGameDiceInfo.params.get(0).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) ovVar.i(2, Float.valueOf(tL_emojiGameDiceInfo.params.get(1).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) ovVar.i(3, Float.valueOf(tL_emojiGameDiceInfo.params.get(2).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) ovVar.i(4, Float.valueOf(tL_emojiGameDiceInfo.params.get(3).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) ovVar.i(5, Float.valueOf(tL_emojiGameDiceInfo.params.get(4).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) ovVar.i(6, Float.valueOf(tL_emojiGameDiceInfo.params.get(5).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) ovVar.i(7, Float.valueOf(tL_emojiGameDiceInfo.params.get(6).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 2.0f));
-        }
-        TextView b4 = lpf.b(context, 14.0f, l8c.s6, false, null);
-        b4.setGravity(17);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("🎲");
-        pr2 pr2Var = new pr2(2131231067, 0);
-        pr2Var.d = false;
-        pr2Var.L = 0.8f;
-        pr2Var.M = 0.8f;
-        spannableStringBuilder2.setSpan(pr2Var, 0, spannableStringBuilder2.length(), 33);
-        b4.setText(cn.M2(xo6.M0(2131744690, null), spannableStringBuilder2, "🎲"));
-        linearLayout2.addView(b4, mgf.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
-        linearLayout.addView(linearLayout2, mgf.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout3 = new LinearLayout(context);
-        this.T1 = linearLayout3;
-        linearLayout3.setOrientation(1);
-        linearLayout3.setPadding(cn.M(42.0f), cn.M(0.0f), cn.M(42.0f), cn.M(7.0f));
-        linearLayout3.setClipToPadding(false);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        ab8 ab8Var = new ab8(context, h8cVar);
-        ab8Var.setForceForceUseCenter(true);
-        ab8Var.setText(xo6.M0(2131744692, null));
-        ab8Var.setLeftPadding(cn.M(36.0f));
-        n9c.X(editTextBoldCursor, l8c.A6, h8cVar);
-        editTextBoldCursor.setCursorSize(cn.M(20.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setTextSize(1, 18.0f);
-        editTextBoldCursor.setMaxLines(1);
-        int M = cn.M(16.0f);
-        editTextBoldCursor.setPadding(cn.M(6.0f), M, M, M);
-        editTextBoldCursor.setInputType(8194);
-        editTextBoldCursor.setTypeface(Typeface.DEFAULT);
-        editTextBoldCursor.setSelectAllOnFocus(true);
-        n9c.C(editTextBoldCursor, l8c.fg, h8cVar);
-        n9c.l(editTextBoldCursor, 36, l8c.gg, h8cVar);
-        if (xo6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        editTextBoldCursor.setGravity(i2);
-        editTextBoldCursor.setOnFocusChangeListener(new nw0(ab8Var, editTextBoldCursor, (byte) 1));
-        LinearLayout linearLayout4 = new LinearLayout(context);
-        linearLayout4.setOrientation(0);
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView2.setImageResource(2131231060);
-        linearLayout4.addView(imageView2, mgf.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
-        linearLayout4.addView(editTextBoldCursor, mgf.p(-1, -2, 1.0f, 119));
-        ab8Var.e(editTextBoldCursor);
-        ab8Var.addView(linearLayout4, mgf.e(-1, -2, 48));
-        linearLayout3.addView(ab8Var, mgf.o(-1, -2));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        n9c.X(textView, l8c.u6, null);
-        ab8Var.addView(textView, mgf.d(-2, -2.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
-        long j = tL_emojiGameDiceInfo.prev_stake;
-        j = j <= 0 ? 1000000000L : j;
-        editTextBoldCursor.setText(djb.S0(j));
-        float f = 1.0f;
-        textView.setAlpha(1.0f);
-        StringBuilder sb = new StringBuilder("≈");
-        yk0.h();
-        sb.append(yk0.f("USD", 2, (long) ((j / 1.0E9d) * pq7.v1(i).r4.k.i * 100.0d), false));
-        textView.setText(sb.toString());
-        int[] iArr = {2};
-        ab8Var.c(false, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-        editTextBoldCursor.addTextChangedListener(new aab(i, editTextBoldCursor, ab8Var, iArr, textView));
-        q qVar = new q(context, h8cVar, editTextBoldCursor);
-        long[] jArr = pq7.v1(i).a4;
-        int i5 = 0;
-        while (true) {
-            int length2 = jArr.length;
-            Pattern pattern = Utilities.a;
-            int i6 = 3;
-            if (i5 < (length2 + 2) / 3) {
-                LinearLayout j2 = dg9.j(context, 0);
-                int i7 = 0;
-                float f2 = f;
-                while (true) {
-                    int i8 = i5 * 3;
-                    if (i7 < Math.min(i6, jArr.length - i8)) {
-                        View view = (View) qVar.a(Long.valueOf(jArr[i8 + i7]));
-                        if (i7 == 2) {
-                            i3 = 0;
-                        } else {
-                            i3 = 6;
-                        }
-                        j2.addView(view, mgf.q(0, 26, 1.0f, 112, 0, 0, i3, 0));
-                        i7++;
-                        i6 = 3;
+    public bab(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    private final void a() {
+        TLObject tLObject = (TLObject) this.c;
+        String str = (String) this.d;
+        ef efVar = (ef) this.e;
+        mhc mhcVar = ((ihc) this.b).a;
+        if (tLObject != null) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            for (int i = 0; i < updates.updates.size(); i++) {
+                if (updates.updates.get(i) instanceof TL_update.TL_updateMessageID) {
+                    TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) updates.updates.get(i);
+                    TLRPC.TL_messageActionTopicCreate tL_messageActionTopicCreate = new TLRPC.TL_messageActionTopicCreate();
+                    tL_messageActionTopicCreate.title = str;
+                    TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                    tL_messageService.action = tL_messageActionTopicCreate;
+                    tL_messageService.peer_id = mhcVar.getMessagesController().C1(mhcVar.a);
+                    tL_messageService.dialog_id = mhcVar.a;
+                    tL_messageService.id = tL_updateMessageID.id;
+                    tL_messageService.date = (int) (System.currentTimeMillis() / 1000);
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(new qh7(mhc.j0(mhcVar), tL_messageService, false, false));
+                    TLRPC.Chat O0 = mhcVar.getMessagesController().O0(Long.valueOf(-mhcVar.a));
+                    TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
+                    tL_forumTopic.id = tL_updateMessageID.id;
+                    long j = mhcVar.b;
+                    if (j != 0) {
+                        tL_forumTopic.icon_emoji_id = j;
+                        tL_forumTopic.flags |= 1;
+                    }
+                    tL_forumTopic.my = true;
+                    tL_forumTopic.flags |= 2;
+                    tL_forumTopic.topicStartMessage = tL_messageService;
+                    tL_forumTopic.title = str;
+                    tL_forumTopic.top_message = tL_messageService.id;
+                    tL_forumTopic.topMessage = tL_messageService;
+                    tL_forumTopic.from_id = mhcVar.getMessagesController().C1(mhcVar.getUserConfig().n);
+                    tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
+                    tL_forumTopic.icon_color = mhcVar.I;
+                    wx1 wx1Var = mhcVar.H;
+                    if (wx1Var != null) {
+                        wx1Var.ob();
+                        wx1Var.sb();
+                        wx1Var.Zb(arrayList, O0, tL_messageService.id, 1, 1, tL_forumTopic);
+                        wx1Var.c = true;
+                        wx1Var.U6();
+                        wx1Var.Ld(true);
+                        wx1Var.t1.n(true);
+                        wx1Var.Rd();
+                        wx1Var.k2.setCurrentTopic(wx1Var.c());
+                        wx1Var.Od(true);
+                        wx1Var.cd(true);
+                        wx1Var.J7(true);
+                        wx1Var.N4(true, true);
+                        wx1Var.hb();
+                        mhcVar.getMessagesController().m4.r(mhcVar.a, tL_forumTopic, true);
+                        mhcVar.finishFragment();
+                    } else {
+                        Bundle bundle = new Bundle();
+                        bundle.putLong("chat_id", -mhcVar.a);
+                        bundle.putInt("message_id", 1);
+                        bundle.putInt("unread_count", 0);
+                        bundle.putBoolean("historyPreloaded", false);
+                        wx1 wx1Var2 = new wx1(bundle);
+                        wx1Var2.Zb(arrayList, O0, tL_messageService.id, 1, 1, tL_forumTopic);
+                        wx1Var2.c = true;
+                        mhcVar.getMessagesController().m4.r(mhcVar.a, tL_forumTopic, true);
+                        mhcVar.presentFragment(wx1Var2);
                     }
                 }
-                this.T1.addView(j2, mgf.k(0.0f, 7.0f, 0.0f, 0.0f, -1, -2));
-                i5++;
-                f = f2;
-            } else {
-                f81 f81Var = new f81(h8cVar, context, true);
-                SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder("🎲");
-                pr2 pr2Var2 = new pr2(2131231986, 0);
-                pr2Var2.s = cn.M(f);
-                spannableStringBuilder3.setSpan(pr2Var2, 0, spannableStringBuilder3.length(), 33);
-                spannableStringBuilder3.append((CharSequence) "  ").append((CharSequence) xo6.M0(2131744693, null));
-                f81Var.i(spannableStringBuilder3, false, true);
-                f81Var.setOnClickListener(new yz4(this, editTextBoldCursor, i, ab8Var, iArr, context, h8cVar, x0Var));
-                FrameLayout frameLayout = new FrameLayout(context);
-                frameLayout.addView(f81Var, mgf.t(-1, 48, 87, 16, 0, 16, 10));
-                ViewGroup viewGroup = this.b;
-                int i9 = this.v0;
-                viewGroup.addView(frameLayout, mgf.f(-2.0f, -1, 87, i9, 0, i9, 0));
-                uo9 uo9Var = this.m1;
-                int i10 = this.v0;
-                uo9Var.setPadding(i10, 0, i10, cn.M(68.0f));
-                this.W1.O(false);
+            }
+        }
+        efVar.dismiss();
+    }
+
+    private final void b() {
+        onc oncVar = (onc) this.b;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) this.e;
+        ymc ymcVar = oncVar.x1;
+        nnc nncVar = oncVar.G1;
+        oncVar.k1 = null;
+        if (tL_error != null && "TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(tL_error.text)) {
+            oncVar.Q0();
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_messages_translateResult) {
+            TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) tLObject;
+            if (!tL_messages_translateResult.result.isEmpty() && tL_messages_translateResult.result.get(0) != null && tL_messages_translateResult.result.get(0).text != null) {
+                oncVar.N1 = false;
+                TLRPC.TL_textWithEntities I0 = onc.I0(tL_textWithEntities, tL_messages_translateResult.result.get(0));
+                SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(I0.text);
+                qh7.b(valueOf, I0.entities, false, true, false, false, 0);
+                oncVar.y1.setText(oncVar.J0(valueOf));
+                nncVar.D(ymcVar);
                 return;
             }
         }
-    }
-
-    @Override
-    public final to9 C0(uo9 uo9Var) {
-        suc sucVar = new suc(uo9Var, getContext(), this.a, 0, false, new mz8(this, (byte) 24), this.K0);
-        this.W1 = sucVar;
-        return sucVar;
-    }
-
-    @Override
-    public final CharSequence F0() {
-        return xo6.M0(2131744688, null);
-    }
-
-    @Override
-    public final boolean Q(float f, float f2) {
-        dh0 dh0Var = this.R1;
-        if (f >= dh0Var.getX() && f <= dh0Var.getX() + dh0Var.getWidth() && f2 >= dh0Var.getY() && f2 <= dh0Var.getY() + dh0Var.getHeight()) {
-            return false;
+        if (oncVar.N1) {
+            oncVar.dismiss();
+            v28.e().k(v28.Y4, 1, uo6.M0(2131743395, null));
+            return;
         }
-        return super.Q(f, f2);
+        bxb.v(null, 2131743395, new b61((FrameLayout) oncVar.b, oncVar.K0), null);
+        jnc jncVar = oncVar.v1.e;
+        String str = oncVar.u1;
+        oncVar.t1 = str;
+        jncVar.setText(onc.G0(str, null, null));
+        nncVar.D(ymcVar);
     }
 
-    public final void U0() {
-        boolean z;
-        float f;
-        if (this.U1 && !this.L && !this.d) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.V1 != z) {
-            this.V1 = z;
-            dh0 dh0Var = this.R1;
-            if (dh0Var != null) {
-                dh0Var.setEnabled(z);
-                dh0Var.setClickable(z);
-                ViewPropertyAnimator animate = dh0Var.animate();
-                float f2 = 0.6f;
-                float f3 = 1.0f;
-                if (z) {
-                    f = 1.0f;
+    private final void c() {
+        String G;
+        lrc lrcVar = (lrc) this.b;
+        String str = (String) this.d;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
+        if (((TLObject) this.c) instanceof TLRPC.TL_boolTrue) {
+            lrcVar.k0(new wbc(lrcVar, str, (byte) 18));
+        } else if (tL_error != null && !tL_error.text.startsWith("CODE_INVALID")) {
+            if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                int intValue = Utilities.z(tL_error.text).intValue();
+                if (intValue < 60) {
+                    G = uo6.G(intValue, "Seconds", new Object[0]);
                 } else {
-                    f = 0.6f;
+                    G = uo6.G(intValue / 60, "Minutes", new Object[0]);
                 }
-                ViewPropertyAnimator scaleX = animate.scaleX(f);
-                if (z) {
-                    f2 = 1.0f;
+                lrcVar.O0(uo6.M0(2131743380, null), uo6.a0("FloodWaitTime", null, 2131750604, G));
+                return;
+            }
+            lrcVar.O0(uo6.M0(2131743380, null), tL_error.text);
+        } else {
+            lrcVar.G0();
+        }
+    }
+
+    private final void d() {
+        rsc rscVar = (rsc) this.b;
+        HashSet hashSet = (HashSet) this.d;
+        ArrayList arrayList = (ArrayList) this.e;
+        int i = rscVar.a;
+        cq7.w1(i).p4((ArrayList) this.c, true);
+        ArrayList arrayList2 = rscVar.b;
+        boolean isEmpty = arrayList2.isEmpty();
+        int i2 = 0;
+        while (i2 < arrayList2.size()) {
+            qsc qscVar = (qsc) arrayList2.get(i2);
+            if (qscVar == null || qscVar.a() <= 0 || hashSet.contains(Long.valueOf(qscVar.b))) {
+                arrayList2.remove(i2);
+                i2--;
+            }
+            i2++;
+        }
+        arrayList2.addAll(arrayList);
+        boolean isEmpty2 = arrayList2.isEmpty();
+        rscVar.c = true;
+        rscVar.d = false;
+        if (isEmpty != isEmpty2) {
+            v28.f(i).k(v28.g3, new Object[0]);
+        }
+        rscVar.e();
+        if (rscVar.e) {
+            rscVar.e = false;
+            rscVar.d();
+        }
+    }
+
+    private final void e() {
+        String e;
+        BufferedWriter bufferedWriter;
+        yl4 yl4Var = (yl4) this.b;
+        String str = (String) this.c;
+        Map map = (Map) this.d;
+        List list = (List) this.e;
+        ys7 ys7Var = (ys7) yl4Var.b;
+        AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) yl4Var.h;
+        if (((String) atomicMarkableReference.getReference()) != null) {
+            ys7Var.i(str, (String) atomicMarkableReference.getReference());
+        }
+        if (!map.isEmpty()) {
+            ys7Var.h(str, map, false);
+        }
+        if (!list.isEmpty()) {
+            File b = ys7Var.a.b(str, "rollouts-state");
+            if (list.isEmpty()) {
+                ys7.g(b, "Rollout state is empty for session: " + str);
+                return;
+            }
+            BufferedWriter bufferedWriter2 = null;
+            try {
+                try {
+                    e = ys7.e(list);
+                    bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b), ys7.b));
+                } catch (Throwable th) {
+                    th = th;
                 }
-                ViewPropertyAnimator scaleY = scaleX.scaleY(f2);
-                if (!z) {
-                    f3 = 0.0f;
-                }
-                j19.t(scaleY, f3, 180L);
+            } catch (Exception e2) {
+                e = e2;
+            }
+            try {
+                bufferedWriter.write(e);
+                bufferedWriter.flush();
+                zr2.b(bufferedWriter, "Failed to close rollouts state file.");
+            } catch (Exception e3) {
+                e = e3;
+                bufferedWriter2 = bufferedWriter;
+                Log.w("FirebaseCrashlytics", "Error serializing rollouts state.", e);
+                ys7.f(b);
+                zr2.b(bufferedWriter2, "Failed to close rollouts state file.");
+            } catch (Throwable th2) {
+                th = th2;
+                bufferedWriter2 = bufferedWriter;
+                zr2.b(bufferedWriter2, "Failed to close rollouts state file.");
+                throw th;
             }
         }
     }
 
-    @Override
-    public final void a0(float f) {
-        super.a0(f);
-        U0();
+    private final void f() {
+        e R;
+        kvc kvcVar = (kvc) this.b;
+        String str = (String) this.c;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        int i = kvcVar.a;
+        ArrayList arrayList = (ArrayList) kvcVar.c.remove(str);
+        if (arrayList != null) {
+            int i2 = 0;
+            if (tL_error != null) {
+                String str2 = tL_error.text;
+                if (str2 != null && "STARREF_EXPIRED".equals(str2)) {
+                    while (i2 < arrayList.size()) {
+                        ((cxc) arrayList.get(i2)).a(Long.MAX_VALUE);
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < arrayList.size()) {
+                    ((cxc) arrayList.get(i2)).a(null);
+                    i2++;
+                }
+                String str3 = tL_error.text;
+                if (str3 != null && str3.contains("FLOOD_WAIT") && (R = LaunchActivity.R()) != null) {
+                    bxb.v(null, 2131750605, b61.b0(R), null);
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+            cq7.w1(i).p4(tL_contacts_resolvedPeer.users, false);
+            cq7.w1(i).i4(tL_contacts_resolvedPeer.chats, false);
+            qs7.a0(i).q1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, false, true);
+            long F1 = qh7.F1(tL_contacts_resolvedPeer.peer);
+            kvcVar.b.put(str, new jvc(F1));
+            while (i2 < arrayList.size()) {
+                ((cxc) arrayList.get(i2)).a(Long.valueOf(F1));
+                i2++;
+            }
+        }
+    }
+
+    private final void g() {
+        dwc dwcVar = (dwc) this.b;
+        ef efVar = (ef) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
+        if (!dwcVar.p) {
+            return;
+        }
+        dwcVar.p = false;
+        efVar.dismiss();
+        String str = null;
+        if (!(tLObject instanceof TL_fragment.TL_assignUsernameResultWallet)) {
+            b61 b61Var = dwcVar.o;
+            if (tL_error != null) {
+                str = tL_error.text;
+            }
+            fwc.j(b61Var, str);
+            return;
+        }
+        TL_fragment.TL_assignUsernameResultWallet tL_assignUsernameResultWallet = (TL_fragment.TL_assignUsernameResultWallet) tLObject;
+        String M0 = uo6.M0(2131750404, null);
+        fwc.b(dwcVar, null, M0, uo6.a0(null, null, 2131750405, "@" + dwcVar.d, uo6.a0(null, null, 2131749483, c.u(tL_assignUsernameResultWallet.amount, false))), new wbc(dwcVar, tL_assignUsernameResultWallet, (byte) 29));
     }
 
     @Override
-    public final void g0() {
-        this.U1 = false;
-        U0();
-    }
-
-    @Override
-    public final void i0() {
-        this.U1 = true;
-        U0();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bab.run():void");
     }
 }

@@ -1,26 +1,66 @@
 package defpackage;
+
+import org.telegram.ui.PasscodeActivity;
 public final class fe8 implements Runnable {
     public final byte a;
-    public final he8 b;
-    public final tz c;
+    public final PasscodeActivity b;
 
-    public fe8(he8 he8Var, tz tzVar, byte b) {
+    public fe8(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
-        this.b = he8Var;
-        this.c = tzVar;
+        this.b = passcodeActivity;
     }
 
     @Override
     public final void run() {
+        long j;
         byte b = this.a;
-        tz tzVar = this.c;
-        he8 he8Var = this.b;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                he8Var.p(tzVar, true);
+                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
+                passcodeActivity.V = true;
+                return;
+            case 1:
+                jn4 jn4Var = passcodeActivity.Z;
+                if (jn4Var != null) {
+                    cn.g3(jn4Var);
+                    passcodeActivity.Z = null;
+                }
+                passcodeActivity.finishFragment();
+                return;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                bj6 bj6Var = passcodeActivity.Y;
+                if (bj6Var != null) {
+                    cn.g3(bj6Var);
+                    passcodeActivity.Y = null;
+                    return;
+                }
+                return;
+            case 3:
+                fe8 fe8Var = new fe8(passcodeActivity, (byte) 4);
+                if (passcodeActivity.y0()) {
+                    j = 150;
+                } else {
+                    j = 1000;
+                }
+                cn.h3(fe8Var, j);
+                return;
+            case 4:
+                if (passcodeActivity.y0()) {
+                    for (cp2 cp2Var : passcodeActivity.n.f) {
+                        cp2Var.B(0.0f);
+                    }
+                    return;
+                }
+                passcodeActivity.f.a(0.0f);
+                return;
+            case 5:
+                passcodeActivity.V = false;
+                cn.V3(passcodeActivity.r, false);
                 return;
             default:
-                he8Var.f.f(new fe8(he8Var, tzVar, (byte) 0));
+                passcodeActivity.F0();
                 return;
         }
     }

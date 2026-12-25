@@ -1,79 +1,64 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class sa8 extends uwb {
-    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
-    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
-    public boolean n;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+public final class sa8 {
+    public final long a;
+    public final float b;
+    public final float c;
+    public final vi9 d;
+    public final Paint e;
+    public final ImageReceiver f;
+    public final t3c g;
+    public boolean h;
+    public final io i;
+    public final io j;
 
-    public static boolean e(ye8 ye8Var, byte[] bArr) {
-        if (ye8Var.a() < bArr.length) {
-            return false;
-        }
-        int i = ye8Var.b;
-        byte[] bArr2 = new byte[bArr.length];
-        ye8Var.k(0, bArr.length, bArr2);
-        ye8Var.N(i);
-        return Arrays.equals(bArr2, bArr);
-    }
-
-    @Override
-    public final long b(ye8 ye8Var) {
-        byte[] bArr = ye8Var.a;
-        byte b = 0;
-        byte b2 = bArr[0];
-        if (bArr.length > 1) {
-            b = bArr[1];
-        }
-        return (this.i * yjf.b(b2, b)) / 1000000;
-    }
-
-    @Override
-    public final boolean c(ye8 ye8Var, long j, s8b s8bVar) {
-        if (e(ye8Var, o)) {
-            byte[] copyOf = Arrays.copyOf(ye8Var.a, ye8Var.c);
-            int i = copyOf[9] & 255;
-            ArrayList a = yjf.a(copyOf);
-            if (((ix4) s8bVar.b) == null) {
-                hx4 hx4Var = new hx4();
-                hx4Var.r = zt7.n("audio/ogg");
-                hx4Var.s = zt7.n("audio/opus");
-                hx4Var.M = i;
-                hx4Var.O = 48000;
-                hx4Var.v = a;
-                s8bVar.b = new ix4(hx4Var);
-                return true;
-            }
-        } else {
-            boolean e = e(ye8Var, p);
-            ix4 ix4Var = (ix4) s8bVar.b;
-            if (e) {
-                ix4Var.getClass();
-                if (!this.n) {
-                    this.n = true;
-                    ye8Var.O(8);
-                    qt7 a2 = ybd.a(b16.r((String[]) prf.b(ye8Var, false, false).b));
-                    if (a2 != null) {
-                        hx4 a3 = ((ix4) s8bVar.b).a();
-                        a3.l = a2.b(((ix4) s8bVar.b).m);
-                        s8bVar.b = new ix4(a3);
-                        return true;
-                    }
-                }
-            } else {
-                ix4Var.getClass();
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final void d(boolean z) {
-        super.d(z);
+    public sa8(ta8 ta8Var, View view, int i, long j, int i2, boolean z) {
+        Paint paint = new Paint(1);
+        this.e = paint;
+        this.a = j;
+        jqd jqdVar = Utilities.c;
+        this.b = Utilities.l(jqdVar.nextFloat());
+        this.c = Utilities.l(jqdVar.nextFloat());
         if (z) {
-            this.n = false;
+            int[] iArr = ta8Var.f;
+            vi9 vi9Var = new vi9(iArr[jqdVar.nextInt(iArr.length)], cn.M(70.0f), cn.M(70.0f));
+            this.d = vi9Var;
+            vi9Var.N(view);
+            vi9Var.F(true);
+            vi9Var.G(0);
+            vi9Var.start();
         }
+        TLObject f2 = cq7.w1(i).f2(j);
+        le0 le0Var = new le0((z6c) null);
+        le0Var.k(f2);
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.f = imageReceiver;
+        imageReceiver.h0(cn.M(2.0f), cn.M(2.0f), cn.M(14.0f), cn.M(14.0f));
+        imageReceiver.p0(cn.M(7.0f));
+        imageReceiver.T(f2, le0Var, null);
+        view.addOnAttachStateChangeListener(new ke(this, (byte) 12));
+        if (view.isAttachedToWindow()) {
+            imageReceiver.H();
+        }
+        paint.setColor(-1135603);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
+        nr2 nr2Var = new nr2(2131232787, 0);
+        nr2Var.K = 0.875f;
+        spannableStringBuilder.setSpan(nr2Var, 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append((CharSequence) " ");
+        spannableStringBuilder.append((CharSequence) uo6.E(i2, ','));
+        this.g = new t3c(spannableStringBuilder, 10.0f, cn.r1("fonts/num.otf"));
+        io ioVar = new io(2000L, view, new LinearInterpolator());
+        this.i = ioVar;
+        ioVar.f(true, 0.0f);
+        ioVar.f(false, 1.0f);
+        this.j = new io(view, 350L, 240L, k93.h);
     }
 }

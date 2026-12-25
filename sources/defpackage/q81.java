@@ -1,158 +1,109 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
-public class q81 implements Iterable, Serializable {
-    public static final q81 c = new q81(l46.b);
-    public static final p81 d;
-    public int a = 0;
-    public final byte[] b;
+import java.io.InputStream;
+public final class q81 {
+    public static int f;
+    public InputStream a;
+    public int b;
+    public int c;
+    public int d;
+    public an1 e;
 
-    static {
-        ?? r0;
-        if (sl.a()) {
-            r0 = new Object();
+    public final int a() {
+        char c;
+        int i = this.d;
+        if (i == 8) {
+            this.b = this.c;
+            this.c = this.a.read();
+            i = 0;
+            this.d = 0;
+            if (this.b == -1) {
+                return -1;
+            }
+        }
+        int i2 = (this.b >> (7 - i)) & 1;
+        this.d = i + 1;
+        an1 an1Var = this.e;
+        if (i2 == 0) {
+            c = '0';
         } else {
-            r0 = new Object();
+            c = '1';
         }
-        d = r0;
-    }
-
-    public q81(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static int g(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) < 0) {
-            if (i >= 0) {
-                if (i2 < i) {
-                    hv3.e(y50.h(i, i2, "Beginning index larger than ending index: ", ", "));
-                    return 0;
-                }
-                hv3.e(y50.h(i2, i3, "End index: ", " >= "));
-                return 0;
-            }
-            hv3.e(rl4.p(i, "Beginning index: ", " < 0"));
-            return 0;
+        int i3 = an1Var.c;
+        char[] cArr = an1Var.b;
+        if (i3 < cArr.length - 1) {
+            cArr[i3] = c;
+            an1Var.c = i3 + 1;
         }
-        return i4;
+        f++;
+        return i2;
     }
 
-    public static q81 h(int i, int i2, byte[] bArr) {
-        g(i, i + i2, bArr.length);
-        return new q81(d.e(i, i2, bArr));
-    }
-
-    public byte c(int i) {
-        return this.b[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof q81) && size() == ((q81) obj).size()) {
-                if (size() != 0) {
-                    if (obj instanceof q81) {
-                        q81 q81Var = (q81) obj;
-                        int i = this.a;
-                        int i2 = q81Var.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int size = size();
-                            if (size <= q81Var.size()) {
-                                if (size <= q81Var.size()) {
-                                    byte[] bArr = q81Var.b;
-                                    int l = l() + size;
-                                    int l2 = l();
-                                    int l3 = q81Var.l();
-                                    while (l2 < l) {
-                                        if (this.b[l2] == bArr[l3]) {
-                                            l2++;
-                                            l3++;
-                                        }
-                                    }
-                                    return true;
-                                }
-                                uod.h(q81Var.size(), xyb.k(size, "Ran off end of other: 0, ", ", "));
-                                return false;
-                            }
-                            uod.c(size, size());
-                            return false;
-                        }
-                    } else {
-                        return obj.equals(this);
-                    }
-                } else {
-                    return true;
-                }
-            }
-            return false;
+    public final boolean b(String str) {
+        boolean z;
+        String str2;
+        if (a() == 0) {
+            z = false;
+        } else {
+            z = true;
         }
-        return true;
+        if (z) {
+            str2 = "1";
+        } else {
+            str2 = "0";
+        }
+        f(str, str2);
+        return z;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int size = size();
-            int l = l();
-            int i2 = size;
-            for (int i3 = l; i3 < l + size; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
+    public final long c(int i) {
+        if (i <= 64) {
+            long j = 0;
+            for (int i2 = 0; i2 < i; i2++) {
+                j = (j << 1) | a();
             }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
+            return j;
         }
+        to6.k("Can not readByte more then 64 bit");
+        return 0L;
+    }
+
+    public final long d(int i, String str) {
+        long c = c(i);
+        f(str, String.valueOf(c));
+        return c;
+    }
+
+    public final int e(String str) {
+        int i = 0;
+        int i2 = 0;
+        while (a() == 0) {
+            i2++;
+        }
+        if (i2 > 0) {
+            i = (int) (((1 << i2) - 1) + c(i2));
+        }
+        f(str, String.valueOf(i));
         return i;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return new n81(this);
-    }
-
-    public void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, 0, bArr, 0, i);
-    }
-
-    public int l() {
-        return 0;
-    }
-
-    public byte m(int i) {
-        return this.b[i];
-    }
-
-    public int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        q81 o81Var;
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int size = size();
-        if (size() <= 50) {
-            concat = ipf.a(this);
-        } else {
-            int g = g(0, 47, size());
-            if (g == 0) {
-                o81Var = c;
-            } else {
-                o81Var = new o81(this.b, l(), g);
-            }
-            concat = ipf.a(o81Var).concat("...");
+    public final void f(String str, String str2) {
+        StringBuilder sb = new StringBuilder();
+        int i = f;
+        an1 an1Var = this.e;
+        String valueOf = String.valueOf(i - an1Var.c);
+        int length = 8 - valueOf.length();
+        sb.append("@".concat(valueOf));
+        for (int i2 = 0; i2 < length; i2++) {
+            sb.append(' ');
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(size);
-        sb.append(" contents=\"");
-        return y50.k(sb, concat, "\">");
+        sb.append(str);
+        int length2 = (100 - sb.length()) - an1Var.c;
+        for (int i3 = 0; i3 < length2; i3++) {
+            sb.append(' ');
+        }
+        sb.append(an1Var);
+        sb.append(" (" + str2 + ")");
+        an1Var.c = 0;
     }
 }

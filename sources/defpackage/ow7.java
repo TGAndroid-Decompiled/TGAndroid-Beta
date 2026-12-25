@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.graphics.Canvas;
-public interface ow7 {
-    void b(Canvas canvas);
+public final class ow7 {
+    public final rw7 a;
 }

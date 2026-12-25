@@ -1,28 +1,121 @@
 package defpackage;
-public final class i8g extends k8g {
+
+import sun.misc.Unsafe;
+public final class i8g extends duc {
+    public final byte b;
+
+    public i8g(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
     @Override
-    public final void a(long j, Object obj) {
-        x5g x5gVar = (x5g) ((p7g) s9g.g(obj, j));
-        if (x5gVar.a) {
-            x5gVar.a = false;
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
         }
     }
 
     @Override
-    public final void b(long j, Object obj, Object obj2) {
-        p7g p7gVar = (p7g) s9g.g(obj, j);
-        p7g p7gVar2 = (p7g) s9g.g(obj2, j);
-        int size = p7gVar.size();
-        int size2 = p7gVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((x5g) p7gVar).a) {
-                p7gVar = p7gVar.zzg(size2 + size);
-            }
-            p7gVar.addAll(p7gVar2);
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
         }
-        if (size > 0) {
-            p7gVar2 = p7gVar;
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (j8g.g) {
+                    j8g.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    j8g.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (j8g.g) {
+                    j8g.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    j8g.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
         }
-        s9g.i(obj, j, p7gVar2);
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (j8g.g) {
+                    j8g.c(obj, j, b);
+                    return;
+                } else {
+                    j8g.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (j8g.g) {
+                    j8g.c(obj, j, b);
+                    return;
+                } else {
+                    j8g.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (j8g.g) {
+                    return j8g.j(obj, j);
+                }
+                return j8g.k(obj, j);
+            default:
+                if (j8g.g) {
+                    return j8g.j(obj, j);
+                }
+                return j8g.k(obj, j);
+        }
     }
 }

@@ -1,24 +1,14 @@
 package defpackage;
+public final class qu7 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qu7 extends c4 {
-    public static final Parcelable.Creator<qu7> CREATOR = new wa7((byte) 29);
-    public final boolean a;
-    public final int b;
-
-    public qu7(int i, boolean z) {
-        this.a = z;
-        this.b = i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        umf.s(parcel, r);
+    public qu7(String str, String str2, long j, long j2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
     }
 }

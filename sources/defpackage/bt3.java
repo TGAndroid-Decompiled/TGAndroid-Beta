@@ -1,26 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class bt3 implements ct3 {
-    public long a;
+import android.text.TextUtils;
+public final class bt3 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-    @Override
-    public final int c(int i, int i2, float[] fArr) {
-        int nativeDecodeRead;
-        long j = this.a;
-        if (j != 0) {
-            nativeDecodeRead = DictationAsr.nativeDecodeRead(j, fArr, i, i2);
-            return Math.max(0, nativeDecodeRead);
-        }
-        return 0;
+    public bt3(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = str2.isEmpty() ? str : jz6.n(str, "/", str2);
     }
 
-    @Override
-    public final synchronized void close() {
-        long j = this.a;
-        if (j != 0) {
-            DictationAsr.nativeDecodeClose(j);
-            this.a = 0L;
+    public final boolean a() {
+        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b) && TextUtils.isEmpty(this.c)) {
+            return true;
         }
+        return false;
+    }
+
+    public bt3(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 }

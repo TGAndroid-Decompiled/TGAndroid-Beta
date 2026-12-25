@@ -1,58 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class sza extends pt4 {
-    public final hza b0;
-    public final a2b c0;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sza implements vca, vw6 {
+    public final uza a;
 
-    public sza(a2b a2bVar, Context context, h8c h8cVar, hza hzaVar) {
-        super(context, h8cVar);
-        this.c0 = a2bVar;
-        this.b0 = hzaVar;
+    public sza(uza uzaVar) {
+        this.a = uzaVar;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.c0.f1[a2b.m0(this.b0.y) ? 1 : 0];
+    public final jv6 G0() {
+        return null;
     }
 
     @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.b0.y;
-        if (i == 0 || i == 5) {
-            return 2;
+    public final boolean c(ww6 ww6Var, boolean z) {
+        int intValue = ((Integer) ww6Var.getTag()).intValue();
+        uza uzaVar = this.a;
+        TLObject E = uzaVar.E(intValue);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+            TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+            tL_chatChannelParticipant.channelParticipant = channelParticipant;
+            tL_chatChannelParticipant.user_id = qh7.F1(channelParticipant.peer);
+            tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+            tL_chatChannelParticipant.date = channelParticipant.date;
+            return uzaVar.s.s1.h(tL_chatChannelParticipant, true, !z, ww6Var);
         }
+        return false;
+    }
+
+    @Override
+    public final boolean h1(int i) {
+        return true;
+    }
+
+    @Override
+    public final void l(int i) {
+        uza uzaVar = this.a;
+        uzaVar.f();
         if (i == 1) {
-            return 3;
-        }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.c0.z0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
+            int i2 = uzaVar.r - 1;
+            uzaVar.r = i2;
+            if (i2 == 0) {
+                int i3 = 0;
+                while (true) {
+                    a1b a1bVar = uzaVar.s;
+                    wza[] wzaVarArr = a1bVar.b0;
+                    if (i3 < wzaVarArr.length) {
+                        wza wzaVar = wzaVarArr[i3];
+                        if (wzaVar.y == 7) {
+                            if (uzaVar.h == 0) {
+                                wzaVar.r.e(false, true);
+                            } else {
+                                a1bVar.j(wzaVar.h, 0, null);
+                            }
+                        }
+                        i3++;
+                    } else {
+                        return;
                     }
-                } else if (a2b.m0(i)) {
-                    return 27;
                 }
-                return 1;
             }
         }
-        return 6;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        a2b a2bVar = this.c0;
-        Paint paint = a2bVar.K0;
-        paint.setColor(a2bVar.d0(l8c.X5));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    public final jv6 t0() {
+        return null;
+    }
+
+    @Override
+    public final void k1(ArrayList arrayList) {
     }
 }

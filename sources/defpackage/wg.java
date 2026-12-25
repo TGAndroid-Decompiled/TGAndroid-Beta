@@ -33,7 +33,7 @@ public final class wg implements TextView.OnEditorActionListener {
         switch (b) {
             case 0:
                 dl dlVar = (dl) editTextBoldCursor;
-                ct7 ct7Var = (ct7) obj;
+                os7 os7Var = (os7) obj;
                 if (i != 6) {
                     return false;
                 }
@@ -41,7 +41,7 @@ public final class wg implements TextView.OnEditorActionListener {
                 if (obj2.length() > i2) {
                     cn.D3(dlVar);
                 } else {
-                    ct7Var.a(obj2);
+                    os7Var.a(obj2);
                     ef efVar = efVarArr[0];
                     if (efVar != null) {
                         efVar.dismiss();
@@ -52,16 +52,16 @@ public final class wg implements TextView.OnEditorActionListener {
                 }
                 return true;
             default:
-                k71 k71Var = (k71) editTextBoldCursor;
+                i71 i71Var = (i71) editTextBoldCursor;
                 TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
                 if (i != 6) {
                     return false;
                 }
-                String obj3 = k71Var.getText().toString();
+                String obj3 = i71Var.getText().toString();
                 if (obj3.length() > 32) {
-                    cn.D3(k71Var);
+                    cn.D3(i71Var);
                 } else {
-                    r71 d = r71.d(i2);
+                    p71 d = p71.d(i2);
                     TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
                     if (c != null) {
                         TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
@@ -74,8 +74,8 @@ public final class wg implements TextView.OnEditorActionListener {
                     if (efVar2 != null) {
                         efVar2.dismiss();
                     }
-                    if (efVarArr[0] == n71.e) {
-                        n71.e = null;
+                    if (efVarArr[0] == l71.e) {
+                        l71.e = null;
                     }
                     if (view != null) {
                         view.requestFocus();

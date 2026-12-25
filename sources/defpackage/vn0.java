@@ -2,112 +2,68 @@ package defpackage;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public abstract class vn0 {
-    public static final Matrix a = new Matrix();
-    public static final RectF b = new RectF();
-    public static final RectF c = new RectF();
-    public static final ArrayList d = new ArrayList();
-    public static final Matrix e = new Matrix();
-    public static int f;
+import android.graphics.Paint;
+import org.telegram.messenger.Utilities;
+public final class vn0 implements Runnable {
+    public boolean a;
+    public int b;
+    public int c;
+    public final wn0 d;
 
-    public static void a(jv5 jv5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
-        b(jv5Var, canvas, rectF, view, viewGroup, 255);
+    public vn0(wn0 wn0Var) {
+        this.d = wn0Var;
     }
 
-    public static void b(jv5 jv5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
-        boolean z;
-        if (i > 0 && jv5Var != null) {
-            RectF rectF2 = c;
-            if (c6d.c(view, viewGroup, rectF2)) {
-                float f2 = rectF2.left;
-                float f3 = rectF2.top;
-                RectF rectF3 = b;
-                rectF3.set(rectF);
-                rectF3.offset(-f2, -f3);
-                boolean z2 = true;
-                if (f2 == 0.0f && f3 == 0.0f) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                if (i == 255) {
-                    z2 = false;
-                }
-                if (z) {
-                    canvas.save();
-                    canvas.translate(f2, f3);
-                }
-                if (z2) {
-                    canvas.saveLayerAlpha(rectF3, i);
-                }
-                jv5Var.e(canvas, rectF3);
-                if (z2) {
-                    canvas.restore();
-                }
-                if (z) {
-                    canvas.restore();
-                }
-            }
-        }
-    }
-
-    public static void c(Canvas canvas, RectF rectF, View view, n42 n42Var) {
-        if (view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
-            int i = f;
-            ArrayList arrayList = d;
-            if (i == arrayList.size()) {
-                arrayList.add(new RectF());
-            }
-            int i2 = f;
-            f = i2 + 1;
-            RectF rectF2 = (RectF) arrayList.get(i2);
-            int save = canvas.save();
-            try {
-                canvas.translate(view.getLeft(), view.getTop());
-                rectF2.set(rectF);
-                rectF2.offset(-view.getLeft(), -view.getTop());
-                Matrix matrix = view.getMatrix();
-                if (!matrix.isIdentity()) {
-                    canvas.concat(matrix);
-                    Matrix matrix2 = e;
-                    if (matrix.invert(matrix2)) {
-                        matrix2.mapRect(rectF2);
-                    }
-                }
-                int scrollX = view.getScrollX();
-                int scrollY = view.getScrollY();
-                if (scrollX != 0 || scrollY != 0) {
-                    canvas.translate(-scrollX, -scrollY);
-                    rectF2.offset(scrollX, scrollY);
-                }
-                float alpha = view.getAlpha();
-                if (alpha < 1.0f) {
-                    canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
-                }
-                n42Var.a(canvas, rectF2);
-            } finally {
-                canvas.restoreToCount(save);
-                f--;
-            }
-        }
-    }
-
-    public static void d(gb5 gb5Var, View view) {
+    @Override
+    public final void run() {
+        int i;
         Bitmap bitmap;
-        if (gb5Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = gb5Var.f) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
-            Matrix matrix = a;
-            matrix.reset();
-            matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
-            gb5Var.c(matrix);
+        wn0 wn0Var = this.d;
+        Paint paint = wn0Var.w;
+        if (wn0Var.f == null) {
+            wn0Var.f = new Bitmap[2];
+            wn0Var.i = new Canvas[2];
         }
-    }
-
-    public static un0 e(io0 io0Var, int i, int i2) {
-        return new un0(i, i2, io0Var);
+        int i2 = (int) (this.b / 15.0f);
+        for (int i3 = 0; i3 < 2; i3++) {
+            if (i3 == 0) {
+                i = wn0Var.s;
+            } else {
+                i = this.c;
+            }
+            int i4 = (int) (i / 15.0f);
+            Bitmap bitmap2 = wn0Var.f[i3];
+            if (bitmap2 != null && ((bitmap2.getHeight() != i4 || wn0Var.f[i3].getWidth() != i2) && (bitmap = wn0Var.f[i3]) != null)) {
+                bitmap.recycle();
+                wn0Var.f[i3] = null;
+            }
+            System.currentTimeMillis();
+            Bitmap[] bitmapArr = wn0Var.f;
+            if (bitmapArr[i3] == null) {
+                try {
+                    bitmapArr[i3] = Bitmap.createBitmap(i2, i4, Bitmap.Config.ARGB_8888);
+                    wn0Var.i[i3] = new Canvas(wn0Var.f[i3]);
+                    wn0Var.i[i3].scale(i2 / wn0Var.e[i3].getWidth(), i4 / wn0Var.e[i3].getHeight());
+                } catch (Throwable th) {
+                    rk4.g(th, true);
+                }
+            }
+            Bitmap[] bitmapArr2 = wn0Var.f;
+            if (i3 == 1) {
+                bitmapArr2[i3].eraseColor(d7c.u0(d7c.X5, wn0Var.y));
+            } else {
+                bitmapArr2[i3].eraseColor(0);
+            }
+            paint.setAlpha(255);
+            Utilities.stackBlurBitmap(wn0Var.e[i3], 15);
+            Canvas canvas = wn0Var.i[i3];
+            if (canvas != null) {
+                canvas.drawBitmap(wn0Var.e[i3], 0.0f, 0.0f, paint);
+            }
+            if (this.a) {
+                return;
+            }
+        }
+        cn.g3(new h00(this, (byte) 14));
     }
 }

@@ -17,9 +17,9 @@ public final class jc implements Runnable {
                 ncVar.V0();
                 return;
             default:
-                v04 v04Var = ncVar.f2;
-                v04Var.d.requestFocus();
-                cn.I3(v04Var.d);
+                t04 t04Var = ncVar.f2;
+                t04Var.d.requestFocus();
+                cn.I3(t04Var.d);
                 return;
         }
     }

@@ -1,27 +1,19 @@
 package defpackage;
-public final class m86 extends zd1 {
-    public final v86 r;
+public final class m86 extends i86 {
+    public final s86 e;
 
-    public m86(x13 x13Var, v86 v86Var) {
-        super(1, x13Var);
-        this.r = v86Var;
+    public m86(s86 s86Var) {
+        this.e = s86Var;
     }
 
     @Override
-    public final Throwable p(v86 v86Var) {
-        Throwable c;
-        Object v = this.r.v();
-        if ((v instanceof o86) && (c = ((o86) v).c()) != null) {
-            return c;
-        }
-        if (v instanceof ru2) {
-            return ((ru2) v).a;
-        }
-        return v86Var.getCancellationException();
+    public final boolean k() {
+        return false;
     }
 
     @Override
-    public final String y() {
-        return "AwaitContinuation";
+    public final void l(Throwable th) {
+        this.e.v();
+        throw null;
     }
 }

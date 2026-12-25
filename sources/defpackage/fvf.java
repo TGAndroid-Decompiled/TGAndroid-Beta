@@ -1,6 +1,12 @@
 package defpackage;
-public abstract class fvf {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+public final class fvf {
+    public final Long a;
+    public final rwf b;
+    public final Boolean c;
+
+    public fvf(x3e x3eVar) {
+        this.a = (Long) x3eVar.b;
+        this.b = (rwf) x3eVar.c;
+        this.c = (Boolean) x3eVar.d;
     }
 }

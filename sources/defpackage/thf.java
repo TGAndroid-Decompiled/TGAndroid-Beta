@@ -1,16 +1,37 @@
 package defpackage;
+public final class thf extends jte {
+    private static final thf zzb;
+    private int zzd;
+    private int zze;
 
-import java.io.IOException;
-public class thf extends IOException {
-    public static thf a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    static {
+        ?? jteVar = new jte();
+        zzb = jteVar;
+        jte.k(thf.class, jteVar);
     }
 
-    public static thf b() {
-        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    public static thf n() {
+        return zzb;
     }
 
-    public static thf c() {
-        return new IOException("Protocol message had invalid UTF-8.");
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new lre(zzb);
+                }
+                return new jte();
+            }
+            return new a2f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", fie.i});
+        }
+        return (byte) 1;
     }
 }

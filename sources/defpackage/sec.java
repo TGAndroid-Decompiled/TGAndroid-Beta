@@ -1,21 +1,58 @@
 package defpackage;
-public final class sec extends j76 {
-    public final StringBuilder e;
-    public final StringBuilder f;
-    public final StringBuilder g;
-
+public enum sec extends hgc {
     public sec() {
-        super(1, (byte) 2);
-        this.e = new StringBuilder();
-        this.f = new StringBuilder();
-        this.g = new StringBuilder();
+        super("BeforeAttributeName", 33);
     }
 
     @Override
-    public final j76 s() {
-        j76.t(this.e);
-        j76.t(this.f);
-        j76.t(this.g);
-        return this;
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        tec tecVar = hgc.b0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        cec cecVar = hgc.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                    case '=':
+                                        break;
+                                    case '>':
+                                        rdcVar.k();
+                                        rdcVar.c = cecVar;
+                                        return;
+                                    default:
+                                        rdcVar.i.A();
+                                        mn1Var.q();
+                                        rdcVar.c = tecVar;
+                                        return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            rdcVar.l(this);
+                            rdcVar.c = cecVar;
+                            return;
+                        }
+                    } else {
+                        rdcVar.c = hgc.i0;
+                        return;
+                    }
+                }
+                rdcVar.m(this);
+                rdcVar.i.A();
+                rdcVar.i.u(d);
+                rdcVar.c = tecVar;
+                return;
+            }
+            return;
+        }
+        rdcVar.m(this);
+        rdcVar.i.A();
+        mn1Var.q();
+        rdcVar.c = tecVar;
     }
 }

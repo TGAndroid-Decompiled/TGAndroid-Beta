@@ -1,8 +1,11 @@
 package defpackage;
-public abstract class dhe {
-    public void a() {
+public abstract class dhe implements c01 {
+    @Override
+    public boolean b() {
+        return true;
     }
 
-    public void b(int i, int i2) {
+    @Override
+    public void a() {
     }
 }

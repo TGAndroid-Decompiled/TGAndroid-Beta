@@ -1,65 +1,42 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public final class xr9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public double g;
-    public int h;
-    public int i;
-    public ByteBuffer j;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class xr9 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final Context c;
+    public final z6c d;
+    public final qy9 e;
 
-    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
-        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
-            d();
-            return false;
-        }
-        if (i != -1) {
-            this.j.position(i * 20);
-        }
-        this.j.putFloat(pointF.x);
-        this.j.putFloat(pointF.y);
-        this.j.putFloat(f);
-        this.j.putFloat(f2);
-        this.j.putFloat(f3);
-        return true;
+    public xr9(e eVar, Context context, z6c z6cVar, qy9 qy9Var, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = context;
+        this.d = z6cVar;
+        this.e = qy9Var;
     }
 
-    public final void b(int i) {
-        int i2 = this.h + i;
-        if (i2 > this.i || this.j == null) {
-            d();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        qy9 qy9Var = this.e;
+        z6c z6cVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                b61.b0(eVar).c(cn.R2(uo6.M0(2131754480, null), -1, 2, new zi1(context, (byte) 11), z6cVar)).j();
+                cn.g3(qy9Var);
+                return;
+            case 1:
+                b61.b0(eVar).c(cn.R2(uo6.M0(2131754480, null), -1, 2, new zi1(context, (byte) 9), z6cVar)).j();
+                cn.g3(qy9Var);
+                return;
+            default:
+                b61.b0(eVar).c(cn.R2(uo6.M0(2131754480, null), -1, 2, new zi1(context, (byte) 14), z6cVar)).j();
+                cn.g3(qy9Var);
+                return;
         }
-        this.h = i2;
-    }
-
-    public final void c() {
-        this.h = 0;
-        if (this.j != null) {
-            return;
-        }
-        this.i = 256;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
-        this.j = allocateDirect;
-        allocateDirect.order(ByteOrder.nativeOrder());
-        this.j.position(0);
-    }
-
-    public final void d() {
-        if (this.j != null) {
-            this.j = null;
-        }
-        int max = Math.max(this.i << 1, 256);
-        this.i = max;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
-        this.j = allocateDirect;
-        allocateDirect.order(ByteOrder.nativeOrder());
-        this.j.position(0);
     }
 }

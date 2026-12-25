@@ -1,30 +1,18 @@
 package defpackage;
 
-import android.hardware.camera2.CameraCharacteristics;
-import android.util.Range;
-import android.util.Size;
-public final class b5a {
-    public final String a;
-    public final y6a b;
-    public final CameraCharacteristics c;
-    public final Size d;
+import android.opengl.GLES20;
+public final class b5a extends z4a {
     public final int e;
-    public final z6a f;
-    public final a7a g;
-    public final Range h;
-    public final lr i;
-    public final float j;
+    public final int f;
+    public final int g;
 
-    public b5a(String str, y6a y6aVar, CameraCharacteristics cameraCharacteristics, Size size, int i, z6a z6aVar, a7a a7aVar, Range range, lr lrVar, float f) {
-        this.a = str;
-        this.b = y6aVar;
-        this.c = cameraCharacteristics;
-        this.d = size;
-        this.e = i;
-        this.f = z6aVar;
-        this.g = a7aVar;
-        this.h = range;
-        this.i = lrVar;
-        this.j = f;
+    public b5a() {
+        super("#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nuniform samplerExternalOES sTexture;\nuniform sampler2D hTexture;\nuniform vec2 sampleStepX;\nuniform vec2 sampleStepY;\nuniform float historyWeight;\nvoid main() {\n    vec3 current = texture2D(sTexture, vTextureCoord).rgb * 0.25;\n    current += (texture2D(sTexture, vTextureCoord + sampleStepX).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX).rgb\n            + texture2D(sTexture, vTextureCoord + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepY).rgb) * 0.125;\n    current += (texture2D(sTexture, vTextureCoord + sampleStepX + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord + sampleStepX - sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX + sampleStepY).rgb\n            + texture2D(sTexture, vTextureCoord - sampleStepX - sampleStepY).rgb) * 0.0625;\n    vec3 history = texture2D(hTexture, vScreenTextureCoord).rgb;\n    float difference = dot(abs(current - history), vec3(0.333333));\n    float motion = smoothstep(0.035, 0.18, difference);\n    float weight = mix(historyWeight, historyWeight * 0.65, motion);\n    gl_FragColor = vec4(mix(current, history, weight), 1.0);\n}\n", (byte) 0);
+        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "hTexture");
+        this.e = GLES20.glGetUniformLocation(this.a, "sampleStepX");
+        this.f = GLES20.glGetUniformLocation(this.a, "sampleStepY");
+        this.g = GLES20.glGetUniformLocation(this.a, "historyWeight");
+        GLES20.glUseProgram(this.a);
+        GLES20.glUniform1i(glGetUniformLocation, 1);
     }
 }

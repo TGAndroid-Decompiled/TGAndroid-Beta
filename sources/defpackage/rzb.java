@@ -1,5 +1,9 @@
 package defpackage;
+public final class rzb extends a4c {
+    public static final int P = 0;
+    public byte O;
 
-import android.util.AndroidRuntimeException;
-public final class rzb extends AndroidRuntimeException {
+    public int getType() {
+        return this.O;
+    }
 }

@@ -1,56 +1,46 @@
 package defpackage;
 
-import android.app.Activity;
-public final class tn8 implements kyc {
-    public final byte a;
-    public final String[] b;
-    public final Activity c;
-    public final kyc d;
-
-    public tn8(String[] strArr, Activity activity, kyc kycVar, byte b) {
-        this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = kycVar;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class tn8 extends FrameLayout {
+    public ImageView a;
+    public ImageView b;
+    public TextView c;
+    public int d;
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        kyc kycVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        int[] iArr = (int[]) obj;
-        switch (b) {
-            case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                kycVar.a(Boolean.valueOf(z));
-                return;
-            default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length2) {
-                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                            i2++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                kycVar.a(Boolean.valueOf(z));
-                return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (View.MeasureSpec.getMode(i) == 1073741824) {
+            i3 = View.MeasureSpec.getSize(i);
+        } else {
+            i3 = this.d;
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.d = i;
+    }
+
+    public void setType(int i) {
+        TextView textView = this.c;
+        ImageView imageView = this.b;
+        ImageView imageView2 = this.a;
+        if (i == 0) {
+            imageView2.setImageResource(2131232545);
+            imageView.setImageResource(2131232546);
+            textView.setText(uo6.M0(2131752536, null));
+            imageView2.setLayoutParams(eff.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            imageView.setLayoutParams(eff.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+            return;
+        }
+        imageView2.setImageResource(2131232547);
+        imageView.setImageResource(2131232548);
+        textView.setText(uo6.M0(2131750356, null));
+        imageView2.setLayoutParams(eff.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        imageView.setLayoutParams(eff.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

@@ -6,14 +6,14 @@ public final class ld extends jd {
     public boolean r;
 
     @Override
-    public final void u0(Canvas canvas, fjd fjdVar) {
-        d(fjdVar);
-        int b = fjdVar.b();
+    public final void t0(Canvas canvas, vhd vhdVar) {
+        d(vhdVar);
+        int b = vhdVar.b();
         if (!this.r || this.n != b) {
             this.r = true;
             this.n = b;
             this.b.setColorUniform("color", b);
         }
-        a(canvas, fjdVar);
+        a(canvas, vhdVar);
     }
 }

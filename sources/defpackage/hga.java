@@ -1,52 +1,42 @@
 package defpackage;
+public final class hga {
+    public final kga a;
+    public final kga b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.SecretMediaViewer;
-public final class hga extends AnimatorListenerAdapter {
-    public final byte a;
-    public final SecretMediaViewer b;
-
-    public hga(SecretMediaViewer secretMediaViewer, byte b) {
-        this.a = b;
-        this.b = secretMediaViewer;
+    public hga(kga kgaVar, kga kgaVar2) {
+        this.a = kgaVar;
+        this.b = kgaVar2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = secretMediaViewer.q0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.q0 = null;
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && hga.class == obj.getClass()) {
+                hga hgaVar = (hga) obj;
+                if (this.a.equals(hgaVar.a) && this.b.equals(hgaVar.b)) {
+                    return true;
                 }
-                return;
-            case 1:
-                AnimatorSet animatorSet = secretMediaViewer.K;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    secretMediaViewer.J.setVisibility(8);
-                    secretMediaViewer.K = null;
-                    secretMediaViewer.c0.scrollTo(0, 0);
-                    return;
-                }
-                return;
-            case 2:
-                Runnable runnable2 = secretMediaViewer.q0;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    secretMediaViewer.q0 = null;
-                    return;
-                }
-                return;
-            default:
-                secretMediaViewer.M0 = null;
-                secretMediaViewer.e.invalidate();
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("[");
+        kga kgaVar = this.a;
+        sb.append(kgaVar);
+        kga kgaVar2 = this.b;
+        if (kgaVar.equals(kgaVar2)) {
+            str = "";
+        } else {
+            str = ", " + kgaVar2;
+        }
+        return y50.k(sb, str, "]");
     }
 }

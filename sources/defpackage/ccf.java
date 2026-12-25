@@ -1,17 +1,20 @@
 package defpackage;
-public final class ccf implements y68 {
-    public static final ccf a = new Object();
+public final class ccf {
+    public final Long a;
+    public final tbf b;
+    public final saf c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ccf(yl4 yl4Var) {
+        this.a = (Long) yl4Var.a;
+        this.b = (tbf) yl4Var.b;
+        this.c = (saf) yl4Var.c;
+        this.d = (Integer) yl4Var.d;
+        this.e = (Integer) yl4Var.e;
+        this.f = (Integer) yl4Var.f;
+        this.g = (Integer) yl4Var.h;
     }
 }

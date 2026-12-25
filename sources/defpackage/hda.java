@@ -1,154 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
-import android.view.animation.DecelerateInterpolator;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public final class hda {
-    public static final float v = 0.6f;
-    public static final float[] w = new float[101];
-    public static final float x;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public long l;
-    public int m;
-    public float n;
-    public float o;
-    public float p;
-    public final DecelerateInterpolator r;
-    public float t;
-    public final float u;
-    public boolean q = true;
-    public final boolean s = true;
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    static {
-        float f;
-        float f2;
-        float f3 = 0.0f;
-        for (int i = 0; i <= 100; i++) {
-            float f4 = i / 100.0f;
-            float f5 = 1.0f;
+    public hda(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public static hda a() {
+        ArrayList b = b();
+        if (b.isEmpty()) {
+            return new hda("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
+        }
+        return (hda) b.get(Utilities.j(xwa.k0, b.size() - 1, 0));
+    }
+
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
             while (true) {
-                float x2 = ds1.x(f5, f3, 2.0f, f3);
-                float f6 = 1.0f - x2;
-                f = 3.0f * x2 * f6;
-                f2 = x2 * x2 * x2;
-                float A = xyb.A(x2, v, f6 * 0.4f, f) + f2;
-                if (Math.abs(A - f4) < 1.0E-5d) {
+                String c = c(uo6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
                     break;
-                } else if (A > f4) {
-                    f5 = x2;
-                } else {
-                    f3 = x2;
                 }
+                String c2 = c(uo6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(uo6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(uo6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new hda(c, c2, c3));
+                i++;
             }
-            w[i] = f + f2;
         }
-        w[100] = 1.0f;
-        x = 1.0f;
-        x = 1.0f / e(1.0f);
+        return d;
     }
 
-    public hda(Context context, DecelerateInterpolator decelerateInterpolator) {
-        this.r = decelerateInterpolator;
-        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
-    }
-
-    public static float e(float f) {
-        float z;
-        float f2 = f * 8.0f;
-        if (f2 < 1.0f) {
-            z = f2 - (1.0f - ((float) Math.exp(-f2)));
-        } else {
-            z = rl4.z(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
+    public static String c(String str) {
+        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
+            return str;
         }
-        return z * x;
-    }
-
-    public final void a() {
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-    }
-
-    public final boolean b() {
-        float interpolation;
-        if (this.q) {
-            return false;
-        }
-        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
-        int i = this.m;
-        if (currentAnimationTimeMillis < i) {
-            boolean z = this.a;
-            if (z) {
-                if (z) {
-                    float f = currentAnimationTimeMillis / i;
-                    int i2 = (int) (f * 100.0f);
-                    float f2 = i2 / 100.0f;
-                    int i3 = i2 + 1;
-                    float[] fArr = w;
-                    float f3 = fArr[i2];
-                    float z2 = rl4.z(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
-                    int i4 = this.b;
-                    int round = Math.round((this.d - i4) * z2) + i4;
-                    this.j = round;
-                    int min = Math.min(round, this.g);
-                    this.j = min;
-                    this.j = Math.max(min, this.f);
-                    int i5 = this.c;
-                    int round2 = Math.round(z2 * (this.e - i5)) + i5;
-                    this.k = round2;
-                    int min2 = Math.min(round2, this.i);
-                    this.k = min2;
-                    int max = Math.max(min2, this.h);
-                    this.k = max;
-                    if (this.j == this.d && max == this.e) {
-                        this.q = true;
-                    }
-                }
-                return true;
-            }
-            float f4 = currentAnimationTimeMillis * this.n;
-            DecelerateInterpolator decelerateInterpolator = this.r;
-            if (decelerateInterpolator == null) {
-                interpolation = e(f4);
-            } else {
-                interpolation = decelerateInterpolator.getInterpolation(f4);
-            }
-            this.j = Math.round(this.o * interpolation) + this.b;
-            this.k = Math.round(interpolation * this.p) + this.c;
-            return true;
-        }
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-        return true;
-    }
-
-    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hda.c(int, int, int, int, int, int, int, int):void");
-    }
-
-    public final void d(int i, int i2) {
-        this.a = false;
-        this.q = false;
-        this.m = i2;
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-        this.o = 0.0f;
-        this.p = i;
-        this.n = 1.0f / this.m;
+        return null;
     }
 }

@@ -1,43 +1,18 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class atd extends nsd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    if (i != 5) {
-                        return false;
-                    }
-                    Parcelable.Creator creator = Bundle.CREATOR;
-                    ssd.b(parcel);
-                    b((Bundle) ssd.a(parcel));
-                    return true;
-                }
-                Parcelable.Creator creator2 = Bundle.CREATOR;
-                ssd.b(parcel);
-                d((Bundle) ssd.a(parcel));
-                return true;
-            }
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            ssd.b(parcel);
-            c((Bundle) ssd.a(parcel));
-            return true;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        ssd.b(parcel);
-        e((Bundle) ssd.a(parcel));
-        return true;
-    }
+public interface atd {
+    void E(int i);
 
-    public abstract void b(Bundle bundle);
+    boolean Q();
 
-    public abstract void c(Bundle bundle);
+    void V(tx2 tx2Var, bq bqVar, boolean z);
 
-    public abstract void d(Bundle bundle);
+    void X();
 
-    public abstract void e(Bundle bundle);
+    void b();
+
+    fj0 c(fj0 fj0Var);
+
+    void e(Bundle bundle);
 }

@@ -1,45 +1,45 @@
 package defpackage;
+public abstract class d09 {
+    public static final int[] a;
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PopupNotificationActivity;
-public final class d09 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final PopupNotificationActivity b;
-
-    public d09(PopupNotificationActivity popupNotificationActivity, byte b) {
-        this.a = b;
-        this.b = popupNotificationActivity;
-    }
-
-    @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        PopupNotificationActivity popupNotificationActivity = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = popupNotificationActivity.f;
-                if (frameLayout != null) {
-                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                int E = j19.E(48.0f, a.getCurrentActionBarHeight(), 2);
-                FrameLayout frameLayout2 = popupNotificationActivity.f;
-                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
-                return true;
-            default:
-                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                if (!popupNotificationActivity.c() && !popupNotificationActivity.b0) {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
-                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
-                    marginLayoutParams.bottomMargin = cn.M(48.0f);
-                    marginLayoutParams.width = -1;
-                    marginLayoutParams.height = -1;
-                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
-                    popupNotificationActivity.a(0);
-                }
-                return true;
+    static {
+        int[] iArr = new int[k09.G(9).length];
+        try {
+            iArr[0] = 1;
+        } catch (NoSuchFieldError unused) {
         }
+        try {
+            iArr[1] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[2] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[3] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[4] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[5] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            iArr[7] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+        try {
+            iArr[8] = 9;
+        } catch (NoSuchFieldError unused9) {
+        }
+        a = iArr;
     }
 }

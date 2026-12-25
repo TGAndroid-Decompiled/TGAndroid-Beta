@@ -1,82 +1,112 @@
 package defpackage;
 
-import java.io.BufferedOutputStream;
-public final class ymd extends BufferedOutputStream {
-    public final void a(xmd xmdVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int length;
-        int i5;
-        int length2;
-        byte[] bArr;
-        if (xmdVar.a) {
-            i = 128;
+import android.os.SystemClock;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
+public final class ymd {
+    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public boolean j;
+    public int l;
+    public long f = -4611686018427387904L;
+    public long g = -4611686018427387904L;
+    public long h = -4611686018427387904L;
+    public final long[] k = new long[10];
+
+    public ymd(JSONObject jSONObject) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4 = false;
+        if (jSONObject != null && jSONObject.optBoolean("preview")) {
+            z = true;
         } else {
-            i = 0;
+            z = false;
         }
-        if (xmdVar.b) {
-            i2 = 64;
+        if (jSONObject != null && !z && jSONObject.optBoolean("canQuery")) {
+            z2 = true;
         } else {
-            i2 = 0;
+            z2 = false;
         }
-        int i6 = i | i2;
-        if (xmdVar.c) {
-            i3 = 32;
+        this.a = z2;
+        if (z2 && jSONObject.optBoolean("backgroundQuery")) {
+            z3 = true;
         } else {
-            i3 = 0;
+            z3 = false;
         }
-        int i7 = i6 | i3;
-        if (xmdVar.d) {
-            i4 = 16;
-        } else {
-            i4 = 0;
+        this.b = z3;
+        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
+            z4 = true;
         }
-        write(i7 | i4 | (xmdVar.e & 15));
-        byte[] bArr2 = xmdVar.g;
-        if (bArr2 == null) {
-            length = 0;
-        } else {
-            length = bArr2.length;
-        }
-        if (length <= 125) {
-            i5 = length | 128;
-        } else if (length <= 65535) {
-            i5 = 254;
-        } else {
-            i5 = 255;
-        }
-        write(i5);
-        byte[] bArr3 = xmdVar.g;
-        if (bArr3 == null) {
-            length2 = 0;
-        } else {
-            length2 = bArr3.length;
-        }
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
-            } else {
-                bArr = new byte[8];
-                for (int i8 = 7; i8 >= 0; i8--) {
-                    bArr[i8] = (byte) (length2 & 255);
-                    length2 >>>= 8;
-                }
+        this.c = z4;
+    }
+
+    public final synchronized boolean a(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z) {
+            long[] jArr = this.k;
+            int i = this.l;
+            if (elapsedRealtime - jArr[i] >= 1000) {
+                jArr[i] = elapsedRealtime;
+                this.l = (i + 1) % jArr.length;
+                return true;
             }
-            write(bArr);
         }
-        byte[] bArr4 = new byte[4];
-        du7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = xmdVar.g;
-        if (bArr5 == null) {
-            return;
+        return false;
+    }
+
+    public final boolean b(long j) {
+        if (this.e < this.d && j - this.f <= 10000) {
+            return true;
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i9 = 0; i9 < bArr5.length; i9++) {
-            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
+        return false;
+    }
+
+    public final synchronized boolean c(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z && b(elapsedRealtime)) {
+            this.e = this.d;
+            return true;
         }
-        write(bArr6);
+        return false;
+    }
+
+    public final synchronized boolean d(String str, boolean z, boolean z2) {
+        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z2 && b(elapsedRealtime)) {
+            this.e = this.d;
+            this.h = -4611686018427387904L;
+            this.j = true;
+        } else if (!this.b || z || elapsedRealtime - this.g < 1000) {
+            return false;
+        } else {
+            this.g = elapsedRealtime;
+        }
+        this.i = true;
+        return true;
+    }
+
+    public final synchronized boolean e(String str, boolean z) {
+        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (b(elapsedRealtime)) {
+            this.e = this.d;
+        } else if (elapsedRealtime - this.h > 10000) {
+            return false;
+        }
+        this.h = -4611686018427387904L;
+        this.j = true;
+        this.i = true;
+        return true;
     }
 }

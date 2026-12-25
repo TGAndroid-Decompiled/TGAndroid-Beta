@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getWebPage;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class vv extends eld {
+public final class vv extends ujd {
     public final o F0;
 
     public vv(o oVar, Activity activity) {
@@ -18,65 +18,65 @@ public final class vv extends eld {
     }
 
     @Override
-    public final qld getInstantViewLoader() {
+    public final hkd getInstantViewLoader() {
         m mVar = this.F0.y0[0];
         if (!mVar.e()) {
-            qld qldVar = mVar.I;
-            if (qldVar != null) {
-                qldVar.a();
-                qld qldVar2 = mVar.I;
-                TLRPC.TL_webPage tL_webPage = qldVar2.j;
+            hkd hkdVar = mVar.I;
+            if (hkdVar != null) {
+                hkdVar.a();
+                hkd hkdVar2 = mVar.I;
+                TLRPC.TL_webPage tL_webPage = hkdVar2.j;
                 if (tL_webPage != null) {
-                    sld.o(tL_webPage);
-                    qldVar2.j = null;
+                    jkd.o(tL_webPage);
+                    hkdVar2.j = null;
                 }
                 mVar.I = null;
                 return null;
             }
         } else {
-            hy0 webView = mVar.getWebView();
-            qld qldVar3 = mVar.I;
+            gy0 webView = mVar.getWebView();
+            hkd hkdVar3 = mVar.I;
             if (webView == null) {
-                if (qldVar3 != null) {
-                    qldVar3.a();
-                    qld qldVar4 = mVar.I;
-                    TLRPC.TL_webPage tL_webPage2 = qldVar4.j;
+                if (hkdVar3 != null) {
+                    hkdVar3.a();
+                    hkd hkdVar4 = mVar.I;
+                    TLRPC.TL_webPage tL_webPage2 = hkdVar4.j;
                     if (tL_webPage2 != null) {
-                        sld.o(tL_webPage2);
-                        qldVar4.j = null;
+                        jkd.o(tL_webPage2);
+                        hkdVar4.j = null;
                     }
                     mVar.I = null;
                 }
-            } else if (qldVar3 != null && (qldVar3.f != mVar.getWebView().b || mVar.I.e != mVar.getWebView().getProgress())) {
+            } else if (hkdVar3 != null && (hkdVar3.f != mVar.getWebView().b || mVar.I.e != mVar.getWebView().getProgress())) {
                 mVar.I.d(mVar.getWebView());
                 return mVar.I;
             } else if (mVar.I != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.I.d)) {
                 return mVar.I;
             } else {
-                qld qldVar5 = mVar.I;
-                if (qldVar5 != null) {
-                    qldVar5.a();
-                    qld qldVar6 = mVar.I;
-                    TLRPC.TL_webPage tL_webPage3 = qldVar6.j;
+                hkd hkdVar5 = mVar.I;
+                if (hkdVar5 != null) {
+                    hkdVar5.a();
+                    hkd hkdVar6 = mVar.I;
+                    TLRPC.TL_webPage tL_webPage3 = hkdVar6.j;
                     if (tL_webPage3 != null) {
-                        sld.o(tL_webPage3);
-                        qldVar6.j = null;
+                        jkd.o(tL_webPage3);
+                        hkdVar6.j = null;
                     }
                     mVar.I = null;
                 }
-                qld qldVar7 = new qld(mVar.P.b0);
-                mVar.I = qldVar7;
-                hy0 webView2 = mVar.getWebView();
-                if (!qldVar7.b) {
-                    qldVar7.b = true;
-                    qldVar7.d = webView2.getUrl();
-                    qldVar7.e = webView2.getProgress();
-                    qldVar7.f = webView2.b;
-                    qldVar7.l = sld.e(webView2, new pld(qldVar7, (byte) 0));
+                hkd hkdVar7 = new hkd(mVar.P.b0);
+                mVar.I = hkdVar7;
+                gy0 webView2 = mVar.getWebView();
+                if (!hkdVar7.b) {
+                    hkdVar7.b = true;
+                    hkdVar7.d = webView2.getUrl();
+                    hkdVar7.e = webView2.getProgress();
+                    hkdVar7.f = webView2.b;
+                    hkdVar7.l = jkd.e(webView2, new gkd(hkdVar7, (byte) 0));
                     TLMethod_messages_getWebPage tLMethod_messages_getWebPage = new TLMethod_messages_getWebPage();
-                    tLMethod_messages_getWebPage.url = qldVar7.d;
+                    tLMethod_messages_getWebPage.url = hkdVar7.d;
                     tLMethod_messages_getWebPage.hash = 0;
-                    qldVar7.k = ConnectionsManager.getInstance(qldVar7.a).sendRequest(tLMethod_messages_getWebPage, new aka(qldVar7, (byte) 28));
+                    hkdVar7.k = ConnectionsManager.getInstance(hkdVar7.a).sendRequest(tLMethod_messages_getWebPage, new aja(hkdVar7, (byte) 27));
                 }
                 return mVar.I;
             }
@@ -85,10 +85,10 @@ public final class vv extends eld {
     }
 
     public final void j(float f) {
-        int f2 = or2.f(this.e0, this.x, this.H);
+        int f2 = mr2.f(this.e0, this.x, this.H);
         ag0 ag0Var = this.Q;
         ag0Var.a(f2);
-        ag0Var.b(or2.f(this.e0, this.x, this.H));
+        ag0Var.b(mr2.f(this.e0, this.x, this.H));
         this.P.invalidate();
         o oVar = this.F0;
         ib ibVar = oVar.m0;
@@ -113,10 +113,10 @@ public final class vv extends eld {
             ad adVar = this.f0;
             if (z) {
                 int i = this.g0;
-                int i2 = yxa.k0;
+                int i2 = xwa.k0;
                 if (i != i2) {
                     this.g0 = i2;
-                    adVar.setHint(xo6.a0(null, null, 2131754344, hea.a().a));
+                    adVar.setHint(uo6.a0(null, null, 2131754344, hda.a().a));
                 }
             }
             adVar.setVisibility(0);
@@ -133,19 +133,19 @@ public final class vv extends eld {
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
             this.A0 = ofFloat;
-            ofFloat.addUpdateListener(new zgd(this, (byte) 6));
-            this.A0.addListener(new kua((byte) 16, this, z));
-            this.A0.setInterpolator(m93.h);
+            ofFloat.addUpdateListener(new oed(this, (byte) 7));
+            this.A0.addListener(new kta((byte) 16, this, z));
+            this.A0.setInterpolator(k93.h);
             this.A0.setDuration(360L);
             this.A0.start();
-            cn.r(new xkd(this, (byte) 0));
-            xkd xkdVar = new xkd(this, (byte) 0);
+            cn.r(new ojd(this, (byte) 0));
+            ojd ojdVar = new ojd(this, (byte) 0);
             if (this.d0) {
                 j = 100;
             } else {
                 j = 0;
             }
-            cn.h3(xkdVar, j);
+            cn.h3(ojdVar, j);
         }
         ib ibVar = this.F0.m0;
         if (ibVar != null) {

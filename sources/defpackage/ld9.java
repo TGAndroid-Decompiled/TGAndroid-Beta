@@ -1,73 +1,99 @@
 package defpackage;
+public final class ld9 implements mxc {
+    public final byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public hj4 d;
+    public final l68 e;
 
-import j$.util.Objects;
-public final class ld9 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-
-    public ld9(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
+    public ld9(l68 l68Var, byte b) {
+        this.a = b;
+        this.e = l68Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final mxc b(String str) {
+        byte b = this.a;
+        l68 l68Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((jd9) l68Var).i(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((kzd) l68Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((a0e) l68Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((y9e) l68Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((cce) l68Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
-        if (!(obj instanceof ld9)) {
-            return false;
-        }
-        ld9 ld9Var = (ld9) obj;
-        if (Objects.equals(this.a, ld9Var.a) && Objects.equals(this.b, ld9Var.b) && Objects.equals(this.c, ld9Var.c) && Objects.equals(this.d, ld9Var.d) && Objects.equals(this.e, ld9Var.e)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+    @Override
+    public final mxc c(boolean z) {
+        byte b = this.a;
+        l68 l68Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((jd9) l68Var).c(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((kzd) l68Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((a0e) l68Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((y9e) l68Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((cce) l68Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
-        int i6 = (527 + i) * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        String str3 = this.c;
-        if (str3 != null) {
-            i3 = str3.hashCode();
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        String str4 = this.d;
-        if (str4 != null) {
-            i4 = str4.hashCode();
-        } else {
-            i4 = 0;
-        }
-        int i9 = (i8 + i4) * 31;
-        String str5 = this.e;
-        if (str5 != null) {
-            i5 = str5.hashCode();
-        }
-        return i9 + i5;
     }
 }

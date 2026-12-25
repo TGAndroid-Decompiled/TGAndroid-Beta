@@ -1,282 +1,389 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class vx8 implements fra, bb1 {
-    public final String a;
-    public final i45 b;
-    public final byte c;
-    public int d = -1;
-    public final String[] e;
-    public final List[] f;
-    public final boolean[] g;
-    public Map h;
-    public final mf6 i;
-    public final mf6 j;
-    public final mf6 k;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.Switch;
+public final class vx8 extends tn9 {
+    public final Context c;
+    public final xx8 d;
 
-    public vx8(String str, i45 i45Var, int i) {
-        this.a = str;
-        this.b = i45Var;
-        this.c = i;
-        String[] strArr = new String[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            strArr[i2] = "[UNINITIALIZED]";
-        }
-        this.e = strArr;
-        int i3 = this.c;
-        this.f = new List[i3];
-        this.g = new boolean[i3];
-        this.h = z94.a;
-        this.i = ngf.a(new a15(this) {
-            public final vx8 b;
+    public vx8(xx8 xx8Var, Context context) {
+        this.d = xx8Var;
+        this.c = context;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                boolean z;
-                boolean z2;
-                int i4;
-                byte b = r2;
-                vx8 vx8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return vx8Var.b.a();
-                    default:
-                        fra[] fraVarArr = (fra[]) vx8Var.j.getValue();
-                        fraVarArr.getClass();
-                        int hashCode = (vx8Var.a().hashCode() * 31) + Arrays.hashCode(fraVarArr);
-                        int f = vx8Var.f();
-                        int i5 = 1;
-                        while (true) {
-                            int i6 = 0;
-                            if (f > 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (z) {
-                                int i7 = f - 1;
-                                int i8 = i5 * 31;
-                                String a = vx8Var.i(vx8Var.f() - f).a();
-                                if (a != null) {
-                                    i6 = a.hashCode();
-                                }
-                                i5 = i8 + i6;
-                                f = i7;
-                            } else {
-                                int f2 = vx8Var.f();
-                                int i9 = 1;
-                                while (true) {
-                                    if (f2 > 0) {
-                                        z2 = true;
-                                    } else {
-                                        z2 = false;
-                                    }
-                                    if (z2) {
-                                        int i10 = f2 - 1;
-                                        int i11 = i9 * 31;
-                                        fnf e = vx8Var.i(vx8Var.f() - f2).e();
-                                        if (e != null) {
-                                            i4 = e.hashCode();
-                                        } else {
-                                            i4 = 0;
-                                        }
-                                        i9 = i11 + i4;
-                                        f2 = i10;
-                                    } else {
-                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
-                                    }
-                                }
-                            }
-                        }
+    @Override
+    public final boolean D(vo9 vo9Var) {
+        int i;
+        int b = vo9Var.b();
+        xx8 xx8Var = this.d;
+        if (b != xx8Var.m0 && b != xx8Var.y0 && b != xx8Var.z0) {
+            if (xx8Var.M && b >= (i = xx8Var.r0) && b < xx8Var.H + i) {
+                if (b - i < xx8Var.y) {
+                    return false;
                 }
+            } else if (b != xx8Var.s0 && b != xx8Var.v0 && b != xx8Var.w0 && (xx8Var.R != 0 || b != xx8Var.x0)) {
+                return false;
             }
-        });
-        this.j = ngf.a(new ux8(this));
-        this.k = ngf.a(new a15(this) {
-            public final vx8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                boolean z;
-                boolean z2;
-                int i4;
-                byte b = r2;
-                vx8 vx8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return vx8Var.b.a();
-                    default:
-                        fra[] fraVarArr = (fra[]) vx8Var.j.getValue();
-                        fraVarArr.getClass();
-                        int hashCode = (vx8Var.a().hashCode() * 31) + Arrays.hashCode(fraVarArr);
-                        int f = vx8Var.f();
-                        int i5 = 1;
-                        while (true) {
-                            int i6 = 0;
-                            if (f > 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (z) {
-                                int i7 = f - 1;
-                                int i8 = i5 * 31;
-                                String a = vx8Var.i(vx8Var.f() - f).a();
-                                if (a != null) {
-                                    i6 = a.hashCode();
-                                }
-                                i5 = i8 + i6;
-                                f = i7;
-                            } else {
-                                int f2 = vx8Var.f();
-                                int i9 = 1;
-                                while (true) {
-                                    if (f2 > 0) {
-                                        z2 = true;
-                                    } else {
-                                        z2 = false;
-                                    }
-                                    if (z2) {
-                                        int i10 = f2 - 1;
-                                        int i11 = i9 * 31;
-                                        fnf e = vx8Var.i(vx8Var.f() - f2).e();
-                                        if (e != null) {
-                                            i4 = e.hashCode();
-                                        } else {
-                                            i4 = 0;
-                                        }
-                                        i9 = i11 + i4;
-                                        f2 = i10;
-                                    } else {
-                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
-                                    }
-                                }
-                            }
-                        }
-                }
-            }
-        });
-    }
-
-    @Override
-    public final String a() {
-        return this.a;
-    }
-
-    @Override
-    public final Set b() {
-        return this.h.keySet();
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        Integer num = (Integer) this.h.get(str);
-        if (num != null) {
-            return num.intValue();
+            return true;
         }
-        return -3;
+        return !xx8Var.M;
     }
 
     @Override
-    public final fnf e() {
-        return txb.b;
+    public final int b() {
+        return this.d.B0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof vx8) {
-                fra fraVar = (fra) obj;
-                if (this.a.equals(fraVar.a()) && Arrays.equals((fra[]) this.j.getValue(), (fra[]) ((vx8) obj).j.getValue())) {
-                    int f = fraVar.f();
-                    byte b = this.c;
-                    if (b == f) {
-                        for (int i = 0; i < b; i++) {
-                            if (q46.a(i(i).a(), fraVar.i(i).a()) && q46.a(i(i).e(), fraVar.i(i).e())) {
-                            }
+    @Override
+    public final int d(int i) {
+        xx8 xx8Var = this.d;
+        if (i != xx8Var.l0 && i != xx8Var.q0 && i != xx8Var.u0) {
+            if (i == xx8Var.p0) {
+                return 1;
+            }
+            if (i != xx8Var.t0 && i != xx8Var.A0 && i != xx8Var.o0) {
+                if (i == xx8Var.s0) {
+                    return 3;
+                }
+                if (i == xx8Var.m0) {
+                    return 4;
+                }
+                if (i == xx8Var.n0) {
+                    return 7;
+                }
+                if (i != xx8Var.v0 && i != xx8Var.w0 && i != xx8Var.x0 && i != xx8Var.y0 && i != xx8Var.z0) {
+                    return 5;
+                }
+                return 6;
+            }
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(vo9 vo9Var, int i) {
+        int i2;
+        int i3;
+        float f;
+        int i4;
+        int i5;
+        xx8 xx8Var = this.d;
+        byte b = xx8Var.R;
+        boolean z = xx8Var.h0;
+        int i6 = vo9Var.f;
+        View view = vo9Var.a;
+        boolean z2 = true;
+        if (i6 != 0) {
+            boolean z3 = false;
+            if (i6 != 6) {
+                Context context = this.c;
+                if (i6 != 2) {
+                    if (i6 == 3) {
+                        w3c w3cVar = (w3c) view;
+                        w3cVar.g(-1, d7c.k6);
+                        Drawable drawable = context.getResources().getDrawable(2131232590);
+                        Drawable drawable2 = context.getResources().getDrawable(2131232591);
+                        int i7 = d7c.H6;
+                        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+                        f8c.x(w3cVar, drawable, i7, null, mode);
+                        f8c.x(w3cVar, drawable2, d7c.e7, null, mode);
+                        qr2 qr2Var = new qr2(drawable, drawable2);
+                        if (z) {
+                            i5 = 2131743515;
+                        } else {
+                            i5 = 2131754464;
                         }
-                        return true;
+                        w3cVar.p(uo6.M0(i5, null), qr2Var, false);
+                        return;
+                    }
+                    return;
+                }
+                m4c m4cVar = (m4c) view;
+                m4cVar.setFixedSize(0);
+                f8c.Z(m4cVar, context, 2131231239, d7c.V6);
+                if (i == xx8Var.o0) {
+                    m4cVar.setText(uo6.M0(2131754465, null));
+                    return;
+                } else if (i == xx8Var.A0) {
+                    m4cVar.setFixedSize(12);
+                    m4cVar.setText(null);
+                    return;
+                } else {
+                    int i8 = xx8Var.n - xx8Var.H;
+                    if (i8 <= 0) {
+                        if (z) {
+                            i4 = 2131743555;
+                        } else {
+                            i4 = 2131754462;
+                        }
+                        m4cVar.setText(uo6.M0(i4, null));
+                        return;
+                    } else if (z) {
+                        m4cVar.setText(uo6.H(',', "TodoNewTaskInfo", i8));
+                        return;
+                    } else {
+                        m4cVar.setText(uo6.a0("AddAnOptionInfo", null, 2131754463, uo6.G(i8, "Option", new Object[0])));
+                        return;
                     }
                 }
             }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int f() {
-        return this.c;
-    }
-
-    @Override
-    public final String g(int i) {
-        return this.e[i];
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return y94.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        List list = this.f[i];
-        if (list == null) {
-            return y94.a;
-        }
-        return list;
-    }
-
-    public final int hashCode() {
-        return ((Number) this.k.getValue()).intValue();
-    }
-
-    @Override
-    public final fra i(int i) {
-        return ((ia6[]) this.i.getValue())[i].d();
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final void j(String str, boolean z) {
-        int i = this.d + 1;
-        this.d = i;
-        String[] strArr = this.e;
-        strArr[i] = str;
-        this.g[i] = z;
-        this.f[i] = null;
-        if (i == this.c - 1) {
-            HashMap hashMap = new HashMap();
-            int length = strArr.length;
-            for (int i2 = 0; i2 < length; i2++) {
-                hashMap.put(strArr[i2], Integer.valueOf(i2));
+            a4c a4cVar = (a4c) view;
+            a4cVar.setEnabled(!xx8Var.M);
+            Switch checkBox = a4cVar.getCheckBox();
+            if (!xx8Var.M) {
+                f = 1.0f;
+            } else {
+                f = 0.6f;
             }
-            this.h = hashMap;
+            checkBox.setAlpha(f);
+            if (i == xx8Var.y0) {
+                a4cVar.f(uo6.M0(2131743540, null), xx8Var.L, true);
+                a4cVar.e(null, true);
+                return;
+            } else if (i == xx8Var.z0) {
+                a4cVar.f(uo6.M0(2131743539, null), xx8Var.N, false);
+                a4cVar.e(null, true);
+                return;
+            } else if (i == xx8Var.v0) {
+                String M0 = uo6.M0(2131746742, null);
+                boolean z4 = xx8Var.K;
+                if (xx8Var.w0 != -1 || xx8Var.x0 != -1) {
+                    z3 = true;
+                }
+                a4cVar.f(M0, z4, z3);
+                a4cVar.e(null, true);
+                return;
+            } else if (i == xx8Var.w0) {
+                String M02 = uo6.M0(2131746730, null);
+                boolean z5 = xx8Var.O;
+                if (xx8Var.x0 != -1) {
+                    z3 = true;
+                }
+                a4cVar.f(M02, z5, z3);
+                a4cVar.e(null, true);
+                return;
+            } else if (i == xx8Var.x0) {
+                a4cVar.f(uo6.M0(2131746728, null), xx8Var.P, false);
+                if (b != 0) {
+                    z2 = false;
+                }
+                a4cVar.e(null, z2);
+                return;
+            } else {
+                return;
+            }
+        }
+        tr5 tr5Var = (tr5) view;
+        if (i == xx8Var.l0) {
+            if (z) {
+                if (xx8Var.D0 != null) {
+                    i3 = 2131743521;
+                } else {
+                    i3 = 2131743501;
+                }
+            } else {
+                i3 = 2131746729;
+            }
+            tr5Var.setText(uo6.M0(i3, null));
+        } else if (i == xx8Var.q0) {
+            if (b == 1) {
+                tr5Var.setText(uo6.M0(2131746011, null));
+                return;
+            }
+            if (z) {
+                i2 = 2131743519;
+            } else {
+                i2 = 2131754199;
+            }
+            tr5Var.setText(uo6.M0(i2, null));
+        } else if (i == xx8Var.u0) {
+            tr5Var.setText(uo6.M0(2131745051, null));
         }
     }
 
-    public final String toString() {
-        return jq2.f(amf.a(0, this.c), ", ", this.a.concat("("), ")", new z1(this, (byte) 7), 24);
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        ux8 ux8Var;
+        xx8 xx8Var = this.d;
+        boolean z = xx8Var.g0;
+        if (i != 0) {
+            Context context = this.c;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            if (i != 6) {
+                                if (i != 7) {
+                                    ux8 ux8Var2 = new ux8(this, context, z ? 1 : 0, new tw6(xx8Var, (byte) 27));
+                                    f8c.h(d7c.X5, null, ux8Var2);
+                                    ux8Var2.d(new h10(this, ux8Var2, (byte) 9));
+                                    ux8Var2.setShowNextButton(true);
+                                    EditTextBoldCursor textView = ux8Var2.getTextView();
+                                    textView.setImeOptions(textView.getImeOptions() | 5);
+                                    textView.setOnEditorActionListener(new dh(this, ux8Var2, (byte) 3));
+                                    textView.setOnKeyListener(new y6(ux8Var2, (byte) 5));
+                                    ux8Var = ux8Var2;
+                                } else {
+                                    tx8 tx8Var = new tx8(this, context, z ? 1 : 0);
+                                    tx8Var.e();
+                                    f8c.h(d7c.X5, null, tx8Var);
+                                    tx8Var.d(new h10(this, tx8Var, (byte) 8));
+                                    ux8Var = tx8Var;
+                                }
+                            } else {
+                                View a4cVar = new a4c(context);
+                                f8c.h(d7c.X5, null, a4cVar);
+                                ux8Var = a4cVar;
+                            }
+                        } else {
+                            sx8 sx8Var = new sx8(this, context, z ? 1 : 0);
+                            sx8Var.e();
+                            f8c.h(d7c.X5, null, sx8Var);
+                            sx8Var.d(new h10(this, sx8Var, (byte) 7));
+                            ux8Var = sx8Var;
+                        }
+                    } else {
+                        View w3cVar = new w3c(context);
+                        f8c.h(d7c.X5, null, w3cVar);
+                        ux8Var = w3cVar;
+                    }
+                } else {
+                    ux8Var = new m4c(context);
+                }
+            } else {
+                ux8Var = new qua(context, (hd9) null);
+            }
+        } else {
+            View tr5Var = new tr5(this.c, d7c.F6, 21, 15, false, null);
+            f8c.h(d7c.X5, null, tr5Var);
+            ux8Var = tr5Var;
+        }
+        return jz6.h(ux8Var, ux8Var, -1, -2);
+    }
+
+    @Override
+    public final void y(vo9 vo9Var) {
+        boolean z;
+        int i;
+        int i2;
+        int i3;
+        xx8 xx8Var = this.d;
+        boolean z2 = xx8Var.h0;
+        int i4 = vo9Var.f;
+        View view = vo9Var.a;
+        float f = 0.6f;
+        CharSequence charSequence = "";
+        float f2 = 1.0f;
+        if (i4 == 4) {
+            ay8 ay8Var = (ay8) view;
+            ay8Var.setTag(1);
+            g10 g10Var = ay8Var.d;
+            CharSequence charSequence2 = xx8Var.I;
+            if (charSequence2 != null) {
+                charSequence = charSequence2;
+            }
+            if (z2) {
+                i3 = 2131743500;
+            } else {
+                i3 = 2131746012;
+            }
+            ay8Var.o(charSequence, uo6.M0(i3, null), false);
+            ay8Var.setTag(null);
+            ay8Var.setEnabled(!xx8Var.M);
+            g10Var.setEnabled(!xx8Var.M);
+            int i5 = d7c.A6;
+            if (!xx8Var.M) {
+                f = 1.0f;
+            }
+            f8c.Y(g10Var, f8c.K(f, i5), xx8Var.getResourceProvider());
+            xx8Var.B0(vo9Var.b(), view);
+        } else if (i4 == 5) {
+            int b = vo9Var.b();
+            ay8 ay8Var2 = (ay8) view;
+            ay8Var2.setTag(1);
+            g10 g10Var2 = ay8Var2.d;
+            int i6 = b - xx8Var.r0;
+            if (xx8Var.M && i6 < xx8Var.y) {
+                z = false;
+            } else {
+                z = true;
+            }
+            g10Var2.setEnabled(z);
+            int i7 = d7c.A6;
+            if (z) {
+                f = 1.0f;
+            }
+            f8c.Y(g10Var2, f8c.K(f, i7), xx8Var.getResourceProvider());
+            CharSequence charSequence3 = xx8Var.w[i6];
+            if (z2) {
+                i = 2131743502;
+            } else {
+                i = 2131747339;
+            }
+            ay8Var2.o(charSequence3, uo6.M0(i, null), true);
+            ay8Var2.setTag(null);
+            ImageView imageView = ay8Var2.f;
+            if (imageView != null) {
+                if (z) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                imageView.setVisibility(i2);
+            }
+            ImageView imageView2 = ay8Var2.h;
+            if (imageView2 != null) {
+                if (!z) {
+                    f2 = 0.45f;
+                }
+                imageView2.setAlpha(f2);
+            }
+            if (!xx8Var.j0 && xx8Var.k0 == b) {
+                EditTextBoldCursor textView = ay8Var2.getTextView();
+                textView.requestFocus();
+                cn.I3(textView);
+                xx8Var.j0 = false;
+                xx8Var.k0 = -1;
+            }
+            xx8Var.B0(b, view);
+        } else if (i4 == 7) {
+            ay8 ay8Var3 = (ay8) view;
+            ay8Var3.setTag(1);
+            CharSequence charSequence4 = xx8Var.J;
+            if (charSequence4 != null) {
+                charSequence = charSequence4;
+            }
+            ay8Var3.o(charSequence, uo6.M0(2131754467, null), false);
+            ay8Var3.setTag(null);
+            xx8Var.B0(vo9Var.b(), view);
+        }
+    }
+
+    @Override
+    public final void z(vo9 vo9Var) {
+        int i = vo9Var.f;
+        if (i == 4 || i == 5) {
+            EditTextBoldCursor textView = ((ay8) vo9Var.a).getTextView();
+            if (textView.isFocused()) {
+                xx8 xx8Var = this.d;
+                if (xx8Var.g0) {
+                    cyb cybVar = xx8Var.U;
+                    if (cybVar != null) {
+                        cybVar.f();
+                    }
+                    xx8Var.t0(true);
+                }
+                xx8Var.f0 = null;
+                textView.clearFocus();
+                cn.x1(textView);
+            }
+        }
     }
 }

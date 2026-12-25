@@ -1,43 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-public final class kk5 extends TextView {
-    public final RectF a;
-    public final Paint b;
+import android.view.TextureView;
+public final class kk5 implements zt8 {
+    public final ul5 a;
 
-    public kk5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
+    public kk5(ul5 ul5Var) {
+        this.a = ul5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.b);
-        super.dispatchDraw(canvas);
+    public final TextureView J() {
+        return null;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), paint);
-        super.onDraw(canvas);
+    public final void Y(qh7 qh7Var) {
+        this.a.b.invalidate();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public final void t(qh7 qh7Var) {
+        ul5 ul5Var = this.a;
+        ul5Var.I1.P0(true);
+        ul5Var.U3.f.q0(cn.M(13.0f), cn.M(13.0f), 0, 0);
+        ul5Var.b.invalidate();
     }
 }

@@ -1,54 +1,51 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class vz0 implements Runnable {
+import android.animation.ValueAnimator;
+public final class vz0 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final i01 b;
+    public final h01 b;
 
-    public vz0(i01 i01Var, byte b) {
+    public vz0(h01 h01Var, byte b) {
         this.a = b;
-        this.b = i01Var;
+        this.b = h01Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        i01 i01Var = this.b;
+        h01 h01Var = this.b;
         switch (b) {
             case 0:
-                zz0 zz0Var = i01Var.c;
-                cn.F2(zz0Var);
-                i01Var.i1.getLayoutContainer().addView(zz0Var);
+                h01Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yz0 yz0Var = h01Var.c;
+                if (yz0Var != null) {
+                    yz0Var.invalidate();
+                    return;
+                }
                 return;
             case 1:
-                i01Var.dismiss();
+                h01Var.b0();
                 return;
             case 2:
-                try {
-                    i01Var.D();
-                    return;
-                } catch (Exception e) {
-                    tk4.g(e, true);
+                h01Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yz0 yz0Var2 = h01Var.c;
+                if (yz0Var2 != null) {
+                    yz0Var2.invalidate();
                     return;
                 }
+                return;
             case 3:
-                i01Var.dismiss();
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    return;
-                }
+                h01Var.b0();
                 return;
             case 4:
-                i01Var.dismiss();
-                j38.f(hwc.w0).k(193, new Object[0]);
-                cn.h3(new hz6((byte) 17), 220L);
+                h01Var.b0();
+                return;
+            case 5:
+                h01Var.b0();
                 return;
             default:
-                i01Var.e0 = true;
-                i01Var.f0 = true;
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                h01Var.s0(h01Var.a0.intValue(), intValue, intValue);
                 return;
         }
     }

@@ -1,59 +1,54 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class hsf extends AbstractList implements sjf, RandomAccess {
-    public final djf a;
-
-    public hsf(djf djfVar) {
-        this.a = djfVar;
+public abstract class hsf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                to6.k(bxb.i(i2, "negative size: "));
+                return;
+            }
+            a = jsf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = jsf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final Object e(int i) {
-        return this.a.b.get(i);
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        fv3.g(d(i, i2, "index"));
     }
 
-    @Override
-    public final void f(gbf gbfVar) {
-        throw new UnsupportedOperationException();
+    public static void c(int i, int i2, int i3) {
+        String d;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                d = jsf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                d = d(i2, i3, "end index");
+            }
+        } else {
+            d = d(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(d);
     }
 
-    @Override
-    public final Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        w4e w4eVar = new w4e((byte) 3);
-        w4eVar.b = this.a.iterator();
-        return w4eVar;
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        vre vreVar = new vre((byte) 1);
-        vreVar.b = this.a.listIterator(i);
-        return vreVar;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final sjf zze() {
-        return this;
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return jsf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return jsf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        to6.k(bxb.i(i2, "negative size: "));
+        return null;
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class p0e extends yrd implements a1e {
+public abstract class p0e extends oqd implements y0e {
+    public static final int b = 0;
 }

@@ -1,58 +1,17 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class xw5 implements zw5 {
-    public IBinder a;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+public final class xw5 extends ActionBarLayout {
+    public final wg0 C1;
 
-    @Override
-    public final void C(vw5 vw5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            obtain.writeStrongInterface(vw5Var);
-            this.a.transact(4, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public xw5(Activity activity, wg0 wg0Var) {
+        super(activity, false);
+        this.C1 = wg0Var;
     }
 
     @Override
-    public final void F(vw5 vw5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            obtain.writeStrongInterface(vw5Var);
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    @Override
-    public final PlaybackStateCompat h() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            this.a.transact(28, obtain, obtain2, 0);
-            obtain2.readException();
-            return (PlaybackStateCompat) udf.a(obtain2, PlaybackStateCompat.CREATOR);
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public final h01 getBottomSheet() {
+        return ((h01[]) this.C1.b)[0];
     }
 }

@@ -1,25 +1,57 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class cpd {
-    public static final ExecutorService a = Executors.newFixedThreadPool(4, new q50((byte) 11));
-    public static File b;
+import android.view.WindowInsets;
+public class cpd extends bpd {
+    public x26 o;
+    public x26 p;
+    public x26 q;
 
-    public static String a(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        byte[] bArr = new byte[16384];
-        while (true) {
-            int read = inputStream.read(bArr);
-            if (read != -1) {
-                byteArrayOutputStream.write(bArr, 0, read);
-            } else {
-                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
-            }
+    public cpd(ipd ipdVar, WindowInsets windowInsets) {
+        super(ipdVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
+    }
+
+    @Override
+    public x26 h() {
+        x26 x26Var = this.p;
+        if (x26Var == null) {
+            x26 c = x26.c(this.c.getMandatorySystemGestureInsets());
+            this.p = c;
+            return c;
         }
+        return x26Var;
+    }
+
+    @Override
+    public x26 j() {
+        x26 x26Var = this.o;
+        if (x26Var == null) {
+            x26 c = x26.c(this.c.getSystemGestureInsets());
+            this.o = c;
+            return c;
+        }
+        return x26Var;
+    }
+
+    @Override
+    public x26 l() {
+        x26 x26Var = this.q;
+        if (x26Var == null) {
+            x26 c = x26.c(this.c.getTappableElementInsets());
+            this.q = c;
+            return c;
+        }
+        return x26Var;
+    }
+
+    @Override
+    public ipd m(int i, int i2, int i3, int i4) {
+        return ipd.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override
+    public void s(x26 x26Var) {
     }
 }

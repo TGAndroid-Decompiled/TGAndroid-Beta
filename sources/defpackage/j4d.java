@@ -1,13 +1,13 @@
 package defpackage;
+public final class j4d extends rh3 {
+    public final n4d F;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class j4d {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
+    public j4d(n4d n4dVar) {
+        this.F = n4dVar;
     }
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    @Override
+    public final void P(vo9 vo9Var) {
+        this.F.invalidate();
     }
 }

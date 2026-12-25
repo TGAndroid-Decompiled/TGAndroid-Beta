@@ -1,48 +1,42 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class d8g extends c4 {
-    public static final Parcelable.Creator<d8g> CREATOR = new psf((byte) 28);
-    public final float[] a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int h;
-
-    public d8g(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
-        this.a = fArr;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.h = i5;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class d8g extends vb5 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        if (queryLocalInterface instanceof r3f) {
+            return (r3f) queryLocalInterface;
+        }
+        return new r3f(iBinder);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        float[] fArr = this.a;
-        if (fArr != null) {
-            int r2 = umf.r(parcel, 1);
-            parcel.writeFloatArray(fArr);
-            umf.s(parcel, r2);
-        }
-        umf.k(parcel, 2, this.b, i);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        umf.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        umf.q(parcel, 6, 4);
-        parcel.writeInt(this.f);
-        umf.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        umf.s(parcel, r);
+    public final ng4[] f() {
+        return s5e.b;
+    }
+
+    @Override
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

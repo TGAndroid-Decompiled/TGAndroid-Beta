@@ -1,72 +1,51 @@
 package defpackage;
-public abstract class an6 {
-    public final b78 a;
-    public boolean b;
-    public int c = -1;
-    public final px7 d;
+public final class an6 implements Runnable {
+    public final byte a;
+    public final cn6 b;
 
-    public an6(px7 px7Var, b78 b78Var) {
-        this.d = px7Var;
-        this.a = b78Var;
+    public an6(cn6 cn6Var, byte b) {
+        this.a = b;
+        this.b = cn6Var;
     }
 
-    public final void a(boolean z) {
-        int i;
-        boolean z2;
-        boolean z3;
-        if (z != this.b) {
-            this.b = z;
-            if (z) {
-                i = 1;
-            } else {
-                i = -1;
-            }
-            px7 px7Var = this.d;
-            int i2 = px7Var.c;
-            px7Var.c = i + i2;
-            if (!px7Var.d) {
-                px7Var.d = true;
-                while (true) {
-                    try {
-                        int i3 = px7Var.c;
-                        if (i2 == i3) {
-                            break;
-                        }
-                        if (i2 == 0 && i3 > 0) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        if (i2 > 0 && i3 == 0) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        if (z2) {
-                            px7Var.e();
-                        } else if (z3) {
-                            px7Var.f();
-                        }
-                        i2 = i3;
-                    } finally {
-                        px7Var.d = false;
-                    }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        cn6 cn6Var = this.b;
+        switch (b) {
+            case 0:
+                cn6Var.u();
+                v28.f(cn6Var.e).k(178, Long.valueOf(cn6Var.s.id));
+                cn6Var.E(true);
+                return;
+            case 1:
+                cn6Var.A();
+                return;
+            case 2:
+                cn6Var.B();
+                return;
+            case 3:
+                v28.f(cn6Var.e).k(178, Long.valueOf(cn6Var.j()));
+                return;
+            case 4:
+            case 7:
+                cn6Var.G();
+                return;
+            case 5:
+                cn6Var.B();
+                return;
+            case 6:
+                if (!cn6Var.w) {
+                    cn6Var.x();
+                    return;
                 }
-            }
-            if (this.b) {
-                px7Var.c(this);
-            }
+                return;
+            case 8:
+                cn6Var.A();
+                return;
+            default:
+                cn6Var.f();
+                return;
         }
-    }
-
-    public boolean d(ng6 ng6Var) {
-        return false;
-    }
-
-    public boolean e() {
-        return true;
-    }
-
-    public void c() {
     }
 }

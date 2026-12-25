@@ -1,36 +1,77 @@
 package defpackage;
+public final class g16 extends j16 {
+    public final byte d;
+    public final h16 e;
 
-import j$.util.Objects;
-import java.util.Map;
-public final class g16 extends fvc {
-    public final fvc b;
-    public Object c;
-    public fvc d;
-
-    public g16(c16 c16Var) {
-        super((byte) 0);
-        this.b = c16Var.e.entrySet().n();
-        this.c = null;
-        this.d = q76.e;
+    public g16(h16 h16Var, byte b) {
+        this.d = b;
+        this.e = h16Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.d.hasNext() && !this.b.hasNext()) {
-            return false;
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        h16 h16Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof g68) {
+                    g68 g68Var = (g68) obj;
+                    if (g68Var.a() > 0) {
+                        if (((fq9) h16Var).e.b(g68Var.a) == g68Var.a()) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return ((fq9) h16Var).contains(obj);
         }
-        return true;
     }
 
     @Override
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((w06) entry.getValue()).n();
+    public final int g(int i, Object[] objArr) {
+        return c().g(i, objArr);
+    }
+
+    @Override
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
         }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new x06(obj, this.d.next());
+    }
+
+    @Override
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override
+    public final wtc iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override
+    public final x06 r() {
+        return new x16(this);
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.d;
+        h16 h16Var = this.e;
+        switch (b) {
+            case 0:
+                return h16Var.o().size();
+            default:
+                return ((fq9) h16Var).e.c;
+        }
     }
 }

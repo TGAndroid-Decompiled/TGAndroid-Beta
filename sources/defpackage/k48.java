@@ -1,51 +1,19 @@
 package defpackage;
+public final class k48 implements Runnable {
+    public final byte a;
+    public final t48 b;
+    public final long c;
+    public final int d;
 
-import android.app.Notification;
-import android.os.Parcel;
-public final class k48 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
-
-    public k48(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
+    public k48(t48 t48Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = t48Var;
+        this.c = j;
+        this.d = i;
     }
 
-    public final void a(kx5 kx5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        ix5 ix5Var = (ix5) kx5Var;
-        ix5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(kx5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            ix5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return y50.k(sb, this.c, "]");
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k48.run():void");
     }
 }

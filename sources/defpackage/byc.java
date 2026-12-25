@@ -1,268 +1,254 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.ClipboardManager;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.utils.twidget.z;
-public final class byc implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
+public final class byc {
+    public static final Matrix p = new Matrix();
+    private final Path a;
+    private final Path b;
+    public final Matrix c;
+    public Paint d;
+    public Paint e;
+    public PathMeasure f;
+    public final yxc g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public int l;
+    public String m;
+    public Boolean n;
+    public final ru o;
 
-    public byc(int i, kyc[] kycVarArr) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = kycVarArr;
-    }
-
-    @Override
-    public final void run() {
-        hbd hbdVar;
-        CharSequence text;
-        byte b = this.a;
-        int i = -1;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                Utilities.u(i2 + 1, (kyc[]) obj);
-                return;
-            case 1:
-                ((y5d) obj).w.E0(i2);
-                return;
-            case 2:
-                r7d r7dVar = (r7d) obj;
-                r7dVar.J.setSignalBarCount(i2);
-                gad gadVar = r7dVar.w;
-                if (i2 <= 1) {
-                    if (gadVar.c0 != 3) {
-                        gadVar.c0 = 3;
-                        ValueAnimator ofInt = ValueAnimator.ofInt(gadVar.L, 255);
-                        gadVar.S = ofInt;
-                        ofInt.addUpdateListener(new ead(gadVar, (byte) 2));
-                        gadVar.S.setDuration(500L);
-                        gadVar.S.start();
-                    }
-                    r7dVar.J.c(true);
-                    return;
-                }
-                if (gadVar.c0 != 2) {
-                    gadVar.c0 = 2;
-                    gadVar.c();
-                    ValueAnimator valueAnimator = gadVar.S;
-                    if (valueAnimator != null) {
-                        valueAnimator.removeAllUpdateListeners();
-                        gadVar.S.cancel();
-                    }
-                    ValueAnimator ofInt2 = ValueAnimator.ofInt(gadVar.L, 0);
-                    gadVar.S = ofInt2;
-                    ofInt2.addUpdateListener(new ead(gadVar, (byte) 0));
-                    gadVar.S.setDuration(500L);
-                    gadVar.S.start();
-                }
-                r7dVar.J.c(false);
-                return;
-            case 3:
-                hbd hbdVar2 = (hbd) obj;
-                ebd ebdVar = hbdVar2.a;
-                if (hbdVar2.v0) {
-                    if (i2 == 0) {
-                        String trim = ebdVar.n.trim();
-                        if (!trim.isEmpty()) {
-                            tk4.b("VoiceLive: Edit: " + trim.length() + " chars → field");
-                            c cVar = ebdVar.b;
-                            ebdVar.j("edit", true);
-                            ChatActivityEnterView chatActivityEnterView = cVar.a;
-                            float f = ChatActivityEnterView.s9;
-                            chatActivityEnterView.p3(trim, null);
-                            return;
-                        }
-                        return;
-                    } else if (i2 == 1) {
-                        String trim2 = ebdVar.n.trim();
-                        if (!trim2.isEmpty()) {
-                            tk4.b("VoiceLive: Send: " + trim2.length() + " chars as text");
-                            c cVar2 = ebdVar.b;
-                            ebdVar.j("send", true);
-                            ChatActivityEnterView chatActivityEnterView2 = cVar2.a;
-                            float f2 = ChatActivityEnterView.s9;
-                            chatActivityEnterView2.p3(trim2, new my1(chatActivityEnterView2, (byte) 24));
-                            return;
-                        }
-                        return;
-                    } else if (i2 == 3) {
-                        if (ebdVar.c == 3 && ebdVar.h != null && ebdVar.N != null) {
-                            tk4.b("VoiceLive: review: back to the text before the style");
-                            ebdVar.n = ebdVar.N;
-                            ebdVar.N = null;
-                            ebdVar.h.setStyleIcon(null);
-                            ebdVar.h.setStyleLabel(null);
-                            ebdVar.h.r(ebdVar.n);
-                            return;
-                        }
-                        return;
-                    } else if (i2 == 4) {
-                        if (ebdVar.h != null && ebdVar.c == 2) {
-                            String[] c0 = DictationAsr.c0();
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(xo6.M0(2131744786, null));
-                            boolean M = DictationAsr.M();
-                            if (M) {
-                                i = 0;
-                            }
-                            int i3 = i;
-                            for (int i4 = 0; i4 < c0.length; i4++) {
-                                arrayList.add(ut3.t(c0[i4]));
-                                if (!M && i3 < 0 && DictationAsr.Q(c0[i4])) {
-                                    i3 = i4 + 1;
-                                }
-                            }
-                            yad yadVar = new yad(ebdVar, c0, (byte) 1);
-                            c cVar3 = ebdVar.b;
-                            hbd hbdVar3 = ebdVar.h;
-                            ArrayList z = ebd.z(c0, M, yadVar);
-                            ChatActivityEnterView chatActivityEnterView3 = cVar3.a;
-                            if (chatActivityEnterView3.H3 != null) {
-                                RectF rectF = new RectF();
-                                rectF.set(hbdVar3.W);
-                                if (!rectF.isEmpty()) {
-                                    fbd fbdVar = new fbd(hbdVar3, hbdVar3.getContext(), (byte) 0);
-                                    FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams((int) rectF.width(), (int) rectF.height());
-                                    layoutParams.gravity = 51;
-                                    layoutParams.leftMargin = (int) (rectF.left + hbdVar3.getLeft());
-                                    layoutParams.topMargin = (int) (rectF.top + hbdVar3.getTop());
-                                    fbdVar.setAlpha(0.0f);
-                                    chatActivityEnterView3.e2.addView(fbdVar, layoutParams);
-                                    fbdVar.post(new rv(cVar3, fbdVar, new qb5(hbdVar3), arrayList, z, i3, yadVar));
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    } else if (i2 == 5) {
-                        c cVar4 = ebdVar.b;
-                        if (ebdVar.c == 2) {
-                            cVar4.e();
-                            yx1 yx1Var = cVar4.a.H3;
-                            if (yx1Var != null) {
-                                yx1Var.presentFragment(new g8b());
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    } else {
-                        RectF rectF2 = hbdVar2.l1;
-                        float f3 = rectF2.left;
-                        float f4 = rectF2.top;
-                        float f5 = hbdVar2.p1;
-                        new RectF(f3, f4 + f5, rectF2.right, rectF2.bottom + f5);
-                        if (!ebdVar.n.trim().isEmpty() && (hbdVar = ebdVar.h) != null) {
-                            c cVar5 = ebdVar.b;
-                            xad xadVar = new xad(ebdVar, (byte) 1);
-                            ChatActivityEnterView chatActivityEnterView4 = cVar5.a;
-                            if (chatActivityEnterView4.H3 != null) {
-                                RectF rectF3 = new RectF();
-                                hbdVar.l(rectF3);
-                                fbd fbdVar2 = new fbd(hbdVar, hbdVar.getContext(), (byte) 1);
-                                FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams((int) rectF3.width(), (int) rectF3.height());
-                                layoutParams2.gravity = 51;
-                                layoutParams2.leftMargin = (int) (rectF3.left + hbdVar.getLeft());
-                                layoutParams2.topMargin = (int) (rectF3.top + hbdVar.getTop());
-                                fbdVar2.setAlpha(0.0f);
-                                chatActivityEnterView4.e2.addView(fbdVar2, layoutParams2);
-                                fbdVar2.post(new fo7(cVar5, fbdVar2, new n4a(hbdVar, (byte) 20), xadVar, hbdVar, (byte) 21));
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                }
-                return;
-            case 4:
-                ked kedVar = (ked) obj;
-                cn.g3(new fec(kedVar, i2, ked.k(kedVar.R, i2), (byte) 7));
-                return;
-            case 5:
-                ofd ofdVar = (ofd) obj;
-                if (ofdVar.r && !ofdVar.y && i2 == ofdVar.o0) {
-                    ofdVar.postDelayed(ofdVar.p0, 500L);
-                    return;
-                }
-                return;
-            case 6:
-                pgd pgdVar = (pgd) obj;
-                ArrayList arrayList2 = pgdVar.w;
-                try {
-                    ClipboardManager clipboardManager = (ClipboardManager) pgdVar.getParentActivity().getSystemService("clipboard");
-                    if (clipboardManager != null && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() != 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                        String[] split = text.toString().trim().toLowerCase().split("\\s+");
-                        for (int i5 = 0; i2 < arrayList2.size() && i5 < split.length; i5++) {
-                            ((wid) arrayList2.get(i2)).setText(split[i5]);
-                            i2++;
-                        }
-                        pgdVar.k0();
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 7:
-                cid cidVar = (cid) obj;
-                if (!cidVar.r && i2 == cidVar.N) {
-                    cidVar.P = false;
-                    cidVar.a.j3.O(true);
-                    return;
-                }
-                return;
-            case 8:
-                kmd kmdVar = (kmd) obj;
-                m2d m2dVar = kmdVar.a;
-                if (i2 == -1) {
-                    if (m2dVar.c0()) {
-                        m2dVar.f0();
-                        kmdVar.n();
-                    }
-                    kmdVar.N = false;
-                    return;
-                } else if (i2 == 1) {
-                    if (kmdVar.O) {
-                        kmdVar.O = false;
-                        m2dVar.g0();
-                        return;
-                    }
-                    return;
-                } else if (i2 != -3 && i2 == -2 && m2dVar.c0()) {
-                    kmdVar.O = true;
-                    m2dVar.f0();
-                    kmdVar.n();
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                try {
-                    ((z) obj).h(i2);
-                    return;
-                } catch (Exception unused2) {
-                    return;
-                }
+    public byc(byc bycVar) {
+        this.c = new Matrix();
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = 0.0f;
+        this.l = 255;
+        this.m = null;
+        this.n = null;
+        ?? f4bVar = new f4b(0);
+        this.o = f4bVar;
+        this.g = new yxc(bycVar.g, f4bVar);
+        this.a = new Path(bycVar.a);
+        this.b = new Path(bycVar.b);
+        this.h = bycVar.h;
+        this.i = bycVar.i;
+        this.j = bycVar.j;
+        this.k = bycVar.k;
+        this.l = bycVar.l;
+        this.m = bycVar.m;
+        String str = bycVar.m;
+        if (str != null) {
+            f4bVar.put(str, this);
         }
+        this.n = bycVar.n;
     }
 
-    public byc(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public final void a(yxc yxcVar, Matrix matrix, Canvas canvas, int i, int i2) {
+        int i3;
+        float f;
+        int i4;
+        Path.FillType fillType;
+        Path.FillType fillType2;
+        Matrix matrix2 = yxcVar.a;
+        ArrayList arrayList = yxcVar.b;
+        matrix2.set(matrix);
+        Matrix matrix3 = yxcVar.a;
+        matrix3.preConcat(yxcVar.j);
+        canvas.save();
+        char c = 0;
+        int i5 = 0;
+        while (i5 < arrayList.size()) {
+            zxc zxcVar = (zxc) arrayList.get(i5);
+            if (zxcVar instanceof yxc) {
+                a((yxc) zxcVar, matrix3, canvas, i, i2);
+            } else if (zxcVar instanceof ayc) {
+                ayc aycVar = (ayc) zxcVar;
+                float f2 = i / this.j;
+                float f3 = i2 / this.k;
+                float min = Math.min(f2, f3);
+                Matrix matrix4 = this.c;
+                matrix4.set(matrix3);
+                matrix4.postScale(f2, f3);
+                float[] fArr = {0.0f, 1.0f, 1.0f, 0.0f};
+                matrix3.mapVectors(fArr);
+                boolean z = c;
+                i3 = i5;
+                float f4 = (fArr[z ? 1 : 0] * fArr[3]) - (fArr[1] * fArr[2]);
+                float max = Math.max((float) Math.hypot(fArr[c], fArr[1]), (float) Math.hypot(fArr[2], fArr[3]));
+                if (max > 0.0f) {
+                    f = Math.abs(f4) / max;
+                } else {
+                    f = 0.0f;
+                }
+                if (f != 0.0f) {
+                    Path path = this.a;
+                    path.reset();
+                    mh8[] mh8VarArr = aycVar.a;
+                    if (mh8VarArr != null) {
+                        xif.f(mh8VarArr, path);
+                    }
+                    Path path2 = this.a;
+                    this.b.reset();
+                    if (aycVar instanceof wxc) {
+                        Path path3 = this.b;
+                        if (aycVar.c == 0) {
+                            fillType2 = Path.FillType.WINDING;
+                        } else {
+                            fillType2 = Path.FillType.EVEN_ODD;
+                        }
+                        path3.setFillType(fillType2);
+                        this.b.addPath(path2, matrix4);
+                        canvas.clipPath(this.b);
+                    } else {
+                        xxc xxcVar = (xxc) aycVar;
+                        float f5 = xxcVar.i;
+                        if (f5 != 0.0f || xxcVar.j != 1.0f) {
+                            float f6 = xxcVar.k;
+                            float f7 = (f5 + f6) % 1.0f;
+                            float f8 = (xxcVar.j + f6) % 1.0f;
+                            PathMeasure pathMeasure = this.f;
+                            PathMeasure pathMeasure2 = pathMeasure;
+                            if (pathMeasure == null) {
+                                PathMeasure pathMeasure3 = new PathMeasure();
+                                this.f = pathMeasure3;
+                                pathMeasure2 = pathMeasure3;
+                            }
+                            pathMeasure2.setPath(this.a, z);
+                            float length = this.f.getLength();
+                            float f9 = f7 * length;
+                            float f10 = f8 * length;
+                            path2.reset();
+                            int i6 = (f9 > f10 ? 1 : (f9 == f10 ? 0 : -1));
+                            PathMeasure pathMeasure4 = this.f;
+                            if (i6 > 0) {
+                                pathMeasure4.getSegment(f9, length, path2, true);
+                                this.f.getSegment(0.0f, f10, path2, true);
+                            } else {
+                                pathMeasure4.getSegment(f9, f10, path2, true);
+                            }
+                            path2.rLineTo(0.0f, 0.0f);
+                        }
+                        this.b.addPath(path2, matrix4);
+                        lr lrVar = xxcVar.f;
+                        if (((Shader) lrVar.c) != null || lrVar.b != 0) {
+                            if (this.e == null) {
+                                Paint paint = new Paint(1);
+                                this.e = paint;
+                                paint.setStyle(Paint.Style.FILL);
+                            }
+                            Paint paint2 = this.e;
+                            Shader shader = (Shader) lrVar.c;
+                            if (shader != null) {
+                                shader.setLocalMatrix(matrix4);
+                                paint2.setShader(shader);
+                                paint2.setAlpha(Math.round(xxcVar.h * 255.0f));
+                                i4 = 16777215;
+                            } else {
+                                paint2.setShader(null);
+                                paint2.setAlpha(255);
+                                int i7 = lrVar.b;
+                                float f11 = xxcVar.h;
+                                PorterDuff.Mode mode = eyc.w;
+                                i4 = 16777215;
+                                paint2.setColor((i7 & 16777215) | (((int) (Color.alpha(i7) * f11)) << 24));
+                            }
+                            paint2.setColorFilter(null);
+                            Path path4 = this.b;
+                            if (xxcVar.c == 0) {
+                                fillType = Path.FillType.WINDING;
+                            } else {
+                                fillType = Path.FillType.EVEN_ODD;
+                            }
+                            path4.setFillType(fillType);
+                            canvas.drawPath(this.b, paint2);
+                        } else {
+                            i4 = 16777215;
+                        }
+                        lr lrVar2 = xxcVar.d;
+                        if (((Shader) lrVar2.c) != null || lrVar2.b != 0) {
+                            if (this.d == null) {
+                                Paint paint3 = new Paint(1);
+                                this.d = paint3;
+                                paint3.setStyle(Paint.Style.STROKE);
+                            }
+                            Paint paint4 = this.d;
+                            Paint.Join join = xxcVar.m;
+                            if (join != null) {
+                                paint4.setStrokeJoin(join);
+                            }
+                            Paint.Cap cap = xxcVar.l;
+                            if (cap != null) {
+                                paint4.setStrokeCap(cap);
+                            }
+                            paint4.setStrokeMiter(xxcVar.n);
+                            Shader shader2 = (Shader) lrVar2.c;
+                            if (shader2 != null) {
+                                shader2.setLocalMatrix(matrix4);
+                                paint4.setShader(shader2);
+                                paint4.setAlpha(Math.round(xxcVar.g * 255.0f));
+                            } else {
+                                paint4.setShader(null);
+                                paint4.setAlpha(255);
+                                int i8 = lrVar2.b;
+                                float f12 = xxcVar.g;
+                                PorterDuff.Mode mode2 = eyc.w;
+                                paint4.setColor((i8 & i4) | (((int) (Color.alpha(i8) * f12)) << 24));
+                            }
+                            paint4.setColorFilter(null);
+                            paint4.setStrokeWidth(xxcVar.e * min * f);
+                            canvas.drawPath(this.b, paint4);
+                        }
+                    }
+                }
+                i5 = i3 + 1;
+                c = 0;
+            }
+            i3 = i5;
+            i5 = i3 + 1;
+            c = 0;
+        }
+        canvas.restore();
+    }
+
+    public float getAlpha() {
+        return getRootAlpha() / 255.0f;
+    }
+
+    public int getRootAlpha() {
+        return this.l;
+    }
+
+    public void setAlpha(float f) {
+        setRootAlpha((int) (f * 255.0f));
+    }
+
+    public void setRootAlpha(int i) {
+        this.l = i;
+    }
+
+    public byc() {
+        this.c = new Matrix();
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = 0.0f;
+        this.l = 255;
+        this.m = null;
+        this.n = null;
+        this.o = new f4b(0);
+        this.g = new yxc();
+        this.a = new Path();
+        this.b = new Path();
     }
 }

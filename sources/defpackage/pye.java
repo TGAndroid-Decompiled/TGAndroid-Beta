@@ -1,13 +1,17 @@
 package defpackage;
-public final class pye {
-    public final Throwable a;
+public final class pye implements k68 {
+    public static final pye a = new Object();
 
     static {
-        new pye(new i2("Failure occurred while trying to finish a future.", (byte) 3));
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
-    public pye(Throwable th) {
-        boolean z = mxf.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

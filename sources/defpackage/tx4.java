@@ -1,168 +1,58 @@
 package defpackage;
-public final class tx4 implements cx8 {
-    public final cx8 a;
+public abstract class tx4 extends lbc {
+    public final lbc e;
 
-    public tx4(px8 px8Var, cx8 cx8Var) {
-        this.a = cx8Var;
+    public tx4(lbc lbcVar) {
+        this.e = lbcVar;
     }
 
     @Override
-    public final void A(cnc cncVar) {
-        this.a.A(cncVar);
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
     @Override
-    public final void B(int i, dx8 dx8Var, dx8 dx8Var2) {
-        this.a.B(i, dx8Var, dx8Var2);
+    public int b(Object obj) {
+        return this.e.b(obj);
     }
 
     @Override
-    public final void C(a77 a77Var) {
-        this.a.C(a77Var);
+    public final int c(boolean z) {
+        return this.e.c(z);
     }
 
     @Override
-    public final void D(a77 a77Var) {
-        this.a.D(a77Var);
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
     }
 
     @Override
-    public final void E(wcc wccVar, int i) {
-        this.a.E(wccVar, i);
+    public ibc f(int i, ibc ibcVar, boolean z) {
+        return this.e.f(i, ibcVar, z);
     }
 
     @Override
-    public final void F(jd4 jd4Var) {
-        this.a.F(jd4Var);
+    public final int h() {
+        return this.e.h();
     }
 
     @Override
-    public final void G(jd4 jd4Var) {
-        this.a.G(jd4Var);
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
     }
 
     @Override
-    public final void H(zq9 zq9Var) {
-        this.a.H(zq9Var);
+    public Object l(int i) {
+        return this.e.l(i);
     }
 
     @Override
-    public final void I(int i, boolean z) {
-        this.a.I(i, z);
+    public kbc m(int i, kbc kbcVar, long j) {
+        return this.e.m(i, kbcVar, j);
     }
 
     @Override
-    public final void K(ow8 ow8Var) {
-        this.a.K(ow8Var);
-    }
-
-    @Override
-    public final void L(ax8 ax8Var) {
-        this.a.L(ax8Var);
-    }
-
-    @Override
-    public final void M(qt7 qt7Var) {
-        this.a.M(qt7Var);
-    }
-
-    @Override
-    public final void N(int i, int i2) {
-        this.a.N(i, i2);
-    }
-
-    @Override
-    public final void P(boolean z) {
-        this.a.P(z);
-    }
-
-    @Override
-    public final void b(l3d l3dVar) {
-        this.a.b(l3dVar);
-    }
-
-    @Override
-    public final void c(int i) {
-        this.a.c(i);
-    }
-
-    @Override
-    public final void d(bx8 bx8Var) {
-        this.a.d(bx8Var);
-    }
-
-    @Override
-    public final void e(boolean z) {
-        this.a.p(z);
-    }
-
-    @Override
-    public final void f(int i) {
-        this.a.f(i);
-    }
-
-    @Override
-    public final void g(int i) {
-        this.a.g(i);
-    }
-
-    @Override
-    public final void h(int i) {
-        this.a.h(i);
-    }
-
-    @Override
-    public final void j(boolean z) {
-        this.a.j(z);
-    }
-
-    @Override
-    public final void l(e20 e20Var) {
-        this.a.l(e20Var);
-    }
-
-    @Override
-    public final void n(anc ancVar) {
-        this.a.n(ancVar);
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        this.a.onRenderedFirstFrame();
-    }
-
-    @Override
-    public final void p(boolean z) {
-        this.a.p(z);
-    }
-
-    @Override
-    public final void q(int i, boolean z) {
-        this.a.q(i, z);
-    }
-
-    @Override
-    public final void r(float f) {
-        this.a.r(f);
-    }
-
-    @Override
-    public final void s(int i, s67 s67Var) {
-        this.a.s(i, s67Var);
-    }
-
-    @Override
-    public final void u(int i) {
-        this.a.u(i);
-    }
-
-    @Override
-    public final void w(boolean z) {
-        this.a.w(z);
-    }
-
-    @Override
-    public final void y(p93 p93Var) {
-        this.a.y(p93Var);
+    public final int o() {
+        return this.e.o();
     }
 }

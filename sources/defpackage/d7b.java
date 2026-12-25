@@ -1,46 +1,45 @@
 package defpackage;
-public final class d7b implements ot7 {
-    public final float a;
-    public final short b;
 
-    public d7b(float f, int i) {
-        this.a = f;
-        this.b = i;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class d7b implements Runnable {
+    public final byte a;
+    public final h7b b;
+
+    public d7b(h7b h7bVar, byte b) {
+        this.a = b;
+        this.b = h7bVar;
     }
 
     @Override
-    public final ix4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && d7b.class == obj.getClass()) {
-                d7b d7bVar = (d7b) obj;
-                if (this.a == d7bVar.a && this.b == d7bVar.b) {
-                    return true;
+    public final void run() {
+        za zaVar;
+        jtc jtcVar;
+        byte b = this.a;
+        h7b h7bVar = this.b;
+        switch (b) {
+            case 0:
+                if (!Arrays.equals(h7bVar.f, DictationAsr.c0()) && h7bVar.getParentActivity() != null && h7bVar.a != null) {
+                    h7bVar.m0(h7bVar.getParentActivity());
+                    h7bVar.a.j3.O(true);
+                    h7bVar.n0();
+                    h7bVar.o0();
+                    return;
+                } else if (h7bVar.y != DictationAsr.s() && (zaVar = h7bVar.a) != null && (jtcVar = zaVar.j3) != null) {
+                    jtcVar.O(true);
+                    h7bVar.o0();
+                    return;
+                } else {
+                    h7bVar.q0();
+                    return;
                 }
-                return false;
-            }
-            return false;
+            case 1:
+                h7bVar.showDialog(new a19((e) h7bVar, 8, true));
+                return;
+            default:
+                h7bVar.q0();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override
-    public final void b(y67 y67Var) {
     }
 }

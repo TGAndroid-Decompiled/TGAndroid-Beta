@@ -1,146 +1,113 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import org.telegram.messenger.ImageReceiver;
-public final class yl9 extends yg0 {
-    public final byte K;
-    public final zl9 L;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class yl9 extends tn9 {
+    public final cm9 c;
 
-    public yl9(zl9 zl9Var, Context context, byte b) {
-        super(context);
-        this.K = b;
-        this.L = zl9Var;
+    public yl9(cm9 cm9Var) {
+        this.c = cm9Var;
     }
 
     @Override
-    public final ImageReceiver d() {
-        switch (this.K) {
-            case 0:
-                return new xl9(this, (byte) 0);
-            case 1:
-                return new xl9(this, (byte) 1);
-            default:
-                return super.d();
+    public final boolean D(vo9 vo9Var) {
+        if (vo9Var.f == 3) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.K) {
-            case 0:
-                zl9 zl9Var = this.L;
-                yl9 yl9Var = zl9Var.b;
-                super.dispatchDraw(canvas);
-                if (this.a.x() != null && !zl9Var.I) {
-                    this.a.x().start();
-                }
-                if (zl9Var.s && !zl9Var.w && this.a.x() != null && this.a.x().w() && yl9Var.a.x() != null && yl9Var.a.x().q()) {
-                    zl9Var.w = true;
-                    yl9Var.a.x().J(0, false, true);
-                    yl9Var.setVisibility(0);
-                    Runnable runnable = zl9Var.T.T0;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    cn.g3(new h99(this, (byte) 15));
-                }
-                invalidate();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final int b() {
+        return this.c.S1.size() + 3;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i != 0) {
+            if (i == 1) {
+                return 1;
+            }
+            if (i == 2) {
+                return 2;
+            }
+            return 3;
         }
+        return 0;
     }
 
     @Override
-    public final void invalidate() {
-        byte b = this.K;
-        zl9 zl9Var = this.L;
-        switch (b) {
-            case 0:
-                bm9 bm9Var = zl9Var.T;
-                if (!cv5.c(this, bm9Var)) {
-                    super.invalidate();
-                    bm9Var.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                if (!cv5.c(this)) {
-                    super.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                zl9Var.T.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        switch (this.K) {
-            case 1:
-                this.L.a();
-                super.onDraw(canvas);
-                return;
-            case 2:
-                rn rnVar = this.e;
-                if (rnVar != null) {
-                    imageReceiver = rnVar.k;
+    public final void t(vo9 vo9Var, int i) {
+        String str;
+        int i2 = vo9Var.f;
+        View view = vo9Var.a;
+        cm9 cm9Var = this.c;
+        if (i2 == 3) {
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) cm9Var.S1.get(i - 3);
+            qka qkaVar = (qka) view;
+            qkaVar.setBoost(tL_myBoost);
+            qkaVar.c(cm9Var.R1.contains(tL_myBoost), false);
+        } else if (i2 == 2) {
+            tr5 tr5Var = (tr5) view;
+            tr5Var.setTextSize(15.0f);
+            tr5Var.setPadding(0, 0, 0, cn.M(2.0f));
+            tr5Var.setText(uo6.M0(2131753250, null));
+        } else if (i2 == 0) {
+            bm9 bm9Var = (bm9) view;
+            cm9Var.V1 = bm9Var;
+            TLRPC.Chat chat = cm9Var.T1;
+            tj6 tj6Var = bm9Var.e;
+            try {
+                int b = mq0.b();
+                if (chat == null) {
+                    str = "";
                 } else {
-                    imageReceiver = this.a;
+                    str = chat.title;
                 }
-                if (imageReceiver != null && imageReceiver.x() != null) {
-                    imageReceiver.x().start();
-                }
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+                SpannableStringBuilder W2 = cn.W2(uo6.G(b, "BoostingReassignBoostTextPluralWithLink", str, "%3$s"));
+                SpannableStringBuilder R2 = cn.R2(uo6.M0(2131753275, "BoostingReassignBoostTextLink"), d7c.Rc, 2, new uz0(cm9Var, (byte) 4), null);
+                int indexOf = TextUtils.indexOf(W2, "%3$s");
+                W2.replace(indexOf, indexOf + 4, (CharSequence) R2);
+                tj6Var.setText(W2, TextView.BufferType.EDITABLE);
+                tj6Var.post(new pr7(bm9Var, indexOf, (byte) 17));
+            } catch (Exception e) {
+                rk4.g(e, true);
+            }
         }
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.K) {
-            case 0:
-                if (cv5.c(this)) {
-                    return;
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = viewGroup.getContext();
+        cm9 cm9Var = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        view = new View(context);
+                    } else {
+                        view = new qka(context, true, false, cm9Var.K0, true);
+                    }
+                } else {
+                    view = new tr5(context, 22);
                 }
-                super.invalidate(i, i2, i3, i4);
-                return;
-            case 1:
-                if (cv5.c(this)) {
-                    return;
-                }
-                super.invalidate(i, i2, i3, i4);
-                return;
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
+            } else {
+                int i2 = d7c.U6;
+                view = new qua(context, d7c.v0(null, i2, false), 0);
+                f8c.h(i2, null, view);
+            }
+        } else {
+            bm9 bm9Var = new bm9(context);
+            bm9Var.a(cm9Var.R1, cm9Var.T1);
+            view = bm9Var;
         }
-    }
-
-    @Override
-    public final void invalidate(Rect rect) {
-        switch (this.K) {
-            case 0:
-                bm9 bm9Var = this.L.T;
-                if (cv5.c(this, bm9Var)) {
-                    return;
-                }
-                super.invalidate(rect);
-                bm9Var.invalidate();
-                return;
-            default:
-                super.invalidate(rect);
-                return;
-        }
+        return jz6.h(view, view, -1, -2);
     }
 }

@@ -1,4 +1,9 @@
 package defpackage;
-public abstract class x4f extends xrd implements laf {
-    public static final int b = 0;
+
+import android.content.Context;
+import java.io.File;
+public abstract class x4f {
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    }
 }

@@ -1,125 +1,80 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
-public final class tsc implements TextWatcher {
-    public final byte a;
-    public final usc b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class tsc extends TextView {
+    public boolean a;
+    public final io b;
+    public rm2 c;
 
-    public tsc(usc uscVar, byte b) {
-        this.a = b;
-        this.b = uscVar;
+    public tsc(Activity activity) {
+        super(activity);
+        this.b = new io(this, 0L, 350L, k93.h);
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        vj9 vj9Var;
-        byte b = this.a;
-        usc uscVar = this.b;
-        switch (b) {
-            case 0:
-                if (uscVar.L) {
-                    if (uscVar.K.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        cn.X3(uscVar.K, true, 0.1f, true, true);
-                    } else if (uscVar.K.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        cn.X3(uscVar.K, false, 0.1f, true, true);
-                    }
-                }
-                y4b y4bVar = uscVar.H;
-                if (y4bVar != null && uscVar.R != 2) {
-                    y4bVar.a(!TextUtils.isEmpty(editable), true);
-                    return;
-                }
-                return;
-            default:
-                if (!uscVar.P) {
-                    byte b2 = uscVar.R;
-                    if (b2 == 0) {
-                        vj9 animatedDrawable = uscVar.a.getAnimatedDrawable();
-                        if (uscVar.n.length() > 0) {
-                            TransformationMethod transformationMethod = uscVar.n.getTransformationMethod();
-                            vj9[] vj9VarArr = uscVar.f0;
-                            if (transformationMethod == null) {
-                                if (animatedDrawable != vj9VarArr[3] && animatedDrawable != (vj9Var = vj9VarArr[5])) {
-                                    uscVar.a.setAnimation(vj9Var);
-                                    uscVar.f0[5].P(false, 0.0f);
-                                    uscVar.a.d();
-                                    return;
-                                }
-                                return;
-                            } else if (animatedDrawable != vj9VarArr[3]) {
-                                vj9 vj9Var2 = vj9VarArr[2];
-                                if (animatedDrawable != vj9Var2) {
-                                    uscVar.a.setAnimation(vj9Var2);
-                                    uscVar.f0[2].L(49);
-                                    uscVar.f0[2].P(false, 0.0f);
-                                    uscVar.a.d();
-                                    return;
-                                } else if (vj9Var2.e0 < 49) {
-                                    vj9Var2.L(49);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        }
-                        if (animatedDrawable != uscVar.f0[3] || uscVar.n.getTransformationMethod() != null) {
-                            vj9[] vj9VarArr2 = uscVar.f0;
-                            if (animatedDrawable != vj9VarArr2[5]) {
-                                vj9VarArr2[2].L(-1);
-                                vj9 vj9Var3 = uscVar.f0[2];
-                                if (animatedDrawable != vj9Var3) {
-                                    uscVar.a.setAnimation(vj9Var3);
-                                    uscVar.f0[2].J(49, false, false);
-                                }
-                                uscVar.a.d();
-                                return;
-                            }
-                        }
-                        uscVar.a.setAnimation(uscVar.f0[4]);
-                        uscVar.f0[4].P(false, 0.0f);
-                        uscVar.a.d();
-                        return;
-                    } else if (b2 == 1) {
-                        try {
-                            uscVar.f0[6].L((int) ((Math.min(1.0f, uscVar.n.getLayout().getLineWidth(0) / uscVar.n.getWidth()) * 142.0f) + 18.0f));
-                            uscVar.a.d();
-                            return;
-                        } catch (Exception e) {
-                            tk4.g(e, true);
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                return;
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.g(z, true);
         }
+        if (!isPressed() && !z) {
+            z3 = false;
+        }
+        super.setPressed(z3);
+        invalidate();
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(this.a);
+        if (e > 0.0f) {
+            if (e < 1.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
+                float f = 1.0f - (0.2f * e);
+                canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+                canvas2.translate(0.0f, cn.M(-12.0f) * e);
+                super.onDraw(canvas2);
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+            }
+            if (this.c == null) {
+                rm2 rm2Var = new rm2(cn.M(16.0f), cn.M(2.0f), getCurrentTextColor());
+                this.c = rm2Var;
+                rm2Var.setCallback(this);
+            }
+            this.c.b(getCurrentTextColor());
+            float f2 = 1.0f - e;
+            this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (cn.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * cn.M(12.0f))));
+            this.c.setAlpha((int) (e * 255.0f));
+            this.c.draw(canvas2);
+            invalidate();
+            return;
+        }
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void setPressed(boolean z) {
+        boolean z2;
+        if (!z && !this.a) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        super.setPressed(z2);
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.c != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

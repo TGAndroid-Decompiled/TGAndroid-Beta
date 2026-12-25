@@ -1,32 +1,22 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.HashSet;
 public final class esa {
-    public static final esa b = new esa(new HashSet());
-    public static final String c;
-    public final n16 a;
+    public static final esa a;
+    public static final esa b;
+    public static final esa[] c;
 
     static {
-        String str = ayc.a;
-        c = "0";
+        ?? r0 = new Enum("CRASHLYTICS", 0);
+        a = r0;
+        ?? r1 = new Enum("PERFORMANCE", 1);
+        b = r1;
+        c = new esa[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
     }
 
-    public esa(HashSet hashSet) {
-        this.a = n16.q(hashSet);
+    public static esa valueOf(String str) {
+        return (esa) Enum.valueOf(esa.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof esa)) {
-            return false;
-        }
-        return this.a.equals(((esa) obj).a);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
+    public static esa[] values() {
+        return (esa[]) c.clone();
     }
 }

@@ -1,18 +1,27 @@
 package defpackage;
+public final class ura {
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final fr4 a;
+    public final or4 b;
+    public final ysa c;
+    public final xb4 d;
+    public final i23 e;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ura implements View.OnClickListener {
-    public final TLRPC.TL_authorization a;
-    public final bsa b;
-
-    public ura(bsa bsaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = bsaVar;
-        this.a = tL_authorization;
+    public ura(fr4 fr4Var, or4 or4Var, ysa ysaVar, xb4 xb4Var, i23 i23Var) {
+        fr4Var.getClass();
+        or4Var.getClass();
+        ysaVar.getClass();
+        xb4Var.getClass();
+        i23Var.getClass();
+        this.a = fr4Var;
+        this.b = or4Var;
+        this.c = ysaVar;
+        this.d = xb4Var;
+        this.e = i23Var;
     }
 
-    @Override
-    public final void onClick(View view) {
-        this.b.z0(this.a.country);
+    public final java.lang.Object a(defpackage.w13 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ura.a(w13):java.lang.Object");
     }
 }

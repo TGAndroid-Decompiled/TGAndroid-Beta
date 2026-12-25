@@ -1,36 +1,61 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class x7c extends Drawable {
-    public final int a;
-    public final int b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+public final class x7c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final y7c b;
 
-    public x7c(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public x7c(y7c y7cVar, byte b) {
+        this.a = b;
+        this.b = y7cVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int i = this.a;
-        int i2 = this.b;
-        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), (Math.max(bounds.width(), bounds.height()) / 2) + i + i2, l8c.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        y7c y7cVar = this.b;
+        switch (b) {
+            case 0:
+                if (y7cVar.H == animator) {
+                    y7cVar.H = null;
+                    Bitmap bitmap = y7cVar.n;
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        y7cVar.n = null;
+                    }
+                    if (y7cVar.w >= 0) {
+                        y7cVar.w = -1;
+                        y7cVar.requestLayout();
+                    }
+                    y7cVar.invalidate();
+                    return;
+                }
+                return;
+            default:
+                if (y7cVar.h == animator) {
+                    y7cVar.h = null;
+                    dac dacVar = y7cVar.a;
+                    if (dacVar.J != null) {
+                        dacVar.J = null;
+                        rg0 rg0Var = dacVar.b;
+                        if (rg0Var != null) {
+                            rg0Var.dispose();
+                            dacVar.b = null;
+                        }
+                        dacVar.d = null;
+                        dacVar.h = false;
+                        dacVar.invalidate();
+                    }
+                    if (y7cVar.w >= 0) {
+                        y7cVar.w = -1;
+                        y7cVar.requestLayout();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

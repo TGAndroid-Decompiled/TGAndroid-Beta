@@ -1,87 +1,75 @@
 package defpackage;
+public abstract class dqd extends yv2 {
+    public final nj0 k;
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-public final class dqd extends hqd {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public b36 d;
-
-    public dqd() {
-        this.c = k();
+    public dqd(nj0 nj0Var) {
+        this.k = nj0Var;
     }
 
-    private static WindowInsets k() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
-        }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
-            }
-        }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
-        }
-        return null;
+    public void A(lbc lbcVar) {
+        n(new mv6(lbcVar, (byte) 0));
+    }
+
+    public void B() {
+        y(null, this.k);
     }
 
     @Override
-    public rqd b() {
-        a();
-        rqd h2 = rqd.h(null, this.c);
-        b36[] b36VarArr = this.b;
-        oqd oqdVar = h2.a;
-        oqdVar.q(b36VarArr);
-        oqdVar.s(this.d);
-        return h2;
+    public boolean a(d67 d67Var) {
+        return this.k.a(d67Var);
     }
 
     @Override
-    public void f(b36 b36Var) {
-        this.d = b36Var;
+    public lbc h() {
+        return this.k.h();
     }
 
     @Override
-    public void h(b36 b36Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(b36Var.a, b36Var.b, b36Var.c, b36Var.d);
-        }
+    public final d67 i() {
+        return this.k.i();
     }
 
-    public dqd(rqd rqdVar) {
-        super(rqdVar);
-        this.c = rqdVar.g();
+    @Override
+    public boolean j() {
+        return this.k.j();
+    }
+
+    @Override
+    public final void m(kmc kmcVar) {
+        this.j = swc.r(null);
+        B();
+    }
+
+    @Override
+    public void t(d67 d67Var) {
+        this.k.t(d67Var);
+    }
+
+    @Override
+    public final qc7 u(Integer num, qc7 qc7Var) {
+        Void r1 = (Void) num;
+        return z(qc7Var);
+    }
+
+    @Override
+    public final long v(long j, Integer num) {
+        Void r3 = (Void) num;
+        return j;
+    }
+
+    @Override
+    public final int w(int i, Integer num) {
+        Void r2 = (Void) num;
+        return i;
+    }
+
+    @Override
+    public final void x(Integer num, nj0 nj0Var, lbc lbcVar) {
+        Void r1 = (Void) num;
+        A(lbcVar);
+    }
+
+    public qc7 z(qc7 qc7Var) {
+        return qc7Var;
     }
 }

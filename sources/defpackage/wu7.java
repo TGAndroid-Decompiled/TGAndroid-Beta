@@ -1,69 +1,47 @@
 package defpackage;
+public final class wu7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class wu7 extends qbf implements ScheduledFuture, dl6, Future {
-    public final t2 b;
-    public final ScheduledFuture c;
-
-    public wu7(t2 t2Var, ScheduledFuture scheduledFuture) {
-        this.b = t2Var;
-        this.c = scheduledFuture;
+    public wu7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
+    public static wu7 a(int i) {
+        int i2;
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
         }
-        return e;
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
+        } else {
+            i2 = 1;
+        }
+        return new wu7((i5 * i2) / 10.0f, i3, i4);
     }
 
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
+    public final boolean equals(Object obj) {
+        if (obj instanceof wu7) {
+            wu7 wu7Var = (wu7) obj;
+            if (this.a == wu7Var.a && this.b == wu7Var.b && Float.compare(this.c, wu7Var.c) == 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final Object d() {
-        return this.b;
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
     }
 
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

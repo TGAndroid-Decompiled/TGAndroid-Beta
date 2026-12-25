@@ -1,47 +1,83 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-public abstract class mie {
-    public static ByteBuffer a(ByteBuffer... byteBufferArr) {
-        int i = 0;
-        for (ByteBuffer byteBuffer : byteBufferArr) {
-            i += byteBuffer.remaining();
+import java.util.ListIterator;
+public final class mie extends wtc implements ListIterator {
+    public final int b;
+    public int c;
+    public final uie d;
+
+    public mie(uie uieVar, int i) {
+        super((byte) 11);
+        int size = uieVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = uieVar;
+            return;
         }
-        ByteBuffer allocate = ByteBuffer.allocate(i);
-        for (ByteBuffer byteBuffer2 : byteBufferArr) {
-            allocate.put(byteBuffer2);
-        }
-        allocate.flip();
-        return allocate;
+        fv3.g(gtf.c(i, size, "index"));
+        throw null;
     }
 
-    public static ByteBuffer b(String str, List list) {
-        int i = 8;
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            i += ((ByteBuffer) list.get(i2)).remaining();
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(i);
-        allocate.putInt(i);
-        allocate.put(str.getBytes(StandardCharsets.UTF_8), 0, 4);
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            allocate.put((ByteBuffer) list.get(i3));
-        }
-        allocate.flip();
-        return allocate;
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public static ByteBuffer c(String str, ByteBuffer byteBuffer) {
-        return d(str.getBytes(StandardCharsets.UTF_8), byteBuffer);
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public static ByteBuffer d(byte[] bArr, ByteBuffer byteBuffer) {
-        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 8);
-        allocate.putInt(byteBuffer.remaining() + 8);
-        allocate.put(bArr, 0, 4);
-        allocate.put(byteBuffer);
-        allocate.flip();
-        return allocate;
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        bf5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        bf5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

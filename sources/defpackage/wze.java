@@ -1,17 +1,19 @@
 package defpackage;
-public final class wze implements y68 {
-    public static final wze a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class wze {
+    public static final Comparator a;
 
     static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(wze.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = rze.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

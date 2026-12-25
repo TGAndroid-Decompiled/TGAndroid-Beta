@@ -1,36 +1,14 @@
 package defpackage;
+public final class mtd {
+    public final jt7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class mtd implements Runnable {
-    private final TaskCompletionSource a;
-
-    public mtd() {
-        this.a = null;
-    }
-
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
-        }
-    }
-
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
-    }
-
-    @Override
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
-        }
-    }
-
-    public mtd(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    public mtd(jt7 jt7Var, int i, long j, int i2) {
+        this.a = jt7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 }

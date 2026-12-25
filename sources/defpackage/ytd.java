@@ -1,45 +1,16 @@
 package defpackage;
 
-import android.os.Looper;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.locks.ReentrantLock;
-public final class ytd implements bj0 {
-    public final WeakReference a;
-    public final bq b;
-    public final boolean c;
+import com.google.android.gms.common.api.Scope;
+public abstract class ytd {
+    public static final k46 a;
+    public static final bq b;
 
-    public ytd(dud dudVar, bq bqVar, boolean z) {
-        this.a = new WeakReference(dudVar);
-        this.b = bqVar;
-        this.c = z;
-    }
-
-    @Override
-    public final void a(vx2 vx2Var) {
-        boolean z;
-        dud dudVar = (dud) this.a.get();
-        if (dudVar == null) {
-            return;
-        }
-        ReentrantLock reentrantLock = dudVar.b;
-        if (Looper.myLooper() == dudVar.a.o.h) {
-            z = true;
-        } else {
-            z = false;
-        }
-        zkf.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
-        reentrantLock.lock();
-        try {
-            if (dudVar.j(0)) {
-                if (!vx2Var.d()) {
-                    dudVar.f(vx2Var, this.b, this.c);
-                }
-                if (dudVar.k()) {
-                    dudVar.a();
-                }
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
+    static {
+        ?? obj = new Object();
+        k46 k46Var = new k46((byte) 2);
+        a = k46Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new bq("SignIn.API", k46Var, obj);
     }
 }

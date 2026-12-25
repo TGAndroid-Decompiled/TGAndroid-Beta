@@ -1,84 +1,67 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.content.res.Resources;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public final class cf1 extends Drawable {
-    public final Paint a;
-    public float b;
-    public float c;
-    public long d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final vj9 h;
-    public final jvb i;
-    public final jvb j;
+import android.text.TextUtils;
+public final class cf1 {
+    public final int a;
+    public final Drawable b;
+    public final t71 c;
+    public final io d;
+    public final io e;
+    public final RectF f;
+    public String g;
+    public t3c h;
+    public t3c i;
+    public float j;
+    public boolean k;
+    public final df1 l;
 
-    public cf1(jvb jvbVar, jvb jvbVar2) {
-        this.j = jvbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = 1.0f;
-        this.i = jvbVar2;
-        vj9 vj9Var = new vj9(2131623976, cn.M(28.0f), cn.M(28.0f), false, null);
-        this.h = vj9Var;
-        vj9Var.q0 = true;
-        paint.setColor(-2406842);
-        vj9Var.d0 = true;
-        vj9Var.M(-2406842, "Cup Red");
-        vj9Var.M(-2406842, "Box");
-        vj9Var.j();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        boolean z = this.g;
-        vj9 vj9Var = this.h;
-        if (z) {
-            vj9Var.setAlpha((int) (this.b * 255.0f * this.c));
-        }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.b * 255.0f * this.c));
-        long currentTimeMillis = System.currentTimeMillis() - this.d;
-        if (!this.e && !this.g) {
-            float f = this.b - (((float) currentTimeMillis) / 600.0f);
-            this.b = f;
-            if (f <= 0.0f) {
-                this.b = 0.0f;
-                this.e = true;
-            }
+    public cf1(df1 df1Var, int i) {
+        int i2;
+        this.l = df1Var;
+        this.c = new t71(df1Var);
+        k93 k93Var = k93.h;
+        this.d = new io(df1Var, 0L, 260L, k93Var);
+        this.e = new io(df1Var, 0L, 260L, k93Var);
+        this.f = new RectF();
+        this.a = i;
+        Resources resources = df1Var.getContext().getResources();
+        if (i < 0) {
+            i2 = 2131230937;
         } else {
-            float f2 = (((float) currentTimeMillis) / 600.0f) + this.b;
-            this.b = f2;
-            if (f2 >= 1.0f) {
-                this.b = 1.0f;
-                this.e = false;
-            }
+            i2 = 2131230936;
         }
-        this.d = System.currentTimeMillis();
-        vj9Var.setBounds(getBounds());
-        if (this.g) {
-            vj9Var.draw(canvas);
-        }
-        if (!this.g || !vj9Var.q()) {
-            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), cn.M(5.0f), paint);
-        }
-        this.j.invalidate();
+        this.b = resources.getDrawable(i2).mutate();
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final float a() {
+        float M = cn.M(30.0f);
+        int i = this.a;
+        df1 df1Var = this.l;
+        if (i < 0) {
+            float f = M / 2.0f;
+            return Math.max(cn.M(8.0f) + f, (df1Var.h - cn.M(8.0f)) - f);
+        }
+        return (M / 2.0f) + df1Var.n + cn.M(8.0f);
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.c = i / 255.0f;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(String str) {
+        t3c t3cVar;
+        if (TextUtils.equals(str, this.g)) {
+            return;
+        }
+        this.g = str;
+        df1 df1Var = this.l;
+        if (str == null) {
+            t3cVar = null;
+        } else {
+            t3c t3cVar2 = new t3c(str, 14.0f, cn.o());
+            t3cVar2.p = y50.d(110.0f, df1Var.getWidth(), cn.M(40.0f));
+            t3cVar = t3cVar2;
+        }
+        this.h = t3cVar;
+        df1Var.invalidate();
     }
 }

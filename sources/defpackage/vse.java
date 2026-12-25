@@ -1,37 +1,79 @@
 package defpackage;
 
-import java.io.PrintStream;
-public abstract class vse {
-    public static final cvf a;
+import java.util.ArrayList;
+public final class vse extends sef {
+    private static final vse zzg;
+    private static volatile hnf zzh;
+    private int zzc;
+    private yse zzd;
+    private ate zze;
+    private pgf zzf = ynf.d;
 
     static {
-        cvf pseVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            if (num != null && num.intValue() >= 19) {
-                pseVar = new pse((byte) 1);
-            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
-                pseVar = new lte();
-            } else {
-                pseVar = new pse((byte) 0);
-            }
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = pse.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + 133);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            pseVar = new pse((byte) 0);
+        vse vseVar = new vse();
+        zzg = vseVar;
+        sef.g(vse.class, vseVar);
+    }
+
+    public static use l() {
+        return (use) ((oef) zzg.d(5));
+    }
+
+    @Override
+    public final Object d(int i) {
+        hnf hnfVar;
+        switch (ste.a[i - 1]) {
+            case 1:
+                return new vse();
+            case 2:
+                return new oef(zzg);
+            case 3:
+                return new wnf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", ose.class});
+            case 4:
+                return zzg;
+            case 5:
+                hnf hnfVar2 = zzh;
+                if (hnfVar2 == null) {
+                    synchronized (vse.class) {
+                        hnf hnfVar3 = zzh;
+                        hnfVar = hnfVar3;
+                        if (hnfVar3 == null) {
+                            ?? obj = new Object();
+                            zzh = obj;
+                            hnfVar = obj;
+                        }
+                    }
+                    return hnfVar;
+                }
+                return hnfVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                pod.b();
+                break;
         }
-        a = pseVar;
+        return null;
+    }
+
+    public final void j(yse yseVar) {
+        this.zzd = yseVar;
+        this.zzc |= 1;
+    }
+
+    public final void k(ArrayList arrayList) {
+        int i;
+        pgf pgfVar = this.zzf;
+        if (!pgfVar.zza()) {
+            int size = pgfVar.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            this.zzf = pgfVar.zza(i);
+        }
+        v4f.a(arrayList, this.zzf);
     }
 }

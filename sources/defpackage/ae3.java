@@ -1,511 +1,239 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
+import android.app.Activity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.Components.Switch;
-public final class ae3 extends oa {
-    public final byte d;
-    public final Object e;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class ae3 extends un9 {
+    public static final int A3 = 0;
+    public boolean i3;
+    public int j3;
+    public final bi6 k3;
+    public final yd3 l3;
+    public final ArrayList m3;
+    public final ArrayList n3;
+    public final float[] o3;
+    public final int[] p3;
+    public final ArrayList q3;
+    public zd3[] r3;
+    public zd3[] s3;
+    public final boolean[] t3;
+    public long u3;
+    public long v3;
+    public long w3;
+    public boolean x3;
+    public xd3 y3;
+    public final de3 z3;
 
-    public ae3(Object obj, byte b) {
-        this.d = b;
-        this.e = obj;
+    public ae3(de3 de3Var, Activity activity) {
+        super(activity, null);
+        ia5 ia5Var;
+        this.z3 = de3Var;
+        this.i3 = false;
+        this.j3 = 0;
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.o3 = new float[7];
+        this.p3 = new int[7];
+        this.q3 = new ArrayList();
+        this.t3 = new boolean[7];
+        ia5Var = ((e) de3Var).glassEngine;
+        ia5Var.b(this);
+        setClipToPadding(false);
+        setCaptureSectionsDecoratorAllowed(true);
+        bi6 bi6Var = new bi6();
+        this.k3 = bi6Var;
+        setLayoutManager(bi6Var);
+        yd3 yd3Var = new yd3(this, (byte) 0);
+        this.l3 = yd3Var;
+        setAdapter(yd3Var);
+        z1();
+        setOnItemClickListener(new t(this, (byte) 20));
+        rh3 rh3Var = new rh3();
+        rh3Var.n(220L);
+        rh3Var.o(k93.h);
+        rh3Var.C = false;
+        rh3Var.m = false;
+        setItemAnimator(rh3Var);
+        zi0.i(this, de3Var.h, de3Var.n, cn.M(42.0f) + a.getCurrentActionBarHeight(), 0);
     }
 
-    @Override
-    public final boolean D(vp9 vp9Var) {
-        switch (this.d) {
-            case 0:
-                xd3 xd3Var = (xd3) ((ce3) this.e).n3.get(vp9Var.b());
-                int i = xd3Var.a;
-                if (i == 5) {
-                    return true;
-                }
-                if (i == 2 && xd3Var.h != -1) {
-                    return true;
-                }
-                return false;
-            case 1:
-                int i2 = vp9Var.f;
-                if (i2 == 4 || i2 == 3 || i2 == 5) {
-                    return true;
-                }
-                return false;
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final int b() {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return ((ce3) obj).n3.size();
-            case 1:
-                return ((wl6) obj).s.size();
-            default:
-                return ((bm9) obj).d.size();
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return ((xd3) ((ce3) obj).n3.get(i)).a;
-            case 1:
-                ArrayList arrayList = ((wl6) obj).s;
-                if (i >= 0 && i < arrayList.size()) {
-                    return ((ql6) arrayList.get(i)).a;
-                }
-                return 2;
-            default:
-                return ((sl9) ((bm9) obj).d.get(i)).a;
-        }
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        boolean z;
-        float f;
-        boolean z2;
-        float f2;
-        float f3;
+    public final long I1(int i) {
         int i2;
-        boolean z3;
-        boolean z4;
-        byte b = this.d;
-        Boolean bool = null;
-        boolean z5 = true;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                ce3 ce3Var = (ce3) obj;
-                ArrayList arrayList = ce3Var.n3;
-                int b2 = vp9Var.b();
-                View view = vp9Var.a;
-                xd3 xd3Var = (xd3) arrayList.get(b2);
-                int i3 = vp9Var.f;
-                if (i3 == 0) {
-                    c91 c91Var = (c91) view;
-                    if (ce3Var.r3 != null) {
-                        c91Var.e(ce3Var.u3, ce3Var.i3, ce3Var.s3);
-                    }
-                    ce3Var.i3 = false;
-                    return;
-                } else if (i3 == 1) {
-                    ((ee3) view).a.setText(xd3Var.f);
-                    return;
-                } else if (i3 == 2) {
-                    vd3 vd3Var = (vd3) view;
-                    int i4 = xd3Var.d;
-                    int i5 = xd3Var.e;
-                    int i6 = xd3Var.c;
-                    CharSequence charSequence = xd3Var.f;
-                    String str = xd3Var.g;
-                    int i7 = i + 1;
-                    if (i7 < b() && ((xd3) arrayList.get(i7)).a == i3) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    ImageView imageView = vd3Var.a;
-                    if (i6 == 0) {
-                        imageView.setVisibility(8);
-                    } else {
-                        imageView.setVisibility(0);
-                        boolean o = l8c.I.o();
-                        bj7 bj7Var = new bj7((byte) 1);
-                        bj7Var.b(i4, i5);
-                        bj7Var.b = o;
-                        imageView.setBackground(bj7Var);
-                        imageView.setImageResource(i6);
-                    }
-                    vd3Var.b.setText(charSequence);
-                    vd3Var.d.setText(str);
-                    vd3Var.e = z;
-                    vd3Var.setWillNotDraw(!z);
-                    int i8 = xd3Var.h;
-                    if (i8 >= 0) {
-                        be3[] be3VarArr = ce3Var.r3;
-                        if (i8 >= be3VarArr.length || be3VarArr[i8].c > 0) {
-                            bool = Boolean.valueOf(ce3Var.t3[i8]);
+        int i3;
+        int i4;
+        int i5;
+        int i6 = this.j3;
+        de3 de3Var = this.z3;
+        if (i6 == 1 || i6 == 2 || i6 == 3) {
+            i2 = ((e) de3Var).currentAccount;
+            return qkb.c(i2).d(this.j3 - 1, i);
+        }
+        i3 = ((e) de3Var).currentAccount;
+        long d = qkb.c(i3).d(0, i);
+        i4 = ((e) de3Var).currentAccount;
+        i5 = ((e) de3Var).currentAccount;
+        return qkb.c(i5).d(2, i) + qkb.c(i4).d(1, i) + d;
+    }
+
+    public final long J1() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5 = this.j3;
+        de3 de3Var = this.z3;
+        if (i5 == 1 || i5 == 2 || i5 == 3) {
+            i = ((e) de3Var).currentAccount;
+            return qkb.c(i).h[this.j3 - 1];
+        }
+        i2 = ((e) de3Var).currentAccount;
+        long j = qkb.c(i2).h[0];
+        i3 = ((e) de3Var).currentAccount;
+        long j2 = qkb.c(i3).h[1];
+        i4 = ((e) de3Var).currentAccount;
+        long[] jArr = {j, j2, qkb.c(i4).h[2]};
+        long j3 = Long.MAX_VALUE;
+        for (int i6 = 0; i6 < 3; i6++) {
+            long j4 = jArr[i6];
+            if (j3 > j4) {
+                j3 = j4;
+            }
+        }
+        return j3;
+    }
+
+    public final long K1(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6 = this.j3;
+        de3 de3Var = this.z3;
+        if (i6 == 1 || i6 == 2 || i6 == 3) {
+            i2 = ((e) de3Var).currentAccount;
+            return qkb.c(i2).e(this.j3 - 1, i);
+        }
+        i3 = ((e) de3Var).currentAccount;
+        long e = qkb.c(i3).e(0, i);
+        i4 = ((e) de3Var).currentAccount;
+        i5 = ((e) de3Var).currentAccount;
+        return qkb.c(i5).e(2, i) + qkb.c(i4).e(1, i) + e;
+    }
+
+    public final void L1() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        this.u3 = I1(6) + K1(6);
+        this.v3 = I1(6);
+        this.w3 = K1(6);
+        if (this.r3 == null) {
+            this.r3 = new zd3[7];
+        }
+        if (this.s3 == null) {
+            this.s3 = new zd3[7];
+        }
+        int i14 = 0;
+        while (true) {
+            int[] iArr = de3.y;
+            int length = iArr.length;
+            float[] fArr = this.o3;
+            if (i14 < length) {
+                int i15 = iArr[i14];
+                long I1 = I1(i15) + K1(i15);
+                zd3[] zd3VarArr = this.s3;
+                zd3[] zd3VarArr2 = this.r3;
+                long I12 = I1(iArr[i14]);
+                long K1 = K1(iArr[i14]);
+                int i16 = iArr[i14];
+                int i17 = this.j3;
+                de3 de3Var = this.z3;
+                if (i17 != 1 && i17 != 2) {
+                    i = 2;
+                    if (i17 != 3) {
+                        i11 = ((e) de3Var).currentAccount;
+                        int i18 = qkb.c(i11).f[0][i16];
+                        i12 = ((e) de3Var).currentAccount;
+                        int i19 = qkb.c(i12).f[1][i16] + i18;
+                        i13 = ((e) de3Var).currentAccount;
+                        i3 = qkb.c(i13).f[2][i16] + i19;
+                        i4 = iArr[i14];
+                        i5 = this.j3;
+                        if (i5 != 1 || i5 == i || i5 == 3) {
+                            i6 = ((e) de3Var).currentAccount;
+                            i7 = qkb.c(i6).e[this.j3 - 1][i4];
+                        } else {
+                            i8 = ((e) de3Var).currentAccount;
+                            int i20 = qkb.c(i8).e[0][i4];
+                            i9 = ((e) de3Var).currentAccount;
+                            int i21 = qkb.c(i9).e[1][i4] + i20;
+                            i10 = ((e) de3Var).currentAccount;
+                            i7 = qkb.c(i10).e[2][i4] + i21;
                         }
+                        ?? obj = new Object();
+                        obj.d = i14;
+                        obj.c = I1;
+                        obj.b = true;
+                        obj.e = I12;
+                        obj.g = i3;
+                        obj.f = K1;
+                        obj.h = i7;
+                        zd3VarArr2[i14] = obj;
+                        zd3VarArr[i14] = obj;
+                        fArr[i14] = ((float) I1) / ((float) this.u3);
+                        i14++;
                     }
-                    ImageView imageView2 = vd3Var.c;
-                    if (bool == null) {
-                        imageView2.setVisibility(8);
-                        return;
-                    }
-                    imageView2.setVisibility(0);
-                    ViewPropertyAnimator animate = imageView2.animate();
-                    if (bool.booleanValue()) {
-                        f = 0.0f;
-                    } else {
-                        f = 180.0f;
-                    }
-                    animate.rotation(f).setDuration(360L).setInterpolator(m93.h).start();
-                    return;
-                } else if (i3 == 3) {
-                    ((s5c) view).setText(xd3Var.f);
-                    return;
-                } else if (i3 == 4) {
-                    ((xr5) view).setText(xd3Var.f);
-                    return;
-                } else if (i3 == 5) {
-                    ((c5c) view).k(xd3Var.f.toString(), false);
-                    return;
-                } else if (i3 == 6) {
-                    ((de3) view).setTop(true);
-                    return;
                 } else {
-                    return;
+                    i = 2;
                 }
-            case 1:
-                ArrayList arrayList2 = ((wl6) obj).s;
-                if (i >= 0 && i < arrayList2.size()) {
-                    ql6 ql6Var = (ql6) arrayList2.get(i);
-                    int i9 = vp9Var.f;
-                    View view2 = vp9Var.a;
-                    if (i9 == 0) {
-                        ((xr5) view2).setText(ql6Var.c);
-                        return;
-                    } else if (i9 == 1) {
-                        ((ul6) view2).a();
-                        return;
-                    } else if (i9 == 2) {
-                        s5c s5cVar = (s5c) view2;
-                        String str2 = ql6Var.c;
-                        if (TextUtils.isEmpty(str2)) {
-                            s5cVar.setFixedSize(12);
-                        } else {
-                            s5cVar.setFixedSize(0);
-                        }
-                        s5cVar.setText(str2);
-                        s5cVar.setContentDescription(str2);
-                        s5cVar.setBackground(null);
-                        return;
-                    } else if (i9 != 3 && i9 != 4) {
-                        if (i9 == 5) {
-                            c5c c5cVar = (c5c) view2;
-                            if (ql6Var.f) {
-                                c5cVar.l(ql6Var.c, pq7.f1().getBoolean("view_animations", true), false);
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    } else {
-                        int i10 = i + 1;
-                        if (i10 < arrayList2.size() && ((ql6) arrayList2.get(i10)).a != 2) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        vl6 vl6Var = (vl6) view2;
-                        Switch r2 = vl6Var.f;
-                        ImageView imageView3 = vl6Var.e;
-                        kp kpVar = vl6Var.d;
-                        ImageView imageView4 = vl6Var.a;
-                        ac acVar = vl6Var.c;
-                        int i11 = ql6Var.a;
-                        String str3 = ql6Var.c;
-                        int i12 = ql6Var.e;
-                        fl2 fl2Var = vl6Var.h;
-                        if (i11 == 3) {
-                            fl2Var.setVisibility(8);
-                            imageView4.setVisibility(0);
-                            imageView4.setImageResource(ql6Var.d);
-                            acVar.setText(str3);
-                            if (Integer.bitCount(i12) > 1) {
-                                z3 = true;
-                            } else {
-                                z3 = false;
-                            }
-                            vl6Var.w = z3;
-                            if (z3) {
-                                vl6Var.c(ql6Var, false);
-                                kpVar.setVisibility(0);
-                                imageView3.setVisibility(0);
-                            } else {
-                                kpVar.setVisibility(8);
-                                imageView3.setVisibility(8);
-                            }
-                            acVar.setTranslationX(0.0f);
-                            r2.setVisibility(0);
-                            r2.c(ol6.e(i12), false);
-                            if (Integer.bitCount(i12) > 1) {
-                                z4 = true;
-                            } else {
-                                z4 = false;
-                            }
-                            vl6Var.r = z4;
-                        } else {
-                            fl2Var.setVisibility(0);
-                            fl2Var.a(ol6.e(i12), false);
-                            imageView4.setVisibility(8);
-                            r2.setVisibility(8);
-                            kpVar.setVisibility(8);
-                            imageView3.setVisibility(8);
-                            acVar.setText(str3);
-                            float M = cn.M(41.0f);
-                            if (xo6.a0) {
-                                f2 = -2.2f;
-                            } else {
-                                f2 = 1.0f;
-                            }
-                            acVar.setTranslationX(M * f2);
-                            vl6Var.w = false;
-                            vl6Var.r = false;
-                        }
-                        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) vl6Var.b.getLayoutParams();
-                        if (ql6Var.a == 3) {
-                            if (xo6.a0) {
-                                i2 = 64;
-                            } else {
-                                i2 = 75;
-                            }
-                            f3 = i2 + 4;
-                        } else {
-                            f3 = 8.0f;
-                        }
-                        marginLayoutParams.rightMargin = cn.M(f3);
-                        vl6Var.n = z2;
-                        if (z2 || vl6Var.r) {
-                            z5 = false;
-                        }
-                        vl6Var.setWillNotDraw(z5);
-                        vl6Var.b(ol6.f(), false);
-                        return;
-                    }
+                i2 = ((e) de3Var).currentAccount;
+                i3 = qkb.c(i2).f[this.j3 - 1][i16];
+                i4 = iArr[i14];
+                i5 = this.j3;
+                if (i5 != 1) {
                 }
+                i6 = ((e) de3Var).currentAccount;
+                i7 = qkb.c(i6).e[this.j3 - 1][i4];
+                ?? obj2 = new Object();
+                obj2.d = i14;
+                obj2.c = I1;
+                obj2.b = true;
+                obj2.e = I12;
+                obj2.g = i3;
+                obj2.f = K1;
+                obj2.h = i7;
+                zd3VarArr2[i14] = obj2;
+                zd3VarArr[i14] = obj2;
+                fArr[i14] = ((float) I1) / ((float) this.u3);
+                i14++;
+            } else {
+                Arrays.sort(this.r3, new b53((byte) 3));
+                cn.e3(fArr, this.p3);
+                Arrays.fill(this.t3, true);
                 return;
-            default:
-                int i13 = vp9Var.f;
-                if (i13 == 0 || i13 == 3) {
-                    zl9 zl9Var = (zl9) vp9Var.a;
-                    zl9Var.setScaleX(1.0f);
-                    zl9Var.setScaleY(1.0f);
-                    zl9Var.d(i, ((sl9) ((bm9) obj).d.get(i)).c);
-                    return;
-                }
-                return;
+            }
         }
     }
 
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        c5c c5cVar;
-        View view;
-        byte b = this.d;
-        Object obj = this.e;
-        View view2 = null;
-        switch (b) {
-            case 0:
-                ce3 ce3Var = (ce3) obj;
-                h8c h8cVar = ce3Var.r2;
-                if (i != 0) {
-                    if (i != 1) {
-                        if (i != 3) {
-                            if (i != 4) {
-                                if (i != 5) {
-                                    if (i != 6) {
-                                        if (i != 7) {
-                                            c5cVar = new vd3(ce3Var.z3, ce3Var.getContext());
-                                        } else {
-                                            View na2Var = new na2(ce3Var.getContext(), (byte) 6);
-                                            int i2 = l8c.X5;
-                                            int i3 = ce3.A3;
-                                            n9c.h(i2, ce3Var.r2, na2Var);
-                                            c5cVar = na2Var;
-                                        }
-                                    } else {
-                                        ?? view3 = new View(ce3Var.getContext());
-                                        view3.a = new Path();
-                                        Paint paint = new Paint(1);
-                                        view3.b = paint;
-                                        view3.c = true;
-                                        paint.setShadowLayer(cn.M(1.0f), 0.0f, cn.M(-0.66f), 251658240);
-                                        paint.setColor(l8c.v0(null, l8c.X5, false));
-                                        c5cVar = view3;
-                                    }
-                                } else {
-                                    c5c c5cVar2 = new c5c(ce3Var.getContext());
-                                    n9c.W(c5cVar2.getTextView(), l8c.j7, h8cVar);
-                                    n9c.h(l8c.X5, h8cVar, c5cVar2);
-                                    c5cVar = c5cVar2;
-                                }
-                            } else {
-                                View xr5Var = new xr5(ce3Var.getContext());
-                                n9c.h(l8c.X5, h8cVar, xr5Var);
-                                c5cVar = xr5Var;
-                            }
-                        } else {
-                            c5cVar = new s5c(ce3Var.getContext());
-                        }
-                    } else {
-                        Context context = ce3Var.getContext();
-                        ?? frameLayout = new FrameLayout(context);
-                        TextView textView = new TextView(context);
-                        frameLayout.a = textView;
-                        textView.setGravity(17);
-                        textView.setTextSize(1, 13.0f);
-                        n9c.X(textView, l8c.s6, null);
-                        frameLayout.addView(textView, mgf.d(-1, -2.0f, 119, 24.0f, 0.0f, 24.0f, 14.0f));
-                        frameLayout.setTag(-33024);
-                        c5cVar = frameLayout;
-                    }
-                } else {
-                    Context context2 = ce3Var.getContext();
-                    int[] iArr = fe3.s;
-                    zd3 zd3Var = new zd3(this, context2, iArr.length, iArr, fe3.w);
-                    ce3Var.y3 = zd3Var;
-                    zd3Var.setInterceptTouch(false);
-                    View view4 = ce3Var.y3;
-                    view4.setTag(-33024);
-                    c5cVar = view4;
-                }
-                return new vp9(c5cVar);
-            case 1:
-                wl6 wl6Var = (wl6) obj;
-                Context context3 = viewGroup.getContext();
-                if (i == 0) {
-                    view2 = new xr5(context3);
-                } else if (i == 1) {
-                    view2 = new ul6(wl6Var, context3);
-                } else if (i == 2) {
-                    view2 = new s5c(context3);
-                } else if (i != 3 && i != 4) {
-                    if (i == 5) {
-                        view2 = new c5c(23, null, context3, false, true);
-                    }
-                } else {
-                    view2 = new vl6(wl6Var, context3);
-                }
-                return new vp9(view2);
-            default:
-                bm9 bm9Var = (bm9) obj;
-                if (i != 1) {
-                    if (i != 2) {
-                        view = new zl9(bm9Var, bm9Var.getContext());
-                    } else {
-                        bm9Var.W = new wga(bm9Var, bm9Var.getContext());
-                        ka3 ka3Var = new ka3(bm9Var, bm9Var.getContext());
-                        bm9Var.z0 = ka3Var;
-                        ka3Var.setImageResource(2131232340);
-                        bm9Var.z0.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-                        byte b2 = bm9Var.Q0;
-                        if (b2 != 1 && b2 != 2 && b2 != 4) {
-                            n9c.s(bm9Var.z0, l8c.b5, null, PorterDuff.Mode.MULTIPLY);
-                        } else {
-                            bm9Var.z0.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-                        }
-                        ka3 ka3Var2 = bm9Var.z0;
-                        int M = cn.M(28.0f);
-                        int i4 = l8c.c6;
-                        n9c.R(ka3Var2, l8c.g0(M, 0, or2.p(l8c.v0(null, i4, false), 40)), null, n9c.g(i4, 40), null);
-                        bm9Var.z0.setPadding(cn.M(2.0f), cn.M(2.0f), cn.M(2.0f), cn.M(2.0f));
-                        bm9Var.z0.setContentDescription(xo6.M0(2131754879, null));
-                        bm9Var.W.addView(bm9Var.z0, mgf.e(30, 30, 17));
-                        bm9Var.z0.setOnClickListener(new View.OnClickListener(this) {
-                            public final ae3 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override
-                            public final void onClick(View view5) {
-                                byte b3 = r2;
-                                ae3 ae3Var = this.b;
-                                switch (b3) {
-                                    case 0:
-                                        view5.getLocationOnScreen(new int[2]);
-                                        view5.getMeasuredWidth();
-                                        view5.getMeasuredHeight();
-                                        new z19(((bm9) ae3Var.e).x0, 4, true).show();
-                                        return;
-                                    default:
-                                        ((bm9) ae3Var.e).o();
-                                        return;
-                                }
-                            }
-                        });
-                        view = bm9Var.W;
-                    }
-                } else {
-                    bm9Var.V = new FrameLayout(bm9Var.getContext());
-                    e29 e29Var = new e29(0, null, bm9Var.getContext());
-                    bm9Var.y0 = e29Var;
-                    int v0 = l8c.v0(null, l8c.z8, false);
-                    int i5 = l8c.b5;
-                    e29Var.setColor(or2.f(0.7f, v0, l8c.v0(null, i5, false)));
-                    n9c.s(bm9Var.y0, i5, null, PorterDuff.Mode.MULTIPLY);
-                    bm9Var.y0.setScaleX(0.0f);
-                    bm9Var.y0.setScaleY(0.0f);
-                    bm9Var.y0.setPadding(cn.M(1.0f), cn.M(1.0f), cn.M(1.0f), cn.M(1.0f));
-                    bm9Var.V.addView(bm9Var.y0, mgf.e(26, 26, 17));
-                    bm9Var.y0.setOnClickListener(new View.OnClickListener(this) {
-                        public final ae3 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void onClick(View view5) {
-                            byte b3 = r2;
-                            ae3 ae3Var = this.b;
-                            switch (b3) {
-                                case 0:
-                                    view5.getLocationOnScreen(new int[2]);
-                                    view5.getMeasuredWidth();
-                                    view5.getMeasuredHeight();
-                                    new z19(((bm9) ae3Var.e).x0, 4, true).show();
-                                    return;
-                                default:
-                                    ((bm9) ae3Var.e).o();
-                                    return;
-                            }
-                        }
-                    });
-                    view = bm9Var.V;
-                }
-                int topOffset = ((bm9Var.getLayoutParams().height - ((int) bm9Var.getTopOffset())) - bm9Var.getPaddingTop()) - bm9Var.getPaddingBottom();
-                view.setLayoutParams(new hp9(topOffset - cn.M(12.0f), topOffset));
-                return new vp9(view);
-        }
+    public final void M1(boolean r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ae3.M1(boolean):void");
     }
 
     @Override
-    public final void y(vp9 vp9Var) {
-        int b;
-        switch (this.d) {
-            case 2:
-                ArrayList arrayList = ((bm9) this.e).d;
-                int i = vp9Var.f;
-                if ((i == 0 || i == 3) && (b = vp9Var.b()) >= 0 && b < arrayList.size()) {
-                    ((zl9) vp9Var.a).f(((sl9) arrayList.get(b)).c, false);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

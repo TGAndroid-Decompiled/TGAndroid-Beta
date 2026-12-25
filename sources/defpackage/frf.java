@@ -1,17 +1,14 @@
 package defpackage;
-public final class frf implements y68 {
-    public static final frf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+public final class frf implements ServiceConnection {
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
     }
 }

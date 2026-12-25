@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements e8c {
+public class RadialProgressView extends View implements w6c {
     public float H;
     public float I;
     public int J;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements e8c {
     public boolean L;
     public float M;
     public boolean N;
-    public final h8c O;
+    public final z6c O;
     public int P;
     public int Q;
     public long a;
@@ -34,15 +34,15 @@ public class RadialProgressView extends View implements e8c {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, h8c h8cVar) {
+    public RadialProgressView(Context context, z6c z6cVar) {
         super(context);
         this.f = new RectF();
         this.N = true;
-        int i = l8c.b6;
+        int i = d7c.b6;
         this.P = i;
-        this.O = h8cVar;
+        this.O = z6cVar;
         this.y = cn.M(40.0f);
-        this.r = l8c.u0(i, h8cVar);
+        this.r = d7c.u0(i, z6cVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements e8c {
 
     public void setProgressColorKey(int i) {
         this.P = i;
-        setProgressColor(l8c.u0(i, this.O));
+        setProgressColor(d7c.u0(i, this.O));
         this.Q = this.r;
     }
 
@@ -244,7 +244,7 @@ public class RadialProgressView extends View implements e8c {
         if (paint != null) {
             try {
                 if (this.r == this.Q) {
-                    int u0 = l8c.u0(this.P, this.O);
+                    int u0 = d7c.u0(this.P, this.O);
                     this.Q = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements e8c {
                     }
                 }
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         }
     }

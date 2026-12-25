@@ -1,17 +1,11 @@
 package defpackage;
-public final class fqf implements y68 {
-    public static final fqf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import org.telegram.ui.Dictation.DictationAsr;
+public abstract class fqf {
+    public static boolean a() {
+        if (cq7.g1().getBoolean("asr_live_text", true) && DictationAsr.a0()) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

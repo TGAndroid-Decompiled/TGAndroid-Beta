@@ -1,18 +1,17 @@
 package defpackage;
-public enum aue implements pgf {
-    MODE_UNKNOWN(0),
-    MODE_ACCURATE(1),
-    MODE_FAST(2),
-    MODE_SELFIE(3);
-    
-    public final byte a;
+public final class aue implements k68 {
+    public static final aue a = new Object();
 
-    aue(int i) {
-        this.a = i;
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + aue.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

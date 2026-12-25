@@ -1,31 +1,53 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-public final class pm6 extends gtc {
-    public static final int b = 0;
+import android.widget.TextView;
+public final class pm6 extends TextView {
+    public int a;
+    public final z63 b;
 
-    static {
-        gtc.h(new gtc());
+    public pm6(Context context) {
+        super(context);
+        this.a = -1;
+        this.b = new z63((byte) 13);
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((qm6) view).set((vm6) htcVar.H);
-    }
-
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        qm6 qm6Var = new qm6(i, context, false);
-        qm6Var.setLayoutParams(new hp9(-2, -2));
-        return qm6Var;
-    }
-
-    @Override
-    public final boolean e(htc htcVar, htc htcVar2) {
-        if (htcVar.H == htcVar2.H) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            if (getLayout() == null) {
+                i = 0;
+            } else {
+                i = (int) getLayout().getLineWidth(0);
+            }
+            this.a = i;
         }
-        return false;
+        if (i > cn.M(100.0f)) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            super.onDraw(canvas);
+            canvas.save();
+            RectF rectF = cn.P;
+            rectF.set(getWidth() - cn.M(15.0f), 0.0f, getWidth(), getHeight());
+            this.b.l(canvas, rectF, 2, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return;
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), Integer.MIN_VALUE), i2);
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

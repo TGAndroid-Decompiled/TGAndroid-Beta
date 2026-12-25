@@ -1,56 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
+import android.view.KeyEvent;
 import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public abstract class vm4 extends FrameLayout {
-    public float[] H;
-    public FrameLayout a;
-    public p5b b;
-    public p5b c;
-    public ImageView d;
-    public um4 e;
-    public ac f;
-    public ac h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public o8 y;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class vm4 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final AlertDialog$Builder b;
 
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        FrameLayout frameLayout3 = frameLayout;
-        while (frameLayout3 != frameLayout2) {
-            float y = frameLayout3.getY() + f;
-            f2 += frameLayout3.getX();
-            if (frameLayout3 instanceof ScrollView) {
-                y -= frameLayout3.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout3.getParent() instanceof View)) {
-                break;
-            }
-            ?? r3 = (View) frameLayout3.getParent();
-            boolean z = r3 instanceof ViewGroup;
-            frameLayout3 = r3;
-            if (!z) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public vm4(AlertDialog$Builder alertDialog$Builder, byte b) {
+        this.a = b;
+        this.b = alertDialog$Builder;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(127.0f), 1073741824));
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        AlertDialog$Builder alertDialog$Builder = this.b;
+        switch (b) {
+            case 0:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            case 1:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            case 2:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            default:
+                if (i != 5) {
+                    return false;
+                }
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return true;
+        }
     }
 }

@@ -1,17 +1,30 @@
 package defpackage;
-public final class z7f implements y68 {
-    public static final z7f a = new Object();
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import android.content.Context;
+import android.util.Log;
+public abstract class z7f {
+    public static String a(Context context, int i) {
+        if (context == null) {
+            return "";
         }
-        throw new ClassCastException();
+        if (i != 1) {
+            if (i != 7) {
+                switch (i) {
+                    case 9:
+                        break;
+                    case 10:
+                        return context.getString(2131689613);
+                    case 11:
+                        return context.getString(2131689612);
+                    case 12:
+                        return context.getString(2131689610);
+                    default:
+                        Log.e("BiometricUtils", "Unknown error code: " + i);
+                        return context.getString(2131689578);
+                }
+            }
+            return context.getString(2131689611);
+        }
+        return context.getString(2131689609);
     }
 }

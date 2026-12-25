@@ -1,16 +1,43 @@
 package defpackage;
-public abstract class xz7 {
-    public static final wz7 a;
-    public static final wz7 b;
+public final class xz7 implements Runnable {
+    public final byte a;
+    public final o08 b;
+    public final p08 c;
 
-    static {
-        ge9 ge9Var = ge9.c;
-        wz7 wz7Var = null;
-        try {
-            wz7Var = (wz7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public xz7(o08 o08Var, p08 p08Var, byte b) {
+        this.a = b;
+        this.b = o08Var;
+        this.c = p08Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        p08 p08Var = this.c;
+        o08 o08Var = this.b;
+        switch (b) {
+            case 0:
+                o08Var.F0(p08Var.g);
+                return;
+            case 1:
+                o08Var.F0(p08Var.h);
+                return;
+            case 2:
+                o08Var.F0(p08Var.d);
+                return;
+            default:
+                o08Var.getClass();
+                if (!p08Var.j) {
+                    p08Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        j08 j08Var = o08Var.b[i].h;
+                        if (j08Var != null) {
+                            j08Var.j3.O(true);
+                        }
+                    }
+                    return;
+                }
+                return;
         }
-        a = wz7Var;
-        b = new Object();
     }
 }

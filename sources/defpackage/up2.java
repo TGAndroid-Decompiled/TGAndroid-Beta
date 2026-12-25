@@ -1,4 +1,3 @@
 package defpackage;
-public final class up2 extends nec {
-    public int s;
+public final class up2 extends ddc {
 }

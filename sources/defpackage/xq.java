@@ -24,7 +24,7 @@ public final class xq implements Window.Callback {
         if (callback != null) {
             this.a = callback;
         } else {
-            wo6.j("Window callback may not be null");
+            to6.k("Window callback may not be null");
             throw null;
         }
     }
@@ -47,7 +47,7 @@ public final class xq implements Window.Callback {
     }
 
     public final void d(List list, Menu menu, int i) {
-        rpd.a(this.a, list, menu, i);
+        hod.a(this.a, list, menu, i);
     }
 
     @Override
@@ -112,7 +112,7 @@ public final class xq implements Window.Callback {
 
     @Override
     public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i == 0 && !(menu instanceof qf7)) {
+        if (i == 0 && !(menu instanceof bf7)) {
             return false;
         }
         return this.a.onCreatePanelMenu(i, menu);
@@ -135,7 +135,7 @@ public final class xq implements Window.Callback {
 
     @Override
     public final boolean onMenuOpened(int i, Menu menu) {
-        vpd q;
+        lod q;
         b(i, menu);
         if (i == 108 && (q = this.e.q()) != null) {
             ArrayList arrayList = q.m;
@@ -143,7 +143,7 @@ public final class xq implements Window.Callback {
                 q.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    w5c.o();
+                    qac.n();
                     return false;
                 }
             }
@@ -160,14 +160,14 @@ public final class xq implements Window.Callback {
         c(i, menu);
         cr crVar = this.e;
         if (i == 108) {
-            vpd q = crVar.q();
+            lod q = crVar.q();
             if (q != null) {
                 ArrayList arrayList = q.m;
                 if (q.l) {
                     q.l = false;
                     if (arrayList.size() > 0) {
                         arrayList.get(0).getClass();
-                        w5c.o();
+                        qac.n();
                     }
                 }
             }
@@ -181,35 +181,35 @@ public final class xq implements Window.Callback {
 
     @Override
     public final void onPointerCaptureChanged(boolean z) {
-        spd.a(this.a, z);
+        iod.a(this.a, z);
     }
 
     @Override
     public final boolean onPreparePanel(int i, View view, Menu menu) {
-        qf7 qf7Var;
-        if (menu instanceof qf7) {
-            qf7Var = (qf7) menu;
+        bf7 bf7Var;
+        if (menu instanceof bf7) {
+            bf7Var = (bf7) menu;
         } else {
-            qf7Var = null;
+            bf7Var = null;
         }
-        if (i == 0 && qf7Var == null) {
+        if (i == 0 && bf7Var == null) {
             return false;
         }
-        if (qf7Var != null) {
-            qf7Var.x = true;
+        if (bf7Var != null) {
+            bf7Var.x = true;
         }
         boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (qf7Var != null) {
-            qf7Var.x = false;
+        if (bf7Var != null) {
+            bf7Var.x = false;
         }
         return onPreparePanel;
     }
 
     @Override
     public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        qf7 qf7Var = this.e.p(0).h;
-        if (qf7Var != null) {
-            d(list, qf7Var, i);
+        bf7 bf7Var = this.e.p(0).h;
+        if (bf7Var != null) {
+            d(list, bf7Var, i);
         } else {
             d(list, menu, i);
         }
@@ -217,7 +217,7 @@ public final class xq implements Window.Callback {
 
     @Override
     public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return qpd.a(this.a, searchEvent);
+        return god.a(this.a, searchEvent);
     }
 
     @Override

@@ -21,7 +21,7 @@ public final class tk0 implements Runnable {
                     yk0Var.o(Collections.singletonList(yk0.k), new uk0(yk0Var, (byte) 0));
                     return;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             default:

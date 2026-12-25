@@ -1,16 +1,24 @@
 package defpackage;
+public final class xod extends wod {
+    public xod() {
+    }
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-public final class xod {
-    public Canvas a;
-    public int b;
-    public Object c;
-    public int d;
-    public int e;
-    public Bitmap f;
-    public final Matrix g = new Matrix();
-    public float h;
-    public rq2 i;
+    @Override
+    public void c(int i, x26 x26Var) {
+        this.c.setInsets(hpd.a(i), x26Var.d());
+    }
+
+    @Override
+    public void d(int i, x26 x26Var) {
+        this.c.setInsetsIgnoringVisibility(hpd.a(i), x26Var.d());
+    }
+
+    @Override
+    public void j(int i, boolean z) {
+        this.c.setVisible(hpd.a(i), z);
+    }
+
+    public xod(ipd ipdVar) {
+        super(ipdVar);
+    }
 }

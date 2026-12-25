@@ -1,27 +1,32 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class s9e {
-    public static final int a = 0;
+import j$.util.Objects;
+public final class s9e extends m6e {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    static {
-        s9e.class.getClassLoader();
+    public s9e(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final Object get(int i) {
+        hsf.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(dg9.m(dataAvail, "Parcel data not fully consumed, unread size: "));
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

@@ -1,40 +1,17 @@
 package defpackage;
+public final class uef implements k68 {
+    public static final uef a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class uef {
-    public static void a(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 1.073741824E9d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & 255));
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
     }
 
-    public static void b(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 65536.0d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & 255));
-    }
-
-    public static void c(ByteBuffer byteBuffer, double d) {
-        short s = (short) (d * 256.0d);
-        byteBuffer.put((byte) ((65280 & s) >> 8));
-        byteBuffer.put((byte) (s & 255));
-    }
-
-    public static void d(int i, ByteBuffer byteBuffer) {
-        f((65535 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & 255));
-    }
-
-    public static void e(int i, ByteBuffer byteBuffer) {
-        d((16777215 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & 255));
-    }
-
-    public static void f(int i, ByteBuffer byteBuffer) {
-        byteBuffer.put((byte) (i & 255));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

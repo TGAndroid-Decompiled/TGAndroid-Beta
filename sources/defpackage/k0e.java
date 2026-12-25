@@ -1,34 +1,5 @@
 package defpackage;
-
-import android.util.Log;
-public final class k0e extends bzd {
-    public final byte i;
-
-    public k0e(xh8 xh8Var, String str, Object obj, byte b) {
-        super(xh8Var, str, obj);
-        this.i = b;
-    }
-
-    @Override
-    public final Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (cag.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (cag.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
-    }
+public abstract class k0e {
+    public static final a36 a = new a36("REMOVED_TASK", (byte) 2);
+    public static final a36 b = new a36("CLOSED_EMPTY", (byte) 2);
 }

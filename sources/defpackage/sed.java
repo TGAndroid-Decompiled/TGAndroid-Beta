@@ -1,55 +1,77 @@
 package defpackage;
+public final class sed implements Runnable {
+    public final byte a;
+    public final dfd b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import j$.util.Objects;
-public final class sed extends kp {
-    public final byte s;
-    public final ved w;
-
-    public sed(ved vedVar, Context context, byte b) {
-        super(context, false, true, true, true, true);
-        this.s = b;
-        this.w = vedVar;
-    }
-
-    public final void e(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    public final void f(Canvas canvas) {
-        super.onDraw(canvas);
+    public sed(dfd dfdVar, byte b) {
+        this.a = b;
+        this.b = dfdVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        byte b = this.s;
-        ved vedVar = this.w;
+    public final void run() {
+        qed j;
+        byte b = this.a;
+        dfd dfdVar = this.b;
         switch (b) {
             case 0:
-                float c = getDrawable().c();
-                float a = vedVar.a();
-                if (c > 0.0f) {
-                    f = Math.min(1.0f, vedVar.c0 / c);
-                } else {
-                    f = 1.0f;
+                dfdVar.w0 = false;
+                dfdVar.k0 = null;
+                dfdVar.h0();
+                return;
+            case 1:
+                dfdVar.R();
+                return;
+            case 2:
+                cfd cfdVar = dfdVar.k0;
+                if (cfdVar != null && !dfdVar.q0) {
+                    if (dfdVar.y0) {
+                        dfdVar.r0 = true;
+                        dfdVar.l0 = cfdVar;
+                        dfdVar.F0 = Float.NaN;
+                        dfdVar.I0 = Float.NaN;
+                        dfdVar.G0 = 0.0f;
+                        dfdVar.P0 = false;
+                        dfdVar.H0 = cfdVar.i.b;
+                        cfdVar.q.a(0.0f);
+                        cfd cfdVar2 = dfdVar.k0;
+                        afd afdVar = cfdVar2.l;
+                        afdVar.d = 260.0f;
+                        afdVar.e = 0.58f;
+                        afdVar.b = 1.0f;
+                        long j2 = dfdVar.R0 + 1;
+                        dfdVar.R0 = j2;
+                        cfdVar2.I = j2;
+                        in inVar = cfdVar2.c;
+                        inVar.y0 = true;
+                        inVar.v0(false);
+                        dfdVar.performHapticFeedback(0);
+                        dfdVar.h0();
+                        return;
+                    } else if (dfdVar.t0 && (j = dfdVar.j(cfdVar)) != null) {
+                        dfdVar.T(j);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-                float f2 = ((f - a) * vedVar.b0) + a;
-                vedVar.b = f2;
-                int save = canvas.save();
-                canvas.scale(f2, f2, 0.0f, getHeight() / 2.0f);
-                float f3 = (1.0f - vedVar.b0) * vedVar.k0.f(false, vedVar.i0);
-                jp drawable = getDrawable();
-                Objects.requireNonNull(drawable);
-                vedVar.c(f3, new red(drawable, (byte) 0), new a9d(this, canvas, (byte) 15));
-                canvas.restoreToCount(save);
                 return;
             default:
-                float f4 = (1.0f - vedVar.b0) * vedVar.k0.f(false, vedVar.i0);
-                jp drawable2 = getDrawable();
-                Objects.requireNonNull(drawable2);
-                vedVar.c(f4, new red(drawable2, (byte) 0), new a9d(this, canvas, (byte) 16));
+                if (dfdVar.u0 && dfdVar.k0 != null) {
+                    dfdVar.u0 = false;
+                    dfdVar.t0 = true;
+                    dfdVar.removeCallbacks(dfdVar.F1);
+                    ((ucd) dfdVar.d.b).R();
+                    dfdVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    dfdVar.performHapticFeedback(4);
+                    qed j3 = dfdVar.j(dfdVar.k0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    dfdVar.h0();
+                    return;
+                }
                 return;
         }
     }

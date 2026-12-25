@@ -1,29 +1,48 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class ko3 extends xf9 {
-    public final byte f0 = 0;
-    public final Object g0;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.FragmentContextView;
+public final class ko3 extends FragmentContextView {
+    public final byte a1;
+    public final eq3 b1;
 
-    public ko3(qkc qkcVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
-        super(spannableStringBuilder, spannableStringBuilder2);
-        this.g0 = qkcVar;
-    }
-
-    @Override
-    public final float d() {
-        byte b = this.f0;
-        Object obj = this.g0;
+    public ko3(eq3 eq3Var, Context context, eq3 eq3Var2, byte b) {
+        super(context, eq3Var2, true);
+        this.a1 = b;
         switch (b) {
-            case 0:
-                return ((fq3) obj).a.getViewOffset();
+            case 1:
+                this.b1 = eq3Var;
+                super(context, eq3Var2, false);
+                return;
             default:
-                return ((qkc) obj).R.p3;
+                this.b1 = eq3Var;
+                return;
         }
     }
 
-    public ko3(String str, String str2, fq3 fq3Var) {
-        super(str, str2);
-        this.g0 = fq3Var;
+    @Override
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        boolean z = false;
+        eq3 eq3Var = this.b1;
+        switch (b) {
+            case 0:
+                hq3 hq3Var = eq3Var.O1;
+                FrameLayout frameLayout = eq3Var.L1;
+                if (i == 0) {
+                    z = true;
+                }
+                hq3Var.j(frameLayout, z, true);
+                return;
+            default:
+                hq3 hq3Var2 = eq3Var.O1;
+                FrameLayout frameLayout2 = eq3Var.N1;
+                if (i == 0) {
+                    z = true;
+                }
+                hq3Var2.j(frameLayout2, z, true);
+                return;
+        }
     }
 }

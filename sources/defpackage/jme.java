@@ -1,24 +1,17 @@
 package defpackage;
+public final class jme implements k68 {
+    public static final jme a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jme extends c4 {
-    public static final Parcelable.Creator<jme> CREATOR = new hie((byte) 12);
-    public final int a;
-    public final boolean b;
-
-    public jme(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

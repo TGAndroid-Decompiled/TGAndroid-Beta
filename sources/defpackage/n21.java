@@ -1,24 +1,30 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class n21 {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final HashMap f;
+    public final byte a = 1;
+    public int b;
+    public long c;
+    public int d;
 
-    public n21(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-        this.f = hashMap;
+    public n21(long j, int i, int i2) {
+        this.c = j;
+        this.b = i;
+        this.d = i2;
     }
 
-    public n21(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("part{");
+                sb.append(this.c);
+                sb.append(", ch=");
+                sb.append(this.b);
+                sb.append(", q=");
+                return bxb.j(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
+
+    public n21() {
     }
 }

@@ -1,45 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_photos_updateProfilePhoto;
-public final class fd2 extends wt8 {
-    public final jd2 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class fd2 extends w3c {
+    public final byte e0 = 0;
 
-    public fd2(jd2 jd2Var) {
-        this.a = jd2Var;
+    public fd2(h89 h89Var, Context context, z6c z6cVar) {
+        super(18, z6cVar, context, false, false);
     }
 
     @Override
-    public final void F() {
-        this.a.e.getImageReceiver().u0(true, true);
-    }
-
-    @Override
-    public final defpackage.du8 M(defpackage.fi7 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd2.M(fi7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):du8");
-    }
-
-    @Override
-    public final boolean N() {
-        jd2 jd2Var = this.a;
-        long j = jd2Var.G0;
-        if (j == 0) {
-            return true;
+    public final int e(int i) {
+        switch (this.e0) {
+            case 1:
+                RectF rectF = ProfileActivity.o7;
+                return i;
+            default:
+                return i;
         }
-        TLMethod_photos_updateProfilePhoto tLMethod_photos_updateProfilePhoto = new TLMethod_photos_updateProfilePhoto();
-        tLMethod_photos_updateProfilePhoto.bot = jd2Var.getMessagesController().r1(j);
-        tLMethod_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
-        jd2Var.getConnectionsManager().sendRequest(tLMethod_photos_updateProfilePhoto, new ug(this, (byte) 12));
-        return false;
     }
 
     @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.s.p(str, str2, z);
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.e0) {
+            case 0:
+                if (uo6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = cn.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (uo6.a0) {
+                    i = cn.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, d7c.h0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
-    @Override
-    public final int x() {
-        return 1;
+    public fd2(Context context) {
+        super(context);
     }
 }

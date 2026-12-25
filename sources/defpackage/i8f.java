@@ -1,29 +1,17 @@
 package defpackage;
+public final class i8f implements k68 {
+    public static final i8f a = new Object();
 
-import java.util.concurrent.TimeUnit;
-public abstract class i8f {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = xy3.d;
-        int i2 = zy3.a;
-        return j2;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(3)), 4)), 5)));
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = xy3.d;
-        int i2 = zy3.a;
-        return j2;
-    }
-
-    public static final long c(int i, bz3 bz3Var) {
-        if (bz3Var.compareTo(bz3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, bz3Var.a));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return d(i, bz3Var);
-    }
-
-    public static final long d(long r5, defpackage.bz3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i8f.d(long, bz3):long");
+        throw new ClassCastException();
     }
 }

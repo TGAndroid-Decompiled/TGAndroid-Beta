@@ -1,86 +1,79 @@
 package defpackage;
 
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.ApplicationInfo;
+import android.content.Context;
 import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.os.Build;
 public abstract class w5f {
-    public static String a;
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+    public static Boolean e;
+    public static Boolean f;
+    public static Boolean g;
 
-    public static String a(LaunchActivity launchActivity) {
-        String str;
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        String str2 = a;
-        if (str2 != null) {
-            return str2;
-        }
-        PackageManager packageManager2 = launchActivity.getPackageManager();
-        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("http://www.example.com"));
-        ResolveInfo resolveActivity = packageManager2.resolveActivity(intent, 0);
-        if (resolveActivity != null) {
-            str = resolveActivity.activityInfo.packageName;
-        } else {
-            str = null;
-        }
-        List<ResolveInfo> queryIntentActivities = packageManager2.queryIntentActivities(intent, 0);
-        ArrayList arrayList = new ArrayList();
-        for (ResolveInfo resolveInfo : queryIntentActivities) {
-            Intent intent2 = new Intent();
-            intent2.setAction("android.support.customtabs.action.CustomTabsService");
-            intent2.setPackage(resolveInfo.activityInfo.packageName);
-            if (packageManager2.resolveService(intent2, 0) != null) {
-                arrayList.add(resolveInfo.activityInfo.packageName);
+    public static boolean a(Context context) {
+        boolean z;
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = f;
+        if (bool == null) {
+            if (Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive")) {
+                z = true;
+            } else {
+                z = false;
             }
+            bool = Boolean.valueOf(z);
+            f = bool;
         }
-        if (arrayList.isEmpty()) {
-            a = null;
-        } else if (arrayList.size() == 1) {
-            a = (String) arrayList.get(0);
-        } else {
-            if (!TextUtils.isEmpty(str)) {
-                try {
-                    List<ResolveInfo> queryIntentActivities2 = launchActivity.getPackageManager().queryIntentActivities(intent, 64);
-                    if (queryIntentActivities2 != null && queryIntentActivities2.size() != 0) {
-                        for (ResolveInfo resolveInfo2 : queryIntentActivities2) {
-                            IntentFilter intentFilter = resolveInfo2.filter;
-                            if (intentFilter != null && intentFilter.countDataAuthorities() != 0 && intentFilter.countDataPaths() != 0 && resolveInfo2.activityInfo != null) {
-                                break;
-                            }
-                        }
-                    }
-                } catch (RuntimeException unused) {
-                    Log.e("CustomTabsHelper", "Runtime exception while getting specialized handlers");
-                }
-                if (arrayList.contains(str)) {
-                    a = str;
-                }
-            }
-            if (arrayList.contains("com.android.chrome")) {
-                a = "com.android.chrome";
-            } else if (arrayList.contains("com.chrome.beta")) {
-                a = "com.chrome.beta";
-            } else if (arrayList.contains("com.chrome.dev")) {
-                a = "com.chrome.dev";
-            } else if (arrayList.contains("com.google.android.apps.chrome")) {
-                a = "com.google.android.apps.chrome";
-            }
+        return bool.booleanValue();
+    }
+
+    public static boolean b(Resources resources) {
+        boolean z = false;
+        if (resources == null) {
+            return false;
         }
-        try {
-            if ("com.sec.android.app.sbrowser".equalsIgnoreCase(a) && (applicationInfo = (packageManager = a.b.getPackageManager()).getApplicationInfo("com.android.chrome", 0)) != null && applicationInfo.enabled) {
-                packageManager.getPackageInfo("com.android.chrome", 1);
-                a = "com.android.chrome";
+        Boolean bool = d;
+        if (bool == null) {
+            Configuration configuration = resources.getConfiguration();
+            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
+                z = true;
             }
-        } catch (Throwable unused2) {
+            bool = Boolean.valueOf(z);
+            d = bool;
         }
-        return a;
+        return bool.booleanValue();
+    }
+
+    public static boolean c(Context context) {
+        Resources resources = context.getResources();
+        boolean z = false;
+        if (resources == null) {
+            return false;
+        }
+        Boolean bool = b;
+        if (bool == null) {
+            bool = Boolean.valueOf(((resources.getConfiguration().screenLayout & 15) > 3 || b(resources)) ? true : true);
+            b = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean d(Context context) {
+        boolean z;
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = g;
+        if (bool == null) {
+            if (!packageManager.hasSystemFeature("com.google.android.tv") && !packageManager.hasSystemFeature("android.hardware.type.television") && !packageManager.hasSystemFeature("android.software.leanback")) {
+                z = false;
+            } else {
+                z = true;
+            }
+            bool = Boolean.valueOf(z);
+            g = bool;
+        }
+        return bool.booleanValue();
     }
 }

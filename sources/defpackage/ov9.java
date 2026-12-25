@@ -1,171 +1,237 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.hardware.camera2.CameraCharacteristics;
-import android.net.Uri;
-import android.util.Base64;
 import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_iv;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class ov9 implements Vector.TLDeserializer, NativeInstance.AudioLevelsCallback, wf4, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, baa, ny2, we, k9c, l9c {
+import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.ui.SecretMediaViewer;
+import org.webrtc.ScreenCapturerAndroid;
+public final class ov9 implements Runnable {
     public final byte a;
+    public final Object b;
 
-    public ov9(byte b) {
+    public ov9(Object obj, byte b) {
         this.a = b;
-    }
-
-    public static CameraCharacteristics.Key a() {
-        return CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE;
-    }
-
-    public static void b(Object obj, Object obj2, String str) {
-        throw new RuntimeException(str + obj + obj2);
-    }
-
-    public static void c(String str, Object obj, Throwable th) {
-        throw new RuntimeException(str + obj, th);
+        this.b = obj;
     }
 
     @Override
-    public final void accept(Object obj) {
-        ((yaa) obj).b.release();
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        byte[] decode;
-        Cursor rawQuery = ((SQLiteDatabase) obj).rawQuery("SELECT distinct t._id, t.backend_name, t.priority, t.extras FROM transport_contexts AS t, events AS e WHERE e.context_id = t._id", new String[0]);
-        try {
-            ArrayList arrayList = new ArrayList();
-            while (rawQuery.moveToNext()) {
-                bb7 a = nd0.a();
-                a.r0(rawQuery.getString(1));
-                a.d = w39.b(rawQuery.getInt(2));
-                String string = rawQuery.getString(3);
-                if (string == null) {
-                    decode = null;
-                } else {
-                    decode = Base64.decode(string, 0);
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((pv9) obj).invalidate();
+                return;
+            case 1:
+                ehc ehcVar = (ehc) obj;
+                ehcVar.d = null;
+                ehcVar.e = null;
+                ehcVar.f = null;
+                ehcVar.g = null;
+                ehcVar.g(null);
+                return;
+            case 2:
+                ((hx9) obj).invalidateSelf();
+                return;
+            case 3:
+                ((ox9) obj).c();
+                return;
+            case 4:
+                k0a k0aVar = (k0a) obj;
+                s1a s1aVar = k0aVar.e;
+                if (s1aVar == null || !s1aVar.G()) {
+                    k0aVar.w.k0();
+                    return;
                 }
-                a.c = decode;
-                arrayList.add(a.o());
-            }
-            return arrayList;
-        } finally {
-            rawQuery.close();
-        }
-    }
-
-    @Override
-    public final Object call(long j) {
-        RtpParameters lambda$getParameters$0;
-        String lambda$id$1;
-        String lambda$id$6;
-        RtpParameters lambda$getParameters$5;
-        List lambda$getStreams$3;
-        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
-        String lambda$getMid$1;
-        Boolean lambda$isStopped$2;
-        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
-        MediaStreamTrack.MediaType lambda$getMediaType$0;
-        switch (this.a) {
+                return;
+            case 5:
+                View view = ((q0a) obj).b0;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 6:
+                View view2 = ((r0a) obj).h;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
+                }
+                return;
+            case 7:
+                wf2 wf2Var = ((s1a) obj).F;
+                if (wf2Var != null) {
+                    wf2Var.j();
+                    return;
+                }
+                return;
+            case 8:
+                r1a r1aVar = (r1a) obj;
+                r1aVar.N = null;
+                if (r1aVar.U != null) {
+                    r1aVar.O = true;
+                    View view3 = r1aVar.W;
+                    if (view3 != null) {
+                        try {
+                            view3.performHapticFeedback(0);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    r0a r0aVar = r1aVar.U;
+                    s1a s1aVar2 = r1aVar.a;
+                    dg2 dg2Var = s1aVar2.E;
+                    wf2 wf2Var2 = s1aVar2.F;
+                    r0aVar.getClass();
+                    if (dg2Var != null && wf2Var2 != null) {
+                        wf2Var2.i0(dg2Var, r0aVar.b);
+                        return;
+                    }
+                    return;
+                } else if (r1aVar.Q != null) {
+                    r1aVar.O = true;
+                    View view4 = r1aVar.W;
+                    if (view4 != null) {
+                        try {
+                            view4.performHapticFeedback(0);
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    r1aVar.g(r1aVar.Q, true);
+                    qj6 qj6Var = r1aVar.M;
+                    if (qj6Var != null) {
+                        qj6Var.e(true);
+                        return;
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            case 9:
+                y2a y2aVar = (y2a) obj;
+                if (y2aVar.k0 && y2aVar.l0() != y2aVar.o0) {
+                    y2aVar.r0("on screen, settled after start", true);
+                    return;
+                }
+                return;
             case 10:
-                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
-                return lambda$getParameters$0;
+                ((wo3) obj).invalidate();
+                return;
             case 11:
-                lambda$id$1 = RtpReceiver.lambda$id$1(j);
-                return lambda$id$1;
+                qmc qmcVar = ((qmc[]) obj)[0];
+                if (qmcVar != null) {
+                    qmcVar.b();
+                    return;
+                }
+                return;
             case 12:
-                lambda$id$6 = RtpSender.lambda$id$6(j);
-                return lambda$id$6;
+                ze1 ze1Var = (ze1) obj;
+                if (ze1Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) ze1Var.getParent()).removeView(ze1Var);
+                    return;
+                }
+                return;
             case 13:
-                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
-                return lambda$getParameters$5;
+                ((b7a) obj).a.C(false);
+                return;
             case 14:
-                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
-                return lambda$getStreams$3;
+                e7a e7aVar = ((d7a) obj).a;
+                if (!e7aVar.w && e7aVar.Y != null) {
+                    rk4.b("[LivePlayer] stream asks to rejoin");
+                    e7aVar.a0 = true;
+                    e7aVar.n();
+                    return;
+                }
+                return;
             case 15:
-                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
-                return lambda$getCurrentDirection$4;
+                l7a l7aVar = ((j7a) obj).a;
+                if (!l7aVar.w && l7aVar.R != null) {
+                    rk4.b("[LivePlayer] stream asks to rejoin");
+                    l7aVar.K();
+                    return;
+                }
+                return;
             case 16:
-            case 19:
-            default:
-                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
-                return lambda$getMediaType$0;
+                en6 en6Var = ((k7a) obj).a.b0;
+                if (en6Var != null) {
+                    en6Var.run();
+                    return;
+                }
+                return;
             case 17:
-                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
-                return lambda$getMid$1;
+                j8a j8aVar = ((g8a) obj).h;
+                lu8 lu8Var = j8aVar.a;
+                if (lu8Var != null) {
+                    lu8Var.e();
+                }
+                i8a i8aVar = j8aVar.f;
+                if (i8aVar != null) {
+                    i8aVar.a();
+                    return;
+                }
+                return;
             case 18:
-                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
-                return lambda$isStopped$2;
-            case 20:
-                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
-                return lambda$getDirection$3;
-        }
-    }
-
-    @Override
-    public final void d(int i, View view) {
-        int i2 = pfa.x;
-        ((pfa) view).setTextColor(i);
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final tf4[] e(Uri uri, Map map) {
-        return new tf4[]{new ci3()};
-    }
-
-    @Override
-    public final int f(View view) {
-        return ((pfa) view).w;
-    }
-
-    @Override
-    public final void run(long j) {
-        switch (this.a) {
-            case 16:
-                RtpTransceiver.lambda$stop$6(j);
+                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj;
+                saveToGallerySettingsActivity.w.clear();
+                saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, saveToGallerySettingsActivity.w);
+                saveToGallerySettingsActivity.l0();
                 return;
             case 19:
-                RtpTransceiver.lambda$stopInternal$8(j);
+                ScreenCapturerAndroid.a((ScreenCapturerAndroid) obj);
                 return;
-            default:
-                RtpTransceiver.lambda$stopStandard$9(j);
+            case 20:
+                eq5 eq5Var = (eq5) obj;
+                eq5Var.dismiss();
+                k31.u(eq5Var.getContext(), uo6.M0(2131746182, null));
                 return;
-        }
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        switch (this.a) {
+            case 21:
+                ((jda) obj).invalidateSelf();
+                return;
+            case 22:
+                ((uda) obj).f.setVisibility(8);
+                return;
+            case 23:
+                ((lp3) obj).q();
+                return;
+            case 24:
+                bfa bfaVar = (bfa) obj;
+                ArrayList arrayList = bfaVar.f;
+                if (!arrayList.isEmpty()) {
+                    bfaVar.getMessagesController().d4(arrayList, null, null, false, 0);
+                    arrayList.clear();
+                    return;
+                }
+                return;
+            case 25:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((fg8) obj).c;
+                Runnable runnable = secretMediaViewer.q0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.q0 = null;
+                    return;
+                }
+                return;
             case 26:
-                efVar.dismiss();
+                qfa qfaVar = (qfa) ((dv8) obj).b;
+                qfaVar.U = true;
+                qfaVar.R.invalidate();
+                qfaVar.c.invalidate();
+                return;
+            case 27:
+                ((tfa) obj).k();
+                return;
+            case 28:
+                dg2 dg2Var2 = ((gga) obj).n;
+                if (dg2Var2 != null) {
+                    dg2Var2.invalidate();
+                    return;
+                }
                 return;
             default:
-                efVar.dismiss();
+                lga lgaVar = (lga) obj;
+                lgaVar.q = false;
+                lgaVar.b.run();
                 return;
         }
-    }
-
-    @Override
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
     }
 }

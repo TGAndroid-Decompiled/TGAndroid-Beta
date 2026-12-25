@@ -1,35 +1,31 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
 public final class dt7 {
-    public long a;
-    public long b;
+    public final at4 a;
+    public final z63 b;
+    public final HashMap c;
 
-    public static dt7 a(long j, long j2) {
-        ?? obj = new Object();
-        obj.a = j;
-        obj.b = j2;
-        return obj;
+    public dt7(Context context, z63 z63Var) {
+        at4 at4Var = new at4(context);
+        this.c = new HashMap();
+        this.a = at4Var;
+        this.b = z63Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final synchronized bpc a(String str) {
+        if (this.c.containsKey(str)) {
+            return (bpc) this.c.get(str);
         }
-        if (obj != null && dt7.class == obj.getClass()) {
-            dt7 dt7Var = (dt7) obj;
-            if (this.a == dt7Var.a && this.b == dt7Var.b) {
-                return true;
-            }
+        CctBackendFactory b0 = this.a.b0(str);
+        if (b0 == null) {
+            return null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+        z63 z63Var = this.b;
+        bpc create = b0.create(new ic0((Context) z63Var.b, (do2) z63Var.c, (do2) z63Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

@@ -1,215 +1,205 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public abstract class cu0 extends co9 {
-    public final Context c;
-    public gpb e;
-    public qv2 f;
-    public boolean n;
-    public final du0 r;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+public final class cu0 extends FrameLayout {
+    public static final int K = 0;
+    public boolean H;
+    public final zt0 I;
+    public final cya J;
+    public hob a;
+    public int b;
+    public final wt0 c;
+    public final mtc d;
+    public final rh3 e;
+    public final u42 f;
+    public final ci5 h;
+    public final xt0 n;
+    public final yt0 r;
+    public final plb s;
+    public final w8 w;
+    public final d81 x;
+    public boolean y;
 
-    public cu0(du0 du0Var, Context context) {
-        this.r = du0Var;
-        this.c = context;
-        M();
+    public cu0(cya cyaVar, Context context) {
+        super(context);
+        this.J = cyaVar;
+        this.b = Utilities.j(xwa.q1, 6, 2);
+        this.f = new u42();
+        this.y = false;
+        this.H = false;
+        mtc mtcVar = new mtc();
+        this.d = mtcVar;
+        mtcVar.O = new vt0(this, (byte) 0);
+        mtcVar.x1(this.b);
+        rh3 rh3Var = new rh3();
+        this.e = rh3Var;
+        rh3Var.n(280L);
+        rh3Var.o(k93.h);
+        rh3Var.m = false;
+        wt0 wt0Var = new wt0(this, context);
+        this.c = wt0Var;
+        wt0Var.setScrollingTouchSlop(1);
+        wt0Var.setPinnedSectionOffsetY(-cn.M(2.0f));
+        wt0Var.setPadding(0, cn.M(2.0f), 0, 0);
+        wt0Var.setItemAnimator(null);
+        wt0Var.setClipToPadding(false);
+        wt0Var.setSectionsType(2);
+        wt0Var.setLayoutManager(mtcVar);
+        addView(wt0Var, eff.c(-1.0f, -1));
+        wt0Var.i(new mt(this, (byte) 1));
+        wt0Var.setOnItemClickListener(new t(this, (byte) 8));
+        wt0Var.setOnItemLongClickListener(new wg0(this, (byte) 13));
+        xt0 xt0Var = new xt0(this, context);
+        this.n = xt0Var;
+        wt0Var.setAdapter(xt0Var);
+        yt0 yt0Var = new yt0(this, context);
+        this.r = yt0Var;
+        yt0Var.x = false;
+        plb plbVar = new plb(context, yt0Var, 1, null);
+        this.s = plbVar;
+        plbVar.setVisibility(8);
+        plbVar.setAnimateLayoutChange(true);
+        addView(plbVar, eff.c(-1.0f, -1));
+        plbVar.setOnTouchListener(new s8((byte) 17));
+        plbVar.e(true, false);
+        plbVar.b.setVisibility(8);
+        plbVar.d.setText(uo6.M0(2131746262, null));
+        plbVar.e.setText(uo6.G(cq7.w1(cyaVar.b).r4.H2.f(), "ProfileBotPreviewEmptyText", new Object[0]));
+        String M0 = uo6.M0(2131746266, null);
+        d81 d81Var = plbVar.f;
+        d81Var.i(M0, false, true);
+        d81Var.setVisibility(0);
+        d81Var.setOnClickListener(new ut0(this, (byte) 0));
+        w8 w8Var = new w8(this, context);
+        this.w = w8Var;
+        int i = d7c.s6;
+        z6c z6cVar = cyaVar.c;
+        f8c.X(w8Var, i, z6cVar);
+        w8Var.setText(uo6.M0(2131746267, null));
+        w8Var.setTextSize(1, 14.0f);
+        w8Var.setTextAlignment(4);
+        w8Var.setGravity(17);
+        w8Var.setTypeface(cn.o());
+        LinearLayout.LayoutParams t = eff.t(165, -2, 17, 0, 17, 0, 12);
+        r7c r7cVar = plbVar.a;
+        r7cVar.addView(w8Var, t);
+        d81 d81Var2 = new d81(z6cVar, context, false);
+        this.x = d81Var2;
+        d81Var2.setMinWidth(cn.M(200.0f));
+        r7cVar.addView(d81Var2, eff.r(-2, 44, 17));
+        plbVar.addView(yt0Var, 0, eff.c(-1.0f, -1));
+        wt0Var.setEmptyView(plbVar);
+        wt0Var.a2 = true;
+        wt0Var.b2 = false;
+        new j76(new k40(this, (byte) 1)).h(wt0Var);
+        zl2 zl2Var = new zl2(this);
+        ci5 ci5Var = new ci5(wt0Var, zl2Var, gu0.K);
+        this.h = ci5Var;
+        gi5 gi5Var = new gi5(wt0Var, ci5Var, zl2Var);
+        wt0Var.s3 = ci5Var;
+        wt0Var.t3 = gi5Var;
+        wt0Var.k(ci5Var.d);
+        zt0 zt0Var = new zt0(context, z6cVar);
+        this.I = zt0Var;
+        addView(zt0Var, eff.e(-1, -2, 48));
     }
 
-    @Override
-    public final boolean D(vp9 vp9Var) {
-        return false;
-    }
-
-    @Override
-    public final String F(int i) {
-        fi7 fi7Var;
-        TL_stories.StoryItem storyItem;
-        gpb gpbVar = this.e;
-        if (gpbVar != null && i >= 0 && i < gpbVar.i.size() && (fi7Var = (fi7) this.e.i.get(i)) != null && (storyItem = fi7Var.l) != null) {
-            return xo6.e0(storyItem.date, true);
-        }
-        return null;
-    }
-
-    @Override
-    public final void G(uo9 uo9Var, float f, int[] iArr) {
-        int measuredHeight = uo9Var.getChildAt(0).getMeasuredHeight();
-        du0 du0Var = this.r;
-        int i = measuredHeight + du0Var.f.b;
-        int i2 = du0Var.b;
-        int ceil = (int) (Math.ceil(b() / i2) * i);
-        int measuredHeight2 = uo9Var.getMeasuredHeight() - uo9Var.getPaddingTop();
-        if (i == 0) {
-            iArr[1] = 0;
-            iArr[0] = 0;
+    public final void a(d1b d1bVar) {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        ci5 ci5Var = this.h;
+        if (ci5Var != null && ci5Var.g()) {
+            d1bVar.d0 = false;
+            d1bVar.c0 = false;
+            d1bVar.e0 = false;
             return;
         }
-        float f2 = f * (ceil - measuredHeight2);
-        iArr[0] = ((int) (f2 / i)) * i2;
-        iArr[1] = ((int) f2) % i;
-    }
-
-    public final boolean L(int i) {
-        TLRPC.User a2;
-        cza czaVar = this.r.J;
-        if (this.e != null && (a2 = pq7.v1(czaVar.b).a2(Long.valueOf(czaVar.d))) != null && a2.bot && a2.bot_has_main_app && a2.bot_can_edit) {
-            return true;
+        this.c.getClass();
+        int U = RecyclerView.U(d1bVar);
+        int i = this.d.J;
+        if (U >= 0 && U < i) {
+            z = true;
+        } else {
+            z = false;
         }
-        return false;
+        d1bVar.e0 = z;
+        int i2 = U % i;
+        if (i2 == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        d1bVar.c0 = z2;
+        if (i2 == i - 1) {
+            z3 = true;
+        }
+        d1bVar.d0 = z3;
     }
 
-    public final void M() {
-        if (this.e != null) {
-            du0 du0Var = this.r;
-            if ((!du0Var.H || (du0Var.y && b() > 1)) && b() > 0) {
-                boolean z = false;
-                if (b() < 5) {
-                    int max = Math.max(1, b());
-                    du0Var.b = max;
-                    if (max == 1) {
-                        z = true;
-                    }
-                    du0Var.y = z;
-                } else if (du0Var.y || du0Var.b == 1) {
-                    du0Var.y = false;
-                    du0Var.b = Utilities.j(yxa.q1, 6, 2);
-                }
-                gi5 gi5Var = du0Var.h;
-                if (gi5Var != null) {
-                    gi5Var.c();
-                }
-                du0Var.d.x1(du0Var.b);
-                du0Var.H = true;
+    public final void b() {
+        wt0 wt0Var = this.c;
+        int childCount = wt0Var.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = wt0Var.getChildAt(i);
+            if (childAt instanceof d1b) {
+                a((d1b) childAt);
+                childAt.invalidate();
             }
         }
     }
 
-    @Override
-    public final int b() {
-        if (this.e == null) {
-            return 0;
-        }
-        return this.e.i.size() + this.d.size();
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cu0.c():void");
     }
 
-    @Override
-    public final int d(int i) {
-        return 19;
-    }
-
-    @Override
-    public final int e() {
-        return b();
-    }
-
-    @Override
-    public void f() {
-        gpb gpbVar = this.e;
-        boolean B = j19.B(gpbVar);
-        du0 du0Var = this.r;
-        if (B) {
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            ArrayList E = pq7.v1(this.e.c).R1().E(du0Var.J.d);
-            if (E != null) {
-                for (int i = 0; i < E.size(); i++) {
-                    tpb tpbVar = (tpb) E.get(i);
-                    bsb bsbVar = tpbVar.c;
-                    if (bsbVar != null && !bsbVar.g && TextUtils.equals(bsbVar.K0, gpbVar.E)) {
-                        arrayList.add(tpbVar);
-                    }
-                }
-            }
-        }
-        super.f();
-        M();
-        int i2 = du0.K;
-        du0Var.c();
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        boolean z;
-        if (this.e != null) {
-            View view = vp9Var.a;
-            if (!(view instanceof d2b)) {
+    public final void d(int i) {
+        if (i > 0) {
+            int M = cn.M(2.0f);
+            int i2 = this.d.J;
+            int M2 = cn.M(2.0f);
+            u42 u42Var = this.f;
+            u42Var.b(i, M, i2, M2);
+            int i3 = u42Var.d;
+            int i4 = u42Var.e;
+            wt0 wt0Var = this.c;
+            if (wt0Var.getPaddingLeft() == i3 && wt0Var.getPaddingRight() == i4) {
                 return;
             }
-            d2b d2bVar = (d2b) view;
-            d2bVar.h0 = true;
-            ArrayList arrayList = this.d;
-            du0 du0Var = this.r;
-            if (i >= 0 && i < arrayList.size()) {
-                tpb tpbVar = (tpb) arrayList.get(i);
-                d2bVar.j0 = false;
-                fi7 fi7Var = tpbVar.O;
-                if (fi7Var == null) {
-                    TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
-                    long j = tpbVar.a;
-                    int i2 = (int) (j ^ (j >>> 32));
-                    tL_storyItem.messageId = i2;
-                    tL_storyItem.id = i2;
-                    tL_storyItem.attachPath = tpbVar.f;
-                    fi7 fi7Var2 = new fi7(this.e.c, tL_storyItem);
-                    tpbVar.O = fi7Var2;
-                    fi7Var2.m = tpbVar;
-                    fi7Var = fi7Var2;
-                }
-                d2bVar.k(du0Var.b, fi7Var, false);
-                d2bVar.h0 = true;
-                d2bVar.setReorder(false);
-                d2bVar.j(false, false);
-                return;
-            }
-            int size = i - arrayList.size();
-            if (size >= 0 && size < this.e.i.size()) {
-                fi7 fi7Var3 = (fi7) this.e.i.get(size);
-                if (fi7Var3 != null && this.e.m(fi7Var3.i1())) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                d2bVar.j0 = z;
-                d2bVar.setReorder(true);
-                d2bVar.k(du0Var.b, fi7Var3, false);
-                cza czaVar = du0Var.J;
-                if (czaVar.L.r1 && fi7Var3 != null) {
-                    d2bVar.j(czaVar.c(fi7Var3), true);
-                    return;
-                } else {
-                    d2bVar.j(false, false);
-                    return;
-                }
-            }
-            d2bVar.j0 = false;
-            d2bVar.k(du0Var.b, null, false);
-            d2bVar.h0 = true;
+            wt0Var.setPadding(i3, wt0Var.getPaddingTop(), i4, wt0Var.getPaddingBottom());
         }
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        cza czaVar = this.r.J;
-        if (this.f == null) {
-            this.f = new qv2(viewGroup.getContext(), czaVar.c);
-        }
-        d2b d2bVar = new d2b(this.c, this.f, czaVar.b);
-        d2bVar.setSpaced(true);
-        d2bVar.A0 = true;
-        d2bVar.setGradientView(null);
-        d2bVar.h0 = true;
-        return new vp9(d2bVar);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        wt0 wt0Var = this.c;
+        wt0Var.setPadding(wt0Var.getPaddingLeft(), wt0Var.i3, wt0Var.getPaddingRight(), this.I.getMeasuredHeight() + cn.M(42.0f));
     }
 
-    @Override
-    public final void I() {
+    public void setList(hob hobVar) {
+        if (this.a != hobVar) {
+            this.h.c();
+            this.y = false;
+            this.H = false;
+            this.b = this.J.H;
+        }
+        this.a = hobVar;
+        xt0 xt0Var = this.n;
+        xt0Var.e = hobVar;
+        xt0Var.M();
+        xt0Var.f();
+        c();
+    }
+
+    public void setVisibleHeight(int i) {
+        float f = (-(getMeasuredHeight() - Math.max(i, cn.M(280.0f)))) / 2.0f;
+        this.s.setTranslationY(f);
+        this.r.setTranslationY(-f);
     }
 }

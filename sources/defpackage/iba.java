@@ -1,46 +1,25 @@
 package defpackage;
+public final class iba {
+    public static final iba a;
+    public static final iba b;
+    public static final iba c;
+    public static final iba[] d;
 
-import j$.util.Objects;
-public final class iba extends na {
-    public final kba c;
-    public final String d;
-
-    public iba(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    static {
+        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
+        a = r0;
+        ?? r1 = new Enum("DEVICE_IDLE", 1);
+        b = r1;
+        ?? r3 = new Enum("DEVICE_CHARGING", 2);
+        c = r3;
+        d = new iba[]{r0, r1, r3};
     }
 
-    public final boolean equals(Object obj) {
-        kba kbaVar;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || iba.class != obj.getClass()) {
-            return false;
-        }
-        iba ibaVar = (iba) obj;
-        if (this.a != ibaVar.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, ibaVar.d);
-        }
-        kba kbaVar2 = this.c;
-        if (kbaVar2 == null || (kbaVar = ibaVar.c) == null || kbaVar2.d == kbaVar.d) {
-            return true;
-        }
-        return false;
+    public static iba valueOf(String str) {
+        return (iba) Enum.valueOf(iba.class, str);
     }
 
-    public iba(kba kbaVar) {
-        super(2, false);
-        this.c = kbaVar;
-    }
-
-    public iba(int i) {
-        super(i, false);
-        this.c = null;
+    public static iba[] values() {
+        return (iba[]) d.clone();
     }
 }

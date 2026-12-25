@@ -1,36 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gh2 {
-    public TLRPC.GroupCallParticipant a;
-    public boolean b;
-    public float c;
-
-    public gh2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
-        this.a = groupCallParticipant;
-        this.b = z;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
+public final class gh2 extends gc2 {
+    @Override
+    public ImageReceiver getAvatarImage() {
+        return null;
     }
 
-    public final void a(int i, int i2, fh2 fh2Var) {
-        float f = i / i2;
-        if (this.c != f) {
-            this.c = f;
-            if (!yl5.t5 && fh2Var.f.size() % 2 == 1) {
-                fh2Var.D();
-            }
-        }
+    @Override
+    public float getCheckBoxTranslation() {
+        return 0.0f;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public ih7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override
+    public ee2 getItemType() {
+        return ee2.I;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public TextPaint getTextLayoutPaint() {
+        int i;
+        qh7 messageObject = getMessageObject();
+        if (this.i0 && messageObject != null && ((i = messageObject.D) == 34 || i == 35)) {
+            return (TextPaint) Q("paintChatActionText3");
         }
-        if (obj != null && gh2.class == obj.getClass()) {
-            gh2 gh2Var = (gh2) obj;
-            if (this.b == gh2Var.b && fi7.F1(this.a.peer) == fi7.F1(gh2Var.a.peer)) {
-                return true;
-            }
-        }
-        return false;
+        return super.getTextLayoutPaint();
+    }
+
+    @Override
+    public final w71 k0() {
+        return new s68(this, getCurrentAccount(), getResourcesProvider());
     }
 }

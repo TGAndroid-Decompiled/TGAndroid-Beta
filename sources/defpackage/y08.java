@@ -1,53 +1,64 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.app.Activity;
+import android.net.Uri;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_feed;
-public final class y08 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public TL_feed.FeedPosition I;
-    public TL_feed.FeedPosition J;
-    public m08 K;
-    public x08 h;
-    public r97 i;
-    public r08 j;
-    public FrameLayout k;
-    public a18 l;
-    public LinearLayout m;
-    public ImageView n;
-    public TextView o;
-    public Boolean p;
-    public ViewGroup q;
-    public pt4 r;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public final ArrayList a = new ArrayList();
-    public final HashSet b = new HashSet();
-    public final IdentityHashMap c = new IdentityHashMap();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashSet f = new HashSet();
-    public final HashSet g = new HashSet();
-    public int s = Utilities.b.nextInt(3);
-    public final HashMap L = new HashMap();
+import org.telegram.ui.o;
+public final class y08 implements Runnable {
+    public final byte a;
+    public final d18 b;
+    public final String c;
+
+    public y08(d18 d18Var, String str, byte b) {
+        this.a = b;
+        this.b = d18Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                k31.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 1:
+                d18 d18Var = this.b;
+                cn.g(this.c);
+                b61.b0(d18Var.a).i(uo6.M0(2131746860, null)).j();
+                return;
+            case 2:
+                k31.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 3:
+                d18 d18Var2 = this.b;
+                cn.g(this.c);
+                b61.b0(d18Var2.a).i(uo6.M0(2131746860, null)).j();
+                return;
+            case 4:
+                this.b.a.presentFragment(new kgd(this.c));
+                return;
+            case 5:
+                d18 d18Var3 = this.b;
+                String str = this.c;
+                String str2 = d18Var3.a().r4.V1.f;
+                if (TextUtils.isEmpty(str2)) {
+                    str2 = "https://tonviewer.com/";
+                } else if (!str2.endsWith("/")) {
+                    str2 = str2.concat("/");
+                }
+                Activity parentActivity = d18Var3.a.getParentActivity();
+                k31.w(parentActivity, str2 + Uri.encode(str), false);
+                return;
+            case 6:
+                k31.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
+                return;
+            default:
+                d18 d18Var4 = this.b;
+                String str3 = this.c;
+                o08 o08Var = d18Var4.a;
+                o.c(str3, o08Var.getCurrentAccount(), (FrameLayout) o08Var.getFragmentView(), null, d18Var4.b);
+                return;
+        }
+    }
 }

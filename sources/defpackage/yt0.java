@@ -1,27 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-public final class yt0 extends cu0 {
-    public final du0 s;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class yt0 extends nt4 {
+    public final Paint b0;
+    public final cu0 c0;
 
-    public yt0(du0 du0Var, Context context) {
-        super(du0Var, context);
-        this.s = du0Var;
+    public yt0(cu0 cu0Var, Context context) {
+        super(context, null);
+        this.c0 = cu0Var;
+        this.b0 = new Paint();
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        omb ombVar = this.s.s;
-        if (ombVar != null) {
-            gpb gpbVar = this.e;
-            if (gpbVar != null && gpbVar.C) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ombVar.e(z, true);
-        }
+    public final int getColumnsCount() {
+        return this.c0.b;
+    }
+
+    @Override
+    public final int getViewType() {
+        setIsSingleCell(false);
+        return 27;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int u0 = d7c.u0(d7c.X5, this.c0.J.c);
+        Paint paint = this.b0;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

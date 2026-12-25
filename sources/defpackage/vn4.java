@@ -1,36 +1,23 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class vn4 extends kp {
-    public final Paint s;
-    public final wn4 w;
+public final class vn4 extends tr5 {
+    public final nk r;
 
-    public vn4(wn4 wn4Var, Context context) {
-        super(context, false, true, true);
-        this.w = wn4Var;
-        this.s = new Paint(1);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        wn4 wn4Var = this.w;
-        int a = wn4Var.x.a(wn4Var.w, false);
-        setTextColor(a);
-        if (l8c.I.o()) {
-            f = 0.2f;
+    public vn4(Context context, z6c z6cVar) {
+        super(context);
+        int i;
+        nk nkVar = new nk(context, true, true, true, (byte) 1);
+        this.r = nkVar;
+        if (uo6.a0) {
+            i = 3;
         } else {
-            f = 0.1f;
+            i = 5;
         }
-        int q1 = l8c.q1(f, a);
-        Paint paint = this.s;
-        paint.setColor(q1);
-        RectF rectF = cn.P;
-        rectF.set((getWidth() - getDrawable().c()) - cn.O(9.32f), (getHeight() - cn.O(14.66f)) / 2.0f, getWidth(), (cn.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), paint);
-        super.dispatchDraw(canvas);
+        nkVar.setGravity(i);
+        f8c.U(nkVar, d7c.F6, z6cVar);
+        nkVar.setTextSize(cn.O(15.0f));
+        addView(nkVar, eff.d(-1, 18.0f, (uo6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
+        slf.b(nkVar, 0.04f, 1.2f);
     }
 }

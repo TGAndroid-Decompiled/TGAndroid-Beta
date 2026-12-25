@@ -1,45 +1,98 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.graphics.RectF;
 import java.util.ArrayList;
-public final class v8b implements Runnable {
-    public final byte a;
-    public final x8b b;
+public class v8b extends ji0 {
+    public final Matrix H1;
+    public final float[] I1;
+    Path J1;
+    public boolean[] K1;
+    public float[] L1;
 
-    public v8b(x8b x8bVar, byte b) {
-        this.a = b;
-        this.b = x8bVar;
+    public v8b(Context context) {
+        super(context, null);
+        this.H1 = new Matrix();
+        this.I1 = new float[2];
+        this.J1 = new Path();
+        this.A0 = true;
+        this.B0 = true;
+        this.e = false;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        x8b x8bVar = this.b;
-        switch (b) {
-            case 0:
-                if (x8bVar.j.isEmpty()) {
-                    x8bVar.i = true;
-                    x8b.n = null;
-                    w8b w8bVar = x8bVar.f;
-                    if (w8bVar != null) {
-                        w8bVar.a = false;
-                        x8bVar.f = null;
-                    }
-                    x8bVar.d.removeView(x8bVar.e);
-                    if (x8bVar.d.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) x8bVar.d.getParent()).removeView(x8bVar.d);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = x8bVar.j;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((View) arrayList.get(i)).invalidate();
-                }
-                return;
+    public w8b h(rn1 rn1Var) {
+        return new w8b(rn1Var);
+    }
+
+    public final int M(float f, float f2) {
+        RectF rectF = this.L0;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY() + cn.M(16.0f);
+        if (f >= centerX) {
+            if (f2 <= centerY) {
+                return 0;
+            }
+            if (f2 >= centerY) {
+                return 1;
+            }
         }
+        if (f < centerX && f2 >= centerY) {
+            return 2;
+        }
+        return 3;
+    }
+
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
+    }
+
+    @Override
+    public void k(android.graphics.Canvas r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v8b.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void n(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v8b.n(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.q0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.r0 = i;
+            int i2 = this.r0;
+            if (i2 < this.q0) {
+                l(canvas, (vn1) arrayList.get(i2));
+                p(canvas, (vn1) arrayList.get(this.r0));
+                i = this.r0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                o(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public void q(defpackage.vmc r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v8b.q(vmc):void");
+    }
+
+    @Override
+    public final long r(int i, int i2) {
+        return 100L;
     }
 }

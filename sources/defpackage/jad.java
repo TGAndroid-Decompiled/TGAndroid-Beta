@@ -1,33 +1,23 @@
 package defpackage;
-public final class jad implements Runnable {
-    public final byte a;
-    public final oad b;
-    public final int c;
 
-    public jad(oad oadVar, int i, byte b) {
-        this.a = b;
-        this.b = oadVar;
-        this.c = i;
+import android.media.VolumeProvider;
+public final class jad extends VolumeProvider {
+    public final p54 a;
+
+    public jad(p54 p54Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = p54Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        oad oadVar = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new jad(oadVar, i, (byte) 2));
-                return;
-            case 1:
-                cn.g3(new jad(oadVar, i, (byte) 3));
-                return;
-            case 2:
-                oadVar.c(i);
-                return;
-            default:
-                oadVar.a(i);
-                return;
-        }
+    public final void onAdjustVolume(int i) {
+        p54 p54Var = this.a;
+        ((sb5) ((z63) p54Var.f).d).a.post(new qb5(p54Var, i, (byte) 1));
+    }
+
+    @Override
+    public final void onSetVolumeTo(int i) {
+        p54 p54Var = this.a;
+        ((sb5) ((z63) p54Var.f).d).a.post(new qb5(p54Var, i, (byte) 0));
     }
 }

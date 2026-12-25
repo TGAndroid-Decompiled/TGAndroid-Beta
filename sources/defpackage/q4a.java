@@ -1,104 +1,69 @@
 package defpackage;
+public final class q4a implements Runnable {
+    public final byte a;
+    public final u4a b;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-public final class q4a extends slb {
-    public float d;
-    public final Paint f;
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public int e = 1;
+    public q4a(u4a u4aVar, byte b) {
+        this.a = b;
+        this.b = u4aVar;
+    }
 
-    public q4a(boolean z) {
-        if (z) {
-            this.f = new Paint(1);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        u4a u4aVar = this.b;
+        switch (b) {
+            case 0:
+                if (u4aVar.W0) {
+                    try {
+                        if (u4aVar.Z == null) {
+                            u4aVar.Z = new oh6();
+                        }
+                        if (u4aVar.p && u4aVar.Y == null) {
+                            u4aVar.Y = new f5a();
+                        }
+                        if (u4aVar.a0 == null) {
+                            u4aVar.a0 = new q6a();
+                            return;
+                        }
+                        return;
+                    } catch (RuntimeException e) {
+                        u4aVar.z(e);
+                        return;
+                    }
+                }
+                return;
+            case 1:
+                u4aVar.j();
+                return;
+            case 2:
+                u4aVar.L1 = 0L;
+                u4aVar.I();
+                return;
+            case 3:
+                u4aVar.j2 = false;
+                if (u4aVar.W0) {
+                    if (u4aVar.N0 && u4aVar.z0 != 0) {
+                        u4aVar.j();
+                        return;
+                    } else if (u4aVar.d0 != 0) {
+                        u4aVar.g();
+                        u4aVar.s();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            case 4:
+                u4aVar.I();
+                return;
+            default:
+                if (u4aVar.z0 != 0) {
+                    u4aVar.y0 = true;
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void b(int i) {
-        Paint paint = this.f;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = this.f;
-        if (paint == null) {
-            paint = l8c.a2;
-        }
-        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
-        float M = cn.M(6.0f);
-        if (this.a) {
-            f = 8.0f;
-        } else {
-            f = 9.0f;
-        }
-        canvas.drawCircle(M, cn.M(f), cn.M(4.0f), paint);
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            float f2 = this.d;
-            int i = this.e;
-            float f3 = (((float) (i * j)) / 400.0f) + f2;
-            this.d = f3;
-            if (i > 0 && f3 >= 1.0f) {
-                this.e = -1;
-                this.d = 1.0f;
-            } else if (i < 0 && f3 <= 0.0f) {
-                this.e = 1;
-                this.d = 0.0f;
-            }
-            a();
-        }
-    }
-
-    @Override
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(10.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(12.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

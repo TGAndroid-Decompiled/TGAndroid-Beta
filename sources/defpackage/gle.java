@@ -1,17 +1,23 @@
 package defpackage;
-public final class gle implements y68 {
-    public static final gle a = new Object();
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gle extends c4 {
+    public static final Parcelable.Creator<gle> CREATOR = new yge((byte) 20);
+    public final int a;
+    public final String b;
+
+    public gle(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.l(parcel, 3, this.b);
+        nlf.s(parcel, r);
     }
 }

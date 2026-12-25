@@ -1,31 +1,13 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class vnc implements Iterator {
-    public final Iterator a;
-
-    public vnc(Iterator it) {
-        it.getClass();
-        this.a = it;
-    }
-
-    public Object a(Object obj) {
-        return ((Map.Entry) obj).getValue();
-    }
-
+import android.graphics.Canvas;
+public final class vnc extends f8b {
     @Override
-    public final boolean hasNext() {
-        return this.a.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        return a(this.a.next());
-    }
-
-    @Override
-    public final void remove() {
-        this.a.remove();
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        j8b.a(canvas, getLayout());
+        canvas.restore();
     }
 }

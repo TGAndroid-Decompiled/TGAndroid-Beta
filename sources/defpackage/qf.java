@@ -4,7 +4,7 @@ import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import org.telegram.tgnet.TLRPC;
-public final class qf implements we, Continuation, bq7 {
+public final class qf implements we, Continuation, op7 {
     public final byte a;
     public final Runnable b;
 
@@ -73,12 +73,6 @@ public final class qf implements we, Continuation, bq7 {
                 runnable.run();
                 return;
             case 6:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
             default:
                 runnable.run();
                 return;
@@ -90,9 +84,6 @@ public final class qf implements we, Continuation, bq7 {
                     runnable.run();
                     return;
                 }
-                return;
-            case 15:
-                runnable.run();
                 return;
         }
     }

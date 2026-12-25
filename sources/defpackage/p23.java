@@ -1,332 +1,374 @@
 package defpackage;
 
+import java.io.Closeable;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import sun.misc.Unsafe;
-public final class p23 extends Thread {
-    public static final AtomicIntegerFieldUpdater r = AtomicIntegerFieldUpdater.newUpdater(p23.class, "workerCtl$volatile");
-    public static final long s = ez.a.objectFieldOffset(p23.class.getDeclaredField("workerCtl$volatile"));
-    public final jrd a;
-    public final fq9 b;
-    public q23 c;
-    public long d;
-    public long e;
-    public int f;
-    public boolean h;
-    private volatile int indexInArray;
-    public final r23 n;
-    private volatile Object nextParkedWorker;
-    private volatile int workerCtl$volatile;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import java.util.concurrent.locks.LockSupport;
+public final class p23 implements Executor, Closeable {
+    public static final AtomicLongFieldUpdater n = AtomicLongFieldUpdater.newUpdater(p23.class, "parkedWorkersStack$volatile");
+    public static final AtomicLongFieldUpdater r = AtomicLongFieldUpdater.newUpdater(p23.class, "controlState$volatile");
+    public static final AtomicIntegerFieldUpdater s = AtomicIntegerFieldUpdater.newUpdater(p23.class, "_isTerminated$volatile");
+    public static final a36 w = new a36("NOT_IN_STACK", (byte) 2);
+    private volatile int _isTerminated$volatile;
+    public final int a;
+    public final int b;
+    public final long c;
+    private volatile long controlState$volatile;
+    public final String d;
+    public final ub5 e;
+    public final ub5 f;
+    public final cu9 h;
+    private volatile long parkedWorkersStack$volatile;
 
-    public p23(r23 r23Var, int i) {
-        this.n = r23Var;
-        setDaemon(true);
-        setContextClassLoader(r23.class.getClassLoader());
-        this.a = new jrd();
-        this.b = new Object();
-        this.c = q23.d;
-        this.nextParkedWorker = r23.w;
-        int nanoTime = (int) System.nanoTime();
-        this.f = nanoTime == 0 ? 42 : nanoTime;
-        f(i);
-    }
-
-    public final e4c a(boolean z) {
-        e4c e;
-        e4c e2;
-        long j;
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        q23 q23Var = this.c;
-        r23 r23Var = this.n;
-        e4c e4cVar = null;
-        boolean z2 = true;
-        jrd jrdVar = this.a;
-        q23 q23Var2 = q23.a;
-        if (q23Var != q23Var2) {
-            AtomicLongFieldUpdater atomicLongFieldUpdater = r23.r;
-            do {
-                j = atomicLongFieldUpdater.get(r23Var);
-                if (((int) ((9223367638808264704L & j) >> 42)) == 0) {
-                    jrdVar.getClass();
-                    long j2 = jrd.f;
-                    loop1: while (true) {
-                        unsafe = ez.a;
-                        e4c e4cVar2 = (e4c) unsafe.getObjectVolatile(jrdVar, j2);
-                        if (e4cVar2 == null || !e4cVar2.b) {
-                            break;
-                        }
-                        do {
-                            unsafe2 = ez.a;
-                            if (unsafe2.compareAndSwapObject(jrdVar, jrd.f, e4cVar2, (Object) null)) {
-                                e4cVar = e4cVar2;
-                                break loop1;
-                            }
-                        } while (unsafe2.getObjectVolatile(jrdVar, j2) == e4cVar2);
+    public p23(int i, long j, String str, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = str;
+        if (i >= 1) {
+            if (i2 >= i) {
+                if (i2 <= 2097150) {
+                    if (j > 0) {
+                        this.e = new dr6();
+                        this.f = new dr6();
+                        this.h = new cu9((i + 1) << 1);
+                        this.controlState$volatile = i << 42;
+                        this._isTerminated$volatile = 0;
+                        return;
                     }
-                    int intVolatile = unsafe.getIntVolatile(jrdVar, jrd.e);
-                    int intVolatile2 = unsafe.getIntVolatile(jrdVar, jrd.g);
-                    while (true) {
-                        if (intVolatile != intVolatile2 && ez.a.getIntVolatile(jrdVar, jrd.d) != 0) {
-                            intVolatile2--;
-                            e4c c = jrdVar.c(intVolatile2, true);
-                            if (c != null) {
-                                e4cVar = c;
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    }
-                    if (e4cVar == null) {
-                        e4c e4cVar3 = (e4c) r23Var.f.d();
-                        if (e4cVar3 == null) {
-                            return i(1);
-                        }
-                        return e4cVar3;
-                    }
-                    return e4cVar;
+                    wfa.n(k09.n(j, "Idle worker keep alive time ", " must be positive"));
+                    throw null;
                 }
-            } while (!r23.r.compareAndSet(r23Var, j, j - 4398046511104L));
-            this.c = q23Var2;
+                wfa.n(pl4.p(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
+                throw null;
+            }
+            wfa.n(y50.h(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
+            throw null;
         }
-        if (z) {
-            if (d(r23Var.a << 1) != 0) {
-                z2 = false;
-            }
-            if (z2 && (e2 = e()) != null) {
-                return e2;
-            }
-            jrdVar.getClass();
-            e4c e4cVar4 = (e4c) ez.a(jrd.f, jrdVar, null);
-            if (e4cVar4 == null) {
-                e4cVar4 = jrdVar.b();
-            }
-            if (e4cVar4 != null) {
-                return e4cVar4;
-            }
-            if (!z2 && (e = e()) != null) {
-                return e;
-            }
-        } else {
-            e4c e3 = e();
-            if (e3 != null) {
-                return e3;
-            }
-        }
-        return i(3);
+        wfa.n(pl4.p(i, "Core pool size ", " should be at least 1"));
+        throw null;
     }
 
-    public final int b() {
-        return this.indexInArray;
-    }
-
-    public final Object c() {
-        return this.nextParkedWorker;
-    }
-
-    public final int d(int i) {
-        int i2 = this.f;
-        int i3 = i2 ^ (i2 << 13);
-        int i4 = i3 ^ (i3 >> 17);
-        int i5 = i4 ^ (i4 << 5);
-        this.f = i5;
-        int i6 = i - 1;
-        if ((i6 & i) == 0) {
-            return i5 & i6;
-        }
-        return (i5 & Integer.MAX_VALUE) % i;
-    }
-
-    public final e4c e() {
-        int d = d(2);
-        r23 r23Var = this.n;
-        xb5 xb5Var = r23Var.f;
-        xb5 xb5Var2 = r23Var.e;
-        if (d == 0) {
-            e4c e4cVar = (e4c) xb5Var2.d();
-            if (e4cVar != null) {
-                return e4cVar;
-            }
-            return (e4c) xb5Var.d();
-        }
-        e4c e4cVar2 = (e4c) xb5Var.d();
-        if (e4cVar2 != null) {
-            return e4cVar2;
-        }
-        return (e4c) xb5Var2.d();
-    }
-
-    public final void f(int i) {
-        String valueOf;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.n.d);
-        sb.append("-worker-");
-        if (i == 0) {
-            valueOf = "TERMINATED";
-        } else {
-            valueOf = String.valueOf(i);
-        }
-        sb.append(valueOf);
-        setName(sb.toString());
-        this.indexInArray = i;
-    }
-
-    public final void g(Object obj) {
-        this.nextParkedWorker = obj;
-    }
-
-    public final boolean h(q23 q23Var) {
+    public final int a() {
         boolean z;
-        q23 q23Var2 = this.c;
-        if (q23Var2 == q23.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            r23.r.addAndGet(this.n, 4398046511104L);
-        }
-        if (q23Var2 != q23Var) {
-            this.c = q23Var;
-        }
-        return z;
-    }
-
-    public final e4c i(int i) {
-        int i2;
-        long j;
-        boolean z;
-        e4c e4cVar;
-        long j2;
-        long j3;
-        int i3;
-        Unsafe unsafe;
-        int i4 = i;
-        AtomicLongFieldUpdater atomicLongFieldUpdater = r23.r;
-        r23 r23Var = this.n;
-        int i5 = (int) (atomicLongFieldUpdater.get(r23Var) & 2097151);
-        e4c e4cVar2 = null;
-        if (i5 < 2) {
-            return null;
-        }
-        int d = d(i5);
-        int i6 = 0;
-        long j4 = Long.MAX_VALUE;
-        while (i6 < i5) {
-            d++;
-            if (d > i5) {
-                d = 1;
-            }
-            p23 p23Var = (p23) r23Var.h.b(d);
-            if (p23Var != null && p23Var != this) {
-                jrd jrdVar = p23Var.a;
-                if (i4 == 3) {
-                    e4cVar = jrdVar.b();
-                    i2 = i5;
-                    j = 0;
-                } else {
-                    jrdVar.getClass();
-                    Unsafe unsafe2 = ez.a;
-                    int intVolatile = unsafe2.getIntVolatile(jrdVar, jrd.e);
-                    j = 0;
-                    int intVolatile2 = unsafe2.getIntVolatile(jrdVar, jrd.g);
-                    if (i4 == 1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    while (true) {
-                        if (intVolatile != intVolatile2) {
-                            if (z) {
-                                i2 = i5;
-                                if (ez.a.getIntVolatile(jrdVar, jrd.d) == 0) {
-                                    break;
-                                }
-                            } else {
-                                i2 = i5;
-                            }
-                            int i7 = intVolatile + 1;
-                            e4c c = jrdVar.c(intVolatile, z);
-                            if (c == null) {
-                                intVolatile = i7;
-                                i5 = i2;
-                            } else {
-                                e4cVar = c;
-                                break;
-                            }
-                        } else {
-                            i2 = i5;
-                            break;
-                        }
-                    }
-                    e4cVar = e4cVar2;
-                }
-                fq9 fq9Var = this.b;
-                if (e4cVar != null) {
-                    fq9Var.a = e4cVar;
-                    j3 = -1;
-                    j2 = -1;
-                } else {
-                    j2 = -1;
-                    long j5 = jrd.f;
-                    while (true) {
-                        e4c e4cVar3 = (e4c) ez.a.getObjectVolatile(jrdVar, j5);
-                        if (e4cVar3 == null) {
-                            break;
-                        }
-                        if (e4cVar3.b) {
-                            i3 = 1;
-                        } else {
-                            i3 = 2;
-                        }
-                        if ((i3 & i) == 0) {
-                            break;
-                        }
-                        i4c.f.getClass();
-                        jrd jrdVar2 = jrdVar;
-                        long nanoTime = System.nanoTime() - e4cVar3.a;
-                        long j6 = i4c.b;
-                        if (nanoTime < j6) {
-                            j3 = j6 - nanoTime;
-                            break;
-                        }
-                        do {
-                            unsafe = ez.a;
-                            if (unsafe.compareAndSwapObject(jrdVar2, jrd.f, e4cVar3, (Object) null)) {
-                                fq9Var.a = e4cVar3;
-                                j3 = -1;
-                                break;
-                            }
-                        } while (unsafe.getObjectVolatile(jrdVar2, j5) == e4cVar3);
-                        jrdVar = jrdVar2;
-                    }
-                    j3 = -2;
-                }
-                if (j3 == j2) {
-                    e4c e4cVar4 = (e4c) fq9Var.a;
-                    fq9Var.a = null;
-                    return e4cVar4;
-                } else if (j3 > j) {
-                    j4 = Math.min(j4, j3);
-                }
+        synchronized (this.h) {
+            if (s.get(this) != 0) {
+                z = true;
             } else {
-                i2 = i5;
+                z = false;
             }
-            i6++;
-            i4 = i;
-            i5 = i2;
-            e4cVar2 = null;
+            if (z) {
+                return -1;
+            }
+            AtomicLongFieldUpdater atomicLongFieldUpdater = r;
+            long j = atomicLongFieldUpdater.get(this);
+            int i = (int) (j & 2097151);
+            int i2 = i - ((int) ((j & 4398044413952L) >> 21));
+            if (i2 < 0) {
+                i2 = 0;
+            }
+            if (i2 >= this.a) {
+                return 0;
+            }
+            if (i >= this.b) {
+                return 0;
+            }
+            int i3 = ((int) (atomicLongFieldUpdater.get(this) & 2097151)) + 1;
+            if (i3 > 0 && this.h.b(i3) == null) {
+                n23 n23Var = new n23(this, i3);
+                this.h.c(i3, n23Var);
+                if (i3 == ((int) (atomicLongFieldUpdater.incrementAndGet(this) & 2097151))) {
+                    int i4 = i2 + 1;
+                    n23Var.start();
+                    return i4;
+                }
+                throw new IllegalArgumentException("Failed requirement.");
+            }
+            throw new IllegalArgumentException("Failed requirement.");
         }
-        if (j4 == Long.MAX_VALUE) {
-            j4 = 0;
+    }
+
+    public final void b(Runnable runnable, boolean z) {
+        y2c b3cVar;
+        long j;
+        n23 n23Var;
+        boolean a;
+        o23 o23Var;
+        c3c.f.getClass();
+        long nanoTime = System.nanoTime();
+        if (runnable instanceof y2c) {
+            b3cVar = (y2c) runnable;
+            b3cVar.a = nanoTime;
+            b3cVar.b = z;
+        } else {
+            b3cVar = new b3c(nanoTime, z, runnable);
         }
-        this.e = j4;
-        return null;
+        boolean z2 = b3cVar.b;
+        AtomicLongFieldUpdater atomicLongFieldUpdater = r;
+        if (z2) {
+            j = atomicLongFieldUpdater.addAndGet(this, 2097152L);
+        } else {
+            j = 0;
+        }
+        Thread currentThread = Thread.currentThread();
+        if (currentThread instanceof n23) {
+            n23Var = (n23) currentThread;
+        } else {
+            n23Var = null;
+        }
+        if (n23Var == null || n23Var.n != this) {
+            n23Var = null;
+        }
+        if (n23Var != null && (o23Var = n23Var.c) != o23.e && (b3cVar.b || o23Var != o23.b)) {
+            n23Var.h = true;
+            aqd aqdVar = n23Var.a;
+            aqdVar.getClass();
+            b3cVar = (y2c) ez.a(aqd.f, aqdVar, b3cVar);
+            if (b3cVar != null) {
+                AtomicReferenceArray atomicReferenceArray = aqdVar.a;
+                if (aqdVar.a() != 127) {
+                    if (b3cVar.b) {
+                        aqd.c.incrementAndGet(aqdVar);
+                    }
+                    int intVolatile = ez.a.getIntVolatile(aqdVar, aqd.g) & 127;
+                    while (atomicReferenceArray.get(intVolatile) != null) {
+                        Thread.yield();
+                    }
+                    atomicReferenceArray.lazySet(intVolatile, b3cVar);
+                    aqd.b.incrementAndGet(aqdVar);
+                }
+            }
+            b3cVar = null;
+        }
+        if (b3cVar != null) {
+            if (b3cVar.b) {
+                a = this.f.a(b3cVar);
+            } else {
+                a = this.e.a(b3cVar);
+            }
+            if (!a) {
+                throw new RejectedExecutionException(y50.k(new StringBuilder(), this.d, " was terminated"));
+            }
+        }
+        if (z2) {
+            if (!f() && !e(j)) {
+                f();
+            }
+        } else if (f() || e(atomicLongFieldUpdater.get(this))) {
+        } else {
+            f();
+        }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p23.run():void");
+    public final void close() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p23.close():void");
+    }
+
+    public final void d(n23 n23Var, int i, int i2) {
+        while (true) {
+            AtomicLongFieldUpdater atomicLongFieldUpdater = n;
+            long j = atomicLongFieldUpdater.get(this);
+            int i3 = (int) (2097151 & j);
+            long j2 = (2097152 + j) & (-2097152);
+            if (i3 == i) {
+                if (i2 == 0) {
+                    Object c = n23Var.c();
+                    while (true) {
+                        if (c == w) {
+                            i3 = -1;
+                            break;
+                        } else if (c == null) {
+                            i3 = 0;
+                            break;
+                        } else {
+                            n23 n23Var2 = (n23) c;
+                            int b = n23Var2.b();
+                            if (b != 0) {
+                                i3 = b;
+                                break;
+                            }
+                            c = n23Var2.c();
+                        }
+                    }
+                } else {
+                    i3 = i2;
+                }
+            }
+            if (i3 >= 0) {
+                p23 p23Var = this;
+                if (atomicLongFieldUpdater.compareAndSet(p23Var, j, j2 | i3)) {
+                    return;
+                }
+                this = p23Var;
+            }
+        }
+    }
+
+    public final boolean e(long j) {
+        int i = ((int) (2097151 & j)) - ((int) ((j & 4398044413952L) >> 21));
+        if (i < 0) {
+            i = 0;
+        }
+        int i2 = this.a;
+        if (i < i2) {
+            int a = a();
+            if (a == 1 && i2 > 1) {
+                a();
+            }
+            if (a > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        b(runnable, false);
+    }
+
+    public final boolean f() {
+        p23 p23Var;
+        a36 a36Var;
+        int i;
+        while (true) {
+            AtomicLongFieldUpdater atomicLongFieldUpdater = n;
+            long j = atomicLongFieldUpdater.get(this);
+            n23 n23Var = (n23) this.h.b((int) (2097151 & j));
+            if (n23Var == null) {
+                n23Var = null;
+                p23Var = this;
+            } else {
+                long j2 = (2097152 + j) & (-2097152);
+                Object c = n23Var.c();
+                while (true) {
+                    a36Var = w;
+                    if (c == a36Var) {
+                        i = -1;
+                        break;
+                    } else if (c == null) {
+                        i = 0;
+                        break;
+                    } else {
+                        n23 n23Var2 = (n23) c;
+                        i = n23Var2.b();
+                        if (i != 0) {
+                            break;
+                        }
+                        c = n23Var2.c();
+                        atomicLongFieldUpdater = atomicLongFieldUpdater;
+                        this = this;
+                    }
+                }
+                if (i >= 0) {
+                    p23 p23Var2 = this;
+                    boolean compareAndSet = atomicLongFieldUpdater.compareAndSet(p23Var2, j, j2 | i);
+                    p23Var = p23Var2;
+                    if (compareAndSet) {
+                        n23Var.g(a36Var);
+                    }
+                    this = p23Var;
+                } else {
+                    continue;
+                }
+            }
+            if (n23Var == null) {
+                return false;
+            }
+            if (n23.r.compareAndSet(n23Var, -1, 0)) {
+                LockSupport.unpark(n23Var);
+                return true;
+            }
+            this = p23Var;
+        }
+    }
+
+    public final String toString() {
+        ArrayList arrayList = new ArrayList();
+        cu9 cu9Var = this.h;
+        int a = cu9Var.a();
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        for (int i6 = 1; i6 < a; i6++) {
+            n23 n23Var = (n23) cu9Var.b(i6);
+            if (n23Var != null) {
+                aqd aqdVar = n23Var.a;
+                aqdVar.getClass();
+                Object objectVolatile = ez.a.getObjectVolatile(aqdVar, aqd.f);
+                int a2 = aqdVar.a();
+                if (objectVolatile != null) {
+                    a2++;
+                }
+                int ordinal = n23Var.c.ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            if (ordinal != 3) {
+                                if (ordinal == 4) {
+                                    i5++;
+                                } else {
+                                    throw new RuntimeException();
+                                }
+                            } else {
+                                i4++;
+                                if (a2 > 0) {
+                                    StringBuilder sb = new StringBuilder();
+                                    sb.append(a2);
+                                    sb.append('d');
+                                    arrayList.add(sb.toString());
+                                }
+                            }
+                        } else {
+                            i3++;
+                        }
+                    } else {
+                        i2++;
+                        StringBuilder sb2 = new StringBuilder();
+                        sb2.append(a2);
+                        sb2.append('b');
+                        arrayList.add(sb2.toString());
+                    }
+                } else {
+                    i++;
+                    StringBuilder sb3 = new StringBuilder();
+                    sb3.append(a2);
+                    sb3.append('c');
+                    arrayList.add(sb3.toString());
+                }
+            }
+        }
+        long j = r.get(this);
+        StringBuilder sb4 = new StringBuilder();
+        sb4.append(this.d);
+        sb4.append('@');
+        sb4.append(oe3.a(this));
+        sb4.append("[Pool Size {core = ");
+        int i7 = this.a;
+        sb4.append(i7);
+        sb4.append(", max = ");
+        yw2.w(sb4, this.b, "}, Worker States {CPU = ", i, ", blocking = ");
+        yw2.w(sb4, i2, ", parked = ", i3, ", dormant = ");
+        yw2.w(sb4, i4, ", terminated = ", i5, "}, running workers queues = ");
+        sb4.append(arrayList);
+        sb4.append(", global CPU queue size = ");
+        sb4.append(this.e.c());
+        sb4.append(", global blocking queue size = ");
+        sb4.append(this.f.c());
+        sb4.append(", Control State {created workers= ");
+        sb4.append((int) (2097151 & j));
+        sb4.append(", blocking tasks = ");
+        sb4.append((int) ((4398044413952L & j) >> 21));
+        sb4.append(", CPUs acquired = ");
+        sb4.append(i7 - ((int) ((j & 9223367638808264704L) >> 42)));
+        sb4.append("}]");
+        return sb4.toString();
     }
 }

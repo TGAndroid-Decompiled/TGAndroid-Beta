@@ -1,40 +1,67 @@
 package defpackage;
+public final class ax7 {
+    public int[] a;
+    public int b;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.Set;
-import java.util.SortedMap;
-public final class ax7 extends z2 {
-    public transient zw7 h;
-
-    @Override
-    public final Map d() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new g3(this, (NavigableMap) map);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ax7) {
+            ax7 ax7Var = (ax7) obj;
+            int i = ax7Var.b;
+            int i2 = this.b;
+            if (i == i2) {
+                int[] iArr = this.a;
+                int[] iArr2 = ax7Var.a;
+                b46 a = skf.a(0, i2);
+                int i3 = a.a;
+                int i4 = a.b;
+                if (i3 <= i4) {
+                    while (iArr[i3] == iArr2[i3]) {
+                        if (i3 != i4) {
+                            i3++;
+                        } else {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+                return true;
+            }
         }
-        if (map instanceof SortedMap) {
-            return new j3(this, (SortedMap) map);
-        }
-        return new e3(this, map, (byte) 0);
+        return false;
     }
 
-    @Override
-    public final Set f() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new h3(this, (NavigableMap) map);
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3] * 31;
         }
-        if (map instanceof SortedMap) {
-            return new k3(this, (SortedMap) map);
-        }
-        return new f3(this, map);
+        return i2;
     }
 
-    @Override
-    public final Collection m() {
-        return (List) this.h.get();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        while (true) {
+            if (i2 < i) {
+                int i3 = iArr[i2];
+                if (i2 == -1) {
+                    sb.append((CharSequence) "...");
+                    break;
+                }
+                if (i2 != 0) {
+                    sb.append((CharSequence) ", ");
+                }
+                sb.append(i3);
+                i2++;
+            } else {
+                sb.append((CharSequence) "]");
+                break;
+            }
+        }
+        return sb.toString();
     }
 }

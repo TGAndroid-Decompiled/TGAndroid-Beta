@@ -1,56 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
-public final class lcd extends ifd {
-    public final byte H = 0;
-    public final Object I;
+import android.view.View;
+public final class lcd extends kdd {
+    public final ycd q0;
 
-    public lcd(ygd ygdVar, Context context, g8d g8dVar) {
-        super(context, g8dVar, 0);
-        this.I = ygdVar;
+    public lcd(ycd ycdVar, Context context) {
+        super(context);
+        this.q0 = ycdVar;
     }
 
     @Override
-    public final void a() {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 0:
-                mcd mcdVar = (mcd) obj;
-                mcdVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                mcdVar.a.invalidate();
-                return;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((ygd) obj).a.setVisibility(0);
-                return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        ycd ycdVar = this.q0;
+        if (ycdVar.r > 0 && getMeasuredHeight() > ycdVar.r) {
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            int paddingBottom = getPaddingBottom() + getPaddingTop();
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ycdVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
         }
     }
 
     @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.H) {
-            case 1:
-                ImageView imageView = ((ygd) this.I).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                return;
-        }
-    }
-
-    public lcd(mcd mcdVar, Context context, icd icdVar) {
-        super(context, icdVar, 2);
-        this.I = mcdVar;
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        ycd ycdVar = this.q0;
+        ycdVar.n1(ycdVar.I0);
+        ycdVar.o1(fArr);
     }
 }

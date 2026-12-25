@@ -1,30 +1,14 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class bb5 {
-    public final boolean a;
-    public final boolean b;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+public final class bb5 extends BitmapShader {
+    public final Bitmap a;
+    public final cb5 b;
+    public final Matrix c;
 
-    public bb5(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof bb5)) {
-            return false;
-        }
-        bb5 bb5Var = (bb5) obj;
-        if (this.a == bb5Var.a && this.b == bb5Var.b) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
+    public bb5(android.graphics.Bitmap r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bb5.<init>(android.graphics.Bitmap):void");
     }
 }

@@ -1,31 +1,35 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class k84 extends yuc {
-    public k84(Context context, int i, dyc dycVar, iyc iycVar, h8c h8cVar) {
-        super(context, i, -1, false, dycVar, iycVar, null, h8cVar, -1, 0);
-        this.C2 = true;
-        setOverScrollMode(2);
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_messages_getEmojiURL;
+public final class k84 implements View.OnClickListener {
+    public final boolean[] a;
+    public final wvd b;
+    public final h6 c;
+
+    public k84(h6 h6Var, boolean[] zArr, wvd wvdVar) {
+        this.c = h6Var;
+        this.a = zArr;
+        this.b = wvdVar;
     }
 
-    public final void T1(View view) {
-        int i;
-        if (view != null) {
-            float M = cn.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            if (x < M) {
-                i = (int) (x - M);
-            } else if (width2 > width) {
-                i = (int) (width2 - width);
-            } else {
-                i = 0;
-            }
-            if (i != 0) {
-                cn.K(this, new us7(this, view, i, (byte) 29));
-            }
+    @Override
+    public final void onClick(View view) {
+        n84 n84Var = (n84) this.c.b;
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        ef[] efVarArr = {new ef(3, null, n84Var.J.getContext())};
+        TLMethod_messages_getEmojiURL tLMethod_messages_getEmojiURL = new TLMethod_messages_getEmojiURL();
+        n94 n94Var = n84Var.J;
+        String str = n84Var.x;
+        if (str == null) {
+            str = n94Var.a1[0];
+        }
+        tLMethod_messages_getEmojiURL.lang_code = str;
+        cn.h3(new gs7(this, efVarArr, ConnectionsManager.getInstance(n94Var.g1).sendRequest(tLMethod_messages_getEmojiURL, new dq0(this, efVarArr, this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

@@ -1,17 +1,21 @@
 package defpackage;
-public final class xbf implements y68 {
-    public static final xbf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class xbf {
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
+            }
+            if (i4 == 0) {
+                i3++;
+            } else {
+                i3 = 0;
+            }
+            i++;
         }
-        throw new ClassCastException();
+        return i2;
     }
 }

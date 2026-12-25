@@ -1,17 +1,22 @@
 package defpackage;
-public final class igf implements y68 {
-    public static final igf a = new Object();
-
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
+public abstract class igf {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
+        }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
         }
-        throw new ClassCastException();
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

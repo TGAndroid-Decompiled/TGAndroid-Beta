@@ -1,32 +1,62 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class lyd extends c4 {
-    public static final Parcelable.Creator<lyd> CREATOR = new sxd((byte) 11);
-    public final long a;
+import android.app.PendingIntent;
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.RemoteException;
+import android.util.Log;
+public abstract class lyd {
+    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
 
-    public lyd(long j) {
-        this.a = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lyd) || this.a != ((lyd) obj).a) {
-            return false;
+    public static Intent a(Context context, buf bufVar) {
+        Bundle bundle;
+        ContentProviderClient acquireUnstableContentProviderClient;
+        String str = bufVar.a;
+        Intent intent = null;
+        if (str == null) {
+            return new Intent().setComponent(null);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        umf.s(parcel, r);
+        if (bufVar.c) {
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("serviceActionBundleKey", str);
+            try {
+                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
+            } catch (RemoteException | IllegalArgumentException e) {
+                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
+                bundle = null;
+            }
+            if (acquireUnstableContentProviderClient != null) {
+                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
+                acquireUnstableContentProviderClient.release();
+                if (bundle != null) {
+                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
+                    if (intent2 != null) {
+                        intent = intent2;
+                    } else {
+                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
+                        if (pendingIntent != null) {
+                            StringBuilder sb = new StringBuilder(str.length() + 72);
+                            sb.append("Dynamic lookup for intent failed for action ");
+                            sb.append(str);
+                            sb.append(" but has possible resolution");
+                            Log.w("ServiceBindIntentUtils", sb.toString());
+                            throw new ayd(new tx2(25, pendingIntent, null));
+                        }
+                    }
+                }
+                if (intent == null) {
+                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
+                }
+            } else {
+                throw new RemoteException("Failed to acquire ContentProviderClient");
+            }
+        }
+        if (intent == null) {
+            return new Intent(str).setPackage(bufVar.b);
+        }
+        return intent;
     }
 }

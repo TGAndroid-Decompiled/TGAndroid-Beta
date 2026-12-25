@@ -1,23 +1,19 @@
 package defpackage;
-public final class d1g extends h7g {
+public final class d1g extends y5g {
     private static final d1g zzb;
     private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
+    private long zze;
+    private long zzf;
+    private g6g zzg = u7g.d;
 
     static {
-        ?? h7gVar = new h7g();
-        zzb = h7gVar;
-        h7g.e(d1g.class, h7gVar);
+        d1g d1gVar = new d1g();
+        zzb = d1gVar;
+        y5g.e(d1g.class, d1gVar);
     }
 
     @Override
-    public final Object h(int i, h7g h7gVar) {
+    public final Object h(int i, y5g y5gVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -28,12 +24,11 @@ public final class d1g extends h7g {
                         }
                         return zzb;
                     }
-                    return new g7g(zzb);
+                    return new x5g(zzb);
                 }
-                return new h7g();
+                return new d1g();
             }
-            cyf cyfVar = cyf.w;
-            return new e9g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", cyfVar, "zzj", cyfVar, "zzk"});
+            return new v7g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဂ\u0000\u0002ဂ\u0001\u0003\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", g1g.class});
         }
         return (byte) 1;
     }

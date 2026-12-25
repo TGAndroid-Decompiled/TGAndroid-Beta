@@ -1,39 +1,24 @@
 package defpackage;
+public final class lia implements Runnable {
+    public final byte a;
+    public final g10 b;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class lia extends ai5 {
-    public final byte Q;
-    public final xja R;
-
-    public lia(xja xjaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = xjaVar;
+    public lia(g10 g10Var, byte b) {
+        this.a = b;
+        this.b = g10Var;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, sp9 sp9Var, int i) {
-        switch (this.Q) {
+    public final void run() {
+        byte b = this.a;
+        g10 g10Var = this.b;
+        switch (b) {
             case 0:
-                try {
-                    f34 f34Var = new f34((byte) 3, recyclerView.getContext(), this);
-                    f34Var.a = i;
-                    v0(f34Var);
-                    return;
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                    return;
-                }
+                cn.I3(((oha) g10Var.j2).h);
+                return;
             default:
-                try {
-                    f34 f34Var2 = new f34((byte) 5, recyclerView.getContext(), this);
-                    f34Var2.a = i;
-                    v0(f34Var2);
-                    return;
-                } catch (Exception e2) {
-                    tk4.g(e2, true);
-                    return;
-                }
+                g10Var.requestFocus();
+                return;
         }
     }
 }

@@ -1,201 +1,200 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class g34 extends View {
-    public sr2 a;
-    public boolean b;
-    public final int c;
-    public rn d;
-    public final h34 e;
-    public ImageReceiver f;
-    public long h;
-    public ImageReceiver n;
-    public final v71 r;
-    public boolean s;
-
-    public g34(Context context, h34 h34Var) {
-        super(context);
-        this.c = hwc.w0;
-        this.r = new v71(this);
-        setPadding(cn.M(2.0f), cn.M(2.0f), cn.M(2.0f), cn.M(2.0f));
-        this.e = h34Var;
-    }
-
-    public final void a(TLRPC.Document document, boolean z) {
-        long j;
-        int i;
-        long j2 = this.h;
-        if (document == null) {
-            j = 0;
-        } else {
-            j = document.id;
-        }
-        if (j2 != j) {
-            rn rnVar = this.d;
-            if (rnVar != null) {
-                rnVar.o(this);
-            }
-            if (document != null) {
-                int i2 = 1;
-                this.b = true;
-                this.h = document.id;
-                int i3 = d44.B1;
-                if (!z) {
-                    i2 = 16388;
-                }
-                if (ol6.e(i2)) {
-                    i = 3;
-                } else {
-                    i = 13;
-                }
-                rn l = rn.l(this.c, i, document);
-                this.d = l;
-                if (this.s) {
-                    l.b(this);
-                    return;
-                }
-                return;
-            }
-            this.b = false;
-            this.h = 0L;
-            this.d = null;
-        }
-    }
-
-    public float getScale() {
-        return this.r.a(0.15f);
+public final class g34 implements l13 {
+    @Override
+    public final qh7 B() {
+        return null;
     }
 
     @Override
-    public final void invalidate() {
-        this.e.invalidate();
+    public final boolean D() {
+        return false;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.s = true;
-        rn rnVar = this.d;
-        if (rnVar != null) {
-            rnVar.b(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.H();
-        }
+    public final boolean F() {
+        return false;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.s = false;
-        rn rnVar = this.d;
-        if (rnVar != null) {
-            rnVar.o(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.J();
-        }
+    public final boolean G(TLRPC.Document document) {
+        return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.h0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.f.g(canvas);
-            return;
-        }
-        rn rnVar = this.d;
-        if (rnVar != null) {
-            rnVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.d.draw(canvas);
-        }
+    public final String I(boolean z) {
+        return null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
-    }
-
-    public void setDrawable(Drawable drawable) {
-        rn rnVar = this.d;
-        if (rnVar != null) {
-            rnVar.o(this);
-        }
-        this.d = null;
-        this.h = 0L;
-        this.b = false;
-        if (this.f == null) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            this.f = imageReceiver;
-            imageReceiver.l0(7);
-            ImageReceiver imageReceiver2 = this.f;
-            imageReceiver2.V0 = true;
-            if (this.s) {
-                imageReceiver2.H();
-            }
-        }
-        this.f.f0(drawable);
+    public final boolean M() {
+        return false;
     }
 
     @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
+    public final d76 N(ViewGroup viewGroup) {
+        return null;
     }
 
-    public void setSticker(TLRPC.Document document) {
-        View view;
-        String str;
-        this.b = false;
-        if (document != null) {
-            long j = this.h;
-            long j2 = document.id;
-            if (j != j2) {
-                this.h = j2;
-                if (this.f == null) {
-                    ImageReceiver imageReceiver = new ImageReceiver(null);
-                    this.f = imageReceiver;
-                    imageReceiver.l0(7);
-                    ImageReceiver imageReceiver2 = this.f;
-                    imageReceiver2.V0 = true;
-                    if (this.s) {
-                        imageReceiver2.H();
-                    }
-                }
-                ImageReceiver imageReceiver3 = this.f;
-                if (!this.b) {
-                    view = this;
-                } else {
-                    view = this.e;
-                }
-                imageReceiver3.o0(view);
-                TLRPC.PhotoSize y = ok4.y(document.thumbs, 90, false, null, false);
-                if ("video/webm".equals(document.mime_type)) {
-                    str = "80_80_g";
-                } else {
-                    str = "80_80";
-                }
-                if (!ol6.e(1)) {
-                    str = str.concat("_firstframe");
-                }
-                this.f.Y(xz5.b(document), str, xz5.c(y, document), "80_80", null, 0L, null, document, 0);
-                return;
-            }
-            return;
-        }
-        ImageReceiver imageReceiver4 = this.f;
-        if (imageReceiver4 != null) {
-            this.h = 0L;
-            imageReceiver4.f();
-        }
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final boolean U(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean X(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean Z() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll e() {
+        return null;
+    }
+
+    @Override
+    public final boolean f(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer j() {
+        return null;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean n() {
+        return true;
+    }
+
+    @Override
+    public final boolean o(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final void R() {
+    }
+
+    @Override
+    public final void S() {
+    }
+
+    @Override
+    public final void u() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void A(String str) {
+    }
+
+    @Override
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void H(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void O(xoa xoaVar) {
+    }
+
+    @Override
+    public final void V(String str) {
+    }
+
+    @Override
+    public final void q(String str) {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void t(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void w(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void x(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void m(CharSequence charSequence, String str, uw1 uw1Var) {
+    }
+
+    @Override
+    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

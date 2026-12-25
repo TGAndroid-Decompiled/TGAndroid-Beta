@@ -1,49 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class fu0 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public boolean c;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
+public final class fu0 extends j11 {
+    public final int R1;
+    public final String S1;
+    public jtc T1;
 
-    public fu0(Context context) {
-        super(context);
-        int i;
-        setPadding(cn.M(22.0f), 0, cn.M(22.0f), 0);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 16.0f);
-        n9c.X(textView, l8c.d5, null);
-        if (xo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i);
-        addView(textView, mgf.t(-1, -2, 51, 0, 7, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 13.0f);
-        n9c.X(textView2, l8c.k5, null);
-        textView2.setGravity(xo6.a0 ? 5 : 3);
-        addView(textView2, mgf.t(-1, -2, 51, 0, 4, 0, 0));
+    public fu0(e eVar, String str, fj2 fj2Var) {
+        super(eVar, true, false, eVar.getResourceProvider());
+        new FrameLayout(getContext());
+        new ImageView(getContext());
+        this.R1 = eVar.getCurrentAccount();
+        this.S1 = str;
+        S0();
+        this.t1 = 0.6f;
+        this.w1 = true;
+        this.x1 = true;
+        E();
+        P0();
+        un9 un9Var = this.m1;
+        int i = this.v0;
+        un9Var.setPadding(i, 0, i, 0);
+        this.m1.setOnItemClickListener(new k0(this, fj2Var, (byte) 3));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), l8c.h0);
-        }
+    public final tn9 C0(un9 un9Var) {
+        jtc jtcVar = new jtc(un9Var, getContext(), this.R1, 0, false, new ns0(this, (byte) 1), this.K0);
+        this.T1 = jtcVar;
+        jtcVar.r = false;
+        return jtcVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), 1073741824));
+    public final CharSequence F0() {
+        return this.S1;
     }
 }

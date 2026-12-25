@@ -1,6 +1,15 @@
 package defpackage;
+public final class jyc {
+    public final byte a;
+    public final byte b;
 
-import android.view.View;
-public interface jyc {
-    Boolean e(htc htcVar, View view, Integer num, Float f, Float f2);
+    public jyc(int i) {
+        this.a = (byte) (i & 224);
+        this.b = (byte) (i & 31);
+    }
+
+    public jyc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

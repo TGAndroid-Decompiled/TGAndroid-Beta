@@ -1,203 +1,136 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
+import android.app.Person;
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
+import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class b2b extends FrameLayout {
-    public final yg0 a;
-    public final TextView b;
-    public final vo8 c;
-    public final View d;
-    public final fl2 e;
-    public final FrameLayout f;
-    public AnimatorSet h;
-    public fi7 n;
-    public final e2b r;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+public final class b2b {
+    public Context a;
+    public String b;
+    public Intent[] c;
+    public ComponentName d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public IconCompat h;
+    public wm8[] i;
+    public Set j;
+    public gr6 k;
+    public boolean l;
+    public int m;
+    public PersistableBundle n;
 
-    public b2b(e2b e2bVar, Context context) {
-        super(context);
-        this.r = e2bVar;
-        setWillNotDraw(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.f = frameLayout;
-        addView(frameLayout, mgf.c(-1.0f, -1));
-        yg0 yg0Var = new yg0(context);
-        this.a = yg0Var;
-        yg0Var.getImageReceiver().J0 = true;
-        yg0Var.getImageReceiver().K0 = true;
-        frameLayout.addView(yg0Var, mgf.c(-1.0f, -1));
-        vo8 vo8Var = new vo8(context, (byte) 1);
-        vo8Var.b = new RectF();
-        this.c = vo8Var;
-        vo8Var.setWillNotDraw(false);
-        vo8Var.setPadding(cn.M(5.0f), 0, cn.M(5.0f), 0);
-        frameLayout.addView(vo8Var, mgf.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(2131232580);
-        vo8Var.addView(imageView, mgf.e(-2, -2, 19));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextColor(-1);
-        textView.setTypeface(cn.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setImportantForAccessibility(2);
-        vo8Var.addView(textView, mgf.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
-        View view = new View(context);
-        this.d = view;
-        view.setBackgroundDrawable(l8c.L0(false));
-        addView(view, mgf.c(-1.0f, -1));
-        fl2 fl2Var = new fl2(21, null, context);
-        this.e = fl2Var;
-        fl2Var.setVisibility(4);
-        fl2Var.b(-1, l8c.ui, l8c.e7);
-        fl2Var.setDrawUnchecked(false);
-        fl2Var.setDrawBackgroundAsArc(1);
-        addView(fl2Var, mgf.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
-    }
-
-    @Override
-    public final void clearAnimation() {
-        super.clearAnimation();
-        AnimatorSet animatorSet = this.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.h = null;
+    public static ArrayList a(Context context, List list) {
+        ArrayList arrayList = new ArrayList(list.size());
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            arrayList.add(new a2b(context, (ShortcutInfo) it.next()).a());
         }
+        return arrayList;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (!this.e.a.q) {
-            yg0 yg0Var = this.a;
-            if (yg0Var.getImageReceiver().A() && yg0Var.getImageReceiver().l1 == 1.0f && !PhotoViewer.Q0(this.n)) {
-                return;
+    public final Intent b() {
+        Intent[] intentArr = this.c;
+        return intentArr[intentArr.length - 1];
+    }
+
+    public final ShortcutInfo c() {
+        String str;
+        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
+        IconCompat iconCompat = this.h;
+        if (iconCompat != null) {
+            intents.setIcon(rcf.a(iconCompat, this.a));
+        }
+        if (!TextUtils.isEmpty(this.f)) {
+            intents.setLongLabel(this.f);
+        }
+        if (!TextUtils.isEmpty(this.g)) {
+            intents.setDisabledMessage(this.g);
+        }
+        ComponentName componentName = this.d;
+        if (componentName != null) {
+            intents.setActivity(componentName);
+        }
+        Set<String> set = this.j;
+        if (set != null) {
+            intents.setCategories(set);
+        }
+        intents.setRank(this.m);
+        PersistableBundle persistableBundle = this.n;
+        if (persistableBundle != null) {
+            intents.setExtras(persistableBundle);
+        }
+        int i = 0;
+        if (Build.VERSION.SDK_INT >= 29) {
+            wm8[] wm8VarArr = this.i;
+            if (wm8VarArr != null && wm8VarArr.length > 0) {
+                int length = wm8VarArr.length;
+                Person[] personArr = new Person[length];
+                while (i < length) {
+                    wm8 wm8Var = this.i[i];
+                    wm8Var.getClass();
+                    personArr[i] = hq.G(wm8Var);
+                    i++;
+                }
+                intents.setPersons(personArr);
             }
-        }
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.r.n);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.n.P3()) {
-            accessibilityNodeInfo.setText(xo6.M0(2131753915, null));
-        } else if (fi7.X4(this.n.k)) {
-            accessibilityNodeInfo.setText(xo6.M0(2131753886, null) + ", " + xo6.z((int) this.n.P0()));
+            gr6 gr6Var = this.k;
+            if (gr6Var != null) {
+                intents.setLocusId(gr6Var.b);
+            }
+            intents.setLongLived(this.l);
         } else {
-            accessibilityNodeInfo.setText(xo6.M0(2131753901, null));
-        }
-        if (this.e.a.q) {
-            accessibilityNodeInfo.setCheckable(true);
-            accessibilityNodeInfo.setChecked(true);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setMessageObject(fi7 fi7Var) {
-        int i;
-        int i2;
-        this.n = fi7Var;
-        this.a.getImageReceiver().u0(!PhotoViewer.Q0(fi7Var), false);
-        if (!TextUtils.isEmpty(pq7.v1(this.r.s).H1(fi7Var.k.restriction_reason))) {
-            this.c.setVisibility(4);
-            this.a.setImageResource(2131232555);
-            return;
-        }
-        TLRPC.PhotoSize photoSize = null;
-        if (fi7.X4(fi7Var.k)) {
-            this.c.setVisibility(0);
-            this.b.setText(cn.h0((int) fi7Var.P0(), false, false));
-            TLRPC.Document I0 = fi7Var.I0();
-            TLRPC.PhotoSize y = ok4.y(I0.thumbs, 50, false, null, false);
-            TLRPC.PhotoSize y2 = ok4.y(I0.thumbs, 320, false, null, false);
-            if (y != y2) {
-                photoSize = y2;
+            PersistableBundle persistableBundle2 = this.n;
+            if (persistableBundle2 == null) {
+                persistableBundle2 = new PersistableBundle();
+                this.n = persistableBundle2;
             }
-            if (y != null) {
-                BitmapDrawable bitmapDrawable = fi7Var.I1;
-                yg0 yg0Var = this.a;
-                if (bitmapDrawable != null) {
-                    yg0Var.o(xz5.c(photoSize, I0), "100_100", null, fi7Var.I1, fi7Var);
-                    return;
-                } else {
-                    yg0Var.l(xz5.c(photoSize, I0), "100_100", xz5.c(y, I0), "b", a.b.getResources().getDrawable(2131232555), null, 0, fi7Var);
-                    return;
+            wm8[] wm8VarArr2 = this.i;
+            if (wm8VarArr2 != null && wm8VarArr2.length > 0) {
+                persistableBundle2.putInt("extraPersonCount", wm8VarArr2.length);
+                while (i < this.i.length) {
+                    PersistableBundle persistableBundle3 = this.n;
+                    StringBuilder sb = new StringBuilder("extraPerson_");
+                    int i2 = i + 1;
+                    sb.append(i2);
+                    String sb2 = sb.toString();
+                    wm8 wm8Var2 = this.i[i];
+                    wm8Var2.getClass();
+                    PersistableBundle persistableBundle4 = new PersistableBundle();
+                    CharSequence charSequence = wm8Var2.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    } else {
+                        str = null;
+                    }
+                    persistableBundle4.putString("name", str);
+                    persistableBundle4.putString("uri", wm8Var2.c);
+                    persistableBundle4.putString("key", wm8Var2.d);
+                    persistableBundle4.putBoolean("isBot", wm8Var2.e);
+                    persistableBundle4.putBoolean("isImportant", wm8Var2.f);
+                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
+                    i = i2;
                 }
             }
-            this.a.setImageResource(2131232555);
-            return;
+            gr6 gr6Var2 = this.k;
+            if (gr6Var2 != null) {
+                this.n.putString("extraLocusId", gr6Var2.a);
+            }
+            this.n.putBoolean("extraLongLived", this.l);
+            intents.setExtras(this.n);
         }
-        TLRPC.MessageMedia messageMedia = fi7Var.k.media;
-        if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && messageMedia.photo != null && !fi7Var.p0.isEmpty()) {
-            this.c.setVisibility(4);
-            TLRPC.PhotoSize y3 = ok4.y(fi7Var.p0, 50, false, null, false);
-            TLRPC.PhotoSize y4 = ok4.y(fi7Var.p0, 320, false, y3, false);
-            if (!fi7Var.z0 && !ix3.q(this.r.s).d(fi7Var)) {
-                BitmapDrawable bitmapDrawable2 = fi7Var.I1;
-                yg0 yg0Var2 = this.a;
-                if (bitmapDrawable2 != null) {
-                    yg0Var2.l(null, null, null, null, bitmapDrawable2, null, 0, fi7Var);
-                    return;
-                } else {
-                    yg0Var2.l(null, null, xz5.f(y3, fi7Var.n0), "b", a.b.getResources().getDrawable(2131232555), null, 0, fi7Var);
-                    return;
-                }
-            }
-            if (y4 != y3) {
-                photoSize = y3;
-            }
-            BitmapDrawable bitmapDrawable3 = fi7Var.I1;
-            yg0 yg0Var3 = this.a;
-            if (bitmapDrawable3 != null) {
-                ImageReceiver imageReceiver = yg0Var3.getImageReceiver();
-                xz5 f = xz5.f(y4, fi7Var.n0);
-                long j = 0;
-                BitmapDrawable bitmapDrawable4 = fi7Var.I1;
-                if (y4 != null) {
-                    j = y4.size;
-                }
-                if (fi7.f6(fi7Var.k)) {
-                    i2 = 2;
-                } else {
-                    i2 = 1;
-                }
-                imageReceiver.Y(f, "100_100", null, null, bitmapDrawable4, j, null, fi7Var, i2);
-                return;
-            }
-            long j2 = 0;
-            ImageReceiver imageReceiver2 = yg0Var3.getImageReceiver();
-            xz5 f2 = xz5.f(y4, fi7Var.n0);
-            xz5 f3 = xz5.f(photoSize, fi7Var.n0);
-            if (y4 != null) {
-                j2 = y4.size;
-            }
-            if (fi7.f6(fi7Var.k)) {
-                i = 2;
-            } else {
-                i = 1;
-            }
-            imageReceiver2.Y(f2, "100_100", f3, "b", null, j2, null, fi7Var, i);
-            return;
+        if (Build.VERSION.SDK_INT >= 33) {
+            t4.k(intents);
         }
-        this.c.setVisibility(4);
-        this.a.setImageResource(2131232555);
+        return intents.build();
     }
 }

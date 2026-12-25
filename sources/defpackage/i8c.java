@@ -1,59 +1,35 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class i8c extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
+public final class i8c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ThemeEditorView b;
 
-    public i8c(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float M = cn.M(f);
-        float M2 = cn.M(f2);
-        float M3 = cn.M(f3);
-        float M4 = cn.M(f4);
-        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
+    public i8c(ThemeEditorView themeEditorView, byte b) {
+        this.a = b;
+        this.b = themeEditorView;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = cn.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ThemeEditorView themeEditorView = this.b;
+        switch (b) {
+            case 0:
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    return;
+                }
+                return;
+            default:
+                d7c.w1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
+                return;
         }
-        canvas.drawPath(this.a, l8c.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public i8c(float f, float f2) {
-        this.b = r0;
-        float M = cn.M(f);
-        float M2 = cn.M(f2);
-        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
     }
 }

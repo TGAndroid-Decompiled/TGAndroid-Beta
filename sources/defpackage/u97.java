@@ -1,29 +1,23 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
-public abstract class u97 {
-    public static void a(MediaRoute2Info.Builder builder, o87 o87Var) {
-        if (o87Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(o87Var.a());
+import android.content.Context;
+import android.os.Bundle;
+import java.util.HashMap;
+public final class u97 {
+    public static final Object c = new Object();
+    public static final HashMap d = new HashMap();
+    public final ta7 a;
+    public q97 b;
+
+    public u97(Context context, String str, ew8 ew8Var, zp9 zp9Var, zp9 zp9Var2, zp9 zp9Var3, h5g h5gVar, Bundle bundle, Bundle bundle2, tm0 tm0Var) {
+        synchronized (c) {
+            HashMap hashMap = d;
+            if (!hashMap.containsKey(str)) {
+                hashMap.put(str, this);
+            } else {
+                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
+            }
         }
-    }
-
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
-    }
-
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
-    }
-
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
-    }
-
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
+        this.a = new ta7(this, context, str, ew8Var, zp9Var, zp9Var2, zp9Var3, h5gVar, bundle, bundle2, tm0Var);
     }
 }

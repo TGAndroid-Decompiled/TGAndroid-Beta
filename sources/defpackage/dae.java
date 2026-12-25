@@ -1,17 +1,15 @@
 package defpackage;
-public final class dae implements y68 {
-    public static final dae a = new Object();
-
+public final class dae {
     static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+        int i = j6e.a;
+        Class cls = c6e.a;
+        if (cls != null) {
+            try {
+                j6e j6eVar = (j6e) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        throw new ClassCastException();
+        int i2 = j6e.a;
     }
 }

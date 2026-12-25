@@ -1,48 +1,36 @@
 package defpackage;
-public enum sgc extends rhc {
-    public sgc() {
-        super("CommentEnd", 48);
+
+import androidx.appcompat.widget.Toolbar;
+public final class sgc implements Runnable {
+    public final byte a;
+    public final Toolbar b;
+
+    public sgc(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        rec recVar = bfcVar.n;
-        char d = on1Var.d();
-        qgc qgcVar = rhc.n0;
-        if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    mfc mfcVar = rhc.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            bfcVar.m(this);
-                            StringBuilder sb = recVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            bfcVar.c = qgcVar;
-                            return;
-                        }
-                        bfcVar.l(this);
-                        bfcVar.i();
-                        bfcVar.c = mfcVar;
-                        return;
-                    }
-                    bfcVar.i();
-                    bfcVar.c = mfcVar;
+    public final void run() {
+        ff7 ff7Var;
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                ugc ugcVar = toolbar.i0;
+                if (ugcVar == null) {
+                    ff7Var = null;
+                } else {
+                    ff7Var = ugcVar.b;
+                }
+                if (ff7Var != null) {
+                    ff7Var.collapseActionView();
                     return;
                 }
-                bfcVar.m(this);
-                recVar.e.append('-');
                 return;
-            }
-            bfcVar.m(this);
-            bfcVar.c = rhc.q0;
-            return;
+            default:
+                toolbar.m();
+                return;
         }
-        bfcVar.m(this);
-        StringBuilder sb2 = recVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        bfcVar.c = qgcVar;
     }
 }

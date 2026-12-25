@@ -1,74 +1,57 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class rrf {
-    public static krf a;
-
-    public static boolean a(int i, byte[] bArr) {
-        if (((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static int b(byte[] bArr, int[] iArr) {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
         int i = 0;
-        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
-            int i2 = 271;
-            int i3 = 0;
-            while (i < 4) {
-                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
-                i++;
-                i2++;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-            int i4 = i2 + (i3 << 3);
-            int i5 = i4 + 1;
-            if (a(i4, bArr)) {
-                int i6 = i4 + 2;
-                if (!a(i5, bArr)) {
-                    int i7 = i4 + 3;
-                    if (a(i6, bArr)) {
-                        i7 = i4 + 8;
-                    }
-                    int i8 = i7 + 1;
-                    if (a(i7, bArr)) {
-                        i8 = i7 + 3;
-                    }
-                    i5 = i8 + 3;
-                } else {
-                    i5 = i6;
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String n = jz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
+                    j = y50.j("<", n, " threw ", e.getClass().getName(), ">");
                 }
             }
-            if (a(i5, bArr) && iArr.length > 0) {
-                return iArr[iArr.length - 1];
+            objArr[i2] = j;
+            i2++;
+        }
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
             }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-        return -1;
-    }
-
-    public static void c(int i, byte[] bArr) {
-        int i2 = i / 8;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
-    }
-
-    public static long d(int i, ByteBuffer byteBuffer) {
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (byteBuffer.get() & 255);
-        }
-        return j;
-    }
-
-    public static synchronized gqf e(uof uofVar) {
-        gqf gqfVar;
-        synchronized (rrf.class) {
-            krf krfVar = a;
-            if (krfVar == null) {
-                krfVar = new krf((byte) 0);
-                a = krfVar;
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
             }
-            gqfVar = (gqf) krfVar.c(uofVar);
+            sb.append(']');
         }
-        return gqfVar;
+        return sb.toString();
     }
 }

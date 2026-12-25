@@ -1,52 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class zm9 extends FrameLayout implements e8c {
-    public final yg0 a;
-    public final jx b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final le0 e;
+public final class zm9 {
+    public final un9 a;
+    public boolean d;
+    public final boolean e;
+    public final SparseArray b = new SparseArray();
+    public final HashSet c = new HashSet();
+    public final boolean f = true;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public zm9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new le0((h8c) null);
-        yg0 yg0Var = new yg0(getContext());
-        this.a = yg0Var;
-        yg0Var.setRoundRadius(cn.M(30.0f));
-        jx jxVar = new jx(context);
-        Paint paint2 = new Paint(1);
-        jxVar.b = paint2;
-        jxVar.c = jxVar.getContext().getDrawable(2131231945);
-        int i = l8c.b5;
-        paint2.setColor(l8c.v0(null, i, false));
-        this.b = jxVar;
-        jxVar.setAlpha(0.0f);
-        addView(yg0Var, mgf.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(jxVar, mgf.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(l8c.v0(null, i, false));
+    public zm9(un9 un9Var, boolean z) {
+        this.a = un9Var;
+        this.e = z;
+        un9Var.setItemsEnterAnimator(this);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - cn.M(2.0f), this.c);
-        super.dispatchDraw(canvas);
+    public final void a() {
+        ArrayList arrayList = this.g;
+        int i = 0;
+        if (!arrayList.isEmpty()) {
+            ArrayList arrayList2 = new ArrayList(arrayList);
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                ((AnimatorSet) arrayList2.get(i2)).end();
+                ((AnimatorSet) arrayList2.get(i2)).cancel();
+            }
+        }
+        arrayList.clear();
+        while (true) {
+            ArrayList arrayList3 = this.h;
+            int size = arrayList3.size();
+            un9 un9Var = this.a;
+            if (i < size) {
+                un9Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
+                i++;
+            } else {
+                arrayList3.clear();
+                this.b.clear();
+                un9Var.invalidate();
+                this.d = true;
+                return;
+            }
+        }
     }
 
-    @Override
-    public final void updateColors() {
-        this.c.setColor(l8c.v0(null, l8c.b5, false));
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void b(int i) {
+        Animator ofFloat;
+        un9 un9Var = this.a;
+        int childCount = un9Var.getChildCount();
+        nt4 nt4Var = null;
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = un9Var.getChildAt(i2);
+            if (RecyclerView.U(childAt) >= 0 && (childAt instanceof nt4)) {
+                nt4Var = childAt;
+            }
+        }
+        go9 layoutManager = un9Var.getLayoutManager();
+        if (nt4Var != null && layoutManager != null) {
+            un9Var.removeView(nt4Var);
+            this.c.add(nt4Var);
+            un9Var.addView(nt4Var);
+            layoutManager.L(nt4Var);
+            if (this.f) {
+                ofFloat = ObjectAnimator.ofFloat(nt4Var, View.ALPHA, nt4Var.getAlpha(), 0.0f);
+            } else {
+                ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            }
+            ofFloat.addListener(new fg8(this, nt4Var, layoutManager));
+            ofFloat.start();
+            i--;
+        }
+        b72 b72Var = new b72(this, nt4Var, i, (byte) 3);
+        this.h.add(b72Var);
+        un9Var.getViewTreeObserver().addOnPreDrawListener(b72Var);
     }
 }

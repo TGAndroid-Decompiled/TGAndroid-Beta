@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class jb0 extends g43 {
+public abstract class jb0 extends e43 {
 }

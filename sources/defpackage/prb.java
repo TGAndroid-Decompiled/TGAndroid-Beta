@@ -1,71 +1,13 @@
 package defpackage;
+public final class prb extends rh3 {
+    public final srb F;
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
-public final class prb extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile bm4 c;
-    public long d = -1;
-    public volatile boolean e;
-
-    public prb(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    public prb(srb srbVar) {
+        this.F = srbVar;
     }
 
     @Override
-    public final void close() {
-        this.e = true;
-        bm4 bm4Var = this.c;
-        if (bm4Var != null) {
-            try {
-                bm4Var.close();
-            } catch (Throwable unused) {
-            }
-        }
-    }
-
-    @Override
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (!this.e) {
-            int i3 = -1;
-            if (j >= this.b) {
-                return -1;
-            }
-            if (i2 == 0) {
-                return 0;
-            }
-            if (this.c == null || j != this.d) {
-                bm4 bm4Var = this.c;
-                this.c = null;
-                if (bm4Var != null) {
-                    bm4Var.close();
-                }
-                bm4 bm4Var2 = new bm4();
-                bm4Var2.open(new sc3(j, this.a));
-                this.c = bm4Var2;
-                this.d = j;
-            }
-            int read = this.c.read(bArr, i, i2);
-            if (!this.e) {
-                if (read <= 0) {
-                    if (read == 0) {
-                        i3 = 0;
-                    }
-                    return i3;
-                }
-                this.d += read;
-                return read;
-            }
-            throw new IOException("closed");
-        }
-        throw new IOException("closed");
+    public final void P(vo9 vo9Var) {
+        this.F.b.invalidate();
     }
 }

@@ -1,56 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class zxd {
-    public static final sr6 a = new sr6("MetadataUtils", null);
-    public static final String[] b;
-    public static final String c;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class zxd extends vb5 {
+    public final Context F;
 
-    static {
-        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
-        b = strArr;
-        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
+    public zxd(yl4 yl4Var, bc5 bc5Var, cc5 cc5Var, Context context, Looper looper) {
+        super(45, yl4Var, bc5Var, cc5Var, context, looper);
+        this.F = context;
     }
 
-    public static java.util.Calendar a(java.lang.String r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zxd.a(java.lang.String):java.util.Calendar");
-    }
-
-    public static JSONArray b(ArrayList arrayList) {
-        arrayList.getClass();
-        JSONArray jSONArray = new JSONArray();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            lld lldVar = (lld) obj;
-            lldVar.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", lldVar.b.toString());
-                jSONObject.put("width", lldVar.c);
-                jSONObject.put("height", lldVar.d);
-            } catch (JSONException unused) {
-            }
-            jSONArray.put(jSONObject);
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return jSONArray;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        if (queryLocalInterface instanceof m3f) {
+            return (m3f) queryLocalInterface;
+        }
+        return new m3f(iBinder);
     }
 
-    public static void c(ArrayList arrayList, JSONArray jSONArray) {
-        try {
-            arrayList.clear();
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    arrayList.add(new lld(jSONArray.getJSONObject(i)));
-                } catch (IllegalArgumentException unused) {
-                }
-            }
-        } catch (JSONException unused2) {
-        }
+    @Override
+    public final int i() {
+        return 12200000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

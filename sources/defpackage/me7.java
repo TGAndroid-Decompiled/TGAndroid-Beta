@@ -1,11 +1,12 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class me7 extends me0 {
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.T.getRealCount() > 1) {
-            super.onDraw(canvas);
-        }
+import org.telegram.tgnet.TLRPC;
+public final class me7 {
+    public final TLRPC.Document a;
+    public final Object b;
+
+    public me7(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
     }
 }

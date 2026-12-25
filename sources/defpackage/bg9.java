@@ -1,54 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class bg9 extends FrameLayout {
+import org.telegram.ui.ActionBar.e;
+public final class bg9 implements Runnable {
     public final byte a = 1;
-    public float b;
-    public final ImageView c;
-    public final KeyEvent.Callback d;
+    public final String b;
+    public final cxc c;
+    public final e d;
 
-    public bg9(Context context) {
-        super(context);
-        this.b = 12.0f;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, mgf.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTypeface(cn.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        addView(textView, mgf.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
-    }
-
-    public final void a(int i, CharSequence charSequence, boolean z) {
-        ImageView imageView = this.c;
-        if (z) {
-            cn.P3(imageView, i);
-        } else {
-            imageView.setImageResource(i);
-        }
-        ((TextView) this.d).setText(charSequence);
-        requestLayout();
+    public bg9(String str, cxc cxcVar, e eVar) {
+        this.b = str;
+        this.c = cxcVar;
+        this.d = eVar;
     }
 
     @Override
-    public final void onMeasure(int r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bg9.onMeasure(int, int):void");
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.d;
+        cxc cxcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                dg9.p(eVar, 0, new bg9(str, cxcVar, eVar));
+                return;
+            default:
+                if (str != null) {
+                    cxcVar.a(str);
+                    return;
+                } else {
+                    b61.b0(eVar).N(uo6.M0(2131745423, null), uo6.M0(2131751028, null)).j();
+                    return;
+                }
+        }
     }
 
-    public bg9(cg9 cg9Var, Context context, d71 d71Var) {
-        super(context);
-        this.d = cg9Var;
-        this.c = d71Var;
+    public bg9(e eVar, String str, cxc cxcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = cxcVar;
     }
 }

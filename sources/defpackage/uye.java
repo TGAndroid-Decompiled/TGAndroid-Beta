@@ -1,24 +1,17 @@
 package defpackage;
+public final class uye implements k68 {
+    public static final uye a = new Object();
 
-import android.os.Bundle;
-public final class uye extends lxd {
-    public final dj0 g;
-
-    public uye(dj0 dj0Var, int i, Bundle bundle) {
-        super(dj0Var, i, bundle);
-        this.g = dj0Var;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(vx2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(vx2 vx2Var) {
-        dj0 dj0Var = this.g;
-        dj0Var.o.a(vx2Var);
-        dj0Var.s(vx2Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

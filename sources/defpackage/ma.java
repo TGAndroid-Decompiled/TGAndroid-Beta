@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class ma extends k7f {
+public final class ma extends f6f {
     public final byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -38,9 +38,9 @@ public final class ma extends k7f {
                 }
                 return naVar.equals(naVar2);
             default:
-                glc glcVar = (glc) this.b.get(i);
-                glc glcVar2 = (glc) this.c.get(i2);
-                if (glcVar.a != glcVar2.a || !Objects.equals(glcVar.b, glcVar2.b)) {
+                wjc wjcVar = (wjc) this.b.get(i);
+                wjc wjcVar2 = (wjc) this.c.get(i2);
+                if (wjcVar.a != wjcVar2.a || !Objects.equals(wjcVar.b, wjcVar2.b)) {
                     return false;
                 }
                 return true;

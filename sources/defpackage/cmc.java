@@ -1,60 +1,33 @@
 package defpackage;
+public final class cmc implements Runnable {
+    public final byte a;
+    public final qh7 b;
+    public final long c;
+    public final String d;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class cmc extends gtc {
-    public static final int b = 0;
-
-    static {
-        gtc.h(new gtc());
+    public cmc(qh7 qh7Var, long j, String str, byte b) {
+        this.a = b;
+        this.b = qh7Var;
+        this.c = j;
+        this.d = str;
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        boolean z2;
-        int i;
-        dmc dmcVar = (dmc) view;
-        boolean z3 = false;
-        if (htcVar.s) {
-            dmcVar.f();
-        } else {
-            Object obj = htcVar.H;
-            if (obj == null) {
-                if (htcVar.d == -2) {
-                    dmcVar.c();
-                } else {
-                    if ((htcVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    dmcVar.d(z2, htcVar.r, htcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z4 = htcVar.J;
-                long j = htcVar.y;
-                if (!z4) {
-                    dmcVar.g(j, (TLRPC.TL_forumTopic) obj, htcVar.e);
-                } else {
-                    dmcVar.b(j, (TLRPC.TL_forumTopic) obj, htcVar.e);
-                }
-            }
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        long j = this.c;
+        qh7 qh7Var = this.b;
+        switch (b) {
+            case 0:
+                v28 f = v28.f(qh7Var.K1);
+                Long valueOf = Long.valueOf(j);
+                Boolean bool = Boolean.TRUE;
+                f.k(118, qh7Var, valueOf, str, bool, bool);
+                return;
+            default:
+                jmc.h(qh7Var, j, str);
+                return;
         }
-        if (the.a(htcVar.z, 8)) {
-            i = cn.M(10.0f);
-        } else {
-            i = 0;
-        }
-        dmcVar.P = i;
-        if (yucVar != null && yucVar.n3 && dmcVar.s) {
-            z3 = true;
-        }
-        dmcVar.setReorder(z3);
-    }
-
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new dmc(i, h8cVar, context);
     }
 }

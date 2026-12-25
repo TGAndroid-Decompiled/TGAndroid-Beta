@@ -1,22 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-public final class po5 extends rh6 {
-    public final qo5 R2;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class po5 implements Runnable {
+    public final byte a;
+    public final ap5 b;
 
-    public po5(qo5 qo5Var, qo5 qo5Var2, Activity activity, int i, int i2, h8c h8cVar) {
-        super(i, i2, h8cVar, activity, qo5Var2);
-        this.R2 = qo5Var;
+    public po5(ap5 ap5Var, byte b) {
+        this.a = b;
+        this.b = ap5Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.R2.F0 = false;
-    }
-
-    @Override
-    public final void i0() {
-        this.R2.F0 = false;
+    public final void run() {
+        byte b = this.a;
+        ap5 ap5Var = this.b;
+        switch (b) {
+            case 0:
+                ap5Var.finishFragment();
+                return;
+            case 1:
+                ap5Var.r0();
+                ap5Var.n0();
+                return;
+            case 2:
+                ap5Var.getClass();
+                ap5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            default:
+                ap5Var.n.postOnAnimation(new po5(ap5Var, (byte) 1));
+                return;
+        }
     }
 }

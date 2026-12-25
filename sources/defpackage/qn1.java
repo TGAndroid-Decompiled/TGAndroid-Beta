@@ -1,17 +1,14 @@
 package defpackage;
+public final class qn1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public int d;
+    public int e = 255;
 
-import java.nio.charset.Charset;
-public abstract class qn1 {
-    public static final Charset a;
-
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
+    public qn1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

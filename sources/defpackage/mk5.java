@@ -1,42 +1,36 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import org.telegram.ui.LaunchActivity;
-public final class mk5 extends LinearLayout {
-    public boolean a;
-    public final h68 b;
-    public final ik5 c;
-    public final jk5 d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class mk5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final um5 b;
+    public final ul5 c;
 
-    public mk5(LaunchActivity launchActivity, h68 h68Var, ik5 ik5Var, jk5 jk5Var) {
-        super(launchActivity);
-        this.b = h68Var;
-        this.c = ik5Var;
-        this.d = jk5Var;
-        this.a = false;
+    public mk5(ul5 ul5Var, um5 um5Var, byte b) {
+        this.a = b;
+        this.c = ul5Var;
+        this.b = um5Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        h68 h68Var = this.b;
-        h68Var.setItemCount(5);
-        ik5 ik5Var = this.c;
-        ik5Var.setItemCount(5);
-        jk5 jk5Var = this.d;
-        jk5Var.setItemCount(5);
-        h68Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        ik5Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        jk5Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ul5 ul5Var = this.c;
+        um5 um5Var = this.b;
+        switch (b) {
+            case 0:
+                if (um5Var.getParent() != null) {
+                    ul5Var.b.removeView(um5Var);
+                    return;
+                }
+                return;
+            default:
+                if (um5Var.getParent() != null) {
+                    ul5Var.b.removeView(um5Var);
+                    return;
+                }
+                return;
         }
-        super.requestLayout();
     }
 }

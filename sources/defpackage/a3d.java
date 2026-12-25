@@ -1,34 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class a3d extends iz {
-    private final Path h;
-    public final c3d n;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class a3d {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    public a3d(c3d c3dVar, Context context) {
-        super(context);
-        this.n = c3dVar;
-        this.h = new Path();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        Path path = this.h;
-        c3d c3dVar = this.n;
-        c3d.a(path, rectF, c3dVar.U, 0.6f, c3dVar.n);
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
+                }
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                qac.n();
+            }
+        }
+        return null;
     }
 }

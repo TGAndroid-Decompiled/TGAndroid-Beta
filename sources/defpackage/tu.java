@@ -12,8 +12,8 @@ public final class tu implements Collection, Set {
     public int c;
 
     public tu(int i) {
-        this.a = mx3.c;
-        this.b = mx3.e;
+        this.a = kx3.c;
+        this.b = kx3.e;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -26,12 +26,12 @@ public final class tu implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = pfe.a(this, null, 0);
+            a = cfe.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = pfe.a(this, obj, hashCode);
+            a = cfe.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -154,8 +154,8 @@ public final class tu implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = mx3.c;
-            this.b = mx3.e;
+            this.a = kx3.c;
+            this.b = kx3.e;
             i = 0;
             this.c = 0;
         }
@@ -169,9 +169,9 @@ public final class tu implements Collection, Set {
     public final boolean contains(Object obj) {
         int a;
         if (obj == null) {
-            a = pfe.a(this, null, 0);
+            a = cfe.a(this, null, 0);
         } else {
-            a = pfe.a(this, obj, obj.hashCode());
+            a = cfe.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -239,9 +239,9 @@ public final class tu implements Collection, Set {
     public final boolean remove(Object obj) {
         int a;
         if (obj == null) {
-            a = pfe.a(this, null, 0);
+            a = cfe.a(this, null, 0);
         } else {
-            a = pfe.a(this, obj, obj.hashCode());
+            a = cfe.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -285,7 +285,7 @@ public final class tu implements Collection, Set {
                             }
                             Object next = it.next();
                             if (i3 >= 0) {
-                                if (q46.a(obj, next)) {
+                                if (n46.a(obj, next)) {
                                     i2 = i3;
                                     break;
                                 }

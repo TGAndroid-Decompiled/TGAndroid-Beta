@@ -21,7 +21,7 @@ public final class of0 implements jf0 {
         if (i != 1935960438) {
             if (i != 1935963489) {
                 if (i != 1937012852) {
-                    j3e.g("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+                    b2e.g("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
                     return -1;
                 }
                 return 3;

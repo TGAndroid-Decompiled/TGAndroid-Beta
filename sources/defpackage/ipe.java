@@ -1,17 +1,8 @@
 package defpackage;
-public final class ipe implements y68 {
-    public static final ipe a = new Object();
+public abstract class ipe {
+    public static final uud a = new Object();
 
     static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        o1f o1fVar = o1f.c;
     }
 }

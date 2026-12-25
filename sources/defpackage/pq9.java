@@ -1,76 +1,19 @@
 package defpackage;
+public final class pq9 extends w13 {
+    public ix7 a;
+    public Object b;
+    public final qq9 c;
+    public int d;
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-public final class pq9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final de b;
-    public final Messenger c;
-    public int f;
-    public int h;
-    public final vq9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
-
-    public pq9(vq9 vq9Var, Messenger messenger) {
-        this.r = vq9Var;
-        this.a = messenger;
-        de deVar = new de(this);
-        this.b = deVar;
-        this.c = new Messenger(deVar);
-    }
-
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
-    }
-
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i != 2) {
-                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-                return false;
-            }
-            return false;
-        }
+    public pq9(qq9 qq9Var, w13 w13Var) {
+        super(w13Var);
+        this.c = qq9Var;
     }
 
     @Override
-    public final void binderDied() {
-        this.r.s.post(new oq9(this, (byte) 1));
-    }
-
-    public final void c(int i, int i2) {
-        Bundle i3 = dg9.i(i2, "volume");
-        int i4 = this.d;
-        this.d = i4 + 1;
-        b(7, i4, i, null, i3);
-    }
-
-    public final void d(int i, int i2) {
-        Bundle i3 = dg9.i(i2, "volume");
-        int i4 = this.d;
-        this.d = i4 + 1;
-        b(8, i4, i, null, i3);
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
     }
 }

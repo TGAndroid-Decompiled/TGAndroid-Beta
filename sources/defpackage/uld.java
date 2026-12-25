@@ -1,30 +1,43 @@
 package defpackage;
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
-public final class uld implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class uld extends fq {
+    public final Pattern d;
 
-    public uld(byte[] bArr) {
-        this.a = bArr;
+    public uld() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
     }
 
     @Override
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
-    }
-
-    @Override
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override
-    public final int getType() {
-        return 1;
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (b && (i = Build.VERSION.SDK_INT) < 29) {
+            boolean z = tld.a;
+            if (i >= 26) {
+                packageInfo = b36.c();
+            } else {
+                try {
+                    packageInfo = tld.b();
+                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                    packageInfo = null;
+                }
+            }
+            if (packageInfo == null) {
+                return false;
+            }
+            Matcher matcher = this.d.matcher(packageInfo.versionName);
+            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
+                return false;
+            }
+            return true;
+        }
+        return b;
     }
 }

@@ -1,176 +1,114 @@
 package defpackage;
 
-import android.os.Handler;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.Utilities;
+import android.animation.ValueAnimator;
+import android.content.Context;
 import org.telegram.messenger.a;
 import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import org.telegram.messenger.camera.CameraView;
 public final class fd1 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
+    public final nd1 b;
 
-    public fd1(r13 r13Var, String str, File file, boolean z, boolean z2) {
-        this.a = (byte) 1;
-        this.d = r13Var;
-        this.e = str;
-        this.b = z;
-        this.c = z2;
+    public fd1(nd1 nd1Var, byte b) {
+        this.a = b;
+        this.b = nd1Var;
     }
 
     @Override
     public final void run() {
-        hm4 hm4Var;
-        hm4 hm4Var2;
-        String str;
-        NativeInstance nativeInstance;
-        switch (this.a) {
+        byte b = this.a;
+        float f = 0.0f;
+        nd1 nd1Var = this.b;
+        switch (b) {
             case 0:
-                ((CameraController) this.d).lambda$stopVideoRecording$17(this.e, this.b, this.c);
+                CameraView cameraView = nd1Var.d;
+                if (cameraView != null && cameraView.getCameraSession() != null) {
+                    CameraController.getInstance().stopPreview(nd1Var.d.getCameraSession());
+                }
+                cn.g3(new fd1(nd1Var, (byte) 5));
                 return;
             case 1:
-                String str2 = (String) this.e;
-                boolean z = this.b;
-                boolean z2 = this.c;
-                t13 t13Var = ((r13) this.d).b;
-                t13Var.i0 = false;
-                t13Var.j0 = str2;
-                if (str2 == null) {
-                    t13Var.j0 = "";
+                float f2 = nd1Var.d0;
+                if (nd1Var.S) {
+                    f = 1.0f;
                 }
-                t13Var.k0 = z;
-                t13Var.f(z2, true);
-                return;
-            case 2:
-                lk4 lk4Var = (lk4) this.d;
-                boolean z3 = this.b;
-                String str3 = (String) this.e;
-                boolean z4 = this.c;
-                ok4 ok4Var = lk4Var.d;
-                if (z3) {
-                    ok4Var.n.remove(str3);
-                } else {
-                    ok4Var.h.remove(str3);
-                }
-                gz5 gz5Var = lk4Var.d.I;
-                if (gz5Var != null) {
-                    Utilities.d.b(new mv1(gz5Var, gz5Var.a, str3, z3, (byte) 6));
-                }
-                ok4 ok4Var2 = lk4Var.d;
-                if (z4) {
-                    int i = ok4Var2.s - 1;
-                    ok4Var2.s = i;
-                    if (i < 1 && (hm4Var2 = (hm4) ok4Var2.f.poll()) != null) {
-                        lk4Var.d.s++;
-                        hm4Var2.c();
-                        return;
+                nd1Var.e0 = f;
+                if (f2 != f) {
+                    ValueAnimator valueAnimator = nd1Var.c0;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
                     }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(nd1Var.d0, nd1Var.e0);
+                    nd1Var.c0 = ofFloat;
+                    ofFloat.addUpdateListener(new gd1(nd1Var, (byte) 0));
+                    nd1Var.c0.setDuration(Math.abs(nd1Var.d0 - nd1Var.e0) * 300.0f);
+                    nd1Var.c0.setInterpolator(k93.f);
+                    nd1Var.c0.start();
+                    h8b h8bVar = nd1Var.f0;
+                    if (h8bVar != null) {
+                        h8bVar.d();
+                    }
+                    boolean z = nd1Var.S;
+                    float f3 = nd1Var.g0;
+                    if (!z) {
+                        f3 = 1.0f - f3;
+                    }
+                    h8b h8bVar2 = new h8b(new rt4(f3 * 500.0f));
+                    nd1Var.f0 = h8bVar2;
+                    h8bVar2.b(new hd1(nd1Var, (byte) 0));
+                    nd1Var.f0.m = new i8b(500.0f);
+                    nd1Var.f0.m.a(1.0f);
+                    nd1Var.f0.m.b(500.0f);
+                    nd1Var.f0.h();
                     return;
                 }
-                int i2 = ok4Var2.r - 1;
-                ok4Var2.r = i2;
-                if (i2 < 1 && (hm4Var = (hm4) ok4Var2.e.poll()) != null) {
-                    lk4Var.d.r++;
-                    hm4Var.c();
+                return;
+            case 2:
+                if (!nd1Var.isFinishing()) {
+                    nd1Var.W = null;
+                    nd1Var.S = false;
+                    nd1Var.i0.run();
+                    if (!nd1Var.S) {
+                        cn.h3(new fd1(nd1Var, (byte) 1), 500L);
+                        return;
+                    }
                     return;
                 }
                 return;
             case 3:
-                c cVar = (c) this.d;
-                kyc kycVar = (kyc) this.e;
-                boolean z5 = this.b;
-                boolean z6 = this.c;
-                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
-                pf5 pf5Var = cVar.c;
-                if (pf5Var != null && TextUtils.equals(pf5Var.c, tL_walletState.address) && cVar.c.f(tL_walletState.public_key)) {
-                    kycVar.a(null);
-                    return;
-                } else {
-                    cVar.H(z5, z6, false, new o(cVar, kycVar, tL_walletState, (byte) 14));
+                CameraView cameraView2 = nd1Var.d;
+                if (cameraView2 != null) {
+                    nd1Var.o0(cameraView2.getTextureView().getBitmap());
                     return;
                 }
+                return;
             case 4:
-                boolean z7 = this.b;
-                String str4 = (String) this.e;
-                boolean z8 = this.c;
-                c18 c18Var = ((r18) this.d).a;
-                if (z7) {
-                    str = str4.substring(7);
-                } else {
-                    str = str4;
-                }
-                cn.g(str);
-                if (str4.startsWith("@")) {
-                    d61.b0(c18Var).i(xo6.M0(2131743111, null)).j();
-                    return;
-                } else if (z8) {
-                    d61.b0(c18Var).i(xo6.M0(2131749001, null)).j();
-                    return;
-                } else {
-                    d61.b0(c18Var).k(false).j();
-                    return;
-                }
+                nd1Var.finishFragment();
+                return;
             case 5:
-                e8a e8aVar = (e8a) this.d;
-                NativeInstance nativeInstance2 = (NativeInstance) this.e;
-                boolean z9 = this.b;
-                boolean z10 = this.c;
-                boolean z11 = e8aVar.w;
-                if (!z11 && (nativeInstance = e8aVar.S) == nativeInstance2 && !z9 && !e8aVar.h) {
-                    if (z10) {
-                        if (!z11 && nativeInstance != null && e8aVar.b0 == null) {
-                            f31 f31Var = new f31(e8aVar.e, e8aVar.f, e8aVar.k(), e8aVar.S, new y7a(e8aVar, nativeInstance));
-                            e8aVar.b0 = f31Var;
-                            f31Var.b.post(new gwc((byte) 6, f31Var, a.o()));
-                            e8aVar.N();
-                            f31 f31Var2 = e8aVar.b0;
-                            Handler handler = f31Var2.b;
-                            w21 w21Var = f31Var2.d;
-                            Objects.requireNonNull(w21Var);
-                            handler.post(new f21(w21Var, (byte) 6));
-                            return;
-                        }
-                        return;
-                    }
-                    f31 f31Var3 = e8aVar.b0;
-                    if (f31Var3 != null) {
-                        f31Var3.k();
-                        e8aVar.b0 = null;
-                    }
-                    e8aVar.c0 = false;
-                    return;
+                md1 md1Var = nd1Var.R;
+                if (md1Var != null) {
+                    md1Var.C(nd1Var.W);
                 }
+                nd1Var.finishFragment();
+                return;
+            case 6:
+                nd1Var.k0();
+                return;
+            case 7:
+                nd1Var.Z = new ef9((byte) 0);
+                Context context = a.b;
+                ?? obj = new Object();
+                obj.a = 256;
+                nd1Var.a0 = new vh0(new u2e(context, (ejf) obj));
                 return;
             default:
-                boolean z12 = this.b;
-                boolean z13 = this.c;
-                ((AtomicBoolean) this.e).set(false);
-                ((e6b) ((ccd) this.d).c).g(z12, z13);
+                if (nd1Var.h.getTag() != null) {
+                    nd1Var.h.setTag(null);
+                    nd1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(k93.f).start();
+                    return;
+                }
                 return;
         }
-    }
-
-    public fd1(Object obj, Object obj2, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = z2;
-    }
-
-    public fd1(Object obj, boolean z, String str, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.e = str;
-        this.c = z2;
     }
 }

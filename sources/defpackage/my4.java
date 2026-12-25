@@ -1,29 +1,41 @@
 package defpackage;
 
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 public final class my4 implements Runnable {
-    public final byte a;
-    public final FragmentContextView b;
+    public final FragmentContextView a;
 
-    public my4(FragmentContextView fragmentContextView, byte b) {
-        this.a = b;
-        this.b = fragmentContextView;
+    public my4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
-        switch (b) {
-            case 0:
-                float[] fArr = FragmentContextView.Z0;
-                fragmentContextView.R.g = 0.0f;
-                fragmentContextView.P.invalidate();
+        String k0;
+        FragmentContextView fragmentContextView = this.a;
+        e eVar = fragmentContextView.h;
+        if (fragmentContextView.j0 != null && (eVar instanceof wx1)) {
+            dh2 groupCall = fragmentContextView.n.getGroupCall();
+            if (groupCall != null && groupCall.k()) {
+                int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
+                if (currentTime >= 86400) {
+                    k0 = uo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]);
+                } else {
+                    k0 = cn.k0(currentTime);
+                }
+                jp jpVar = fragmentContextView.m0;
+                if (!fragmentContextView.l0) {
+                    k0 = uo6.M0(2131742885, null);
+                }
+                jpVar.t(k0, true, true);
+                cn.h3(fragmentContextView.p0, 1000L);
+                fragmentContextView.r.invalidate();
                 return;
-            default:
-                float[] fArr2 = FragmentContextView.Z0;
-                fragmentContextView.o(true);
-                return;
+            }
+            fragmentContextView.k0 = false;
+            fragmentContextView.o0 = false;
+            return;
         }
+        fragmentContextView.o0 = false;
     }
 }

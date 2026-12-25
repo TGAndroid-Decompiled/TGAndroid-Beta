@@ -1,36 +1,17 @@
 package defpackage;
-
-import java.util.Comparator;
-public final class a1f implements Comparator {
-    public static final a1f a;
-    public static final a1f[] b;
+public final class a1f implements k68 {
+    public static final a1f a = new Object();
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new a1f[]{r0};
-    }
-
-    public static a1f[] values() {
-        return (a1f[]) b.clone();
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return bArr.length - bArr2.length;
-    }
-
-    @Override
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+        throw new ClassCastException();
     }
 }

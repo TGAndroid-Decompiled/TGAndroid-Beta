@@ -3,7 +3,7 @@ package defpackage;
 import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
-public final class ee0 extends uo9 {
+public final class ee0 extends un9 {
     public final ArrayList i3;
     public final int j3;
     public int k3;
@@ -17,9 +17,9 @@ public final class ee0 extends uo9 {
         this.i3 = new ArrayList();
         this.j3 = 200;
         this.k3 = -1;
-        di6 di6Var = new di6();
-        di6Var.i1(0);
-        setLayoutManager(di6Var);
+        bi6 bi6Var = new bi6();
+        bi6Var.i1(0);
+        setLayoutManager(bi6Var);
         for (int i = 0; i < 7; i++) {
             ?? obj = new Object();
             int i2 = this.j3;
@@ -55,7 +55,7 @@ public final class ee0 extends uo9 {
         setOverScrollMode(1);
     }
 
-    public final void H1(de0 de0Var) {
+    public final void I1(de0 de0Var) {
         int i = 0;
         while (true) {
             ArrayList arrayList = this.i3;

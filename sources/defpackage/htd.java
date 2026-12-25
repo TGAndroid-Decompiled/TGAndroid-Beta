@@ -1,19 +1,34 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class htd extends nsd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            ssd.b(parcel);
-            b((Bundle) ssd.a(parcel));
-            return true;
-        }
-        return false;
+import j$.util.Objects;
+import java.util.Set;
+public final class htd implements bj0 {
+    public final vb5 a;
+    public final iq b;
+    public dv5 c;
+    public Set d;
+    public boolean e;
+    public final ec5 f;
+
+    public htd(ec5 ec5Var, vb5 vb5Var, iq iqVar) {
+        Objects.requireNonNull(ec5Var);
+        this.f = ec5Var;
+        this.c = null;
+        this.d = null;
+        this.e = false;
+        this.a = vb5Var;
+        this.b = iqVar;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final void a(tx2 tx2Var) {
+        this.f.y.post(new d25((Object) this, (Object) tx2Var, false, (byte) 15));
+    }
+
+    public final void b(tx2 tx2Var) {
+        ftd ftdVar = (ftd) this.f.s.get(this.b);
+        if (ftdVar != null) {
+            ftdVar.k(tx2Var);
+        }
+    }
 }

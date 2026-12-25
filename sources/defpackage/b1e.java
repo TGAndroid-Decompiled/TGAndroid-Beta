@@ -1,4 +1,4 @@
 package defpackage;
-public interface b1e {
-    Object zzp();
+public abstract class b1e {
+    public static final h5g a = new h5g((byte) 20);
 }

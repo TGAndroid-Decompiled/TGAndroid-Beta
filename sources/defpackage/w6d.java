@@ -1,80 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-public final class w6d extends ReplacementSpan {
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
+public final class w6d implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final z6d b;
 
-    public w6d(View[] viewArr) {
-        this.a = (byte) 0;
-        this.b = new m93(0.33d, 0.0d, 0.67d, 1.0d);
-        this.c = viewArr;
+    public w6d(z6d z6dVar, byte b) {
+        this.a = b;
+        this.b = z6dVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float interpolation;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        z6d z6dVar = this.b;
         switch (b) {
             case 0:
-                m93 m93Var = (m93) obj;
-                canvas.save();
-                canvas.translate(f + cn.M(4.0f), i4 / 2.0f);
-                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
-                for (int i6 = 0; i6 < 3; i6++) {
-                    float min = Math.min(1.0f, ((float) (((i6 * 250) + uptimeMillis) % 750)) / 667.0f);
-                    if (min <= 0.425f) {
-                        interpolation = m93Var.getInterpolation(min / 0.425f);
-                    } else {
-                        interpolation = 1.0f - m93Var.getInterpolation((min - 0.425f) / 0.575f);
-                    }
-                    canvas.drawCircle(cn.O((m93Var.getInterpolation(min) * 16.0f) + 1.667f), cn.M(3.0f), cn.O(interpolation * 2.0f), paint);
-                }
-                canvas.restore();
-                for (View view : (View[]) obj2) {
-                    view.invalidate();
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = z6dVar.d;
+                layoutParams.x = (int) floatValue;
+                cn.R3(z6dVar.c, z6dVar.a, layoutParams);
                 return;
             default:
-                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-                float x = rl4.x(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
-                float M = f + cn.M(8.0f);
-                Paint paint2 = (Paint) obj2;
-                paint2.setStyle(Paint.Style.STROKE);
-                paint2.setStrokeWidth(cn.M(1.1f));
-                paint2.setColor(paint.getColor());
-                canvas.drawCircle(M, x, cn.M(7.5f), paint2);
-                TextPaint textPaint = (TextPaint) obj;
-                textPaint.setColor(paint.getColor());
-                textPaint.setTextSize(cn.M(10.5f));
-                textPaint.setTextAlign(Paint.Align.CENTER);
-                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
-                canvas.drawText(charSequence, i, i2, M, ax2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, x), textPaint);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = z6dVar.d;
+                layoutParams2.y = (int) floatValue2;
+                cn.R3(z6dVar.c, z6dVar.a, layoutParams2);
                 return;
         }
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return cn.M(20.0f);
-            default:
-                return cn.M(18.0f);
-        }
-    }
-
-    public w6d() {
-        this.a = (byte) 1;
-        this.b = new TextPaint(1);
-        this.c = new Paint(1);
     }
 }

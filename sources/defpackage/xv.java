@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class xv extends npf {
+public final class xv extends hof {
     public final byte a;
     public final o b;
 
@@ -22,9 +22,9 @@ public final class xv extends npf {
                 }
                 return;
             default:
-                i01 i01Var = oVar.M;
-                if (i01Var != null) {
-                    i01Var.F0 = z;
+                h01 h01Var = oVar.M;
+                if (h01Var != null) {
+                    h01Var.F0 = z;
                     return;
                 }
                 return;
@@ -36,7 +36,7 @@ public final class xv extends npf {
         switch (this.a) {
             case 0:
                 if (cn.G3()) {
-                    new d61(this.b.k0, null).i(xo6.M0(2131743640, null)).j();
+                    new b61(this.b.k0, null).i(uo6.M0(2131743643, null)).j();
                     return;
                 }
                 return;

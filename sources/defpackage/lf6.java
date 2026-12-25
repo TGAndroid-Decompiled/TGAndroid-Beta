@@ -1,38 +1,70 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-public enum lf6 {
-    DEFAULT("DefaultIcon", 2131231499, 2131558426, 2131754190, false),
-    VINTAGE("VintageIcon", 2131231494, 2131558419, 2131754186, false),
-    AQUA("AquaIcon", 2131231488, 2131558426, 2131754192, false),
-    PREMIUM("PremiumIcon", 2131231485, 2131558407, 2131754188, true),
-    TURBO("TurboIcon", 2131231491, 2131558414, 2131754187, true),
-    NOX("NoxIcon", 2131558402, 2131558426, 2131754189, true);
-    
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
+import java.util.logging.Logger;
+public final class lf6 {
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
 
-    lf6(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public lf6(Class cls, byte b) {
+        switch (b) {
+            case 3:
+                this.b = new Object();
+                this.a = cls.getName();
+                return;
+            default:
+                this.b = new Object();
+                this.a = cls.getName();
+                return;
+        }
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName == null) {
-            String packageName = context.getPackageName();
-            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
-            this.f = componentName2;
-            return componentName2;
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
         }
-        return componentName;
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((d39) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((tc1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public lf6(String str, ef9 ef9Var, a15 a15Var, q23 q23Var) {
+        this.a = str;
+        this.b = new Object();
+    }
+
+    public lf6(int[] iArr, d39 d39Var) {
+        this.b = iArr;
+        this.a = d39Var;
     }
 }

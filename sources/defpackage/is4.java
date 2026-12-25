@@ -1,41 +1,24 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
+import j$.util.DesugarCollections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 public final class is4 {
-    public final CountDownLatch a;
-    public r33 b = null;
+    public static final is4 a = new Object();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    public is4(CountDownLatch countDownLatch) {
-        this.a = countDownLatch;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof is4) {
-                is4 is4Var = (is4) obj;
-                if (!this.a.equals(is4Var.a) || !q46.a(this.b, is4Var.b)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    public static gs4 a(esa esaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(esaVar);
+        if (obj != null) {
+            return (gs4) obj;
         }
-        return true;
+        hr4.e(esaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        return null;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 31;
-        r33 r33Var = this.b;
-        if (r33Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = r33Var.hashCode();
-        }
-        return hashCode2 + hashCode;
-    }
-
-    public final String toString() {
-        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
+    public final java.lang.Object b(defpackage.v13 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.is4.b(v13):java.lang.Object");
     }
 }

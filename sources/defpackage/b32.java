@@ -1,296 +1,257 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PointF;
+import android.os.Build;
+import android.text.Editable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Interpolator;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class b32 extends FrameLayout implements hg4 {
-    public static final int[] s = {2131232201, 2131232539, 2131231773, 2131232703, 2131231861, 2131232539, 2131232539};
-    public final String[] a;
-    public final h8c b;
-    public final bo0 c;
-    public final ko0 d;
-    public final bb7[] e;
-    public final a32[] f;
-    public z71 h;
-    public a81 n;
-    public int r;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class b32 implements we, nr9, kn9, lo0, ea5, fa5, o7, d82, cl, sa2, f52 {
+    public final byte a;
+    public final y42 b;
 
-    public b32(Context context, h8c h8cVar, bo0 bo0Var, ko0 ko0Var) {
-        super(context);
-        this.a = new String[]{xo6.M0(2131753906, null), xo6.M0(2131754810, null), xo6.M0(2131754837, null), xo6.M0(2131754785, null), xo6.M0(2131754799, null), xo6.M0(2131754773, null), xo6.M0(2131754774, null)};
-        this.e = new bb7[7];
-        this.f = new a32[7];
-        this.r = 83;
-        this.d = ko0Var;
-        this.c = bo0Var;
-        this.b = h8cVar;
-    }
-
-    public final void a() {
-        int i;
-        float f = 0.0f;
-        int i2 = 0;
-        while (true) {
-            bb7[] bb7VarArr = this.e;
-            if (i2 < bb7VarArr.length) {
-                bb7 bb7Var = bb7VarArr[i2];
-                if (bb7Var != null) {
-                    cy1 cy1Var = (cy1) bb7Var.b;
-                    float f2 = ((fp0) bb7Var.c).e;
-                    float f3 = ((fp0) bb7Var.d).e;
-                    if (f2 > 0.0f) {
-                        i = 0;
-                    } else {
-                        i = 8;
-                    }
-                    cy1Var.setVisibility(i);
-                    cy1Var.setAlpha(f2);
-                    cy1Var.setScaleX(cn.V1(0.7f, 1.0f, f2));
-                    cy1Var.setScaleY(cn.V1(0.7f, 1.0f, f2));
-                    if (i2 != 0) {
-                        cy1Var.setTranslationY(((1.0f - f2) * cn.M(80.0f)) - f);
-                    }
-                    f += (cn.M((f3 * 10.0f) + 10.0f) + cn.M(44.0f)) * f2;
-                }
-                i2++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final a32 b(int i) {
-        a32[] a32VarArr = this.f;
-        if (a32VarArr[i] == 0) {
-            ?? obj = new Object();
-            obj.a = 0;
-            obj.b = false;
-            obj.c = true;
-            a32VarArr[i] = obj;
-        }
-        return a32VarArr[i];
-    }
-
-    public final void c(int i, int i2, boolean z) {
-        boolean z2;
-        b(i).a = i2;
-        bb7 bb7Var = this.e[i];
-        if (bb7Var != null) {
-            ((cy1) bb7Var.b).a(i2, z);
-            fp0 fp0Var = (fp0) bb7Var.d;
-            if (i2 > 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            fp0Var.a(z2, z);
-        }
-    }
-
-    public final void d(boolean z) {
-        b(1).b = z;
-        bb7 bb7Var = this.e[1];
-        if (bb7Var != null) {
-            ((cy1) bb7Var.b).c(z, true);
-        }
-    }
-
-    public final void e(final int i, boolean z, boolean z2) {
-        Interpolator interpolator;
-        long j;
-        Interpolator interpolator2;
-        long j2;
-        int i2;
-        int i3;
-        bb7[] bb7VarArr = this.e;
-        bb7 bb7Var = bb7VarArr[i];
-        if (bb7Var == null && !z) {
-            return;
-        }
-        if (bb7Var == null) {
-            int i4 = i << 16;
-            int i5 = i4 | 1;
-            if (i == 0) {
-                interpolator = m93.h;
-                j = 300;
-            } else {
-                interpolator = wp.a;
-                j = 280;
-            }
-            fp0 fp0Var = new fp0(i5, this, interpolator, j, false);
-            int i6 = i4 | 2;
-            if (i == 0) {
-                interpolator2 = m93.h;
-                j2 = 300;
-            } else {
-                interpolator2 = wp.a;
-                j2 = 280;
-            }
-            fp0 fp0Var2 = new fp0(i6, this, interpolator2, j2, false);
-            if (i == 0) {
-                i2 = 50;
-                i3 = 32;
-            } else {
-                i2 = 56;
-                i3 = 48;
-            }
-            int i7 = i3;
-            Context context = getContext();
-            int i8 = s[i];
-            h8c h8cVar = this.b;
-            cy1 cy1Var = new cy1(context, h8cVar);
-            by1 d = by1.d(context, this.d, this.c, h8cVar, i8, i7);
-            cy1Var.b = d;
-            cy1Var.addView(d, mgf.e(i2, i2, 80));
-            d.setIconPadding(cn.M(2.0f));
-            anf.b(cy1Var, 0.13f, 2.0f);
-            float f = i2 / 2.0f;
-            cy1Var.setPivotX(cn.M(f));
-            cy1Var.setPivotY(cn.M(f + 8.0f));
-            cy1Var.setVisibility(8);
-            cy1Var.setContentDescription(this.a[i]);
-            cy1Var.setOnClickListener(new lb(this, i, (byte) 2));
-            cy1Var.setOnLongClickListener(new View.OnLongClickListener() {
-                @Override
-                public final boolean onLongClick(View view) {
-                    xo1 xo1Var;
-                    boolean z3;
-                    String M0;
-                    a81 a81Var = b32.this.n;
-                    if (a81Var != null) {
-                        yx1 yx1Var = ((ho1) a81Var).b;
-                        byte b = i;
-                        if (b == 2) {
-                            xo1Var = new xo1(yx1Var, (byte) 2);
-                            z3 = true;
-                        } else if (b == 3) {
-                            xo1Var = new xo1(yx1Var, (byte) 3);
-                            z3 = false;
-                        } else if (b == 4) {
-                            xo1Var = new xo1(yx1Var, (byte) 4);
-                            z3 = true;
-                        } else {
-                            return false;
-                        }
-                        Activity parentActivity = yx1Var.getParentActivity();
-                        hx5 parentLayout = yx1Var.getParentLayout();
-                        lw1 lw1Var = yx1Var.q1;
-                        h8c resourceProvider = yx1Var.getResourceProvider();
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(parentActivity, null);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(cn.M(200.0f));
-                        c8 c8Var = new c8(0, resourceProvider, parentActivity, true, true);
-                        c8Var.setMinimumWidth(cn.M(200.0f));
-                        if (!z3) {
-                            M0 = xo6.M0(2131745933, null);
-                        } else if (z3) {
-                            M0 = xo6.M0(2131745935, null);
-                        } else {
-                            M0 = xo6.M0(2131745934, null);
-                        }
-                        c8Var.k(M0, 2131232371, null);
-                        c8Var.setOnClickListener(new qr3(xo1Var, (byte) 8));
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
-                        o8 o8Var = new o8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-                        o8Var.e = true;
-                        o8Var.c = (short) 220;
-                        o8Var.setOutsideTouchable(true);
-                        o8Var.setClippingEnabled(true);
-                        o8Var.setAnimationStyle(2131755192);
-                        o8Var.setFocusable(true);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(cn.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(1000.0f), Integer.MIN_VALUE));
-                        o8Var.setInputMethodMode(2);
-                        o8Var.setSoftInputMode(0);
-                        o8Var.getContentView().setFocusableInTouchMode(true);
-                        PointF pointF = new PointF();
-                        c6d.b(view, lw1Var, pointF);
-                        float width = ((pointF.x + view.getWidth()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + cn.M(8.0f);
-                        float measuredHeight = pointF.y - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
-                        if (cn.S1()) {
-                            ViewGroup view2 = parentLayout.getView();
-                            width += view2.getX() + view2.getPaddingLeft();
-                            measuredHeight += view2.getY() + view2.getPaddingTop();
-                        }
-                        o8Var.showAtLocation(lw1Var, 51, (int) width, (int) measuredHeight);
-                        yx1Var.o9 = o8Var;
-                        yx1Var.D6(yx1Var.C1, false);
-                        yx1Var.o9.setOnDismissListener(new z6(yx1Var, (byte) 2));
-                        try {
-                            view.performHapticFeedback(0, 2);
-                        } catch (Exception unused) {
-                        }
-                        return true;
-                    }
-                    return false;
-                }
-            });
-            if (i == 6) {
-                by1 by1Var = cy1Var.b;
-                by1Var.h = -1.0f;
-                by1Var.a();
-            }
-            boolean z3 = true;
-            if (i == 1) {
-                cy1Var.d = true;
-                c33 c33Var = cy1Var.c;
-                if (c33Var != null) {
-                    c33Var.setReverse(true);
-                }
-            }
-            addView(cy1Var, mgf.e(i2, i2 + 8, this.r));
-            bb7VarArr[i] = new bb7(cy1Var, fp0Var, fp0Var2, false, (byte) 21);
-            a32 a32Var = this.f[i];
-            if (a32Var != null) {
-                cy1Var.a(a32Var.a, false);
-                fp0Var.a(false, false);
-                if (a32Var.a <= 0) {
-                    z3 = false;
-                }
-                fp0Var2.a(z3, false);
-                cy1Var.c(a32Var.b, false);
-                cy1Var.b(a32Var.c, false);
-            }
-            a();
-        }
-        ((fp0) bb7VarArr[i].c).a(z, z2);
+    public b32(y42 y42Var, byte b) {
+        this.a = b;
+        this.b = y42Var;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
+    public final void B(int i, int i2, boolean z) {
+        long j;
+        boolean R0;
+        switch (this.a) {
+            case 13:
+                y42 y42Var = this.b;
+                m42 m42Var = y42Var.K1;
+                if (m42Var != y42Var.s1 && m42Var != y42Var.z1) {
+                    if (!m42Var.W(z, i, i2, 0L, y42Var.w0())) {
+                        y42Var.I4 = true;
+                        y42Var.dismiss();
+                        return;
+                    }
+                    return;
+                }
+                y42Var.R0(z, i, 0, y42Var.Z1, y42Var.w0());
+                return;
+            default:
+                y42 y42Var2 = this.b;
+                r02 r02Var = y42Var2.p1;
+                if (r02Var != null) {
+                    j = r02Var.i();
+                } else {
+                    j = 0;
+                }
+                long j2 = j;
+                a42 a42Var = y42Var2.U1;
+                y42Var2.Z1 = j2;
+                a42Var.setEffect(j2);
+                m42 m42Var2 = y42Var2.K1;
+                if (m42Var2 != y42Var2.s1 && m42Var2 != y42Var2.z1) {
+                    if (!m42Var2.W(z, i, i2, j2, y42Var2.w0())) {
+                        y42Var2.dismiss();
+                    }
+                    R0 = false;
+                } else {
+                    R0 = y42Var2.R0(z, i, i2, j2, y42Var2.w0());
+                }
+                r02 r02Var2 = y42Var2.p1;
+                if (r02Var2 != null) {
+                    r02Var2.f(!R0);
+                    y42Var2.p1 = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.jx8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b32.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, jx8, java.util.ArrayList, boolean, int, long):void");
+    }
+
+    @Override
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        byte b = this.a;
+        y42 y42Var = this.b;
+        switch (b) {
+            case 12:
+                ((wx1) y42Var.n1).b(messageMedia, i, z, i2, 0L);
+                return;
+            case 15:
+                ((wx1) y42Var.n1).b(messageMedia, i, z, i2, j);
+                return;
+            default:
+                ((wx1) y42Var.n1).b(messageMedia, i, z, i2, j);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        TLRPC.User user;
+        if (view instanceof n42) {
+            n42 n42Var = (n42) view;
+            y42 y42Var = this.b;
+            if (!y42Var.Z0 && (user = n42Var.b) != null) {
+                y42Var.E0(n42Var.c, user);
+                return true;
+            }
+            return false;
+        }
         return false;
     }
 
-    public void setGravity(int i) {
-        this.r = i;
-    }
-
-    public void setOnClickListener(z71 z71Var) {
-        this.h = z71Var;
-    }
-
-    public void setOnLongClickListener(a81 a81Var) {
-        this.n = a81Var;
+    @Override
+    public final void e(or9 or9Var) {
+        this.b.B0();
     }
 
     @Override
-    public final void w(int i, float f, float f2, ig4 ig4Var) {
-        int i2 = i >> 16;
-        int i3 = i & 65535;
-        if (i2 >= 0) {
-            bb7[] bb7VarArr = this.e;
-            if (i2 < bb7VarArr.length && bb7VarArr[i2] != null) {
-                if (i3 == 1 || i3 == 2) {
-                    a();
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        Editable editable2;
+        y42 y42Var = this.b;
+        f52 f52Var = y42Var.c1;
+        if (f52Var != null) {
+            f52Var.f(arrayList, editable, z, i, i2, j, z2, j2);
+            return;
+        }
+        e eVar = y42Var.n1;
+        if (eVar != null && (eVar instanceof wx1)) {
+            wx1 wx1Var = (wx1) eVar;
+            if (wx1Var.x5()) {
+                wx1Var.M6(editable, null);
+                k5 accountInstance = wx1Var.getAccountInstance();
+                if (editable != null) {
+                    editable2 = editable;
+                } else {
+                    editable2 = null;
                 }
+                long j3 = wx1Var.p6;
+                qh7 qh7Var = wx1Var.J5;
+                qh7 qh7Var2 = wx1Var.q4;
+                qh7 qh7Var3 = wx1Var.L5;
+                pma e7 = wx1Var.e7();
+                nv3 nv3Var = epa.M;
+                new Thread(new bna(null, arrayList, j3, accountInstance, editable2, false, null, qh7Var3, qh7Var, qh7Var2, z, i, i2, null, e7, j, z2, j2, null)).start();
+                wx1Var.K4();
+                return;
             }
+            return;
+        }
+        s42 s42Var = y42Var.g3;
+        if (s42Var != null) {
+            s42Var.y0(arrayList, editable, z, i, i2, j, z2, j2);
         }
     }
 
     @Override
-    public final void v0(float f, int i) {
+    public final void h(int i) {
+        this.b.j2.getActionBarMenuOnItemClick().b(i);
+    }
+
+    @Override
+    public final int i() {
+        return d7c.u0(d7c.X5, this.b.a);
+    }
+
+    @Override
+    public final void l(int i) {
+        boolean z;
+        y42 y42Var = this.b;
+        ia5 ia5Var = y42Var.e;
+        x95 x95Var = y42Var.K4;
+        if (Build.VERSION.SDK_INT >= 31 && x95Var != null && ia5.f().a) {
+            if (pge.a(i, 4) || pge.a(i, 2)) {
+                sa5 e = ia5Var.e();
+                e.b(0.0f, y42Var.d.getWidth(), y42Var.d.getHeight());
+                x95Var.g(e);
+            }
+            x95Var.c = y42Var.O4;
+            x95Var.d = y42Var.d;
+            if (ia5Var.j > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            x95Var.f(!z);
+            int i2 = ia5Var.k;
+            int i3 = ia5Var.l;
+            x95Var.t = i2;
+            x95Var.u = i3;
+            x95Var.h();
+            y42Var.P4++;
+            x95Var.e();
+        }
+    }
+
+    @Override
+    public final int n(z6c z6cVar, boolean z) {
+        float f;
+        int i;
+        byte b = this.a;
+        y42 y42Var = this.b;
+        switch (b) {
+            case 4:
+                if (ml6.e(262144)) {
+                    f = 0.85f;
+                } else {
+                    f = 0.76f;
+                }
+                if (z) {
+                    i = d7c.U6;
+                } else {
+                    i = d7c.c5;
+                }
+                int u0 = d7c.u0(i, z6cVar);
+                int u02 = d7c.u0(d7c.X5, z6cVar);
+                if (y42Var.o3) {
+                    return mr2.f(0.75f, u02, y42Var.p3);
+                }
+                return che.n(f, u0, u02);
+            case 5:
+                if (y42Var.o3) {
+                    return 0;
+                }
+                if (!z) {
+                    return -1;
+                }
+                return 687865855;
+            case 6:
+                if (y42Var.o3) {
+                    return 0;
+                }
+                if (!z) {
+                    return -1;
+                }
+                return 352321535;
+            default:
+                if (y42Var.o3) {
+                    if (cn.B(y42Var.p3) <= 0.72f) {
+                        return 1090519039;
+                    }
+                } else if (z) {
+                    return 0;
+                }
+                return 536870912;
+        }
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        y42 y42Var = this.b;
+        switch (b) {
+            case 0:
+                y42Var.I4 = true;
+                y42Var.dismiss();
+                return;
+            default:
+                y42Var.D0();
+                return;
+        }
+    }
+
+    @Override
+    public final void c() {
     }
 }

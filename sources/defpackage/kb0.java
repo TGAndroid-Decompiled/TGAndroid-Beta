@@ -46,7 +46,7 @@ public final class kb0 {
         if (this.i == null) {
             sb.append(" modelClass");
         }
-        w5c.h(ax2.o("Missing required properties:", sb));
+        qac.g(yw2.o("Missing required properties:", sb));
         return null;
     }
 }

@@ -1,6 +1,10 @@
 package defpackage;
-public final class cn0 {
-    public byte a = 100;
-    public boolean b = false;
-    public boolean c;
+
+import android.graphics.Bitmap;
+public interface cn0 {
+    int a(Bitmap bitmap);
+
+    void b();
+
+    void c();
 }

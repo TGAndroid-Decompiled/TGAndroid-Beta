@@ -8,7 +8,7 @@ import org.telegram.tlgen.TLMethod_contacts_blockFromReplies;
 import org.telegram.tlgen.TLMethod_payments_canPurchaseStore;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-public final class fj implements we, yf9, xk0 {
+public final class fj implements we, ze9, xk0 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -17,14 +17,14 @@ public final class fj implements we, yf9, xk0 {
     public final Object f;
     public final Object h;
 
-    public fj(yk0 yk0Var, Activity activity, k5 k5Var, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, e8e e8eVar) {
+    public fj(yk0 yk0Var, Activity activity, k5 k5Var, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, v6e v6eVar) {
         this.a = (byte) 1;
         this.c = yk0Var;
         this.d = activity;
         this.b = k5Var;
         this.e = inputStorePaymentPurpose;
         this.f = list;
-        this.h = e8eVar;
+        this.h = v6eVar;
     }
 
     @Override
@@ -44,21 +44,21 @@ public final class fj implements we, yf9, xk0 {
         switch (b) {
             case 2:
                 TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj6;
-                y59 a = ((b69) list.get(0)).a();
+                z49 a = ((c59) list.get(0)).a();
                 tL_inputStorePaymentPremiumGiftCode.currency = a.c;
                 tL_inputStorePaymentPremiumGiftCode.amount = (long) (Math.pow(10.0d, yk0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (a.b / 1000000.0d));
                 TLMethod_payments_canPurchaseStore tLMethod_payments_canPurchaseStore = new TLMethod_payments_canPurchaseStore();
                 tLMethod_payments_canPurchaseStore.purpose = tL_inputStorePaymentPremiumGiftCode;
-                ((ConnectionsManager) obj4).sendRequest(tLMethod_payments_canPurchaseStore, new lq0((kyc) obj3, list, bl0Var, (kyc) obj2, (e) obj, tL_inputStorePaymentPremiumGiftCode, (byte) 1));
+                ((ConnectionsManager) obj4).sendRequest(tLMethod_payments_canPurchaseStore, new kq0((cxc) obj3, list, bl0Var, (cxc) obj2, (e) obj, tL_inputStorePaymentPremiumGiftCode, (byte) 1));
                 return;
             default:
                 TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway = (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj6;
-                y59 a2 = ((b69) list.get(0)).a();
+                z49 a2 = ((c59) list.get(0)).a();
                 tL_inputStorePaymentPremiumGiveaway.currency = a2.c;
                 tL_inputStorePaymentPremiumGiveaway.amount = (long) (Math.pow(10.0d, yk0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (a2.b / 1000000.0d));
                 TLMethod_payments_canPurchaseStore tLMethod_payments_canPurchaseStore2 = new TLMethod_payments_canPurchaseStore();
                 tLMethod_payments_canPurchaseStore2.purpose = tL_inputStorePaymentPremiumGiveaway;
-                ((ConnectionsManager) obj4).sendRequest(tLMethod_payments_canPurchaseStore2, new lq0((sq0) obj3, list, bl0Var, (sq0) obj2, (e) obj, tL_inputStorePaymentPremiumGiveaway, (byte) 0));
+                ((ConnectionsManager) obj4).sendRequest(tLMethod_payments_canPurchaseStore2, new kq0((rq0) obj3, list, bl0Var, (rq0) obj2, (e) obj, tL_inputStorePaymentPremiumGiveaway, (byte) 0));
                 return;
         }
     }
@@ -76,26 +76,26 @@ public final class fj implements we, yf9, xk0 {
             case 0:
                 TLRPC.User user = (TLRPC.User) obj6;
                 k5 k5Var = (k5) obj5;
-                yx1 yx1Var = (yx1) obj4;
+                wx1 wx1Var = (wx1) obj4;
                 TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                fi7 fi7Var = (fi7) obj2;
-                jl2[] jl2VarArr = (jl2[]) obj;
+                qh7 qh7Var = (qh7) obj2;
+                hl2[] hl2VarArr = (hl2[]) obj;
                 if (user != null) {
-                    et7 a0 = et7.a0(k5Var.a);
-                    a0.a.b(new jr7(a0, yx1Var.a(), user.id, (byte) 3));
+                    qs7 a0 = qs7.a0(k5Var.a);
+                    a0.a.b(new vq7(a0, wx1Var.a(), user.id, (byte) 3));
                 } else {
-                    et7 a02 = et7.a0(k5Var.a);
-                    a02.a.b(new jr7(a02, yx1Var.a(), -chat.id, (byte) 3));
+                    qs7 a02 = qs7.a0(k5Var.a);
+                    a02.a.b(new vq7(a02, wx1Var.a(), -chat.id, (byte) 3));
                 }
                 TLMethod_contacts_blockFromReplies tLMethod_contacts_blockFromReplies = new TLMethod_contacts_blockFromReplies();
-                tLMethod_contacts_blockFromReplies.msg_id = fi7Var.i1();
+                tLMethod_contacts_blockFromReplies.msg_id = qh7Var.i1();
                 tLMethod_contacts_blockFromReplies.delete_message = true;
                 tLMethod_contacts_blockFromReplies.delete_history = true;
-                if (jl2VarArr[0].b()) {
+                if (hl2VarArr[0].b()) {
                     tLMethod_contacts_blockFromReplies.report_spam = true;
-                    if (yx1Var.getParentActivity() != null) {
-                        yx1Var.o6();
-                        UndoView undoView = yx1Var.R3;
+                    if (wx1Var.getParentActivity() != null) {
+                        wx1Var.o6();
+                        UndoView undoView = wx1Var.R3;
                         if (undoView != null) {
                             undoView.j(74, 0L, null);
                         }
@@ -104,13 +104,13 @@ public final class fj implements we, yf9, xk0 {
                 ConnectionsManager.getInstance(k5Var.a).sendRequest(tLMethod_contacts_blockFromReplies, new ug(k5Var, (byte) 0));
                 return;
             default:
-                hh8 hh8Var = (hh8) obj6;
-                wh8 wh8Var = hh8Var.a;
-                wh8Var.c0[0].setText((String) obj5);
-                wh8Var.c0[1].setText((String) obj4);
-                wh8Var.c0[2].setText((String) obj3);
-                wh8Var.Y1(true, true);
-                hh8Var.c((x28) obj2, (ct4) obj);
+                hg8 hg8Var = (hg8) obj6;
+                wg8 wg8Var = hg8Var.a;
+                wg8Var.c0[0].setText((String) obj5);
+                wg8Var.c0[1].setText((String) obj4);
+                wg8Var.c0[2].setText((String) obj3);
+                wg8Var.Y1(true, true);
+                hg8Var.c((p18) obj2, (at4) obj);
                 return;
         }
     }
@@ -125,13 +125,13 @@ public final class fj implements we, yf9, xk0 {
         this.h = obj6;
     }
 
-    public fj(TLRPC.User user, k5 k5Var, yx1 yx1Var, TLRPC.Chat chat, fi7 fi7Var, jl2[] jl2VarArr, h8c h8cVar) {
+    public fj(TLRPC.User user, k5 k5Var, wx1 wx1Var, TLRPC.Chat chat, qh7 qh7Var, hl2[] hl2VarArr, z6c z6cVar) {
         this.a = (byte) 0;
         this.c = user;
         this.b = k5Var;
-        this.d = yx1Var;
+        this.d = wx1Var;
         this.e = chat;
-        this.f = fi7Var;
-        this.h = jl2VarArr;
+        this.f = qh7Var;
+        this.h = hl2VarArr;
     }
 }

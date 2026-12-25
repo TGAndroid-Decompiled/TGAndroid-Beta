@@ -1,7 +1,16 @@
 package defpackage;
-public final class z3d implements q88 {
-    @Override
-    public final z03 a(z03 z03Var) {
-        return z03Var;
+
+import org.telegram.ui.ActionBar.e;
+public final class z3d {
+    public final e a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float g;
+
+    public z3d(e eVar) {
+        this.a = eVar;
     }
 }

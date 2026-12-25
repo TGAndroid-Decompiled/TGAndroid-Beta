@@ -1,6 +1,128 @@
 package defpackage;
-public final class c4c extends bf8 {
-    public c4c(String str) {
-        super(str, null, false, 1);
+
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class c4c extends FrameLayout {
+    public static Paint d;
+    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
+    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
+    public final TextView a;
+    public boolean b;
+    public int c;
+
+    public c4c(Context context, z6c z6cVar) {
+        super(context);
+        int i;
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        f8c.X(textView, d7c.A6, z6cVar);
+        k09.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (uo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, eff.d(-1, -1.0f, (uo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        float f2;
+        float f3;
+        setEnabled(z);
+        float f4 = 0.5f;
+        TextView textView = this.a;
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            float[] fArr = {f3};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
+            if (z) {
+                f4 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(this, property, f4));
+            return;
+        }
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
+        }
+        textView.setAlpha(f2);
+        if (z) {
+            f4 = 1.0f;
+        }
+        setAlpha(f4);
+    }
+
+    public final void b(int i, String str, boolean z) {
+        boolean z2;
+        this.a.setText(str);
+        this.b = z;
+        this.c = i;
+        if (!z && i == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        setWillNotDraw(z2);
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int measuredWidth;
+        float M;
+        int i;
+        if (this.b) {
+            if (uo6.a0) {
+                M = 0.0f;
+            } else {
+                M = cn.M(20.0f);
+            }
+            float f2 = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth2 = getMeasuredWidth();
+            if (uo6.a0) {
+                i = cn.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas2 = canvas;
+            canvas2.drawLine(f2, measuredHeight, measuredWidth2 - i, getMeasuredHeight() - 1, d7c.h0);
+        } else {
+            canvas2 = canvas;
+        }
+        int i2 = this.c;
+        if (i2 != 0) {
+            d.setColor(i2);
+            if (uo6.a0) {
+                measuredWidth = cn.M(33.0f);
+            } else {
+                measuredWidth = getMeasuredWidth() - cn.M(33.0f);
+            }
+            canvas2.drawCircle(measuredWidth, getMeasuredHeight() / 2, cn.M(10.0f), d);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f) + (this.b ? 1 : 0), 1073741824));
     }
 }

@@ -1,97 +1,34 @@
 package defpackage;
+public final class tx7 {
+    public final int a;
+    public final qx7 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final float j;
+    public final int k;
+    public final int l;
+    public final int m;
+    public final int n;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class tx7 extends Drawable {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final io d;
-    public boolean e;
-
-    public tx7(Context context) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new io(new j57(this, (byte) 18), 200L, m93.g, 0);
-        this.a = y50.e(context, 2131231177);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(cn.O(1.566f));
-        paint.setColor(-1);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Join join = Paint.Join.ROUND;
-        paint.setStrokeJoin(join);
-        paint2.setStyle(style);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStrokeWidth(cn.O(4.5f));
-        paint2.setColor(-65536);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeJoin(join);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-        Drawable drawable = this.a;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float e = this.d.e(this.e);
-        if (e > 0.0f) {
-            float O = cn.O(0.783f);
-            float centerX = (bounds.centerX() - cn.M(9.0f)) + O;
-            float centerY = (bounds.centerY() - cn.M(9.0f)) + O;
-            float M = (cn.M(9.0f) + bounds.centerX()) - O;
-            float M2 = (cn.M(9.0f) + bounds.centerY()) - O;
-            if (this.e) {
-                centerX = cn.V1(M, centerX, e);
-                centerY = cn.V1(M2, centerY, e);
-            } else {
-                M = cn.V1(centerX, M, e);
-                M2 = cn.V1(centerY, M2, e);
-            }
-            float f = M2;
-            float f2 = centerX;
-            float f3 = centerY;
-            float f4 = M;
-            canvas.drawLine(f2, f3, f4, f, this.c);
-            Paint paint = this.b;
-            paint.setAlpha((int) (Math.min(1.0f, e * 10.0f) * 255.0f));
-            canvas.drawLine(f2, f3, f4, f, paint);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public tx7(int i, qx7 qx7Var, int i2, int i3, int i4, int i5, int i6, int i7, int i8, float f, int i9, int i10, int i11, int i12) {
+        this.a = i;
+        this.b = qx7Var;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.j = f;
+        this.k = i9;
+        this.l = i10;
+        this.m = i11;
+        this.n = i12;
+        this.h = i7;
+        this.i = i8;
     }
 }

@@ -1,23 +1,56 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
 public abstract class a5e {
-    public static final q6g a = new q6g((byte) 24);
+    public static final Object a = new Object();
+    public static rad b;
 
-    public static void a(PackageInfo packageInfo, File file) {
-        try {
-            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
-            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
-            dataOutputStream.close();
-        } catch (IOException unused) {
+    public static void a(Context context) {
+        if (b == null) {
+            rad radVar = new rad(context);
+            b = radVar;
+            synchronized (radVar.a) {
+                radVar.g = true;
+            }
         }
     }
 
-    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.bc9 r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a5e.b(android.content.Context, java.util.concurrent.Executor, bc9, boolean):void");
+    public static void b(Intent intent) {
+        synchronized (a) {
+            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
+                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+                b.c();
+            }
+        }
+    }
+
+    public static void c(Context context, zpd zpdVar, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            if (!booleanExtra) {
+                b.a();
+            }
+            zpdVar.b(intent).addOnCompleteListener(new p0c(intent, (byte) 27));
+        }
+    }
+
+    public static ComponentName d(Context context, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            ComponentName startService = context.startService(intent);
+            if (startService == null) {
+                return null;
+            }
+            if (!booleanExtra) {
+                b.a();
+            }
+            return startService;
+        }
     }
 }

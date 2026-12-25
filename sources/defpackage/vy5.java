@@ -1,28 +1,35 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vy5 extends c4 {
-    public static final Parcelable.Creator<vy5> CREATOR = new gre((byte) 21);
-    public final int a;
-    public final int b;
-    public final int c;
+import java.util.Arrays;
+public final class vy5 {
+    public static final vy5 b;
+    public final float a;
 
-    public vy5(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    static {
+        ?? obj = new Object();
+        obj.a = 0.5f;
+        b = new vy5(obj);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        umf.s(parcel, r);
+    public vy5(rt4 rt4Var) {
+        this.a = rt4Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof vy5)) {
+            return false;
+        }
+        vy5 vy5Var = (vy5) obj;
+        if (vy5.class.equals(vy5.class) && Float.compare(this.a, vy5Var.a) == 0 && lif.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{vy5.class, Float.valueOf(this.a), null});
     }
 }

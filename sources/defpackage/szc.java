@@ -1,8 +1,4 @@
 package defpackage;
-public final class szc {
-    public final float[] a = new float[20];
-    public final long[] b = new long[20];
-    public float c = 0.0f;
-    public int d = 0;
-    public int e = 0;
+public interface szc {
+    public static final zp9 a = x06.u(new Object());
 }

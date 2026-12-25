@@ -1,28 +1,99 @@
 package defpackage;
 
-import androidx.car.app.messaging.model.ConversationItem;
-import androidx.car.app.model.CarIcon;
-import androidx.car.app.model.CarText;
-import java.util.ArrayList;
-import java.util.List;
-public final class b23 {
-    public final String a;
-    public final CarText b;
-    public final wn8 c;
-    public final CarIcon d;
-    public final boolean e;
-    public List f;
-    public final a23 g;
-    public final ArrayList h;
+import android.text.Editable;
+import android.text.Html;
+import java.util.ArrayDeque;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.Locator;
+import org.xml.sax.XMLReader;
+public final class b23 implements Html.TagHandler, ContentHandler {
+    public ContentHandler a;
+    public Editable b;
+    public final ArrayDeque c = new ArrayDeque();
 
-    public b23(ConversationItem conversationItem) {
-        this.a = conversationItem.getId();
-        this.b = conversationItem.getTitle();
-        this.c = conversationItem.getSelf();
-        this.d = conversationItem.getIcon();
-        this.e = conversationItem.isGroupConversation();
-        this.g = conversationItem.getConversationCallbackDelegate();
-        this.f = conversationItem.getMessages();
-        this.h = new ArrayList(conversationItem.getActions());
+    public b23(mqf mqfVar) {
+    }
+
+    public static String a(String str, Attributes attributes) {
+        int length = attributes.getLength();
+        for (int i = 0; i < length; i++) {
+            if (str.equals(attributes.getLocalName(i))) {
+                return attributes.getValue(i);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final void characters(char[] cArr, int i, int i2) {
+        this.a.characters(cArr, i, i2);
+    }
+
+    @Override
+    public final void endDocument() {
+        this.a.endDocument();
+    }
+
+    @Override
+    public final void endElement(String str, String str2, String str3) {
+        if (!((Boolean) this.c.removeLast()).booleanValue()) {
+            this.a.endElement(str, str2, str3);
+        }
+        mqf.j4(false, str2, this.b, null);
+    }
+
+    @Override
+    public final void endPrefixMapping(String str) {
+        this.a.endPrefixMapping(str);
+    }
+
+    @Override
+    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
+        if (this.a == null) {
+            this.b = editable;
+            this.a = xMLReader.getContentHandler();
+            xMLReader.setContentHandler(this);
+            this.c.addLast(Boolean.FALSE);
+        }
+    }
+
+    @Override
+    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
+        this.a.ignorableWhitespace(cArr, i, i2);
+    }
+
+    @Override
+    public final void processingInstruction(String str, String str2) {
+        this.a.processingInstruction(str, str2);
+    }
+
+    @Override
+    public final void setDocumentLocator(Locator locator) {
+        this.a.setDocumentLocator(locator);
+    }
+
+    @Override
+    public final void skippedEntity(String str) {
+        this.a.skippedEntity(str);
+    }
+
+    @Override
+    public final void startDocument() {
+        this.a.startDocument();
+    }
+
+    @Override
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        boolean j4 = mqf.j4(true, str2, this.b, attributes);
+        this.c.addLast(Boolean.valueOf(j4));
+        if (!j4) {
+            this.a.startElement(str, str2, str3, attributes);
+        }
+    }
+
+    @Override
+    public final void startPrefixMapping(String str, String str2) {
+        this.a.startPrefixMapping(str, str2);
     }
 }

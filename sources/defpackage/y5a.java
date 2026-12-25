@@ -1,19 +1,22 @@
 package defpackage;
 public final class y5a {
-    public long a = Long.MIN_VALUE;
-    public long b = Long.MIN_VALUE;
-    public long c = Long.MIN_VALUE;
-    public long d;
+    public static final y5a a;
+    public static final y5a b;
+    public static final y5a[] c;
 
-    public y5a(long j) {
-        this.d = j;
+    static {
+        ?? r0 = new Enum("FRONT", 0);
+        a = r0;
+        ?? r1 = new Enum("BACK", 1);
+        b = r1;
+        c = new y5a[]{r0, r1};
     }
 
-    public final long a() {
-        long j = this.c;
-        if (j == Long.MIN_VALUE) {
-            return 0L;
-        }
-        return Math.max(1L, this.d) + j;
+    public static y5a valueOf(String str) {
+        return (y5a) Enum.valueOf(y5a.class, str);
+    }
+
+    public static y5a[] values() {
+        return (y5a[]) c.clone();
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
-public interface ct3 extends AutoCloseable {
-    int c(int i, int i2, float[] fArr);
+public interface ct3 {
+    void a(String str, int[] iArr, boolean z);
 }

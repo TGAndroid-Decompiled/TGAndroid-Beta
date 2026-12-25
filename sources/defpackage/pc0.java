@@ -1,5 +1,5 @@
 package defpackage;
-public final class pc0 extends pf4 {
+public final class pc0 extends nf4 {
     public final oc0 a;
 
     public pc0(oc0 oc0Var) {
@@ -10,8 +10,8 @@ public final class pc0 extends pf4 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof pf4) {
-            return this.a.equals(((pc0) ((pf4) obj)).a);
+        if (obj instanceof nf4) {
+            return this.a.equals(((pc0) ((nf4) obj)).a);
         }
         return false;
     }

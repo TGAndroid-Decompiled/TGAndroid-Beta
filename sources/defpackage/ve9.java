@@ -1,26 +1,3 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-public final class ve9 implements ko9, we {
-    public final ProxyListActivity a;
-
-    public ve9(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
-    }
-
-    @Override
-    public final boolean d(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
-            proxyListActivity.a.N(i);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        this.a.m0();
-    }
+public interface ve9 {
 }

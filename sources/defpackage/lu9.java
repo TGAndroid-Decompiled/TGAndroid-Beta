@@ -1,12 +1,8 @@
 package defpackage;
-public final class lu9 extends rn {
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
+import android.util.LongSparseArray;
+public abstract class lu9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
     }
 }

@@ -1,48 +1,58 @@
 package defpackage;
-public final class s8e implements xae {
-    public final short a;
+public final class s8e extends f9e {
+    public final transient f9e r;
 
-    public s8e(int i) {
-        this.a = i;
+    public s8e(f9e f9eVar) {
+        super((byte) 4);
+        this.r = f9eVar;
     }
 
     @Override
-    public final Class annotationType() {
-        return xae.class;
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof xae) {
-                xae xaeVar = (xae) obj;
-                if (this.a == xaeVar.zza() && rae.a.equals(xaeVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final Object get(int i) {
+        f9e f9eVar = this.r;
+        nsf.a(i, f9eVar.size());
+        return f9eVar.get((f9eVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        f9e f9eVar = this.r;
+        int lastIndexOf = f9eVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
-        return true;
+        return (f9eVar.size() - 1) - lastIndexOf;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (rae.a.hashCode() ^ 2041407134);
+    public final int lastIndexOf(Object obj) {
+        f9e f9eVar = this.r;
+        int indexOf = f9eVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (f9eVar.size() - 1) - indexOf;
     }
 
     @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + rae.a + ')';
+    public final int size() {
+        return this.r.size();
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final f9e y() {
+        return this.r;
     }
 
     @Override
-    public final rae zzb() {
-        return rae.a;
+    public final f9e subList(int i, int i2) {
+        f9e f9eVar = this.r;
+        nsf.b(i, i2, f9eVar.size());
+        return f9eVar.subList(f9eVar.size() - i2, f9eVar.size() - i).y();
     }
 }

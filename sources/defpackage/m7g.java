@@ -1,25 +1,29 @@
 package defpackage;
-public abstract class m7g {
-    public static krf a;
 
-    public static synchronized e7g a(s6g s6gVar) {
-        e7g e7gVar;
-        synchronized (m7g.class) {
-            krf krfVar = a;
-            if (krfVar == null) {
-                krfVar = new krf((byte) 4);
-                a = krfVar;
-            }
-            e7gVar = (e7g) krfVar.c(s6gVar);
-        }
-        return e7gVar;
+import java.util.AbstractMap;
+public final class m7g extends jyf {
+    public final y7g h;
+
+    public m7g(y7g y7gVar) {
+        super((byte) 2);
+        this.h = y7gVar;
     }
 
-    public static synchronized e7g b() {
-        e7g a2;
-        synchronized (m7g.class) {
-            a2 = a(new Object());
-        }
-        return a2;
+    @Override
+    public final Object get(int i) {
+        y7g y7gVar = this.h;
+        qtf.a(i, y7gVar.r ? 1 : 0);
+        Object[] objArr = y7gVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

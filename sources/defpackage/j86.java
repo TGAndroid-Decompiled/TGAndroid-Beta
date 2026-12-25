@@ -1,49 +1,27 @@
 package defpackage;
+public final class j86 extends xd1 {
+    public final s86 r;
 
-import sun.misc.Unsafe;
-public class j86 extends v86 {
-    public final boolean d;
-
-    public j86() {
-        super(true);
-        ol2 ol2Var;
-        ol2 ol2Var2;
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = ez.a;
-        long j = v86.a;
-        nl2 nl2Var = (nl2) unsafe.getObjectVolatile(this, j);
-        if (nl2Var instanceof ol2) {
-            ol2Var = (ol2) nl2Var;
-        } else {
-            ol2Var = null;
-        }
-        if (ol2Var != null) {
-            v86 j2 = ol2Var.j();
-            while (!j2.s()) {
-                nl2 nl2Var2 = (nl2) ez.a.getObjectVolatile(j2, j);
-                if (nl2Var2 instanceof ol2) {
-                    ol2Var2 = (ol2) nl2Var2;
-                } else {
-                    ol2Var2 = null;
-                }
-                if (ol2Var2 != null) {
-                    j2 = ol2Var2.j();
-                }
-            }
-            this.d = z;
-        }
-        z = false;
-        this.d = z;
+    public j86(v13 v13Var, s86 s86Var) {
+        super(1, v13Var);
+        this.r = s86Var;
     }
 
     @Override
-    public final boolean s() {
-        return this.d;
+    public final Throwable p(s86 s86Var) {
+        Throwable c;
+        Object v = this.r.v();
+        if ((v instanceof l86) && (c = ((l86) v).c()) != null) {
+            return c;
+        }
+        if (v instanceof pu2) {
+            return ((pu2) v).a;
+        }
+        return s86Var.getCancellationException();
     }
 
     @Override
-    public final boolean t() {
-        return true;
+    public final String y() {
+        return "AwaitContinuation";
     }
 }

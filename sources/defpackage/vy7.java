@@ -1,106 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class vy7 extends FrameLayout {
-    public final io a;
-    public final Paint b;
-    private final Path c;
-    public float d;
-    public final xy7 e;
+import android.util.SparseArray;
+public enum vy7 {
+    UNKNOWN_MOBILE_SUBTYPE(0),
+    GPRS(1),
+    EDGE(2),
+    UMTS(3),
+    CDMA(4),
+    EVDO_0(5),
+    EVDO_A(6),
+    RTT(7),
+    HSDPA(8),
+    HSUPA(9),
+    HSPA(10),
+    IDEN(11),
+    EVDO_B(12),
+    LTE_CA(13),
+    TD_SCDMA(14),
+    IWLAN(15),
+    LTE_CA(16),
+    TD_SCDMA(17),
+    IWLAN(18),
+    LTE_CA(19),
+    COMBINED(100);
+    
+    public static final SparseArray a;
 
-    public vy7(xy7 xy7Var, Context context) {
-        super(context);
-        this.e = xy7Var;
-        this.a = new io(250L, this, m93.h);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(l8c.u0(l8c.b5, xy7Var.K0));
+    static {
+        vy7 vy7Var;
+        vy7 vy7Var2;
+        vy7 vy7Var3;
+        vy7 vy7Var4;
+        vy7 vy7Var5;
+        vy7 vy7Var6;
+        vy7 vy7Var7;
+        vy7 vy7Var8;
+        vy7 vy7Var9;
+        vy7 vy7Var10;
+        vy7 vy7Var11;
+        vy7 vy7Var12;
+        vy7 vy7Var13;
+        vy7 vy7Var14;
+        vy7 vy7Var15;
+        vy7 vy7Var16;
+        vy7 vy7Var17;
+        vy7 vy7Var18;
+        vy7 vy7Var19;
+        vy7 vy7Var20;
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, vy7Var);
+        sparseArray.put(1, vy7Var2);
+        sparseArray.put(2, vy7Var3);
+        sparseArray.put(3, vy7Var4);
+        sparseArray.put(4, vy7Var5);
+        sparseArray.put(5, vy7Var6);
+        sparseArray.put(6, vy7Var7);
+        sparseArray.put(7, vy7Var8);
+        sparseArray.put(8, vy7Var9);
+        sparseArray.put(9, vy7Var10);
+        sparseArray.put(10, vy7Var11);
+        sparseArray.put(11, vy7Var12);
+        sparseArray.put(12, vy7Var13);
+        sparseArray.put(13, vy7Var14);
+        sparseArray.put(14, vy7Var15);
+        sparseArray.put(15, vy7Var16);
+        sparseArray.put(16, vy7Var17);
+        sparseArray.put(17, vy7Var18);
+        sparseArray.put(18, vy7Var19);
+        sparseArray.put(19, vy7Var20);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int u0;
-        float f;
-        xy7 xy7Var = this.e;
-        Integer num = xy7Var.o1;
-        if (num != null) {
-            u0 = num.intValue();
-        } else {
-            u0 = l8c.u0(l8c.b5, xy7Var.K0);
-        }
-        Paint paint = this.b;
-        paint.setColor(u0);
-        View[] viewPages = xy7Var.k1.getViewPages();
-        float f2 = 0.0f;
-        this.d = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
-                float f3 = this.d;
-                if (view instanceof wy7) {
-                    wy7 wy7Var = (wy7) view;
-                    f = Math.max(0.0f, wy7Var.getHeight() - wy7Var.a.getMeasuredHeight());
-                } else {
-                    f = 0.0f;
-                }
-                this.d = (f * i) + f3;
-                view.getVisibility();
-            }
-        }
-        if (this.d <= cn.m) {
-            f2 = 1.0f;
-        }
-        float f4 = this.a.f(false, f2);
-        float max = Math.max(cn.m, this.d) - (cn.m * f4);
-        this.d = max;
-        RectF rectF = cn.P;
-        rectF.set(xy7Var.v0, max, getWidth() - xy7Var.v0, cn.M(8.0f) + getHeight());
-        float Y1 = cn.Y1(f4, cn.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, Y1, Y1, paint);
-        if (xy7Var.H != null) {
-            xy7Var.H.setTranslationY(Math.max((xy7Var.b.getY() + this.d) + xy7Var.u0, xy7Var.H.getHeight() + (cn.M(56.0f) + cn.m)) - xy7Var.H.getBottom());
-        }
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.d) {
-            this.e.dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        xy7 xy7Var = this.e;
-        FrameLayout frameLayout = xy7Var.n1;
-        if (frameLayout != null) {
-            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0);
-            i3 = xy7Var.n1.getMeasuredHeight();
-        } else {
-            i3 = 0;
-        }
-        xy7Var.k1.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), 1073741824));
-        setMeasuredDimension(size, size2);
+    vy7(int i) {
     }
 }

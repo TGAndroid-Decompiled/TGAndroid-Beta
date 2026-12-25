@@ -8,7 +8,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.Calendar;
 import java.util.ConcurrentModificationException;
 import org.telegram.messenger.SmsReceiver;
-public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFailureListener {
+public final class wh implements p58, we, r58, dk3, j45, OnSuccessListener, OnFailureListener {
     public final byte a;
 
     public wh(ol olVar) {
@@ -32,28 +32,28 @@ public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFa
         int i2;
         switch (this.a) {
             case 0:
-                return xo6.G(i + 1, "Minutes", new Object[0]);
+                return uo6.G(i + 1, "Minutes", new Object[0]);
             case 1:
-                return xo6.M0(2131747470, null);
+                return uo6.M0(2131747473, null);
             case 2:
                 if (i == 0) {
-                    return xo6.M0(2131748167, null);
+                    return uo6.M0(2131748170, null);
                 }
                 Calendar calendar = Calendar.getInstance();
                 int i3 = calendar.get(1);
                 calendar.add(6, i);
                 long timeInMillis = calendar.getTimeInMillis();
                 if (calendar.get(1) == i3) {
-                    return xo6.D0().z0().format(timeInMillis) + ", " + xo6.D0().v0().format(timeInMillis);
+                    return uo6.D0().z0().format(timeInMillis) + ", " + uo6.D0().v0().format(timeInMillis);
                 }
-                return xo6.D0().x0().format(timeInMillis);
+                return uo6.D0().x0().format(timeInMillis);
             case 3:
                 return String.format("%02d", Integer.valueOf(i));
             case 4:
                 return String.format("%02d", Integer.valueOf(i));
             case 5:
                 if (i == 0) {
-                    return xo6.M0(2131748167, null);
+                    return uo6.M0(2131748170, null);
                 }
                 Calendar calendar2 = Calendar.getInstance();
                 int i4 = calendar2.get(1);
@@ -61,11 +61,11 @@ public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFa
                 long timeInMillis2 = calendar2.getTimeInMillis();
                 if (calendar2.get(1) == i4) {
                     if (i < 7) {
-                        return xo6.D0().z0().format(timeInMillis2) + ", " + xo6.D0().v0().format(timeInMillis2);
+                        return uo6.D0().z0().format(timeInMillis2) + ", " + uo6.D0().v0().format(timeInMillis2);
                     }
-                    return xo6.D0().v0().format(timeInMillis2);
+                    return uo6.D0().v0().format(timeInMillis2);
                 }
-                return xo6.D0().x0().format(timeInMillis2);
+                return uo6.D0().x0().format(timeInMillis2);
             case 6:
                 return String.format("%02d", Integer.valueOf(i));
             case 7:
@@ -75,29 +75,29 @@ public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFa
                 return String.format("%02d", Integer.valueOf(i));
             case 9:
                 if (i == 0) {
-                    return xo6.M0(2131744914, null);
+                    return uo6.M0(2131744917, null);
                 }
                 if (i >= 1 && i < 16) {
-                    return xo6.c0(i);
+                    return uo6.c0(i);
                 }
                 if (i == 16) {
-                    return xo6.c0(30);
+                    return uo6.c0(30);
                 }
                 if (i == 17) {
-                    return xo6.c0(60);
+                    return uo6.c0(60);
                 }
                 if (i == 18) {
-                    return xo6.c0(3600);
+                    return uo6.c0(3600);
                 }
                 if (i == 19) {
-                    return xo6.c0(86400);
+                    return uo6.c0(86400);
                 }
                 if (i == 20) {
-                    return xo6.c0(604800);
+                    return uo6.c0(604800);
                 }
                 return "";
             case 10:
-                boolean z = xo6.c0;
+                boolean z = uo6.c0;
                 int i5 = 12;
                 if (z) {
                     i2 = 24;
@@ -110,7 +110,7 @@ public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFa
                 }
                 String format = String.format("%02d", Integer.valueOf(i5));
                 if (i >= 24) {
-                    return xo6.a0(null, null, 2131752690, format);
+                    return uo6.a0(null, null, 2131752690, format);
                 }
                 return format;
             case 11:
@@ -120,29 +120,29 @@ public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFa
             case 13:
                 switch (i) {
                     case 0:
-                        return xo6.M0(2131748725, null);
+                        return uo6.M0(2131748728, null);
                     case 1:
-                        return xo6.M0(2131750752, null);
+                        return uo6.M0(2131750752, null);
                     case 2:
-                        return xo6.M0(2131748319, null);
+                        return uo6.M0(2131748322, null);
                     case 3:
-                        return xo6.M0(2131754126, null);
+                        return uo6.M0(2131754126, null);
                     case 4:
-                        return xo6.M0(2131748298, null);
+                        return uo6.M0(2131748301, null);
                     case 5:
-                        return xo6.M0(2131748703, null);
+                        return uo6.M0(2131748706, null);
                     case 6:
-                        return xo6.M0(2131748705, null);
+                        return uo6.M0(2131748708, null);
                     case 7:
-                        return xo6.M0(2131753849, null);
+                        return uo6.M0(2131753849, null);
                     case 8:
-                        return xo6.M0(2131745118, null);
+                        return uo6.M0(2131745121, null);
                     case 9:
-                        return xo6.M0(2131747392, null);
+                        return uo6.M0(2131747395, null);
                     case 10:
-                        return xo6.M0(2131747397, null);
+                        return uo6.M0(2131747400, null);
                     default:
-                        return xo6.M0(2131751528, null);
+                        return uo6.M0(2131751528, null);
                 }
             case 14:
                 return String.format("%02d", Integer.valueOf(i));
@@ -154,11 +154,11 @@ public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFa
     }
 
     @Override
-    public final void k(ne9 ne9Var) {
+    public final void k(od9 od9Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        ne9Var.get().getClass();
+        od9Var.get().getClass();
         throw new ClassCastException();
     }
 
@@ -181,8 +181,8 @@ public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFa
     @Override
     public final void onSuccess(Object obj) {
         Void r1 = (Void) obj;
-        boolean z = g41.a;
-        tk4.b("sms listener registered");
+        boolean z = e41.a;
+        rk4.b("sms listener registered");
     }
 
     @Override
@@ -202,6 +202,6 @@ public final class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFa
     }
 
     @Override
-    public final void g(h68 h68Var, int i) {
+    public final void g(t58 t58Var, int i) {
     }
 }

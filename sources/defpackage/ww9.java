@@ -1,10 +1,6 @@
 package defpackage;
-public interface ww9 {
-    boolean a(int i, int i2);
-
-    void b();
-
-    px9 getCaptionEditText();
-
-    nn0 getRow();
+public final class ww9 implements i5b {
+    @Override
+    public final void Q(int i, boolean z) {
+    }
 }

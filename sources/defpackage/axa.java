@@ -1,19 +1,28 @@
 package defpackage;
+public final class axa implements Runnable {
+    public final byte a;
+    public final cxa b;
 
-import android.content.Context;
-public final class axa extends mxa {
-    public final cxa R;
-
-    public axa(cxa cxaVar, Context context, h8c h8cVar) {
-        super(0, h8cVar, context);
-        this.R = cxaVar;
+    public axa(cxa cxaVar, byte b) {
+        this.a = b;
+        this.b = cxaVar;
     }
 
     @Override
-    public final String a() {
-        if (this.R.f.U1) {
-            return xo6.M0(2131745743, null);
+    public final void run() {
+        byte b = this.a;
+        cxa cxaVar = this.b;
+        switch (b) {
+            case 0:
+                cxaVar.post(new axa(cxaVar, (byte) 1));
+                return;
+            default:
+                cxaVar.f0.N0 = true;
+                cxaVar.L.clear();
+                cxaVar.M.clear();
+                cxaVar.N.clear();
+                cxaVar.invalidate();
+                return;
         }
-        return xo6.M0(2131750369, null);
     }
 }

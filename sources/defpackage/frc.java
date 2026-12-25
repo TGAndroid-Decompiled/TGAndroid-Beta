@@ -1,23 +1,33 @@
 package defpackage;
+public final class frc implements Runnable {
+    public final byte a;
+    public final lrc b;
+    public final byte[] c;
 
-import android.animation.ValueAnimator;
-public final class frc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final int b;
-    public final jrc c;
-
-    public frc(jrc jrcVar, int i) {
-        this.c = jrcVar;
-        this.b = i;
+    public frc(lrc lrcVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = lrcVar;
+        this.c = bArr;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        jrc jrcVar = this.c;
-        jrcVar.R = true;
-        jrcVar.n.scrollBy(0, floatValue - this.a);
-        jrcVar.R = false;
-        this.a = floatValue;
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        lrc lrcVar = this.b;
+        switch (b) {
+            case 0:
+                lrcVar.t0(bArr);
+                return;
+            default:
+                lrcVar.E0();
+                lrcVar.Y = bArr;
+                lrcVar.getMessagesController().B4(0L, "VALIDATE_PASSWORD");
+                lrc lrcVar2 = new lrc(9, lrcVar.X);
+                lrcVar2.N = lrcVar.N;
+                lrcVar2.M = lrcVar.M;
+                lrcVar.presentFragment(lrcVar2, true);
+                return;
+        }
     }
 }

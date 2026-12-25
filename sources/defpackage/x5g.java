@@ -1,104 +1,45 @@
 package defpackage;
+public abstract class x5g implements Cloneable {
+    public final y5g a;
+    public y5g b;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class x5g extends AbstractList implements p7g {
-    public boolean a;
-
-    public x5g(boolean z) {
-        this.a = z;
+    public x5g(y5g y5gVar) {
+        this.a = y5gVar;
+        if (!y5gVar.g()) {
+            this.b = (y5g) y5gVar.h(4, null);
+        } else {
+            to6.k("Default instance must be immutable.");
+            throw null;
+        }
     }
 
-    @Override
-    public boolean add(Object obj) {
-        c();
-        return super.add(obj);
+    public final defpackage.y5g a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x5g.a():y5g");
     }
 
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
+    public final y5g b() {
+        boolean g = this.b.g();
+        y5g y5gVar = this.b;
+        if (!g) {
+            return y5gVar;
+        }
+        y5gVar.getClass();
+        t7g.c.a(y5gVar.getClass()).a(y5gVar);
+        y5gVar.d();
+        return this.b;
     }
 
     public final void c() {
-        if (this.a) {
-            return;
+        if (!this.b.g()) {
+            y5g y5gVar = (y5g) this.a.h(4, null);
+            t7g.c.a(y5gVar.getClass()).c(y5gVar, this.b);
+            this.b = y5gVar;
         }
-        uod.b();
     }
 
-    @Override
-    public void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        c();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
+    public final Object clone() {
+        x5g x5gVar = (x5g) this.a.h(5, null);
+        x5gVar.b = b();
+        return x5gVar;
     }
 }

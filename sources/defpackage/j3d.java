@@ -1,9 +1,6 @@
 package defpackage;
-public final class j3d extends Exception {
-    public final ix4 a;
+public interface j3d {
+    g3d h(Class cls, d73 d73Var);
 
-    public j3d(Throwable th, ix4 ix4Var) {
-        super(th);
-        this.a = ix4Var;
-    }
+    g3d t(ym2 ym2Var, d73 d73Var);
 }

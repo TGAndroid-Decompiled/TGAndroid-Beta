@@ -1,17 +1,22 @@
 package defpackage;
-public final class iae implements y68 {
-    public static final iae a = new Object();
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class iae extends f9e {
+    public final oae r;
+
+    public iae(oae oaeVar) {
+        super((byte) 4);
+        this.r = oaeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        wae waeVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(waeVar.c.x.get(i), waeVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

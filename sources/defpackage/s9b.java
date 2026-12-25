@@ -1,29 +1,31 @@
 package defpackage;
-public final class s9b implements x13, u23 {
-    public final x13 a;
-    public final k23 b;
 
-    public s9b(x13 x13Var, k23 k23Var) {
-        this.a = x13Var;
-        this.b = k23Var;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class s9b implements RequestDelegate {
+    public final byte a;
+    public final ndb b;
+    public final TwoStepVerificationActivity c;
+    public final boolean d;
+
+    public s9b(ndb ndbVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = ndbVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
     @Override
-    public final u23 getCallerFrame() {
-        x13 x13Var = this.a;
-        if (x13Var instanceof u23) {
-            return (u23) x13Var;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                cn.g3(new z9b(this.b, tL_error, this.c, tLObject, this.d));
+                return;
+            default:
+                cn.g3(new z9b(this.b, tLObject, this.c, this.d, tL_error));
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final k23 getContext() {
-        return this.b;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
     }
 }

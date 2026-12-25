@@ -1,207 +1,115 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.text.style.CharacterStyle;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
-public final class wj6 {
-    public static final ArrayList s = new ArrayList();
-    public int a;
-    public int b;
-    public Paint c;
-    public Paint d;
-    public int e;
-    public int f;
-    public final CharacterStyle i;
-    public final float j;
-    public final float k;
-    public Rect m;
-    public float n;
-    public final long q;
-    public final ArrayList g = new ArrayList();
-    public int h = 0;
-    private final Path l = new Path();
-    public long o = -1;
-    public long p = -1;
-    public final boolean r = !ol6.e(360928);
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+public final class wj6 extends hb4 {
+    public final lj6 v0;
+    public int w0;
+    public int x0;
+    public boolean y0;
+    public kj6 z0;
 
-    public wj6(CharacterStyle characterStyle, h8c h8cVar, float f, float f2, int i) {
-        this.i = characterStyle;
-        d(l8c.u0(l8c.we, h8cVar));
-        this.j = f;
-        this.k = f2;
-        this.q = Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
+    public wj6(Context context, PointF pointF, int i, kj6 kj6Var, float f, int i2) {
+        super(context, pointF);
+        lj6 lj6Var = new lj6(context, f);
+        this.v0 = lj6Var;
+        lj6Var.setMaxWidth(i2);
+        this.z0 = kj6Var;
+        lj6Var.b(i, kj6Var, false);
+        m();
+        this.x0 = 3;
+        lj6Var.c(3, this.w0);
+        addView(lj6Var, eff.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    public final boolean a(Canvas canvas) {
-        int M;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        float f;
-        float min;
-        boolean z5 = this.r;
-        if (z5) {
-            M = 0;
-        } else {
-            M = cn.M(4.0f);
-        }
-        if (this.a != M) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.FILL_AND_STROKE);
-            this.c.setColor(this.b);
-            this.e = Color.alpha(this.b);
-        }
-        if (this.d == null) {
-            Paint paint2 = new Paint(1);
-            this.d = paint2;
-            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
-            this.d.setColor(this.b);
-            this.f = Color.alpha(this.b);
-        }
-        if (z) {
-            this.a = M;
-            Paint paint3 = this.c;
-            if (M <= 0) {
-                paint3.setPathEffect(null);
-                this.d.setPathEffect(null);
-            } else {
-                paint3.setPathEffect(new CornerPathEffect(this.a));
-                this.d.setPathEffect(new CornerPathEffect(this.a));
-            }
-        }
-        Rect rect = this.m;
-        float f2 = this.k;
-        float f3 = this.j;
-        ArrayList arrayList = this.g;
-        if (rect == null && this.h > 0) {
-            RectF rectF = cn.P;
-            ((lj6) arrayList.get(0)).computeBounds(rectF, false);
-            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            for (int i = 1; i < this.h; i++) {
-                RectF rectF2 = cn.P;
-                ((lj6) arrayList.get(i)).computeBounds(rectF2, false);
-                Rect rect2 = this.m;
-                rect2.left = Math.min(rect2.left, (int) rectF2.left);
-                Rect rect3 = this.m;
-                rect3.top = Math.min(rect3.top, (int) rectF2.top);
-                Rect rect4 = this.m;
-                rect4.right = Math.max(rect4.right, (int) rectF2.right);
-                Rect rect5 = this.m;
-                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
-            }
-            z2 = 0;
-            z3 = z5;
-            z4 = true;
-            f = f3;
-            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
-        } else {
-            z2 = 0;
-            z3 = z5;
-            z4 = true;
-            f = f3;
-        }
-        if (z3) {
-            for (int i2 = z2; i2 < this.h; i2++) {
-                canvas.drawPath((Path) arrayList.get(i2), this.d);
-            }
-            return z2;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.o;
-        if (j < 0) {
-            this.o = elapsedRealtime;
-            j = elapsedRealtime;
-        }
-        float interpolation = m93.f.getInterpolation(Math.min(1.0f, ((float) (elapsedRealtime - j)) / ((float) this.q)));
-        long j2 = this.p;
-        if (j2 < 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, Math.max(0.0f, ((float) ((elapsedRealtime - 75) - j2)) / 100.0f));
-        }
-        float f4 = 1.0f - min;
-        this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * f4));
-        this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * cn.M(5.0f));
-        for (int i3 = z2; i3 < this.h; i3++) {
-            ((lj6) arrayList.get(i3)).a();
-            canvas.drawPath((Path) arrayList.get(i3), this.c);
-        }
-        this.d.setAlpha((int) (this.f * 0.8f * f4));
-        this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * cn.M(5.0f));
-        int i4 = (interpolation > 1.0f ? 1 : (interpolation == 1.0f ? 0 : -1));
-        if (i4 < 0) {
-            float f5 = interpolation * this.n;
-            canvas.save();
-            this.l.reset();
-            this.l.addCircle(f, f2, f5, Path.Direction.CW);
-            canvas.clipPath(this.l);
-            for (int i5 = z2; i5 < this.h; i5++) {
-                canvas.drawPath((Path) arrayList.get(i5), this.d);
-            }
-            canvas.restore();
-        } else {
-            for (int i6 = z2; i6 < this.h; i6++) {
-                canvas.drawPath((Path) arrayList.get(i6), this.d);
-            }
-        }
-        if (i4 >= 0 && this.p < 0) {
-            return z2;
-        }
-        return z4;
+    @Override
+    public final gb4 a() {
+        return new vj6(this, getContext());
     }
 
-    public final lj6 b() {
-        lj6 lj6Var;
-        ArrayList arrayList = s;
-        if (!arrayList.isEmpty()) {
-            lj6Var = (lj6) arrayList.remove(0);
-        } else {
-            lj6Var = new lj6(true);
-        }
-        lj6Var.c = !this.r;
-        lj6Var.reset();
-        ArrayList arrayList2 = this.g;
-        arrayList2.add(lj6Var);
-        this.h = arrayList2.size();
-        return lj6Var;
+    public int getColor() {
+        return this.w0;
     }
 
-    public final void c() {
-        ArrayList arrayList = this.g;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        s.addAll(arrayList);
-        arrayList.clear();
-        this.h = 0;
+    @Override
+    public float getMaxScale() {
+        return 1.5f;
     }
 
-    public final void d(int i) {
-        this.b = i;
-        Paint paint = this.c;
-        if (paint != null) {
-            paint.setColor(i);
-            this.e = Color.alpha(i);
+    public int getNextType() {
+        int i = this.x0 + 1;
+        if (i == 4) {
+            return !this.y0 ? 1 : 0;
         }
-        Paint paint2 = this.d;
-        if (paint2 != null) {
-            paint2.setColor(i);
-            this.f = Color.alpha(i);
+        return i;
+    }
+
+    @Override
+    public sm9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
         }
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (cn.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (cn.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float u = hd9.u(M, 2.0f, getPositionX(), scaleX);
+        return new sm9(u, hd9.u(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + u) - u, M2 * scaleX);
+    }
+
+    @Override
+    public float getStickyPaddingBottom() {
+        return this.v0.h;
+    }
+
+    @Override
+    public float getStickyPaddingLeft() {
+        return this.v0.f;
+    }
+
+    @Override
+    public float getStickyPaddingRight() {
+        return this.v0.f;
+    }
+
+    @Override
+    public float getStickyPaddingTop() {
+        return this.v0.h;
+    }
+
+    public int getType() {
+        return this.x0;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.y0 = true;
+        this.w0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.v0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.x0 = i;
+        this.v0.c(i, this.w0);
     }
 }

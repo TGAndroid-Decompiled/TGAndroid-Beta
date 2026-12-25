@@ -1,74 +1,67 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Random;
-import java.util.regex.Pattern;
-import org.json.JSONObject;
-public abstract class vg1 {
-    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
-    public static final Random b = new Random(SystemClock.elapsedRealtime());
+import android.content.Context;
+import android.net.ConnectivityManager;
+import java.net.MalformedURLException;
+import java.net.URL;
+public final class vg1 implements bpc {
+    public final ci3 a;
+    public final ConnectivityManager b;
+    public final Context c;
+    public final URL d;
+    public final do2 e;
+    public final do2 f;
 
-    public static String a(String str, JSONObject jSONObject) {
-        if (jSONObject != null && jSONObject.has(str)) {
-            return jSONObject.optString(str);
-        }
-        return null;
+    public vg1(Context context, do2 do2Var, do2 do2Var2) {
+        t96 t96Var = new t96();
+        b80 b80Var = b80.a;
+        t96Var.c(wj0.class, b80Var);
+        t96Var.c(sa0.class, b80Var);
+        i80 i80Var = i80.a;
+        t96Var.c(lr6.class, i80Var);
+        t96Var.c(xc0.class, i80Var);
+        c80 c80Var = c80.a;
+        t96Var.c(vn2.class, c80Var);
+        t96Var.c(ta0.class, c80Var);
+        a80 a80Var = a80.a;
+        t96Var.c(xl.class, a80Var);
+        t96Var.c(qa0.class, a80Var);
+        h80 h80Var = h80.a;
+        t96Var.c(ir6.class, h80Var);
+        t96Var.c(wc0.class, h80Var);
+        d80 d80Var = d80.a;
+        t96Var.c(su2.class, d80Var);
+        t96Var.c(ua0.class, d80Var);
+        g80 g80Var = g80.a;
+        t96Var.c(nf4.class, g80Var);
+        t96Var.c(pc0.class, g80Var);
+        f80 f80Var = f80.a;
+        t96Var.c(mf4.class, f80Var);
+        t96Var.c(oc0.class, f80Var);
+        j80 j80Var = j80.a;
+        t96Var.c(xy7.class, j80Var);
+        t96Var.c(zc0.class, j80Var);
+        e80 e80Var = e80.a;
+        t96Var.c(me4.class, e80Var);
+        t96Var.c(nc0.class, e80Var);
+        t96Var.d = true;
+        this.a = new ci3(t96Var);
+        this.c = context;
+        this.b = (ConnectivityManager) context.getSystemService("connectivity");
+        this.d = b(r81.c);
+        this.e = do2Var2;
+        this.f = do2Var;
     }
 
-    public static void b(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            if (str.length() <= 128) {
-                if (str.startsWith("urn:x-cast:")) {
-                    if (str.length() != 11) {
-                        return;
-                    }
-                    wo6.j("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
-                    return;
-                }
-                wo6.j("Namespace must begin with the prefix \"urn:x-cast:\"");
-                return;
-            }
-            wo6.j("Invalid namespace length");
-            return;
-        }
-        wo6.j("Namespace cannot be null or empty");
-    }
-
-    public static ArrayList c(int[] iArr) {
-        ArrayList arrayList = new ArrayList();
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = yz6.e(iArr[i], i, 1, arrayList);
-        }
-        return arrayList;
-    }
-
-    public static boolean d(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
-        } else if (obj2 != null && obj.equals(obj2)) {
-            return true;
-        } else {
-            return false;
+    public static URL b(String str) {
+        try {
+            return new URL(str);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException(y50.i("Invalid url: ", str), e);
         }
     }
 
-    public static int[] e(AbstractCollection abstractCollection) {
-        int[] iArr = new int[abstractCollection.size()];
-        Iterator it = abstractCollection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            iArr[i] = ((Integer) it.next()).intValue();
-            i++;
-        }
-        return iArr;
+    public final defpackage.lc0 a(defpackage.lc0 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vg1.a(lc0):lc0");
     }
 }

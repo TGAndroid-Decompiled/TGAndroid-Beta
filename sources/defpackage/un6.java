@@ -1,18 +1,4 @@
 package defpackage;
-public final class un6 {
-    public final byte a;
-    public final long b;
-
-    public un6(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean a() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            return true;
-        }
-        return false;
-    }
+public interface un6 {
+    void c();
 }

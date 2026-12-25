@@ -1,152 +1,231 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-public abstract class brf {
-    public static int[] a(String str) {
-        int i;
-        int[] iArr = new int[4];
-        if (TextUtils.isEmpty(str)) {
-            iArr[0] = -1;
-            return iArr;
-        }
-        int length = str.length();
-        int indexOf = str.indexOf(35);
-        if (indexOf != -1) {
-            length = indexOf;
-        }
-        int indexOf2 = str.indexOf(63);
-        if (indexOf2 == -1 || indexOf2 > length) {
-            indexOf2 = length;
-        }
-        int indexOf3 = str.indexOf(47);
-        if (indexOf3 == -1 || indexOf3 > indexOf2) {
-            indexOf3 = indexOf2;
-        }
-        int indexOf4 = str.indexOf(58);
-        if (indexOf4 > indexOf3) {
-            indexOf4 = -1;
-        }
-        int i2 = indexOf4 + 2;
-        if (i2 < indexOf2 && str.charAt(indexOf4 + 1) == '/' && str.charAt(i2) == '/') {
-            i = str.indexOf(47, indexOf4 + 3);
-            if (i == -1 || i > indexOf2) {
-                i = indexOf2;
-            }
-        } else {
-            i = indexOf4 + 1;
-        }
-        iArr[0] = indexOf4;
-        iArr[1] = i;
-        iArr[2] = indexOf2;
-        iArr[3] = length;
-        return iArr;
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class brf extends cta {
+    public final byte b = 0;
+    public final AbstractMap c;
+
+    public brf(y8g y8gVar, cu2 cu2Var) {
+        super((byte) 2);
+        cu2Var.getClass();
+        this.c = cu2Var;
     }
 
-    public static String b(StringBuilder sb, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        if (i >= i2) {
-            return sb.toString();
-        }
-        if (sb.charAt(i) == '/') {
-            i++;
-        }
-        int i6 = i;
-        int i7 = i6;
-        while (i6 <= i2) {
-            if (i6 == i2) {
-                i3 = i6;
-            } else if (sb.charAt(i6) == '/') {
-                i3 = i6 + 1;
-            } else {
-                i6++;
-            }
-            int i8 = i7 + 1;
-            if (i6 == i8 && sb.charAt(i7) == '.') {
-                sb.delete(i7, i3);
-                i2 -= i3 - i7;
-            } else {
-                if (i6 == i7 + 2 && sb.charAt(i7) == '.' && sb.charAt(i8) == '.') {
-                    i4 = sb.lastIndexOf("/", i7 - 2) + 1;
-                    if (i4 > i) {
-                        i5 = i4;
+    @Override
+    public final void clear() {
+        switch (this.b) {
+            case 0:
+                ((e3) this.c).clear();
+                return;
+            default:
+                Iterator it = iterator();
+                while (true) {
+                    kyf kyfVar = (kyf) it;
+                    if (kyfVar.hasNext()) {
+                        kyfVar.next();
+                        kyfVar.remove();
                     } else {
-                        i5 = i;
+                        return;
                     }
-                    sb.delete(i5, i3);
-                    i2 -= i3 - i5;
-                } else {
-                    i4 = i6 + 1;
                 }
-                i7 = i4;
-            }
-            i6 = i7;
         }
-        return sb.toString();
     }
 
-    public static String c(String str, String str2) {
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    return ((cu2) ((e3) abstractMap).d).entrySet().contains(obj);
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
+            default:
+                return ((cu2) abstractMap).containsKey(obj);
+        }
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        switch (this.b) {
+            case 1:
+                return ((cu2) this.c).keySet().containsAll(collection);
+            default:
+                return super.containsAll(collection);
+        }
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        switch (this.b) {
+            case 1:
+                if (this != obj && !((cu2) this.c).keySet().equals(obj)) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.equals(obj);
+        }
+    }
+
+    @Override
+    public final int hashCode() {
+        switch (this.b) {
+            case 1:
+                return ((cu2) this.c).keySet().hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return ((e3) abstractMap).isEmpty();
+            default:
+                return ((cu2) abstractMap).isEmpty();
+        }
+    }
+
+    @Override
+    public final Iterator iterator() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return new d3((e3) abstractMap, (byte) 0);
+            default:
+                return new kyf(this, ((cu2) abstractMap).entrySet().iterator());
+        }
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        Object obj2;
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                if (!contains(obj)) {
+                    return false;
+                }
+                Map.Entry entry = (Map.Entry) obj;
+                entry.getClass();
+                Object key = entry.getKey();
+                cu2 cu2Var = ((y8g) ((e3) abstractMap).e).c;
+                cu2Var.getClass();
+                try {
+                    obj2 = cu2Var.remove(key);
+                } catch (ClassCastException | NullPointerException unused) {
+                    obj2 = null;
+                }
+                Collection collection = (Collection) obj2;
+                if (collection != null) {
+                    collection.size();
+                    collection.clear();
+                }
+                return true;
+            default:
+                Collection collection2 = (Collection) ((cu2) abstractMap).remove(obj);
+                if (collection2 == null) {
+                    return false;
+                }
+                int size = collection2.size();
+                collection2.clear();
+                if (size <= 0) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        switch (this.b) {
+            case 0:
+                try {
+                    if (collection != null) {
+                        return rsf.a(this, collection);
+                    }
+                    throw null;
+                } catch (UnsupportedOperationException unused) {
+                    boolean z = false;
+                    for (Object obj : collection) {
+                        z |= remove(obj);
+                    }
+                    return z;
+                }
+            default:
+                return super.removeAll(collection);
+        }
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
         int i;
-        StringBuilder sb = new StringBuilder();
-        if (str == null) {
-            str = "";
-        }
-        if (str2 == null) {
-            str2 = "";
-        }
-        int[] a = a(str2);
-        if (a[0] != -1) {
-            sb.append(str2);
-            b(sb, a[1], a[2]);
-            return sb.toString();
-        }
-        int[] a2 = a(str);
-        if (a[3] == 0) {
-            sb.append((CharSequence) str, 0, a2[3]);
-            sb.append(str2);
-            return sb.toString();
-        } else if (a[2] == 0) {
-            sb.append((CharSequence) str, 0, a2[2]);
-            sb.append(str2);
-            return sb.toString();
-        } else {
-            int i2 = a[1];
-            if (i2 != 0) {
-                int i3 = a2[0] + 1;
-                sb.append((CharSequence) str, 0, i3);
-                sb.append(str2);
-                return b(sb, a[1] + i3, i3 + a[2]);
-            } else if (str2.charAt(i2) == '/') {
-                sb.append((CharSequence) str, 0, a2[1]);
-                sb.append(str2);
-                int i4 = a2[1];
-                return b(sb, i4, a[2] + i4);
-            } else {
-                int i5 = a2[0] + 2;
-                int i6 = a2[1];
-                if (i5 < i6 && i6 == a2[2]) {
-                    sb.append((CharSequence) str, 0, i6);
-                    sb.append('/');
-                    sb.append(str2);
-                    int i7 = a2[1];
-                    return b(sb, i7, a[2] + i7 + 1);
+        switch (this.b) {
+            case 0:
+                try {
+                    if (collection != null) {
+                        return super.retainAll(collection);
+                    }
+                    throw null;
+                } catch (UnsupportedOperationException unused) {
+                    int size = collection.size();
+                    if (size < 3) {
+                        if (size >= 0) {
+                            i = size + 1;
+                        } else {
+                            to6.k(bxb.i(size, "expectedSize cannot be negative but was: "));
+                            return false;
+                        }
+                    } else if (size < 1073741824) {
+                        i = (int) Math.ceil(size / 0.75d);
+                    } else {
+                        i = Integer.MAX_VALUE;
+                    }
+                    HashSet hashSet = new HashSet(i);
+                    for (Object obj : collection) {
+                        if (contains(obj) && (obj instanceof Map.Entry)) {
+                            hashSet.add(((Map.Entry) obj).getKey());
+                        }
+                    }
+                    y8g y8gVar = (y8g) ((e3) this.c).e;
+                    brf brfVar = y8gVar.a;
+                    if (brfVar == null) {
+                        brfVar = new brf(y8gVar, y8gVar.c);
+                        y8gVar.a = brfVar;
+                    }
+                    return brfVar.retainAll(hashSet);
                 }
-                int lastIndexOf = str.lastIndexOf(47, a2[2] - 1);
-                if (lastIndexOf == -1) {
-                    i = a2[1];
-                } else {
-                    i = lastIndexOf + 1;
-                }
-                sb.append((CharSequence) str, 0, i);
-                sb.append(str2);
-                return b(sb, a2[1], i + a[2]);
-            }
+            default:
+                return super.retainAll(collection);
         }
     }
 
-    public static Uri d(String str, String str2) {
-        return Uri.parse(c(str, str2));
+    @Override
+    public final int size() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return ((cu2) ((e3) abstractMap).d).size();
+            default:
+                return ((cu2) abstractMap).size();
+        }
+    }
+
+    public brf(e3 e3Var) {
+        super((byte) 2);
+        this.c = e3Var;
     }
 }

@@ -5,12 +5,12 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public abstract class hc implements zf7 {
+public abstract class hc implements kf7 {
     public final int a;
     public final View b;
-    public final e5b c;
-    public final h8c d;
-    public final rq2 e;
+    public final e4b c;
+    public final z6c d;
+    public final pq2 e;
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
     public boolean h;
     public Drawable n;
@@ -19,13 +19,13 @@ public abstract class hc implements zf7 {
     public final gc w = new gc(this, (byte) 0);
     public ViewTreeObserver x;
 
-    public hc(int i, View view, rq2 rq2Var, h8c h8cVar) {
+    public hc(int i, View view, pq2 pq2Var, z6c z6cVar) {
         this.a = i;
         this.b = view;
-        this.e = rq2Var;
-        this.c = (e5b) rq2Var.b;
-        this.d = h8cVar;
-        this.f = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 4, h8cVar, view.getContext());
+        this.e = pq2Var;
+        this.c = (e4b) pq2Var.b;
+        this.d = z6cVar;
+        this.f = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 4, z6cVar, view.getContext());
     }
 
     @Override
@@ -34,12 +34,12 @@ public abstract class hc implements zf7 {
     }
 
     @Override
-    public final void b(e5b e5bVar, t7 t7Var) {
+    public final void b(e4b e4bVar, t7 t7Var) {
         boolean z;
         float f;
         boolean z2;
         boolean z3 = this.h;
-        if (e5bVar != null) {
+        if (e4bVar != null) {
             z = true;
         } else {
             z = false;
@@ -54,7 +54,7 @@ public abstract class hc implements zf7 {
         view.setAlpha(f);
         fd fdVar = (fd) this;
         int i = yc.h;
-        if (l8c.q1(0.06f, l8c.u0(l8c.Fe, fdVar.d)) != 0 && (z2 = this.h) != z3) {
+        if (d7c.q1(0.06f, d7c.u0(d7c.Fe, fdVar.d)) != 0 && (z2 = this.h) != z3) {
             if (z2) {
                 this.n = view.getBackground();
                 view.setBackground(null);
@@ -115,12 +115,12 @@ public abstract class hc implements zf7 {
 
     @Override
     public final int getButtonsGlassBackgroundColor() {
-        return ((kt1) this.e.f).i();
+        return ((it1) this.e.f).i();
     }
 
     @Override
-    public final ao0 getButtonsGlassColorProvider() {
-        return (kt1) this.e.f;
+    public final zn0 getButtonsGlassColorProvider() {
+        return (it1) this.e.f;
     }
 
     @Override
@@ -129,8 +129,8 @@ public abstract class hc implements zf7 {
     }
 
     @Override
-    public final ao0 getMenuGlassColorProvider() {
-        return (ao0) this.e.e;
+    public final zn0 getMenuGlassColorProvider() {
+        return (zn0) this.e.e;
     }
 
     @Override
@@ -139,12 +139,22 @@ public abstract class hc implements zf7 {
     }
 
     @Override
+    public final int getMenuLiftedClipTop() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuLiftedView() {
+        return null;
+    }
+
+    @Override
     public final int getMenuMaxHeight() {
         return 0;
     }
 
     @Override
-    public final h8c getMenuResourcesProvider() {
+    public final z6c getMenuResourcesProvider() {
         return this.d;
     }
 
@@ -169,7 +179,7 @@ public abstract class hc implements zf7 {
     }
 
     @Override
-    public final e5b getOpenMenuOverlay() {
+    public final e4b getOpenMenuOverlay() {
         if (this.h) {
             return this.c;
         }
@@ -187,34 +197,40 @@ public abstract class hc implements zf7 {
     }
 
     @Override
-    public final boolean j() {
+    public final float j(RectF rectF) {
+        jz6.a(this, rectF);
+        return 0.0f;
+    }
+
+    @Override
+    public final boolean k() {
         return true;
     }
 
     @Override
-    public final boolean k(t7 t7Var) {
+    public final boolean l(t7 t7Var) {
         return true;
     }
 
     @Override
-    public final io0 l(e5b e5bVar) {
-        rq2 rq2Var = this.e;
-        io0 c = ((ko0) rq2Var.c).c(e5bVar, null, false);
-        c.q((ao0) rq2Var.e);
-        j19.s(c, cn.M(22.0f), 6.0f);
+    public final ho0 m(e4b e4bVar) {
+        pq2 pq2Var = this.e;
+        ho0 c = ((jo0) pq2Var.c).c(e4bVar, null, false);
+        c.q((zn0) pq2Var.e);
+        k09.s(c, cn.M(22.0f), 6.0f);
         return c;
     }
 
     @Override
-    public final boolean m() {
+    public final boolean n() {
         return false;
     }
 
     @Override
     public final void setMenuGlassFrostedProgress(float f) {
-        ib5 ib5Var = (ib5) this.e.d;
-        if (ib5Var != null) {
-            ib5Var.l(f);
+        gb5 gb5Var = (gb5) this.e.d;
+        if (gb5Var != null) {
+            gb5Var.l(f);
         }
     }
 }

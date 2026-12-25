@@ -1,17 +1,63 @@
 package defpackage;
-public final class bqe implements y68 {
-    public static final bqe a = new Object();
 
-    static {
-        xyb.w(ide.h(bde.class, new tbe(1)));
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.util.Log;
+public final class bqe extends cwd {
+    public final IBinder g;
+    public final dj0 h;
+
+    public bqe(dj0 dj0Var, int i, IBinder iBinder, Bundle bundle) {
+        super(dj0Var, i, bundle);
+        this.h = dj0Var;
+        this.g = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final boolean a() {
+        IBinder iBinder = this.g;
+        try {
+            rjf.h(iBinder);
+            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+            dj0 dj0Var = this.h;
+            String l = dj0Var.l();
+            mkd mkdVar = dj0Var.t;
+            if (!l.equals(interfaceDescriptor)) {
+                String l2 = dj0Var.l();
+                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
+                sb.append("service descriptor mismatch: ");
+                sb.append(l2);
+                sb.append(" vs. ");
+                sb.append(interfaceDescriptor);
+                Log.w("GmsClient", sb.toString());
+                return false;
+            }
+            IInterface b = dj0Var.b(iBinder);
+            if (b == null || (!dj0Var.y(2, 4, b) && !dj0Var.y(3, 4, b))) {
+                return false;
+            }
+            dj0Var.z = null;
+            Bundle g = dj0Var.g();
+            if (mkdVar != null) {
+                ((bc5) mkdVar.b).onConnected(g);
+                return true;
+            }
+            return true;
+        } catch (RemoteException unused) {
+            Log.w("GmsClient", "service probably died");
+            return false;
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final void b(tx2 tx2Var) {
+        dj0 dj0Var = this.h;
+        ef9 ef9Var = dj0Var.u;
+        if (ef9Var != null) {
+            ((cc5) ef9Var.b).onConnectionFailed(tx2Var);
+        }
+        dj0Var.s(tx2Var);
     }
 }

@@ -1,10 +1,12 @@
 package defpackage;
-public final class caa {
-    public final String a;
-    public final String b;
+public interface caa {
+    int a();
 
-    public caa(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+    void g();
+
+    boolean j();
+
+    int o(long j);
+
+    int r(yi4 yi4Var, ze3 ze3Var, int i);
 }

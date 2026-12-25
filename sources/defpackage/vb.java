@@ -1,5 +1,5 @@
 package defpackage;
-public final class vb implements lyc {
+public final class vb implements dxc {
     public final byte a;
 
     public vb(byte b) {

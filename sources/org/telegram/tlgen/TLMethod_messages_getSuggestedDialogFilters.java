@@ -8,7 +8,7 @@ import org.telegram.tgnet.Vector;
 public class TLMethod_messages_getSuggestedDialogFilters extends TLMethod<Vector<TLRPC.TL_dialogFilterSuggested>> {
     @Override
     public Vector<TLRPC.TL_dialogFilterSuggested> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 6));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 6));
     }
 
     @Override

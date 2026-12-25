@@ -1,22 +1,50 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class v52 extends ei6 {
-    public final w52 r;
+public final class v52 extends shd {
+    public final byte x;
+    public final tn9 y;
 
-    public v52(w52 w52Var, Context context) {
-        super(context);
-        this.r = w52Var;
+    public v52(h11 h11Var, Context context) {
+        super(context, 1);
+        this.x = (byte) 0;
+        this.y = h11Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        return dg9.f(7.0f, ((y52) this.r.R).M.getPaddingTop(), super.k(i, view));
+    public final void a(int i, Object obj) {
+        byte b = this.x;
+        tn9 tn9Var = this.y;
+        switch (b) {
+            case 0:
+                my2 my2Var = ((w52) ((h11) tn9Var).f).R;
+                if (my2Var != null) {
+                    my2Var.accept(obj);
+                    return;
+                }
+                return;
+            case 1:
+                ((sid) tn9Var).d.N0(this, obj, i);
+                return;
+            default:
+                ((tid) tn9Var).I.presentFragment(new y9c(obj, null, true));
+                return;
+        }
     }
 
     @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final boolean b(Object obj, int i) {
+        switch (this.x) {
+            case 1:
+                return ((sid) this.y).d.O0(this, obj, i);
+            default:
+                return super.b(obj, i);
+        }
+    }
+
+    public v52(tn9 tn9Var, Context context, byte b) {
+        super(context, 5);
+        this.x = b;
+        this.y = tn9Var;
     }
 }

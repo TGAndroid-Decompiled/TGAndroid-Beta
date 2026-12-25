@@ -1,25 +1,19 @@
 package defpackage;
-public abstract class awa {
-    public final boolean a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
 
-    public awa(int i) {
-        this.b = true;
-        this.c = true;
-        this.a = true;
-        a();
+import android.content.Context;
+public final class awa extends mwa {
+    public final cwa R;
+
+    public awa(cwa cwaVar, Context context, z6c z6cVar) {
+        super(0, z6cVar, context);
+        this.R = cwaVar;
     }
 
-    public abstract void a();
-
-    public abstract void b(float f, float f2);
-
-    public awa() {
-        this.b = true;
-        this.c = true;
-        a();
+    @Override
+    public final String a() {
+        if (this.R.f.U1) {
+            return uo6.M0(2131745746, null);
+        }
+        return uo6.M0(2131750368, null);
     }
 }

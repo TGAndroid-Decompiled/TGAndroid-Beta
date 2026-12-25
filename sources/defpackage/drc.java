@@ -1,25 +1,35 @@
 package defpackage;
+public final class drc implements we {
+    public final byte a;
+    public final lrc b;
 
-import org.telegram.tgnet.TLRPC;
-public final class drc implements fob {
-    public final jrc a;
-
-    public drc(jrc jrcVar) {
-        this.a = jrcVar;
+    public drc(lrc lrcVar, byte b) {
+        this.a = b;
+        this.b = lrcVar;
     }
 
     @Override
-    public final boolean b() {
-        return this.a.b.a();
-    }
-
-    @Override
-    public final boolean d() {
-        return this.a.b.c();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        lrc lrcVar = this.b;
+        switch (b) {
+            case 0:
+                lrcVar.finishFragment();
+                return;
+            case 1:
+                lrcVar.J0();
+                lrcVar.finishFragment();
+                return;
+            case 2:
+                lrcVar.U = "";
+                lrcVar.M0(false);
+                return;
+            case 3:
+                lrcVar.p0();
+                return;
+            default:
+                lrcVar.w0();
+                return;
+        }
     }
 }

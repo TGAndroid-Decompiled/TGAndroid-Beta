@@ -1,10 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class pha {
-    public static final s8b d = s8b.z(':');
-    public static final s8b e = s8b.z('*');
-    public final ArrayList a = new ArrayList();
-    public byte b = 0;
-    public int c;
+import android.content.Context;
+import android.view.View;
+public final class pha extends View {
+    public final byte a;
+    public final Integer b;
+
+    public pha(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+        }
+    }
 }

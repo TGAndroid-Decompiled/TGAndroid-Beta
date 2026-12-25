@@ -1,58 +1,50 @@
 package defpackage;
-public final class bae extends oae {
-    public final transient oae r;
+public final class bae implements whe {
+    public static final bae b = new bae((byte) 0);
+    public final byte a;
 
-    public bae(oae oaeVar) {
-        super((byte) 4);
-        this.r = oaeVar;
+    public bae(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        oae oaeVar = this.r;
-        vtf.a(i, oaeVar.size());
-        return oaeVar.get((oaeVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        oae oaeVar = this.r;
-        int lastIndexOf = oaeVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return eae.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        return (oaeVar.size() - 1) - lastIndexOf;
     }
 
     @Override
-    public final int lastIndexOf(Object obj) {
-        oae oaeVar = this.r;
-        int indexOf = oaeVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
+    public final nle zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!eae.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (nle) eae.d(cls.asSubclass(eae.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        return (oaeVar.size() - 1) - indexOf;
-    }
-
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final oae y() {
-        return this.r;
-    }
-
-    @Override
-    public final oae subList(int i, int i2) {
-        oae oaeVar = this.r;
-        vtf.b(i, i2, oaeVar.size());
-        return oaeVar.subList(oaeVar.size() - i2, oaeVar.size() - i).y();
     }
 }

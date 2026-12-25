@@ -1,42 +1,52 @@
 package defpackage;
-public final class ww3 implements Runnable {
-    public final byte a;
-    public final cx3 b;
 
-    public ww3(cx3 cx3Var, byte b) {
+import android.net.Uri;
+public final class ww3 implements cxc {
+    public final byte a;
+    public final ax3 b;
+
+    public ww3(ax3 ax3Var, byte b) {
         this.a = b;
-        this.b = cx3Var;
+        this.b = ax3Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        cx3 cx3Var = this.b;
+        ax3 ax3Var = this.b;
         switch (b) {
             case 0:
-                cx3Var.b();
-                return;
-            case 1:
-                cx3Var.e = false;
-                zw3 zw3Var = cx3Var.s;
+                Float f = (Float) obj;
+                zw3 zw3Var = ax3Var.n;
                 if (zw3Var != null) {
-                    zw3Var.a(true);
-                    cx3Var.s = null;
-                }
-                bx3 bx3Var = cx3Var.n;
-                if (bx3Var != null) {
-                    bx3Var.a();
-                }
-                cx3Var.c = false;
-                cx3Var.d();
-                return;
-            default:
-                if (cx3Var.c && cx3Var.r != null) {
-                    cx3Var.n.b(2131624012, 3500, xo6.N0("VideoConvertFail"));
-                    cx3Var.c = false;
-                    cx3Var.d();
+                    zw3Var.setProgress(f.floatValue());
                     return;
                 }
+                return;
+            case 1:
+                Uri uri = (Uri) obj;
+                if (ax3Var.c && ax3Var.r != null) {
+                    ax3Var.n.b(2131624072, 3500, uo6.N0("VideoSavedHint"));
+                    ax3Var.c = false;
+                    ax3Var.d();
+                    ax3Var.w = uri;
+                    return;
+                }
+                return;
+            default:
+                Uri uri2 = (Uri) obj;
+                ax3Var.c = false;
+                ax3Var.d();
+                zw3 zw3Var2 = ax3Var.n;
+                if (zw3Var2 != null) {
+                    zw3Var2.a();
+                    ax3Var.n = null;
+                }
+                zw3 zw3Var3 = new zw3(ax3Var.getContext());
+                ax3Var.n = zw3Var3;
+                zw3Var3.b(2131624072, 2500, uo6.N0("PhotoSavedHint"));
+                ax3Var.b.addView(ax3Var.n);
+                ax3Var.w = uri2;
                 return;
         }
     }

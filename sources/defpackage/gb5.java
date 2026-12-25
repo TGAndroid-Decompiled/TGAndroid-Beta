@@ -1,96 +1,152 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-public final class gb5 implements kb5 {
-    public static final jr4 s = new jr4((byte) 26);
-    public final Paint a;
-    public final eb5 b;
-    public final pl2 c;
-    public fb5 d;
-    public BitmapShader e;
-    public Bitmap f;
-    public int h;
-    public int n;
-    public Bitmap r;
+import android.graphics.RectF;
+import java.util.Iterator;
+public final class gb5 implements ab5, io0, ja5 {
+    public final ab5 a;
+    public final ab5 b;
+    public final hp9 c = new hp9(0, false);
+    public float d;
 
-    public gb5() {
-        Paint paint = new Paint(3);
-        this.a = paint;
-        this.b = new eb5();
-        this.c = new pl2((byte) 3);
-        this.d = s;
-        paint.setFilterBitmap(true);
+    public gb5(ab5 ab5Var, ab5 ab5Var2) {
+        this.a = ab5Var;
+        this.b = ab5Var2;
     }
 
-    public final Matrix a() {
-        Bitmap bitmap = this.f;
-        eb5 eb5Var = this.b;
-        Matrix matrix = eb5Var.a;
-        if (bitmap == null) {
-            matrix.reset();
-            return matrix;
-        }
-        return eb5Var.a(this.d, bitmap, this.h, this.n);
-    }
-
-    public final void b(Bitmap bitmap) {
-        if (this.f != bitmap) {
-            this.f = bitmap;
-            Paint paint = this.a;
-            paint.setShader(null);
-            this.e = null;
-            if (bitmap != null) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
+    public static ja5 j(ab5 ab5Var) {
+        if (ab5Var instanceof ja5) {
+            ja5 ja5Var = (ja5) ab5Var;
+            if (ja5Var.i()) {
+                return ja5Var;
             }
         }
-    }
-
-    public final void c(Matrix matrix) {
-        pl2 pl2Var = this.c;
-        ((Matrix) pl2Var.c).set(matrix);
-        pl2Var.b++;
-        this.d = pl2Var;
+        return null;
     }
 
     @Override
-    public final void f(Paint paint, float f, float f2, float f3, float f4, float f5) {
-        db5 db5Var;
-        Bitmap bitmap = this.f;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            if ((paint.getShader() instanceof db5) && ((db5) paint.getShader()).a == this.f) {
-                db5Var = (db5) paint.getShader();
-            } else {
-                db5Var = new db5(this.f);
-            }
-            Matrix matrix = db5Var.c;
-            matrix.set(db5Var.b.a(this.d, this.f, f, f2));
-            matrix.postTranslate(-f3, -f4);
-            db5Var.setLocalMatrix(matrix);
-            paint.setShader(db5Var);
-            paint.setFilterBitmap(true);
-            paint.setColor(-16777216);
-            paint.setAlpha(rl4.f(f5, 255));
-            return;
+    public final int a() {
+        return k().a();
+    }
+
+    @Override
+    public final ho0 b() {
+        ho0 ho0Var = new ho0(this, this, this);
+        c(ho0Var);
+        return ho0Var;
+    }
+
+    @Override
+    public final void c(ho0 ho0Var) {
+        this.c.add(ho0Var);
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        int i2;
+        Canvas canvas2;
+        RectF rectF2;
+        if (this.d < 1.0f) {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+            j(this.a).d(f3, f4, i2, canvas2, rectF2);
+        } else {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
         }
-        paint.setShader(null);
-        paint.setColor(0);
+        float f5 = this.d;
+        if (f5 > 0.0f) {
+            if (f5 < 1.0f) {
+                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
+            }
+            RectF rectF3 = rectF2;
+            Canvas canvas3 = canvas2;
+            int i3 = i2;
+            j(this.b).d(f3, f4, i3, canvas3, rectF3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override
+    public final int e() {
+        return k().e();
+    }
+
+    @Override
+    public final int g() {
+        return k().g();
     }
 
     @Override
     public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        BitmapShader bitmapShader;
-        Bitmap bitmap = this.f;
-        if (bitmap != null && !bitmap.isRecycled() && (bitmapShader = this.e) != null) {
-            bitmapShader.setLocalMatrix(a());
-            canvas.drawRect(f, f2, f3, f4, this.a);
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Canvas canvas2;
+        if (this.d < 1.0f) {
+            this.a.h(f, f2, f3, f4, canvas);
+            f5 = f;
+            canvas2 = canvas;
+            f8 = f4;
+            f7 = f3;
+            f6 = f2;
+        } else {
+            f5 = f;
+            f6 = f2;
+            f7 = f3;
+            f8 = f4;
+            canvas2 = canvas;
+        }
+        float f9 = this.d;
+        if (f9 > 0.0f) {
+            if (f9 < 1.0f) {
+                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
+            }
+            Canvas canvas3 = canvas2;
+            this.b.h(f5, f6, f7, f8, canvas3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        if (j(this.a) != null && j(this.b) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ja5 k() {
+        ja5 j = j(this.a);
+        ja5 j2 = j(this.b);
+        if (j.e() <= j2.e()) {
+            return j;
+        }
+        return j2;
+    }
+
+    public final void l(float f) {
+        if (this.d != f) {
+            this.d = f;
+            Iterator it = this.c.iterator();
+            while (it.hasNext()) {
+                ho0 ho0Var = (ho0) it.next();
+                ho0Var.updateColors();
+                ho0Var.invalidateSelf();
+            }
         }
     }
 }

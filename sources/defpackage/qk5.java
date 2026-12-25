@@ -1,36 +1,17 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class qk5 extends AnimatorListenerAdapter {
+import org.telegram.tgnet.RequestDelegate;
+public final class qk5 implements RequestDelegate {
     public final byte a;
-    public final ym5 b;
-    public final yl5 c;
+    public final Object b;
 
-    public qk5(yl5 yl5Var, ym5 ym5Var, byte b) {
+    public qk5(Object obj, byte b) {
         this.a = b;
-        this.c = yl5Var;
-        this.b = ym5Var;
+        this.b = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yl5 yl5Var = this.c;
-        ym5 ym5Var = this.b;
-        switch (b) {
-            case 0:
-                if (ym5Var.getParent() != null) {
-                    yl5Var.b.removeView(ym5Var);
-                    return;
-                }
-                return;
-            default:
-                if (ym5Var.getParent() != null) {
-                    yl5Var.b.removeView(ym5Var);
-                    return;
-                }
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk5.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

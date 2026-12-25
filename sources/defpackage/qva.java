@@ -1,68 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class qva extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qva implements as3 {
+    public final jwa a;
 
-    public qva(Context context, dg9 dg9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
-    }
-
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        if (z) {
-            if (z2) {
-                return 2131231238;
-            }
-            return 2131231239;
-        } else if (z2) {
-            return 2131231240;
-        } else {
-            return 2131232828;
-        }
+    public qva(jwa jwaVar) {
+        this.a = jwaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(this.a), 1073741824));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public qva(Context context, Object obj) {
-        this(context, (dg9) null);
-    }
-
-    public qva(Context context) {
-        this(context, (dg9) null);
-    }
-
-    public qva(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    public final void a(jv6 jv6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((bs3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !fh2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
+        jwa jwaVar = this.a;
+        jwaVar.y2 = arrayList;
+        for (int i2 = 0; i2 < jwaVar.y2.size(); i2++) {
+            bs3 bs3Var = (bs3) jwaVar.y2.get(i2);
+            TLObject tLObject2 = bs3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                cq7.w1(jwaVar.a).o4((TLRPC.User) bs3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                cq7.w1(jwaVar.a).g4((TLRPC.Chat) bs3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                cq7.w1(jwaVar.a).l4((TLRPC.EncryptedChat) bs3Var.a, true);
+            }
+        }
+        jwaVar.G1.f();
     }
 }

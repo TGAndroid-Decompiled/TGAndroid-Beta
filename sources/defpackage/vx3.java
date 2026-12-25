@@ -1,107 +1,192 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-public final class vx3 implements Runnable {
-    public final byte a;
-    public final et7 b;
-    public final wx3 c;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class vx3 {
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public File g;
 
-    public vx3(et7 et7Var, wx3 wx3Var, byte b) {
-        this.a = b;
-        this.b = et7Var;
-        this.c = wx3Var;
+    public vx3(int i) {
+        this.a = i;
+        if (!this.e && !this.f) {
+            this.f = true;
+            rx3 rx3Var = new rx3(this, (byte) 0);
+            qs7 a0 = qs7.a0(i);
+            a0.a.b(new jn7((Object) a0, true, (Object) rx3Var, (byte) 18));
+        }
     }
 
-    @Override
-    public final void run() {
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
-        byte b = this.a;
-        int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        wx3 wx3Var = this.c;
-        et7 et7Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    try {
-                        sQLiteDatabase2 = et7Var.b;
-                    } catch (Exception e) {
-                        tk4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase2 != null) {
-                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
-                        wx3Var.b(nativeByteBuffer);
-                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
-                        wx3Var.b(nativeByteBuffer2);
-                        sQLitePreparedStatement.bindLong(1, wx3Var.a);
-                        sQLitePreparedStatement.bindLong(2, wx3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
-                        if (wx3Var.G) {
-                            i = 1;
-                        } else if (wx3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer2.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            default:
-                try {
-                    try {
-                        sQLiteDatabase = et7Var.b;
-                    } catch (Exception e2) {
-                        tk4.g(e2, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase != null) {
-                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
-                        wx3Var.b(nativeByteBuffer3);
-                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
-                        wx3Var.b(nativeByteBuffer4);
-                        sQLitePreparedStatement.bindLong(1, wx3Var.a);
-                        sQLitePreparedStatement.bindLong(2, wx3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
-                        if (wx3Var.G) {
-                            i = 1;
-                        } else if (wx3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer4.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th2;
-                }
+    public final void a(ux3 ux3Var) {
+        String str;
+        StringBuilder sb;
+        long j;
+        int i = this.a;
+        qs7 a0 = qs7.a0(i);
+        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
+        sb2.append(ux3Var.a);
+        sb2.append(" (edit=");
+        sb2.append(ux3Var.G);
+        if (ux3Var.G) {
+            StringBuilder sb3 = new StringBuilder(", storyId=");
+            sb3.append(ux3Var.H);
+            sb3.append(", ");
+            if (ux3Var.J != 0) {
+                sb = new StringBuilder("documentId=");
+                j = ux3Var.J;
+            } else {
+                sb = new StringBuilder("photoId=");
+                j = ux3Var.K;
+            }
+            sb.append(j);
+            sb3.append(sb.toString());
+            sb3.append(", expireDate=");
+            sb3.append(ux3Var.L);
+            str = sb3.toString();
+        } else {
+            str = "";
         }
+        sb2.append(str);
+        sb2.append(", now=");
+        sb2.append(System.currentTimeMillis());
+        sb2.append(")");
+        rk4.b(sb2.toString());
+        a0.a.b(new tx3(a0, ux3Var, (byte) 1));
+        v28.f(i).k(v28.H5, new Object[0]);
+    }
+
+    public final void b(crb crbVar) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(crbVar);
+        c(arrayList);
+    }
+
+    public final void c(ArrayList arrayList) {
+        String str;
+        StringBuilder sb;
+        long j;
+        if (arrayList != null) {
+            ArrayList arrayList2 = new ArrayList();
+            for (int i = 0; i < arrayList.size(); i++) {
+                crb crbVar = (crb) arrayList.get(i);
+                if (crbVar != null) {
+                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
+                    sb2.append(crbVar.b);
+                    sb2.append(" (edit=");
+                    sb2.append(crbVar.g);
+                    if (crbVar.g) {
+                        StringBuilder sb3 = new StringBuilder(", storyId=");
+                        sb3.append(crbVar.f);
+                        sb3.append(", ");
+                        if (crbVar.H != 0) {
+                            sb = new StringBuilder("documentId=");
+                            j = crbVar.H;
+                        } else {
+                            sb = new StringBuilder("photoId=");
+                            j = crbVar.I;
+                        }
+                        sb.append(j);
+                        sb3.append(sb.toString());
+                        sb3.append(", expireDate=");
+                        sb3.append(crbVar.J);
+                        str = sb3.toString();
+                    } else {
+                        str = "";
+                    }
+                    sb2.append(str);
+                    sb2.append(", now=");
+                    sb2.append(System.currentTimeMillis());
+                    sb2.append(")");
+                    rk4.b(sb2.toString());
+                    arrayList2.add(Long.valueOf(crbVar.b));
+                    crbVar.i(true);
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.removeAll(arrayList);
+            int i2 = this.a;
+            qs7 a0 = qs7.a0(i2);
+            a0.a.b(new o71(a0, arrayList2, (byte) 1));
+            v28.f(i2).k(v28.H5, new Object[0]);
+        }
+    }
+
+    public final void d(crb crbVar) {
+        if (crbVar == null) {
+            return;
+        }
+        e(crbVar);
+        ArrayList arrayList = this.b;
+        arrayList.remove(crbVar);
+        if (!crbVar.w) {
+            arrayList.add(0, crbVar);
+        }
+        ux3 ux3Var = new ux3(crbVar);
+        int i = this.a;
+        qs7 a0 = qs7.a0(i);
+        a0.a.b(new tx3(a0, ux3Var, (byte) 0));
+        v28.f(i).k(v28.H5, new Object[0]);
+    }
+
+    public final void e(crb crbVar) {
+        String str;
+        if (crbVar == null) {
+            return;
+        }
+        if (crbVar.b == 0) {
+            crbVar.b = Utilities.b.nextLong();
+        }
+        crbVar.d = System.currentTimeMillis();
+        crbVar.c = true;
+        boolean z = crbVar.M;
+        File file = crbVar.L;
+        if (z) {
+            crbVar.L = f(file);
+        } else if (file != null) {
+            if (crbVar.K) {
+                str = "mp4";
+            } else {
+                str = "jpg";
+            }
+            File w = crb.w(this.a, str);
+            try {
+                cn.E(crbVar.L, w);
+                crbVar.L = f(w);
+                crbVar.M = true;
+            } catch (IOException e) {
+                rk4.g(e, true);
+            }
+        }
+        crbVar.Z0 = f(crbVar.Z0);
+        crbVar.P0 = f(crbVar.P0);
+        crbVar.O0 = f(crbVar.O0);
+    }
+
+    public final File f(File file) {
+        if (file == null) {
+            return null;
+        }
+        if (this.g == null) {
+            File file2 = new File(mk4.B(4), "drafts");
+            this.g = file2;
+            if (!file2.exists()) {
+                this.g.mkdir();
+            }
+        }
+        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
+            File file3 = new File(this.g, file.getName());
+            if (file.renameTo(file3)) {
+                return file3;
+            }
+        }
+        return file;
     }
 }

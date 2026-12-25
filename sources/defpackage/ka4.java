@@ -1,43 +1,45 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ka4 {
-    public final ra4 a;
-    public final byte[] b;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+public abstract class ka4 {
+    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
+    public static final Charset b = StandardCharsets.ISO_8859_1;
 
-    public ka4(ra4 ra4Var, byte[] bArr) {
-        if (ra4Var != null) {
-            if (bArr != null) {
-                this.a = ra4Var;
-                this.b = bArr;
-                return;
+    public static void a(java.lang.String r8, defpackage.xt7 r9, defpackage.lm0 r10, java.nio.charset.Charset r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka4.a(java.lang.String, xt7, lm0, java.nio.charset.Charset):void");
+    }
+
+    public static defpackage.rlc b(java.lang.String r27, defpackage.rb4 r28, java.util.AbstractMap r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka4.b(java.lang.String, rb4, java.util.AbstractMap):rlc");
+    }
+
+    public static boolean c(String str) {
+        byte[] bytes = str.getBytes(dwb.b);
+        int length = bytes.length;
+        if (length % 2 != 0) {
+            return false;
+        }
+        for (int i = 0; i < length; i += 2) {
+            int i2 = bytes[i] & 255;
+            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
+                return false;
             }
-            uod.j("bytes is null");
-            throw null;
         }
-        uod.j("encoding is null");
-        throw null;
+        return true;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static boolean d(int i, kyc kycVar, rb4 rb4Var) {
+        int i2 = kycVar.d;
+        v6e v6eVar = kycVar.c[rb4Var.ordinal()];
+        byte b2 = v6eVar.a;
+        int i3 = 0;
+        for (jyc jycVar : (jyc[]) v6eVar.b) {
+            i3 += jycVar.a;
         }
-        if (!(obj instanceof ka4)) {
+        if (i2 - (i3 * b2) < (i + 7) / 8) {
             return false;
         }
-        ka4 ka4Var = (ka4) obj;
-        if (!this.a.equals(ka4Var.a)) {
-            return false;
-        }
-        return Arrays.equals(this.b, ka4Var.b);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+        return true;
     }
 }

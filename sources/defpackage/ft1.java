@@ -1,43 +1,21 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
+import android.app.Activity;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class ft1 extends AnimatorListenerAdapter {
-    public int a;
-    public final boolean b;
-    public final Runnable c;
-    public final yx1 d;
+public final class ft1 extends m54 {
+    public final wx1 P1;
 
-    public ft1(yx1 yx1Var, boolean z, Runnable runnable) {
-        this.d = yx1Var;
-        this.b = z;
-        this.c = runnable;
+    public ft1(wx1 wx1Var, e eVar, Activity activity, z6c z6cVar, ArrayList arrayList) {
+        super(eVar, activity, z6cVar, arrayList);
+        this.P1 = wx1Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        a aVar;
-        yx1 yx1Var = this.d;
-        yx1Var.k6 = true;
-        ((e) yx1Var).fragmentBeginToShow = true;
-        yx1Var.Da = null;
-        if (this.b) {
-            yx1Var.Sa = false;
-        }
-        aVar = ((e) yx1Var).actionBar;
-        aVar.invalidate();
-        yx1Var.q1.invalidate();
-        cn.h3(new zq1(this, (byte) 6), 32L);
-        this.c.run();
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        super.onAnimationStart(animator);
-        i = ((e) this.d).currentAccount;
-        this.a = j38.f(i).p(null, this.a, true);
+    public final void dismiss() {
+        super.dismiss();
+        wx1 wx1Var = this.P1;
+        wx1Var.getClass();
+        wx1Var.E6(false, true, 0.0f);
     }
 }

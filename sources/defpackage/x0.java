@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class x0 implements kyc {
+public final class x0 implements cxc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -13,24 +13,24 @@ public final class x0 implements kyc {
     }
 
     private final void b(Object obj) {
-        eg2 eg2Var = (eg2) this.b;
-        yx1 yx1Var = ((ix1) this.c).a;
+        dg2 dg2Var = (dg2) this.b;
+        wx1 wx1Var = ((gx1) this.c).a;
         if (((Boolean) obj).booleanValue()) {
-            for (int i = 0; i < yx1Var.E0.getChildCount(); i++) {
-                View childAt = yx1Var.E0.getChildAt(i);
-                if (childAt instanceof eg2) {
-                    eg2 eg2Var2 = (eg2) childAt;
-                    if (eg2Var2.getMessageObject() != null && eg2Var2.getMessageObject().A4()) {
-                        eg2Var2.a4();
+            for (int i = 0; i < wx1Var.E0.getChildCount(); i++) {
+                View childAt = wx1Var.E0.getChildAt(i);
+                if (childAt instanceof dg2) {
+                    dg2 dg2Var2 = (dg2) childAt;
+                    if (dg2Var2.getMessageObject() != null && dg2Var2.getMessageObject().A4()) {
+                        dg2Var2.a4();
                     }
                 }
             }
             return;
         }
-        if (eg2Var.getMessageObject() != null) {
-            eg2Var.getMessageObject().u2 = Boolean.FALSE;
+        if (dg2Var.getMessageObject() != null) {
+            dg2Var.getMessageObject().u2 = Boolean.FALSE;
         }
-        eg2Var.a4();
+        dg2Var.a4();
     }
 
     @Override

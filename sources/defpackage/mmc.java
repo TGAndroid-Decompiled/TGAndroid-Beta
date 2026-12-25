@@ -1,35 +1,61 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashMap;
+import j$.util.Objects;
 public final class mmc {
     public final int a;
-    public final ix4 b;
-    public boolean i;
-    public byte[] j;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
-    public final HashMap h = new HashMap();
-    public long k = -9223372036854775807L;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    public mmc(int i, ix4 ix4Var) {
+    public mmc(int i, int i2, String str, String str2) {
         this.a = i;
-        this.b = ix4Var;
+        this.b = str;
+        this.c = str2;
+        this.d = i2;
     }
 
-    public final int a() {
-        ix4 ix4Var = this.b;
-        if (zt7.i(ix4Var.t)) {
-            int i = ix4Var.P;
-            if (i != -1) {
-                return i;
-            }
-            return 48000;
+    public final js a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.c = this.b;
+        obj.d = this.c;
+        obj.b = this.d;
+        return obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return 90000;
+        if (!(obj instanceof mmc)) {
+            return false;
+        }
+        mmc mmcVar = (mmc) obj;
+        if (this.a == mmcVar.a && Objects.equals(this.b, mmcVar.b) && Objects.equals(this.c, mmcVar.c) && this.d == mmcVar.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = this.a * 31;
+        int i3 = 0;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i4 = (i2 + i) * 31;
+        String str2 = this.c;
+        if (str2 != null) {
+            i3 = str2.hashCode();
+        }
+        return ((i4 + i3) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
     }
 }

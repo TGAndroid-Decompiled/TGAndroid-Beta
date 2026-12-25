@@ -1,13 +1,59 @@
 package defpackage;
-public final class zb4 {
-    public final ne9 a;
+public abstract class zb4 extends l23 {
+    public static final int f = 0;
+    public long c;
+    public boolean d;
+    public lu e;
 
-    public zb4(ne9 ne9Var) {
-        ne9Var.getClass();
-        this.a = ne9Var;
+    public final void i(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
+        }
+        long j3 = j2 - j;
+        this.c = j3;
+        if (j3 <= 0 && this.d) {
+            shutdown();
+        }
     }
 
-    public final void a(qsa qsaVar) {
-        ((mqc) ((lqc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new ra4("json"), new hv3(this, (byte) 15)).a(jc0.a(qsaVar), new w5c((byte) 12));
+    public final void j(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
+        }
+        this.c = j + j2;
+        if (!z) {
+            this.d = true;
+        }
     }
+
+    public abstract long l();
+
+    public final boolean m() {
+        Object removeFirst;
+        lu luVar = this.e;
+        if (luVar == null) {
+            return false;
+        }
+        if (luVar.isEmpty()) {
+            removeFirst = null;
+        } else {
+            removeFirst = luVar.removeFirst();
+        }
+        uv3 uv3Var = (uv3) removeFirst;
+        if (uv3Var == null) {
+            return false;
+        }
+        uv3Var.run();
+        return true;
+    }
+
+    public abstract void shutdown();
 }

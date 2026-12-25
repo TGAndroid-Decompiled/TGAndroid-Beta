@@ -1,7 +1,17 @@
 package defpackage;
+public final class tde implements k68 {
+    public static final tde a = new Object();
 
-import java.util.Collection;
-import java.util.Set;
-public interface tde extends Collection {
-    Set zza();
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

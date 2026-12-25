@@ -1,10 +1,66 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public interface xx7 extends AutoCloseable {
-    void g(ot7 ot7Var);
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.List;
+import java.util.logging.Level;
+public final class xx7 implements Runnable {
+    public final InputStream a;
+    public final Socket b;
+    public final ey7 c;
 
-    void h(int i, ByteBuffer byteBuffer, x31 x31Var);
+    public xx7(ey7 ey7Var, InputStream inputStream, Socket socket) {
+        this.c = ey7Var;
+        this.a = inputStream;
+        this.b = socket;
+    }
 
-    int k(ix4 ix4Var);
+    @Override
+    public final void run() {
+        OutputStream outputStream;
+        InputStream inputStream = this.a;
+        ey7 ey7Var = this.c;
+        Socket socket = this.b;
+        OutputStream outputStream2 = null;
+        try {
+            try {
+                outputStream = socket.getOutputStream();
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+        }
+        try {
+            ay7 ay7Var = new ay7(ey7Var, new em2((byte) 2), this.a, outputStream, socket.getInetAddress());
+            while (!socket.isClosed()) {
+                ay7Var.c();
+            }
+            ey7.c(outputStream);
+        } catch (Exception e2) {
+            e = e2;
+            outputStream2 = outputStream;
+            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
+                ey7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
+            }
+            ey7.c(outputStream2);
+            ey7.c(inputStream);
+            ey7.c(socket);
+            ((List) ey7Var.c.c).remove(this);
+        } catch (Throwable th2) {
+            th = th2;
+            outputStream2 = outputStream;
+            ey7.c(outputStream2);
+            ey7.c(inputStream);
+            ey7.c(socket);
+            ((List) ey7Var.c.c).remove(this);
+            throw th;
+        }
+        ey7.c(inputStream);
+        ey7.c(socket);
+        ((List) ey7Var.c.c).remove(this);
+    }
 }

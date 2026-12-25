@@ -1,14 +1,25 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
+import java.util.Map;
 public abstract class cgf {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+    public static int a(int i) {
+        if (i < 3) {
+            fle.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
+        }
+    }
 
-    public static boolean a(defpackage.qa6 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cgf.a(qa6, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
+        }
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

@@ -1,31 +1,40 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
 public abstract class t6f {
-    public static final Object a(long j, x13 x13Var) {
-        if (j > 0) {
-            zd1 zd1Var = new zd1(1, jef.a(x13Var));
-            zd1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(zd1Var.e).b(j, zd1Var);
-            }
-            Object q = zd1Var.q();
-            if (q == t23.a) {
-                return q;
+    public static float[] a;
+
+    public static int a(int i, boolean z) {
+        float f;
+        float[] fArr = a;
+        if (fArr == null) {
+            fArr = new float[3];
+            a = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = a;
+        float f2 = fArr2[2];
+        if (z) {
+            f = -0.05f;
+        } else {
+            f = 0.07f;
+        }
+        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
+        float[] fArr3 = a;
+        float f3 = fArr3[1];
+        if (f3 > 0.1f && f3 <= 0.95f) {
+            if (f3 <= 0.5f) {
+                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
+            } else if (f3 > 0.8f) {
+                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
             }
         }
-        return nuc.a;
+        return Color.HSVToColor(a);
     }
 
-    public static final kk3 b(k23 k23Var) {
-        kk3 kk3Var;
-        i23 i23Var = k23Var.get(bs5.a);
-        if (i23Var instanceof kk3) {
-            kk3Var = (kk3) i23Var;
-        } else {
-            kk3Var = null;
-        }
-        if (kk3Var == null) {
-            return vg3.a;
-        }
-        return kk3Var;
+    public static int[] b(Bitmap bitmap, boolean z) {
+        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
     }
 }

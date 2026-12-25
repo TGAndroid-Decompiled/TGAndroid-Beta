@@ -1,57 +1,156 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class x83 implements ValueAnimator.AnimatorUpdateListener {
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.Crop.CropAreaView;
+public final class x83 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final d93 b;
-    public final float c;
-    public final float[] d;
-    public final float e;
-    public final float f;
+    public final d17 b;
+    public final int c;
+    public final int d;
+    public final b93 e;
 
-    public x83(d93 d93Var, float f, float[] fArr, float f2, float f3, byte b) {
+    public x83(b93 b93Var, d17 d17Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = d93Var;
-        this.c = f;
-        this.d = fArr;
-        this.e = f2;
-        this.f = f3;
+        this.e = b93Var;
+        this.b = d17Var;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final boolean onPreDraw() {
+        float f;
+        float f2;
+        boolean z;
+        float f3;
+        float f4;
+        boolean z2;
         byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float[] fArr = this.d;
-        float f3 = this.c;
-        d93 d93Var = this.b;
+        d17 d17Var = this.b;
+        b93 b93Var = this.e;
+        int i = this.d;
+        int i2 = this.c;
         switch (b) {
             case 0:
-                float z = rl4.z(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                float f4 = fArr[0];
-                float f5 = z / f4;
-                fArr[0] = f4 * f5;
-                d93Var.P.f(f5, f2, f);
-                d93Var.r(false);
-                return;
+                b93Var.l(false);
+                CropAreaView cropAreaView = b93Var.a;
+                if (d17Var != null) {
+                    float f5 = d17Var.v;
+                    if (f5 > 1.0E-4f) {
+                        cropAreaView.setLockedAspectRatio(f5);
+                        a93 a93Var = b93Var.Q;
+                        if (a93Var != null) {
+                            a93Var.E0(true);
+                        }
+                    }
+                    b93Var.setFreeform(d17Var.u);
+                    float aspectRatio = cropAreaView.getAspectRatio();
+                    int i3 = d17Var.k;
+                    if (i3 != 90 && i3 != 270) {
+                        z83 z83Var = b93Var.P;
+                        f = z83Var.a;
+                        f2 = z83Var.b;
+                    } else {
+                        aspectRatio = 1.0f / aspectRatio;
+                        z83 z83Var2 = b93Var.P;
+                        f = z83Var2.b;
+                        f2 = z83Var2.a;
+                        i2 = i;
+                        i = i2;
+                    }
+                    if (b93Var.y && cropAreaView.getLockAspectRatio() > 0.0f) {
+                        cropAreaView.setLockedAspectRatio(1.0f / cropAreaView.getLockAspectRatio());
+                        cropAreaView.setActualRect(cropAreaView.getLockAspectRatio());
+                    } else {
+                        int currentWidth = b93Var.getCurrentWidth();
+                        int currentHeight = b93Var.getCurrentHeight();
+                        if ((i3 + b93Var.P.g) % 180.0f != 0.0f) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        cropAreaView.e(currentWidth, currentHeight, z, b93Var.y);
+                    }
+                    b93Var.P.d(i3);
+                    cropAreaView.setActualRect((aspectRatio * d17Var.e) / d17Var.f);
+                    z83 z83Var3 = b93Var.P;
+                    z83Var3.j = d17Var.l;
+                    z83Var3.e(d17Var.d);
+                    z83 z83Var4 = b93Var.P;
+                    float f6 = d17Var.a * i;
+                    float f7 = z83Var4.f;
+                    z83Var4.g(f6 * f7, d17Var.b * i2 * f7);
+                    float max = Math.max(cropAreaView.getCropWidth() / f, cropAreaView.getCropHeight() / f2);
+                    z83 z83Var5 = b93Var.P;
+                    z83Var5.f(d17Var.c * (max / z83Var5.f), 0.0f, 0.0f);
+                    b93Var.r(false);
+                    a93 a93Var2 = b93Var.Q;
+                    if (a93Var2 != null) {
+                        a93Var2.T0(false);
+                    }
+                }
+                cropAreaView.getViewTreeObserver().removeOnPreDrawListener(this);
+                return false;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f6 = fArr[1];
-                float f7 = (f3 * floatValue) - f6;
-                fArr[1] = f6 + f7;
-                float f8 = fArr[2];
-                float f9 = (f2 * floatValue) - f8;
-                fArr[2] = f8 + f9;
-                b93 b93Var = d93Var.P;
-                float f10 = fArr[0];
-                b93Var.g(f7 * f10, f9 * f10);
-                float f11 = fArr[0];
-                float f12 = (((f - 1.0f) * floatValue) + 1.0f) / f11;
-                fArr[0] = f11 * f12;
-                d93Var.P.f(f12, 0.0f, 0.0f);
-                d93Var.r(false);
-                return;
+                b93Var.l(false);
+                CropAreaView cropAreaView2 = b93Var.a;
+                if (d17Var != null) {
+                    float f8 = d17Var.v;
+                    if (f8 > 1.0E-4f) {
+                        cropAreaView2.setLockedAspectRatio(f8);
+                        a93 a93Var3 = b93Var.Q;
+                        if (a93Var3 != null) {
+                            a93Var3.E0(true);
+                        }
+                    }
+                    b93Var.setFreeform(d17Var.u);
+                    float aspectRatio2 = cropAreaView2.getAspectRatio();
+                    int i4 = d17Var.k;
+                    if (i4 != 90 && i4 != 270) {
+                        z83 z83Var6 = b93Var.P;
+                        f3 = z83Var6.a;
+                        f4 = z83Var6.b;
+                    } else {
+                        aspectRatio2 = 1.0f / aspectRatio2;
+                        z83 z83Var7 = b93Var.P;
+                        f3 = z83Var7.b;
+                        f4 = z83Var7.a;
+                        i2 = i;
+                        i = i2;
+                    }
+                    if (b93Var.y && cropAreaView2.getLockAspectRatio() > 0.0f) {
+                        cropAreaView2.setLockedAspectRatio(1.0f / cropAreaView2.getLockAspectRatio());
+                        cropAreaView2.setActualRect(cropAreaView2.getLockAspectRatio());
+                    } else {
+                        int currentWidth2 = b93Var.getCurrentWidth();
+                        int currentHeight2 = b93Var.getCurrentHeight();
+                        if ((i4 + b93Var.P.g) % 180.0f != 0.0f) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        cropAreaView2.e(currentWidth2, currentHeight2, z2, b93Var.y);
+                    }
+                    b93Var.P.d(i4);
+                    cropAreaView2.setActualRect((aspectRatio2 * d17Var.e) / d17Var.f);
+                    z83 z83Var8 = b93Var.P;
+                    z83Var8.j = d17Var.l;
+                    z83Var8.e(d17Var.d);
+                    z83 z83Var9 = b93Var.P;
+                    float f9 = d17Var.a * i;
+                    float f10 = z83Var9.f;
+                    z83Var9.g(f9 * f10, d17Var.b * i2 * f10);
+                    float max2 = Math.max(cropAreaView2.getCropWidth() / f3, cropAreaView2.getCropHeight() / f4);
+                    z83 z83Var10 = b93Var.P;
+                    z83Var10.f(d17Var.c * (max2 / z83Var10.f), 0.0f, 0.0f);
+                    b93Var.r(false);
+                    a93 a93Var4 = b93Var.Q;
+                    if (a93Var4 != null) {
+                        a93Var4.T0(false);
+                    }
+                }
+                cropAreaView2.getViewTreeObserver().removeOnPreDrawListener(this);
+                return false;
         }
     }
 }

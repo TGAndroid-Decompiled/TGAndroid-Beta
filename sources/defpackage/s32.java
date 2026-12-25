@@ -1,53 +1,35 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
 import android.view.View;
-public final class s32 extends View {
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class s32 extends FrameLayout {
     public final byte a;
-    public final a52 b;
+    public final y42 b;
 
-    public s32(a52 a52Var, Context context, byte b) {
+    public s32(y42 y42Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.b = a52Var;
+        this.b = y42Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
-            case 0:
-                super.draw(canvas);
-                a52 a52Var = this.b;
-                qa5 qa5Var = a52Var.f1;
-                if (qa5Var != null) {
-                    canvas.save();
-                    canvas.translate(-getLeft(), -getTop());
-                    a52Var.e4.a(canvas, a52Var.i3);
-                    canvas.translate(getLeft(), getTop());
-                    qa5Var.draw(canvas);
-                    a52Var.g1.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
+            case 1:
+                canvas.save();
+                canvas.clipRect(0.0f, this.b.c3, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
                 return;
             default:
-                super.draw(canvas);
+                super.dispatchDraw(canvas);
                 return;
-        }
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.hasOverlappingRendering();
         }
     }
 
@@ -55,31 +37,109 @@ public final class s32 extends View {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 1:
-                a52 a52Var = this.b;
-                String format = String.format("%d", Integer.valueOf(Math.max(1, a52Var.K1.getSelectedItemsCount())));
-                TextPaint textPaint = a52Var.V1;
-                int ceil = (int) Math.ceil(textPaint.measureText(format));
-                int max = Math.max(cn.M(16.0f) + ceil, cn.M(24.0f));
-                int measuredWidth = getMeasuredWidth() / 2;
-                int i = l8c.w5;
-                h8c h8cVar = a52Var.a;
-                int u0 = l8c.u0(i, h8cVar);
-                textPaint.setColor(or2.p(u0, (int) (((a52Var.h2 * 0.42d) + 0.58d) * Color.alpha(u0))));
-                Paint paint = a52Var.X1;
-                paint.setColor(l8c.u0(l8c.b5, h8cVar));
-                RectF rectF = a52Var.W1;
-                int i2 = max / 2;
-                int i3 = measuredWidth - i2;
-                int i4 = i2 + measuredWidth;
-                rectF.set(i3, 0.0f, i4, getMeasuredHeight());
-                canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), paint);
-                paint.setColor(l8c.u0(l8c.Q9, h8cVar));
-                rectF.set(cn.M(2.0f) + i3, cn.M(2.0f), i4 - cn.M(2.0f), getMeasuredHeight() - cn.M(2.0f));
-                canvas.drawRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), paint);
-                canvas.drawText(format, measuredWidth - (ceil / 2), cn.M(16.2f), textPaint);
+                y42 y42Var = this.b;
+                if (y42Var.O1.getAlpha() > 0.0f) {
+                    int top = y42Var.P1.getTop() + y42Var.r3.a;
+                    float f = y42Var.d3;
+                    if (f != 0.0f) {
+                        float f2 = top;
+                        if (f != f2 + f) {
+                            ValueAnimator valueAnimator = y42Var.e3;
+                            if (valueAnimator != null) {
+                                valueAnimator.cancel();
+                            }
+                            float f3 = y42Var.d3 - (f2 + y42Var.c3);
+                            y42Var.c3 = f3;
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
+                            y42Var.e3 = ofFloat;
+                            ofFloat.addUpdateListener(new av1(this, (byte) 4));
+                            y42Var.e3.setInterpolator(k93.f);
+                            y42Var.e3.setDuration(200L);
+                            y42Var.e3.start();
+                            y42Var.d3 = 0.0f;
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
                 super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 2:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                y42 y42Var = this.b;
+                m42 m42Var = y42Var.K1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = y42Var.s1;
+                if (m42Var == chatAttachAlertPhotoLayout) {
+                    accessibilityNodeInfo.setText(uo6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
+                } else {
+                    e72 e72Var = y42Var.y1;
+                    if (m42Var == e72Var) {
+                        accessibilityNodeInfo.setText(uo6.G(e72Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
+                    } else {
+                        i52 i52Var = y42Var.u1;
+                        if (m42Var == i52Var) {
+                            accessibilityNodeInfo.setText(uo6.G(i52Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
+                        }
+                    }
+                }
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                y42 y42Var = this.b;
+                if (y42Var.L0 && y42Var.M0 != 0) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), cn.M(36.0f) + (cn.M(80.0f) * Integer.bitCount(y42Var.M0))), 1073741824), i2);
+                    return;
+                }
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 1:
+                super.setAlpha(f);
+                invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 0:
+                super.setTranslationY(f);
+                this.b.K1.t();
+                return;
+            default:
+                super.setTranslationY(f);
                 return;
         }
     }

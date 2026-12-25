@@ -1,31 +1,62 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-public final class cn2 {
-    public final byte a;
-    public final Method b;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+public final class cn2 extends FilterInputStream {
+    public int a;
+    public int b;
 
-    public cn2(int i, Method method) {
-        this.a = i;
-        this.b = method;
-        method.setAccessible(true);
+    public cn2(InputStream inputStream) {
+        super(inputStream);
+        this.a = -1;
+        this.b = -1;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof cn2) {
-                cn2 cn2Var = (cn2) obj;
-                if (this.a == cn2Var.a && this.b.getName().equals(cn2Var.b.getName())) {
-                    return true;
-                }
-                return false;
+    @Override
+    public final boolean markSupported() {
+        return false;
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        if (i >= 0 && i2 >= 0 && i2 <= bArr.length - i) {
+            if (i2 == 0) {
+                return 0;
             }
-            return false;
+            int read = read();
+            if (read == -1) {
+                return -1;
+            }
+            bArr[i] = (byte) read;
+            int i3 = 1;
+            while (i3 < i2) {
+                try {
+                    int read2 = read();
+                    if (read2 == -1) {
+                        break;
+                    }
+                    bArr[i + i3] = (byte) read2;
+                    i3++;
+                } catch (IOException unused) {
+                }
+            }
+            return i3;
         }
-        return true;
+        throw new IndexOutOfBoundsException();
     }
 
-    public final int hashCode() {
-        return this.b.getName().hashCode() + (this.a * 31);
+    @Override
+    public final int read() {
+        int read = super.read();
+        if (read == 3 && this.a == 0 && this.b == 0) {
+            this.a = -1;
+            this.b = -1;
+            read = super.read();
+        }
+        this.a = this.b;
+        this.b = read;
+        return read;
     }
 }

@@ -1,67 +1,64 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class pxf extends c4 {
-    public static final Parcelable.Creator<pxf> CREATOR = new psf((byte) 14);
-    public final String a;
-    public final String b;
-    public final nef c;
-    public final String d;
-    public final String e;
-    public final Float f;
-    public final j5g h;
-
-    public pxf(String str, String str2, nef nefVar, String str3, String str4, Float f, j5g j5gVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = nefVar;
-        this.d = str3;
-        this.e = str4;
-        this.f = f;
-        this.h = j5gVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && pxf.class == obj.getClass()) {
-            pxf pxfVar = (pxf) obj;
-            if (ryf.a(this.a, pxfVar.a) && ryf.a(this.b, pxfVar.b) && ryf.a(this.c, pxfVar.c) && ryf.a(this.d, pxfVar.d) && ryf.a(this.e, pxfVar.e) && ryf.a(this.f, pxfVar.f) && ryf.a(this.h, pxfVar.h)) {
-                return true;
+public abstract class pxf {
+    public s2g a(y2g y2gVar) {
+        s2g s2gVar;
+        s2g s2gVar2 = s2g.d;
+        synchronized (y2gVar) {
+            s2gVar = y2gVar.b;
+            if (s2gVar != s2gVar2) {
+                y2gVar.b = s2gVar2;
             }
         }
-        return false;
+        return s2gVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
+    public w2g b(y2g y2gVar) {
+        w2g w2gVar;
+        w2g w2gVar2 = w2g.c;
+        synchronized (y2gVar) {
+            w2gVar = y2gVar.c;
+            if (w2gVar != w2gVar2) {
+                y2gVar.c = w2gVar2;
+            }
+        }
+        return w2gVar;
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.h);
-        String valueOf2 = String.valueOf(this.c);
-        StringBuilder l = xyb.l("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
-        l.append(this.e);
-        l.append("', starRating=");
-        l.append(this.f);
-        l.append(", wearDetails=");
-        yz6.v(l, valueOf, ", deepLinkUri='", this.a, "', icon=");
-        return y50.k(l, valueOf2, "}");
+    public void c(w2g w2gVar, w2g w2gVar2) {
+        w2gVar.b = w2gVar2;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 1, this.a);
-        umf.l(parcel, 2, this.b);
-        umf.k(parcel, 3, this.c, i);
-        umf.l(parcel, 4, this.d);
-        umf.l(parcel, 5, this.e);
-        umf.e(parcel, 6, this.f);
-        umf.k(parcel, 7, this.h, i);
-        umf.s(parcel, r);
+    public void d(w2g w2gVar, Thread thread) {
+        w2gVar.a = thread;
+    }
+
+    public boolean e(y2g y2gVar, s2g s2gVar, s2g s2gVar2) {
+        synchronized (y2gVar) {
+            if (y2gVar.b == s2gVar) {
+                y2gVar.b = s2gVar2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean f(y2g y2gVar, Object obj, Object obj2) {
+        synchronized (y2gVar) {
+            if (y2gVar.a == obj) {
+                y2gVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean g(y2g y2gVar, w2g w2gVar, w2g w2gVar2) {
+        synchronized (y2gVar) {
+            if (y2gVar.c == w2gVar) {
+                y2gVar.c = w2gVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

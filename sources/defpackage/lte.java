@@ -1,30 +1,17 @@
 package defpackage;
+public final class lte implements k68 {
+    public static final lte a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class lte extends cvf {
-    public final e6b a = new e6b((byte) 18);
+    static {
+        bxb.w(bxb.o(syd.class, new rxd(1)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        e6b e6bVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) e6bVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) e6bVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new ate(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

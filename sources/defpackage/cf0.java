@@ -28,7 +28,7 @@ public final class cf0 {
     public int s;
     public boolean w;
     public boolean x;
-    public vpb y;
+    public vob y;
     public final Random z;
     public final bf0[] b = new bf0[3];
     public final bf0[] c = new bf0[3];
@@ -41,7 +41,7 @@ public final class cf0 {
     public short v = 220;
 
     public cf0(View view, boolean z) {
-        m93 m93Var = m93.f;
+        k93 k93Var = k93.f;
         this.z = new Random();
         this.r = view;
         for (int i = 0; i < 3; i++) {
@@ -52,7 +52,7 @@ public final class cf0 {
             ImageReceiver imageReceiver = this.b[i].e;
             imageReceiver.N0 = true;
             imageReceiver.p0(cn.M(12.0f));
-            this.b[i].a = new le0((h8c) null);
+            this.b[i].a = new le0((z6c) null);
             this.b[i].a.s(cn.M(12.0f));
             bf0[] bf0VarArr2 = this.c;
             ?? obj2 = new Object();
@@ -61,7 +61,7 @@ public final class cf0 {
             ImageReceiver imageReceiver2 = this.c[i].e;
             imageReceiver2.N0 = true;
             imageReceiver2.p0(cn.M(12.0f));
-            this.c[i].a = new le0((h8c) null);
+            this.c[i].a = new le0((z6c) null);
             this.c[i].a.s(cn.M(12.0f));
         }
         this.m = z;
@@ -106,10 +106,10 @@ public final class cf0 {
                             if (i2 == i3) {
                                 bf0 bf0Var3 = bf0VarArr2[i2];
                                 bf0Var3.i = -1;
-                                lo5 lo5Var = bf0Var3.b;
+                                ho5 ho5Var = bf0Var3.b;
                                 bf0 bf0Var4 = bf0VarArr[i2];
                                 bf0Var3.b = bf0Var4.b;
-                                bf0Var4.b = lo5Var;
+                                bf0Var4.b = ho5Var;
                             } else {
                                 bf0 bf0Var5 = bf0VarArr2[i2];
                                 bf0Var5.i = 2;
@@ -146,7 +146,7 @@ public final class cf0 {
                 ofFloat.addUpdateListener(new f0(this, (byte) 14));
                 this.f.addListener(new g0(this, (byte) 22));
                 this.f.setDuration(this.v);
-                this.f.setInterpolator(m93.f);
+                this.f.setInterpolator(k93.f);
                 this.f.start();
             } else {
                 this.w = true;
@@ -238,7 +238,7 @@ public final class cf0 {
                 this.c[i].e.J();
             }
             if (this.k == 3) {
-                l8c.E0().a(0.0f);
+                d7c.E0().a(0.0f);
             }
         }
     }
@@ -287,19 +287,19 @@ public final class cf0 {
         if (tLObject instanceof TLRPC.GroupCallParticipant) {
             TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) tLObject;
             bf0Var.f = groupCallParticipant;
-            long F1 = fi7.F1(groupCallParticipant.peer);
-            if (km3.D(F1)) {
-                user = pq7.v1(i2).a2(Long.valueOf(F1));
+            long F1 = qh7.F1(groupCallParticipant.peer);
+            if (im3.D(F1)) {
+                user = cq7.w1(i2).b2(Long.valueOf(F1));
                 bf0VarArr[i].a.q(user);
                 chat = null;
             } else {
-                TLRPC.Chat N0 = pq7.v1(i2).N0(Long.valueOf(-F1));
-                bf0VarArr[i].a.p(N0);
-                chat = N0;
+                TLRPC.Chat O0 = cq7.w1(i2).O0(Long.valueOf(-F1));
+                bf0VarArr[i].a.p(O0);
+                chat = O0;
                 user = null;
             }
             if (this.k == 4) {
-                if (F1 == hwc.h(k5.a(i2).a).e()) {
+                if (F1 == yuc.h(k5.a(i2).a).e()) {
                     bf0VarArr[i].d = 0L;
                 } else if (this.m) {
                     bf0VarArr[i].d = groupCallParticipant.lastActiveDate;
@@ -343,13 +343,13 @@ public final class cf0 {
             TLRPC.MessageMedia messageMedia = storyItem.media;
             TLRPC.Document document = messageMedia.document;
             if (document != null) {
-                TLRPC.PhotoSize y = ok4.y(document.thumbs, 50, true, null, false);
-                bf0VarArr[i].e.Y(xz5.c(ok4.y(storyItem.media.document.thumbs, 50, true, y, true), storyItem.media.document), rl4.o(b, b, "_"), xz5.c(y, storyItem.media.document), rl4.o(b, b, "_"), null, 0L, null, storyItem, 0);
+                TLRPC.PhotoSize y = mk4.y(document.thumbs, 50, true, null, false);
+                bf0VarArr[i].e.Y(tz5.c(mk4.y(storyItem.media.document.thumbs, 50, true, y, true), storyItem.media.document), pl4.o(b, b, "_"), tz5.c(y, storyItem.media.document), pl4.o(b, b, "_"), null, 0L, null, storyItem, 0);
             } else {
                 TLRPC.Photo photo = messageMedia.photo;
                 if (photo != null) {
-                    TLRPC.PhotoSize y2 = ok4.y(photo.sizes, 50, true, null, false);
-                    bf0VarArr[i].e.Y(xz5.i(ok4.y(storyItem.media.photo.sizes, 50, true, y2, true), storyItem.media.photo), rl4.o(b, b, "_"), xz5.i(y2, storyItem.media.photo), rl4.o(b, b, "_"), null, 0L, null, storyItem, 0);
+                    TLRPC.PhotoSize y2 = mk4.y(photo.sizes, 50, true, null, false);
+                    bf0VarArr[i].e.Y(tz5.i(mk4.y(storyItem.media.photo.sizes, 50, true, y2, true), storyItem.media.photo), pl4.o(b, b, "_"), tz5.i(y2, storyItem.media.photo), pl4.o(b, b, "_"), null, 0L, null, storyItem, 0);
                 }
             }
         } else if (user != null) {

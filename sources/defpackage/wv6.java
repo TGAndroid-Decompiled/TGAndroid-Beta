@@ -1,67 +1,38 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public class wv6 {
-    public final byte a;
-    public final lo4 b;
-    public final bs5 c;
-    public int d;
-    public int e;
-    public int f;
+import java.io.File;
+import java.io.FileInputStream;
+public final class wv6 extends FileInputStream {
+    public final long a;
 
-    public wv6(int i) {
-        this.a = i;
-        if (i > 0) {
-            this.b = new lo4((byte) 15);
-            this.c = new Object();
-            return;
-        }
-        wo6.j("maxSize <= 0");
-        throw null;
-    }
-
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
+    public wv6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j > 0 && skip(j) != j) {
+            hr4.g("BoundedInputStream failed to skip");
+            throw null;
         }
     }
 
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
-        c(this.a);
-        return put;
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
+        }
+        return super.read(bArr, i, i2);
     }
 
-    public final void c(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wv6.c(int):void");
-    }
-
-    public final String toString() {
-        int i;
-        String str;
-        synchronized (this.c) {
-            int i2 = this.e;
-            int i3 = this.f + i2;
-            if (i3 != 0) {
-                i = (i2 * 100) / i3;
-            } else {
-                i = 0;
-            }
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
+    @Override
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
         }
-        return str;
+        return super.read();
     }
 }

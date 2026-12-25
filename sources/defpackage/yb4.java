@@ -1,26 +1,24 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
-public final class yb4 implements nyb, uf9 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+import android.content.Context;
+public final class yb4 implements md9 {
+    public final byte a;
+    public final sp4 b;
 
-    public yb4(Executor executor) {
-        this.c = executor;
+    public yb4(sp4 sp4Var, byte b) {
+        this.a = b;
+        this.b = sp4Var;
     }
 
-    public final void a(jr4 jr4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(wb3.class)) {
-                this.a.put(wb3.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(wb3.class)).put(jr4Var, executor);
+    @Override
+    public final Object mo24get() {
+        byte b = this.a;
+        sp4 sp4Var = this.b;
+        switch (b) {
+            case 0:
+                return new xb4((od9) sp4Var.b);
+            default:
+                return new fo6((Context) sp4Var.b);
         }
     }
 }

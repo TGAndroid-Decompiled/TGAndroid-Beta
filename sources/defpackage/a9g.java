@@ -1,11 +1,14 @@
 package defpackage;
-public abstract class a9g {
-    public static final int a = 0;
+public final class a9g {
+    public final Integer a;
+    public final long b = System.currentTimeMillis();
+    public final Boolean c;
+    public long d;
+    public final byte e;
 
-    static {
-        try {
-            z8g z8gVar = (z8g) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
+    public a9g(ou8 ou8Var) {
+        this.e = ou8Var.a;
+        this.a = (Integer) ou8Var.b;
+        this.c = (Boolean) ou8Var.c;
     }
 }

@@ -1,184 +1,85 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.RippleDrawable;
-import android.util.StateSet;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
+import java.util.Random;
 public final class de1 {
-    public static final int[] p = {16842910, 16842919};
-    public h23 a;
-    public final ArrayList b = new ArrayList();
-    public int c;
-    public boolean d;
-    public final l4a e;
-    public final View f;
-    public final Paint g;
-    public Runnable h;
-    public boolean i;
-    public Runnable j;
-    public final o1 k;
-    public boolean l;
-    public final CornerPathEffect m;
-    public boolean n;
-    public final Paint o;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public short g;
+    public float[] k;
+    public float[] l;
+    public float[] m;
+    public float[] n;
+    public float[] o;
+    public float[] p;
+    public float[] q;
+    public float[] r;
+    public float[] s;
+    public float[] t;
+    public float[] u;
+    public float[] v;
+    public float[] w;
+    public int x;
+    public int h = -11318601;
+    public final Paint i = new Paint(1);
+    public final Random j = new Random();
+    public int y = 255;
 
-    public de1(View view) {
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.k = new o1(this, (byte) 13);
-        this.f = view;
-        CornerPathEffect cornerPathEffect = new CornerPathEffect(cn.M(12.0f));
-        this.m = cornerPathEffect;
-        paint.setPathEffect(cornerPathEffect);
-        Paint paint2 = new Paint(1);
-        this.o = paint2;
-        paint2.setFilterBitmap(true);
-        paint2.setPathEffect(new CornerPathEffect(cn.M(12.0f)));
-        paint2.setColor(-1);
-        Paint paint3 = new Paint(1);
-        paint3.setFilterBitmap(true);
-        paint3.setColor(-1);
-        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{l8c.v0(null, l8c.c6, false) & 436207615}), null, new ce1(this, paint3, (byte) 0));
-        this.e = rippleDrawable;
-        rippleDrawable.setCallback(view);
+    public final void a() {
+        int i = this.h;
+        Paint paint = this.i;
+        paint.setColor(i);
+        paint.setAlpha((this.g * this.y) / 255);
     }
 
-    public final void a(RectF rectF) {
-        int i = this.c + 1;
-        this.c = i;
-        ArrayList arrayList = this.b;
-        if (i > arrayList.size()) {
-            arrayList.add(new RectF());
+    public final void b(int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.de1.b(int):void");
+    }
+
+    public final void c(int i) {
+        this.x = i;
+        this.k = new float[i];
+        this.l = new float[i];
+        this.m = new float[i];
+        this.n = new float[i];
+        this.o = new float[i];
+        this.p = new float[i];
+        this.q = new float[i];
+        this.r = new float[i];
+        this.s = new float[i];
+        this.t = new float[i];
+        this.u = new float[i];
+        this.v = new float[i];
+        this.w = new float[i];
+        for (int i2 = 0; i2 < this.x; i2++) {
+            float[] fArr = this.k;
+            Random random = this.j;
+            fArr[i2] = random.nextFloat();
+            this.m[i2] = (((random.nextFloat() - 0.5f) * 2.0f) * 0.18f) / this.x;
+            b(i2);
+            this.o[i2] = random.nextFloat();
         }
-        ((RectF) arrayList.get(this.c - 1)).set(rectF);
+        a();
     }
 
-    public final boolean b(MotionEvent motionEvent) {
-        Runnable runnable;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        View view = this.f;
-        o1 o1Var = this.k;
-        l4a l4aVar = this.e;
-        if (action == 0) {
-            for (int i = 0; i < this.c; i++) {
-                float f = x;
-                float f2 = y;
-                if (((RectF) this.b.get(i)).contains(f, f2)) {
-                    this.d = true;
-                    if (l4aVar != null) {
-                        l4aVar.setHotspot(f, f2);
-                        l4aVar.setState(p);
-                    }
-                    cn.r(o1Var);
-                    if (this.l) {
-                        cn.h3(o1Var, ViewConfiguration.getLongPressTimeout());
-                    }
-                    view.invalidate();
-                    return true;
-                }
+    public final void d(float f) {
+        for (int i = 0; i < this.x; i++) {
+            float[] fArr = this.o;
+            float f2 = fArr[i];
+            float f3 = this.p[i];
+            ce1 ce1Var = ee1.H;
+            float f4 = (f3 * f * 8.2f) + (0.8f * f3) + f2;
+            fArr[i] = f4;
+            if (f4 >= 1.0f) {
+                fArr[i] = 0.0f;
+                this.k[i] = this.l[i];
+                this.m[i] = this.n[i];
+                b(i);
             }
-        } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            if (motionEvent.getAction() == 2 && this.d && l4aVar != null) {
-                l4aVar.setHotspot(x, y);
-            }
-        } else {
-            if (this.d) {
-                if (motionEvent.getAction() == 1 && (runnable = this.h) != null) {
-                    runnable.run();
-                }
-                view.playSoundEffect(0);
-                if (l4aVar != null) {
-                    l4aVar.setState(StateSet.NOTHING);
-                }
-                this.d = false;
-                view.invalidate();
-            }
-            cn.r(o1Var);
-        }
-        return this.d;
-    }
-
-    public final void c(Canvas canvas, Paint paint) {
-        int i = this.c;
-        CornerPathEffect cornerPathEffect = this.m;
-        l4a l4aVar = this.e;
-        int i2 = 0;
-        ArrayList arrayList = this.b;
-        if (i > 1) {
-            if (!this.i) {
-                h23 h23Var = this.a;
-                if (h23Var == null) {
-                    this.a = new h23(2);
-                } else {
-                    h23Var.rewind();
-                }
-                int i3 = 0;
-                int i4 = 0;
-                int i5 = 0;
-                int i6 = 0;
-                while (true) {
-                    int i7 = this.c;
-                    if (i2 >= i7) {
-                        break;
-                    }
-                    int i8 = i2 + 1;
-                    if (i8 < i7) {
-                        float f = ((RectF) arrayList.get(i2)).right;
-                        float f2 = ((RectF) arrayList.get(i8)).right;
-                        if (Math.abs(f - f2) < cn.M(4.0f)) {
-                            float max = Math.max(f, f2);
-                            ((RectF) arrayList.get(i2)).right = max;
-                            ((RectF) arrayList.get(i8)).right = max;
-                        }
-                    }
-                    if (i2 == 0 || ((RectF) arrayList.get(i2)).bottom > i3) {
-                        i3 = (int) ((RectF) arrayList.get(i2)).bottom;
-                    }
-                    if (i2 == 0 || ((RectF) arrayList.get(i2)).right > i4) {
-                        i4 = (int) ((RectF) arrayList.get(i2)).right;
-                    }
-                    if (i2 == 0 || ((RectF) arrayList.get(i2)).left < i5) {
-                        i5 = (int) ((RectF) arrayList.get(i2)).left;
-                    }
-                    if (i2 == 0 || ((RectF) arrayList.get(i2)).top < i6) {
-                        i6 = (int) ((RectF) arrayList.get(i2)).top;
-                    }
-                    this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
-                    if (l4aVar != null) {
-                        l4aVar.setBounds(i5, i6, i4, i3);
-                    }
-                    i2 = i8;
-                }
-                this.a.a();
-                this.i = true;
-            }
-            paint.setPathEffect(cornerPathEffect);
-            h23 h23Var2 = this.a;
-            if (h23Var2 != null) {
-                canvas.drawPath(h23Var2, paint);
-            }
-        } else if (i == 1) {
-            if (l4aVar != null) {
-                l4aVar.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
-            }
-            if (this.n) {
-                paint.setPathEffect(null);
-                float min = Math.min(((RectF) arrayList.get(0)).width(), ((RectF) arrayList.get(0)).height()) / 2.0f;
-                canvas.drawRoundRect((RectF) arrayList.get(0), min, min, paint);
-                return;
-            }
-            paint.setPathEffect(cornerPathEffect);
-            canvas.drawRoundRect((RectF) arrayList.get(0), 0.0f, 0.0f, paint);
         }
     }
 }

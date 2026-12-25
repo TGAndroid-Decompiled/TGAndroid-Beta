@@ -1,4 +1,6 @@
 package defpackage;
 public interface q95 {
-    void c(v0d v0dVar);
+    void G0(s95 s95Var, long j);
+
+    void m();
 }

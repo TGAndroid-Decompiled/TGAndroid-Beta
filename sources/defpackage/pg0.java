@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.ViewGroup;
-public final class pg0 extends dhe {
+public final class pg0 extends vfe {
     public final ViewGroup a;
     public final sg0 b;
 

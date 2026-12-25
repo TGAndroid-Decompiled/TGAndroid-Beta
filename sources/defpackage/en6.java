@@ -1,19 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class en6 implements RequestDelegate {
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
+public final class en6 implements Runnable {
     public final byte a;
-    public final fn6 b;
-    public final int c;
+    public final gn6 b;
 
-    public en6(fn6 fn6Var, int i, byte b) {
+    public en6(gn6 gn6Var, byte b) {
         this.a = b;
-        this.b = fn6Var;
-        this.c = i;
+        this.b = gn6Var;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.en6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void run() {
+        lu8 lu8Var;
+        LaunchActivity launchActivity;
+        byte b = this.a;
+        gn6 gn6Var = this.b;
+        switch (b) {
+            case 0:
+                lu8 lu8Var2 = gn6Var.a;
+                if (lu8Var2 != null) {
+                    lu8Var2.e();
+                    return;
+                }
+                return;
+            default:
+                nvb nvbVar = gn6Var.c;
+                if (nvbVar != null && gn6Var.R() && (lu8Var = gn6Var.a) != null && lu8Var.c == 0 && (launchActivity = LaunchActivity.N1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    nvbVar.S();
+                    return;
+                }
+                return;
+        }
     }
 }

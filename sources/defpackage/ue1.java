@@ -1,31 +1,32 @@
 package defpackage;
-
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
 public final class ue1 implements Runnable {
     public final byte a;
-    public final xe1 b;
+    public final ve1 b;
+    public final boolean c;
 
-    public ue1(xe1 xe1Var, byte b) {
+    public ue1(ve1 ve1Var, boolean z, byte b) {
         this.a = b;
-        this.b = xe1Var;
+        this.b = ve1Var;
+        this.c = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        xe1 xe1Var = this.b;
+        boolean z = this.c;
+        ve1 ve1Var = this.b;
         switch (b) {
             case 0:
-                if (xe1Var.r1) {
-                    xe1Var.r1 = false;
-                    xe1Var.invalidate();
+                if (!z) {
+                    ve1Var.Y0.setVisibility(8);
                     return;
                 }
                 return;
             default:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                xe1Var.setVisibility(8);
+                if (!z) {
+                    ve1Var.c1.setVisibility(8);
+                    return;
+                }
                 return;
         }
     }

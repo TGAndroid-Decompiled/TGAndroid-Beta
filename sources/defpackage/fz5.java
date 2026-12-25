@@ -1,51 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class fz5 implements Runnable {
-    public final byte a = 0;
-    public final String b;
-    public final int c;
+import android.net.Uri;
+import android.os.AsyncTask;
+import java.net.HttpURLConnection;
+public final class fz5 extends AsyncTask {
+    public final gz5 a;
+    public boolean b = true;
+    public HttpURLConnection c;
     public final boolean d;
+    public final sz5 e;
 
-    public fz5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public fz5(sz5 sz5Var, gz5 gz5Var) {
+        this.e = sz5Var;
+        this.a = gz5Var;
+        this.d = Uri.parse(gz5Var.i.g).getQueryParameter("s") != null;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                j38.f(i).k(142, str, Boolean.valueOf(z));
-                return;
-            default:
-                lod lodVar = (lod) ood.a.get(str);
-                if (lodVar != null && lodVar.v != null) {
-                    if (ood.g.contains(lodVar)) {
-                        lodVar.M = i;
-                        lodVar.v.m(i);
-                        return;
-                    }
-                    lodVar.M = i;
-                    lodVar.N = z;
-                    ArrayList arrayList = ood.f;
-                    arrayList.remove(lodVar);
-                    arrayList.add(lodVar);
-                    ood.o();
-                    return;
-                }
-                return;
-        }
+    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fz5.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
-    public fz5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+    @Override
+    public final void onCancelled() {
+        this.e.s.b(new ez5(this, (byte) 0));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        sz5 sz5Var = this.e;
+        nv3 nv3Var = sz5Var.s;
+        if (str != null) {
+            nv3Var.b(new af5(this, str, (byte) 19));
+        } else if (this.b) {
+            nv3Var.b(new wy5(sz5Var, this.a.e, (byte) 1));
+        }
+        nv3Var.b(new ez5(this, (byte) 1));
     }
 }

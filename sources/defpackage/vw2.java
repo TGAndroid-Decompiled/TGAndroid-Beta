@@ -1,34 +1,32 @@
 package defpackage;
-public final class vw2 extends uw2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
 
-    public final ww2 u(ix2 ix2Var) {
-        boolean z;
-        double d = this.d;
-        if (d >= this.e && d <= this.f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        r(z, Double.valueOf(d));
-        ww2 ww2Var = new ww2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(ix2Var, ww2Var);
-        return ww2Var;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class vw2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
+
+    public vw2(String str) {
+        this.a = str;
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-            return;
-        }
-        throw new IllegalArgumentException("precision " + d);
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
     }
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        if (str != null) {
+            return str;
+        }
+        return this.a;
     }
 }

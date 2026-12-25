@@ -1,148 +1,411 @@
 package defpackage;
 
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_depositStarGift;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class gcb implements kyc {
-    public final byte a;
-    public final meb b;
-    public final g85[] c;
+import java.lang.reflect.Array;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class gcb extends FrameLayout {
+    public static final int N = 0;
+    public final float[] H;
+    public float I;
+    public int J;
+    public ValueAnimator K;
+    public fcb L;
+    public final gab M;
+    public final View[] a;
+    public final Matrix b;
+    public final float[] c;
+    public float d;
+    public float e;
+    public boolean f;
+    public final float[][] h;
+    public final float[] n;
+    public final float[] r;
+    public final Integer[] s;
+    public final HashSet w;
+    public final HashMap x;
+    public final HashMap y;
 
-    public gcb(meb mebVar, g85[] g85VarArr, byte b) {
-        this.a = b;
-        this.b = mebVar;
-        this.c = g85VarArr;
+    public gcb(Context context, View[] viewArr) {
+        super(context);
+        this.b = new Matrix();
+        float[] fArr = new float[16];
+        this.c = fArr;
+        this.d = 0.0f;
+        this.e = 0.0f;
+        this.f = true;
+        this.h = new float[][]{new float[]{-1.0f, 0.0f, 0.0f, 0.0f}, new float[]{1.0f, 0.0f, 0.0f, 0.0f}, new float[]{0.0f, 1.0f, 0.0f, 0.0f}, new float[]{0.0f, -1.0f, 0.0f, 0.0f}, new float[]{0.0f, 0.0f, -1.0f, 0.0f}, new float[]{0.0f, 0.0f, 1.0f, 0.0f}};
+        this.n = new float[4];
+        this.r = new float[6];
+        this.s = new Integer[]{0, 1, 2, 3, 4, 5};
+        this.w = new HashSet();
+        this.x = new HashMap();
+        this.y = new HashMap();
+        this.H = new float[6];
+        this.J = -1;
+        this.M = new gab(this, (byte) 4);
+        setClipToOutline(false);
+        setClipToPadding(false);
+        android.opengl.Matrix.setIdentityM(fArr, 0);
+        this.a = viewArr;
+        for (View view : viewArr) {
+            addView(view, eff.e(108, 108, 17));
+        }
+    }
+
+    public static void b(float f, float f2, float f3, float[] fArr) {
+        double d = f3;
+        float cos = (float) Math.cos(d);
+        float sin = (float) Math.sin(d);
+        float f4 = 1.0f - cos;
+        float f5 = f4 * f;
+        fArr[0] = (f5 * f) + cos;
+        float f6 = f5 * f2;
+        float f7 = sin * 0.0f;
+        fArr[4] = f6 - f7;
+        float f8 = f5 * 0.0f;
+        float f9 = sin * f2;
+        fArr[8] = f8 + f9;
+        fArr[12] = 0.0f;
+        fArr[1] = f6 + f7;
+        float f10 = f4 * f2;
+        fArr[5] = (f2 * f10) + cos;
+        float f11 = f10 * 0.0f;
+        float f12 = sin * f;
+        fArr[9] = f11 - f12;
+        fArr[13] = 0.0f;
+        fArr[2] = f8 - f9;
+        fArr[6] = f11 + f12;
+        fArr[10] = y50.y(f4, 0.0f, 0.0f, cos);
+        fArr[14] = 0.0f;
+        fArr[3] = 0.0f;
+        fArr[7] = 0.0f;
+        fArr[11] = 0.0f;
+        fArr[15] = 1.0f;
+    }
+
+    public static void c(float[] fArr, float[] fArr2, float[] fArr3) {
+        float f = fArr[1];
+        float f2 = fArr2[2];
+        float f3 = fArr[2];
+        fArr3[0] = (f * f2) - (fArr2[1] * f3);
+        float f4 = fArr2[0];
+        float f5 = fArr[0];
+        fArr3[1] = (f3 * f4) - (f2 * f5);
+        fArr3[2] = (f5 * fArr2[1]) - (fArr[1] * f4);
+    }
+
+    public static void d(float[] fArr, float[] fArr2, float[] fArr3) {
+        float[] fArr4 = new float[16];
+        android.opengl.Matrix.multiplyMM(fArr4, 0, fArr, 0, fArr2, 0);
+        System.arraycopy(fArr4, 0, fArr3, 0, 16);
+    }
+
+    public static void e(float[] fArr) {
+        float f = fArr[0];
+        float f2 = fArr[1];
+        float f3 = fArr[2];
+        float f4 = f3 * f3;
+        float sqrt = (float) Math.sqrt(f4 + (f2 * f2) + (f * f));
+        if (sqrt > 0.0f) {
+            fArr[0] = fArr[0] / sqrt;
+            fArr[1] = fArr[1] / sqrt;
+            fArr[2] = fArr[2] / sqrt;
+        }
+    }
+
+    public final void a() {
+        if (Math.abs(this.d) > 1.0E-4f || Math.abs(this.e) > 1.0E-4f) {
+            float[] fArr = new float[16];
+            b(1.0f, 0.0f, this.d, fArr);
+            float[] fArr2 = this.c;
+            d(fArr, fArr2, fArr2);
+            b(0.0f, 1.0f, this.e, fArr);
+            d(fArr, fArr2, fArr2);
+            if (this.f) {
+                this.d *= 0.96f;
+                this.e *= 0.96f;
+            }
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        g85[] g85VarArr = this.c;
-        switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                g85 g85Var = g85VarArr[0];
-                if (g85Var != null) {
-                    g85Var.dismiss();
-                }
-                this.b.M1(l.longValue());
-                return;
-            default:
-                Long l2 = (Long) obj;
-                int i = (l2.longValue() > (-97L) ? 1 : (l2.longValue() == (-97L) ? 0 : -1));
-                meb mebVar = this.b;
-                if (i == 0) {
-                    g85 g85Var2 = g85VarArr[0];
-                    TL_stars.TL_starGiftUnique A1 = mebVar.A1();
-                    if (mebVar.I2() != null && A1 != null && !TextUtils.isEmpty(A1.slug)) {
-                        long e = hwc.h(mebVar.a).e();
-                        TextView textView = new TextView(mebVar.getContext());
-                        textView.setTextSize(1, 13.0f);
-                        int i2 = l8c.l5;
-                        n9c.X(textView, i2, mebVar.K0);
-                        textView.setGravity(17);
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
-                        spannableStringBuilder.setSpan(new go6(cn.M(160.0f), textView), 0, spannableStringBuilder.length(), 33);
-                        textView.setText(spannableStringBuilder);
-                        TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr = new TL_stars.starGiftDepositPayload[1];
-                        long[] jArr = new long[1];
-                        Runnable[] runnableArr = new Runnable[1];
-                        boolean[] zArr = new boolean[1];
-                        TLMethod_payments_depositStarGift tLMethod_payments_depositStarGift = new TLMethod_payments_depositStarGift();
-                        tLMethod_payments_depositStarGift.peer = pq7.v1(mebVar.a).m1(e);
-                        tLMethod_payments_depositStarGift.slug = A1.slug;
-                        ConnectionsManager.getInstance(mebVar.a).sendRequestTyped(tLMethod_payments_depositStarGift, new oc((byte) 0), new fg5(mebVar, zArr, textView, stargiftdepositpayloadArr, runnableArr, jArr, (byte) 5));
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mebVar.K0, mebVar.getContext());
-                        String M0 = xo6.M0(2131749986, null);
-                        ef efVar = alertDialog$Builder.a;
-                        efVar.V = M0;
-                        efVar.X = xo6.M0(2131749984, null);
-                        TLRPC.User f = hwc.h(mebVar.a).f();
-                        LinearLayout linearLayout = new LinearLayout(mebVar.getContext());
-                        linearLayout.setOrientation(1);
-                        FrameLayout frameLayout = new FrameLayout(mebVar.getContext());
-                        int M = cn.M(20.0f);
-                        int i3 = l8c.d5;
-                        ShapeDrawable Z = l8c.Z(M, l8c.q1(0.045f, l8c.u0(i3, mebVar.K0)));
-                        j9c K = n9c.K(0.045f, i3);
-                        h8c h8cVar = mebVar.K0;
-                        frameLayout.setBackground(Z);
-                        n9c.j(frameLayout, Z, K, null, h8cVar);
-                        yg0 yg0Var = new yg0(mebVar.getContext());
-                        yg0Var.setRoundRadius(cn.M(21.0f));
-                        le0 le0Var = new le0((h8c) null);
-                        le0Var.q(f);
-                        yg0Var.g(f, le0Var);
-                        frameLayout.addView(yg0Var, mgf.d(42, 42.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
-                        TextView textView2 = new TextView(mebVar.getContext());
-                        ax2.t(textView2, 1, 16.0f);
-                        n9c.X(textView2, i3, mebVar.K0);
-                        textView2.setSingleLine();
-                        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                        textView2.setEllipsize(truncateAt);
-                        textView2.setText(u24.m(uwc.r(f), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-                        frameLayout.addView(textView2, mgf.d(-1, -2.0f, 51, 66.0f, 11.0f, 12.0f, 0.0f));
-                        TextView textView3 = new TextView(mebVar.getContext());
-                        textView3.setTextSize(1, 14.0f);
-                        n9c.X(textView3, i2, mebVar.K0);
-                        textView3.setSingleLine();
-                        textView3.setEllipsize(truncateAt);
-                        if (f != null) {
-                            if (!TextUtils.isEmpty(f.phone)) {
-                                ao8 g = ao8.g();
-                                textView3.setText(g.f("+" + f.phone));
-                            } else if (uwc.p(f) != null) {
-                                textView3.setText("@" + uwc.p(f));
-                            }
-                        }
-                        frameLayout.addView(textView3, mgf.d(-1, -2.0f, 51, 66.0f, 33.0f, 12.0f, 0.0f));
-                        linearLayout.addView(frameLayout, mgf.k(20.0f, 0.0f, 20.0f, 16.0f, -1, 62));
-                        TextView textView4 = new TextView(mebVar.getContext());
-                        textView4.setTextSize(1, 15.0f);
-                        n9c.X(textView4, i3, mebVar.K0);
-                        dg9.q(textView4, 17, null, 2131749987);
-                        linearLayout.addView(textView4, mgf.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
-                        LinearLayout linearLayout2 = new LinearLayout(mebVar.getContext());
-                        linearLayout2.setOrientation(0);
-                        linearLayout2.setGravity(16);
-                        mebVar.Y0(linearLayout2, 2131232281, 14, i2, xo6.M0(2131747933, null), true);
-                        mebVar.Y0(linearLayout2, 2131231840, 14, i2, xo6.M0(2131746237, null), false);
-                        linearLayout.addView(linearLayout2, mgf.t(-2, -2, 1, 0, 7, 0, 3));
-                        linearLayout.addView(textView, mgf.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
-                        alertDialog$Builder.n(linearLayout);
-                        efVar.K = (byte) 20;
-                        alertDialog$Builder.j(xo6.M0(2131749988, null), new rr1(mebVar, e, stargiftdepositpayloadArr, jArr, g85Var2));
-                        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
-                        efVar.setOnDismissListener(new ch(zArr, runnableArr, (byte) 15));
-                        efVar.show();
-                        return;
-                    }
-                    return;
-                } else if (l2.longValue() != -99 && l2.longValue() != -98) {
-                    long longValue = l2.longValue();
-                    g85 g85Var3 = g85VarArr[0];
-                    TL_stars.TL_starGiftUnique A12 = mebVar.A1();
-                    if (mebVar.I2() != null && A12 != null && !TextUtils.isEmpty(A12.slug)) {
-                        ef efVar2 = new ef(3, mebVar.K0, mebVar.getContext());
-                        efVar2.r(300L);
-                        TLMethod_payments_depositStarGift tLMethod_payments_depositStarGift2 = new TLMethod_payments_depositStarGift();
-                        tLMethod_payments_depositStarGift2.peer = pq7.v1(mebVar.a).m1(longValue);
-                        tLMethod_payments_depositStarGift2.slug = A12.slug;
-                        ConnectionsManager.getInstance(mebVar.a).sendRequestTyped(tLMethod_payments_depositStarGift2, new oc((byte) 0), new ls3(mebVar, efVar2, g85Var3, longValue));
-                        return;
-                    }
-                    return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        RectF rectF;
+        boolean z;
+        boolean z2;
+        float f;
+        char c;
+        float f2;
+        int i;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        int indexOfChild = indexOfChild(view);
+        float f6 = 1.0f;
+        if (indexOfChild >= 6) {
+            if (this.J == indexOfChild) {
+                z = true;
+            } else {
+                z = false;
+            }
+            rectF = (RectF) this.y.get(Integer.valueOf(indexOfChild));
+            Integer num = (Integer) this.x.get(Integer.valueOf(indexOfChild));
+            if (num != null) {
+                indexOfChild = num.intValue();
+            }
+            if (view instanceof kcb) {
+                kcb kcbVar = (kcb) view;
+                if (z) {
+                    f5 = this.I;
                 } else {
-                    return;
+                    f5 = 1.0f;
                 }
+                float f7 = 1.0f - f5;
+                kcbVar.d.setAlpha(f7);
+                kcbVar.e.setAlpha(f7);
+                if (!z || this.I >= 1.0f) {
+                    this.a[indexOfChild].setVisibility(8);
+                }
+            }
+            z2 = true;
+        } else {
+            rectF = null;
+            z = false;
+            z2 = false;
         }
+        float[][] fArr = this.h;
+        android.opengl.Matrix.multiplyMV(this.n, 0, this.c, 0, fArr[indexOfChild], 0);
+        float f8 = this.n[2];
+        if (f8 < 0.001f) {
+            return false;
+        }
+        view.setAlpha(Math.min(1.0f, f8 / 0.3f));
+        float width = view.getWidth() / 2.0f;
+        if (z2 && (view instanceof kcb)) {
+            float M = cn.M(-6.0f);
+            f = 1.0f;
+            if (z) {
+                f6 = this.I;
+            }
+            c = 6;
+            f2 = (f6 * cn.M(2.0f)) + M;
+        } else {
+            f = 1.0f;
+            c = 6;
+            f2 = 0.0f;
+        }
+        float M2 = cn.M(108.0f) / 2.0f;
+        float width2 = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float[] fArr2 = new float[4];
+        float[] fArr3 = new float[4];
+        float[] fArr4 = new float[4];
+        System.arraycopy(fArr[indexOfChild], 0, fArr2, 0, 4);
+        if (indexOfChild != 0) {
+            if (indexOfChild != 1) {
+                i = 3;
+                if (indexOfChild != 2) {
+                    if (indexOfChild != 3) {
+                        if (indexOfChild != 4) {
+                            if (indexOfChild == 5) {
+                                fArr3[0] = f;
+                                fArr3[1] = 0.0f;
+                                fArr3[2] = 0.0f;
+                                fArr4[0] = 0.0f;
+                                fArr4[1] = -1.0f;
+                                fArr4[2] = 0.0f;
+                            }
+                        } else {
+                            fArr3[0] = -1.0f;
+                            fArr3[1] = 0.0f;
+                            fArr3[2] = 0.0f;
+                            fArr4[0] = 0.0f;
+                            fArr4[1] = -1.0f;
+                            fArr4[2] = 0.0f;
+                        }
+                    } else {
+                        fArr3[0] = f;
+                        fArr3[1] = 0.0f;
+                        fArr3[2] = 0.0f;
+                        fArr4[0] = 0.0f;
+                        fArr4[1] = 0.0f;
+                        fArr4[2] = -1.0f;
+                    }
+                } else {
+                    fArr3[0] = f;
+                    fArr3[1] = 0.0f;
+                    fArr3[2] = 0.0f;
+                    fArr4[0] = 0.0f;
+                    fArr4[1] = 0.0f;
+                    fArr4[2] = f;
+                }
+            } else {
+                i = 3;
+                fArr3[0] = 0.0f;
+                fArr3[1] = 0.0f;
+                fArr3[2] = -1.0f;
+                fArr4[0] = 0.0f;
+                fArr4[1] = -1.0f;
+                fArr4[2] = 0.0f;
+            }
+        } else {
+            i = 3;
+            fArr3[0] = 0.0f;
+            fArr3[1] = 0.0f;
+            fArr3[2] = f;
+            fArr4[0] = 0.0f;
+            fArr4[1] = -1.0f;
+            fArr4[2] = 0.0f;
+        }
+        fArr3[i] = 0.0f;
+        fArr4[i] = 0.0f;
+        float f9 = this.H[indexOfChild];
+        if (f9 != 0.0f) {
+            double radians = (float) Math.toRadians(f9);
+            float cos = (float) Math.cos(radians);
+            float sin = (float) Math.sin(radians);
+            float f10 = fArr3[0];
+            float f11 = fArr4[0];
+            float f12 = fArr3[1];
+            float f13 = fArr4[1];
+            float f14 = fArr3[2];
+            float f15 = fArr4[2];
+            fArr3[0] = (f11 * sin) + (f10 * cos);
+            fArr3[1] = (f13 * sin) + (f12 * cos);
+            fArr3[2] = (f15 * sin) + (f14 * cos);
+            fArr4[0] = (f11 * cos) + ((-f10) * sin);
+            fArr4[1] = (f13 * cos) + ((-f12) * sin);
+            fArr4[2] = (f15 * cos) + ((-f14) * sin);
+            i2 = 4;
+        } else {
+            i2 = 4;
+        }
+        float[] fArr5 = new float[i2];
+        float[] fArr6 = new float[i2];
+        float[] fArr7 = new float[i2];
+        android.opengl.Matrix.multiplyMV(fArr5, 0, this.c, 0, fArr2, 0);
+        float[] fArr8 = fArr5;
+        android.opengl.Matrix.multiplyMV(fArr6, 0, this.c, 0, fArr3, 0);
+        float[] fArr9 = fArr6;
+        android.opengl.Matrix.multiplyMV(fArr7, 0, this.c, 0, fArr4, 0);
+        float f16 = 64.0f * M2;
+        int i3 = 2;
+        int i4 = 1;
+        float[][] fArr10 = (float[][]) Array.newInstance(Float.TYPE, 4, i);
+        int i5 = 0;
+        for (int i6 = 4; i5 < i6; i6 = 4) {
+            if (i5 != i4 && i5 != i3) {
+                f3 = -1.0f;
+            } else {
+                f3 = f;
+            }
+            if (i5 != 0 && i5 != i4) {
+                f4 = -1.0f;
+            } else {
+                f4 = f;
+            }
+            float[] fArr11 = fArr10[i5];
+            float[] fArr12 = fArr8;
+            float[] fArr13 = fArr9;
+            fArr11[0] = bxb.A(fArr7[0], f4, (fArr9[0] * f3) + fArr8[0], M2);
+            fArr11[1] = bxb.A(fArr7[1], f4, (fArr13[1] * f3) + fArr12[1], M2);
+            fArr11[2] = bxb.A(fArr7[2], f4, (fArr13[2] * f3) + fArr12[2], M2);
+            i5++;
+            fArr9 = fArr13;
+            fArr8 = fArr12;
+            i3 = 2;
+            i4 = 1;
+        }
+        int i7 = i3;
+        float[] fArr14 = new float[8];
+        int i8 = 0;
+        while (i8 < 4) {
+            float[] fArr15 = fArr10[i8];
+            float f17 = f16 / (f16 - fArr15[i7]);
+            int i9 = i8 << 1;
+            fArr14[i9] = (fArr15[0] * f17) + width2;
+            fArr14[i9 + 1] = (fArr15[1] * f17) + height;
+            i8++;
+            i7 = 2;
+        }
+        float f18 = (width2 - width) - f2;
+        float f19 = (height - width) - f2;
+        float f20 = width2 + width + f2;
+        float f21 = height + width + f2;
+        float[] fArr16 = new float[8];
+        fArr16[0] = f18;
+        fArr16[1] = f19;
+        fArr16[2] = f20;
+        fArr16[i] = f19;
+        fArr16[4] = f20;
+        fArr16[5] = f21;
+        fArr16[c] = f18;
+        fArr16[7] = f21;
+        if (z && rectF != null) {
+            float f22 = rectF.left;
+            float f23 = rectF.top;
+            float f24 = rectF.right;
+            float f25 = rectF.bottom;
+            float[] fArr17 = new float[8];
+            fArr17[0] = f22;
+            fArr17[1] = f23;
+            fArr17[2] = f24;
+            fArr17[i] = f23;
+            fArr17[4] = f24;
+            fArr17[5] = f25;
+            fArr17[c] = f22;
+            fArr17[7] = f25;
+            cn.c2(fArr17, fArr14, this.I, fArr14);
+        }
+        Matrix matrix = this.b;
+        matrix.reset();
+        matrix.setPolyToPoly(fArr16, 0, fArr14, 0, 4);
+        canvas.save();
+        canvas.concat(matrix);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    public final void f(int i, FrameLayout frameLayout) {
+        if (i == -1) {
+            i = 5;
+        }
+        cn.F2(frameLayout);
+        int childCount = getChildCount();
+        addView(frameLayout, eff.e(64, 64, 17));
+        this.w.add(Integer.valueOf(i));
+        this.x.put(Integer.valueOf(childCount), Integer.valueOf(i));
+    }
+
+    @Override
+    public final int getChildDrawingOrder(int i, int i2) {
+        if (i2 < 6) {
+            Integer[] numArr = this.s;
+            if (i2 < numArr.length) {
+                return numArr[i2].intValue();
+            }
+        }
+        return i2;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        cn.h3(this.M, 16L);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        cn.r(this.M);
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class p31 extends v31 {
+public final class p31 extends t31 {
     @Override
     public final float a() {
         return 1.0f;
@@ -12,7 +12,7 @@ public final class p31 extends v31 {
 
     @Override
     public final int d() {
-        return 2131624147;
+        return 2131624148;
     }
 
     @Override
@@ -29,8 +29,8 @@ public final class p31 extends v31 {
                 }
                 return "brush";
             }
-            return "compositeWithMaskBlurer";
+            return "compositeWithMaskEraser";
         }
-        return "blitWithMaskBlurer";
+        return "blitWithMaskEraser";
     }
 }

@@ -26,11 +26,11 @@ public final class d extends AnimatorListenerAdapter {
             if (syVar != null) {
                 syVar.z();
             }
-            Object n = rl4.n(1, oVar.h0);
+            Object n = pl4.n(1, oVar.h0);
             oVar.T0.Q(oVar.y0[0].b);
-            m6c m6cVar = oVar.T0;
-            m6cVar.z0 = oVar.y0[0].d;
-            m6cVar.e(true);
+            f5c f5cVar = oVar.T0;
+            f5cVar.z0 = oVar.y0[0].d;
+            f5cVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.y0[1].a();
@@ -39,7 +39,7 @@ public final class d extends AnimatorListenerAdapter {
                 ((yx) n).a();
             }
             if (n instanceof TLRPC.WebPage) {
-                sld.o((TLRPC.WebPage) n);
+                jkd.o((TLRPC.WebPage) n);
             }
         } else if (syVar != null) {
             syVar.release();

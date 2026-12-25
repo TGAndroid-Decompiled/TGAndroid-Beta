@@ -71,7 +71,7 @@ public class VideoFrameDrawer {
                 glDrawer.drawRgb(textureBuffer.getTextureId(), convertMatrixFromAndroidGraphicsMatrix, i, i2, i3, i4, i5, i6);
                 return;
             } else {
-                jr4.h("Unknown texture type.");
+                hr4.g("Unknown texture type.");
                 return;
             }
         }

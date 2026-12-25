@@ -3,6 +3,6 @@ public class TextStyleMappingNotFoundException extends JMathTeXException {
     private static final long serialVersionUID = 4887043712790844966L;
 
     public TextStyleMappingNotFoundException(String str) {
-        super(yz6.m("No mapping found for the text style '", str, "'! Insert a <TextStyleMapping>-element in 'DefaultTeXFont.xml'."));
+        super(jz6.n("No mapping found for the text style '", str, "'! Insert a <TextStyleMapping>-element in 'DefaultTeXFont.xml'."));
     }
 }

@@ -1,27 +1,19 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class w86 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final k5 b;
-    public final int c;
+import android.content.Context;
+public final class w86 extends un9 {
+    public final a96 i3;
 
-    public w86(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    public w86(a96 a96Var, Context context) {
+        super(context, null);
+        this.i3 = a96Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
+    public final void requestLayout() {
+        if (this.i3.s1) {
+            return;
         }
+        super.requestLayout();
     }
 }

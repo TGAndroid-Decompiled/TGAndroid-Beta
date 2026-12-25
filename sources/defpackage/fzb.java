@@ -1,43 +1,39 @@
 package defpackage;
+public final class fzb {
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class fzb extends uo9 {
-    public boolean i3;
-    public boolean j3;
-    public final izb k3;
-
-    public fzb(izb izbVar, Context context) {
-        super(context, null);
-        this.k3 = izbVar;
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        n13 previewDelegate;
-        p13 e = p13.e();
-        izb izbVar = this.k3;
-        fzb fzbVar = izbVar.e;
-        previewDelegate = izbVar.getPreviewDelegate();
-        boolean h = e.h(motionEvent, fzbVar, previewDelegate, this.r2);
-        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
-            return false;
-        }
-        return true;
+    public final float a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fzb.a():float");
     }
 
-    @Override
-    public final void q0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.i3 == canScrollHorizontally && this.j3 == canScrollHorizontally2) {
-            return;
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
         }
-        gsb gsbVar = this.k3.d;
-        if (gsbVar != null) {
-            gsbVar.invalidate();
+        if (i == i2) {
+            return (char) 0;
         }
-        this.i3 = canScrollHorizontally;
-        this.j3 = canScrollHorizontally2;
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
+                this.a = b();
+            } else {
+                return;
+            }
+        }
     }
 }

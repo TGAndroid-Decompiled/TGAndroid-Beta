@@ -1,103 +1,35 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stories;
-public final class opb extends mpb {
-    public final ArrayList C;
+public final class opb extends FrameLayout {
+    public jm8 a;
+    public long b;
+    public ArrayList c;
+    public boolean d;
+    public final dvb e;
 
-    public opb(int i, ArrayList arrayList) {
-        super(i, 0L, 3, -1, null);
-        this.C = new ArrayList();
-        F(arrayList);
+    public opb(dvb dvbVar, Context context) {
+        super(context);
+        this.e = dvbVar;
     }
 
-    public final void F(ArrayList arrayList) {
-        int i;
-        ArrayList arrayList2 = this.i;
-        arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            int size = arrayList.size();
-            i = this.c;
-            if (i2 >= size) {
-                break;
-            }
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
-            if (storyItem != null) {
-                storyItem.messageId = arrayList2.size();
-                fi7 fi7Var = new fi7(i, storyItem);
-                fi7Var.s0(false);
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(Integer.valueOf(arrayList2.size()));
-                this.C.add(arrayList3);
-                arrayList2.add(fi7Var);
-                i3++;
-            }
-            i2++;
-        }
-        if (i3 > 0) {
-            j38.f(i).k(j38.G5, this);
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            invalidate();
+            this.a.setIsVisible(z);
+            this.e.A();
         }
     }
 
     @Override
-    public final fi7 f(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.i;
-            if (i < arrayList.size()) {
-                return (fi7) arrayList.get(i);
-            }
-            return null;
+    public final void dispatchDraw(Canvas canvas) {
+        if (!this.d) {
+            return;
         }
-        return null;
-    }
-
-    @Override
-    public final int g() {
-        return this.i.size();
-    }
-
-    @Override
-    public final ArrayList h() {
-        return new ArrayList(this.C);
-    }
-
-    @Override
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final boolean q(int i, List list, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void x() {
+        super.dispatchDraw(canvas);
     }
 }

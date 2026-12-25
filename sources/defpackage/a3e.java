@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface a3e extends IInterface {
+public final class a3e extends pqd implements hx5 {
 }

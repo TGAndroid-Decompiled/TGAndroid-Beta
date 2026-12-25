@@ -1,38 +1,48 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class s8d implements RequestDelegate {
+import android.animation.ValueAnimator;
+public final class s8d implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final VoIPService b;
-    public final long c;
-    public final HashSet d;
-    public final AtomicInteger e;
-    public final int f;
-    public final String g;
+    public final u8d b;
 
-    public s8d(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+    public s8d(u8d u8dVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = j;
-        this.d = hashSet;
-        this.e = atomicInteger;
-        this.f = i;
-        this.g = str;
+        this.b = u8dVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u8d u8dVar = this.b;
+        switch (b) {
             case 0:
-                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                u8dVar.getClass();
+                u8dVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
+                u8dVar.a0.c();
+                return;
+            case 1:
+                u8dVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u8dVar.invalidate();
+                u8dVar.a0.c();
+                return;
+            case 2:
+                u8dVar.getClass();
+                u8dVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
+                u8dVar.a0.c();
+                return;
+            case 3:
+                u8dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
+                return;
+            case 4:
+                u8dVar.J = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
                 return;
             default:
-                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                u8dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
                 return;
         }
     }

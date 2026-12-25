@@ -1,26 +1,20 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.widget.TextView;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
-public final class kj5 extends u40 {
-    public final LaunchActivity H;
-    public final yl5 I;
+public final class kj5 extends UndoView {
+    public final ul5 n0;
 
-    public kj5(yl5 yl5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
+    public kj5(ul5 ul5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.I = yl5Var;
-        this.H = launchActivity2;
+        this.n0 = ul5Var;
     }
 
     @Override
-    public final TextView a() {
-        TextView textView = new TextView(this.H);
-        rl4.w(textView, l8c.Qg, null, 1, 20.0f);
-        textView.setGravity(51);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new yk3(this, textView, (byte) 26));
-        return textView;
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        if (this.n0.s2 != null) {
+            return;
+        }
+        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

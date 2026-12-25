@@ -1,26 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class br0 implements kyc {
-    public final byte a;
-    public final kr0 b;
+import android.content.Context;
+public final class br0 extends sw6 {
+    public final byte n;
 
-    public br0(kr0 kr0Var, byte b) {
-        this.a = b;
-        this.b = kr0Var;
+    public br0(Context context, z6c z6cVar, byte b) {
+        super(context, z6cVar);
+        this.n = b;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        kr0 kr0Var = this.b;
-        switch (b) {
+    public final int getFullHeight() {
+        switch (this.n) {
             case 0:
-                kr0Var.Y = (ak1) obj;
-                return;
+                return cn.M(50.0f);
             default:
-                cn.g3(new a30(kr0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 17));
-                return;
+                return cn.M(50.0f);
         }
     }
 }

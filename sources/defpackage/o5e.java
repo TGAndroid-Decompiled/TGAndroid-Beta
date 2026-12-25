@@ -1,18 +1,37 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class o5e implements vv9 {
-    public final byte a;
-    public final Status b;
+import java.util.Iterator;
+public final class o5e extends g2e {
+    public final transient u5e h;
+    public final transient r5e n;
 
-    public o5e(Status status, byte b) {
-        this.a = b;
-        this.b = status;
+    public o5e(u5e u5eVar, r5e r5eVar) {
+        super((byte) 0);
+        this.h = u5eVar;
+        this.n = r5eVar;
     }
 
     @Override
-    public final Status a() {
-        byte b = this.a;
-        return this.b;
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

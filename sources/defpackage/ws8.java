@@ -1,81 +1,267 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
-public final class ws8 extends VideoPlayerRewinder {
-    public final PhotoViewer a;
-
-    public ws8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
-        this.a = photoViewer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public class ws8 implements ct8 {
+    @Override
+    public CharSequence B(int i) {
+        return null;
     }
 
     @Override
-    public final void onRewindCanceled() {
-        su4 su4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.i1(obtain);
-        photoViewer.D1.d(false);
-        lv8 lv8Var = photoViewer.Z8;
-        if (lv8Var != null && (su4Var = lv8Var.e) != null) {
-            su4Var.J.d(false);
-        }
+    public int D(int i, bzc bzcVar) {
+        return -1;
     }
 
     @Override
-    public final void onRewindStart(boolean z) {
-        su4 su4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.D1.c(false);
-        boolean z2 = !z;
-        photoViewer.D1.b(z2);
-        photoViewer.D1.d(true);
-        photoViewer.i0.invalidate();
-        lv8 lv8Var = photoViewer.Z8;
-        if (lv8Var != null && (su4Var = lv8Var.e) != null) {
-            t0d t0dVar = su4Var.J;
-            t0dVar.c(false);
-            t0dVar.b(z2);
-            t0dVar.d(true);
-            dd ddVar = su4Var.r;
-            if (ddVar != null) {
-                ddVar.invalidate();
-            }
-            lu4 lu4Var = su4Var.p;
-            if (lu4Var != null) {
-                lu4Var.invalidate();
-            }
-        }
+    public int G() {
+        return 0;
     }
 
     @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        su4 su4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.D1.e(Math.abs(j));
-        if (z) {
-            photoViewer.t3.h(false, f);
-            photoViewer.u3.invalidate();
-        }
-        lv8 lv8Var = photoViewer.Z8;
-        if (lv8Var != null && (su4Var = lv8Var.e) != null) {
-            su4Var.J.e(0L);
-            if (z) {
-                su4Var.M = f;
-                dd ddVar = su4Var.r;
-                if (ddVar != null) {
-                    ddVar.invalidate();
-                }
-                lu4 lu4Var = su4Var.p;
-                if (lu4Var != null) {
-                    lu4Var.invalidate();
-                }
-            }
-        }
+    public boolean H() {
+        return true;
+    }
+
+    @Override
+    public boolean J() {
+        return false;
+    }
+
+    @Override
+    public boolean K() {
+        return this instanceof uv1;
+    }
+
+    @Override
+    public dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override
+    public boolean N() {
+        return true;
+    }
+
+    @Override
+    public boolean O() {
+        return false;
+    }
+
+    @Override
+    public boolean P() {
+        return false;
+    }
+
+    @Override
+    public boolean Q() {
+        return this instanceof zmb;
+    }
+
+    @Override
+    public int R(Object obj) {
+        return -1;
+    }
+
+    @Override
+    public int S(int i) {
+        return -1;
+    }
+
+    @Override
+    public boolean T() {
+        return !(this instanceof pv1);
+    }
+
+    @Override
+    public final boolean U() {
+        return !(this instanceof rv1);
+    }
+
+    @Override
+    public qh7 V() {
+        return null;
+    }
+
+    @Override
+    public long a() {
+        return 0L;
+    }
+
+    @Override
+    public boolean a0() {
+        return false;
+    }
+
+    @Override
+    public boolean b() {
+        return false;
+    }
+
+    @Override
+    public String c0() {
+        return null;
+    }
+
+    @Override
+    public ArrayList d() {
+        return null;
+    }
+
+    @Override
+    public CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override
+    public boolean h() {
+        return !(this instanceof pv1);
+    }
+
+    @Override
+    public boolean i() {
+        return false;
+    }
+
+    @Override
+    public vz5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public boolean l() {
+        return false;
+    }
+
+    @Override
+    public boolean o() {
+        return false;
+    }
+
+    @Override
+    public boolean p() {
+        return false;
+    }
+
+    @Override
+    public boolean q() {
+        return false;
+    }
+
+    @Override
+    public boolean s() {
+        return !(this instanceof ed2);
+    }
+
+    @Override
+    public boolean t() {
+        return !(this instanceof y82);
+    }
+
+    @Override
+    public HashMap u() {
+        return null;
+    }
+
+    @Override
+    public boolean v() {
+        return false;
+    }
+
+    @Override
+    public boolean w(int i) {
+        return false;
+    }
+
+    @Override
+    public int x() {
+        return -1;
+    }
+
+    @Override
+    public boolean y() {
+        return !(this instanceof p32);
+    }
+
+    @Override
+    public boolean z() {
+        return false;
+    }
+
+    @Override
+    public void C() {
+    }
+
+    @Override
+    public void F() {
+    }
+
+    @Override
+    public void I() {
+    }
+
+    @Override
+    public void W() {
+    }
+
+    @Override
+    public void e() {
+    }
+
+    @Override
+    public void j() {
+    }
+
+    @Override
+    public void m() {
+    }
+
+    @Override
+    public void n() {
+    }
+
+    @Override
+    public void r() {
+    }
+
+    @Override
+    public void A(int i) {
+    }
+
+    @Override
+    public void E(boolean z) {
+    }
+
+    @Override
+    public void X(int i) {
+    }
+
+    @Override
+    public void Y(wx1 wx1Var) {
+    }
+
+    @Override
+    public void Z(int i) {
+    }
+
+    @Override
+    public void b0(int i) {
+    }
+
+    @Override
+    public void c(bzc bzcVar) {
+    }
+
+    @Override
+    public void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public void g(String str, String str2, boolean z) {
+    }
+
+    @Override
+    public void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
     }
 }

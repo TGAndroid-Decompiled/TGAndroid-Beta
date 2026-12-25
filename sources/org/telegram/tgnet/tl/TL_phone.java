@@ -138,7 +138,7 @@ public class TL_phone {
             this.g_a_or_b = inputSerializedData.readByteArray(z);
             this.key_fingerprint = inputSerializedData.readInt64(z);
             this.protocol = PhoneCallProtocol.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.connections = Vector.deserialize(inputSerializedData, new x1c((byte) 12), z);
+            this.connections = Vector.deserialize(inputSerializedData, new r0c((byte) 10), z);
             this.start_date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 128)) {
                 this.custom_parameters = TLRPC.TL_dataJSON.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -366,7 +366,7 @@ public class TL_phone {
             this.g_a_or_b = inputSerializedData.readByteArray(z);
             this.key_fingerprint = inputSerializedData.readInt64(z);
             this.protocol = PhoneCallProtocol.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.connections = Vector.deserialize(inputSerializedData, new x1c((byte) 12), z);
+            this.connections = Vector.deserialize(inputSerializedData, new r0c((byte) 10), z);
             this.start_date = inputSerializedData.readInt32(z);
         }
 
@@ -409,7 +409,7 @@ public class TL_phone {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.phone_call = PhoneCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override
@@ -467,10 +467,10 @@ public class TL_phone {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.call = TLRPC.GroupCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.participants = Vector.deserialize(inputSerializedData, new x1c((byte) 13), z);
+            this.participants = Vector.deserialize(inputSerializedData, new r0c((byte) 11), z);
             this.participants_next_offset = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override
@@ -553,9 +553,9 @@ public class TL_phone {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.total_stars = inputSerializedData.readInt64(z);
-            this.top_donors = Vector.deserialize(inputSerializedData, new x1c((byte) 14), z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.top_donors = Vector.deserialize(inputSerializedData, new r0c((byte) 12), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override
@@ -584,7 +584,7 @@ public class TL_phone {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.channels = Vector.deserialize(inputSerializedData, new x1c((byte) 15), z);
+            this.channels = Vector.deserialize(inputSerializedData, new r0c((byte) 13), z);
         }
 
         @Override
@@ -645,10 +645,10 @@ public class TL_phone {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.participants = Vector.deserialize(inputSerializedData, new x1c((byte) 13), z);
+            this.participants = Vector.deserialize(inputSerializedData, new r0c((byte) 11), z);
             this.next_offset = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
             this.version = inputSerializedData.readInt32(z);
         }
 
@@ -682,9 +682,9 @@ public class TL_phone {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.peers = Vector.deserialize(inputSerializedData, new oc7((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.peers = Vector.deserialize(inputSerializedData, new zb7((byte) 26), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override

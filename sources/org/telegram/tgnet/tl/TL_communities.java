@@ -110,8 +110,8 @@ public class TL_communities {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.creator_chat_ids = Vector.deserializeLong(inputSerializedData, z);
             this.joined_chat_ids = Vector.deserializeLong(inputSerializedData, z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override
@@ -147,12 +147,12 @@ public class TL_communities {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.total_count = inputSerializedData.readInt32(z);
-            this.requests = Vector.deserialize(inputSerializedData, new w1c((byte) 22), z);
+            this.requests = Vector.deserialize(inputSerializedData, new q0c((byte) 22), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override

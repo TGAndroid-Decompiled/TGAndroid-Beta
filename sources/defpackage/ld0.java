@@ -12,11 +12,11 @@ public final class ld0 {
                 this.a = z;
                 return;
             } else {
-                uod.j("Null osCodeName");
+                pod.j("Null osCodeName");
                 throw null;
             }
         }
-        uod.j("Null osRelease");
+        pod.j("Null osRelease");
         throw null;
     }
 

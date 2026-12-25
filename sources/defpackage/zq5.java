@@ -1,26 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zq5 extends c4 {
-    public static final Parcelable.Creator<zq5> CREATOR = new z8e((byte) 3);
-    public final String a;
-    public final byte[] b;
-    public final int c;
+import android.animation.ValueAnimator;
+public final class zq5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final br5 b;
 
-    public zq5(int i, String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
+    public zq5(br5 br5Var, byte b) {
+        this.a = b;
+        this.b = br5Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.c(parcel, 3, this.b);
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        umf.s(parcel, r);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        ey1 ey1Var;
+        ew ewVar;
+        byte b = this.a;
+        br5 br5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                br5Var.x = floatValue;
+                br5Var.e.setTranslationY(floatValue * cn.M(48.0f));
+                br5Var.e.setPadding(0, 0, 0, (int) (br5Var.x * cn.M(48.0f)));
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                br5Var.I = floatValue2;
+                br5Var.n.setScaleX(cn.V1(0.95f, 1.0f, floatValue2));
+                br5Var.n.setScaleY(cn.V1(0.95f, 1.0f, br5Var.I));
+                fu1 fu1Var = br5Var.f;
+                if (fu1Var != null && (ey1Var = fu1Var.a) != null && (ewVar = ey1Var.e4) != null) {
+                    ewVar.setScaleX(cn.V1(1.0f, 0.95f, br5Var.I));
+                    br5Var.f.a.e4.setScaleY(cn.V1(1.0f, 0.95f, br5Var.I));
+                }
+                br5Var.h.setAlpha(br5Var.I);
+                return;
+        }
     }
 }

@@ -1,20 +1,13 @@
 package defpackage;
-public final class zg4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final byte e;
 
-    public zg4(int i, int i2, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = str;
-        this.d = str2;
-        this.e = i2;
-    }
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class zg4 extends hj0 {
+    public final ArrayList d;
+    public final Bitmap e;
+    public final boolean f;
 
-    public zg4(int i) {
-        this.a = i;
+    public zg4(int r22, defpackage.z6c r23, android.content.Context r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zg4.<init>(int, z6c, android.content.Context):void");
     }
 }

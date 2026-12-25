@@ -1,27 +1,32 @@
 package defpackage;
-public final class k7a {
-    public int e;
-    public final float[] a = new float[4];
-    public final j7a[] b = {new j7a(), new j7a()};
-    public final int[] c = new int[3];
-    public final float[] d = new float[3];
-    public final float[] f = new float[4];
-    public final float[] g = new float[4];
-    public final float[] h = new float[1];
-    public final float[] i = new float[2];
-    public final float[] j = new float[3];
-    public final float[] k = new float[3];
-    public final float[] l = new float[3];
 
-    public final void a(float f, int i) {
-        int i2;
-        if (f > 0.0f) {
-            j7a j7aVar = this.b[i];
-            if (j7aVar.g > 0.0f && j7aVar.c > j7aVar.a && j7aVar.d > j7aVar.b && (i2 = this.e) < 3) {
-                this.c[i2] = i;
-                this.d[i2] = Math.min(1.0f, f);
-                this.e++;
-            }
+import android.view.Surface;
+public final class k7a implements r8a {
+    public final l7a a;
+    public final r8a b;
+
+    public k7a(l7a l7aVar, r8a r8aVar) {
+        this.a = l7aVar;
+        this.b = r8aVar;
+    }
+
+    @Override
+    public final void a(int i, int i2) {
+        if (this.a.Z != i || this.a.a0 != i2) {
+            this.a.Z = i;
+            this.a.a0 = i2;
+            cn.g3(new ov9(this, (byte) 16));
         }
+        this.b.a(i, i2);
+    }
+
+    @Override
+    public final boolean b() {
+        return this.b.b();
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.b.getSurface();
     }
 }

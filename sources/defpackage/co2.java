@@ -1,93 +1,128 @@
 package defpackage;
-public final class co2 extends vx4 {
-    public final long f;
-    public final long g;
-    public final long h;
-    public final boolean i;
 
-    public co2(wcc wccVar, long j, long j2, boolean z) {
-        super(wccVar);
-        long max;
-        int i = (j2 > Long.MIN_VALUE ? 1 : (j2 == Long.MIN_VALUE ? 0 : -1));
-        if (i != 0 && j2 < j) {
-            throw new do2(j, 2, j2);
-        }
-        boolean z2 = false;
-        if (wccVar.h() == 1) {
-            vcc m = wccVar.m(0, new vcc(), 0L);
-            long max2 = Math.max(0L, j);
-            if (!z && !m.j && max2 != 0 && !m.g) {
-                throw new do2(1);
-            }
-            if (i == 0) {
-                max = m.l;
-            } else {
-                max = Math.max(0L, j2);
-            }
-            long j3 = m.l;
-            int i2 = (j3 > (-9223372036854775807L) ? 1 : (j3 == (-9223372036854775807L) ? 0 : -1));
-            if (i2 != 0) {
-                max = max > j3 ? j3 : max;
-                if (max2 > max) {
-                    max2 = max;
-                }
-            }
-            this.f = max2;
-            this.g = max;
-            int i3 = (max > (-9223372036854775807L) ? 1 : (max == (-9223372036854775807L) ? 0 : -1));
-            this.h = i3 != 0 ? max - max2 : -9223372036854775807L;
-            if (m.h && (i3 == 0 || (i2 != 0 && max == j3))) {
-                z2 = true;
-            }
-            this.i = z2;
+import java.util.ArrayList;
+public final class co2 extends dqd {
+    public final boolean l;
+    public final ArrayList m;
+    public final kbc n;
+    public s57 o;
+    public ao2 p;
+    public bo2 q;
+    public long r;
+    public long s;
+
+    public co2(ba4 ba4Var) {
+        super((nj0) ba4Var.d);
+        this.o = new s57((r57) ba4Var.e);
+        this.l = ba4Var.b;
+        this.m = new ArrayList();
+        this.n = new kbc();
+    }
+
+    @Override
+    public final void A(lbc lbcVar) {
+        if (this.q != null) {
             return;
         }
-        throw new do2(0);
+        C(lbcVar);
+    }
+
+    public final void C(defpackage.lbc r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.co2.C(lbc):void");
     }
 
     @Override
-    public final tcc f(int i, tcc tccVar, boolean z) {
-        this.e.f(0, tccVar, z);
-        long j = tccVar.e - this.f;
-        long j2 = this.h;
-        long j3 = -9223372036854775807L;
-        if (j2 != -9223372036854775807L) {
-            j3 = j2 - j;
-        }
-        Object obj = tccVar.a;
-        Object obj2 = tccVar.b;
-        ha haVar = ha.c;
-        tccVar.h(obj, obj2, 0, j3, j, tccVar.f);
-        return tccVar;
-    }
-
-    @Override
-    public final vcc m(int i, vcc vccVar, long j) {
-        this.e.m(0, vccVar, 0L);
-        long j2 = vccVar.o;
-        long j3 = this.f;
-        vccVar.o = j2 + j3;
-        vccVar.l = this.h;
-        vccVar.h = this.i;
-        long j4 = vccVar.k;
-        if (j4 != -9223372036854775807L) {
-            long max = Math.max(j4, j3);
-            vccVar.k = max;
-            long j5 = this.g;
-            if (j5 != -9223372036854775807L) {
-                max = Math.min(max, j5);
+    public final boolean a(d67 d67Var) {
+        nj0 nj0Var = this.k;
+        if (nj0Var.a(d67Var)) {
+            if (!this.l && !nj0Var.i().e.equals(d67Var.e)) {
+                return false;
             }
-            vccVar.k = max - j3;
+            return true;
         }
-        long n0 = ayc.n0(j3);
-        long j6 = vccVar.d;
-        if (j6 != -9223372036854775807L) {
-            vccVar.d = j6 + n0;
+        return false;
+    }
+
+    @Override
+    public final u67 c(qc7 qc7Var, z63 z63Var, long j) {
+        zn2 zn2Var = new zn2(this.k.c(qc7Var, z63Var, j), !this.o.g, this.r, this.s, this.l);
+        this.m.add(zn2Var);
+        return zn2Var;
+    }
+
+    @Override
+    public final void k() {
+        bo2 bo2Var = this.q;
+        if (bo2Var == null) {
+            super.k();
+            return;
         }
-        long j7 = vccVar.e;
-        if (j7 != -9223372036854775807L) {
-            vccVar.e = j7 + n0;
+        throw bo2Var;
+    }
+
+    @Override
+    public final void o(u67 u67Var) {
+        ArrayList arrayList = this.m;
+        tjf.q(arrayList.remove(u67Var));
+        this.k.o(((zn2) u67Var).a);
+        if (arrayList.isEmpty() && !this.o.e) {
+            ao2 ao2Var = this.p;
+            ao2Var.getClass();
+            C(ao2Var.e);
         }
-        return vccVar;
+    }
+
+    @Override
+    public final void q() {
+        super.q();
+        this.q = null;
+        this.p = null;
+    }
+
+    @Override
+    public final void t(d67 d67Var) {
+        ao2 ao2Var;
+        ao2 ao2Var2;
+        long j;
+        boolean z = this.l;
+        if (z) {
+            s57 s57Var = this.o;
+            this.o = d67Var.e;
+            if (this.p != null) {
+                ArrayList arrayList = this.m;
+                if (!arrayList.isEmpty() && (ao2Var2 = this.p) != null && !this.o.e) {
+                    long j2 = 0;
+                    long j3 = ao2Var2.e.m(0, this.n, 0L).k;
+                    if (s57Var.f) {
+                        j = -j3;
+                    } else {
+                        j = 0;
+                    }
+                    s57 s57Var2 = this.o;
+                    if (s57Var2.f) {
+                        j2 = j3;
+                    }
+                    long j4 = this.r;
+                    long j5 = s57Var2.b;
+                    long j6 = (((j + j2) + j5) - s57Var.b) + j4;
+                    this.r = j6;
+                    long j7 = s57Var2.d;
+                    long j8 = Long.MIN_VALUE;
+                    if (j7 != Long.MIN_VALUE) {
+                        j8 = (j6 + j7) - j5;
+                    }
+                    this.s = j8;
+                    int size = arrayList.size();
+                    for (int i = 0; i < size; i++) {
+                        ((zn2) arrayList.get(i)).c(this.r, this.s);
+                    }
+                }
+            }
+        }
+        ao2 ao2Var3 = this.p;
+        super.t(d67Var);
+        if (z && (ao2Var = this.p) != null && ao2Var == ao2Var3) {
+            C(ao2Var.e);
+        }
     }
 }

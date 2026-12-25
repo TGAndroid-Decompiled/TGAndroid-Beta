@@ -1,95 +1,210 @@
 package defpackage;
 
-import java.util.List;
-public final class zo0 implements tf4 {
+import android.content.SharedPreferences;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class zo0 implements cxc {
     public final byte a;
-    public final x5b b;
+
+    public zo0(yk1 yk1Var) {
+        this.a = (byte) 3;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        qh7 messageObject;
+        qh7 messageObject2;
+        int i;
+        switch (this.a) {
+            case 0:
+                View view = (View) obj;
+                if (view instanceof fb) {
+                    ((fb) view).setChecked(false);
+                    return;
+                }
+                return;
+            case 1:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                return;
+            case 2:
+                Boolean bool = (Boolean) obj;
+                return;
+            case 3:
+                yk1.n1((View) obj);
+                return;
+            case 4:
+                View view2 = (View) obj;
+                if ((view2 instanceof dg2) && (messageObject = ((dg2) view2).getMessageObject()) != null) {
+                    messageObject.M1 = true;
+                    messageObject.H = true;
+                    return;
+                }
+                return;
+            case 5:
+                View view3 = (View) obj;
+                if ((view3 instanceof dg2) && (messageObject2 = ((dg2) view3).getMessageObject()) != null) {
+                    messageObject2.M1 = true;
+                    return;
+                }
+                return;
+            case 6:
+                View view4 = (View) obj;
+                if (view4 instanceof qh9) {
+                    ((qh9) view4).c.invalidate();
+                    return;
+                }
+                return;
+            case 7:
+                View view5 = (View) obj;
+                view5.setAlpha(1.0f);
+                view5.setTranslationX(0.0f);
+                view5.setTranslationY(0.0f);
+                return;
+            case 8:
+                ((View) obj).setTranslationY(0.0f);
+                return;
+            case 9:
+                ((bn3) ((View) obj)).invalidate();
+                return;
+            case 10:
+                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
+                return;
+            case 11:
+                View view6 = (View) obj;
+                if (view6 instanceof b01) {
+                    ((b01) view6).getTextView().invalidate();
+                    return;
+                } else {
+                    view6.invalidate();
+                    return;
+                }
+            case 12:
+                ((View) obj).invalidate();
+                return;
+            case 13:
+                ((nh5) obj).a();
+                return;
+            case 14:
+                ((nh5) obj).b();
+                return;
+            case 15:
+                ((Boolean) obj).getClass();
+                return;
+            case 16:
+                Integer num = (Integer) obj;
+                return;
+            case 17:
+                View view7 = (View) obj;
+                if (view7 instanceof ce7) {
+                    ce7 ce7Var = (ce7) view7;
+                    ce7Var.b.invalidate();
+                    ce7Var.c.invalidate();
+                    return;
+                } else if (view7 instanceof qh9) {
+                    ((qh9) view7).c.invalidate();
+                    return;
+                } else {
+                    view7.invalidate();
+                    return;
+                }
+            case 18:
+                Long l = (Long) obj;
+                if (l != null && l.longValue() != Long.MAX_VALUE) {
+                    e T = LaunchActivity.T();
+                    if (T != null) {
+                        T.presentFragment(ProfileActivity.m3(l.longValue()));
+                        return;
+                    }
+                    return;
+                }
+                cn.g3(new sy6((byte) 6));
+                return;
+            case 19:
+                SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return;
+            case 20:
+                SurfaceTexture surfaceTexture3 = (SurfaceTexture) obj;
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                if (surfaceTexture3 != null) {
+                    surfaceTexture3.release();
+                    return;
+                }
+                return;
+            case 21:
+                Boolean bool2 = (Boolean) obj;
+                RectF rectF = ProfileActivity.o7;
+                return;
+            case 22:
+                View view8 = (View) obj;
+                if (view8 instanceof qh9) {
+                    ((qh9) view8).d.a(false, true);
+                    return;
+                }
+                return;
+            case 23:
+                HashSet hashSet = (HashSet) obj;
+                String str = uo6.D0().B.f;
+                hashSet.addAll(ru9.j0());
+                SharedPreferences.Editor edit = cq7.g1().edit();
+                if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
+                    edit.remove("translate_button_restricted_languages");
+                } else {
+                    edit.putStringSet("translate_button_restricted_languages", hashSet);
+                }
+                edit.putInt("translate_button_restricted_languages_version", 2).apply();
+                ru9.s = false;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    try {
+                        cq7.w1(i2).o4.g();
+                    } catch (Exception unused) {
+                    }
+                }
+                return;
+            case 24:
+                v28 e = v28.e();
+                if (((Boolean) obj).booleanValue()) {
+                    i = 101;
+                } else {
+                    i = 102;
+                }
+                e.k(i, 4);
+                return;
+            case 25:
+                View view9 = (View) obj;
+                view9.setScaleX(1.0f);
+                view9.setScaleY(1.0f);
+                return;
+            case 26:
+                String str2 = (String) obj;
+                return;
+            case 27:
+                View view10 = (View) obj;
+                if (view10 instanceof nlb) {
+                    ((nlb) view10).a(true);
+                    return;
+                }
+                return;
+            default:
+                View view11 = (View) obj;
+                if (view11 instanceof nlb) {
+                    ((nlb) view11).c(true);
+                    return;
+                }
+                return;
+        }
+    }
 
     public zo0(byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new x5b(35152, 2, "image/png");
-                return;
-            default:
-                this.b = new x5b(16973, 2, "image/bmp");
-                return;
-        }
-    }
-
-    @Override
-    public final tf4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int b(uf4 uf4Var, w41 w41Var) {
-        byte b = this.a;
-        x5b x5bVar = this.b;
-        switch (b) {
-            case 0:
-                return x5bVar.b(uf4Var, w41Var);
-            default:
-                return x5bVar.b(uf4Var, w41Var);
-        }
-    }
-
-    @Override
-    public final boolean c(uf4 uf4Var) {
-        byte b = this.a;
-        x5b x5bVar = this.b;
-        switch (b) {
-            case 0:
-                return x5bVar.c(uf4Var);
-            default:
-                return x5bVar.c(uf4Var);
-        }
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        byte b = this.a;
-        x5b x5bVar = this.b;
-        switch (b) {
-            case 0:
-                x5bVar.d(j, j2);
-                return;
-            default:
-                x5bVar.d(j, j2);
-                return;
-        }
-    }
-
-    @Override
-    public final List e() {
-        byte b = this.a;
-        bw4 bw4Var = b16.b;
-        return zq9.e;
-    }
-
-    @Override
-    public final void f(vf4 vf4Var) {
-        byte b = this.a;
-        x5b x5bVar = this.b;
-        switch (b) {
-            case 0:
-                x5bVar.f(vf4Var);
-                return;
-            default:
-                x5bVar.f(vf4Var);
-                return;
-        }
-    }
-
-    @Override
-    public final void release() {
-        byte b = this.a;
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
     }
 }

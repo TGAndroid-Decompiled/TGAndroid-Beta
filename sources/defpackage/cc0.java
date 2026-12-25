@@ -1,5 +1,5 @@
 package defpackage;
-public final class cc0 extends u43 {
+public final class cc0 extends s43 {
     public final dc0 a;
     public final String b;
     public final String c;
@@ -14,8 +14,8 @@ public final class cc0 extends u43 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof u43) {
-                cc0 cc0Var = (cc0) ((u43) obj);
+            if (obj instanceof s43) {
+                cc0 cc0Var = (cc0) ((s43) obj);
                 if (this.a.equals(cc0Var.a) && this.b.equals(cc0Var.b) && this.c.equals(cc0Var.c) && this.d == cc0Var.d) {
                     return true;
                 }
@@ -39,6 +39,6 @@ public final class cc0 extends u43 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return yz6.p(sb, this.d, "}");
+        return jz6.q(sb, this.d, "}");
     }
 }

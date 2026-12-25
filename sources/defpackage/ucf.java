@@ -1,6 +1,18 @@
 package defpackage;
+
+import java.util.ArrayList;
 public abstract class ucf {
-    public static boolean a(defpackage.xg3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ucf.a(xg3, boolean):boolean");
+    public static final Object a(Object obj, Object obj2) {
+        if (obj == null) {
+            return obj2;
+        }
+        if (obj instanceof ArrayList) {
+            ((ArrayList) obj).add(obj2);
+            return obj;
+        }
+        ArrayList arrayList = new ArrayList(4);
+        arrayList.add(obj);
+        arrayList.add(obj2);
+        return arrayList;
     }
 }

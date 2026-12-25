@@ -1,39 +1,43 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
-public class ub4 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class ub4 {
+    public static final Pattern a = Pattern.compile("[\\\\&]");
+    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    public static final Pattern c;
+    public static final xr5 d;
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    static {
+        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
+        c = Pattern.compile("[ \t\r\n]+");
+        d = new Object();
     }
 
-    @Override
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog == null) {
-            setShowsDialog(false);
-            AlertDialog alertDialog2 = this.c;
-            if (alertDialog2 == null) {
-                Activity activity = getActivity();
-                zkf.h(activity);
-                AlertDialog create = new AlertDialog.Builder(activity).create();
-                this.c = create;
-                return create;
+    public static String a(String str) {
+        if (a.matcher(str).find()) {
+            Matcher matcher = b.matcher(str);
+            if (matcher.find()) {
+                StringBuilder sb = new StringBuilder(str.length() + 16);
+                int i = 0;
+                do {
+                    sb.append((CharSequence) str, i, matcher.start());
+                    String group = matcher.group();
+                    d.getClass();
+                    if (group.charAt(0) == '\\') {
+                        sb.append((CharSequence) group, 1, group.length());
+                    } else {
+                        sb.append(ku5.a(group));
+                    }
+                    i = matcher.end();
+                } while (matcher.find());
+                if (i != str.length()) {
+                    sb.append((CharSequence) str, i, str.length());
+                }
+                return sb.toString();
             }
-            return alertDialog2;
+            return str;
         }
-        return alertDialog;
+        return str;
     }
 }

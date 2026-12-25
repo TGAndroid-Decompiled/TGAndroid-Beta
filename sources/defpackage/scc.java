@@ -1,27 +1,27 @@
 package defpackage;
-public final class scc extends wcc {
-    @Override
-    public final int b(Object obj) {
-        return -1;
+public final class scc implements Runnable {
+    public final byte a;
+    public final adc b;
+
+    public scc(adc adcVar, byte b) {
+        this.a = b;
+        this.b = adcVar;
     }
 
     @Override
-    public final tcc f(int i, tcc tccVar, boolean z) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int h() {
-        return 0;
-    }
-
-    @Override
-    public final Object l(int i) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int o() {
-        return 0;
+    public final void run() {
+        byte b = this.a;
+        adc adcVar = this.b;
+        switch (b) {
+            case 0:
+                adcVar.b(false);
+                return;
+            case 1:
+                adcVar.c();
+                return;
+            default:
+                adcVar.b(false);
+                return;
+        }
     }
 }

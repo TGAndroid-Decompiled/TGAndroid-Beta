@@ -1,17 +1,50 @@
 package defpackage;
-public final class vef implements y68 {
-    public static final vef a = new Object();
+public final class vef implements jlf {
+    public static final vef b = new vef((byte) 0);
+    public final byte a;
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
+    public vef(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return sef.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final wnf zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!sef.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (wnf) sef.f(cls.asSubclass(sef.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

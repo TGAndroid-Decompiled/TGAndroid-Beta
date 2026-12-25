@@ -1,44 +1,29 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
-public final class hx8 implements Handler.Callback {
-    public final b73 a;
-    public final qb5 b;
-    public eb3 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = ayc.r(this);
-    public final st c = new st((byte) 1);
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class hx8 extends ax8 {
+    public final TLRPC.MessageMedia b;
 
-    public hx8(eb3 eb3Var, qb5 qb5Var, b73 b73Var) {
-        this.f = eb3Var;
-        this.b = qb5Var;
-        this.a = b73Var;
+    public hx8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.p0(cn.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
+            return;
+        }
+        int min = Math.min(2, (int) Math.ceil(cn.p));
+        int i = bkd.i;
+        imageReceiver.Z(tz5.p(bkd.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            fx8 fx8Var = (fx8) message.obj;
-            long j = fx8Var.a;
-            long j2 = fx8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            } else if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-            }
-        }
-        return true;
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(0.0f, 0.0f, i, i2);
+        imageReceiver.g(canvas);
     }
 }

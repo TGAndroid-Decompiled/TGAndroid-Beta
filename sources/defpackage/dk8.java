@@ -1,76 +1,110 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class dk8 implements kyc {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
-    public final long d;
-    public final Object e;
-    public final Object f;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RtcCertificatePem;
+import org.webrtc.SessionDescription;
+public final class dk8 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final PeerConnection b;
 
-    public dk8(dl8 dl8Var, kl klVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, bk8 bk8Var) {
-        this.e = dl8Var;
-        this.b = klVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.f = bk8Var;
+    public dk8(PeerConnection peerConnection, byte b) {
+        this.a = b;
+        this.b = peerConnection;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final Object call() {
+        PeerConnection.PeerConnectionState lambda$connectionState$43;
+        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
+        SessionDescription lambda$getRemoteDescription$1;
+        Long lambda$getNativePeerConnection$49;
+        List lambda$getSenders$21;
+        PeerConnection.SignalingState lambda$signalingState$41;
+        List lambda$getTransceivers$23;
+        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
+        List lambda$getReceivers$22;
+        SessionDescription lambda$getLocalDescription$0;
+        RtcCertificatePem lambda$getCertificate$2;
         byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        Object obj5 = this.e;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                ((dl8) obj5).O0((kl) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (bk8) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
-                return;
+                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
+                return lambda$connectionState$43;
             case 1:
-                yu9 yu9Var = (yu9) obj5;
-                kl klVar = (kl) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-                ((ef) obj2).dismiss();
-                if (tL_payments_paymentFormStarGift != null) {
-                    pdb pdbVar = new pdb(klVar, tL_payments_paymentFormStarGift);
-                    Context context = yu9Var.getContext();
-                    h8c h8cVar = yu9Var.K0;
-                    int i = yu9Var.a;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(tL_starGiftUnique.title);
-                    sb.append(" #");
-                    String k = yz6.k(tL_starGiftUnique.num, ',', sb);
-                    long j = this.d;
-                    new rdb(context, h8cVar, tL_starGiftUnique, pdbVar, i, j, k, true, new g55(yu9Var, tL_starGiftUnique, j, (byte) 5)).b();
-                    return;
-                }
+            case 2:
+            case 6:
+            case 7:
+            default:
+                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
+                return lambda$getCertificate$2;
+            case 3:
+                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
+                return lambda$iceConnectionState$42;
+            case 4:
+                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
+                return lambda$getRemoteDescription$1;
+            case 5:
+                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
+                return lambda$getNativePeerConnection$49;
+            case 8:
+                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
+                return lambda$getSenders$21;
+            case 9:
+                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
+                return lambda$signalingState$41;
+            case 10:
+                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
+                return lambda$getTransceivers$23;
+            case 11:
+                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
+                return lambda$iceGatheringState$44;
+            case 12:
+                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
+                return lambda$getReceivers$22;
+            case 13:
+                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
+                return lambda$getLocalDescription$0;
+        }
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 1:
+                peerConnection.lambda$stopRtcEventLog$40();
+                return;
+            case 6:
+                peerConnection.lambda$close$45();
                 return;
             default:
-                long longValue = ((Long) obj3).longValue();
-                long j2 = this.d;
-                ((meb) obj5).i1(j2, (TL_stars.starGiftDepositPayload) obj4, longValue, (l31) obj, (g85) obj2);
+                peerConnection.lambda$restartIce$9();
                 return;
         }
     }
 
-    public dk8(yu9 yu9Var, ef efVar, kl klVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        this.e = yu9Var;
-        this.f = efVar;
-        this.b = klVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 14:
+                peerConnection.lambda$dispose$46(j);
+                return;
+            default:
+                peerConnection.lambda$removeStream$18(j);
+                return;
+        }
     }
 
-    public dk8(meb mebVar, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload, Long l, g85 g85Var) {
-        this.e = mebVar;
-        this.d = j;
-        this.b = stargiftdepositpayload;
-        this.c = l;
-        this.f = g85Var;
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$26;
+        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
+        return lambda$removeTrack$26;
     }
 }

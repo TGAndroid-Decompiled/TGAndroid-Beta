@@ -1,3 +1,4 @@
 package defpackage;
-public final class w23 extends Error {
+public interface w23 {
+    void l(long j);
 }

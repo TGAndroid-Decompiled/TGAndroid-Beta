@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class ko implements fk6, kl3 {
+public final class ko implements dk6, il3 {
     public final View a;
     public boolean b;
     public boolean c;

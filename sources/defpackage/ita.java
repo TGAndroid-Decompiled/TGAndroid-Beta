@@ -1,36 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
-public final class ita implements kyc {
-    public final byte a;
-    public final SessionsActivity b;
+import android.content.Context;
+public final class ita extends r89 {
+    public final rta K;
 
-    public ita(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public ita(rta rtaVar, rta rtaVar2, Context context) {
+        super(rtaVar2, context);
+        this.K = rtaVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.z0();
-                        sessionsActivity.a.f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                sessionsActivity.u0((Boolean) obj);
-                return;
-        }
+    public final void f() {
+        this.K.c.j3.O(true);
     }
 }

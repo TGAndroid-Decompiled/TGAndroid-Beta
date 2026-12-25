@@ -1,22 +1,22 @@
 package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
-public final class au extends di6 {
+public final class au extends bi6 {
     public final byte I;
 
-    public au(aj1 aj1Var) {
+    public au(yi1 yi1Var) {
         this.I = (byte) 2;
     }
 
     @Override
-    public final int V0(sp9 sp9Var) {
+    public final int V0(so9 so9Var) {
         switch (this.I) {
             case 4:
                 return 5000;
             case 12:
                 return cn.M(4000.0f);
             default:
-                return super.V0(sp9Var);
+                return super.V0(so9Var);
         }
     }
 
@@ -31,20 +31,20 @@ public final class au extends di6 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, sp9 sp9Var, int i) {
+    public final void u0(RecyclerView recyclerView, so9 so9Var, int i) {
         switch (this.I) {
             case 2:
-                fi6 fi6Var = new fi6(recyclerView.getContext(), 0);
-                fi6Var.a = i;
-                v0(fi6Var);
+                di6 di6Var = new di6(recyclerView.getContext(), 0);
+                di6Var.a = i;
+                v0(di6Var);
                 return;
             case 11:
-                ps8 ps8Var = new ps8(recyclerView.getContext());
-                ps8Var.a = i;
-                v0(ps8Var);
+                pr8 pr8Var = new pr8(recyclerView.getContext());
+                pr8Var.a = i;
+                v0(pr8Var);
                 return;
             default:
-                super.u0(recyclerView, sp9Var, i);
+                super.u0(recyclerView, so9Var, i);
                 return;
         }
     }

@@ -1,28 +1,8 @@
 package defpackage;
+public class qxb extends ze3 {
+    public long r;
 
-import java.io.IOException;
-public abstract class qxb extends Exception {
-    public final String a;
-
-    public qxb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
-    }
-
-    @Override
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = y50.i("; request-id: ", str2);
-        } else {
-            str = "";
-        }
-        return y50.k(new StringBuilder(), super.toString(), str);
-    }
-
-    public qxb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+    public qxb() {
+        super(1, 0);
     }
 }

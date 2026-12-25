@@ -1,18 +1,10 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public abstract class fp9 {
-    public void d(Rect rect, View view, RecyclerView recyclerView, sp9 sp9Var) {
-        ((hp9) view.getLayoutParams()).a();
-        rect.set(0, 0, 0, 0);
-    }
+import java.io.Serializable;
+public final class fp9 implements Serializable {
+    public Object a;
 
-    public void f(Canvas canvas, RecyclerView recyclerView) {
-    }
-
-    public void g(Canvas canvas, RecyclerView recyclerView) {
+    public final String toString() {
+        return String.valueOf(this.a);
     }
 }

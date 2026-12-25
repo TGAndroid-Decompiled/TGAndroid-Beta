@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.IBinder;
-public final class ix5 implements kx5 {
+public final class ix5 implements jx5 {
     public IBinder a;
 
     @Override

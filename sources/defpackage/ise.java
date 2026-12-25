@@ -1,119 +1,53 @@
 package defpackage;
+public final class ise extends sef {
+    private static final ise zzg;
+    private static volatile hnf zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-import sun.misc.Unsafe;
-public final class ise extends mvc {
-    public final byte b;
-
-    public ise(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        ise iseVar = new ise();
+        zzg = iseVar;
+        sef.g(ise.class, iseVar);
     }
 
     @Override
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (kse.h) {
-                    return kse.m(j, obj);
-                }
-                return kse.n(j, obj);
-            default:
-                if (kse.h) {
-                    return kse.m(j, obj);
-                }
-                return kse.n(j, obj);
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (kse.h) {
-                    kse.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    kse.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (kse.h) {
-                    kse.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    kse.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (kse.h) {
-                    if (kse.m(j, obj) == 0) {
-                        return false;
+    public final Object d(int i) {
+        hnf hnfVar;
+        switch (ste.a[i - 1]) {
+            case 1:
+                return new ise();
+            case 2:
+                return new oef(zzg);
+            case 3:
+                return new wnf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", iue.h, "zze", iue.i, "zzf"});
+            case 4:
+                return zzg;
+            case 5:
+                hnf hnfVar2 = zzh;
+                if (hnfVar2 == null) {
+                    synchronized (ise.class) {
+                        hnf hnfVar3 = zzh;
+                        hnfVar = hnfVar3;
+                        if (hnfVar3 == null) {
+                            ?? obj = new Object();
+                            zzh = obj;
+                            hnfVar = obj;
+                        }
                     }
-                } else if (kse.n(j, obj) == 0) {
-                    return false;
+                    return hnfVar;
                 }
-                return true;
+                return hnfVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
             default:
-                if (kse.h) {
-                    if (kse.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (kse.n(j, obj) == 0) {
-                    return false;
-                }
-                return true;
+                pod.b();
+                break;
         }
-    }
-
-    @Override
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
+        return null;
     }
 }

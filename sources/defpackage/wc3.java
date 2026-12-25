@@ -1,18 +1,36 @@
 package defpackage;
-public final class wc3 {
-    public final ux7 a;
-    public final cq9 b;
-    public final fq9 c;
-    public final td3 d;
 
-    public wc3(ux7 ux7Var, cq9 cq9Var, fq9 fq9Var, td3 td3Var) {
-        this.a = ux7Var;
-        this.b = cq9Var;
-        this.c = fq9Var;
-        this.d = td3Var;
+import java.io.File;
+import java.util.LinkedHashSet;
+public final class wc3 extends ac6 implements y05 {
+    public final byte b;
+    public final rd3 c;
+
+    public wc3(rd3 rd3Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = rd3Var;
     }
 
-    public final java.lang.Object a(defpackage.dc3 r9, defpackage.y13 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wc3.a(dc3, y13):java.lang.Object");
+    @Override
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                return ((wl4) this.c.j.getValue()).c;
+            default:
+                tl4 tl4Var = this.c.a;
+                File canonicalFile = ((File) tl4Var.c.invoke()).getCanonicalFile();
+                synchronized (tl4.e) {
+                    String absolutePath = canonicalFile.getAbsolutePath();
+                    LinkedHashSet linkedHashSet = tl4.d;
+                    if (!linkedHashSet.contains(absolutePath)) {
+                        absolutePath.getClass();
+                        linkedHashSet.add(absolutePath);
+                    } else {
+                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
+                    }
+                }
+                return new wl4(canonicalFile, tl4Var.a, (g46) tl4Var.b.invoke(canonicalFile), new sl4(canonicalFile, (byte) 0));
+        }
     }
 }

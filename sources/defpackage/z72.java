@@ -1,30 +1,25 @@
 package defpackage;
-public final class z72 implements Runnable {
-    public final byte a;
-    public final h82 b;
-    public final iw5 c;
 
-    public z72(h82 h82Var, iw5 iw5Var, byte b) {
+import android.location.Location;
+public final class z72 implements my2 {
+    public final byte a;
+    public final f82 b;
+
+    public z72(f82 f82Var, byte b) {
         this.a = b;
-        this.b = h82Var;
-        this.c = iw5Var;
+        this.b = f82Var;
     }
 
     @Override
-    public final void run() {
+    public final void accept(Object obj) {
         byte b = this.a;
-        iw5 iw5Var = this.c;
-        h82 h82Var = this.b;
+        f82 f82Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    ((rq2) iw5Var).x();
-                } catch (Exception unused) {
-                }
-                cn.g3(new z72(h82Var, iw5Var, (byte) 1));
+                f82Var.h0((pc5) obj);
                 return;
             default:
-                h82Var.i0(iw5Var);
+                f82Var.o0((Location) obj);
                 return;
         }
     }

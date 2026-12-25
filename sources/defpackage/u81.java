@@ -1,49 +1,68 @@
 package defpackage;
 
-import android.os.Process;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Date;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
-public final class u81 {
-    public static final String b = bs2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
-    public static final AtomicLong c = new AtomicLong(0);
-    public final String a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class u81 implements Parcelable {
+    public static final Parcelable.Creator<u81> CREATOR = new grf((byte) 15);
+    public final fl a;
 
-    public u81() {
-        long time = new Date().getTime();
-        ByteBuffer allocate = ByteBuffer.allocate(4);
-        allocate.putInt((int) (time / 1000));
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        byte[] array = allocate.array();
-        byte b2 = array[0];
-        byte b3 = array[1];
-        byte b4 = array[2];
-        byte b5 = array[3];
-        byte[] a = a(time % 1000);
-        byte b6 = a[0];
-        byte b7 = a[1];
-        byte[] a2 = a(c.incrementAndGet());
-        byte b8 = a2[0];
-        byte b9 = a2[1];
-        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = bs2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
-        Locale locale = Locale.US;
-        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
+    public u81(fl flVar) {
+        this.a = flVar;
     }
 
-    public static byte[] a(long j) {
-        ByteBuffer allocate = ByteBuffer.allocate(2);
-        allocate.putShort((short) j);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        return allocate.array();
+    public static u81 a(int i) {
+        qz3[] values;
+        zi9 zi9Var;
+        if (i == -262) {
+            zi9Var = zi9.RS1;
+        } else {
+            zi9[] values2 = zi9.values();
+            int length = values2.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 < length) {
+                    zi9 zi9Var2 = values2[i2];
+                    if (zi9Var2.a == i) {
+                        zi9Var = zi9Var2;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    for (qz3 qz3Var : qz3.values()) {
+                        if (qz3Var.a == i) {
+                            zi9Var = qz3Var;
+                        }
+                    }
+                    throw new Exception(pl4.p(i, "Algorithm with COSE value ", " not supported"));
+                }
+            }
+        }
+        return new u81(zi9Var);
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if ((obj instanceof u81) && this.a.a() == ((u81) obj).a.a()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     public final String toString() {
-        return this.a;
+        return jz6.n("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a.a());
     }
 }

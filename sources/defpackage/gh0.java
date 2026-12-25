@@ -25,8 +25,8 @@ public final class gh0 extends ji0 {
             this.r0 = i;
             int i2 = this.r0;
             if (i2 < this.q0) {
-                l(canvas, (xn1) arrayList.get(i2));
-                p(canvas, (xn1) arrayList.get(this.r0));
+                l(canvas, (vn1) arrayList.get(i2));
+                p(canvas, (vn1) arrayList.get(this.r0));
                 i = this.r0 + 1;
             } else {
                 j(canvas);

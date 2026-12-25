@@ -1,118 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-public final class wkd extends jb4 {
-    public final vq6 v0;
-    public boolean w0;
-    public int x0;
-    public int y0;
-    public final tkd z0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class wkd extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xkd b;
 
-    public wkd(Context context, PointF pointF, int i, tkd tkdVar, float f, int i2) {
-        super(context, pointF);
-        vq6 vq6Var = new vq6(context, f);
-        this.v0 = vq6Var;
-        vq6Var.setMaxWidth(i2);
-        vq6Var.e(0, this.x0);
-        this.z0 = tkdVar;
-        String str = tkdVar.c;
-        String a = tkdVar.a();
-        vq6Var.d(i, str);
-        vq6Var.setText(a);
-        m();
-        addView(vq6Var, mgf.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public wkd(xkd xkdVar, byte b) {
+        this.a = b;
+        this.b = xkdVar;
     }
 
     @Override
-    public final ib4 a() {
-        return new vkd(this, getContext());
-    }
-
-    public int getColor() {
-        return this.x0;
-    }
-
-    @Override
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override
-    public sn9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xkd xkdVar = this.b;
+        switch (b) {
+            case 0:
+                xkdVar.H = null;
+                return;
+            default:
+                xkdVar.H = null;
+                return;
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (cn.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (cn.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float v = dg9.v(M, 2.0f, getPositionX(), scaleX);
-        return new sn9(v, dg9.v(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + v) - v, M2 * scaleX);
-    }
-
-    @Override
-    public float getStickyPaddingBottom() {
-        return this.v0.N;
-    }
-
-    @Override
-    public float getStickyPaddingLeft() {
-        return this.v0.M;
-    }
-
-    @Override
-    public float getStickyPaddingRight() {
-        return this.v0.M;
-    }
-
-    @Override
-    public float getStickyPaddingTop() {
-        return this.v0.N;
-    }
-
-    public int getType() {
-        return this.y0;
-    }
-
-    public int getTypesCount() {
-        return this.v0.getTypesCount() - (!this.w0 ? 1 : 0);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.w0 = true;
-        this.x0 = i;
-    }
-
-    @Override
-    public void setIsVideo(boolean z) {
-        this.v0.setIsVideo(true);
-    }
-
-    public void setMaxWidth(int i) {
-        this.v0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.y0 = i;
-        this.v0.e(i, this.x0);
     }
 }

@@ -1,52 +1,72 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-public final class j25 implements ValueAnimator.AnimatorUpdateListener {
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+public final class j25 implements GestureDetector.OnGestureListener {
     public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final Object e;
+    public final o25 b;
 
-    public j25(Object obj, float f, float f2, float f3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
+    public j25(o25 o25Var, int i) {
+        this.b = o25Var;
+        this.a = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        float f3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g25 g25Var = ((q25) obj).b;
-                g25Var.d = f3 * floatValue;
-                g25Var.e = f2 * floatValue;
-                g25Var.i = floatValue * f;
-                return;
-            case 1:
-                zn5 zn5Var = (zn5) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zn5Var.C0 = rl4.z(1.0f, floatValue2, 1.0f, f3 * floatValue2);
-                zn5Var.v0 = f2 * floatValue2;
-                zn5Var.w0 = f * floatValue2;
-                zn5Var.invalidate();
-                return;
-            default:
-                r7d r7dVar = (r7d) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r7dVar.i1 = rl4.z(1.0f, floatValue3, 1.0f, f3 * floatValue3);
-                r7dVar.b1 = f2 * floatValue3;
-                r7dVar.c1 = f * floatValue3;
-                r7dVar.s.invalidate();
-                return;
+    public final boolean onDown(MotionEvent motionEvent) {
+        o25 o25Var = this.b;
+        ValueAnimator valueAnimator = o25Var.g0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            o25Var.g0.cancel();
+            o25Var.g0 = null;
         }
+        AnimatorSet animatorSet = o25Var.h0;
+        if (animatorSet != null) {
+            animatorSet.removeAllListeners();
+            o25Var.h0.cancel();
+            o25Var.h0 = null;
+        }
+        cn.r(o25Var.i0);
+        o25Var.a = true;
+        return true;
+    }
+
+    @Override
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final void onLongPress(MotionEvent motionEvent) {
+        this.b.g();
+    }
+
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        e25 e25Var = this.b.b;
+        if (this.a == 4) {
+            e25Var.d -= f * 0.5f;
+            e25Var.i -= f2 * 0.05f;
+            return true;
+        }
+        e25Var.d = (f * 0.5f) + e25Var.d;
+        e25Var.i = (f2 * 0.05f) + e25Var.i;
+        return true;
+    }
+
+    @Override
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
+        SecureRandom secureRandom = Utilities.b;
+        cn.h3(new i25(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
+        return true;
+    }
+
+    @Override
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

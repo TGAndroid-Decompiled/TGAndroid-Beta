@@ -1,48 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class qma extends mb8 {
-    public final lwb c;
-    public final Context d;
-    public final tma e;
+import java.util.ArrayList;
+public final class qma implements Runnable {
+    public final byte a;
+    public final epa b;
+    public final long c;
+    public final ArrayList d;
 
-    public qma(tma tmaVar, lwb lwbVar, Context context) {
-        this.e = tmaVar;
-        this.c = lwbVar;
-        this.d = context;
+    public qma(epa epaVar, long j, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = epaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override
-    public final void a(j5d j5dVar, Object obj) {
-        j5dVar.removeView((View) obj);
-        this.e.K.remove(obj);
-    }
-
-    @Override
-    public final int b() {
-        return this.e.J.size();
-    }
-
-    @Override
-    public final Object e(j5d j5dVar, int i) {
-        tma tmaVar = this.e;
-        pma pmaVar = new pma(this, this.c, this.d, tmaVar.L, new fz9(this, (byte) 5));
-        pmaVar.setTag(Integer.valueOf(i));
-        pmaVar.setShadowDrawable(tmaVar.s);
-        pmaVar.setPadding(0, cn.M(16.0f), 0, 0);
-        pmaVar.f(tmaVar.H, (sma) tmaVar.J.get(i));
-        pmaVar.setListBottomPadding(tmaVar.d);
-        j5dVar.addView(pmaVar);
-        tmaVar.K.add(pmaVar);
-        return pmaVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        epa epaVar = this.b;
+        switch (b) {
+            case 0:
+                epaVar.getMessagesController().y3(arrayList, j);
+                return;
+            case 1:
+                epaVar.getMessagesController().y3(arrayList, j);
+                return;
+            default:
+                epaVar.getMessagesController().y3(arrayList, j);
+                return;
         }
-        return false;
     }
 }

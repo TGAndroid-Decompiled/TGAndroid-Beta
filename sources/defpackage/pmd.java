@@ -1,26 +1,42 @@
 package defpackage;
-public final class pmd implements Runnable {
-    public final byte a;
-    public final smd b;
 
-    public pmd(smd smdVar, byte b) {
-        this.a = b;
-        this.b = smdVar;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
+public abstract class pmd {
+    public static final BlendMode[] a;
+
+    static {
+        BlendMode blendMode;
+        BlendMode blendMode2;
+        BlendMode blendMode3;
+        BlendMode blendMode4;
+        BlendMode blendMode5;
+        BlendMode blendMode6;
+        BlendMode blendMode7;
+        BlendMode blendMode8;
+        BlendMode blendMode9;
+        blendMode = BlendMode.SRC_OVER;
+        blendMode2 = BlendMode.SRC_IN;
+        blendMode3 = BlendMode.DST_IN;
+        blendMode4 = BlendMode.PLUS;
+        blendMode5 = BlendMode.SCREEN;
+        blendMode6 = BlendMode.OVERLAY;
+        blendMode7 = BlendMode.COLOR_DODGE;
+        blendMode8 = BlendMode.COLOR_BURN;
+        blendMode9 = BlendMode.SOFT_LIGHT;
+        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
     }
 
-    private final void a() {
-        smd smdVar = this.b;
-        smdVar.g();
-        synchronized (smdVar.a) {
-            if (smdVar.u) {
-                return;
+    public static void a(int i, Paint paint) {
+        BlendMode blendMode;
+        if (i > 0) {
+            BlendMode[] blendModeArr = a;
+            if (i < blendModeArr.length) {
+                blendMode = blendModeArr[i];
+                paint.setBlendMode(blendMode);
             }
-            cn.h3(new pmd(smdVar, (byte) 2), 1000L);
         }
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pmd.run():void");
+        blendMode = null;
+        paint.setBlendMode(blendMode);
     }
 }

@@ -1,18 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-public final class bw1 extends dt0 {
-    public final gw1 R;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class bw1 extends ViewOutlineProvider {
+    public final float a;
+    public final float b;
+    public final float c;
 
-    public bw1(gw1 gw1Var, Context context, int i, h8c h8cVar) {
-        super(i, h8cVar, context);
-        this.R = gw1Var;
+    public bw1(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
     @Override
-    public final int getSideMenuWidth() {
-        yx1 yx1Var = this.R.U;
-        int i = yx1.Xd;
-        return yx1Var.u7();
+    public final void getOutline(View view, Outline outline) {
+        float f = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        outline.setOval((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
+        outline.setAlpha(0.28f);
     }
 }

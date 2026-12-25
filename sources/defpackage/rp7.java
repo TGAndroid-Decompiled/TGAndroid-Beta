@@ -1,8 +1,6 @@
 package defpackage;
+public interface rp7 {
+    void a();
 
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class rp7 {
-    public boolean a;
-    public long b;
-    public TL_chatlists.TL_chatlists_chatlistUpdates c;
+    void f(boolean z);
 }

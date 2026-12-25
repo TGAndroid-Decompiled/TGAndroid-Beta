@@ -1,8 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-public interface m95 extends w14 {
-    boolean d(int i, int i2);
+import java.nio.FloatBuffer;
+public final class m95 {
+    public final int a;
+    public FloatBuffer b;
+    public byte c;
 
-    t95 f(Context context, boolean z);
+    public m95(String str, int i) {
+        this.a = i;
+    }
 }

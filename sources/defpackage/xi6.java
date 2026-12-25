@@ -1,29 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-public final class xi6 extends EditText {
-    public final byte a;
-
-    public xi6(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
+import android.graphics.Canvas;
+public final class xi6 extends a4c {
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
-        }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0, 0, getWidth(), getHeight());
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

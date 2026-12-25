@@ -1,37 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-public final class l5c extends vj6 {
-    public final byte P;
-    public final m5c Q;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class l5c extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
 
-    public l5c(m5c m5cVar, Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.P = b;
-        this.Q = m5cVar;
+    private l5c() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
     @Override
-    public final int c() {
-        byte b = this.P;
-        m5c m5cVar = this.Q;
-        switch (b) {
-            case 0:
-                return m5cVar.a(super.c());
-            default:
-                return m5cVar.a(super.c());
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        RectF rectF;
+        ArrayList arrayList = d;
+        if (arrayList != null && arrayList.size() > 0) {
+            rectF = (RectF) d.remove(0);
+        } else {
+            rectF = new RectF();
+        }
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
         }
     }
 
     @Override
-    public final int d(int i) {
-        byte b = this.P;
-        m5c m5cVar = this.Q;
-        switch (b) {
-            case 0:
-                return m5cVar.a(i);
-            default:
-                return m5cVar.a(i);
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
         }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public l5c(int i) {
+        this();
     }
 }

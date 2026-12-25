@@ -1,34 +1,36 @@
 package defpackage;
-public enum qfc extends rhc {
+public enum qfc extends hgc {
     public qfc() {
-        super("ScriptDataEscapedDash", 22);
+        super("BeforeDoctypePublicIdentifier", 55);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (on1Var.j()) {
-            bfcVar.l(this);
-            bfcVar.c = rhc.a;
-            return;
-        }
-        char d = on1Var.d();
-        pfc pfcVar = rhc.O;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    bfcVar.f(d);
-                    bfcVar.c = pfcVar;
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    cec cecVar = hgc.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            rdcVar.m(this);
+                            rdcVar.c = hgc.G0;
+                            return;
+                        }
+                        rdcVar.l(this);
+                        rdcVar.j();
+                        rdcVar.c = cecVar;
+                        return;
+                    }
+                    rdcVar.m(this);
+                    rdcVar.j();
+                    rdcVar.c = cecVar;
                     return;
                 }
-                bfcVar.c = rhc.R;
+                rdcVar.c = hgc.y0;
                 return;
             }
-            bfcVar.f(d);
-            bfcVar.c = rhc.Q;
-            return;
+            rdcVar.c = hgc.x0;
         }
-        bfcVar.m(this);
-        bfcVar.f((char) 65533);
-        bfcVar.c = pfcVar;
     }
 }

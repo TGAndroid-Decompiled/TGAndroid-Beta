@@ -1,64 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class ar3 extends suc {
-    public final int T;
-    public final int U;
-    public final ArrayList V;
-    public final ArrayList W;
-    public final ArrayList X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public final ArrayList b0;
-    public boolean c0;
-    public boolean d0;
-    public boolean e0;
-    public int f0;
-    public int g0;
-    public String h0;
-    public final kg3 i0;
+import android.animation.ValueAnimator;
+public final class ar3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final cr3 b;
 
-    public ar3(uo9 uo9Var, Activity activity, int i, int i2) {
-        super(uo9Var, activity, i, 0, false, null, null);
-        this.V = new ArrayList();
-        this.W = new ArrayList();
-        this.X = new ArrayList();
-        this.Y = new ArrayList();
-        this.b0 = new ArrayList();
-        nfa nfaVar = (nfa) this;
-        this.i0 = new kg3(nfaVar, (byte) 15);
-        this.w = new pc2(nfaVar, (byte) 20);
-        this.T = i;
-        this.U = i2;
-        O(false);
+    public ar3(cr3 cr3Var, byte b) {
+        this.a = b;
+        this.b = cr3Var;
     }
 
-    public final void W(boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ar3.W(boolean):void");
-    }
-
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.T;
-        ArrayList arrayList2 = pq7.v1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat N0 = pq7.v1(i).N0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (N0 != null && hh2.V(N0) && hh2.t0(N0) && !hh2.r0(N0)) {
-                arrayList.add(N0);
-                if (arrayList.size() >= 100) {
-                    break;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        cr3 cr3Var = this.b;
+        switch (b) {
+            case 0:
+                cr3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cr3Var.requestLayout();
+                my2 my2Var = cr3Var.c;
+                if (my2Var != null) {
+                    my2Var.accept(Float.valueOf(cr3Var.a));
+                    return;
                 }
-            }
+                return;
+            default:
+                cr3Var.getClass();
+                cr3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cr3Var.requestLayout();
+                my2 my2Var2 = cr3Var.c;
+                if (my2Var2 != null) {
+                    my2Var2.accept(Float.valueOf(cr3Var.a));
+                    return;
+                }
+                return;
         }
-        ArrayList arrayList3 = this.b0;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
     }
 }

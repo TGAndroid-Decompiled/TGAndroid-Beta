@@ -1,135 +1,61 @@
 package defpackage;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class mvd extends wud {
-    public final TaskCompletionSource b;
-    public final byte c;
-    public final Object d;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class mvd extends vb5 {
+    public final lvd F;
 
-    public mvd(el6 el6Var, TaskCompletionSource taskCompletionSource) {
-        this(4, taskCompletionSource);
-        this.c = (byte) 1;
-        this.d = el6Var;
+    public mvd(Context context, Looper looper, yl4 yl4Var, lvd lvdVar, bc5 bc5Var, cc5 cc5Var) {
+        super(68, yl4Var, bc5Var, cc5Var, context, looper);
+        lvdVar = lvdVar == null ? lvd.c : lvdVar;
+        t7b t7bVar = new t7b((byte) 14, false);
+        t7bVar.b = Boolean.FALSE;
+        lvd lvdVar2 = lvd.c;
+        lvdVar.getClass();
+        t7bVar.b = Boolean.valueOf(lvdVar.a);
+        t7bVar.c = lvdVar.b;
+        t7bVar.c = gvd.a();
+        this.F = new lvd(t7bVar);
     }
 
     @Override
-    public final void a(Status status) {
-        this.b.trySetException(new cq(status));
-    }
-
-    @Override
-    public final void b(RuntimeException runtimeException) {
-        this.b.trySetException(runtimeException);
-    }
-
-    @Override
-    public final void c(s8b s8bVar, boolean z) {
-        byte b = this.c;
-    }
-
-    @Override
-    public final void d(oud oudVar) {
-        try {
-            k(oudVar);
-        } catch (DeadObjectException e) {
-            a(rvd.e(e));
-            throw e;
-        } catch (RemoteException e2) {
-            a(rvd.e(e2));
-        } catch (RuntimeException e3) {
-            this.b.trySetException(e3);
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        if (queryLocalInterface instanceof ovd) {
+            return (ovd) queryLocalInterface;
+        }
+        return new pqd(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
     }
 
     @Override
-    public final pg4[] f(oud oudVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((avd) obj).a.b;
-            default:
-                avd avdVar = (avd) oudVar.f.get((el6) obj);
-                if (avdVar == null) {
-                    return null;
-                }
-                return avdVar.a.b;
-        }
+    public final Bundle h() {
+        lvd lvdVar = this.F;
+        lvdVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", lvdVar.a);
+        bundle.putString("log_session_id", lvdVar.b);
+        return bundle;
     }
 
     @Override
-    public final boolean g(oud oudVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((avd) obj).a.c;
-            default:
-                avd avdVar = (avd) oudVar.f.get((el6) obj);
-                if (avdVar != null && avdVar.a.c) {
-                    return true;
-                }
-                return false;
-        }
+    public final int i() {
+        return 12800000;
     }
 
     @Override
-    public final int h(oud oudVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((avd) obj).a.d;
-            default:
-                avd avdVar = (avd) oudVar.f.get((el6) obj);
-                if (avdVar != null) {
-                    return avdVar.a.d;
-                }
-                return -1;
-        }
+    public final String l() {
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
     }
 
-    public final void k(oud oudVar) {
-        switch (this.c) {
-            case 0:
-                avd avdVar = (avd) this.d;
-                bvd bvdVar = avdVar.a;
-                bvdVar.e.a.accept(oudVar.b, this.b);
-                el6 el6Var = bvdVar.a.b;
-                if (el6Var != null) {
-                    oudVar.f.put(el6Var, avdVar);
-                    return;
-                }
-                return;
-            default:
-                avd avdVar2 = (avd) oudVar.f.remove((el6) this.d);
-                if (avdVar2 != null) {
-                    ((wq9) avdVar2.b.c).b.accept(oudVar.b, this.b);
-                    avdVar2.a.a.b = null;
-                    return;
-                }
-                this.b.trySetResult(Boolean.FALSE);
-                return;
-        }
-    }
-
-    public mvd(int i, TaskCompletionSource taskCompletionSource) {
-        super(i);
-        this.b = taskCompletionSource;
-    }
-
-    public mvd(avd avdVar, TaskCompletionSource taskCompletionSource) {
-        this(3, taskCompletionSource);
-        this.c = (byte) 0;
-        this.d = avdVar;
-    }
-
-    private final void i(s8b s8bVar, boolean z) {
-    }
-
-    private final void j(s8b s8bVar, boolean z) {
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

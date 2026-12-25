@@ -1,87 +1,142 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class zn9 {
-    public final uo9 a;
-    public boolean d;
-    public final boolean e;
-    public final SparseArray b = new SparseArray();
-    public final HashSet c = new HashSet();
-    public final boolean f = true;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import android.content.Context;
+import android.database.Observable;
+import android.os.Trace;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.List;
+public abstract class zn9 {
+    public final ao9 a = new Observable();
+    public boolean b = false;
 
-    public zn9(uo9 uo9Var, boolean z) {
-        this.a = uo9Var;
-        this.e = z;
-        uo9Var.setItemsEnterAnimator(this);
+    public void B(bo9 bo9Var) {
+        this.a.registerObserver(bo9Var);
     }
 
-    public final void a() {
-        ArrayList arrayList = this.g;
-        int i = 0;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                ((AnimatorSet) arrayList2.get(i2)).end();
-                ((AnimatorSet) arrayList2.get(i2)).cancel();
-            }
-        }
-        arrayList.clear();
-        while (true) {
-            ArrayList arrayList3 = this.h;
-            int size = arrayList3.size();
-            uo9 uo9Var = this.a;
-            if (i < size) {
-                uo9Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
-                i++;
-            } else {
-                arrayList3.clear();
-                this.b.clear();
-                uo9Var.invalidate();
-                this.d = true;
-                return;
-            }
+    public final void C(boolean z) {
+        if (!this.a.a()) {
+            this.b = z;
+        } else {
+            qac.g("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
         }
     }
 
-    public final void b(int i) {
-        Animator ofFloat;
-        uo9 uo9Var = this.a;
-        int childCount = uo9Var.getChildCount();
-        pt4 pt4Var = null;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = uo9Var.getChildAt(i2);
-            if (RecyclerView.U(childAt) >= 0 && (childAt instanceof pt4)) {
-                pt4Var = childAt;
+    public final vo9 a(ViewGroup viewGroup, int i) {
+        try {
+            int i2 = alc.a;
+            Trace.beginSection("RV CreateView");
+            vo9 x = x(viewGroup, i);
+            if (x.a.getParent() == null) {
+                x.f = i;
+                Trace.endSection();
+                return x;
             }
+            throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
+        } catch (Throwable th) {
+            int i3 = alc.a;
+            Trace.endSection();
+            throw th;
         }
-        gp9 layoutManager = uo9Var.getLayoutManager();
-        if (pt4Var != null && layoutManager != null) {
-            uo9Var.removeView(pt4Var);
-            this.c.add(pt4Var);
-            uo9Var.addView(pt4Var);
-            layoutManager.L(pt4Var);
-            if (this.f) {
-                ofFloat = ObjectAnimator.ofFloat(pt4Var, View.ALPHA, pt4Var.getAlpha(), 0.0f);
-            } else {
-                ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            }
-            ofFloat.addListener(new fh8(this, pt4Var, layoutManager));
-            ofFloat.start();
-            i--;
-        }
-        d72 d72Var = new d72(this, pt4Var, i, (byte) 3);
-        this.h.add(d72Var);
-        uo9Var.getViewTreeObserver().addOnPreDrawListener(d72Var);
+    }
+
+    public int b() {
+        return 14;
+    }
+
+    public long c(int i) {
+        return -1L;
+    }
+
+    public int d(int i) {
+        return 0;
+    }
+
+    public int e() {
+        return b();
+    }
+
+    public void f() {
+        this.a.b();
+    }
+
+    public void g(int i) {
+        this.a.d(i, 1, null);
+    }
+
+    public final void h(int i, Object obj) {
+        this.a.d(i, 1, obj);
+    }
+
+    public void i(int i) {
+        this.a.e(i, 1);
+    }
+
+    public void j(int i, int i2) {
+        this.a.c(i, i2);
+    }
+
+    public void m(int i, int i2) {
+        this.a.d(i, i2, null);
+    }
+
+    public void n(int i, int i2, Object obj) {
+        this.a.d(i, i2, obj);
+    }
+
+    public void p(int i, int i2) {
+        this.a.e(i, i2);
+    }
+
+    public void q(int i, int i2) {
+        this.a.f(i, i2);
+    }
+
+    public void s(int i) {
+        this.a.f(i, 1);
+    }
+
+    public void w(vo9 vo9Var, int i, List list) {
+        t(vo9Var, i);
+    }
+
+    public vo9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        ?? linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setPadding(cn.M(16.0f), cn.M(8.0f), cn.M(16.0f), cn.M(8.0f));
+        ac acVar = new ac(context, (byte) 13);
+        linearLayout.b = acVar;
+        v28.i(acVar);
+        acVar.setTextSize(1, 16.0f);
+        int i2 = d7c.A6;
+        f8c.X(acVar, i2, null);
+        acVar.setTag(Integer.valueOf(i2));
+        acVar.setMaxLines(2);
+        acVar.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(acVar, eff.q(-1, -2, 1.0f, 16, 0, 0, cn.M(8.0f), 0));
+        TextView textView = new TextView(context);
+        linearLayout.a = textView;
+        textView.setTextSize(1, 14.0f);
+        int i3 = d7c.s6;
+        f8c.X(textView, i3, null);
+        textView.setTag(Integer.valueOf(i3));
+        linearLayout.addView(textView, eff.p(-2, -2, 0.0f, 16));
+        linearLayout.setLayoutParams(new ho9(-1, -2));
+        return new vo9(linearLayout);
+    }
+
+    public void A(vo9 vo9Var) {
+    }
+
+    public void y(vo9 vo9Var) {
+    }
+
+    public void z(vo9 vo9Var) {
+    }
+
+    public void t(vo9 vo9Var, int i) {
     }
 }

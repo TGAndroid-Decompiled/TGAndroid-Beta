@@ -1,61 +1,21 @@
 package defpackage;
+public enum jr6 implements dd9 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+    
+    public final byte a;
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
-public final class jr6 {
-    public final String a;
-    public final LocusId b;
-
-    public jr6(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            this.a = str;
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.b = ue.c(str);
-                return;
-            } else {
-                this.b = null;
-                return;
-            }
-        }
-        wo6.j("id cannot be empty");
-        throw null;
+    jr6(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || jr6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((jr6) obj).a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str == null) {
-                return true;
-            }
-            return false;
-        }
-        return str2.equals(str);
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return 31 + hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        int length = this.a.length();
-        sb.append(length + "_chars");
-        sb.append("]");
-        return sb.toString();
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

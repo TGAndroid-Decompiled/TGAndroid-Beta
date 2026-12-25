@@ -1,63 +1,50 @@
 package defpackage;
-public final class pv6 extends vx4 {
-    public final byte f;
 
-    public pv6(wcc wccVar, byte b) {
-        super(wccVar);
-        this.f = b;
+import android.media.LoudnessCodecController;
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class pv6 {
+    public final HashSet a = new HashSet();
+    public LoudnessCodecController b;
+
+    public final void a(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null && !loudnessCodecController.addMediaCodec(mediaCodec)) {
+            return;
+        }
+        tjf.q(this.a.add(mediaCodec));
     }
 
-    @Override
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                wcc wccVar = this.e;
-                int e = wccVar.e(i, i2, z);
-                if (e == -1) {
-                    return wccVar.a(z);
-                }
-                return e;
-            default:
-                return super.e(i, i2, z);
+    public final void b() {
+        this.a.clear();
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
         }
     }
 
-    @Override
-    public final tcc f(int i, tcc tccVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, tccVar, z);
-                tccVar.f = true;
-                return tccVar;
-            default:
-                return super.f(i, tccVar, z);
+    public final void c(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController;
+        if (this.a.remove(mediaCodec) && (loudnessCodecController = this.b) != null) {
+            loudnessCodecController.removeMediaCodec(mediaCodec);
         }
     }
 
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                wcc wccVar = this.e;
-                int k = wccVar.k(i, i2, z);
-                if (k == -1) {
-                    return wccVar.c(z);
-                }
-                return k;
-            default:
-                return super.k(i, i2, z);
+    public final void d(int i) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+            this.b = null;
         }
-    }
-
-    @Override
-    public final vcc m(int i, vcc vccVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, vccVar, j);
-                vccVar.j = true;
-                return vccVar;
-            default:
-                return super.m(i, vccVar, j);
+        LoudnessCodecController create = LoudnessCodecController.create(i, gv3.a, (LoudnessCodecController$OnLoudnessCodecUpdateListener) new Object());
+        this.b = create;
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            if (!create.addMediaCodec((MediaCodec) it.next())) {
+                it.remove();
+            }
         }
     }
 }

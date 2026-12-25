@@ -1,12 +1,36 @@
 package defpackage;
-public abstract class w6e {
-    public static final pg4 a;
-    public static final pg4[] b;
 
-    static {
-        pg4 pg4Var = new pg4("auth_api_credentials_begin_sign_in", 9L);
-        pg4 pg4Var2 = new pg4("auth_api_credentials_sign_out", 2L);
-        a = pg4Var2;
-        b = new pg4[]{pg4Var, pg4Var2, new pg4("auth_api_credentials_authorize", 1L), new pg4("auth_api_credentials_revoke_access", 1L), new pg4("auth_api_credentials_save_password", 4L), new pg4("auth_api_credentials_get_sign_in_intent", 6L), new pg4("auth_api_credentials_save_account_linking_token", 3L), new pg4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
+import java.io.Serializable;
+import java.util.Comparator;
+public final class w6e extends tce implements Serializable {
+    public final Comparator a;
+
+    public w6e(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof w6e) {
+            return this.a.equals(((w6e) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

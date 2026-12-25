@@ -1,30 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class jx7 extends gtc {
-    public static final int b = 0;
+import java.nio.ByteBuffer;
+public interface jx7 extends AutoCloseable {
+    void g(at7 at7Var);
 
-    static {
-        gtc.h(new gtc());
-    }
+    void h(int i, ByteBuffer byteBuffer, v31 v31Var);
 
-    @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        kx7 kx7Var = (kx7) view;
-        kx7Var.a(htcVar.d, htcVar.A, (bsb) htcVar.H);
-        kx7Var.b(htcVar.e, false);
-        boolean z2 = htcVar.f;
-        if (kx7Var.h != z2) {
-            kx7Var.h = z2;
-            kx7Var.J.a(z2);
-            kx7Var.invalidate();
-        }
-        kx7Var.setOnCheckboxClick(htcVar.E);
-    }
-
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new kx7(context, h8cVar);
-    }
+    int k(gx4 gx4Var);
 }

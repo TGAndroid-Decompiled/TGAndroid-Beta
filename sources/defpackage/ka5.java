@@ -1,159 +1,141 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-public final class ka5 {
-    public static bb5 H;
-    public static int I;
-    public boolean A;
-    public int B;
-    public int C;
-    public ga5 a;
-    public boolean f;
-    public long g;
-    public long h;
-    public long i;
-    public int j;
-    public int k;
-    public int l;
-    public View m;
-    public d32 p;
-    public js q;
-    public long r;
-    public long s;
-    public long t;
-    public long u;
-    public long v;
-    public int w;
-    public final ca5 b = new ca5(this);
-    public final ArrayList c = new ArrayList();
-    public final wa5 d = new wa5(va5.c, new va5(true, 48.0f));
-    public final RectF e = new RectF();
-    public final hq9 n = new hq9(0, false);
-    public final ArrayList o = new ArrayList();
-    public final RectF x = new RectF();
-    public final Rect y = new Rect();
-    public final Rect z = new Rect();
-    public final ua5 D = new ua5();
-    public final ua5 E = new ua5();
-    public final ua5 F = new ua5();
-    public final ArrayList G = new ArrayList();
+public final class ka5 extends fbf {
+    public final boolean a;
+    public final Paint b = new Paint();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public final oa5 g;
 
-    public static bb5 f() {
-        boolean e = ol6.e(256);
-        boolean e2 = ol6.e(262144);
-        bb5 bb5Var = H;
-        if (bb5Var != null && bb5Var.a == e && bb5Var.b == e2) {
-            return bb5Var;
+    public ka5(oa5 oa5Var, boolean z) {
+        this.g = oa5Var;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = -1;
+        this.f = -1;
+        this.a = z;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    }
+
+    @Override
+    public final void b() {
+        this.e = -1;
+    }
+
+    @Override
+    public final void c(Canvas canvas) {
+        boolean z;
+        Paint paint;
+        float f;
+        Paint paint2;
+        float f2;
+        Paint paint3;
+        oa5 oa5Var;
+        float f3;
+        float f4;
+        oa5 oa5Var2 = this.g;
+        Rect bounds = oa5Var2.getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        float f5 = width;
+        int ceil = (int) Math.ceil(f5 / 5.0f);
+        float f6 = height;
+        int ceil2 = (int) Math.ceil(f6 / 5.0f);
+        boolean z2 = this.a;
+        if (z2) {
+            z = oa5Var2.w;
+        } else {
+            z = oa5Var2.x;
         }
-        bb5 bb5Var2 = new bb5(e, e2);
-        H = bb5Var2;
-        I++;
-        return bb5Var2;
-    }
-
-    public final void a(qx3 qx3Var) {
-        this.o.add(qx3Var);
-    }
-
-    public final void b(uo9 uo9Var) {
-        if (uo9Var == null) {
+        Paint paint4 = this.c;
+        Paint paint5 = this.d;
+        if (!z && this.e == width && this.f == height) {
+            oa5Var = oa5Var2;
+            paint2 = paint4;
+            f2 = f5;
+            paint3 = paint5;
+        } else {
+            int i = oa5Var2.y;
+            if (i != 1 && i != 4) {
+                paint = paint4;
+                f = f5;
+            } else {
+                paint = paint4;
+                f = f6;
+            }
+            if (z2) {
+                pa5 pa5Var = oa5Var2.H;
+                pa5Var.getClass();
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                paint2.setShader(oa5Var2.l(pa5Var, f, 0.0f, -1, 5));
+                pa5 pa5Var2 = oa5Var2.I;
+                pa5Var2.getClass();
+                paint3.setShader(oa5Var2.l(pa5Var2, f, 0.0f, oa5Var2.L, 5));
+                oa5Var = oa5Var2;
+            } else {
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                pa5 pa5Var3 = oa5Var2.J;
+                pa5Var3.getClass();
+                oa5Var = oa5Var2;
+                paint3.setShader(oa5Var2.l(pa5Var3, f, 0.0f, oa5Var2.N, 1));
+            }
+            this.e = width;
+            this.f = height;
+            if (z2) {
+                oa5Var.w = false;
+            } else {
+                oa5Var.x = false;
+            }
+        }
+        Paint paint6 = this.b;
+        if (!z2) {
+            paint3.setAlpha(paint6.getAlpha());
+            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
             return;
         }
-        this.n.add(uo9Var);
-        uo9Var.H2.b.add(new c04(this, (byte) 1));
-        uo9Var.j(new d92(this, (byte) 1));
-        uo9Var.l(new bt2(this, (byte) 17));
-    }
-
-    public final void c(z5d z5dVar) {
-        if (z5dVar != null) {
-            ba5 ba5Var = new ba5(this);
-            ArrayList arrayList = z5dVar.V;
-            if (!arrayList.contains(ba5Var)) {
-                arrayList.add(ba5Var);
-            }
+        Paint paint7 = paint3;
+        canvas.save();
+        canvas.scale(5.0f, 5.0f);
+        float f7 = ceil;
+        float f8 = ceil2;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
+        if (z2) {
+            canvas.drawColor((oa5Var.L & 16777215) | (-16777216));
+            canvas.save();
+            canvas.scale(0.2f, 0.2f);
+            float f9 = oa5Var.d;
+            float f10 = bounds.left + f9;
+            float f11 = oa5Var.e;
+            float f12 = bounds.top + f11;
+            canvas.translate(-f10, -f12);
+            oa5Var.f.h(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
+            canvas.restore();
+            f3 = f7;
+            f4 = f8;
+            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
+        } else {
+            f3 = f7;
+            f4 = f8;
         }
+        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
+        canvas.restoreToCount(saveLayer);
+        canvas.restore();
     }
 
-    public final hb5 d(ha5 ha5Var) {
-        hb5 hb5Var = new hb5();
-        this.G.add(new ia5(hb5Var, ha5Var));
-        hb5Var.a(ha5Var.i());
-        return hb5Var;
-    }
-
-    public final ua5 e() {
-        ua5 ua5Var = this.F;
-        ua5 ua5Var2 = this.E;
-        if (ua5Var == ua5Var2) {
-            ua5Var.getClass();
-            return ua5Var;
-        }
-        ua5Var.b = 0;
-        int i = ua5Var2.b;
-        for (int i2 = 0; i2 < i; i2++) {
-            RectF rectF = (RectF) ua5Var2.a.get(i2);
-            ua5Var.a(rectF.left, rectF.top, rectF.right, rectF.bottom);
-        }
-        return ua5Var;
-    }
-
-    public final void g() {
-        this.i++;
-    }
-
-    public final void h(int i, int i2) {
-        if (i == 0 && i2 == 0) {
-            return;
-        }
-        this.g++;
-        this.k += i;
-        this.l += i2;
-    }
-
-    public final void i(View view) {
-        y4d a;
-        a5d a5dVar;
-        View view2 = this.m;
-        if (view2 != view) {
-            ca5 ca5Var = this.b;
-            if (view2 != null && (a5dVar = (a5d) view2.getTag(2131296699)) != null) {
-                ArrayList arrayList = a5dVar.a;
-                if (arrayList.remove(ca5Var)) {
-                    y4d y4dVar = a5dVar.b;
-                    if (y4dVar != null) {
-                        ((hq9) y4dVar.a.c).remove(ca5Var);
-                    }
-                    if (arrayList.isEmpty()) {
-                        a5dVar.b = null;
-                        view2.removeOnAttachStateChangeListener(a5dVar.c);
-                        view2.setTag(2131296699, null);
-                    }
-                }
-            }
-            if (view != null) {
-                if (view.isAttachedToWindow() && view == view.getRootView()) {
-                    wo6.j("Cannot add OnPostDrawListener to root view");
-                    return;
-                }
-                a5d a5dVar2 = (a5d) view.getTag(2131296699);
-                if (a5dVar2 == null) {
-                    a5dVar2 = new a5d();
-                    view.setTag(2131296699, a5dVar2);
-                    view.addOnAttachStateChangeListener(a5dVar2.c);
-                }
-                ArrayList arrayList2 = a5dVar2.a;
-                if (!arrayList2.contains(ca5Var)) {
-                    arrayList2.add(ca5Var);
-                    if (view.isAttachedToWindow() && (a = lrf.a(view, a5dVar2)) != null) {
-                        ((hq9) a.a.c).add(ca5Var);
-                    }
-                }
-            }
-            this.m = view;
-        }
+    @Override
+    public final void e(float f) {
+        this.b.setAlpha(Math.round(f * 255.0f));
     }
 }

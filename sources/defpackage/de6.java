@@ -20,15 +20,15 @@ public final class de6 implements RequestDelegate {
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.J1;
+                String str = LaunchActivity.I1;
                 if (tLObject != null) {
-                    cn.g3(new pc6(launchActivity, (TL_account.Password) tLObject, (byte) 5));
+                    cn.g3(new mc6(launchActivity, (TL_account.Password) tLObject, (byte) 6));
                     return;
                 }
                 return;
             default:
-                String str2 = LaunchActivity.J1;
-                cn.g3(new pc6(launchActivity, tLObject, (byte) 10));
+                String str2 = LaunchActivity.I1;
+                cn.g3(new mc6(launchActivity, tLObject, (byte) 1));
                 return;
         }
     }

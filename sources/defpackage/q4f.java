@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class q4f extends xrd implements daf {
-    public static final int b = 0;
+public final class q4f implements k68 {
+    public static final q4f a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, new j7e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,8 +1,8 @@
 package defpackage;
-public final class qu8 {
-    public final boolean a;
 
-    public qu8(boolean z) {
-        this.a = z;
-    }
+import android.graphics.Bitmap;
+import android.graphics.RectF;
+public final class qu8 {
+    public Bitmap a;
+    public final RectF b = new RectF();
 }

@@ -1,36 +1,20 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.RectF;
-import android.view.View;
+import android.content.Context;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ProfileActivity;
-public final class u69 implements View.OnClickListener {
-    public final byte a;
-    public final ProfileActivity b;
-    public final String c;
+public final class u69 extends q99 {
+    public final ProfileActivity w1;
 
-    public u69(ProfileActivity profileActivity, String str, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = str;
+    public u69(ProfileActivity profileActivity, Context context, long j, a aVar, i69 i69Var, t69 t69Var, m99 m99Var, i99 i99Var) {
+        super(context, j, aVar, i69Var, t69Var, m99Var, i99Var);
+        this.w1 = profileActivity;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        String str = this.c;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                Activity parentActivity = profileActivity.getParentActivity();
-                m31.u(parentActivity, "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
-                return;
-            default:
-                RectF rectF2 = ProfileActivity.o7;
-                Activity parentActivity2 = profileActivity.getParentActivity();
-                m31.u(parentActivity2, "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
-                return;
-        }
+    public final void setCustomAvatarProgress(float f) {
+        ProfileActivity profileActivity = this.w1;
+        profileActivity.C5 = f;
+        profileActivity.V1();
     }
 }

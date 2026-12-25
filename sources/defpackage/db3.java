@@ -1,31 +1,24 @@
 package defpackage;
-public final class db3 extends oi8 {
-    public final byte c;
-    public final float d;
 
-    public db3(float f, byte b) {
-        super(0, Float.valueOf(Math.max(f, 0.0f)));
-        this.c = b;
-        switch (b) {
-            case 1:
-                super(2, Float.valueOf(Math.max(f, 0.0f)));
-                this.d = Math.max(f, 0.0f);
-                return;
-            default:
-                this.d = Math.max(f, 0.0f);
-                return;
-        }
-    }
+import java.util.ArrayList;
+public final class db3 {
+    public final gx4 a;
+    public final x06 b;
+    public final xga c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    @Override
-    public final String toString() {
-        byte b = this.c;
-        float f = this.d;
-        switch (b) {
-            case 0:
-                return "[Dash: length=" + f + "]";
-            default:
-                return "[Gap: length=" + f + "]";
-        }
+    public db3(gx4 gx4Var, ArrayList arrayList, xga xgaVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = gx4Var;
+        this.b = x06.q(arrayList);
+        this.c = xgaVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

@@ -1,40 +1,20 @@
 package defpackage;
-public final class dcc implements ot7 {
-    public final long a;
+public final class dcc extends nba implements Runnable {
+    public final long f;
 
-    public dcc(long j) {
-        this.a = j;
+    public dcc(long j, v13 v13Var) {
+        super(v13Var, v13Var.getContext());
+        this.f = j;
     }
 
     @Override
-    public final ix4 a() {
-        return null;
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && dcc.class == obj.getClass() && this.a == ((dcc) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ghf.b(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override
-    public final void b(y67 y67Var) {
+    public final void run() {
+        p5f.b(this.d);
+        i(new ccc("Timed out waiting for " + this.f + " ms", this));
     }
 }

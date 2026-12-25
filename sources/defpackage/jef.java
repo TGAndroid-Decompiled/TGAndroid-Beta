@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class jef {
-    public static x13 a(x13 x13Var) {
-        y13 y13Var;
-        x13 intercepted;
-        x13Var.getClass();
-        if (x13Var instanceof y13) {
-            y13Var = (y13) x13Var;
-        } else {
-            y13Var = null;
+public final class jef implements k68 {
+    public static final jef a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        if (y13Var != null && (intercepted = y13Var.intercepted()) != null) {
-            return intercepted;
-        }
-        return x13Var;
+        throw new ClassCastException();
     }
 }

@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class jy implements px0 {
+public final class jy implements ox0 {
     public final m a;
 
     public jy(m mVar) {
@@ -13,7 +13,7 @@ public final class jy implements px0 {
     }
 
     @Override
-    public final tu0 A() {
+    public final su0 A() {
         return null;
     }
 

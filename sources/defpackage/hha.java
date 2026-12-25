@@ -1,42 +1,39 @@
 package defpackage;
-public final class hha {
-    public final kha a;
-    public final kha b;
 
-    public hha(kha khaVar, kha khaVar2) {
-        this.a = khaVar;
-        this.b = khaVar2;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLRPC;
+public final class hha implements cxc {
+    public final byte a;
+    public final LinkedHashSet b;
+    public final Runnable c;
+
+    public hha(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = linkedHashSet;
+        this.c = runnable;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && hha.class == obj.getClass()) {
-                hha hhaVar = (hha) obj;
-                if (this.a.equals(hhaVar.a) && this.b.equals(hhaVar.b)) {
-                    return true;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        LinkedHashSet linkedHashSet = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                if (arrayList != null) {
+                    linkedHashSet.addAll(arrayList);
                 }
-                return false;
-            }
-            return false;
+                runnable.run();
+                return;
+            default:
+                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
+                if (tL_emojiList != null) {
+                    linkedHashSet.addAll(tL_emojiList.document_id);
+                }
+                runnable.run();
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("[");
-        kha khaVar = this.a;
-        sb.append(khaVar);
-        kha khaVar2 = this.b;
-        if (khaVar.equals(khaVar2)) {
-            str = "";
-        } else {
-            str = ", " + khaVar2;
-        }
-        return y50.k(sb, str, "]");
     }
 }

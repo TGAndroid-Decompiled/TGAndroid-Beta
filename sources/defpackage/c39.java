@@ -1,62 +1,211 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class c39 extends FrameLayout implements e8c {
-    public static final int f = 0;
-    public final yg0 a;
-    public final b39 b;
-    public final Paint c;
-    public boolean d;
-    public final le0 e;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class c39 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public ro2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new q50((byte) 4));
 
-    public c39(Context context, float f2) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = true;
-        this.e = new le0((h8c) null);
-        yg0 yg0Var = new yg0(getContext());
-        this.a = yg0Var;
-        yg0Var.setRoundRadius(cn.M(f2));
-        ?? view = new View(context);
-        TextPaint textPaint = new TextPaint(1);
-        view.a = textPaint;
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        int i = l8c.U6;
-        textPaint.setColor(l8c.v0(null, i, false));
-        dg9.p(textPaint, cn.M(11.5f));
-        this.b = view;
-        view.setAlpha(0.0f);
-        addView(yg0Var, mgf.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView((View) view, mgf.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
-        paint.setColor(l8c.v0(null, i, false));
+    public c39(zz1 zz1Var, zz1 zz1Var2) {
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - cn.M(2.0f), this.c);
+    public static String b(String str) {
+        if (str == null) {
+            return "";
         }
-        super.dispatchDraw(canvas);
+        String lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        char c = 65535;
+        switch (lowerCase.hashCode()) {
+            case 3104:
+                if (lowerCase.equals("c#")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 3261:
+                if (lowerCase.equals("fc")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 96515:
+                if (lowerCase.equals("c++")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 101379:
+                if (lowerCase.equals("fif")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 3561037:
+                if (lowerCase.equals("tl-b")) {
+                    c = 4;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+                return "csharp";
+            case 1:
+                return "func";
+            case 2:
+                return "cpp";
+            case 3:
+                return "fift";
+            case 4:
+                return "tlb";
+            default:
+                return lowerCase;
+        }
     }
 
-    @Override
-    public final void updateColors() {
-        try {
-            this.c.setColor(l8c.v0(null, l8c.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            tk4.g(e, true);
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
+            }
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        ro2 a = zz1.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            rk4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
+                    }
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    rk4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    rk4.g(e, true);
+                    return false;
+                }
+            }
+            return false;
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (it.hasNext()) {
+                    ArrayList arrayList = (ArrayList) it.next();
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((b39) obj).a = null;
+                    }
+                } else {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new x29(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
+            }
+        }
+    }
+
+    public final void d(a39 a39Var, at4 at4Var) {
+        y29 y29Var = new y29(a39Var, at4Var);
+        long j = y29Var.b;
+        if (j <= 8388608) {
+            LinkedHashMap linkedHashMap = this.c;
+            linkedHashMap.put(a39Var, y29Var);
+            this.e += j;
+            while (true) {
+                if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+                this.e -= ((y29) entry.getValue()).b;
+                linkedHashMap.remove(entry.getKey());
+            }
+        }
+    }
+
+    public final b39 e(String str, String str2, z29 z29Var) {
+        if (str != null) {
+            a39 a39Var = new a39(str, b(str2));
+            ?? obj = new Object();
+            obj.a = z29Var;
+            synchronized (this.a) {
+                if (!this.f) {
+                    ArrayList arrayList = (ArrayList) this.d.get(a39Var);
+                    if (arrayList != null) {
+                        arrayList.add(obj);
+                        return obj;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    arrayList2.add(obj);
+                    this.d.put(a39Var, arrayList2);
+                    this.b.execute(new vk8(this, a39Var, (byte) 25));
+                    return obj;
+                }
+                throw new IllegalStateException("Service is closed");
+            }
+        }
+        throw null;
     }
 }

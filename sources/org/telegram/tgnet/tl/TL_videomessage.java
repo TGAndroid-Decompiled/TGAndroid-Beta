@@ -58,7 +58,7 @@ public class TL_videomessage {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.events = Vector.deserialize(inputSerializedData, new y1c((byte) 21), z);
+            this.events = Vector.deserialize(inputSerializedData, new s0c((byte) 19), z);
         }
 
         @Override

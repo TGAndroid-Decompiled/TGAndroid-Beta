@@ -1,31 +1,32 @@
 package defpackage;
-public final class hd7 implements ny2 {
-    public final byte a;
-    public final lr b;
-    public final rn6 c;
-    public final w67 d;
 
-    public hd7(lr lrVar, rn6 rn6Var, w67 w67Var, byte b) {
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
+public final class hd7 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final long c;
+    public final VideoTrack d;
+
+    public hd7(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
         this.a = b;
-        this.b = lrVar;
-        this.c = rn6Var;
-        this.d = w67Var;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
     @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        w67 w67Var = this.d;
-        rn6 rn6Var = this.c;
-        lr lrVar = this.b;
-        jd7 jd7Var = (jd7) obj;
-        switch (b) {
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
             case 0:
-                jd7Var.v(lrVar.b, (fd7) lrVar.c, rn6Var, w67Var);
-                return;
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
             default:
-                jd7Var.t(lrVar.b, (fd7) lrVar.c, rn6Var, w67Var);
-                return;
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
     }
 }

@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-public final class nb6 extends d44 {
-    public final zb6 C1;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class nb6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wb6 b;
 
-    public nb6(zb6 zb6Var, Context context, za6 za6Var) {
-        super(za6Var, context, false, false);
-        this.C1 = zb6Var;
+    public nb6(wb6 wb6Var, byte b) {
+        this.a = b;
+        this.b = wb6Var;
     }
 
     @Override
-    public final boolean A0(Integer num) {
-        if (num.intValue() == 6) {
-            kf1 kf1Var = this.C1.E1;
-            if (kf1Var != null && kf1Var.c()) {
-                return true;
-            }
-            return false;
-        } else if (num.intValue() == 2) {
-            return true;
-        } else {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wb6 wb6Var = this.b;
+        switch (b) {
+            case 0:
+                wb6Var.O1.setTranslationY(0.0f);
+                return;
+            default:
+                wb6Var.R1 = false;
+                wb6Var.O1.setTranslationY(0.0f);
+                wb6Var.e0();
+                return;
         }
     }
 }

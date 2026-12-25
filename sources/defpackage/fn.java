@@ -5,8 +5,8 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Picture;
 import android.text.TextUtils;
-public abstract class fn extends qj6 implements hg4 {
-    public final ig4 U0;
+public abstract class fn extends oj6 implements fg4 {
+    public final gg4 U0;
     public Picture V0;
     public float W0;
     public int X0;
@@ -14,7 +14,7 @@ public abstract class fn extends qj6 implements hg4 {
 
     public fn(Context context) {
         super(context);
-        this.U0 = new ig4(0, this, m93.h, 320L, 1.0f);
+        this.U0 = new gg4(0, this, k93.h, 320L, 1.0f);
         this.X0 = 0;
     }
 
@@ -41,18 +41,18 @@ public abstract class fn extends qj6 implements hg4 {
         if (TextUtils.equals(text, charSequence)) {
             return l(charSequence, false);
         }
-        ig4 ig4Var = this.U0;
+        gg4 gg4Var = this.U0;
         if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
             Picture picture = new Picture();
             n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
             picture.endRecording();
-            ig4Var.c(0.0f);
+            gg4Var.c(0.0f);
             this.V0 = picture;
             this.W0 = getTranslationX();
             super.setLayerType(0, null);
-            ig4Var.a(1.0f);
+            gg4Var.a(1.0f);
         } else {
-            ig4Var.c(1.0f);
+            gg4Var.c(1.0f);
             if (this.V0 != null) {
                 this.V0 = null;
                 super.setLayerType(this.X0, this.Y0);
@@ -91,7 +91,7 @@ public abstract class fn extends qj6 implements hg4 {
     }
 
     @Override
-    public final void v0(float f, int i) {
+    public final void u0(float f, int i) {
         if (f == 1.0f) {
             if (this.V0 != null) {
                 this.V0 = null;

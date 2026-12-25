@@ -1,16 +1,6 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class a5f implements IInterface {
-    public final IBinder a;
-
-    public a5f(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+public final class a5f extends RuntimeException {
+    public a5f() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

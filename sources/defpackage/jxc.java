@@ -1,25 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-public final class jxc extends ewc {
-    public final h8c f0;
-    public sr2 g0;
-    public boolean h0;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class jxc extends c4 {
+    public static final Parcelable.Creator<jxc> CREATOR = new u0e((byte) 22);
+    public final ArrayList a;
 
-    public jxc(Context context, h8c h8cVar) {
-        super(6, 0, h8cVar, context, false, false);
-        this.f0 = h8cVar;
-        this.c.setTextSize(14);
-        this.b.setTranslationY(-cn.O(0.33f));
-        this.c.setTranslationY(-cn.O(0.67f));
+    public jxc(ArrayList arrayList) {
+        this.a = arrayList;
+    }
+
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    kxc kxcVar = (kxc) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) kxcVar.c);
+                    jSONArray2.put((int) kxcVar.b);
+                    jSONArray2.put((int) kxcVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            qac.h("Error encoding UvmEntries to JSON object", e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof jxc) {
+            ArrayList arrayList = ((jxc) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                if (arrayList == null) {
+                    return true;
+                }
+                return false;
+            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        HashSet hashSet;
+        ArrayList arrayList = this.a;
+        if (arrayList == null) {
+            hashSet = null;
+        } else {
+            hashSet = new HashSet(arrayList);
+        }
+        return Arrays.hashCode(new Object[]{hashSet});
     }
 
     @Override
-    public final void i(int i) {
-        sr2 sr2Var;
-        super.i(i);
-        if (this.h0 && (sr2Var = this.g0) != null) {
-            this.a.setImageDrawable(sr2Var);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.p(parcel, 1, this.a);
+        nlf.s(parcel, r);
     }
 }

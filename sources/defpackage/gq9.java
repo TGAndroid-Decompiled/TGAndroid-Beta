@@ -1,80 +1,94 @@
 package defpackage;
+public final class gq9 extends j16 {
+    public static final Object[] r;
+    public static final gq9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
-public final class gq9 implements Iterator {
-    public int a;
-    public Object b;
-    public final hq9 c;
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new gq9(0, 0, 0, objArr, objArr);
+    }
 
-    public gq9(hq9 hq9Var) {
-        this.c = hq9Var;
-        this.a = hq9Var.b.size();
+    public gq9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
     }
 
     @Override
-    public final boolean hasNext() {
-        Object obj;
-        int i;
-        synchronized (this.c.b) {
-            this.b = null;
-            while (true) {
-                obj = this.b;
-                if (obj != null || (i = this.a) <= 0) {
-                    break;
-                }
-                ArrayList arrayList = this.c.b;
-                int i2 = i - 1;
-                this.a = i2;
-                Reference reference = (Reference) arrayList.get(i2);
-                Object obj2 = reference.get();
-                if (obj2 != null && !this.c.c.contains(reference)) {
-                    this.b = obj2;
-                    obj = obj2;
-                    break;
-                }
-            }
-            if (obj == null) {
-                hq9 hq9Var = this.c;
-                if (hq9Var.a) {
-                    ArrayList arrayList2 = hq9Var.b;
-                    ArrayList arrayList3 = hq9Var.d;
-                    ArrayList arrayList4 = hq9Var.c;
-                    if (hq9Var.e) {
-                        hq9Var.e = false;
-                        if (!arrayList4.isEmpty()) {
-                            arrayList2.removeAll(arrayList4);
-                            arrayList4.clear();
-                        }
-                        if (!arrayList3.isEmpty()) {
-                            arrayList2.addAll(arrayList3);
-                            arrayList3.clear();
-                        }
-                    } else {
-                        throw new IllegalStateException();
-                    }
-                }
-            }
-        }
-        if (this.b == null) {
-            Semaphore semaphore = this.c.f;
-            if (semaphore != null) {
-                semaphore.release();
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
+    public final boolean contains(Object obj) {
         if (obj != null) {
-            return obj;
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = lbf.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    b = i + 1;
+                }
+            }
         }
-        ff5.o();
-        return null;
+        return false;
+    }
+
+    @Override
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] h() {
+        return this.d;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override
+    public final int k() {
+        return this.n;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final wtc iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override
+    public final x06 r() {
+        return x06.o(this.n, this.d);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

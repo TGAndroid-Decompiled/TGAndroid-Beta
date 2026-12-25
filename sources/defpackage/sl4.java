@@ -1,44 +1,46 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class sl4 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final fi7 d;
-    public final String e;
-    public boolean f;
-    public boolean g;
+import java.io.File;
+public final class sl4 extends ac6 implements y05 {
+    public final byte b;
+    public final Object c;
 
-    public sl4(int i, fi7 fi7Var, TLRPC.Document document, String str) {
-        this.a = i;
-        this.d = fi7Var;
-        this.b = document;
-        this.c = str;
-        this.e = TextUtils.isEmpty(str) ? ok4.t(null, document) : str;
-        a();
+    public sl4(Object obj, byte b) {
+        super(0);
+        this.b = b;
+        this.c = obj;
     }
 
-    public final void a() {
-        boolean z;
-        boolean z2 = false;
-        String str = this.c;
-        if (str != null) {
-            z = ds1.t(str);
-        } else {
-            z = false;
+    @Override
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                Object obj = tl4.e;
+                File file = (File) this.c;
+                synchronized (obj) {
+                    tl4.d.remove(file.getAbsolutePath());
+                }
+                return etc.a;
+            case 1:
+                ((rq5) this.c).dispose();
+                return etc.a;
+            case 2:
+                File file2 = (File) ((a09) this.c).invoke();
+                String name = file2.getName();
+                name.getClass();
+                String str = "";
+                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
+                if (lastIndexOf != -1) {
+                    str = name.substring(lastIndexOf + 1, name.length());
+                }
+                if (str.equals("preferences_pb")) {
+                    File absoluteFile = file2.getAbsoluteFile();
+                    absoluteFile.getClass();
+                    return absoluteFile;
+                }
+                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
+            default:
+                return h4e.c((m3d) this.c);
         }
-        int i = this.a;
-        if (!z) {
-            ok4.I(i);
-            z = ok4.L(this.b).exists();
-        }
-        this.f = z;
-        String str2 = this.e;
-        if (!TextUtils.isEmpty(str2) && ok4.I(i).V(str2)) {
-            z2 = true;
-        }
-        this.g = z2;
     }
 }

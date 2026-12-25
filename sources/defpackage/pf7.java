@@ -1,4 +1,13 @@
 package defpackage;
-public interface pf7 {
-    boolean a(uf7 uf7Var);
+
+import android.transition.Transition;
+import android.widget.PopupWindow;
+public abstract class pf7 {
+    public static void a(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setEnterTransition(transition);
+    }
+
+    public static void b(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setExitTransition(transition);
+    }
 }

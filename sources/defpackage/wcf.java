@@ -1,17 +1,20 @@
 package defpackage;
-public final class wcf implements y68 {
-    public static final wcf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+public abstract class wcf {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, q26 q26Var) {
+        if (editorInfo != null) {
+            if (Build.VERSION.SDK_INT >= 25) {
+                return new o26(inputConnection, q26Var);
+            }
+            if (t14.a(editorInfo).length == 0) {
+                return inputConnection;
+            }
+            return new p26(inputConnection, q26Var);
         }
-        throw new ClassCastException();
+        pod.j("editorInfo must be non-null");
+        return null;
     }
 }

@@ -1,18 +1,22 @@
 package defpackage;
+public final class n02 implements kz3 {
+    public boolean a = false;
+    public final float b;
+    public final g4b c;
 
-import android.view.ViewTreeObserver;
-public final class n02 implements ViewTreeObserver.OnDrawListener {
-    public final g5b a;
-    public final nqa b;
-
-    public n02(g5b g5bVar, nqa nqaVar) {
-        this.a = g5bVar;
-        this.b = nqaVar;
+    public n02(float f, g4b g4bVar) {
+        this.b = f;
+        this.c = g4bVar;
     }
 
     @Override
-    public final void onDraw() {
-        g5b g5bVar = this.a;
-        g5bVar.post(new jr1(this, g5bVar, this.b, (byte) 7));
+    public final void a(h8b h8bVar, float f, float f2) {
+        if (!this.a && f >= this.b) {
+            this.a = true;
+            try {
+                this.c.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+        }
     }
 }

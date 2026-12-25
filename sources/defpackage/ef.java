@@ -31,17 +31,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public class ef extends Dialog implements Drawable.Callback, f38 {
+public class ef extends Dialog implements Drawable.Callback, r28 {
     public static final int n1 = 0;
     public ie6 A0;
     public boolean B0;
     public final Drawable C0;
     public final Rect D0;
     public final float E0;
-    public gb5 F0;
+    public eb5 F0;
     public final Matrix G0;
     public final BitmapDrawable[] H;
-    public io0 H0;
+    public ho0 H0;
     public final boolean[] I;
     public boolean I0;
     public final AnimatorSet[] J;
@@ -62,8 +62,8 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     public boolean Q0;
     public DialogInterface.OnDismissListener R;
     public float R0;
-    public kyc S;
-    public final h8c S0;
+    public cxc S;
+    public final z6c S0;
     public CharSequence[] T;
     public boolean T0;
     public int[] U;
@@ -87,13 +87,13 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     public TextView c;
     public byte c0;
     public int c1;
-    public y14 d;
+    public w14 d;
     public HashMap d0;
     public int d1;
     public int e;
     public short e0;
     public int e1;
-    public e9b f;
+    public f8b f;
     public Drawable f0;
     public int f1;
     public int g0;
@@ -101,7 +101,7 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     public TextView h;
     public int h0;
     public boolean h1;
-    public h8c i0;
+    public z6c i0;
     public boolean i1;
     public final byte j0;
     public df j1;
@@ -111,9 +111,9 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     public boolean l1;
     public boolean m0;
     public final af m1;
-    public y14 n;
+    public w14 n;
     public boolean n0;
-    public yj9 o0;
+    public yi9 o0;
     public CharSequence p0;
     public we q0;
     public FrameLayout r;
@@ -121,17 +121,17 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     public FrameLayout s;
     public we s0;
     public String t0;
-    public j0a u0;
+    public iz9 u0;
     public String v0;
     public le w;
     public we w0;
     public LinearLayout x;
     public ViewGroup x0;
     public pe y;
-    public th6 y0;
+    public rh6 y0;
     public TextView z0;
 
-    public ef(int i, h8c h8cVar, Context context) {
+    public ef(int i, z6c z6cVar, Context context) {
         super(context, 2131755352);
         boolean z;
         boolean z2;
@@ -142,7 +142,7 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
         this.I = new boolean[2];
         this.J = new AnimatorSet[2];
         this.K = (byte) 12;
-        this.M = l8c.B5;
+        this.M = d7c.B5;
         this.e0 = (short) 132;
         this.h0 = -1;
         this.l0 = true;
@@ -160,9 +160,9 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
         this.k1 = true;
         this.l1 = true;
         this.m1 = new af(this, (byte) 0);
-        this.S0 = h8cVar;
+        this.S0 = z6cVar;
         this.j0 = i;
-        int i2 = l8c.b5;
+        int i2 = d7c.b5;
         this.c1 = i2;
         int f2 = f(i2);
         this.V0 = f2;
@@ -171,7 +171,7 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
         } else {
             z = false;
         }
-        if (yxa.o() >= 2 && ((Build.VERSION.SDK_INT < 31 || ol6.e(256)) && z)) {
+        if (xwa.o() >= 2 && ((Build.VERSION.SDK_INT < 31 || ml6.e(256)) && z)) {
             z2 = true;
         } else {
             z2 = false;
@@ -235,10 +235,10 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
         } catch (Throwable unused) {
         }
         cn.r(this.N0);
-        gb5 gb5Var = this.F0;
-        if (gb5Var != null) {
-            Bitmap bitmap = gb5Var.f;
-            gb5Var.b(null);
+        eb5 eb5Var = this.F0;
+        if (eb5Var != null) {
+            Bitmap bitmap = eb5Var.f;
+            eb5Var.b(null);
             if (bitmap != null) {
                 bitmap.recycle();
             }
@@ -257,25 +257,25 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        y14 y14Var;
-        if (i == j38.r4 && (y14Var = this.n) != null) {
-            y14Var.invalidate();
+        w14 w14Var;
+        if (i == v28.r4 && (w14Var = this.n) != null) {
+            w14Var.invalidate();
         }
     }
 
     @Override
     public void dismiss() {
         Activity X;
-        kyc kycVar = this.S;
+        cxc cxcVar = this.S;
         boolean z = false;
         View view = null;
-        if (kycVar != null) {
+        if (cxcVar != null) {
             this.S = null;
-            kycVar.a(new ge(this, (byte) 0));
+            cxcVar.a(new ge(this, (byte) 0));
         } else if (this.i1) {
         } else {
             this.i1 = true;
-            j38.e().n(this, j38.r4);
+            v28.e().n(this, v28.r4);
             DialogInterface.OnDismissListener onDismissListener = this.R;
             if (onDismissListener != null) {
                 onDismissListener.onDismiss(this);
@@ -297,7 +297,7 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
                         dfVar.b = true;
                         dfVar.e++;
                         dfVar.c = false;
-                        if (Build.VERSION.SDK_INT < 30 || !g3b.y(view, new b1(dfVar, (byte) 12))) {
+                        if (Build.VERSION.SDK_INT < 30 || !g2b.y(view, new b1(dfVar, (byte) 12))) {
                             z = true;
                         }
                         dfVar.d = z;
@@ -356,30 +356,30 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     }
 
     public int f(int i) {
-        return l8c.u0(i, this.S0);
+        return d7c.u0(i, this.S0);
     }
 
     public final android.view.View g(boolean r33) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ef.g(boolean):android.view.View");
     }
 
-    public final l31 h(int i, boolean z, boolean z2) {
+    public final j31 h(int i, boolean z, boolean z2) {
         View d = d(i);
         if (z2) {
             this.n0 = false;
         }
         he heVar = new he(d, (byte) 0);
-        xn7 xn7Var = new xn7(this, d, z, (byte) 4);
+        jn7 jn7Var = new jn7(this, d, z, (byte) 4);
         ?? obj = new Object();
         obj.a = heVar;
-        obj.c = xn7Var;
+        obj.c = jn7Var;
         return obj;
     }
 
     public final void i() {
         TextView textView = (TextView) d(-1);
         if (textView != null) {
-            n9c.X(textView, l8c.k7, this.m1);
+            f8c.X(textView, d7c.k7, this.m1);
         }
     }
 
@@ -433,7 +433,7 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
         try {
             animatorSetArr[i].start();
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
@@ -444,9 +444,9 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
         if (drawable != null) {
             drawable.setColorFilter(new PorterDuffColorFilter(this.V0, PorterDuff.Mode.MULTIPLY));
         }
-        io0 io0Var = this.H0;
-        if (io0Var != null) {
-            io0Var.updateColors();
+        ho0 ho0Var = this.H0;
+        if (ho0Var != null) {
+            ho0Var.updateColors();
         }
     }
 
@@ -482,21 +482,21 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
         this.X = str;
         if (this.n != null) {
             boolean isEmpty = TextUtils.isEmpty(str);
-            y14 y14Var = this.n;
+            w14 w14Var = this.n;
             if (!isEmpty) {
-                y14Var.setText(this.X);
+                w14Var.setText(this.X);
                 this.n.setVisibility(0);
                 return;
             }
-            y14Var.setVisibility(8);
+            w14Var.setVisibility(8);
         }
     }
 
     public final void o(int i) {
         this.k0 = i;
-        th6 th6Var = this.y0;
-        if (th6Var != null) {
-            th6Var.a(true, i / 100.0f);
+        rh6 rh6Var = this.y0;
+        if (rh6Var != null) {
+            rh6Var.a(true, i / 100.0f);
             this.z0.setText(String.format("%d%%", Integer.valueOf(this.k0)));
         }
     }
@@ -514,7 +514,7 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         g(true);
-        j38.e().b(this, j38.r4);
+        v28.e().b(this, v28.r4);
     }
 
     @Override
@@ -528,25 +528,25 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
 
     public final void p(int i) {
         this.h1 = true;
-        e9b e9bVar = this.f;
-        if (e9bVar != null) {
-            e9bVar.setTextColor(i);
+        f8b f8bVar = this.f;
+        if (f8bVar != null) {
+            f8bVar.setTextColor(i);
         }
-        y14 y14Var = this.n;
-        if (y14Var != null) {
-            y14Var.setTextColor(i);
+        w14 w14Var = this.n;
+        if (w14Var != null) {
+            w14Var.setTextColor(i);
         }
     }
 
     public final void q() {
         if (this.m0 && this.O == null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.S0, getContext());
-            String M0 = xo6.M0(2131744282, null);
+            String M0 = uo6.M0(2131744285, null);
             ef efVar = alertDialog$Builder.a;
             efVar.V = M0;
-            efVar.X = xo6.M0(2131744283, null);
-            alertDialog$Builder.j(xo6.M0(2131742655, null), null);
-            alertDialog$Builder.g(xo6.M0(2131744291, null), new je(this));
+            efVar.X = uo6.M0(2131744286, null);
+            alertDialog$Builder.j(uo6.M0(2131742658, null), null);
+            alertDialog$Builder.g(uo6.M0(2131744294, null), new je(this));
             alertDialog$Builder.i(new n1(this, (byte) 1));
             try {
                 this.O = alertDialog$Builder.o();
@@ -562,10 +562,10 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     }
 
     public final void s() {
-        yj9 yj9Var;
+        yi9 yi9Var;
         int u0;
-        if (this.h0 >= 0 && this.d0 != null && (yj9Var = this.o0) != null && yj9Var.getAnimatedDrawable() != null && (u0 = l8c.u0(this.h0, this.i0)) != this.d1) {
-            vj9 animatedDrawable = this.o0.getAnimatedDrawable();
+        if (this.h0 >= 0 && this.d0 != null && (yi9Var = this.o0) != null && yi9Var.getAnimatedDrawable() != null && (u0 = d7c.u0(this.h0, this.i0)) != this.d1) {
+            vi9 animatedDrawable = this.o0.getAnimatedDrawable();
             for (Map.Entry entry : this.d0.entrySet()) {
                 if (entry.getValue() != null && ((Integer) entry.getValue()).intValue() == this.d1) {
                     entry.setValue(Integer.valueOf(u0));
@@ -608,9 +608,9 @@ public class ef extends Dialog implements Drawable.Callback, f38 {
     @Override
     public final void setTitle(CharSequence charSequence) {
         this.V = charSequence;
-        e9b e9bVar = this.f;
-        if (e9bVar != null) {
-            e9bVar.setText(charSequence);
+        f8b f8bVar = this.f;
+        if (f8bVar != null) {
+            f8bVar.setText(charSequence);
         }
     }
 

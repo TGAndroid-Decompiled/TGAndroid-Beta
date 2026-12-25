@@ -1,24 +1,17 @@
 package defpackage;
+public final class vne implements k68 {
+    public static final vne a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class vne extends c4 {
-    public static final Parcelable.Creator<vne> CREATOR = new hie((byte) 23);
-    public final int a;
-    public final ArrayList b;
-
-    public vne(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.p(parcel, 3, this.b);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

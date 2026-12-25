@@ -1,72 +1,179 @@
 package defpackage;
+public final class uy6 implements u67, t67 {
+    public final qc7 a;
+    public final long b;
+    public final z63 c;
+    public nj0 d;
+    public u67 e;
+    public t67 f;
+    public long h = -9223372036854775807L;
+    public boolean n;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
-public abstract class uy6 {
-    public static Object a(Map map, Object obj) {
-        map.getClass();
-        if (map instanceof my6) {
-            return ((my6) map).a();
-        }
-        Object obj2 = map.get(obj);
-        if (obj2 == null && !map.containsKey(obj)) {
-            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
-        }
-        return obj2;
+    public uy6(qc7 qc7Var, z63 z63Var, long j) {
+        this.a = qc7Var;
+        this.c = z63Var;
+        this.b = j;
     }
 
-    public static int b(int i) {
-        if (i < 0) {
-            return i;
-        }
-        if (i < 3) {
-            return i + 1;
-        }
-        if (i < 1073741824) {
-            return (int) ((i / 0.75f) + 1.0f);
-        }
-        return Integer.MAX_VALUE;
+    @Override
+    public final void R(zpa zpaVar) {
+        u67 u67Var = (u67) zpaVar;
+        t67 t67Var = this.f;
+        String str = swc.a;
+        t67Var.R(this);
     }
 
-    public static Map c(le8... le8VarArr) {
-        if (le8VarArr.length > 0) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap(b(le8VarArr.length));
-            d(linkedHashMap, le8VarArr);
-            return linkedHashMap;
+    public final void a(qc7 qc7Var) {
+        long j = this.h;
+        if (j == -9223372036854775807L) {
+            j = this.b;
         }
-        return z94.a;
-    }
-
-    public static final void d(LinkedHashMap linkedHashMap, le8[] le8VarArr) {
-        for (le8 le8Var : le8VarArr) {
-            linkedHashMap.put(le8Var.a, le8Var.b);
+        nj0 nj0Var = this.d;
+        nj0Var.getClass();
+        u67 c = nj0Var.c(qc7Var, this.c, j);
+        this.e = c;
+        if (this.n) {
+            c.e();
+        }
+        if (this.f != null) {
+            this.e.q(this, j);
         }
     }
 
-    public static Map e(ArrayList arrayList) {
-        int size = arrayList.size();
-        if (size != 0) {
-            int i = 0;
-            if (size != 1) {
-                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
-                int size2 = arrayList.size();
-                while (i < size2) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    le8 le8Var = (le8) obj;
-                    linkedHashMap.put(le8Var.a, le8Var.b);
-                }
-                return linkedHashMap;
+    @Override
+    public final long b(long j) {
+        u67 u67Var = this.e;
+        if (u67Var != null) {
+            return u67Var.b(j);
+        }
+        return Long.MIN_VALUE;
+    }
+
+    @Override
+    public final long d(le4[] le4VarArr, boolean[] zArr, caa[] caaVarArr, boolean[] zArr2, long j) {
+        long j2 = this.h;
+        if (j2 != -9223372036854775807L && j == this.b) {
+            j = j2;
+        }
+        this.h = -9223372036854775807L;
+        u67 u67Var = this.e;
+        String str = swc.a;
+        return u67Var.d(le4VarArr, zArr, caaVarArr, zArr2, j);
+    }
+
+    @Override
+    public final void e() {
+        this.n = true;
+        u67 u67Var = this.e;
+        if (u67Var != null) {
+            u67Var.e();
+        }
+    }
+
+    @Override
+    public final boolean f() {
+        u67 u67Var = this.e;
+        if (u67Var != null && u67Var.f()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final long h() {
+        u67 u67Var = this.e;
+        String str = swc.a;
+        return u67Var.h();
+    }
+
+    @Override
+    public final long i(long j, jga jgaVar) {
+        u67 u67Var = this.e;
+        String str = swc.a;
+        return u67Var.i(j, jgaVar);
+    }
+
+    @Override
+    public final void k() {
+        u67 u67Var = this.e;
+        if (u67Var != null) {
+            u67Var.k();
+            return;
+        }
+        nj0 nj0Var = this.d;
+        if (nj0Var != null) {
+            nj0Var.k();
+        }
+    }
+
+    @Override
+    public final long m(long j) {
+        u67 u67Var = this.e;
+        String str = swc.a;
+        return u67Var.m(j);
+    }
+
+    @Override
+    public final void n(long j) {
+        u67 u67Var = this.e;
+        String str = swc.a;
+        u67Var.n(j);
+    }
+
+    @Override
+    public final long p() {
+        u67 u67Var = this.e;
+        String str = swc.a;
+        return u67Var.p();
+    }
+
+    @Override
+    public final void q(t67 t67Var, long j) {
+        this.f = t67Var;
+        u67 u67Var = this.e;
+        if (u67Var != null) {
+            long j2 = this.h;
+            if (j2 == -9223372036854775807L) {
+                j2 = this.b;
             }
-            le8 le8Var2 = (le8) arrayList.get(0);
-            le8Var2.getClass();
-            Map singletonMap = Collections.singletonMap(le8Var2.a, le8Var2.b);
-            singletonMap.getClass();
-            return singletonMap;
+            u67Var.q(this, j2);
         }
-        return z94.a;
+    }
+
+    @Override
+    public final void r(u67 u67Var) {
+        t67 t67Var = this.f;
+        String str = swc.a;
+        t67Var.r(this);
+    }
+
+    @Override
+    public final ilc s() {
+        u67 u67Var = this.e;
+        String str = swc.a;
+        return u67Var.s();
+    }
+
+    @Override
+    public final boolean t(co6 co6Var) {
+        u67 u67Var = this.e;
+        if (u67Var != null && u67Var.t(co6Var)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final long v() {
+        u67 u67Var = this.e;
+        String str = swc.a;
+        return u67Var.v();
+    }
+
+    @Override
+    public final void w(long j) {
+        u67 u67Var = this.e;
+        String str = swc.a;
+        u67Var.w(j);
     }
 }

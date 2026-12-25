@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class fdf {
-    public static volatile fdf a;
-    public static volatile fdf b;
-    public static final fdf c;
-
-    static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
-    }
-
-    public static void a() {
-        if (a == null) {
-            synchronized (fdf.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+public abstract class fdf {
+    public static v13 a(v13 v13Var) {
+        w13 w13Var;
+        v13 intercepted;
+        v13Var.getClass();
+        if (v13Var instanceof w13) {
+            w13Var = (w13) v13Var;
+        } else {
+            w13Var = null;
         }
+        if (w13Var != null && (intercepted = w13Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return v13Var;
     }
 }

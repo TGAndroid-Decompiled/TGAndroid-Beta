@@ -1,69 +1,66 @@
 package defpackage;
+public interface cw8 {
+    void A(tlc tlcVar);
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.os.Build;
-import android.view.Surface;
-public final class cw8 extends Surface {
-    public static int d;
-    public static boolean e;
-    public final boolean a;
-    public final bw8 b;
-    public boolean c;
+    void B(int i, dw8 dw8Var, dw8 dw8Var2);
 
-    public cw8(bw8 bw8Var, SurfaceTexture surfaceTexture, boolean z) {
-        super(surfaceTexture);
-        this.b = bw8Var;
-        this.a = z;
-    }
+    void C(l67 l67Var);
 
-    public static int a(Context context) {
-        boolean z;
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if (i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) {
-                z = false;
-            } else {
-                z = q2e.t("EGL_EXT_protected_content");
-            }
-            if (!z) {
-                return 0;
-            }
-            if (q2e.t("EGL_KHR_surfaceless_context")) {
-                return 1;
-            }
-            return 2;
-        } catch (w95 e2) {
-            j3e.d("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
-            return 0;
-        }
-    }
+    void D(l67 l67Var);
 
-    public static synchronized boolean b(Context context) {
-        boolean z;
-        synchronized (cw8.class) {
-            z = true;
-            if (!e) {
-                d = a(context);
-                e = true;
-            }
-            if (d == 0) {
-                z = false;
-            }
-        }
-        return z;
-    }
+    void E(lbc lbcVar, int i);
 
-    @Override
-    public final void release() {
-        super.release();
-        synchronized (this.b) {
-            if (!this.c) {
-                bw8 bw8Var = this.b;
-                bw8Var.b.getClass();
-                bw8Var.b.sendEmptyMessage(2);
-                this.c = true;
-            }
-        }
-    }
+    void F(hd4 hd4Var);
+
+    void G(hd4 hd4Var);
+
+    void H(zp9 zp9Var);
+
+    void I(int i, boolean z);
+
+    void K(ov8 ov8Var);
+
+    void L(aw8 aw8Var);
+
+    void M(ct7 ct7Var);
+
+    void N(int i, int i2);
+
+    void P(boolean z);
+
+    void b(a2d a2dVar);
+
+    void c(int i);
+
+    void d(bw8 bw8Var);
+
+    void e(boolean z);
+
+    void f(int i);
+
+    void g(int i);
+
+    void h(int i);
+
+    void j(boolean z);
+
+    void l(e20 e20Var);
+
+    void n(qlc qlcVar);
+
+    void onRenderedFirstFrame();
+
+    void p(boolean z);
+
+    void q(int i, boolean z);
+
+    void r(float f);
+
+    void s(int i, d67 d67Var);
+
+    void u(int i);
+
+    void w(boolean z);
+
+    void y(n93 n93Var);
 }

@@ -12,7 +12,7 @@ public class NewCommandMacro {
             MacroInfo.Commands.put(str, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", i, 1.0f));
             return;
         }
-        po0.k(yz6.m("Command ", str, " already exists ! Use renewcommand instead ..."));
+        oo0.k(jz6.n("Command ", str, " already exists ! Use renewcommand instead ..."));
     }
 
     public static void addReNewCommand(String str, String str2, int i) {
@@ -21,7 +21,7 @@ public class NewCommandMacro {
             MacroInfo.Commands.put(str, new MacroInfo("org.scilab.forge.jlatexmath.NewCommandMacro", "executeMacro", i));
             return;
         }
-        po0.k(yz6.m("Command ", str, " is not defined ! Use newcommand instead ..."));
+        oo0.k(jz6.n("Command ", str, " is not defined ! Use newcommand instead ..."));
     }
 
     public static boolean isMacro(String str) {

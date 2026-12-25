@@ -1,20 +1,44 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class bpf extends c4 {
-    public static final Parcelable.Creator<bpf> CREATOR = new psf((byte) 3);
-    public final int a;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public abstract class bpf {
+    public static long a;
+    public static Method b;
 
-    public bpf(int i) {
-        this.a = i;
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, 127);
+        }
+        Trace.beginSection(str);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.s(parcel, r);
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return zkc.a();
+        }
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (e instanceof InvocationTargetException) {
+                Throwable cause = e.getCause();
+                if (!(cause instanceof RuntimeException)) {
+                    qac.k(cause);
+                    return false;
+                }
+                throw ((RuntimeException) cause);
+            }
+            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+            return false;
+        }
     }
 }

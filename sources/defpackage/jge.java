@@ -1,17 +1,32 @@
 package defpackage;
-public final class jge implements y68 {
-    public static final jge a = new Object();
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+import java.util.Arrays;
+public final class jge {
+    public final dkf a;
+    public final Boolean b;
+    public final oof c;
+
+    public jge(x3e x3eVar) {
+        this.a = (dkf) x3eVar.b;
+        this.b = (Boolean) x3eVar.c;
+        this.c = (oof) x3eVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof jge)) {
+            return false;
+        }
+        jge jgeVar = (jge) obj;
+        if (lif.a(this.a, jgeVar.a) && lif.a(this.b, jgeVar.b) && lif.a(null, null) && lif.a(this.c, jgeVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

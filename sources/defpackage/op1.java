@@ -1,37 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class op1 implements Runnable {
+import android.text.style.CharacterStyle;
+public final class op1 implements vwc {
     public final byte a;
-    public final long b;
+    public final Object b;
     public final Object c;
     public final Object d;
     public final Object e;
     public final Object f;
-    public final Object h;
 
-    public op1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
+    public op1(wx1 wx1Var, at1 at1Var, dg2 dg2Var, String str, CharacterStyle characterStyle) {
+        this.a = (byte) 1;
+        this.b = wx1Var;
+        this.c = at1Var;
+        this.d = dg2Var;
+        this.e = str;
+        this.f = characterStyle;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.op1.run():void");
+    public final void a(java.lang.Object r29, java.lang.Object r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.op1.a(java.lang.Object, java.lang.Object):void");
     }
 
-    public op1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
+    public op1(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
         this.a = b;
-        this.c = obj;
+        this.b = obj;
         this.d = obj2;
-        this.e = obj3;
-        this.f = tLObject;
-        this.h = obj4;
-        this.b = j;
+        this.c = obj3;
+        this.e = obj4;
+        this.f = obj5;
     }
 }

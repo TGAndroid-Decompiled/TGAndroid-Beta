@@ -1,26 +1,55 @@
 package defpackage;
-public final class l5g extends h4g implements Runnable {
-    public final Runnable n;
 
-    public l5g(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class l5g implements hee {
+    public final WeakReference a;
+    public final x3g b = new x3g(this);
+
+    public l5g(lyf lyfVar) {
+        this.a = new WeakReference(lyfVar);
     }
 
     @Override
-    public final String a() {
-        return yz6.m("task=[", this.n.toString(), "]");
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
     }
 
     @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (h4g.f.f(this, null, new a4g(e))) {
-                h4g.g(this);
-            }
-            throw e;
+    public final boolean cancel(boolean z) {
+        lyf lyfVar = (lyf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && lyfVar != null) {
+            lyfVar.a = null;
+            lyfVar.b = null;
+            lyfVar.c.i(null);
+            return true;
         }
+        return cancel;
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.a instanceof pke;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

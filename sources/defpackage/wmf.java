@@ -1,15 +1,17 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Serializable;
 public abstract class wmf {
-    public static qaa a(byte[] bArr, Parcelable.Creator creator) {
-        zkf.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        qaa qaaVar = (qaa) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return qaaVar;
+    public static oyb a(oyb oybVar) {
+        if (!(oybVar instanceof qyb)) {
+            if (oybVar instanceof pyb) {
+                return oybVar;
+            }
+            if (oybVar instanceof Serializable) {
+                return new pyb(oybVar);
+            }
+            return new qyb(oybVar);
+        }
+        return oybVar;
     }
 }

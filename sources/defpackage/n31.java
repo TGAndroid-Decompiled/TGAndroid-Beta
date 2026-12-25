@@ -1,33 +1,36 @@
 package defpackage;
-
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class n31 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public zld d;
-
+public final class n31 extends t31 {
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        zld zldVar = new zld();
-        this.d = zldVar;
-        zldVar.readParams(inputSerializedData, z);
+    public final float a() {
+        return 1.0f;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624147;
+    }
+
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskBlurer";
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
+        return "blitWithMaskBlurer";
     }
 }

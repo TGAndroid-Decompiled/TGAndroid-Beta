@@ -1,75 +1,45 @@
 package defpackage;
 
-import android.util.Log;
-import java.lang.Thread;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class f53 implements Thread.UncaughtExceptionHandler {
-    public final n4a a;
-    public final lf1 b;
-    public final Thread.UncaughtExceptionHandler c;
-    public final y33 d;
-    public final AtomicBoolean e = new AtomicBoolean(false);
+import android.os.Looper;
+public final class f53 extends a25 implements y05 {
+    public final byte a;
 
-    public f53(n4a n4aVar, lf1 lf1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, y33 y33Var) {
-        this.a = n4aVar;
-        this.b = lf1Var;
-        this.c = uncaughtExceptionHandler;
-        this.d = y33Var;
-    }
-
-    public final boolean a(Thread thread, Throwable th) {
-        if (thread == null) {
-            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null thread", null);
-            return false;
-        } else if (th == null) {
-            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null throwable", null);
-            return false;
-        } else if (this.d.b()) {
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; native crash exists for session.", null);
-            }
-            return false;
-        } else {
-            return true;
-        }
+    public f53(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
     }
 
     @Override
-    public final void uncaughtException(Thread thread, Throwable th) {
-        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = this.c;
-        AtomicBoolean atomicBoolean = this.e;
-        atomicBoolean.set(true);
-        try {
-            try {
-                if (a(thread, th)) {
-                    this.a.a0(this.b, thread, th);
-                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
+    public final Object invoke() {
+        byte b = this.a;
+        boolean z = false;
+        etc etcVar = etc.a;
+        switch (b) {
+            case 0:
+                ((g53) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                if (fwb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
+                    z = true;
                 }
-            } catch (Exception e) {
-                vrf vrfVar = vrf.d;
-                if (vrfVar.D1(6)) {
-                    Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
+                return Boolean.valueOf(z);
+            case 1:
+                ((g53) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                if (fwb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
+                    z = true;
                 }
-                if (uncaughtExceptionHandler != null) {
-                    vrfVar.F1("Completed exception processing. Invoking default exception handler.");
-                } else {
-                    vrfVar.F1("Completed exception processing, but no default exception handler.");
-                }
-            }
-        } finally {
-            if (uncaughtExceptionHandler != null) {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Completed exception processing. Invoking default exception handler.", null);
-                }
-                uncaughtExceptionHandler.uncaughtException(thread, th);
-            } else {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Completed exception processing, but no default exception handler.", null);
-                }
-                System.exit(1);
-            }
-            atomicBoolean.set(false);
+                return Boolean.valueOf(z);
+            case 2:
+                ((g53) this.receiver).getClass();
+                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
+            case 3:
+                ((i78) this.receiver).c();
+                return etcVar;
+            default:
+                ((i78) this.receiver).c();
+                return etcVar;
         }
     }
 }

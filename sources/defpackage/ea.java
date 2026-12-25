@@ -9,8 +9,8 @@ public final class ea extends c4 {
     public final String c;
     public final String d;
     public final long e;
-    public static final sr6 f = new sr6("AdBreakStatus", null);
-    public static final Parcelable.Creator<ea> CREATOR = new z8e((byte) 8);
+    public static final pr6 f = new pr6("AdBreakStatus", null);
+    public static final Parcelable.Creator<ea> CREATOR = new q7e((byte) 8);
 
     public ea(long j, long j2, String str, String str2, long j3) {
         this.a = j;
@@ -28,7 +28,7 @@ public final class ea extends c4 {
             return false;
         }
         ea eaVar = (ea) obj;
-        if (this.a == eaVar.a && this.b == eaVar.b && vg1.d(this.c, eaVar.c) && vg1.d(this.d, eaVar.d) && this.e == eaVar.e) {
+        if (this.a == eaVar.a && this.b == eaVar.b && tg1.d(this.c, eaVar.c) && tg1.d(this.d, eaVar.d) && this.e == eaVar.e) {
             return true;
         }
         return false;
@@ -40,15 +40,15 @@ public final class ea extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 8);
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        umf.q(parcel, 3, 8);
+        nlf.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        umf.l(parcel, 4, this.c);
-        umf.l(parcel, 5, this.d);
-        umf.q(parcel, 6, 8);
+        nlf.l(parcel, 4, this.c);
+        nlf.l(parcel, 5, this.d);
+        nlf.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        umf.s(parcel, r);
+        nlf.s(parcel, r);
     }
 }

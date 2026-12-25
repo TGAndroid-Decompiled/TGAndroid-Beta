@@ -1,34 +1,6 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class dmb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final emb b;
-
-    public dmb(emb embVar, byte b) {
-        this.a = b;
-        this.b = embVar;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        emb embVar = this.b;
-        switch (b) {
-            case 0:
-                embVar.H = 1.0f;
-                embVar.invalidate();
-                embVar.K = null;
-                return;
-            case 1:
-                embVar.m(((Float) embVar.w.getAnimatedValue()).floatValue());
-                embVar.w = null;
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                embVar.J = null;
-                return;
-        }
+public final class dmb extends q51 {
+    public dmb(android.content.Context r15, org.telegram.tgnet.TLObject r16, int r17, int r18, org.telegram.tgnet.TLRPC.Document r19, defpackage.z6c r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dmb.<init>(android.content.Context, org.telegram.tgnet.TLObject, int, int, org.telegram.tgnet.TLRPC$Document, z6c):void");
     }
 }

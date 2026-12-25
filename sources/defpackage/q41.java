@@ -1,12 +1,18 @@
 package defpackage;
+public interface q41 {
+    boolean a();
 
-import android.widget.FrameLayout;
-public abstract class q41 extends FrameLayout implements v41 {
-    @Override
-    public final void a() {
-    }
+    void b(float f);
 
-    @Override
-    public final void b() {
-    }
+    void c(u51 u51Var);
+
+    boolean d();
+
+    int e(int i);
+
+    boolean f(int i);
+
+    void g(u51 u51Var);
+
+    int h(int i);
 }

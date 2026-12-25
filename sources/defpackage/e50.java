@@ -6,7 +6,7 @@ import android.util.Log;
 import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
-public final class e50 implements c7g {
+public final class e50 implements t5g {
     public long a;
     public Object b;
     public Object c;
@@ -55,13 +55,13 @@ public final class e50 implements c7g {
     public final f50 a() {
         Object obj;
         boolean z;
-        if (!((wcc) this.b).p() && (obj = this.c) != null) {
-            if (((wcc) this.b).b(obj) != -1) {
+        if (!((lbc) this.b).p() && (obj = this.c) != null) {
+            if (((lbc) this.b).b(obj) != -1) {
                 z = true;
             } else {
                 z = false;
             }
-            alf.f(z);
+            tjf.f(z);
         }
         return new f50(this);
     }
@@ -69,19 +69,19 @@ public final class e50 implements c7g {
     @Override
     public final tz zza() {
         long j = this.a;
-        oic oicVar = new oic((byte) 4);
-        oicVar.d = jxf.TYPE_THIN;
-        g5e g5eVar = new g5e((byte) 17);
-        g5eVar.d = ((jff) this.b).e.a();
-        g5eVar.b = (ayf) this.c;
-        g5eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        oicVar.f = new y3g(g5eVar);
-        return new tz(oicVar, 0);
+        ehc ehcVar = new ehc((byte) 4);
+        ehcVar.d = awf.TYPE_THIN;
+        x3e x3eVar = new x3e((byte) 17);
+        x3eVar.d = ((aef) this.b).e.a();
+        x3eVar.b = (rwf) this.c;
+        x3eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        ehcVar.f = new p2g(x3eVar);
+        return new tz(ehcVar, 0);
     }
 
     public e50() {
         this.a = 0L;
-        this.b = wcc.a;
+        this.b = lbc.a;
         this.c = null;
     }
 

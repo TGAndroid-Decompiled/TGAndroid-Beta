@@ -1,21 +1,41 @@
 package defpackage;
 public final class ir7 implements Runnable {
     public final byte a;
-    public final et7 b;
+    public final qs7 b;
     public final long c;
     public final long d;
-    public final String e;
+    public final int e;
 
-    public ir7(et7 et7Var, long j, long j2, String str, byte b) {
-        this.a = b;
-        this.b = et7Var;
+    public ir7(qs7 qs7Var, long j, int i, long j2) {
+        this.a = (byte) 2;
+        this.b = qs7Var;
         this.c = j;
+        this.e = i;
         this.d = j2;
-        this.e = str;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ir7.a():void");
     }
 
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ir7.run():void");
+    }
+
+    public ir7(qs7 qs7Var, int i, long j, long j2, byte b) {
+        this.a = b;
+        this.b = qs7Var;
+        this.e = i;
+        this.c = j;
+        this.d = j2;
+    }
+
+    public ir7(qs7 qs7Var, long j, long j2, int i, byte b) {
+        this.a = b;
+        this.b = qs7Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
     }
 }

@@ -1,76 +1,71 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class uqd extends bsf {
-    public final WindowInsetsController a;
-    public final Window b;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Base64;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Iterator;
+public abstract class uqd {
+    public static final bsd a = new bsd("PhoneskyVerificationUtils");
 
-    public uqd(Window window, eg9 eg9Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public static int a(Context context) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
+                return packageInfo.versionCode;
+            }
+            return 0;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return 0;
+        }
     }
 
-    @Override
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
+    public static boolean b(Signature[] signatureArr) {
+        String str;
+        bsd bsdVar = a;
+        if (signatureArr != null && (r2 = signatureArr.length) != 0) {
+            ArrayList arrayList = new ArrayList();
+            for (Signature signature : signatureArr) {
+                byte[] byteArray = signature.toByteArray();
+                try {
+                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                    messageDigest.update(byteArray);
+                    str = Base64.encodeToString(messageDigest.digest(), 11);
+                } catch (NoSuchAlgorithmException unused) {
+                    str = "";
+                }
+                arrayList.add(str);
+                if (!"8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
+                    String str2 = Build.TAGS;
+                    if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
+                        return true;
+                    }
+                } else {
+                    return true;
+                }
+            }
+            StringBuilder sb = new StringBuilder();
+            Iterator it = arrayList.iterator();
+            if (it.hasNext()) {
+                while (true) {
+                    sb.append((CharSequence) it.next());
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    sb.append((CharSequence) ", ");
+                }
+            }
+            bsdVar.c(jz6.n("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
             return false;
         }
-        return true;
-    }
-
-    @Override
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void e(boolean z) {
-        if (z) {
-            h(8192);
-            this.a.setSystemBarsAppearance(8, 8);
-            return;
-        }
-        i(8192);
-        this.a.setSystemBarsAppearance(0, 8);
-    }
-
-    @Override
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
-    }
-
-    @Override
-    public final void g() {
-        this.a.show(519);
-    }
-
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+        bsdVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
+        return false;
     }
 }

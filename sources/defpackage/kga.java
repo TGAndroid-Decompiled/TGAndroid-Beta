@@ -1,65 +1,35 @@
 package defpackage;
+public final class kga {
+    public static final kga c = new kga(0, 0);
+    public final long a;
+    public final long b;
 
-import org.telegram.messenger.MediaController;
-public final class kga implements Runnable {
-    public final byte a;
-    public final pga b;
-
-    public kga(pga pgaVar, byte b) {
-        this.a = b;
-        this.b = pgaVar;
+    public kga(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        pga pgaVar = this.b;
-        switch (b) {
-            case 0:
-                kga kgaVar = pgaVar.e0;
-                m2d m2dVar = pgaVar.x;
-                if (m2dVar != null) {
-                    pgaVar.f0 = ((float) m2dVar.S()) / ((float) pgaVar.x.U());
-                    oga ogaVar = pgaVar.R;
-                    if (ogaVar != null) {
-                        ogaVar.Zc = (pgaVar.x.U() - pgaVar.x.S()) / 1000;
-                        pgaVar.R.n4();
-                        gha seekBarWaveform = pgaVar.R.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = pgaVar.f0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            eg2 eg2Var = seekBarWaveform.n;
-                            if (eg2Var != null) {
-                                eg2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (pgaVar.x.c0()) {
-                        cn.r(kgaVar);
-                        cn.h3(kgaVar, 16L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                pgaVar.c();
-                return;
-            case 2:
-                pgaVar.b();
-                return;
-            default:
-                if (pgaVar.d == null) {
-                    cn.g3(new kga(pgaVar, (byte) 2));
-                    eg2 eg2Var2 = pgaVar.S;
-                    if (eg2Var2 != null) {
-                        eg2Var2.setVisibility(0);
-                        pgaVar.S.invalidate();
-                    }
-                }
-                MediaController.x().D0();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && kga.class == obj.getClass()) {
+            kga kgaVar = (kga) obj;
+            if (this.a == kgaVar.a && this.b == kgaVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return jz6.q(sb, this.b, "]");
     }
 }

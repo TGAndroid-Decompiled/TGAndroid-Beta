@@ -26,6 +26,6 @@ public final class iv3 implements Executor {
 
     @Override
     public final String toString() {
-        return "MoreExecutors.directExecutor()";
+        return "DirectExecutor";
     }
 }

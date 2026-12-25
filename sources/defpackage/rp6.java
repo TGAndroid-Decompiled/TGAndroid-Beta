@@ -1,53 +1,50 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class rp6 extends lp9 {
-    public final byte a;
-    public final eq6 b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class rp6 extends cq6 {
+    public boolean h0;
+    public final bq6 i0;
 
-    public rp6(eq6 eq6Var, byte b) {
-        this.a = b;
-        this.b = eq6Var;
+    public rp6(bq6 bq6Var, Context context, int i, long j, z6c z6cVar, boolean z, boolean z2) {
+        super(context, i, j, false, z6cVar, false, z, z2);
+        this.i0 = bq6Var;
+        this.h0 = true;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        boolean z = true;
-        eq6 eq6Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1 && eq6Var.x0 && eq6Var.y0) {
-                    cn.x1(eq6Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 0) {
-                    z = false;
-                }
-                eq6Var.Q = z;
-                if (!z && eq6Var.L != null) {
-                    eq6Var.L = null;
-                    return;
-                }
-                return;
-        }
+    public final void J() {
+        this.i0.J0(null);
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                eq6 eq6Var = this.b;
-                eq6Var.V0(false);
-                if (eq6Var.L != null) {
-                    eq6Var.N += i2;
-                    return;
+    public final void N(ArrayList arrayList) {
+        int i;
+        bq6 bq6Var = this.i0;
+        qh7 qh7Var = bq6Var.M0;
+        if (qh7Var != null && qh7Var.O3()) {
+            int i2 = 0;
+            if (arrayList != null) {
+                i = 0;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    wp6 wp6Var = (wp6) arrayList.get(i3);
+                    if (wp6Var != null && !lvc.D(wp6Var.c)) {
+                        i++;
+                    }
                 }
-                return;
-            default:
-                return;
+            } else {
+                i = 0;
+            }
+            if (this.h0 && i == 1) {
+                bq6Var.t0 = ((wp6) arrayList.get(0)).a;
+            }
+            this.h0 = false;
+            c4b c4bVar = bq6Var.Z;
+            if (i != 1) {
+                i2 = 8;
+            }
+            c4bVar.setVisibility(i2);
         }
+        super.N(arrayList);
     }
 }

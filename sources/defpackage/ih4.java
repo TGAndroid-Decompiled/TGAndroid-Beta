@@ -1,15 +1,24 @@
 package defpackage;
+public final class ih4 implements Runnable {
+    public final byte a;
+    public final vh4 b;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class ih4 {
-    public final ArrayList a;
-    public final HashSet b;
-    public final d08 c;
+    public ih4(vh4 vh4Var, byte b) {
+        this.a = b;
+        this.b = vh4Var;
+    }
 
-    public ih4(ArrayList arrayList, HashSet hashSet, d08 d08Var) {
-        this.a = new ArrayList(arrayList);
-        this.b = new HashSet(hashSet);
-        this.c = d08Var;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        vh4 vh4Var = this.b;
+        switch (b) {
+            case 0:
+                vh4Var.C();
+                return;
+            default:
+                vh4Var.requestLayout();
+                return;
+        }
     }
 }

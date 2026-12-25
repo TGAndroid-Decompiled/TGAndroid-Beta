@@ -1,27 +1,24 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.text.Layout;
+import java.util.List;
 public final class n93 {
-    public CharSequence a = null;
-    public Bitmap b = null;
-    public Layout.Alignment c = null;
-    public Layout.Alignment d = null;
-    public float e = -3.4028235E38f;
-    public int f = Integer.MIN_VALUE;
-    public int g = Integer.MIN_VALUE;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public int j = Integer.MIN_VALUE;
-    public float k = -3.4028235E38f;
-    public float l = -3.4028235E38f;
-    public final float m = -3.4028235E38f;
-    public final boolean n = false;
-    public final int o = -16777216;
-    public int p = Integer.MIN_VALUE;
-    public float q;
+    public static final e81 c = new e81(new n61((byte) 2), gy7.b);
+    public static final n93 d;
+    public static final String e;
+    public static final String f;
+    public final zp9 a;
+    public final long b;
 
-    public final o93 a() {
-        return new o93(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
+    static {
+        zv4 zv4Var = x06.b;
+        d = new n93(0L, zp9.e);
+        String str = swc.a;
+        e = "0";
+        f = "1";
+    }
+
+    public n93(long j, List list) {
+        this.a = x06.x(c, list);
+        this.b = j;
     }
 }

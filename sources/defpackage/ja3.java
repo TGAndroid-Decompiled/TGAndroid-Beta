@@ -1,54 +1,57 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.EditText;
-public final class ja3 implements Runnable {
-    public final byte a;
-    public final ma3 b;
+import java.util.HashSet;
+public final class ja3 extends View implements w6c {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final String c;
+    public final String d;
+    public final Rect e;
 
-    public ja3(ma3 ma3Var, byte b) {
-        this.a = b;
-        this.b = ma3Var;
+    public ja3(Context context, String str, String str2) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        this.e = new Rect();
+        this.c = str;
+        this.d = str2;
+        textPaint.setTextSize(cn.M(24.0f));
+        textPaint2.setTextSize(cn.M(14.0f));
+        textPaint.setColor(d7c.v0(null, d7c.A6, false));
+        textPaint2.setColor(d7c.v0(null, d7c.B6, false));
     }
 
     @Override
-    public final void run() {
-        View view;
-        byte b = this.a;
-        ma3 ma3Var = this.b;
-        switch (b) {
-            case 0:
-                if (ma3Var.b == null && (view = ma3Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        ma3Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = ma3Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || ma3Var.e) {
-                        try {
-                            ma3Var.performHapticFeedback(3, 2);
-                            ma3Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        ma3Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        ma3Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (ma3Var.f) {
-                            ma3Var.postDelayed(ma3Var.h, 50L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ma3Var.n = false;
-                ma3Var.f = true;
-                ma3Var.h.run();
-                return;
-        }
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.b;
+        String str = this.d;
+        float measureText = textPaint.measureText(str);
+        TextPaint textPaint2 = this.a;
+        String str2 = this.c;
+        float measureText2 = textPaint2.measureText(str2);
+        int length = str2.length();
+        Rect rect = this.e;
+        textPaint2.getTextBounds(str2, 0, length, rect);
+        textPaint.getTextBounds(str, 0, str.length(), rect);
+        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
+        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.a.setColor(d7c.v0(null, d7c.A6, false));
+        this.b.setColor(d7c.v0(null, d7c.B6, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

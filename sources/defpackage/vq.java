@@ -22,7 +22,7 @@ public final class vq implements OnBackInvokedCallback {
                 ((cr) obj).s();
                 return;
             case 1:
-                ((a15) obj).invoke();
+                ((y05) obj).invoke();
                 return;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
@@ -38,23 +38,23 @@ public final class vq implements OnBackInvokedCallback {
                     return;
                 }
             case 3:
-                ((svb) obj).L();
+                ((uub) obj).L();
                 return;
             case 4:
-                lwb lwbVar = (lwb) obj;
-                LaunchActivity launchActivity = LaunchActivity.O1;
+                nvb nvbVar = (nvb) obj;
+                LaunchActivity launchActivity = LaunchActivity.N1;
                 if (launchActivity != null) {
                     launchActivity.onBackPressed();
                     return;
                 } else {
-                    lwbVar.p();
+                    nvbVar.p();
                     return;
                 }
             case 5:
                 ((Runnable) obj).run();
                 return;
             default:
-                ((c7d) obj).run();
+                ((r5d) obj).run();
                 return;
         }
     }

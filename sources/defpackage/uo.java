@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class uo extends rt4 {
+public final class uo extends pt4 {
     public final byte a;
     public final Object b;
 
@@ -25,7 +25,7 @@ public final class uo extends rt4 {
                 }
                 return 0.0f;
             default:
-                return ((tt4) obj2).a;
+                return ((rt4) obj2).a;
         }
     }
 
@@ -46,7 +46,7 @@ public final class uo extends rt4 {
                 }
                 return;
             default:
-                ((tt4) obj2).a = f;
+                ((rt4) obj2).a = f;
                 return;
         }
     }

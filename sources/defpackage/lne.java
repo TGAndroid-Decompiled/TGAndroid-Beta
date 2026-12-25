@@ -1,16 +1,17 @@
 package defpackage;
-public interface lne {
-    Object a();
+public final class lne implements k68 {
+    public static final lne a = new Object();
 
-    void b(Object obj);
+    static {
+        bxb.w(bxb.o(syd.class, new rxd(1)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, m3e m3eVar);
-
-    void d(mbe mbeVar, mbe mbeVar2);
-
-    int e(mbe mbeVar);
-
-    boolean f(mbe mbeVar, mbe mbeVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

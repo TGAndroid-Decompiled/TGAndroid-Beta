@@ -1,193 +1,60 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.Rect;
-import android.media.MediaMetadataRetriever;
-import android.os.Build;
-import android.os.ParcelFileDescriptor;
-import android.os.SystemClock;
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import android.view.View;
-import java.io.File;
-public final class ycc {
-    public static qv3 q;
-    public final View a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final boolean f;
-    public volatile int j;
-    public float m;
-    public MediaMetadataRetriever n;
-    public ParcelFileDescriptor o;
-    public boolean p;
-    public final SparseArray g = new SparseArray();
-    public final SparseBooleanArray h = new SparseBooleanArray();
-    public int i = 64;
-    public int k = -1;
-    public long l = -1;
+import android.graphics.RectF;
+public final class ycc extends dg2 {
+    private final Path Ke;
+    public final Paint Le;
+    public final int Me;
+    public final int Ne;
+    public final int Oe;
+    public final adc Pe;
 
-    public ycc(View view, String str, long j, int i, int i2, boolean z) {
-        this.a = view;
-        this.b = str;
-        this.c = j;
-        this.d = Math.max(1, i);
-        this.e = Math.max(1, i2);
-        this.f = z;
+    public ycc(adc adcVar, Context context, int i, z6c z6cVar, int i2, int i3, int i4) {
+        super(context, i, false, null, z6cVar);
+        this.Pe = adcVar;
+        this.Me = i2;
+        this.Ne = i3;
+        this.Oe = i4;
+        this.Ke = new Path();
+        this.Le = new Paint(1);
     }
 
-    public static Bitmap c(int i, int i2, Bitmap bitmap, boolean z) {
-        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        float f = i;
-        float f2 = i2;
-        float max = Math.max(f / bitmap.getWidth(), f2 / bitmap.getHeight());
-        float width = bitmap.getWidth() * max;
-        float height = bitmap.getHeight() * max;
-        Rect rect = new Rect((int) ((f - width) / 2.0f), (int) ((f2 - height) / 2.0f), (int) ((width + f) / 2.0f), (int) ((height + f2) / 2.0f));
-        if (z) {
-            Path path = new Path();
-            path.addCircle(f / 2.0f, f2 / 2.0f, Math.min(i, i2) / 2.0f, Path.Direction.CW);
-            canvas.clipPath(path);
-        }
-        canvas.drawBitmap(bitmap, (Rect) null, rect, new Paint(3));
-        return createBitmap;
+    @Override
+    public final void k1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        super.k1(canvas);
     }
 
-    public final void a() {
-        this.j++;
-        this.k = -1;
-        int i = 0;
-        while (true) {
-            int size = this.g.size();
-            SparseArray sparseArray = this.g;
-            if (i < size) {
-                Bitmap bitmap = ((xcc) sparseArray.valueAt(i)).a;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                }
-                i++;
-            } else {
-                sparseArray.clear();
-                this.h.clear();
-                return;
-            }
-        }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int i2 = i2(this.Me);
+        float a2 = a2(i2);
+        float Z1 = Z1(i2);
+        RectF rectF = cn.P;
+        rectF.set(getPollButtonsLeft(), a2, getPollButtonsRight(), Z1);
+        this.Ke.rewind();
+        this.Ke.addRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Le;
+        paint.setColor(0);
+        paint.setShadowLayer(cn.M(2.0f), 0.0f, cn.M(0.66f), d7c.q1(this.Pe.y * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), paint);
+        canvas.clipPath(this.Ke);
+        e1(canvas);
+        canvas.restore();
     }
 
-    public final void b() {
-        MediaMetadataRetriever mediaMetadataRetriever = this.n;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                tk4.g(e, true);
-            }
-            this.n = null;
-        }
-        ParcelFileDescriptor parcelFileDescriptor = this.o;
-        if (parcelFileDescriptor != null) {
-            try {
-                parcelFileDescriptor.close();
-            } catch (Exception e2) {
-                tk4.g(e2, true);
-            }
-            this.o = null;
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.Ne, this.Oe);
     }
 
-    public final float d(int i) {
-        xcc xccVar = (xcc) this.g.get(i);
-        if (xccVar == null) {
-            return 0.0f;
-        }
-        float min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - xccVar.b)) / 200.0f);
-        if (min < 1.0f) {
-            this.a.invalidate();
-        }
-        return m93.h.getInterpolation(min);
-    }
-
-    public final void e(int i, int i2, long j) {
-        Bitmap frameAtTime;
-        Bitmap bitmap = null;
-        if (i == this.j) {
-            int i3 = this.e;
-            int i4 = this.d;
-            String str = this.b;
-            long j2 = this.c;
-            if (!this.p) {
-                try {
-                    if (this.n == null) {
-                        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-                        this.n = mediaMetadataRetriever;
-                        if (j2 > 0) {
-                            File file = new File(str);
-                            ParcelFileDescriptor open = ParcelFileDescriptor.open(file, 268435456);
-                            this.o = open;
-                            this.n.setDataSource(open.getFileDescriptor(), this.c, file.length() - j2);
-                        } else {
-                            mediaMetadataRetriever.setDataSource(str);
-                        }
-                    }
-                    if (Build.VERSION.SDK_INT >= 27) {
-                        int max = Math.max(i4, i3) << 2;
-                        frameAtTime = this.n.getScaledFrameAtTime(j, 3, max, max);
-                    } else {
-                        frameAtTime = this.n.getFrameAtTime(j, 3);
-                    }
-                    if (frameAtTime != null) {
-                        Bitmap c = c(i4, i3, frameAtTime, this.f);
-                        frameAtTime.recycle();
-                        bitmap = c;
-                    }
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                    this.p = true;
-                    b();
-                }
-            }
-        }
-        cn.g3(new at1(this, i, i2, bitmap, (byte) 13));
-    }
-
-    public final void f(int i) {
-        if (i >= 0 && this.k < 0 && h(i) && this.l >= 0) {
-            this.k = i;
-            int i2 = this.j;
-            long A = xyb.A(i, this.m, (float) this.l, 1000.0f);
-            qv3 qv3Var = q;
-            if (qv3Var == null) {
-                qv3Var = new qv3("timelineDetailFrames", true);
-                q = qv3Var;
-            }
-            qv3Var.postRunnable(new e17(this, i2, A, i, (byte) 2));
-        }
-    }
-
-    public final void g() {
-        if (this.g.size() == 0 && this.k < 0 && this.l < 0) {
-            return;
-        }
-        a();
-        this.l = -1L;
-        qv3 qv3Var = q;
-        if (qv3Var == null) {
-            qv3Var = new qv3("timelineDetailFrames", true);
-            q = qv3Var;
-        }
-        qv3Var.postRunnable(new vub(this, (byte) 20));
-    }
-
-    public final boolean h(int i) {
-        if (this.g.get(i) == null && !this.h.get(i)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void setPressed(boolean z) {
     }
 }

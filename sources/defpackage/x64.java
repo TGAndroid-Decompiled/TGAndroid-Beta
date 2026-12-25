@@ -2,59 +2,83 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class x64 extends FrameLayout {
-    public final boolean a;
-    public final p94 b;
+import android.view.MotionEvent;
+import j$.util.Objects;
+public final class x64 extends wn9 {
+    public boolean j3;
+    public final n94 k3;
 
-    public x64(p94 p94Var, Context context, boolean z) {
-        super(context);
-        this.b = p94Var;
-        this.a = z;
+    public x64(n94 n94Var, Context context) {
+        super(context, null);
+        this.k3 = n94Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        p94 p94Var = this.b;
-        d74 d74Var = p94Var.F0;
-        z64 z64Var = p94Var.H0;
-        c74 c74Var = p94Var.K0;
-        if (!this.a && (view == z64Var || view == c74Var)) {
-            canvas.save();
-            float y = d74Var.getY() + d74Var.getMeasuredHeight() + 1.0f;
-            if (view == z64Var) {
-                y = Math.max(y, c74Var.getY() + c74Var.getMeasuredHeight() + 1.0f);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.k3.p2.g();
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        n94 n94Var = this.k3;
+        if (!n94Var.f) {
+            n13 e = n13.e();
+            x64 x64Var = n94Var.H0;
+            n94Var.getMeasuredHeight();
+            boolean h = e.h(motionEvent, x64Var, n94Var.j2, this.r2);
+            if (!super.onInterceptTouchEvent(motionEvent) && !h) {
+                return false;
             }
-            canvas.clipRect(0.0f, y - (cn.M(16.0f) * p94Var.a.e), getMeasuredWidth(), getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+            return true;
         }
-        return super.drawChild(canvas, view, j);
+        return false;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        p94 p94Var = this.b;
-        p94Var.O0 = true;
-        p94Var.Y();
-        j74 j74Var = p94Var.X0;
-        if (j74Var != null) {
-            j74Var.a();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        n94 n94Var = this.k3;
+        if (n94Var.M0 && n94Var.C0.b() > 0) {
+            this.j3 = true;
+            n94Var.I0.g1(0, 0);
+            n94Var.M0 = false;
+            this.j3 = false;
+        }
+        super.onLayout(z, i, i2, i3, i4);
+        n94Var.n(true);
+    }
+
+    @Override
+    public final void q0(int i) {
+        int i2;
+        n94 n94Var = this.k3;
+        i94 i94Var = n94Var.D0;
+        if (n94Var.G0 != null) {
+            b74 b74Var = n94Var.F0;
+            if (n94Var.H0.canScrollVertically(-1)) {
+                i2 = cn.i1();
+            } else {
+                i2 = 0;
+            }
+            b74Var.setUnderlineHeight(i2);
+        }
+        if (i94Var != null && getAdapter() == i94Var && i94Var.d == 0) {
+            i94 i94Var2 = i94Var.S.x;
+            if (!i94Var2.U.K0.J && !i94Var2.H) {
+                if (n94Var.I0.M0() + 50 > i94Var.b()) {
+                    h94 h94Var = i94Var.S;
+                    Objects.requireNonNull(h94Var);
+                    cn.g3(new w64(h94Var, (byte) 0));
+                }
+            }
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        p94 p94Var = this.b;
-        p94Var.O0 = false;
-        p94Var.Y();
-        j74 j74Var = p94Var.X0;
-        if (j74Var != null) {
-            j74Var.a();
+    public final void requestLayout() {
+        if (this.j3) {
+            return;
         }
+        super.requestLayout();
     }
 }

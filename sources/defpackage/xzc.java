@@ -1,87 +1,62 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.util.SparseIntArray;
-public final class xzc extends wzc {
-    public final SparseIntArray d;
-    public final Parcel e;
-    public final int f;
-    public final int g;
-    public final String h;
-    public int i;
-    public int j;
-    public int k;
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
+public final class xzc extends vzc implements Choreographer$VsyncCallback {
+    public final Handler e;
 
-    public xzc(Parcel parcel) {
-        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new f5b(0), new f5b(0), new f5b(0));
+    public xzc(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = swc.r(null);
     }
 
     @Override
-    public final xzc a() {
-        Parcel parcel = this.e;
-        int dataPosition = parcel.dataPosition();
-        int i = this.j;
-        if (i == this.f) {
-            i = this.g;
+    public final void a() {
+        this.b.registerDisplayListener(this, swc.r(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
         }
-        return new xzc(parcel, dataPosition, i, y50.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
     }
 
-    @Override
-    public final boolean e(int i) {
-        while (true) {
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i2 < this.g) {
-                if (i3 != i) {
-                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
-                        int i4 = this.j;
-                        Parcel parcel = this.e;
-                        parcel.setDataPosition(i4);
-                        int readInt = parcel.readInt();
-                        this.k = parcel.readInt();
-                        this.j += readInt;
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return true;
-                }
-            } else if (i3 == i) {
-                return true;
-            } else {
-                return false;
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        long j = -9223372036854775807L;
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            if (expectedPresentationTimeNanos != 0) {
+                j = expectedPresentationTimeNanos;
             }
+            this.d = j;
+        } else {
+            this.d = -9223372036854775807L;
         }
-    }
-
-    @Override
-    public final void i(int i) {
-        int i2 = this.i;
-        SparseIntArray sparseIntArray = this.d;
-        Parcel parcel = this.e;
-        if (i2 >= 0) {
-            int i3 = sparseIntArray.get(i2);
-            int dataPosition = parcel.dataPosition();
-            parcel.setDataPosition(i3);
-            parcel.writeInt(dataPosition - i3);
-            parcel.setDataPosition(dataPosition);
-        }
-        this.i = i;
-        sparseIntArray.put(i, parcel.dataPosition());
-        parcel.writeInt(0);
-        parcel.writeInt(i);
-    }
-
-    public xzc(Parcel parcel, int i, int i2, String str, ru ruVar, ru ruVar2, ru ruVar3) {
-        super(ruVar, ruVar2, ruVar3);
-        this.d = new SparseIntArray();
-        this.i = -1;
-        this.k = -1;
-        this.e = parcel;
-        this.f = i;
-        this.g = i2;
-        this.j = i;
-        this.h = str;
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new ulc(this, (byte) 15), 500L);
     }
 }

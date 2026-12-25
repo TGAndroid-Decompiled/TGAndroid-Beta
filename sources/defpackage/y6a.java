@@ -1,22 +1,22 @@
 package defpackage;
-public final class y6a {
-    public static final y6a a;
-    public static final y6a b;
-    public static final y6a[] c;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new y6a[]{r0, r1};
+import org.telegram.messenger.voip.NativeInstance;
+public final class y6a implements c31, NativeInstance.BroadcastStateCallback {
+    public final e7a a;
+    public final NativeInstance b;
+
+    public y6a(e7a e7aVar, NativeInstance nativeInstance) {
+        this.a = e7aVar;
+        this.b = nativeInstance;
     }
 
-    public static y6a valueOf(String str) {
-        return (y6a) Enum.valueOf(y6a.class, str);
+    @Override
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        cn.g3(new dd1(this.a, this.b, z2, z, (byte) 5));
     }
 
-    public static y6a[] values() {
-        return (y6a[]) c.clone();
+    @Override
+    public final void onRejoinRequested() {
+        cn.g3(new qy9(this.a, this.b, (byte) 13));
     }
 }

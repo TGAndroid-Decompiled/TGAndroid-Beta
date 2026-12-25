@@ -1,17 +1,18 @@
 package defpackage;
-public final class ibf implements y68 {
-    public static final ibf a = new Object();
+public enum ibf {
+    BROADCAST_ACTION_UNSPECIFIED(0),
+    PURCHASES_UPDATED_ACTION(1),
+    LOCAL_PURCHASES_UPDATED_ACTION(2),
+    ALTERNATIVE_BILLING_ACTION(3);
+    
+    public final byte a;
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)), 5)));
+    ibf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return Integer.toString(this.a);
     }
 }

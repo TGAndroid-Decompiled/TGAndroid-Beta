@@ -21,17 +21,17 @@ public final class he6 implements we {
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.J1;
+                String str = LaunchActivity.I1;
                 ArrayList arrayList = launchActivity.h0;
                 if (!arrayList.isEmpty()) {
-                    pq7.v1(i2).M3("spambot", (e) y50.g(1, arrayList), 1, null);
+                    cq7.w1(i2).N3("spambot", (e) y50.g(1, arrayList), 1, null);
                     return;
                 }
                 return;
             default:
-                String str2 = LaunchActivity.J1;
+                String str2 = LaunchActivity.I1;
                 launchActivity.q1 = i2;
-                launchActivity.requestPermissions(new String[]{p4b.c()}, 240);
+                launchActivity.requestPermissions(new String[]{p3b.c()}, 240);
                 return;
         }
     }

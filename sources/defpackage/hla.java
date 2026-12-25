@@ -1,21 +1,24 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class hla extends ReplacementSpan {
-    public final byte a;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class hla extends yj9 {
+    public final ila P;
 
-    public hla(int i) {
-        this.a = i;
+    public hla(int i, ab3 ab3Var, ila ilaVar, Context context) {
+        super(1, i, ab3Var, context, false, true);
+        this.P = ilaVar;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return cn.M(this.a);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
+        }
+        nvb createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, cpb.a(this.P.d.r));
     }
 }

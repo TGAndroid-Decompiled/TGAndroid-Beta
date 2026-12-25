@@ -1,17 +1,4 @@
 package defpackage;
-public final class h3f implements y68 {
-    public static final h3f a = new Object();
-
-    static {
-        xyb.w(ide.h(bde.class, new tbe(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class h3f extends oqd implements u8f {
+    public static final int b = 0;
 }

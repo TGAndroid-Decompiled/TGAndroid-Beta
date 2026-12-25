@@ -79,7 +79,7 @@ public final class m6 implements Runnable {
             num2 = num;
         }
         if (actionBarLayout.L != null && num != null && num2 != null) {
-            int f3 = or2.f(qhf.a(actionBarLayout.O0 * 4.0f, 0.0f, 1.0f), num.intValue(), num2.intValue());
+            int f3 = mr2.f(igf.a(actionBarLayout.O0 * 4.0f, 0.0f, 1.0f), num.intValue(), num2.intValue());
             l6 l6Var = actionBarLayout.K;
             if (l6Var != null && l6Var.sheetsStack != null) {
                 for (int i = 0; i < actionBarLayout.K.sheetsStack.size(); i++) {
@@ -95,13 +95,13 @@ public final class m6 implements Runnable {
             if (z2) {
                 interpolation = actionBarLayout.Q.getInterpolation(actionBarLayout.O0);
             } else {
-                interpolation = m93.h.getInterpolation(actionBarLayout.O0);
+                interpolation = k93.h.getInterpolation(actionBarLayout.O0);
             }
         } else {
             interpolation = actionBarLayout.P.getInterpolation(actionBarLayout.O0);
         }
         if (z2) {
-            float a = qhf.a(interpolation, 0.0f, 1.0f);
+            float a = igf.a(interpolation, 0.0f, 1.0f);
             actionBarLayout.s.setAlpha(a);
             b bVar = actionBarLayout.s;
             if (z3) {
@@ -117,7 +117,7 @@ public final class m6 implements Runnable {
                     actionBarLayout.N.setScaleY(f6);
                 }
                 actionBarLayout.r.setAlpha((int) (46.0f * a));
-                l8c.p0.setAlpha((int) (a * 255.0f));
+                d7c.p0.setAlpha((int) (a * 255.0f));
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();
             } else {
@@ -125,7 +125,7 @@ public final class m6 implements Runnable {
             }
         } else {
             float f7 = 1.0f - interpolation;
-            float a2 = qhf.a(f7, 0.0f, 1.0f);
+            float a2 = igf.a(f7, 0.0f, 1.0f);
             actionBarLayout.w.setAlpha(a2);
             b bVar2 = actionBarLayout.w;
             if (z3) {
@@ -134,7 +134,7 @@ public final class m6 implements Runnable {
                 actionBarLayout.w.setScaleY(f8);
                 actionBarLayout.r.setAlpha((int) (46.0f * a2));
                 if (actionBarLayout.N == null) {
-                    l8c.p0.setAlpha((int) (a2 * 255.0f));
+                    d7c.p0.setAlpha((int) (a2 * 255.0f));
                 }
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();

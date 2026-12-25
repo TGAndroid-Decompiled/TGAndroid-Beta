@@ -1,65 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class dq8 implements xo8 {
-    public final ta2 a;
+import android.graphics.drawable.Drawable;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import org.telegram.ui.PhotoViewer;
+public final class dq8 implements vwc {
+    public final byte a;
+    public final PhotoViewer b;
 
-    public dq8(ta2 ta2Var) {
-        this.a = ta2Var;
-    }
-
-    public final void a() {
-        yx1 yx1Var;
-        TLRPC.Chat chat;
-        gq8 gq8Var = (gq8) this.a.e;
-        if (gq8Var.M && (yx1Var = gq8Var.Y) != null && (chat = yx1Var.e) != null && !hh2.N(chat) && chat.slowmode_enabled && gq8Var.a0 != 2) {
-            el.r0(gq8Var, xo6.M0(2131744834, null), xo6.M0(2131744827, null), null);
-            if (gq8Var.a0 == 1) {
-                gq8Var.a0 = (byte) 2;
-            }
-        }
+    public dq8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
     @Override
-    public final void c(yo8 yo8Var) {
-        boolean z;
-        int intValue = ((Integer) yo8Var.getTag()).intValue();
-        gq8 gq8Var = (gq8) this.a.e;
-        q17 q17Var = gq8Var.N;
-        int i = -1;
-        int i2 = 1;
-        if (q17Var != null) {
-            a27 a27Var = (a27) q17Var.e.get(intValue);
-            boolean containsKey = gq8Var.b.containsKey(Integer.valueOf(a27Var.C));
-            z = !containsKey;
-            if (!containsKey && gq8Var.L > 0 && gq8Var.b.size() >= gq8Var.L) {
-                a();
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.c1((ClickableSpan) obj, (TextView) obj2);
                 return;
-            }
-            if (gq8Var.e && !containsKey) {
-                i = gq8Var.c.size();
-            }
-            yo8Var.e(i, z, true);
-            gq8Var.i0(intValue, a27Var);
-        } else {
-            cn.x1(gq8Var.getParentActivity().getCurrentFocus());
-            e27 e27Var = (e27) gq8Var.f.get(intValue);
-            boolean containsKey2 = gq8Var.b.containsKey(e27Var.B);
-            z = !containsKey2;
-            if (!containsKey2 && gq8Var.L > 0 && gq8Var.b.size() >= gq8Var.L) {
-                a();
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.z(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
                 return;
-            }
-            if (gq8Var.e && !containsKey2) {
-                i = gq8Var.c.size();
-            }
-            yo8Var.e(i, z, true);
-            gq8Var.i0(intValue, e27Var);
         }
-        if (!z) {
-            i2 = 2;
-        }
-        gq8Var.u0(i2);
-        gq8Var.w0.n();
     }
 }

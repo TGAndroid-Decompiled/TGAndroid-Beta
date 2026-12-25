@@ -1,25 +1,43 @@
 package defpackage;
 public final class yhd implements Runnable {
-    public final byte a;
-    public final cid b;
+    public final byte a = 0;
+    public final aid b;
+    public final zhd c;
+    public final ohd d;
 
-    public yhd(cid cidVar, byte b) {
-        this.a = b;
-        this.b = cidVar;
+    public yhd(aid aidVar, ohd ohdVar, zhd zhdVar) {
+        this.b = aidVar;
+        this.d = ohdVar;
+        this.c = zhdVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        cid cidVar = this.b;
+        ohd ohdVar = this.d;
+        zhd zhdVar = this.c;
+        aid aidVar = this.b;
         switch (b) {
             case 0:
-                cidVar.h0 = null;
-                return;
+                if (ohdVar != null) {
+                    aidVar.a(zhdVar, ohdVar);
+                    return;
+                } else if (zhdVar.e != null) {
+                    aidVar.c(zhdVar);
+                    return;
+                } else {
+                    aidVar.e(zhdVar);
+                    return;
+                }
             default:
-                cidVar.getClass();
-                d61.b0(cidVar).N(xo6.M0(2131745420, null), xo6.M0(2131751028, null)).j();
+                aidVar.a(zhdVar, ohdVar);
                 return;
         }
+    }
+
+    public yhd(aid aidVar, zhd zhdVar, ohd ohdVar) {
+        this.b = aidVar;
+        this.c = zhdVar;
+        this.d = ohdVar;
     }
 }

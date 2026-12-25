@@ -12,7 +12,7 @@ public final class d9 extends mr implements f9 {
         setFocusable(true);
         setVisibility(0);
         setEnabled(true);
-        eqf.a(this, getContentDescription());
+        yof.a(this, getContentDescription());
         setOnTouchListener(new z8(this, this));
     }
 

@@ -1,37 +1,17 @@
 package defpackage;
+public final class x6e implements k68 {
+    public static final x6e a = new Object();
 
-import java.util.Iterator;
-public final class x6e extends p3e {
-    public final transient d7e h;
-    public final transient a7e n;
-
-    public x6e(d7e d7eVar, a7e a7eVar) {
-        super((byte) 0);
-        this.h = d7eVar;
-        this.n = a7eVar;
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+        throw new ClassCastException();
     }
 }

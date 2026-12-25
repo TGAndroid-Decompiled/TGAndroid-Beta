@@ -1,19 +1,13 @@
 package defpackage;
+
+import sun.misc.Unsafe;
 public abstract class atf {
-    public static String a(int i) {
-        if (i != 100) {
-            if (i != 102) {
-                if (i != 104) {
-                    if (i == 105) {
-                        return "PASSIVE";
-                    }
-                    qf8.d();
-                    return null;
-                }
-                return "LOW_POWER";
+    public static boolean a(Unsafe unsafe, jbe jbeVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(jbeVar, j, obj, obj2)) {
+            if (unsafe.getObject(jbeVar, j) != obj && unsafe.getObject(jbeVar, j) != obj) {
+                return false;
             }
-            return "BALANCED_POWER_ACCURACY";
         }
-        return "HIGH_ACCURACY";
+        return true;
     }
 }

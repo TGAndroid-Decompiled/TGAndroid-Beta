@@ -1,40 +1,25 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class wfb implements DialogInterface.OnDismissListener {
+public final class wfb implements Runnable {
     public final byte a;
-    public final dyc b;
-    public final boolean[] c;
+    public final xfb b;
+    public final long c;
 
-    public wfb(byte b, dyc dycVar, boolean[] zArr) {
+    public wfb(xfb xfbVar, long j, byte b) {
         this.a = b;
-        this.b = dycVar;
-        this.c = zArr;
+        this.b = xfbVar;
+        this.c = j;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        boolean[] zArr = this.c;
-        dyc dycVar = this.b;
+        xfb xfbVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    dycVar.a(0L, Boolean.FALSE);
-                    return;
-                }
-                return;
-            case 1:
-                if (!zArr[0]) {
-                    dycVar.a(Boolean.FALSE, null);
-                    return;
-                }
+                xfbVar.q.c0(xfbVar.b, xfbVar.c, this.c, true, true, xfbVar.n);
                 return;
             default:
-                if (!zArr[0]) {
-                    dycVar.a(Boolean.FALSE, null);
-                    return;
-                }
+                xfbVar.q.c0(xfbVar.b, xfbVar.c, this.c, true, true, xfbVar.n);
                 return;
         }
     }

@@ -1,37 +1,33 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class uwd implements yp {
-    public static final uwd c;
-    public final boolean a;
-    public final String b;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class uwd implements IInterface {
+    public final IBinder a;
 
-    static {
-        s8b s8bVar = new s8b((byte) 14, false);
-        s8bVar.b = Boolean.FALSE;
-        c = new uwd(s8bVar);
+    public uwd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public uwd(s8b s8bVar) {
-        this.a = ((Boolean) s8bVar.b).booleanValue();
-        this.b = (String) s8bVar.c;
+    public final void a(wee weeVar, c55 c55Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(weeVar);
+            obtain.writeInt(1);
+            grf.a(c55Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof uwd)) {
-            return false;
-        }
-        uwd uwdVar = (uwd) obj;
-        if (tjf.a(null, null) && this.a == uwdVar.a && tjf.a(this.b, uwdVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class lqf {
-    public static long a(ye8 ye8Var, int i, int i2) {
-        ye8Var.N(i);
-        if (ye8Var.a() >= 5) {
-            int m = ye8Var.m();
-            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && ye8Var.A() >= 7 && ye8Var.a() >= 7 && (ye8Var.A() & 16) == 16) {
-                byte[] bArr = new byte[6];
-                ye8Var.k(0, 6, bArr);
-                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
-            }
-            return -9223372036854775807L;
+public final class lqf implements k68 {
+    public static final lqf a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return -9223372036854775807L;
+        throw new ClassCastException();
     }
 }

@@ -1,29 +1,42 @@
 package defpackage;
-public final class vr6 implements we {
-    public final byte a;
-    public final ev6 b;
+public final class vr6 implements Runnable {
+    public final byte a = 1;
+    public final bv6 b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public vr6(ev6 ev6Var, byte b) {
-        this.a = b;
-        this.b = ev6Var;
+    public vr6(bv6 bv6Var, int i, boolean z, boolean z2) {
+        this.b = bv6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
-    public final void y(ef efVar, int i) {
+    public final void run() {
         byte b = this.a;
-        ev6 ev6Var = this.b;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        bv6 bv6Var = this.b;
         switch (b) {
             case 0:
-                ev6Var.b[ev6Var.a].d();
-                ev6Var.O1(true, true);
+                bv6Var.c2(z3, z2, z);
                 return;
             default:
-                ev6Var.r0 = true;
-                if (ev6Var.a != 0) {
-                    ev6Var.a2(0, true, null, true);
-                    return;
-                }
+                boolean z4 = bv6Var.N;
+                bv6Var.N = z3;
+                bv6Var.c2(z2, z, true);
+                bv6Var.N = z4;
                 return;
         }
+    }
+
+    public vr6(bv6 bv6Var, boolean z, boolean z2, boolean z3) {
+        this.b = bv6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

@@ -1,24 +1,17 @@
 package defpackage;
 
-import android.view.View;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
-public abstract class dic {
-    public static OnBackInvokedDispatcher a(View view) {
-        return view.findOnBackInvokedDispatcher();
-    }
-
-    public static OnBackInvokedCallback b(Runnable runnable) {
-        Objects.requireNonNull(runnable);
-        return new vq(runnable, (byte) 5);
-    }
-
-    public static void c(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
-    }
-
-    public static void d(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class dic {
+    public int a = -1;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public int f;
+    public TLRPC.Message g;
+    public ArrayList h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
 }

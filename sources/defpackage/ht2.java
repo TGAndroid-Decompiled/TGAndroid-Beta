@@ -1,42 +1,54 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class ht2 implements Runnable {
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class ht2 implements TextWatcher {
     public final byte a;
-    public final qt2 b;
+    public final ot2 b;
 
-    public ht2(qt2 qt2Var, byte b) {
+    public ht2(ot2 ot2Var, byte b) {
         this.a = b;
-        this.b = qt2Var;
+        this.b = ot2Var;
     }
 
     @Override
-    public final void run() {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        qt2 qt2Var = this.b;
+        ot2 ot2Var = this.b;
         switch (b) {
             case 0:
-                qt2Var.t1.d.i3.g1(1, qt2Var.N1.b);
-                qt2Var.k1.a(false, true);
-                qt2Var.s0 = true;
-                oz4 oz4Var = qt2Var.w1;
-                cn.x1(oz4Var.r);
-                oz4Var.r.clearFocus();
-                return;
-            case 1:
-                qt2Var.v1.d.i3.g1(1, qt2Var.N1.b);
-                qt2Var.l1.a(false, true);
-                qt2Var.s0 = true;
-                oz4 oz4Var2 = qt2Var.x1;
-                cn.x1(oz4Var2.r);
-                oz4Var2.r.clearFocus();
+                String obj = editable.toString();
+                boolean isEmpty = TextUtils.isEmpty(ot2Var.K1);
+                ot2Var.K1 = obj;
+                ot2Var.y1.h(0L, ot2Var.n1, 0L, 0L, null, false, obj, isEmpty);
                 return;
             default:
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", qt2Var.n1);
-                qt2Var.s1.presentFragment(new qs2(bundle));
-                qt2Var.dismiss();
+                ot2Var.L1 = editable.toString();
+                ot2Var.z1.j3.O(true);
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

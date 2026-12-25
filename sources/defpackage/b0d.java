@@ -1,26 +1,12 @@
 package defpackage;
+public interface b0d {
+    void a(long j);
 
-import org.telegram.messenger.video.VideoAds;
-public final class b0d implements Runnable {
-    public final byte a;
-    public final VideoAds b;
+    void c(jzc jzcVar);
 
-    public b0d(VideoAds videoAds, byte b) {
-        this.a = b;
-        this.b = videoAds;
-    }
+    void g(int i, int i2);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoAds videoAds = this.b;
-        switch (b) {
-            case 0:
-                VideoAds.k(videoAds);
-                return;
-            default:
-                VideoAds.n(videoAds);
-                return;
-        }
-    }
+    void i(long j, boolean z);
+
+    void k(float f);
 }

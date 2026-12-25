@@ -1,60 +1,93 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class m6d extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+import android.app.Activity;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class m6d implements y86, we {
+    public final TLRPC.User a;
+    public final TLRPC.Chat b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final Activity h;
+    public final e n;
+    public final k5 r;
 
-    public m6d(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
+    public m6d(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
+        this.a = user;
+        this.b = chat;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.h = activity;
+        this.n = eVar;
+        this.r = k5Var;
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        uef.d(1, allocate);
-        uef.d(0, allocate);
-        uef.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        uef.d(this.f, allocate);
-        uef.d(this.h, allocate);
-        uef.b(allocate, 72.0d);
-        uef.b(allocate, 72.0d);
-        allocate.putInt(0);
-        uef.d(1, allocate);
-        allocate.put((byte) (erf.b(this.n) & 255));
-        allocate.put(erf.a(this.n));
-        int b = erf.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
+    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.d;
+        Activity activity = this.h;
+        k5 k5Var = this.r;
+        TLRPC.Chat chat = this.b;
+        String str = this.c;
+        if (z4 && z2) {
+            ul5.O0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
+            return;
         }
-        uef.d(24, allocate);
-        uef.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        d(writableByteChannel);
+        TLRPC.User user = this.a;
+        boolean z5 = this.e;
+        boolean z6 = this.f;
+        e eVar = this.n;
+        if (!z && str != null) {
+            s6d s6dVar = new s6d(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
+            if (eVar != null) {
+                eVar.showDialog(s6dVar);
+                return;
+            }
+            return;
+        }
+        t6d.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
     }
 
     @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 78 + b;
-        if (b + 86 >= 4294967296L) {
-            i = 16;
+    public final void y(ef efVar, int i) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        final TLRPC.User user = this.a;
+        final TLRPC.Chat chat = this.b;
+        final String str = this.c;
+        final boolean z = this.d;
+        final boolean z2 = this.e;
+        final boolean z3 = this.f;
+        final Activity activity = this.h;
+        final e eVar = this.n;
+        final k5 k5Var = this.r;
+        if (sharedInstance != null) {
+            VoIPService.getSharedInstance().hangUp(new Runnable() {
+                @Override
+                public final void run() {
+                    t6d.a = 0L;
+                    t6d.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+                }
+            });
         } else {
-            i = 8;
+            t6d.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
         }
-        return j + i;
+    }
+
+    public m6d(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
+        this.d = z;
+        this.h = activity;
+        this.r = k5Var;
+        this.b = chat;
+        this.c = str;
+        this.a = user;
+        this.e = z2;
+        this.f = z3;
+        this.n = eVar;
     }
 }

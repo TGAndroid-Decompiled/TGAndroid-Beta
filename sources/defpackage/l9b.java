@@ -1,45 +1,27 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class l9b {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+import android.content.Context;
+import android.view.View;
+public final class l9b extends jtc {
+    public final q9b T;
 
-    static {
-        String str = ayc.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public l9b(q9b q9bVar, un9 un9Var, Context context, int i, my8 my8Var, z6c z6cVar) {
+        super(un9Var, context, i, 0, true, my8Var, z6cVar);
+        this.T = q9bVar;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                j3e.f("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else if (find2) {
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
-        } else {
-            return null;
+    @Override
+    public final void t(vo9 vo9Var, int i) {
+        super.t(vo9Var, i);
+        View view = vo9Var.a;
+        if (!(view instanceof o9b)) {
+            return;
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+        o9b o9bVar = (o9b) view;
+        m9b m9bVar = o9bVar.w;
+        boolean W0 = this.T.W0(m9bVar);
+        o9bVar.c.f(W0, false);
+        o9bVar.r.a(W0, false);
+        o9bVar.setOnClickListener(new t59(this, m9bVar, (byte) 19));
     }
 }

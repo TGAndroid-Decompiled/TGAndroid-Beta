@@ -1,94 +1,30 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class h87 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final l87 e;
+import android.view.View;
+public final class h87 implements View.OnClickListener {
+    public final byte a;
+    public final r87 b;
 
-    public h87(l87 l87Var) {
-        Bitmap bitmap;
-        this.e = l87Var;
-        MediaDescriptionCompat mediaDescriptionCompat = l87Var.p0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
-        } else {
-            bitmap = mediaDescriptionCompat.e;
-        }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = l87Var.p0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = l87.J0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
+    public h87(r87 r87Var, byte b) {
+        this.a = b;
+        this.b = r87Var;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h87.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        l87 l87Var = this.e;
-        l87Var.q0 = null;
-        Bitmap bitmap2 = l87Var.r0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(l87Var.s0, uri)) {
-            return;
+    public final void onClick(View view) {
+        byte b = this.a;
+        r87 r87Var = this.b;
+        switch (b) {
+            case 0:
+                r87Var.dismiss();
+                return;
+            default:
+                if (r87Var.r.g()) {
+                    r87Var.f.getClass();
+                    g97.j(2);
+                }
+                r87Var.dismiss();
+                return;
         }
-        l87Var.r0 = bitmap3;
-        l87Var.u0 = bitmap;
-        l87Var.s0 = uri;
-        l87Var.v0 = this.c;
-        boolean z = true;
-        l87Var.t0 = true;
-        if (SystemClock.uptimeMillis() - this.d <= 120) {
-            z = false;
-        }
-        l87Var.q(z);
-    }
-
-    @Override
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        l87 l87Var = this.e;
-        l87Var.t0 = false;
-        l87Var.u0 = null;
-        l87Var.v0 = 0;
     }
 }

@@ -61,7 +61,7 @@ public final class sc0 {
                         return true;
                     }
                     return false;
-                } else if (j19.c(i2, i)) {
+                } else if (k09.c(i2, i)) {
                     return true;
                 } else {
                     return false;
@@ -108,7 +108,7 @@ public final class sc0 {
         int i5 = (i4 ^ hashCode4) * 1000003;
         int i6 = this.e;
         if (i6 != 0) {
-            i = j19.F(i6);
+            i = k09.F(i6);
         }
         return i5 ^ i;
     }

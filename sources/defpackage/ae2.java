@@ -1,57 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class ae2 extends TextView {
-    public seb a;
-    private final Path b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class ae2 implements xz5 {
+    public boolean a;
+    public final x61 b;
+    public final z61 c;
 
-    public ae2(Context context) {
-        super(context);
-        this.b = new Path();
+    public ae2(z61 z61Var, x61 x61Var) {
+        this.c = z61Var;
+        this.b = x61Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.a != null) {
-            canvas.save();
-            canvas.clipPath(this.b);
-            this.a.d(canvas);
-            canvas.restore();
-            invalidate();
+    public final void A(int i, Drawable drawable) {
+        vi9 vi9Var;
+        en0 en0Var;
+        if (!this.a) {
+            if ((i == 0 || i == 3) && drawable != null) {
+                this.a = true;
+                boolean z = drawable instanceof vi9;
+                x61 x61Var = this.b;
+                if (z && (en0Var = (vi9Var = (vi9) drawable).D0) != null && en0Var.h()) {
+                    vi9Var.C0 = new a12(this, x61Var, (byte) 28);
+                    return;
+                }
+                this.c.d();
+                x61Var.run();
+            }
         }
-        super.onDraw(canvas);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        seb sebVar = new seb(10);
-        this.a = sebVar;
-        sebVar.N = 100;
-        sebVar.I = false;
-        sebVar.L = true;
-        sebVar.G = false;
-        sebVar.J = true;
-        sebVar.H = true;
-        sebVar.r = (byte) 1;
-        sebVar.w = 0.98f;
-        sebVar.v = 0.98f;
-        sebVar.u = 0.98f;
-        sebVar.g = false;
-        sebVar.o = 0.0f;
-        sebVar.x = (short) 750;
-        sebVar.y = (short) 750;
-        sebVar.c();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.a.a.set(rectF);
-        this.a.b.set(rectF);
-        this.a.f();
-        this.b.reset();
-        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
+    public final void r(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

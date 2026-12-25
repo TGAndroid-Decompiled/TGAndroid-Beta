@@ -1,96 +1,78 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class dkd implements ekd {
-    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
-    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
-    public final vf4 a;
-    public final vmc b;
-    public final sq2 c;
-    public final int d;
-    public final byte[] e;
-    public final ye8 f;
-    public final int g;
-    public final ix4 h;
-    public int i;
-    public long j;
-    public int k;
-    public long l;
+import android.webkit.ValueCallback;
+import android.webkit.WebView;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.ui.web.a;
+public final class dkd implements ValueCallback {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public dkd(vf4 vf4Var, vmc vmcVar, sq2 sq2Var) {
-        int i;
-        this.a = vf4Var;
-        this.b = vmcVar;
-        this.c = sq2Var;
-        int i2 = sq2Var.b;
-        int max = Math.max(1, i2 / 10);
-        this.g = max;
-        ye8 ye8Var = new ye8((byte[]) sq2Var.e);
-        ye8Var.t();
-        int t = ye8Var.t();
-        this.d = t;
-        int i3 = sq2Var.a;
-        int i4 = sq2Var.c;
-        int i5 = (((i4 - (i3 << 2)) << 3) / (sq2Var.d * i3)) + 1;
-        if (t == i5) {
-            int g = ayc.g(max, t);
-            this.e = new byte[g * i4];
-            this.f = new ye8((t << 1) * i3 * g);
-            int i6 = ((i4 * i2) << 3) / t;
-            hx4 hx4Var = new hx4();
-            hx4Var.s = zt7.n("audio/raw");
-            hx4Var.i = i6;
-            hx4Var.j = i6;
-            hx4Var.t = (max << 1) * i3;
-            hx4Var.M = i3;
-            int i7 = sq2Var.f;
-            if (i7 == 0) {
-                i = -1;
-            } else {
-                i = i7 << 2;
-            }
-            hx4Var.N = i;
-            hx4Var.O = i2;
-            hx4Var.P = 2;
-            this.h = new ix4(hx4Var);
-            return;
+    public dkd(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    @Override
+    public final void onReceiveValue(Object obj) {
+        switch (this.a) {
+            case 0:
+                jkd jkdVar = (jkd) this.b;
+                gy0 gy0Var = (gy0) this.c;
+                File file = (File) this.d;
+                String str = (String) obj;
+                gy0Var.saveWebArchive(file.getAbsolutePath(), false, new dkd(jkdVar, gy0Var, file, (a) this.e, (byte) 1));
+                return;
+            case 1:
+                jkd jkdVar2 = (jkd) this.b;
+                File file2 = (File) this.d;
+                a aVar = (a) this.e;
+                String str2 = (String) obj;
+                ((gy0) this.c).evaluateJavascript(cn.z2(null, 2131624130).replace("$OPEN$", "false"), new Object());
+                try {
+                    qqa qqaVar = new qqa(file2);
+                    jkdVar2.b = qqaVar;
+                    if (!((ArrayList) qqaVar.c).isEmpty()) {
+                        aVar.a(((xv6) ((ArrayList) jkdVar2.b.c).get(0)).a());
+                        return;
+                    }
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                }
+                aVar.a(null);
+                return;
+            default:
+                kld kldVar = (kld) this.b;
+                WebView webView = (WebView) this.d;
+                c86 c86Var = (c86) this.e;
+                String str3 = (String) obj;
+                cn.r((l1d) this.c);
+                synchronized (kldVar.a) {
+                    if (!kldVar.u && kldVar.o == webView && kldVar.p == c86Var && !kldVar.r) {
+                        if (!"true".equals(str3)) {
+                            rk4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
+                            kldVar.q();
+                            return;
+                        } else if (!kldVar.j(webView)) {
+                            kldVar.h();
+                            return;
+                        } else {
+                            kldVar.s = false;
+                            kldVar.r = true;
+                            rk4.b("WEB proxy: Base64 bridge ready");
+                            kldVar.n(16, 0, new byte[]{1});
+                            return;
+                        }
+                    }
+                    return;
+                }
         }
-        throw bf8.a("Expected frames per block: " + i5 + "; got: " + t, null);
-    }
-
-    @Override
-    public final boolean a(defpackage.xg3 r26, long r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dkd.a(xg3, long):boolean");
-    }
-
-    @Override
-    public final void b(long j) {
-        this.i = 0;
-        this.j = j;
-        this.k = 0;
-        this.l = 0L;
-    }
-
-    @Override
-    public final void c(int i, long j) {
-        ikd ikdVar = new ikd(this.c, this.d, i, j);
-        this.a.A1(ikdVar);
-        ix4 ix4Var = this.h;
-        vmc vmcVar = this.b;
-        vmcVar.g(ix4Var);
-        vmcVar.d(ikdVar.e);
-    }
-
-    public final void d(int i) {
-        long j = this.j;
-        long j2 = this.l;
-        sq2 sq2Var = this.c;
-        long j3 = sq2Var.b;
-        String str = ayc.a;
-        long g0 = j + ayc.g0(j2, 1000000L, j3, RoundingMode.DOWN);
-        int i2 = (i << 1) * sq2Var.a;
-        this.b.a(g0, 1, i2, this.k - i2, null);
-        this.l += i;
-        this.k -= i2;
     }
 }

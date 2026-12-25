@@ -1,14 +1,16 @@
 package defpackage;
+public final class qif {
+    public final Long a;
+    public final dkf b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-import java.math.RoundingMode;
-public abstract class qif {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long g0 = ayc.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (g0 > 0 && g0 <= 2147483647L) {
-                return (int) g0;
-            }
-        }
-        return -2147483647;
+    public qif(pq2 pq2Var) {
+        this.a = (Long) pq2Var.b;
+        this.b = (dkf) pq2Var.c;
+        this.c = (Boolean) pq2Var.d;
+        this.d = (Boolean) pq2Var.e;
+        this.e = (Boolean) pq2Var.f;
     }
 }

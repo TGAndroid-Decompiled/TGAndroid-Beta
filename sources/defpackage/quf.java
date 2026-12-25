@@ -1,277 +1,120 @@
 package defpackage;
-public abstract class quf {
-    public static int a(byte[] bArr, int i, pz6 pz6Var) {
-        int f = f(bArr, i, pz6Var);
-        int i2 = pz6Var.b;
-        if (i2 >= 0) {
-            if (i2 <= bArr.length - f) {
-                if (i2 == 0) {
-                    pz6Var.d = pne.c;
-                    return f;
-                }
-                pz6Var.d = pne.l(f, i2, bArr);
-                return f + i2;
+public final class quf extends y5g {
+    private static final quf zzb;
+    private int zzd;
+    private lxf zze;
+    private boolean zzf;
+    private long zzg;
+    private int zzh;
+    private int zzi;
+    private int zzj;
+    private int zzk;
+    private int zzl;
+    private x0g zzm;
+    private int zzn;
+    private int zzo;
+    private boolean zzp;
+    private int zzq;
+    private int zzr;
+    private boolean zzs;
+
+    static {
+        ?? y5gVar = new y5g();
+        zzb = y5gVar;
+        y5g.e(quf.class, y5gVar);
+    }
+
+    public static puf l() {
+        return (puf) zzb.j();
+    }
+
+    public static puf m(quf qufVar) {
+        x5g j = zzb.j();
+        y5g y5gVar = j.a;
+        if (!y5gVar.equals(qufVar)) {
+            if (!j.b.g()) {
+                y5g y5gVar2 = (y5g) y5gVar.h(4, null);
+                t7g.c.a(y5gVar2.getClass()).c(y5gVar2, j.b);
+                j.b = y5gVar2;
             }
-            uod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-            return 0;
+            y5g y5gVar3 = j.b;
+            t7g.c.a(y5gVar3.getClass()).c(y5gVar3, qufVar);
         }
-        uod.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-        return 0;
+        return (puf) j;
     }
 
-    public static int b(byte[] bArr, int i) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    public static quf n() {
+        return zzb;
     }
 
-    public static int c(p3f p3fVar, int i, byte[] bArr, int i2, int i3, qve qveVar, pz6 pz6Var) {
-        sue zze = p3fVar.zze();
-        p3f p3fVar2 = p3fVar;
-        byte[] bArr2 = bArr;
-        int i4 = i3;
-        pz6 pz6Var2 = pz6Var;
-        int k = k(zze, p3fVar2, bArr2, i2, i4, pz6Var2);
-        p3fVar2.zzf(zze);
-        pz6Var2.d = zze;
-        qveVar.add(zze);
-        while (k < i4) {
-            pz6 pz6Var3 = pz6Var2;
-            int i5 = i4;
-            int f = f(bArr2, k, pz6Var3);
-            if (i != pz6Var3.b) {
-                break;
-            }
-            byte[] bArr3 = bArr2;
-            p3f p3fVar3 = p3fVar2;
-            sue zze2 = p3fVar3.zze();
-            k = k(zze2, p3fVar3, bArr3, f, i5, pz6Var3);
-            p3fVar2 = p3fVar3;
-            bArr2 = bArr3;
-            i4 = i5;
-            pz6Var2 = pz6Var3;
-            p3fVar2.zzf(zze2);
-            pz6Var2.d = zze2;
-            qveVar.add(zze2);
-        }
-        return k;
+    public static void o(quf qufVar, lxf lxfVar) {
+        qufVar.zze = lxfVar;
+        qufVar.zzd |= 1;
     }
 
-    public static int d(byte[] bArr, int i, qve qveVar, pz6 pz6Var) {
-        xue xueVar = (xue) qveVar;
-        int f = f(bArr, i, pz6Var);
-        int i2 = pz6Var.b + f;
-        while (f < i2) {
-            f = f(bArr, f, pz6Var);
-            xueVar.h(pz6Var.b);
-        }
-        if (f == i2) {
-            return f;
-        }
-        uod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-        return 0;
+    public static void p(quf qufVar, boolean z) {
+        qufVar.zzd |= 2;
+        qufVar.zzf = z;
     }
 
-    public static int e(int i, byte[] bArr, int i2, int i3, w6f w6fVar, pz6 pz6Var) {
-        if ((i >>> 3) != 0) {
-            int i4 = i & 7;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            if (i4 == 5) {
-                                w6fVar.c(i, Integer.valueOf(b(bArr, i2)));
-                                return i2 + 4;
-                            }
-                            uod.n("Protocol message contained an invalid tag (zero).");
-                            return 0;
+    public static void q(quf qufVar, long j) {
+        qufVar.zzd |= 4;
+        qufVar.zzg = j;
+    }
+
+    public static void r(quf qufVar, int i) {
+        qufVar.zzd |= 64;
+        qufVar.zzk = i;
+    }
+
+    public static void s(quf qufVar, int i) {
+        qufVar.zzd |= 128;
+        qufVar.zzl = i;
+    }
+
+    public static void t(quf qufVar, int i) {
+        qufVar.zzd |= 1024;
+        qufVar.zzo = i;
+    }
+
+    public static void u(quf qufVar, boolean z) {
+        qufVar.zzd |= 2048;
+        qufVar.zzp = z;
+    }
+
+    public static void v(quf qufVar, int i) {
+        qufVar.zzd |= 4096;
+        qufVar.zzq = i;
+    }
+
+    public static void w(quf qufVar, int i) {
+        qufVar.zzd |= 8192;
+        qufVar.zzr = i;
+    }
+
+    public static void x(quf qufVar, boolean z) {
+        qufVar.zzd |= 16384;
+        qufVar.zzs = z;
+    }
+
+    @Override
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                        int i5 = (i & (-8)) | 4;
-                        w6f b = w6f.b();
-                        int i6 = pz6Var.c + 1;
-                        pz6Var.c = i6;
-                        if (i6 < 100) {
-                            int i7 = 0;
-                            while (true) {
-                                if (i2 >= i3) {
-                                    break;
-                                }
-                                int f = f(bArr, i2, pz6Var);
-                                int i8 = pz6Var.b;
-                                if (i8 == i5) {
-                                    i7 = i8;
-                                    i2 = f;
-                                    break;
-                                }
-                                i2 = e(i8, bArr, f, i3, b, pz6Var);
-                                i7 = i8;
-                            }
-                            pz6Var.c--;
-                            if (i2 <= i3 && i7 == i5) {
-                                w6fVar.c(i, b);
-                                return i2;
-                            }
-                            uod.n("Failed to parse the message.");
-                            return 0;
-                        }
-                        uod.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-                        return 0;
+                        return zzb;
                     }
-                    int f2 = f(bArr, i2, pz6Var);
-                    int i9 = pz6Var.b;
-                    if (i9 >= 0) {
-                        if (i9 <= bArr.length - f2) {
-                            if (i9 == 0) {
-                                w6fVar.c(i, pne.c);
-                            } else {
-                                w6fVar.c(i, pne.l(f2, i9, bArr));
-                            }
-                            return f2 + i9;
-                        }
-                        uod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-                        return 0;
-                    }
-                    uod.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-                    return 0;
+                    return new x5g(zzb);
                 }
-                w6fVar.c(i, Long.valueOf(l(i2, bArr)));
-                return i2 + 8;
+                return new y5g();
             }
-            int i10 = i(bArr, i2, pz6Var);
-            w6fVar.c(i, Long.valueOf(pz6Var.a));
-            return i10;
+            return new v7g(zzb, "\u0001\u000f\u0000\u0001\u0001\u000f\u000f\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဇ\u0001\u0003စ\u0002\u0004ဆ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007င\u0006\bင\u0007\tဉ\b\n᠌\t\u000bင\n\fဇ\u000b\rင\f\u000eင\r\u000fဇ\u000e", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", twf.n, "zzj", ntf.n, "zzk", "zzl", "zzm", "zzn", mqf.s, "zzo", "zzp", "zzq", "zzr", "zzs"});
         }
-        uod.n("Protocol message contained an invalid tag (zero).");
-        return 0;
-    }
-
-    public static int f(byte[] bArr, int i, pz6 pz6Var) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b >= 0) {
-            pz6Var.b = b;
-            return i2;
-        }
-        return g(b, bArr, i2, pz6Var);
-    }
-
-    public static int g(int i, byte[] bArr, int i2, pz6 pz6Var) {
-        byte b = bArr[i2];
-        int i3 = i2 + 1;
-        int i4 = i & 127;
-        if (b >= 0) {
-            pz6Var.b = i4 | (b << 7);
-            return i3;
-        }
-        int i5 = i4 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i3];
-        if (b2 >= 0) {
-            pz6Var.b = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            pz6Var.b = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            pz6Var.b = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] < 0) {
-                i10 = i12;
-            } else {
-                pz6Var.b = i11;
-                return i12;
-            }
-        }
-    }
-
-    public static int h(int i, byte[] bArr, int i2, int i3, qve qveVar, pz6 pz6Var) {
-        xue xueVar = (xue) qveVar;
-        int f = f(bArr, i2, pz6Var);
-        xueVar.h(pz6Var.b);
-        while (f < i3) {
-            int f2 = f(bArr, f, pz6Var);
-            if (i != pz6Var.b) {
-                break;
-            }
-            f = f(bArr, f2, pz6Var);
-            xueVar.h(pz6Var.b);
-        }
-        return f;
-    }
-
-    public static int i(byte[] bArr, int i, pz6 pz6Var) {
-        byte b;
-        long j = bArr[i];
-        int i2 = i + 1;
-        if (j >= 0) {
-            pz6Var.a = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b2 = bArr[i2];
-        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b2 < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (b & Byte.MAX_VALUE) << i4;
-            b2 = bArr[i3];
-            i3 = i5;
-        }
-        pz6Var.a = j2;
-        return i3;
-    }
-
-    public static int j(Object obj, p3f p3fVar, byte[] bArr, int i, int i2, int i3, pz6 pz6Var) {
-        z1f z1fVar = (z1f) p3fVar;
-        int i4 = pz6Var.c + 1;
-        pz6Var.c = i4;
-        if (i4 < 100) {
-            int o = z1fVar.o(obj, bArr, i, i2, i3, pz6Var);
-            pz6Var.c--;
-            pz6Var.d = obj;
-            return o;
-        }
-        uod.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-        return 0;
-    }
-
-    public static int k(Object obj, p3f p3fVar, byte[] bArr, int i, int i2, pz6 pz6Var) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = g(i4, bArr, i3, pz6Var);
-            i4 = pz6Var.b;
-        }
-        int i5 = i3;
-        if (i4 >= 0 && i4 <= i2 - i5) {
-            int i6 = pz6Var.c + 1;
-            pz6Var.c = i6;
-            if (i6 < 100) {
-                int i7 = i5 + i4;
-                p3fVar.b(obj, bArr, i5, i7, pz6Var);
-                pz6Var.c--;
-                pz6Var.d = obj;
-                return i7;
-            }
-            uod.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
-        }
-        uod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-        return 0;
-    }
-
-    public static long l(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+        return (byte) 1;
     }
 }

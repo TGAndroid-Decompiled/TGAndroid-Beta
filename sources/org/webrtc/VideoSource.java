@@ -98,10 +98,6 @@ public class VideoSource extends MediaSource {
         this.nativeAndroidVideoTrackSource = new NativeAndroidVideoTrackSource(j);
     }
 
-    public static void g(VideoSource videoSource, boolean z) {
-        videoSource.lambda$setIsScreencast$1(z);
-    }
-
     public void lambda$adaptOutputFormat$0(AspectRatio aspectRatio, Integer num, AspectRatio aspectRatio2, Integer num2, Integer num3) {
         this.nativeAndroidVideoTrackSource.adaptOutputFormat(aspectRatio, num, aspectRatio2, num2, num3);
     }
@@ -115,7 +111,7 @@ public class VideoSource extends MediaSource {
     }
 
     public void lambda$setVideoProcessor$3(VideoFrame videoFrame) {
-        runWithReference(new fxc(this, videoFrame, (byte) 24));
+        runWithReference(new yvc(this, videoFrame, (byte) 21));
     }
 
     public void adaptOutputFormat(int i, int i2, int i3, int i4, int i5) {
@@ -137,7 +133,7 @@ public class VideoSource extends MediaSource {
     }
 
     public void setIsScreencast(boolean z) {
-        runWithReference(new ad8((byte) 23, this, z));
+        runWithReference(new mj8((byte) 22, this, z));
     }
 
     public void setVideoProcessor(VideoProcessor videoProcessor) {
@@ -151,7 +147,7 @@ public class VideoSource extends MediaSource {
             }
             this.videoProcessor = videoProcessor;
             if (videoProcessor != null) {
-                videoProcessor.setSink(new b31(this, (byte) 2));
+                videoProcessor.setSink(new z21(this, (byte) 2));
                 if (this.isCapturerRunning) {
                     videoProcessor.onCapturerStarted(true);
                 }
@@ -166,6 +162,6 @@ public class VideoSource extends MediaSource {
     }
 
     public void adaptOutputFormat(AspectRatio aspectRatio, Integer num, AspectRatio aspectRatio2, Integer num2, Integer num3) {
-        runWithReference(new nba(this, aspectRatio, num, aspectRatio2, num2, num3, (byte) 16));
+        runWithReference(new naa(this, aspectRatio, num, aspectRatio2, num2, num3, (byte) 16));
     }
 }

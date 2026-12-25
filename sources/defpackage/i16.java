@@ -1,36 +1,40 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class i16 extends fvc {
-    public int b;
-    public Object c;
-    public final fvc d;
-
-    public i16(fvc fvcVar) {
-        super((byte) 0);
-        this.d = fvcVar;
+import java.util.Collection;
+public final class i16 extends q06 {
+    @Override
+    public final r06 a(Object obj) {
+        f(obj);
+        return this;
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.b <= 0 && !this.d.hasNext()) {
-            return false;
-        }
-        return true;
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
     }
 
-    @Override
-    public final Object next() {
+    public final void g(Collection collection) {
+        collection.getClass();
+        d(collection);
+    }
+
+    public final j16 h() {
         int i = this.b;
-        if (i <= 0) {
-            u68 u68Var = (u68) this.d.next();
-            this.c = u68Var.a;
-            i = u68Var.a();
-            this.b = i;
+        if (i != 0) {
+            Object[] objArr = this.a;
+            if (i != 1) {
+                j16 p = j16.p(i, objArr);
+                this.b = p.size();
+                this.c = true;
+                return p;
+            }
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            int i2 = j16.c;
+            return new b5b(obj);
         }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
+        int i3 = j16.c;
+        return gq9.s;
     }
 }

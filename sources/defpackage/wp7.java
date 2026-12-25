@@ -1,15 +1,21 @@
 package defpackage;
-public final class wp7 implements Runnable {
-    public final byte a;
-    public final yp7 b;
 
-    public wp7(yp7 yp7Var, byte b) {
-        this.a = b;
-        this.b = yp7Var;
-    }
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_account_getSavedMusicIds;
+public final class wp7 {
+    public final int a;
+    public final HashSet b = new HashSet();
+    public boolean c;
+    public boolean d;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp7.run():void");
+    public wp7(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.c = true;
+            TLMethod_account_getSavedMusicIds tLMethod_account_getSavedMusicIds = new TLMethod_account_getSavedMusicIds();
+            tLMethod_account_getSavedMusicIds.hash = 0L;
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getSavedMusicIds, new qk5(this, (byte) 12));
+        }
     }
 }

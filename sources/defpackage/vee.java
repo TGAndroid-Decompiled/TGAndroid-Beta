@@ -1,126 +1,89 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public final class vee extends x2e implements gfe, RandomAccess {
-    public final ArrayList b;
-
-    static {
-        new vee(10).a = false;
-    }
-
-    public vee(int i) {
-        this(new ArrayList(i));
-    }
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class vee extends cy4 implements ig6 {
+    public static final WeakHashMap p0 = new WeakHashMap();
+    public final ou8 o0 = new ou8();
 
     @Override
-    public final void add(int i, Object obj) {
-        c();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        c();
-        if (collection instanceof gfe) {
-            collection = ((gfe) collection).d();
+    public final void A() {
+        this.Y = true;
+        ou8 ou8Var = this.o0;
+        ou8Var.a = (byte) 5;
+        for (eg6 eg6Var : ((Map) ou8Var.b).values()) {
+            eg6Var.onDestroy();
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
     }
 
     @Override
-    public final void clear() {
-        c();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final List d() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override
-    public final java.lang.Object get(int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vee.get(int):java.lang.Object");
-    }
-
-    @Override
-    public final dde i(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new vee(arrayList2);
+    public final void F() {
+        this.Y = true;
+        ou8 ou8Var = this.o0;
+        ou8Var.a = (byte) 3;
+        for (eg6 eg6Var : ((Map) ou8Var.b).values()) {
+            eg6Var.onResume();
         }
-        qf8.d();
-        return null;
     }
 
     @Override
-    public final gfe j() {
-        if (this.a) {
-            return new ure(this);
-        }
-        return this;
+    public final void G(Bundle bundle) {
+        this.o0.c(bundle);
     }
 
     @Override
-    public final Object remove(int i) {
-        c();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
+    public final void H() {
+        this.Y = true;
+        ou8 ou8Var = this.o0;
+        ou8Var.a = (byte) 2;
+        for (eg6 eg6Var : ((Map) ou8Var.b).values()) {
+            eg6Var.onStart();
         }
-        if (remove instanceof v5e) {
-            v5e v5eVar = (v5e) remove;
-            Charset charset = vbe.a;
-            if (v5eVar.size() == 0) {
-                return "";
-            }
-            return new String(v5eVar.b, v5eVar.c(), v5eVar.size(), charset);
-        }
-        return new String((byte[]) remove, vbe.a);
     }
 
     @Override
-    public final Object set(int i, Object obj) {
-        c();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
+    public final void I() {
+        this.Y = true;
+        ou8 ou8Var = this.o0;
+        ou8Var.a = (byte) 4;
+        for (eg6 eg6Var : ((Map) ou8Var.b).values()) {
+            eg6Var.onStop();
         }
-        if (obj2 instanceof v5e) {
-            v5e v5eVar = (v5e) obj2;
-            Charset charset = vbe.a;
-            if (v5eVar.size() == 0) {
-                return "";
-            }
-            return new String(v5eVar.b, v5eVar.c(), v5eVar.size(), charset);
-        }
-        return new String((byte[]) obj2, vbe.a);
     }
 
     @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    public vee(ArrayList arrayList) {
-        this.b = arrayList;
+    public final void a(String str, eg6 eg6Var) {
+        this.o0.a(str, eg6Var);
     }
 
     @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+    public final eg6 b(Class cls, String str) {
+        return (eg6) cls.cast(((Map) this.o0.b).get(str));
+    }
+
+    @Override
+    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.i(str, fileDescriptor, printWriter, strArr);
+        for (eg6 eg6Var : ((Map) this.o0.b).values()) {
+            eg6Var.dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override
+    public final void x(int i, int i2, Intent intent) {
+        super.x(i, i2, intent);
+        for (eg6 eg6Var : ((Map) this.o0.b).values()) {
+            eg6Var.onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        this.o0.b(bundle);
     }
 }

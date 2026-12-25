@@ -1,18 +1,17 @@
 package defpackage;
-public abstract class k6e {
-    public static final Object a = new Object();
-    public static int b;
-    public static boolean c;
+public final class k6e implements k68 {
+    public static final k6e a = new Object();
 
-    public static void a() {
-        synchronized (a) {
-            if (c) {
-                return;
-            }
-            c = true;
-            Thread thread = new Thread(new ccb((byte) 23), "widget-engine-memory");
-            thread.setDaemon(true);
-            thread.start();
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

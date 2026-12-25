@@ -1,180 +1,172 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
-public abstract class h7g extends v5g {
-    private static final Map zzb = new ConcurrentHashMap();
-    protected o9g zzc;
-    private int zzd;
+import java.util.TreeMap;
+public abstract class h7g {
+    public static final char[] a;
 
-    public h7g() {
-        this.zza = 0;
-        this.zzd = -1;
-        this.zzc = o9g.e;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public static p7g b(p7g p7gVar) {
-        int i;
-        int size = p7gVar.size();
-        if (size == 0) {
-            i = 10;
+    public static void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                a(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                a(sb, i, str, entry);
+            }
         } else {
-            i = size << 1;
-        }
-        return p7gVar.zzg(i);
-    }
-
-    public static Object c(Method method, h7g h7gVar, Object... objArr) {
-        try {
-            return method.invoke(h7gVar, objArr);
-        } catch (IllegalAccessException e) {
-            w5c.i("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (!(cause instanceof RuntimeException)) {
-                if (!(cause instanceof Error)) {
-                    w5c.i("Unexpected exception thrown by generated accessor method.", cause);
-                    return null;
+            sb.append('\n');
+            b(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
                 }
-                throw ((Error) cause);
+                str = sb2.toString();
             }
-            throw ((RuntimeException) cause);
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                sb.append(ayf.a(new a5g(((String) obj).getBytes(h6g.a))));
+                sb.append('\"');
+            } else if (obj instanceof a5g) {
+                sb.append(": \"");
+                sb.append(ayf.a((a5g) obj));
+                sb.append('\"');
+            } else if (obj instanceof y5g) {
+                sb.append(" {");
+                c((y5g) obj, sb, i + 2);
+                sb.append("\n");
+                b(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                int i3 = i + 2;
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                a(sb, i3, "key", entry2.getKey());
+                a(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                b(i, sb);
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj);
+            }
         }
     }
 
-    public static void e(Class cls, h7g h7gVar) {
-        h7gVar.d();
-        zzb.put(cls, h7gVar);
+    public static void b(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
+        }
     }
 
-    public static h7g k(Class cls) {
-        Map map = zzb;
-        h7g h7gVar = (h7g) map.get(cls);
-        if (h7gVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                h7gVar = (h7g) map.get(cls);
-            } catch (ClassNotFoundException e) {
-                hv3.f("Class initialization cannot fail.", e);
-                return null;
+    public static void c(y5g y5gVar, StringBuilder sb, int i) {
+        int i2;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = y5gVar.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
             }
-        }
-        if (h7gVar == null) {
-            try {
-                h7g h7gVar2 = (h7g) ((h7g) s9g.a.allocateInstance(cls)).h(6, null);
-                if (h7gVar2 != null) {
-                    map.put(cls, h7gVar2);
-                    return h7gVar2;
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
                 }
-                w5c.e();
-                return null;
-            } catch (InstantiationException e2) {
-                vga.q(e2);
-                return null;
             }
+            i3++;
         }
-        return h7gVar;
-    }
-
-    @Override
-    public final int a(f9g f9gVar) {
-        if (g()) {
-            int d = f9gVar.d(this);
-            if (d >= 0) {
-                return d;
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                a(sb, i, substring.substring(0, substring.length() - 4), y5g.c(method2, y5gVar, new Object[0]));
+            } else if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                a(sb, i, substring.substring(0, substring.length() - 3), y5g.c(method, y5gVar, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object c = y5g.c(method4, y5gVar, new Object[0]);
+                    if (method5 == null) {
+                        if (c instanceof Boolean) {
+                            if (!((Boolean) c).booleanValue()) {
+                            }
+                            a(sb, i, substring, c);
+                        } else if (c instanceof Integer) {
+                            if (((Integer) c).intValue() == 0) {
+                            }
+                            a(sb, i, substring, c);
+                        } else if (c instanceof Float) {
+                            if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
+                            }
+                            a(sb, i, substring, c);
+                        } else if (c instanceof Double) {
+                            if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
+                            }
+                            a(sb, i, substring, c);
+                        } else {
+                            if (c instanceof String) {
+                                equals = c.equals("");
+                            } else if (c instanceof a5g) {
+                                equals = c.equals(a5g.c);
+                            } else if (c instanceof m4g) {
+                                if (c == ((y5g) ((y5g) ((m4g) c)).h(6, null))) {
+                                }
+                                a(sb, i, substring, c);
+                            } else {
+                                if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
+                                }
+                                a(sb, i, substring, c);
+                            }
+                            if (equals) {
+                            }
+                            a(sb, i, substring, c);
+                        }
+                    } else {
+                        if (!((Boolean) y5g.c(method5, y5gVar, new Object[0])).booleanValue()) {
+                        }
+                        a(sb, i, substring, c);
+                    }
+                }
             }
-            w5c.h(dg9.m(d, "serialized size must be non-negative, was "));
-            return 0;
+            i2 = 3;
         }
-        int i = this.zzd & Integer.MAX_VALUE;
-        if (i == Integer.MAX_VALUE) {
-            int d2 = f9gVar.d(this);
-            if (d2 >= 0) {
-                this.zzd = (this.zzd & Integer.MIN_VALUE) | d2;
-                return d2;
-            }
-            w5c.h(dg9.m(d2, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        return i;
-    }
-
-    public final void d() {
-        this.zzd &= Integer.MAX_VALUE;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        return c9g.c.a(getClass()).b(this, (h7g) obj);
-    }
-
-    public final void f() {
-        this.zzd = (this.zzd & Integer.MIN_VALUE) | Integer.MAX_VALUE;
-    }
-
-    public final boolean g() {
-        if ((this.zzd & Integer.MIN_VALUE) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public abstract Object h(int i, h7g h7gVar);
-
-    public final int hashCode() {
-        if (!g()) {
-            int i = this.zza;
-            if (i == 0) {
-                int e = c9g.c.a(getClass()).e(this);
-                this.zza = e;
-                return e;
-            }
-            return i;
-        }
-        return c9g.c.a(getClass()).e(this);
-    }
-
-    public final int i() {
-        if (g()) {
-            int d = c9g.c.a(getClass()).d(this);
-            if (d >= 0) {
-                return d;
-            }
-            w5c.h(dg9.m(d, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & Integer.MAX_VALUE;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int d2 = c9g.c.a(getClass()).d(this);
-        if (d2 >= 0) {
-            this.zzd = (this.zzd & Integer.MIN_VALUE) | d2;
-            return d2;
-        }
-        w5c.h(dg9.m(d2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public final g7g j() {
-        return (g7g) h(5, null);
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        char[] cArr = q8g.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        q8g.c(this, sb, 0);
-        return sb.toString();
     }
 }

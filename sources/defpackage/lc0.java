@@ -5,7 +5,7 @@ import java.util.HashMap;
 public final class lc0 {
     public final String a;
     public final Integer b;
-    public final ka4 c;
+    public final ia4 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -14,10 +14,10 @@ public final class lc0 {
     public final byte[] i;
     public final byte[] j;
 
-    public lc0(String str, Integer num, ka4 ka4Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public lc0(String str, Integer num, ia4 ia4Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = ka4Var;
+        this.c = ia4Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -53,18 +53,18 @@ public final class lc0 {
             obj.b = this.h;
             obj.i = this.i;
             obj.j = this.j;
-            ka4 ka4Var = this.c;
-            if (ka4Var != null) {
-                obj.e = ka4Var;
+            ia4 ia4Var = this.c;
+            if (ia4Var != null) {
+                obj.e = ia4Var;
                 obj.f = Long.valueOf(this.d);
                 obj.g = Long.valueOf(this.e);
                 obj.h = new HashMap(this.f);
                 return obj;
             }
-            uod.j("Null encodedPayload");
+            pod.j("Null encodedPayload");
             return null;
         }
-        uod.j("Null transportName");
+        pod.j("Null transportName");
         return null;
     }
 

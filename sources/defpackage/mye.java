@@ -1,25 +1,14 @@
 package defpackage;
+public enum mye {
+    DEFAULT(0),
+    UNMETERED_ONLY(1),
+    UNMETERED_OR_DAILY(2),
+    FAST_IF_RADIO_AWAKE(3),
+    NEVER(4);
+    
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class mye extends c4 implements vv9 {
-    public static final Parcelable.Creator<mye> CREATOR = new gre((byte) 20);
-    public final Status a;
-
-    public mye(Status status) {
-        this.a = status;
-    }
-
-    @Override
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.k(parcel, 1, this.a, i);
-        umf.s(parcel, r);
+    mye(int i) {
+        this.a = i;
     }
 }

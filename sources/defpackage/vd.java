@@ -33,7 +33,7 @@ public final class vd {
         if (!z) {
             this.e = true;
             try {
-                String string = pq7.v1(i).d4.getString("ai_styles", null);
+                String string = cq7.w1(i).d4.getString("ai_styles", null);
                 if (string != null) {
                     SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
                     TL_aicompose.Tones TLdeserialize = TL_aicompose.Tones.TLdeserialize(serializedData, serializedData.readInt32(true), true);
@@ -44,7 +44,7 @@ public final class vd {
                     }
                 }
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         }
         if (this.f < 0 && System.currentTimeMillis() - this.g >= 1800000) {
@@ -55,7 +55,7 @@ public final class vd {
     }
 
     public final void c() {
-        j38.f(this.a).k(j38.f4, this);
+        v28.f(this.a).k(v28.f4, this);
     }
 
     public final void d() {
@@ -64,6 +64,6 @@ public final class vd {
         tL_tones.tones.addAll(this.b);
         SerializedData serializedData = new SerializedData(tL_tones.getObjectSize());
         tL_tones.serializeToStream(serializedData);
-        pq7.v1(this.a).d4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
+        cq7.w1(this.a).d4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

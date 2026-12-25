@@ -1,12 +1,17 @@
 package defpackage;
-public final class dpf {
-    public final zjf a;
-    public final xpf b;
-    public final hjf c;
+public final class dpf implements k68 {
+    public static final dpf a = new Object();
 
-    public dpf(g5e g5eVar) {
-        this.a = (zjf) g5eVar.b;
-        this.b = (xpf) g5eVar.c;
-        this.c = (hjf) g5eVar.d;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -23,7 +23,7 @@ public final class q40 extends FrameLayout {
             if (i == 1) {
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], mgf.c(-1.0f, -1));
+            addView(this.a[i], eff.c(-1.0f, -1));
         }
     }
 

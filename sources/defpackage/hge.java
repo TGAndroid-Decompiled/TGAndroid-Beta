@@ -1,16 +1,17 @@
 package defpackage;
+public final class hge implements k68 {
+    public static final hge a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class hge extends x3e implements sle {
-    public static sle asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof sle) {
-            return (sle) queryLocalInterface;
-        }
-        return new z9e(iBinder);
+        throw new ClassCastException();
     }
 }

@@ -1,26 +1,14 @@
 package defpackage;
+public final class o17 {
+    public final qh7 a;
+    public final float b;
+    public final int c;
+    public final int d;
 
-import org.telegram.messenger.a;
-public final class o17 implements Runnable {
-    public final byte a;
-    public final String b;
-    public final float c;
-
-    public o17(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                return;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                return;
-        }
+    public o17(qh7 qh7Var) {
+        this.a = qh7Var;
+        this.b = qh7Var.b0;
+        this.c = qh7Var.d0;
+        this.d = qh7Var.i0;
     }
 }

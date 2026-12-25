@@ -1,26 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.RadialProgressView;
-public final class co6 extends FrameLayout {
-    public final int a;
+import j$.util.Objects;
+public final class co6 {
+    public final long a;
+    public final float b;
+    public final long c;
 
-    public co6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, mgf.e(-2, -2, 17));
+    public co6(bo6 bo6Var) {
+        this.a = bo6Var.a;
+        this.b = bo6Var.b;
+        this.c = bo6Var.c;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof co6)) {
+            return false;
+        }
+        co6 co6Var = (co6) obj;
+        if (this.a == co6Var.a && this.b == co6Var.b && this.c == co6Var.c) {
+            return true;
+        }
+        return false;
     }
 
-    public co6(Context context) {
-        this(context, cn.M(40.0f), cn.M(54.0f));
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

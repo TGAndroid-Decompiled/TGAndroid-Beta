@@ -1,116 +1,176 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class mua extends LinearLayout implements e8c {
-    public final h8c a;
-    public final le0 b;
-    public final yg0 c;
-    public final p5b d;
-    public final TextView e;
-    public final ImageView f;
-    public final pn h;
-    public final pn n;
-    public int r;
+import android.content.SharedPreferences;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_bots_toggleUserEmojiStatusPermission;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public abstract class mua {
+    public static void a(int i, long j, tw0 tw0Var) {
+        TLRPC.User b2 = cq7.w1(i).b2(Long.valueOf(j));
+        TLRPC.UserFull c2 = cq7.w1(i).c2(j);
+        if (c2 == null) {
+            cq7.w1(i).k3(b2, 0, true, new j91(tw0Var, i, b2, (byte) 5));
+        } else {
+            b(i, b2, c2, tw0Var);
+        }
+    }
 
-    public mua(Context context, h8c h8cVar) {
-        super(context);
-        this.a = h8cVar;
-        setOrientation(0);
-        this.b = new le0((h8c) null);
-        yg0 yg0Var = new yg0(context);
-        this.c = yg0Var;
-        yg0Var.setRoundRadius(cn.M(14.0f));
-        p5b p5bVar = new p5b(context);
-        this.d = p5bVar;
-        p5bVar.setTextSize(15);
-        p5bVar.setTypeface(cn.o());
-        n9c.W(p5bVar, l8c.A6, h8cVar);
-        this.h = new pn(cn.M(24.0f), 7, p5bVar, false);
-        this.n = new pn(cn.M(24.0f), 7, p5bVar, false);
-        p5bVar.addOnAttachStateChangeListener(new ke(this, (byte) 18));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setPadding(cn.M(6.66f), 0, cn.M(6.66f), 0);
-        textView.setTextSize(1, 11.0f);
-        textView.setTypeface(cn.o());
-        textView.setGravity(17);
-        n9c.X(textView, l8c.Bi, h8cVar);
-        int M = cn.M(10.0f);
-        int i = l8c.xi;
-        ShapeDrawable Z = l8c.Z(M, l8c.u0(i, h8cVar));
-        j9c M2 = n9c.M(i);
-        textView.setBackground(Z);
-        n9c.j(textView, Z, M2, null, h8cVar);
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setImageResource(2131232074);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        n9c.s(imageView, l8c.g6, h8cVar, PorterDuff.Mode.SRC_IN);
-        if (xo6.a0) {
-            p5bVar.setGravity(21);
-            imageView.setScaleX(-1.0f);
-            addView(imageView, mgf.q(24, 24, 0.0f, 19, 12, 0, 0, 0));
-            addView(textView, mgf.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-            addView(p5bVar, mgf.q(0, -1, 1.0f, 119, 18, 0, 0, 0));
-            addView(yg0Var, mgf.t(28, 28, 21, 18, 0, 18, 0));
+    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final tw0 tw0Var) {
+        if (userFull.bot_can_manage_emoji_status) {
+            tw0Var.a(Boolean.FALSE, "allowed");
             return;
         }
-        p5bVar.setGravity(19);
-        addView(yg0Var, mgf.t(28, 28, 19, 18, 0, 18, 0));
-        addView(p5bVar, mgf.q(0, -1, 1.0f, 119, 0, 0, 18, 0));
-        addView(textView, mgf.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-        addView(imageView, mgf.q(24, 24, 0.0f, 21, 0, 0, 12, 0));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.ii));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), 1073741824));
-    }
-
-    public void set(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mua.set(int):void");
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = l8c.A6;
-        h8c h8cVar = this.a;
-        int u0 = l8c.u0(i, h8cVar);
-        p5b p5bVar = this.d;
-        p5bVar.setTextColor(u0);
-        TextView textView = this.e;
-        l8c.B1(l8c.u0(l8c.xi, h8cVar), textView.getBackground());
-        textView.invalidate();
-        int u02 = l8c.u0(l8c.g6, h8cVar);
-        int i2 = this.r;
-        ImageView imageView = this.f;
-        if (u02 != i2 || imageView.getColorFilter() == null) {
-            this.r = u02;
-            imageView.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+        Context X = cn.X(LaunchActivity.N1);
+        if (X == null) {
+            X = a.b;
         }
-        int i3 = l8c.ii;
-        this.n.k(Integer.valueOf(l8c.u0(i3, h8cVar)));
-        try {
-            pn pnVar = this.h;
-            if (pnVar != null) {
-                pnVar.k(Integer.valueOf(l8c.u0(i3, h8cVar)));
-                p5bVar.invalidate();
+        final Context context = X;
+        TLRPC.User f = yuc.h(i).f();
+        final boolean[] zArr = new boolean[1];
+        final boolean[] zArr2 = new boolean[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
+        lua luaVar = new lua(f);
+        int i2 = d7c.F5;
+        int v0 = d7c.v0(null, i2, false);
+        ef efVar = alertDialog$Builder.a;
+        efVar.f0 = luaVar;
+        efVar.g0 = v0;
+        efVar.h0 = -1;
+        alertDialog$Builder.m(i2, null);
+        alertDialog$Builder.a.X = cn.W2(uo6.a0(null, null, 2131753043, lvc.r(user), lvc.r(user)));
+        alertDialog$Builder.j(uo6.M0(2131753045, null), new we() {
+            @Override
+            public final void y(ef efVar2, int i3) {
+                int i4 = i;
+                boolean p = yuc.h(i4).p();
+                boolean[] zArr3 = zArr2;
+                boolean[] zArr4 = zArr;
+                tw0 tw0Var2 = tw0Var;
+                if (!p) {
+                    new a19(new e(null), 12, false).show();
+                    if (!zArr3[0] && !zArr4[0]) {
+                        zArr4[0] = true;
+                        tw0Var2.a(Boolean.TRUE, "cancelled");
+                        return;
+                    }
+                    return;
+                }
+                zArr3[0] = true;
+                TLRPC.User user2 = user;
+                mua.e(context, i4, user2.id);
+                TLMethod_bots_toggleUserEmojiStatusPermission tLMethod_bots_toggleUserEmojiStatusPermission = new TLMethod_bots_toggleUserEmojiStatusPermission();
+                tLMethod_bots_toggleUserEmojiStatusPermission.bot = cq7.w1(i4).u1(user2);
+                tLMethod_bots_toggleUserEmojiStatusPermission.enabled = true;
+                ConnectionsManager.getInstance(i4).sendRequest(tLMethod_bots_toggleUserEmojiStatusPermission, new q39(zArr4, tw0Var2, userFull));
             }
-        } catch (Exception e) {
-            tk4.g(e, true);
+        });
+        alertDialog$Builder.g(uo6.M0(2131753044, null), null);
+        ef efVar2 = alertDialog$Builder.a;
+        efVar2.show();
+        efVar2.setOnDismissListener(new k53(zArr2, zArr, context, i, user, tw0Var));
+    }
+
+    public static void c() {
+        Context context = a.b;
+        if (context != null) {
+            for (int i = 0; i < 4; i++) {
+                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
+            }
         }
+    }
+
+    public static boolean d(Activity activity, int i, long j) {
+        if (activity == null) {
+            return false;
+        }
+        return jz6.x("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
+    }
+
+    public static void e(Context context, int i, long j) {
+        if (context == null) {
+            return;
+        }
+        SharedPreferences.Editor edit = context.getSharedPreferences("botemojistatus_" + i, 0).edit();
+        edit.putBoolean("requested_" + j, true).apply();
+    }
+
+    public static void f(final int i, final TLRPC.User user, long j, final int i2, final tw0 tw0Var) {
+        TLRPC.Document e = rn.e(i, j);
+        if (e != null) {
+            g(i, user, e, i2, new fua(tw0Var, e, (byte) 1));
+        } else {
+            rn.g(i).b(j, new on() {
+                @Override
+                public final void a(TLRPC.Document document) {
+                    cn.g3(new e21(i, user, document, i2, tw0Var));
+                }
+            });
+        }
+    }
+
+    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, cxc cxcVar) {
+        SpannableStringBuilder W2;
+        if (document instanceof TLRPC.TL_documentEmpty) {
+            cxcVar.a("SUGGESTED_EMOJI_INVALID");
+            return;
+        }
+        Context X = cn.X(LaunchActivity.N1);
+        if (X == null) {
+            X = a.b;
+        }
+        ConnectionsManager.getInstance(i).getCurrentTime();
+        TLRPC.User f = yuc.h(i).f();
+        boolean[] zArr = new boolean[1];
+        boolean[] zArr2 = new boolean[1];
+        if (i2 > 0) {
+            int i3 = i2 / 86400;
+            int i4 = i2 - (86400 * i3);
+            int i5 = i4 / 3600;
+            int round = Math.round((i4 - (i5 * 3600)) / 60.0f);
+            StringBuilder sb = new StringBuilder();
+            if (i3 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(uo6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
+            }
+            if (i5 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(uo6.G(i5, "BotEmojiStatusSetRequestForHour", new Object[0]));
+            }
+            if (round > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(uo6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
+            }
+            W2 = cn.W2(uo6.a0(null, null, 2131753040, lvc.r(user), sb));
+        } else {
+            W2 = cn.W2(uo6.a0(null, null, 2131753041, lvc.r(user)));
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
+        lua luaVar = new lua(f, document);
+        int i6 = d7c.F5;
+        int v0 = d7c.v0(null, i6, false);
+        ef efVar = alertDialog$Builder.a;
+        efVar.f0 = luaVar;
+        efVar.g0 = v0;
+        efVar.h0 = -1;
+        alertDialog$Builder.m(i6, null);
+        alertDialog$Builder.a.X = W2;
+        alertDialog$Builder.j(uo6.M0(2131753046, null), new pp0(i, zArr2, document, i2, zArr, cxcVar));
+        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+        ef efVar2 = alertDialog$Builder.a;
+        efVar2.show();
+        efVar2.setOnDismissListener(new yg(zArr2, zArr, cxcVar, (byte) 7));
     }
 }

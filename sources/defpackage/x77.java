@@ -1,57 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import java.util.ArrayList;
-public final class x77 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+import android.app.Dialog;
+import android.content.res.Configuration;
+public class x77 extends fm3 {
+    public boolean E0 = false;
+    public er F0;
+    public y87 G0;
 
-    public x77(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
-        this.b = kfe.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = kfe.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = kfe.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = kfe.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
-    }
-
-    @Override
-    public final boolean areAllItemsEnabled() {
-        return false;
-    }
-
-    @Override
-    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x77.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
-    }
-
-    @Override
-    public final boolean isEnabled(int i) {
-        return ((t97) getItem(i)).g;
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        t97 t97Var = (t97) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(2131296543);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    public x77() {
+        this.u0 = true;
+        Dialog dialog = this.z0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
-        t97Var.l();
+    }
+
+    @Override
+    public final void I() {
+        super.I();
+        er erVar = this.F0;
+        if (erVar != null && !this.E0) {
+            ((w77) erVar).i(false);
+        }
+    }
+
+    @Override
+    public final Dialog P() {
+        if (this.E0) {
+            r87 r87Var = new r87(n());
+            this.F0 = r87Var;
+            r87Var.i(this.G0);
+        } else {
+            this.F0 = new w77(n());
+        }
+        return this.F0;
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.Y = true;
+        er erVar = this.F0;
+        if (erVar != null) {
+            if (this.E0) {
+                ((r87) erVar).j();
+            } else {
+                ((w77) erVar).s();
+            }
+        }
     }
 }

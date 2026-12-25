@@ -1,89 +1,110 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_payments_checkGiftCode;
 import org.telegram.ui.ActionBar.e;
-public abstract class t55 extends to9 {
-    public final h8c c;
-    public boolean d;
-    public e e;
-    public TLRPC.TL_payments_checkedGiftCode f;
-    public String h;
-    public zz0 n;
+import org.telegram.ui.LaunchActivity;
+public final class t55 extends j11 {
+    public final TLRPC.TL_payments_checkedGiftCode R1;
+    public final boolean S1;
+    public s55 T1;
+    public final String U1;
 
-    public t55(h8c h8cVar) {
-        this.c = h8cVar;
+    public t55(e eVar, TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode, String str) {
+        super(eVar, true);
+        boolean z;
+        if (tL_payments_checkedGiftCode.used_date == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.S1 = z;
+        this.R1 = tL_payments_checkedGiftCode;
+        this.U1 = str;
+        this.w0 = false;
+        this.x0 = false;
+        E();
+        S0();
+        s55 s55Var = this.T1;
+        yz0 yz0Var = this.c;
+        s55Var.getClass();
+        s55Var.d = tL_payments_checkedGiftCode.used_date == 0;
+        s55Var.e = eVar;
+        s55Var.f = tL_payments_checkedGiftCode;
+        s55Var.h = str;
+        s55Var.n = yz0Var;
     }
 
-    @Override
-    public final boolean D(vp9 vp9Var) {
+    public static boolean U0(Intent intent, j31 j31Var) {
+        String scheme;
+        String path;
+        Uri data = intent.getData();
+        if (data != null && (scheme = data.getScheme()) != null) {
+            if (!scheme.equals("http") && !scheme.equals("https")) {
+                if (scheme.equals("tg")) {
+                    String uri = data.toString();
+                    String lastPathSegment = data.getLastPathSegment();
+                    if ((uri.startsWith("tg:giftcode") || uri.startsWith("tg://giftcode")) && lastPathSegment != null) {
+                        V0(LaunchActivity.R(), lastPathSegment, j31Var);
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            String lowerCase = data.getHost().toLowerCase();
+            if ((lowerCase.equals("telegram.me") || lowerCase.equals("t.me") || lowerCase.equals("telegram.dog")) && (path = data.getPath()) != null) {
+                String lastPathSegment2 = data.getLastPathSegment();
+                if (path.startsWith("/giftcode") && lastPathSegment2 != null) {
+                    V0(LaunchActivity.R(), lastPathSegment2, j31Var);
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
         return false;
     }
 
-    public abstract void E();
-
-    public abstract void F(TLObject tLObject);
-
-    @Override
-    public final int b() {
-        return 5;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0) {
-            if (i == 1) {
-                return 1;
-            }
-            if (i == 2) {
-                return 2;
-            }
-            if (i == 3) {
-                return 3;
-            }
-            if (i == 4) {
-                return 4;
-            }
-            return 5;
+    public static void V0(e eVar, String str, j31 j31Var) {
+        if (eVar == null) {
+            return;
         }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.vp9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t55.t(vp9, int):void");
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View ri6Var;
-        Context context = viewGroup.getContext();
-        h8c h8cVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            ri6Var = new wr5(context, h8cVar);
-                        } else {
-                            ri6Var = new View(context);
-                        }
-                    } else {
-                        ri6Var = new p8(context, h8cVar);
-                        ri6Var.setPadding(0, 0, 0, cn.M(14.0f));
-                    }
-                } else {
-                    ri6Var = new r5c(context, h8cVar);
-                }
-            } else {
-                ri6Var = new s2c(context, h8cVar);
-            }
-        } else {
-            ri6Var = new ri6(context, h8cVar);
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        if (j31Var != null) {
+            j31Var.d();
+            j31Var.b = new sp0(atomicBoolean, (byte) 1);
         }
-        return yz6.g(ri6Var, ri6Var, -1, -2);
+        fx0 fx0Var = new fx0(atomicBoolean, eVar, str, j31Var, (byte) 10);
+        mp0 mp0Var = new mp0(atomicBoolean, j31Var, (byte) 1);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(yuc.w0);
+        cq7 w1 = cq7.w1(yuc.w0);
+        TLMethod_payments_checkGiftCode tLMethod_payments_checkGiftCode = new TLMethod_payments_checkGiftCode();
+        tLMethod_payments_checkGiftCode.slug = str;
+        connectionsManager.sendRequest(tLMethod_payments_checkGiftCode, new dq0(w1, fx0Var, mp0Var));
+    }
+
+    @Override
+    public final tn9 C0(un9 un9Var) {
+        s55 s55Var = new s55(this, this.K0);
+        this.T1 = s55Var;
+        return s55Var;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        if (this.S1) {
+            return uo6.M0(2131753455, null);
+        }
+        return uo6.M0(2131753128, null);
+    }
+
+    @Override
+    public final void L0(j5b j5bVar) {
+        u51.a(this.c, new f10((byte) 7));
     }
 }

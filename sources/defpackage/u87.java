@@ -1,76 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
 import java.util.ArrayList;
-public final class u87 extends zo9 {
-    public final ArrayList c = new ArrayList();
-    public final LayoutInflater d;
-    public final Drawable e;
-    public final Drawable f;
-    public final Drawable h;
-    public final Drawable n;
-    public final v87 r;
+import java.util.List;
+import java.util.concurrent.Executor;
+public abstract class u87 extends v87 {
+    public final Object a = new Object();
+    public Executor b;
+    public ci3 c;
+    public z77 d;
+    public ArrayList e;
 
-    public u87(v87 v87Var) {
-        this.r = v87Var;
-        Context context = v87Var.n;
-        this.d = LayoutInflater.from(context);
-        this.e = aif.d(context, 2130968868);
-        this.f = aif.d(context, 2130968877);
-        this.h = aif.d(context, 2130968874);
-        this.n = aif.d(context, 2130968873);
-        D();
+    public String j() {
+        return null;
     }
 
-    public final void D() {
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        v87 v87Var = this.r;
-        arrayList.add(new s87(v87Var.n.getString(2131689641)));
-        ArrayList arrayList2 = v87Var.s;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            arrayList.add(new s87((t97) obj));
-        }
-        f();
+    public String k() {
+        return null;
     }
 
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((s87) this.c.get(i)).b;
-    }
-
-    @Override
-    public final void t(defpackage.vp9 r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u87.t(vp9, int):void");
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        LayoutInflater layoutInflater = this.d;
-        if (i != 1) {
-            if (i == 2) {
-                return new t87(this, layoutInflater.inflate(2131492934, viewGroup, false));
+    public final void l(z77 z77Var, ArrayList arrayList) {
+        if (z77Var != null) {
+            synchronized (this.a) {
+                Executor executor = this.b;
+                if (executor != null) {
+                    executor.execute(new s87(this, this.c, z77Var, arrayList, (byte) 1));
+                } else {
+                    this.d = z77Var;
+                    this.e = new ArrayList(arrayList);
+                }
             }
-            w5c.e();
-            return null;
+            return;
         }
-        View inflate = layoutInflater.inflate(2131492933, viewGroup, false);
-        ?? vp9Var = new vp9(inflate);
-        vp9Var.v = (TextView) inflate.findViewById(2131296568);
-        return vp9Var;
+        pod.j("groupRoute must not be null");
     }
+
+    public abstract void m(String str);
+
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

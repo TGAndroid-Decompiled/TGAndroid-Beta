@@ -1,41 +1,31 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum yec implements Parcelable {
-    PRESENT("present"),
-    SUPPORTED("supported"),
-    NOT_SUPPORTED("not-supported");
-    
-    public static final Parcelable.Creator<yec> CREATOR = new d2e((byte) 8);
-    public final String a;
-
-    yec(String str) {
-        this.a = str;
+public enum yec extends hgc {
+    public yec() {
+        super("Rcdata", 2);
     }
 
-    public static yec a(String str) {
-        yec[] values;
-        for (yec yecVar : values()) {
-            if (str.equals(yecVar.a)) {
-                return yecVar;
+    @Override
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char i = mn1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        rdcVar.h(mn1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        rdcVar.g(new jdc());
+                        return;
+                    }
+                }
+                rdcVar.a(hgc.s);
+                return;
             }
+            rdcVar.a(hgc.d);
+            return;
         }
-        throw new Exception(yz6.m("TokenBindingStatus ", str, " not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        rdcVar.m(this);
+        mn1Var.a();
+        rdcVar.f((char) 65533);
     }
 }

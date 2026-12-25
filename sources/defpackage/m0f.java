@@ -1,17 +1,8 @@
 package defpackage;
-public final class m0f implements y68 {
-    public static final m0f a = new Object();
-
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class m0f {
+    public static mu2 a() {
+        ?? s86Var = new s86(true);
+        s86Var.y(null);
+        return s86Var;
     }
 }

@@ -1,11 +1,13 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class re5 {
-    public String a;
-    public long b;
+import org.telegram.tlgen.TLMethod_wallet_sendTransfer;
+public final class re5 implements AutoCloseable {
+    public TLMethod_wallet_sendTransfer a;
+    public ue5 b;
     public byte[] c;
-    public int d;
-    public boolean e;
-    public ArrayList f;
+
+    @Override
+    public final void close() {
+        this.b.close();
+    }
 }

@@ -1,10 +1,32 @@
 package defpackage;
-public final class wma extends c25 implements q15 {
-    public static final wma a = new c25(2, yma.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+import org.telegram.tgnet.tl.TL_update;
+public final class wma implements Runnable {
+    public final byte a;
+    public final epa b;
+    public final TL_update.TL_updateNewMessage c;
+
+    public wma(epa epaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+        this.a = b;
+        this.b = epaVar;
+        this.c = tL_updateNewMessage;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        int i = yma.a;
-        return new zma(((Number) obj).longValue(), (zma) obj2, 0);
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        epa epaVar = this.b;
+        switch (b) {
+            case 0:
+                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            case 1:
+                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            default:
+                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+        }
     }
 }

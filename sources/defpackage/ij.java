@@ -13,17 +13,17 @@ public final class ij implements View.OnClickListener {
     public final Object e;
     public final Object f;
 
-    public ij(o8 o8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, h8c h8cVar) {
+    public ij(o8 o8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, z6c z6cVar) {
         this.a = (byte) 14;
         this.c = o8Var;
         this.d = arrayList;
         this.e = tL_messages_stickerSet;
         this.b = eVar;
-        this.f = h8cVar;
+        this.f = z6cVar;
     }
 
     @Override
-    public final void onClick(android.view.View r20) {
+    public final void onClick(android.view.View r21) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ij.onClick(android.view.View):void");
     }
 
@@ -36,11 +36,11 @@ public final class ij implements View.OnClickListener {
         this.f = obj5;
     }
 
-    public ij(AtomicReference atomicReference, yf0 yf0Var, hx5 hx5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
+    public ij(AtomicReference atomicReference, yf0 yf0Var, dx5 dx5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
         this.a = (byte) 1;
         this.c = atomicReference;
         this.d = yf0Var;
-        this.e = hx5Var;
+        this.e = dx5Var;
         this.f = tL_forumTopic;
         this.b = eVar;
     }

@@ -1,141 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-public abstract class kmb extends f81 {
-    public final xo0 p0;
-    public final RectF q0;
-    public byte r0;
-    public final bnb s0;
-    public final h8c t0;
-    public int u0;
-    public boolean v0;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class kmb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final z6c b;
 
-    public kmb(bnb bnbVar, ContextThemeWrapper contextThemeWrapper, h8c h8cVar, to0 to0Var) {
-        super(h8cVar, contextThemeWrapper, false);
-        this.q0 = new RectF();
-        this.u0 = 8;
-        this.t0 = h8cVar;
-        this.s0 = bnbVar;
-        this.p0 = new xo0(to0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(cn.o());
-        removeView(this.r);
-        setForeground(l8c.W(l8c.q1(0.08f, -1), 8, 8));
-        setPadding(cn.M(24.0f), 0, cn.M(24.0f), 0);
+    public kmb(int i, z6c z6cVar) {
+        this.a = i;
+        this.b = z6cVar;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        boolean z = this.l0;
-        RectF rectF = this.q0;
-        if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
-        } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.v0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        ymb[] ymbVarArr;
-        bnb bnbVar = this.s0;
-        super.setAlpha((!bnbVar.H || (ymbVarArr = bnbVar.L) == null || ymbVarArr.length <= 0) ? 0.0f : 0.0f);
-    }
-
-    public void setCancelState(boolean z) {
-        this.r0 = (byte) 2;
-        i(xo6.M0(2131752532, null), z, true);
-    }
-
-    public void setCutOutState(boolean z) {
-        this.r0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        pr2 pr2Var = new pr2(2131231761, 0);
-        pr2Var.c(cn.M(22.0f));
-        pr2Var.r = cn.M(1.0f);
-        pr2Var.s = cn.M(2.0f);
-        pr2Var.K = 1.2f;
-        spannableStringBuilder.setSpan(pr2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xo6.M0(2131745233, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setEraseState(boolean z) {
-        this.r0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        pr2 pr2Var = new pr2(2131231740, 0);
-        pr2Var.c(cn.M(20.0f));
-        pr2Var.r = cn.M(-3.0f);
-        spannableStringBuilder.setSpan(pr2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xo6.M0(2131745231, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.r0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        pr2 pr2Var = new pr2(2131231771, 0);
-        pr2Var.c(cn.M(20.0f));
-        pr2Var.r = cn.M(-3.0f);
-        spannableStringBuilder.setSpan(pr2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xo6.M0(2131745230, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.u0 = i;
-        setForeground(l8c.W(l8c.u0(l8c.c6, this.t0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.r0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        pr2 pr2Var = new pr2(2131231741, 0);
-        pr2Var.c(cn.M(20.0f));
-        pr2Var.r = cn.M(-3.0f);
-        spannableStringBuilder.setSpan(pr2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xo6.M0(2131745229, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.r0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.r0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        pr2 pr2Var = new pr2(2131232562, 0);
-        pr2Var.c(cn.M(20.0f));
-        pr2Var.r = cn.M(-3.0f);
-        spannableStringBuilder.setSpan(pr2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) xo6.M0(2131745227, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
-        } else {
-            super.setVisibility(i);
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(d7c.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

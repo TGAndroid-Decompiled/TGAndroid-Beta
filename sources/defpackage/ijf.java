@@ -1,17 +1,16 @@
 package defpackage;
-public final class ijf implements y68 {
-    public static final ijf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+import java.util.Arrays;
+public final class ijf extends bef {
+    public final byte[] c;
+
+    public ijf(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final byte[] T() {
+        return this.c;
     }
 }

@@ -1,17 +1,56 @@
 package defpackage;
-public final class hid implements kyc {
-    public final jid a;
-    public final boolean b;
-    public final long c;
 
-    public hid(jid jidVar, boolean z, long j) {
-        this.a = jidVar;
-        this.b = z;
-        this.c = j;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.view.WindowManager;
+public final class hid implements SensorEventListener {
+    public final float[] a = new float[3];
+    public final float[] b = new float[3];
+    public int c;
+    public final WindowManager d;
+    public final SensorManager e;
+    public final Sensor f;
+    public boolean h;
+    public gid n;
+
+    public hid(Context context) {
+        this.d = (WindowManager) context.getSystemService("window");
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.e = sensorManager;
+        this.f = sensorManager.getDefaultSensor(1);
+    }
+
+    public static float a(int i, int i2) {
+        float f = i;
+        float M = cn.M(16.0f) << 1;
+        float f2 = (f + M) / f;
+        float f3 = i2;
+        return Math.max(f2, (M + f3) / f3);
+    }
+
+    public final void b(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            Sensor sensor = this.f;
+            if (sensor != null) {
+                SensorManager sensorManager = this.e;
+                if (z) {
+                    sensorManager.registerListener(this, sensor, 1);
+                } else {
+                    sensorManager.unregisterListener(this);
+                }
+            }
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        this.a.r0(this.c, (String) obj, this.b);
+    public final void onSensorChanged(android.hardware.SensorEvent r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hid.onSensorChanged(android.hardware.SensorEvent):void");
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

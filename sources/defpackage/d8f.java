@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class d8f {
-    public static long a(double d) {
-        alf.e("not a normal value", b(d));
-        int exponent = Math.getExponent(d);
-        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
-        if (exponent == -1023) {
-            return doubleToRawLongBits << 1;
-        }
-        return doubleToRawLongBits | 4503599627370496L;
+public final class d8f implements k68 {
+    public static final d8f a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
-    public static boolean b(double d) {
-        if (Math.getExponent(d) <= 1023) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

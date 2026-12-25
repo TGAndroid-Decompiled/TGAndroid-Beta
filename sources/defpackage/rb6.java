@@ -1,195 +1,139 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class rb6 implements q84 {
-    public final zb6 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class rb6 extends FrameLayout {
+    public final byte a;
+    public final fs8 b;
 
-    public rb6(zb6 zb6Var) {
-        this.a = zb6Var;
-    }
-
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        h14 editText = ((d6c) this.a.w0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
+    public rb6(fs8 fs8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = fs8Var;
+                super(context);
+                setWillNotDraw(false);
+                return;
+            default:
+                this.b = fs8Var;
+                return;
         }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
     }
 
     @Override
-    public final void m(String str) {
-        d6c d6cVar;
-        h14 editText;
-        r24[] r24VarArr;
-        jb4 jb4Var = this.a.w0;
-        if (!(jb4Var instanceof d6c) || (editText = (d6cVar = (d6c) jb4Var).getEditText()) == null) {
-            return;
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.onDraw(canvas);
+                fs8 fs8Var = this.b;
+                Paint paint = fs8Var.g1;
+                fb8 fb8Var = fs8Var.Y0;
+                paint.setAlpha((int) ((1.0f - fs8Var.i1) * fb8Var.getAlpha() * 102.0f));
+                RectF rectF = cn.P;
+                fb8Var.b(rectF);
+                sb6 sb6Var = fs8Var.G0;
+                int top = sb6Var.getTop();
+                float translationY = fb8Var.getTranslationY() + sb6Var.getTranslationY() + fb8Var.getTop() + top;
+                float f = rectF.left;
+                qb8 qb8Var = fs8Var.Z0;
+                rectF.set(cn.V1(f, qb8Var.getLeft(), fs8Var.i1), cn.V1(rectF.top + translationY, qb8Var.getTop() - qb8Var.getTranslationY(), fs8Var.i1), cn.V1(rectF.right, qb8Var.getRight(), fs8Var.i1), cn.V1(translationY + rectF.bottom, qb8Var.getBottom() - qb8Var.getTranslationY(), fs8Var.i1));
+                float M = cn.M(cn.Y1(fs8Var.i1, 32, 16));
+                Paint paint2 = fs8Var.h1;
+                int alpha = paint2.getAlpha();
+                paint2.setAlpha((int) (alpha * fs8Var.i1));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                paint2.setAlpha(alpha);
+                canvas.drawRoundRect(rectF, M, M, paint);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = u24.m(str, d6cVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (r24VarArr = (r24[]) ((Spanned) m).getSpans(0, m.length(), r24.class)) != null) {
-                for (r24 r24Var : r24VarArr) {
-                    r24Var.b = 0.85f;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                fs8 fs8Var = this.b;
+                LinearLayout linearLayout = fs8Var.b1;
+                if (((ViewGroup.MarginLayoutParams) linearLayout.getLayoutParams()).topMargin == 0) {
+                    int M = cn.M(52.0f) + getPaddingLeft();
+                    int width = ((getWidth() - getPaddingRight()) - cn.M(12.0f)) - fs8Var.d1.getMeasuredWidth();
+                    int measuredWidth = linearLayout.getMeasuredWidth();
+                    int left = linearLayout.getLeft();
+                    if (left + measuredWidth > width) {
+                        left = width - measuredWidth;
+                    }
+                    if (left >= M) {
+                        M = left;
+                    }
+                    if (M != linearLayout.getLeft()) {
+                        linearLayout.layout(M, linearLayout.getTop(), measuredWidth + M, linearLayout.getBottom());
+                        return;
+                    }
+                    return;
                 }
-            }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            tk4.g(e, true);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
         }
     }
 
     @Override
-    public final void n() {
-        zb6 zb6Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zb6Var.v1, zb6Var.getContext());
-        String M0 = xo6.M0(2131751991, null);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        efVar.X = xo6.M0(2131751992, null);
-        alertDialog$Builder.j(xo6.M0(2131752022, null), new g75(this, (byte) 22));
-        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        co coVar;
-        h14 editText = ((d6c) this.a.w0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                coVar = new co(document, editText.getPaint().getFontMetricsInt());
-            } else {
-                coVar = new co(j, editText.getPaint().getFontMetricsInt());
-            }
-            spannableString.setSpan(coVar, 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            tk4.g(e, true);
+    public final void onMeasure(int i, int i2) {
+        int M;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cn.M(52.0f);
+                fs8 fs8Var = this.b;
+                int measuredWidth2 = (measuredWidth - fs8Var.d1.getMeasuredWidth()) - cn.M(12.0f);
+                int M2 = cn.M(48.0f);
+                TextView textView = fs8Var.c1;
+                int ceil = M2 + ((int) Math.ceil(k09.e(textView, textView.getPaint())));
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) fs8Var.b1.getLayoutParams();
+                if (ceil <= measuredWidth2) {
+                    M = 0;
+                } else {
+                    M = cn.M(40.0f);
+                }
+                if (marginLayoutParams.topMargin != M) {
+                    marginLayoutParams.topMargin = M;
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
     }
 
     @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void g(jrc jrcVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void j(int i) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, int i) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                if (motionEvent.getActionMasked() == 0) {
+                    fs8 fs8Var = this.b;
+                    if (fs8Var.j1) {
+                        fs8Var.w0(false);
+                        return true;
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

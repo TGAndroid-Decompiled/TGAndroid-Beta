@@ -1,6 +1,16 @@
 package defpackage;
 
-import android.view.View;
-public interface k9c {
-    int f(View view);
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class k9c extends p7 {
+    @Override
+    public final void h() {
+    }
+
+    @Override
+    public final void i() {
+    }
+
+    @Override
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+    }
 }

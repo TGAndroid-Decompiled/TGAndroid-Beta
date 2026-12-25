@@ -12,8 +12,8 @@ import android.view.ViewGroup;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class yd0 extends i6b {
-    public final gi9 a0;
+public final class yd0 extends j5b {
+    public final gh9 a0;
     public final ie0 b0;
     public boolean c0;
     public boolean d0;
@@ -25,16 +25,16 @@ public final class yd0 extends i6b {
         super(context, null);
         this.g0 = ie0Var;
         this.b0 = ie0Var;
-        this.a0 = new gi9((byte) 3);
+        this.a0 = new gh9((byte) 3);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         float f;
-        v4b v4bVar;
-        v4b v4bVar2;
-        ka5 ka5Var;
-        v4b v4bVar3;
+        v3b v3bVar;
+        v3b v3bVar2;
+        ia5 ia5Var;
+        v3b v3bVar3;
         int save = canvas.save();
         super.dispatchDraw(canvas);
         ie0 ie0Var = this.g0;
@@ -42,11 +42,11 @@ public final class yd0 extends i6b {
             float f2 = ie0Var.Q;
             Paint paint = ie0Var.R;
             if (f2 > 0.0f) {
-                paint.setColor(ie0Var.getThemedColor(l8c.U6));
+                paint.setColor(ie0Var.getThemedColor(d7c.U6));
                 paint.setAlpha((int) (ie0Var.Q * 255.0f));
                 float measuredWidth = getMeasuredWidth();
-                v4bVar3 = ((e) ie0Var).simpleActionBar;
-                canvas.drawRect(0.0f, 0.0f, measuredWidth, v4bVar3.getMeasuredHeight(), paint);
+                v3bVar3 = ((e) ie0Var).simpleActionBar;
+                canvas.drawRect(0.0f, 0.0f, measuredWidth, v3bVar3.getMeasuredHeight(), paint);
             }
             if (!ie0Var.h) {
                 canvas.save();
@@ -69,8 +69,8 @@ public final class yd0 extends i6b {
                     zd0Var.P = f3;
                     zd0Var.Q = zd0Var.f;
                     zd0Var.R = zd0Var.h;
-                    ka5Var = ((e) ie0Var2).glassEngine;
-                    ka5Var.g();
+                    ia5Var = ((e) ie0Var2).glassEngine;
+                    ia5Var.g();
                 }
                 ie0Var2.C0();
                 RectF rectF = cn.P;
@@ -79,13 +79,13 @@ public final class yd0 extends i6b {
                 zd0 zd0Var2 = ie0Var.a;
                 float f5 = x + zd0Var2.H;
                 float f6 = V1 + zd0Var2.I;
-                de1 de1Var = ie0Var.N;
+                be1 be1Var = ie0Var.N;
                 float f7 = zd0Var2.y;
-                de1Var.getClass();
+                be1Var.getClass();
                 rectF.set((int) (f5 - f7), (int) (f6 - f7), (int) (f5 + f7), (int) (f6 + f7));
-                de1Var.i = false;
-                de1Var.c = 0;
-                de1Var.a(rectF);
+                be1Var.i = false;
+                be1Var.c = 0;
+                be1Var.a(rectF);
                 canvas.restore();
             }
             canvas.restoreToCount(save);
@@ -99,11 +99,11 @@ public final class yd0 extends i6b {
                 int i2 = (f8 > 1.0f ? 1 : (f8 == 1.0f ? 0 : -1));
                 if (i2 < 0) {
                     float measuredWidth2 = getMeasuredWidth();
-                    v4bVar2 = ((e) ie0Var).simpleActionBar;
-                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, v4bVar2.getBottom(), (int) (f8 * 255.0f));
+                    v3bVar2 = ((e) ie0Var).simpleActionBar;
+                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, v3bVar2.getBottom(), (int) (f8 * 255.0f));
                 }
-                v4bVar = ((e) ie0Var).simpleActionBar;
-                super.drawChild(canvas, v4bVar, getDrawingTime());
+                v3bVar = ((e) ie0Var).simpleActionBar;
+                super.drawChild(canvas, v3bVar, getDrawingTime());
                 if (i2 < 0) {
                     canvas.restore();
                 }
@@ -116,10 +116,10 @@ public final class yd0 extends i6b {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        v4b v4bVar;
+        v3b v3bVar;
         ie0 ie0Var = this.g0;
-        v4bVar = ((e) ie0Var).simpleActionBar;
-        if (view == v4bVar && !ie0Var.W) {
+        v3bVar = ((e) ie0Var).simpleActionBar;
+        if (view == v3bVar && !ie0Var.W) {
             return false;
         }
         return super.drawChild(canvas, view, j);
@@ -144,7 +144,7 @@ public final class yd0 extends i6b {
         boolean z2;
         int i3;
         float f;
-        v4b v4bVar;
+        v3b v3bVar;
         J();
         if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2) + this.f) {
             z = true;
@@ -160,9 +160,9 @@ public final class yd0 extends i6b {
             if (ie0Var.W) {
                 ie0Var.x0(false, 0.0f);
                 ie0Var.a.setExpanded(false);
-                addView(ie0Var.a, 0, mgf.c(-1.0f, -1));
+                addView(ie0Var.a, 0, eff.c(-1.0f, -1));
             } else {
-                ie0Var.r.addView(ie0Var.a, 0, mgf.c(-2.0f, -1));
+                ie0Var.r.addView(ie0Var.a, 0, eff.c(-2.0f, -1));
             }
             cn.Z2(ie0Var.getParentActivity(), ie0Var.getClassGuid());
         }
@@ -192,13 +192,13 @@ public final class yd0 extends i6b {
         if (z3 != z2) {
             super.onMeasure(i, i2);
             if (ie0Var.O) {
-                v4bVar = ((e) ie0Var).simpleActionBar;
-                i3 = cn.M(8.0f) + v4bVar.getMeasuredHeight() + (-ie0Var.b.getTop());
+                v3bVar = ((e) ie0Var).simpleActionBar;
+                i3 = cn.M(8.0f) + v3bVar.getMeasuredHeight() + (-ie0Var.b.getTop());
             } else {
                 i3 = 0;
             }
-            z8c z8cVar = ie0Var.r;
-            z8cVar.setTranslationY((z8cVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) ie0Var.r.getLayoutParams()).topMargin) - i3);
+            r7c r7cVar = ie0Var.r;
+            r7cVar.setTranslationY((r7cVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) ie0Var.r.getLayoutParams()).topMargin) - i3);
             ((ViewGroup.MarginLayoutParams) ie0Var.r.getLayoutParams()).topMargin = i3;
             boolean z4 = ie0Var.O;
             if (!ie0Var.W) {
@@ -287,7 +287,7 @@ public final class yd0 extends i6b {
         } else {
             z = false;
         }
-        ie0Var.u0(z, false, false);
+        ie0Var.v0(z, false, false);
     }
 
     @Override
@@ -327,7 +327,7 @@ public final class yd0 extends i6b {
                         } else {
                             z = false;
                         }
-                        ie0Var.u0(z, false, false);
+                        ie0Var.v0(z, false, false);
                     }
                     this.c0 = false;
                     this.d0 = false;

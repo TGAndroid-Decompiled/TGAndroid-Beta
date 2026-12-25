@@ -1,17 +1,16 @@
 package defpackage;
-public final class pge implements y68 {
-    public static final pge a = new Object();
-
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+public abstract class pge {
+    public static boolean a(int i, int i2) {
+        if ((i & i2) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public static int b(int i, int i2, boolean z) {
+        if (z) {
+            return i | i2;
         }
-        throw new ClassCastException();
+        return i & (~i2);
     }
 }

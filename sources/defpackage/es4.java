@@ -1,27 +1,37 @@
 package defpackage;
 
-import android.app.Application;
-import android.content.Context;
-import android.util.Log;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.attribute.FileAttribute;
 public final class es4 {
-    public final hr4 a;
-    public final yta b;
-
-    public es4(hr4 hr4Var, yta ytaVar, k23 k23Var, wta wtaVar) {
-        hr4Var.getClass();
-        ytaVar.getClass();
-        k23Var.getClass();
-        wtaVar.getClass();
-        this.a = hr4Var;
-        this.b = ytaVar;
-        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
-        hr4Var.a();
-        Context applicationContext = hr4Var.a.getApplicationContext();
-        if (applicationContext instanceof Application) {
-            ((Application) applicationContext).registerActivityLifecycleCallbacks(wtaVar);
-            bje.b(v3f.a(k23Var), new ds4(this, wtaVar, null, (byte) 0));
-            return;
+    public static rd3 a(jqa jqaVar, ef9 ef9Var, t13 t13Var, y05 y05Var) {
+        w94 w94Var = w94.a;
+        try {
+            System.loadLibrary("datastore_shared_counter");
+            return new rd3(new tl4(jqaVar, new od3(t13Var, (byte) 1), y05Var), iq2.a(new ll1(w94Var, null, (byte) 3)), ef9Var, t13Var);
+        } catch (SecurityException | UnsatisfiedLinkError unused) {
+            return new rd3(new tl4(jqaVar, rl4.c, y05Var), iq2.a(new ll1(w94Var, null, (byte) 3)), ef9Var, t13Var);
         }
-        Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
+    }
+
+    public static void b(File file) {
+        File parentFile = file.getParentFile();
+        if (parentFile != null) {
+            if (parentFile.exists() && !parentFile.isDirectory() && n46.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
+                a00.e(parentFile, "Failed to delete conflicting file: ");
+            } else if (!parentFile.isDirectory()) {
+                if (Build.VERSION.SDK_INT >= 26) {
+                    try {
+                        Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
+                    } catch (Exception e) {
+                        throw new IOException("Failed to create directory: " + parentFile, e);
+                    }
+                } else if (!parentFile.mkdirs() && !parentFile.isDirectory()) {
+                    a00.e(parentFile, "Failed to create directory: ");
+                }
+            }
+        }
     }
 }

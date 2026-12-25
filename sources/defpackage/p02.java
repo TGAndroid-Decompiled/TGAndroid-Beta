@@ -1,22 +1,18 @@
 package defpackage;
-public final class p02 implements mz3 {
-    public boolean a = false;
-    public final float b;
-    public final g5b c;
 
-    public p02(float f, g5b g5bVar) {
-        this.b = f;
-        this.c = g5bVar;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class p02 extends o8 {
+    public final ChatActivityEnterView p;
+
+    public p02(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = chatActivityEnterView;
     }
 
     @Override
-    public final void a(g9b g9bVar, float f, float f2) {
-        if (!this.a && f >= this.b) {
-            this.a = true;
-            try {
-                this.c.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-        }
+    public final void dismiss() {
+        d(true);
+        this.p.N0.invalidate();
     }
 }

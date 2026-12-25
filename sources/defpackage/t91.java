@@ -1,49 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-public final class t91 extends i01 {
-    public static final int l1 = 0;
-    public final byte k1;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+public final class t91 extends View implements w6c {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public io d;
 
-    public t91(int i, h8c h8cVar, Context context, boolean z) {
-        super(i, h8cVar, context, z);
-        this.k1 = (byte) 2;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cn.M(3.0f), cn.M(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.f(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cn.M(3.0f), cn.M(3.0f), this.a);
     }
 
     @Override
-    public final boolean B() {
-        switch (this.k1) {
-            case 0:
-                return false;
-            default:
-                return super.B();
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = d7c.H6;
+            paint.setColor(d7c.v0(null, i, false));
+            this.b.setColor(d7c.q1(0.2f, d7c.v0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 
     @Override
-    public final void l0() {
-        switch (this.k1) {
-            case 2:
-                super.l0();
-                try {
-                    int u0 = l8c.u0(l8c.b5, this.K0);
-                    if (this.I0 != u0) {
-                        F(u0);
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                    return;
-                }
-            default:
-                super.l0();
-                return;
-        }
-    }
-
-    public t91(byte b, Context context, boolean z) {
-        super(context, z);
-        this.k1 = b;
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

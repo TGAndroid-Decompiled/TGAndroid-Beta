@@ -1,33 +1,16 @@
 package defpackage;
-public final class fpf {
-    public final e6f a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
-
-    public fpf(e6f e6fVar, String str, Object[] objArr) {
-        this.a = e6fVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
+public abstract class fpf {
+    public static long a(yd8 yd8Var, int i, int i2) {
+        yd8Var.N(i);
+        if (yd8Var.a() >= 5) {
+            int m = yd8Var.m();
+            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && yd8Var.A() >= 7 && yd8Var.a() >= 7 && (yd8Var.A() & 16) == 16) {
+                byte[] bArr = new byte[6];
+                yd8Var.k(0, 6, bArr);
+                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
             }
+            return -9223372036854775807L;
         }
+        return -9223372036854775807L;
     }
 }

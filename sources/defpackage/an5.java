@@ -2,28 +2,27 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 public final class an5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final fn5 b;
+    public final zm5 a;
+    public final me b;
+    public final WindowManager c;
+    public final FrameLayout d;
+    public final bb1 e;
+    public final bn5 f;
 
-    public an5(fn5 fn5Var, byte b) {
-        this.a = b;
-        this.b = fn5Var;
+    public an5(bn5 bn5Var, zm5 zm5Var, me meVar, WindowManager windowManager, FrameLayout frameLayout, bb1 bb1Var) {
+        this.f = bn5Var;
+        this.a = zm5Var;
+        this.b = meVar;
+        this.c = windowManager;
+        this.d = frameLayout;
+        this.e = bb1Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        fn5 fn5Var = this.b;
-        switch (b) {
-            case 0:
-                fn5Var.b.setVisibility(8);
-                fn5Var.I = false;
-                fn5Var.J = 0.0f;
-                return;
-            default:
-                fn5Var.e.setVisibility(8);
-                return;
-        }
+        v28.f(this.f.h).d(new m75(this.a, this.b, this.c, this.d, this.e, (byte) 8));
     }
 }

@@ -1,35 +1,51 @@
 package defpackage;
-public final class qgd implements kyc {
-    public final byte a;
-    public final wgd b;
 
-    public qgd(wgd wgdVar, byte b) {
-        this.a = b;
-        this.b = wgdVar;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qgd implements as3, we {
+    public final tgd a;
+
+    public qgd(tgd tgdVar) {
+        this.a = tgdVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        wgd wgdVar = this.b;
-        switch (b) {
-            case 0:
-                wgdVar.o0((kyc) obj);
-                return;
-            case 1:
-                String str = (String) obj;
-                if (str != null) {
-                    d61.b0(wgdVar).f0(str, false);
-                    return;
+    public final void a(jv6 jv6Var, ArrayList arrayList) {
+        tgd tgdVar = this.a;
+        ArrayList arrayList2 = tgdVar.s;
+        if (!tgdVar.r) {
+            arrayList2.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                bs3 bs3Var = (bs3) obj;
+                TLObject tLObject = bs3Var.a;
+                if ((tLObject instanceof TLRPC.User) && tgd.l0((TLRPC.User) tLObject)) {
+                    arrayList2.add((TLRPC.User) bs3Var.a);
                 }
-                w51 I = d61.b0(wgdVar).I(2131623990, xo6.M0(2131742629, null), xo6.M0(2131742627, null));
-                I.j = 5000;
-                I.j();
-                wgdVar.a.j3.O(true);
-                return;
-            default:
-                wgdVar.l0((Boolean) obj);
-                return;
+            }
+            za zaVar = tgdVar.a;
+            if (zaVar != null) {
+                zaVar.j3.O(true);
+            }
+        }
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
+        tgd tgdVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            tgdVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 }

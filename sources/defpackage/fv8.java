@@ -1,43 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fv8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final gv8 b;
+import java.lang.reflect.Method;
+public abstract class fv8 {
+    public static final Method a;
 
-    public fv8(gv8 gv8Var, byte b) {
-        this.a = b;
-        this.b = gv8Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        gv8 gv8Var = this.b;
-        switch (b) {
-            case 0:
-                gv8Var.h = false;
-                gv8Var.a = gv8Var.c;
-                gv8Var.invalidate();
-                int i = gv8Var.N;
-                if (i >= 0) {
-                    gv8Var.b(i);
-                    gv8Var.N = -1;
-                    return;
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (n46.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (parameterTypes.length == 1) {
+                    method = parameterTypes[0];
                 }
-                return;
-            default:
-                gv8Var.n = false;
-                gv8Var.h = false;
-                gv8Var.invalidate();
-                int i2 = gv8Var.N;
-                if (i2 >= 0) {
-                    gv8Var.b(i2);
-                    gv8Var.N = -1;
+                if (n46.a(method, Throwable.class)) {
+                    method = method2;
+                    break;
                 }
-                gv8Var.a();
-                return;
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !n46.a(methods[i2].getName(), "getSuppressed"); i2++) {
         }
     }
 }

@@ -1,15 +1,19 @@
 package defpackage;
 
-import java.io.File;
-public final class b7a {
-    public final long a;
-    public final File b;
-    public volatile long c;
-    public volatile boolean d;
-    public volatile boolean e;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
+public final class b7a extends VoIPService.ProxyVideoSink {
+    public final e7a a;
 
-    public b7a(long j, File file) {
-        this.a = j;
-        this.b = file;
+    public b7a(e7a e7aVar) {
+        this.a = e7aVar;
+    }
+
+    @Override
+    public final synchronized void onFrame(VideoFrame videoFrame) {
+        super.onFrame(videoFrame);
+        if (this.a.r) {
+            cn.g3(new ov9(this, (byte) 13));
+        }
     }
 }

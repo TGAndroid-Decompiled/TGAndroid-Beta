@@ -1,3 +1,4 @@
 package defpackage;
-public final class et4 extends ft4 {
+public interface et4 {
+    boolean mo5run();
 }

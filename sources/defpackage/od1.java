@@ -1,12 +1,10 @@
 package defpackage;
-public interface od1 {
-    void C(String str);
 
-    void K0(bw7 bw7Var);
-
-    boolean L(String str, hd1 hd1Var);
-
-    void onDismiss();
-
-    String w0();
+import android.hardware.Camera;
+import org.telegram.messenger.camera.CameraSession;
+public final class od1 implements Camera.AutoFocusCallback {
+    @Override
+    public final void onAutoFocus(boolean z, Camera camera) {
+        CameraSession.lambda$new$0(z, camera);
+    }
 }

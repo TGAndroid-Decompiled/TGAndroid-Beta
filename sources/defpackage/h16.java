@@ -1,37 +1,82 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Map;
-public final class h16 extends w06 {
-    public final c16 b;
-
-    public h16(c16 c16Var) {
-        this.b = c16Var;
-    }
+import j$.util.Collection;
+import java.util.Arrays;
+public abstract class h16 extends s06 implements Collection, java.util.Collection {
+    public static final int d = 0;
+    public transient zp9 b;
+    public transient j16 c;
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            Collection collection = (Collection) this.b.a().get(key);
-            if (collection != null && collection.contains(value)) {
-                return true;
-            }
+    public final x06 c() {
+        zp9 zp9Var = this.b;
+        if (zp9Var == null) {
+            x06 c = super.c();
+            this.b = (zp9) c;
+            return c;
         }
-        return false;
+        return zp9Var;
     }
 
     @Override
-    public final fvc iterator() {
-        c16 c16Var = this.b;
-        c16Var.getClass();
-        return new g16(c16Var);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof h16) {
+                h16 h16Var = (h16) obj;
+                fq9 fq9Var = (fq9) this;
+                if (fq9Var.size() == h16Var.size() && p().size() == h16Var.p().size()) {
+                    for (g68 g68Var : h16Var.p()) {
+                        if (fq9Var.e.b(g68Var.a) != g68Var.a()) {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final int size() {
-        return this.b.f;
+    public final int g(int i, Object[] objArr) {
+        wtc n = p().n();
+        while (n.hasNext()) {
+            g68 g68Var = (g68) n.next();
+            Arrays.fill(objArr, i, g68Var.a() + i, g68Var.a);
+            i += g68Var.a();
+        }
+        return i;
+    }
+
+    @Override
+    public final int hashCode() {
+        return amf.c(p());
+    }
+
+    @Override
+    public final wtc iterator() {
+        return new e16(p().n());
+    }
+
+    public abstract j16 o();
+
+    public final j16 p() {
+        j16 j16Var = this.c;
+        if (j16Var == null) {
+            if (isEmpty()) {
+                j16Var = gq9.s;
+            } else {
+                j16Var = new g16(this, (byte) 0);
+            }
+            this.c = j16Var;
+        }
+        return j16Var;
+    }
+
+    @Override
+    public final String toString() {
+        return p().toString();
     }
 }

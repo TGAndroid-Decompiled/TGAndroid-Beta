@@ -1,17 +1,23 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class v8a extends ViewOutlineProvider {
-    public final f9a a;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class v8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
 
-    public v8a(f9a f9aVar) {
-        this.a = f9aVar;
+    public v8a(List list) {
+        this.a = list;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.X) * cn.M(12.0f));
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpSender.c(j, this.a);
     }
 }

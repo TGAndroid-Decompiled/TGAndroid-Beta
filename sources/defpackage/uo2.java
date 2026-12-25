@@ -1,25 +1,66 @@
 package defpackage;
-public final class uo2 {
-    public final String a;
-    public final String b;
 
-    public uo2(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
+public class uo2 extends SpannableString {
+    public static final int b = 0;
+    public volatile boolean a;
+
+    public uo2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof uo2) {
-            uo2 uo2Var = (uo2) obj;
-            if (this.a.equals(uo2Var.a) && this.b.equals(uo2Var.b)) {
-                return true;
-            }
-            return false;
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
+    }
+
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
+    }
+
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public int getSpanEnd(Object obj) {
+        if (!this.a) {
+            return -1;
         }
-        return false;
+        return super.getSpanEnd(obj);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public int getSpanFlags(Object obj) {
+        if (!this.a) {
+            return 0;
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override
+    public int getSpanStart(Object obj) {
+        if (!this.a) {
+            return -1;
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public Object[] getSpans(int i, int i2, Class cls) {
+        if (!this.a) {
+            return (Object[]) Array.newInstance(cls, 0);
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        if (!this.a) {
+            return i2;
+        }
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

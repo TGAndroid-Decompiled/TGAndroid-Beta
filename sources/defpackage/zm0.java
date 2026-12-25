@@ -1,168 +1,91 @@
 package defpackage;
 
+import android.app.Dialog;
 import android.graphics.Bitmap;
-import android.graphics.Gainmap;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.os.Build;
-import java.util.LinkedHashMap;
-import java.util.concurrent.LinkedBlockingQueue;
-public final class zm0 extends sv2 {
-    public final LinkedBlockingQueue d;
-    public final n95 e;
-    public final boolean f;
-    public qi3 h;
-    public u95 n;
-    public int r;
-    public boolean s;
-    public boolean w;
+import android.widget.TextView;
+import java.io.RandomAccessFile;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_account_getAuthorizationForm;
+import org.telegram.ui.ExternalActionActivity;
+public final class zm0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public zm0(n95 n95Var, a1d a1dVar, boolean z) {
-        super(a1dVar);
-        this.e = n95Var;
-        this.d = new LinkedBlockingQueue();
-        this.f = z;
+    public zm0(en0 en0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, p06 p06Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+        this.a = (byte) 0;
+        this.c = en0Var;
+        this.d = atomicBoolean;
+        this.e = bitmap;
+        this.f = p06Var;
+        this.b = i;
+        this.h = randomAccessFile;
+        this.n = arrayList;
+        this.r = countDownLatch;
     }
 
     @Override
-    public final void J() {
-        ((a1d) this.a).f(new xm0(this, (byte) 1), true);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zm0.run():void");
     }
 
-    @Override
-    public final void e() {
-        this.d.clear();
-        this.w = false;
-        this.s = false;
-        this.r = 0;
-        u95 u95Var = this.n;
-        if (u95Var != null) {
-            try {
-                u95Var.a();
-                this.n = null;
-            } catch (w95 e) {
-                throw v0d.a(e, -9223372036854775807L);
-            }
-        }
-        super.e();
+    public zm0(int i, Object obj, Serializable serializable, Dialog dialog, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = serializable;
+        this.e = dialog;
+        this.f = obj2;
+        this.h = obj3;
+        this.n = obj4;
+        this.r = obj5;
     }
 
-    @Override
-    public final void i(final Bitmap bitmap, final p05 p05Var, final jy2 jy2Var) {
-        ((a1d) this.a).f(new z0d() {
-            @Override
-            public final void run() {
-                jy2 jy2Var2 = jy2Var;
-                alf.e("Bitmap queued but no timestamps provided.", jy2Var2.b());
-                zm0 zm0Var = zm0.this;
-                zm0Var.d.add(new ym0(bitmap, p05Var, jy2Var2));
-                zm0Var.u();
-                zm0Var.s = false;
-            }
-        }, true);
+    public zm0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, int i, Object obj6, Object obj7, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
+        this.b = i;
+        this.n = obj6;
+        this.r = obj7;
     }
 
-    @Override
-    public final void l() {
-        ((a1d) this.a).f(new xm0(this, (byte) 2), true);
+    public zm0(ExternalActionActivity externalActionActivity, ef efVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TLMethod_account_getAuthorizationForm tLMethod_account_getAuthorizationForm, String str, String str2) {
+        this.a = (byte) 1;
+        this.c = externalActionActivity;
+        this.d = efVar;
+        this.e = tLObject;
+        this.b = i;
+        this.f = authorizationform;
+        this.h = tLMethod_account_getAuthorizationForm;
+        this.n = str;
+        this.r = str2;
     }
 
-    @Override
-    public final void q(qi3 qi3Var) {
-        this.r = 0;
-        this.h = qi3Var;
-    }
-
-    @Override
-    public final void s() {
-        ((a1d) this.a).f(new xm0(this, (byte) 0), true);
-    }
-
-    public final void u() {
-        boolean z;
-        boolean z2;
-        if (!this.d.isEmpty() && this.r != 0) {
-            ym0 ym0Var = (ym0) this.d.element();
-            p05 p05Var = ym0Var.b;
-            jy2 jy2Var = ym0Var.c;
-            alf.q(jy2Var.b());
-            long j = ym0Var.b.b;
-            alf.q(jy2Var.b());
-            int i = jy2Var.e;
-            jy2Var.e = i + 1;
-            long round = Math.round(jy2Var.b * i);
-            if (round >= 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            alf.q(z);
-            long j2 = round + j;
-            if (!this.w) {
-                this.w = true;
-                Bitmap bitmap = ym0Var.a;
-                try {
-                    u95 u95Var = this.n;
-                    if (u95Var != null) {
-                        u95Var.a();
-                    }
-                    int[] iArr = new int[1];
-                    GLES20.glGenTextures(1, iArr, 0);
-                    q2e.d();
-                    int i2 = iArr[0];
-                    q2e.a(bitmap.getWidth(), bitmap.getHeight());
-                    q2e.b(3553, i2, 9729);
-                    GLUtils.texImage2D(3553, 0, bitmap, 0);
-                    q2e.d();
-                    ix4 ix4Var = p05Var.a;
-                    this.n = new u95(i2, -1, ix4Var.A, ix4Var.B);
-                    if (Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-                        qi3 qi3Var = this.h;
-                        qi3Var.getClass();
-                        Gainmap gainmap = bitmap.getGainmap();
-                        gainmap.getClass();
-                        qi3Var.m(gainmap);
-                    }
-                    if (this.f) {
-                        qi3 qi3Var2 = this.h;
-                        qi3Var2.getClass();
-                        if (qi3Var2.a.c == 1) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        alf.q(z2);
-                        qi3Var2.u = true;
-                        qi3Var2.v = false;
-                    }
-                } catch (w95 e) {
-                    throw v0d.a(e, -9223372036854775807L);
-                }
-            }
-            this.r--;
-            qi3 qi3Var3 = this.h;
-            qi3Var3.getClass();
-            n95 n95Var = this.e;
-            u95 u95Var2 = this.n;
-            u95Var2.getClass();
-            qi3Var3.c(n95Var, u95Var2, j2);
-            ix4 ix4Var2 = p05Var.a;
-            int i3 = ix4Var2.A;
-            int i4 = ix4Var2.B;
-            LinkedHashMap linkedHashMap = re3.a;
-            synchronized (re3.class) {
-            }
-            if (!ym0Var.c.b()) {
-                this.w = false;
-                ((ym0) this.d.remove()).a.recycle();
-                if (this.d.isEmpty() && this.s) {
-                    qi3 qi3Var4 = this.h;
-                    qi3Var4.getClass();
-                    qi3Var4.b();
-                    re3.c();
-                    this.s = false;
-                }
-            }
-        }
+    public zm0(Runnable[] runnableArr, TextView[] textViewArr, int i, z6c z6cVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+        this.a = (byte) 6;
+        this.c = runnableArr;
+        this.d = textViewArr;
+        this.b = i;
+        this.e = z6cVar;
+        this.f = wallettransaction;
+        this.h = strArr;
+        this.n = zArr;
+        this.r = bArr;
     }
 }

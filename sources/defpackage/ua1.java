@@ -1,16 +1,20 @@
 package defpackage;
 
 import android.content.Context;
-public final class ua1 extends d2b {
-    public final va1 K0;
+public final class ua1 extends vwa {
+    public final pa1 p0;
+    public final va1 q0;
 
-    public ua1(va1 va1Var, Context context, qv2 qv2Var, int i) {
-        super(context, qv2Var, i);
-        this.K0 = va1Var;
+    public ua1(va1 va1Var, Context context, pa1 pa1Var) {
+        super(0, null, context);
+        this.q0 = va1Var;
+        this.p0 = pa1Var;
     }
 
     @Override
-    public final void i() {
-        this.K0.w.J.h(null, (ga1) getTag(), true);
+    public final void a() {
+        ya1 ya1Var = this.q0.n;
+        pa1 pa1Var = this.p0;
+        ya1Var.b((ea1) pa1Var.getTag(), pa1Var);
     }
 }

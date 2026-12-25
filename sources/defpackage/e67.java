@@ -1,30 +1,23 @@
 package defpackage;
 
-import android.net.Uri;
-public final class e67 {
-    public static final String b;
-    public final Uri a;
+import java.util.HashSet;
+public abstract class e67 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    static {
-        String str = ayc.a;
-        b = "0";
-    }
-
-    public e67(lo4 lo4Var) {
-        this.a = (Uri) lo4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof e67) && this.a.equals(((e67) obj).a)) {
-                return true;
+    public static synchronized void a(String str) {
+        synchronized (e67.class) {
+            if (a.add(str)) {
+                b += ", " + str;
             }
-            return false;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    public static synchronized String b() {
+        String str;
+        synchronized (e67.class) {
+            str = b;
+        }
+        return str;
     }
 }

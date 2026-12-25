@@ -1,17 +1,13 @@
 package defpackage;
-public final class qde implements y68 {
-    public static final qde a = new Object();
-
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)));
+public abstract class qde {
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void c();
+
+    public abstract void d();
+
+    public void b() {
     }
 }

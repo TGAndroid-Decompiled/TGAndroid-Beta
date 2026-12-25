@@ -1,95 +1,52 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public abstract class ttd extends xrd implements IInterface {
-    public final byte b;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
+public final class ttd extends ksd implements bc5, cc5 {
+    public static final k46 l = ytd.a;
+    public final Context c;
+    public final rp9 d;
+    public final k46 e;
+    public final Set f;
+    public final yl4 i;
+    public t2b j;
+    public htd k;
 
-    public ttd(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                return;
-            default:
-                return;
-        }
-    }
-
-    public void T(Status status, qu7 qu7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract void U(wvd wvdVar);
-
-    public void V(Status status, su7 su7Var) {
-        throw new UnsupportedOperationException();
+    public ttd(Context context, rp9 rp9Var, yl4 yl4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = rp9Var;
+        this.i = yl4Var;
+        this.f = (Set) yl4Var.b;
+        this.e = l;
     }
 
     @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i == 4) {
-                                Status status = (Status) yud.a(parcel, Status.CREATOR);
-                                yud.d(parcel);
-                                uod.b();
-                            }
-                        } else {
-                            Status status2 = (Status) yud.a(parcel, Status.CREATOR);
-                            ru7 ru7Var = (ru7) yud.a(parcel, ru7.CREATOR);
-                            yud.d(parcel);
-                            uod.b();
-                        }
-                        return false;
-                    }
-                    yud.d(parcel);
-                    V((Status) yud.a(parcel, Status.CREATOR), (su7) yud.a(parcel, su7.CREATOR));
-                    return true;
-                }
-                yud.d(parcel);
-                T((Status) yud.a(parcel, Status.CREATOR), (qu7) yud.a(parcel, qu7.CREATOR));
-                return true;
-            default:
-                switch (i) {
-                    case 3:
-                        vx2 vx2Var = (vx2) yud.a(parcel, vx2.CREATOR);
-                        utd utdVar = (utd) yud.a(parcel, utd.CREATOR);
-                        yud.d(parcel);
-                        break;
-                    case 4:
-                        Status status3 = (Status) yud.a(parcel, Status.CREATOR);
-                        yud.d(parcel);
-                        break;
-                    case 5:
-                    default:
-                        return false;
-                    case 6:
-                        Status status4 = (Status) yud.a(parcel, Status.CREATOR);
-                        yud.d(parcel);
-                        break;
-                    case 7:
-                        Status status5 = (Status) yud.a(parcel, Status.CREATOR);
-                        GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) yud.a(parcel, GoogleSignInAccount.CREATOR);
-                        yud.d(parcel);
-                        break;
-                    case 8:
-                        yud.d(parcel);
-                        U((wvd) yud.a(parcel, wvd.CREATOR));
-                        break;
-                    case 9:
-                        ovd ovdVar = (ovd) yud.a(parcel, ovd.CREATOR);
-                        yud.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                return true;
+    public final void U(nud nudVar) {
+        this.d.post(new d25((Object) this, (Object) nudVar, false, (byte) 16));
+    }
+
+    @Override
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override
+    public final void onConnectionFailed(tx2 tx2Var) {
+        this.k.b(tx2Var);
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        htd htdVar = this.k;
+        ftd ftdVar = (ftd) htdVar.f.s.get(htdVar.b);
+        if (ftdVar != null) {
+            if (ftdVar.k) {
+                ftdVar.k(new tx2(17, null, null));
+            } else {
+                ftdVar.onConnectionSuspended(i);
+            }
         }
     }
 }

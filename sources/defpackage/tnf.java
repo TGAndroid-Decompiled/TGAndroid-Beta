@@ -1,33 +1,28 @@
 package defpackage;
+public final class tnf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final n6g e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class tnf {
-    public static FrameLayout a(Activity activity, h8c h8cVar, int i, int i2, String str, String str2) {
-        FrameLayout frameLayout = new FrameLayout(activity);
-        ImageView imageView = new ImageView(activity);
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, mgf.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        textView.setTextColor(l8c.u0(l8c.d5, h8cVar));
-        textView.setTypeface(cn.o());
-        textView.setTextSize(0, cn.M(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, mgf.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextColor(l8c.u0(l8c.t6, h8cVar));
-        textView2.setTextSize(0, cn.M(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, mgf.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, mgf.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
+    public tnf(ujf ujfVar) {
+        this.a = ujfVar.a;
+        this.b = ujfVar.b;
+        this.c = ujfVar.c;
+        this.d = ujfVar.d;
+        this.e = (n6g) ujfVar.k;
+        this.f = ujfVar.e;
+        this.g = ujfVar.f;
+        this.h = ujfVar.g;
+        this.i = ujfVar.h;
+        this.j = ujfVar.i;
+        this.k = ujfVar.j;
     }
 }

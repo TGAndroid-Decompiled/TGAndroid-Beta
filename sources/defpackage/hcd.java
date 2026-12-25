@@ -1,6 +1,12 @@
 package defpackage;
-public final class hcd implements f38 {
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+
+import org.telegram.tgnet.tl.TL_wallet;
+public final class hcd {
+    public final TL_wallet.nftItem a;
+    public final ycd b;
+
+    public hcd(ycd ycdVar, TL_wallet.nftItem nftitem) {
+        this.b = ycdVar;
+        this.a = nftitem;
     }
 }

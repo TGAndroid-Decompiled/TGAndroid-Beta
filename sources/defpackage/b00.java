@@ -64,9 +64,9 @@ public final class b00 extends View {
     }
 
     public void setAttachBot(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
-        TLRPC.TL_attachMenuBotIcon m0 = x57.m0(tL_attachMenuBot);
+        TLRPC.TL_attachMenuBotIcon m0 = i57.m0(tL_attachMenuBot);
         if (m0 != null) {
-            this.a.c0(xz5.b(m0.icon), "42_42", hw3.f(m0.icon, l8c.k5, 1.0f, null), "svg", tL_attachMenuBot, 0);
+            this.a.c0(tz5.b(m0.icon), "42_42", fw3.f(m0.icon, d7c.k5, 1.0f, null), "svg", tL_attachMenuBot, 0);
         }
     }
 

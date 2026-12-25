@@ -1,46 +1,30 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xxe extends c4 {
-    public static final Parcelable.Creator<xxe> CREATOR = new gre((byte) 5);
-    public final int a;
-    public final String b;
-    public final byte[] c;
-    public final String d;
-
-    public xxe(int i, String str, String str2, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = bArr;
-        this.d = str2;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        byte[] bArr = this.c;
-        if (bArr == null) {
-            valueOf = "null";
-        } else {
-            valueOf = Integer.valueOf(bArr.length);
-        }
-        String obj = valueOf.toString();
-        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
-        sb.append(this.a);
-        sb.append(",");
-        sb.append(this.b);
-        sb.append(", size=");
-        return y50.k(sb, obj, "]");
-    }
+public final class xxe implements k68 {
+    public static final xxe a = new Object();
+    public static final hj4 b = new hj4("durationMs", y50.o(u9e.i(tbe.class, new lae(1))));
+    public static final hj4 c = new hj4("errorCode", y50.o(u9e.i(tbe.class, new lae(2))));
+    public static final hj4 d = new hj4("isColdCall", y50.o(u9e.i(tbe.class, new lae(3))));
+    public static final hj4 e = new hj4("autoManageModelOnBackground", y50.o(u9e.i(tbe.class, new lae(4))));
+    public static final hj4 f = new hj4("autoManageModelOnLowMemory", y50.o(u9e.i(tbe.class, new lae(5))));
+    public static final hj4 g = new hj4("isNnApiEnabled", y50.o(u9e.i(tbe.class, new lae(6))));
+    public static final hj4 h = new hj4("eventsCount", y50.o(u9e.i(tbe.class, new lae(7))));
+    public static final hj4 i = new hj4("otherErrors", y50.o(u9e.i(tbe.class, new lae(8))));
+    public static final hj4 j = new hj4("remoteConfigValueForAcceleration", y50.o(u9e.i(tbe.class, new lae(9))));
+    public static final hj4 k = new hj4("isAccelerated", y50.o(u9e.i(tbe.class, new lae(10))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.l(parcel, 3, this.b);
-        umf.c(parcel, 4, this.c);
-        umf.l(parcel, 5, this.d);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        qif qifVar = (qif) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, qifVar.a);
+        l68Var.a(c, qifVar.b);
+        l68Var.a(d, qifVar.c);
+        l68Var.a(e, qifVar.d);
+        l68Var.a(f, qifVar.e);
+        l68Var.a(g, null);
+        l68Var.a(h, null);
+        l68Var.a(i, null);
+        l68Var.a(j, null);
+        l68Var.a(k, null);
     }
 }

@@ -1,100 +1,66 @@
 package defpackage;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import android.text.TextUtils;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-public final class t26 extends InputConnectionWrapper {
-    public final u26 a;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+public final class t26 {
+    public volatile Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public t26(InputConnection inputConnection, u26 u26Var) {
-        super(inputConnection, false);
-        this.a = u26Var;
+    public t26(int i, Bitmap bitmap) {
+        rjf.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        }
+        rjf.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    @Override
-    public final boolean performPrivateCommand(String str, Bundle bundle) {
-        Object[] objArr;
-        String str2;
-        ResultReceiver resultReceiver;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        String str7;
-        u26 u26Var = this.a;
-        boolean z = false;
-        z = false;
-        z = false;
-        z = false;
-        if (bundle != null) {
-            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = null;
-            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = 1;
-            }
-            if (objArr != null) {
-                str2 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
-            } else {
-                str2 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
-            }
-            try {
-                resultReceiver = (ResultReceiver) bundle.getParcelable(str2);
-                if (objArr != null) {
-                    str3 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI";
-                } else {
-                    str3 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI";
-                }
-                try {
-                    Uri uri = (Uri) bundle.getParcelable(str3);
-                    if (objArr != null) {
-                        str4 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
-                    } else {
-                        str4 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
-                    }
-                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(str4);
-                    if (objArr != null) {
-                        str5 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
-                    } else {
-                        str5 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
-                    }
-                    Uri uri2 = (Uri) bundle.getParcelable(str5);
-                    if (objArr != null) {
-                        str6 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
-                    } else {
-                        str6 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
-                    }
-                    int i = bundle.getInt(str6);
-                    if (objArr != null) {
-                        str7 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
-                    } else {
-                        str7 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
-                    }
-                    Bundle bundle2 = (Bundle) bundle.getParcelable(str7);
-                    if (uri != null && clipDescription != null) {
-                        z = u26Var.b(new oo4(uri, clipDescription, uri2), i, bundle2);
-                    }
-                    if (resultReceiver != null) {
-                        resultReceiver.send(z ? 1 : 0, null);
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (resultReceiver != null) {
-                        resultReceiver.send(0, null);
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                resultReceiver = null;
-            }
+    public static t26 a(int i, Bitmap bitmap) {
+        ksf a;
+        String a2;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        t26 t26Var = new t26(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (etf.class) {
+            a = etf.a(new Object());
         }
-        if (z) {
-            return true;
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        zcf zcfVar = zcf.INPUT_IMAGE_CONSTRUCTION;
+        Task task = a.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = a.i;
+        if (hashMap.get(zcfVar) != null && elapsedRealtime3 - ((Long) hashMap.get(zcfVar)).longValue() <= 30000) {
+            return t26Var;
         }
-        return super.performPrivateCommand(str, bundle);
+        hashMap.put(zcfVar, Long.valueOf(elapsedRealtime3));
+        ?? obj = new Object();
+        obj.c = saf.BITMAP;
+        obj.b = tbf.BITMAP;
+        obj.d = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
+        obj.f = Integer.valueOf(height & Integer.MAX_VALUE);
+        obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
+        obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
+        ccf ccfVar = new ccf(obj);
+        x3e x3eVar = new x3e((byte) 14);
+        x3eVar.d = ccfVar;
+        t7b t7bVar = new t7b(x3eVar);
+        if (task.isSuccessful()) {
+            a2 = (String) task.getResult();
+        } else {
+            a2 = xf6.c.a(a.g);
+        }
+        u9e.a(1, new v12(a, t7bVar, a2));
+        return t26Var;
     }
 }

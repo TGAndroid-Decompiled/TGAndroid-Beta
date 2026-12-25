@@ -1,109 +1,49 @@
 package defpackage;
 
-import java.io.InputStream;
+import android.os.Process;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.Date;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 public final class s81 {
-    public static int f;
-    public InputStream a;
-    public int b;
-    public int c;
-    public int d;
-    public cn1 e;
+    public static final String b = zr2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
+    public static final AtomicLong c = new AtomicLong(0);
+    public final String a;
 
-    public final int a() {
-        char c;
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
-            }
-        }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        cn1 cn1Var = this.e;
-        if (i2 == 0) {
-            c = '0';
-        } else {
-            c = '1';
-        }
-        int i3 = cn1Var.c;
-        char[] cArr = cn1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            cn1Var.c = i3 + 1;
-        }
-        f++;
-        return i2;
+    public s81() {
+        long time = new Date().getTime();
+        ByteBuffer allocate = ByteBuffer.allocate(4);
+        allocate.putInt((int) (time / 1000));
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        byte[] array = allocate.array();
+        byte b2 = array[0];
+        byte b3 = array[1];
+        byte b4 = array[2];
+        byte b5 = array[3];
+        byte[] a = a(time % 1000);
+        byte b6 = a[0];
+        byte b7 = a[1];
+        byte[] a2 = a(c.incrementAndGet());
+        byte b8 = a2[0];
+        byte b9 = a2[1];
+        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
+        String g = zr2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
+        Locale locale = Locale.US;
+        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
     }
 
-    public final boolean b(String str) {
-        boolean z;
-        String str2;
-        if (a() == 0) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            str2 = "1";
-        } else {
-            str2 = "0";
-        }
-        f(str, str2);
-        return z;
+    public static byte[] a(long j) {
+        ByteBuffer allocate = ByteBuffer.allocate(2);
+        allocate.putShort((short) j);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        return allocate.array();
     }
 
-    public final long c(int i) {
-        if (i <= 64) {
-            long j = 0;
-            for (int i2 = 0; i2 < i; i2++) {
-                j = (j << 1) | a();
-            }
-            return j;
-        }
-        wo6.j("Can not readByte more then 64 bit");
-        return 0L;
-    }
-
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
-    }
-
-    public final int e(String str) {
-        int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
-        }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
-    }
-
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        cn1 cn1Var = this.e;
-        String valueOf = String.valueOf(i - cn1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - cn1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(cn1Var);
-        sb.append(" (" + str2 + ")");
-        cn1Var.c = 0;
+    public final String toString() {
+        return this.a;
     }
 }

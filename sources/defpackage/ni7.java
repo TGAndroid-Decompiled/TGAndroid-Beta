@@ -1,112 +1,145 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Point;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class ni7 extends FrameLayout implements e8c {
-    public final h8c a;
-    public final jp b;
-    public final jp c;
+public final class ni7 extends Drawable {
+    public final byte a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
 
-    public ni7(Context context, h8c h8cVar) {
-        super(context);
-        this.a = h8cVar;
-        jp jpVar = new jp(true, true, true);
-        this.b = jpVar;
-        m93 m93Var = m93.h;
-        jpVar.n(0.3f, 430L, m93Var);
-        jpVar.x(cn.o());
-        jpVar.u(l8c.u0(l8c.u8, h8cVar));
-        jpVar.w(cn.M(18.0f));
-        jpVar.q(!xo6.a0);
-        jpVar.setCallback(this);
-        Point point = cn.q;
-        jpVar.N = point.x;
-        jp jpVar2 = new jp(true, true, true);
-        this.c = jpVar2;
-        jpVar2.n(0.3f, 430L, m93Var);
-        jpVar2.u(l8c.u0(l8c.v8, h8cVar));
-        jpVar2.w(cn.M(14.0f));
-        jpVar2.q(!xo6.a0);
-        jpVar2.setCallback(this);
-        jpVar2.N = point.x;
-    }
-
-    public final void a(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !xo6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public ni7(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = new Paint(1);
+                Paint paint = new Paint(1);
+                this.d = paint;
+                this.e = new Matrix();
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
+                return;
+            default:
+                return;
         }
-        this.c.t(charSequence, z2, true);
+    }
+
+    public final void b(int i, int i2) {
+        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.u8));
-        hashSet.add(Integer.valueOf(l8c.v8));
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !xo6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.t(charSequence, z2, true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = cn.M(29.0f);
-        int M2 = cn.M(18.83f);
-        jp jpVar = this.c;
-        int paddingLeft = getPaddingLeft();
-        int M3 = r0 - cn.M(32.0f);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        int M4 = cn.M(32.0f) + r0;
-        jp jpVar2 = this.b;
-        jpVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
-        jpVar2.draw(canvas);
-        jpVar.setBounds(getPaddingLeft(), r0 - cn.M(32.0f), getMeasuredWidth() - getPaddingRight(), cn.M(32.0f) + r0);
-        jpVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), 1073741824));
-        setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            jp jpVar = this.b;
-            h8c h8cVar = this.a;
-            if (jpVar != null) {
-                jpVar.u(l8c.u0(l8c.u8, h8cVar));
-            }
-            jp jpVar2 = this.c;
-            if (jpVar2 != null) {
-                jpVar2.u(l8c.u0(l8c.v8, h8cVar));
-            }
-            invalidate();
-        } catch (Exception e) {
-            tk4.g(e, true);
+    public final void draw(Canvas canvas) {
+        vi9 vi9Var;
+        switch (this.a) {
+            case 0:
+                vi9 vi9Var2 = (vi9) this.d;
+                vi9 vi9Var3 = (vi9) this.c;
+                Rect rect = cn.Q;
+                rect.set(getBounds().centerX() - cn.M(12.0f), getBounds().centerY() - cn.M(12.0f), cn.M(12.0f) + getBounds().centerX(), cn.M(12.0f) + getBounds().centerY());
+                if (((vi9) this.e).w()) {
+                    vi9 vi9Var4 = (vi9) this.e;
+                    boolean z = this.b;
+                    if (z) {
+                        vi9Var = vi9Var3;
+                    } else {
+                        vi9Var = vi9Var2;
+                    }
+                    if (vi9Var4 != vi9Var) {
+                        if (z) {
+                            vi9Var2 = vi9Var3;
+                        }
+                        this.e = vi9Var2;
+                        vi9Var2.I(vi9Var2.e[0] - 1);
+                    }
+                }
+                ((vi9) this.e).setBounds(rect);
+                ((vi9) this.e).draw(canvas);
+                return;
+            default:
+                Paint paint = (Paint) this.d;
+                float M = cn.M(10.0f);
+                RectF rectF = cn.P;
+                rectF.set(getBounds());
+                Matrix matrix = (Matrix) this.e;
+                matrix.reset();
+                matrix.postTranslate(rectF.left, rectF.top);
+                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
+                if (this.b) {
+                    float M2 = cn.M(1.0f);
+                    paint.setStrokeWidth(M2);
+                    matrix.reset();
+                    matrix.postTranslate(rectF.left, rectF.top);
+                    float f = M2 / 2.0f;
+                    rectF.inset(f, f);
+                    canvas.drawRoundRect(rectF, M, M, paint);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return cn.M(24.0f);
+            default:
+                return super.getIntrinsicHeight();
         }
-        return true;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return cn.M(24.0f);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((vi9) this.c).setAlpha(i);
+                ((vi9) this.d).setAlpha(i);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((vi9) this.c).setColorFilter(colorFilter);
+                ((vi9) this.d).setColorFilter(colorFilter);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

@@ -1,365 +1,271 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.content.ComponentName;
+import android.content.IntentFilter;
+import android.content.IntentSender;
 import android.net.Uri;
+import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateDecelerateInterpolator;
-import android.widget.CheckBox;
-import android.widget.ImageButton;
-import android.widget.ImageView;
-import android.widget.RelativeLayout;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
 import j$.util.DesugarCollections;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-public final class e97 extends zo9 {
-    public final ArrayList c = new ArrayList();
-    public final LayoutInflater d;
-    public final Drawable e;
-    public final Drawable f;
-    public final Drawable h;
-    public final Drawable n;
-    public c97 r;
-    public final int s;
-    public final AccelerateDecelerateInterpolator w;
-    public final g97 x;
+import java.util.HashMap;
+public final class e97 {
+    public final d97 a;
+    public final String b;
+    public final String c;
+    public String d;
+    public String e;
+    public Uri f;
+    public boolean g;
+    public final boolean h;
+    public int i;
+    public boolean j;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public Bundle s;
+    public IntentSender t;
+    public z77 u;
+    public ru w;
+    public final ArrayList k = new ArrayList();
+    public int r = -1;
+    public ArrayList v = new ArrayList();
 
-    public e97(g97 g97Var) {
-        this.x = g97Var;
-        Context context = g97Var.H;
-        this.d = LayoutInflater.from(context);
-        this.e = aif.d(context, 2130968868);
-        this.f = aif.d(context, 2130968877);
-        this.h = aif.d(context, 2130968874);
-        this.n = aif.d(context, 2130968873);
-        this.s = context.getResources().getInteger(2131361803);
-        this.w = new AccelerateDecelerateInterpolator();
-        G();
+    public e97(d97 d97Var, String str, String str2, boolean z) {
+        this.a = d97Var;
+        this.b = str;
+        this.c = str2;
+        this.h = z;
     }
 
-    @Override
-    public final void A(vp9 vp9Var) {
-        this.x.P.values().remove(vp9Var);
+    public static u87 a() {
+        g97.b();
+        v87 v87Var = g97.c().e;
+        if (v87Var instanceof u87) {
+            return (u87) v87Var;
+        }
+        return null;
     }
 
-    public final void D(int i, View view) {
-        e87 e87Var = new e87(i, view.getLayoutParams().height, view, (byte) 1);
-        e87Var.setAnimationListener(new jf(this, (byte) 2));
-        e87Var.setDuration(this.s);
-        e87Var.setInterpolator(this.w);
-        view.startAnimation(e87Var);
+    public final ci3 b(e97 e97Var) {
+        if (e97Var != null) {
+            String str = e97Var.c;
+            ru ruVar = this.w;
+            if (ruVar == null || !ruVar.containsKey(str)) {
+                return null;
+            }
+            return new ci3((t87) this.w.get(str));
+        }
+        pod.j("route must not be null");
+        return null;
     }
 
-    public final Drawable E(t97 t97Var) {
-        Uri uri = t97Var.f;
-        if (uri != null) {
-            try {
-                Drawable createFromStream = Drawable.createFromStream(this.x.H.getContentResolver().openInputStream(uri), null);
-                if (createFromStream != null) {
-                    return createFromStream;
+    public final w87 c() {
+        g97.b();
+        return this.a.a;
+    }
+
+    public final boolean d() {
+        g97.b();
+        e97 e97Var = g97.c().v;
+        if (e97Var != null) {
+            if (e97Var != this && this.n != 3) {
+                if (!TextUtils.equals(((ComponentName) ((jo4) c().d).b).getPackageName(), "android") || !m("android.media.intent.category.LIVE_AUDIO") || m("android.media.intent.category.LIVE_VIDEO")) {
+                    return false;
                 }
-            } catch (IOException e) {
-                Log.w("MediaRouteCtrlDialog", "Failed to load " + uri, e);
+                return true;
             }
+            return true;
         }
-        int i = t97Var.n;
-        if (i != 1) {
-            if (i != 2) {
-                if (t97Var.e()) {
-                    return this.n;
-                }
-                return this.e;
-            }
-            return this.h;
-        }
-        return this.f;
+        qac.g("There is no default route.  The media router has not yet been fully initialized.");
+        return false;
     }
 
-    public final void F() {
-        i97 i97Var;
-        g97 g97Var = this.x;
-        ArrayList arrayList = g97Var.y;
-        arrayList.clear();
-        ArrayList arrayList2 = g97Var.w;
-        ArrayList arrayList3 = new ArrayList();
-        s97 s97Var = g97Var.r.a;
-        v97.b();
-        for (t97 t97Var : DesugarCollections.unmodifiableList(s97Var.b)) {
-            ei3 b = g97Var.r.b(t97Var);
-            if (b != null && (i97Var = (i97) b.a) != null && i97Var.d) {
-                arrayList3.add(t97Var);
-            }
+    public final boolean e() {
+        if (DesugarCollections.unmodifiableList(this.v).size() >= 1) {
+            return true;
         }
-        HashSet hashSet = new HashSet(arrayList2);
-        hashSet.removeAll(arrayList3);
-        arrayList.addAll(hashSet);
-        f();
+        return false;
     }
 
-    public final void G() {
-        String str;
-        String str2;
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        g97 g97Var = this.x;
-        ArrayList arrayList2 = g97Var.x;
-        Context context = g97Var.H;
-        ArrayList arrayList3 = g97Var.w;
-        this.r = new c97(g97Var.r, 1);
-        ArrayList arrayList4 = g97Var.s;
-        boolean z = false;
-        if (!arrayList4.isEmpty()) {
-            int size = arrayList4.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList4.get(i);
-                i++;
-                arrayList.add(new c97((t97) obj, 3));
-            }
-        } else {
-            arrayList.add(new c97(g97Var.r, 3));
+    public final boolean f() {
+        if (this.u != null && this.g) {
+            return true;
         }
-        if (!arrayList3.isEmpty()) {
-            int size2 = arrayList3.size();
-            boolean z2 = false;
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList3.get(i2);
-                i2++;
-                t97 t97Var = (t97) obj2;
-                if (!arrayList4.contains(t97Var)) {
-                    if (!z2) {
-                        g97Var.r.getClass();
-                        j97 a = t97.a();
-                        if (a != null) {
-                            str2 = a.j();
-                        } else {
-                            str2 = null;
-                        }
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = context.getString(2131689664);
-                        }
-                        arrayList.add(new c97(str2, 2));
-                        z2 = true;
-                    }
-                    arrayList.add(new c97(t97Var, 3));
-                }
-            }
-        }
-        if (!arrayList2.isEmpty()) {
-            int size3 = arrayList2.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj3 = arrayList2.get(i3);
-                i3++;
-                t97 t97Var2 = (t97) obj3;
-                t97 t97Var3 = g97Var.r;
-                if (t97Var3 != t97Var2) {
-                    if (!z) {
-                        t97Var3.getClass();
-                        j97 a2 = t97.a();
-                        if (a2 != null) {
-                            str = a2.k();
-                        } else {
-                            str = null;
-                        }
-                        if (TextUtils.isEmpty(str)) {
-                            str = context.getString(2131689665);
-                        }
-                        arrayList.add(new c97(str, 2));
-                        z = true;
-                    }
-                    arrayList.add(new c97(t97Var2, 4));
-                }
-            }
-        }
-        F();
+        return false;
     }
 
-    @Override
-    public final int b() {
-        return this.c.size() + 1;
+    public final boolean g() {
+        g97.b();
+        if (g97.c().e() == this) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int d(int i) {
-        c97 c97Var;
-        if (i == 0) {
-            c97Var = this.r;
-        } else {
-            c97Var = (c97) this.c.get(i - 1);
-        }
-        return c97Var.b;
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        c97 c97Var;
-        c97 c97Var2;
-        boolean z;
-        boolean z2;
-        float f;
-        float f2;
-        ei3 b;
-        i97 i97Var;
-        float f3;
-        ArrayList arrayList = this.c;
-        if (i == 0) {
-            c97Var = this.r;
-        } else {
-            c97Var = (c97) arrayList.get(i - 1);
-        }
-        byte b2 = c97Var.b;
-        boolean z3 = true;
-        if (i == 0) {
-            c97Var2 = this.r;
-        } else {
-            c97Var2 = (c97) arrayList.get(i - 1);
-        }
-        g97 g97Var = this.x;
-        int i2 = 0;
-        if (b2 != 1) {
-            if (b2 != 2) {
-                if (b2 != 3) {
-                    if (b2 == 4) {
-                        z87 z87Var = (z87) vp9Var;
-                        View view = z87Var.v;
-                        t97 t97Var = (t97) c97Var2.a;
-                        z87Var.A = t97Var;
-                        ImageView imageView = z87Var.w;
-                        imageView.setVisibility(0);
-                        z87Var.x.setVisibility(4);
-                        e97 e97Var = z87Var.B;
-                        List unmodifiableList = DesugarCollections.unmodifiableList(e97Var.x.r.v);
-                        if (unmodifiableList.size() == 1 && unmodifiableList.get(0) == t97Var) {
-                            f3 = z87Var.z;
-                        } else {
-                            f3 = 1.0f;
+    public final boolean h(y87 y87Var) {
+        if (y87Var != null) {
+            g97.b();
+            y87Var.a();
+            if (!y87Var.b.isEmpty()) {
+                ArrayList arrayList = this.k;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    IntentFilter intentFilter = (IntentFilter) obj;
+                    if (intentFilter != null) {
+                        for (String str : y87Var.b) {
+                            if (intentFilter.hasCategory(str)) {
+                                return true;
+                            }
                         }
-                        view.setAlpha(f3);
-                        view.setOnClickListener(new h6(z87Var, (byte) 11));
-                        imageView.setImageDrawable(e97Var.E(t97Var));
-                        z87Var.y.setText(t97Var.d);
-                        return;
-                    }
-                    w5c.e();
-                    return;
-                }
-                g97Var.P.put(((t97) c97Var2.a).c, (y87) vp9Var);
-                d97 d97Var = (d97) vp9Var;
-                float f4 = d97Var.F;
-                h6 h6Var = d97Var.H;
-                ImageView imageView2 = d97Var.A;
-                View view2 = d97Var.z;
-                CheckBox checkBox = d97Var.E;
-                t97 t97Var2 = (t97) c97Var2.a;
-                e97 e97Var2 = d97Var.I;
-                g97 g97Var2 = e97Var2.x;
-                if (t97Var2 == g97Var2.r && DesugarCollections.unmodifiableList(t97Var2.v).size() > 0) {
-                    Iterator it = DesugarCollections.unmodifiableList(t97Var2.v).iterator();
-                    while (true) {
-                        if (!it.hasNext()) {
-                            break;
-                        }
-                        t97 t97Var3 = (t97) it.next();
-                        if (!g97Var2.w.contains(t97Var3)) {
-                            t97Var2 = t97Var3;
-                            break;
-                        }
+                        continue;
                     }
                 }
-                d97Var.t(t97Var2);
-                imageView2.setImageDrawable(e97Var2.E(t97Var2));
-                d97Var.C.setText(t97Var2.d);
-                checkBox.setVisibility(0);
-                boolean v = d97Var.v(t97Var2);
-                if (g97Var2.y.contains(t97Var2) || ((d97Var.v(t97Var2) && DesugarCollections.unmodifiableList(g97Var2.r.v).size() < 2) || (d97Var.v(t97Var2) && ((b = g97Var2.r.b(t97Var2)) == null || ((i97Var = (i97) b.a) != null && !i97Var.c))))) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                checkBox.setChecked(v);
-                d97Var.B.setVisibility(4);
-                imageView2.setVisibility(0);
-                view2.setEnabled(z);
-                checkBox.setEnabled(z);
-                ImageButton imageButton = d97Var.w;
-                if (!z && !v) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                imageButton.setEnabled(z2);
-                MediaRouteVolumeSlider mediaRouteVolumeSlider = d97Var.x;
-                if (!z && !v) {
-                    z3 = false;
-                }
-                mediaRouteVolumeSlider.setEnabled(z3);
-                view2.setOnClickListener(h6Var);
-                checkBox.setOnClickListener(h6Var);
-                RelativeLayout relativeLayout = d97Var.D;
-                if (v && !d97Var.v.e()) {
-                    i2 = d97Var.G;
-                }
-                ViewGroup.LayoutParams layoutParams = relativeLayout.getLayoutParams();
-                layoutParams.height = i2;
-                relativeLayout.setLayoutParams(layoutParams);
-                if (!z && !v) {
-                    f = f4;
-                } else {
-                    f = 1.0f;
-                }
-                view2.setAlpha(f);
-                if (!z && v) {
-                    f2 = f4;
-                } else {
-                    f2 = 1.0f;
-                }
-                checkBox.setAlpha(f2);
-                return;
             }
-            ((b97) vp9Var).v.setText(c97Var2.a.toString());
-            return;
+            return false;
         }
-        g97Var.P.put(((t97) c97Var2.a).c, (y87) vp9Var);
-        a97 a97Var = (a97) vp9Var;
-        View view3 = a97Var.a;
-        g97 g97Var3 = a97Var.B.x;
-        if (g97Var3.m0 && DesugarCollections.unmodifiableList(g97Var3.r.v).size() > 1) {
-            i2 = a97Var.A;
-        }
-        ViewGroup.LayoutParams layoutParams2 = view3.getLayoutParams();
-        layoutParams2.height = i2;
-        view3.setLayoutParams(layoutParams2);
-        t97 t97Var4 = (t97) c97Var2.a;
-        a97Var.t(t97Var4);
-        a97Var.z.setText(t97Var4.d);
+        to6.k("selector must not be null");
+        return false;
     }
 
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        LayoutInflater layoutInflater = this.d;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i == 4) {
-                        return new z87(this, layoutInflater.inflate(2131492923, viewGroup, false));
-                    }
-                    w5c.e();
-                    return null;
-                }
-                return new d97(this, layoutInflater.inflate(2131492927, viewGroup, false));
-            }
-            return new b97(layoutInflater.inflate(2131492925, viewGroup, false));
+    public final int i(defpackage.z77 r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e97.i(z77):int");
+    }
+
+    public final void j(int i) {
+        v87 v87Var;
+        v87 v87Var2;
+        g97.b();
+        sb5 c = g97.c();
+        int min = Math.min(this.q, Math.max(0, i));
+        HashMap hashMap = c.b;
+        if (this == c.d && (v87Var2 = c.e) != null) {
+            v87Var2.f(min);
+        } else if (!hashMap.isEmpty() && (v87Var = (v87) hashMap.get(this.c)) != null) {
+            v87Var.f(min);
         }
-        return new a97(this, layoutInflater.inflate(2131492924, viewGroup, false));
+    }
+
+    public final void k(int i) {
+        v87 v87Var;
+        v87 v87Var2;
+        g97.b();
+        if (i != 0) {
+            sb5 c = g97.c();
+            HashMap hashMap = c.b;
+            if (this == c.d && (v87Var2 = c.e) != null) {
+                v87Var2.i(i);
+            } else if (!hashMap.isEmpty() && (v87Var = (v87) hashMap.get(this.c)) != null) {
+                v87Var.i(i);
+            }
+        }
+    }
+
+    public final void l() {
+        g97.b();
+        g97.c().i(this, 3);
+    }
+
+    public final boolean m(String str) {
+        g97.b();
+        ArrayList arrayList = this.k;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((IntentFilter) obj).hasCategory(str)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void n(ArrayList arrayList) {
+        this.v.clear();
+        ru ruVar = this.w;
+        int i = 0;
+        ru ruVar2 = ruVar;
+        if (ruVar == null) {
+            ?? f4bVar = new f4b(0);
+            this.w = f4bVar;
+            ruVar2 = f4bVar;
+        }
+        ruVar2.clear();
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            t87 t87Var = (t87) obj;
+            e97 a = this.a.a(t87Var.a.d());
+            if (a != null) {
+                this.w.put(a.c, t87Var);
+                int i2 = t87Var.b;
+                if (i2 == 2 || i2 == 3) {
+                    this.v.add(a);
+                }
+            }
+        }
+        g97.c().a.b(259, this);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaRouter.RouteInfo{ uniqueId=");
+        sb.append(this.c);
+        sb.append(", name=");
+        sb.append(this.d);
+        sb.append(", description=");
+        sb.append(this.e);
+        sb.append(", iconUri=");
+        sb.append(this.f);
+        sb.append(", enabled=");
+        sb.append(this.g);
+        sb.append(", isSystemRoute=");
+        sb.append(this.h);
+        sb.append(", connectionState=");
+        sb.append(this.i);
+        sb.append(", canDisconnect=");
+        sb.append(this.j);
+        sb.append(", playbackType=");
+        sb.append(this.l);
+        sb.append(", playbackStream=");
+        sb.append(this.m);
+        sb.append(", deviceType=");
+        sb.append(this.n);
+        sb.append(", volumeHandling=");
+        sb.append(this.o);
+        sb.append(", volume=");
+        sb.append(this.p);
+        sb.append(", volumeMax=");
+        sb.append(this.q);
+        sb.append(", presentationDisplayId=");
+        sb.append(this.r);
+        sb.append(", extras=");
+        sb.append(this.s);
+        sb.append(", settingsIntent=");
+        sb.append(this.t);
+        sb.append(", providerPackageName=");
+        sb.append(((ComponentName) this.a.d.b).getPackageName());
+        if (e()) {
+            sb.append(", members=[");
+            int size = this.v.size();
+            for (int i = 0; i < size; i++) {
+                if (i > 0) {
+                    sb.append(", ");
+                }
+                if (this.v.get(i) != this) {
+                    sb.append(((e97) this.v.get(i)).c);
+                }
+            }
+            sb.append(']');
+        }
+        sb.append(" }");
+        return sb.toString();
     }
 }

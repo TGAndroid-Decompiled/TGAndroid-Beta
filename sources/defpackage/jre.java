@@ -1,20 +1,17 @@
 package defpackage;
+public final class jre implements k68 {
+    public static final jre a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jre extends c4 {
-    public static final Parcelable.Creator<jre> CREATOR = new gre((byte) 11);
-    public final int a;
-
-    public jre(int i) {
-        this.a = i;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

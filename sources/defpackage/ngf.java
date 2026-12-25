@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class ngf {
-    public static mf6 a(a15 a15Var) {
-        sye syeVar = sye.c;
-        ?? obj = new Object();
-        obj.a = a15Var;
-        obj.b = syeVar;
-        return obj;
+public final class ngf implements k68 {
+    public static final ngf a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
     }
 
-    public static d1c b(a15 a15Var) {
-        a15Var.getClass();
-        return new d1c(a15Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

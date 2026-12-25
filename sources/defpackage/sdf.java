@@ -1,17 +1,63 @@
 package defpackage;
-public final class sdf implements y68 {
-    public static final sdf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
+public abstract class sdf {
+    public static boolean a(Iterable iterable, rz8 rz8Var) {
+        Iterator it = iterable.iterator();
+        tjf.l(rz8Var, "predicate");
+        int i = 0;
+        while (true) {
+            if (it.hasNext()) {
+                if (rz8Var.apply(it.next())) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        if (i == -1) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public static Object b(AbstractCollection abstractCollection, Object obj) {
+        Iterator it = abstractCollection.iterator();
+        if (it.hasNext()) {
+            return it.next();
         }
-        throw new ClassCastException();
+        return obj;
+    }
+
+    public static Object c(Iterable iterable) {
+        Object next;
+        if (iterable instanceof List) {
+            List list = (List) iterable;
+            if (!list.isEmpty()) {
+                return bs1.n(1, list);
+            }
+            bf5.n();
+            return null;
+        }
+        Iterator it = iterable.iterator();
+        do {
+            next = it.next();
+        } while (it.hasNext());
+        return next;
+    }
+
+    public static void d(List list, rz8 rz8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (rz8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

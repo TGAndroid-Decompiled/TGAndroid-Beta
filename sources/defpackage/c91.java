@@ -1,344 +1,97 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
 import android.view.View;
-import java.util.HashSet;
-public abstract class c91 extends View implements e8c {
-    public static final int[] d0;
-    public static final int[] e0;
-    public static long f0;
-    public static Long g0;
-    public static Long h0;
-    public final Paint H;
-    public RectF I;
-    private Path J;
-    public final Paint K;
-    public final Paint L;
-    public final LinearGradient M;
-    public final LinearGradient N;
-    public final Matrix O;
-    public final Matrix P;
-    public final jp Q;
-    public final jp R;
-    public final jp S;
-    public final jp T;
-    public seb U;
-    public boolean V;
-    public boolean W;
-    public final RectF a;
-    public int a0;
-    public final RectF b;
-    public int[] b0;
-    public final RectF c;
-    public float[] c0;
-    public final boolean d;
-    public final boolean e;
-    public final int[] f;
-    public boolean h;
-    public final io n;
-    public boolean r;
-    public final io s;
-    public final a91[] w;
-    public final float[] x;
-    public final RectF y;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class c91 extends oa {
+    public final e91 d;
 
-    static {
-        int i = l8c.Uj;
-        int i2 = l8c.Qj;
-        int i3 = l8c.Rj;
-        int i4 = l8c.Yj;
-        int i5 = l8c.Vj;
-        int i6 = l8c.Sj;
-        int i7 = l8c.Wj;
-        int i8 = l8c.Zj;
-        int i9 = l8c.Tj;
-        d0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
-        e0 = new int[]{2131623951, 2131623954, 2131623948, 2131623949, 2131623954, 2131623949, 2131623953, 2131623952, 2131623950, 2131623950, 2131623948};
-        f0 = -1L;
-    }
-
-    public c91(Context context, int i, int[] iArr, int i2, int[] iArr2) {
-        super(context);
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.h = true;
-        m93 m93Var = m93.h;
-        this.n = new io(750L, this, m93Var);
-        this.r = false;
-        this.s = new io(650L, this, m93Var);
-        this.x = new float[2];
-        this.y = new RectF();
-        Paint paint = new Paint(1);
-        this.H = paint;
-        this.J = new Path();
-        Paint paint2 = new Paint(1);
-        this.K = paint2;
-        Paint paint3 = new Paint(1);
-        this.L = paint3;
-        jp jpVar = new jp(false, true, true);
-        this.Q = jpVar;
-        jp jpVar2 = new jp(false, true, true);
-        this.R = jpVar2;
-        jp jpVar3 = new jp(false, true, true);
-        this.S = jpVar3;
-        jp jpVar4 = new jp(false, true, true);
-        this.T = jpVar4;
-        this.V = true;
-        this.a0 = -1;
-        setLayerType(2, null);
-        this.f = iArr2;
-        this.d = i2;
-        this.e = i2 == 0;
-        this.w = new a91[i];
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(l8c.v0(null, l8c.c6, false));
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
-        this.M = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
-        this.N = linearGradient2;
-        this.O = new Matrix();
-        this.P = new Matrix();
-        paint2.setShader(linearGradient);
-        paint3.setShader(linearGradient);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        jpVar.n(0.2f, 450L, m93Var);
-        jpVar.B = 0.6f;
-        jpVar.u(l8c.v0(null, l8c.A6, false));
-        jpVar.x(cn.o());
-        jpVar.w(cn.M(32.0f));
-        jpVar.b = 17;
-        jpVar2.n(0.6f, 450L, m93Var);
-        jpVar2.B = 0.6f;
-        jpVar2.u(l8c.v0(null, l8c.s6, false));
-        jpVar2.w(cn.M(12.0f));
-        jpVar2.b = 17;
-        jpVar3.n(0.2f, 450L, m93Var);
-        jpVar3.B = 0.6f;
-        jpVar3.a.setShader(linearGradient2);
-        jpVar3.x(cn.o());
-        jpVar3.w(cn.M(32.0f));
-        jpVar3.b = 17;
-        jpVar4.n(0.6f, 450L, m93Var);
-        jpVar4.B = 0.6f;
-        jpVar4.a.setShader(linearGradient2);
-        jpVar4.x(cn.o());
-        jpVar4.w(cn.M(12.0f));
-        jpVar4.b = 17;
-        int i3 = 0;
-        while (true) {
-            a91[] a91VarArr = this.w;
-            if (i3 < a91VarArr.length) {
-                a91 a91Var = new a91(this);
-                a91VarArr[i3] = a91Var;
-                int s = l8c.s(l8c.v0(null, iArr[i3], false), 50331648);
-                int s2 = l8c.s(l8c.v0(null, iArr[i3], false), 822083583);
-                Typeface typeface = cn.a;
-                RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, cn.M(86.0f), new int[]{s2, s}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
-                a91Var.v = radialGradient;
-                Matrix matrix = new Matrix();
-                a91Var.w = matrix;
-                radialGradient.setLocalMatrix(matrix);
-                a91Var.q.setShader(a91Var.v);
-                i3++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public static void a(Canvas canvas, jp jpVar, float f, float f2, float f3, float f4) {
-        if (f4 <= 0.0f) {
-            return;
-        }
-        jpVar.C = (int) (f4 * 255.0f);
-        jpVar.setBounds(0, 0, 0, 0);
-        canvas.save();
-        canvas.translate(f, f2);
-        canvas.scale(f3, f3);
-        jpVar.draw(canvas);
-        canvas.restore();
-        jpVar.h();
-    }
-
-    public static float f(float f) {
-        return (float) ((f / 180.0f) * 3.141592653589793d);
-    }
-
-    public int b() {
-        return 200;
-    }
-
-    public abstract void c(int i, boolean z);
-
-    public int d() {
-        return 0;
+    public c91(e91 e91Var) {
+        this.d = e91Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r65) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c91.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c91.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public final void e(long r30, boolean r32, defpackage.b91... r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c91.e(long, boolean, b91[]):void");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.W = true;
-        int i = 0;
-        while (true) {
-            a91[] a91VarArr = this.w;
-            if (i < a91VarArr.length) {
-                a91 a91Var = a91VarArr[i];
-                if (a91Var.b == null) {
-                    boolean z = this.e;
-                    int[] iArr = this.f;
-                    if (z) {
-                        a91Var.b = r0c.d(iArr[i], cn.M(16.0f), cn.M(16.0f), -1);
-                    } else {
-                        a91Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
-                    }
-                }
-                i++;
-            } else {
-                return;
-            }
+    public final boolean D(vo9 vo9Var) {
+        int i = vo9Var.f;
+        if (i == 1 || i == 2 || i == 4) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        requestLayout();
+    public final int b() {
+        return this.d.c.size();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = 0;
-        this.W = false;
-        while (true) {
-            a91[] a91VarArr = this.w;
-            if (i < a91VarArr.length) {
-                Bitmap bitmap = a91VarArr[i].b;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    a91VarArr[i].b = null;
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
+    public final int d(int i) {
+        return ((d91) this.d.c.get(i)).a;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = cn.M(b());
-        int M2 = cn.M(172.0f);
-        RectF rectF = this.a;
-        rectF.set((size - M2) / 2.0f, (M - M2) / 2.0f, (size + M2) / 2.0f, (M2 + M) / 2.0f);
-        Matrix matrix = this.O;
-        matrix.reset();
-        matrix.setTranslate(rectF.left, 0.0f);
-        this.M.setLocalMatrix(matrix);
-        Matrix matrix2 = this.P;
-        matrix2.reset();
-        matrix2.setTranslate(rectF.left, -rectF.centerY());
-        this.N.setLocalMatrix(matrix2);
-        seb sebVar = this.U;
-        if (sebVar != null) {
-            sebVar.a.set(0.0f, 0.0f, cn.M(140.0f), cn.M(140.0f));
-            this.U.a.offset((getMeasuredWidth() - this.U.a.width()) / 2.0f, (getMeasuredHeight() - this.U.a.height()) / 2.0f);
-            this.U.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            this.U.f();
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(M, 1073741824));
-    }
-
-    public void setInterceptTouch(boolean z) {
-        this.V = z;
-    }
-
-    public void setSelected(int i) {
-        boolean z;
-        if (i == this.a0) {
-            return;
-        }
-        int i2 = 0;
-        while (true) {
-            a91[] a91VarArr = this.w;
-            if (i2 < a91VarArr.length) {
-                if (i == i2 && a91VarArr[i2].d <= 0.0f) {
-                    i = -1;
-                }
-                a91 a91Var = a91VarArr[i2];
-                if (i == i2) {
-                    z = true;
+    public final void t(vo9 vo9Var, int i) {
+        String m;
+        e91 e91Var = this.d;
+        ArrayList arrayList = e91Var.c;
+        if (((d91) arrayList.get(i)).a == 2) {
+            vuc vucVar = (vuc) vo9Var.a;
+            v81 v81Var = ((d91) arrayList.get(i)).c;
+            TLObject f2 = e91Var.getMessagesController().f2(v81Var.a);
+            boolean z = false;
+            String str = null;
+            if (f2 instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) f2;
+                if (user.self) {
+                    m = uo6.M0(2131745463, null);
                 } else {
-                    z = false;
+                    m = h03.m(0, user.first_name, user.last_name);
                 }
-                a91Var.n = z;
-                i2++;
+                str = m;
+            } else if (f2 instanceof TLRPC.Chat) {
+                str = ((TLRPC.Chat) f2).title;
+            }
+            vucVar.setSelfAsSavedMessages(true);
+            String f = x81.f(v81Var.b);
+            if (i == arrayList.size() - 1 || ((d91) arrayList.get(i + 1)).a == 2) {
+                z = true;
+            }
+            vucVar.d(f2, str, f, z);
+        }
+    }
+
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        w3c w3cVar;
+        View view = null;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i == 4) {
+                        w3c w3cVar2 = new w3c(viewGroup.getContext());
+                        w3cVar2.k(uo6.M0(2131747480, null), false);
+                        w3cVar2.g(-1, d7c.j7);
+                        f8c.h(d7c.X5, null, w3cVar2);
+                        w3cVar = w3cVar2;
+                    }
+                } else {
+                    w3cVar = new qua(viewGroup.getContext(), (hd9) null);
+                }
             } else {
-                this.a0 = i;
-                invalidate();
-                return;
+                View vucVar = new vuc(4, 0, null, viewGroup.getContext(), false, false);
+                f8c.h(d7c.X5, null, vucVar);
+                view = vucVar;
             }
+            return jz6.h(view, view, -1, -2);
         }
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.H.setColor(l8c.v0(null, l8c.c6, false));
-            try {
-                jp jpVar = this.Q;
-                if (jpVar != null) {
-                    jpVar.u(l8c.v0(null, l8c.A6, false));
-                }
-                jp jpVar2 = this.R;
-                if (jpVar2 != null) {
-                    jpVar2.u(l8c.v0(null, l8c.s6, false));
-                }
-            } catch (Exception e) {
-                tk4.g(e, true);
-            }
-            invalidate();
-        } catch (Exception e2) {
-            tk4.g(e2, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        w3c w3cVar3 = new w3c(viewGroup.getContext());
+        w3cVar3.o(2131232114, uo6.M0(2131747488, null), true);
+        w3cVar3.g(d7c.p6, d7c.o6);
+        f8c.h(d7c.X5, null, w3cVar3);
+        w3cVar = w3cVar3;
+        view = w3cVar;
+        return jz6.h(view, view, -1, -2);
     }
 }

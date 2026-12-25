@@ -1,39 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class mp1 implements View.OnClickListener {
+import org.telegram.tgnet.TLObject;
+public final class mp1 implements Runnable {
     public final byte a;
-    public final yx1 b;
-    public final ArrayList c;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public mp1(yx1 yx1Var, ArrayList arrayList, byte b) {
+    public mp1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
         this.a = b;
-        this.b = yx1Var;
-        this.c = arrayList;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                yx1 yx1Var = this.b;
-                if (yx1Var.getParentActivity() != null && yx1Var.getParentActivity() != null) {
-                    new o54(yx1Var, yx1Var.getParentActivity(), yx1Var.Ma, this.c).show();
-                    yx1Var.S5(true);
-                    return;
-                }
-                return;
-            default:
-                yx1 yx1Var2 = this.b;
-                ws1 ws1Var = new ws1(yx1Var2, yx1Var2, yx1Var2.getParentActivity(), yx1Var2.Ma, this.c);
-                boolean c8 = yx1Var2.c8();
-                ws1Var.j0 = c8;
-                ws1Var.h = c8;
-                ws1Var.q0 = false;
-                yx1Var2.S5(false);
-                yx1Var2.showDialog(ws1Var);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp1.run():void");
+    }
+
+    public mp1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = tLObject;
+        this.h = obj4;
+        this.b = j;
     }
 }

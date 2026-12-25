@@ -13,7 +13,7 @@ public class TLMethod_payments_getStarsGiftOptions extends TLMethod<Vector<TL_st
 
     @Override
     public Vector<TL_stars.TL_starsGiftOption> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 11));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 11));
     }
 
     @Override

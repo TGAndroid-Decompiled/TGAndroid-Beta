@@ -1,32 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_help_dismissSuggestion;
-public final class me3 implements RequestDelegate {
-    public final byte a;
-    public final pe3 b;
+public final class me3 extends jwa {
+    public final ne3 T2;
 
-    public me3(pe3 pe3Var, byte b) {
-        this.a = b;
-        this.b = pe3Var;
+    public me3(ne3 ne3Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.T2 = ne3Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        pe3 pe3Var = this.b;
-        switch (b) {
-            case 0:
-                TLMethod_help_dismissSuggestion tLMethod_help_dismissSuggestion = new TLMethod_help_dismissSuggestion();
-                tLMethod_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tLMethod_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                pe3Var.getConnectionsManager().sendRequest(tLMethod_help_dismissSuggestion, new me3(pe3Var, (byte) 1));
-                return;
-            default:
-                pe3Var.getMessagesController().d3(true);
-                return;
+    public final void H0(jv6 jv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
+        cn.h3(new yz2(this, jv6Var, i), 250L);
     }
 }

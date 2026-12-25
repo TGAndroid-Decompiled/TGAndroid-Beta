@@ -1,37 +1,25 @@
 package defpackage;
 
-import java.util.Map;
+import android.os.Build;
+import android.webkit.WebView;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 public abstract class oqf {
-    public static xrc a(xrc xrcVar, String[] strArr, Map map) {
-        int i = 0;
-        if (xrcVar == null) {
-            if (strArr == null) {
+    public static InvocationHandler a() {
+        ClassLoader classLoader;
+        if (Build.VERSION.SDK_INT >= 28) {
+            classLoader = hq.v();
+        } else {
+            try {
+                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
+                declaredMethod.setAccessible(true);
+                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
+            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+                qac.k(e);
                 return null;
             }
-            if (strArr.length == 1) {
-                return (xrc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                xrc xrcVar2 = new xrc();
-                int length = strArr.length;
-                while (i < length) {
-                    xrcVar2.a((xrc) map.get(strArr[i]));
-                    i++;
-                }
-                return xrcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                xrcVar.a((xrc) map.get(strArr[0]));
-                return xrcVar;
-            } else if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    xrcVar.a((xrc) map.get(strArr[i]));
-                    i++;
-                }
-            }
         }
-        return xrcVar;
+        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
     }
 }

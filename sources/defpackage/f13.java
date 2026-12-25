@@ -2,101 +2,64 @@ package defpackage;
 
 import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.tgnet.TLRPC;
 public final class f13 implements View.OnClickListener {
-    public final byte a;
+    public final ArrayList a;
     public final boolean b;
-    public final Object c;
-    public final Object d;
+    public final j13 c;
 
-    public f13(l13 l13Var, ArrayList arrayList, boolean z) {
-        this.a = (byte) 0;
-        this.c = l13Var;
-        this.d = arrayList;
+    public f13(j13 j13Var, ArrayList arrayList, boolean z) {
+        this.c = j13Var;
+        this.a = arrayList;
         this.b = z;
     }
 
     @Override
     public final void onClick(View view) {
-        String str;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                p13 p13Var = ((l13) obj2).a;
-                if (p13Var.w != null && p13Var.l != null) {
-                    int intValue = ((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue();
-                    if (intValue == 0) {
-                        p13Var.l.E(p13Var.W);
-                    } else if (intValue == 1) {
-                        p13Var.l.w(p13Var.W);
-                    } else if (intValue == 2) {
-                        p13Var.l.w(null);
-                    } else if (intValue == 3) {
-                        p13Var.l.K(p13Var.W);
-                    } else if (intValue == 4) {
-                        p13Var.l.t(p13Var.W);
-                    } else if (intValue == 5) {
-                        x57.e0(p13Var.r).d(2, p13Var.b0, p13Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+        n13 n13Var = this.c.a;
+        if (n13Var.w != null) {
+            int intValue = ((Integer) view.getTag()).intValue();
+            ArrayList arrayList = this.a;
+            if (((Integer) arrayList.get(intValue)).intValue() != 0 && ((Integer) arrayList.get(intValue)).intValue() != 6) {
+                if (((Integer) arrayList.get(intValue)).intValue() == 1) {
+                    l13 l13Var = n13Var.l;
+                    if (l13Var != null) {
+                        l13Var.T(n13Var.a0, n13Var.i);
                     }
-                    p13Var.d();
-                    return;
-                }
-                return;
-            case 1:
-                t91 t91Var = (t91) obj2;
-                Runnable runnable = (Runnable) obj;
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    if (z) {
-                        str = "lastseen";
-                    } else {
-                        str = "readtime";
-                    }
-                    R.presentFragment(new PremiumPreviewFragment(0, str));
-                    t91Var.dismiss();
-                    if (runnable != null) {
-                        runnable.run();
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
+                    i57.e0(n13Var.r).d(2, n13Var.b0, n13Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
+                    TLRPC.Document document = n13Var.W;
+                    Object obj = n13Var.b0;
+                    String str = n13Var.Y;
+                    l13 l13Var2 = n13Var.l;
+                    if (l13Var2 == null) {
                         return;
                     }
-                    return;
+                    el.J(n13Var.w, l13Var2.a(), new ov((Object) l13Var2, (Object) document, obj, str, (byte) 8));
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
+                    i57.e0(n13Var.r).d(0, n13Var.b0, n13Var.W, (int) (System.currentTimeMillis() / 1000), true);
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
+                    n13Var.l.O(n13Var.X);
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
+                    n13Var.l.r(n13Var.W);
+                } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
+                    n13Var.l.H(n13Var.W);
                 }
-                return;
-            case 2:
-                Runnable runnable2 = (Runnable) obj2;
-                Runnable runnable3 = (Runnable) obj;
-                if (!z) {
-                    runnable2 = runnable3;
+            } else {
+                l13 l13Var3 = n13Var.l;
+                if (l13Var3 != null) {
+                    TLRPC.Document document2 = n13Var.W;
+                    String str2 = n13Var.Y;
+                    boolean z = true;
+                    Object obj2 = n13Var.b0;
+                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
+                        z = false;
+                    }
+                    l13Var3.p(document2, str2, obj2, z, 0, 0);
                 }
-                runnable2.run();
-                return;
-            default:
-                zp8 zp8Var = (zp8) obj2;
-                Runnable runnable4 = (Runnable) obj;
-                if (z) {
-                    ((a2b) zp8Var.b).h.p();
-                }
-                runnable4.run();
-                return;
+            }
+            n13Var.d();
         }
-    }
-
-    public f13(zp8 zp8Var, boolean z, Runnable runnable) {
-        this.a = (byte) 3;
-        this.c = zp8Var;
-        this.b = z;
-        this.d = runnable;
-    }
-
-    public f13(boolean z, Object obj, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = obj;
-        this.d = runnable;
     }
 }

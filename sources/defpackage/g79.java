@@ -1,10 +1,7 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
-public final class g79 implements q7, t90 {
+public final class g79 extends ws8 {
     public final ProfileActivity a;
 
     public g79(ProfileActivity profileActivity) {
@@ -12,44 +9,17 @@ public final class g79 implements q7, t90 {
     }
 
     @Override
-    public final void dismiss() {
-        this.a.W0.U(null, null);
+    public final void F() {
+        this.a.i0.getImageReceiver().u0(true, true);
     }
 
     @Override
-    public final void f(int i, int i2) {
-        int i3;
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.a;
-        long a = profileActivity.a();
-        profileActivity.getMessagesController().a5(i, a);
-        if (profileActivity.z2 == null && profileActivity.y2 == null) {
-            return;
-        }
-        UndoView undoView = profileActivity.P;
-        TLRPC.User a2 = profileActivity.getMessagesController().a2(Long.valueOf(a));
-        TLRPC.UserFull userFull = profileActivity.z2;
-        if (userFull != null) {
-            i3 = userFull.ttl_period;
-        } else {
-            i3 = profileActivity.y2.ttl_period;
-        }
-        undoView.k(a, i2, a2, Integer.valueOf(i3), null, null);
+    public final defpackage.dt8 M(defpackage.qh7 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g79.M(qh7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):dt8");
     }
 
     @Override
-    public final void l() {
-        this.a.presentFragment(new q90());
-        dismiss();
-    }
-
-    @Override
-    public final void t() {
-        RectF rectF = ProfileActivity.o7;
-        qca.d(new mz8(this.a, (byte) 5));
-    }
-
-    @Override
-    public final void q() {
+    public final void g(String str, String str2, boolean z) {
+        this.a.u0.p(str, str2, z);
     }
 }

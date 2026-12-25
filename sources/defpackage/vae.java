@@ -1,17 +1,19 @@
 package defpackage;
-public final class vae implements y68 {
-    public static final vae a = new Object();
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)), 6)));
+import java.util.concurrent.Executor;
+public final class vae {
+    public static final vae d = new vae();
+    public final Runnable a;
+    public final Executor b;
+    public vae c;
+
+    public vae() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public vae(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

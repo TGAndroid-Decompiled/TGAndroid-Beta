@@ -1,35 +1,35 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import org.telegram.ui.p;
-public final class pj8 extends AsyncTask {
-    public final eg1 a;
-    public final p b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class pj8 extends lo9 {
+    public final boolean a;
+    public final vj8 b;
 
-    public pj8(p pVar, eg1 eg1Var) {
-        this.b = pVar;
-        this.a = eg1Var;
+    public pj8(vj8 vj8Var, int i) {
+        this.b = vj8Var;
+        this.a = i;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pj8.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.U0) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        qfb qfbVar;
+        vj8 vj8Var = this.b;
+        vj8Var.h();
+        if (vj8Var.O != null) {
+            if (vj8Var.N != null && vj8Var.b()) {
+                vj8Var.N.q(false);
+                return;
+            }
             return;
         }
-        if (str == null) {
-            el.t0(xo6.M0(2131746966, null), pVar);
+        ck8 ck8Var = vj8Var.t0;
+        if (this.a) {
+            qfbVar = ck8Var.c;
         } else {
-            pVar.A0 = str;
-            pVar.p0();
+            qfbVar = ck8Var.b;
         }
-        pVar.V0(true, false);
-        pVar.R0(false);
+        if (qfbVar != null && vj8Var.b()) {
+            qfbVar.a();
+        }
     }
 }

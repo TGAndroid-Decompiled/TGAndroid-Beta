@@ -8,7 +8,7 @@ public final class uc0 {
         if (str2 != null) {
             this.b = str2;
         } else {
-            uod.j("Null version");
+            pod.j("Null version");
             throw null;
         }
     }

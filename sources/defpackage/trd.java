@@ -1,4 +1,3 @@
 package defpackage;
-public interface trd {
-    void b(float f);
+public final class trd extends pqd implements xrd {
 }

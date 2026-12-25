@@ -1,115 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.TLRPC;
-public final class j1b extends to9 {
-    public final Context c;
-    public final int d;
-    public final h8c e;
-    public final h1b f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public kza r;
-    public final a2b s;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+public final class j1b extends bzb implements q15 {
+    public m1b a;
+    public cx7 b;
 
-    public j1b(a2b a2bVar, Context context, int i, h8c h8cVar) {
-        this.s = a2bVar;
-        this.c = context;
-        this.d = i;
-        this.e = h8cVar;
-        this.f = new h1b(this, i, h8cVar);
-        E();
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        ?? bzbVar = new bzb(3, (v13) obj3);
+        bzbVar.a = (m1b) obj;
+        bzbVar.b = (cx7) obj2;
+        return bzbVar.invokeSuspend(etc.a);
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        return false;
-    }
-
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList arrayList2 = this.s.i1[8].a;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            fi7 fi7Var = (fi7) arrayList2.get(i2);
-            if (fi7Var.X != i) {
-                int i3 = fi7Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = xo6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                fi7 fi7Var2 = new fi7(this.d, tL_message, false, false);
-                fi7Var2.D = 10;
-                fi7Var2.U = fe2.b;
-                fi7Var2.l0 = true;
-                arrayList.add(fi7Var2);
-                i = fi7Var.X;
-            }
-            arrayList.add(fi7Var);
+    public final Object invokeSuspend(Object obj) {
+        blf.b(obj);
+        m1b m1bVar = this.a;
+        cx7 cx7Var = this.b;
+        Set<b09> keySet = cx7Var.a().keySet();
+        ArrayList arrayList = new ArrayList(jq2.c(keySet, 10));
+        for (b09 b09Var : keySet) {
+            arrayList.add(b09Var.a);
         }
-    }
-
-    @Override
-    public final int b() {
-        return this.n.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return fe2.c((fi7) arrayList.get(i)).ordinal();
+        Map<String, ?> all = m1bVar.a.getAll();
+        all.getClass();
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        Iterator<Map.Entry<String, ?>> it = all.entrySet().iterator();
+        while (true) {
+            boolean z = true;
+            if (!it.hasNext()) {
+                break;
+            }
+            Map.Entry<String, ?> next = it.next();
+            String key = next.getKey();
+            LinkedHashSet linkedHashSet = m1bVar.b;
+            if (linkedHashSet != null) {
+                z = linkedHashSet.contains(key);
+            }
+            if (z) {
+                linkedHashMap.put(next.getKey(), next.getValue());
             }
         }
-        fe2 fe2Var = fe2.a;
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        E();
-        super.f();
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                fi7 fi7Var = (fi7) arrayList.get(i);
-                fe2 fe2Var = fe2.P[vp9Var.f];
-                fe2 fe2Var2 = fe2.a;
-                View view = vp9Var.a;
-                if (fe2Var == fe2Var2) {
-                    ((eg2) view).L3(fi7Var, null, false, false, false);
-                } else {
-                    ((fo1) view).setMessageObject(fi7Var);
-                }
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap(fy6.b(linkedHashMap.size()));
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            Object key2 = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof Set) {
+                value = hq2.m((Iterable) value);
+            }
+            linkedHashMap2.put(key2, value);
+        }
+        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
+        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
+            if (!arrayList.contains((String) entry2.getKey())) {
+                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
             }
         }
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        fe2 fe2Var = fe2.P[i];
-        if (fe2Var == fe2.a) {
-            i1b i1bVar = new i1b(this.c, this.d, false, null, this.e);
-            i1bVar.setDelegate(this.f);
-            return new vp9(i1bVar);
+        cx7 cx7Var2 = new cx7(new LinkedHashMap(cx7Var.a()), false);
+        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
+            String str = (String) entry3.getKey();
+            Object value2 = entry3.getValue();
+            if (value2 instanceof Boolean) {
+                str.getClass();
+                cx7Var2.d(new b09(str), value2);
+            } else if (value2 instanceof Float) {
+                str.getClass();
+                cx7Var2.d(new b09(str), value2);
+            } else if (value2 instanceof Integer) {
+                str.getClass();
+                cx7Var2.d(new b09(str), value2);
+            } else if (value2 instanceof Long) {
+                str.getClass();
+                cx7Var2.d(new b09(str), value2);
+            } else if (value2 instanceof String) {
+                str.getClass();
+                cx7Var2.d(new b09(str), value2);
+            } else if (value2 instanceof Set) {
+                str.getClass();
+                cx7Var2.d(new b09(str), (Set) value2);
+            }
         }
-        return new vp9(fo1.z(this.c, fe2Var, false, this.e));
+        return new cx7(new LinkedHashMap(cx7Var2.a()), true);
     }
 }

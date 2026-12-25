@@ -1,31 +1,31 @@
 package defpackage;
 public final class pt3 implements Runnable {
-    public final byte a;
-    public final ut3 b;
-    public final String c;
+    public final byte a = 0;
+    public final String b;
+    public final cxc c;
 
-    public pt3(ut3 ut3Var, String str, byte b) {
-        this.a = b;
-        this.b = ut3Var;
-        this.c = str;
+    public pt3(cxc cxcVar, String str) {
+        this.c = cxcVar;
+        this.b = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.c;
-        ut3 ut3Var = this.b;
+        cxc cxcVar = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                ut3Var.D(str);
+                cxcVar.a(str);
                 return;
             default:
-                ut3Var.O = str;
-                ns3 ns3Var = new ns3(voc.B0(voc.G0(str, null, null)), 0L, null, false);
-                ns3Var.e = str;
-                ns3Var.f = 2131232507;
-                ut3Var.b(ns3Var);
+                cn.g3(new jg9(cxcVar, lf9.c(str, cn.M(240.0f), rb4.M, 0.75f, null), (byte) 4));
                 return;
         }
+    }
+
+    public pt3(String str, cxc cxcVar) {
+        this.b = str;
+        this.c = cxcVar;
     }
 }

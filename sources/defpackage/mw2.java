@@ -1,82 +1,40 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class mw2 {
-    public static final long a;
-    public static final long b;
-    public static final int c = 0;
-    private volatile Object _next$volatile;
-    private volatile Object _prev$volatile;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mw2 implements Runnable {
+    public final byte a;
+    public final ConferenceCall b;
+    public final long c;
+    public final TLObject d;
+    public final TLRPC.TL_error e;
 
-    static {
-        Unsafe unsafe = ez.a;
-        a = unsafe.objectFieldOffset(mw2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(mw2.class.getDeclaredField("_prev$volatile"));
+    public mw2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
     }
 
-    public mw2(rha rhaVar) {
-        this._prev$volatile = rhaVar;
-    }
-
-    public final void b() {
-        ez.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final mw2 c() {
-        Object objectVolatile = ez.a.getObjectVolatile(this, a);
-        if (objectVolatile == ik3.a) {
-            return null;
-        }
-        return (mw2) objectVolatile;
-    }
-
-    public abstract boolean d();
-
-    public final void e() {
-        mw2 mw2Var;
-        mw2 mw2Var2;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = ez.a;
-            long j = b;
-            mw2 mw2Var3 = (mw2) unsafe2.getObjectVolatile(this, j);
-            while (mw2Var3 != null && mw2Var3.d()) {
-                mw2Var3 = (mw2) ez.a.getObjectVolatile(mw2Var3, j);
-            }
-            mw2 c2 = c();
-            c2.getClass();
-            do {
-                mw2Var = c2;
-                if (!mw2Var.d()) {
-                    break;
-                }
-                c2 = mw2Var.c();
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = ez.a.getObjectVolatile(mw2Var, j);
-                if (((mw2) objectVolatile) == null) {
-                    mw2Var2 = null;
-                } else {
-                    mw2Var2 = mw2Var3;
-                }
-                do {
-                    unsafe = ez.a;
-                    if (unsafe.compareAndSwapObject(mw2Var, b, objectVolatile, mw2Var2)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(mw2Var, j) == objectVolatile);
-            }
-            if (mw2Var3 != null) {
-                unsafe.putObjectVolatile(mw2Var3, a, mw2Var);
-            }
-            if (!mw2Var.d() || mw2Var.c() == null) {
-                if (mw2Var3 == null || !mw2Var3.d()) {
-                    return;
-                }
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                return;
+            case 1:
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                return;
+            default:
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                return;
         }
     }
 }

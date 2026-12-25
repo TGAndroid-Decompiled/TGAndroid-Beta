@@ -1,28 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class pf2 implements gt4 {
-    public final eg2 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class pf2 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final dg2 b;
 
-    public pf2(eg2 eg2Var) {
-        this.a = eg2Var;
+    public pf2(dg2 dg2Var, byte b) {
+        this.a = b;
+        this.b = dg2Var;
     }
 
     @Override
-    public final boolean mo9run() {
-        TLRPC.Message message;
-        sp5 sp5Var;
-        eg2 eg2Var = this.a;
-        fi7 fi7Var = eg2Var.W5;
-        if (fi7Var != null && (message = fi7Var.k) != null) {
-            if (fi7Var.D != 29 || ((sp5Var = eg2Var.d6) != null && sp5Var.i)) {
-                if ((message.noforwards && !fi7.o3(message)) || eg2Var.W5.e5() || eg2Var.W5.H2()) {
-                    return true;
-                }
-                return false;
-            }
-            return true;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dg2 dg2Var = this.b;
+        switch (b) {
+            case 0:
+                dg2Var.W5.O0 = true;
+                dg2Var.invalidate();
+                return;
+            default:
+                dg2Var.setSelectedBackgroundProgress(0.0f);
+                return;
         }
-        return false;
     }
 }

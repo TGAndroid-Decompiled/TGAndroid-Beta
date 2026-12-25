@@ -1,50 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class rk8 extends mbc {
-    public final byte N = 1;
+import android.view.View;
+public final class rk8 implements View.OnClickListener {
+    public final byte a;
+    public final jm8 b;
 
-    public rk8(Context context, hx5 hx5Var, int i) {
-        super(context, hx5Var, i);
-    }
-
-    public final void c(Canvas canvas) {
-        super.draw(canvas);
+    public rk8(jm8 jm8Var, byte b) {
+        this.a = b;
+        this.b = jm8Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.N) {
-            case 0:
-                if (canvas.isHardwareAccelerated()) {
-                    super.draw(canvas);
-                    return;
-                } else {
-                    d5d.a(canvas, this, new sj7(this, (byte) 11));
-                    return;
-                }
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.N) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    public rk8(Context context, hx5 hx5Var, int i, long j, h8c h8cVar) {
-        super(context, hx5Var, i, j, h8cVar);
+    public final void onClick(android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk8.onClick(android.view.View):void");
     }
 }

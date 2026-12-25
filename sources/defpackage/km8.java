@@ -1,10 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class km8 implements RequestDelegate {
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class km8 extends c4 {
+    public static final Parcelable.Creator<km8> CREATOR = new ha7((byte) 7);
+    public final PendingIntent a;
+
+    public km8(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
+    }
+
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.s(parcel, r);
     }
 }

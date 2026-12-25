@@ -1,21 +1,27 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class bja extends FrameLayout {
-    public FrameLayout a;
-    public nk b;
-    public q19 c;
-    public String d;
-    public ValueAnimator e;
-    public float f;
-    public Boolean h;
-    public ValueAnimator n;
+import android.os.Build;
+public final class bja implements fa5, ea5 {
+    public final cja a;
+
+    public bja(cja cjaVar) {
+        this.a = cjaVar;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setPadding(cn.M(5.0f), cn.M(8.0f), cn.M(5.0f), cn.M(8.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + cn.M(44.0f), 1073741824));
+    public final int i() {
+        return d7c.u0(d7c.X5, this.a.K0);
+    }
+
+    @Override
+    public final void l(int i) {
+        cja cjaVar = this.a;
+        ox3 ox3Var = cjaVar.f2;
+        if (Build.VERSION.SDK_INT >= 31 && ox3Var != null) {
+            if (pge.a(i, 4)) {
+                ox3Var.h(cjaVar.Y0.e());
+            }
+            ox3Var.e(cjaVar.h2, cjaVar.b.getWidth(), cjaVar.b.getHeight());
+        }
     }
 }

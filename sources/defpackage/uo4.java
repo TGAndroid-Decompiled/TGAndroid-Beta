@@ -1,16 +1,20 @@
 package defpackage;
+public interface uo4 {
+    void a(float f);
 
-import android.content.Context;
-public final class uo4 extends ei6 {
-    public final dk2 r;
+    boolean b();
 
-    public uo4(dk2 dk2Var, Context context) {
-        super(context);
-        this.r = dk2Var;
-    }
+    void e();
 
-    @Override
-    public final void g(android.view.View r6, defpackage.qp9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uo4.g(android.view.View, qp9):void");
-    }
+    boolean f(xo4 xo4Var);
+
+    boolean h();
+
+    void i(int i);
+
+    void m(int i, int i2);
+
+    int o(int i);
+
+    void r(vo4 vo4Var, boolean z);
 }

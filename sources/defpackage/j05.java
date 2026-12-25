@@ -1,67 +1,57 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class j05 implements m15 {
-    public final byte a;
-    public final Object b;
+import android.util.SparseArray;
+public final class j05 implements iga {
+    public final SparseArray a;
+    public final SparseArray b;
+    public final long c;
+    public final long d;
+    public final int e;
 
-    public j05(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public j05(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
+        this.a = sparseArray;
+        this.b = sparseArray2;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
     }
 
     @Override
-    public final Object apply(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                n05 n05Var = (n05) obj2;
-                nmc nmcVar = (nmc) obj;
-                if (nmcVar == null) {
-                    return null;
-                }
-                if ((n05Var.b & 2048) != 0 && ip2.f(nmcVar.g)) {
-                    return null;
-                }
-                return nmcVar;
-            case 1:
-                rv7 rv7Var = (rv7) obj2;
-                nmc nmcVar2 = (nmc) obj;
-                if (nmcVar2 == null) {
-                    return null;
-                }
-                if ((rv7Var.b & 1024) != 0 && ip2.f(nmcVar2.g)) {
-                    return null;
-                }
-                return nmcVar2;
-            case 2:
-                Bitmap bitmap = (Bitmap) obj;
-                int height = bitmap.getHeight();
-                int width = bitmap.getWidth();
-                y06 y06Var = (y06) ((e6b) obj2).c;
-                if (y06Var.a(Math.max(height, width))) {
-                    if (y06Var.a(height)) {
-                        height--;
-                    }
-                    if (y06Var.a(width)) {
-                        width--;
-                    }
-                    return m00.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
-                }
-                return bitmap;
-            default:
-                Bitmap bitmap2 = (Bitmap) obj;
-                int width2 = bitmap2.getWidth();
-                int i = ((re) obj2).b;
-                if (width2 > i || bitmap2.getHeight() > i) {
-                    float f = i;
-                    float width3 = bitmap2.getWidth();
-                    float height2 = bitmap2.getHeight();
-                    float min = Math.min(f / width3, f / height2);
-                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
-                }
-                return m00.r(bitmap2);
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final hga f(long j) {
+        SparseArray sparseArray = this.a;
+        int i = this.e;
+        long[] jArr = (long[]) sparseArray.get(i);
+        SparseArray sparseArray2 = this.b;
+        long[] jArr2 = (long[]) sparseArray2.get(i);
+        if (jArr == null || jArr2 == null) {
+            jArr = (long[]) sparseArray.get(i);
+            jArr2 = (long[]) sparseArray2.get(i);
+            if (jArr == null || jArr2 == null) {
+                jArr = (long[]) sparseArray.valueAt(0);
+                jArr2 = (long[]) sparseArray2.valueAt(0);
+            }
         }
+        if (jArr.length != 0 && j >= jArr[0]) {
+            int f = swc.f(jArr, j, true);
+            kga kgaVar = new kga(jArr[f], jArr2[f]);
+            return new hga(kgaVar, kgaVar);
+        }
+        kga kgaVar2 = new kga(0L, this.d);
+        return new hga(kgaVar2, kgaVar2);
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

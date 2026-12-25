@@ -1,16 +1,11 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class lk5 extends AnimatorListenerAdapter {
-    public final yl5 a;
+import org.telegram.ui.LaunchActivity;
+public final class lk5 extends e49 {
+    public final ul5 I;
 
-    public lk5(yl5 yl5Var) {
-        this.a = yl5Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.a.P2 = null;
+    public lk5(ul5 ul5Var, LaunchActivity launchActivity, boolean z) {
+        super(launchActivity, z);
+        this.I = ul5Var;
     }
 }

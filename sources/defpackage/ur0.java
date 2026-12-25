@@ -1,111 +1,80 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.e;
-public final class ur0 extends e {
-    public yuc a;
-    public final ArrayList b;
-    public final HashMap c;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class ur0 {
+    public final Runnable a;
+    public boolean b;
+    public float c;
+    public int d;
+    public float e;
+    public int f;
+    public int g;
+    public t3c h;
+    public TL_keyboard.KeyboardInlineButton i;
+    public gt0 j;
+    public et0 k;
+    public boolean l;
+    public boolean m;
+    private final Path n = new Path();
+    public final Paint o = new Paint(1);
+    public final RectF p = new RectF();
+    public final float[] q = new float[8];
+    public ao6 r;
+    public k3a s;
+    public Drawable t;
+    public rn u;
+    public boolean v;
+    public float w;
+    public ValueAnimator x;
 
-    public ur0() {
-        super(null);
-        this.b = new ArrayList();
-        this.c = new HashMap();
+    public ur0(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setTitle(xo6.M0(2131746426, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 9));
-        FrameLayout frameLayout = new FrameLayout(context);
-        n9c.h(l8c.U6, this.resourceProvider, frameLayout);
-        yuc yucVar = new yuc(this, new c(this, (byte) 15), new wg0(this, (byte) 11), new po0(this, (byte) 5));
-        this.a = yucVar;
-        yucVar.z1();
-        frameLayout.addView(this.a, mgf.e(-1, -1, 119));
-        tr0.c(getParentActivity(), this.currentAccount, new hj2(this, (byte) 6));
-        this.fragmentView = frameLayout;
-        return frameLayout;
+    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.z6c r23, defpackage.oqa r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ur0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, z6c, oqa):boolean");
     }
 
-    public final void g0(ArrayList arrayList) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.b;
-            if (i < arrayList2.size()) {
-                sr0 sr0Var = (sr0) arrayList2.get(i);
-                HashMap hashMap = this.c;
-                SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) hashMap.get(sr0Var);
-                if (spannableStringBuilder == null) {
-                    spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) "a   ");
-                    af0 af0Var = new af0(24.0f, this.currentAccount, null);
-                    af0Var.e(sr0Var.a);
-                    spannableStringBuilder.setSpan(af0Var, 0, 1, 33);
-                    spannableStringBuilder.append((CharSequence) uwc.r(sr0Var.a));
-                    hashMap.put(sr0Var, spannableStringBuilder);
-                }
-                htc i2 = htc.i(i, spannableStringBuilder);
-                i2.N(!sr0Var.b);
-                arrayList.add(i2);
-                i++;
-            } else {
-                arrayList.add(htc.E(xo6.M0(2131746424, null)));
-                return;
+    public final float b() {
+        if (this.v) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / cn.r) / 100.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                this.a.run();
             }
         }
+        return pl4.z(1.0f, this.w, 0.04f, 0.96f);
     }
 
-    @Override
-    public final uo9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    public final void h0(htc htcVar) {
-        int i;
-        suc sucVar;
-        if (htcVar.a == 4 && (i = htcVar.d) >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                sr0 sr0Var = (sr0) arrayList.get(htcVar.d);
-                sr0Var.b = !sr0Var.b;
-                Activity parentActivity = getParentActivity();
-                int i2 = this.currentAccount;
-                long j = sr0Var.a.id;
-                boolean z = sr0Var.b;
-                WeakHashMap weakHashMap = tr0.k;
-                SharedPreferences sharedPreferences = parentActivity.getSharedPreferences("2botbiometry_" + i2, 0);
-                SharedPreferences.Editor edit = sharedPreferences.edit();
-                edit.putBoolean(j + "_disabled", z);
-                if (!z && sharedPreferences.getString(String.valueOf(j), null) == null) {
-                    edit.putString(String.valueOf(j), "");
-                }
-                edit.apply();
-                yuc yucVar = this.a;
-                if (yucVar != null && (sucVar = yucVar.j3) != null) {
-                    sucVar.O(true);
+    public final void c(boolean z) {
+        ValueAnimator valueAnimator;
+        if (this.v != z) {
+            this.v = z;
+            this.a.run();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new f0(this, (byte) 18));
+                    this.x.addListener(new g0(this, (byte) 26));
+                    y50.p(2.0f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
                 }
             }
         }
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

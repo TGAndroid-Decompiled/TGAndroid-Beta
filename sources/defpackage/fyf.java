@@ -1,20 +1,33 @@
 package defpackage;
-public final class fyf {
-    public final n5g a;
-    public final dyf b;
-    public final jxf c;
-    public final k3g d;
-    public final y3g e;
-    public final v3g f;
-    public final jle g;
+public final class fyf extends y5g {
+    private static final fyf zzb;
+    private int zzd;
+    private int zze;
 
-    public fyf(oic oicVar) {
-        this.a = (n5g) oicVar.b;
-        this.b = (dyf) oicVar.c;
-        this.c = (jxf) oicVar.d;
-        this.d = (k3g) oicVar.e;
-        this.e = (y3g) oicVar.f;
-        this.f = (v3g) oicVar.g;
-        this.g = (jle) oicVar.h;
+    static {
+        ?? y5gVar = new y5g();
+        zzb = y5gVar;
+        y5g.e(fyf.class, y5gVar);
+    }
+
+    @Override
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new x5g(zzb);
+                }
+                return new y5g();
+            }
+            return new v7g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", h5g.s});
+        }
+        return (byte) 1;
     }
 }

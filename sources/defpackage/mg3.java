@@ -1,10 +1,10 @@
 package defpackage;
-public final class mg3 {
-    public final int a;
-    public final long b;
 
-    public mg3(int i, long j) {
-        this.a = i;
-        this.b = j;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+public final class mg3 extends xr5 {
+    @Override
+    public final Signature[] j(PackageManager packageManager, String str) {
+        return packageManager.getPackageInfo(str, 64).signatures;
     }
 }

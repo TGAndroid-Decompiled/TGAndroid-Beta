@@ -1,77 +1,98 @@
 package defpackage;
-public final class cgd implements Runnable {
-    public final byte a;
-    public final mgd b;
 
-    public cgd(mgd mgdVar, byte b) {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.c;
+public final class cgd implements xwc {
+    public final byte a;
+    public final kgd b;
+    public final c c;
+    public final long d;
+
+    public cgd(kgd kgdVar, c cVar, long j, byte b) {
         this.a = b;
-        this.b = mgdVar;
+        this.b = kgdVar;
+        this.c = cVar;
+        this.d = j;
     }
 
     @Override
-    public final void run() {
-        agd j;
+    public final void a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        mgd mgdVar = this.b;
+        byte[] bArr = null;
+        final kgd kgdVar = this.b;
         switch (b) {
             case 0:
-                mgdVar.w0 = false;
-                mgdVar.k0 = null;
-                mgdVar.h0();
-                return;
-            case 1:
-                mgdVar.R();
-                return;
-            case 2:
-                lgd lgdVar = mgdVar.k0;
-                if (lgdVar != null && !mgdVar.q0) {
-                    if (mgdVar.y0) {
-                        mgdVar.r0 = true;
-                        mgdVar.l0 = lgdVar;
-                        mgdVar.F0 = Float.NaN;
-                        mgdVar.I0 = Float.NaN;
-                        mgdVar.G0 = 0.0f;
-                        mgdVar.P0 = false;
-                        mgdVar.H0 = lgdVar.i.b;
-                        lgdVar.q.a(0.0f);
-                        lgd lgdVar2 = mgdVar.k0;
-                        kgd kgdVar = lgdVar2.l;
-                        kgdVar.d = 260.0f;
-                        kgdVar.e = 0.58f;
-                        kgdVar.b = 1.0f;
-                        long j2 = mgdVar.R0 + 1;
-                        mgdVar.R0 = j2;
-                        lgdVar2.I = j2;
-                        in inVar = lgdVar2.c;
-                        inVar.y0 = true;
-                        inVar.v0(false);
-                        mgdVar.performHapticFeedback(0);
-                        mgdVar.h0();
-                        return;
-                    } else if (mgdVar.t0 && (j = mgdVar.j(lgdVar)) != null) {
-                        mgdVar.T(j);
-                        return;
-                    } else {
-                        return;
-                    }
+                String str = (String) obj;
+                final cxc cxcVar = (cxc) obj3;
+                TLRPC.User user = kgdVar.f;
+                String str2 = kgdVar.h;
+                if (((Boolean) obj2).booleanValue()) {
+                    bArr = kgdVar.v0();
                 }
+                this.c.u0(user, str2, this.d, str, bArr, null, kgdVar.n, new cxc() {
+                    @Override
+                    public final void a(Object obj4) {
+                        byte b2 = r3;
+                        cxc cxcVar2 = cxcVar;
+                        kgd kgdVar2 = kgdVar;
+                        String str3 = (String) obj4;
+                        kgdVar2.getClass();
+                        switch (b2) {
+                            case 0:
+                                cxcVar2.a(str3);
+                                if (!c.P(str3) && str3 == null) {
+                                    kgdVar2.fragmentView.postDelayed(new yfd(kgdVar2, (byte) 4), 220L);
+                                    return;
+                                }
+                                return;
+                            default:
+                                cxcVar2.a(str3);
+                                if (!c.P(str3) && str3 == null) {
+                                    kgdVar2.fragmentView.postDelayed(new yfd(kgdVar2, (byte) 4), 220L);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, new bgd(kgdVar, (byte) 2));
                 return;
             default:
-                if (mgdVar.u0 && mgdVar.k0 != null) {
-                    mgdVar.u0 = false;
-                    mgdVar.t0 = true;
-                    mgdVar.removeCallbacks(mgdVar.F1);
-                    ((cq6) mgdVar.d.b).R();
-                    mgdVar.getParent().requestDisallowInterceptTouchEvent(true);
-                    mgdVar.performHapticFeedback(4);
-                    agd j3 = mgdVar.j(mgdVar.k0);
-                    if (j3 != null) {
-                        j3.o();
-                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
-                    }
-                    mgdVar.h0();
-                    return;
+                String str3 = (String) obj;
+                final cxc cxcVar2 = (cxc) obj3;
+                TLRPC.User user2 = kgdVar.f;
+                String str4 = kgdVar.h;
+                if (((Boolean) obj2).booleanValue()) {
+                    bArr = kgdVar.v0();
                 }
+                String str5 = kgdVar.n;
+                cxc cxcVar3 = new cxc() {
+                    @Override
+                    public final void a(Object obj4) {
+                        byte b2 = r3;
+                        cxc cxcVar22 = cxcVar2;
+                        kgd kgdVar2 = kgdVar;
+                        String str32 = (String) obj4;
+                        kgdVar2.getClass();
+                        switch (b2) {
+                            case 0:
+                                cxcVar22.a(str32);
+                                if (!c.P(str32) && str32 == null) {
+                                    kgdVar2.fragmentView.postDelayed(new yfd(kgdVar2, (byte) 4), 220L);
+                                    return;
+                                }
+                                return;
+                            default:
+                                cxcVar22.a(str32);
+                                if (!c.P(str32) && str32 == null) {
+                                    kgdVar2.fragmentView.postDelayed(new yfd(kgdVar2, (byte) 4), 220L);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                };
+                bgd bgdVar = new bgd(kgdVar, (byte) 3);
+                this.c.u0(user2, str4, this.d, str3, bArr, null, str5, cxcVar3, bgdVar);
                 return;
         }
     }

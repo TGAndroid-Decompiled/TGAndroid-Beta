@@ -2,17 +2,17 @@ package defpackage;
 
 import java.util.HashSet;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public class dl extends EditTextBoldCursor implements e8c {
+public class dl extends EditTextBoldCursor implements w6c {
     public boolean Q1;
     public int R1;
-    public h8c S1;
+    public z6c S1;
     public int T1;
 
-    public final void B(int i, h8c h8cVar) {
+    public final void B(int i, z6c z6cVar) {
         this.Q1 = true;
         this.R1 = i;
-        this.S1 = h8cVar;
-        int u0 = l8c.u0(i, h8cVar);
+        this.S1 = z6cVar;
+        int u0 = d7c.u0(i, z6cVar);
         this.T1 = u0;
         setCursorColor(u0);
     }
@@ -28,12 +28,12 @@ public class dl extends EditTextBoldCursor implements e8c {
     public final void updateColors() {
         int u0;
         try {
-            if (this.Q1 && (u0 = l8c.u0(this.R1, this.S1)) != this.T1) {
+            if (this.Q1 && (u0 = d7c.u0(this.R1, this.S1)) != this.T1) {
                 this.T1 = u0;
                 setCursorColor(u0);
             }
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 }

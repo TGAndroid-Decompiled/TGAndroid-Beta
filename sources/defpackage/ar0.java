@@ -1,44 +1,25 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class ar0 implements Runnable {
+import org.telegram.tgnet.tl.TL_stories;
+public final class ar0 implements cxc {
     public final byte a;
-    public final kr0 b;
+    public final jr0 b;
 
-    public ar0(kr0 kr0Var, byte b) {
+    public ar0(jr0 jr0Var, byte b) {
         this.a = b;
-        this.b = kr0Var;
+        this.b = jr0Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        kr0 kr0Var = this.b;
+        jr0 jr0Var = this.b;
         switch (b) {
             case 0:
-                kr0Var.k0 = false;
-                kr0Var.R0(true);
-                return;
-            case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                kr0Var.N0(countDownLatch, null);
-                kr0Var.O0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                j38.f(kr0Var.W).d(new ar0(kr0Var, (byte) 4));
-                return;
-            case 2:
-                kr0Var.k0 = false;
-                kr0Var.R0(true);
-                return;
-            case 3:
-                kr0Var.k0 = false;
-                kr0Var.R0(true);
+                jr0Var.Y = (yj1) obj;
                 return;
             default:
-                cn.g3(new ar0(kr0Var, (byte) 0));
+                cn.g3(new a30(jr0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 17));
                 return;
         }
     }

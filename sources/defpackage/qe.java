@@ -15,7 +15,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import java.util.HashSet;
-public final class qe extends LinearLayout implements e8c {
+public final class qe extends LinearLayout implements w6c {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -47,8 +47,8 @@ public final class qe extends LinearLayout implements e8c {
         ((View) getParent()).getLocationOnScreen(iArr);
         float scaleX = getScaleX();
         float scaleY = getScaleY();
-        float z = rl4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + iArr[0]);
-        float z2 = rl4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + iArr[1]);
+        float z = pl4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + iArr[0]);
+        float z2 = pl4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + iArr[1]);
         if (z == this.f && z2 == this.h && scaleX == this.n && scaleY == this.r) {
             return false;
         }
@@ -82,9 +82,9 @@ public final class qe extends LinearLayout implements e8c {
                 rectF = cn.P;
                 rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
             }
-            io0 io0Var = efVar.H0;
-            if (io0Var != null) {
-                io0Var.s(M);
+            ho0 ho0Var = efVar.H0;
+            if (ho0Var != null) {
+                ho0Var.s(M);
                 Matrix matrix = efVar.G0;
                 Matrix matrix2 = this.e;
                 matrix2.set(matrix);
@@ -215,50 +215,50 @@ public final class qe extends LinearLayout implements e8c {
                 }
                 FrameLayout frameLayout = efVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    l8c.B1(efVar.V0, efVar.r.getBackground());
+                    d7c.B1(efVar.V0, efVar.r.getBackground());
                 }
-                io0 io0Var = efVar.H0;
-                if (io0Var != null) {
-                    io0Var.updateColors();
+                ho0 ho0Var = efVar.H0;
+                if (ho0Var != null) {
+                    ho0Var.updateColors();
                 }
                 qe qeVar = efVar.b1;
                 if (qeVar != null) {
                     qeVar.invalidate();
                 }
             }
-            th6 th6Var = efVar.y0;
-            if (th6Var != null) {
-                th6Var.setProgressColor(efVar.f(l8c.z5));
-                efVar.y0.setBackColor(efVar.f(l8c.A5));
+            rh6 rh6Var = efVar.y0;
+            if (rh6Var != null) {
+                rh6Var.setProgressColor(efVar.f(d7c.z5));
+                efVar.y0.setBackColor(efVar.f(d7c.A5));
                 efVar.y0.invalidate();
             }
-            if (efVar.w != null && (f = efVar.f(l8c.u5)) != efVar.e1) {
+            if (efVar.w != null && (f = efVar.f(d7c.u5)) != efVar.e1) {
                 efVar.e1 = f;
                 cn.y3(efVar.w, f);
             }
             if (!efVar.h1) {
-                e9b e9bVar = efVar.f;
-                if (e9bVar != null && e9bVar.getCurrentTextColor() == efVar.f1) {
-                    e9b e9bVar2 = efVar.f;
-                    int f3 = efVar.f(l8c.d5);
+                f8b f8bVar = efVar.f;
+                if (f8bVar != null && f8bVar.getCurrentTextColor() == efVar.f1) {
+                    f8b f8bVar2 = efVar.f;
+                    int f3 = efVar.f(d7c.d5);
                     efVar.f1 = f3;
-                    e9bVar2.setTextColor(f3);
+                    f8bVar2.setTextColor(f3);
                 }
-                y14 y14Var = efVar.n;
-                if (y14Var != null && y14Var.getCurrentTextColor() == efVar.g1) {
-                    y14 y14Var2 = efVar.n;
+                w14 w14Var = efVar.n;
+                if (w14Var != null && w14Var.getCurrentTextColor() == efVar.g1) {
+                    w14 w14Var2 = efVar.n;
                     if (efVar.a0) {
-                        i = l8c.s6;
+                        i = d7c.s6;
                     } else {
-                        i = l8c.d5;
+                        i = d7c.d5;
                     }
                     int f4 = efVar.f(i);
                     efVar.g1 = f4;
-                    y14Var2.setTextColor(f4);
+                    w14Var2.setTextColor(f4);
                 }
             }
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 

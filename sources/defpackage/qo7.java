@@ -1,32 +1,43 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class qo7 implements xs7 {
-    public final pq7 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
-    public final TLRPC.InputPeer e;
-    public final long f;
+public final class qo7 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final boolean f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public qo7(pq7 pq7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.a = pq7Var;
-        this.b = j;
-        this.c = i;
-        this.d = z;
-        this.e = inputPeer;
-        this.f = j2;
+    public qo7(cq7 cq7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, fq1 fq1Var) {
+        this.h = cq7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = fq1Var;
     }
 
     @Override
-    public final void a(int i) {
-        pq7 pq7Var = this.a;
-        long e = pq7Var.getUserConfig().e();
-        long j = this.b;
-        if (j == e) {
-            pq7Var.I1().b();
-        }
-        pq7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
-        pq7Var.H(1);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo7.run():void");
+    }
+
+    public qo7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

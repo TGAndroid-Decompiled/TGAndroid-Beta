@@ -1,29 +1,128 @@
 package defpackage;
 
+import android.graphics.SurfaceTexture;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import org.telegram.messenger.video.MediaCodecPlayer;
 import org.telegram.tgnet.InputSerializedData;
-public final class azc implements lyc {
-    public final byte a;
-    public final InputSerializedData b;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class azc extends TLObject {
+    public static final int C = 0;
+    public MediaCodecPlayer B;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e = 1.0f;
+    public long f = 0;
+    public boolean i = true;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public long o;
+    public op2 r;
+    public FloatBuffer s;
+    public FloatBuffer t;
+    public ho u;
+    public float v;
+    public SurfaceTexture z;
 
-    public azc(InputSerializedData inputSerializedData, byte b) {
-        this.a = b;
-        this.b = inputSerializedData;
+    public static ArrayList a(crb crbVar) {
+        if (crbVar != null && crbVar.T != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < crbVar.T.size(); i++) {
+                crb crbVar2 = (crb) crbVar.T.get(i);
+                ?? tLObject = new TLObject();
+                tLObject.e = 1.0f;
+                tLObject.f = 0L;
+                tLObject.i = true;
+                tLObject.b = crbVar2.K;
+                tLObject.c = crbVar2.Y;
+                tLObject.d = crbVar2.L.getAbsolutePath();
+                tLObject.e = crbVar2.P;
+                tLObject.i = crbVar2.U;
+                tLObject.f = crbVar2.X;
+                tLObject.j = crbVar2.V;
+                tLObject.k = crbVar2.W;
+                tLObject.l = crbVar2.k0;
+                tLObject.m = crbVar2.l0;
+                tLObject.o = crbVar2.h0;
+                tLObject.r = (op2) crbVar.S.e.get(i);
+                arrayList.add(tLObject);
+            }
+            return arrayList;
+        }
+        return null;
     }
 
     @Override
-    public final Object a(Object obj) {
-        byte b = this.a;
-        InputSerializedData inputSerializedData = this.b;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        switch (b) {
-            case 0:
-                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
-            case 1:
-                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
-            case 2:
-                return inputSerializedData.readString(booleanValue);
-            default:
-                return inputSerializedData.readByteArray(booleanValue);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2;
+        boolean z3;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        boolean z4 = false;
+        if ((readInt32 & 1) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
+        this.b = z2;
+        if ((readInt32 & 2) != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.i = z3;
+        if ((readInt32 & 4) != 0) {
+            z4 = true;
+        }
+        this.c = z4;
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readInt64(z);
+        this.j = inputSerializedData.readFloat(z);
+        this.k = inputSerializedData.readFloat(z);
+        this.l = inputSerializedData.readInt32(z);
+        this.m = inputSerializedData.readInt32(z);
+        this.o = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        int i;
+        int i2;
+        int i3;
+        boolean z = this.b;
+        int i4 = this.a;
+        if (z) {
+            i = i4 | 1;
+        } else {
+            i = i4 & (-2);
+        }
+        this.a = i;
+        if (this.i) {
+            i2 = i | 2;
+        } else {
+            i2 = i & (-3);
+        }
+        this.a = i2;
+        if (this.c) {
+            i3 = i2 | 4;
+        } else {
+            i3 = i2 & (-5);
+        }
+        this.a = i3;
+        outputSerializedData.writeInt32(i3);
+        outputSerializedData.writeString(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeInt64(this.f);
+        outputSerializedData.writeFloat(this.j);
+        outputSerializedData.writeFloat(this.k);
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt64(this.o);
     }
 }

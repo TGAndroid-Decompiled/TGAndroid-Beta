@@ -1,4 +1,11 @@
 package defpackage;
-public abstract class t1e {
-    public static final nu7 a = new Object();
+
+import java.util.LinkedHashSet;
+public final class t1e {
+    public final LinkedHashSet a = new LinkedHashSet();
+    public final y87 b;
+
+    public t1e(y87 y87Var) {
+        this.b = y87Var;
+    }
 }

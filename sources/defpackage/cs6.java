@@ -1,45 +1,30 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class cs6 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cs6 implements RequestDelegate {
     public final byte a;
-    public final qt6 b;
+    public final ns6 b;
+    public final String c;
 
-    public cs6(qt6 qt6Var, byte b) {
+    public cs6(ns6 ns6Var, String str, byte b) {
         this.a = b;
-        this.b = qt6Var;
+        this.b = ns6Var;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        qt6 qt6Var = this.b;
+        String str = this.c;
+        ns6 ns6Var = this.b;
         switch (b) {
             case 0:
-                qt6Var.R.m();
-                return;
-            case 1:
-                qt6Var.S = null;
-                qt6Var.T = null;
-                qt6Var.o(true);
-                qt6Var.e.m(null, null, qt6Var.f, null);
-                hl1 hl1Var = qt6Var.n;
-                vj9 vj9Var = qt6Var.O;
-                hl1Var.setAnimation(vj9Var);
-                vj9Var.I(0);
-                qt6Var.Q = true;
-                return;
-            case 2:
-                qt6Var.Q = true;
+                cn.g3(new es6(ns6Var, tL_error, str, tLObject));
                 return;
             default:
-                EditTextBoldCursor editTextBoldCursor = qt6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    cn.I3(editTextBoldCursor);
-                    return;
-                }
+                cn.g3(new es6(ns6Var, tL_error, tLObject, str));
                 return;
         }
     }

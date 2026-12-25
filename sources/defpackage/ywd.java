@@ -1,83 +1,35 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class ywd extends fvc implements ListIterator {
-    public final int b;
-    public int c;
-    public final bxd d;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class ywd {
+    public final pg1 a;
 
-    public ywd(bxd bxdVar, int i) {
-        super((byte) 2);
-        int size = bxdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = bxdVar;
-            return;
+    public ywd(pg1 pg1Var) {
+        this.a = pg1Var;
+    }
+
+    public final void a() {
+        pg1 pg1Var = this.a;
+        rzd rzdVar = pg1Var.e;
+        if (rzdVar != null) {
+            try {
+                lq9 lq9Var = pg1Var.j;
+                if (lq9Var != null) {
+                    lq9Var.u();
+                }
+                gzd gzdVar = (gzd) rzdVar;
+                Parcel R = gzdVar.R();
+                int i = r7e.a;
+                R.writeInt(0);
+                gzdVar.V(R, 1);
+            } catch (RemoteException e) {
+                pg1.m.a(e, "Unable to call %s on %s.", "onConnected", rzd.class.getSimpleName());
+            }
+            awd awdVar = pg1Var.l;
+            if (awdVar != null) {
+                pq2.L((pq2) awdVar.b, new a9g(new ou8(3)));
+            }
         }
-        hv3.e(ysf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ff5.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ff5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

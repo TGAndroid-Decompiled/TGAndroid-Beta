@@ -1,4 +1,8 @@
 package defpackage;
-public final class tc5 implements hw5 {
-    public ky6 a;
+public final class tc5 extends Exception {
+    public final int a;
+
+    public tc5(int i) {
+        this.a = i;
+    }
 }

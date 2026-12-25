@@ -1,26 +1,54 @@
 package defpackage;
 
 import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface;
-public final class l11 implements InvocationHandler {
-    public final FeatureFlagHolderBoundaryInterface a;
+import java.lang.reflect.Proxy;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public abstract class l11 {
+    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
 
-    public l11(FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface) {
-        this.a = featureFlagHolderBoundaryInterface;
+    public static Object a(Class cls, InvocationHandler invocationHandler) {
+        if (invocationHandler == null) {
+            return null;
+        }
+        return cls.cast(Proxy.newProxyInstance(l11.class.getClassLoader(), new Class[]{cls}, invocationHandler));
     }
 
-    @Override
-    public final Object invoke(Object obj, Method method, Object[] objArr) {
-        FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface = this.a;
-        try {
-            return Class.forName(method.getDeclaringClass().getName(), true, featureFlagHolderBoundaryInterface.getClass().getClassLoader()).getDeclaredMethod(method.getName(), method.getParameterTypes()).invoke(featureFlagHolderBoundaryInterface, objArr);
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        } catch (ReflectiveOperationException e2) {
-            ov9.c("Reflection failed for method ", method, e2);
-            return null;
+    public static void b(ByteBuffer byteBuffer, boolean z) {
+        boolean z2;
+        ArrayList b = mif.b(byteBuffer.asReadOnlyBuffer());
+        int size = b.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = b.get(i);
+            i++;
+            p68 p68Var = (p68) obj;
+            byte b2 = p68Var.a;
+            ByteBuffer byteBuffer2 = p68Var.b;
+            if (b2 == 5) {
+                if (b2 == 5) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                try {
+                    tjf.f(z2);
+                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
+                    if (mif.a(asReadOnlyBuffer) == 4) {
+                        if (z && asReadOnlyBuffer.remaining() >= 6) {
+                            int position = asReadOnlyBuffer.position();
+                            for (int i2 = 0; i2 < 6; i2++) {
+                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
+                                }
+                            }
+                        }
+                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
+                        break;
+                    }
+                } catch (BufferUnderflowException unused) {
+                }
+            }
         }
     }
 }

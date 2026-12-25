@@ -1,18 +1,10 @@
 package defpackage;
-public enum kr6 implements j68 {
-    LOG_ENVIRONMENT_UNKNOWN(0),
-    LOG_ENVIRONMENT_AUTOPUSH(1),
-    LOG_ENVIRONMENT_STAGING(2),
-    LOG_ENVIRONMENT_PROD(3);
-    
-    public final byte a;
+public final class kr6 {
+    public final long a;
+    public final jr6 b;
 
-    kr6(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    public kr6(long j, jr6 jr6Var) {
+        this.a = j;
+        this.b = jr6Var;
     }
 }

@@ -1,28 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class g52 extends FragmentContextView {
-    public final FrameLayout a1;
-    public final k52 b1;
+import android.view.View;
+public final class g52 extends xrc {
+    static {
+        xrc.h(new xrc());
+    }
 
-    public g52(k52 k52Var, Context context, e eVar, FrameLayout frameLayout, h8c h8cVar, FrameLayout frameLayout2) {
-        super(context, eVar, frameLayout, false, h8cVar);
-        this.b1 = k52Var;
-        this.a1 = frameLayout2;
+    public static yrc i(CharSequence charSequence, String str) {
+        yrc M = yrc.M(g52.class);
+        M.m = str;
+        M.n = charSequence;
+        return M;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        jq3 jq3Var = this.b1.R;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        jq3Var.j(this.a1, z, true);
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        h52 h52Var = (h52) view;
+        CharSequence charSequence = yrcVar.m;
+        CharSequence charSequence2 = yrcVar.n;
+        h52Var.b.setText(charSequence);
+        h52Var.c.setText(charSequence2);
+    }
+
+    @Override
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new h52(context, z6cVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

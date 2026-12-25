@@ -1,117 +1,86 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
 import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class i87 implements IBinder.DeathRecipient {
-    public final i27 a = new i27(this);
-    public fg3 b;
-    public j27 c;
-    public final byte d;
-    public final er e;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class i87 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public final r87 d;
 
-    public i87(er erVar, byte b) {
-        this.d = b;
-        this.e = erVar;
+    public i87(r87 r87Var) {
+        Bitmap bitmap;
+        this.d = r87Var;
+        MediaDescriptionCompat mediaDescriptionCompat = r87Var.f0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
+        } else {
+            bitmap = mediaDescriptionCompat.e;
+        }
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
+        }
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = r87Var.f0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
     }
 
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        MediaDescriptionCompat mediaDescriptionCompat = null;
-        er erVar = this.e;
-        switch (b) {
-            case 0:
-                l87 l87Var = (l87) erVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                l87Var.p0 = mediaDescriptionCompat;
-                l87Var.r();
-                l87Var.q(false);
-                return;
-            default:
-                g97 g97Var = (g97) erVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                g97Var.f0 = mediaDescriptionCompat;
-                g97Var.f();
-                g97Var.k();
-                return;
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            openConnection.setConnectTimeout(30000);
+            openConnection.setReadTimeout(30000);
+            openInputStream = openConnection.getInputStream();
+        } else {
+            openInputStream = this.d.H.getContentResolver().openInputStream(uri);
         }
-    }
-
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                l87 l87Var = (l87) this.e;
-                l87Var.o0 = playbackStateCompat;
-                l87Var.q(false);
-                return;
-            default:
-                return;
+        if (openInputStream == null) {
+            return null;
         }
+        return new BufferedInputStream(openInputStream);
     }
 
     @Override
-    public final void binderDied() {
-        e(8, null, null);
+    public final java.lang.Object doInBackground(java.lang.Object[] r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i87.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
-    public final void d() {
-        byte b = this.d;
-        er erVar = this.e;
-        switch (b) {
-            case 0:
-                l87 l87Var = (l87) erVar;
-                aj4 aj4Var = l87Var.m0;
-                if (aj4Var != null) {
-                    aj4Var.G(l87Var.n0);
-                    l87Var.m0 = null;
-                    return;
-                }
-                return;
-            default:
-                g97 g97Var = (g97) erVar;
-                aj4 aj4Var2 = g97Var.d0;
-                if (aj4Var2 != null) {
-                    aj4Var2.G(g97Var.e0);
-                    g97Var.d0 = null;
-                    return;
-                }
-                return;
-        }
-    }
-
-    public final void e(int i, Object obj, Bundle bundle) {
-        fg3 fg3Var = this.b;
-        if (fg3Var != null) {
-            Message obtainMessage = fg3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
-        }
-    }
-
-    public final void f(Handler handler) {
-        if (handler == null) {
-            fg3 fg3Var = this.b;
-            if (fg3Var != null) {
-                fg3Var.b = false;
-                fg3Var.removeCallbacksAndMessages(null);
-                this.b = null;
-                return;
-            }
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        r87 r87Var = this.d;
+        r87Var.g0 = null;
+        Bitmap bitmap2 = r87Var.h0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(r87Var.i0, uri)) {
             return;
         }
-        fg3 fg3Var2 = new fg3(this, handler.getLooper());
-        this.b = fg3Var2;
-        fg3Var2.b = true;
+        r87Var.h0 = bitmap3;
+        r87Var.k0 = bitmap;
+        r87Var.i0 = uri;
+        r87Var.l0 = this.c;
+        r87Var.j0 = true;
+        r87Var.k();
     }
 
-    public final void c(PlaybackStateCompat playbackStateCompat) {
+    @Override
+    public final void onPreExecute() {
+        r87 r87Var = this.d;
+        r87Var.j0 = false;
+        r87Var.k0 = null;
+        r87Var.l0 = 0;
     }
 }

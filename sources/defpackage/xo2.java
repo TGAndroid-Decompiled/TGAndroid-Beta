@@ -1,51 +1,43 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class xo2 extends wo2 {
-    public SpannableStringBuilder c;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class xo2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
 
-    @Override
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanEnd(obj);
+    public xo2(String str, String str2, boolean z) {
+        int length;
+        int i;
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        if (str2 == null) {
+            length = 0;
+        } else {
+            length = str2.length();
         }
-        return super.getSpanEnd(obj);
+        c39 c39Var = ap2.a;
+        if (length > 120) {
+            i = 5;
+        } else if (length > 50) {
+            i = 3;
+        } else {
+            i = 2;
+        }
+        this.c = i;
     }
 
     @Override
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanFlags(obj);
+    public final void updateDrawState(TextPaint textPaint) {
+        if (this.d) {
+            textPaint.setTextSize(cn.M(xwa.S0 - this.c));
         }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanStart(obj);
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpans(i, i2, cls);
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
-        }
-        return super.nextSpanTransition(i, i2, cls);
+        textPaint.setColor(d7c.v0(null, d7c.Pc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

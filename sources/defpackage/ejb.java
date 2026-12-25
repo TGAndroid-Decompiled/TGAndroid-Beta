@@ -1,31 +1,38 @@
 package defpackage;
-public final class ejb implements Runnable {
-    public final byte a;
-    public final ujb b;
 
-    public ejb(ujb ujbVar, byte b) {
-        this.a = b;
-        this.b = ujbVar;
+import java.nio.ByteBuffer;
+public final class ejb extends hm2 {
+    public static final sp4 h;
+    public static final sp4 n;
+    public long[] f;
+
+    static {
+        hg4 hg4Var = new hg4(ejb.class, "StaticChunkOffsetBox.java");
+        h = hg4Var.e(hg4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = hg4Var.e(hg4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ujb ujbVar = this.b;
-        switch (b) {
-            case 0:
-                ujbVar.M1 = true;
-                ujbVar.A0(null);
-                cn.h3(new ejb(ujbVar, (byte) 1), 240L);
-                return;
-            case 1:
-                ujbVar.dismiss();
-                return;
-            default:
-                jjb jjbVar = ujbVar.r1;
-                jjbVar.J = false;
-                jjbVar.invalidate();
-                return;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = rie.a(ldf.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = ldf.g(byteBuffer);
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

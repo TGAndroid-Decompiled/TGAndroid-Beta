@@ -10,7 +10,7 @@ public class CustomTabsCopyReceiver extends BroadcastReceiver {
         String dataString = intent.getDataString();
         if (dataString != null) {
             cn.g(dataString);
-            Toast.makeText(context, xo6.M0(2131748557, null), 0).show();
+            Toast.makeText(context, uo6.M0(2131748560, null), 0).show();
         }
     }
 }

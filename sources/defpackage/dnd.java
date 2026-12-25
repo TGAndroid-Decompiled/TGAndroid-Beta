@@ -1,30 +1,125 @@
 package defpackage;
-public final class dnd extends eq {
-    public final byte e;
 
-    public dnd(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+public final class dnd {
+    public long A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public int E;
+    public int F;
+    public int G;
+    public double H;
+    public double I;
+    public double J;
+    public long K;
+    public boolean L;
+    public int M;
+    public boolean N;
+    public final Runnable O;
+    public final String a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final long l;
+    public final String m;
+    public final long n;
+    public final boolean o;
+    public nu0 p;
+    public String q;
+    public String r;
+    public long s;
+    public TLRPC.TL_messageMediaWidget t;
+    public String u;
+    public mnd v;
+    public y2a w;
+    public final ArrayList x;
+    public y2a y;
+    public int z;
+
+    public dnd(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.x = new ArrayList();
+        boolean z4 = true;
+        this.O = new hld(this, (byte) 1);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.n = j2;
+        this.e = Math.max(0, tL_messageMediaWidget.width);
+        this.f = Math.max(0, tL_messageMediaWidget.height);
+        this.g = tL_messageMediaWidget.payload;
+        this.k = z;
+        if (!z && tL_messageMediaWidget.is_copy) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.h = z2;
+        if (!z && tL_messageMediaWidget.can_query && i2 > 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.i = z3;
+        this.j = (z || !tL_messageMediaWidget.background_query || i2 <= 0) ? false : z4;
+        this.l = tL_messageMediaWidget.widget_id;
+        String str2 = null;
+        if (!z && !z2) {
+            if (im3.D(j)) {
+                str2 = "private";
+            } else {
+                TLRPC.Chat O0 = cq7.w1(i).O0(Long.valueOf(-j));
+                if (O0 != null) {
+                    str2 = !fh2.T(O0) ? "group" : O0.megagroup ? "supergroup" : "channel";
+                }
+            }
+        }
+        this.m = str2;
+        this.t = tL_messageMediaWidget;
+        this.q = gnd.C(tL_messageMediaWidget.chat_data);
+        this.r = gnd.C(tL_messageMediaWidget.public_data);
+        this.s = tL_messageMediaWidget.public_data_hash;
+        this.o = false;
     }
 
-    @Override
-    public final boolean b() {
-        switch (this.e) {
-            case 0:
-                if (!super.b() || !end.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = bnd.a;
-                if (end.b.b()) {
-                    return fnd.a.getStatics().isMultiProcessEnabled();
-                }
-                yid.d("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
-            default:
-                if (!end.a("MULTI_PROFILE")) {
-                    return false;
-                }
-                return super.b();
-        }
+    public final String a() {
+        long j = this.c;
+        return gnd.B(this.b, this.d, j);
+    }
+
+    public dnd(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        this.x = new ArrayList();
+        this.O = new hld(this, (byte) 1);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = 0;
+        this.n = j;
+        this.e = 0;
+        this.f = 0;
+        this.g = tL_botProfileWidget.payload;
+        this.k = false;
+        this.h = false;
+        this.i = tL_botProfileWidget.can_query;
+        this.j = tL_botProfileWidget.background_query;
+        this.l = 0L;
+        this.m = null;
+        this.t = null;
+        this.q = gnd.C(tL_botProfileWidget.chat_data);
+        this.r = gnd.C(tL_botProfileWidget.public_data);
+        this.s = tL_botProfileWidget.public_data_hash;
+        this.o = true;
     }
 }

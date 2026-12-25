@@ -1,3 +1,3 @@
 package defpackage;
-public class q70 extends qxb {
+public class q70 extends swb {
 }

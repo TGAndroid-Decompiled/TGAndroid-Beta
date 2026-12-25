@@ -1,16 +1,25 @@
 package defpackage;
+
+import android.os.Bundle;
 public final class i97 {
-    public final o87 a;
-    public final int b;
+    public final byte a;
+    public final boolean b;
     public final boolean c;
     public final boolean d;
-    public final boolean e;
+    public final Bundle e;
 
-    public i97(o87 o87Var, int i, boolean z, boolean z2, boolean z3) {
-        this.a = o87Var;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+    public i97(h97 h97Var) {
+        Bundle bundle;
+        this.a = h97Var.a;
+        this.b = h97Var.b;
+        this.c = h97Var.c;
+        this.d = h97Var.d;
+        Bundle bundle2 = h97Var.e;
+        if (bundle2 == null) {
+            bundle = Bundle.EMPTY;
+        } else {
+            bundle = new Bundle(bundle2);
+        }
+        this.e = bundle;
     }
 }

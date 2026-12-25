@@ -1,7 +1,8 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import java.util.ArrayList;
 public final class p3d {
-    public Bitmap a;
-    public float b;
+    public n3d b;
+    public final ArrayList a = new ArrayList();
+    public final o3d c = new Object();
 }

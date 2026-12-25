@@ -1,9 +1,17 @@
 package defpackage;
+public final class kfe implements k68 {
+    public static final kfe a = new Object();
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-public abstract class kfe {
-    public static Drawable a(Context context, int i) {
-        return hv9.d().g(context, i);
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

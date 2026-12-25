@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class xa4 {
+public interface xa4 {
 }

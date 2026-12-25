@@ -1,5 +1,5 @@
 package defpackage;
-public final class va implements kyc {
+public final class va implements cxc {
     public final byte a;
     public final boolean b;
     public final Object c;

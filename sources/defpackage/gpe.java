@@ -1,23 +1,17 @@
 package defpackage;
+public final class gpe implements k68 {
+    public static final gpe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gpe extends c4 {
-    public static final Parcelable.Creator<gpe> CREATOR = new hie((byte) 27);
-    public final int a;
-    public final o1f b;
-
-    public gpe(int i, o1f o1fVar) {
-        this.a = i;
-        this.b = o1fVar;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.k(parcel, 3, this.b, i);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

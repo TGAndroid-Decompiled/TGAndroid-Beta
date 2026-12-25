@@ -1,45 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_bots_toggleUserEmojiStatusPermission;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class lz0 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lz0 implements RequestDelegate {
     public final byte a;
-    public final nz0 b;
+    public final mz0 b;
 
-    public lz0(nz0 nz0Var, byte b) {
+    public lz0(mz0 mz0Var, byte b) {
         this.a = b;
-        this.b = nz0Var;
+        this.b = mz0Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        nz0 nz0Var = this.b;
+        mz0 mz0Var = this.b;
         switch (b) {
             case 0:
-                TLMethod_bots_toggleUserEmojiStatusPermission tLMethod_bots_toggleUserEmojiStatusPermission = new TLMethod_bots_toggleUserEmojiStatusPermission();
-                sz0 sz0Var = nz0Var.d;
-                tLMethod_bots_toggleUserEmojiStatusPermission.bot = pq7.v1(sz0Var.L).r1(sz0Var.M);
-                tLMethod_bots_toggleUserEmojiStatusPermission.enabled = false;
-                ConnectionsManager.getInstance(sz0Var.L).sendRequest(tLMethod_bots_toggleUserEmojiStatusPermission, new mz0(nz0Var, (byte) 1));
-                return;
-            case 1:
-                sz0 sz0Var2 = nz0Var.d;
-                st0.d(sz0Var2.getContext(), sz0Var2.L, sz0Var2.M).k(false, null);
+                rz0 rz0Var = mz0Var.d;
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    cq7.w1(rz0Var.L).e4((TLRPC.TL_updates) tLObject, false);
+                }
+                cn.g3(new qy0(rz0Var, (byte) 16));
                 return;
             default:
-                sz0 sz0Var3 = nz0Var.d;
-                e T = LaunchActivity.T();
-                if (T != null && T.getParentLayout() != null) {
-                    hx5 parentLayout = T.getParentLayout();
-                    T.presentFragment(ProfileActivity.m3(sz0Var3.M));
-                    cn.j3(parentLayout, "botPermissionLocation");
-                    sz0Var3.m(true);
-                    return;
-                }
+                cn.g3(new jy0(mz0Var, tLObject, tL_error, (byte) 1));
                 return;
         }
     }

@@ -1,48 +1,68 @@
 package defpackage;
+
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 public final class yqb implements Runnable {
     public final byte a;
-    public final qrb b;
-    public final b73 c;
+    public final crb b;
+    public final bi7 c;
 
-    public yqb(qrb qrbVar, b73 b73Var, byte b) {
+    public yqb(crb crbVar, bi7 bi7Var, byte b) {
         this.a = b;
-        this.b = qrbVar;
-        this.c = b73Var;
+        this.b = crbVar;
+        this.c = bi7Var;
     }
 
     @Override
     public final void run() {
-        Runnable runnable;
+        yqb yqbVar;
         byte b = this.a;
-        b73 b73Var = this.c;
-        qrb qrbVar = this.b;
+        bi7 bi7Var = this.c;
+        crb crbVar = this.b;
         switch (b) {
             case 0:
-                if (!qrbVar.i) {
-                    qrbVar.f = b73Var;
-                    qrbVar.a();
-                    Runnable runnable2 = qrbVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        return;
-                    }
-                    return;
-                }
+                bi7Var.a(crbVar.d1);
                 return;
             default:
-                if (b73Var != null) {
-                    qrb.M = qrbVar.b;
-                    qrb.N = b73Var;
-                }
-                if (!qrbVar.i) {
-                    qrbVar.f = b73Var;
-                    if (b73Var != null && (runnable = qrbVar.e) != null) {
-                        runnable.run();
-                        return;
+                crbVar.getClass();
+                try {
+                    try {
+                        brb brbVar = crbVar.d1;
+                        brb brbVar2 = brbVar;
+                        if (brbVar == null) {
+                            ?? obj = new Object();
+                            crbVar.d1 = obj;
+                            brbVar2 = obj;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(crbVar.L.getAbsolutePath());
+                        int r = MediaController.r(mediaExtractor, false);
+                        mediaExtractor.selectTrack(r);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            brbVar2.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            brbVar2.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        crbVar.d1 = crbVar.d1;
+                        yqbVar = new yqb(crbVar, bi7Var, (byte) 0);
+                    } catch (Exception e) {
+                        rk4.g(e, true);
+                        crbVar.d1 = crbVar.d1;
+                        yqbVar = new yqb(crbVar, bi7Var, (byte) 0);
                     }
+                    cn.g3(yqbVar);
                     return;
+                } catch (Throwable th) {
+                    crbVar.d1 = crbVar.d1;
+                    cn.g3(new yqb(crbVar, bi7Var, (byte) 0));
+                    throw th;
                 }
-                return;
         }
     }
 }

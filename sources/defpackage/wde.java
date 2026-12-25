@@ -1,17 +1,59 @@
 package defpackage;
-public final class wde implements y68 {
-    public static final wde a = new Object();
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+public final class wde implements hee {
+    public static final lf6 b = new lf6(wde.class, (byte) 3);
+    public final Object a;
+
+    public wde(Object obj) {
+        this.a = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final void c(Runnable runnable, Executor executor) {
+        if (executor != null) {
+            try {
+                executor.execute(runnable);
+                return;
+            } catch (Exception e) {
+                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", jz6.o("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
+                return;
+            }
         }
-        throw new ClassCastException();
+        pod.j("Executor was null.");
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        String obj2 = this.a.toString();
+        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
+    }
+
+    @Override
+    public final Object get() {
+        return this.a;
     }
 }

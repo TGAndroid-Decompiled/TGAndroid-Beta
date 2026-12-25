@@ -1,24 +1,24 @@
 package defpackage;
-public final class zc0 extends lz7 {
-    public final kz7 a;
-    public final jz7 b;
+public final class zc0 extends xy7 {
+    public final wy7 a;
+    public final vy7 b;
 
-    public zc0(kz7 kz7Var, jz7 jz7Var) {
-        this.a = kz7Var;
-        this.b = jz7Var;
+    public zc0(wy7 wy7Var, vy7 vy7Var) {
+        this.a = wy7Var;
+        this.b = vy7Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof lz7) {
-            lz7 lz7Var = (lz7) obj;
-            kz7 kz7Var = this.a;
-            if (kz7Var != null ? kz7Var.equals(((zc0) lz7Var).a) : ((zc0) lz7Var).a == null) {
-                jz7 jz7Var = this.b;
-                zc0 zc0Var = (zc0) lz7Var;
-                if (jz7Var != null ? jz7Var.equals(zc0Var.b) : zc0Var.b == null) {
+        if (obj instanceof xy7) {
+            xy7 xy7Var = (xy7) obj;
+            wy7 wy7Var = this.a;
+            if (wy7Var != null ? wy7Var.equals(((zc0) xy7Var).a) : ((zc0) xy7Var).a == null) {
+                vy7 vy7Var = this.b;
+                zc0 zc0Var = (zc0) xy7Var;
+                if (vy7Var != null ? vy7Var.equals(zc0Var.b) : zc0Var.b == null) {
                     return true;
                 }
             }
@@ -29,16 +29,16 @@ public final class zc0 extends lz7 {
     public final int hashCode() {
         int hashCode;
         int i = 0;
-        kz7 kz7Var = this.a;
-        if (kz7Var == null) {
+        wy7 wy7Var = this.a;
+        if (wy7Var == null) {
             hashCode = 0;
         } else {
-            hashCode = kz7Var.hashCode();
+            hashCode = wy7Var.hashCode();
         }
         int i2 = (hashCode ^ 1000003) * 1000003;
-        jz7 jz7Var = this.b;
-        if (jz7Var != null) {
-            i = jz7Var.hashCode();
+        vy7 vy7Var = this.b;
+        if (vy7Var != null) {
+            i = vy7Var.hashCode();
         }
         return i2 ^ i;
     }

@@ -1,27 +1,32 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fmd extends AnimatorListenerAdapter {
-    public final byte a;
-    public final gmd b;
+import java.util.Set;
+public final class fmd {
+    public String a;
+    public String b;
+    public Set c;
+    public String d;
+    public String e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public float o;
+    public int p;
+    public boolean q;
 
-    public fmd(gmd gmdVar, byte b) {
-        this.a = b;
-        this.b = gmdVar;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        gmd gmdVar = this.b;
-        switch (b) {
-            case 0:
-                gmdVar.H = null;
-                return;
-            default:
-                gmdVar.H = null;
-                return;
+    public static int a(int i, int i2, String str, String str2) {
+        if (!str.isEmpty() && i != -1) {
+            if (!str.equals(str2)) {
+                return -1;
+            }
+            return i + i2;
         }
+        return i;
     }
 }

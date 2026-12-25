@@ -11,7 +11,7 @@ public class TLMethod_stories_getPeerMaxIDs extends TLMethod<Vector<TLRPC.TL_rec
 
     @Override
     public Vector<TLRPC.TL_recentStory> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 14));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 14));
     }
 
     @Override

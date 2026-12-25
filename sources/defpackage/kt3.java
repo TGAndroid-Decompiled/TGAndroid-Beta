@@ -1,71 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class kt3 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.e;
+public final class kt3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final st3 b;
 
-    public kt3(Context context, f1d f1dVar) {
-        this.d = context.getApplicationContext();
-        this.e = f1dVar;
-        this.c = 15000L;
-        this.h = new g1d();
-        this.g = f1c.a;
+    public kt3(st3 st3Var, byte b) {
+        this.a = b;
+        this.b = st3Var;
     }
 
-    public static kt3 c(b73 b73Var, zl6 zl6Var) {
-        int i;
-        long nativeSessionNew;
-        ft3 ft3Var = (ft3) b73Var.b;
-        long n = DictationAsr.n(ft3Var);
-        if (n == 0) {
-            return null;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        st3 st3Var = this.b;
+        switch (b) {
+            case 0:
+                e eVar = st3Var.f;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView = eVar.a;
+                chatActivityEnterView.D1 = floatValue;
+                chatActivityEnterView.E2();
+                return;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                st3Var.f0 = floatValue2;
+                st3Var.f.e(floatValue2);
+                return;
+            default:
+                st3Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nw1 nw1Var = st3Var.I0;
+                if (nw1Var != null && !nw1Var.g0()) {
+                    st3Var.I0.e0();
+                    return;
+                }
+                return;
         }
-        kt3 kt3Var = new kt3(b73Var, zl6Var);
-        String a = ft3Var.a((String) b73Var.c);
-        String str = a.split(",")[0];
-        if (DictationAsr.P()) {
-            i = 4;
-        } else {
-            i = 2;
-        }
-        nativeSessionNew = DictationAsr.nativeSessionNew(n, a, str, i, !DictationAsr.P());
-        kt3Var.c = nativeSessionNew;
-        if (nativeSessionNew == 0) {
-            DictationAsr.s0(ft3Var);
-            return null;
-        }
-        return kt3Var;
-    }
-
-    public final void a() {
-        String nativeSessionFinish;
-        long j = this.c;
-        if (j != 0) {
-            nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
-            b(nativeSessionFinish);
-            DictationAsr.nativeSessionFree(this.c);
-            this.c = 0L;
-            DictationAsr.s0((ft3) this.e);
-        }
-    }
-
-    public final void b(java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kt3.b(java.lang.String):void");
-    }
-
-    public kt3(b73 b73Var, zl6 zl6Var) {
-        this.g = new StringBuilder();
-        this.h = "";
-        this.d = b73Var;
-        this.e = (ft3) b73Var.b;
-        this.f = zl6Var;
     }
 }

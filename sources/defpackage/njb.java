@@ -1,17 +1,22 @@
 package defpackage;
-public final class njb {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public long f;
-    public long g;
-    public float h;
-    public float i;
-    public final ojb j;
 
-    public njb(ojb ojbVar) {
-        this.j = ojbVar;
+import android.content.Context;
+public final class njb extends un9 {
+    public int i3;
+    public final mkb j3;
+
+    public njb(mkb mkbVar, Context context) {
+        super(context, null);
+        this.j3 = mkbVar;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        sjb sjbVar;
+        super.onMeasure(i, i2);
+        if (this.i3 != getMeasuredHeight() && (sjbVar = this.j3.a0) != null) {
+            sjbVar.f();
+        }
+        this.i3 = getMeasuredHeight();
     }
 }

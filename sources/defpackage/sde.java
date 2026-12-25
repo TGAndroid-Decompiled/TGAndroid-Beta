@@ -1,27 +1,39 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class sde implements Executor {
-    public static final sde a;
-    public static final sde[] b;
+import java.io.Serializable;
+public final class sde extends tce implements Serializable {
+    public final tce a;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new sde[]{r0};
-    }
-
-    public static sde[] values() {
-        return (sde[]) b.clone();
+    public sde(tce tceVar) {
+        this.a = tceVar;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    public final tce a() {
+        return this.a;
     }
 
     @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof sde) {
+            return this.a.equals(((sde) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
     public final String toString() {
-        return "MoreExecutors.directExecutor()";
+        return this.a.toString().concat(".reverse()");
     }
 }

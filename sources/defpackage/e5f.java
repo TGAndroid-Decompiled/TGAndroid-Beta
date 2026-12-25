@@ -1,17 +1,15 @@
 package defpackage;
-public final class e5f implements y68 {
-    public static final e5f a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import java.util.Calendar;
+import java.util.Locale;
+public abstract class e5f {
+    public static int a(int i) {
+        if (i < 100 && i >= 0) {
+            if (f6g.I == null) {
+                f6g.I = new f6g((byte) 15);
+            }
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", yw2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
-        throw new ClassCastException();
+        return i;
     }
 }

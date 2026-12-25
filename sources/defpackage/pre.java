@@ -1,15 +1,17 @@
 package defpackage;
-public final class pre implements y68 {
+public final class pre implements k68 {
     public static final pre a = new Object();
-    public static final jj4 b = new jj4("confidence", y50.o(xyb.o(d1e.class, new wzd(1))));
-    public static final jj4 c = new jj4("languageCode", y50.o(xyb.o(d1e.class, new wzd(2))));
+
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        sef sefVar = (sef) obj;
-        z68 z68Var = (z68) obj2;
-        sefVar.getClass();
-        z68Var.a(b, null);
-        z68Var.a(c, sefVar.a);
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

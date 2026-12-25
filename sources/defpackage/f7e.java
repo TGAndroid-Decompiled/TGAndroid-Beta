@@ -1,60 +1,58 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class f7e extends c4 implements Parcelable {
-    public static final Parcelable.Creator<f7e> CREATOR = new d2e((byte) 25);
-    public final String a;
-    public final String b;
-    public final String c;
+import java.util.Set;
+public abstract class f7e extends v5e implements Set, j$.util.Set {
+    public transient m6e b;
 
-    public f7e(String str, String str2, String str3) {
-        zkf.h(str);
-        this.a = str;
-        zkf.h(str2);
-        this.b = str2;
-        zkf.h(str3);
-        this.c = str3;
-    }
-
+    @Override
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (obj == this || obj == this) {
             return true;
         }
-        if (!(obj instanceof f7e)) {
-            return false;
-        }
-        f7e f7eVar = (f7e) obj;
-        if (this.a.equals(f7eVar.a) && tjf.a(f7eVar.b, this.b) && tjf.a(f7eVar.c, this.c)) {
-            return true;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
         return false;
     }
 
+    @Override
     public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
         }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return y50.k(xyb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+        return i2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.l(parcel, 4, this.c);
-        umf.s(parcel, r);
+    public m6e k() {
+        m6e m6eVar = this.b;
+        if (m6eVar == null) {
+            m6e n = n();
+            this.b = n;
+            return n;
+        }
+        return m6eVar;
+    }
+
+    public m6e n() {
+        Object[] array = toArray(v5e.a);
+        a6e a6eVar = m6e.b;
+        return m6e.o(array.length, array);
     }
 }

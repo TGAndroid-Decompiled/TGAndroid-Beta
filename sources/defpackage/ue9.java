@@ -1,86 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class ue9 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final Paint c;
-    public final RectF d;
-    public int e;
-    public long f;
-    public float g;
-    public boolean h;
-    public boolean i;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ue9 extends c4 {
+    public static final Parcelable.Creator<ue9> CREATOR = new u0e((byte) 2);
+    public final v1f a;
+    public final String b;
+    public final String c;
+    public final String d;
 
-    public ue9(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RectF();
-        this.e = 0;
-        this.a = y50.e(context, 2131232538);
-        this.b = y50.e(context, 2131232537);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.f = SystemClock.elapsedRealtime();
+    public ue9(String str, byte[] bArr, String str2, String str3) {
+        rjf.h(bArr);
+        this.a = v1f.o(bArr.length, bArr);
+        rjf.h(str);
+        this.b = str;
+        this.c = str2;
+        rjf.h(str3);
+        this.d = str3;
     }
 
-    public final void a(Drawable drawable) {
-        Rect bounds = getBounds();
-        drawable.setBounds(ds1.z(2, bounds.centerX(), drawable), ds1.y(2, bounds.centerY(), drawable), ds1.w(2, bounds.centerX(), drawable), ds1.j(2, bounds.centerY(), drawable));
-    }
-
-    public final void b(boolean z, boolean z2, boolean z3) {
-        float f;
-        this.i = z;
-        this.h = z2;
-        this.f = SystemClock.elapsedRealtime();
-        if (!z3) {
-            if (this.h) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
+    public final boolean equals(Object obj) {
+        if (obj instanceof ue9) {
+            ue9 ue9Var = (ue9) obj;
+            if (lif.a(this.a, ue9Var.a) && lif.a(this.b, ue9Var.b) && lif.a(this.c, ue9Var.c) && lif.a(this.d, ue9Var.d)) {
+                return true;
             }
-            this.g = f;
+            return false;
         }
-        invalidateSelf();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
+    }
+
+    public final String toString() {
+        StringBuilder p = k09.p("PublicKeyCredentialUserEntity{\n id=", zfe.b(this.a.p()), ", \n name='");
+        p.append(this.b);
+        p.append("', \n icon='");
+        p.append(this.c);
+        p.append("', \n displayName='");
+        return y50.k(p, this.d, "'}");
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ue9.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.c(parcel, 2, this.a.p());
+        nlf.l(parcel, 3, this.b);
+        nlf.l(parcel, 4, this.c);
+        nlf.l(parcel, 5, this.d);
+        nlf.s(parcel, r);
     }
 }

@@ -1,44 +1,13 @@
 package defpackage;
-
-import org.json.JSONObject;
 public final class iy0 {
-    public final String a;
-    public final String b;
-    public final int c;
+    public long a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
 
-    public iy0(JSONObject jSONObject) {
-        this.c = -1;
-        this.a = jSONObject.getString("id");
-        String string = jSONObject.getString("type");
-        switch (string.hashCode()) {
-            case -1829997182:
-                if (string.equals("destructive")) {
-                    this.c = l8c.k7;
-                    break;
-                }
-                break;
-            case -1367724422:
-                if (string.equals("cancel")) {
-                    this.b = xo6.M0(2131752532, null);
-                    return;
-                }
-                break;
-            case 3548:
-                if (string.equals("ok")) {
-                    this.b = xo6.M0(2131747393, null);
-                    return;
-                }
-                break;
-            case 94756344:
-                if (string.equals("close")) {
-                    this.b = xo6.M0(2131751964, null);
-                    return;
-                }
-                break;
-            case 1544803905:
-                string.equals("default");
-                break;
-        }
-        this.b = jSONObject.getString("text");
+    public final void a() {
+        this.b = true;
+        ((uob) this.c).g0(this.a, false);
     }
 }

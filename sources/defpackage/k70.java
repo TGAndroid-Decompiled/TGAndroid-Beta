@@ -27,7 +27,7 @@ public abstract class k70 {
                     arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
                 }
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         }
         return arrayList;

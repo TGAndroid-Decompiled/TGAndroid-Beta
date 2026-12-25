@@ -1,32 +1,29 @@
 package defpackage;
+public final class t8b implements v13, s23 {
+    public final v13 a;
+    public final i23 b;
 
-import android.graphics.Path;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
-public class t8b extends Path {
-    public final View a;
-    public final Layout b;
-    public final Stack c;
-    public final List d;
-    public final int e;
-    public final int f;
-    public final ArrayList g;
-
-    public t8b(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = list;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList;
+    public t8b(v13 v13Var, i23 i23Var) {
+        this.a = v13Var;
+        this.b = i23Var;
     }
 
     @Override
-    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t8b.addRect(float, float, float, float, android.graphics.Path$Direction):void");
+    public final s23 getCallerFrame() {
+        v13 v13Var = this.a;
+        if (v13Var instanceof s23) {
+            return (s23) v13Var;
+        }
+        return null;
+    }
+
+    @Override
+    public final i23 getContext() {
+        return this.b;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

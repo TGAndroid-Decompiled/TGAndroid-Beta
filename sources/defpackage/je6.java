@@ -17,11 +17,11 @@ public final class je6 implements ValueAnimator.AnimatorUpdateListener {
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.J1;
+                String str = LaunchActivity.I1;
                 launchActivity.y0.invalidate();
                 return;
             default:
-                String str2 = LaunchActivity.J1;
+                String str2 = LaunchActivity.I1;
                 launchActivity.getClass();
                 launchActivity.E0(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;

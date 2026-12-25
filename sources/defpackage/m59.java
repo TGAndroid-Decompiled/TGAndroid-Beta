@@ -1,6 +1,43 @@
 package defpackage;
-public final class m59 {
-    public final ia6 serializer() {
-        return l59.a;
+
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class m59 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ProfileActivity b;
+
+    public m59(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.L3(valueAnimator.getAnimatedFraction());
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                }
+                profileActivity.F4(true);
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.F4(true);
+                return;
+            default:
+                RectF rectF4 = ProfileActivity.o7;
+                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
+                return;
+        }
     }
 }

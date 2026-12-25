@@ -1,61 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
-public final class aia implements Runnable {
-    public final byte a;
-    public final xja b;
-
-    public aia(xja xjaVar, byte b) {
-        this.a = b;
-        this.b = xjaVar;
-    }
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class aia extends FrameLayout {
+    public FrameLayout a;
+    public nk b;
+    public r09 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xja xjaVar = this.b;
-        switch (b) {
-            case 0:
-                xjaVar.getClass();
-                HashSet hashSet = cv5.a;
-                q13 q13Var = wz5.z().p;
-                if (((CountDownLatch) q13Var.c) == null) {
-                    q13Var.c = new CountDownLatch(1);
-                }
-                cv5.b = true;
-                cv5.e = false;
-                cv5.g = false;
-                cn.h3(new aia(xjaVar, (byte) 2), 0L);
-                return;
-            case 1:
-                ArrayList arrayList = xjaVar.F1;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                ArrayList arrayList2 = xjaVar.G1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
-                }
-                ArrayList arrayList3 = xjaVar.I1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                xjaVar.u0.E(true);
-                return;
-            case 2:
-                xjaVar.Z1.start();
-                return;
-            case 3:
-                xjaVar.A(true, true, true);
-                return;
-            default:
-                j38 e = j38.e();
-                aia aiaVar = xjaVar.W1;
-                e.e.remove(aiaVar);
-                j38.e().d(aiaVar);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        setPadding(cn.M(5.0f), cn.M(8.0f), cn.M(5.0f), cn.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + cn.M(44.0f), 1073741824));
     }
 }

@@ -1,121 +1,131 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
-public class pr2 extends ReplacementSpan {
-    public int H;
-    public int I;
-    public final byte J;
-    public float K;
-    public float L;
-    public float M;
-    public boolean N;
-    public Paint.FontMetricsInt O;
-    public boolean a;
-    public int b;
-    public Drawable c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public int h;
-    public int n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public int y;
+import java.io.Serializable;
+public final class pr2 implements i23, Serializable {
+    public final i23 a;
+    public final g23 b;
 
-    public pr2(int i, Drawable drawable) {
-        this.a = true;
-        this.d = true;
-        this.e = true;
-        this.f = false;
-        this.n = 0;
-        this.x = 1.0f;
-        this.K = 1.0f;
-        this.L = 1.0f;
-        this.M = 1.0f;
-        this.c = drawable;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        }
-        this.J = i;
+    public pr2(g23 g23Var, i23 i23Var) {
+        i23Var.getClass();
+        this.a = i23Var;
+        this.b = g23Var;
     }
 
-    public final void a(int i) {
+    public final boolean equals(Object obj) {
         boolean z;
-        this.h = i;
-        if (i < 0) {
-            z = true;
-        } else {
-            z = false;
+        if (this != obj) {
+            if (obj instanceof pr2) {
+                pr2 pr2Var = (pr2) obj;
+                int i = 2;
+                pr2 pr2Var2 = pr2Var;
+                int i2 = 2;
+                while (true) {
+                    i23 i23Var = pr2Var2.a;
+                    if (i23Var instanceof pr2) {
+                        pr2Var2 = (pr2) i23Var;
+                    } else {
+                        pr2Var2 = null;
+                    }
+                    if (pr2Var2 == null) {
+                        break;
+                    }
+                    i2++;
+                }
+                pr2 pr2Var3 = this;
+                while (true) {
+                    i23 i23Var2 = pr2Var3.a;
+                    if (i23Var2 instanceof pr2) {
+                        pr2Var3 = (pr2) i23Var2;
+                    } else {
+                        pr2Var3 = null;
+                    }
+                    if (pr2Var3 == null) {
+                        break;
+                    }
+                    i++;
+                }
+                if (i2 == i) {
+                    while (true) {
+                        g23 g23Var = this.b;
+                        if (!n46.a(pr2Var.get(g23Var.getKey()), g23Var)) {
+                            z = false;
+                            break;
+                        }
+                        i23 i23Var3 = this.a;
+                        if (i23Var3 instanceof pr2) {
+                            this = (pr2) i23Var3;
+                        } else {
+                            i23Var3.getClass();
+                            g23 g23Var2 = (g23) i23Var3;
+                            z = n46.a(pr2Var.get(g23Var2.getKey()), g23Var2);
+                            break;
+                        }
+                    }
+                    if (z) {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
-        this.e = z;
+        return true;
     }
 
-    public final void b(Paint.FontMetricsInt fontMetricsInt) {
-        this.N = true;
-        this.O = fontMetricsInt;
-        if (fontMetricsInt != null) {
-            c(Math.abs(this.O.ascent) + Math.abs(fontMetricsInt.descent));
-            if (this.H == 0) {
-                c(cn.M(20.0f));
+    @Override
+    public final Object fold(Object obj, o15 o15Var) {
+        return o15Var.invoke(this.a.fold(obj, o15Var), this.b);
+    }
+
+    @Override
+    public final g23 get(h23 h23Var) {
+        h23Var.getClass();
+        while (true) {
+            g23 g23Var = this.b.get(h23Var);
+            if (g23Var != null) {
+                return g23Var;
+            }
+            i23 i23Var = this.a;
+            if (i23Var instanceof pr2) {
+                this = (pr2) i23Var;
+            } else {
+                return i23Var.get(h23Var);
             }
         }
     }
 
-    public final void c(int i) {
-        this.H = i;
-        this.c.setBounds(0, 0, i, i);
-    }
-
-    public final void d(float f) {
-        this.r = 0.0f;
-        this.s = f;
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
     }
 
     @Override
-    public void draw(android.graphics.Canvas r4, java.lang.CharSequence r5, int r6, int r7, float r8, int r9, int r10, int r11, android.graphics.Paint r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pr2.draw(android.graphics.Canvas, java.lang.CharSequence, int, int, float, int, int, int, android.graphics.Paint):void");
+    public final i23 minusKey(h23 h23Var) {
+        h23Var.getClass();
+        g23 g23Var = this.b;
+        g23 g23Var2 = g23Var.get(h23Var);
+        i23 i23Var = this.a;
+        if (g23Var2 != null) {
+            return i23Var;
+        }
+        i23 minusKey = i23Var.minusKey(h23Var);
+        if (minusKey == i23Var) {
+            return this;
+        }
+        if (minusKey == t94.a) {
+            return g23Var;
+        }
+        return new pr2(g23Var, minusKey);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (this.N && this.O != null) {
-            if (fontMetricsInt == null) {
-                fontMetricsInt = new Paint.FontMetricsInt();
-            }
-            Paint.FontMetricsInt fontMetricsInt2 = this.O;
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-            return (int) (Math.abs(this.K) * Math.abs(this.L) * this.H);
+    public final i23 plus(i23 i23Var) {
+        i23Var.getClass();
+        if (i23Var == t94.a) {
+            return this;
         }
-        int i3 = this.I;
-        float f = this.L;
-        if (i3 != 0) {
-            return (int) (Math.abs(f) * this.I);
-        }
-        float abs = Math.abs(this.K) * Math.abs(f);
-        int i4 = this.H;
-        if (i4 == 0) {
-            i4 = this.c.getIntrinsicWidth();
-        }
-        return (int) (abs * i4);
+        return (i23) i23Var.fold(this, new or2((byte) 1));
     }
 
-    public pr2(Drawable drawable) {
-        this(0, drawable);
-    }
-
-    public pr2(int i, int i2) {
-        this(i2, a.b.getDrawable(i).mutate());
-    }
-
-    public pr2(int i) {
-        this(i, 0);
+    public final String toString() {
+        return "[" + ((String) fold("", new or2((byte) 0))) + ']';
     }
 }

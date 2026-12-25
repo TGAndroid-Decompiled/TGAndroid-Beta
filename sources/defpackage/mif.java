@@ -1,17 +1,49 @@
 package defpackage;
-public final class mif implements y68 {
-    public static final mif a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public abstract class mif {
+    public static int a(ByteBuffer byteBuffer) {
+        int i = 0;
+        for (int i2 = 0; i2 < 8; i2++) {
+            byte b = byteBuffer.get();
+            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
+            if ((b & 128) == 0) {
+                return i;
+            }
+        }
+        return i;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public static ArrayList b(ByteBuffer byteBuffer) {
+        int remaining;
+        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
+        ArrayList arrayList = new ArrayList();
+        while (asReadOnlyBuffer.hasRemaining()) {
+            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+            try {
+                byte b = asReadOnlyBuffer.get();
+                int i = (b >> 3) & 15;
+                if (((b >> 2) & 1) != 0) {
+                    asReadOnlyBuffer.get();
+                }
+                if (((b >> 1) & 1) != 0) {
+                    remaining = a(asReadOnlyBuffer);
+                } else {
+                    remaining = asReadOnlyBuffer.remaining();
+                }
+                if (asReadOnlyBuffer.position() + remaining > asReadOnlyBuffer.limit()) {
+                    break;
+                }
+                duplicate.limit(asReadOnlyBuffer.position());
+                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
+                duplicate2.limit(asReadOnlyBuffer.position() + remaining);
+                arrayList.add(new p68(i, duplicate2));
+                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + remaining);
+            } catch (BufferUnderflowException unused) {
+            }
         }
-        throw new ClassCastException();
+        return arrayList;
     }
 }

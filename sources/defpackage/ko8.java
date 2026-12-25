@@ -1,75 +1,99 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class ko8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public Switch d;
-    public boolean e;
+import android.graphics.Bitmap;
+import android.graphics.PointF;
+public final class ko8 {
+    public final float a;
+    public final float b;
+    public final PointF c;
+    public final PointF d;
+    public final float e;
+    public final PointF f;
+    public final PointF g;
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        Switch r0 = this.d;
-        if (r0 != null) {
-            r0.invalidate();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.e) {
-            if (xo6.a0) {
-                M = 0.0f;
+    public ko8(vf4 vf4Var, Bitmap bitmap, d5b d5bVar, boolean z) {
+        float degrees;
+        PointF pointF = null;
+        PointF pointF2 = null;
+        PointF pointF3 = null;
+        PointF pointF4 = null;
+        for (bc6 bc6Var : vf4Var.b) {
+            PointF pointF5 = bc6Var.a;
+            int i = bc6Var.b;
+            if (i != 4) {
+                if (i != 5) {
+                    if (i != 10) {
+                        if (i == 11) {
+                            pointF4 = b(pointF5, bitmap, d5bVar, z);
+                        }
+                    } else {
+                        pointF2 = b(pointF5, bitmap, d5bVar, z);
+                    }
+                } else {
+                    pointF3 = b(pointF5, bitmap, d5bVar, z);
+                }
             } else {
-                M = cn.M(70.0f);
+                pointF = b(pointF5, bitmap, d5bVar, z);
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (xo6.a0) {
-                i = cn.M(70.0f);
-            } else {
-                i = 0;
+        }
+        if (pointF != null && pointF2 != null) {
+            if (pointF.x < pointF2.x) {
+                PointF pointF6 = pointF2;
+                pointF2 = pointF;
+                pointF = pointF6;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
+            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
+            this.d = pointF7;
+            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
+            this.e = hypot;
+            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
+            this.a = 2.35f * hypot;
+            float f = hypot * 0.8f;
+            float f2 = pointF7.x;
+            double radians = (float) Math.toRadians(degrees - 90.0f);
+            this.c = new PointF((((float) Math.cos(radians)) * f) + f2, (f * ((float) Math.sin(radians))) + pointF7.y);
+        }
+        if (pointF3 != null && pointF4 != null) {
+            if (pointF3.x < pointF4.x) {
+                PointF pointF8 = pointF4;
+                pointF4 = pointF3;
+                pointF3 = pointF8;
+            }
+            PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
+            this.f = pointF9;
+            float f3 = this.e * 0.7f;
+            float f4 = pointF9.x;
+            double radians2 = (float) Math.toRadians(this.b + 90.0f);
+            this.g = new PointF((((float) Math.cos(radians2)) * f3) + f4, (f3 * ((float) Math.sin(radians2))) + pointF9.y);
         }
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = cn.M(13.0f) + this.a.getMeasuredHeight();
-        TextView textView = this.b;
-        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
+    public static PointF b(PointF pointF, Bitmap bitmap, d5b d5bVar, boolean z) {
+        float width;
+        int height;
+        if (z) {
+            width = bitmap.getHeight();
+            height = bitmap.getWidth();
+        } else {
+            width = bitmap.getWidth();
+            height = bitmap.getHeight();
+        }
+        return new PointF((d5bVar.a * pointF.x) / width, (d5bVar.b * pointF.y) / height);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TextView textView = this.a;
-        measureChildWithMargins(textView, i, 0, i2, 0);
-        TextView textView2 = this.b;
-        measureChildWithMargins(textView2, i, 0, i2, 0);
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        Switch r7 = this.d;
-        if (r7 != null) {
-            measureChildWithMargins(r7, i, 0, i2, 0);
+    public final PointF a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return null;
+                    }
+                    return this.g;
+                }
+                return this.f;
+            }
+            return this.d;
         }
-        setMeasuredDimension(View.MeasureSpec.getSize(i), yz6.c(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), cn.M(64.0f)) + (this.e ? 1 : 0));
-    }
-
-    public void setChecked(boolean z) {
-        Switch r1 = this.d;
-        if (r1 != null) {
-            r1.c(z, true);
-        }
+        return this.c;
     }
 }

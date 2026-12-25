@@ -1,43 +1,69 @@
 package defpackage;
 
-import android.view.Surface;
-public final class f0c {
-    public final Surface a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.LaunchActivity;
+public final class f0c extends ViewGroup {
+    public final LaunchActivity a;
+    public final Rect b;
+    public View c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public f0c(Surface surface, int i, int i2, int i3, boolean z) {
-        boolean z2;
-        if (i3 != 0 && i3 != 90 && i3 != 180 && i3 != 270) {
-            z2 = false;
+    public f0c(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.b = new Rect();
+        this.a = launchActivity;
+        setWillNotDraw(false);
+    }
+
+    public final void a(View view, Rect rect) {
+        View view2 = this.c;
+        if (view2 != null && view2 != view) {
+            removeView(view2);
+        }
+        this.c = view;
+        Rect rect2 = this.b;
+        if (rect != null) {
+            rect2.set(rect);
         } else {
-            z2 = true;
+            rect2.setEmpty();
         }
-        alf.e("orientationDegrees must be 0, 90, 180, or 270", z2);
-        this.a = surface;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+        if (view != null && view.getParent() != this) {
+            cn.F2(view);
+            addView(view);
+        }
+        requestLayout();
+        invalidate();
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof f0c) {
-                f0c f0cVar = (f0c) obj;
-                if (this.b == f0cVar.b && this.c == f0cVar.c && this.d == f0cVar.d && this.e == f0cVar.e && this.a.equals(f0cVar.a)) {
-                    return true;
-                }
-                return false;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.c != null && this.f) {
+            canvas.drawColor(-16777216);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.c == null) {
+            return;
+        }
+        if (!this.f) {
+            Rect rect = this.b;
+            if (!rect.isEmpty()) {
+                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
+                return;
             }
-            return false;
         }
-        return true;
+        this.c.layout(0, 0, i3 - i, i4 - i2);
     }
 
-    public final int hashCode() {
-        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
+    @Override
+    public final void onMeasure(int r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f0c.onMeasure(int, int):void");
     }
 }

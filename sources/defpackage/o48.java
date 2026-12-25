@@ -1,81 +1,24 @@
 package defpackage;
 
-import android.app.AppOpsManager;
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.HashSet;
-public final class o48 {
-    public static String d;
-    public static n48 g;
-    public final Context a;
-    public final NotificationManager b;
-    public static final Object c = new Object();
-    public static HashSet e = new HashSet();
-    public static final Object f = new Object();
-
-    public o48(Context context) {
-        this.a = context;
-        this.b = (NotificationManager) context.getSystemService("notification");
-    }
-
-    public static o48 c(Context context) {
-        return new o48(context);
-    }
-
-    public final boolean a() {
-        Method method;
-        Integer num;
-        if (Build.VERSION.SDK_INT >= 24) {
-            return gk0.a(this.b);
-        }
-        Context context = this.a;
-        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
-        ApplicationInfo applicationInfo = context.getApplicationInfo();
-        String packageName = context.getApplicationContext().getPackageName();
-        int i = applicationInfo.uid;
-        try {
-            Class<?> cls = Class.forName(AppOpsManager.class.getName());
-            Class<?> cls2 = Integer.TYPE;
-            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
-            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
-            num.getClass();
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
-        }
-        if (((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void b(int i, String str) {
-        this.b.cancel(str, i);
-    }
-
-    public final void d(int i, Notification notification) {
-        e(null, i, notification);
-    }
-
-    public final void e(String str, int i, Notification notification) {
-        Bundle bundle = notification.extras;
-        if (bundle != null && bundle.getBoolean("android.support.useSideChannel")) {
-            k48 k48Var = new k48(this.a.getPackageName(), i, str, notification);
-            synchronized (f) {
-                n48 n48Var = g;
-                if (n48Var == null) {
-                    n48Var = new n48(this.a.getApplicationContext());
-                    g = n48Var;
-                }
-                n48Var.b.obtainMessage(0, k48Var).sendToTarget();
-            }
-            this.b.cancel(str, i);
-            return;
-        }
-        this.b.notify(str, i, notification);
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.PostProcessor;
+public final class o48 implements PostProcessor {
+    @Override
+    public final int onPostProcess(Canvas canvas) {
+        Path path = new Path();
+        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
+        int width = canvas.getWidth();
+        float f = width / 2;
+        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
+        Paint paint = new Paint();
+        paint.setAntiAlias(true);
+        paint.setColor(0);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
+        canvas.drawPath(path, paint);
+        return -3;
     }
 }

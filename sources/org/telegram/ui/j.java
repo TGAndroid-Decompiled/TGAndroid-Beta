@@ -9,9 +9,9 @@ import android.webkit.CookieManager;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class j extends FrameLayout implements l6c {
+public final class j extends FrameLayout implements e5c {
     public final i a;
-    public final kmd b;
+    public final bld b;
     public ay c;
     public ay d;
     public int e;
@@ -30,9 +30,9 @@ public final class j extends FrameLayout implements l6c {
         this.x = dzVar;
         setWillNotDraw(false);
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            kmd kmdVar = new kmd(activity, false, new pw(this));
-            this.b = kmdVar;
-            addView(kmdVar);
+            bld bldVar = new bld(activity, false, new pw(this));
+            this.b = bldVar;
+            addView(bldVar);
             oVar.R.add(this);
             i iVar = new i(this, activity);
             this.a = iVar;
@@ -62,13 +62,13 @@ public final class j extends FrameLayout implements l6c {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         }
         this.w = null;
-        kmd kmdVar = this.b;
-        if (kmdVar != null) {
-            kmdVar.b();
+        bld bldVar = this.b;
+        if (bldVar != null) {
+            bldVar.b();
         }
     }
 
@@ -141,7 +141,7 @@ public final class j extends FrameLayout implements l6c {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(xo6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(uo6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -160,10 +160,10 @@ public final class j extends FrameLayout implements l6c {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        kmd kmdVar = this.b;
-        if (kmdVar != null && kmdVar.getParent() == this) {
+        bld bldVar = this.b;
+        if (bldVar != null && bldVar.getParent() == this) {
             int i6 = this.n;
-            kmdVar.layout(i6, 0, kmdVar.getMeasuredWidth() + i6, kmdVar.getMeasuredHeight());
+            bldVar.layout(i6, 0, bldVar.getMeasuredWidth() + i6, bldVar.getMeasuredHeight());
         }
     }
 

@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-public abstract class h1d implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+import org.telegram.messenger.video.VideoPlayerRewinder;
+public final class h1d implements Runnable {
+    public final byte a;
+    public final VideoPlayerRewinder b;
 
-    public h1d(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
-    }
-
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override
-    public final void onDisplayAdded(int i) {
+    public h1d(VideoPlayerRewinder videoPlayerRewinder, byte b) {
+        this.a = b;
+        this.b = videoPlayerRewinder;
     }
 
     @Override
-    public final void onDisplayRemoved(int i) {
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerRewinder.a(videoPlayerRewinder);
+                return;
+            default:
+                VideoPlayerRewinder.b(videoPlayerRewinder);
+                return;
+        }
     }
 }

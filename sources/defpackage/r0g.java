@@ -1,34 +1,20 @@
 package defpackage;
-public final class r0g extends h7g {
-    private static final r0g zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
+
+import java.util.HashMap;
+public abstract class r0g {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
     static {
-        r0g r0gVar = new r0g();
-        zzb = r0gVar;
-        h7g.e(r0g.class, r0gVar);
-    }
-
-    @Override
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new g7g(zzb);
-                }
-                return new r0g();
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i < 10) {
+                b.put(strArr[i], Integer.valueOf(i));
+                i++;
+            } else {
+                return;
             }
-            return new e9g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return (byte) 1;
     }
 }

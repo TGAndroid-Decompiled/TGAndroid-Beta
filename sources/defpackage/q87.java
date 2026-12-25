@@ -1,67 +1,42 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class q87 {
-    public final Bundle a;
-    public n97 b;
+import android.widget.SeekBar;
+public final class q87 implements SeekBar.OnSeekBarChangeListener {
+    public final r87 a;
 
-    public q87(n97 n97Var, boolean z) {
-        if (n97Var != null) {
-            Bundle bundle = new Bundle();
-            this.a = bundle;
-            this.b = n97Var;
-            bundle.putBundle("selector", n97Var.a);
-            bundle.putBoolean("activeScan", z);
-            return;
-        }
-        wo6.j("selector must not be null");
-        throw null;
+    public q87(r87 r87Var) {
+        this.a = r87Var;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            n97 b = n97.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = n97.c;
+    @Override
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        boolean z2;
+        if (z) {
+            e97 e97Var = (e97) seekBar.getTag();
+            j87 j87Var = (j87) this.a.P.get(e97Var.c);
+            if (j87Var != null) {
+                if (i == 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                j87Var.u(z2);
             }
+            e97Var.j(i);
         }
     }
 
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof q87) {
-            q87 q87Var = (q87) obj;
-            a();
-            n97 n97Var = this.b;
-            q87Var.a();
-            if (n97Var.equals(q87Var.b) && b() == q87Var.b()) {
-                return true;
-            }
+    @Override
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        r87 r87Var = this.a;
+        if (r87Var.Q != null) {
+            r87Var.L.removeMessages(2);
         }
-        return false;
+        r87Var.Q = (e97) seekBar.getTag();
     }
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ b();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        n97 n97Var = this.b;
-        n97Var.a();
-        sb.append(!n97Var.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
+    @Override
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.L.sendEmptyMessageDelayed(2, 500L);
     }
 }

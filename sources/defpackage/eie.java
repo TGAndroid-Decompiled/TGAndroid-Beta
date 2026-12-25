@@ -1,12 +1,24 @@
 package defpackage;
-public final class eie {
-    public final she a;
-    public final Integer b;
-    public final hif c;
 
-    public eie(g5e g5eVar) {
-        this.a = (she) g5eVar.b;
-        this.b = (Integer) g5eVar.c;
-        this.c = (hif) g5eVar.d;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+public abstract class eie {
+    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
+        inputStream.getClass();
+        byte[] bArr = new byte[8192];
+        int read = inputStream.read(bArr);
+        while (read >= 0) {
+            byteArrayOutputStream.write(bArr, 0, read);
+            read = inputStream.read(bArr);
+        }
+    }
+
+    public static final byte[] b(InputStream inputStream) {
+        inputStream.getClass();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(8192, inputStream.available()));
+        a(inputStream, byteArrayOutputStream);
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        byteArray.getClass();
+        return byteArray;
     }
 }

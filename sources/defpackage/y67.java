@@ -1,70 +1,102 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-public final class y67 {
-    public CharSequence A;
-    public CharSequence B;
-    public CharSequence C;
-    public Integer D;
-    public Integer E;
-    public CharSequence F;
-    public CharSequence G;
-    public CharSequence H;
-    public Integer I;
-    public Bundle J;
-    public b16 K;
-    public CharSequence a;
-    public CharSequence b;
-    public CharSequence c;
-    public CharSequence d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public Long h;
-    public ok9 i;
-    public ok9 j;
-    public byte[] k;
-    public l61 l;
-    public Integer m;
-    public Uri n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Boolean r;
-    public Boolean s;
-    public Integer t;
-    public Integer u;
-    public Integer v;
-    public Integer w;
-    public Integer x;
-    public Integer y;
-    public CharSequence z;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class y67 extends c4 {
+    public static final Parcelable.Creator<y67> CREATOR = new q7e((byte) 12);
+    public int a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public double e;
 
-    public y67() {
-        bw4 bw4Var = b16.b;
-        this.K = zq9.e;
-    }
-
-    public final void a(int i, byte[] bArr) {
-        if (this.k != null && i != 3 && Objects.equals(this.m, 3)) {
-            return;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            int i = this.a;
+            if (i != 0) {
+                if (i == 1) {
+                    jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
+                }
+            } else {
+                jSONObject.put("containerType", "GENERIC_CONTAINER");
+            }
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("title", this.b);
+            }
+            ArrayList arrayList = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.c;
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    jSONArray.put(((k67) obj).e());
+                }
+                jSONObject.put("sections", jSONArray);
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                jSONObject.put("containerImages", qwd.b(this.d));
+            }
+            jSONObject.put("containerDuration", this.e);
+        } catch (JSONException unused) {
         }
-        this.k = (byte[]) bArr.clone();
-        this.l = null;
-        this.m = Integer.valueOf(i);
+        return jSONObject;
     }
 
-    public final void b(byte[] bArr, Integer num) {
-        byte[] bArr2;
-        if (bArr == null) {
-            bArr2 = null;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof y67) {
+                y67 y67Var = (y67) obj;
+                if (this.a == y67Var.a && TextUtils.equals(this.b, y67Var.b) && lif.a(this.c, y67Var.c) && lif.a(this.d, y67Var.d) && this.e == y67Var.e) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        List unmodifiableList;
+        int r = nlf.r(parcel, 20293);
+        int i2 = this.a;
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        nlf.l(parcel, 3, this.b);
+        ArrayList arrayList = this.c;
+        List list = null;
+        if (arrayList == null) {
+            unmodifiableList = null;
         } else {
-            bArr2 = (byte[]) bArr.clone();
+            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
         }
-        this.k = bArr2;
-        this.l = null;
-        this.m = num;
+        nlf.p(parcel, 4, unmodifiableList);
+        ArrayList arrayList2 = this.d;
+        if (arrayList2 != null) {
+            list = DesugarCollections.unmodifiableList(arrayList2);
+        }
+        nlf.p(parcel, 5, list);
+        double d = this.e;
+        nlf.q(parcel, 6, 8);
+        parcel.writeDouble(d);
+        nlf.s(parcel, r);
     }
 }

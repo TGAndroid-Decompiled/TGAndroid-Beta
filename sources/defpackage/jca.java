@@ -1,20 +1,29 @@
 package defpackage;
-public interface jca {
-    h45 a();
 
-    void b(Object obj, Object obj2);
+import j$.util.Objects;
+public final class jca {
+    public static final jca b;
+    public final j16 a;
 
-    void c(Object obj);
+    static {
+        r29 r29Var = new r29((byte) 11);
+        r29Var.b = j16.p(2, 1, 5);
+        b = new jca(r29Var);
+    }
 
-    boolean d(Object obj);
+    public jca(r29 r29Var) {
+        this.a = (j16) r29Var.b;
+    }
 
-    boolean e(h45 h45Var, h45 h45Var2);
+    public final boolean equals(Object obj) {
+        if ((obj instanceof jca) && this.a.equals(((jca) obj).a)) {
+            return true;
+        }
+        return false;
+    }
 
-    int f(h45 h45Var);
-
-    void g(Object obj, fxd fxdVar);
-
-    int h(h45 h45Var);
-
-    void i(Object obj, xh0 xh0Var, if4 if4Var);
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
+    }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface o03 {
+public final class o03 extends nc3 {
 }

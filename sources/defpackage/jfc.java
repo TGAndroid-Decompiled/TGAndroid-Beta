@@ -1,24 +1,17 @@
 package defpackage;
-public enum jfc extends rhc {
+public enum jfc extends hgc {
     public jfc() {
-        super("ScriptDataLessthanSign", 16);
+        super("CharacterReferenceInRcdata", 3);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        char d = on1Var.d();
-        if (d != '!') {
-            if (d != '/') {
-                bfcVar.h("<");
-                on1Var.q();
-                bfcVar.c = rhc.f;
-                return;
-            }
-            bfcVar.e();
-            bfcVar.c = rhc.K;
-            return;
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        int[] c = rdcVar.c(null, false);
+        if (c == null) {
+            rdcVar.f('&');
+        } else {
+            rdcVar.h(new String(c, 0, c.length));
         }
-        bfcVar.h("<!");
-        bfcVar.c = rhc.M;
+        rdcVar.c = hgc.c;
     }
 }

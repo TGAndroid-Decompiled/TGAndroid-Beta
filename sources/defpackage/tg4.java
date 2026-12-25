@@ -1,5 +1,10 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public abstract class tg4 extends FrameLayout implements e8c {
+import android.text.TextPaint;
+public final class tg4 extends dx4 {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
+    }
 }

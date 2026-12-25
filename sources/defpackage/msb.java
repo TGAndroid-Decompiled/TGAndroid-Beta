@@ -1,37 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_getWebPagePreview;
-public final class msb implements Runnable {
-    public final byte a;
-    public final qsb b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class msb extends vsb {
+    public final ssb Q;
 
-    public msb(qsb qsbVar, byte b) {
-        this.a = b;
-        this.b = qsbVar;
+    public msb(ssb ssbVar, Context context, z6c z6cVar, jsb jsbVar) {
+        super(context, z6cVar, jsbVar);
+        this.Q = ssbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qsb qsbVar = this.b;
-        switch (b) {
-            case 0:
-                TLMethod_messages_getWebPagePreview tLMethod_messages_getWebPagePreview = new TLMethod_messages_getWebPagePreview();
-                tLMethod_messages_getWebPagePreview.message = qsbVar.S1.d.getText().toString();
-                qsbVar.c2 = ConnectionsManager.getInstance(qsbVar.a).sendRequest(tLMethod_messages_getWebPagePreview, new aka(qsbVar, (byte) 12));
-                return;
-            case 1:
-                qsbVar.Y0();
-                return;
-            default:
-                v04 v04Var = qsbVar.S1;
-                if (qsbVar.isShowing()) {
-                    v04Var.d.requestFocus();
-                    cn.I3(v04Var.d);
-                    return;
-                }
-                return;
+    public final void setContainerHeight(float f) {
+        int paddingTop;
+        super.setContainerHeight(f);
+        ssb ssbVar = this.Q;
+        rh5 rh5Var = ssbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = ssbVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        rh5Var.setTranslationY((Math.min(cn.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        int paddingTop;
+        super.setTranslationY(f);
+        ssb ssbVar = this.Q;
+        rh5 rh5Var = ssbVar.H;
+        float y = getY();
+        FrameLayout frameLayout = ssbVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        rh5Var.setTranslationY((Math.min(cn.M(150.0f), this.N) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 }

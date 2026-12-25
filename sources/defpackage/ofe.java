@@ -1,12 +1,10 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class ofe {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            w5c.m(e);
-        }
+import java.util.concurrent.TimeoutException;
+public final class ofe extends TimeoutException {
+    @Override
+    public final synchronized Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
     }
 }

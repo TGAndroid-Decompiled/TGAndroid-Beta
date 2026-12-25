@@ -1,12 +1,18 @@
 package defpackage;
+
+import android.os.Looper;
 public interface jy3 {
-    void J(int i, fd7 fd7Var);
+    public static final ntf u = new ntf((byte) 19);
 
-    void a(int i, fd7 fd7Var, Exception exc);
+    int D0(gx4 gx4Var);
 
-    void m(int i, fd7 fd7Var, o7g o7gVar);
+    void d();
 
-    void o(int i, fd7 fd7Var, int i2);
+    dy3 g(gy3 gy3Var, gx4 gx4Var);
 
-    void z(int i, fd7 fd7Var);
+    void g0(Looper looper, jw8 jw8Var);
+
+    iy3 h(gy3 gy3Var, gx4 gx4Var);
+
+    void release();
 }

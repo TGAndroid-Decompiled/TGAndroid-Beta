@@ -1,80 +1,81 @@
 package defpackage;
 
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class uh2 implements we, bq7, ys7 {
+public final class uh2 implements Runnable {
     public final byte a;
-    public final di2 b;
+    public final bi2 b;
 
-    public uh2(di2 di2Var, byte b) {
+    public uh2(bi2 bi2Var, byte b) {
         this.a = b;
-        this.b = di2Var;
+        this.b = bi2Var;
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
+    public final void run() {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
         byte b = this.a;
-        di2 di2Var = this.b;
-        switch (b) {
-            case 2:
-                di2Var.y0(false);
-                return true;
-            case 3:
-                di2Var.y0(false);
-                return true;
-            default:
-                return di2Var.u0(tL_error);
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        this.b.t0(j);
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        TLRPC.TL_chatAdminRights l0;
-        byte b = this.a;
-        di2 di2Var = this.b;
+        bi2 bi2Var = this.b;
+        int i = 1;
         switch (b) {
             case 0:
-                di2Var.w0(true);
-                return;
-            case 1:
-                di2 di2Var2 = this.b;
-                di2Var2.y0(true);
-                wh2 wh2Var = new wh2(di2Var2, (byte) 0);
-                if (!di2Var2.O && !di2Var2.P) {
-                    di2Var2.getMessagesController().k(di2Var2.x.id, di2Var2.w, di2Var2.c1, di2Var2, true, wh2Var, new uh2(di2Var2, (byte) 3));
+                TLRPC.User user = bi2Var.w;
+                yh2 yh2Var = bi2Var.b1;
+                if (yh2Var != null) {
+                    if (bi2Var.O) {
+                        tL_chatAdminRights = bi2Var.Q;
+                    } else {
+                        tL_chatAdminRights = null;
+                    }
+                    yh2Var.b(0, tL_chatAdminRights, null, bi2Var.W);
+                }
+                Bundle m = yw2.m("scrollToTopOnResume", true);
+                m.putLong("chat_id", bi2Var.x.id);
+                if (!bi2Var.getMessagesController().C(m, bi2Var, null, null)) {
+                    bi2Var.y0(false);
                     return;
                 }
-                pq7 messagesController = di2Var2.getMessagesController();
-                long j = di2Var2.x.id;
-                TLRPC.User user = di2Var2.w;
-                if (di2Var2.O) {
-                    l0 = di2Var2.Q;
-                } else {
-                    l0 = di2.l0(false);
+                wx1 wx1Var = new wx1(m);
+                bi2Var.presentFragment(wx1Var, true);
+                if (b61.a(wx1Var)) {
+                    if (bi2Var.d1) {
+                        if (bi2Var.O) {
+                            String str = user.first_name;
+                            b51 b51Var = new b51(wx1Var.getParentActivity(), wx1Var.Ma);
+                            b51Var.h(2131624065, "Shield");
+                            hd9.q("UserAddedAsAdminHint", null, 2131743217, new Object[]{str}, b51Var.b);
+                            u51.g(wx1Var, b51Var, 1500).j();
+                            return;
+                        }
+                        return;
+                    } else if (!bi2Var.P && bi2Var.O) {
+                        b61.C(user.first_name, wx1Var).j();
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-                messagesController.i5(j, user, l0, di2Var2.W, false, di2Var2, di2Var2.d1, di2Var2.O, di2Var2.c1, wh2Var, new uh2(di2Var2, (byte) 2));
                 return;
-            case 2:
-            case 3:
+            case 1:
+                bi2Var.w0(false);
+                return;
             default:
-                di2Var.getClass();
-                di2Var.presentFragment(new usc(6, null));
-                return;
-            case 4:
-                di2Var.finishFragment();
-                return;
-            case 5:
-                di2Var.getClass();
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                lb2 lb2Var = new lb2(di2Var, twoStepVerificationActivity, (byte) 5);
-                twoStepVerificationActivity.c0 = (byte) 0;
-                twoStepVerificationActivity.e0 = lb2Var;
-                di2Var.presentFragment(twoStepVerificationActivity);
+                if (bi2Var.r) {
+                    long j = bi2Var.n;
+                    ef[] efVarArr = {new ef(3, null, bi2Var.getParentActivity())};
+                    bi2Var.getMessagesController().w5(bi2Var.s, j, true, false, true, new sk0(efVarArr, (byte) 4), new sk0(efVarArr, (byte) 5));
+                    efVarArr[0].r(300L);
+                }
+                yh2 yh2Var2 = bi2Var.b1;
+                if (yh2Var2 != null) {
+                    TLRPC.TL_chatAdminRights tL_chatAdminRights2 = bi2Var.Q;
+                    if (!tL_chatAdminRights2.change_info && !tL_chatAdminRights2.post_messages && !tL_chatAdminRights2.manage_direct_messages && !tL_chatAdminRights2.manage_welcome_messages && !tL_chatAdminRights2.edit_messages && !tL_chatAdminRights2.delete_messages && !tL_chatAdminRights2.ban_users && !tL_chatAdminRights2.invite_users && ((!bi2Var.K || !tL_chatAdminRights2.manage_topics) && !tL_chatAdminRights2.pin_messages && !tL_chatAdminRights2.manage_ranks && !tL_chatAdminRights2.add_admins && !tL_chatAdminRights2.anonymous && !tL_chatAdminRights2.manage_call && ((!bi2Var.I || (!tL_chatAdminRights2.post_stories && !tL_chatAdminRights2.edit_stories && !tL_chatAdminRights2.delete_stories)) && !tL_chatAdminRights2.other))) {
+                        i = 0;
+                    }
+                    yh2Var2.b(i, tL_chatAdminRights2, bi2Var.S, bi2Var.W);
+                    bi2Var.finishFragment();
+                    return;
+                }
                 return;
         }
     }

@@ -1,76 +1,137 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-public final class vy4 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
-    public final int m = l8c.Gh;
-    public final int n = l8c.Hh;
-    public final int o = l8c.Ih;
-    public final int p = l8c.Jh;
-    public final int q = l8c.Rh;
-    public final int r = l8c.Sh;
-    public final int s = l8c.Th;
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+public final class vy4 implements LayoutInflater.Factory2 {
+    public final fz4 a;
 
-    public vy4(int i) {
-        this.i = i;
-        a();
+    public vy4(fz4 fz4Var) {
+        this.a = fz4Var;
     }
 
-    public final void a() {
-        int i = this.i;
-        if (i == 0) {
-            int v0 = l8c.v0(null, this.m, false);
-            this.j = v0;
-            int v02 = l8c.v0(null, this.n, false);
-            this.k = v02;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 1) {
-            int v03 = l8c.v0(null, this.o, false);
-            this.j = v03;
-            int v04 = l8c.v0(null, this.p, false);
-            this.k = v04;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 3) {
-            int v05 = l8c.v0(null, this.q, false);
-            this.j = v05;
-            int v06 = l8c.v0(null, this.s, false);
-            this.l = v06;
-            int v07 = l8c.v0(null, this.r, false);
-            this.k = v07;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+    @Override
+    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
+        boolean z;
+        cy4 cy4Var;
+        Activity activity;
+        sz4 g;
+        int i;
+        Activity activity2;
+        boolean equals = gy4.class.getName().equals(str);
+        fz4 fz4Var = this.a;
+        if (equals) {
+            return new gy4(context, attributeSet, fz4Var);
         }
-    }
-
-    public final void b(Paint paint) {
-        int i = this.i;
-        if (i != 0 && i != 1 && i != 3) {
-            paint.setShader(null);
-            paint.setColor(l8c.v0(null, l8c.Kh, false));
-        } else if (!ol6.e(512)) {
-            paint.setShader(null);
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i == 3) {
-                paint.setColor(or2.f(0.5f, or2.f(0.5f, i2, i3), this.l));
-            } else {
-                paint.setColor(or2.f(0.5f, i2, i3));
+        if ("fragment".equals(str)) {
+            String attributeValue = attributeSet.getAttributeValue(null, "class");
+            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, oi9.a);
+            int i2 = 0;
+            if (attributeValue == null) {
+                attributeValue = obtainStyledAttributes.getString(0);
             }
-        } else {
-            paint.setShader(this.g);
+            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
+            String string = obtainStyledAttributes.getString(2);
+            obtainStyledAttributes.recycle();
+            if (attributeValue != null) {
+                try {
+                    z = cy4.class.isAssignableFrom(zy4.b(context.getClassLoader(), attributeValue));
+                } catch (ClassNotFoundException unused) {
+                    z = false;
+                }
+                if (z) {
+                    if (view != null) {
+                        i2 = view.getId();
+                    }
+                    if (i2 == -1 && resourceId == -1 && string == null) {
+                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
+                    }
+                    if (resourceId != -1) {
+                        cy4Var = fz4Var.C(resourceId);
+                    } else {
+                        cy4Var = null;
+                    }
+                    if (cy4Var == null && string != null) {
+                        cy4Var = fz4Var.D(string);
+                    }
+                    if (cy4Var == null && i2 != -1) {
+                        cy4Var = fz4Var.C(i2);
+                    }
+                    if (cy4Var == null) {
+                        zy4 H = fz4Var.H();
+                        context.getClassLoader();
+                        cy4Var = H.a(attributeValue);
+                        cy4Var.H = true;
+                        if (resourceId != 0) {
+                            i = resourceId;
+                        } else {
+                            i = i2;
+                        }
+                        cy4Var.R = i;
+                        cy4Var.S = i2;
+                        cy4Var.T = string;
+                        cy4Var.I = true;
+                        cy4Var.N = fz4Var;
+                        ey4 ey4Var = fz4Var.w;
+                        cy4Var.O = ey4Var;
+                        Context context2 = ey4Var.b;
+                        cy4Var.Y = true;
+                        if (ey4Var == null) {
+                            activity2 = null;
+                        } else {
+                            activity2 = ey4Var.a;
+                        }
+                        if (activity2 != null) {
+                            cy4Var.Y = true;
+                        }
+                        g = fz4Var.a(cy4Var);
+                        if (fz4.K(2)) {
+                            Log.v("FragmentManager", "Fragment " + cy4Var + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
+                    } else if (!cy4Var.I) {
+                        cy4Var.I = true;
+                        cy4Var.N = fz4Var;
+                        ey4 ey4Var2 = fz4Var.w;
+                        cy4Var.O = ey4Var2;
+                        Context context3 = ey4Var2.b;
+                        cy4Var.Y = true;
+                        if (ey4Var2 == null) {
+                            activity = null;
+                        } else {
+                            activity = ey4Var2.a;
+                        }
+                        if (activity != null) {
+                            cy4Var.Y = true;
+                        }
+                        g = fz4Var.g(cy4Var);
+                        if (fz4.K(2)) {
+                            Log.v("FragmentManager", "Retained Fragment " + cy4Var + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
+                    } else {
+                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(i2) + " with another fragment for " + attributeValue);
+                    }
+                    ViewGroup viewGroup = (ViewGroup) view;
+                    tz4 tz4Var = uz4.a;
+                    uz4.b(new kz4(cy4Var, "Attempting to use <fragment> tag to add fragment " + cy4Var + " to container " + viewGroup));
+                    uz4.a(cy4Var).getClass();
+                    cy4Var.Z = viewGroup;
+                    g.j();
+                    g.i();
+                    qac.g(jz6.n("Fragment ", attributeValue, " did not create a view."));
+                    return null;
+                }
+            }
         }
+        return null;
+    }
+
+    @Override
+    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
+        return onCreateView(null, str, context, attributeSet);
     }
 }

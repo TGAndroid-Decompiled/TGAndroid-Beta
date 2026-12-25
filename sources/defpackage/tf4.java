@@ -1,18 +1,10 @@
 package defpackage;
-
-import java.util.List;
 public interface tf4 {
-    tf4 a();
+    public static final jxe v = new Object();
 
-    int b(uf4 uf4Var, w41 w41Var);
+    void Z();
 
-    boolean c(uf4 uf4Var);
+    llc m1(int i, int i2);
 
-    void d(long j, long j2);
-
-    List e();
-
-    void f(vf4 vf4Var);
-
-    void release();
+    void z1(iga igaVar);
 }

@@ -1,12 +1,12 @@
 package defpackage;
 public final class rg implements Runnable {
     public final byte a;
-    public final kyc b;
+    public final cxc b;
     public final long c;
 
-    public rg(kyc kycVar, long j, byte b) {
+    public rg(cxc cxcVar, long j, byte b) {
         this.a = b;
-        this.b = kycVar;
+        this.b = cxcVar;
         this.c = j;
     }
 
@@ -14,13 +14,13 @@ public final class rg implements Runnable {
     public final void run() {
         byte b = this.a;
         long j = this.c;
-        kyc kycVar = this.b;
+        cxc cxcVar = this.b;
         switch (b) {
             case 0:
-                kycVar.a(Long.valueOf(j));
+                cxcVar.a(Long.valueOf(j));
                 return;
             default:
-                kycVar.a(Long.valueOf(j));
+                cxcVar.a(Long.valueOf(j));
                 return;
         }
     }

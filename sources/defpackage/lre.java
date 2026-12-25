@@ -1,41 +1,53 @@
 package defpackage;
+public abstract class lre implements Cloneable {
+    public final jte a;
+    public jte b;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class lre extends Binder implements IInterface {
-    public final byte a;
-    public final TaskCompletionSource b;
-
-    public lre(TaskCompletionSource taskCompletionSource, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
-                return;
-            default:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
-                return;
+    public lre(jte jteVar) {
+        this.a = jteVar;
+        if (!jteVar.m()) {
+            this.b = (jte) jteVar.d(4);
+        } else {
+            to6.k("Default instance must be immutable.");
+            throw null;
         }
     }
 
-    @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
+    public final jte a() {
+        boolean m = this.b.m();
+        jte jteVar = this.b;
+        if (m) {
+            jteVar.getClass();
+            o1f.c.a(jteVar.getClass()).zzf(jteVar);
+            jteVar.j();
+            jteVar = this.b;
+        }
+        jteVar.getClass();
+        if (jte.c(jteVar, true)) {
+            return jteVar;
+        }
+        throw new a5f();
     }
 
-    @Override
-    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lre.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
+    public final void b() {
+        if (!this.b.m()) {
+            jte jteVar = (jte) this.a.d(4);
+            o1f.c.a(jteVar.getClass()).zzg(jteVar, this.b);
+            this.b = jteVar;
+        }
     }
 
-    public lre(hj4 hj4Var, TaskCompletionSource taskCompletionSource) {
-        this.a = (byte) 1;
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
+    public final Object clone() {
+        lre lreVar = (lre) this.a.d(5);
+        boolean m = this.b.m();
+        jte jteVar = this.b;
+        if (m) {
+            jteVar.getClass();
+            o1f.c.a(jteVar.getClass()).zzf(jteVar);
+            jteVar.j();
+            jteVar = this.b;
+        }
+        lreVar.b = jteVar;
+        return lreVar;
     }
 }

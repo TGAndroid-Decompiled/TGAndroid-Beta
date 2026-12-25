@@ -1,54 +1,22 @@
 package defpackage;
 public abstract class xuf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                wo6.j(dg9.m(i2, "negative size: "));
-                return;
+    public static byte[] a(byte[]... bArr) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            if (i >= bArr.length) {
+                break;
             }
-            a = avf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = avf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            i2 += bArr[i].length;
+            i++;
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
+        byte[] bArr2 = new byte[i2];
+        int i3 = 0;
+        for (byte[] bArr3 : bArr) {
+            int length = bArr3.length;
+            System.arraycopy(bArr3, 0, bArr2, i3, length);
+            i3 += length;
         }
-        hv3.e(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = avf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return avf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return avf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        wo6.j(dg9.m(i2, "negative size: "));
-        return null;
+        return bArr2;
     }
 }

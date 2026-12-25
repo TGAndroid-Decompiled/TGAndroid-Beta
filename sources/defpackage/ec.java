@@ -11,15 +11,15 @@ public final class ec extends FrameLayout {
     public final TextView b;
     public final TextView c;
 
-    public ec(h8c h8cVar, Context context, boolean z) {
+    public ec(z6c z6cVar, Context context, boolean z) {
         super(context);
         float f;
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i = l8c.A6;
-        n9c.s(imageView, i, h8cVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, mgf.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
+        int i = d7c.A6;
+        f8c.s(imageView, i, z6cVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, eff.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         if (z) {
@@ -27,17 +27,17 @@ public final class ec extends FrameLayout {
         } else {
             f = 9.8f;
         }
-        addView(linearLayout, mgf.d(-1, -2.0f, 23, 64.0f, f, 24.0f, z ? 4.0f : 9.8f));
+        addView(linearLayout, eff.d(-1, -2.0f, 23, 64.0f, f, 24.0f, z ? 4.0f : 9.8f));
         TextView textView = new TextView(context);
         this.b = textView;
-        n9c.X(textView, i, h8cVar);
+        f8c.X(textView, i, z6cVar);
         textView.setTypeface(cn.o());
         textView.setTextSize(1, 14.0f);
-        TextView l = dg9.l(linearLayout, textView, mgf.t(-1, -2, 55, 0, 0, 0, 1), context);
+        TextView l = hd9.l(linearLayout, textView, eff.t(-1, -2, 55, 0, 0, 0, 1), context);
         this.c = l;
-        n9c.X(l, l8c.t6, h8cVar);
+        f8c.X(l, d7c.t6, z6cVar);
         l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, mgf.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout.addView(l, eff.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {

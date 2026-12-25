@@ -1,99 +1,240 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class cua extends AbstractSet {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class cua extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public boolean d;
+    public byte e;
 
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.add(obj);
+    public cua(Context context) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        int i5;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        f8c.X(textView, d7c.A6, null);
+        textView.setTextSize(1, 16.0f);
+        if (uo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        textView.setGravity(i);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = uo6.a0;
+        if (z) {
+            f = 16.0f;
+            i2 = 5;
+        } else {
+            i2 = 3;
+            f = 71.0f;
+        }
+        if (z) {
+            f2 = 71.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        addView(textView, eff.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        f8c.X(textView2, d7c.t6, null);
+        k09.x(textView2, 1, 13.0f, 1, 1);
+        textView2.setSingleLine(true);
+        if (uo6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3);
+        boolean z2 = uo6.a0;
+        if (z2) {
+            f3 = 16.0f;
+            i4 = 5;
+        } else {
+            i4 = 3;
+            f3 = 71.0f;
+        }
+        if (z2) {
+            f4 = 71.0f;
+        } else {
+            f4 = 16.0f;
+        }
+        addView(textView2, eff.d(-2, -2.0f, i4, f3, 33.0f, f4, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        f8c.s(imageView, d7c.g6, null, PorterDuff.Mode.MULTIPLY);
+        if (uo6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        addView(imageView, eff.d(48, 48.0f, i5, 10.0f, 8.0f, 10.0f, 0.0f));
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.addAll(collection);
-        }
-    }
-
-    @Override
-    public void clear() {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                super.clear();
-                return;
-        }
-    }
-
-    @Override
-    public boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.remove(obj);
-        }
-    }
-
-    @Override
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                if (collection instanceof l16) {
-                    collection = ((fr9) ((l16) collection)).o();
+    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
+        TextView textView = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        TextView textView2 = this.b;
+        if (z) {
+            textView2.setText(charSequence);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i = 0; i < strArr.length; i++) {
+                if (i != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(2131232728).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    f8c.x(this, mutate, d7c.A6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new bua(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
                 }
-                boolean z = false;
-                if ((collection instanceof Set) && collection.size() > size()) {
-                    Iterator<E> it = iterator();
-                    while (it.hasNext()) {
-                        if (collection.contains(it.next())) {
-                            it.remove();
-                            z = true;
-                        }
+                spannableStringBuilder.append((CharSequence) strArr[i]);
+            }
+            textView.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = cn.M(10.0f);
+        } else {
+            textView.setText(charSequence);
+            if (strArr != null) {
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                for (int i2 = 0; i2 < strArr.length; i2++) {
+                    if (i2 != 0) {
+                        spannableStringBuilder2.append((CharSequence) " > ");
+                        Drawable mutate2 = getContext().getResources().getDrawable(2131232728).mutate();
+                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+                        f8c.x(this, mutate2, d7c.t6, null, PorterDuff.Mode.MULTIPLY);
+                        spannableStringBuilder2.setSpan(new bua(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
                     }
-                } else {
-                    for (Object obj : collection) {
-                        z |= remove(obj);
-                    }
+                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
                 }
-                return z;
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                return ztf.a(this, collection);
-            default:
-                return duf.a(this, collection);
+                textView2.setText(spannableStringBuilder2);
+                textView2.setVisibility(0);
+                layoutParams.topMargin = cn.M(10.0f);
+            } else {
+                layoutParams.topMargin = cn.M(21.0f);
+                textView2.setVisibility(8);
+            }
+        }
+        int M = cn.M(16.0f);
+        layoutParams.rightMargin = M;
+        layoutParams.leftMargin = M;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M2 = cn.M(16.0f);
+        layoutParams2.rightMargin = M2;
+        layoutParams2.leftMargin = M2;
+        this.c.setVisibility(8);
+        this.d = z2;
+        setWillNotDraw(!z2);
+        this.e = (byte) 16;
+    }
+
+    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        float f4 = 71.0f;
+        if (uo6.a0) {
+            f = 16.0f;
+        } else {
+            f = 71.0f;
+        }
+        layoutParams.leftMargin = cn.M(f);
+        if (uo6.a0) {
+            f2 = 71.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        layoutParams.rightMargin = cn.M(f2);
+        TextView textView2 = this.b;
+        if (strArr != null) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i2 = 0; i2 < strArr.length; i2++) {
+                if (i2 != 0) {
+                    spannableStringBuilder.append((CharSequence) " > ");
+                    Drawable mutate = getContext().getResources().getDrawable(2131232728).mutate();
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    f8c.x(this, mutate, d7c.t6, null, PorterDuff.Mode.MULTIPLY);
+                    spannableStringBuilder.setSpan(new bua(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
+                }
+                spannableStringBuilder.append((CharSequence) strArr[i2]);
+            }
+            textView2.setText(spannableStringBuilder);
+            textView2.setVisibility(0);
+            layoutParams.topMargin = cn.M(10.0f);
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+            if (uo6.a0) {
+                f3 = 16.0f;
+            } else {
+                f3 = 71.0f;
+            }
+            layoutParams2.leftMargin = cn.M(f3);
+            if (!uo6.a0) {
+                f4 = 16.0f;
+            }
+            layoutParams2.rightMargin = cn.M(f4);
+        } else {
+            layoutParams.topMargin = cn.M(21.0f);
+            textView2.setVisibility(8);
+        }
+        ImageView imageView = this.c;
+        if (i != 0) {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        this.e = (byte) 69;
+        this.d = z;
+        setWillNotDraw(!z);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (uo6.a0) {
+                M = 0.0f;
+            } else {
+                M = cn.M(this.e);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (uo6.a0) {
+                i = cn.M(this.e);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, d7c.h0);
         }
     }
 
     @Override
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                collection.getClass();
-                return super.retainAll(collection);
-            default:
-                collection.getClass();
-                return super.retainAll(collection);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(64.0f) + (this.d ? 1 : 0), 1073741824));
     }
 }

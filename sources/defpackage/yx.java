@@ -3,11 +3,11 @@ package defpackage;
 import android.text.TextUtils;
 import org.telegram.ui.l;
 import org.telegram.ui.m;
-public final class yx extends u01 {
+public final class yx extends t01 {
     @Override
     public final String b() {
-        hy0 hy0Var = this.b;
-        if (hy0Var != null && !TextUtils.isEmpty(hy0Var.getTitle())) {
+        gy0 gy0Var = this.b;
+        if (gy0Var != null && !TextUtils.isEmpty(gy0Var.getTitle())) {
             return this.b.getTitle();
         }
         return super.b();
@@ -19,9 +19,9 @@ public final class yx extends u01 {
             lVar.J();
             this.b = lVar.getWebView();
             this.d = lVar.getProxy();
-            hy0 hy0Var = this.b;
-            if (hy0Var != null) {
-                hy0Var.onPause();
+            gy0 gy0Var = this.b;
+            if (gy0Var != null) {
+                gy0Var.onPause();
                 this.E = this.b.getTitle();
                 this.F = this.b.getFavicon();
                 this.x = this.b.getUrl();

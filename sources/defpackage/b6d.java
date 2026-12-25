@@ -1,16 +1,19 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class b6d {
-    public final ViewGroup a;
-    public final a6d b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+import android.content.Context;
+public final class b6d extends l49 {
+    public final h6d c0;
 
-    public b6d(ViewGroup viewGroup, a6d a6dVar) {
-        this.a = viewGroup;
-        this.b = a6dVar;
+    public b6d(h6d h6dVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.c0 = h6dVar;
+    }
+
+    @Override
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        h6d h6dVar = this.c0;
+        h6dVar.c0.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], h6dVar.c0.getMeasuredWidth()};
     }
 }

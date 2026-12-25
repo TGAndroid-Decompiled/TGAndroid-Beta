@@ -1,30 +1,105 @@
 package defpackage;
-public final class sl9 extends na {
-    public final pm9 c;
 
-    public sl9(int i, pm9 pm9Var) {
-        super(i, false);
-        this.c = pm9Var;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public abstract class sl9 {
+    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, rc2 rc2Var, Paint.FontMetricsInt fontMetricsInt) {
+        TLRPC.Document document = tL_availableReaction.activate_animation;
+        long j = document.id;
+        co e = e(document, Long.valueOf(j), fontMetricsInt);
+        linkedHashMap.put(Long.valueOf(j), e);
+        arrayList.add(Long.valueOf(j));
+        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
+        spannableString.setSpan(e, 0, spannableString.length(), 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        if (rc2Var != null) {
+            rc2Var.w(Long.valueOf(j), false);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && sl9.class == obj.getClass()) {
-            sl9 sl9Var = (sl9) obj;
-            int i = this.a;
-            int i2 = sl9Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                pm9 pm9Var = this.c;
-                if (pm9Var != null && pm9Var.equals(sl9Var.c)) {
-                    return true;
+    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
+        if (storyViews != null) {
+            int i = 0;
+            boolean z = false;
+            while (i < storyViews.reactions.size()) {
+                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
+                if (reaction != null && d(reactionCount.reaction, reaction)) {
+                    int i2 = reactionCount.count - 1;
+                    reactionCount.count = i2;
+                    if (i2 <= 0) {
+                        storyViews.reactions.remove(i);
+                        i--;
+                        i++;
+                    }
                 }
-                return false;
-            } else if (i == i2) {
-                return true;
+                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
+                    reactionCount.count++;
+                    z = true;
+                }
+                i++;
+            }
+            if (!z) {
+                TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
+                tL_reactionCount.count = 1;
+                tL_reactionCount.reaction = reaction2;
+                storyViews.reactions.add(tL_reactionCount);
             }
         }
+    }
+
+    public static boolean c(TLRPC.Reaction reaction, pl9 pl9Var) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && pl9Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, pl9Var.f)) {
+            return true;
+        }
+        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+            long j = pl9Var.g;
+            if (j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j) {
+                return true;
+            }
+            return false;
+        }
         return false;
+    }
+
+    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
+            return true;
+        }
+        if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id) {
+            return true;
+        }
+        return false;
+    }
+
+    public static co e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
+        co coVar;
+        if (document != null) {
+            coVar = new co(document.id, 1.0f, fontMetricsInt);
+            coVar.document = document;
+        } else {
+            coVar = new co(l.longValue(), 1.0f, fontMetricsInt);
+        }
+        coVar.cacheType = rn.f();
+        return coVar;
+    }
+
+    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        e R = LaunchActivity.R();
+        if (R != null && tL_premium_boostsStatus != null) {
+            ph6 ph6Var = new ph6(21, yuc.w0, R.getResourceProvider(), R.getContext(), R);
+            ph6Var.L2 = i;
+            ph6Var.m1(tL_premium_boostsStatus, true);
+            ph6Var.o1(j);
+            ph6Var.K2 = new rl9(R, j);
+            ph6Var.show();
+        }
     }
 }

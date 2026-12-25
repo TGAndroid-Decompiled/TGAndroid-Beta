@@ -1,33 +1,35 @@
 package defpackage;
+public final class qd3 extends bzb implements o15 {
+    public dp9 a;
+    public byte b;
+    public Object c;
+    public final dp9 d;
+    public final rd3 e;
+    public final Object f;
+    public final boolean h;
 
-import java.io.File;
-public final class qd3 extends dc6 implements c15 {
-    public final byte b;
-    public final Object c;
-
-    public qd3(Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = obj;
+    public qd3(dp9 dp9Var, rd3 rd3Var, Object obj, boolean z, v13 v13Var) {
+        super(2, v13Var);
+        this.d = dp9Var;
+        this.e = rd3Var;
+        this.f = obj;
+        this.h = z;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        switch (this.b) {
-            case 0:
-                Throwable th = (Throwable) obj;
-                td3 td3Var = (td3) this.c;
-                if (th != null) {
-                    td3Var.h.h0(new qq4(th));
-                }
-                if (td3Var.j.b != sye.c) {
-                    ((yl4) td3Var.j.getValue()).close();
-                }
-                return nuc.a;
-            default:
-                File file = (File) obj;
-                file.getClass();
-                return new vw7(((v13) this.c).a, file);
-        }
+    public final v13 create(Object obj, v13 v13Var) {
+        qd3 qd3Var = new qd3(this.d, this.e, this.f, this.h, v13Var);
+        qd3Var.c = obj;
+        return qd3Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((qd3) create((hm4) obj, (v13) obj2)).invokeSuspend(etc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qd3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

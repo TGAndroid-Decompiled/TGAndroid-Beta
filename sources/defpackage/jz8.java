@@ -1,55 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class jz8 extends eg2 {
-    public final byte Ke;
-    public final int Le;
-    public final int Me;
+import android.view.View;
+import java.io.Serializable;
+public final class jz8 implements we, axc {
+    public final byte a;
+    public final kz8 b;
 
-    public jz8(Context context, int i, h8c h8cVar, int i2, int i3, byte b) {
-        super(context, i, false, null, h8cVar);
-        this.Ke = b;
-        this.Le = i2;
-        this.Me = i3;
+    public jz8(kz8 kz8Var, byte b) {
+        this.a = b;
+        this.b = kz8Var;
     }
 
     @Override
-    public final void k1(Canvas canvas) {
-        switch (this.Ke) {
-            case 0:
-                this.Y4 = 0;
-                this.Z4 = this.W4.size() - 1;
-                super.k1(canvas);
-                return;
-            default:
-                this.Y4 = 0;
-                this.Z4 = this.W4.size() - 1;
-                super.k1(canvas);
-                return;
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        if (((yrc) obj).d == 1) {
+            a4c a4cVar = (a4c) view;
+            boolean z = !a4cVar.e.h;
+            kz8 kz8Var = this.b;
+            kz8Var.n = z;
+            a4cVar.setChecked(z);
+            kz8Var.d.j3.O(true);
+            kz8Var.g0(true);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.Ke) {
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        kz8 kz8Var = this.b;
+        switch (b) {
             case 0:
-                setMeasuredDimension(this.Le, this.Me);
+                kz8Var.k0();
                 return;
             default:
-                setMeasuredDimension(this.Le, this.Me);
+                kz8Var.finishFragment();
                 return;
         }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        byte b = this.Ke;
-    }
-
-    private final void A4(boolean z) {
-    }
-
-    private final void z4(boolean z) {
     }
 }

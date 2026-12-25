@@ -1,97 +1,12 @@
 package defpackage;
 
-import java.util.Map;
-public final class a7b implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final z6b c;
+import android.view.ViewGroup;
+public abstract class a7b {
+    public boolean a;
 
-    public a7b(z6b z6bVar, Comparable comparable, Object obj) {
-        this.c = z6bVar;
-        this.a = comparable;
-        this.b = obj;
-    }
+    public abstract void a(ViewGroup viewGroup);
 
-    @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((a7b) obj).a);
-    }
+    public abstract void b(bg0 bg0Var, ViewGroup viewGroup);
 
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
-                } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
-        }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
-    }
+    public abstract void c(ViewGroup viewGroup);
 }

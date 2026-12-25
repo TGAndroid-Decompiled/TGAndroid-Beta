@@ -1,81 +1,477 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Message;
+import android.text.TextUtils;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JsPromptResult;
+import android.webkit.JsResult;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
+import android.widget.LinearLayout;
+import java.util.HashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class dy0 extends WebViewClient {
-    public final WebView a;
-    public final ey0 b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class dy0 extends WebChromeClient {
+    public ef a;
+    public final Context b;
+    public final boolean c;
+    public final long d;
+    public final gy0 e;
 
-    public dy0(ey0 ey0Var, WebView webView) {
-        this.b = ey0Var;
-        this.a = webView;
+    public dy0(gy0 gy0Var, Context context, boolean z, long j) {
+        this.e = gy0Var;
+        this.b = context;
+        this.c = z;
+        this.d = j;
     }
 
     @Override
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        h8c h8cVar;
-        Integer valueOf;
-        Boolean valueOf2;
-        int i = Build.VERSION.SDK_INT;
-        hy0 hy0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            if (renderProcessGoneDetail == null) {
-                valueOf = null;
-            } else {
-                valueOf = Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit());
-            }
-            sb.append(valueOf);
-            sb.append(" didCrash=");
-            if (renderProcessGoneDetail == null) {
-                valueOf2 = null;
-            } else {
-                valueOf2 = Boolean.valueOf(renderProcessGoneDetail.didCrash());
-            }
-            sb.append(valueOf2);
-            hy0Var.b(sb.toString());
+    public final Bitmap getDefaultVideoPoster() {
+        return Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888);
+    }
+
+    @Override
+    public final void onCloseWindow(WebView webView) {
+        ox0 ox0Var;
+        gy0 gy0Var = this.e;
+        gy0Var.b("onCloseWindow " + webView);
+        ly0 ly0Var = gy0Var.U;
+        if (ly0Var != null && (ox0Var = ly0Var.c) != null) {
+            ox0Var.z();
         } else {
-            hy0Var.b("newWebView.onRenderProcessGone");
+            Runnable runnable = gy0Var.b0;
+            if (runnable != null) {
+                runnable.run();
+                gy0Var.b0 = null;
+            }
         }
-        try {
-            if (!cn.O1(hy0Var.getContext())) {
+        super.onCloseWindow(webView);
+    }
+
+    @Override
+    public final boolean onCreateWindow(WebView webView, boolean z, boolean z2, Message message) {
+        e T;
+        String str = "onCreateWindow isDialog=" + z + " isUserGesture=" + z2 + " resultMsg=" + message;
+        gy0 gy0Var = this.e;
+        gy0Var.b(str);
+        String url = gy0Var.getUrl();
+        if (cq7.w1(yuc.w0).W2()) {
+            if (gy0Var.U == null || (T = LaunchActivity.T()) == null) {
+                return false;
+            }
+            if (T.getParentLayout() instanceof ActionBarLayout) {
+                T = ((ActionBarLayout) T.getParentLayout()).getSheetFragment();
+            }
+            o createArticleViewer = T.createArticleViewer(true);
+            if (createArticleViewer.y0 != null) {
+                int i = 0;
+                while (true) {
+                    m[] mVarArr = createArticleViewer.y0;
+                    if (i >= mVarArr.length) {
+                        break;
+                    }
+                    m mVar = mVarArr[i];
+                    if (mVar != null) {
+                        mVar.f.setOpener(gy0Var);
+                    }
+                    i++;
+                }
+            }
+            gy0 gy0Var2 = null;
+            createArticleViewer.L(null, null, null, null);
+            m mVar2 = createArticleViewer.y0[0];
+            if (mVar2 != null && mVar2.e()) {
+                if (createArticleViewer.y0[0].getWebView() == null) {
+                    createArticleViewer.y0[0].f.a();
+                }
+                gy0Var2 = createArticleViewer.y0[0].getWebView();
+            }
+            if (!TextUtils.isEmpty(url)) {
+                gy0Var2.H = url;
+            }
+            gy0Var.b("onCreateWindow: newWebView=" + gy0Var2);
+            if (gy0Var2 != null) {
+                ((WebView.WebViewTransport) message.obj).setWebView(gy0Var2);
+                message.sendToTarget();
                 return true;
             }
-            Context context = hy0Var.getContext();
-            my0 my0Var = hy0Var.U;
-            if (my0Var == null) {
-                h8cVar = null;
-            } else {
-                h8cVar = my0Var.e;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, h8cVar, context);
-            ef efVar = alertDialog$Builder.a;
-            efVar.V = xo6.M0(2131752027, null);
-            efVar.X = cn.R2(xo6.M0(2131752028, null), -1, 0, new qu0(this, (byte) 5), null);
-            alertDialog$Builder.j(xo6.M0(2131747393, null), null);
-            efVar.setOnDismissListener(new n1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            tk4.g(e, true);
+            createArticleViewer.l(true, true);
             return false;
+        }
+        WebView webView2 = new WebView(webView.getContext());
+        webView2.setWebViewClient(new cy0(this, webView2));
+        ((WebView.WebViewTransport) message.obj).setWebView(webView2);
+        message.sendToTarget();
+        return true;
+    }
+
+    @Override
+    public final void onGeolocationPermissionsHidePrompt() {
+        ef efVar = this.a;
+        gy0 gy0Var = this.e;
+        if (efVar != null) {
+            gy0Var.b("onGeolocationPermissionsHidePrompt: dialog.dismiss");
+            this.a.dismiss();
+            this.a = null;
+            return;
+        }
+        gy0Var.b("onGeolocationPermissionsHidePrompt: no dialog");
+    }
+
+    @Override
+    public final void onGeolocationPermissionsShowPrompt(String str, GeolocationPermissions.Callback callback) {
+        String L0;
+        int i;
+        int i2;
+        gy0 gy0Var = this.e;
+        ly0 ly0Var = gy0Var.U;
+        if (ly0Var != null && ly0Var.d0 != null) {
+            gy0Var.b("onGeolocationPermissionsShowPrompt " + str);
+            boolean z = this.c;
+            if (z) {
+                L0 = lvc.r(gy0Var.U.b0);
+            } else {
+                L0 = cn.L0(gy0Var.getUrl(), false);
+            }
+            ly0 ly0Var2 = gy0Var.U;
+            Activity activity = ly0Var2.d0;
+            z6c z6cVar = ly0Var2.e;
+            String[] strArr = {"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"};
+            if (z) {
+                i = 2131752846;
+            } else {
+                i = 2131742252;
+            }
+            String a0 = uo6.a0(null, null, i, L0);
+            if (z) {
+                i2 = 2131752845;
+            } else {
+                i2 = 2131742251;
+            }
+            ef W = el.W(activity, z6cVar, strArr, 2131624140, a0, uo6.a0(null, null, i2, L0), new xx0(this, callback, str, (byte) 0));
+            this.a = W;
+            W.show();
+            return;
+        }
+        gy0Var.b("onGeolocationPermissionsShowPrompt: no container");
+        callback.invoke(str, false, false);
+    }
+
+    @Override
+    public final boolean onJsAlert(WebView webView, String str, String str2, JsResult jsResult) {
+        z6c z6cVar;
+        String a0;
+        boolean[] zArr = {false};
+        ly0 ly0Var = this.e.U;
+        if (ly0Var == null) {
+            z6cVar = null;
+        } else {
+            z6cVar = ly0Var.e;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z6cVar, this.b);
+        if (this.c) {
+            a0 = im3.k(yuc.w0, this.d);
+        } else {
+            a0 = uo6.a0(null, null, 2131742248, str);
+        }
+        ef efVar = alertDialog$Builder.a;
+        efVar.V = a0;
+        efVar.X = str2;
+        alertDialog$Builder.j(uo6.M0(2131747396, null), new zx0(zArr, jsResult, (byte) 2));
+        efVar.setOnDismissListener(new ay0(zArr, jsResult, (byte) 1));
+        alertDialog$Builder.o();
+        return true;
+    }
+
+    @Override
+    public final boolean onJsConfirm(WebView webView, String str, String str2, JsResult jsResult) {
+        z6c z6cVar;
+        String a0;
+        boolean[] zArr = {false};
+        ly0 ly0Var = this.e.U;
+        if (ly0Var == null) {
+            z6cVar = null;
+        } else {
+            z6cVar = ly0Var.e;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z6cVar, this.b);
+        if (this.c) {
+            a0 = im3.k(yuc.w0, this.d);
+        } else {
+            a0 = uo6.a0(null, null, 2131742248, str);
+        }
+        ef efVar = alertDialog$Builder.a;
+        efVar.V = a0;
+        efVar.X = str2;
+        alertDialog$Builder.g(uo6.M0(2131752532, null), new zx0(zArr, jsResult, (byte) 0));
+        alertDialog$Builder.j(uo6.M0(2131747396, null), new zx0(zArr, jsResult, (byte) 1));
+        efVar.setOnDismissListener(new ay0(zArr, jsResult, (byte) 0));
+        alertDialog$Builder.o();
+        return true;
+    }
+
+    @Override
+    public final boolean onJsPrompt(WebView webView, String str, String str2, String str3, JsPromptResult jsPromptResult) {
+        z6c z6cVar;
+        String a0;
+        ly0 ly0Var = this.e.U;
+        if (ly0Var == null) {
+            z6cVar = null;
+        } else {
+            z6cVar = ly0Var.e;
+        }
+        boolean[] zArr = {false};
+        Context context = this.b;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z6cVar, context);
+        if (this.c) {
+            a0 = im3.k(yuc.w0, this.d);
+        } else {
+            a0 = uo6.a0(null, null, 2131742248, str);
+        }
+        ef efVar = alertDialog$Builder.a;
+        efVar.V = a0;
+        efVar.X = str2;
+        r04 r04Var = new r04(context, z6cVar);
+        r04Var.v0 = true;
+        r04Var.setTextSize(1, 18.0f);
+        f8c.X(r04Var, d7c.d5, z6cVar);
+        f8c.l(r04Var, 34, d7c.Gi, z6cVar);
+        r04Var.setFocusable(true);
+        r04Var.setInputType(147457);
+        f8c.F(r04Var, d7c.e6, d7c.f6, d7c.j7, z6cVar);
+        r04Var.setImeOptions(6);
+        r04Var.setBackgroundDrawable(null);
+        r04Var.setPadding(0, cn.M(6.0f), 0, cn.M(6.0f));
+        r04Var.setText(str3);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.addView(r04Var, eff.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        alertDialog$Builder.b();
+        alertDialog$Builder.n(linearLayout);
+        efVar.a = cn.M(292.0f);
+        alertDialog$Builder.g(uo6.M0(2131752532, null), new n(zArr, jsPromptResult, (byte) 26));
+        alertDialog$Builder.j(uo6.M0(2131747396, null), new eg(zArr, (Object) jsPromptResult, (Object) r04Var, (byte) 6));
+        alertDialog$Builder.i(new ch(zArr, jsPromptResult, (byte) 8));
+        efVar.S = new yx0(r04Var, (byte) 0);
+        r04Var.setOnEditorActionListener(new by0(zArr, jsPromptResult, r04Var, alertDialog$Builder.o()));
+        cn.g3(new pu0(r04Var, (byte) 4));
+        return true;
+    }
+
+    @Override
+    public final void onPermissionRequest(PermissionRequest permissionRequest) {
+        String L0;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        ef efVar = this.a;
+        if (efVar != null) {
+            efVar.dismiss();
+            this.a = null;
+        }
+        gy0 gy0Var = this.e;
+        if (gy0Var.U == null) {
+            gy0Var.b("onPermissionRequest: no container");
+            permissionRequest.deny();
+            return;
+        }
+        gy0Var.b("onPermissionRequest " + permissionRequest);
+        boolean z = this.c;
+        if (z) {
+            L0 = lvc.r(gy0Var.U.b0);
+        } else {
+            L0 = cn.L0(gy0Var.getUrl(), false);
+        }
+        String[] resources = permissionRequest.getResources();
+        if (resources.length == 1) {
+            String str = resources[0];
+            ly0 ly0Var = gy0Var.U;
+            if (ly0Var.d0 == null) {
+                permissionRequest.deny();
+            } else if (ly0Var.T0 != null) {
+                permissionRequest.grant(resources);
+            } else {
+                str.getClass();
+                if (!str.equals("android.webkit.resource.VIDEO_CAPTURE")) {
+                    if (str.equals("android.webkit.resource.AUDIO_CAPTURE")) {
+                        ly0 ly0Var2 = gy0Var.U;
+                        Activity activity = ly0Var2.d0;
+                        z6c z6cVar = ly0Var2.e;
+                        String[] strArr = {"android.permission.RECORD_AUDIO"};
+                        if (z) {
+                            i5 = 2131752844;
+                        } else {
+                            i5 = 2131742250;
+                        }
+                        String a0 = uo6.a0(null, null, i5, L0);
+                        if (z) {
+                            i6 = 2131752843;
+                        } else {
+                            i6 = 2131742249;
+                        }
+                        ef W = el.W(activity, z6cVar, strArr, 2131624141, a0, uo6.a0(null, null, i6, L0), new vx0(this, permissionRequest, str, (byte) 0));
+                        this.a = W;
+                        W.show();
+                        return;
+                    }
+                    return;
+                }
+                ly0 ly0Var3 = gy0Var.U;
+                Activity activity2 = ly0Var3.d0;
+                z6c z6cVar2 = ly0Var3.e;
+                String[] strArr2 = {"android.permission.CAMERA"};
+                if (z) {
+                    i3 = 2131752849;
+                } else {
+                    i3 = 2131742254;
+                }
+                String a02 = uo6.a0(null, null, i3, L0);
+                if (z) {
+                    i4 = 2131752848;
+                } else {
+                    i4 = 2131742253;
+                }
+                ef W2 = el.W(activity2, z6cVar2, strArr2, 2131624137, a02, uo6.a0(null, null, i4, L0), new vx0(this, permissionRequest, str, (byte) 1));
+                this.a = W2;
+                W2.show();
+            }
+        } else if (resources.length == 2) {
+            if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[0]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[0])) {
+                if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[1]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[1])) {
+                    ly0 ly0Var4 = gy0Var.U;
+                    Activity activity3 = ly0Var4.d0;
+                    z6c z6cVar3 = ly0Var4.e;
+                    String[] strArr3 = {"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
+                    if (z) {
+                        i = 2131752851;
+                    } else {
+                        i = 2131742256;
+                    }
+                    String a03 = uo6.a0(null, null, i, L0);
+                    if (z) {
+                        i2 = 2131752850;
+                    } else {
+                        i2 = 2131742255;
+                    }
+                    ef W3 = el.W(activity3, z6cVar3, strArr3, 2131624137, a03, uo6.a0(null, null, i2, L0), new wx0(this, permissionRequest, resources, (byte) 0));
+                    this.a = W3;
+                    W3.show();
+                }
+            }
         }
     }
 
     @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        my0 my0Var = this.b.e.U;
-        if (my0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = my0.U0;
-            my0Var.E(parse, null, !my0Var.s0, false, false);
-            this.a.destroy();
+    public final void onPermissionRequestCanceled(PermissionRequest permissionRequest) {
+        ef efVar = this.a;
+        gy0 gy0Var = this.e;
+        if (efVar != null) {
+            gy0Var.b("onPermissionRequestCanceled: dialog.dismiss");
+            this.a.dismiss();
+            this.a = null;
+            return;
         }
+        gy0Var.b("onPermissionRequestCanceled: no dialog");
+    }
+
+    @Override
+    public final void onProgressChanged(WebView webView, int i) {
+        gy0 gy0Var = this.e;
+        ly0 ly0Var = gy0Var.U;
+        if (ly0Var != null && ly0Var.x != null) {
+            gy0Var.b("onProgressChanged " + i + "%");
+            gy0Var.U.x.accept(Float.valueOf(((float) i) / 100.0f));
+            return;
+        }
+        gy0Var.b("onProgressChanged " + i + "%: no container");
+    }
+
+    @Override
+    public final void onReceivedIcon(WebView webView, Bitmap bitmap) {
+        String str;
+        gy0 gy0Var = this.e;
+        HashMap hashMap = gy0Var.T;
+        if (bitmap == null) {
+            str = "null";
+        } else {
+            str = bitmap.getWidth() + "x" + bitmap.getHeight();
+        }
+        gy0Var.b("onReceivedIcon favicon=".concat(str));
+        if (bitmap != null && (!TextUtils.equals(gy0Var.getUrl(), gy0Var.P) || gy0Var.S == null || bitmap.getWidth() > gy0Var.S.getWidth())) {
+            gy0Var.S = bitmap;
+            gy0Var.P = gy0Var.getUrl();
+            gy0Var.Q = true;
+            gy0Var.e();
+        }
+        Bitmap bitmap2 = (Bitmap) hashMap.get(gy0Var.getUrl());
+        if (bitmap != null && (bitmap2 == null || bitmap2.getWidth() < bitmap.getWidth())) {
+            hashMap.put(gy0Var.getUrl(), bitmap);
+        }
+        super.onReceivedIcon(webView, bitmap);
+    }
+
+    @Override
+    public final void onReceivedTitle(WebView webView, String str) {
+        gy0 gy0Var = this.e;
+        gy0Var.b("onReceivedTitle title=" + str);
+        if (!gy0Var.h) {
+            gy0Var.N = true;
+            gy0Var.O = str;
+        }
+        ly0 ly0Var = gy0Var.U;
+        if (ly0Var != null) {
+            ly0Var.F();
+        }
+        super.onReceivedTitle(webView, str);
+    }
+
+    @Override
+    public final void onReceivedTouchIconUrl(WebView webView, String str, boolean z) {
+        this.e.b("onReceivedTouchIconUrl url=" + str + " precomposed=" + z);
+        super.onReceivedTouchIconUrl(webView, str, z);
+    }
+
+    @Override
+    public final boolean onShowFileChooser(WebView webView, ValueCallback valueCallback, WebChromeClient.FileChooserParams fileChooserParams) {
+        gy0 gy0Var = this.e;
+        Activity X = cn.X(gy0Var.getContext());
+        boolean z = false;
+        if (X == null) {
+            gy0Var.b("onShowFileChooser: no activity, false");
+            return false;
+        }
+        ly0 ly0Var = gy0Var.U;
+        if (ly0Var == null) {
+            gy0Var.b("onShowFileChooser: no container, false");
+            return false;
+        }
+        ValueCallback valueCallback2 = ly0Var.y;
+        if (valueCallback2 != null) {
+            valueCallback2.onReceiveValue(null);
+        }
+        gy0Var.U.y = valueCallback;
+        if (fileChooserParams.getMode() == 1) {
+            z = true;
+        }
+        Intent createIntent = fileChooserParams.createIntent();
+        if (z) {
+            createIntent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+        }
+        X.startActivityForResult(createIntent, 3000);
+        gy0Var.b("onShowFileChooser: true");
         return true;
     }
 }

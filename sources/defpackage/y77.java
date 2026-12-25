@@ -1,21 +1,75 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class y77 implements Comparator {
-    public static final y77 b = new y77((byte) 0);
-    public static final y77 c = new y77((byte) 1);
-    public static final y77 d = new y77((byte) 2);
-    public static final y77 e = new y77((byte) 3);
-    public static final y77 f = new y77((byte) 12);
-    public static final y77 h = new y77((byte) 13);
-    public final byte a;
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class y77 {
+    public final Bundle a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public y77(byte b2) {
-        this.a = b2;
+    public y77(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        if (str != null) {
+            bundle.putString("id", str);
+            if (str2 != null) {
+                bundle.putString("name", str2);
+                return;
+            } else {
+                pod.j("name must not be null");
+                throw null;
+            }
+        }
+        pod.j("id must not be null");
+        throw null;
     }
 
-    @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y77.compare(java.lang.Object, java.lang.Object):int");
+    public final void a(ArrayList arrayList) {
+        if (arrayList != null) {
+            if (!arrayList.isEmpty()) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    IntentFilter intentFilter = (IntentFilter) obj;
+                    if (intentFilter != null) {
+                        ArrayList arrayList2 = this.c;
+                        if (!arrayList2.contains(intentFilter)) {
+                            arrayList2.add(intentFilter);
+                        }
+                    }
+                }
+                return;
+            }
+            return;
+        }
+        to6.k("filters must not be null");
+    }
+
+    public final z77 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new z77(bundle);
+    }
+
+    public y77(z77 z77Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(z77Var.a);
+        this.b = z77Var.c();
+        this.c = z77Var.b();
+        this.d = z77Var.a();
     }
 }

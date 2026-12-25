@@ -1,113 +1,36 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
-public final class sod implements ServiceConnection, IBinder.DeathRecipient {
-    public final x H;
+import android.view.animation.Interpolator;
+public abstract class sod {
     public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile vx5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final rod y = new rod(this, (byte) 0);
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public sod(x xVar, int i, boolean z, boolean z2) {
-        this.H = xVar;
+    public sod(int i, Interpolator interpolator, long j) {
         this.a = i;
-        this.b = z;
-        this.c = z2;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override
-    public final void binderDied() {
-        this.H.r(this, "died");
+    public long a() {
+        return this.d;
     }
 
-    @Override
-    public final void onBindingDied(ComponentName componentName) {
-        this.H.r(this, "died");
-    }
-
-    @Override
-    public final void onNullBinding(ComponentName componentName) {
-        this.H.r(this, "no binding");
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        vx5 vx5Var;
-        String str;
-        synchronized (this.H.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface != null && (queryLocalInterface instanceof vx5)) {
-                    vx5Var = (vx5) queryLocalInterface;
-                } else {
-                    ?? obj = new Object();
-                    obj.a = iBinder;
-                    vx5Var = obj;
-                }
-                try {
-                    try {
-                        vx5Var.v(o.b());
-                        this.d = vx5Var;
-                        if (g41.a) {
-                            StringBuilder sb = new StringBuilder("process ");
-                            sb.append(this.a);
-                            sb.append(" up in ");
-                            sb.append(SystemClock.uptimeMillis() - this.x);
-                            sb.append(" ms");
-                            if (this.b) {
-                                str = " (app zygote)";
-                            } else {
-                                str = "";
-                            }
-                            sb.append(str);
-                            Log.d("WidgetEngine", sb.toString());
-                        }
-                        if (this.r) {
-                            try {
-                                vx5Var.L();
-                            } catch (RemoteException unused) {
-                            }
-                        }
-                        this.H.a.notifyAll();
-                    } catch (RuntimeException e) {
-                        String message = e.getMessage();
-                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
-                            this.H.t("Widget engine: libtwidget did not load", message);
-                        }
-                        this.H.p(this);
-                    }
-                } catch (RemoteException unused2) {
-                }
-            } catch (RemoteException unused3) {
-            }
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
         }
+        return f;
     }
 
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.H.r(this, "died");
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

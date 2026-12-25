@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class fm implements lz3 {
+public final class fm implements jz3 {
     public final byte a = 0;
     public final float b;
     public final Object c;
@@ -14,7 +14,7 @@ public final class fm implements lz3 {
     }
 
     @Override
-    public final void a(g9b g9bVar, boolean z, float f, float f2) {
+    public final void a(h8b h8bVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -31,16 +31,16 @@ public final class fm implements lz3 {
                 view.setTag(2131296666, null);
                 return;
             default:
-                q35 q35Var = (q35) obj2;
-                n35 n35Var = (n35) obj;
-                p35 p35Var = q35Var.k1;
+                o35 o35Var = (o35) obj2;
+                l35 l35Var = (l35) obj;
+                n35 n35Var = o35Var.k1;
                 if (!z) {
-                    p35Var.setTranslationY(f3);
-                    p35Var.O = false;
-                    q35Var.m1 = null;
-                    q35Var.n1 = null;
-                    if (n35Var != null) {
-                        n35Var.run();
+                    n35Var.setTranslationY(f3);
+                    n35Var.O = false;
+                    o35Var.m1 = null;
+                    o35Var.n1 = null;
+                    if (l35Var != null) {
+                        l35Var.run();
                         return;
                     }
                     return;
@@ -49,9 +49,9 @@ public final class fm implements lz3 {
         }
     }
 
-    public fm(q35 q35Var, float f, n35 n35Var) {
-        this.c = q35Var;
+    public fm(o35 o35Var, float f, l35 l35Var) {
+        this.c = o35Var;
         this.b = f;
-        this.d = n35Var;
+        this.d = l35Var;
     }
 }

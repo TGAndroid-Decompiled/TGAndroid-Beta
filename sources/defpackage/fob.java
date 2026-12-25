@@ -1,10 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public interface fob {
-    boolean b();
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
+public final class fob extends TL_stories.StoryItem {
+    public final hob a;
 
-    boolean d();
-
-    void e(TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, boolean z2, int i, int i2);
+    public fob(hob hobVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
+        this.a = hobVar;
+        this.dialogId = j;
+        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
+        this.media = messageMedia;
+        TLRPC.Document document = messageMedia.document;
+        if (document != null) {
+            document.date = botpreviewmedia.date;
+            return;
+        }
+        TLRPC.Photo photo = messageMedia.photo;
+        if (photo != null) {
+            photo.date = botpreviewmedia.date;
+        }
+    }
 }

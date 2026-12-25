@@ -1,59 +1,151 @@
 package defpackage;
-public final class kx4 {
-    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
-    public final tb4 a;
-    public final byte b;
+
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
+public final class kx4 extends Drawable {
+    public static jzb j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final jzb a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
+
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
+    }
 
     public kx4(int i) {
-        int i2 = (i >> 3) & 3;
-        if (i2 >= 0 && i2 < 4) {
-            this.a = tb4.e[i2];
-            this.b = (byte) (i & 7);
+        jzb jzbVar = j;
+        if (jzbVar == null) {
+            jzbVar = kzb.g(2131624306, -1);
+            j = jzbVar;
+        }
+        jzb clone = jzbVar.clone();
+        SparseArray sparseArray = clone.q;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(cn.M(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
+    }
+
+    public static int a(int i, int i2) {
+        int abs = Math.abs(Color.red(i) - Color.red(i2));
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + abs;
+    }
+
+    public final void b(int i) {
+        int[] iArr;
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
             return;
         }
-        qf8.d();
-        throw null;
-    }
-
-    public static kx4 a(int i, int i2) {
-        int bitCount;
-        int i3 = Integer.MAX_VALUE;
-        int i4 = 0;
-        for (int i5 = 0; i5 < 32; i5++) {
-            int[] iArr = c[i5];
-            int i6 = iArr[0];
-            if (i6 != i && i6 != i2) {
-                int bitCount2 = Integer.bitCount(i ^ i6);
-                if (bitCount2 < i3) {
-                    i4 = iArr[1];
-                    i3 = bitCount2;
-                }
-                if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
-                    i4 = iArr[1];
-                    i3 = bitCount;
-                }
-            } else {
-                return new kx4(iArr[1]);
+        this.i = i;
+        int[] iArr2 = k;
+        int a = a(iArr2[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr2[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
             }
         }
-        if (i3 <= 3) {
-            return new kx4(i4);
+        int[] iArr3 = (int[]) l.get(iArr2[this.e]);
+        if (d7c.I.o()) {
+            iArr = new int[]{mr2.f(0.2f, iArr3[0], -1), mr2.f(0.2f, iArr3[1], -1)};
+        } else {
+            iArr = iArr3;
         }
-        return null;
+        this.h = iArr;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.q.put(0, paint);
+        this.g.setColor(mr2.f(0.1f, iArr[1], -1));
+        this.f.setColor(mr2.f(0.1f, iArr[0], -16777216));
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kx4)) {
-            return false;
-        }
-        kx4 kx4Var = (kx4) obj;
-        if (this.a != kx4Var.a || this.b != kx4Var.b) {
-            return false;
-        }
-        return true;
+    @Override
+    public final void draw(Canvas canvas) {
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
+        Rect bounds = getBounds();
+        jzb jzbVar = this.a;
+        jzbVar.setBounds(bounds);
+        jzbVar.draw(canvas);
     }
 
-    public final int hashCode() {
-        return (this.a.ordinal() << 3) | this.b;
+    @Override
+    public final int getIntrinsicHeight() {
+        return cn.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return cn.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((View) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

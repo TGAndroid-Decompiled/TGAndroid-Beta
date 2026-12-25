@@ -1,92 +1,72 @@
 package defpackage;
+public final class fi2 implements Runnable {
+    public final byte a;
+    public final hi2 b;
 
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public abstract class fi2 extends LinearLayout {
-    public bm9 a;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public FrameLayout c;
-    public int d;
-    public float e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
-
-    public final void a() {
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY(this.h + this.n + this.r);
-        }
-    }
-
-    public final void b() {
-        float f = (1.0f - this.f) * this.e;
-        this.b.setTranslationX(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationX(f);
-        }
+    public fi2(hi2 hi2Var, byte b) {
+        this.a = b;
+        this.b = hi2Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onMeasure(int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fi2.onMeasure(int, int):void");
-    }
-
-    public void setExpandSize(float f) {
-        this.b.setTranslationY(f);
-        this.n = f;
-        a();
-    }
-
-    public void setMaxHeight(int i) {
-        this.d = i;
-    }
-
-    public void setPopupAlpha(float f) {
-        this.b.setAlpha(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-        }
-    }
-
-    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new lb2(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-            h09 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
-            swipeBack.y.add(new ei2(this, (byte) 0));
-        }
-    }
-
-    public void setReactionsLayout(bm9 bm9Var) {
-        this.a = bm9Var;
-        if (bm9Var != null) {
-            bm9Var.setChatScrimView(this);
-        }
-    }
-
-    public void setReactionsTransitionProgress(float f) {
-        this.b.setReactionsTransitionProgress(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-            float f2 = (f * 0.5f) + 0.5f;
-            FrameLayout frameLayout2 = this.c;
-            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
-            this.c.setPivotY(0.0f);
-            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
-            a();
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
+    public final void run() {
+        boolean z;
+        int i;
+        byte b;
+        byte b2 = this.a;
+        hi2 hi2Var = this.b;
+        switch (b2) {
+            case 0:
+                hi2Var.c(true);
+                return;
+            default:
+                hi2Var.e = hi2Var.b();
+                byte b3 = hi2Var.f;
+                byte b4 = hi2Var.h;
+                wx1 wx1Var = hi2Var.a;
+                if (hi2Var.b == null) {
+                    if (wx1Var.getUserConfig().e() == wx1Var.a()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        i = 3;
+                    } else {
+                        i = 0;
+                    }
+                    ?? bl9Var = new bl9(i, wx1Var.getCurrentAccount(), wx1Var.getResourceProvider(), hi2Var.getContext(), hi2Var.a);
+                    bl9Var.q1 = 1.0f;
+                    bl9Var.setWillNotDraw(false);
+                    hi2Var.b = bl9Var;
+                    int M = cn.M(4.0f);
+                    if (uo6.a0) {
+                        b = 0;
+                    } else {
+                        b = b4;
+                    }
+                    int i2 = M + b;
+                    int M2 = cn.M(4.0f);
+                    int M3 = cn.M(4.0f);
+                    if (!uo6.a0) {
+                        b4 = 0;
+                    }
+                    bl9Var.setPadding(i2, M2, M3 + b4, cn.M(b3));
+                    hi2Var.b.setDelegate(new bw6(hi2Var));
+                    hi2Var.b.setClipChildren(false);
+                    hi2Var.b.setClipToPadding(false);
+                    hi2Var.addView(hi2Var.b, eff.e(-2, b3 + 70, 5));
+                }
+                hi2Var.c(false);
+                if (hi2Var.b.isEnabled()) {
+                    hi2Var.y = true;
+                    hi2Var.b.m(hi2Var.e, wx1Var.x8, true);
+                    hi2Var.b.p(false);
+                    return;
+                }
+                hi2Var.y = false;
+                hi2Var.b.setTransitionProgress(1.0f);
+                return;
         }
     }
 }

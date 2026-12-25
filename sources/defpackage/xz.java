@@ -15,7 +15,7 @@ public final class xz extends MediaCodec.Callback {
     public long l;
     public boolean m;
     public IllegalStateException n;
-    public oo4 o;
+    public mo4 o;
     public final Object a = new Object();
     public final rp d = new rp((byte) 1);
     public final rp e = new rp((byte) 1);
@@ -79,19 +79,19 @@ public final class xz extends MediaCodec.Callback {
 
     @Override
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        ee4 ee4Var;
+        ce4 ce4Var;
         synchronized (this.a) {
             this.d.a(i);
-            oo4 oo4Var = this.o;
-            if (oo4Var != null && (ee4Var = ((r07) oo4Var.b).b0) != null) {
-                ee4Var.a();
+            mo4 mo4Var = this.o;
+            if (mo4Var != null && (ce4Var = ((c07) mo4Var.b).b0) != null) {
+                ce4Var.a();
             }
         }
     }
 
     @Override
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        ee4 ee4Var;
+        ce4 ce4Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -101,9 +101,9 @@ public final class xz extends MediaCodec.Callback {
             }
             this.e.a(i);
             this.f.add(bufferInfo);
-            oo4 oo4Var = this.o;
-            if (oo4Var != null && (ee4Var = ((r07) oo4Var.b).b0) != null) {
-                ee4Var.a();
+            mo4 mo4Var = this.o;
+            if (mo4Var != null && (ce4Var = ((c07) mo4Var.b).b0) != null) {
+                ce4Var.a();
             }
         }
     }

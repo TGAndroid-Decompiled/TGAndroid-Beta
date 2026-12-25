@@ -21,7 +21,7 @@ public class MediaStreamTrack {
                     return mediaType;
                 }
             }
-            wo6.j(dg9.m(i, "Unknown native media type: "));
+            to6.k(bxb.i(i, "Unknown native media type: "));
             return null;
         }
 
@@ -55,7 +55,7 @@ public class MediaStreamTrack {
         if (j != 0) {
             this.lifecycleLock = new NativeLifecycleLock("MediaStreamTrack", j);
         } else {
-            wo6.j("nativeTrack may not be null");
+            to6.k("nativeTrack may not be null");
             throw null;
         }
     }
@@ -95,11 +95,11 @@ public class MediaStreamTrack {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new hv3((byte) 5));
+        this.lifecycleLock.dispose(new fv3((byte) 5));
     }
 
     public boolean enabled() {
-        return ((Boolean) this.lifecycleLock.call(new oc7((byte) 22))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new zb7((byte) 22))).booleanValue();
     }
 
     public long getNativeMediaStreamTrack() {
@@ -107,18 +107,18 @@ public class MediaStreamTrack {
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new oc7((byte) 25));
+        return (String) this.lifecycleLock.call(new zb7((byte) 25));
     }
 
     public String kind() {
-        return (String) this.lifecycleLock.call(new oc7((byte) 24));
+        return (String) this.lifecycleLock.call(new zb7((byte) 24));
     }
 
     public boolean setEnabled(boolean z) {
-        return ((Boolean) this.lifecycleLock.call(new rd4((byte) 6, z))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new pd4((byte) 6, z))).booleanValue();
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new oc7((byte) 23));
+        return (State) this.lifecycleLock.call(new zb7((byte) 23));
     }
 }

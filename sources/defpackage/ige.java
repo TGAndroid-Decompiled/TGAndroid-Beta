@@ -1,69 +1,17 @@
 package defpackage;
+public final class ige implements k68 {
+    public static final ige a = new Object();
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class ige extends yb5 {
-    public final f5b F;
-    public final f5b G;
-    public final f5b H;
-
-    public ige(am4 am4Var, ec5 ec5Var, fc5 fc5Var, Context context, Looper looper) {
-        super(23, am4Var, ec5Var, fc5Var, context, looper);
-        this.F = new f5b(0);
-        this.G = new f5b(0);
-        this.H = new f5b(0);
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        if (queryLocalInterface instanceof mvf) {
-            return (mvf) queryLocalInterface;
-        }
-        return new yrd(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
-    }
-
-    @Override
-    public final pg4[] f() {
-        return rde.a;
-    }
-
-    @Override
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
-        }
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        throw new ClassCastException();
     }
 }

@@ -1,45 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class z6c implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final a7c b;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public interface z6c {
+    boolean a();
 
-    public z6c(a7c a7cVar, byte b) {
-        this.a = b;
-        this.b = a7cVar;
-    }
+    ColorFilter b();
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        a7c a7cVar = this.b;
-        switch (b) {
-            case 0:
-                a7cVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a7cVar.invalidate();
-                return;
-            case 1:
-                a7cVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a7cVar.invalidate();
-                return;
-            case 2:
-                a7cVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a7cVar.invalidate();
-                return;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a7cVar.s = floatValue;
-                a7cVar.x = (int) ((a7cVar.h * floatValue) + 0.0f);
-                a7cVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a7cVar.w = floatValue2;
-                int i = a7cVar.r;
-                a7cVar.y = i + ((int) Math.ceil((a7cVar.n - i) * floatValue2));
-                a7cVar.invalidate();
-                return;
-        }
-    }
+    Paint c(String str);
+
+    mqa d();
+
+    boolean e();
+
+    int f(int i);
+
+    boolean g();
+
+    Drawable getDrawable(String str);
+
+    int h(int i);
+
+    void i(int i, int i2);
+
+    int j(int i);
 }

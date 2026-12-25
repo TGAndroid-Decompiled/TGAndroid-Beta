@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-public final class k50 extends to9 {
+public final class k50 extends tn9 {
     public final byte c;
     public final Context d;
 
@@ -13,15 +13,15 @@ public final class k50 extends to9 {
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
+    public final boolean D(vo9 vo9Var) {
         switch (this.c) {
             case 0:
-                if (vp9Var.b() != 1) {
+                if (vo9Var.b() != 1) {
                     return false;
                 }
                 return true;
             default:
-                int b = vp9Var.b();
+                int b = vo9Var.b();
                 if (b != 1 && b != 2 && b != 3 && b != 4 && b != 7) {
                     return false;
                 }
@@ -65,115 +65,115 @@ public final class k50 extends to9 {
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
+    public final void t(vo9 vo9Var, int i) {
         int i2;
         String M0;
         String M02;
         String M03;
         switch (this.c) {
             case 0:
-                int i3 = vp9Var.f;
-                View view = vp9Var.a;
+                int i3 = vo9Var.f;
+                View view = vo9Var.a;
                 if (i3 == 0) {
-                    ((xr5) view).setText(xo6.M0(2131753877, null));
+                    ((tr5) view).setText(uo6.M0(2131753877, null));
                     return;
                 } else if (i3 == 1) {
-                    b7c b7cVar = (b7c) view;
-                    String M04 = xo6.M0(2131753875, null);
-                    if (((w50) s5e.a.a()) == w50.b) {
+                    u5c u5cVar = (u5c) view;
+                    String M04 = uo6.M0(2131753875, null);
+                    if (((w50) n4e.a.a()) == w50.b) {
                         i2 = 2131753873;
                     } else {
                         i2 = 2131753874;
                     }
-                    b7cVar.c(M04, xo6.M0(i2, null), false, false);
+                    u5cVar.c(M04, uo6.M0(i2, null), false, false);
                     return;
                 } else {
-                    ((s5c) view).setText(xo6.M0(2131753876, null));
+                    ((m4c) view).setText(uo6.M0(2131753876, null));
                     return;
                 }
             default:
-                int i4 = vp9Var.f;
-                View view2 = vp9Var.a;
+                int i4 = vo9Var.f;
+                View view2 = vo9Var.a;
                 if (i4 == 0) {
-                    xr5 xr5Var = (xr5) view2;
+                    tr5 tr5Var = (tr5) view2;
                     if (i == 0) {
-                        M03 = xo6.M0(2131745546, null);
+                        M03 = uo6.M0(2131745549, null);
                     } else {
-                        M03 = xo6.M0(2131745550, null);
+                        M03 = uo6.M0(2131745553, null);
                     }
-                    xr5Var.setText(M03);
+                    tr5Var.setText(M03);
                     return;
                 } else if (i4 == 1) {
-                    ((g5c) view2).f(xo6.M0(2131745549, null), s5e.f.a(), false);
+                    ((a4c) view2).f(uo6.M0(2131745552, null), n4e.f.a(), false);
                     return;
                 } else if (i4 == 2) {
-                    b7c b7cVar2 = (b7c) view2;
+                    u5c u5cVar2 = (u5c) view2;
                     if (i == 1) {
-                        b7cVar2.c(xo6.M0(2131745544, null), xyb.i(new StringBuilder(), ((d7a) s5e.b.a()).a, "p"), false, true);
+                        u5cVar2.c(uo6.M0(2131745547, null), bxb.j(new StringBuilder(), ((d6a) n4e.b.a()).a, "p"), false, true);
                         return;
                     } else if (i == 2) {
-                        String M05 = xo6.M0(2131745554, null);
-                        z6a z6aVar = (z6a) s5e.c.a();
-                        if (z6aVar == z6a.a) {
-                            M02 = xo6.M0(2131745553, null);
-                        } else if (z6aVar == z6a.b) {
-                            M02 = xo6.M0(2131745551, null);
+                        String M05 = uo6.M0(2131745557, null);
+                        z5a z5aVar = (z5a) n4e.c.a();
+                        if (z5aVar == z5a.a) {
+                            M02 = uo6.M0(2131745556, null);
+                        } else if (z5aVar == z5a.b) {
+                            M02 = uo6.M0(2131745554, null);
                         } else {
-                            M02 = xo6.M0(2131745552, null);
+                            M02 = uo6.M0(2131745555, null);
                         }
-                        b7cVar2.c(M05, M02, false, true);
+                        u5cVar2.c(M05, M02, false, true);
                         return;
                     } else if (i == 3) {
-                        b7cVar2.c(xo6.M0(2131745547, null), xyb.i(new StringBuilder(), ((a7a) s5e.d.a()).a, " FPS"), false, true);
+                        u5cVar2.c(uo6.M0(2131745550, null), bxb.j(new StringBuilder(), ((a6a) n4e.d.a()).a, " FPS"), false, true);
                         return;
                     } else {
-                        b7cVar2.c(xo6.M0(2131745555, null), g7a.g0(s5e.e.a()), false, false);
+                        u5cVar2.c(uo6.M0(2131745558, null), g6a.g0(n4e.e.a()), false, false);
                         return;
                     }
                 } else {
-                    s5c s5cVar = (s5c) view2;
+                    m4c m4cVar = (m4c) view2;
                     if (i == 5) {
-                        M0 = xo6.M0(2131745545, null);
+                        M0 = uo6.M0(2131745548, null);
                     } else {
-                        M0 = xo6.M0(2131745548, null);
+                        M0 = uo6.M0(2131745551, null);
                     }
-                    s5cVar.setText(M0);
+                    m4cVar.setText(M0);
                     return;
                 }
         }
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View s5cVar;
-        View s5cVar2;
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        View m4cVar;
+        View m4cVar2;
         switch (this.c) {
             case 0:
                 Context context = this.d;
                 if (i == 0) {
-                    s5cVar = new xr5(context);
+                    m4cVar = new tr5(context);
                 } else if (i == 1) {
-                    s5cVar = new b7c(context);
+                    m4cVar = new u5c(context);
                 } else {
-                    s5cVar = new s5c(context);
+                    m4cVar = new m4c(context);
                 }
-                s5cVar.setLayoutParams(new hp9(-1, -2));
-                return new vp9(s5cVar);
+                m4cVar.setLayoutParams(new ho9(-1, -2));
+                return new vo9(m4cVar);
             default:
                 Context context2 = this.d;
                 if (i == 0) {
-                    s5cVar2 = new xr5(context2);
+                    m4cVar2 = new tr5(context2);
                 } else if (i == 1) {
-                    s5cVar2 = new g5c(context2);
+                    m4cVar2 = new a4c(context2);
                 } else if (i == 2) {
-                    b7c b7cVar = new b7c(context2);
-                    b7cVar.setCanDisable(true);
-                    s5cVar2 = b7cVar;
+                    u5c u5cVar = new u5c(context2);
+                    u5cVar.setCanDisable(true);
+                    m4cVar2 = u5cVar;
                 } else {
-                    s5cVar2 = new s5c(context2);
+                    m4cVar2 = new m4c(context2);
                 }
-                s5cVar2.setLayoutParams(new hp9(-1, -2));
-                return new vp9(s5cVar2);
+                m4cVar2.setLayoutParams(new ho9(-1, -2));
+                return new vo9(m4cVar2);
         }
     }
 }

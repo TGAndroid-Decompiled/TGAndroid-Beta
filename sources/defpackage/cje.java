@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class cje {
-    public static final ia6 a(ia6 ia6Var) {
-        ia6Var.getClass();
-        if (ia6Var.d().c()) {
-            return ia6Var;
+public final class cje implements k68 {
+    public static final cje a = new Object();
+
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return new b68(ia6Var);
+        throw new ClassCastException();
     }
 }

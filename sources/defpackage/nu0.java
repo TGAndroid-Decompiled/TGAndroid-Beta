@@ -1,469 +1,330 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
 import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.view.PixelCopy;
-import android.view.RoundedCorner;
 import android.view.View;
-import java.util.List;
-import java.util.WeakHashMap;
+import android.widget.FrameLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.Locale;
+import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.utils.twidget.z;
-public final class nu0 extends e implements f38 {
-    public static final m93 I = new m93(0.2d, 0.1d, 0.35d, 0.9d);
-    public final RectF H;
-    public final long a;
-    public TLRPC.UserFull b;
-    public wga c;
-    public ou0 d;
-    public mu0 e;
-    public c5b f;
-    public boolean h;
-    public final iu0 n;
-    public float r;
-    public fr s;
-    public boolean w;
-    public float x;
-    public AnimatorSet y;
+public final class nu0 extends FrameLayout implements qnd, fv5 {
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public final int a;
+    public final long b;
+    public final z6c c;
+    public final ju0 d;
+    public final rnd e;
+    public final le f;
+    public final wb h;
+    public final FrameLayout n;
+    public final d81 r;
+    public final int s;
+    public mnd w;
+    public final Rect x;
+    public int y;
 
-    public nu0(Bundle bundle) {
-        super(bundle);
-        this.n = new iu0(this, (byte) 0);
-        this.r = -1.0f;
-        this.x = 1.0f;
-        this.H = new RectF();
-        this.a = bundle.getLong("user_id");
-        this.hasOwnBackground = true;
+    public nu0(Context context, int i, long j, z6c z6cVar, ju0 ju0Var) {
+        super(context);
+        this.x = new Rect();
+        this.I = true;
+        this.a = i;
+        this.b = j;
+        this.c = z6cVar;
+        this.d = ju0Var;
+        this.e = new rnd(this, cn.p);
+        this.s = d7c.u0(d7c.X5, z6cVar);
+        le leVar = new le(context, ju0Var);
+        this.f = leVar;
+        leVar.setFillViewport(true);
+        leVar.setVerticalScrollBarEnabled(false);
+        leVar.setOverScrollMode(2);
+        wb wbVar = new wb((byte) 2, context, this);
+        this.h = wbVar;
+        leVar.addView(wbVar, new FrameLayout.LayoutParams(-1, -2));
+        addView(leVar, eff.c(-1.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.n = frameLayout;
+        d81 g = bxb.g(24, z6cVar, context, true);
+        this.r = g;
+        g.setOnClickListener(new j1(this, (byte) 24));
+        frameLayout.addView(g, eff.d(-1, 48.0f, 119, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, eff.e(-1, -2, 80));
+        j();
     }
 
-    public static nu0 m0(int i, long j) {
-        TLRPC.User a2 = pq7.v1(i).a2(Long.valueOf(j));
-        if (a2 != null && a2.bot && !z.a()) {
-            TLRPC.UserFull b2 = pq7.v1(i).b2(j);
-            boolean z = g41.a;
-            if (b2 != null && b2.bot_profile_widget != null) {
-                return new nu0(yz6.i(j, "user_id"));
+    @Override
+    public final void a(txb txbVar, RectF rectF) {
+        txbVar.b = true;
+    }
+
+    @Override
+    public final void b(boolean z) {
+        this.f.requestDisallowInterceptTouchEvent(z);
+    }
+
+    public final void c() {
+        g();
+        mnd mndVar = this.w;
+        if (mndVar != null) {
+            dnd g = gnd.g(mndVar);
+            if (g != null) {
+                g.p = null;
             }
-            return null;
+            mnd mndVar2 = this.w;
+            dnd g2 = gnd.g(mndVar2);
+            if (g2 != null && g2.o) {
+                gnd.i();
+                g2.p = null;
+                gnd.a.remove(g2.a);
+                mndVar2.n();
+                mndVar2.f = null;
+                mndVar2.g = null;
+                mndVar2.d = null;
+                gnd.E();
+            }
+            this.w = null;
         }
-        return null;
+        this.e.r();
     }
 
-    public static void r0(View view, int[] iArr, RectF rectF) {
-        if (view == null) {
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.drawColor(this.s);
+        if (!canvas.isHardwareAccelerated()) {
             return;
         }
-        int[] iArr2 = new int[2];
-        view.getLocationInWindow(iArr2);
-        int i = iArr2[0] - iArr[0];
-        rectF.set(i, iArr2[1] - iArr[1], view.getWidth() + i, view.getHeight() + (iArr2[1] - iArr[1]));
+        canvas.save();
+        wb wbVar = this.h;
+        int left = wbVar.getLeft();
+        le leVar = this.f;
+        canvas.translate(left - leVar.getScrollX(), wbVar.getTop() - leVar.getScrollY());
+        this.e.c(canvas, wbVar.getWidth());
+        canvas.restore();
     }
 
-    @Override
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 10));
-        c5b a = this.simpleActionBar.E().a(0, 2131231253);
-        this.f = a;
-        a.setContentDescription(xo6.M0(2131754834, null));
-        this.f.e(1, 2131232200, xo6.M0(2131752949, null));
-        this.f.e(2, 2131232128, xo6.M0(2131752955, null));
-        this.f.e(3, 2131232369, xo6.M0(2131745395, null));
-        this.f.e(4, 2131232271, xo6.M0(2131747945, null));
-        this.f.e(5, 2131232427, xo6.M0(2131743295, null));
-        this.f.e(6, 2131232378, xo6.M0(2131752925, null));
-        this.f.e(7, 2131232083, xo6.M0(2131752950, null));
-        this.f.e(8, 2131232357, xo6.M0(2131752938, null));
-        this.f.e(9, 2131231874, xo6.M0(2131752956, null));
-        this.f.e(10, 2131232348, xo6.M0(2131745790, null));
-        x0();
-        this.c = new wga(this, context);
-        this.d = new ou0(context, this.currentAccount, this.a, getResourceProvider(), new ku0(this));
-        wga wgaVar = this.c;
-        wg0 wg0Var = new wg0(this, (byte) 14);
-        WeakHashMap weakHashMap = m4d.a;
-        e4d.i(wgaVar, wg0Var);
-        this.c.addView(this.d, mgf.c(-1.0f, -1));
-        this.fragmentView = this.c;
-        zi0 baseSimpleGlass = getBaseSimpleGlass();
-        baseSimpleGlass.k(this.c, this.simpleActionBar, getResourceProvider());
-        baseSimpleGlass.p = new ud0(this, (byte) 1);
-        this.simpleActionBar.setBackground(null);
-        mu0 mu0Var = new mu0(this, context, baseSimpleGlass);
-        this.e = mu0Var;
-        this.c.addView(mu0Var, mgf.c(-1.0f, -1));
-        io0 io0Var = this.e.a;
-        io0Var.q(fie.m(getResourceProvider()));
-        io0Var.r(cn.M(6.0f));
-        this.e.c();
-        y0();
-        return this.fragmentView;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ou0 ou0Var;
-        if (i == j38.G0) {
-            if (((Long) objArr[0]).longValue() == this.a) {
-                this.b = (TLRPC.UserFull) objArr[1];
-                y0();
-                x0();
+    public final void f() {
+        boolean o;
+        String d;
+        String str;
+        if (!this.J && this.w != null && this.H && this.I && getWidth() > 0 && getHeight() > 0) {
+            this.J = true;
+            this.w.m(getWidth());
+            i();
+            mnd mndVar = this.w;
+            int[] iArr = xnd.a;
+            z6c z6cVar = this.c;
+            if (z6cVar != null) {
+                o = z6cVar.a();
+            } else {
+                o = d7c.I.o();
             }
-        } else if (i == 2) {
-            mu0 mu0Var = this.e;
-            if (mu0Var != null) {
-                mu0Var.c();
-            }
-            x0();
-        } else if (i == j38.r && (ou0Var = this.d) != null) {
-            ou0Var.j();
-        }
-    }
-
-    @Override
-    public final boolean drawEdgeNavigationBar() {
-        return false;
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        float f = this.r;
-        if (f < 0.0f) {
-            f = cn.B(getThemedColor(l8c.X5));
-        }
-        if (f > 0.721f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final boolean l0() {
-        if (getMessagesController().C0.indexOfKey(this.a) < 0) {
-            TLRPC.UserFull userFull = this.b;
-            if (userFull == null || !userFull.blocked) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void n0(int i) {
-        boolean z;
-        String p;
-        pq7 messagesController = getMessagesController();
-        long j = this.a;
-        TLRPC.User a2 = messagesController.a2(Long.valueOf(j));
-        if (i == -1) {
-            finishFragment();
-            return;
-        }
-        boolean z2 = true;
-        if (i == 1) {
-            presentFragment(new ProfileActivity(yz6.i(j, "user_id"), null));
-        } else if (i != 2 && i != 3) {
-            if (i != 4) {
-                if (i == 5) {
-                    z = false;
-                } else if (i == 6) {
-                    if (a2 == null) {
-                        p = null;
-                    } else {
-                        p = uwc.p(a2);
-                    }
-                    if (!TextUtils.isEmpty(p)) {
-                        try {
-                            Intent intent = new Intent("android.intent.action.SEND");
-                            intent.setType("text/plain");
-                            intent.putExtra("android.intent.extra.TEXT", "https://" + getMessagesController().S2 + "/" + p);
-                            startActivityForResult(Intent.createChooser(intent, xo6.M0(2131752925, null)), 500);
-                            return;
-                        } catch (Exception e) {
-                            tk4.g(e, true);
-                            return;
-                        }
-                    }
-                    return;
-                } else if (i == 7 && a2 != null) {
-                    el.r(this, false, null, a2, false, true, false, true, new n(this, a2, (byte) 23));
-                    return;
-                } else if (i == 8) {
-                    iu0 iu0Var = new iu0(this, (byte) 1);
-                    if (l0()) {
-                        getMessagesController().y5(iu0Var, j);
-                        return;
-                    } else {
-                        iu0Var.run();
-                        return;
-                    }
-                } else if (i == 9) {
-                    sw0.l(this.currentAccount, j);
-                    return;
-                } else if (i == 10) {
-                    gt9.A0(this.currentAccount, getParentActivity(), d61.b0(this), j);
-                    return;
+            try {
+                JSONObject jSONObject = new JSONObject();
+                if (o) {
+                    str = "dark";
                 } else {
+                    str = "light";
+                }
+                jSONObject.put("colorScheme", str);
+                JSONObject u = rz0.u(z6cVar, true);
+                if (u != null) {
+                    jSONObject.put("params", u);
+                }
+                JSONObject f = xnd.f();
+                f.put("padding", "8px 16px");
+                jSONObject.put("text", f);
+                d = jSONObject.toString();
+            } catch (Exception e) {
+                rk4.g(e, true);
+                d = xnd.d(o);
+            }
+            mndVar.k(d);
+            mnd mndVar2 = this.w;
+            rnd rndVar = this.e;
+            rndVar.b(mndVar2);
+            rndVar.q(true);
+            dnd g = gnd.g(this.w);
+            if (g != null) {
+                g.p = this;
+            }
+            gnd.u(this.w);
+            wb wbVar = this.h;
+            wbVar.requestLayout();
+            wbVar.invalidate();
+        }
+    }
+
+    public final void g() {
+        if (this.J) {
+            this.J = false;
+            rnd rndVar = this.e;
+            rndVar.q(false);
+            rndVar.r();
+            mnd mndVar = this.w;
+            if (mndVar != null) {
+                gnd.r(mndVar);
+            }
+        }
+    }
+
+    public View getBottomBar() {
+        return this.n;
+    }
+
+    public View getWidgetView() {
+        return this.h;
+    }
+
+    @Override
+    public final void h() {
+        this.h.invalidate();
+        this.d.a();
+    }
+
+    public final void i() {
+        if (this.w != null && getHeight() > 0) {
+            float f = cn.p;
+            mnd mndVar = this.w;
+            Rect rect = this.x;
+            float f2 = rect.top / f;
+            float f3 = rect.bottom / f;
+            float f4 = rect.left / f;
+            float f5 = rect.right / f;
+            float f6 = this.y / f;
+            float M = cn.M(72.0f) / f;
+            float height = getHeight() / f;
+            synchronized (mndVar) {
+                String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(M), Float.valueOf(height));
+                if (format.equals(mndVar.w)) {
                     return;
                 }
-            } else {
-                z = true;
+                mndVar.w = format;
+                mndVar.x = true;
+                cn.g3(new lnd(mndVar, (byte) 1));
             }
-            getNotificationsController().G(this.a, 0L, z);
-            d61.A(this, z, getResourceProvider()).j();
-            x0();
-        } else {
-            if (i != 3) {
-                z2 = false;
-            }
-            o0(z2);
         }
     }
 
-    @Override
-    public final boolean needDelayOpenAnimation() {
-        return false;
+    public final void j() {
+        String M0;
+        ju0 ju0Var = this.d;
+        mu0 mu0Var = ju0Var.a;
+        TLRPC.Dialog U0 = mu0Var.getMessagesController().U0(mu0Var.a);
+        if (U0 != null && U0.top_message != 0 && !ju0Var.a.l0()) {
+            mu0 mu0Var2 = ju0Var.a;
+            TLRPC.User b2 = mu0Var2.getMessagesController().b2(Long.valueOf(mu0Var2.a));
+            if (b2 != null && b2.bot_has_main_app) {
+                M0 = uo6.M0(2131746272, null);
+            } else {
+                M0 = uo6.M0(2131752955, null);
+            }
+        } else {
+            M0 = uo6.M0(2131744368, null);
+        }
+        this.r.i(M0, false, true);
     }
 
-    public final void o0(boolean z) {
-        if (q0() != null && !z) {
-            finishFragment();
+    @Override
+    public final void k() {
+        this.h.requestLayout();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.H = true;
+        f();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.H = false;
+        g();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        mnd mndVar = this.w;
+        if (mndVar != null && this.J) {
+            mndVar.m(i);
+            i();
+        }
+        cn.g3(new h00(this, (byte) 28));
+    }
+
+    public void setActive(boolean z) {
+        if (this.I == z) {
             return;
         }
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", this.a);
-        yx1 yx1Var = new yx1(bundle);
-        presentFragment(yx1Var);
+        this.I = z;
         if (z) {
-            cn.h3(new d10(yx1Var, (byte) 1), 300L);
-        }
-    }
-
-    @Override
-    public final android.animation.AnimatorSet onCustomTransitionAnimation(boolean r15, java.lang.Runnable r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nu0.onCustomTransitionAnimation(boolean, java.lang.Runnable):android.animation.AnimatorSet");
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        pq7 messagesController = getMessagesController();
-        long j = this.a;
-        TLRPC.User a2 = messagesController.a2(Long.valueOf(j));
-        if (a2 == null) {
-            return false;
-        }
-        TLRPC.UserFull b2 = getMessagesController().b2(j);
-        this.b = b2;
-        if (b2 == null) {
-            getMessagesController().j3(a2, this.classGuid, true, null);
-        }
-        getNotificationCenter().a(this, j38.G0);
-        getNotificationCenter().a(this, 2);
-        getNotificationCenter().a(this, j38.r);
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, j38.G0);
-        getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, j38.r);
-        ou0 ou0Var = this.d;
-        if (ou0Var != null) {
-            ou0Var.c();
-        }
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final void onPause() {
-        super.onPause();
-        ou0 ou0Var = this.d;
-        if (ou0Var != null) {
-            ou0Var.setActive(false);
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        ou0 ou0Var = this.d;
-        if (ou0Var != null) {
-            ou0Var.setActive(true);
-            this.d.j();
-        }
-        x0();
-    }
-
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (z) {
-            cn.h3(new iu0(this, (byte) 0), 32L);
-        }
-    }
-
-    public final void p0(RectF rectF) {
-        fr frVar = this.s;
-        if (frVar != null) {
-            RectF rectF2 = (RectF) frVar.a;
-            float f = this.x;
-            if (f < 1.0f) {
-                rectF.set(cn.V1(rectF2.left, 0.0f, f), cn.V1(rectF2.top, 0.0f, f), cn.V1(rectF2.right, this.c.getWidth(), f), cn.V1(rectF2.bottom, this.c.getHeight(), f));
-                return;
-            }
-        }
-        rectF.set(0.0f, 0.0f, this.c.getWidth(), this.c.getHeight());
-    }
-
-    public final yx1 q0() {
-        int indexOf;
-        e eVar;
-        if (getParentLayout() != null) {
-            List fragmentStack = getParentLayout().getFragmentStack();
-            if (fragmentStack == null) {
-                indexOf = -1;
-            } else {
-                indexOf = fragmentStack.indexOf(this);
-            }
-            if (indexOf > 0) {
-                eVar = (e) fragmentStack.get(indexOf - 1);
-            } else {
-                eVar = null;
-            }
-            if (eVar instanceof yx1) {
-                yx1 yx1Var = (yx1) eVar;
-                if (yx1Var.a() == this.a) {
-                    return yx1Var;
-                }
-            }
-        }
-        return null;
-    }
-
-    public final void s0() {
-        if (Build.VERSION.SDK_INT >= 26 && this.c != null && getParentActivity() != null && this.c.isAttachedToWindow()) {
-            int[] iArr = new int[2];
-            this.c.getLocationInWindow(iArr);
-            int max = Math.max(1, this.d.x.top);
-            int i = iArr[0];
-            Rect rect = new Rect(i, iArr[1], this.c.getWidth() + i, iArr[1] + max);
-            if (rect.width() > 0) {
-                Bitmap createBitmap = Bitmap.createBitmap(16, 4, Bitmap.Config.ARGB_8888);
-                try {
-                    PixelCopy.request(getParentActivity().getWindow(), rect, createBitmap, new km(this, createBitmap, (byte) 1), new Handler(Looper.getMainLooper()));
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                }
-            }
-        }
-    }
-
-    public final float t0() {
-        wga wgaVar;
-        RoundedCorner roundedCorner;
-        if (Build.VERSION.SDK_INT >= 31 && (wgaVar = this.c) != null && wgaVar.getRootWindowInsets() != null && (roundedCorner = this.c.getRootWindowInsets().getRoundedCorner(0)) != null) {
-            return roundedCorner.getRadius();
-        }
-        return 0.0f;
-    }
-
-    public final void u0(float f) {
-        float min;
-        this.x = f;
-        wga wgaVar = this.c;
-        if (wgaVar != null) {
-            wgaVar.invalidate();
-            this.d.invalidateOutline();
-            ou0 ou0Var = this.d;
-            fr frVar = this.s;
-            float f2 = 1.0f;
-            if (frVar != null && !this.w) {
-                min = 0.0f;
-            } else if (frVar == null) {
-                min = 1.0f;
-            } else {
-                min = Math.min(1.0f, this.x / 0.22f);
-            }
-            ou0Var.setAlpha(min);
-            v4b v4bVar = this.simpleActionBar;
-            if (this.s != null && !this.w) {
-                f2 = 0.0f;
-            }
-            v4bVar.setAlpha(f2);
-        }
-        mu0 mu0Var = this.e;
-        if (mu0Var != null) {
-            mu0Var.invalidate();
-        }
-        this.glassEngine.g();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
-    }
-
-    public final void w0(int i, boolean z) {
-        c5b c5bVar = this.f;
-        if (z) {
-            c5bVar.S(i);
+            f();
         } else {
-            c5bVar.u(i);
+            g();
         }
     }
 
-    public final void x0() {
-        if (this.f == null) {
+    public void setChromeTop(int i) {
+        if (this.y == i) {
             return;
         }
-        boolean s2 = getMessagesController().s2(this.a, 0L, null);
-        boolean l0 = l0();
-        w0(4, !s2);
-        w0(5, s2);
-        w0(7, !l0);
-        w0(8, l0);
+        this.y = i;
+        i();
     }
 
-    public final void y0() {
-        TL_bots.TL_botProfileWidget tL_botProfileWidget;
-        boolean z = g41.a;
-        TLRPC.UserFull userFull = this.b;
-        if (userFull != null) {
-            tL_botProfileWidget = userFull.bot_profile_widget;
-        } else {
-            tL_botProfileWidget = null;
-        }
-        ou0 ou0Var = this.d;
-        if (ou0Var != null) {
-            if (tL_botProfileWidget == null) {
-                if (userFull != null && !this.h && !this.finishing) {
-                    this.h = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", this.a);
-                    presentFragment(new ProfileActivity(bundle, null), true);
-                    return;
-                }
-                return;
+    public void setWidget(TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        mnd mndVar;
+        ConcurrentHashMap concurrentHashMap = gnd.a;
+        if (tL_botProfileWidget != null && tL_botProfileWidget.payload != null) {
+            StringBuilder sb = new StringBuilder("tg-widget:profile/");
+            int i = this.a;
+            sb.append(i);
+            sb.append("/");
+            long j = this.b;
+            sb.append(j);
+            sb.append("/");
+            sb.append(Arrays.hashCode(tL_botProfileWidget.payload));
+            sb.append("/");
+            sb.append(tL_botProfileWidget.can_query ? 1 : 0);
+            sb.append(tL_botProfileWidget.background_query ? 1 : 0);
+            String sb2 = sb.toString();
+            ConcurrentHashMap concurrentHashMap2 = gnd.a;
+            dnd dndVar = (dnd) concurrentHashMap2.get(sb2);
+            if (dndVar == null) {
+                dnd dndVar2 = new dnd(sb2, i, j, tL_botProfileWidget);
+                concurrentHashMap2.put(sb2, dndVar2);
+                qs7 a0 = qs7.a0(dndVar2.b);
+                a0.a.b(new xjd(a0, dndVar2, (byte) 9));
+            } else {
+                dndVar.s = tL_botProfileWidget.public_data_hash;
+                gnd.a(dndVar, gnd.C(tL_botProfileWidget.chat_data), gnd.C(tL_botProfileWidget.public_data));
             }
-            ou0Var.setWidget(tL_botProfileWidget);
-            this.d.j();
+            mndVar = gnd.h(sb2);
+        } else {
+            mndVar = null;
         }
+        if (mndVar == this.w) {
+            return;
+        }
+        c();
+        this.w = mndVar;
+        f();
+    }
+
+    @Override
+    public final void d() {
+    }
+
+    @Override
+    public void setCursor(String str) {
     }
 }

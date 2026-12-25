@@ -1,1344 +1,947 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.SystemClock;
 import android.text.TextUtils;
-import android.util.Log;
-import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tlgen.TLMethod_phone_editGroupCallTitle;
-import org.telegram.tlgen.TLMethod_phone_getGroupCall;
-import org.telegram.tlgen.TLMethod_phone_getGroupParticipants;
-import org.telegram.tlgen.TLMethod_phone_toggleGroupCallRecord;
-public final class fh2 {
-    public static int R;
-    public gh2 A;
-    public boolean B;
-    public k5 C;
-    public boolean E;
-    public int F;
-    public long I;
-    public TLRPC.Peer J;
-    public Runnable M;
-    public long N;
-    public boolean O;
-    public boolean a;
-    public TLRPC.GroupCall b;
-    public long c;
-    public String s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public boolean x;
-    public int y;
-    public gh2 z;
-    public mv6 d = new mv6();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public final HashMap h = new HashMap();
-    public final HashMap i = new HashMap();
-    public final ArrayList j = new ArrayList();
-    public final HashMap k = new HashMap();
-    public final ArrayList l = new ArrayList();
-    public final ArrayList m = new ArrayList();
-    public final HashSet n = new HashSet();
-    public final ArrayList o = new ArrayList();
-    public final SparseArray p = new SparseArray();
-    public final SparseArray q = new SparseArray();
-    public final SparseArray r = new SparseArray();
-    public final zg2 D = new zg2(this, (byte) 1);
-    public final HashSet G = new HashSet();
-    public final ArrayList H = new ArrayList();
-    public final HashSet K = new HashSet();
-    public final HashSet L = new HashSet();
-    public final mv6 P = new mv6();
-    public final dh2 Q = new dh2(this);
-
-    public static boolean E(TLRPC.GroupCallParticipant groupCallParticipant, boolean z, fh2 fh2Var) {
-        VoIPService sharedInstance;
-        gh2 gh2Var;
-        if (groupCallParticipant == null || (sharedInstance = VoIPService.getSharedInstance()) == null) {
-            return false;
-        }
-        if (groupCallParticipant.self) {
-            if (sharedInstance.getVideoState(z) != 2) {
-                return false;
-            }
-            return true;
-        }
-        gh2 gh2Var2 = fh2Var.A;
-        if ((gh2Var2 != null && gh2Var2.a == groupCallParticipant) || (((gh2Var = fh2Var.z) != null && gh2Var.a == groupCallParticipant) || fh2Var.d.f(fi7.F1(groupCallParticipant.peer)) != null)) {
-            if (z) {
-                if (groupCallParticipant.presentation == null) {
-                    return false;
-                }
-                return true;
-            } else if (groupCallParticipant.video != null) {
-                return true;
-            }
-        }
-        return false;
+import org.telegram.tgnet.tl.TL_communities;
+public abstract class fh2 {
+    public static boolean A(int i, TLRPC.Chat chat, int i2) {
+        return y(i2, E(i, chat));
     }
 
-    public static boolean j(TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo, TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo2) {
-        if (tL_groupCallParticipantVideo == null) {
-            if (tL_groupCallParticipantVideo2 != null) {
-                return false;
-            }
-            return true;
-        }
-        if (tL_groupCallParticipantVideo2 != null && TextUtils.equals(tL_groupCallParticipantVideo.endpoint, tL_groupCallParticipantVideo2.endpoint) && tL_groupCallParticipantVideo.source_groups.size() == tL_groupCallParticipantVideo2.source_groups.size()) {
-            int size = tL_groupCallParticipantVideo.source_groups.size();
-            for (int i = 0; i < size; i++) {
-                TLRPC.TL_groupCallParticipantVideoSourceGroup tL_groupCallParticipantVideoSourceGroup = tL_groupCallParticipantVideo.source_groups.get(i);
-                TLRPC.TL_groupCallParticipantVideoSourceGroup tL_groupCallParticipantVideoSourceGroup2 = tL_groupCallParticipantVideo2.source_groups.get(i);
-                if (TextUtils.equals(tL_groupCallParticipantVideoSourceGroup.semantics, tL_groupCallParticipantVideoSourceGroup2.semantics) && tL_groupCallParticipantVideoSourceGroup.sources.size() == tL_groupCallParticipantVideoSourceGroup2.sources.size()) {
-                    int size2 = tL_groupCallParticipantVideoSourceGroup.sources.size();
-                    for (int i2 = 0; i2 < size2; i2++) {
-                        if (tL_groupCallParticipantVideoSourceGroup2.sources.contains(tL_groupCallParticipantVideoSourceGroup.sources.get(i2))) {
-                        }
+    public static boolean B(TLRPC.Chat chat) {
+        if (T(chat) && !chat.creator) {
+            TLRPC.TL_chatAdminRights tL_chatAdminRights = chat.admin_rights;
+            if (tL_chatAdminRights == null || !tL_chatAdminRights.post_messages) {
+                if (chat.broadcast || chat.gigagroup) {
+                    if (!chat.gigagroup || !N(chat)) {
+                        return false;
                     }
+                    return true;
                 }
+                return true;
             }
             return true;
-        }
-        return false;
-    }
-
-    public final boolean A() {
-        TLRPC.GroupCall groupCall = this.b;
-        if (groupCall.participants_count <= 0 && !groupCall.rtmp_stream && !k()) {
-            return false;
         }
         return true;
     }
 
-    public final void B() {
-        ArrayList<TLRPC.GroupCallParticipant> arrayList;
-        ArrayList arrayList2;
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        int i;
-        String str;
-        int size;
-        String str2;
-        gh2 gh2Var;
-        char c;
-        boolean z;
-        int i2;
-        ArrayList arrayList3 = this.f;
-        arrayList3.clear();
-        ArrayList arrayList4 = this.g;
-        arrayList4.clear();
-        TLRPC.Chat N0 = pq7.v1(this.C.a).N0(Long.valueOf(this.c));
-        final boolean w = hh2.w(14, N0);
-        gh2 gh2Var2 = this.A;
-        if (gh2Var2 != null) {
-            arrayList3.add(gh2Var2);
-        }
-        final long i3 = i();
-        VoIPService.getSharedInstance();
-        TLRPC.GroupCallParticipant groupCallParticipant2 = (TLRPC.GroupCallParticipant) this.d.f(i3);
-        this.x = true;
-        int i4 = 0;
-        this.y = 0;
-        int i5 = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.e;
-            int size2 = arrayList.size();
-            arrayList2 = this.o;
-            if (i5 >= size2) {
-                break;
-            }
-            TLRPC.GroupCallParticipant groupCallParticipant3 = arrayList.get(i5);
-            boolean E = E(groupCallParticipant3, false, this);
-            boolean E2 = E(groupCallParticipant3, true, this);
-            if (!groupCallParticipant3.self && (E || E2)) {
-                this.y++;
-            }
-            if (arrayList2.contains(Long.valueOf(km3.n(groupCallParticipant3.peer)))) {
-                arrayList.remove(i5);
-                i5--;
-            }
-            if (!E && !E2) {
-                if (groupCallParticipant3.self || !this.x || (groupCallParticipant3.video == null && groupCallParticipant3.presentation == null)) {
-                    groupCallParticipant3.videoIndex = 0;
-                }
-            } else {
-                if (this.x) {
-                    if (groupCallParticipant3.videoIndex == 0) {
-                        if (groupCallParticipant3.self) {
-                            groupCallParticipant3.videoIndex = Integer.MAX_VALUE;
-                        } else {
-                            int i6 = R + 1;
-                            R = i6;
-                            groupCallParticipant3.videoIndex = i6;
+    public static boolean C(TLRPC.TL_chatBannedRights tL_chatBannedRights, int i) {
+        if (tL_chatBannedRights != null) {
+            if (i != 0) {
+                if (i != 1) {
+                    if (i != 3) {
+                        if (i != 26) {
+                            if (i != 27) {
+                                switch (i) {
+                                    case 6:
+                                        return tL_chatBannedRights.send_messages;
+                                    case 7:
+                                        return tL_chatBannedRights.send_media;
+                                    case 8:
+                                        return tL_chatBannedRights.send_stickers;
+                                    case 9:
+                                        return tL_chatBannedRights.embed_links;
+                                    case 10:
+                                        return tL_chatBannedRights.send_polls;
+                                    case 11:
+                                        return tL_chatBannedRights.view_messages;
+                                    default:
+                                        switch (i) {
+                                            case 15:
+                                                return tL_chatBannedRights.manage_topics;
+                                            case 16:
+                                                return tL_chatBannedRights.send_photos;
+                                            case 17:
+                                                return tL_chatBannedRights.send_videos;
+                                            case 18:
+                                                return tL_chatBannedRights.send_audios;
+                                            case 19:
+                                                return tL_chatBannedRights.send_docs;
+                                            case 20:
+                                                return tL_chatBannedRights.send_voices;
+                                            case 21:
+                                                return tL_chatBannedRights.send_roundvideos;
+                                            case 22:
+                                                return tL_chatBannedRights.send_plain;
+                                            default:
+                                                return false;
+                                        }
+                                }
+                            }
+                            return tL_chatBannedRights.manage_linked_peers;
                         }
+                        return tL_chatBannedRights.send_reactions;
                     }
-                } else {
-                    groupCallParticipant3.videoIndex = 0;
+                    return tL_chatBannedRights.invite_users;
                 }
-                z2 = true;
+                return tL_chatBannedRights.change_info;
             }
-            i5++;
+            return tL_chatBannedRights.pin_messages;
         }
-        try {
-            Collections.sort(arrayList, new Comparator() {
-                @Override
-                public final int compare(java.lang.Object r9, java.lang.Object r10) {
-                    throw new UnsupportedOperationException("Method not decompiled: defpackage.ch2.compare(java.lang.Object, java.lang.Object):int");
-                }
-            });
-        } catch (Exception unused) {
-        }
-        if (arrayList.isEmpty()) {
-            groupCallParticipant = null;
-        } else {
-            groupCallParticipant = (TLRPC.GroupCallParticipant) y50.g(1, arrayList);
-        }
-        char c2 = 2;
-        if ((E(groupCallParticipant, false, this) || E(groupCallParticipant, true, this)) && (i = this.b.unmuted_video_count) > this.y) {
-            this.y = i;
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null && sharedInstance.groupCall == this && (sharedInstance.getVideoState(false) == 2 || sharedInstance.getVideoState(true) == 2)) {
-                this.y--;
+        return false;
+    }
+
+    public static String D(TLRPC.TL_chatBannedRights tL_chatBannedRights) {
+        StringBuilder sb = new StringBuilder(String.valueOf(tL_chatBannedRights.view_messages ? 1 : 0) + (tL_chatBannedRights.send_messages ? 1 : 0));
+        sb.append(tL_chatBannedRights.send_media ? 1 : 0);
+        StringBuilder sb2 = new StringBuilder(sb.toString() + (tL_chatBannedRights.send_stickers ? 1 : 0));
+        sb2.append(tL_chatBannedRights.send_gifs ? 1 : 0);
+        StringBuilder sb3 = new StringBuilder(sb2.toString() + (tL_chatBannedRights.send_games ? 1 : 0));
+        sb3.append(tL_chatBannedRights.send_inline ? 1 : 0);
+        StringBuilder sb4 = new StringBuilder(sb3.toString() + (tL_chatBannedRights.embed_links ? 1 : 0));
+        sb4.append(tL_chatBannedRights.send_polls ? 1 : 0);
+        StringBuilder sb5 = new StringBuilder(sb4.toString() + (tL_chatBannedRights.invite_users ? 1 : 0));
+        sb5.append(tL_chatBannedRights.change_info ? 1 : 0);
+        StringBuilder sb6 = new StringBuilder(sb5.toString() + (tL_chatBannedRights.pin_messages ? 1 : 0));
+        sb6.append(tL_chatBannedRights.manage_topics ? 1 : 0);
+        StringBuilder sb7 = new StringBuilder(sb6.toString() + (tL_chatBannedRights.send_photos ? 1 : 0));
+        sb7.append(tL_chatBannedRights.send_videos ? 1 : 0);
+        StringBuilder sb8 = new StringBuilder(sb7.toString() + (tL_chatBannedRights.send_roundvideos ? 1 : 0));
+        sb8.append(tL_chatBannedRights.send_voices ? 1 : 0);
+        StringBuilder sb9 = new StringBuilder(sb8.toString() + (tL_chatBannedRights.send_audios ? 1 : 0));
+        sb9.append(tL_chatBannedRights.send_docs ? 1 : 0);
+        StringBuilder sb10 = new StringBuilder(sb9.toString() + (tL_chatBannedRights.send_plain ? 1 : 0));
+        sb10.append(tL_chatBannedRights.edit_rank ? 1 : 0);
+        StringBuilder sb11 = new StringBuilder(sb10.toString() + (tL_chatBannedRights.send_reactions ? 1 : 0));
+        sb11.append(tL_chatBannedRights.manage_linked_peers ? 1 : 0);
+        return sb11.toString() + tL_chatBannedRights.until_date;
+    }
+
+    public static TLRPC.Chat E(int i, TLRPC.Chat chat) {
+        if (chat != null && chat.linked_monoforum_id != 0) {
+            if (chat.monoforum) {
+                return cq7.w1(i).O0(Long.valueOf(chat.linked_monoforum_id));
             }
+            return chat;
         }
-        int i7 = 5000;
-        if (arrayList.size() > 5000 && (!hh2.w(14, N0) || groupCallParticipant.raise_hand_rating == 0)) {
-            int size3 = arrayList.size();
-            int i8 = 5000;
-            while (i8 < size3) {
-                TLRPC.GroupCallParticipant groupCallParticipant4 = arrayList.get(i7);
-                char c3 = c2;
-                if (groupCallParticipant4.raise_hand_rating != 0) {
-                    c = c3;
-                    z = z2;
-                    i2 = 5000;
-                } else {
-                    o(groupCallParticipant4, false);
-                    c = c3;
-                    z = z2;
-                    this.d.l(fi7.F1(groupCallParticipant4.peer));
-                    i2 = 5000;
-                    arrayList.remove(5000);
-                }
-                i8++;
-                z2 = z;
-                i7 = i2;
-                c2 = c;
+        return null;
+    }
+
+    public static int F(TLRPC.Chat chat) {
+        if (chat == null) {
+            return 0;
+        }
+        TLRPC.PeerColor peerColor = chat.color;
+        if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 1) != 0) {
+            return peerColor.color;
+        }
+        return (int) (chat.id % 7);
+    }
+
+    public static long G(TLRPC.Chat chat) {
+        if (chat != null) {
+            TLRPC.PeerColor peerColor = chat.color;
+            if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 2) != 0) {
+                return peerColor.background_emoji_id;
             }
+            return 0L;
         }
-        boolean z3 = z2;
-        d();
-        if (!this.x && z3 && (gh2Var = this.z) != null) {
-            arrayList3.add(gh2Var);
+        return 0L;
+    }
+
+    public static int H(TLRPC.GroupCallParticipant groupCallParticipant) {
+        if ((groupCallParticipant.flags & 128) != 0) {
+            return groupCallParticipant.volume;
         }
-        int i9 = 0;
-        for (int i10 = 0; i10 < arrayList.size(); i10++) {
-            TLRPC.GroupCallParticipant groupCallParticipant5 = arrayList.get(i10);
-            if (this.x && groupCallParticipant5.videoIndex != 0) {
-                boolean z4 = groupCallParticipant5.self;
-                HashMap hashMap = this.i;
-                if (!z4 && E(groupCallParticipant5, true, this) && E(groupCallParticipant5, false, this)) {
-                    gh2 gh2Var3 = (gh2) hashMap.get(groupCallParticipant5.videoEndpoint);
-                    if (gh2Var3 == null) {
-                        gh2Var3 = new gh2(groupCallParticipant5, false);
-                        hashMap.put(groupCallParticipant5.videoEndpoint, gh2Var3);
-                    } else {
-                        gh2Var3.a = groupCallParticipant5;
-                        gh2Var3.b = false;
-                    }
-                    gh2 gh2Var4 = (gh2) hashMap.get(groupCallParticipant5.presentationEndpoint);
-                    if (gh2Var4 == null) {
-                        gh2Var4 = new gh2(groupCallParticipant5, true);
-                    } else {
-                        gh2Var4.a = groupCallParticipant5;
-                        gh2Var4.b = true;
-                    }
-                    arrayList3.add(gh2Var3);
-                    if (gh2Var3.c > 1.0f) {
-                        i9 = arrayList3.size() - 1;
-                    }
-                    arrayList3.add(gh2Var4);
-                    if (gh2Var4.c > 1.0f) {
-                        size = arrayList3.size();
-                        i9 = size - 1;
-                    }
-                } else if (groupCallParticipant5.self) {
-                    if (E(groupCallParticipant5, true, this)) {
-                        arrayList3.add(new gh2(groupCallParticipant5, true));
-                    }
-                    if (E(groupCallParticipant5, false, this)) {
-                        arrayList3.add(new gh2(groupCallParticipant5, false));
-                    }
-                } else {
-                    boolean E3 = E(groupCallParticipant5, true, this);
-                    if (E3) {
-                        str = groupCallParticipant5.presentationEndpoint;
-                    } else {
-                        str = groupCallParticipant5.videoEndpoint;
-                    }
-                    gh2 gh2Var5 = (gh2) hashMap.get(str);
-                    if (gh2Var5 == null) {
-                        gh2Var5 = new gh2(groupCallParticipant5, E3);
-                        if (E3) {
-                            str2 = groupCallParticipant5.presentationEndpoint;
-                        } else {
-                            str2 = groupCallParticipant5.videoEndpoint;
-                        }
-                        hashMap.put(str2, gh2Var5);
-                    } else {
-                        gh2Var5.a = groupCallParticipant5;
-                        gh2Var5.b = E3;
-                    }
-                    arrayList3.add(gh2Var5);
-                    if (gh2Var5.c > 1.0f) {
-                        size = arrayList3.size();
-                        i9 = size - 1;
+        return 10000;
+    }
+
+    public static int I(TLRPC.Chat chat) {
+        if (chat == null) {
+            return 0;
+        }
+        TLRPC.PeerColor peerColor = chat.profile_color;
+        if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 1) != 0) {
+            return peerColor.color;
+        }
+        return -1;
+    }
+
+    public static long J(TLRPC.Chat chat) {
+        if (chat != null) {
+            TLRPC.EmojiStatus emojiStatus = chat.emoji_status;
+            if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
+                return ((TLRPC.TL_emojiStatusCollectible) emojiStatus).pattern_document_id;
+            }
+            TLRPC.PeerColor peerColor = chat.profile_color;
+            if ((peerColor instanceof TLRPC.TL_peerColor) && (peerColor.flags & 2) != 0) {
+                return peerColor.background_emoji_id;
+            }
+            return 0L;
+        }
+        return 0L;
+    }
+
+    public static String K(TLRPC.Chat chat, boolean z) {
+        if (chat != null) {
+            if (!TextUtils.isEmpty(chat.username) && !z) {
+                return chat.username;
+            }
+            if (chat.usernames != null) {
+                for (int i = 0; i < chat.usernames.size(); i++) {
+                    TLRPC.TL_username tL_username = chat.usernames.get(i);
+                    if (tL_username != null && (((tL_username.active && !z) || tL_username.editable) && !TextUtils.isEmpty(tL_username.username))) {
+                        return tL_username.username;
                     }
                 }
-            } else {
-                arrayList4.add(groupCallParticipant5);
             }
-        }
-        int size4 = arrayList.size();
-        int i11 = 0;
-        while (i11 < size4) {
-            TLRPC.GroupCallParticipant groupCallParticipant6 = arrayList.get(i11);
-            i11++;
-            arrayList2.remove(Long.valueOf(km3.n(groupCallParticipant6.peer)));
-        }
-        VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-        if (this.b != null && sharedInstance2 != null && sharedInstance2.isConference() && sharedInstance2.groupCall == this) {
-            int size5 = arrayList.size();
-            int i12 = 0;
-            while (i12 < size5) {
-                TLRPC.GroupCallParticipant groupCallParticipant7 = arrayList.get(i12);
-                i12++;
-                sharedInstance2.conference.joiningBlockchainParticipants.remove(Long.valueOf(km3.n(groupCallParticipant7.peer)));
-            }
-            ArrayList arrayList5 = this.l;
-            arrayList5.clear();
-            arrayList5.addAll(sharedInstance2.conference.getShadyLeftParticipants(arrayList));
-            ArrayList arrayList6 = this.m;
-            arrayList6.clear();
-            arrayList6.addAll(sharedInstance2.conference.getShadyJoiningParticipants(arrayList));
-            int size6 = arrayList.size();
-            while (i4 < size6) {
-                TLRPC.GroupCallParticipant groupCallParticipant8 = arrayList.get(i4);
-                i4++;
-                long n = km3.n(groupCallParticipant8.peer);
-                Long valueOf = Long.valueOf(n);
-                HashSet hashSet = this.n;
-                if (hashSet.contains(valueOf)) {
-                    hashSet.remove(Long.valueOf(n));
-                    this.j.remove(Long.valueOf(n));
+            if (!TextUtils.isEmpty(chat.username) && z) {
+                ArrayList<TLRPC.TL_username> arrayList = chat.usernames;
+                if (arrayList == null || arrayList.size() <= 0) {
+                    return chat.username;
                 }
-            }
-        }
-        if (!yl5.t5 && arrayList3.size() % 2 == 1) {
-            arrayList3.add((gh2) arrayList3.remove(i9));
-        }
-    }
-
-    public final void C(int i, String str) {
-        boolean z;
-        this.w = !this.w;
-        TLMethod_phone_toggleGroupCallRecord tLMethod_phone_toggleGroupCallRecord = new TLMethod_phone_toggleGroupCallRecord();
-        tLMethod_phone_toggleGroupCallRecord.call = h(this.a);
-        tLMethod_phone_toggleGroupCallRecord.start = this.w;
-        if (str != null) {
-            tLMethod_phone_toggleGroupCallRecord.title = str;
-            tLMethod_phone_toggleGroupCallRecord.flags |= 2;
-        }
-        if (i == 1 || i == 2) {
-            tLMethod_phone_toggleGroupCallRecord.flags |= 4;
-            tLMethod_phone_toggleGroupCallRecord.video = true;
-            if (i == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tLMethod_phone_toggleGroupCallRecord.video_portrait = z;
-        }
-        ConnectionsManager.getInstance(this.C.a).sendRequest(tLMethod_phone_toggleGroupCallRecord, new ah2(this, (byte) 2));
-        j38.f(this.C.a).k(j38.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
-    }
-
-    public final void D() {
-        B();
-        j38.f(this.C.a).k(j38.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE, 0L);
-    }
-
-    public final void a(long j) {
-        if (this.d.f(j) == null) {
-            Long valueOf = Long.valueOf(j);
-            HashSet hashSet = this.n;
-            if (!hashSet.contains(valueOf)) {
-                hashSet.add(Long.valueOf(j));
-                this.j.add(Long.valueOf(j));
-                this.o.remove(Long.valueOf(j));
-                B();
-                j38.f(this.C.a).k(j38.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
-            }
-        }
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        long i = i();
-        if (this.d.h(i) < 0) {
-            TLRPC.TL_groupCallParticipant tL_groupCallParticipant = new TLRPC.TL_groupCallParticipant();
-            tL_groupCallParticipant.peer = this.J;
-            tL_groupCallParticipant.muted = true;
-            tL_groupCallParticipant.self = true;
-            tL_groupCallParticipant.video_joined = this.b.can_start_video;
-            TLRPC.Chat N0 = pq7.v1(this.C.a).N0(Long.valueOf(this.c));
-            if (this.b.join_muted && !hh2.w(14, N0)) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            tL_groupCallParticipant.can_self_unmute = z2;
-            tL_groupCallParticipant.date = ConnectionsManager.getInstance(this.C.a).getCurrentTime();
-            if (hh2.w(14, N0) || !hh2.T(N0) || N0.megagroup || tL_groupCallParticipant.can_self_unmute) {
-                tL_groupCallParticipant.active_date = ConnectionsManager.getInstance(this.C.a).getCurrentTime();
-            }
-            int i2 = (i > 0L ? 1 : (i == 0L ? 0 : -1));
-            k5 k5Var = this.C;
-            if (i2 > 0) {
-                TLRPC.UserFull b2 = pq7.v1(k5Var.a).b2(i);
-                if (b2 != null) {
-                    tL_groupCallParticipant.about = b2.about;
-                }
-            } else {
-                TLRPC.ChatFull O0 = pq7.v1(k5Var.a).O0(-i);
-                if (O0 != null) {
-                    tL_groupCallParticipant.about = O0.about;
-                }
-            }
-            this.d.k(i, tL_groupCallParticipant);
-            this.e.add(tL_groupCallParticipant);
-            B();
-            if (z) {
-                j38.f(this.C.a).k(j38.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
-            }
-        }
-    }
-
-    public final boolean c() {
-        VoIPService sharedInstance;
-        if (!this.x || (((sharedInstance = VoIPService.getSharedInstance()) == null || sharedInstance.groupCall != this || (sharedInstance.getVideoState(false) != 2 && sharedInstance.getVideoState(true) != 2)) && this.y >= this.b.unmuted_video_limit)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void d() {
-        boolean z = this.E;
-        zg2 zg2Var = this.D;
-        if (z) {
-            cn.r(zg2Var);
-            this.E = false;
-        }
-        int currentTime = ConnectionsManager.getInstance(this.C.a).getCurrentTime();
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = Integer.MAX_VALUE;
-        for (int i2 = 0; i2 < size; i2++) {
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList.get(i2);
-            int i3 = currentTime - groupCallParticipant.active_date;
-            if (i3 < 5) {
-                i = Math.min(i3, i);
-            }
-            if (Math.max(groupCallParticipant.date, groupCallParticipant.active_date) <= currentTime - 5) {
-                break;
-            }
-        }
-        if (i != Integer.MAX_VALUE) {
-            cn.h3(zg2Var, i * 1000);
-            this.E = true;
-        }
-    }
-
-    public final void e() {
-        this.M = null;
-        if (this.I != 0 && System.currentTimeMillis() - this.I >= 1500) {
-            if (g41.a) {
-                tk4.b("QUEUE GROUP CALL UPDATES WAIT TIMEOUT - CHECK QUEUE");
-            }
-            s();
-        }
-        if (!this.H.isEmpty()) {
-            zg2 zg2Var = new zg2(this, (byte) 3);
-            this.M = zg2Var;
-            cn.h3(zg2Var, 1000L);
-        }
-    }
-
-    public final void f() {
-        if (this.z != null) {
-            return;
-        }
-        TLRPC.TL_groupCallParticipant tL_groupCallParticipant = new TLRPC.TL_groupCallParticipant();
-        TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-        tL_groupCallParticipant.peer = tL_peerChannel;
-        tL_peerChannel.channel_id = this.c;
-        tL_groupCallParticipant.muted = true;
-        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo = new TLRPC.TL_groupCallParticipantVideo();
-        tL_groupCallParticipant.video = tL_groupCallParticipantVideo;
-        tL_groupCallParticipantVideo.paused = true;
-        tL_groupCallParticipantVideo.endpoint = "";
-        this.z = new gh2(tL_groupCallParticipant, false);
-    }
-
-    public final void g(List list) {
-        TLRPC.GroupCallParticipant tL_groupCallParticipant;
-        if (this.B && this.A != null) {
-            return;
-        }
-        gh2 gh2Var = this.A;
-        if (gh2Var != null) {
-            tL_groupCallParticipant = gh2Var.a;
-        } else {
-            tL_groupCallParticipant = new TLRPC.TL_groupCallParticipant();
-        }
-        TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-        tL_groupCallParticipant.peer = tL_peerChat;
-        tL_peerChat.channel_id = this.c;
-        tL_groupCallParticipant.video = new TLRPC.TL_groupCallParticipantVideo();
-        TLRPC.TL_groupCallParticipantVideoSourceGroup tL_groupCallParticipantVideoSourceGroup = new TLRPC.TL_groupCallParticipantVideoSourceGroup();
-        tL_groupCallParticipantVideoSourceGroup.semantics = "SIM";
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            tL_groupCallParticipantVideoSourceGroup.sources.add(Integer.valueOf(((TL_phone.TL_groupCallStreamChannel) it.next()).channel));
-        }
-        tL_groupCallParticipant.video.source_groups.add(tL_groupCallParticipantVideoSourceGroup);
-        tL_groupCallParticipant.video.endpoint = "unified";
-        tL_groupCallParticipant.videoEndpoint = "unified";
-        this.A = new gh2(tL_groupCallParticipant, false);
-        B();
-        cn.g3(new zg2(this, (byte) 0));
-    }
-
-    public final TLRPC.InputGroupCall h(boolean z) {
-        TLRPC.GroupCall groupCall = this.b;
-        if (groupCall == null) {
-            return null;
-        }
-        if (z) {
-            if (groupCall.invite_link == null) {
                 return null;
             }
-            TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug = new TLRPC.TL_inputGroupCallSlug();
-            tL_inputGroupCallSlug.slug = (String) ds1.n(1, Uri.parse(this.b.invite_link).getPathSegments());
-            return tL_inputGroupCallSlug;
+            return null;
         }
-        TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
-        TLRPC.GroupCall groupCall2 = this.b;
-        tL_inputGroupCall.id = groupCall2.id;
-        tL_inputGroupCall.access_hash = groupCall2.access_hash;
-        return tL_inputGroupCall;
+        return null;
     }
 
-    public final long i() {
-        TLRPC.Peer peer = this.J;
-        if (peer != null) {
-            return fi7.F1(peer);
+    public static String L(int i, TLRPC.Chat chat) {
+        if (i == 23) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachGifRestrictedForever", null, 2131753922, new Object[0]);
+                }
+                return uo6.a0("AttachGifRestricted", null, 2131753923, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749204, null);
+        } else if (i == 8) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachStickersRestrictedForever", null, 2131753887, new Object[0]);
+                }
+                return uo6.a0("AttachStickersRestricted", null, 2131753888, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749198, null);
+        } else if (i == 16) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachPhotoRestrictedForever", null, 2131753898, new Object[0]);
+                }
+                return uo6.a0("AttachPhotoRestricted", null, 2131753899, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749201, null);
+        } else if (i == 17) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachVideoRestrictedForever", null, 2131753883, new Object[0]);
+                }
+                return uo6.a0("AttachVideoRestricted", null, 2131753884, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749197, null);
+        } else if (i == 19) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachDocumentsRestrictedForever", null, 2131753926, new Object[0]);
+                }
+                return uo6.a0("AttachDocumentsRestricted", null, 2131753927, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749206, null);
+        } else if (i == 7) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachMediaRestrictedForever", null, 2131753908, new Object[0]);
+                }
+                return uo6.a0("AttachMediaRestricted", null, 2131753909, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749202, null);
+        } else if (i == 18) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachAudioRestrictedForever", null, 2131753933, new Object[0]);
+                }
+                return uo6.a0("AttachAudioRestricted", null, 2131753934, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749207, null);
+        } else if (i == 22) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachPlainRestrictedForever", null, 2131753896, new Object[0]);
+                }
+                return uo6.a0("AttachPlainRestricted", null, 2131753897, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749200, null);
+        } else if (i == 21) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachRoundRestrictedForever", null, 2131753891, new Object[0]);
+                }
+                return uo6.a0("AttachRoundRestricted", null, 2131753892, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749199, null);
+        } else if (i == 20) {
+            if (chat != null && !P(i, chat)) {
+                if (cn.F1(chat.banned_rights)) {
+                    return uo6.a0("AttachVoiceRestrictedForever", null, 2131753880, new Object[0]);
+                }
+                return uo6.a0("AttachVoiceRestricted", null, 2131753881, uo6.v(chat.banned_rights.until_date));
+            }
+            return uo6.M0(2131749196, null);
+        } else {
+            return "";
         }
-        return hwc.h(this.C.a).e();
     }
 
-    public final boolean k() {
-        if ((this.b.flags & 128) != 0) {
+    public static long M(TLRPC.Chat chat, TLRPC.ChatFull chatFull, boolean z) {
+        long j;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        TLRPC.Peer peer;
+        if (chat != null && chatFull != null && (peer = chatFull.default_send_as) != null) {
+            long j2 = peer.user_id;
+            if (j2 != 0) {
+                return j2;
+            }
+            j = peer.channel_id;
+            if (!z) {
+                return j;
+            }
+        } else if (chat != null && (tL_chatAdminRights = chat.admin_rights) != null && tL_chatAdminRights.anonymous) {
+            j = chat.id;
+            if (!z) {
+                return j;
+            }
+        } else if (chat != null && V(chat) && !chat.signatures) {
+            j = chat.id;
+            if (!z) {
+                return j;
+            }
+        } else {
+            return yuc.h(yuc.w0).e();
+        }
+        return -j;
+    }
+
+    public static boolean N(TLRPC.Chat chat) {
+        if (chat != null) {
+            if (!chat.creator) {
+                TLRPC.TL_chatAdminRights tL_chatAdminRights = chat.admin_rights;
+                if (tL_chatAdminRights != null && tL_chatAdminRights.flags != 0) {
+                    return true;
+                }
+                return false;
+            }
             return true;
         }
         return false;
     }
 
-    public final void l(boolean z) {
-        int i;
-        if (z) {
-            if (!this.v) {
-                this.t = false;
-                this.s = null;
-            } else {
-                return;
+    public static boolean O(String str, TLRPC.Chat chat) {
+        if (chat == null) {
+            return false;
+        }
+        if (!TextUtils.isEmpty(chat.username)) {
+            return chat.username.equalsIgnoreCase(str);
+        }
+        if (chat.usernames != null) {
+            for (int i = 0; i < chat.usernames.size(); i++) {
+                TLRPC.TL_username tL_username = chat.usernames.get(i);
+                if (tL_username != null && tL_username.active && !TextUtils.isEmpty(tL_username.username) && tL_username.username.equalsIgnoreCase(str)) {
+                    return true;
+                }
             }
         }
-        if (!this.t && this.e.size() <= 5000) {
-            if (z) {
-                this.v = true;
-            }
-            this.u = true;
-            TLMethod_phone_getGroupParticipants tLMethod_phone_getGroupParticipants = new TLMethod_phone_getGroupParticipants();
-            tLMethod_phone_getGroupParticipants.call = h(this.a);
-            String str = this.s;
-            if (str == null) {
-                str = "";
-            }
-            tLMethod_phone_getGroupParticipants.offset = str;
-            if (this.a) {
-                i = pq7.v1(this.C.a).r4.L3.f();
-            } else {
-                i = 20;
-            }
-            tLMethod_phone_getGroupParticipants.limit = i;
-            ConnectionsManager.getInstance(this.C.a).sendRequest(tLMethod_phone_getGroupParticipants, new cm1(this, z, tLMethod_phone_getGroupParticipants, (byte) 1));
-        }
+        return false;
     }
 
-    public final void m(ArrayList arrayList, boolean z, mv0 mv0Var) {
-        HashSet hashSet;
-        if (z) {
-            hashSet = this.K;
+    public static boolean P(int i, TLRPC.Chat chat) {
+        if (chat == null) {
+            return false;
+        }
+        if (C(chat.banned_rights, i) && C(chat.default_banned_rights, i)) {
+            return true;
+        }
+        return C(chat.default_banned_rights, i);
+    }
+
+    public static boolean Q(int i) {
+        if (i == 0 || i == 1 || i == 2 || i == 3 || i == 4 || i == 5 || i == 12 || i == 13 || i == 15) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean R(TLRPC.Chat chat) {
+        if ((V(chat) || n0(chat)) && !p0(chat)) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean S(int i, long j) {
+        return T(cq7.w1(i).O0(Long.valueOf(j)));
+    }
+
+    public static boolean T(TLRPC.Chat chat) {
+        if (!(chat instanceof TLRPC.TL_channel) && !(chat instanceof TLRPC.TL_channelForbidden) && !Y(chat)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean U(int i, long j) {
+        return V(cq7.w1(i).O0(Long.valueOf(j)));
+    }
+
+    public static boolean V(TLRPC.Chat chat) {
+        if (T(chat) && !n0(chat)) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean W(TLRPC.Chat chat) {
+        if (T(chat)) {
+            if (!chat.megagroup || chat.gigagroup) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean X(int i, TLRPC.Chat chat) {
+        TLRPC.Chat O0;
+        if (chat == null || chat.linked_community_id == 0 || (O0 = cq7.w1(i).O0(Long.valueOf(chat.linked_community_id))) == null || !O0.collapsed_in_dialogs) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean Y(TLRPC.Chat chat) {
+        if (!(chat instanceof TLRPC.TL_community) && !(chat instanceof TLRPC.TL_communityForbidden)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean Z(int i, long j) {
+        cq7 w1 = cq7.w1(i);
+        TLRPC.Chat O0 = w1.O0(Long.valueOf(j));
+        TLRPC.ChatFull P0 = w1.P0(j);
+        if (n0(O0) && P0 != null && P0.linked_chat_id != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean a(TLRPC.Chat chat) {
+        if (!xwa.m) {
+            if (chat == null || !chat.forum_tabs) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public static boolean a0(TLRPC.Chat chat) {
+        if (!(chat instanceof TLRPC.TL_chatForbidden) && !(chat instanceof TLRPC.TL_channelForbidden) && !(chat instanceof TLRPC.TL_communityForbidden)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean b(TLRPC.Chat chat) {
+        if (T(chat)) {
+            if (chat.megagroup) {
+                TLRPC.TL_chatAdminRights tL_chatAdminRights = chat.admin_rights;
+                if ((tL_chatAdminRights != null && (tL_chatAdminRights.post_messages || tL_chatAdminRights.add_admins)) || chat.creator) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        } else if (chat.migrated_to == null) {
+            return true;
         } else {
-            hashSet = this.L;
+            return false;
         }
-        HashSet hashSet2 = hashSet;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            if (hashSet2.contains(arrayList.get(i))) {
-                arrayList.remove(i);
-                i--;
-                size--;
-            }
-            i++;
-        }
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int i2 = this.F + 1;
-        this.F = i2;
-        this.G.add(Integer.valueOf(i2));
-        hashSet2.addAll(arrayList);
-        TLMethod_phone_getGroupParticipants tLMethod_phone_getGroupParticipants = new TLMethod_phone_getGroupParticipants();
-        tLMethod_phone_getGroupParticipants.call = h(this.a);
-        int size2 = arrayList.size();
-        for (int i3 = 0; i3 < size2; i3++) {
-            long longValue = ((Long) arrayList.get(i3)).longValue();
-            if (z) {
-                tLMethod_phone_getGroupParticipants.ids.add(pq7.v1(this.C.a).m1(longValue));
-            } else {
-                tLMethod_phone_getGroupParticipants.sources.add(Integer.valueOf((int) longValue));
-            }
-        }
-        tLMethod_phone_getGroupParticipants.offset = "";
-        tLMethod_phone_getGroupParticipants.limit = 100;
-        ConnectionsManager.getInstance(this.C.a).sendRequest(tLMethod_phone_getGroupParticipants, new ax0(this, i2, mv0Var, arrayList, hashSet2, (byte) 2));
     }
 
-    public final void n(ArrayList arrayList, boolean z, String str, String str2, int i, int i2) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        boolean z2;
-        TLRPC.GroupCallParticipant groupCallParticipant2;
-        int max;
-        int max2;
-        System.currentTimeMillis();
-        TLRPC.GroupCallParticipant groupCallParticipant3 = (TLRPC.GroupCallParticipant) this.d.f(i());
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ArrayList arrayList2 = this.e;
-        mv6 mv6Var = null;
-        if (isEmpty) {
-            int m = this.d.m();
-            mv6 mv6Var2 = this.d;
-            if (m != 0) {
-                this.d = new mv6();
-                mv6Var = mv6Var2;
-            } else {
-                mv6Var2.b();
-            }
-            arrayList2.clear();
-            this.p.clear();
-            this.q.clear();
-            this.r.clear();
-            this.G.clear();
+    public static boolean b0(int i, long j) {
+        TLRPC.Chat O0 = cq7.w1(i).O0(Long.valueOf(-j));
+        if (O0 != null) {
+            return O0.forum;
         }
-        this.s = str2;
-        if (arrayList.isEmpty() || TextUtils.isEmpty(this.s)) {
-            this.t = true;
-        }
-        if (TextUtils.isEmpty(str)) {
-            TLRPC.GroupCall groupCall = this.b;
-            groupCall.version = i;
-            groupCall.participants_count = i2;
-            if (g41.a) {
-                y50.q(this.b.participants_count, new StringBuilder("new participants count "));
-            }
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z3 = false;
-        j38.f(this.C.a).k(j38.C2, Long.valueOf(elapsedRealtime));
-        int size = arrayList.size();
-        int i3 = 0;
-        boolean z4 = false;
-        while (i3 <= size) {
-            if (i3 == size) {
-                if (z && groupCallParticipant3 != null && !z4) {
-                    groupCallParticipant = groupCallParticipant3;
-                    z4 = z4;
-                } else {
-                    z2 = z3;
-                    i3++;
-                    z3 = z2;
-                    z4 = z4;
-                }
-            } else {
-                groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList.get(i3);
-                z4 = z4;
-                if (groupCallParticipant.self) {
-                    z4 = true;
-                }
-            }
-            TLRPC.GroupCallParticipant groupCallParticipant4 = (TLRPC.GroupCallParticipant) this.d.f(fi7.F1(groupCallParticipant.peer));
-            if (groupCallParticipant4 != null) {
-                arrayList2.remove(groupCallParticipant4);
-                o(groupCallParticipant4, z3);
-                if (groupCallParticipant4.self) {
-                    max2 = groupCallParticipant4.active_date;
-                    groupCallParticipant.lastTypingDate = max2;
-                } else {
-                    max2 = Math.max(groupCallParticipant.active_date, groupCallParticipant4.active_date);
-                    groupCallParticipant.lastTypingDate = max2;
-                }
-                if (elapsedRealtime != groupCallParticipant.lastVisibleDate) {
-                    groupCallParticipant.active_date = max2;
-                }
-            } else if (mv6Var != null && (groupCallParticipant2 = (TLRPC.GroupCallParticipant) mv6Var.f(fi7.F1(groupCallParticipant.peer))) != null) {
-                if (groupCallParticipant2.self) {
-                    max = groupCallParticipant2.active_date;
-                    groupCallParticipant.lastTypingDate = max;
-                } else {
-                    max = Math.max(groupCallParticipant.active_date, groupCallParticipant2.active_date);
-                    groupCallParticipant.lastTypingDate = max;
-                }
-                z2 = z3;
-                if (elapsedRealtime != groupCallParticipant.lastVisibleDate) {
-                    groupCallParticipant.active_date = max;
-                } else {
-                    groupCallParticipant.active_date = groupCallParticipant2.active_date;
-                }
-                this.d.k(fi7.F1(groupCallParticipant.peer), groupCallParticipant);
-                arrayList2.add(groupCallParticipant);
-                o(groupCallParticipant, true);
-                i3++;
-                z3 = z2;
-                z4 = z4;
-            }
-            z2 = z3;
-            this.d.k(fi7.F1(groupCallParticipant.peer), groupCallParticipant);
-            arrayList2.add(groupCallParticipant);
-            o(groupCallParticipant, true);
-            i3++;
-            z3 = z2;
-            z4 = z4;
-        }
-        boolean z5 = z3;
-        if (this.b.participants_count < this.d.m()) {
-            this.b.participants_count = this.d.m();
-        }
-        B();
-        j38 f = j38.f(this.C.a);
-        Long valueOf = Long.valueOf(this.c);
-        Long valueOf2 = Long.valueOf(this.b.id);
-        Object[] objArr = new Object[3];
-        objArr[z5 ? 1 : 0] = valueOf;
-        objArr[1] = valueOf2;
-        objArr[2] = Boolean.FALSE;
-        f.k(j38.x2, objArr);
-        x();
+        return false;
     }
 
-    public final void o(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
-        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
-        SparseArray sparseArray;
-        int i;
-        int i2 = groupCallParticipant.source;
-        SparseArray sparseArray2 = this.p;
-        if (i2 != 0) {
-            if (z) {
-                sparseArray2.put(i2, groupCallParticipant);
-            } else {
-                sparseArray2.remove(i2);
-            }
+    public static boolean c(TLRPC.Chat chat) {
+        return w(27, chat);
+    }
+
+    public static boolean c0(TLRPC.Chat chat) {
+        if (chat != null && chat.forum) {
+            return true;
         }
-        for (int i3 = 0; i3 < 2; i3++) {
-            if (i3 == 0) {
-                tL_groupCallParticipantVideo = groupCallParticipant.video;
-            } else {
-                tL_groupCallParticipantVideo = groupCallParticipant.presentation;
-            }
-            if (tL_groupCallParticipantVideo != null) {
-                if ((tL_groupCallParticipantVideo.flags & 2) != 0 && (i = tL_groupCallParticipantVideo.audio_source) != 0) {
-                    if (z) {
-                        sparseArray2.put(i, groupCallParticipant);
+        return false;
+    }
+
+    public static boolean d(TLRPC.Chat chat) {
+        return w(1, chat);
+    }
+
+    public static boolean d0(int i, long j) {
+        if (j > 0) {
+            return f0(i, cq7.w1(i).b2(Long.valueOf(j)));
+        }
+        return e0(i, cq7.w1(i).O0(Long.valueOf(-j)));
+    }
+
+    public static boolean e(int i, TLRPC.Chat chat, TLRPC.TL_forumTopic tL_forumTopic) {
+        TLRPC.Message message;
+        TLRPC.Message message2;
+        int size;
+        if (tL_forumTopic == null || tL_forumTopic.id != 1) {
+            if (!w(13, chat)) {
+                if (q0(i, tL_forumTopic) && (message = tL_forumTopic.topMessage) != null && (message2 = tL_forumTopic.topicStartMessage) != null) {
+                    int i2 = message.id - message2.id;
+                    ArrayList<qh7> arrayList = tL_forumTopic.groupedMessages;
+                    if (arrayList == null) {
+                        size = 0;
                     } else {
-                        sparseArray2.remove(i);
+                        size = arrayList.size();
                     }
-                }
-                if (i3 == 0) {
-                    sparseArray = this.q;
-                } else {
-                    sparseArray = this.r;
-                }
-                int size = tL_groupCallParticipantVideo.source_groups.size();
-                for (int i4 = 0; i4 < size; i4++) {
-                    TLRPC.TL_groupCallParticipantVideoSourceGroup tL_groupCallParticipantVideoSourceGroup = tL_groupCallParticipantVideo.source_groups.get(i4);
-                    int size2 = tL_groupCallParticipantVideoSourceGroup.sources.size();
-                    for (int i5 = 0; i5 < size2; i5++) {
-                        int intValue = tL_groupCallParticipantVideoSourceGroup.sources.get(i5).intValue();
-                        if (z) {
-                            sparseArray.put(intValue, groupCallParticipant);
-                        } else {
-                            sparseArray.remove(intValue);
-                        }
+                    if (i2 > Math.max(1, size) || !qh7.J5(tL_forumTopic.from_id, tL_forumTopic.topMessage.from_id)) {
                     }
-                }
-                if (z) {
-                    String str = tL_groupCallParticipantVideo.endpoint;
-                    if (i3 == 0) {
-                        groupCallParticipant.videoEndpoint = str;
-                    } else {
-                        groupCallParticipant.presentationEndpoint = str;
-                    }
-                } else if (i3 == 0) {
-                    groupCallParticipant.videoEndpoint = null;
-                } else {
-                    groupCallParticipant.presentationEndpoint = null;
                 }
             }
+            return true;
         }
+        return false;
     }
 
-    public final void p(TLRPC.GroupCall groupCall) {
-        boolean z;
-        if (this.b.version < groupCall.version) {
-            this.s = null;
-            l(true);
+    public static boolean e0(int i, TLRPC.Chat chat) {
+        if (chat != null && g0(chat.linked_community_id, i, -chat.id)) {
+            return true;
         }
-        aec.a(this.b, groupCall);
-        this.b = groupCall;
-        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) this.d.f(i());
-        if (this.b.record_start_date != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.w = z;
-        j38.f(this.C.a).k(j38.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
+        return false;
     }
 
-    public final void q(TL_update.TL_updateGroupCallParticipants tL_updateGroupCallParticipants, boolean z) {
-        int i;
-        long j;
-        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
-        String str;
-        String str2;
-        String str3;
-        String str4;
-        long j2 = 0;
-        boolean z2 = true;
-        if (!z) {
-            int size = tL_updateGroupCallParticipants.participants.size();
+    public static boolean f(TLRPC.Chat chat) {
+        return w(14, chat);
+    }
+
+    public static boolean f0(int i, TLRPC.User user) {
+        if (user != null && g0(user.linked_community_id, i, user.id)) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean g(int i, TLRPC.Chat chat) {
+        return A(i, chat, 24);
+    }
+
+    public static boolean g0(long j, int i, long j2) {
+        TLRPC.ChatFull P0;
+        ArrayList<TL_communities.CommunityPeer> arrayList;
+        if (j != 0 && j2 != 0 && (P0 = cq7.w1(i).P0(j)) != null && (arrayList = P0.linked_peers) != null) {
+            int size = arrayList.size();
             int i2 = 0;
-            while (true) {
-                if (i2 >= size) {
-                    break;
-                } else if (tL_updateGroupCallParticipants.participants.get(i2).versioned) {
-                    int i3 = this.b.version;
-                    int i4 = i3 + 1;
-                    int i5 = tL_updateGroupCallParticipants.version;
-                    if (i4 < i5) {
-                        if (!this.v && this.I != 0 && Math.abs(System.currentTimeMillis() - this.I) > 1500) {
-                            this.s = null;
-                            l(true);
-                            return;
-                        }
-                        if (this.I == 0) {
-                            this.I = System.currentTimeMillis();
-                        }
-                        if (g41.a) {
-                            y50.q(tL_updateGroupCallParticipants.version, new StringBuilder("add TL_updateGroupCallParticipants to queue "));
-                        }
-                        this.H.add(tL_updateGroupCallParticipants);
-                        if (this.M == null) {
-                            zg2 zg2Var = new zg2(this, (byte) 2);
-                            this.M = zg2Var;
-                            cn.h3(zg2Var, 1500L);
-                            return;
-                        }
-                        return;
-                    } else if (i5 < i3) {
-                        if (g41.a) {
-                            tk4.b("ignore processParticipantsUpdate because of version");
-                            return;
-                        }
-                        return;
-                    }
-                } else {
-                    i2++;
+            while (i2 < size) {
+                TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
+                i2++;
+                TL_communities.CommunityPeer communityPeer2 = communityPeer;
+                if (im3.n(communityPeer2.peer) == j2 && pge.a(communityPeer2.flags, 1) && !communityPeer2.visible) {
+                    return true;
                 }
             }
         }
-        long i6 = i();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            i = ((TLRPC.GroupCallParticipant) y50.g(1, arrayList)).date;
+        return false;
+    }
+
+    public static boolean h(TLRPC.Chat chat) {
+        boolean z;
+        if (chat == null) {
+            return false;
+        }
+        if (chat.creator) {
+            return true;
+        }
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = chat.banned_rights;
+        if (tL_chatBannedRights == null) {
+            TLRPC.TL_chatBannedRights tL_chatBannedRights2 = chat.default_banned_rights;
+            if (tL_chatBannedRights2 == null) {
+                return true;
+            }
+            z = tL_chatBannedRights2.edit_rank;
         } else {
-            i = 0;
+            z = tL_chatBannedRights.edit_rank;
         }
-        j38.f(this.C.a).k(j38.C2, Long.valueOf(elapsedRealtime));
-        int size2 = tL_updateGroupCallParticipants.participants.size();
-        long j3 = 0;
-        int i7 = 0;
-        boolean z3 = false;
-        boolean z4 = false;
-        boolean z5 = false;
-        boolean z6 = false;
-        boolean z7 = false;
-        while (i7 < size2) {
-            long j4 = j2;
-            TLRPC.GroupCallParticipant groupCallParticipant = tL_updateGroupCallParticipants.participants.get(i7);
-            boolean z8 = z2;
-            long F1 = fi7.F1(groupCallParticipant.peer);
-            if (g41.a) {
-                StringBuilder o = j19.o(F1, "process participant ", " left = ");
-                o.append(groupCallParticipant.left);
-                o.append(" versioned ");
-                o.append(groupCallParticipant.versioned);
-                o.append(" flags = ");
-                o.append(groupCallParticipant.flags);
-                o.append(" self = ");
-                o.append(i6);
-                o.append(" volume = ");
-                y50.q(groupCallParticipant.volume, o);
+        return !z;
+    }
+
+    public static boolean h0(TLRPC.Chat chat) {
+        if (chat != null) {
+            return i0(cq7.w1(yuc.w0).P0(chat.id));
+        }
+        return false;
+    }
+
+    public static boolean i(int i, TLRPC.Chat chat, TLRPC.TL_forumTopic tL_forumTopic) {
+        if (!y(15, chat) && !q0(i, tL_forumTopic)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean i0(TLRPC.ChatFull chatFull) {
+        int i;
+        if (chatFull != null && (i = chatFull.boosts_unrestrict) > 0 && chatFull.boosts_applied - i >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean j(TLRPC.Chat chat) {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        if (!w(0, chat)) {
+            if (!T(chat) || chat.megagroup || (tL_chatAdminRights = chat.admin_rights) == null || !tL_chatAdminRights.edit_messages) {
+                return false;
             }
-            TLRPC.GroupCallParticipant groupCallParticipant2 = (TLRPC.GroupCallParticipant) this.d.f(F1);
-            boolean z9 = groupCallParticipant.left;
-            int i8 = size2;
-            long j5 = i6;
-            mv6 mv6Var = this.P;
-            if (z9) {
-                if (groupCallParticipant2 == null && tL_updateGroupCallParticipants.version == this.b.version) {
-                    if (g41.a) {
-                        tk4.b("unknowd participant left, reload call");
+            return true;
+        }
+        return true;
+    }
+
+    public static boolean j0(TLRPC.Chat chat) {
+        if (chat == null || (chat instanceof TLRPC.TL_chatEmpty) || a0(chat) || chat.left || chat.kicked || chat.deactivated) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean k(TLRPC.Chat chat) {
+        if (T(chat)) {
+            if (chat.megagroup || !chat.signatures || !N(chat) || !B(chat)) {
+                if (chat.megagroup) {
+                    if (t0(chat) || chat.has_geo || chat.has_link) {
+                        return true;
                     }
-                    z3 = z8;
+                    return false;
                 }
-                if (groupCallParticipant2 != null) {
-                    this.d.l(F1);
-                    o(groupCallParticipant2, false);
-                    arrayList.remove(groupCallParticipant2);
-                    this.g.remove(groupCallParticipant2);
-                    if (mv6Var.g(F1, null) != null) {
-                        int i9 = (F1 > j4 ? 1 : (F1 == j4 ? 0 : -1));
-                        k5 k5Var = this.C;
-                        if (i9 > 0) {
-                            j = elapsedRealtime;
-                            TLRPC.User a2 = pq7.v1(k5Var.a).a2(Long.valueOf(F1));
-                            StringBuilder o2 = j19.o(F1, "left remove from speaking ", " ");
-                            if (a2 == null) {
-                                str4 = null;
-                            } else {
-                                str4 = a2.first_name;
-                            }
-                            o2.append(str4);
-                            Log.d("GroupCall", o2.toString());
-                        } else {
-                            j = elapsedRealtime;
-                            TLRPC.Chat N0 = pq7.v1(k5Var.a).N0(Long.valueOf(-F1));
-                            StringBuilder o3 = j19.o(F1, "left remove from speaking ", " ");
-                            if (N0 == null) {
-                                str3 = null;
-                            } else {
-                                str3 = N0.title;
-                            }
-                            o3.append(str3);
-                            Log.d("GroupCall", o3.toString());
-                        }
-                        mv6Var.l(F1);
-                        z6 = z8;
-                    } else {
-                        j = elapsedRealtime;
-                    }
-                    int i10 = 0;
-                    while (true) {
-                        ArrayList arrayList2 = this.f;
-                        if (i10 >= arrayList2.size()) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean k0(TLRPC.Chat chat) {
+        if (chat != null && !(chat instanceof TLRPC.TL_chatEmpty) && !a0(chat) && !chat.kicked && !chat.deactivated) {
+            TLRPC.TL_chatBannedRights tL_chatBannedRights = chat.banned_rights;
+            if (tL_chatBannedRights == null || !tL_chatBannedRights.view_messages) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public static boolean l(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(19, chat);
+    }
+
+    public static boolean l0(TLRPC.Chat chat) {
+        if (chat != null && !(chat instanceof TLRPC.TL_chatEmpty) && !a0(chat) && !chat.left && !chat.deactivated) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean m(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(9, chat);
+    }
+
+    public static boolean m0(int i, long j) {
+        TLRPC.Chat O0 = cq7.w1(i).O0(Long.valueOf(j));
+        if (T(O0) && O0.megagroup) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean n(TLRPC.Chat chat) {
+        if (r0(chat) && chat != null && chat.join_to_send) {
+            return false;
+        }
+        if (h0(chat)) {
+            return true;
+        }
+        return w(6, chat);
+    }
+
+    public static boolean n0(TLRPC.Chat chat) {
+        if (T(chat) && chat.megagroup) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean o(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(18, chat);
+    }
+
+    public static boolean o0(int i, long j) {
+        TLRPC.Chat O0 = cq7.w1(i).O0(Long.valueOf(-j));
+        if (O0 != null) {
+            return O0.monoforum;
+        }
+        return false;
+    }
+
+    public static boolean p(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(16, chat);
+    }
+
+    public static boolean p0(TLRPC.Chat chat) {
+        if (chat != null && chat.monoforum) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean q(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(22, chat);
+    }
+
+    public static boolean q0(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        if (tL_forumTopic != null) {
+            if (!tL_forumTopic.my) {
+                TLRPC.Peer peer = tL_forumTopic.from_id;
+                if ((peer instanceof TLRPC.TL_peerUser) && peer.user_id == yuc.h(i).n) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean r(TLRPC.Chat chat) {
+        if (!p0(chat)) {
+            if (h0(chat)) {
+                return true;
+            }
+            return w(10, chat);
+        }
+        return false;
+    }
+
+    public static boolean r0(TLRPC.Chat chat) {
+        if (chat != null && !(chat instanceof TLRPC.TL_chatEmpty) && !a0(chat) && !chat.left && !chat.kicked && !chat.deactivated) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean s(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(21, chat);
+    }
+
+    public static boolean s0(TLRPC.Chat chat) {
+        TLRPC.ChatFull P0;
+        if (chat == null || (P0 = cq7.w1(yuc.w0).P0(chat.id)) == null || P0.boosts_unrestrict <= 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean t(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(8, chat);
+    }
+
+    public static boolean t0(TLRPC.Chat chat) {
+        return !TextUtils.isEmpty(K(chat, false));
+    }
+
+    public static boolean u(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(17, chat);
+    }
+
+    public static boolean u0(TLRPC.Chat chat) {
+        if (chat != null) {
+            if ((chat.forum && chat.forum_sidebar) || chat.monoforum) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean v(TLRPC.Chat chat) {
+        if (h0(chat)) {
+            return true;
+        }
+        return w(20, chat);
+    }
+
+    public static boolean v0(int i, TLRPC.User user) {
+        TLRPC.Chat O0;
+        if (user == null || user.linked_community_id == 0 || (O0 = cq7.w1(i).O0(Long.valueOf(user.linked_community_id))) == null || !O0.collapsed_in_dialogs) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean w(int i, TLRPC.Chat chat) {
+        TLRPC.TL_chatBannedRights tL_chatBannedRights;
+        if (chat != null && !y(i, chat)) {
+            if (!C(chat.banned_rights, i)) {
+                if (i != 0 && i != 1 && i != 3 && i != 26 && i != 27) {
+                    switch (i) {
+                        case 6:
+                        case 7:
+                        case 8:
+                        case 9:
+                        case 10:
+                        case 11:
                             break;
-                        }
-                        if (fi7.F1(((gh2) arrayList2.get(i10)).a.peer) == fi7.F1(groupCallParticipant2.peer)) {
-                            arrayList2.remove(i10);
-                            i10--;
-                        }
-                        i10++;
-                    }
-                } else {
-                    j = elapsedRealtime;
-                }
-                TLRPC.GroupCall groupCall = this.b;
-                int i11 = groupCall.participants_count - 1;
-                groupCall.participants_count = i11;
-                if (i11 < 0) {
-                    groupCall.participants_count = 0;
-                }
-            } else {
-                j = elapsedRealtime;
-                Long valueOf = Long.valueOf(F1);
-                HashSet hashSet = this.n;
-                if (hashSet.contains(valueOf)) {
-                    Long valueOf2 = Long.valueOf(F1);
-                    hashSet.remove(valueOf2);
-                    this.j.remove(valueOf2);
-                }
-                if (groupCallParticipant2 != null) {
-                    if (g41.a) {
-                        tk4.b("new participant, update old");
-                    }
-                    groupCallParticipant2.muted = groupCallParticipant.muted;
-                    if (groupCallParticipant.muted && mv6Var.g(F1, null) != null) {
-                        mv6Var.l(F1);
-                        int i12 = (F1 > j4 ? 1 : (F1 == j4 ? 0 : -1));
-                        k5 k5Var2 = this.C;
-                        if (i12 > 0) {
-                            TLRPC.User a22 = pq7.v1(k5Var2.a).a2(Long.valueOf(F1));
-                            StringBuilder o4 = j19.o(F1, "muted remove from speaking ", " ");
-                            if (a22 == null) {
-                                str2 = null;
-                            } else {
-                                str2 = a22.first_name;
+                        default:
+                            switch (i) {
+                                case 15:
+                                case 16:
+                                case 17:
+                                case 18:
+                                case 19:
+                                case 20:
+                                case 21:
+                                case 22:
+                                    break;
+                                default:
+                                    return false;
                             }
-                            o4.append(str2);
-                            Log.d("GroupCall", o4.toString());
+                    }
+                }
+                if ((chat.admin_rights == null || Q(i)) && ((tL_chatBannedRights = chat.default_banned_rights) != null ? C(tL_chatBannedRights, i) : !((chat instanceof TLRPC.TL_chat_layer92) || (chat instanceof TLRPC.TL_chat_old) || (chat instanceof TLRPC.TL_chat_old2) || (chat instanceof TLRPC.TL_channel_layer92) || (chat instanceof TLRPC.TL_channel_layer77) || (chat instanceof TLRPC.TL_channel_layer72) || (chat instanceof TLRPC.TL_channel_layer67) || (chat instanceof TLRPC.TL_channel_layer48) || (chat instanceof TLRPC.TL_channel_old)))) {
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean w0(TLRPC.ChatFull chatFull, String str) {
+        TLRPC.ChatReactions chatReactions = chatFull.available_reactions;
+        if (chatReactions instanceof TLRPC.TL_chatReactionsAll) {
+            return true;
+        }
+        if (chatReactions instanceof TLRPC.TL_chatReactionsSome) {
+            TLRPC.TL_chatReactionsSome tL_chatReactionsSome = (TLRPC.TL_chatReactionsSome) chatReactions;
+            for (int i = 0; i < tL_chatReactionsSome.reactions.size(); i++) {
+                if ((tL_chatReactionsSome.reactions.get(i) instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) tL_chatReactionsSome.reactions.get(i)).emoticon, str)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean x(org.telegram.tgnet.TLRPC.Chat r6, org.telegram.tgnet.TLRPC.ChannelParticipant r7, int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh2.x(org.telegram.tgnet.TLRPC$Chat, org.telegram.tgnet.TLRPC$ChannelParticipant, int):boolean");
+    }
+
+    public static boolean y(int i, TLRPC.Chat chat) {
+        boolean z;
+        if (chat != null) {
+            if (!chat.creator) {
+                TLRPC.TL_chatAdminRights tL_chatAdminRights = chat.admin_rights;
+                if (tL_chatAdminRights != null) {
+                    if (i != 0) {
+                        if (i != 1) {
+                            if (i != 2) {
+                                if (i != 3) {
+                                    if (i != 4) {
+                                        if (i != 5) {
+                                            if (i != 24) {
+                                                if (i != 25) {
+                                                    if (i != 27) {
+                                                        if (i != 28) {
+                                                            switch (i) {
+                                                                case 12:
+                                                                    z = tL_chatAdminRights.edit_messages;
+                                                                    break;
+                                                                case 13:
+                                                                    z = tL_chatAdminRights.delete_messages;
+                                                                    break;
+                                                                case 14:
+                                                                    z = tL_chatAdminRights.manage_call;
+                                                                    break;
+                                                                case 15:
+                                                                    z = tL_chatAdminRights.manage_topics;
+                                                                    break;
+                                                                default:
+                                                                    z = false;
+                                                                    break;
+                                                            }
+                                                        } else {
+                                                            z = tL_chatAdminRights.manage_welcome_messages;
+                                                        }
+                                                    } else {
+                                                        z = tL_chatAdminRights.manage_linked_peers;
+                                                    }
+                                                } else {
+                                                    z = tL_chatAdminRights.manage_ranks;
+                                                }
+                                            } else {
+                                                z = tL_chatAdminRights.manage_direct_messages;
+                                            }
+                                        } else {
+                                            z = tL_chatAdminRights.post_messages;
+                                        }
+                                    } else {
+                                        z = tL_chatAdminRights.add_admins;
+                                    }
+                                } else {
+                                    z = tL_chatAdminRights.invite_users;
+                                }
+                            } else {
+                                z = tL_chatAdminRights.ban_users;
+                            }
                         } else {
-                            TLRPC.Chat N02 = pq7.v1(k5Var2.a).N0(Long.valueOf(-F1));
-                            StringBuilder o5 = j19.o(F1, "muted remove from speaking ", " ");
-                            if (N02 == null) {
-                                str = null;
-                            } else {
-                                str = N02.title;
-                            }
-                            o5.append(str);
-                            Log.d("GroupCall", o5.toString());
-                        }
-                        z6 = z8;
-                    }
-                    if (!groupCallParticipant.min) {
-                        groupCallParticipant2.volume = groupCallParticipant.volume;
-                        groupCallParticipant2.muted_by_you = groupCallParticipant.muted_by_you;
-                    } else {
-                        int i13 = groupCallParticipant.flags;
-                        if ((i13 & 128) != 0 && (groupCallParticipant2.flags & 128) == 0) {
-                            groupCallParticipant.flags = i13 & (-129);
-                        }
-                        if (groupCallParticipant.volume_by_admin && groupCallParticipant2.volume_by_admin) {
-                            groupCallParticipant2.volume = groupCallParticipant.volume;
-                        }
-                    }
-                    groupCallParticipant2.flags = groupCallParticipant.flags;
-                    groupCallParticipant2.can_self_unmute = groupCallParticipant.can_self_unmute;
-                    groupCallParticipant2.video_joined = groupCallParticipant.video_joined;
-                    if (groupCallParticipant2.raise_hand_rating == j4 && groupCallParticipant.raise_hand_rating != j4) {
-                        groupCallParticipant2.lastRaiseHandDate = SystemClock.elapsedRealtime();
-                    }
-                    groupCallParticipant2.raise_hand_rating = groupCallParticipant.raise_hand_rating;
-                    groupCallParticipant2.date = groupCallParticipant.date;
-                    int max = Math.max(groupCallParticipant2.active_date, groupCallParticipant.active_date);
-                    groupCallParticipant2.lastTypingDate = max;
-                    if (j != groupCallParticipant2.lastVisibleDate) {
-                        groupCallParticipant2.active_date = max;
-                    }
-                    if (groupCallParticipant2.source == groupCallParticipant.source && j(groupCallParticipant2.video, groupCallParticipant.video) && j(groupCallParticipant2.presentation, groupCallParticipant.presentation)) {
-                        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo2 = groupCallParticipant2.video;
-                        if (tL_groupCallParticipantVideo2 != null && (tL_groupCallParticipantVideo = groupCallParticipant.video) != null) {
-                            tL_groupCallParticipantVideo2.paused = tL_groupCallParticipantVideo.paused;
+                            z = tL_chatAdminRights.change_info;
                         }
                     } else {
-                        o(groupCallParticipant2, false);
-                        groupCallParticipant2.video = groupCallParticipant.video;
-                        groupCallParticipant2.presentation = groupCallParticipant.presentation;
-                        groupCallParticipant2.source = groupCallParticipant.source;
-                        o(groupCallParticipant2, z8);
-                        groupCallParticipant.presentationEndpoint = groupCallParticipant2.presentationEndpoint;
-                        groupCallParticipant.videoEndpoint = groupCallParticipant2.videoEndpoint;
-                        groupCallParticipant.videoIndex = groupCallParticipant2.videoIndex;
+                        z = tL_chatAdminRights.pin_messages;
                     }
-                } else {
-                    if (groupCallParticipant.just_joined) {
-                        if (F1 != j5) {
-                            j3 = F1;
-                        }
-                        TLRPC.GroupCall groupCall2 = this.b;
-                        groupCall2.participants_count++;
-                        if (tL_updateGroupCallParticipants.version == groupCall2.version) {
-                            if (g41.a) {
-                                tk4.b("new participant, just joined, reload call");
-                            }
-                            z3 = true;
-                        } else if (g41.a) {
-                            tk4.b("new participant, just joined");
-                        }
+                    if (z) {
                     }
-                    if (groupCallParticipant.raise_hand_rating != j4) {
-                        groupCallParticipant.lastRaiseHandDate = SystemClock.elapsedRealtime();
-                    }
-                    if (F1 == j5 || arrayList.size() < 20 || groupCallParticipant.date <= i || groupCallParticipant.active_date != 0 || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || !groupCallParticipant.min || this.t) {
-                        arrayList.add(groupCallParticipant);
-                    }
-                    this.d.k(F1, groupCallParticipant);
-                    o(groupCallParticipant, true);
-                }
-                if (F1 == j5 && groupCallParticipant.active_date == 0 && (groupCallParticipant.can_self_unmute || !groupCallParticipant.muted)) {
-                    groupCallParticipant.active_date = ConnectionsManager.getInstance(this.C.a).getCurrentTime();
-                }
-                z5 = true;
-            }
-            if (F1 == j5) {
-                z7 = true;
-            }
-            i7++;
-            j2 = j4;
-            size2 = i8;
-            i6 = j5;
-            elapsedRealtime = j;
-            z2 = true;
-            z4 = true;
-        }
-        int i14 = tL_updateGroupCallParticipants.version;
-        TLRPC.GroupCall groupCall3 = this.b;
-        if (i14 > groupCall3.version) {
-            groupCall3.version = i14;
-            if (!z) {
-                s();
-            }
-        }
-        if (this.b.participants_count < this.d.m()) {
-            this.b.participants_count = this.d.m();
-        }
-        if (g41.a) {
-            y50.q(this.b.participants_count, new StringBuilder("new participants count after update "));
-        }
-        if (z3 && !this.O && SystemClock.elapsedRealtime() - this.N >= 30000) {
-            this.O = true;
-            TLMethod_phone_getGroupParticipants tLMethod_phone_getGroupParticipants = new TLMethod_phone_getGroupParticipants();
-            tLMethod_phone_getGroupParticipants.call = h(this.a);
-            tLMethod_phone_getGroupParticipants.offset = "";
-            tLMethod_phone_getGroupParticipants.limit = 1;
-            ConnectionsManager.getInstance(this.C.a).sendRequest(tLMethod_phone_getGroupParticipants, new ah2(this, (byte) 0));
-        }
-        if (z4) {
-            if (z5) {
-                B();
-            }
-            j38.f(this.C.a).k(j38.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.valueOf(z7), Long.valueOf(j3));
-        }
-        if (z6) {
-            j38.f(this.C.a).k(j38.z2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
-        }
-    }
-
-    public final void r(int i, ArrayList arrayList) {
-        j38.f(this.C.a).k(j38.C2, Long.valueOf(SystemClock.elapsedRealtime()));
-        int size = arrayList.size();
-        ArrayList arrayList2 = null;
-        boolean z = false;
-        for (int i2 = 0; i2 < size; i2++) {
-            Long l = (Long) arrayList.get(i2);
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) this.d.f(l.longValue());
-            if (groupCallParticipant != null) {
-                if (i - groupCallParticipant.lastTypingDate > 10) {
-                    if (groupCallParticipant.lastVisibleDate != i) {
-                        groupCallParticipant.active_date = i;
-                    }
-                    groupCallParticipant.lastTypingDate = i;
-                    z = true;
-                }
-            } else {
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList();
-                }
-                arrayList2.add(l);
-            }
-        }
-        if (arrayList2 != null) {
-            m(arrayList2, true, null);
-        }
-        if (z) {
-            B();
-            j38.f(this.C.a).k(j38.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
-        }
-    }
-
-    public final void s() {
-        char c;
-        wa waVar = new wa((byte) 25);
-        ArrayList arrayList = this.H;
-        Collections.sort(arrayList, waVar);
-        if (arrayList != null && !arrayList.isEmpty()) {
-            boolean z = false;
-            while (arrayList.size() > 0) {
-                TL_update.TL_updateGroupCallParticipants tL_updateGroupCallParticipants = (TL_update.TL_updateGroupCallParticipants) arrayList.get(0);
-                int i = this.b.version;
-                int i2 = i + 1;
-                int i3 = tL_updateGroupCallParticipants.version;
-                if (i2 != i3 && i != i3) {
-                    if (i < i3) {
-                        c = 1;
-                    } else {
-                        c = 2;
-                    }
-                } else {
-                    c = 0;
-                }
-                if (c == 0) {
-                    q(tL_updateGroupCallParticipants, true);
-                    arrayList.remove(0);
-                    z = true;
-                } else if (c == 1) {
-                    if (this.I != 0 && (z || Math.abs(System.currentTimeMillis() - this.I) <= 1500)) {
-                        if (g41.a) {
-                            tk4.b("HOLE IN GROUP CALL UPDATES QUEUE - will wait more time");
-                        }
-                        if (z) {
-                            this.I = System.currentTimeMillis();
-                            return;
-                        }
-                        return;
-                    }
-                    if (g41.a) {
-                        tk4.b("HOLE IN GROUP CALL UPDATES QUEUE - reload participants");
-                    }
-                    this.I = 0L;
-                    arrayList.clear();
-                    this.s = null;
-                    l(true);
-                    return;
-                } else {
-                    arrayList.remove(0);
                 }
             }
-            arrayList.clear();
-            if (g41.a) {
-                tk4.b("GROUP CALL UPDATES QUEUE PROCEED - OK");
-            }
+            return true;
         }
-        this.I = 0L;
+        return false;
     }
 
-    public final void t() {
-        TLMethod_phone_getGroupCall tLMethod_phone_getGroupCall = new TLMethod_phone_getGroupCall();
-        tLMethod_phone_getGroupCall.call = h(this.a);
-        tLMethod_phone_getGroupCall.limit = 100;
-        ConnectionsManager.getInstance(this.C.a).sendRequest(tLMethod_phone_getGroupCall, new ah2(this, (byte) 3));
-    }
-
-    public final void u(long j) {
-        this.n.remove(Long.valueOf(j));
-        this.j.remove(Long.valueOf(j));
-        B();
-        j38.f(this.C.a).k(j38.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
-    }
-
-    public final void v(k5 k5Var, long j, TL_phone.groupCall groupcall) {
-        boolean z;
-        this.c = j;
-        this.C = k5Var;
-        TLRPC.GroupCall groupCall = this.b;
-        TLRPC.GroupCall groupCall2 = groupcall.call;
-        aec.a(groupCall, groupCall2);
-        this.b = groupCall2;
-        int i = groupCall2.record_start_date;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.w = z;
-        int size = groupcall.participants.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            TLRPC.GroupCallParticipant groupCallParticipant = groupcall.participants.get(i2);
-            this.d.k(fi7.F1(groupCallParticipant.peer), groupCallParticipant);
-            this.e.add(groupCallParticipant);
-            o(groupCallParticipant, true);
-        }
-        B();
-        this.s = groupcall.participants_next_offset;
-        l(true);
-        f();
-        if (this.b.rtmp_stream) {
-            g(Collections.EMPTY_LIST);
-        }
-    }
-
-    public final void w(k5 k5Var, TLRPC.GroupCall groupCall) {
-        boolean z;
-        this.c = 0L;
-        this.C = k5Var;
-        aec.a(this.b, groupCall);
-        this.b = groupCall;
-        if (groupCall.record_start_date != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.w = z;
-        B();
-        l(true);
-        f();
-        if (groupCall.rtmp_stream) {
-            g(Collections.EMPTY_LIST);
-        }
-    }
-
-    public final void x() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.getAccount() == this.C.a && sharedInstance.getChat() != null && sharedInstance.getChat().id == (-this.c)) {
-            sharedInstance.setParticipantsVolume();
-        }
-    }
-
-    public final void y(TLRPC.InputPeer inputPeer) {
-        if (inputPeer == null) {
-            this.J = null;
-        } else if (inputPeer instanceof TLRPC.TL_inputPeerSelf) {
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            this.J = tL_peerUser;
-            tL_peerUser.user_id = hwc.h(this.C.a).e();
-        } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
-            TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
-            this.J = tL_peerUser2;
-            tL_peerUser2.user_id = inputPeer.user_id;
-        } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-            TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-            this.J = tL_peerChat;
-            tL_peerChat.chat_id = inputPeer.chat_id;
-        } else {
-            TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-            this.J = tL_peerChannel;
-            tL_peerChannel.channel_id = inputPeer.channel_id;
-        }
-    }
-
-    public final void z(String str) {
-        TLMethod_phone_editGroupCallTitle tLMethod_phone_editGroupCallTitle = new TLMethod_phone_editGroupCallTitle();
-        tLMethod_phone_editGroupCallTitle.call = h(this.a);
-        tLMethod_phone_editGroupCallTitle.title = str;
-        ConnectionsManager.getInstance(this.C.a).sendRequest(tLMethod_phone_editGroupCallTitle, new ah2(this, (byte) 1));
+    public static boolean z(int i, int i2, long j) {
+        return y(i2, E(i, cq7.w1(i).O0(Long.valueOf(-j))));
     }
 }

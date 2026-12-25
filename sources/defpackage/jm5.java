@@ -1,9 +1,27 @@
 package defpackage;
-public final class jm5 extends vp9 {
-    public final km5 v;
 
-    public jm5(km5 km5Var) {
-        super(km5Var);
-        this.v = km5Var;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+public final class jm5 implements Runnable {
+    public final byte a;
+    public final GroupCallMessage b;
+
+    public jm5(GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessage;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessage.notifyStateUpdate();
+                return;
+            default:
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                return;
+        }
     }
 }

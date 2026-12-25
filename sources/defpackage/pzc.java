@@ -1,12 +1,7 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class pzc {
-    public String a;
-    public int b = 4096;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public HashMap f;
+public final class pzc implements u14 {
+    @Override
+    public final long g(long j) {
+        return j;
+    }
 }

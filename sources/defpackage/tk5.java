@@ -1,32 +1,28 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class tk5 implements DialogInterface.OnShowListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class tk5 extends AnimatorListenerAdapter {
     public final byte a;
-    public final ef b;
-    public final EditTextBoldCursor c;
-    public final Object d;
+    public final ul5 b;
 
-    public tk5(Object obj, ef efVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public tk5(ul5 ul5Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = efVar;
-        this.c = editTextBoldCursor;
+        this.b = ul5Var;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        ef efVar = this.b;
-        Object obj = this.d;
+        ul5 ul5Var = this.b;
         switch (b) {
             case 0:
-                ((al5) obj).b.g1(null, efVar, editTextBoldCursor, true);
+                ul5Var.N1.setVisibility(4);
+                ul5Var.O1.setVisibility(4);
+                ul5Var.M1.setVisibility(4);
                 return;
             default:
-                ((vk5) obj).q1.b.g1(null, efVar, editTextBoldCursor, true);
+                ul5Var.Z1 = null;
                 return;
         }
     }

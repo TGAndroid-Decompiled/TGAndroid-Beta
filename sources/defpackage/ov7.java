@@ -1,9 +1,14 @@
 package defpackage;
-public final class ov7 extends j76 {
-    public final ye8 e;
 
-    public ov7(int i, ye8 ye8Var) {
-        super(i, (byte) 1);
-        this.e = ye8Var;
+import android.graphics.drawable.Drawable;
+public final class ov7 extends Drawable.ConstantState {
+    @Override
+    public final int getChangingConfigurations() {
+        return 0;
+    }
+
+    @Override
+    public final Drawable newDrawable() {
+        return new pv7();
     }
 }

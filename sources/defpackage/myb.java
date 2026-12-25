@@ -1,161 +1,178 @@
 package defpackage;
 
-import android.text.Html;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import android.graphics.RenderEffect;
+import android.graphics.RuntimeShader;
+import android.view.RoundedCorner;
+import android.view.View;
+import android.view.WindowInsets;
 import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class myb implements azb {
-    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
-    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
-    public final StringBuilder a = new StringBuilder();
-    public final ArrayList b = new ArrayList();
-    public final ye8 c = new ye8();
+public final class myb extends d73 {
+    public final ArrayList b;
+    public final RuntimeShader c;
+    public RenderEffect d;
+    public int e;
+    public int f;
+    public int g;
+    public float h;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
 
-    public static defpackage.o93 a(android.text.Spanned r21, java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.myb.a(android.text.Spanned, java.lang.String):o93");
+    public myb(View view) {
+        super(view);
+        this.b = new ArrayList();
+        this.i = new float[7];
+        this.j = new float[7];
+        this.k = new float[7];
+        this.l = new float[7];
+        RuntimeShader e = id.e(cn.z2(null, 2131624253));
+        this.c = e;
+        h(true);
+        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
     }
 
-    public static long b(Matcher matcher, int i) {
-        long j;
-        String group = matcher.group(i + 1);
-        if (group != null) {
-            j = Long.parseLong(group) * 3600000;
+    public final void h(boolean z) {
+        RoundedCorner roundedCorner;
+        RoundedCorner roundedCorner2;
+        RoundedCorner roundedCorner3;
+        RoundedCorner roundedCorner4;
+        float f;
+        float radius;
+        float f2;
+        View view = (View) this.a;
+        if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - cn.p) <= 0.01f) {
+            return;
+        }
+        RuntimeShader runtimeShader = this.c;
+        int width = view.getWidth();
+        this.f = width;
+        int height = view.getHeight();
+        this.g = height;
+        runtimeShader.setFloatUniform("size", width, height);
+        RuntimeShader runtimeShader2 = this.c;
+        float f3 = cn.p;
+        this.h = f3;
+        runtimeShader2.setFloatUniform("density", f3);
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            roundedCorner4 = null;
+            roundedCorner = null;
+            roundedCorner2 = null;
+            roundedCorner3 = null;
         } else {
-            j = 0;
+            roundedCorner = rootWindowInsets.getRoundedCorner(0);
+            roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
+            roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
+            roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
         }
-        String group2 = matcher.group(i + 2);
-        group2.getClass();
-        long parseLong = (Long.parseLong(group2) * 60000) + j;
-        String group3 = matcher.group(i + 3);
-        group3.getClass();
-        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
-        String group4 = matcher.group(i + 4);
-        if (group4 != null) {
-            parseLong2 += Long.parseLong(group4);
-        }
-        return parseLong2 * 1000;
-    }
-
-    @Override
-    public final pyb j(int i, int i2, byte[] bArr) {
-        return xyb.d(this, bArr, i2);
-    }
-
-    @Override
-    public final void s(byte[] bArr, int i, int i2, zyb zybVar, ny2 ny2Var) {
-        ArrayList arrayList;
-        String n;
-        String str;
-        myb mybVar = this;
-        long j = zybVar.a;
-        ye8 ye8Var = mybVar.c;
-        ye8Var.L(i + i2, bArr);
-        ye8Var.N(i);
-        Charset J = ye8Var.J();
-        if (J == null) {
-            J = StandardCharsets.UTF_8;
-        }
-        long j2 = -9223372036854775807L;
-        if (j != -9223372036854775807L && zybVar.b) {
-            arrayList = new ArrayList();
+        RuntimeShader runtimeShader3 = this.c;
+        float f4 = 0.0f;
+        if (roundedCorner4 != null && (view == view.getRootView() || cn.n <= 0)) {
+            f = roundedCorner4.getRadius();
         } else {
-            arrayList = null;
+            f = 0.0f;
         }
-        while (true) {
-            String n2 = ye8Var.n(J);
-            if (n2 == null) {
-                break;
-            } else if (!n2.isEmpty()) {
-                try {
-                    Integer.parseInt(n2);
-                    n = ye8Var.n(J);
-                } catch (NumberFormatException unused) {
-                    j3e.g("SubripParser", "Skipping invalid index: ".concat(n2));
-                }
-                if (n == null) {
-                    j3e.g("SubripParser", "Unexpected end");
+        if (roundedCorner2 == null) {
+            radius = 0.0f;
+        } else {
+            radius = roundedCorner2.getRadius();
+        }
+        if (roundedCorner3 != null && (view == view.getRootView() || cn.n <= 0)) {
+            f2 = roundedCorner3.getRadius();
+        } else {
+            f2 = 0.0f;
+        }
+        if (roundedCorner != null) {
+            f4 = roundedCorner.getRadius();
+        }
+        runtimeShader3.setFloatUniform("radius", f, radius, f2, f4);
+    }
+
+    public final void i() {
+        RenderEffect renderEffect;
+        boolean z;
+        float[] fArr;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        View view = (View) this.a;
+        ArrayList arrayList = this.b;
+        boolean z5 = false;
+        if (!arrayList.isEmpty()) {
+            boolean z6 = true;
+            if (this.e != Math.min(7, arrayList.size())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.e = Math.min(7, arrayList.size());
+            int i = 0;
+            while (true) {
+                int i2 = this.e;
+                fArr = this.l;
+                fArr2 = this.k;
+                fArr3 = this.j;
+                fArr4 = this.i;
+                if (i >= i2) {
                     break;
                 }
-                Matcher matcher = d.matcher(n);
-                if (matcher.matches()) {
-                    long b = b(matcher, 1);
-                    long b2 = b(matcher, 6);
-                    StringBuilder sb = mybVar.a;
-                    sb.setLength(0);
-                    long j3 = j2;
-                    ArrayList arrayList2 = mybVar.b;
-                    arrayList2.clear();
-                    for (String n3 = ye8Var.n(J); !TextUtils.isEmpty(n3); n3 = ye8Var.n(J)) {
-                        if (sb.length() > 0) {
-                            sb.append("<br>");
-                        }
-                        String trim = n3.trim();
-                        StringBuilder sb2 = new StringBuilder(trim);
-                        Matcher matcher2 = e.matcher(trim);
-                        int i3 = 0;
-                        while (matcher2.find()) {
-                            String group = matcher2.group();
-                            arrayList2.add(group);
-                            int start = matcher2.start() - i3;
-                            int length = group.length();
-                            sb2.replace(start, start + length, "");
-                            i3 += length;
-                            j = j;
-                        }
-                        sb.append(sb2.toString());
-                    }
-                    long j4 = j;
-                    Spanned fromHtml = Html.fromHtml(sb.toString());
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < arrayList2.size()) {
-                            str = (String) arrayList2.get(i4);
-                            if (str.matches("\\{\\\\an[1-9]\\}")) {
-                                break;
-                            }
-                            i4++;
-                        } else {
-                            str = null;
-                            break;
-                        }
-                    }
-                    if (j4 != j3 && b2 < j4) {
-                        if (arrayList != null) {
-                            arrayList.add(new r93(b, b2 - b, b16.u(a(fromHtml, str))));
-                        }
-                    } else {
-                        ny2Var.accept(new r93(b, b2 - b, b16.u(a(fromHtml, str))));
-                    }
-                    mybVar = this;
-                    j2 = j3;
-                    j = j4;
+                lyb lybVar = (lyb) arrayList.get(i);
+                if (!z && Math.abs(fArr4[i] - lybVar.d) <= 0.001f) {
+                    z2 = false;
                 } else {
-                    j3e.g("SubripParser", "Skipping invalid timing: ".concat(n));
-                    mybVar = this;
+                    z2 = true;
                 }
+                float f = lybVar.d;
+                float f2 = lybVar.c;
+                float f3 = lybVar.b;
+                float f4 = lybVar.a;
+                fArr4[i] = f;
+                if (!z2 && Math.abs(fArr3[i] - f4) <= 0.001f) {
+                    z3 = false;
+                } else {
+                    z3 = true;
+                }
+                fArr3[i] = f4;
+                if (!z3 && Math.abs(fArr2[i] - f3) <= 0.001f) {
+                    z4 = false;
+                } else {
+                    z4 = true;
+                }
+                fArr2[i] = f3;
+                if (!z4 && Math.abs(fArr[i] - f2) <= 0.001f) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                fArr[i] = f2;
+                i++;
             }
-        }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i5 = 0;
-            while (i5 < size) {
-                Object obj = arrayList.get(i5);
-                i5++;
-                ny2Var.accept((r93) obj);
+            if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - cn.p) <= 0.01f) {
+                z6 = false;
             }
+            if (z6) {
+                this.c.setIntUniform("count", this.e);
+                this.c.setFloatUniform("t", fArr4);
+                this.c.setFloatUniform("centerX", fArr3);
+                this.c.setFloatUniform("centerY", fArr2);
+                this.c.setFloatUniform("intensity", fArr);
+                h(false);
+                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
+            }
+            z5 = z6;
         }
-    }
-
-    @Override
-    public final int t() {
-        return 1;
-    }
-
-    @Override
-    public final void reset() {
+        if (arrayList.isEmpty()) {
+            renderEffect = null;
+        } else {
+            renderEffect = this.d;
+        }
+        view.setRenderEffect(renderEffect);
+        if (z5) {
+            view.invalidate();
+        }
     }
 }

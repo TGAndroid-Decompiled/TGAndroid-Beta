@@ -1,85 +1,110 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class bp8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public m06 c;
-    public ap8 d;
-    public boolean e;
-    public boolean f;
+public final class bp8 extends j5b {
+    public int a0;
+    public boolean b0;
+    public int c0;
+    public final gp8 d0;
 
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.K(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.L(-1, false);
-        this.actionBar.setBackButtonImage(2131231249);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(xo6.M0(2131751621, null));
-        this.actionBar.setActionBarMenuOnItemClick(new b56(this, (byte) 20));
-        this.actionBar.y().g(1, 2131231251, cn.M(56.0f), xo6.M0(2131751277, null));
-        ap8 ap8Var = new ap8(this, context);
-        this.d = ap8Var;
-        this.fragmentView = ap8Var;
-        ap8Var.K = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
+    public bp8(gp8 gp8Var, Context context) {
+        super(context, null);
+        this.d0 = gp8Var;
     }
 
     @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bp8.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!ds1.t(string)) {
-                return false;
-            }
-            if (cn.S1()) {
-                max = cn.M(520.0f);
+    public final void onMeasure(int i, int i2) {
+        float f;
+        e14 e14Var;
+        int size = View.MeasureSpec.getSize(i2);
+        int size2 = View.MeasureSpec.getSize(i);
+        boolean S1 = cn.S1();
+        gp8 gp8Var = this.d0;
+        if (S1) {
+            gp8Var.k0 = (byte) 4;
+        } else {
+            Point point = cn.q;
+            if (point.x > point.y) {
+                gp8Var.k0 = (byte) 4;
             } else {
-                Point point = cn.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap H = wz5.H(string, uri, f, f, true);
-            this.a = H;
-            if (H == null) {
-                return false;
+                gp8Var.k0 = (byte) 3;
             }
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
+        this.b0 = true;
+        int M = ((size2 - cn.M(4.0f)) - cn.M(4.0f)) / gp8Var.k0;
+        gp8Var.V = M;
+        if (this.c0 != M) {
+            this.c0 = M;
+            cn.g3(new uo8(this, (byte) 2));
+        }
+        boolean z = gp8Var.c0;
+        cp8 cp8Var = gp8Var.Q;
+        if (z) {
+            cp8Var.x1(1);
+        } else {
+            cp8Var.x1(Math.max(1, ((gp8Var.k0 - 1) * cn.M(2.0f)) + (gp8Var.V * gp8Var.k0)));
+        }
+        this.b0 = false;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+        int size3 = View.MeasureSpec.getSize(i);
+        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
+        setMeasuredDimension(size3, size4);
+        int J = J();
+        if (cn.M(20.0f) >= 0 && !cn.E && gp8Var.h0 != null && gp8Var.d0.getParent() == this) {
+            size4 -= gp8Var.h0.getEmojiPadding();
+            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, 1073741824);
+        }
+        int i3 = size4;
+        int i4 = makeMeasureSpec;
+        if (J > cn.M(20.0f) && (e14Var = gp8Var.h0) != null) {
+            this.b0 = true;
+            e14Var.k();
+            this.b0 = false;
+        }
+        e14 e14Var2 = gp8Var.h0;
+        if (e14Var2 != null && e14Var2.e) {
+            gp8Var.fragmentView.setTranslationY(0.0f);
+            gp8Var.O.setTranslationY(0.0f);
+            gp8Var.R.setTranslationY(0.0f);
+        }
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                e14 e14Var3 = gp8Var.h0;
+                if (e14Var3 != null && e14Var3.n(childAt)) {
+                    if (!cn.E && !cn.S1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                    } else if (cn.S1()) {
+                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
+                        if (cn.S1()) {
+                            f = 200.0f;
+                        } else {
+                            f = 320.0f;
+                        }
+                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(f), getPaddingTop() + (i3 - cn.m)), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - cn.m), 1073741824));
+                    }
+                } else {
+                    measureChildWithMargins(childAt, i, 0, i4, 0);
+                }
+            }
+        }
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
+    public final void requestLayout() {
+        if (this.b0) {
+            return;
         }
-        this.b = null;
+        super.requestLayout();
     }
 }

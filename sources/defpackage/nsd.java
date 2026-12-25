@@ -1,30 +1,29 @@
 package defpackage;
+public final class nsd extends btd {
+    public final byte b = 0;
+    public final Object c;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class nsd extends Binder implements IInterface {
-    public nsd(String str) {
-        attachInterface(this, str);
+    public nsd(osd osdVar, osd osdVar2) {
+        super(osdVar2);
+        this.c = osdVar;
     }
 
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
     @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i > 16777215) {
-            if (super.onTransact(i, parcel, parcel2, i2)) {
-                return true;
-            }
-        } else {
-            parcel.enforceInterface(getInterfaceDescriptor());
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((osd) obj).E(1);
+                return;
+            default:
+                ((bj0) obj).a(new tx2(16, null, null));
+                return;
         }
-        return a(i, parcel, parcel2, i2);
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this;
+    public nsd(rsd rsdVar, atd atdVar, bj0 bj0Var) {
+        super(atdVar);
+        this.c = bj0Var;
     }
 }

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.FilesMigrationService;
 import org.telegram.messenger.a;
 import org.telegram.ui.ActionBar.e;
-public final class vd0 extends i01 {
+public final class vd0 extends h01 {
     public final byte k1 = 1;
     public e l1;
 
@@ -58,7 +58,7 @@ public final class vd0 extends i01 {
             case 0:
                 super.dismiss();
                 ie0 ie0Var = (ie0) this.l1;
-                ie0Var.M.H1(ie0Var.h0);
+                ie0Var.M.I1(ie0Var.h0);
                 ie0Var.f = true;
                 ie0Var.fragmentView.invalidate();
                 ie0Var.e.animate().setListener(new g0(this, (byte) 19)).alpha(0.0f).setDuration(200L).start();
@@ -72,7 +72,7 @@ public final class vd0 extends i01 {
 
     public final void z0() {
         boolean z;
-        Activity parentActivity = ((gq3) this.l1).getParentActivity();
+        Activity parentActivity = ((eq3) this.l1).getParentActivity();
         boolean z2 = false;
         if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
             z = true;

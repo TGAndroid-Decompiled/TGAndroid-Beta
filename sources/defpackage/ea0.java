@@ -1,15 +1,15 @@
 package defpackage;
-public final class ea0 implements y68 {
+public final class ea0 implements k68 {
     public static final ea0 a = new Object();
 
     static {
-        jj4.c("clientMetrics");
+        hj4.c("clientMetrics");
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            z68 z68Var = (z68) obj2;
+            l68 l68Var = (l68) obj2;
             throw null;
         }
         throw new ClassCastException();

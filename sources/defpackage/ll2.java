@@ -1,10 +1,6 @@
 package defpackage;
-public final class ll2 extends um9 {
-    public static final ll2 c;
+public interface ll2 extends yv3 {
+    boolean a(Throwable th);
 
-    static {
-        ?? exc = new Exception();
-        c = exc;
-        exc.setStackTrace(um9.b);
-    }
+    e86 getParent();
 }

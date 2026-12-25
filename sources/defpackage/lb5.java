@@ -1,205 +1,129 @@
 package defpackage;
+public final class lb5 {
+    public static final lb5 H;
+    public static final lb5 I;
+    public static final lb5 J;
+    public static final lb5 K;
+    public static final lb5 L;
+    public static final lb5 M;
+    public static final lb5 N;
+    public static final lb5 O;
+    public static final lb5 P;
+    public static final lb5 Q;
+    public static final lb5 R;
+    public static final lb5 S;
+    public static final lb5 T;
+    public static final lb5 U;
+    public static final lb5 V;
+    public static final lb5 W;
+    public static final lb5[] X;
+    public static final lb5 f;
+    public static final lb5 h;
+    public static final lb5 n;
+    public static final lb5 r;
+    public static final lb5 s;
+    public static final lb5 w;
+    public static final lb5 x;
+    public static final lb5 y;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    lb5 EF9;
+    lb5 EF1;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
-public final class lb5 implements cb5, jo0, la5 {
-    public final cb5 a;
-    public wr9 c;
-    public qx3 d;
-    public int e;
-    public cb5 f;
-    public y95 h;
-    public boolean n;
-    public boolean r;
-    public RecordingCanvas s;
-    public final hq9 w = new hq9(0, false);
-    public final RenderNode b = ay1.k();
-
-    public lb5(cb5 cb5Var) {
-        this.a = cb5Var;
+    static {
+        lb5 lb5Var = new lb5("CONTACTS", 0, 2131624271);
+        f = lb5Var;
+        lb5 lb5Var2 = new lb5("NEWS", 1, 2131624286);
+        h = lb5Var2;
+        lb5 lb5Var3 = new lb5("CALLS", 2, 2131624265);
+        n = lb5Var3;
+        lb5 lb5Var4 = new lb5("CHATS", 3, 2131624266);
+        r = lb5Var4;
+        lb5 lb5Var5 = new lb5("SETTINGS", 4, 2131624291);
+        s = lb5Var5;
+        lb5 lb5Var6 = new lb5(5, 2131624267, 2131624268, "CHECKLIST");
+        w = lb5Var6;
+        lb5 lb5Var7 = new lb5(6, 2131624269, 2131624270, "COLORS");
+        x = lb5Var7;
+        lb5 lb5Var8 = new lb5(7, 2131624274, 2131624275, "FILES");
+        y = lb5Var8;
+        lb5 lb5Var9 = new lb5(8, 2131624276, 2131624277, "GALLERY");
+        H = lb5Var9;
+        lb5 lb5Var10 = new lb5(9, 2131624278, 2131624279, "GIFT");
+        lb5 lb5Var11 = new lb5(10, 2131624280, 2131624281, "LOCATION");
+        I = lb5Var11;
+        lb5 lb5Var12 = new lb5(11, 2131624292, 2131624293, "STICKER");
+        J = lb5Var12;
+        lb5 lb5Var13 = new lb5(12, 2131624272, 2131624273, "EMOJI");
+        K = lb5Var13;
+        lb5 lb5Var14 = new lb5(13, 2131624282, 2131624283, "MODELS");
+        L = lb5Var14;
+        lb5 lb5Var15 = new lb5(14, 2131624284, 2131624285, "MUSIC");
+        M = lb5Var15;
+        lb5 lb5Var16 = new lb5(15, 2131624287, 2131624288, "POLL");
+        N = lb5Var16;
+        lb5 lb5Var17 = new lb5(16, 2131624294, 2131624295, "SYMBOLS");
+        O = lb5Var17;
+        lb5 lb5Var18 = new lb5(17, 2131624289, 2131624290, "REPLIES");
+        P = lb5Var18;
+        lb5 lb5Var19 = new lb5(18, 2131624296, 2131624297, "WALLET");
+        lb5 lb5Var20 = new lb5();
+        Q = lb5Var20;
+        lb5 lb5Var21 = new lb5(20, 2131624263, 2131624264, "ARTICLE");
+        R = lb5Var21;
+        lb5 lb5Var22 = new lb5(21, 2131624057, 2131624058, "GRAM");
+        S = lb5Var22;
+        lb5 lb5Var23 = new lb5(22, 2131623944, 25, 49, "BOOSTS");
+        T = lb5Var23;
+        lb5 lb5Var24 = new lb5(23, 2131624109, 19, 45, "MONETIZATION");
+        U = lb5Var24;
+        lb5 lb5Var25 = new lb5(24, 2131624120, 20, 40, "STORIES_SAVED");
+        V = lb5Var25;
+        lb5 lb5Var26 = new lb5("STORIES_ARCHIVE", 25, 2131624119);
+        W = lb5Var26;
+        X = new lb5[]{lb5Var, lb5Var2, lb5Var3, lb5Var4, lb5Var5, lb5Var6, lb5Var7, lb5Var8, lb5Var9, lb5Var10, lb5Var11, lb5Var12, lb5Var13, lb5Var14, lb5Var15, lb5Var16, lb5Var17, lb5Var18, lb5Var19, lb5Var20, lb5Var21, lb5Var22, lb5Var23, lb5Var24, lb5Var25, lb5Var26};
     }
 
-    @Override
-    public final int a() {
-        y95 y95Var = this.h;
-        if (y95Var == null) {
-            y95Var = null;
-        }
-        if (y95Var != null) {
-            return y95Var.a();
-        }
-        return 0;
+    public lb5() {
+        this.c = 2131232811;
+        this.a = -1;
+        this.b = -1;
+        this.d = -1;
+        this.e = -1;
     }
 
-    @Override
-    public final io0 b() {
-        io0 io0Var = new io0(this, this, this);
-        c(io0Var);
-        return io0Var;
+    public static lb5 valueOf(String str) {
+        return (lb5) Enum.valueOf(lb5.class, str);
     }
 
-    @Override
-    public final void c(io0 io0Var) {
-        this.w.add(io0Var);
+    public static lb5[] values() {
+        return (lb5[]) X.clone();
     }
 
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        qx3 qx3Var;
-        y95 y95Var = this.h;
-        if (y95Var == null) {
-            y95Var = null;
-        }
-        if (this.f != null || y95Var == null) {
-            canvas.save();
-            float f3 = 1.0f / i;
-            canvas.scale(f3, f3);
-            canvas.translate(-f, -f2);
-            cb5 cb5Var = this.f;
-            if (cb5Var != null) {
-                float f4 = i << 1;
-                cb5Var.h(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
-            }
-            if (y95Var == null && Build.VERSION.SDK_INT >= 31 && (qx3Var = this.d) != null) {
-                qx3Var.c(canvas, this.e);
-            }
-            canvas.restore();
-        }
-        if (y95Var != null) {
-            y95Var.d(f, f2, i, canvas, rectF);
-        }
+    public lb5(int i, int i2, int i3, int i4, String str) {
+        this.a = i2;
+        this.b = i2;
+        this.d = i3;
+        this.e = i4;
+        this.c = -1;
     }
 
-    @Override
-    public final int e() {
-        qx3 qx3Var;
-        ox3 ox3Var;
-        y95 y95Var = this.h;
-        if (y95Var == null) {
-            y95Var = null;
-        }
-        if (y95Var != null) {
-            return y95Var.e();
-        }
-        if (Build.VERSION.SDK_INT >= 31 && (qx3Var = this.d) != null) {
-            int i = this.e;
-            if (qx3Var.a && qx3Var.k != 0) {
-                px3 px3Var = (px3) qx3Var.j.get(0);
-                if ((i == -2 || i == -4) && (ox3Var = px3Var.c) != null) {
-                    return ox3Var.e;
-                }
-                return px3Var.b.e;
-            }
-            return 1;
-        }
-        return 1;
+    public lb5(String str, int i, int i2) {
+        this.a = i2;
+        this.b = i2;
+        this.d = -1;
+        this.e = -1;
+        this.c = -1;
     }
 
-    @Override
-    public final int g() {
-        y95 y95Var = this.h;
-        if (y95Var == null) {
-            y95Var = null;
-        }
-        if (y95Var != null) {
-            return y95Var.g();
-        }
-        return 0;
-    }
-
-    @Override
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        if (!canvas.isHardwareAccelerated()) {
-            cb5 cb5Var = this.a;
-            if (cb5Var != null) {
-                cb5Var.h(f, f2, f3, f4, canvas);
-            }
-        } else if (!this.r) {
-            cb5 cb5Var2 = this.f;
-            if (cb5Var2 != null) {
-                cb5Var2.h(f, f2, f3, f4, canvas);
-            }
-            canvas.save();
-            if (!this.n) {
-                canvas.clipRect(f, f2, f3, f4);
-            }
-            if (Build.VERSION.SDK_INT >= 31) {
-                y95 y95Var = this.h;
-                if (y95Var != null) {
-                    y95Var.h(f, f2, f3, f4, canvas);
-                } else {
-                    qx3 qx3Var = this.d;
-                    if (qx3Var != null) {
-                        qx3Var.c(canvas, this.e);
-                    }
-                }
-                canvas.restore();
-            }
-            canvas.drawRenderNode(this.b);
-            canvas.restore();
-        } else {
-            w5c.e();
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        if (e() > 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final RecordingCanvas j(int i, int i2) {
-        if (!this.r) {
-            this.r = true;
-            this.b.setPosition(0, 0, i, i2);
-            RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
-            this.s = beginRecording;
-            return beginRecording;
-        }
-        w5c.e();
-        return null;
-    }
-
-    public final void k() {
-        if (this.r) {
-            this.b.endRecording();
-            this.r = false;
-            this.s = null;
-            return;
-        }
-        w5c.e();
-    }
-
-    public final boolean l(int i, int i2) {
-        if (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void m(float f) {
-        RenderEffect renderEffect;
-        RenderNode renderNode = this.b;
-        if (f > 0.0f) {
-            renderEffect = RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP);
-        } else {
-            renderEffect = null;
-        }
-        renderNode.setRenderEffect(renderEffect);
-    }
-
-    public final void n(float f, RenderEffect renderEffect) {
-        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
-    }
-
-    public final void o(int i, int i2) {
-        this.b.setPosition(0, 0, i, i2);
+    public lb5(int i, int i2, int i3, String str) {
+        this.a = i2;
+        this.b = i3;
+        this.d = -1;
+        this.e = -1;
+        this.c = -1;
     }
 }

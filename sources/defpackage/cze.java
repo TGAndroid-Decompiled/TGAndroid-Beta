@@ -1,36 +1,17 @@
 package defpackage;
+public final class cze implements k68 {
+    public static final cze a = new Object();
 
-import java.util.Iterator;
-public final class cze extends gxe {
-    public final transient oze s;
-    public final transient ize w;
-
-    public cze(oze ozeVar, ize izeVar) {
-        super((byte) 5);
-        this.s = ozeVar;
-        this.w = izeVar;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+        throw new ClassCastException();
     }
 }

@@ -1,16 +1,7 @@
 package defpackage;
-public final class fdc implements Runnable {
-    public final byte a;
-    public final idc b;
-
-    public fdc(idc idcVar, byte b) {
-        this.a = b;
-        this.b = idcVar;
-    }
-
+public final class fdc extends gdc {
     @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.c();
+    public final String toString() {
+        return y50.k(new StringBuilder("<![CDATA["), this.e, "]]>");
     }
 }

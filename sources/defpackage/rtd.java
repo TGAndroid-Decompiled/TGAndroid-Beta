@@ -1,12 +1,10 @@
 package defpackage;
+public final class rtd {
+    public final std a;
+    public final f5b b;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class rtd extends xrd {
-    public final TaskCompletionSource b;
-
-    public rtd(TaskCompletionSource taskCompletionSource) {
-        super((byte) 0, false);
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
+    public rtd(std stdVar, f5b f5bVar) {
+        this.a = stdVar;
+        this.b = f5bVar;
     }
 }

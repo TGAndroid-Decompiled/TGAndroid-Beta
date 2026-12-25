@@ -1,64 +1,15 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class m7b extends dw8 {
-    public View c;
-
-    @Override
-    public final void C2() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
-        }
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
-        }
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
-        }
-        super.C2();
-    }
-
-    @Override
-    public final void n2() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
-        }
-        if (windowInsetsController != null) {
-            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
-                @Override
-                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                    boolean z;
-                    AtomicBoolean atomicBoolean2 = atomicBoolean;
-                    if ((i & 8) != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    atomicBoolean2.set(z);
-                }
-            };
-            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            if (!atomicBoolean.get() && view != null) {
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
-            }
-            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            windowInsetsController.hide(WindowInsets.Type.ime());
-            return;
-        }
-        super.n2();
-    }
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public final class m7b {
+    public int g;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final Paint c = new Paint();
+    public final ArrayList e = new ArrayList();
+    public float f = 1.0f;
+    public final float h = 1000.0f / cn.r;
+    public final float[] d = new float[800];
 }

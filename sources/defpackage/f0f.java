@@ -1,129 +1,50 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class f0f extends LinkedHashMap {
-    public static final f0f b;
-    public boolean a = true;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class f0f extends c4 {
+    public static final Parcelable.Creator<f0f> CREATOR = new xpe((byte) 13);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final boolean d;
 
-    static {
-        f0f f0fVar = new f0f();
-        b = f0fVar;
-        f0fVar.a = false;
+    public f0f(int i, String str, String str2, boolean z) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = z;
     }
 
-    public static int b(Object obj) {
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length;
-            Charset charset = xve.a;
-            int i = length;
-            for (byte b2 : bArr) {
-                i = (i * 31) + b2;
-            }
-            if (i == 0) {
-                return 1;
-            }
-            return i;
-        } else if (!(obj instanceof rcf)) {
-            return obj.hashCode();
-        } else {
-            uod.b();
-            return 0;
-        }
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        uod.b();
-    }
-
-    @Override
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
     public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return true;
+        if (!(obj instanceof f0f)) {
+            return false;
         }
-        return false;
+        return ((f0f) obj).a.equals(this.a);
     }
 
-    @Override
     public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
-        }
-        return i;
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder m = bxb.m("Node{", this.b, ", id=", this.a, ", hops=");
+        m.append(this.c);
+        m.append(", isNearby=");
+        m.append(this.d);
+        m.append("}");
+        return m.toString();
     }
 
     @Override
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = xve.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = xve.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.l(parcel, 3, this.b);
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        nlf.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        nlf.s(parcel, r);
     }
 }

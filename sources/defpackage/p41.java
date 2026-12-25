@@ -1,62 +1,70 @@
 package defpackage;
 
-import android.app.Dialog;
 import android.content.Context;
-import android.os.Build;
+import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-public final class p41 extends Dialog {
-    public final o41 a;
-    public final WindowManager.LayoutParams b;
+public abstract class p41 extends y41 {
+    private o41 button;
+    private int childrenMeasuredWidth;
+    z6c resourcesProvider;
+    public n51 timerView;
+    private boolean wrapWidth;
 
-    public p41(Context context, f10 f10Var) {
-        super(context);
-        cn.T(getWindow());
-        o41 o41Var = new o41(this, context);
-        this.a = o41Var;
-        setContentView(o41Var, new ViewGroup.LayoutParams(-1, -1));
-        wg0 wg0Var = new wg0(this, (byte) 20);
-        WeakHashMap weakHashMap = m4d.a;
-        e4d.i(o41Var, wg0Var);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            o41Var.setSystemUiVisibility(1792);
-        } else {
-            o41Var.setSystemUiVisibility(1280);
-        }
-        o41Var.setTag(2131296353, new k00(f10Var, (byte) 4));
-        try {
-            Window window = getWindow();
-            window.setWindowAnimations(2131755178);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            this.b = attributes;
-            attributes.width = -1;
-            attributes.height = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.format = -3;
-            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
-            if (i >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
-            cn.m3(this, cn.B(l8c.v0(null, l8c.U6, false)) > 0.721f);
-        } catch (Exception unused) {
-        }
+    public p41(Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        this.resourcesProvider = z6cVar;
     }
 
-    public static o41 a(Context context) {
-        return new p41(context, null).a;
+    public o41 getButton() {
+        return this.button;
     }
 
     @Override
-    public final void show() {
-        if (!cn.O1(getContext())) {
-            return;
+    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        o41 o41Var = this.button;
+        if (o41Var != null && view != o41Var) {
+            i2 = bs1.h(12.0f, o41Var.getMeasuredWidth(), i2);
         }
-        super.show();
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+        if (view != this.button) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
+        }
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        this.childrenMeasuredWidth = 0;
+        if (this.wrapWidth) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+        }
+        super.onMeasure(i, i2);
+        if (this.button != null && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
+        }
+    }
+
+    public void setButton(o41 o41Var) {
+        o41 o41Var2 = this.button;
+        if (o41Var2 != null) {
+            removeCallback(o41Var2);
+            removeView(this.button);
+        }
+        this.button = o41Var;
+        if (o41Var != null) {
+            addCallback(o41Var);
+            addView(o41Var, 0, eff.h(-2.0f, -2.0f, 8388629));
+        }
+    }
+
+    public void setTimer() {
+        n51 n51Var = new n51(getContext(), this.resourcesProvider);
+        this.timerView = n51Var;
+        n51Var.b = 5000L;
+        addView(n51Var, eff.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public void setWrapWidth() {
+        this.wrapWidth = true;
     }
 }

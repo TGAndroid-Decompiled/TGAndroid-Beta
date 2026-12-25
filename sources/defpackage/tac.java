@@ -1,16 +1,4 @@
 package defpackage;
-
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class tac extends p7 {
-    @Override
-    public final void h() {
-    }
-
-    @Override
-    public final void i() {
-    }
-
-    @Override
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-    }
+public interface tac {
+    void run();
 }

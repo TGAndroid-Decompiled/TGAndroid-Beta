@@ -1,6 +1,10 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface zo5 {
-    void a(ArrayList arrayList, boolean z, boolean z2);
+import org.telegram.tgnet.TLRPC;
+public final class zo5 extends TLRPC.TL_contact {
+    public final String a;
+
+    public zo5(String str) {
+        this.a = str;
+    }
 }

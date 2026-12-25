@@ -1,32 +1,46 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class jv3 implements Executor {
-    public static final jv3 b = new jv3((byte) 0);
-    public static final jv3 c = new jv3((byte) 1);
-    public static final jv3 d = new jv3((byte) 2);
-    public static final jv3 e = new jv3((byte) 3);
-    public final byte a;
+import java.io.EOFException;
+public final class jv3 implements llc {
+    public final byte[] a = new byte[4096];
 
-    public jv3(byte b2) {
-        this.a = b2;
+    @Override
+    public final void b(yd8 yd8Var, int i, int i2) {
+        yd8Var.O(i);
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            default:
-                runnable.run();
-                return;
+    public final int c(cc3 cc3Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = cc3Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read == -1) {
+            if (z) {
+                return -1;
+            }
+            throw new EOFException();
         }
+        return read;
+    }
+
+    @Override
+    public final void e(int i, yd8 yd8Var) {
+        bxb.e(this, yd8Var, i);
+    }
+
+    @Override
+    public final int f(cc3 cc3Var, int i, boolean z) {
+        return c(cc3Var, i, z);
+    }
+
+    @Override
+    public final void d(long j) {
+    }
+
+    @Override
+    public final void g(gx4 gx4Var) {
+    }
+
+    @Override
+    public final void a(long j, int i, int i2, int i3, klc klcVar) {
     }
 }

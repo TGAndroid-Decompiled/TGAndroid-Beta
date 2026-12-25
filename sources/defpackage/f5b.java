@@ -1,438 +1,900 @@
 package defpackage;
 
-import java.util.Arrays;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.media.MediaExtractor;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.PowerManager;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowInsetsAnimation;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.Objects;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.Closeable;
+import java.lang.ref.ReferenceQueue;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
-public class f5b {
-    public int[] a;
-    public Object[] b;
-    public int c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class f5b implements tm0, pqb, wf2, a78, OnCompleteListener, iq9, szd, q0e {
+    public final byte a;
+    public Object b;
+    public Object c;
 
-    public f5b(int i) {
-        int[] iArr;
-        Object[] objArr;
-        if (i == 0) {
-            iArr = mx3.c;
-        } else {
-            iArr = new int[i];
+    public f5b(byte b) {
+        this.a = b;
+        switch (b) {
+            case 18:
+                this.b = new ConcurrentHashMap(16, 0.75f, 10);
+                this.c = new ReferenceQueue();
+                return;
+            default:
+                this.b = new Object();
+                return;
         }
-        this.a = iArr;
-        if (i == 0) {
-            objArr = mx3.e;
-        } else {
-            objArr = new Object[i << 1];
-        }
-        this.b = objArr;
     }
 
-    public final int b(Object obj) {
-        int i = this.c << 1;
-        Object[] objArr = this.b;
-        if (obj == null) {
-            for (int i2 = 1; i2 < i; i2 += 2) {
-                if (objArr[i2] == null) {
-                    return i2 >> 1;
-                }
-            }
-            return -1;
-        }
-        for (int i3 = 1; i3 < i; i3 += 2) {
-            if (obj.equals(objArr[i3])) {
-                return i3 >> 1;
-            }
-        }
-        return -1;
-    }
-
-    public final int c(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return -1;
-        }
-        int a = mx3.a(i2, i, this.a);
-        if (a < 0 || q46.a(obj, this.b[a << 1])) {
-            return a;
-        }
-        int i3 = a + 1;
-        while (i3 < i2 && this.a[i3] == i) {
-            if (q46.a(obj, this.b[i3 << 1])) {
-                return i3;
-            }
-            i3++;
-        }
-        for (int i4 = a - 1; i4 >= 0 && this.a[i4] == i; i4--) {
-            if (q46.a(obj, this.b[i4 << 1])) {
-                return i4;
-            }
-        }
-        return ~i3;
-    }
-
-    public final void clear() {
-        int i = this.c;
-        if (i > 0) {
-            this.a = mx3.c;
-            this.b = mx3.e;
-            i = 0;
-            this.c = 0;
-        }
-        if (i <= 0) {
-            return;
-        }
-        wh.b();
-    }
-
-    public final boolean containsKey(Object obj) {
-        if (d(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean containsValue(Object obj) {
-        if (b(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int d(Object obj) {
-        if (obj == null) {
-            return e();
-        }
-        return c(obj.hashCode(), obj);
-    }
-
-    public final int e() {
-        int i = this.c;
-        if (i == 0) {
-            return -1;
-        }
-        int a = mx3.a(i, 0, this.a);
-        if (a < 0 || this.b[a << 1] == null) {
-            return a;
-        }
-        int i2 = a + 1;
-        while (i2 < i && this.a[i2] == 0) {
-            if (this.b[i2 << 1] == null) {
-                return i2;
-            }
-            i2++;
-        }
-        for (int i3 = a - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
-            if (this.b[i3 << 1] == null) {
-                return i3;
-            }
-        }
-        return ~i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        try {
-            if (obj instanceof f5b) {
-                int i = this.c;
-                if (i != ((f5b) obj).c) {
-                    return false;
-                }
-                f5b f5bVar = (f5b) obj;
-                for (int i2 = 0; i2 < i; i2++) {
-                    Object f = f(i2);
-                    Object i3 = i(i2);
-                    Object obj2 = f5bVar.get(f);
-                    if (i3 == null) {
-                        if (obj2 != null || !f5bVar.containsKey(f)) {
-                            return false;
-                        }
-                    } else if (!i3.equals(obj2)) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
-                return false;
+    public static String h(f5b f5bVar) {
+        List<String> list = (List) f5bVar.c;
+        StringBuilder sb = new StringBuilder("com.google.android.gms.cast.CATEGORY_CAST");
+        String str = (String) f5bVar.b;
+        if (str != null) {
+            String upperCase = str.toUpperCase(Locale.ROOT);
+            if (upperCase.matches("[A-F0-9]+")) {
+                sb.append("/");
+                sb.append(upperCase);
             } else {
-                int i4 = this.c;
-                for (int i5 = 0; i5 < i4; i5++) {
-                    Object f2 = f(i5);
-                    Object i6 = i(i5);
-                    Object obj3 = ((Map) obj).get(f2);
-                    if (i6 == null) {
-                        if (obj3 != null || !((Map) obj).containsKey(f2)) {
-                            return false;
-                        }
-                    } else if (!i6.equals(obj3)) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        } catch (ClassCastException | NullPointerException unused) {
-        }
-        return false;
-    }
-
-    public final Object f(int i) {
-        if (i >= 0 && i < this.c) {
-            return this.b[i << 1];
-        }
-        vga.n(dg9.m(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final Object g(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.c)) {
-            Object[] objArr = this.b;
-            int i3 = i << 1;
-            Object obj = objArr[i3 + 1];
-            if (i2 <= 1) {
-                clear();
-                return obj;
-            }
-            int i4 = i2 - 1;
-            int[] iArr = this.a;
-            int i5 = 8;
-            if (iArr.length > 8 && i2 < iArr.length / 3) {
-                if (i2 > 8) {
-                    i5 = i2 + (i2 >> 1);
-                }
-                this.a = Arrays.copyOf(iArr, i5);
-                this.b = Arrays.copyOf(this.b, i5 << 1);
-                if (i2 == this.c) {
-                    if (i > 0) {
-                        uu.b(0, 0, i, iArr, this.a);
-                        uu.c(0, 0, i3, objArr, this.b);
-                    }
-                    if (i < i4) {
-                        int i6 = i + 1;
-                        uu.b(i, i6, i2, iArr, this.a);
-                        uu.c(i3, i6 << 1, i2 << 1, objArr, this.b);
-                    }
-                } else {
-                    wh.b();
-                    return null;
-                }
-            } else {
-                if (i < i4) {
-                    int i7 = i + 1;
-                    uu.b(i, i7, i2, iArr, iArr);
-                    Object[] objArr2 = this.b;
-                    uu.c(i3, i7 << 1, i2 << 1, objArr2, objArr2);
-                }
-                Object[] objArr3 = this.b;
-                int i8 = i4 << 1;
-                objArr3[i8] = null;
-                objArr3[i8 + 1] = null;
-            }
-            if (i2 == this.c) {
-                this.c = i4;
-                return obj;
-            }
-            wh.b();
-            return null;
-        }
-        vga.n(dg9.m(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final Object get(Object obj) {
-        int d = d(obj);
-        if (d >= 0) {
-            return this.b[(d << 1) + 1];
-        }
-        return null;
-    }
-
-    public final Object getOrDefault(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d >= 0) {
-            return this.b[(d << 1) + 1];
-        }
-        return obj2;
-    }
-
-    public final Object h(int i, Object obj) {
-        if (i >= 0 && i < this.c) {
-            int i2 = (i << 1) + 1;
-            Object[] objArr = this.b;
-            Object obj2 = objArr[i2];
-            objArr[i2] = obj;
-            return obj2;
-        }
-        vga.n(dg9.m(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final int hashCode() {
-        int i;
-        int[] iArr = this.a;
-        Object[] objArr = this.b;
-        int i2 = this.c;
-        int i3 = 1;
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i2) {
-            Object obj = objArr[i3];
-            int i6 = iArr[i4];
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i5 += i6 ^ i;
-            i4++;
-            i3 += 2;
-        }
-        return i5;
-    }
-
-    public final Object i(int i) {
-        if (i >= 0 && i < this.c) {
-            return this.b[(i << 1) + 1];
-        }
-        vga.n(dg9.m(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final boolean isEmpty() {
-        if (this.c <= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final Object put(Object obj, Object obj2) {
-        int e;
-        int i;
-        int i2 = this.c;
-        if (obj != null) {
-            i = obj.hashCode();
-            e = c(i, obj);
-        } else {
-            e = e();
-            i = 0;
-        }
-        if (e >= 0) {
-            int i3 = (e << 1) + 1;
-            Object[] objArr = this.b;
-            Object obj3 = objArr[i3];
-            objArr[i3] = obj2;
-            return obj3;
-        }
-        int i4 = ~e;
-        int[] iArr = this.a;
-        if (i2 >= iArr.length) {
-            int i5 = 8;
-            if (i2 >= 8) {
-                i5 = (i2 >> 1) + i2;
-            } else if (i2 < 4) {
-                i5 = 4;
-            }
-            this.a = Arrays.copyOf(iArr, i5);
-            this.b = Arrays.copyOf(this.b, i5 << 1);
-            if (i2 != this.c) {
-                wh.b();
+                to6.k("Invalid application ID: ".concat(str));
                 return null;
             }
         }
-        if (i4 < i2) {
-            int[] iArr2 = this.a;
-            int i6 = i4 + 1;
-            uu.b(i6, i4, i2, iArr2, iArr2);
-            Object[] objArr2 = this.b;
-            uu.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
-        }
-        int i7 = this.c;
-        if (i2 == i7) {
-            int[] iArr3 = this.a;
-            if (i4 < iArr3.length) {
-                iArr3[i4] = i;
-                Object[] objArr3 = this.b;
-                int i8 = i4 << 1;
-                objArr3[i8] = obj;
-                objArr3[i8 + 1] = obj2;
-                this.c = i7 + 1;
+        if (list != null) {
+            if (!list.isEmpty()) {
+                if (str == null) {
+                    sb.append("/");
+                }
+                sb.append("/");
+                boolean z = true;
+                for (String str2 : list) {
+                    tg1.b(str2);
+                    if (!z) {
+                        sb.append(",");
+                    }
+                    if (!tg1.a.matcher(str2).matches()) {
+                        StringBuilder sb2 = new StringBuilder(str2.length());
+                        for (int i = 0; i < str2.length(); i++) {
+                            char charAt = str2.charAt(i);
+                            if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && ((charAt < '0' || charAt > '9') && charAt != '_' && charAt != '-' && charAt != '.' && charAt != ':'))) {
+                                sb2.append(String.format("%%%04x", Integer.valueOf(charAt)));
+                            } else {
+                                sb2.append(charAt);
+                            }
+                        }
+                        str2 = sb2.toString();
+                    }
+                    sb.append(str2);
+                    z = false;
+                }
+            } else {
+                to6.k("Must specify at least one namespace");
                 return null;
             }
         }
-        wh.b();
-        return null;
-    }
-
-    public final Object putIfAbsent(Object obj, Object obj2) {
-        Object obj3 = get(obj);
-        if (obj3 == null) {
-            return put(obj, obj2);
+        if (str == null && list == null) {
+            sb.append("/");
         }
-        return obj3;
-    }
-
-    public final boolean remove(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d >= 0 && q46.a(obj2, i(d))) {
-            g(d);
-            return true;
+        if (list == null) {
+            sb.append("/");
         }
-        return false;
-    }
-
-    public final boolean replace(Object obj, Object obj2, Object obj3) {
-        int d = d(obj);
-        if (d >= 0 && q46.a(obj2, i(d))) {
-            h(d, obj3);
-            return true;
-        }
-        return false;
-    }
-
-    public final int size() {
-        return this.c;
-    }
-
-    public final String toString() {
-        if (isEmpty()) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(this.c * 28);
-        sb.append('{');
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            Object f = f(i2);
-            if (f != sb) {
-                sb.append(f);
-            } else {
-                sb.append("(this Map)");
-            }
-            sb.append('=');
-            Object i3 = i(i2);
-            if (i3 != sb) {
-                sb.append(i3);
-            } else {
-                sb.append("(this Map)");
-            }
-        }
-        sb.append('}');
+        sb.append("//ALLOW_IPV6");
         return sb.toString();
     }
 
-    public final Object remove(Object obj) {
-        int d = d(obj);
-        if (d >= 0) {
-            return g(d);
-        }
+    @Override
+    public final boolean A(dg2 dg2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override
+    public final boolean F0(dg2 dg2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean G() {
+        return false;
+    }
+
+    @Override
+    public final cu8 G1() {
         return null;
     }
 
-    public final Object replace(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d >= 0) {
-            return h(d, obj2);
+    @Override
+    public final boolean I() {
+        return false;
+    }
+
+    @Override
+    public final boolean I1(long j) {
+        return ((v2c) this.c).r;
+    }
+
+    @Override
+    public final bl6 J(l67 l67Var) {
+        bl6 J = ((re) this.b).J(l67Var);
+        if (J == null) {
+            return null;
         }
+        return e4.o(J, new h05(this, (byte) 2));
+    }
+
+    @Override
+    public final int N() {
+        return 0;
+    }
+
+    @Override
+    public final String N0(dg2 dg2Var) {
         return null;
+    }
+
+    @Override
+    public final int P(dg2 dg2Var) {
+        return 0;
+    }
+
+    @Override
+    public final boolean P0(dg2 dg2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override
+    public final boolean Q1(qh7 qh7Var) {
+        return true;
+    }
+
+    @Override
+    public final gy1 R() {
+        return null;
+    }
+
+    @Override
+    public final boolean T1(dg2 dg2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override
+    public final boolean V1(dg2 dg2Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean W() {
+        return false;
+    }
+
+    @Override
+    public final CharacterStyle X(dg2 dg2Var) {
+        return null;
+    }
+
+    @Override
+    public final bl6 Y(byte[] bArr) {
+        return e4.o(((re) this.b).Y(bArr), new h05(this, (byte) 2));
+    }
+
+    public final View a(int i, int i2, int i3, int i4) {
+        int i5;
+        u42 u42Var = (u42) this.c;
+        n2d n2dVar = (n2d) this.b;
+        int g0 = n2dVar.g0();
+        int T0 = n2dVar.T0();
+        if (i2 > i) {
+            i5 = 1;
+        } else {
+            i5 = -1;
+        }
+        View view = null;
+        while (i != i2) {
+            View L1 = n2dVar.L1(i);
+            int C = n2dVar.C(L1);
+            int U1 = n2dVar.U1(L1);
+            u42Var.b = g0;
+            u42Var.c = T0;
+            u42Var.d = C;
+            u42Var.e = U1;
+            if (i3 != 0) {
+                u42Var.a = i3;
+                if (u42Var.a()) {
+                    return L1;
+                }
+            }
+            if (i4 != 0) {
+                u42Var.a = i4;
+                if (u42Var.a()) {
+                    view = L1;
+                }
+            }
+            i += i5;
+        }
+        return view;
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        int i;
+        switch (this.a) {
+            case 12:
+                kud kudVar = new kud((fj4) this.b, (TaskCompletionSource) obj2, (byte) 1);
+                bud budVar = (bud) ((avd) obj).k();
+                Parcel c = budVar.c();
+                ptd.c(c, kudVar);
+                ptd.b(c, (gq) this.c);
+                c.writeStrongBinder(null);
+                budVar.d(c, 2);
+                return;
+            default:
+                fj4 fj4Var = (fj4) this.b;
+                jee jeeVar = (jee) obj;
+                cqe cqeVar = new cqe(fj4Var, (TaskCompletionSource) obj2);
+                Context context = fj4Var.a;
+                try {
+                    i = cqd.a(context).c(0, context.getPackageName()).versionCode;
+                } catch (PackageManager.NameNotFoundException unused) {
+                    i = 0;
+                }
+                np9 np9Var = (np9) this.c;
+                np9Var.f = i;
+                kke kkeVar = (kke) jeeVar.k();
+                jq jqVar = new jq(new tu2(-1, -1, 0, true), true);
+                jqVar.c = false;
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+                int i2 = t7e.a;
+                obtain.writeStrongBinder(cqeVar);
+                obtain.writeInt(1);
+                np9Var.writeToParcel(obtain, 0);
+                obtain.writeInt(1);
+                jqVar.writeToParcel(obtain, 0);
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    kkeVar.a.transact(1, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                    obtain.recycle();
+                    obtain2.recycle();
+                }
+        }
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    public final String c(String str) {
+        Resources resources = (Resources) this.b;
+        int identifier = resources.getIdentifier(str, "string", (String) this.c);
+        if (identifier == 0) {
+            return null;
+        }
+        return resources.getString(identifier);
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean d1() {
+        return false;
+    }
+
+    public final boolean e(View view) {
+        u42 u42Var = (u42) this.c;
+        n2d n2dVar = (n2d) this.b;
+        int g0 = n2dVar.g0();
+        int T0 = n2dVar.T0();
+        int C = n2dVar.C(view);
+        int U1 = n2dVar.U1(view);
+        u42Var.b = g0;
+        u42Var.c = T0;
+        u42Var.d = C;
+        u42Var.e = U1;
+        u42Var.a = 24579;
+        return u42Var.a();
+    }
+
+    @Override
+    public final boolean e1(qh7 qh7Var) {
+        return bs1.a(qh7Var);
+    }
+
+    @Override
+    public final boolean e2(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final boolean f1(dg2 dg2Var, int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean f2(dg2 dg2Var, qh7 qh7Var) {
+        return false;
+    }
+
+    public final synchronized void g(boolean z, boolean z2) {
+        boolean z3 = false;
+        if (z) {
+            if (((PowerManager.WakeLock) this.c) == null) {
+                if (((Context) this.b).checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+                    b2e.g("WakeLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+                    return;
+                }
+                PowerManager powerManager = (PowerManager) ((Context) this.b).getSystemService("power");
+                if (powerManager == null) {
+                    b2e.g("WakeLockManager", "PowerManager is null, therefore not creating the WakeLock.");
+                    return;
+                }
+                PowerManager.WakeLock newWakeLock = powerManager.newWakeLock(1, "ExoPlayer:WakeLockManager");
+                this.c = newWakeLock;
+                newWakeLock.setReferenceCounted(false);
+            }
+        }
+        PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+        if (wakeLock == null) {
+            return;
+        }
+        if (z && z2) {
+            z3 = true;
+        }
+        if (z3) {
+            wakeLock.acquire();
+        } else {
+            wakeLock.release();
+        }
+    }
+
+    @Override
+    public final boolean h0(dg2 dg2Var, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final g5c h2() {
+        return null;
+    }
+
+    @Override
+    public final void l(String str, long j, long j2, long j3) {
+        q0e q0eVar = (q0e) this.b;
+        if (q0eVar != null) {
+            q0eVar.l(str, j, j2, j3);
+        }
+    }
+
+    @Override
+    public final boolean l0(dg2 dg2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override
+    public final void m(String str, long j, int i, dod dodVar, long j2, long j3) {
+        int i2;
+        j0e j0eVar = (j0e) this.c;
+        if (((q0e) this.b) != null) {
+            if (i == 2001) {
+                Object[] objArr = {Integer.valueOf(j0eVar.i)};
+                pr6 pr6Var = j0eVar.a;
+                Log.w(pr6Var.a, pr6Var.d("Possibility of local queue out of sync with receiver queue. Refetching sequence number. Current Local Sequence Number = %d", objArr));
+                Iterator it = ((lq9) j0eVar.h.b).i.iterator();
+                while (it.hasNext()) {
+                    ((kq9) it.next()).o();
+                }
+                i2 = 2001;
+            } else {
+                i2 = i;
+            }
+            ((q0e) this.b).m(str, j, i2, dodVar, j2, j3);
+        }
+    }
+
+    @Override
+    public final String n() {
+        return "tg|" + ((Uri) this.b).getQueryParameter("id") + "|" + ((Long) this.c);
+    }
+
+    @Override
+    public final boolean o0(dg2 dg2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        switch (this.a) {
+            case 10:
+                sqd sqdVar = (sqd) this.b;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.c;
+                synchronized (sqdVar.f) {
+                    sqdVar.e.remove(taskCompletionSource);
+                }
+                return;
+            default:
+                ((Map) ((t7b) this.c).c).remove((TaskCompletionSource) this.b);
+                return;
+        }
+    }
+
+    @Override
+    public final Closeable p(MediaExtractor mediaExtractor) {
+        qqb qqbVar = new qqb(((Long) this.c).longValue(), (Uri) this.b);
+        mediaExtractor.setDataSource(qqbVar);
+        return qqbVar;
+    }
+
+    @Override
+    public final void q1(dg2 dg2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        k31.u(dg2Var.getContext(), str);
+    }
+
+    @Override
+    public final boolean r0(dg2 dg2Var) {
+        return false;
+    }
+
+    @Override
+    public final String s(long j) {
+        String trim = ((EditTextBoldCursor) this.b).getText().toString().trim();
+        if (trim.length() > 16) {
+            trim = trim.substring(0, 16);
+        }
+        if (!((v2c) this.c).r && TextUtils.isEmpty(trim)) {
+            return null;
+        }
+        return trim;
+    }
+
+    @Override
+    public final int s0() {
+        return 0;
+    }
+
+    @Override
+    public final boolean s1() {
+        return false;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 9:
+                return "Bounds{lower=" + ((x26) this.b) + " upper=" + ((x26) this.c) + "}";
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override
+    public final boolean w0(long j) {
+        return ((v2c) this.c).s;
+    }
+
+    @Override
+    public final boolean x1(co coVar) {
+        return false;
+    }
+
+    @Override
+    public final ipd z1(View view, ipd ipdVar) {
+        y3d y3dVar = (y3d) this.c;
+        ipd i = b3d.i(view, ipdVar);
+        if (i.a.n()) {
+            return i;
+        }
+        Rect rect = (Rect) this.b;
+        rect.left = i.b();
+        rect.top = i.d();
+        rect.right = i.c();
+        rect.bottom = i.a();
+        int childCount = y3dVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            ipd b = b3d.b(y3dVar.getChildAt(i2), i);
+            rect.left = Math.min(b.b(), rect.left);
+            rect.top = Math.min(b.d(), rect.top);
+            rect.right = Math.min(b.c(), rect.right);
+            rect.bottom = Math.min(b.a(), rect.bottom);
+        }
+        return i.f(rect.left, rect.top, rect.right, rect.bottom);
+    }
+
+    @Override
+    public final Object zzp() {
+        boolean z;
+        Map map;
+        sxd sxdVar = (sxd) this.b;
+        exd exdVar = (exd) this.c;
+        exdVar.getClass();
+        if (sxd.e()) {
+            z = ((Boolean) sxd.c(new mi3("gms:phenotype:phenotype_flag:debug_disable_caching"))).booleanValue();
+        } else {
+            z = false;
+        }
+        if (z) {
+            map = exdVar.a();
+        } else {
+            map = exdVar.e;
+        }
+        if (map == null) {
+            synchronized (exdVar.d) {
+                Map map2 = exdVar.e;
+                map = map2;
+                if (map2 == null) {
+                    HashMap a = exdVar.a();
+                    exdVar.e = a;
+                    map = a;
+                }
+            }
+        }
+        if (map == null) {
+            map = Collections.EMPTY_MAP;
+        }
+        return (String) map.get(sxdVar.b);
+    }
+
+    @Override
+    public final void Q0() {
+    }
+
+    @Override
+    public final void a2() {
+    }
+
+    @Override
+    public final void g2() {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void n0() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void w1() {
+    }
+
+    @Override
+    public final void B0(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void D1(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void E(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void F1(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void K0(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void M1(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void O(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void O0(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void Q(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void R0(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void S(qh7 qh7Var) {
+    }
+
+    @Override
+    public final void U0(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void V(int i) {
+    }
+
+    @Override
+    public final void W0(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void b0(qh7 qh7Var) {
+    }
+
+    @Override
+    public final void b2(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void c0(String str) {
+    }
+
+    @Override
+    public final void c1(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void f0(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void i1(nh7 nh7Var) {
+    }
+
+    @Override
+    public final void i2(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void k(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void r1(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void z(dg2 dg2Var) {
+    }
+
+    @Override
+    public final void H0(dg2 dg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override
+    public final void H1(String str, String str2) {
+    }
+
+    @Override
+    public final void K1(dg2 dg2Var, mj8 mj8Var) {
+    }
+
+    @Override
+    public final void S1(dg2 dg2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override
+    public final void T(dg2 dg2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override
+    public final void d0(dg2 dg2Var, int i) {
+    }
+
+    @Override
+    public final void g1(dg2 dg2Var, boolean z) {
+    }
+
+    @Override
+    public final void i0(dg2 dg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override
+    public final void n1(dg2 dg2Var, int i) {
+    }
+
+    @Override
+    public final void q0(dg2 dg2Var, long j) {
+    }
+
+    @Override
+    public final void t1(dg2 dg2Var, gt0 gt0Var) {
+    }
+
+    @Override
+    public final void z0(dg2 dg2Var, boolean z) {
+    }
+
+    public f5b(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    public f5b(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public f5b(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public f5b(String str, List list) {
+        this.a = (byte) 23;
+        this.b = str;
+        this.c = list;
+    }
+
+    public f5b(t7b t7bVar, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 13;
+        this.b = taskCompletionSource;
+        Objects.requireNonNull(t7bVar);
+        this.c = t7bVar;
+    }
+
+    public f5b(ckd ckdVar) {
+        this.a = (byte) 21;
+        this.b = ckdVar == null ? null : ckdVar.b;
+    }
+
+    public f5b(Context context) {
+        this.a = (byte) 3;
+        rjf.h(context);
+        Resources resources = context.getResources();
+        this.b = resources;
+        this.c = resources.getResourcePackageName(2131689567);
+    }
+
+    public f5b(int i) {
+        this.a = (byte) 1;
+        Bitmap createBitmap = Bitmap.createBitmap(i, i, Bitmap.Config.ALPHA_8);
+        this.b = createBitmap;
+        Shader.TileMode tileMode = Shader.TileMode.REPEAT;
+        this.c = new BitmapShader(createBitmap, tileMode, tileMode);
+    }
+
+    public f5b(n2d n2dVar) {
+        this.a = (byte) 5;
+        this.b = n2dVar;
+        ?? obj = new Object();
+        obj.a = 0;
+        this.c = obj;
+    }
+
+    public f5b(byte b, boolean z) {
+        this.a = b;
+    }
+
+    public f5b(WindowInsetsAnimation.Bounds bounds) {
+        this.a = (byte) 9;
+        this.b = rod.f(bounds);
+        this.c = rod.e(bounds);
+    }
+
+    public f5b(y3d y3dVar) {
+        this.a = (byte) 6;
+        this.c = y3dVar;
+        this.b = new Rect();
+    }
+
+    @Override
+    public final void B1(dg2 dg2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override
+    public final void D(dg2 dg2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override
+    public final void H(dg2 dg2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override
+    public final void L0(dg2 dg2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void Z1(dg2 dg2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void b1(dg2 dg2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void d2(dg2 dg2Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void k0(dg2 dg2Var, int i, int i2) {
+    }
+
+    @Override
+    public final void o1(dg2 dg2Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void v(dg2 dg2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void U(dg2 dg2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override
+    public final void m0(dg2 dg2Var, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void o(dg2 dg2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override
+    public final void y(dg2 dg2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override
+    public final void F(dg2 dg2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void S0(dg2 dg2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override
+    public final void Y0(dg2 dg2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void R1(dg2 dg2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void p1(qh7 qh7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

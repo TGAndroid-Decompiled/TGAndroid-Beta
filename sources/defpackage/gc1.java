@@ -1,42 +1,91 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
-import org.telegram.tlgen.TLMethod_users_getFullUser;
-import org.telegram.ui.ActionBar.e;
-public final class gc1 extends ep5 {
-    public final e A0;
-    public final int z0;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.Components.CheckBoxBase;
+public final class gc1 extends FrameLayout {
+    public final int a;
+    public final df0 b;
+    public final ImageView c;
+    public final ub9 d;
+    public final dl2 e;
+    public Drawable f;
+    public Drawable h;
 
-    public gc1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.z0 = i;
-        this.A0 = eVar;
-    }
-
-    @Override
-    public final void z0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.z0;
-        if (size == 1) {
-            TLRPC.User a2 = pq7.v1(i).a2((Long) hashSet.iterator().next());
-            TLRPC.UserFull b2 = pq7.v1(i).b2(a2.id);
-            if (b2 == null) {
-                TLMethod_users_getFullUser tLMethod_users_getFullUser = new TLMethod_users_getFullUser();
-                tLMethod_users_getFullUser.id = pq7.v1(i).r1(a2.id);
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod_users_getFullUser, new ap7(this, i, a2, (byte) 2));
-                return;
-            }
-            d8d.m(a2, false, b2.video_calls_available, getParentActivity(), b2, k5.a(i));
+    public gc1(Context context, int i) {
+        super(context);
+        int i2;
+        int M;
+        float f;
+        int i3;
+        int i4;
+        this.a = i;
+        ub9 ub9Var = new ub9(context, null);
+        this.d = ub9Var;
+        ub9Var.Q0 = true;
+        ub9Var.I0 = true;
+        if (uo6.a0) {
+            i2 = cn.M(32.0f);
         } else {
-            TLMethod_phone_createConferenceCall tLMethod_phone_createConferenceCall = new TLMethod_phone_createConferenceCall();
-            tLMethod_phone_createConferenceCall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod_phone_createConferenceCall, new ap7(i, hashSet, this.A0, (byte) 3));
+            i2 = 0;
         }
-        finishFragment();
+        if (uo6.a0) {
+            M = 0;
+        } else {
+            M = cn.M(32.0f);
+        }
+        ub9Var.setPadding(i2, 0, M, 0);
+        if (uo6.a0) {
+            f = 2.0f;
+        } else {
+            f = -2.0f;
+        }
+        ub9Var.e0 = cn.M(f);
+        ub9Var.f0 = -cn.M(7.0f);
+        addView(ub9Var, eff.c(-1.0f, -1));
+        df0 df0Var = new df0(context, false);
+        this.b = df0Var;
+        df0Var.setAvatarsTextSize(cn.M(18.0f));
+        df0Var.setStepFactor(0.4f);
+        df0Var.setSize(cn.M(29.0f));
+        df0Var.setCentered(true);
+        df0Var.setVisibility(8);
+        if (uo6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        addView(df0Var, eff.d(72, -1.0f, i3, -2.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        f8c.s(imageView, d7c.Rl, null, PorterDuff.Mode.SRC_IN);
+        int i5 = d7c.c6;
+        k3a d0 = d7c.d0(d7c.v0(null, i5, false), 1, -1);
+        b8c M2 = f8c.M(i5);
+        imageView.setBackground(d0);
+        f8c.j(imageView, d0, null, M2, null);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setContentDescription(uo6.M0(2131752577, null));
+        if (uo6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        addView(imageView, eff.d(48, 48.0f, i4 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        dl2 dl2Var = new dl2(21, null, context);
+        this.e = dl2Var;
+        CheckBoxBase checkBoxBase = dl2Var.getCheckBoxBase();
+        int v0 = d7c.v0(null, d7c.Ql, false);
+        if (checkBoxBase.x != v0) {
+            checkBoxBase.x = v0;
+            checkBoxBase.b();
+        }
+        dl2Var.b(-1, d7c.X5, d7c.e7);
+        dl2Var.setDrawUnchecked(false);
+        dl2Var.setDrawBackgroundAsArc(3);
+        addView(dl2Var, eff.d(24, 24.0f, (uo6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
     }
 }

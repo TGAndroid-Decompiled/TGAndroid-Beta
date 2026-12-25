@@ -6,15 +6,15 @@ import java.nio.ShortBuffer;
 public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
     private static final String TAG = "AudioBufferConverter";
-    private final b60 mRemixer = new q6g((byte) 17);
-    private final i60 mResampler = new o7g((byte) 17);
+    private final b60 mRemixer = new h5g((byte) 17);
+    private final i60 mResampler = new f6g((byte) 17);
 
     private void checkChannels(int i, int i2) {
         if (i != 6 || (i2 != 1 && i2 != 2)) {
             if (i != 1 && i != 2) {
-                yid.d(rl4.p(i, "Input channel count (", ") not supported."));
+                bid.c(pl4.p(i, "Input channel count (", ") not supported."));
             } else if (i2 != 1 && i2 != 2) {
-                yid.d(rl4.p(i2, "Output channel count (", ") not supported."));
+                bid.c(pl4.p(i2, "Output channel count (", ") not supported."));
             }
         }
     }

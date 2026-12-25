@@ -1,12 +1,12 @@
 package defpackage;
 
-import android.app.AlertDialog;
-public final class yvd extends vsf {
-    public final AlertDialog a;
-    public final l3b b;
+import java.util.Arrays;
+public final class yvd implements yp {
+    public final boolean equals(Object obj) {
+        return obj instanceof yvd;
+    }
 
-    public yvd(l3b l3bVar, AlertDialog alertDialog) {
-        this.a = alertDialog;
-        this.b = l3bVar;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{yvd.class});
     }
 }

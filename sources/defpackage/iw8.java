@@ -1,13 +1,20 @@
 package defpackage;
 
-import android.media.MediaRouter;
+import android.media.metrics.LogSessionId;
 public final class iw8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public o87 c;
+    public LogSessionId a;
 
-    public iw8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
+    public iw8() {
+        LogSessionId logSessionId;
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        this.a = logSessionId;
+    }
+
+    public final void a(LogSessionId logSessionId) {
+        LogSessionId logSessionId2;
+        LogSessionId logSessionId3 = this.a;
+        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
+        tjf.q(logSessionId3.equals(logSessionId2));
+        this.a = logSessionId;
     }
 }

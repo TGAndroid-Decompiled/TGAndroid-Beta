@@ -1,15 +1,22 @@
 package defpackage;
 public final class rae {
-    public static final rae a;
-    public static final rae[] b;
+    public static final rae c;
+    public static final rae d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new rae[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        if (jbe.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new rae(false, null);
+        c = new rae(true, null);
     }
 
-    public static rae[] values() {
-        return (rae[]) b.clone();
+    public rae(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

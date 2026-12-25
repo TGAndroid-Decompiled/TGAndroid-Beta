@@ -1,13 +1,18 @@
 package defpackage;
 
-import java.util.Random;
-public final class lg4 extends s3 {
-    public final kg4 b = new kg4((byte) 0);
+import java.util.HashMap;
+public final class lg4 extends o9a {
+    public final HashMap e = new HashMap();
 
     @Override
-    public final Random a() {
-        Object obj = this.b.get();
-        obj.getClass();
-        return (Random) obj;
+    public final l9a c(Object obj) {
+        return (l9a) this.e.get(obj);
+    }
+
+    @Override
+    public final Object g(Object obj) {
+        Object g = super.g(obj);
+        this.e.remove(obj);
+        return g;
     }
 }

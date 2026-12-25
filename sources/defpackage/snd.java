@@ -1,18 +1,25 @@
 package defpackage;
-public final class snd {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public float j = 1.0f;
-    public int k = Integer.MIN_VALUE;
 
-    public final defpackage.n93 a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.snd.a():n93");
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public abstract class snd {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new q50((byte) 11));
+    public static File b;
+
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[16384];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                byteArrayOutputStream.write(bArr, 0, read);
+            } else {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
+        }
     }
 }

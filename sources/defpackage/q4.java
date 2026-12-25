@@ -29,7 +29,7 @@ public final class q4 extends View.AccessibilityDelegate {
 
     @Override
     public final AccessibilityNodeProvider getAccessibilityNodeProvider(View view) {
-        ew6 a = this.a.a(view);
+        bw6 a = this.a.a(view);
         if (a != null) {
             return (AccessibilityNodeProvider) a.a;
         }
@@ -50,10 +50,10 @@ public final class q4 extends View.AccessibilityDelegate {
         Object obj;
         int i;
         v4 v4Var = new v4(accessibilityNodeInfo);
-        WeakHashMap weakHashMap = m4d.a;
+        WeakHashMap weakHashMap = b3d.a;
         ClickableSpan[] clickableSpanArr = null;
         if (Build.VERSION.SDK_INT >= 28) {
-            tag = Boolean.valueOf(h4d.c(view));
+            tag = Boolean.valueOf(w2d.c(view));
         } else {
             tag = view.getTag(2131296692);
             if (!Boolean.class.isInstance(tag)) {
@@ -69,7 +69,7 @@ public final class q4 extends View.AccessibilityDelegate {
         }
         v4Var.n(z);
         if (Build.VERSION.SDK_INT >= 28) {
-            tag2 = Boolean.valueOf(h4d.b(view));
+            tag2 = Boolean.valueOf(w2d.b(view));
         } else {
             tag2 = view.getTag(2131296686);
             if (!Boolean.class.isInstance(tag2)) {
@@ -80,7 +80,7 @@ public final class q4 extends View.AccessibilityDelegate {
         v4Var.k((bool2 == null || !bool2.booleanValue()) ? false : false);
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 28) {
-            tag3 = h4d.a(view);
+            tag3 = w2d.a(view);
         } else {
             tag3 = view.getTag(2131296687);
             if (!CharSequence.class.isInstance(tag3)) {
@@ -89,7 +89,7 @@ public final class q4 extends View.AccessibilityDelegate {
         }
         v4Var.m((CharSequence) tag3);
         if (i2 >= 30) {
-            obj = j4d.b(view);
+            obj = y2d.b(view);
         } else {
             Object tag4 = view.getTag(2131296693);
             if (CharSequence.class.isInstance(tag4)) {
@@ -100,7 +100,7 @@ public final class q4 extends View.AccessibilityDelegate {
         }
         CharSequence charSequence = (CharSequence) obj;
         if (i2 >= 30) {
-            g3b.w(accessibilityNodeInfo, charSequence);
+            g2b.w(accessibilityNodeInfo, charSequence);
         } else {
             accessibilityNodeInfo.getExtras().putCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY", charSequence);
         }

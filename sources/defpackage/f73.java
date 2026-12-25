@@ -1,70 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-public abstract class f73 {
-    public Object a;
+import android.os.CancellationSignal;
+public final class f73 implements a15 {
+    public final byte a;
+    public final Object b;
 
-    public f73(byte b) {
+    public f73(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        etc etcVar = etc.a;
+        Object obj2 = this.b;
         switch (b) {
-            case 2:
-                this.a = new Object();
-                return;
-            case 3:
+            case 0:
+                Throwable th = (Throwable) obj;
+                ((CancellationSignal) obj2).cancel();
+                return etcVar;
             default:
-                this.a = new LinkedHashMap();
-                return;
-            case 4:
-                this.a = new HashMap();
-                return;
+                Throwable th2 = (Throwable) obj;
+                ((xd1) obj2).resumeWith(etcVar);
+                return etcVar;
         }
-    }
-
-    public abstract Object a(Object obj);
-
-    public Object b(e73 e73Var) {
-        return null;
-    }
-
-    public final Object c(Object obj) {
-        synchronized (((HashMap) this.a)) {
-            if (((HashMap) this.a).containsKey(obj)) {
-                return ((HashMap) this.a).get(obj);
-            }
-            Object a = a(obj);
-            ((HashMap) this.a).put(obj, a);
-            return a;
-        }
-    }
-
-    public void d() {
-        synchronized (this.a) {
-        }
-    }
-
-    public final void e() {
-        synchronized (this) {
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-        }
-        e();
-    }
-
-    public final void g() {
-        synchronized (this) {
-        }
-    }
-
-    public f73(String str, Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    public f73(tmd tmdVar, String str, wuf wufVar) {
-        this.a = tmdVar;
     }
 }

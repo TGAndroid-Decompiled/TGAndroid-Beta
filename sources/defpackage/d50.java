@@ -13,8 +13,8 @@ public final class d50 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        if (ayc.P(i3)) {
-            i4 = ayc.w(i3) * i2;
+        if (swc.P(i3)) {
+            i4 = swc.w(i3) * i2;
         } else {
             i4 = -1;
         }
@@ -43,7 +43,7 @@ public final class d50 {
         return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
     }
 
-    public d50(ix4 ix4Var) {
-        this(ix4Var.P, ix4Var.N, ix4Var.Q);
+    public d50(gx4 gx4Var) {
+        this(gx4Var.P, gx4Var.N, gx4Var.Q);
     }
 }

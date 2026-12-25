@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-public abstract class uu extends lge {
+public abstract class uu extends dfe {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -67,7 +67,7 @@ public abstract class uu extends lge {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            exb.a(sb, obj, null);
+            gwb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -82,13 +82,13 @@ public abstract class uu extends lge {
                 ArrayList arrayList = new ArrayList(jArr.length);
                 int length2 = jArr.length;
                 while (i < length2) {
-                    i = ide.f(i, 1, jArr[i], arrayList);
+                    i = u9e.f(i, 1, jArr[i], arrayList);
                 }
                 return arrayList;
             }
-            return kq2.a(Long.valueOf(jArr[0]));
+            return iq2.a(Long.valueOf(jArr[0]));
         }
-        return y94.a;
+        return w94.a;
     }
 
     public static List h(Object[] objArr) {
@@ -98,8 +98,8 @@ public abstract class uu extends lge {
             if (length != 1) {
                 return new ArrayList(new ku(objArr));
             }
-            return kq2.a(objArr[0]);
+            return iq2.a(objArr[0]);
         }
-        return y94.a;
+        return w94.a;
     }
 }

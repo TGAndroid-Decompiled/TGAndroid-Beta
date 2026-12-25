@@ -1,62 +1,56 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class nj2 implements i07 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+import org.telegram.messenger.ImageReceiver;
+public final class nj2 extends hc2 {
+    public pdb H0;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((f1c) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-        }
+    @Override
+    public ImageReceiver getAvatarImage() {
+        return null;
     }
 
     @Override
-    public final void b(ow8 ow8Var) {
-        if (this.c) {
-            a(p());
-        }
-        this.e = ow8Var;
-    }
-
-    public final void c() {
-        if (!this.c) {
-            ((f1c) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-            this.c = true;
-        }
+    public float getCheckBoxTranslation() {
+        return 0.0f;
     }
 
     @Override
-    public final ow8 j() {
-        return (ow8) this.e;
+    public ih7 getCurrentPosition() {
+        return null;
     }
 
     @Override
-    public final long p() {
-        long j;
-        long j2 = this.a;
-        if (this.c) {
-            ((f1c) this.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-            ow8 ow8Var = (ow8) this.e;
-            if (ow8Var.a == 1.0f) {
-                j = ayc.X(elapsedRealtime);
-            } else {
-                j = elapsedRealtime * ow8Var.c;
-            }
-            return j + j2;
+    public ee2 getItemType() {
+        return ee2.K;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override
+    public final q8 i0(qh7 qh7Var, boolean z) {
+        pdb pdbVar = this.H0;
+        if (pdbVar == null) {
+            pdbVar = new pdb(getCurrentAccount(), getResourcesProvider(), this);
+            this.H0 = pdbVar;
         }
-        return j2;
+        pdbVar.a(qh7Var, !z);
+        return this.H0;
     }
 
     @Override
-    public final boolean s() {
-        return false;
+    public final void t(qh7 qh7Var, boolean z, boolean z2) {
+        pdb pdbVar;
+        if (!z && (pdbVar = this.H0) != null) {
+            pdbVar.a(null, false);
+        }
+        super.t(qh7Var, z, z2);
     }
 }

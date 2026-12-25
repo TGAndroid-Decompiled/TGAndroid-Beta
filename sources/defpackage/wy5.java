@@ -1,61 +1,88 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class wy5 {
-    public final String a;
-    public final float b;
-    public final int c;
-    public final String d;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+public final class wy5 implements Runnable {
+    public final byte a;
+    public final sz5 b;
+    public final String c;
 
-    public wy5(float f, int i, String str, String str2) {
-        int i2 = s4f.a;
-        this.a = str == null ? "" : str;
-        this.b = f;
-        this.c = i;
-        this.d = str2;
+    public wy5(sz5 sz5Var, String str, byte b) {
+        this.a = b;
+        this.b = sz5Var;
+        this.c = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        sz5 sz5Var = this.b;
+        switch (b) {
+            case 0:
+                gz5 gz5Var = (gz5) sz5Var.g.get(str);
+                if (gz5Var != null) {
+                    nz5 nz5Var = gz5Var.t;
+                    if (nz5Var != null) {
+                        nz5 nz5Var2 = new nz5(sz5Var, nz5Var.a, nz5Var.c);
+                        gz5Var.t = nz5Var2;
+                        sz5Var.n.add(nz5Var2);
+                    }
+                    sz5Var.R(false);
+                    return;
+                }
+                return;
+            case 1:
+                gz5 gz5Var2 = (gz5) sz5Var.g.get(str);
+                if (gz5Var2 != null) {
+                    fz5 fz5Var = gz5Var2.s;
+                    if (fz5Var != null) {
+                        fz5 fz5Var2 = new fz5(sz5Var, fz5Var.a);
+                        gz5Var2.s = fz5Var2;
+                        sz5Var.o.add(fz5Var2);
+                    }
+                    sz5Var.Q(false);
+                    return;
+                }
+                return;
+            case 2:
+                gz5 gz5Var3 = (gz5) sz5Var.g.get(str);
+                if (gz5Var3 != null) {
+                    gz5Var3.c(null, null);
+                    return;
+                }
+                return;
+            case 3:
+                sz5Var.w.remove(str);
+                return;
+            default:
+                String x = sz5.x(str, "jpg");
+                String str2 = Utilities.a(str) + "." + x;
+                File file = new File(mk4.B(4), str2);
+                if (!file.exists()) {
+                    tz5 g = tz5.g(str);
+                    gz5 gz5Var4 = new gz5(sz5Var);
+                    gz5Var4.m = 1;
+                    gz5Var4.d = Utilities.a(str);
+                    gz5Var4.f = null;
+                    gz5Var4.i = g;
+                    gz5Var4.g = x;
+                    gz5Var4.j = null;
+                    byte b2 = g.p;
+                    if (b2 != 0) {
+                        gz5Var4.l = b2;
+                    }
+                    gz5Var4.e = str2;
+                    sz5Var.g.put(str2, gz5Var4);
+                    gz5Var4.q = new File(mk4.B(4), pl4.q(Utilities.a(g.g), "_temp.jpg"));
+                    gz5Var4.p = file;
+                    fz5 fz5Var3 = new fz5(sz5Var, gz5Var4);
+                    gz5Var4.s = fz5Var3;
+                    sz5Var.o.add(fz5Var3);
+                    sz5Var.Q(false);
+                    return;
+                }
+                return;
         }
-        if (!(obj instanceof wy5)) {
-            return false;
-        }
-        wy5 wy5Var = (wy5) obj;
-        if (tjf.a(this.a, wy5Var.a) && Float.compare(this.b, wy5Var.b) == 0 && this.c == wy5Var.c && tjf.a(this.d, wy5Var.d)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        g5e g5eVar = new g5e(wy5.class.getSimpleName(), (byte) 6);
-        g5e g5eVar2 = new g5e((byte) 3);
-        ((g5e) g5eVar.d).d = g5eVar2;
-        g5eVar.d = g5eVar2;
-        g5eVar2.c = this.a;
-        g5eVar2.b = "text";
-        String valueOf = String.valueOf(this.b);
-        g5e g5eVar3 = new g5e((byte) 3);
-        ((g5e) g5eVar.d).d = g5eVar3;
-        g5eVar.d = g5eVar3;
-        g5eVar3.c = valueOf;
-        g5eVar3.b = "confidence";
-        String valueOf2 = String.valueOf(this.c);
-        g5e g5eVar4 = new g5e((byte) 3);
-        ((g5e) g5eVar.d).d = g5eVar4;
-        g5eVar4.c = valueOf2;
-        g5eVar4.b = "index";
-        g5e g5eVar5 = new g5e((byte) 3);
-        g5eVar4.d = g5eVar5;
-        g5eVar.d = g5eVar5;
-        g5eVar5.c = this.d;
-        g5eVar5.b = "mid";
-        return g5eVar.toString();
     }
 }

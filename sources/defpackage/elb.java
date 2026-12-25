@@ -1,35 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class elb implements ai2 {
-    public final TLRPC.TL_chatChannelParticipant a;
-    public final boolean b;
-    public final boolean[] c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class elb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final flb b;
 
-    public elb(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
-        this.a = tL_chatChannelParticipant;
-        this.b = z;
-        this.c = zArr;
+    public elb(flb flbVar, byte b) {
+        this.a = b;
+        this.b = flbVar;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
-        if (i == 0) {
-            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-            channelParticipant.admin_rights = null;
-            channelParticipant.rank = "";
-            return;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        flb flbVar = this.b;
+        switch (b) {
+            case 0:
+                flbVar.H = 1.0f;
+                flbVar.invalidate();
+                flbVar.K = null;
+                return;
+            case 1:
+                flbVar.m(((Float) flbVar.w.getAnimatedValue()).floatValue());
+                flbVar.w = null;
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                flbVar.J = null;
+                return;
         }
-        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
-        channelParticipant2.admin_rights = tL_chatAdminRights;
-        channelParticipant2.rank = str;
-        if (this.b) {
-            this.c[0] = true;
-        }
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
     }
 }

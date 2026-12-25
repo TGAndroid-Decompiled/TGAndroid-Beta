@@ -1,37 +1,61 @@
 package defpackage;
 
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class yh8 implements jsc {
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
+public final class yh8 implements Runnable {
     public final byte a;
-    public final int b;
-    public final lyc c;
-    public final jx0 d;
-    public final di8 e;
-    public final fyc f;
-    public final boolean h;
-    public final boolean n;
-    public final da4 r;
+    public final p b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
 
-    public yh8(int i, lyc lycVar, jx0 jx0Var, di8 di8Var, fyc fycVar, boolean z, boolean z2, da4 da4Var, byte b) {
+    public yh8(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = lycVar;
-        this.d = jx0Var;
-        this.e = di8Var;
-        this.f = fycVar;
-        this.h = z;
-        this.n = z2;
-        this.r = da4Var;
+        this.b = pVar;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
     @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        p pVar = this.b;
+        switch (b) {
             case 0:
-                ei8.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                pVar.i0 = false;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    pVar.e0 = password;
+                    if (!TwoStepVerificationActivity.i0(password, false)) {
+                        el.u0(pVar.getParentActivity(), uo6.M0(2131743269, null), true);
+                        return;
+                    }
+                    TLRPC.PaymentForm paymentForm = pVar.G0;
+                    if (paymentForm != null && pVar.e0.has_password) {
+                        paymentForm.password_missing = false;
+                        paymentForm.can_save_credentials = true;
+                        pVar.Y0();
+                    }
+                    TwoStepVerificationActivity.m0(pVar.e0);
+                    p pVar2 = pVar.j0;
+                    if (pVar2 != null) {
+                        pVar2.Q0(pVar.e0);
+                    }
+                    if (!pVar.e0.has_password && pVar.h0 == null) {
+                        th8 th8Var = new th8(pVar, (byte) 1);
+                        pVar.h0 = th8Var;
+                        cn.h3(th8Var, 5000L);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                ei8.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                pVar.E0(tLObject, tL_error);
                 return;
         }
     }

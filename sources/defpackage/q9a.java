@@ -1,12 +1,6 @@
 package defpackage;
-public final class q9a extends c17 {
-    @Override
-    public final boolean V0(o07 o07Var) {
-        return false;
-    }
 
-    @Override
-    public final boolean W0(o07 o07Var) {
-        return false;
-    }
+import android.os.Parcelable;
+public interface q9a extends Parcelable {
+    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
 }

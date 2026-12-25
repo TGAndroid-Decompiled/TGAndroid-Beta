@@ -1,5 +1,5 @@
 package defpackage;
-public final class ss extends ew6 {
+public final class ss extends bw6 {
     public final ts e;
 
     public ss(ts tsVar) {

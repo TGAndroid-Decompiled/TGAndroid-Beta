@@ -24,8 +24,8 @@ public final class fd extends hc {
     public final ArrayList V;
     public final qc y;
 
-    public fd(int i, View view, rq2 rq2Var, h8c h8cVar) {
-        super(i, view, rq2Var, h8cVar);
+    public fd(int i, View view, pq2 pq2Var, z6c z6cVar) {
+        super(i, view, pq2Var, z6cVar);
         this.J = new ArrayList();
         this.K = "";
         this.O = -1;
@@ -36,7 +36,7 @@ public final class fd extends hc {
         this.y = qc.c(i);
         bd bdVar = new bd(this, view.getContext());
         this.H = bdVar;
-        this.f.a(bdVar, mgf.o(264, -2));
+        this.f.a(bdVar, eff.o(264, -2));
     }
 
     public static TL_agent.agentModel e(String str, ArrayList arrayList) {
@@ -51,7 +51,7 @@ public final class fd extends hc {
     @Override
     public final int getMenuAnchorTint() {
         int i = yc.h;
-        return l8c.q1(0.06f, l8c.u0(l8c.Fe, this.d));
+        return d7c.q1(0.06f, d7c.u0(d7c.Fe, this.d));
     }
 
     @Override
@@ -59,7 +59,7 @@ public final class fd extends hc {
         return 51;
     }
 
-    public final void n(boolean z) {
+    public final void o(boolean z) {
         String str;
         bd bdVar = this.H;
         String str2 = null;
@@ -89,7 +89,7 @@ public final class fd extends hc {
             this.N = true;
             String str3 = this.K;
             String str4 = this.L;
-            ej2 ej2Var = new ej2(this, str3, (byte) 2);
+            cj2 cj2Var = new cj2(this, str3, (byte) 2);
             qc qcVar = this.y;
             qcVar.getClass();
             TLMethod_agent_getModels tLMethod_agent_getModels = new TLMethod_agent_getModels();
@@ -103,7 +103,7 @@ public final class fd extends hc {
             }
             tLMethod_agent_getModels.offset = str2;
             tLMethod_agent_getModels.limit = 20;
-            this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_getModels, new oc((byte) 0), ej2Var);
+            this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_getModels, new oc((byte) 0), cj2Var);
             bdVar.c();
         }
     }

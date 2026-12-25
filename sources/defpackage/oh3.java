@@ -5,84 +5,70 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class oh3 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final vp9 b;
-    public final View c;
-    public final ViewPropertyAnimator d;
-    public final th3 e;
+    public final byte a;
+    public final ph3 b;
+    public final ViewPropertyAnimator c;
+    public final View d;
+    public final rh3 e;
 
-    public oh3(th3 th3Var, vp9 vp9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = th3Var;
-        this.b = vp9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (this.e.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+    public oh3(rh3 rh3Var, ph3 ph3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+        this.a = b;
+        this.e = rh3Var;
+        this.b = ph3Var;
+        this.c = viewPropertyAnimator;
+        this.d = view;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vp9 vp9Var = this.b;
-        th3 th3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        rh3 rh3Var = this.e;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        ph3 ph3Var = this.b;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                View view = this.c;
                 view.setAlpha(1.0f);
-                if (th3Var.A(view) > 0.0f) {
+                if (rh3Var.A(view) > 0.0f) {
                     view.setScaleX(1.0f);
                     view.setScaleY(1.0f);
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                th3Var.Q();
-                th3Var.d(vp9Var);
-                th3Var.A.remove(vp9Var);
-                th3Var.G();
+                vo9 vo9Var = ph3Var.a;
+                rh3Var.O();
+                rh3Var.d(ph3Var.a);
+                rh3Var.B.remove(ph3Var.a);
+                rh3Var.G();
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
-                th3Var.M();
-                th3Var.u(vp9Var);
-                th3Var.y.remove(vp9Var);
-                th3Var.G();
+                view.setAlpha(1.0f);
+                if (rh3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                vo9 vo9Var2 = ph3Var.b;
+                rh3Var.O();
+                rh3Var.d(ph3Var.b);
+                rh3Var.B.remove(ph3Var.b);
+                rh3Var.G();
                 return;
         }
     }
 
     @Override
     public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-    }
-
-    public oh3(th3 th3Var, vp9 vp9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = th3Var;
-        this.b = vp9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
+        switch (this.a) {
+            case 0:
+                vo9 vo9Var = this.b.a;
+                return;
+            default:
+                vo9 vo9Var2 = this.b.b;
+                return;
+        }
     }
 }

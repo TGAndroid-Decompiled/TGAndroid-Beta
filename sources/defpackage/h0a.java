@@ -1,27 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class h0a {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class h0a implements xz5 {
+    public final i0a a;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    public h0a(i0a i0aVar) {
+        this.a = i0aVar;
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap != null && hashMap.containsKey(str)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void r(ImageReceiver imageReceiver) {
+        i0a i0aVar = this.a;
+        i0aVar.m(i0aVar.W, true);
+    }
+
+    @Override
+    public final void A(int i, Drawable drawable) {
+    }
+
+    @Override
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

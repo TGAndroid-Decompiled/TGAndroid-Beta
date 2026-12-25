@@ -1,87 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.WindowManager;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class e51 extends bm9 {
-    public final byte q1 = 0;
-    public final Object r1;
+public final class e51 implements al9 {
+    public final f51 a;
 
-    public e51(p13 p13Var, Context context, int i, h8c h8cVar) {
-        super(4, i, h8cVar, context, null);
-        this.r1 = p13Var;
+    public e51(f51 f51Var) {
+        this.a = f51Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        w51 w51Var;
-        switch (this.q1) {
-            case 0:
-                h51 h51Var = (h51) this.r1;
-                if (motionEvent.getAction() == 0) {
-                    w51 w51Var2 = h51Var.n;
-                    if (w51Var2 != null) {
-                        w51Var2.i(false);
-                    }
-                } else if (motionEvent.getAction() == 1 && (w51Var = h51Var.n) != null) {
-                    w51Var.i(true);
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final void g() {
-        boolean z;
-        switch (this.q1) {
-            case 1:
-                super.g();
-                p13 p13Var = (p13) this.r1;
-                if (getReactionsWindow() != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                WindowManager.LayoutParams layoutParams = p13Var.x;
-                if (z) {
-                    layoutParams.flags &= -131073;
-                    layoutParams.softInputMode = 16;
-                } else {
-                    layoutParams.flags |= 131072;
-                }
-                try {
-                    ((WindowManager) p13Var.w.getSystemService("window")).updateViewLayout(p13Var.y, p13Var.x);
-                    return;
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                    return;
-                }
-            default:
-                super.g();
-                return;
-        }
+    public final boolean Q() {
+        return false;
     }
 
     @Override
-    public final void j() {
-        switch (this.q1) {
-            case 0:
-                w51 w51Var = w51.x;
-                if (w51Var != null) {
-                    w51Var.i(false);
-                }
-                ((h51) this.r1).d.getReactionsWindow().c.setOnClickListener(new j1(this, (byte) 25));
-                return;
-            default:
-                return;
+    public final void y(View view, pl9 pl9Var, boolean z, boolean z2) {
+        boolean z3;
+        f51 f51Var = this.a;
+        e eVar = f51Var.f;
+        if (f51Var.e == null) {
+            return;
         }
+        long e = yuc.h(eVar.getCurrentAccount()).e();
+        if ((eVar instanceof wx1) && ((wx1) eVar).a() == e) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < f51Var.e.size(); i2++) {
+            int keyAt = f51Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            qh7 qh7Var = new qh7(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(pl9Var);
+            eVar.getSendMessagesHelper().r0(qh7Var, arrayList, pl9Var, false, false, f51Var.f, null);
+            i = message.id;
+        }
+        f51Var.j();
+        u51.e();
+        cn.h3(new d51(this, pl9Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
-    public e51(h51 h51Var, e eVar, Context context, int i, h8c h8cVar) {
-        super(3, i, h8cVar, context, eVar);
-        this.r1 = h51Var;
+    @Override
+    public final boolean z() {
+        return true;
+    }
+
+    @Override
+    public final void M() {
+    }
+
+    @Override
+    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

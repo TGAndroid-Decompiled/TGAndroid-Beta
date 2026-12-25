@@ -1,17 +1,23 @@
 package defpackage;
-public final class w4g {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof w4g)) {
-            return true;
+public final class w4g extends a5g {
+    @Override
+    public final byte c(int i) {
+        if (((47 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(bxb.i(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(pl4.p(i, "Index > length: ", ", 47"));
         }
-        return false;
+        return this.b[i];
     }
 
-    public final int hashCode() {
-        return -228219804;
+    @Override
+    public final byte g(int i) {
+        return this.b[i];
     }
 
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
+    @Override
+    public final int h() {
+        return 47;
     }
 }

@@ -1,38 +1,41 @@
 package defpackage;
+public final class g11 extends bo9 {
+    public final bo9 a;
+    public final h11 b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-public final class g11 extends a {
-    public final i6b L1;
-    public final k11 M1;
-
-    public g11(k11 k11Var, Context context, i6b i6bVar) {
-        super(context, null);
-        this.M1 = k11Var;
-        this.L1 = i6bVar;
+    public g11(h11 h11Var, bo9 bo9Var) {
+        this.b = h11Var;
+        this.a = bo9Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        k11 k11Var = this.M1;
-        if (k11Var.E1 && k11Var.F1) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void a() {
+        this.a.a();
     }
 
     @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.L1.invalidate();
-        }
+    public final void b(int i, int i2) {
+        this.a.b(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
     }
 
     @Override
-    public final void setTag(Object obj) {
-        super.setTag(obj);
-        this.M1.R0();
+    public final void c(int i, int i2, Object obj) {
+        this.a.c(i + (!((j11) this.b.f).I1 ? 1 : 0), i2, obj);
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        this.a.d(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        int i3 = !((j11) this.b.f).I1 ? 1 : 0;
+        this.a.e(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        this.a.f(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
     }
 }

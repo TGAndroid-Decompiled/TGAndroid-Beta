@@ -1,88 +1,34 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public abstract class bha extends View.AccessibilityDelegate {
-    public static final String c = "android.widget.SeekBar";
-    public final HashMap a = new HashMap(4);
-    public final ke b = new ke(this, (byte) 17);
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_account_clearRecentEmojiStatuses;
+public final class bha implements we, ym9 {
+    public final xia a;
 
-    public boolean a() {
-        return true;
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public abstract void c(boolean z);
-
-    public CharSequence d() {
-        return null;
-    }
-
-    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        accessibilityNodeInfo.setClassName(c);
-        CharSequence d = d();
-        if (!TextUtils.isEmpty(d)) {
-            accessibilityNodeInfo.setText(d);
-        }
-        if (a()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
-        }
-        if (b()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
-        }
-    }
-
-    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
-        e(null, accessibilityNodeInfo);
-    }
-
-    public boolean g(View view, int i, Bundle bundle) {
-        boolean z;
-        if (i != 4096 && i != 8192) {
-            return false;
-        }
-        if (i == 8192) {
-            z = true;
-        } else {
-            z = false;
-        }
-        c(z);
-        if (view != null) {
-            WeakHashMap weakHashMap = m4d.a;
-            if (view.isAttachedToWindow()) {
-                HashMap hashMap = this.a;
-                Runnable runnable = (Runnable) hashMap.get(view);
-                if (runnable == null) {
-                    runnable = new aha(this, view, (byte) 0);
-                    hashMap.put(view, runnable);
-                    view.addOnAttachStateChangeListener(this.b);
-                } else {
-                    view.removeCallbacks(runnable);
-                }
-                view.postDelayed(runnable, 400L);
-            }
-        }
-        return true;
+    public bha(xia xiaVar) {
+        this.a = xiaVar;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        e(view, accessibilityNodeInfo);
+    public final void e() {
+        this.a.k();
     }
 
     @Override
-    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-        if (super.performAccessibilityAction(view, i, bundle)) {
-            return true;
+    public final void y(ef efVar, int i) {
+        xia xiaVar = this.a;
+        int i2 = xiaVar.c0;
+        ConnectionsManager.getInstance(i2).sendRequest(new TLMethod_account_clearRecentEmojiStatuses(), null);
+        i57 e0 = i57.e0(i2);
+        ArrayList[] arrayListArr = e0.I0;
+        ArrayList arrayList = arrayListArr[0];
+        if (arrayList != null) {
+            arrayList.clear();
         }
-        return g(view, i, bundle);
+        e0.H0[0] = 0;
+        e0.getMessagesStorage().a.b(new i27(e0, (byte) 9));
+        ArrayList arrayList2 = arrayListArr[0];
+        xiaVar.A(false, true, true);
     }
 }

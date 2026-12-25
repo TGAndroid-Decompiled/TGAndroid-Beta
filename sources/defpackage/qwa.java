@@ -1,39 +1,53 @@
 package defpackage;
+public final class qwa implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qwa implements cs3 {
-    public final jxa a;
-
-    public qwa(jxa jxaVar) {
-        this.a = jxaVar;
+    public qwa(int i, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
     }
 
     @Override
-    public final void a(mv6 mv6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((ds3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !hh2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        jxa jxaVar = this.a;
-        jxaVar.y2 = arrayList;
-        for (int i2 = 0; i2 < jxaVar.y2.size(); i2++) {
-            ds3 ds3Var = (ds3) jxaVar.y2.get(i2);
-            TLObject tLObject2 = ds3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                pq7.v1(jxaVar.a).n4((TLRPC.User) ds3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                pq7.v1(jxaVar.a).f4((TLRPC.Chat) ds3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                pq7.v1(jxaVar.a).k4((TLRPC.EncryptedChat) ds3Var.a, true);
-            }
-        }
-        jxaVar.G1.f();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qwa.run():void");
+    }
+
+    public qwa(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public qwa(Object obj, int i, String str, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.e = str;
+        this.d = obj2;
+    }
+
+    public qwa(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public qwa(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
     }
 }

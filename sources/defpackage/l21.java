@@ -1,22 +1,24 @@
 package defpackage;
-public interface l21 {
-    void a(String str);
 
-    void b(float f);
+import java.util.HashMap;
+public final class l21 {
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final HashMap f;
 
-    void c(s21 s21Var);
+    public l21(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
+        this.f = hashMap;
+    }
 
-    void d(long j);
-
-    void e(c21 c21Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    ri i(p21 p21Var, o21 o21Var);
-
-    k21 j(Runnable runnable, long j);
+    public l21(long j, byte[] bArr, int i, int i2) {
+        this(i, bArr, i2, j, 0, null);
+    }
 }

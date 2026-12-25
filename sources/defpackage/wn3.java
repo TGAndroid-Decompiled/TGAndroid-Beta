@@ -1,61 +1,108 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import java.util.Collections;
-import org.telegram.tgnet.TLRPC;
-public final class wn3 implements Runnable {
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class wn3 implements fv5 {
     public final byte a;
-    public final gq3 b;
-    public final long c;
-    public final boolean d;
+    public final e b;
+    public final FrameLayout c;
+    public final Object d;
 
-    public wn3(gq3 gq3Var, long j, boolean z, byte b) {
+    public wn3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
         this.a = b;
-        this.b = gq3Var;
-        this.c = j;
-        this.d = z;
+        this.b = eVar;
+        this.c = frameLayout;
+        this.d = obj;
     }
 
     @Override
-    public final void run() {
-        String str;
-        TLRPC.Chat chat;
-        SpannableStringBuilder W2;
+    public final void a(txb txbVar, RectF rectF) {
         byte b = this.a;
-        boolean z = this.d;
-        long j = this.c;
-        gq3 gq3Var = this.b;
+        txbVar.b = true;
+    }
+
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        int i;
+        Canvas canvas2;
+        RectF rectF2;
+        byte b = this.a;
+        Object obj = this.d;
+        FrameLayout frameLayout = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                gq3 gq3Var2 = this.b;
-                upb R1 = gq3Var2.getMessagesController().R1();
-                long j2 = this.c;
-                boolean z2 = this.d;
-                R1.l0(j2, z2, false);
-                ab7 ab7Var = new ab7((byte) 10);
-                ab7Var.b = new wn3(gq3Var2, j2, z2, (byte) 1);
-                ab7Var.c = new wn3(gq3Var2, j2, z2, (byte) 2);
-                if (j2 >= 0) {
-                    TLRPC.User a2 = gq3Var2.getMessagesController().a2(Long.valueOf(j2));
-                    str = j03.m(15, a2.first_name, null);
-                    chat = a2;
+                eq3 eq3Var = (eq3) eVar;
+                xp3 xp3Var = (xp3) frameLayout;
+                PointF pointF = (PointF) obj;
+                lp3 lp3Var = eq3Var.G0;
+                int i2 = 0;
+                if (lp3Var != null) {
+                    i = (int) (lp3Var.getAlpha() * 255.0f);
                 } else {
-                    TLRPC.Chat N0 = gq3Var2.getMessagesController().N0(Long.valueOf(-j2));
-                    str = N0.title;
-                    chat = N0;
+                    i = 0;
                 }
-                if (gq3Var2.N3()) {
-                    W2 = cn.W2(xo6.a0("StoriesMovedToDialogs", null, 2131744208, str));
-                } else {
-                    W2 = cn.W2(xo6.a0("StoriesMovedToContacts", null, 2131744209, j03.m(15, str, null)));
+                dq3[] dq3VarArr = eq3Var.i0;
+                int length = dq3VarArr.length;
+                while (i2 < length) {
+                    dq3 dq3Var = dq3VarArr[i2];
+                    if (dq3Var != null && dq3Var.getVisibility() == 0 && dq3Var.getAlpha() > 0.0f) {
+                        float A3 = eq3Var.A3();
+                        if (dq3Var.J != null && A3 > 0.0f) {
+                            if (r4d.b(dq3Var.a, xp3Var, pointF)) {
+                                canvas.save();
+                                canvas.clipRect(rectF);
+                                canvas.translate(pointF.x, pointF.y);
+                                dq3Var.a.dispatchDraw(canvas);
+                                canvas.restore();
+                            } else {
+                                return;
+                            }
+                        } else {
+                            aq3 aq3Var = dq3Var.a;
+                            canvas2 = canvas;
+                            rectF2 = rectF;
+                            un0.b(aq3Var, canvas2, rectF2, aq3Var, xp3Var, 255 - i);
+                            i2++;
+                            canvas = canvas2;
+                            rectF = rectF2;
+                        }
+                    }
+                    canvas2 = canvas;
+                    rectF2 = rectF;
+                    i2++;
+                    canvas = canvas2;
+                    rectF = rectF2;
                 }
-                gq3Var2.W = d61.Y().V(Collections.singletonList(chat), W2, null, ab7Var).j();
-                return;
-            case 1:
-                gq3Var.getMessagesController().R1().l0(j, !z, false);
+                Canvas canvas3 = canvas;
+                RectF rectF3 = rectF;
+                lp3 lp3Var2 = eq3Var.G0;
+                if (lp3Var2 != null && lp3Var2.getVisibility() == 0 && eq3Var.G0.getAlpha() > 0.0f) {
+                    lp3 lp3Var3 = eq3Var.G0;
+                    un0.b(lp3Var3, canvas3, rectF3, lp3Var3, xp3Var, i);
+                    return;
+                }
                 return;
             default:
-                gq3Var.getMessagesController().R1().l0(j, z, true);
+                mkb mkbVar = (mkb) eVar;
+                gf gfVar = (gf) obj;
+                njb njbVar = mkbVar.W;
+                if (njbVar != null) {
+                    un0.a(njbVar, canvas, rectF, njbVar, frameLayout);
+                }
+                vj1 vj1Var = mkbVar.m0;
+                if (vj1Var != null) {
+                    un9 un9Var = vj1Var.J;
+                    un0.a(un9Var, canvas, rectF, un9Var, frameLayout);
+                }
+                nm1 nm1Var = mkbVar.n0;
+                if (nm1Var != null && nm1Var.getParent() == mkbVar.l0 && mkbVar.n0.getVisibility() == 0) {
+                    mkbVar.n0.d(canvas, rectF, gfVar);
+                    return;
+                }
                 return;
         }
     }

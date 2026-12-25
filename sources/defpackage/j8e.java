@@ -1,20 +1,27 @@
 package defpackage;
 
+import android.os.BadParcelableException;
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class j8e extends c4 {
-    public static final Parcelable.Creator<j8e> CREATOR = new d2e((byte) 27);
-    public final int a;
+public abstract class j8e {
+    public static final int a = 0;
 
-    public j8e(int i) {
-        this.a = i;
+    static {
+        j8e.class.getClassLoader();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.s(parcel, r);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(bxb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

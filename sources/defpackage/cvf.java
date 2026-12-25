@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class cvf {
-    public abstract void a(Exception exc);
+public interface cvf {
+    void a(tz tzVar);
 }

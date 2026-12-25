@@ -1,67 +1,38 @@
 package defpackage;
+public final class k1d implements Runnable {
+    public final byte a;
+    public final t7b b;
+    public final we3 c;
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
-public final class k1d {
-    public final Context a;
-    public boolean b;
-    public h1d c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
-
-    public k1d(Context context) {
-        this.a = context;
+    public k1d(t7b t7bVar, we3 we3Var, byte b) {
+        this.a = b;
+        this.b = t7bVar;
+        this.c = we3Var;
     }
 
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && this.g != 0.0f && surface.isValid()) {
-            this.g = 0.0f;
-            g3b.x(this.e, 0.0f);
-        }
-    }
-
-    public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
-    }
-
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && surface.isValid()) {
-            if (this.d) {
-                float f2 = this.f;
-                if (f2 != -1.0f) {
-                    f = f2 * this.h;
-                    if (!z || this.g != f) {
-                        this.g = f;
-                        g3b.x(this.e, f);
-                    }
-                    return;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                t7b t7bVar = this.b;
+                we3 we3Var = this.c;
+                String str = swc.a;
+                lf3 lf3Var = ((sd4) ((m1d) t7bVar.c)).a.s;
+                pl U = lf3Var.U();
+                lf3Var.V(U, 1015, new hf3(U, we3Var, (byte) 28));
+                return;
+            default:
+                t7b t7bVar2 = this.b;
+                we3 we3Var2 = this.c;
+                synchronized (we3Var2) {
                 }
-            }
-            f = 0.0f;
-            if (!z) {
-            }
-            this.g = f;
-            g3b.x(this.e, f);
+                String str2 = swc.a;
+                yd4 yd4Var = ((sd4) ((m1d) t7bVar2.c)).a;
+                lf3 lf3Var2 = yd4Var.s;
+                pl R = lf3Var2.R((qc7) lf3Var2.d.e);
+                lf3Var2.V(R, 1020, new uq2(R, we3Var2, (byte) 18));
+                yd4Var.S = null;
+                return;
         }
     }
 }

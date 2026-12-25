@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class ne extends i7c {
+public final class ne extends b6c {
     public final byte d;
 
     public ne(Context context, byte b) {
@@ -60,19 +60,19 @@ public final class ne extends i7c {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(l8c.H0(cn.M(20.0f), i));
+                setBackground(d7c.H0(cn.M(20.0f), i));
                 return;
             case 1:
                 super.setTextColor(i);
-                setBackground(l8c.H0(cn.M(20.0f), i));
+                setBackground(d7c.H0(cn.M(20.0f), i));
                 return;
             case 2:
                 super.setTextColor(i);
-                setBackground(l8c.H0(cn.M(20.0f), i));
+                setBackground(d7c.H0(cn.M(20.0f), i));
                 return;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(l8c.H0(cn.M(20.0f), i));
+                setBackgroundDrawable(d7c.H0(cn.M(20.0f), i));
                 return;
         }
     }

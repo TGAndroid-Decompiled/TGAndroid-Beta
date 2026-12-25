@@ -1,88 +1,101 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayDeque;
-import java.util.LinkedHashMap;
-public final class y4c extends sv2 {
-    public dy6 d;
-    public cx7 e;
-    public p05 f;
-    public final n95 h;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class y4c extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public y4c(n95 n95Var, a1d a1dVar) {
-        super(a1dVar);
-        this.h = n95Var;
-    }
-
-    @Override
-    public final void J() {
-        this.d.getClass();
-        dy6 dy6Var = this.d;
-        Objects.requireNonNull(dy6Var);
-        ((a1d) this.a).f(new vj3(dy6Var, (byte) 2), true);
-    }
-
-    @Override
-    public final void Z(u95 u95Var) {
-        ((a1d) this.a).f(new kh1(this, u95Var, (byte) 5), true);
-    }
-
-    @Override
-    public final synchronized void e() {
-        dy6 dy6Var = this.d;
-        dy6Var.getClass();
-        dy6Var.U0();
-        super.e();
-    }
-
-    @Override
-    public final int g() {
-        int size;
-        dy6 dy6Var = this.d;
-        dy6Var.getClass();
-        synchronized (dy6Var) {
-            size = ((ArrayDeque) dy6Var.f).size();
+    public y4c(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        k09.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (uo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        return size;
+        textView.setGravity(i | 16);
+        if (uo6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(textView, eff.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTypeface(cn.o());
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (uo6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        textView2.setGravity(i3 | 16);
+        addView(textView2, eff.d(-2, -1.0f, (uo6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        if (str2 != null) {
+            textView2.setText(str2);
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(4);
+        }
+        if (z) {
+            int i = d7c.A6;
+            setTag(Integer.valueOf(i));
+            f8c.X(textView, i, null);
+            f8c.X(textView2, i, null);
+            textView.setTypeface(cn.o());
+            textView2.setTypeface(cn.o());
+        } else {
+            int i2 = d7c.t6;
+            setTag(Integer.valueOf(i2));
+            f8c.X(textView, i2, null);
+            f8c.X(textView2, i2, null);
+            Typeface typeface = Typeface.DEFAULT;
+            textView.setTypeface(typeface);
+            textView2.setTypeface(typeface);
+        }
+        requestLayout();
     }
 
     @Override
-    public final void j(final int i, final long j) {
-        final p05 p05Var = this.f;
-        p05Var.getClass();
-        this.e.getClass();
-        ((a1d) this.a).f(new z0d() {
-            @Override
-            public final void run() {
-                y4c y4cVar = y4c.this;
-                int i2 = i;
-                p05 p05Var2 = p05Var;
-                long j2 = j;
-                ix4 ix4Var = p05Var2.a;
-                u95 u95Var = new u95(i2, -1, ix4Var.A, ix4Var.B);
-                dy6 dy6Var = y4cVar.d;
-                dy6Var.getClass();
-                dy6Var.v(u95Var, j2);
-                int i3 = p05Var2.a.A;
-                LinkedHashMap linkedHashMap = re3.a;
-                synchronized (re3.class) {
-                }
-            }
-        }, true);
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(40.0f));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cn.M(34.0f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
+        TextView textView = this.b;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - cn.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
     }
 
-    @Override
-    public final void n(p05 p05Var, boolean z) {
-        this.f = p05Var;
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
-    @Override
-    public final void p(cx7 cx7Var) {
-        this.e = cx7Var;
-    }
-
-    @Override
-    public final void q(qi3 qi3Var) {
-        this.d = new dy6(this.h, qi3Var, (a1d) this.a);
+    public void setTextValueColor(int i) {
+        this.b.setTextColor(i);
     }
 }

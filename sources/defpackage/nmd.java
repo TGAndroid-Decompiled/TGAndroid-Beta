@@ -1,15 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class nmd {
-    public final wq2 a;
-    public final bf9 b;
-    public final RequestTimeDelegate c;
-    public int d;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+public abstract class nmd {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public nmd(wq2 wq2Var, bf9 bf9Var, RequestTimeDelegate requestTimeDelegate) {
-        this.a = wq2Var;
-        this.b = bf9Var;
-        this.c = requestTimeDelegate;
+    public static boolean a(yd8 yd8Var) {
+        String n = yd8Var.n(StandardCharsets.UTF_8);
+        if (n != null && n.startsWith("WEBVTT")) {
+            return true;
+        }
+        return false;
+    }
+
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+        }
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = swc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() == 3) {
+                j2 += Long.parseLong(trim);
+            } else {
+                to6.k("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(yd8 yd8Var) {
+        int i = yd8Var.b;
+        if (a(yd8Var)) {
+            return;
+        }
+        yd8Var.N(i);
+        throw be8.a("Expected WEBVTT. Got " + yd8Var.n(StandardCharsets.UTF_8), null);
     }
 }

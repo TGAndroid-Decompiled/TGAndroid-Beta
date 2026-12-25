@@ -20,10 +20,10 @@ public final class m10 implements Runnable {
     public final Object e;
     public final Object f;
 
-    public m10(eqa eqaVar, fi7 fi7Var, TLRPC.Message message, long j, int i) {
+    public m10(epa epaVar, qh7 qh7Var, TLRPC.Message message, long j, int i) {
         this.a = (byte) 10;
-        this.d = eqaVar;
-        this.e = fi7Var;
+        this.d = epaVar;
+        this.e = qh7Var;
         this.f = message;
         this.b = j;
         this.c = i;
@@ -33,17 +33,17 @@ public final class m10 implements Runnable {
         SQLitePreparedStatement executeFast;
         boolean z;
         boolean z2;
-        et7 et7Var = (et7) this.d;
+        qs7 qs7Var = (qs7) this.d;
         ArrayList arrayList = (ArrayList) this.e;
         ArrayList arrayList2 = (ArrayList) this.f;
         int i = this.c;
         long j = this.b;
-        mv6 mv6Var = et7Var.N;
+        jv6 jv6Var = qs7Var.N;
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
-                et7Var.b.beginTransaction();
-                executeFast = et7Var.b.executeFast("UPDATE dialogs SET folder_id = ?, pinned = ? WHERE did = ?");
+                qs7Var.b.beginTransaction();
+                executeFast = qs7Var.b.executeFast("UPDATE dialogs SET folder_id = ?, pinned = ? WHERE did = ?");
             } catch (Exception e) {
                 e = e;
             }
@@ -56,7 +56,7 @@ public final class m10 implements Runnable {
                 z2 = false;
                 for (int i2 = 0; i2 < size; i2++) {
                     TLRPC.TL_folderPeer tL_folderPeer = (TLRPC.TL_folderPeer) arrayList.get(i2);
-                    long n = km3.n(tL_folderPeer.peer);
+                    long n = im3.n(tL_folderPeer.peer);
                     executeFast.requery();
                     executeFast.bindInteger(1, tL_folderPeer.folder_id);
                     if (tL_folderPeer.folder_id == 1) {
@@ -65,14 +65,14 @@ public final class m10 implements Runnable {
                     executeFast.bindInteger(2, 0);
                     executeFast.bindLong(3, n);
                     executeFast.step();
-                    mv6Var.l(n);
+                    jv6Var.l(n);
                 }
             } else if (arrayList2 != null) {
                 int size2 = arrayList2.size();
                 z2 = false;
                 for (int i3 = 0; i3 < size2; i3++) {
                     TLRPC.TL_inputFolderPeer tL_inputFolderPeer = (TLRPC.TL_inputFolderPeer) arrayList2.get(i3);
-                    long m = km3.m(tL_inputFolderPeer.peer);
+                    long m = im3.m(tL_inputFolderPeer.peer);
                     executeFast.requery();
                     executeFast.bindInteger(1, tL_inputFolderPeer.folder_id);
                     if (tL_inputFolderPeer.folder_id == 1) {
@@ -81,7 +81,7 @@ public final class m10 implements Runnable {
                     executeFast.bindInteger(2, 0);
                     executeFast.bindLong(3, m);
                     executeFast.step();
-                    mv6Var.l(m);
+                    jv6Var.l(m);
                 }
             } else {
                 executeFast.requery();
@@ -97,20 +97,20 @@ public final class m10 implements Runnable {
                 z2 = z;
             }
             executeFast.dispose();
-            et7Var.b.commitTransaction();
+            qs7Var.b.commitTransaction();
             if (!z2) {
-                et7Var.m(1);
+                qs7Var.m(1);
             }
-            et7Var.x1(false);
-            SQLiteDatabase sQLiteDatabase = et7Var.b;
+            qs7Var.x1(false);
+            SQLiteDatabase sQLiteDatabase = qs7Var.b;
             if (sQLiteDatabase != null) {
                 sQLiteDatabase.commitTransaction();
             }
         } catch (Exception e2) {
             e = e2;
             sQLitePreparedStatement = executeFast;
-            et7Var.p(e, true);
-            SQLiteDatabase sQLiteDatabase2 = et7Var.b;
+            qs7Var.p(e, true);
+            SQLiteDatabase sQLiteDatabase2 = qs7Var.b;
             if (sQLiteDatabase2 != null) {
                 sQLiteDatabase2.commitTransaction();
             }
@@ -120,7 +120,7 @@ public final class m10 implements Runnable {
         } catch (Throwable th2) {
             th = th2;
             sQLitePreparedStatement = executeFast;
-            SQLiteDatabase sQLiteDatabase3 = et7Var.b;
+            SQLiteDatabase sQLiteDatabase3 = qs7Var.b;
             if (sQLiteDatabase3 != null) {
                 sQLiteDatabase3.commitTransaction();
             }
@@ -133,16 +133,16 @@ public final class m10 implements Runnable {
 
     private final void b() {
         TL_stories.StoryItem storyItem;
-        upb upbVar = (upb) this.d;
+        uob uobVar = (uob) this.d;
         TLObject tLObject = (TLObject) this.e;
         String str = (String) this.f;
-        int i = upbVar.a;
-        HashSet hashSet = upbVar.t;
+        int i = uobVar.a;
+        HashSet hashSet = uobVar.t;
         int i2 = this.c;
         if (tLObject != null) {
             TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-            pq7.v1(i).o4(tL_stories_stories.users, false);
-            pq7.v1(i).h4(tL_stories_stories.chats, false);
+            cq7.w1(i).p4(tL_stories_stories.users, false);
+            cq7.w1(i).i4(tL_stories_stories.chats, false);
             for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
                 if (tL_stories_stories.stories.get(i3).id == i2) {
                     storyItem = tL_stories_stories.stories.get(i3);
@@ -151,14 +151,14 @@ public final class m10 implements Runnable {
             }
         }
         storyItem = null;
-        upbVar.W.remove(str);
+        uobVar.W.remove(str);
         long j = this.b;
         if (storyItem != null) {
             storyItem.dialogId = j;
             TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
-            tL_updateStory.peer = pq7.v1(i).B1(j);
+            tL_updateStory.peer = cq7.w1(i).C1(j);
             tL_updateStory.story = storyItem;
-            upbVar.b0(tL_updateStory);
+            uobVar.b0(tL_updateStory);
             return;
         }
         Iterator it = hashSet.iterator();
@@ -173,55 +173,55 @@ public final class m10 implements Runnable {
             }
         }
         hashSet.add(str);
-        upbVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
+        uobVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
     }
 
     private final void c() {
         String str;
         String str2;
-        l4c l4cVar = (l4c) this.d;
+        f3c f3cVar = (f3c) this.d;
         ArrayList arrayList = (ArrayList) this.e;
         ArrayList arrayList2 = (ArrayList) this.f;
-        mv6 mv6Var = l4cVar.l;
-        mv6 mv6Var2 = l4cVar.k;
-        mv6 mv6Var3 = l4cVar.j;
-        if (this.c == l4cVar.c) {
+        jv6 jv6Var = f3cVar.l;
+        jv6 jv6Var2 = f3cVar.k;
+        jv6 jv6Var3 = f3cVar.j;
+        if (this.c == f3cVar.c) {
             long j = this.b;
-            mv6Var3.k(j, arrayList);
-            mv6Var2.k(j, arrayList2);
-            ArrayList arrayList3 = (ArrayList) mv6Var.f(j);
-            mv6Var.l(j);
-            if (j == l4cVar.d) {
-                bb7 bb7Var = l4cVar.b;
+            jv6Var3.k(j, arrayList);
+            jv6Var2.k(j, arrayList2);
+            ArrayList arrayList3 = (ArrayList) jv6Var.f(j);
+            jv6Var.l(j);
+            if (j == f3cVar.d) {
+                ma7 ma7Var = f3cVar.b;
                 if (j != 0) {
-                    ArrayList arrayList4 = (ArrayList) mv6Var3.f(j);
-                    ArrayList arrayList5 = (ArrayList) mv6Var2.f(j);
+                    ArrayList arrayList4 = (ArrayList) jv6Var3.f(j);
+                    ArrayList arrayList5 = (ArrayList) jv6Var2.f(j);
                     if (arrayList4 != null && !arrayList4.isEmpty() && arrayList5 != null) {
-                        bb7Var.w0(arrayList5);
-                        oa7 oa7Var = (oa7) bb7Var.b;
-                        if (km3.D(j)) {
-                            TLRPC.User user = (TLRPC.User) l4cVar.h.f(j);
+                        ma7Var.w0(arrayList5);
+                        z97 z97Var = (z97) ma7Var.b;
+                        if (im3.D(j)) {
+                            TLRPC.User user = (TLRPC.User) f3cVar.h.f(j);
                             if (user != null) {
-                                str2 = j03.m(0, user.first_name, user.last_name);
+                                str2 = h03.m(0, user.first_name, user.last_name);
                             } else {
                                 str2 = "DELETED USER";
                             }
-                            oa7Var.a.setQueueTitle(str2);
+                            z97Var.a.setQueueTitle(str2);
                         } else {
-                            TLRPC.Chat chat = (TLRPC.Chat) l4cVar.i.f(-j);
+                            TLRPC.Chat chat = (TLRPC.Chat) f3cVar.i.f(-j);
                             if (chat != null) {
                                 str = chat.title;
                             } else {
                                 str = "DELETED CHAT";
                             }
-                            oa7Var.a.setQueueTitle(str);
+                            z97Var.a.setQueueTitle(str);
                         }
-                        fi7 fi7Var = (fi7) arrayList4.get(0);
-                        ei3 ei3Var = new ei3((byte) 23);
-                        ei3Var.R0((long) (fi7Var.P0() * 1000.0d));
-                        ei3Var.S0("android.media.metadata.ARTIST", fi7Var.A1(true));
-                        ei3Var.S0("android.media.metadata.TITLE", fi7Var.C1(true));
-                        bb7Var.u0(new MediaMetadataCompat((Bundle) ei3Var.a));
+                        qh7 qh7Var = (qh7) arrayList4.get(0);
+                        ci3 ci3Var = new ci3((byte) 23);
+                        ci3Var.R0((long) (qh7Var.P0() * 1000.0d));
+                        ci3Var.S0("android.media.metadata.ARTIST", qh7Var.A1(true));
+                        ci3Var.S0("android.media.metadata.TITLE", qh7Var.C1(true));
+                        ma7Var.u0(new MediaMetadataCompat((Bundle) ci3Var.a));
                     }
                 }
             }
@@ -238,22 +238,22 @@ public final class m10 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.m10.run():void");
     }
 
-    public m10(vs0 vs0Var, long[] jArr, long j, int i, Runnable runnable) {
+    public m10(us0 us0Var, long[] jArr, long j, int i, Runnable runnable) {
         this.a = (byte) 1;
-        this.d = vs0Var;
+        this.d = us0Var;
         this.e = jArr;
         this.b = j;
         this.c = i;
         this.f = runnable;
     }
 
-    public m10(Context context, int i, i55 i55Var, long j, i85 i85Var) {
+    public m10(Context context, int i, g55 g55Var, long j, g85 g85Var) {
         this.a = (byte) 0;
         this.d = context;
         this.c = i;
-        this.e = i55Var;
+        this.e = g55Var;
         this.b = j;
-        this.f = i85Var;
+        this.f = g85Var;
     }
 
     public m10(Object obj, int i, long j, Object obj2, Object obj3, byte b) {

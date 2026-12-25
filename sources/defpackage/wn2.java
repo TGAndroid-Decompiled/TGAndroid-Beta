@@ -1,21 +1,23 @@
 package defpackage;
+
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 public final class wn2 {
-    public static final wn2 a;
-    public static final wn2[] b;
-    wn2 EF0;
+    public static final int e = 0;
+    public final fbc a;
+    public final List b;
+    public final tb5 c;
+    public final String d;
 
     static {
-        Enum r0 = new Enum("UNKNOWN", 0);
-        ?? r1 = new Enum("ANDROID_FIREBASE", 1);
-        a = r1;
-        b = new wn2[]{r0, r1};
+        DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public static wn2 valueOf(String str) {
-        return (wn2) Enum.valueOf(wn2.class, str);
-    }
-
-    public static wn2[] values() {
-        return (wn2[]) b.clone();
+    public wn2(fbc fbcVar, List list, tb5 tb5Var, String str) {
+        this.a = fbcVar;
+        this.b = list;
+        this.c = tb5Var;
+        this.d = str;
     }
 }

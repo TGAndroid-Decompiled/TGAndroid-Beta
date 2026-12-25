@@ -1,16 +1,25 @@
 package defpackage;
 
-import android.media.MediaCodec;
-public final class h93 {
-    public final MediaCodec.CryptoInfo a;
-    public final MediaCodec.CryptoInfo.Pattern b = a3.b();
-
-    public h93(MediaCodec.CryptoInfo cryptoInfo) {
-        this.a = cryptoInfo;
+import android.security.keystore.KeyGenParameterSpec;
+import javax.crypto.KeyGenerator;
+public abstract class h93 {
+    public static KeyGenParameterSpec a(KeyGenParameterSpec.Builder builder) {
+        return builder.build();
     }
 
-    public final void a(int i, int i2) {
-        this.b.set(i, i2);
-        this.a.setPattern(this.b);
+    public static KeyGenParameterSpec.Builder b(String str, int i) {
+        return new KeyGenParameterSpec.Builder(str, i);
+    }
+
+    public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
+        keyGenerator.init(keyGenParameterSpec);
+    }
+
+    public static void d(KeyGenParameterSpec.Builder builder) {
+        builder.setBlockModes("CBC");
+    }
+
+    public static void e(KeyGenParameterSpec.Builder builder) {
+        builder.setEncryptionPaddings("PKCS7Padding");
     }
 }

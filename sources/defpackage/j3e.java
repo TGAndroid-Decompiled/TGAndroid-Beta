@@ -1,77 +1,42 @@
 package defpackage;
+public final class j3e implements qj1 {
+    public final dod a;
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.net.UnknownHostException;
-public abstract class j3e {
-    public static final Object a = new Object();
-
-    public static String a(String str, Throwable th) {
-        String replace;
-        if (th == null) {
-            replace = null;
-        } else {
-            synchronized (a) {
-                Throwable th2 = th;
-                while (true) {
-                    if (th2 != null) {
-                        if (th2 instanceof UnknownHostException) {
-                            replace = "UnknownHostException (no network)";
-                            break;
-                        }
-                        th2 = th2.getCause();
-                    } else {
-                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
-                        break;
-                    }
-                }
-            }
-        }
-        if (!TextUtils.isEmpty(replace)) {
-            return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
-        }
-        return str;
+    public j3e(dod dodVar) {
+        this.a = dodVar;
     }
 
-    public static void b(String str, String str2) {
-        synchronized (a) {
-            Log.d(str, a(str2, null));
-        }
+    @Override
+    public final void a(w5e w5eVar) {
+        rjf.i(w5eVar, "channel must not be null");
     }
 
-    public static void c(String str, String str2, Exception exc) {
-        synchronized (a) {
-            Log.d(str, a(str2, exc));
-        }
+    @Override
+    public final void b(w5e w5eVar) {
+        rjf.i(w5eVar, "channel must not be null");
     }
 
-    public static void d(String str, String str2) {
-        synchronized (a) {
-            Log.e(str, a(str2, null));
-        }
+    @Override
+    public final void c(w5e w5eVar) {
+        rjf.i(w5eVar, "channel must not be null");
     }
 
-    public static void e(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.e(str, a(str2, th));
-        }
+    @Override
+    public final void d(w5e w5eVar) {
+        rjf.i(w5eVar, "channel must not be null");
     }
 
-    public static void f(String str, String str2) {
-        synchronized (a) {
-            Log.i(str, a(str2, null));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && j3e.class == obj.getClass() && this.a == ((j3e) obj).a) {
+            return true;
+        }
+        return false;
     }
 
-    public static void g(String str, String str2) {
-        synchronized (a) {
-            Log.w(str, a(str2, null));
-        }
-    }
-
-    public static void h(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.w(str, a(str2, th));
-        }
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

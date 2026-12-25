@@ -1,20 +1,20 @@
 package defpackage;
+public final class m17 {
+    public final String a;
+    public final lq4 b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
 
-import org.telegram.messenger.MediaController;
-public final class m17 implements Runnable {
-    public final MediaController a;
-
-    public m17(MediaController mediaController) {
-        this.a = mediaController;
-    }
-
-    @Override
-    public final void run() {
-        MediaController mediaController = this.a;
-        fi7 fi7Var = mediaController.y0;
-        if (fi7Var == null) {
-            return;
-        }
-        ok4.I(fi7Var.K1).e0(mediaController.y0.I0(), true, false);
+    public m17(String str, long j, long j2, long j3, lq4 lq4Var) {
+        this.b = lq4Var;
+        this.a = str;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

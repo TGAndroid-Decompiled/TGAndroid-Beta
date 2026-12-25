@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class za0 extends a43 {
+public final class za0 extends y33 {
     public final int a;
     public final String b;
     public final int c;
@@ -28,8 +28,8 @@ public final class za0 extends a43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof a43) {
-            za0 za0Var = (za0) ((a43) obj);
+        if (obj instanceof y33) {
+            za0 za0Var = (za0) ((y33) obj);
             if (this.a == za0Var.a && this.b.equals(za0Var.b) && this.c == za0Var.c && this.d == za0Var.d && this.e == za0Var.e && this.f == za0Var.f && this.g == za0Var.g) {
                 String str = za0Var.h;
                 String str2 = this.h;

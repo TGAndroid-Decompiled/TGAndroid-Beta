@@ -29,14 +29,14 @@ public final class di implements DialogInterface.OnShowListener {
                 cn.I3(g10Var);
                 return;
             case 2:
-                k71 k71Var = (k71) view;
-                k71Var.requestFocus();
-                cn.I3(k71Var);
+                i71 i71Var = (i71) view;
+                i71Var.requestFocus();
+                cn.I3(i71Var);
                 return;
             case 3:
-                r72 r72Var = (r72) view;
-                r72Var.requestFocus();
-                cn.I3(r72Var);
+                p72 p72Var = (p72) view;
+                p72Var.requestFocus();
+                cn.I3(p72Var);
                 return;
             case 4:
                 DatePicker datePicker = (DatePicker) view;
@@ -49,9 +49,9 @@ public final class di implements DialogInterface.OnShowListener {
                 }
                 return;
             default:
-                r72 r72Var2 = (r72) view;
-                r72Var2.requestFocus();
-                cn.I3(r72Var2);
+                p72 p72Var2 = (p72) view;
+                p72Var2.requestFocus();
+                cn.I3(p72Var2);
                 return;
         }
     }

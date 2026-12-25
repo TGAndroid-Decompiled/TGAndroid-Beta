@@ -1,17 +1,46 @@
 package defpackage;
-public final class vue implements y68 {
-    public static final vue a = new Object();
+public final class vue extends bve {
+    public final transient int r;
+    public final transient int s;
+    public final bve w;
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+    public vue(bve bveVar, int i, int i2) {
+        super((byte) 5);
+        this.w = bveVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        ptf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.w.x();
+    }
+
+    @Override
+    public final bve subList(int i, int i2) {
+        ptf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

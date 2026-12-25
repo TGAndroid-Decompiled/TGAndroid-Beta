@@ -17,7 +17,7 @@ public class Track {
     private int height;
     private boolean isAudio;
     private int[] sampleCompositions;
-    private waa sampleDescriptionBox;
+    private w9a sampleDescriptionBox;
     private long[] sampleDurations;
     private LinkedList<Integer> syncSamples;
     private int timeScale;
@@ -79,12 +79,12 @@ public class Track {
             y1Var.f = new int[3];
             y1Var.g(1);
             this.headerBox = y1Var;
-            this.sampleDescriptionBox = new waa();
+            this.sampleDescriptionBox = new w9a();
             String string = mediaFormat.getString("mime");
             if (string.equals("video/avc")) {
-                m6d m6dVar = new m6d("avc1");
-                m6dVar.f = this.width;
-                m6dVar.h = this.height;
+                b5d b5dVar = new b5d("avc1");
+                b5dVar.f = this.width;
+                b5dVar.h = this.height;
                 ?? y1Var2 = new y1("avcC");
                 ?? obj = new Object();
                 obj.f = new ArrayList();
@@ -113,9 +113,9 @@ public class Track {
                     byte[] bArr2 = new byte[byteBuffer2.remaining()];
                     byteBuffer2.get(bArr2);
                     arrayList2.add(bArr2);
-                    ds1.q(jg4.c(hf0.h, y1Var2, y1Var2, arrayList));
+                    bs1.q(hg4.c(hf0.h, y1Var2, y1Var2, arrayList));
                     y1Var2.a.f = arrayList;
-                    ds1.q(jg4.c(hf0.n, y1Var2, y1Var2, arrayList2));
+                    bs1.q(hg4.c(hf0.n, y1Var2, y1Var2, arrayList2));
                     y1Var2.a.g = arrayList2;
                 } else {
                     bArr = null;
@@ -180,34 +180,34 @@ public class Track {
                 } else {
                     y1Var2.e(100);
                 }
-                ds1.q(jg4.c(hf0.s, y1Var2, y1Var2, new Integer(-1)));
+                bs1.q(hg4.c(hf0.s, y1Var2, y1Var2, new Integer(-1)));
                 y1Var2.a.j = -1;
-                ds1.q(jg4.c(hf0.w, y1Var2, y1Var2, new Integer(-1)));
+                bs1.q(hg4.c(hf0.w, y1Var2, y1Var2, new Integer(-1)));
                 y1Var2.a.k = -1;
-                ds1.q(jg4.c(hf0.r, y1Var2, y1Var2, new Integer(-1)));
+                bs1.q(hg4.c(hf0.r, y1Var2, y1Var2, new Integer(-1)));
                 y1Var2.a.i = -1;
-                ds1.q(jg4.c(hf0.b, y1Var2, y1Var2, new Integer(1)));
+                bs1.q(hg4.c(hf0.b, y1Var2, y1Var2, new Integer(1)));
                 y1Var2.a.a = 1;
-                ds1.q(jg4.c(hf0.f, y1Var2, y1Var2, new Integer(3)));
+                bs1.q(hg4.c(hf0.f, y1Var2, y1Var2, new Integer(3)));
                 y1Var2.a.e = 3;
-                up4 up4Var = hf0.d;
-                ds1.q(jg4.c(up4Var, y1Var2, y1Var2, new Integer(0)));
+                sp4 sp4Var = hf0.d;
+                bs1.q(hg4.c(sp4Var, y1Var2, y1Var2, new Integer(0)));
                 y1Var2.a.c = 0;
                 if (bArr != null && bArr.length >= 4) {
                     y1Var2.e(bArr[1] & 255);
                     int i5 = bArr[2] & 255;
-                    ds1.q(jg4.c(up4Var, y1Var2, y1Var2, new Integer(i5)));
+                    bs1.q(hg4.c(sp4Var, y1Var2, y1Var2, new Integer(i5)));
                     y1Var2.a.c = i5;
                     y1Var2.d(bArr[3] & 255);
                 }
-                m6dVar.a(y1Var2);
-                this.sampleDescriptionBox.a(m6dVar);
+                b5dVar.a(y1Var2);
+                this.sampleDescriptionBox.a(b5dVar);
                 return;
             } else if (string.equals("video/mp4v")) {
-                m6d m6dVar2 = new m6d("mp4v");
-                m6dVar2.f = this.width;
-                m6dVar2.h = this.height;
-                this.sampleDescriptionBox.a(m6dVar2);
+                b5d b5dVar2 = new b5d("mp4v");
+                b5dVar2.f = this.width;
+                b5dVar2.h = this.height;
+                this.sampleDescriptionBox.a(b5dVar2);
                 return;
             } else if (string.equals("video/hevc") && mediaFormat.getByteBuffer("csd-0") != null) {
                 byte[] array = mediaFormat.getByteBuffer("csd-0").array();
@@ -253,7 +253,7 @@ public class Track {
                     }
                 }
                 try {
-                    m6d parseFromCsd = HevcDecoderConfigurationRecord.parseFromCsd(Arrays.asList(ByteBuffer.wrap(bArr3), ByteBuffer.wrap(bArr5), ByteBuffer.wrap(bArr4)));
+                    b5d parseFromCsd = HevcDecoderConfigurationRecord.parseFromCsd(Arrays.asList(ByteBuffer.wrap(bArr3), ByteBuffer.wrap(bArr5), ByteBuffer.wrap(bArr4)));
                     parseFromCsd.f = this.width;
                     parseFromCsd.h = this.height;
                     this.sampleDescriptionBox.a(parseFromCsd);
@@ -270,7 +270,7 @@ public class Track {
         this.timeScale = mediaFormat.getInteger("sample-rate");
         this.handler = "soun";
         this.headerBox = new y1("smhd");
-        this.sampleDescriptionBox = new waa();
+        this.sampleDescriptionBox = new w9a();
         ?? a2Var = new a2("mp4a");
         a2Var.f = mediaFormat.getInteger("channel-count");
         a2Var.n = mediaFormat.getInteger("sample-rate");
@@ -310,86 +310,86 @@ public class Track {
         obj4.j = obj5;
         obj2.m = obj4;
         ByteBuffer allocate = ByteBuffer.allocate(obj2.c());
-        uef.f(3, allocate);
+        odf.f(3, allocate);
         allocate.put((byte) ((obj2.c() - 2) & 255));
-        uef.d(obj2.d, allocate);
+        odf.d(obj2.d, allocate);
         allocate.put((byte) (((obj2.e << 7) | (obj2.f << 6) | (obj2.g << 5) | (obj2.h & 31)) & 255));
         if (obj2.e > 0) {
-            uef.d(obj2.k, allocate);
+            odf.d(obj2.k, allocate);
         }
         if (obj2.f > 0) {
             allocate.put((byte) (obj2.i & 255));
-            allocate.put(erf.a(obj2.j));
+            allocate.put(ypf.a(obj2.j));
             i2 = 0;
             allocate.put((byte) 0);
         } else {
             i2 = 0;
         }
         if (obj2.g > 0) {
-            uef.d(obj2.l, allocate);
+            odf.d(obj2.l, allocate);
         }
-        xe3 xe3Var = obj2.m;
-        s60 s60Var = xe3Var.j;
+        ve3 ve3Var = obj2.m;
+        s60 s60Var = ve3Var.j;
         if (s60Var == null) {
             i3 = i2;
         } else if (s60Var.e == 2) {
             i3 = 4;
         } else {
-            yid.d("can't serialize that yet");
+            bid.c("can't serialize that yet");
             throw null;
         }
         ByteBuffer allocate2 = ByteBuffer.allocate(i3 + 15);
-        uef.f(4, allocate2);
-        s60 s60Var2 = xe3Var.j;
+        odf.f(4, allocate2);
+        s60 s60Var2 = ve3Var.j;
         if (s60Var2 == null) {
             i4 = i2;
         } else if (s60Var2.e == 2) {
             i4 = 4;
         } else {
-            yid.d("can't serialize that yet");
+            bid.c("can't serialize that yet");
             throw null;
         }
         allocate2.put((byte) ((i4 + 13) & 255));
-        allocate2.put((byte) (xe3Var.d & 255));
-        allocate2.put((byte) (((xe3Var.e << 2) | (xe3Var.f << 1) | 1) & 255));
-        uef.e(xe3Var.g, allocate2);
-        allocate2.putInt((int) xe3Var.h);
-        allocate2.putInt((int) xe3Var.i);
-        s60 s60Var3 = xe3Var.j;
+        allocate2.put((byte) (ve3Var.d & 255));
+        allocate2.put((byte) (((ve3Var.e << 2) | (ve3Var.f << 1) | 1) & 255));
+        odf.e(ve3Var.g, allocate2);
+        allocate2.putInt((int) ve3Var.h);
+        allocate2.putInt((int) ve3Var.i);
+        s60 s60Var3 = ve3Var.j;
         if (s60Var3 != null) {
             if (s60Var3.e == 2) {
                 ByteBuffer allocate3 = ByteBuffer.allocate(4);
-                uef.f(5, allocate3);
+                odf.f(5, allocate3);
                 if (s60Var3.e == 2) {
                     allocate3.put((byte) 2);
-                    s78 s78Var = new s78(allocate3, (byte) 2);
-                    s78Var.c(s60Var3.e, 5);
-                    s78Var.c(s60Var3.f, 4);
+                    v68 v68Var = new v68(allocate3, (byte) 2);
+                    v68Var.c(s60Var3.e, 5);
+                    v68Var.c(s60Var3.f, 4);
                     if (s60Var3.f != 15) {
-                        s78Var.c(s60Var3.h, 4);
+                        v68Var.c(s60Var3.h, 4);
                         allocate2.put(allocate3.array());
                     } else {
-                        yid.d("can't serialize that yet");
+                        bid.c("can't serialize that yet");
                         throw null;
                     }
                 } else {
-                    yid.d("can't serialize that yet");
+                    bid.c("can't serialize that yet");
                     throw null;
                 }
             } else {
-                yid.d("can't serialize that yet");
+                bid.c("can't serialize that yet");
                 throw null;
             }
         }
-        z9a z9aVar = obj2.n;
-        z9aVar.getClass();
+        z8a z8aVar = obj2.n;
+        z8aVar.getClass();
         ByteBuffer allocate4 = ByteBuffer.allocate(3);
-        uef.f(6, allocate4);
+        odf.f(6, allocate4);
         allocate4.put((byte) 1);
-        allocate4.put((byte) (z9aVar.d & 255));
+        allocate4.put((byte) (z8aVar.d & 255));
         allocate.put(allocate2.array());
         allocate.put(allocate4.array());
-        ds1.q(jg4.c(e2.h, y1Var3, y1Var3, allocate));
+        bs1.q(hg4.c(e2.h, y1Var3, y1Var3, allocate));
         y1Var3.e = allocate;
         a2Var.a(y1Var3);
         this.sampleDescriptionBox.a(a2Var);
@@ -439,7 +439,7 @@ public class Track {
         return this.sampleCompositions;
     }
 
-    public waa getSampleDescriptionBox() {
+    public w9a getSampleDescriptionBox() {
         return this.sampleDescriptionBox;
     }
 

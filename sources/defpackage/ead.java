@@ -1,49 +1,43 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ead implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gad b;
-
-    public ead(gad gadVar, byte b) {
-        this.a = b;
-        this.b = gadVar;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gad gadVar = this.b;
-        switch (b) {
-            case 0:
-                gadVar.getClass();
-                gadVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gadVar.invalidate();
-                gadVar.a0.c();
-                return;
-            case 1:
-                gadVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gadVar.invalidate();
-                gadVar.a0.c();
-                return;
-            case 2:
-                gadVar.getClass();
-                gadVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gadVar.invalidate();
-                gadVar.a0.c();
-                return;
-            case 3:
-                gadVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gadVar.invalidate();
-                return;
-            case 4:
-                gadVar.J = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gadVar.invalidate();
-                return;
-            default:
-                gadVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gadVar.invalidate();
-                return;
+import java.util.Random;
+public final class ead extends gn0 {
+    public final void g(float f, float f2) {
+        if (ml6.e(this.r)) {
+            int i = 0;
+            while (true) {
+                float f3 = i;
+                float f4 = this.n;
+                if (f3 < f4) {
+                    float[] fArr = this.i;
+                    float f5 = fArr[i];
+                    float[] fArr2 = this.j;
+                    float f6 = fArr2[i];
+                    float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+                    fArr[i] = f7;
+                    if (f7 >= 1.0f) {
+                        fArr[i] = 0.0f;
+                        float[] fArr3 = this.g;
+                        this.e[i] = fArr3[i];
+                        float[] fArr4 = this.h;
+                        this.f[i] = fArr4[i];
+                        if (f2 < 1.0f) {
+                            float f8 = 360.0f / f4;
+                            float f9 = this.b;
+                            float f10 = this.a;
+                            Random random = this.m;
+                            fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                            fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                            fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                        } else {
+                            c(fArr3, fArr4, i);
+                        }
+                    }
+                    i++;
+                } else {
+                    return;
+                }
+            }
         }
     }
 }

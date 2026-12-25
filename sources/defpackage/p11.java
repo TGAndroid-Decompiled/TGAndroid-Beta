@@ -1,56 +1,123 @@
 package defpackage;
-public final class p11 {
-    public final int a;
-    public int b;
-    public int c;
-    public long d;
-    public final boolean e;
-    public final ye8 f;
-    public final ye8 g;
-    public int h;
-    public int i;
 
-    public p11(ye8 ye8Var, ye8 ye8Var2, boolean z) {
-        this.g = ye8Var;
-        this.f = ye8Var2;
-        this.e = z;
-        ye8Var2.N(12);
-        this.a = ye8Var2.E();
-        ye8Var.N(12);
-        this.i = ye8Var.E();
-        u9f.a("first_chunk must be 1", ye8Var.m() == 1);
-        this.b = -1;
+import android.os.SystemClock;
+public final class p11 implements y68 {
+    public long a;
+    public long b;
+    public Object c;
+    public Object d;
+
+    public p11(long j, int i) {
+        boolean z;
+        if (((il) this.c) == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tjf.q(z);
+        this.a = j;
+        this.b = j + i;
     }
 
-    public final boolean a() {
-        long C;
-        int i;
-        int i2 = this.b + 1;
-        this.b = i2;
-        if (i2 == this.a) {
-            return false;
-        }
-        boolean z = this.e;
-        ye8 ye8Var = this.f;
-        if (z) {
-            C = ye8Var.G();
+    @Override
+    public final void Z0(long j) {
+        long[] jArr = (long[]) ((at4) this.d).b;
+        this.b = jArr[swc.f(jArr, j, true)];
+    }
+
+    public final ti4 a(int i, long j) {
+        boolean z;
+        String str;
+        boolean z2;
+        if (j != 0 && j == this.a) {
+            z = true;
         } else {
-            C = ye8Var.C();
+            z = false;
         }
-        this.d = C;
-        if (this.b == this.h) {
-            ye8 ye8Var2 = this.g;
-            this.c = ye8Var2.E();
-            ye8Var2.O(4);
-            int i3 = this.i - 1;
-            this.i = i3;
-            if (i3 > 0) {
-                i = ye8Var2.E() - 1;
+        for (int i2 : (int[]) this.d) {
+            if (i2 == i) {
+                z2 = true;
             } else {
-                i = -1;
+                z2 = false;
             }
-            this.h = i;
+            z |= z2;
         }
-        return true;
+        ti4 ti4Var = (ti4) this.c;
+        if (z) {
+            str = "opened";
+        } else {
+            str = "neighbour";
+        }
+        return new ti4(ti4Var.a, ti4Var.b, str);
+    }
+
+    public final void b(Exception exc) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (((Exception) this.c) == null) {
+            this.c = exc;
+        }
+        if (this.a == -9223372036854775807L) {
+            ((g70) ((uf3) this.d).r).getClass();
+            synchronized (e70.s) {
+                if (e70.u > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z) {
+                this.a = 200 + elapsedRealtime;
+            }
+        }
+        long j = this.a;
+        if (j != -9223372036854775807L && elapsedRealtime >= j) {
+            Exception exc2 = (Exception) this.c;
+            if (exc2 != exc) {
+                exc2.addSuppressed(exc);
+            }
+            Exception exc3 = (Exception) this.c;
+            this.c = null;
+            this.a = -9223372036854775807L;
+            this.b = -9223372036854775807L;
+            throw exc3;
+        }
+        this.b = elapsedRealtime + 50;
+    }
+
+    @Override
+    public final iga e0() {
+        boolean z;
+        if (this.a != -1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tjf.q(z);
+        return new kf0((bt4) this.c, this.a, (byte) 1);
+    }
+
+    @Override
+    public final long u(vg3 vg3Var) {
+        long j = this.b;
+        if (j < 0) {
+            return -1L;
+        }
+        long j2 = -(j + 2);
+        this.b = -1L;
+        return j2;
+    }
+
+    public p11(Object obj, Object obj2, long j, long j2) {
+        this.c = obj;
+        this.d = obj2;
+        this.a = j;
+        this.b = j2;
+    }
+
+    public p11(uf3 uf3Var) {
+        this.d = uf3Var;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 }

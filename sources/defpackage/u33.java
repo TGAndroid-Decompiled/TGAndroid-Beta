@@ -1,23 +1,27 @@
 package defpackage;
+public final class u33 implements Runnable {
+    public final byte a;
+    public final cg1 b;
+    public final jf1 c;
 
-import android.util.Log;
-import java.util.concurrent.Callable;
-public final class u33 implements Callable {
-    public final long a;
-    public final v33 b;
-
-    public u33(v33 v33Var, long j) {
-        this.b = v33Var;
-        this.a = j;
+    public u33(cg1 cg1Var, jf1 jf1Var, byte b) {
+        this.a = b;
+        this.b = cg1Var;
+        this.c = jf1Var;
     }
 
     @Override
-    public final Object call() {
-        dg9.i(1, "fatal").putLong("timestamp", this.a);
-        ((ho2) this.b.k.a.a).getClass();
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
+    public final void run() {
+        byte b = this.a;
+        jf1 jf1Var = this.c;
+        cg1 cg1Var = this.b;
+        switch (b) {
+            case 0:
+                cg1Var.a(jf1Var);
+                return;
+            default:
+                cg1Var.a(jf1Var);
+                return;
         }
-        return null;
     }
 }

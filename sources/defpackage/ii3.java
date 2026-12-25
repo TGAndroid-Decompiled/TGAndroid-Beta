@@ -1,77 +1,49 @@
 package defpackage;
-public final class ii3 {
-    public final String a;
-    public int b;
-    public long c;
-    public final fd7 d;
-    public boolean e;
-    public boolean f;
-    public final ji3 g;
 
-    public ii3(ji3 ji3Var, String str, int i, fd7 fd7Var) {
-        long j;
-        this.g = ji3Var;
-        this.a = str;
-        this.b = i;
-        if (fd7Var == null) {
-            j = -1;
-        } else {
-            j = fd7Var.d;
-        }
-        this.c = j;
-        if (fd7Var != null && fd7Var.c()) {
-            this.d = fd7Var;
-        }
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
+public class ii3 implements ir9 {
+    public final Context a;
+    public final zl0 b;
+    public boolean c = false;
+
+    public ii3(Context context) {
+        this.a = context;
+        this.b = new zl0(context, false);
     }
 
-    public final boolean a(pl plVar) {
-        fd7 fd7Var = plVar.d;
-        wcc wccVar = plVar.b;
-        if (fd7Var == null) {
-            if (this.b != plVar.c) {
-                return true;
-            }
-            return false;
-        }
-        long j = this.c;
-        if (j != -1) {
-            if (fd7Var.d <= j) {
-                fd7 fd7Var2 = this.d;
-                if (fd7Var2 != null) {
-                    int i = fd7Var2.b;
-                    int b = wccVar.b(fd7Var.a);
-                    int b2 = wccVar.b(fd7Var2.a);
-                    if (fd7Var.d >= fd7Var2.d && b >= b2) {
-                        if (b <= b2) {
-                            if (fd7Var.c()) {
-                                int i2 = fd7Var.b;
-                                int i3 = fd7Var.c;
-                                if (i2 <= i) {
-                                    if (i2 == i && i3 > fd7Var2.c) {
-                                        return true;
-                                    }
-                                    return false;
-                                }
-                                return true;
-                            }
-                            int i4 = fd7Var.e;
-                            if (i4 == -1 || i4 > i) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
+    @Override
+    public final void a(qj0 qj0Var) {
+        byte b = qj0Var.b;
     }
 
-    public final boolean b(defpackage.wcc r7, defpackage.wcc r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii3.b(wcc, wcc):boolean");
+    @Override
+    public final qj0[] b(Handler handler, sd4 sd4Var, sd4 sd4Var2, sd4 sd4Var3, sd4 sd4Var4) {
+        ArrayList arrayList = new ArrayList();
+        e(this.a, this.c ? 1 : 0, handler, sd4Var, arrayList);
+        Context context = this.a;
+        c(this.a, this.c ? 1 : 0, d(context), handler, sd4Var2, arrayList);
+        arrayList.add(new a5c(sd4Var3, handler.getLooper()));
+        Looper looper = handler.getLooper();
+        for (int i = 0; i < 4; i++) {
+            arrayList.add(new ht7(sd4Var4, looper));
+        }
+        arrayList.add(new ed1());
+        arrayList.add(new c06(new rm0(context, (byte) 0)));
+        return (qj0[]) arrayList.toArray(new qj0[0]);
+    }
+
+    public void c(android.content.Context r14, int r15, defpackage.r60 r16, android.os.Handler r17, defpackage.sd4 r18, java.util.ArrayList r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii3.c(android.content.Context, int, r60, android.os.Handler, sd4, java.util.ArrayList):void");
+    }
+
+    public uf3 d(Context context) {
+        return new u50(context, (byte) 2).b();
+    }
+
+    public void e(android.content.Context r18, int r19, android.os.Handler r20, defpackage.sd4 r21, java.util.ArrayList r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii3.e(android.content.Context, int, android.os.Handler, sd4, java.util.ArrayList):void");
     }
 }

@@ -1,29 +1,17 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class f48 {
-    public w38 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
+public final class f48 extends Switch {
+    public final g48 e0;
 
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
-        }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
+    public f48(g48 g48Var, Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        this.e0 = g48Var;
     }
 
-    public abstract void b(q61 q61Var);
-
-    public String c() {
-        return null;
+    @Override
+    public final int a(int i) {
+        return this.e0.a(i);
     }
 }

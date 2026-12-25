@@ -1,17 +1,28 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class k01 extends View {
-    public int a;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
+public abstract class k01 extends j11 {
+    public final LinearLayout R1;
+    public FrameLayout S1;
+    public d81 T1;
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public k01(Context context, z6c z6cVar) {
+        super(context, (e) null, false, false, z6cVar);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.R1 = linearLayout;
+        linearLayout.setOrientation(1);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final CharSequence F0() {
+        return null;
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.n1.setTitle(charSequence);
     }
 }

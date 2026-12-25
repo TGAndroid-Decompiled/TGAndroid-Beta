@@ -1,107 +1,55 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public final class t24 extends q24 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public p24 c;
-    public boolean d;
+import android.view.View;
+public final class t24 implements Runnable {
+    public final int a;
+    public final int b;
+    public final w24 c;
 
-    @Override
-    public final boolean a() {
-        Bitmap[][] bitmapArr = u24.f;
-        p24 p24Var = this.c;
-        if (bitmapArr[p24Var.a][p24Var.b] != null) {
-            return true;
-        }
-        return false;
+    public t24(w24 w24Var, int i, int i2) {
+        this.c = w24Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void b() {
-        if (!a()) {
-            p24 p24Var = this.c;
-            u24.i(p24Var.a, p24Var.b);
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        boolean z = this.d;
-        p24 p24Var = this.c;
-        if (!a()) {
-            u24.i(p24Var.a, p24Var.b);
-            Paint paint = u24.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            if (z2) {
-                i = u24.c;
-            } else {
-                i = u24.b;
+    public final void run() {
+        dg2 dg2Var;
+        wx1 wx1Var;
+        w24 w24Var = this.c;
+        tt1 tt1Var = w24Var.L;
+        if (w24Var.n) {
+            int i = 0;
+            while (true) {
+                if (i < tt1Var.getChildCount()) {
+                    View childAt = tt1Var.getChildAt(i);
+                    if (childAt instanceof dg2) {
+                        dg2Var = (dg2) childAt;
+                        String c2 = dg2Var.getMessageObject().c2();
+                        if (c2 == null) {
+                            c2 = dg2Var.getMessageObject().k.message;
+                        }
+                        if (dg2Var.getPhotoImage().D() && c2 != null && dg2Var.getMessageObject().i1() == this.a) {
+                            break;
+                        }
+                    }
+                    i++;
+                } else {
+                    dg2Var = null;
+                    break;
+                }
             }
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            if (z2) {
-                i2 = u24.c;
-            } else {
-                i2 = u24.b;
-            }
-            bounds.right = (i2 / 2) + centerX;
-            if (z2) {
-                i3 = u24.c;
-            } else {
-                i3 = u24.b;
-            }
-            bounds.top = centerY - (i3 / 2);
-            if (z2) {
-                i4 = u24.c;
-            } else {
-                i4 = u24.b;
-            }
-            bounds.bottom = (i4 / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            if (z) {
-                canvas.save();
-                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-            }
-            canvas.drawBitmap(u24.f[p24Var.a][p24Var.b], (Rect) null, bounds, e);
-            if (z) {
-                canvas.restore();
+            if (dg2Var != null && (wx1Var = w24Var.a) != null) {
+                wx1Var.qb(dg2Var);
+                String c22 = dg2Var.getMessageObject().c2();
+                if (!l44.a(c22) && !"🍑".equals(c22) && !"⚰".equals(c22) && !dg2Var.getMessageObject().h4() && !dg2Var.getMessageObject().P2()) {
+                    try {
+                        dg2Var.performHapticFeedback(3);
+                    } catch (Exception unused) {
+                    }
+                }
+                w24Var.n(dg2Var, this.b, false, true);
             }
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

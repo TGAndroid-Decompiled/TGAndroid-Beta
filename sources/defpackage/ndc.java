@@ -1,20 +1,11 @@
 package defpackage;
-public final class ndc extends nca implements Runnable {
-    public final long f;
+public abstract class ndc {
+    public static final r4b b = new r4b(null, 0, 0);
+    public final ndc a;
 
-    public ndc(long j, x13 x13Var) {
-        super(x13Var, x13Var.getContext());
-        this.f = j;
+    public ndc(ndc ndcVar) {
+        this.a = ndcVar;
     }
 
-    @Override
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
-    }
-
-    @Override
-    public final void run() {
-        t6f.b(this.d);
-        i(new mdc("Timed out waiting for " + this.f + " ms", this));
-    }
+    public abstract void a(lm0 lm0Var, byte[] bArr);
 }

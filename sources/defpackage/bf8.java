@@ -1,45 +1,34 @@
 package defpackage;
 
-import java.io.IOException;
-public class bf8 extends IOException {
-    public final boolean a;
-    public final byte b;
+import org.telegram.ui.LaunchActivity;
+public final class bf8 extends af8 {
+    public final cf8 n0;
 
-    public bf8(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static bf8 a(String str, Exception exc) {
-        return new bf8(str, exc, true, 1);
-    }
-
-    public static bf8 b(String str, Exception exc) {
-        return new bf8(str, exc, true, 4);
-    }
-
-    public static bf8 c(String str) {
-        return new bf8(str, null, true, 8);
-    }
-
-    public static bf8 d(String str) {
-        return new bf8(str, null, false, 1);
+    public bf8(cf8 cf8Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.n0 = cf8Var;
     }
 
     @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return xyb.i(sb, this.b, "}");
+        zx3 zx3Var = launchActivity.B0;
+        zx3Var.setScaleX(cn.V1(1.0f, 1.25f, f));
+        zx3Var.setScaleY(cn.V1(1.0f, 1.25f, f));
+    }
+
+    @Override
+    public final void j() {
+        cf8.a(this.n0);
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null) {
+            return;
+        }
+        zx3 zx3Var = launchActivity.B0;
+        zx3Var.setScaleX(1.0f);
+        zx3Var.setScaleY(1.0f);
     }
 }

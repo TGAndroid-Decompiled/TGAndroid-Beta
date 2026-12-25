@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.os.Looper;
-public final class yt extends mof {
+public final class yt extends enf {
     public static volatile yt b;
-    public final vi3 a = new vi3();
+    public final ti3 a = new ti3();
 
     public static yt a() {
         if (b != null) {
@@ -18,14 +18,14 @@ public final class yt extends mof {
     }
 
     public final void b(Runnable runnable) {
-        vi3 vi3Var = this.a;
-        if (vi3Var.c == null) {
-            synchronized (vi3Var.a) {
-                if (vi3Var.c == null) {
-                    vi3Var.c = vi3.a(Looper.getMainLooper());
+        ti3 ti3Var = this.a;
+        if (ti3Var.c == null) {
+            synchronized (ti3Var.a) {
+                if (ti3Var.c == null) {
+                    ti3Var.c = ti3.a(Looper.getMainLooper());
                 }
             }
         }
-        vi3Var.c.post(runnable);
+        ti3Var.c.post(runnable);
     }
 }

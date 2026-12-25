@@ -1,7 +1,8 @@
 package defpackage;
-public final class cbc extends fi7 {
-    @Override
-    public final boolean y5() {
-        return false;
+public final class cbc {
+    public static final cbc a = new Object();
+
+    public static yac a() {
+        return new yac(System.currentTimeMillis());
     }
 }

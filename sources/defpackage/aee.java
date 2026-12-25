@@ -1,9 +1,11 @@
 package defpackage;
+
+import com.google.android.gms.common.api.Status;
 public abstract class aee {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return dn1.b[c];
+    public static cq a(Status status) {
+        if (status.c != null) {
+            return new cq(status);
         }
-        return (byte) 0;
+        return new cq(status);
     }
 }

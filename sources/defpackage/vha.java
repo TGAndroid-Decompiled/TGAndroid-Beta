@@ -1,27 +1,12 @@
 package defpackage;
-public final class vha {
-    public final long a;
-    public final long b;
 
-    public vha(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+import android.view.View;
+public final class vha extends rh3 {
+    @Override
+    public final float A(View view) {
+        if (view instanceof bia) {
+            return 0.6f;
         }
-        if (obj != null && vha.class == obj.getClass()) {
-            vha vhaVar = (vha) obj;
-            if (this.a == vhaVar.a && this.b == vhaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
+        return 0.0f;
     }
 }

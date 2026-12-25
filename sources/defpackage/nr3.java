@@ -1,31 +1,29 @@
 package defpackage;
+public final class nr3 implements Runnable {
+    public final byte a;
+    public final lea b;
+    public final int c;
+    public final String d;
+    public final String e;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-public final class nr3 extends LinearLayout {
-    Path a;
-    public Paint b;
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int v0 = l8c.v0(null, l8c.X5, false);
-        Paint paint = this.b;
-        if (paint.getColor() != v0) {
-            paint.setColor(v0);
-        }
-        canvas.drawPath(this.a, paint);
-        super.onDraw(canvas);
+    public nr3(lea leaVar, int i, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = leaVar;
+        this.c = i;
+        this.d = str;
+        this.e = str2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = cn.P;
-        rectF.set(cn.M(12.0f), cn.M(6.0f), getMeasuredWidth() - cn.M(12.0f), getMeasuredHeight() - cn.M(12.0f));
-        this.a.addRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), Path.Direction.CW);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nr3.run():void");
+    }
+
+    public nr3(lea leaVar, String str, int i, String str2, byte b) {
+        this.a = b;
+        this.b = leaVar;
+        this.d = str;
+        this.c = i;
+        this.e = str2;
     }
 }

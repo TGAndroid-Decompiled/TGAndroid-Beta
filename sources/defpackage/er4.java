@@ -1,4 +1,26 @@
 package defpackage;
-public final class er4 {
-    public final hr4 a;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+public final class er4 extends BroadcastReceiver {
+    public static final AtomicReference b = new AtomicReference();
+    public final Context a;
+
+    public er4(Context context) {
+        this.a = context;
+    }
+
+    @Override
+    public final void onReceive(Context context, Intent intent) {
+        synchronized (fr4.k) {
+            Iterator it = ((ku) fr4.l.values()).iterator();
+            while (it.hasNext()) {
+                ((fr4) it.next()).e();
+            }
+        }
+        this.a.unregisterReceiver(this);
+    }
 }

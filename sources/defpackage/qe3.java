@@ -1,113 +1,27 @@
 package defpackage;
 
-import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-public abstract class qe3 {
-    public static final Object[] a = new Object[0];
+import android.content.Context;
+public final class qe3 implements k95 {
+    public final re3 a;
+    public final rq2 b;
 
-    public static final String a(Object obj) {
-        return Integer.toHexString(System.identityHashCode(obj));
+    public qe3(re3 re3Var, rq2 rq2Var) {
+        this.a = re3Var;
+        this.b = rq2Var;
     }
 
-    public static final Object[] b(Collection collection) {
-        int size = collection.size();
-        if (size != 0) {
-            Iterator it = collection.iterator();
-            if (it.hasNext()) {
-                Object[] objArr = new Object[size];
-                int i = 0;
-                while (true) {
-                    int i2 = i + 1;
-                    objArr[i] = it.next();
-                    if (i2 >= objArr.length) {
-                        if (!it.hasNext()) {
-                            return objArr;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr = Arrays.copyOf(objArr, i3);
-                    } else if (!it.hasNext()) {
-                        return Arrays.copyOf(objArr, i2);
-                    }
-                    i = i2;
-                }
-            }
-        }
-        return a;
+    @Override
+    public final boolean d(int i, int i2) {
+        return false;
     }
 
-    public static final Object[] c(Collection collection, Object[] objArr) {
-        Object[] objArr2;
-        int size = collection.size();
-        int i = 0;
-        if (size == 0) {
-            if (objArr.length > 0) {
-                objArr[0] = null;
-                return objArr;
-            }
-        } else {
-            Iterator it = collection.iterator();
-            if (!it.hasNext()) {
-                if (objArr.length > 0) {
-                    objArr[0] = null;
-                }
-            } else {
-                if (size <= objArr.length) {
-                    objArr2 = objArr;
-                } else {
-                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
-                    newInstance.getClass();
-                    objArr2 = (Object[]) newInstance;
-                }
-                while (true) {
-                    int i2 = i + 1;
-                    objArr2[i] = it.next();
-                    if (i2 >= objArr2.length) {
-                        if (!it.hasNext()) {
-                            return objArr2;
-                        }
-                        int i3 = ((i2 * 3) + 1) >>> 1;
-                        if (i3 <= i2) {
-                            i3 = 2147483645;
-                            if (i2 >= 2147483645) {
-                                throw new OutOfMemoryError();
-                            }
-                        }
-                        objArr2 = Arrays.copyOf(objArr2, i3);
-                    } else if (!it.hasNext()) {
-                        if (objArr2 == objArr) {
-                            objArr[i2] = null;
-                            return objArr;
-                        }
-                        return Arrays.copyOf(objArr2, i2);
-                    }
-                    i = i2;
-                }
-            }
-        }
-        return objArr;
+    @Override
+    public final r95 f(Context context, boolean z) {
+        return new se3(context, this.a, this.b);
     }
 
-    public static final String d(x13 x13Var) {
-        Object tv9Var;
-        if (x13Var instanceof uv3) {
-            return ((uv3) x13Var).toString();
-        }
-        try {
-            tv9Var = x13Var + '@' + a(x13Var);
-        } catch (Throwable th) {
-            tv9Var = new tv9(th);
-        }
-        if (uv9.a(tv9Var) != null) {
-            tv9Var = x13Var.getClass().getName() + '@' + a(x13Var);
-        }
-        return (String) tv9Var;
+    @Override
+    public final long g(long j) {
+        return j;
     }
 }

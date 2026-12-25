@@ -1,3 +1,8 @@
 package defpackage;
-public interface u3d {
+public final class u3d {
+    public Object a;
+    public int b;
+    public boolean c;
+    public float d;
+    public float e;
 }

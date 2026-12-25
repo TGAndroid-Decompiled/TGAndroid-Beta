@@ -1,17 +1,57 @@
 package defpackage;
-public final class cof implements y68 {
-    public static final cof a = new Object();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+public abstract class cof {
+    public static String a(o81 o81Var) {
+        StringBuilder sb = new StringBuilder(o81Var.size());
+        for (int i = 0; i < o81Var.size(); i++) {
+            byte c = o81Var.c(i);
+            if (c != 34) {
+                if (c != 39) {
+                    if (c != 92) {
+                        switch (c) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (c >= 32 && c <= 126) {
+                                    sb.append((char) c);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((c >>> 6) & 3) + 48));
+                                    sb.append((char) (((c >>> 3) & 7) + 48));
+                                    sb.append((char) ((c & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
+                }
+            } else {
+                sb.append("\\\"");
+            }
         }
-        throw new ClassCastException();
+        return sb.toString();
     }
 }

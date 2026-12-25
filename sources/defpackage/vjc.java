@@ -1,15 +1,28 @@
 package defpackage;
-public final class vjc extends lp9 {
-    public int a;
-    public int b;
-    public final qkc c;
 
-    public vjc(qkc qkcVar) {
-        this.c = qkcVar;
+import org.telegram.tgnet.TLRPC;
+public final class vjc {
+    public TLRPC.TL_forumTopic a;
+    public paa b;
+    public final zjc c;
+
+    public vjc(zjc zjcVar) {
+        this.c = zjcVar;
     }
 
-    @Override
-    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vjc.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    public final long a() {
+        paa paaVar = this.b;
+        if (paaVar != null) {
+            return paaVar.a;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = zjc.u0;
+        if (this.c.c) {
+            return im3.n(tL_forumTopic.from_id);
+        }
+        return tL_forumTopic.id;
     }
 }

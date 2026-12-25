@@ -1,9 +1,10 @@
 package defpackage;
 
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public class dp9 {
-    public EdgeEffect a(RecyclerView recyclerView, int i) {
-        return new EdgeEffect(recyclerView.getContext());
+import java.io.Serializable;
+public final class dp9 implements Serializable {
+    public int a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
     }
 }

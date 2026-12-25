@@ -1,6 +1,6 @@
 package defpackage;
-public final class ef7 implements lz3 {
-    @Override
-    public final void a(g9b g9bVar, boolean z, float f, float f2) {
-    }
+public interface ef7 {
+    void G(bf7 bf7Var, ff7 ff7Var);
+
+    void i(bf7 bf7Var, ff7 ff7Var);
 }

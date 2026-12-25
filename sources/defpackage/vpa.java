@@ -1,76 +1,79 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import org.telegram.tgnet.TLRPC;
-public final class vpa {
-    public String a;
-    public TLRPC.InputPeer g;
-    public long h;
-    public long i;
-    public long j;
-    public long k;
-    public int l;
-    public double m;
-    public long n;
-    public long o;
-    public final eqa q;
-    public ArrayList b = new ArrayList();
-    public final HashSet c = new HashSet();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final ArrayList f = new ArrayList();
-    public int p = Integer.MAX_VALUE;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class vpa implements u9a {
+    public final u9a a;
+    public final int b;
+    public long c;
+    public final wpa d;
 
-    public vpa(eqa eqaVar) {
-        this.q = eqaVar;
+    public vpa(wpa wpaVar, u9a u9aVar, int i) {
+        this.d = wpaVar;
+        this.a = u9aVar;
+        this.b = i;
     }
 
-    public final void a(String str, long j, float f) {
-        this.d.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.e;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            this.i = ((Long) entry.getValue()).longValue() + this.i;
+    @Override
+    public final Surface a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final ze3 b() {
+        return this.a.b();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final int e(Bitmap bitmap, hy2 hy2Var) {
+        return this.a.e(bitmap, hy2Var.a());
+    }
+
+    @Override
+    public final void f() {
+        wpa wpaVar = this.d;
+        AtomicInteger atomicInteger = wpaVar.k;
+        atomicInteger.decrementAndGet();
+        if (wpaVar.j()) {
+            this.a.f();
+        } else if (atomicInteger.get() == 0) {
+            wpaVar.f.f(new kia(this, (byte) 13));
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!str.equals(this.a)) {
-            long j2 = this.i;
-            long j3 = this.o;
-            if (j2 != j3) {
-                long j4 = this.n;
-                if (elapsedRealtime != j4) {
-                    double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
-                    double d2 = this.m;
-                    if (d2 == 0.0d) {
-                        this.m = d;
-                    } else {
-                        d = (d * 0.01d) + (0.99d * d2);
-                        this.m = d;
-                    }
-                    this.p = (int) (((this.h - j2) * 1000) / d);
-                    this.o = j2;
-                    this.n = elapsedRealtime;
+    }
+
+    @Override
+    public final boolean g() {
+        u9a u9aVar = this.a;
+        ze3 b = u9aVar.b();
+        b.getClass();
+        if (b.isEndOfStream()) {
+            wpa wpaVar = this.d;
+            wpaVar.k.decrementAndGet();
+            if (!wpaVar.j()) {
+                if (this.b == 1 && wpaVar.p) {
+                    tjf.q(u9aVar.g());
+                } else {
+                    b.clear();
+                    b.e = 0L;
                 }
+                if (wpaVar.k.get() == 0) {
+                    wpaVar.f.f(new kia(this, (byte) 13));
+                }
+                return true;
             }
         }
-        int i = (int) ((((float) this.i) / ((float) this.h)) * 100.0f);
-        if (this.l != i) {
-            this.l = i;
-            this.q.getNotificationCenter().k(j38.x1, Long.valueOf(this.j));
-        }
+        tjf.q(u9aVar.g());
+        return true;
     }
 
-    public final void b(int i) {
-        eqa eqaVar = this.q;
-        if (i == 100) {
-            eqaVar.H.l(this.j);
-        }
-        eqaVar.getNotificationCenter().k(j38.x1, Long.valueOf(this.j));
+    @Override
+    public final boolean h(long j) {
+        return this.a.h(j);
     }
 }

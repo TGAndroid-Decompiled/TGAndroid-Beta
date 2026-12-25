@@ -1,5 +1,12 @@
 package defpackage;
+
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
 public abstract class q3e {
-    public static final tu7 a = new tu7(null, null, null);
-    public static tu7 b;
+    public static Task a(BasePendingResult basePendingResult, nm8 nm8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new sud(basePendingResult, taskCompletionSource, nm8Var));
+        return taskCompletionSource.getTask();
+    }
 }

@@ -1,32 +1,20 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class zke {
-    public final ayf a;
-    public final Boolean b;
-    public final a5g c;
-
-    public zke(g5e g5eVar) {
-        this.a = (ayf) g5eVar.b;
-        this.b = (Boolean) g5eVar.c;
-        this.c = (a5g) g5eVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+import android.net.Uri;
+public abstract class zke {
+    public static Uri a(Uri uri) {
+        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
+            Uri.Builder buildUpon = uri.buildUpon();
+            buildUpon.clearQuery();
+            for (String str : uri.getQueryParameterNames()) {
+                if (!str.equals("CMCD")) {
+                    for (String str2 : uri.getQueryParameters(str)) {
+                        buildUpon.appendQueryParameter(str, str2);
+                    }
+                }
+            }
+            return buildUpon.build();
         }
-        if (!(obj instanceof zke)) {
-            return false;
-        }
-        zke zkeVar = (zke) obj;
-        if (tjf.a(this.a, zkeVar.a) && tjf.a(this.b, zkeVar.b) && tjf.a(null, null) && tjf.a(this.c, zkeVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        return uri;
     }
 }

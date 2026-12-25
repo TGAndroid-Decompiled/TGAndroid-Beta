@@ -1,41 +1,47 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class hw2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class hw2 extends x98 implements Serializable {
+    public final Comparator[] a;
 
-    public hw2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public hw2(e81 e81Var, e81 e81Var2) {
+        this.a = new Comparator[]{e81Var, e81Var2};
     }
 
-    public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.b(new mg2(this, (byte) 17));
+        if (obj instanceof hw2) {
+            return Arrays.equals(this.a, ((hw2) obj).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return this.c;
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return y50.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

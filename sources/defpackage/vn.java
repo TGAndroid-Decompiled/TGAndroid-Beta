@@ -42,23 +42,23 @@ public final class vn implements ValueAnimator.AnimatorUpdateListener {
                 coVar.lastDrawnCx = cn.V1(f2, f, floatValue);
                 return;
             case 1:
-                ao1 ao1Var = (ao1) obj;
+                yn1 yn1Var = (yn1) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ao1Var.k = rl4.z(f3, f4, floatValue2, f4);
-                ao1Var.l = rl4.z(f, f2, floatValue2, f2);
-                ao1Var.a.a(f3, f, false);
+                yn1Var.k = pl4.z(f3, f4, floatValue2, f4);
+                yn1Var.l = pl4.z(f, f2, floatValue2, f2);
+                yn1Var.a.a(f3, f, false);
                 return;
             case 2:
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g25 g25Var = ((ks3) ((js3) obj).b).a;
-                g25Var.d = rl4.z(f3, f4, floatValue3, f4);
-                g25Var.i = rl4.z(f, f2, floatValue3, f2);
+                e25 e25Var = ((is3) ((hs3) obj).b).a;
+                e25Var.d = pl4.z(f3, f4, floatValue3, f4);
+                e25Var.i = pl4.z(f, f2, floatValue3, f2);
                 return;
             case 3:
                 s sVar = (s) obj;
-                z8c z8cVar = sVar.K;
+                r7c r7cVar = sVar.K;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = sVar.I2;
+                View view = sVar.O2;
                 view.setAlpha(((f3 - f4) * floatValue4) + f4);
                 sVar.y.setFlashK(view.getAlpha());
                 ChatActivityEnterView.s9 = view.getAlpha();
@@ -69,20 +69,20 @@ public final class vn implements ValueAnimator.AnimatorUpdateListener {
                     chatActivityEnterView = null;
                 }
                 if (chatActivityEnterView != null) {
-                    chatActivityEnterView.U2();
+                    chatActivityEnterView.V2();
                 }
-                for (int i = 0; i < z8cVar.getChildCount(); i++) {
-                    View childAt = z8cVar.getChildAt(i);
-                    if (childAt.getBackground() instanceof io0) {
-                        ((io0) childAt.getBackground()).updateColors();
+                for (int i = 0; i < r7cVar.getChildCount(); i++) {
+                    View childAt = r7cVar.getChildAt(i);
+                    if (childAt.getBackground() instanceof ho0) {
+                        ((ho0) childAt.getBackground()).updateColors();
                     }
                     childAt.invalidate();
                 }
-                io0 io0Var = sVar.J2;
-                if (io0Var != null) {
-                    io0Var.updateColors();
+                ho0 ho0Var = sVar.P2;
+                if (ho0Var != null) {
+                    ho0Var.updateColors();
                 }
-                sVar.O1.invalidate();
+                sVar.R1.invalidate();
                 Activity parentActivity = sVar.f.getParentActivity();
                 if (parentActivity != null) {
                     WindowManager.LayoutParams attributes = parentActivity.getWindow().getAttributes();
@@ -101,17 +101,17 @@ public final class vn implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             default:
-                bf1 bf1Var = (bf1) obj;
+                ze1 ze1Var = (ze1) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l6a l6aVar = bf1Var.a;
-                l6aVar.setScaleX(cn.V1(f4, f3, floatValue5));
-                l6aVar.setScaleY(cn.V1(f4, f3, floatValue5));
-                l6aVar.setTranslationX(f2 * floatValue5);
-                l6aVar.setTranslationY(f * floatValue5);
+                k5a k5aVar = ze1Var.a;
+                k5aVar.setScaleX(cn.V1(f4, f3, floatValue5));
+                k5aVar.setScaleY(cn.V1(f4, f3, floatValue5));
+                k5aVar.setTranslationX(f2 * floatValue5);
+                k5aVar.setTranslationY(f * floatValue5);
                 float f5 = 1.0f - floatValue5;
-                l6aVar.setAlpha(f5);
-                bf1Var.s = f5;
-                bf1Var.invalidate();
+                k5aVar.setAlpha(f5);
+                ze1Var.s = f5;
+                ze1Var.invalidate();
                 return;
         }
     }

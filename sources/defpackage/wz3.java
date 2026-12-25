@@ -1,174 +1,78 @@
 package defpackage;
 
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.logging.Logger;
-public final class wz3 extends ni0 {
-    public static final Logger p = Logger.getLogger(wz3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public String j;
-    public int k;
-    public int l;
-    public xe3 m;
-    public z9a n;
-    public ArrayList o;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioManager;
+import android.os.PowerManager;
+import org.telegram.messenger.a;
+public final class wz3 implements SensorEventListener {
+    public byte H;
+    public int I;
+    public int J;
+    public long K;
+    public boolean M;
+    public boolean N;
+    public float P;
+    public final SensorManager a;
+    public final AudioManager b;
+    public final Sensor c;
+    public final Sensor d;
+    public final Sensor e;
+    public final Sensor f;
+    public final PowerManager.WakeLock h;
+    public boolean n;
+    public boolean r;
+    public a1d s;
+    public boolean w;
+    public long x;
+    public int y;
+    public long L = 0;
+    public float O = -100.0f;
+    public final float[] Q = new float[3];
+    public final float[] R = new float[3];
+    public final float[] S = new float[3];
+
+    public wz3() {
+        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = sensorManager.getDefaultSensor(8);
+        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
+        this.e = defaultSensor;
+        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
+        this.f = defaultSensor2;
+        if (defaultSensor == null || defaultSensor2 == null) {
+            if (e41.a) {
+                rk4.b("gravity or linear sensor not found");
+            }
+            this.d = sensorManager.getDefaultSensor(1);
+            this.e = null;
+            this.f = null;
+        }
+        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
+        this.b = (AudioManager) a.b.getSystemService("audio");
+    }
+
+    public final void a() {
+        int i;
+        a1d a1dVar = this.s;
+        if (a1dVar == null) {
+            return;
+        }
+        if (this.r) {
+            i = 0;
+        } else {
+            i = 3;
+        }
+        a1dVar.w0(i);
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        int i;
-        int i2;
-        this.d = qef.f(byteBuffer);
-        int a = qef.a(byteBuffer.get());
-        int i3 = a >>> 7;
-        this.e = i3;
-        this.f = (a >>> 6) & 1;
-        this.g = (a >>> 5) & 1;
-        this.h = a & 31;
-        if (i3 == 1) {
-            this.k = qef.f(byteBuffer);
-        }
-        if (this.f == 1) {
-            int a2 = qef.a(byteBuffer.get());
-            this.i = a2;
-            byte[] bArr = new byte[a2];
-            byteBuffer.get(bArr);
-            try {
-                this.j = new String(bArr, "UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
-        }
-        if (this.g == 1) {
-            this.l = qef.f(byteBuffer);
-        }
-        int i4 = this.c + 4;
-        int i5 = 0;
-        if (this.e == 1) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        int i6 = i4 + i;
-        if (this.f == 1) {
-            i2 = this.i + 1;
-        } else {
-            i2 = 0;
-        }
-        int i7 = i6 + i2;
-        if (this.g == 1) {
-            i5 = 2;
-        }
-        int i8 = i7 + i5;
-        int position = byteBuffer.position();
-        int a3 = a();
-        int i9 = i8 + 2;
-        Logger logger = p;
-        if (a3 > i9) {
-            ni0 a4 = x68.a(-1, byteBuffer);
-            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
-            int a5 = a4.a();
-            byteBuffer.position(position + a5);
-            i8 += a5;
-            if (a4 instanceof xe3) {
-                this.m = (xe3) a4;
-            }
-        }
-        int position2 = byteBuffer.position();
-        if (a() > i8 + 2) {
-            ni0 a6 = x68.a(-1, byteBuffer);
-            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
-            int a7 = a6.a();
-            byteBuffer.position(position2 + a7);
-            i8 += a7;
-            if (a6 instanceof z9a) {
-                this.n = (z9a) a6;
-            }
-        } else {
-            logger.warning("SLConfigDescriptor is missing!");
-        }
-        while (a() - i8 > 2) {
-            int position3 = byteBuffer.position();
-            ni0 a8 = x68.a(-1, byteBuffer);
-            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
-            int a9 = a8.a();
-            byteBuffer.position(position3 + a9);
-            i8 += a9;
-            this.o.add(a8);
-        }
+    public final void onSensorChanged(android.hardware.SensorEvent r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz3.onSensorChanged(android.hardware.SensorEvent):void");
     }
 
-    public final int c() {
-        int i;
-        if (this.e > 0) {
-            i = 7;
-        } else {
-            i = 5;
-        }
-        if (this.f > 0) {
-            i += this.i + 1;
-        }
-        if (this.g > 0) {
-            i += 2;
-        }
-        s60 s60Var = this.m.j;
-        int i2 = 0;
-        if (s60Var != null) {
-            if (s60Var.e == 2) {
-                i2 = 4;
-            } else {
-                yid.d("can't serialize that yet");
-                return 0;
-            }
-        }
-        this.n.getClass();
-        return i2 + 15 + i + 3;
-    }
-
-    public final boolean equals(java.lang.Object r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz3.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4 = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
-        String str = this.j;
-        int i5 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i6 = (((((i4 + i) * 961) + this.k) * 31) + this.l) * 31;
-        xe3 xe3Var = this.m;
-        if (xe3Var != null) {
-            i2 = xe3Var.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        z9a z9aVar = this.n;
-        if (z9aVar != null) {
-            i3 = z9aVar.d;
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        ArrayList arrayList = this.o;
-        if (arrayList != null) {
-            i5 = arrayList.hashCode();
-        }
-        return i8 + i5;
-    }
-
-    public final String toString() {
-        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

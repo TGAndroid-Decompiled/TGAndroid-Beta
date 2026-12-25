@@ -1,30 +1,12 @@
 package defpackage;
-
-import android.opengl.GLES20;
-public final class u95 {
-    public static final u95 e = new u95(-1, -1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public u95(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+public final class u95 extends Exception {
+    public u95(String str) {
+        this(str, zp9.e);
+        zv4 zv4Var = x06.b;
     }
 
-    public final void a() {
-        int i = this.a;
-        if (i != -1) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            q2e.d();
-        }
-        int i2 = this.b;
-        if (i2 != -1) {
-            GLES20.glDeleteFramebuffers(1, new int[]{i2}, 0);
-            q2e.d();
-        }
+    public u95(String str, zp9 zp9Var) {
+        super(str);
+        x06.q(zp9Var);
     }
 }

@@ -1,53 +1,57 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.List;
-public interface k3d {
-    Surface a();
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+public class k3d implements j3d, kv2, OnSuccessListener, OnFailureListener {
+    public static k3d b;
+    public final byte a;
 
-    void b();
+    public k3d(lg1 lg1Var) {
+        this.a = (byte) 4;
+    }
 
-    boolean c();
+    public g3d a(Class cls) {
+        return tef.a(cls);
+    }
 
-    void d();
+    @Override
+    public g3d h(Class cls, d73 d73Var) {
+        d73Var.getClass();
+        return a(cls);
+    }
 
-    void e(float f);
+    @Override
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
 
-    void f(Surface surface, d6b d6bVar);
+    @Override
+    public final void onSuccess(Object obj) {
+        urf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
 
-    boolean g(long j, i3d i3dVar);
+    @Override
+    public final g3d t(ym2 ym2Var, d73 d73Var) {
+        d73Var.getClass();
+        Class a = ym2Var.a();
+        a.getClass();
+        return h(a, d73Var);
+    }
 
-    void h();
+    @Override
+    public final Object w(pq2 pq2Var) {
+        switch (this.a) {
+            case 1:
+                rt7 rt7Var = (rt7) pq2Var.a(rt7.class);
+                return new Object();
+            default:
+                return new oq9(pq2Var.H(nq9.class));
+        }
+    }
 
-    void i();
-
-    void j(long j);
-
-    void k(int i);
-
-    void l();
-
-    boolean m(ix4 ix4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(u0d u0dVar);
-
-    void t(ei3 ei3Var);
-
-    boolean u();
-
-    void v(int i, long j, ix4 ix4Var, List list);
-
-    void w();
+    public k3d(byte b2) {
+        this.a = b2;
+    }
 }

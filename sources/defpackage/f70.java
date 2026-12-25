@@ -1,5 +1,5 @@
 package defpackage;
-public final class f70 implements vzb {
+public final class f70 implements oyb {
     public final byte a;
 
     public f70(byte b) {

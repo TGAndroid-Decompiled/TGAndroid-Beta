@@ -1,29 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class u94 extends FrameLayout {
-    public int a;
+import java.util.Map;
+public final class u94 extends y06 {
+    public static final u94 h = new y06(eq9.h, 0);
 
-    public u94(Context context) {
-        this(context, 8);
+    @Override
+    public final Map a() {
+        return this.e;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
-    }
-
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
-    }
-
-    public u94(Context context, int i) {
-        super(context);
-        this.a = i;
+    public final b16 m() {
+        return this.e;
     }
 }

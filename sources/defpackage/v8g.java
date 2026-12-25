@@ -1,29 +1,48 @@
 package defpackage;
+public final class v8g extends m6g {
+    public static final v8g r = new v8g(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import java.util.AbstractMap;
-public final class v8g extends szf {
-    public final h9g h;
+    public v8g(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
+    }
 
-    public v8g(h9g h9gVar) {
-        super((byte) 2);
-        this.h = h9gVar;
+    @Override
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int g() {
+        return this.n;
     }
 
     @Override
     public final Object get(int i) {
-        h9g h9gVar = this.h;
-        yuf.a(i, h9gVar.r ? 1 : 0);
-        Object[] objArr = h9gVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
+        yvf.a(i, this.n);
+        Object obj = this.h[i];
         obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+        return obj;
+    }
+
+    @Override
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
     }
 
     @Override
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return this.n;
     }
 }

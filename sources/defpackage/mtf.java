@@ -1,21 +1,36 @@
 package defpackage;
+public final class mtf extends y5g {
+    private static final c6g zzb = new Object();
+    private static final mtf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private b6g zzh = z5g.d;
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class mtf {
-    public static final void a(StringBuilder sb, Iterator it, kwd kwdVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(kwd.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(kwd.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(kwd.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(kwd.a(entry2.getValue()));
+    static {
+        mtf mtfVar = new mtf();
+        zzd = mtfVar;
+        y5g.e(mtf.class, mtfVar);
+    }
+
+    @Override
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzd;
+                    }
+                    return new x5g(zzd);
+                }
+                return new mtf();
             }
+            return new v7g(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", twf.H});
         }
+        return (byte) 1;
     }
 }

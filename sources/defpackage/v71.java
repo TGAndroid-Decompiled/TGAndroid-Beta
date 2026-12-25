@@ -1,88 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public class v71 {
-    public View a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public byte e;
-    public Runnable f;
-    public ValueAnimator g;
-    public final float h;
-    public boolean i;
-    public float j;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+public final class v71 {
+    public float a;
+    public float b;
+    public int c;
+    public StaticLayout d;
+    public TextPaint e;
+    public final ArrayList f = new ArrayList();
+    public final AtomicReference g = new AtomicReference();
+    public yn h;
+    public final w71 i;
 
-    public v71(wd8 wd8Var) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = wd8Var;
-        this.b = 1.5f;
-        this.c = 1.0f;
-        this.d = 2.0f;
+    public v71(w71 w71Var) {
+        this.i = w71Var;
     }
 
-    public final float a(float f) {
-        return rl4.z(1.0f, this.j, f, 1.0f - f) * this.h;
-    }
-
-    public void b() {
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.e = textPaint;
+        this.c = i;
+        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
+        this.d = staticLayout;
+        w71 w71Var = this.i;
+        qh7 qh7Var = w71Var.i;
+        ArrayList arrayList = this.f;
+        if (qh7Var != null && qh7Var.N0) {
+            arrayList.clear();
+        } else {
+            z7b.b(w71Var.a, staticLayout, -1, i, null, arrayList);
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public final void c(boolean z) {
-        float f;
-        if (this.i != z) {
-            this.i = z;
-            ValueAnimator valueAnimator = this.g;
-            this.g = null;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f2 = this.j;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.g = ofFloat;
-            ofFloat.addUpdateListener(new f0(this, (byte) 24));
-            this.g.addListener(new a8((byte) 8, this, z));
-            boolean z2 = this.i;
-            ValueAnimator valueAnimator2 = this.g;
-            if (z2) {
-                valueAnimator2.setInterpolator(m93.f);
-                this.g.setDuration(this.b * 60.0f);
-                this.g.setStartDelay(0L);
-            } else {
-                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
-                this.g.setDuration(this.c * 350.0f);
-                this.g.setStartDelay(this.e);
-            }
-            this.g.start();
-        }
-    }
-
-    public v71(View view, float f, float f2) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = view;
-        this.c = f;
-        this.b = f;
-        this.d = f2;
-    }
-
-    public v71(View view) {
-        this(view, 1.0f, 5.0f);
+        this.h = co.update(0, (View) w71Var.a, false, this.h, this.d);
     }
 }

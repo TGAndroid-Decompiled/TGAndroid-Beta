@@ -1,582 +1,1024 @@
 package defpackage;
 
-import android.appwidget.AppWidgetManager;
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.os.Vibrator;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
 import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.ChatsWidgetProvider;
-import org.telegram.messenger.ContactsWidgetProvider;
-import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_updateConnectedBot;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ContactsActivity;
-import org.telegram.ui.DataAutoDownloadActivity;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
-public final class bl2 extends d6 {
-    public final byte a;
-    public final Object b;
+public final class bl2 extends e {
+    public static final int Y = -2;
+    public static final int Z = -3;
+    public static final int a0 = -4;
+    public static final int b0 = -5;
+    public static final int c0 = -6;
+    public static final int d0 = -7;
+    public static final int e0 = -8;
+    public static final int f0 = -9;
+    public static final int g0 = -10;
+    public static final int h0 = -11;
+    public static final int i0 = -12;
+    public static final int j0 = -13;
+    public static final int k0 = -14;
+    public static final int l0 = -15;
+    public static final int m0 = -16;
+    public static final int n0 = -17;
+    public static final int o0 = -18;
+    public static final int p0 = -19;
+    public static final int q0 = -20;
+    public static final int r0 = -21;
+    public String H;
+    public int I;
+    public final uk2 J;
+    public TL_account.connectedBots K;
+    public TL_account.TL_connectedBot L;
+    public boolean M;
+    public TL_account.TL_businessBotRights N;
+    public boolean O;
+    public boolean P;
+    public TLRPC.User Q;
+    public final LongSparseArray R;
+    public int S;
+    public boolean T;
+    public boolean U;
+    public boolean V;
+    public boolean W;
+    public boolean X;
+    public y3b a;
+    public al2 b;
+    public ptc c;
+    public wca d;
+    public FrameLayout e;
+    public EditTextBoldCursor f;
+    public View h;
+    public b6 n;
+    public TextView r;
+    public ImageView s;
+    public s71 w;
+    public boolean x;
+    public boolean y;
 
-    public bl2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bl2() {
+        super(null);
+        this.I = 0;
+        this.J = new uk2(this, (byte) 4);
+        this.N = TL_account.TL_businessBotRights.makeDefault();
+        this.Q = null;
+        this.R = new LongSparseArray();
+        this.S = -4;
+        this.T = true;
+        this.U = false;
+        this.V = false;
     }
 
     @Override
-    public final void b(int i) {
+    public final View createView(Context context) {
+        int i;
         int i2;
-        v4b v4bVar;
-        np3 np3Var;
         int i3;
-        vp7 vp7Var;
-        long j;
-        a aVar;
-        a aVar2;
-        int i4;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                dl2 dl2Var = (dl2) obj;
-                if (i == -1) {
-                    if (dl2Var.onBackPressed(true)) {
-                        dl2Var.finishFragment();
-                        return;
-                    }
-                    return;
-                } else if (i == 1) {
-                    dl2Var.m0();
-                    return;
-                } else {
-                    return;
-                }
-            case 1:
-                if (i == -1) {
-                    ((js2) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 2:
-                if (i == -1) {
-                    ((qs2) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 3:
-                if (i == -1) {
-                    ((ct2) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 4:
-                qt2 qt2Var = ((kt2) obj).n;
-                if (i == -1) {
-                    if (qt2Var.G1) {
-                        qt2Var.dismiss();
-                        return;
-                    }
-                    qt2Var.t1.d.j3.O(false);
-                    qt2Var.m1.E(0);
-                    return;
-                } else if (i == 3) {
-                    qt2Var.l1.a(true, true);
-                    qt2Var.n0(false);
-                    qt2Var.L1 = null;
-                    qt2Var.z1.j3.O(true);
-                    qt2Var.x1.r.getText().clear();
-                    qt2Var.x1.r.requestFocus();
-                    cn.I3(qt2Var.x1.r);
-                    return;
-                } else {
-                    return;
-                }
-            case 5:
-                qt2 qt2Var2 = ((lt2) obj).r;
-                if (i == 2) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("community_id", qt2Var2.n1);
-                    qt2Var2.s1.presentFragment(new qs2(bundle));
-                    qt2Var2.dismiss();
-                    return;
-                } else if (i == 3) {
-                    qt2Var2.k1.a(true, true);
-                    qt2Var2.n0(false);
-                    TextUtils.isEmpty(qt2Var2.K1);
-                    qt2Var2.K1 = null;
-                    qt2Var2.y1.h(0L, qt2Var2.n1, 0L, 0L, null, false, null, true);
-                    qt2Var2.w1.r.getText().clear();
-                    qt2Var2.w1.r.requestFocus();
-                    cn.I3(qt2Var2.w1.r);
-                    return;
-                } else {
-                    return;
-                }
-            case 6:
-                qt2 qt2Var3 = ((kt2) obj).n;
-                if (i == -1) {
-                    qt2Var3.t1.d.j3.O(false);
-                    qt2Var3.m1.E(0);
-                    return;
-                }
-                return;
-            case 7:
-                ContactsActivity contactsActivity = (ContactsActivity) obj;
-                if (i == -1) {
-                    v4bVar = ((e) contactsActivity).simpleActionBar;
-                    if (v4bVar.M()) {
-                        contactsActivity.o0();
-                        return;
-                    } else {
-                        contactsActivity.finishFragment();
-                        return;
-                    }
-                } else if (i == 100) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, contactsActivity.getResourceProvider(), contactsActivity.getParentActivity());
-                    mv6 mv6Var = contactsActivity.d0;
-                    int m = mv6Var.m();
-                    ef efVar = alertDialog$Builder.a;
-                    if (m == 1) {
-                        efVar.V = xo6.M0(2131751473, null);
-                        efVar.X = xo6.M0(2131751474, null);
-                    } else {
-                        efVar.V = xo6.G(mv6Var.m(), "DeleteContactsTitle", new Object[0]);
-                        efVar.X = xo6.M0(2131751472, null);
-                    }
-                    alertDialog$Builder.j(xo6.M0(2131751521, null), new fz2(contactsActivity));
-                    alertDialog$Builder.g(xo6.M0(2131752532, null), new gs2((byte) 3));
-                    efVar.show();
-                    efVar.i();
-                    return;
-                } else if (i == 1) {
-                    yxa.H0 = !yxa.H0;
-                    SharedPreferences.Editor edit = pq7.f1().edit();
-                    edit.putBoolean("sortContactsByName", yxa.H0);
-                    edit.apply();
-                    contactsActivity.r = yxa.H0;
-                    c5b c5bVar = contactsActivity.n;
-                    if (c5bVar != null) {
-                        yj9 iconView = c5bVar.getIconView();
-                        if (contactsActivity.r) {
-                            i2 = 2131232117;
-                        } else {
-                            i2 = 2131232116;
-                        }
-                        cn.P3(iconView, i2);
-                    }
-                    ViewPropertyAnimator viewPropertyAnimator = contactsActivity.i0;
-                    if (viewPropertyAnimator != null) {
-                        viewPropertyAnimator.cancel();
-                    }
-                    contactsActivity.a.b();
-                    ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(0.0f).setDuration(120L).setInterpolator(m93.g).withEndAction(new dz2(contactsActivity, (byte) 1));
-                    contactsActivity.i0 = withEndAction;
-                    withEndAction.start();
-                    return;
-                } else {
-                    return;
-                }
-            case 8:
-                if (i == -1) {
-                    ((i33) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 9:
-                if (i == -1) {
-                    ((DataAutoDownloadActivity) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 10:
-                if (i == -1) {
-                    ((DataSettingsActivity) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 11:
-                if (i == -1) {
-                    ((fe3) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 12:
-                if (i == -1) {
-                    ((pm3) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 13:
-                gq3 gq3Var = (gq3) obj;
-                ArrayList arrayList = gq3Var.N2;
-                if ((i == 201 || i == 200 || i == 202 || i == 203) && (np3Var = gq3Var.G0) != null) {
-                    HashMap hashMap = np3Var.F0;
-                    gq3 gq3Var2 = np3Var.P0;
-                    if (i == 202) {
-                        if (gq3Var2 != null && gq3Var2.getParentActivity() != null) {
-                            ArrayList arrayList2 = new ArrayList(hashMap.values());
-                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(gq3Var2.getParentActivity());
-                            String G = xo6.G(hashMap.size(), "RemoveDocumentsTitle", new Object[0]);
-                            ef efVar2 = alertDialog$Builder2.a;
-                            efVar2.V = G;
-                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                            spannableStringBuilder.append((CharSequence) cn.W2(xo6.G(hashMap.size(), "RemoveDocumentsMessage", new Object[0]))).append((CharSequence) "\n\n").append((CharSequence) xo6.M0(2131745880, null));
-                            efVar2.X = spannableStringBuilder;
-                            alertDialog$Builder2.g(xo6.M0(2131752532, null), new ov9((byte) 27));
-                            alertDialog$Builder2.j(xo6.M0(2131751521, null), new l9a(np3Var, arrayList2, (byte) 3));
-                            TextView textView = (TextView) alertDialog$Builder2.o().d(-1);
-                            if (textView != null) {
-                                n9c.X(textView, l8c.k7, null);
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    } else if (i == 203) {
-                        if (np3Var.O()) {
-                            gq3Var2.showDialog(new z19((e) gq3Var2, 2, true));
-                            return;
-                        }
-                        return;
-                    } else if (i == 200) {
-                        if (hashMap.size() == 1) {
-                            np3Var.k((fi7) hashMap.values().iterator().next());
-                            return;
-                        }
-                        return;
-                    } else if (i == 201) {
-                        gq3 gq3Var3 = new gq3(rl4.k(3, "onlySelect", "dialogsType", true));
-                        gq3Var3.H2 = new jk9(np3Var, (byte) 27);
-                        gq3Var2.presentFragment(gq3Var3);
-                        return;
-                    } else {
-                        return;
-                    }
-                } else if (i == -1) {
-                    yo3 yo3Var = gq3Var.K3;
-                    if (yo3Var != null && yo3Var.c()) {
-                        aVar2 = ((e) gq3Var).actionBar;
-                        if (aVar2.D()) {
-                            np3 np3Var2 = gq3Var.G0;
-                            if (np3Var2 != null && np3Var2.getVisibility() == 0) {
-                                np3 np3Var3 = gq3Var.G0;
-                                if (np3Var3.E0) {
-                                    np3Var3.R(false);
-                                    return;
-                                }
-                            }
-                            gq3Var.H3(true);
-                            return;
-                        }
-                        gq3Var.K3.a();
-                        np3 np3Var4 = gq3Var.G0;
-                        if (np3Var4 != null) {
-                            np3Var4.S();
-                            return;
-                        }
-                        return;
-                    }
-                    up3 up3Var = gq3Var.D0;
-                    if (up3Var == null || !up3Var.n) {
-                        aVar = ((e) gq3Var).actionBar;
-                        if (aVar.D()) {
-                            np3 np3Var5 = gq3Var.G0;
-                            if (np3Var5 != null && np3Var5.getVisibility() == 0) {
-                                np3 np3Var6 = gq3Var.G0;
-                                if (np3Var6.E0) {
-                                    np3Var6.R(false);
-                                    return;
-                                }
-                            }
-                            gq3Var.H3(true);
-                            return;
-                        } else if (gq3Var.q2 || gq3Var.b3 != 0 || gq3Var.d3 != 0) {
-                            gq3Var.finishFragment();
-                            return;
-                        } else {
-                            return;
-                        }
-                    }
-                    up3Var.setIsEditing(false);
-                    gq3Var.l5(false);
-                    return;
-                } else if (i == 1) {
-                    if (gq3Var.getParentActivity() != null) {
-                        yxa.v = true;
-                        yxa.z();
-                        int[] iArr = new int[2];
-                        gq3Var.j0.getLocationInWindow(iArr);
-                        ((LaunchActivity) gq3Var.getParentActivity()).L0(false, true, (gq3Var.j0.getMeasuredWidth() / 2) + iArr[0], (gq3Var.j0.getMeasuredHeight() / 2) + iArr[1], new kg3(this, (byte) 10));
-                        gq3Var.getNotificationsController().Y();
-                        gq3Var.b3();
-                        return;
-                    }
-                    return;
-                } else if (i == 3) {
-                    gq3Var.s5(true, true, true, false);
-                    gq3Var.c0.b(true);
-                    return;
-                } else if (i == 11) {
-                    gq3Var.M4(gq3Var.I1);
-                    return;
-                } else if (i == 109) {
-                    zp4 zp4Var = new zp4(gq3Var, arrayList);
-                    zp4Var.s1 = new wq2(this, (byte) 28);
-                    gq3Var.showDialog(zp4Var);
-                    return;
-                } else if (i == 110) {
-                    vp7 vp7Var2 = (vp7) gq3Var.getMessagesController().U0().get(gq3Var.i0[0].h);
-                    ArrayList z0 = zp4.z0(gq3Var, vp7Var2, arrayList, false, false);
-                    if (vp7Var2 != null) {
-                        i3 = vp7Var2.i.size();
-                    } else {
-                        i3 = 0;
-                    }
-                    if (z0.size() + i3 > 100) {
-                        gq3Var.showDialog(el.K(gq3Var.getParentActivity(), xo6.M0(2131750733, null), xo6.M0(2131750734, null)).a);
-                        return;
-                    }
-                    if (!z0.isEmpty()) {
-                        ArrayList arrayList3 = vp7Var2.i;
-                        LongSparseIntArray longSparseIntArray = vp7Var2.j;
-                        arrayList3.addAll(z0);
-                        for (int i5 = 0; i5 < z0.size(); i5++) {
-                            Long l = (Long) z0.get(i5);
-                            vp7Var2.h.remove(l);
-                            longSparseIntArray.delete(l.longValue());
-                        }
-                        if (vp7Var2.c()) {
-                            vp7Var2.i.clear();
-                        }
-                        vp7Var = vp7Var2;
-                        go4.H0(vp7Var, vp7Var2.g, vp7Var2.b, vp7Var2.c, vp7Var2.n, vp7Var2.m, vp7Var2.h, vp7Var2.i, longSparseIntArray, false, false, true, false, false, gq3Var, null);
-                    } else {
-                        vp7Var = vp7Var2;
-                    }
-                    if (z0.size() == 1) {
-                        j = ((Long) z0.get(0)).longValue();
-                    } else {
-                        j = 0;
-                    }
-                    UndoView D3 = gq3Var.D3();
-                    if (D3 != null) {
-                        D3.k(j, 21, Integer.valueOf(z0.size()), vp7Var, null, null);
-                    }
-                    gq3Var.H3(false);
-                    return;
-                } else if (i == 100 || i == 101 || i == 102 || i == 103 || i == 104 || i == 105 || i == 106 || i == 107 || i == 108) {
-                    gq3Var.S4(gq3Var.N2, i, true, false, null);
-                    return;
-                } else {
-                    return;
-                }
-            case 14:
-                o14 o14Var = (o14) obj;
-                int i6 = o14Var.x;
-                ArrayList arrayList4 = o14Var.e;
-                int i7 = o14Var.y;
-                if (i == -1) {
-                    if (o14Var.H == null) {
-                        o14Var.j0();
-                        return;
-                    } else {
-                        o14Var.finishFragment();
-                        return;
-                    }
-                } else if (i == 1 && o14Var.getParentActivity() != null) {
-                    ArrayList arrayList5 = new ArrayList();
-                    for (int i8 = 0; i8 < arrayList4.size(); i8++) {
-                        arrayList5.add(dt7.a(((Long) arrayList4.get(i8)).longValue(), 0L));
-                    }
-                    et7 messagesStorage = o14Var.getMessagesStorage();
-                    messagesStorage.a.b(new pr7(messagesStorage, i7, arrayList5, (byte) 1));
-                    SharedPreferences.Editor edit2 = o14Var.getParentActivity().getSharedPreferences("shortcut_widget", 0).edit();
-                    String m2 = dg9.m(i7, "account");
-                    i4 = ((e) o14Var).currentAccount;
-                    edit2.putInt(m2, i4);
-                    edit2.putInt("type" + i7, i6);
-                    edit2.commit();
-                    AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(o14Var.getParentActivity());
-                    if (i6 == 0) {
-                        ChatsWidgetProvider.a(o14Var.getParentActivity(), appWidgetManager, i7);
-                    } else {
-                        ContactsWidgetProvider.a(o14Var.getParentActivity(), appWidgetManager, i7);
-                    }
-                    k14 k14Var = o14Var.H;
-                    if (k14Var != null) {
-                        k14Var.e();
-                        return;
-                    } else {
-                        o14Var.j0();
-                        return;
-                    }
-                } else {
-                    return;
-                }
-            case 15:
-                if (i == -1) {
-                    ((ia4) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 16:
-                dn4 dn4Var = (dn4) obj;
-                if (i == -1) {
-                    if (dn4Var.g0(true)) {
-                        dn4Var.finishFragment();
-                        return;
-                    }
-                    return;
-                } else if (i == 1) {
-                    dn4Var.o0();
-                    return;
-                } else {
-                    return;
-                }
-            case 17:
-                go4 go4Var = (go4) obj;
-                if (i == -1) {
-                    if (go4Var.r0(true)) {
-                        go4Var.finishFragment();
-                        return;
-                    }
-                    return;
-                } else if (i == 1) {
-                    go4Var.E0();
-                    return;
-                } else {
-                    return;
-                }
-            case 18:
-                if (i == -1) {
-                    ((FiltersSetupActivity) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 19:
-                i35 i35Var = (i35) obj;
-                if (i == -1) {
-                    Runnable runnable = i35Var.c0;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                } else if (i >= 10) {
-                    i35Var.f((q17) i35Var.m0.get(i - 10), false);
-                    return;
-                } else {
-                    return;
-                }
-            case 20:
-                if (i == -1) {
-                    ((g85) obj).dismiss();
-                    return;
-                }
-                return;
-            case 21:
-                if (i == -1) {
-                    ((c95) obj).dismiss();
-                    return;
-                }
-                return;
-            case 22:
-                if (i == -1) {
-                    ((hd5) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 23:
-                xh5 xh5Var = (xh5) obj;
-                if (i == -1) {
-                    if (xh5Var.onBackPressed(true)) {
-                        xh5Var.finishFragment();
-                        return;
-                    }
-                    return;
-                } else if (i == 1) {
-                    xh5Var.j0();
-                    return;
-                } else {
-                    return;
-                }
-            case 24:
-                ep5 ep5Var = (ep5) obj;
-                if (i == -1) {
-                    if (ep5Var.o0(true)) {
-                        ep5Var.finishFragment();
-                        return;
-                    }
-                    return;
-                } else if (i == 1) {
-                    ep5Var.A0();
-                    return;
-                } else {
-                    return;
-                }
-            case 25:
-                jp5 jp5Var = (jp5) obj;
-                if (i == -1) {
-                    jp5Var.finishFragment();
-                    return;
-                } else if (i == 1 && !jp5Var.O) {
-                    if (jp5Var.c.a.length() == 0) {
-                        Vibrator vibrator = (Vibrator) jp5Var.getParentActivity().getSystemService("vibrator");
-                        if (vibrator != null) {
-                            vibrator.vibrate(200L);
-                        }
-                        cn.D3(jp5Var.c);
-                        return;
-                    }
-                    jp5Var.O = true;
-                    cn.x1(jp5Var.c);
-                    jp5Var.c.setEnabled(false);
-                    y4b y4bVar = jp5Var.w;
-                    if (y4bVar != null) {
-                        y4bVar.b(true);
-                    }
-                    if (jp5Var.P.g()) {
-                        jp5Var.N = true;
-                        return;
-                    } else {
-                        jp5Var.X = jp5Var.getMessagesController().S(jp5Var.c.getText().toString(), jp5Var.M, null, jp5Var.R, jp5Var.U, jp5Var.W, jp5Var.V, jp5Var.Y, jp5Var);
-                        return;
-                    }
-                } else {
-                    return;
-                }
-            case 26:
-                if (i == -1) {
-                    ((op5) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 27:
-                if (i == -1) {
-                    ((yp5) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 28:
-                if (i == -1) {
-                    ((fr5) obj).finishFragment();
-                    return;
-                }
-                return;
-            default:
-                if (i == -1) {
-                    ((ly5) obj).finishFragment();
-                    return;
-                }
-                return;
+        TL_account.TL_businessBotRecipients tL_businessBotRecipients;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setTitle(uo6.M0(2131752726, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new zk2(this, (byte) 0));
+        this.a = this.simpleActionBar.E(1, uo6.M0(2131745508, null), null, null);
+        h0(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        new LinearLayout(getParentActivity()).setOrientation(0);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getParentActivity());
+        this.f = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        f8c.D(this.f, d7c.B6, null);
+        EditTextBoldCursor editTextBoldCursor2 = this.f;
+        int i4 = d7c.A6;
+        f8c.X(editTextBoldCursor2, i4, null);
+        this.f.setBackgroundDrawable(null);
+        this.f.setMaxLines(1);
+        this.f.setLines(1);
+        this.f.setPadding(0, 0, 0, 0);
+        this.f.setSingleLine(true);
+        EditTextBoldCursor editTextBoldCursor3 = this.f;
+        if (uo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        editTextBoldCursor3.setGravity(i | 48);
+        this.f.setInputType(180224);
+        this.f.setImeOptions(6);
+        this.f.setHint(uo6.M0(2131752759, null));
+        f8c.v(this.f, i4, null);
+        this.f.setCursorSize(cn.M(19.0f));
+        this.f.setCursorWidth(1.5f);
+        this.f.setOnEditorActionListener(new t6(this, (byte) 9));
+        this.f.addTextChangedListener(new d7(this, (byte) 13));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.e = frameLayout2;
+        frameLayout2.addView(this.f, eff.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
+        FrameLayout frameLayout3 = this.e;
+        int i5 = d7c.X5;
+        f8c.h(i5, getResourceProvider(), frameLayout3);
+        View view = new View(context);
+        this.h = view;
+        f8c.h(d7c.X6, getResourceProvider(), view);
+        FrameLayout frameLayout4 = this.e;
+        View view2 = this.h;
+        float f = 1.0f / cn.p;
+        boolean z = uo6.a0;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 21;
+        }
+        float f2 = i2;
+        if (z) {
+            i3 = 21;
+        } else {
+            i3 = 0;
+        }
+        frameLayout4.addView(view2, eff.d(-1, f, 87, f2, 0.0f, i3, 0.0f));
+        b6 b6Var = new b6(context, (byte) 6);
+        this.n = b6Var;
+        f8c.h(i5, getResourceProvider(), b6Var);
+        TextView textView = new TextView(context);
+        this.r = textView;
+        textView.setText(uo6.M0(2131752754, null));
+        this.r.setTextSize(1, 14.0f);
+        TextView textView2 = this.r;
+        int i6 = d7c.t6;
+        f8c.X(textView2, i6, getResourceProvider());
+        this.n.addView(this.r, eff.e(-2, -2, 17));
+        this.s = new ImageView(context);
+        al2 al2Var = new al2(getThemedColor(i6));
+        this.s.setScaleType(ImageView.ScaleType.CENTER);
+        this.s.setImageDrawable(al2Var);
+        this.b = al2Var;
+        this.n.addView(this.s, eff.e(-2, -2, 17));
+        this.s.setAlpha(0.0f);
+        this.s.setTranslationY(cn.M(8.0f));
+        wca wcaVar = new wca(true);
+        this.d = wcaVar;
+        wcaVar.a = new wvd(this, (byte) 21);
+        s71 s71Var = new s71(this, new uk2(this, (byte) 3));
+        this.w = s71Var;
+        TL_account.TL_connectedBot tL_connectedBot = this.L;
+        if (tL_connectedBot == null) {
+            tL_businessBotRecipients = null;
+        } else {
+            tL_businessBotRecipients = tL_connectedBot.recipients;
+        }
+        s71Var.i(tL_businessBotRecipients);
+        ptc ptcVar = new ptc(this, new nc2(this, (byte) 5), new xk2(this, (byte) 3), null);
+        this.c = ptcVar;
+        ptcVar.z1();
+        this.c.setSectionsDrawBackground(true);
+        ptc ptcVar2 = this.c;
+        ptcVar2.j3.r = false;
+        frameLayout.addView(ptcVar2, eff.c(-1.0f, -1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    public final void g0(int i, boolean z, final Runnable runnable) {
+        if (!this.O && i == k0 && z) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
+            String M0 = uo6.M0(2131752730, null);
+            ef efVar = alertDialog$Builder.a;
+            efVar.V = M0;
+            efVar.X = cn.W2(uo6.a0(null, null, 2131752731, lvc.p(this.Q)));
+            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+            alertDialog$Builder.j(uo6.M0(2131754237, null), new we(this) {
+                public final bl2 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void y(ef efVar2, int i2) {
+                    byte b = r3;
+                    Runnable runnable2 = runnable;
+                    bl2 bl2Var = this.b;
+                    switch (b) {
+                        case 0:
+                            bl2Var.O = true;
+                            runnable2.run();
+                            return;
+                        default:
+                            bl2Var.P = true;
+                            runnable2.run();
+                            return;
+                    }
+                }
+            });
+            alertDialog$Builder.c(-1);
+            alertDialog$Builder.o();
+        } else if (!this.P && z && (i == n0 || i == o0 || i == p0 || i == q0)) {
+            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
+            String M02 = uo6.M0(2131752730, null);
+            ef efVar2 = alertDialog$Builder2.a;
+            efVar2.V = M02;
+            efVar2.X = cn.W2(uo6.a0(null, null, 2131752744, lvc.p(this.Q)));
+            alertDialog$Builder2.g(uo6.M0(2131752532, null), null);
+            alertDialog$Builder2.j(uo6.M0(2131754237, null), new we(this) {
+                public final bl2 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void y(ef efVar22, int i2) {
+                    byte b = r3;
+                    Runnable runnable2 = runnable;
+                    bl2 bl2Var = this.b;
+                    switch (b) {
+                        case 0:
+                            bl2Var.O = true;
+                            runnable2.run();
+                            return;
+                        default:
+                            bl2Var.P = true;
+                            runnable2.run();
+                            return;
+                    }
+                }
+            });
+            alertDialog$Builder2.c(-1);
+            alertDialog$Builder2.o();
+        } else {
+            runnable.run();
+        }
+    }
+
+    @Override
+    public final un9 getListViewForSimpleGlass() {
+        return this.c;
+    }
+
+    public final void h0(boolean z) {
+        if (this.a == null) {
+            return;
+        }
+        this.a.a(i0(), z);
+    }
+
+    public final boolean i0() {
+        boolean z;
+        boolean z2;
+        long j;
+        s71 s71Var;
+        if (this.X) {
+            TLRPC.User user = this.Q;
+            if (user != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            TL_account.TL_connectedBot tL_connectedBot = this.L;
+            if (tL_connectedBot != null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z == z2) {
+                long j2 = 0;
+                if (user == null) {
+                    j = 0;
+                } else {
+                    j = user.id;
+                }
+                if (tL_connectedBot != null) {
+                    j2 = tL_connectedBot.bot_id;
+                }
+                if (j != j2 || (user != null && (!this.N.equals(tL_connectedBot.rights) || ((s71Var = this.w) != null && s71Var.g())))) {
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0(TLObject tLObject) {
+        cq7.w1(this.currentAccount).e4((TLRPC.Updates) tLObject, false);
+    }
+
+    public final void k0(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
+        e T;
+        if (tL_error != null) {
+            this.a.b(false);
+            b61.e0(tL_error);
+        } else if (tLObject instanceof TLRPC.TL_boolFalse) {
+            this.a.b(false);
+            bxb.v(null, 2131743328, b61.b0(this), null);
+        } else {
+            if (tLObject instanceof TLRPC.Updates) {
+                Utilities.d.b(new je2(this, tLObject, (byte) 18));
+            }
+            int i = iArr[0] + 1;
+            iArr[0] = i;
+            if (i == arrayList.size()) {
+                w61.a(this.currentAccount).b();
+                cq7 messagesController = getMessagesController();
+                messagesController.n1.clear();
+                messagesController.u1.clear();
+                finishFragment();
+                if (z && user != null) {
+                    e T2 = LaunchActivity.T();
+                    if (T2 != null) {
+                        b61.b0(T2).Q(2131623990, 36, uo6.a0(null, null, 2131752760, lvc.r(user))).j();
+                    }
+                } else if (user != null && (T = LaunchActivity.T()) != null) {
+                    b61.b0(T).Q(2131623990, 36, uo6.a0(null, null, 2131752727, lvc.r(user))).j();
+                }
+            }
+        }
+    }
+
+    public final void l0(yrc yrcVar, final View view) {
+        if (yrcVar.g && !this.w.h(yrcVar)) {
+            int i = yrcVar.d;
+            if (i == -1) {
+                s71 s71Var = this.w;
+                this.M = true;
+                s71Var.h = true;
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == Y) {
+                s71 s71Var2 = this.w;
+                this.M = false;
+                s71Var2.h = false;
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == Z) {
+                this.Q = null;
+                this.c.j3.O(true);
+                h0(true);
+            } else if (yrcVar.a == 13) {
+                TLRPC.User user = (TLRPC.User) this.R.get(yrcVar.y);
+                if (user != null) {
+                    if (!user.bot_business) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
+                        String M0 = uo6.M0(2131752752, null);
+                        ef efVar = alertDialog$Builder.a;
+                        efVar.V = M0;
+                        efVar.X = cn.W2(uo6.M0(2131752753, null));
+                        alertDialog$Builder.j(uo6.M0(2131747396, null), null);
+                        showDialog(efVar);
+                        return;
+                    }
+                    this.Q = user;
+                    cn.x1(this.f);
+                    this.c.j3.O(true);
+                    h0(true);
+                }
+            } else if (i == a0) {
+                boolean z = !this.T;
+                this.T = z;
+                ((z3c) view).setChecked(z);
+                this.c.j3.O(true);
+            } else if (i == b0) {
+                int i2 = -this.S;
+                this.S = i2;
+                cn.E3(i2, view, null);
+            } else if (i == c0) {
+                TL_account.TL_businessBotRights tL_businessBotRights = this.N;
+                boolean z2 = !tL_businessBotRights.reply;
+                tL_businessBotRights.reply = z2;
+                ((hl2) view).c(z2, true);
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == d0) {
+                TL_account.TL_businessBotRights tL_businessBotRights2 = this.N;
+                boolean z3 = !tL_businessBotRights2.read_messages;
+                tL_businessBotRights2.read_messages = z3;
+                ((hl2) view).c(z3, true);
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == e0) {
+                TL_account.TL_businessBotRights tL_businessBotRights3 = this.N;
+                boolean z4 = !tL_businessBotRights3.delete_sent_messages;
+                tL_businessBotRights3.delete_sent_messages = z4;
+                ((hl2) view).c(z4, true);
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == f0) {
+                TL_account.TL_businessBotRights tL_businessBotRights4 = this.N;
+                boolean z5 = !tL_businessBotRights4.delete_received_messages;
+                tL_businessBotRights4.delete_received_messages = z5;
+                ((hl2) view).c(z5, true);
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == g0) {
+                boolean z6 = !this.U;
+                this.U = z6;
+                ((z3c) view).setChecked(z6);
+                this.c.j3.O(true);
+            } else if (i == h0) {
+                TL_account.TL_businessBotRights tL_businessBotRights5 = this.N;
+                boolean z7 = !tL_businessBotRights5.edit_name;
+                tL_businessBotRights5.edit_name = z7;
+                ((hl2) view).c(z7, true);
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == i0) {
+                TL_account.TL_businessBotRights tL_businessBotRights6 = this.N;
+                boolean z8 = !tL_businessBotRights6.edit_bio;
+                tL_businessBotRights6.edit_bio = z8;
+                ((hl2) view).c(z8, true);
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == j0) {
+                TL_account.TL_businessBotRights tL_businessBotRights7 = this.N;
+                boolean z9 = !tL_businessBotRights7.edit_profile_photo;
+                tL_businessBotRights7.edit_profile_photo = z9;
+                ((hl2) view).c(z9, true);
+                this.c.j3.O(true);
+                h0(true);
+            } else if (i == k0) {
+                g0(i, !this.N.edit_username, new Runnable(this) {
+                    public final bl2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        View view2 = view;
+                        bl2 bl2Var = this.b;
+                        bl2Var.getClass();
+                        switch (b) {
+                            case 0:
+                                TL_account.TL_businessBotRights tL_businessBotRights8 = bl2Var.N;
+                                boolean z10 = !tL_businessBotRights8.view_gifts;
+                                tL_businessBotRights8.view_gifts = z10;
+                                ((hl2) view2).c(z10, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 1:
+                                TL_account.TL_businessBotRights tL_businessBotRights9 = bl2Var.N;
+                                boolean z11 = !tL_businessBotRights9.sell_gifts;
+                                tL_businessBotRights9.sell_gifts = z11;
+                                ((hl2) view2).c(z11, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 2:
+                                TL_account.TL_businessBotRights tL_businessBotRights10 = bl2Var.N;
+                                boolean z12 = !tL_businessBotRights10.change_gift_settings;
+                                tL_businessBotRights10.change_gift_settings = z12;
+                                ((hl2) view2).c(z12, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 3:
+                                TL_account.TL_businessBotRights tL_businessBotRights11 = bl2Var.N;
+                                boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
+                                tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
+                                ((hl2) view2).c(z13, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 4:
+                                TL_account.TL_businessBotRights tL_businessBotRights12 = bl2Var.N;
+                                boolean z14 = !tL_businessBotRights12.transfer_stars;
+                                tL_businessBotRights12.transfer_stars = z14;
+                                ((hl2) view2).c(z14, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            default:
+                                TL_account.TL_businessBotRights tL_businessBotRights13 = bl2Var.N;
+                                boolean z15 = !tL_businessBotRights13.edit_username;
+                                tL_businessBotRights13.edit_username = z15;
+                                ((hl2) view2).c(z15, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                        }
+                    }
+                });
+            } else if (i == l0) {
+                boolean z10 = !this.V;
+                this.V = z10;
+                ((z3c) view).setChecked(z10);
+                this.c.j3.O(true);
+            } else if (i == m0) {
+                g0(i, !this.N.view_gifts, new Runnable(this) {
+                    public final bl2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        View view2 = view;
+                        bl2 bl2Var = this.b;
+                        bl2Var.getClass();
+                        switch (b) {
+                            case 0:
+                                TL_account.TL_businessBotRights tL_businessBotRights8 = bl2Var.N;
+                                boolean z102 = !tL_businessBotRights8.view_gifts;
+                                tL_businessBotRights8.view_gifts = z102;
+                                ((hl2) view2).c(z102, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 1:
+                                TL_account.TL_businessBotRights tL_businessBotRights9 = bl2Var.N;
+                                boolean z11 = !tL_businessBotRights9.sell_gifts;
+                                tL_businessBotRights9.sell_gifts = z11;
+                                ((hl2) view2).c(z11, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 2:
+                                TL_account.TL_businessBotRights tL_businessBotRights10 = bl2Var.N;
+                                boolean z12 = !tL_businessBotRights10.change_gift_settings;
+                                tL_businessBotRights10.change_gift_settings = z12;
+                                ((hl2) view2).c(z12, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 3:
+                                TL_account.TL_businessBotRights tL_businessBotRights11 = bl2Var.N;
+                                boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
+                                tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
+                                ((hl2) view2).c(z13, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 4:
+                                TL_account.TL_businessBotRights tL_businessBotRights12 = bl2Var.N;
+                                boolean z14 = !tL_businessBotRights12.transfer_stars;
+                                tL_businessBotRights12.transfer_stars = z14;
+                                ((hl2) view2).c(z14, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            default:
+                                TL_account.TL_businessBotRights tL_businessBotRights13 = bl2Var.N;
+                                boolean z15 = !tL_businessBotRights13.edit_username;
+                                tL_businessBotRights13.edit_username = z15;
+                                ((hl2) view2).c(z15, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                        }
+                    }
+                });
+            } else if (i == n0) {
+                g0(i, !this.N.sell_gifts, new Runnable(this) {
+                    public final bl2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        View view2 = view;
+                        bl2 bl2Var = this.b;
+                        bl2Var.getClass();
+                        switch (b) {
+                            case 0:
+                                TL_account.TL_businessBotRights tL_businessBotRights8 = bl2Var.N;
+                                boolean z102 = !tL_businessBotRights8.view_gifts;
+                                tL_businessBotRights8.view_gifts = z102;
+                                ((hl2) view2).c(z102, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 1:
+                                TL_account.TL_businessBotRights tL_businessBotRights9 = bl2Var.N;
+                                boolean z11 = !tL_businessBotRights9.sell_gifts;
+                                tL_businessBotRights9.sell_gifts = z11;
+                                ((hl2) view2).c(z11, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 2:
+                                TL_account.TL_businessBotRights tL_businessBotRights10 = bl2Var.N;
+                                boolean z12 = !tL_businessBotRights10.change_gift_settings;
+                                tL_businessBotRights10.change_gift_settings = z12;
+                                ((hl2) view2).c(z12, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 3:
+                                TL_account.TL_businessBotRights tL_businessBotRights11 = bl2Var.N;
+                                boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
+                                tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
+                                ((hl2) view2).c(z13, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 4:
+                                TL_account.TL_businessBotRights tL_businessBotRights12 = bl2Var.N;
+                                boolean z14 = !tL_businessBotRights12.transfer_stars;
+                                tL_businessBotRights12.transfer_stars = z14;
+                                ((hl2) view2).c(z14, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            default:
+                                TL_account.TL_businessBotRights tL_businessBotRights13 = bl2Var.N;
+                                boolean z15 = !tL_businessBotRights13.edit_username;
+                                tL_businessBotRights13.edit_username = z15;
+                                ((hl2) view2).c(z15, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                        }
+                    }
+                });
+            } else if (i == o0) {
+                g0(i, !this.N.change_gift_settings, new Runnable(this) {
+                    public final bl2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        View view2 = view;
+                        bl2 bl2Var = this.b;
+                        bl2Var.getClass();
+                        switch (b) {
+                            case 0:
+                                TL_account.TL_businessBotRights tL_businessBotRights8 = bl2Var.N;
+                                boolean z102 = !tL_businessBotRights8.view_gifts;
+                                tL_businessBotRights8.view_gifts = z102;
+                                ((hl2) view2).c(z102, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 1:
+                                TL_account.TL_businessBotRights tL_businessBotRights9 = bl2Var.N;
+                                boolean z11 = !tL_businessBotRights9.sell_gifts;
+                                tL_businessBotRights9.sell_gifts = z11;
+                                ((hl2) view2).c(z11, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 2:
+                                TL_account.TL_businessBotRights tL_businessBotRights10 = bl2Var.N;
+                                boolean z12 = !tL_businessBotRights10.change_gift_settings;
+                                tL_businessBotRights10.change_gift_settings = z12;
+                                ((hl2) view2).c(z12, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 3:
+                                TL_account.TL_businessBotRights tL_businessBotRights11 = bl2Var.N;
+                                boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
+                                tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
+                                ((hl2) view2).c(z13, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 4:
+                                TL_account.TL_businessBotRights tL_businessBotRights12 = bl2Var.N;
+                                boolean z14 = !tL_businessBotRights12.transfer_stars;
+                                tL_businessBotRights12.transfer_stars = z14;
+                                ((hl2) view2).c(z14, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            default:
+                                TL_account.TL_businessBotRights tL_businessBotRights13 = bl2Var.N;
+                                boolean z15 = !tL_businessBotRights13.edit_username;
+                                tL_businessBotRights13.edit_username = z15;
+                                ((hl2) view2).c(z15, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                        }
+                    }
+                });
+            } else if (i == p0) {
+                g0(i, !this.N.transfer_and_upgrade_gifts, new Runnable(this) {
+                    public final bl2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        View view2 = view;
+                        bl2 bl2Var = this.b;
+                        bl2Var.getClass();
+                        switch (b) {
+                            case 0:
+                                TL_account.TL_businessBotRights tL_businessBotRights8 = bl2Var.N;
+                                boolean z102 = !tL_businessBotRights8.view_gifts;
+                                tL_businessBotRights8.view_gifts = z102;
+                                ((hl2) view2).c(z102, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 1:
+                                TL_account.TL_businessBotRights tL_businessBotRights9 = bl2Var.N;
+                                boolean z11 = !tL_businessBotRights9.sell_gifts;
+                                tL_businessBotRights9.sell_gifts = z11;
+                                ((hl2) view2).c(z11, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 2:
+                                TL_account.TL_businessBotRights tL_businessBotRights10 = bl2Var.N;
+                                boolean z12 = !tL_businessBotRights10.change_gift_settings;
+                                tL_businessBotRights10.change_gift_settings = z12;
+                                ((hl2) view2).c(z12, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 3:
+                                TL_account.TL_businessBotRights tL_businessBotRights11 = bl2Var.N;
+                                boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
+                                tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
+                                ((hl2) view2).c(z13, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 4:
+                                TL_account.TL_businessBotRights tL_businessBotRights12 = bl2Var.N;
+                                boolean z14 = !tL_businessBotRights12.transfer_stars;
+                                tL_businessBotRights12.transfer_stars = z14;
+                                ((hl2) view2).c(z14, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            default:
+                                TL_account.TL_businessBotRights tL_businessBotRights13 = bl2Var.N;
+                                boolean z15 = !tL_businessBotRights13.edit_username;
+                                tL_businessBotRights13.edit_username = z15;
+                                ((hl2) view2).c(z15, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                        }
+                    }
+                });
+            } else if (i == q0) {
+                g0(i, !this.N.transfer_stars, new Runnable(this) {
+                    public final bl2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        View view2 = view;
+                        bl2 bl2Var = this.b;
+                        bl2Var.getClass();
+                        switch (b) {
+                            case 0:
+                                TL_account.TL_businessBotRights tL_businessBotRights8 = bl2Var.N;
+                                boolean z102 = !tL_businessBotRights8.view_gifts;
+                                tL_businessBotRights8.view_gifts = z102;
+                                ((hl2) view2).c(z102, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 1:
+                                TL_account.TL_businessBotRights tL_businessBotRights9 = bl2Var.N;
+                                boolean z11 = !tL_businessBotRights9.sell_gifts;
+                                tL_businessBotRights9.sell_gifts = z11;
+                                ((hl2) view2).c(z11, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 2:
+                                TL_account.TL_businessBotRights tL_businessBotRights10 = bl2Var.N;
+                                boolean z12 = !tL_businessBotRights10.change_gift_settings;
+                                tL_businessBotRights10.change_gift_settings = z12;
+                                ((hl2) view2).c(z12, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 3:
+                                TL_account.TL_businessBotRights tL_businessBotRights11 = bl2Var.N;
+                                boolean z13 = !tL_businessBotRights11.transfer_and_upgrade_gifts;
+                                tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
+                                ((hl2) view2).c(z13, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            case 4:
+                                TL_account.TL_businessBotRights tL_businessBotRights12 = bl2Var.N;
+                                boolean z14 = !tL_businessBotRights12.transfer_stars;
+                                tL_businessBotRights12.transfer_stars = z14;
+                                ((hl2) view2).c(z14, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                            default:
+                                TL_account.TL_businessBotRights tL_businessBotRights13 = bl2Var.N;
+                                boolean z15 = !tL_businessBotRights13.edit_username;
+                                tL_businessBotRights13.edit_username = z15;
+                                ((hl2) view2).c(z15, true);
+                                bl2Var.c.j3.O(true);
+                                bl2Var.h0(true);
+                                return;
+                        }
+                    }
+                });
+            } else if (i == r0) {
+                g0(i, !this.N.manage_stories, new uk2(this, (byte) 0));
+            }
+        }
+    }
+
+    public final void m0() {
+        boolean z;
+        TLRPC.User user;
+        TL_account.TL_connectedBot tL_connectedBot;
+        if (!this.a.y.f) {
+            if (!i0()) {
+                finishFragment();
+            } else if (this.w.k(this.c)) {
+                TLRPC.User user2 = this.Q;
+                if (user2 != null && ((tL_connectedBot = this.L) == null || tL_connectedBot.bot_id != user2.id)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ArrayList arrayList = new ArrayList();
+                TL_account.TL_connectedBot tL_connectedBot2 = this.L;
+                if (tL_connectedBot2 != null && ((user = this.Q) == null || tL_connectedBot2.bot_id != user.id)) {
+                    TLMethod_account_updateConnectedBot tLMethod_account_updateConnectedBot = new TLMethod_account_updateConnectedBot();
+                    tLMethod_account_updateConnectedBot.deleted = true;
+                    tLMethod_account_updateConnectedBot.bot = getMessagesController().s1(this.L.bot_id);
+                    tLMethod_account_updateConnectedBot.recipients = new TL_account.TL_inputBusinessBotRecipients();
+                    arrayList.add(tLMethod_account_updateConnectedBot);
+                }
+                if (this.Q != null) {
+                    TLMethod_account_updateConnectedBot tLMethod_account_updateConnectedBot2 = new TLMethod_account_updateConnectedBot();
+                    tLMethod_account_updateConnectedBot2.deleted = false;
+                    tLMethod_account_updateConnectedBot2.rights = this.N;
+                    tLMethod_account_updateConnectedBot2.bot = getMessagesController().u1(this.Q);
+                    tLMethod_account_updateConnectedBot2.recipients = this.w.b();
+                    arrayList.add(tLMethod_account_updateConnectedBot2);
+                    TL_account.TL_connectedBot tL_connectedBot3 = this.L;
+                    if (tL_connectedBot3 != null) {
+                        tL_connectedBot3.bot_id = this.Q.id;
+                        tL_connectedBot3.recipients = this.w.c();
+                        this.L.rights = this.N;
+                    }
+                }
+                if (arrayList.isEmpty()) {
+                    finishFragment();
+                    return;
+                }
+                int[] iArr = {0};
+                for (int i = 0; i < arrayList.size(); i++) {
+                    getConnectionsManager().sendRequest((TLMethod) arrayList.get(i), new vk2(this, iArr, arrayList, z, user2, (byte) 0));
+                }
+            }
+        }
+    }
+
+    public final void n0() {
+        boolean z;
+        float f;
+        float f2;
+        boolean z2 = this.x;
+        boolean e = this.d.e();
+        boolean z3 = true;
+        LongSparseArray longSparseArray = this.R;
+        if (!e && !this.y && longSparseArray.size() <= 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z2 != z) {
+            if (!this.d.e() && !this.y && longSparseArray.size() <= 0) {
+                z3 = false;
+            }
+            this.x = z3;
+            ViewPropertyAnimator animate = this.r.animate();
+            float f3 = 1.0f;
+            float f4 = 0.0f;
+            if (z3) {
+                f = 0.0f;
+            } else {
+                f = 1.0f;
+            }
+            ViewPropertyAnimator alpha = animate.alpha(f);
+            if (z3) {
+                f2 = -cn.M(8.0f);
+            } else {
+                f2 = 0.0f;
+            }
+            ViewPropertyAnimator duration = alpha.translationY(f2).setDuration(320L);
+            k93 k93Var = k93.h;
+            duration.setInterpolator(k93Var).start();
+            ViewPropertyAnimator animate2 = this.s.animate();
+            if (!z3) {
+                f3 = 0.0f;
+            }
+            ViewPropertyAnimator alpha2 = animate2.alpha(f3);
+            if (!z3) {
+                f4 = cn.M(8.0f);
+            }
+            alpha2.translationY(f4).setDuration(320L).setInterpolator(k93Var).start();
+        }
+    }
+
+    @Override
+    public final boolean onBackPressed(boolean z) {
+        if (i0()) {
+            if (z) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+                String M0 = uo6.M0(2131743284, null);
+                ef efVar = alertDialog$Builder.a;
+                efVar.V = M0;
+                efVar.X = uo6.M0(2131752729, null);
+                alertDialog$Builder.j(uo6.M0(2131754169, null), new xk2(this, (byte) 0));
+                alertDialog$Builder.g(uo6.M0(2131747145, null), new xk2(this, (byte) 1));
+                showDialog(efVar);
+                return false;
+            }
+        } else if (this.Q != null || i0() || (this.d.d.isEmpty() && this.d.e.isEmpty())) {
+            return super.onBackPressed(z);
+        } else {
+            if (z) {
+                AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
+                String M02 = uo6.M0(2131752755, null);
+                ef efVar2 = alertDialog$Builder2.a;
+                efVar2.V = M02;
+                efVar2.X = uo6.M0(2131752756, null);
+                alertDialog$Builder2.j(uo6.M0(2131752757, null), new xk2(this, (byte) 2));
+                alertDialog$Builder2.g(uo6.M0(2131752532, null), null);
+                showDialog(efVar2);
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        if (!this.W && !this.X) {
+            this.W = true;
+            w61.a(this.currentAccount).c(new fj2(this, (byte) 24));
+        }
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            al2 al2Var = this.b;
+            if (al2Var != null) {
+                al2Var.b(getThemedColor(d7c.t6));
+                ImageView imageView = this.s;
+                if (imageView != null) {
+                    imageView.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+        try {
+            super.onThemeColorsChanged();
+        } catch (Exception e2) {
+            rk4.g(e2, true);
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

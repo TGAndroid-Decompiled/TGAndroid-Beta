@@ -1,110 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.FloatBuffer;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class zx5 {
-    public static final String[] e0 = {"models/star.binobj"};
-    public static final String[] f0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/coin_logo.binobj", "models/coin_stars.binobj"};
-    public static final String[] g0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/deal_logo.binobj", "models/coin_stars.binobj"};
-    public int E;
-    public int F;
-    public boolean J;
-    public final int K;
-    public final int L;
-    public final int M;
-    public final int N;
-    public final int O;
-    public final int P;
-    public final int Q;
-    public final int R;
-    public final int S;
-    public final int T;
-    public final int U;
-    public final int V;
-    public final int W;
-    public final int X;
-    public final Bitmap Y;
-    public Bitmap Z;
-    public fs3 a;
-    public final int a0;
-    public float b;
-    public final byte b0;
-    public float c;
-    public final int[] c0;
-    public float d;
+import j$.util.Objects;
+public final class zx5 implements at7 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final boolean e;
     public final int f;
-    public final int g;
-    public final int h;
-    public final FloatBuffer[] i;
-    public final FloatBuffer[] j;
-    public final FloatBuffer[] k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final int o;
-    public final int p;
-    public final int q;
-    public final int r;
-    public final int s;
-    public final int t;
-    public final int u;
-    public final int v;
-    public final int w;
-    public float x;
-    public final int[] y;
-    public float e = 1.0f;
-    public float z = 0.0f;
-    public float A = 1.0f;
-    public float B = 2.0f;
-    public float C = 0.13f;
-    public final float D = 1.0f;
-    public final float G = 0.2f;
-    public final int H = -1;
-    public final int I = -1;
-    public float d0 = 0.0f;
 
-    public zx5(android.content.Context r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zx5.<init>(android.content.Context, int):void");
+    public zx5(int i, String str, String str2, String str3, boolean z, int i2) {
+        boolean z2;
+        if (i2 != -1 && i2 <= 0) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        tjf.f(z2);
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = z;
+        this.f = i2;
     }
 
-    public static String a(Context context, String str) {
-        StringBuilder sb = new StringBuilder();
-        try {
-            InputStream open = context.getAssets().open(str);
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open, StandardCharsets.UTF_8));
-            while (true) {
-                String readLine = bufferedReader.readLine();
-                if (readLine == null) {
-                    break;
-                }
-                sb.append(readLine);
-                sb.append("\n");
+    public static defpackage.zx5 d(java.util.Map r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zx5.d(java.util.Map):zx5");
+    }
+
+    @Override
+    public final gx4 a() {
+        return null;
+    }
+
+    @Override
+    public final void b(j67 j67Var) {
+        String str = this.c;
+        if (str != null) {
+            j67Var.H = str;
+        }
+        String str2 = this.b;
+        if (str2 != null) {
+            j67Var.F = str2;
+        }
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && zx5.class == obj.getClass()) {
+            zx5 zx5Var = (zx5) obj;
+            if (this.a == zx5Var.a && Objects.equals(this.b, zx5Var.b) && Objects.equals(this.c, zx5Var.c) && Objects.equals(this.d, zx5Var.d) && this.e == zx5Var.e && this.f == zx5Var.f) {
+                return true;
             }
-            bufferedReader.close();
-            open.close();
-        } catch (IOException e) {
-            e.printStackTrace();
         }
-        return sb.toString();
+        return false;
     }
 
-    public static String b(String str) {
-        Matcher matcher = Pattern.compile("RGB#([0-9a-fA-F]{6})").matcher(str);
-        StringBuffer stringBuffer = new StringBuffer();
-        while (matcher.find()) {
-            String group = matcher.group(1);
-            matcher.appendReplacement(stringBuffer, String.format(Locale.US, "vec3(%.3f, %.3f, %.3f)", Double.valueOf(Integer.parseInt(group.substring(0, 2), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(2, 4), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(4, 6), 16) / 255.0d)));
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3 = (527 + this.a) * 31;
+        int i4 = 0;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
-        matcher.appendTail(stringBuffer);
-        return stringBuffer.toString();
+        int i5 = (i3 + i) * 31;
+        String str2 = this.c;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i6 = (i5 + i2) * 31;
+        String str3 = this.d;
+        if (str3 != null) {
+            i4 = str3.hashCode();
+        }
+        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+    }
+
+    public final String toString() {
+        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
     }
 }

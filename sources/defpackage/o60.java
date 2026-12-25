@@ -2,7 +2,7 @@ package defpackage;
 public interface o60 {
     void C();
 
-    void Q(sye syeVar);
+    void Q(jxe jxeVar);
 
     void Y();
 
@@ -10,9 +10,9 @@ public interface o60 {
 
     void d0();
 
-    void h(int i);
+    void g0(jxe jxeVar);
 
-    void h0(sye syeVar);
+    void h(int i);
 
     void j(boolean z);
 
@@ -20,7 +20,7 @@ public interface o60 {
 
     void s0();
 
-    void w0(long j, int i, long j2);
+    void v0(long j, int i, long j2);
 
     void z();
 }

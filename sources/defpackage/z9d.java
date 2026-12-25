@@ -1,26 +1,32 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class z9d {
-    public float a;
-    public float b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class z9d extends AnimatorListenerAdapter {
+    public final dg2 a;
+    public final sg7 b;
+    public final aad c;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = y9d.a[scalingType.ordinal()];
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    return 0.5625f;
-                }
-                qf8.d();
-                return 0.0f;
-            }
-            return 0.0f;
-        }
-        return 1.0f;
+    public z9d(aad aadVar, dg2 dg2Var, sg7 sg7Var) {
+        this.c = aadVar;
+        this.a = dg2Var;
+        this.b = sg7Var;
     }
 
-    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z9d.b(boolean, int, int, int, int):android.graphics.Point");
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.a.setEnterTransitionInProgress(false);
+        sg7 sg7Var = this.b;
+        ArrayList arrayList = sg7Var.a;
+        aad aadVar = this.c;
+        arrayList.remove(aadVar);
+        sg7Var.a();
+        sg7Var.c.invalidate();
+        ChatActivityEnterView.RecordCircle recordCircle = aadVar.g;
+        if (recordCircle != null) {
+            recordCircle.R = false;
+        }
     }
 }

@@ -1,17 +1,22 @@
 package defpackage;
+public final class ecb {
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final kcb g;
+    public final v79 h;
 
-import android.view.View;
-public final class ecb implements View.OnClickListener {
-    public final byte a;
-    public final meb b;
-
-    public ecb(meb mebVar, byte b) {
-        this.a = b;
-        this.b = mebVar;
-    }
-
-    @Override
-    public final void onClick(android.view.View r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ecb.onClick(android.view.View):void");
+    public ecb(int i, float f, float f2, int i2, int i3, float f3, kcb kcbVar, v79 v79Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = kcbVar;
+        this.h = v79Var;
     }
 }

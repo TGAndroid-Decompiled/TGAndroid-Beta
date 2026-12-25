@@ -1,3 +1,3 @@
 package defpackage;
-public final class due extends xff {
+public interface due extends hue {
 }

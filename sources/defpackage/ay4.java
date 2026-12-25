@@ -1,11 +1,6 @@
 package defpackage;
-public final class ay4 {
-    public float[] a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public byte e;
-    public int[] f;
-    public float[] g;
-    public float[] h;
+public final class ay4 implements hg6 {
+    @Override
+    public final void b(kg6 kg6Var, ag6 ag6Var) {
+    }
 }

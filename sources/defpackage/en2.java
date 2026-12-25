@@ -1,62 +1,21 @@
 package defpackage;
 
-import java.io.FilterInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-public final class en2 extends FilterInputStream {
-    public int a;
-    public int b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class en2 extends c4 {
+    public static final Parcelable.Creator<en2> CREATOR = new e61((byte) 6);
+    public final boolean a;
 
-    public en2(InputStream inputStream) {
-        super(inputStream);
-        this.a = -1;
-        this.b = -1;
+    public en2(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final boolean markSupported() {
-        return false;
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        if (i >= 0 && i2 >= 0 && i2 <= bArr.length - i) {
-            if (i2 == 0) {
-                return 0;
-            }
-            int read = read();
-            if (read == -1) {
-                return -1;
-            }
-            bArr[i] = (byte) read;
-            int i3 = 1;
-            while (i3 < i2) {
-                try {
-                    int read2 = read();
-                    if (read2 == -1) {
-                        break;
-                    }
-                    bArr[i + i3] = (byte) read2;
-                    i3++;
-                } catch (IOException unused) {
-                }
-            }
-            return i3;
-        }
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int read() {
-        int read = super.read();
-        if (read == 3 && this.a == 0 && this.b == 0) {
-            this.a = -1;
-            this.b = -1;
-            read = super.read();
-        }
-        this.a = this.b;
-        this.b = read;
-        return read;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        nlf.s(parcel, r);
     }
 }

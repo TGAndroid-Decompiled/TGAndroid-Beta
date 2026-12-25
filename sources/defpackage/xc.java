@@ -37,7 +37,7 @@ public final class xc extends ViewGroup {
         int M2 = cn.M(6.83f);
         int i6 = i4 - i2;
         int i7 = i3 - i;
-        boolean z2 = xo6.a0;
+        boolean z2 = uo6.a0;
         TextView textView = this.a;
         int measuredWidth = textView.getMeasuredWidth();
         if (z2) {

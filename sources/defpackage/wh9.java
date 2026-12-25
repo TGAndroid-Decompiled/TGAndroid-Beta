@@ -1,32 +1,62 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-public final class wh9 implements SensorEventListener {
-    public final bi9 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+public final class wh9 extends TextView {
+    public final byte a;
 
-    public wh9(bi9 bi9Var) {
-        this.a = bi9Var;
+    public wh9(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float[] fArr = sensorEvent.values;
-        float f = fArr[0];
-        bi9 bi9Var = this.a;
-        bi9Var.L6 = f;
-        float f2 = fArr[1];
-        bi9Var.M6 = f2;
-        float f3 = fArr[2];
-        if (!bi9Var.P6) {
-            bi9Var.N6 = f;
-            bi9Var.O6 = f2;
-            bi9Var.P6 = true;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                if (getPaddingLeft() > 0) {
+                    canvas.drawCircle((getPaddingLeft() - cn.M(2.5f)) / 2.0f, cn.M(10.0f), cn.M(2.5f), getPaint());
+                }
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(cn.M(26.0f)), 1073741824));
+                return;
+            case 2:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+                return;
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 2:
+                super.setText(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 3:
+            default:
+                super.setText(charSequence, bufferType);
+                return;
+            case 4:
+                super.setText(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+        }
     }
 }

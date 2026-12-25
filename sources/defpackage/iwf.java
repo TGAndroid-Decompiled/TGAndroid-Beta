@@ -1,57 +1,24 @@
 package defpackage;
-public abstract class iwf {
-    public static String a(pne pneVar) {
-        StringBuilder sb = new StringBuilder(pneVar.h());
-        for (int i = 0; i < pneVar.h(); i++) {
-            byte c = pneVar.c(i);
-            if (c != 34) {
-                if (c != 39) {
-                    if (c != 92) {
-                        switch (c) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (c >= 32 && c <= 126) {
-                                    sb.append((char) c);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((c >>> 6) & 3) + 48));
-                                    sb.append((char) (((c >>> 3) & 7) + 48));
-                                    sb.append((char) ((c & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+public final class iwf implements r98 {
+    public final byte a;
+    public final ng4[] b;
+
+    public iwf(ng4[] ng4VarArr, byte b) {
+        this.a = b;
+        this.b = ng4VarArr;
+    }
+
+    @Override
+    public final ng4[] a() {
+        byte b = this.a;
+        ng4[] ng4VarArr = this.b;
+        switch (b) {
+            case 0:
+                ng4[] ng4VarArr2 = s98.a;
+                return ng4VarArr;
+            default:
+                ng4[] ng4VarArr3 = s98.a;
+                return ng4VarArr;
         }
-        return sb.toString();
     }
 }

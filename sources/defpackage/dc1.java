@@ -1,36 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
-public final class dc1 extends TextView {
-    public final Paint a;
-    public final h8c b;
+import org.telegram.tgnet.TLRPC;
+public final class dc1 extends jwa {
+    public final h01 T2;
 
-    public dc1(Context context, h8c h8cVar) {
-        super(context);
-        this.b = h8cVar;
-        this.a = new Paint(1);
+    public dc1(Context context, String str, String str2, z6c z6cVar, h01 h01Var) {
+        super(context, null, str, false, str2, false, z6cVar);
+        this.T2 = h01Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int q1 = l8c.q1(0.8f, l8c.u0(l8c.t6, this.b));
-        Paint paint = this.a;
-        paint.setColor(q1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
+    public final void H0(jv6 jv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int m;
+        String a0;
+        if (!z) {
+            return;
         }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - cn.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + cn.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+        if (jv6Var != null && jv6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) jv6Var.n(0)).id;
+            if (j != 0 && j != yuc.h(this.a).e()) {
+                a0 = uo6.a0(null, null, 2131748826, cq7.w1(this.a).E1(j, true));
+            } else {
+                a0 = uo6.M0(2131748827, null);
+            }
+        } else {
+            if (jv6Var == null) {
+                m = 1;
+            } else {
+                m = jv6Var.m();
+            }
+            a0 = uo6.a0(null, null, 2131748829, uo6.G(m, "Chats", new Object[0]));
+        }
+        u51 Q = new b61(this.T2.H, this.K0).Q(2131624029, 36, cn.W2(a0));
+        Q.s = false;
+        Q.j();
     }
 }

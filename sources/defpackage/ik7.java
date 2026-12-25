@@ -1,87 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ik7 implements RequestDelegate {
+public final class ik7 implements Runnable {
     public final byte a;
-    public final qk7 b;
+    public final cq7 b;
+    public final TLRPC.User c;
 
-    public ik7(qk7 qk7Var, byte b) {
+    public ik7(cq7 cq7Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = qk7Var;
+        this.b = cq7Var;
+        this.c = user;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final qk7 qk7Var = this.b;
+        TLRPC.User user = this.c;
+        cq7 cq7Var = this.b;
         switch (b) {
             case 0:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        qk7 qk7Var2 = qk7Var;
-                        switch (b2) {
-                            case 0:
-                                qk7Var2.n0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                qk7Var2.l0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                qk7Var2.m0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                cq7Var.k3(user, cq7Var.p1, true, null);
                 return;
             case 1:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        qk7 qk7Var2 = qk7Var;
-                        switch (b2) {
-                            case 0:
-                                qk7Var2.n0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                qk7Var2.l0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                qk7Var2.m0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                cq7Var.m1.remove(Long.valueOf(user.id));
                 return;
             default:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        qk7 qk7Var2 = qk7Var;
-                        switch (b2) {
-                            case 0:
-                                qk7Var2.n0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                qk7Var2.l0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                qk7Var2.m0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                cq7Var.getContactsController().a(user);
                 return;
         }
     }

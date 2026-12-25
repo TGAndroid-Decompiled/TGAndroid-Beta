@@ -1,54 +1,147 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class pl9 extends fp9 {
-    public final byte a;
-    public final bm9 b;
+import android.text.TextUtils;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class pl9 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public long g;
+    public long h;
 
-    public pl9(bm9 bm9Var, byte b) {
-        this.a = b;
-        this.b = bm9Var;
+    public static pl9 b(String str) {
+        if (str == null) {
+            str = "";
+        }
+        ?? obj = new Object();
+        if (str.startsWith("animated_")) {
+            try {
+                long parseLong = Long.parseLong(str.substring(9));
+                obj.g = parseLong;
+                obj.h = parseLong;
+                return obj;
+            } catch (Exception unused) {
+                obj.f = str;
+                obj.h = str.hashCode();
+                return obj;
+            }
+        }
+        obj.f = str;
+        obj.h = str.hashCode();
+        return obj;
     }
 
-    @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, sp9 sp9Var) {
-        byte b = this.a;
-        bm9 bm9Var = this.b;
-        switch (b) {
-            case 0:
-                super.d(rect, view, recyclerView, sp9Var);
-                if (!bm9Var.n()) {
-                    int U = RecyclerView.U(view);
-                    if (U == 0) {
-                        rect.left = cn.M(6.0f);
-                    }
-                    rect.right = cn.M(4.0f);
-                    if (U == bm9Var.e0.b() - 1) {
-                        if ((!bm9Var.b0.isEmpty() && !pq7.v1(bm9Var.N).R3()) || bm9Var.n()) {
-                            rect.right = cn.M(2.0f);
-                            return;
-                        } else {
-                            rect.right = cn.M(6.0f);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                rect.left = 0;
-                rect.right = 0;
-                return;
-            default:
-                int U2 = RecyclerView.U(view);
-                if (U2 == 0) {
-                    rect.left = cn.M(8.0f);
-                }
-                if (U2 == bm9Var.e0.b() - 1) {
-                    rect.right = cn.M(8.0f);
-                    return;
-                }
-                return;
+    public static pl9 c(TLRPC.TL_availableReaction tL_availableReaction) {
+        ?? obj = new Object();
+        String str = tL_availableReaction.reaction;
+        obj.f = str;
+        obj.h = str.hashCode();
+        return obj;
+    }
+
+    public static pl9 d(TLRPC.Reaction reaction) {
+        ?? obj = new Object();
+        if (reaction instanceof TLRPC.TL_reactionPaid) {
+            obj.a = true;
+            return obj;
+        } else if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            String str = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
+            obj.f = str;
+            obj.h = str.hashCode();
+            return obj;
+        } else {
+            if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+                long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
+                obj.g = j;
+                obj.h = j;
+            }
+            return obj;
         }
+    }
+
+    public static pl9 e(TLRPC.TL_availableEffect tL_availableEffect) {
+        ?? obj = new Object();
+        boolean z = true;
+        obj.b = true;
+        long j = tL_availableEffect.id;
+        obj.c = j;
+        if (tL_availableEffect.effect_animation_id != 0) {
+            z = false;
+        }
+        obj.e = z;
+        obj.g = tL_availableEffect.effect_sticker_id;
+        obj.h = j;
+        obj.d = tL_availableEffect.premium_required;
+        obj.f = tL_availableEffect.emoticon;
+        return obj;
+    }
+
+    public final pl9 a() {
+        String W;
+        long j = this.g;
+        if (j != 0 && (W = qh7.W(rn.e(yuc.w0, j), null, null)) != null) {
+            return b(W);
+        }
+        return this;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && pl9.class == obj.getClass()) {
+            pl9 pl9Var = (pl9) obj;
+            if (this.g == pl9Var.g && Objects.equals(this.f, pl9Var.f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f(TLRPC.Reaction reaction) {
+        if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            return TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f);
+        }
+        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || ((TLRPC.TL_reactionCustomEmoji) reaction).document_id != this.g) {
+            return false;
+        }
+        return true;
+    }
+
+    public final TLRPC.Reaction g() {
+        if (this.a) {
+            return new TLRPC.TL_reactionPaid();
+        }
+        if (this.f != null) {
+            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+            tL_reactionEmoji.emoticon = this.f;
+            return tL_reactionEmoji;
+        }
+        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
+        tL_reactionCustomEmoji.document_id = this.g;
+        return tL_reactionCustomEmoji;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.f, Long.valueOf(this.g));
+    }
+
+    public final String toString() {
+        TLRPC.Document e;
+        if (!TextUtils.isEmpty(this.f)) {
+            return this.f;
+        }
+        long j = this.g;
+        if (j != 0 && (e = rn.e(yuc.w0, j)) != null) {
+            return qh7.W(e, null, null);
+        }
+        StringBuilder sb = new StringBuilder("VisibleReaction{");
+        sb.append(this.g);
+        sb.append(", ");
+        return y50.k(sb, this.f, "}");
     }
 }

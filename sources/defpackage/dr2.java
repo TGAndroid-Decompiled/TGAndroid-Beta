@@ -1,100 +1,166 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
 import android.view.View;
-public final class dr2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public float c;
-    public final mr2 d;
+public final class dr2 extends g4d {
+    public final byte a;
+    public final Object b;
 
-    public dr2(mr2 mr2Var, Context context) {
-        super(context);
-        this.d = mr2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(cn.M(3.0f));
-    }
-
-    public final void a() {
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.o1}, (float[]) null, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(float f) {
-        float M = cn.M(6.0f);
-        float a = qhf.a(((f - M) + (cn.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        this.c = a;
-        mr2 mr2Var = this.d;
-        mr2Var.A0(or2.p(mr2Var.o1, (int) (a * 255.0f)), 1);
-        invalidate();
+    public dr2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = cn.M(6.0f);
-        RectF rectF = cn.P;
-        float f = height - M;
-        float f2 = height + M;
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.save();
-        mr2 mr2Var = this.d;
-        path = mr2Var.n1;
-        path.rewind();
-        path2 = mr2Var.n1;
-        path2.addRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), Path.Direction.CW);
-        path3 = mr2Var.n1;
-        canvas.clipPath(path3);
-        xb8.H1(canvas, rectF, cn.M(6.0f));
-        canvas.restore();
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), this.a);
-        float M2 = cn.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        xb8.I1(max, height, strokeWidth, or2.p(mr2Var.o1, (int) (this.c * 255.0f)), canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 3) {
-                        getParent().requestDisallowInterceptTouchEvent(false);
-                    }
+    public final void b(View view, int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                ((mt2) view).getClass();
+                return;
+            case 2:
+                ae3 ae3Var = (ae3) view;
+                ae3Var.j3 = i;
+                ae3Var.q3.clear();
+                if (ae3Var.I1(6) + ae3Var.K1(6) <= 0) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-            } else {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            }
-            return true;
+                ae3Var.x3 = z;
+                ae3Var.L1();
+                ae3Var.M1(false);
+                ae3Var.B0(0);
+                return;
+            case 3:
+            default:
+                return;
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
+    }
+
+    @Override
+    public final View d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                gl2 gl2Var = (gl2) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return (gr2) gl2Var.b;
+                    }
+                    return (jr2) gl2Var.d;
+                }
+                return (fr2) gl2Var.c;
+            case 1:
+                ot2 ot2Var = (ot2) obj;
+                if (i == 2) {
+                    return ot2Var.v1;
+                }
+                if (i == 0) {
+                    return ot2Var.t1;
+                }
+                return ot2Var.u1;
+            case 2:
+                de3 de3Var = (de3) obj;
+                ae3 ae3Var = new ae3(de3Var, de3Var.getParentActivity());
+                de3Var.e.add(ae3Var);
+                return ae3Var;
+            case 3:
+                return (View) ((jy7) obj).l1.get(i);
+            default:
+                ck8 ck8Var = (ck8) obj;
+                if (i == 1) {
+                    return ck8Var.h;
+                }
+                if (i == 0) {
+                    return ck8Var.n;
+                }
+                return null;
+        }
+    }
+
+    @Override
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                if (!((ot2) obj).G1) {
+                    return 3;
+                }
+                return 1;
+            case 2:
+                return 4;
+            case 3:
+                return ((jy7) obj).l1.size();
+            default:
+                return 2;
+        }
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        switch (this.a) {
+            case 0:
+                if (i != 1) {
+                    if (i != 2) {
+                        return uo6.M0(2131747234, null).toUpperCase();
+                    }
+                    return uo6.M0(2131747233, null).toUpperCase();
+                }
+                return uo6.M0(2131747228, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                if (i != 0) {
+                    if (i != 1) {
+                        if (i != 2) {
+                            if (i != 3) {
+                                return "";
+                            }
+                            return uo6.M0(2131747929, null);
+                        }
+                        return uo6.M0(2131747927, null);
+                    }
+                    return uo6.M0(2131747930, null);
+                }
+                return uo6.M0(2131747931, null);
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((ot2) this.b).G1 || i == 2) {
+                    return 2;
+                }
+                if (i == 0) {
+                    return 0;
+                }
+                return 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
+        }
+    }
+
+    private final void i(View view, int i, int i2) {
+    }
+
+    private final void j(View view, int i, int i2) {
+    }
+
+    private final void k(View view, int i, int i2) {
     }
 }

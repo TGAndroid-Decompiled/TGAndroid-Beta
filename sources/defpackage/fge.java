@@ -1,16 +1,17 @@
 package defpackage;
-public final class fge extends xrd {
-    public dj0 b;
-    public final int c;
+public final class fge implements k68 {
+    public static final fge a = new Object();
 
-    public fge(dj0 dj0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = dj0Var;
-        this.c = i;
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fge.d(int, android.os.Parcel, android.os.Parcel):boolean");
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

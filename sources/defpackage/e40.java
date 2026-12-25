@@ -37,11 +37,11 @@ public final class e40 implements Runnable {
                 }
             default:
                 a50 a50Var2 = f40Var.L;
-                m2d m2dVar = MediaController.x().m0;
-                if (m2dVar == null) {
+                a1d a1dVar = MediaController.x().m0;
+                if (a1dVar == null) {
                     U = 0;
                 } else {
-                    U = m2dVar.U();
+                    U = a1dVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
                     float f2 = a50Var2.A2;
@@ -63,18 +63,18 @@ public final class e40 implements Runnable {
                         f3 = 0.0f;
                     }
                     a50Var2.A2 = f3;
-                    fi7 fi7Var = MediaController.x().y0;
-                    if (fi7Var != null && fi7Var.U3()) {
-                        a50Var2.S0(fi7Var, false);
+                    qh7 qh7Var = MediaController.x().y0;
+                    if (qh7Var != null && qh7Var.U3()) {
+                        a50Var2.S0(qh7Var, false);
                     }
                     if (a50Var2.z2 == -1 && f40Var.w > 0) {
                         if (j3 > 200 || a50Var2.A2 == 0.0f) {
                             f40Var.y = currentTimeMillis;
                             if (a50Var2.A2 == 0.0f) {
                                 MediaController.x().f0(MediaController.x().y0, 0.0f);
-                                m2d m2dVar2 = MediaController.x().m0;
-                                if (m2dVar2 != null) {
-                                    m2dVar2.f0();
+                                a1d a1dVar2 = MediaController.x().m0;
+                                if (a1dVar2 != null) {
+                                    a1dVar2.f0();
                                 }
                             } else {
                                 MediaController.x().f0(MediaController.x().y0, f3);

@@ -1,19 +1,18 @@
 package defpackage;
+public final class tra extends w13 {
+    public Object a;
+    public final ura b;
+    public int c;
 
-import android.view.View;
-public final class tra implements View.OnClickListener {
-    public final bsa a;
-
-    public tra(bsa bsaVar) {
-        this.a = bsaVar;
+    public tra(ura uraVar, w13 w13Var) {
+        super(w13Var);
+        this.b = uraVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        yj9 yj9Var = this.a.m1;
-        if (!yj9Var.b() && yj9Var.getAnimatedDrawable() != null) {
-            yj9Var.getAnimatedDrawable().I(40);
-            yj9Var.d();
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.a(this);
     }
 }

@@ -33,7 +33,7 @@ public final class ti0 implements Runnable {
             case 1:
                 float f = ChatActivityEnterView.s9;
                 if (eVar != 0) {
-                    new z19(eVar, 11, false).show();
+                    new a19(eVar, 11, false).show();
                     return;
                 } else if (eVar.getContext() instanceof LaunchActivity) {
                     ((LaunchActivity) eVar.getContext()).u0(new PremiumPreviewFragment(0, null));
@@ -45,7 +45,7 @@ public final class ti0 implements Runnable {
                 eVar.presentFragment(new StickersActivity(0, null));
                 return;
             case 3:
-                eVar.presentFragment(new ied());
+                eVar.presentFragment(new ycd());
                 return;
             case 4:
                 ?? obj = new Object();
@@ -124,7 +124,7 @@ public final class ti0 implements Runnable {
             case 20:
             case 25:
             default:
-                xyb.s(0, eVar);
+                bxb.s(0, eVar);
                 return;
             case 21:
                 eVar.presentFragment(new WallpapersListActivity(0));
@@ -140,7 +140,7 @@ public final class ti0 implements Runnable {
                 return;
             case 26:
             case 27:
-                xyb.s(3, eVar);
+                bxb.s(3, eVar);
                 return;
             case 28:
                 eVar.presentFragment(new NotificationsSettingsActivity());

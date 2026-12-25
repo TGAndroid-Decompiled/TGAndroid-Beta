@@ -1,42 +1,17 @@
 package defpackage;
+public final class sfe implements k68 {
+    public static final sfe a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class sfe extends yb5 {
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof tle) {
-            return (tle) queryLocalInterface;
-        }
-        return new tle(iBinder);
-    }
-
-    @Override
-    public final pg4[] f() {
-        return cde.b;
-    }
-
-    @Override
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        throw new ClassCastException();
     }
 }

@@ -1,4 +1,11 @@
 package defpackage;
-public interface lz3 {
-    void a(g9b g9bVar, boolean z, float f, float f2);
+
+import dalvik.system.DelegateLastClassLoader;
+public abstract class lz3 {
+    public static DelegateLastClassLoader a(ClassLoader classLoader, String str) {
+        return new DelegateLastClassLoader(str, classLoader);
+    }
+
+    public static void b() {
+    }
 }

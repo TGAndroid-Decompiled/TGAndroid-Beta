@@ -1,8 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class enc extends TL_wallet.walletTransactionPeerAddress {
-    public enc(String str) {
-        this.address = str;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class enc extends onc {
+    public final Runnable S1;
+
+    public enc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.S1 = runnable;
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        this.S1.run();
     }
 }

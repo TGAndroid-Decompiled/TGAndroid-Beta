@@ -40,7 +40,7 @@ public final class ya0 {
         if ((this.j & 32) == 0) {
             sb.append(" timestamp");
         }
-        w5c.h(ax2.o("Missing required properties:", sb));
+        qac.g(yw2.o("Missing required properties:", sb));
         return null;
     }
 }

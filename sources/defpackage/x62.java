@@ -2,6 +2,10 @@ package defpackage;
 
 import java.io.File;
 public final class x62 {
-    public File a;
+    public int a;
     public String b;
+    public String c = "";
+    public String d = "";
+    public String e;
+    public File f;
 }

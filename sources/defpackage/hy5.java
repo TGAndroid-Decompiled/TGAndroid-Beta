@@ -1,354 +1,144 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Locale;
-public final class hy5 extends pnf {
-    public static final ff5 b = new ff5((byte) 6);
-    public static final ff5 c = new ff5((byte) 7);
-    public final fy5 a;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class hy5 extends e {
+    public tfa a;
+    public int b;
 
-    public hy5(fy5 fy5Var) {
-        this.a = fy5Var;
-    }
-
-    public static kq d(ye8 ye8Var, int i, int i2) {
-        int v;
-        String str;
-        byte[] copyOfRange;
-        int A = ye8Var.A();
-        Charset s = s(A);
-        int i3 = i - 1;
-        byte[] bArr = new byte[i3];
-        ye8Var.k(0, i3, bArr);
-        if (i2 == 2) {
-            str = "image/" + mge.c(new String(bArr, 0, 3, StandardCharsets.ISO_8859_1));
-            if ("image/jpg".equals(str)) {
-                str = "image/jpeg";
-            }
-            v = 2;
-        } else {
-            v = v(0, bArr);
-            String c2 = mge.c(new String(bArr, 0, v, StandardCharsets.ISO_8859_1));
-            if (c2.indexOf(47) == -1) {
-                str = "image/".concat(c2);
-            } else {
-                str = c2;
-            }
-        }
-        int i4 = bArr[v + 1] & 255;
-        int i5 = v + 2;
-        int u = u(i5, A, bArr);
-        String str2 = new String(bArr, i5, u - i5, s);
-        int r = r(A) + u;
-        if (i3 <= r) {
-            copyOfRange = ayc.b;
-        } else {
-            copyOfRange = Arrays.copyOfRange(bArr, r, i3);
-        }
-        return new kq(i4, str, str2, copyOfRange);
-    }
-
-    public static ym1 e(ye8 ye8Var, int i, int i2, boolean z, int i3, fy5 fy5Var) {
-        long j;
-        int i4 = ye8Var.b;
-        int v = v(i4, ye8Var.a);
-        String str = new String(ye8Var.a, i4, v - i4, StandardCharsets.ISO_8859_1);
-        ye8Var.N(v + 1);
-        int m = ye8Var.m();
-        int m2 = ye8Var.m();
-        if (m > m2) {
-            return null;
-        }
-        long C = ye8Var.C();
-        if (C == 4294967295L) {
-            C = -1;
-        }
-        long C2 = ye8Var.C();
-        if (C2 == 4294967295L) {
-            j = -1;
-        } else {
-            j = C2;
-        }
-        ArrayList arrayList = new ArrayList();
-        int i5 = i4 + i;
-        while (ye8Var.b < i5) {
-            iy5 h = h(i2, ye8Var, z, i3, fy5Var);
-            if (h != null) {
-                arrayList.add(h);
-            }
-        }
-        return new ym1(str, m, m2, C, j, (iy5[]) arrayList.toArray(new iy5[0]));
-    }
-
-    public static an1 f(ye8 ye8Var, int i, int i2, boolean z, int i3, fy5 fy5Var) {
-        boolean z2;
-        boolean z3;
-        int i4 = ye8Var.b;
-        int v = v(i4, ye8Var.a);
-        String str = new String(ye8Var.a, i4, v - i4, StandardCharsets.ISO_8859_1);
-        ye8Var.N(v + 1);
-        int A = ye8Var.A();
-        if ((A & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if ((A & 1) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        int A2 = ye8Var.A();
-        String[] strArr = new String[A2];
-        for (int i5 = 0; i5 < A2; i5++) {
-            int i6 = ye8Var.b;
-            int v2 = v(i6, ye8Var.a);
-            strArr[i5] = new String(ye8Var.a, i6, v2 - i6, StandardCharsets.ISO_8859_1);
-            ye8Var.N(v2 + 1);
-        }
-        ArrayList arrayList = new ArrayList();
-        int i7 = i4 + i;
-        while (ye8Var.b < i7) {
-            iy5 h = h(i2, ye8Var, z, i3, fy5Var);
-            if (h != null) {
-                arrayList.add(h);
-            }
-        }
-        return new an1(str, z2, z3, strArr, (iy5[]) arrayList.toArray(new iy5[0]));
-    }
-
-    public static wr2 g(int i, ye8 ye8Var) {
-        if (i < 4) {
-            return null;
-        }
-        int A = ye8Var.A();
-        Charset s = s(A);
-        byte[] bArr = new byte[3];
-        ye8Var.k(0, 3, bArr);
-        String str = new String(bArr, 0, 3);
-        int i2 = i - 4;
-        byte[] bArr2 = new byte[i2];
-        ye8Var.k(0, i2, bArr2);
-        int u = u(0, A, bArr2);
-        String str2 = new String(bArr2, 0, u, s);
-        int r = r(A) + u;
-        return new wr2(str, str2, l(bArr2, r, u(r, A, bArr2), s));
-    }
-
-    public static defpackage.iy5 h(int r19, defpackage.ye8 r20, boolean r21, int r22, defpackage.fy5 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hy5.h(int, ye8, boolean, int, fy5):iy5");
-    }
-
-    public static m45 i(int i, ye8 ye8Var) {
-        byte[] copyOfRange;
-        int A = ye8Var.A();
-        Charset s = s(A);
-        int i2 = i - 1;
-        byte[] bArr = new byte[i2];
-        ye8Var.k(0, i2, bArr);
-        int v = v(0, bArr);
-        String n = zt7.n(new String(bArr, 0, v, StandardCharsets.ISO_8859_1));
-        int i3 = v + 1;
-        int u = u(i3, A, bArr);
-        String l = l(bArr, i3, u, s);
-        int r = r(A) + u;
-        int u2 = u(r, A, bArr);
-        String l2 = l(bArr, r, u2, s);
-        int r2 = r(A) + u2;
-        if (i2 <= r2) {
-            copyOfRange = ayc.b;
-        } else {
-            copyOfRange = Arrays.copyOfRange(bArr, r2, i2);
-        }
-        return new m45(n, copyOfRange, l, l2);
-    }
-
-    public static iu7 j(int i, ye8 ye8Var) {
-        int H = ye8Var.H();
-        int D = ye8Var.D();
-        int D2 = ye8Var.D();
-        int A = ye8Var.A();
-        int A2 = ye8Var.A();
-        dh1 dh1Var = new dh1();
-        dh1Var.k(ye8Var);
-        int i2 = ((i - 10) << 3) / (A + A2);
-        int[] iArr = new int[i2];
-        int[] iArr2 = new int[i2];
-        for (int i3 = 0; i3 < i2; i3++) {
-            int f = dh1Var.f(A);
-            int f2 = dh1Var.f(A2);
-            iArr[i3] = f;
-            iArr2[i3] = f2;
-        }
-        return new iu7(H, D, D2, iArr, iArr2);
-    }
-
-    public static e49 k(int i, ye8 ye8Var) {
-        byte[] copyOfRange;
-        byte[] bArr = new byte[i];
-        ye8Var.k(0, i, bArr);
-        int v = v(0, bArr);
-        String str = new String(bArr, 0, v, StandardCharsets.ISO_8859_1);
-        int i2 = v + 1;
-        if (i <= i2) {
-            copyOfRange = ayc.b;
-        } else {
-            copyOfRange = Arrays.copyOfRange(bArr, i2, i);
-        }
-        return new e49(str, copyOfRange);
-    }
-
-    public static String l(byte[] bArr, int i, int i2, Charset charset) {
-        if (i2 > i && i2 <= bArr.length) {
-            return new String(bArr, i, i2 - i, charset);
-        }
-        return "";
-    }
-
-    public static t5c m(int i, ye8 ye8Var, String str) {
-        if (i < 1) {
-            return null;
-        }
-        int A = ye8Var.A();
-        int i2 = i - 1;
-        byte[] bArr = new byte[i2];
-        ye8Var.k(0, i2, bArr);
-        return new t5c(str, null, n(A, 0, bArr));
-    }
-
-    public static zq9 n(int i, int i2, byte[] bArr) {
-        if (i2 >= bArr.length) {
-            return b16.u("");
-        }
-        z06 p = b16.p();
-        int u = u(i2, i, bArr);
-        while (i2 < u) {
-            p.c(new String(bArr, i2, u - i2, s(i)));
-            i2 = r(i) + u;
-            u = u(i2, i, bArr);
-        }
-        zq9 g = p.g();
-        if (g.isEmpty()) {
-            return b16.u("");
-        }
-        return g;
-    }
-
-    public static t5c o(int i, ye8 ye8Var) {
-        if (i < 1) {
-            return null;
-        }
-        int A = ye8Var.A();
-        int i2 = i - 1;
-        byte[] bArr = new byte[i2];
-        ye8Var.k(0, i2, bArr);
-        int u = u(0, A, bArr);
-        return new t5c("TXXX", new String(bArr, 0, u, s(A)), n(A, r(A) + u, bArr));
-    }
-
-    public static bwc p(int i, ye8 ye8Var, String str) {
-        byte[] bArr = new byte[i];
-        ye8Var.k(0, i, bArr);
-        return new bwc(str, null, new String(bArr, 0, v(0, bArr), StandardCharsets.ISO_8859_1));
-    }
-
-    public static bwc q(int i, ye8 ye8Var) {
-        if (i < 1) {
-            return null;
-        }
-        int A = ye8Var.A();
-        int i2 = i - 1;
-        byte[] bArr = new byte[i2];
-        ye8Var.k(0, i2, bArr);
-        int u = u(0, A, bArr);
-        String str = new String(bArr, 0, u, s(A));
-        int r = r(A) + u;
-        return new bwc("WXXX", str, l(bArr, r, v(r, bArr), StandardCharsets.ISO_8859_1));
-    }
-
-    public static int r(int i) {
-        if (i != 0 && i != 3) {
-            return 2;
-        }
-        return 1;
-    }
-
-    public static Charset s(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    return StandardCharsets.ISO_8859_1;
-                }
-                return StandardCharsets.UTF_8;
-            }
-            return StandardCharsets.UTF_16BE;
-        }
-        return StandardCharsets.UTF_16;
-    }
-
-    public static String t(int i, int i2, int i3, int i4, int i5) {
-        if (i == 2) {
-            return String.format(Locale.US, "%c%c%c", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
-        }
-        return String.format(Locale.US, "%c%c%c%c", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
-    }
-
-    public static int u(int i, int i2, byte[] bArr) {
-        int v = v(i, bArr);
-        if (i2 != 0 && i2 != 3) {
-            while (v < bArr.length - 1) {
-                if ((v - i) % 2 == 0 && bArr[v + 1] == 0) {
-                    return v;
-                }
-                v = v(v + 1, bArr);
-            }
-            return bArr.length;
-        }
-        return v;
-    }
-
-    public static int v(int i, byte[] bArr) {
-        while (i < bArr.length) {
-            if (bArr[i] == 0) {
-                return i;
-            }
-            i++;
-        }
-        return bArr.length;
-    }
-
-    public static int w(int i, ye8 ye8Var) {
-        byte[] bArr = ye8Var.a;
-        int i2 = ye8Var.b;
-        int i3 = i2;
-        while (true) {
-            int i4 = i3 + 1;
-            if (i4 < i2 + i) {
-                if ((bArr[i3] & 255) == 255 && bArr[i4] == 0) {
-                    System.arraycopy(bArr, i3 + 2, bArr, i4, (i - (i3 - i2)) - 2);
-                    i--;
-                }
-                i3 = i4;
-            } else {
-                return i;
-            }
-        }
-    }
-
-    public static boolean x(defpackage.ye8 r18, int r19, int r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hy5.x(ye8, int, int, boolean):boolean");
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(d7c.U6));
+        hashSet.add(Integer.valueOf(d7c.X5));
+        hashSet.add(Integer.valueOf(d7c.A6));
+        hashSet.add(Integer.valueOf(d7c.v6));
+        hashSet.add(Integer.valueOf(d7c.D6));
     }
 
     @Override
-    public final qt7 b(st7 st7Var, ByteBuffer byteBuffer) {
-        return c(byteBuffer.limit(), byteBuffer.array());
+    public final View createView(Context context) {
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setTitle(uo6.M0(2131751055, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new zk2(this, (byte) 29));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        t1 t1Var = new t1(context, (byte) 9);
+        t1Var.setOrientation(1);
+        tfa tfaVar = new tfa(context, t1Var, this.resourceProvider, false);
+        this.a = tfaVar;
+        tfaVar.setFillViewport(true);
+        this.a.setVerticalScrollBarEnabled(false);
+        f8c.h(d7c.U6, this.resourceProvider, this.a);
+        this.a.addView(t1Var, new FrameLayout.LayoutParams(-1, -2));
+        frameLayout.addView(this.a, eff.c(-1.0f, -1));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setTag(-33024);
+        frameLayout2.setPadding(0, cn.M(8.0f), 0, cn.M(12.0f));
+        t1Var.addView(frameLayout2, eff.o(-1, -2));
+        ia3 ia3Var = new ia3(this, context, frameLayout2, (byte) 1);
+        ia3Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        this.a.addOnLayoutChangeListener(new tn1(ia3Var, (byte) 5));
+        frameLayout2.addView(ia3Var, eff.e(-1, -2, 1));
+        TextView textView = new TextView(context);
+        f8c.h(d7c.X5, this.resourceProvider, textView);
+        f8c.X(textView, d7c.A6, this.resourceProvider);
+        textView.setGravity(17);
+        textView.setTypeface(Typeface.MONOSPACE);
+        textView.setTextSize(1, 16.0f);
+        textView.setLineSpacing(cn.M(2.0f), 1.0f);
+        textView.setPadding(cn.M(16.0f), cn.M(16.0f), cn.M(16.0f), cn.M(16.0f));
+        t1Var.addView(textView, eff.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        textView2.setTag(-33024);
+        f8c.X(textView2, d7c.v6, this.resourceProvider);
+        f8c.G(textView2, d7c.D6, this.resourceProvider);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setLinksClickable(true);
+        textView2.setClickable(true);
+        textView2.setGravity(17);
+        textView2.setMovementMethod(new ym((byte) 2));
+        textView2.setPadding(cn.M(16.0f), cn.M(12.0f), cn.M(16.0f), cn.M(12.0f));
+        t1Var.addView(textView2, eff.o(-1, -2));
+        TLRPC.EncryptedChat c1 = cq7.w1(this.currentAccount).c1(Integer.valueOf(this.b));
+        if (c1 != null) {
+            iy5 iy5Var = new iy5();
+            ia3Var.setImageDrawable(iy5Var);
+            byte[] bArr = c1.key_hash;
+            iy5Var.a = bArr;
+            if (bArr == null) {
+                byte[] bArr2 = new byte[16];
+                System.arraycopy(Utilities.n(c1.auth_key), 0, bArr2, 0, 16);
+                iy5Var.a = bArr2;
+                c1.key_hash = bArr2;
+            }
+            iy5Var.invalidateSelf();
+            TLRPC.User b2 = cq7.w1(this.currentAccount).b2(Long.valueOf(c1.user_id));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            byte[] bArr3 = c1.key_hash;
+            if (bArr3.length > 16) {
+                String f = Utilities.f(bArr3);
+                for (int i = 0; i < 32; i++) {
+                    if (i != 0) {
+                        if (i % 8 == 0) {
+                            spannableStringBuilder.append('\n');
+                        } else if (i % 4 == 0) {
+                            spannableStringBuilder.append(' ');
+                        }
+                    }
+                    int i2 = i << 1;
+                    spannableStringBuilder.append((CharSequence) f.substring(i2, i2 + 2));
+                    if (i % 8 != 7) {
+                        spannableStringBuilder.append(' ');
+                    }
+                }
+            }
+            textView.setText(spannableStringBuilder.toString());
+            spannableStringBuilder.clear();
+            String str = b2.first_name;
+            spannableStringBuilder.append((CharSequence) cn.W2(uo6.a0("EncryptionKeyDescription", null, 2131751054, str, str)));
+            int indexOf = spannableStringBuilder.toString().indexOf("telegram.org");
+            if (indexOf != -1) {
+                spannableStringBuilder.setSpan(new esc(uo6.M0(2131751053, null), null), indexOf, indexOf + 12, 33);
+            }
+            textView2.setText(spannableStringBuilder);
+        }
+        return this.fragmentView;
     }
 
-    public final defpackage.qt7 c(int r13, byte[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hy5.c(int, byte[]):qt7");
+    @Override
+    public final tfa getScrollViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getArguments().getInt("chat_id");
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

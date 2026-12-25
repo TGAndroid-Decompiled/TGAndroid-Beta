@@ -1,46 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-public final class oc3 implements tm0 {
-    public static final vzb e = eof.a(new f70((byte) 1));
-    public final vu7 a;
-    public final ab7 b;
-    public final BitmapFactory.Options c;
-    public final int d;
+import java.io.InputStream;
+public final class oc3 extends InputStream {
+    public final kc3 a;
+    public final qc3 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    public oc3(u8g u8gVar) {
-        this.b = new ab7((Context) u8gVar.b, (byte) 20);
-        vu7 vu7Var = (vu7) u8gVar.c;
-        if (vu7Var == null) {
-            vu7Var = (vu7) e.get();
-            vu7Var.getClass();
-        }
-        this.a = vu7Var;
-        this.c = (BitmapFactory.Options) u8gVar.d;
-        this.d = u8gVar.a;
+    public oc3(kc3 kc3Var, qc3 qc3Var) {
+        this.a = kc3Var;
+        this.b = qc3Var;
     }
 
     @Override
-    public final dl6 J(a77 a77Var) {
-        byte[] bArr = a77Var.k;
-        if (bArr != null) {
-            return Z(bArr);
+    public final void close() {
+        if (!this.e) {
+            this.a.close();
+            this.e = true;
         }
-        Uri uri = a77Var.n;
-        if (uri != null) {
-            return a(uri);
-        }
-        return null;
     }
 
     @Override
-    public final dl6 Z(byte[] bArr) {
-        return this.a.a(new nc3(this, bArr, (byte) 0));
+    public final int read(byte[] bArr, int i, int i2) {
+        tjf.q(!this.e);
+        boolean z = this.d;
+        kc3 kc3Var = this.a;
+        if (!z) {
+            kc3Var.open(this.b);
+            this.d = true;
+        }
+        int read = kc3Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
     }
 
-    public final dl6 a(Uri uri) {
-        return this.a.a(new nc3(this, uri, (byte) 1));
+    @Override
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

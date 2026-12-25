@@ -1,44 +1,10 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class hh7 extends View {
-    public final ArrayList a;
-    public final int b;
-    public final ViewGroup c;
-    public final j57 d;
-
-    public hh7(ViewGroup viewGroup, int i) {
-        super(viewGroup.getContext());
-        this.a = new ArrayList();
-        this.d = new j57(this, (byte) 5);
-        this.c = viewGroup;
-        this.b = i;
-    }
-
-    public final void a() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        j57 j57Var = this.d;
-        int i = this.b;
-        if (isEmpty && getVisibility() != 8) {
-            j38.f(i).e.remove(j57Var);
-            j38.f(i).d(j57Var);
-        } else if (!arrayList.isEmpty() && getVisibility() != 0) {
-            j38.f(i).e.remove(j57Var);
-            setVisibility(0);
-        }
-    }
-
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class hh7 extends CharacterStyle {
     @Override
-    public final void onDraw(Canvas canvas) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((gh7) arrayList.get(i)).a(canvas);
-            }
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(d7c.i2.linkColor);
     }
 }

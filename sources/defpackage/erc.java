@@ -1,43 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class erc implements gob {
-    public final TLRPC.InputStickerSet a;
-    public final jrc b;
+public final class erc implements RequestDelegate {
+    public final byte a;
+    public final lrc b;
 
-    public erc(jrc jrcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = jrcVar;
-        this.a = inputStickerSet;
+    public erc(lrc lrcVar, byte b) {
+        this.a = b;
+        this.b = lrcVar;
     }
 
     @Override
-    public final void a() {
-        jrc jrcVar = this.b;
-        zo9 adapter = jrcVar.n.getAdapter();
-        irc ircVar = jrcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == ircVar) {
-            while (i < ircVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) ircVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    ircVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        pob pobVar = jrcVar.w;
-        ArrayList arrayList = pobVar.I;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                pobVar.F(stickerSetCovered2, null);
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final lrc lrcVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        lrc lrcVar2 = lrcVar;
+                        switch (b2) {
+                            case 0:
+                                lrcVar2.q0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                lrcVar2.r0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
-            }
-            i++;
+            case 1:
+                cn.g3(new grc(lrcVar, tL_error, (byte) 1));
+                return;
+            case 2:
+                cn.g3(new grc(lrcVar, tL_error, (byte) 0));
+                return;
+            case 3:
+                cn.g3(new grc(lrcVar, tL_error, (byte) 3));
+                return;
+            default:
+                lrcVar.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        lrc lrcVar2 = lrcVar;
+                        switch (b2) {
+                            case 0:
+                                lrcVar2.q0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                lrcVar2.r0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
     }
 }

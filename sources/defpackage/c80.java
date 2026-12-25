@@ -1,15 +1,15 @@
 package defpackage;
-public final class c80 implements y68 {
+public final class c80 implements k68 {
     public static final c80 a = new Object();
-    public static final jj4 b = jj4.c("clientType");
-    public static final jj4 c = jj4.c("androidClientInfo");
+    public static final hj4 b = hj4.c("clientType");
+    public static final hj4 c = hj4.c("androidClientInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        xn2 xn2Var = (xn2) obj;
-        z68 z68Var = (z68) obj2;
-        ((ta0) xn2Var).getClass();
-        z68Var.a(b, wn2.a);
-        z68Var.a(c, ((ta0) xn2Var).a);
+        vn2 vn2Var = (vn2) obj;
+        l68 l68Var = (l68) obj2;
+        ((ta0) vn2Var).getClass();
+        l68Var.a(b, un2.a);
+        l68Var.a(c, ((ta0) vn2Var).a);
     }
 }

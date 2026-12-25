@@ -1,20 +1,24 @@
 package defpackage;
+public final class nn5 implements w3d {
+    public final rk5 a;
 
-import org.webrtc.RendererCommon;
-public final class nn5 implements RendererCommon.RendererEvents {
-    public final on5 a;
-
-    public nn5(on5 on5Var) {
-        this.a = on5Var;
+    public nn5(rk5 rk5Var) {
+        this.a = rk5Var;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        cn.g3(new rb5(this.a, (byte) 15));
+    public final void b(float f, int i, int i2) {
+        rk5 rk5Var = this.a;
+        rk5Var.p1 = i;
+        rk5Var.o1 = f;
+        rk5Var.z0();
     }
 
     @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        cn.g3(new rb5(this.a, (byte) 15));
+    public final void a(int i) {
+    }
+
+    @Override
+    public final void c(int i) {
     }
 }

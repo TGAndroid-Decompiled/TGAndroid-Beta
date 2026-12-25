@@ -1,47 +1,46 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class le8 implements Serializable {
-    public final Object a;
-    public final Object b;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+public final class le8 implements ActionMode.Callback {
+    public final byte a;
 
-    public le8(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof le8)) {
-            return false;
-        }
-        le8 le8Var = (le8) obj;
-        if (q46.a(this.a, le8Var.a) && q46.a(this.b, le8Var.b)) {
-            return true;
-        }
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
         return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        int i2 = hashCode * 31;
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return i2 + i;
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
     }
 
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
+    }
+
+    private final void c(ActionMode actionMode) {
+    }
+
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

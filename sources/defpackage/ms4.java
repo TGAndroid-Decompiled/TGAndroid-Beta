@@ -1,18 +1,19 @@
 package defpackage;
 public final class ms4 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
+    public byte a;
+    public byte b;
+    public byte c;
+    public byte d;
+    public byte e;
+    public byte f;
     public float g;
     public float h;
-    public float i;
-    public int j;
-    public final ns4 k;
+    public short i;
+    public float j;
+    public float k;
+    public final ns4 l;
 
     public ms4(ns4 ns4Var) {
-        this.k = ns4Var;
+        this.l = ns4Var;
     }
 }

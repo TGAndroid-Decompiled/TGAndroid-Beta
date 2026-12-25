@@ -1,13 +1,17 @@
 package defpackage;
+public final class qlf implements k68 {
+    public static final qlf a = new Object();
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class qlf {
-    public static SharedPreferences a(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext != null) {
-            context = applicationContext;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return context.getSharedPreferences("com.google.firebase.messaging", 0);
+        throw new ClassCastException();
     }
 }

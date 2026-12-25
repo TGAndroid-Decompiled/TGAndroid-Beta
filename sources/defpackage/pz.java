@@ -1,4 +1,4 @@
 package defpackage;
 public interface pz {
-    dl6 apply(Object obj);
+    bl6 apply(Object obj);
 }

@@ -1,63 +1,54 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.PhotoViewer;
-public final class ht8 extends Fade {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final PhotoViewer d;
+public final class ht8 extends un9 {
+    public final Drawable i3;
+    public final Paint j3;
+    public final RectF k3;
 
-    public ht8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                return;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                return;
-        }
+    public ht8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.j3 = paint;
+        this.k3 = new RectF();
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        setTranslationY(-cn.M(10.0f));
+        gt8 gt8Var = new gt8(this);
+        setItemAnimator(gt8Var);
+        gt8Var.C = false;
+        gt8Var.m = false;
+        setPadding(cn.M(12.0f), cn.M(12.0f), cn.M(12.0f), cn.M(6.0f));
+        paint.setColor(2130706432);
+        this.i3 = context.getResources().getDrawable(2131232560).mutate();
     }
 
     @Override
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.U1) {
-                    onAppear.addListener(new o58(this, (byte) 18));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new bm6(this, (byte) 16));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
-    }
-
-    @Override
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.U1) {
-                    onDisappear.addListener(new o58(this, (byte) 19));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new bm6(this, (byte) 17));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            int measuredWidth = getMeasuredWidth() - cn.M(87.0f);
+            Drawable drawable = this.i3;
+            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, cn.M(6.0f));
+            drawable.draw(canvas);
+            int i = Integer.MIN_VALUE;
+            int i2 = Integer.MAX_VALUE;
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
+                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
+            }
+            if (i2 != Integer.MAX_VALUE && i != Integer.MIN_VALUE) {
+                RectF rectF = this.k3;
+                rectF.set(i2 - cn.M(6.0f), cn.M(6.0f), cn.M(6.0f) + i, cn.M(103.0f));
+                canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.j3);
+            }
         }
     }
 }

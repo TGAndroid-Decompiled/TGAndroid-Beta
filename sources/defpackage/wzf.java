@@ -1,3 +1,3 @@
 package defpackage;
-public final class wzf extends yrd {
+public abstract class wzf {
 }

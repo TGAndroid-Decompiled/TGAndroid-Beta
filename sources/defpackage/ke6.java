@@ -11,11 +11,11 @@ public final class ke6 implements RequestDelegate {
     public final long d;
     public final Object e;
 
-    public ke6(int i, long j, kyc kycVar, boolean z) {
+    public ke6(int i, long j, cxc cxcVar, boolean z) {
         this.b = z;
         this.c = i;
         this.d = j;
-        this.e = kycVar;
+        this.e = cxcVar;
     }
 
     @Override
@@ -24,11 +24,11 @@ public final class ke6 implements RequestDelegate {
         Object obj = this.e;
         switch (b) {
             case 0:
-                String str = LaunchActivity.J1;
-                cn.g3(new cu3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                String str = LaunchActivity.I1;
+                cn.g3(new au3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
                 return;
             default:
-                cn.g3(new cu3(tL_error, this.b, this.c, this.d, (kyc) obj));
+                cn.g3(new au3(tL_error, this.b, this.c, this.d, (cxc) obj));
                 return;
         }
     }

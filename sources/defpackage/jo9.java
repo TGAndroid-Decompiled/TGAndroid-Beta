@@ -1,10 +1,4 @@
 package defpackage;
-
-import android.view.View;
-public interface jo9 {
-    boolean G(View view);
-
-    void f(float f, float f2, int i, View view);
-
-    void x(View view, float f, float f2);
+public abstract class jo9 {
+    public abstract boolean a(int i, int i2);
 }

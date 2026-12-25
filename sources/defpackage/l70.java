@@ -23,12 +23,12 @@ public final class l70 extends BiometricPrompt$AuthenticationCallback {
         WeakReference weakReference = ((fm0) this.a).a;
         if (weakReference.get() != null && ((hm0) weakReference.get()).l) {
             hm0 hm0Var = (hm0) weakReference.get();
-            px7 px7Var = hm0Var.s;
-            if (px7Var == null) {
-                px7Var = new px7();
-                hm0Var.s = px7Var;
+            bx7 bx7Var = hm0Var.s;
+            if (bx7Var == null) {
+                bx7Var = new bx7();
+                hm0Var.s = bx7Var;
             }
-            hm0.f(px7Var, Boolean.TRUE);
+            hm0.f(bx7Var, Boolean.TRUE);
         }
     }
 
@@ -37,18 +37,18 @@ public final class l70 extends BiometricPrompt$AuthenticationCallback {
         IdentityCredential b;
         cm0 cm0Var = null;
         if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
-            Cipher d = k93.d(cryptoObject);
+            Cipher d = i93.d(cryptoObject);
             if (d != null) {
                 cm0Var = new cm0(d);
             } else {
-                Signature f = k93.f(cryptoObject);
+                Signature f = i93.f(cryptoObject);
                 if (f != null) {
                     cm0Var = new cm0(f);
                 } else {
-                    Mac e = k93.e(cryptoObject);
+                    Mac e = i93.e(cryptoObject);
                     if (e != null) {
                         cm0Var = new cm0(e);
-                    } else if (Build.VERSION.SDK_INT >= 30 && (b = l93.b(cryptoObject)) != null) {
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = j93.b(cryptoObject)) != null) {
                         cm0Var = new cm0(b);
                     }
                 }

@@ -23,29 +23,29 @@ public final class ih implements View.OnClickListener {
             case 0:
                 int childCount = linearLayout.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    dk9 dk9Var = (dk9) linearLayout.getChildAt(i);
-                    if (dk9Var == view) {
+                    dj9 dj9Var = (dj9) linearLayout.getChildAt(i);
+                    if (dj9Var == view) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    dk9Var.c.a(z, true);
+                    dj9Var.c.a(z, true);
                 }
-                iArr[0] = i5c.f[((Integer) view.getTag()).intValue()];
+                iArr[0] = c4c.f[((Integer) view.getTag()).intValue()];
                 return;
             default:
                 iArr[0] = ((Integer) view.getTag()).intValue();
                 int childCount2 = linearLayout.getChildCount();
                 for (int i2 = 0; i2 < childCount2; i2++) {
                     View childAt = linearLayout.getChildAt(i2);
-                    if (childAt instanceof dk9) {
-                        dk9 dk9Var2 = (dk9) childAt;
+                    if (childAt instanceof dj9) {
+                        dj9 dj9Var2 = (dj9) childAt;
                         if (childAt == view) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        dk9Var2.c.a(z2, true);
+                        dj9Var2.c.a(z2, true);
                     }
                 }
                 return;

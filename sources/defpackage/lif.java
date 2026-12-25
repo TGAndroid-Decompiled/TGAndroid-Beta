@@ -1,36 +1,12 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.ArrayList;
 public abstract class lif {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((wmc) obj).a.g.t;
-            if (zt7.m(str2)) {
-                return "video/mp4";
-            }
-            if (zt7.i(str2)) {
-                z = true;
-            } else if (zt7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
         }
-        if (z) {
-            return "audio/mp4";
+        if (obj != null && obj.equals(obj2)) {
+            return true;
         }
-        if (str != null) {
-            return str;
-        }
-        return "application/mp4";
+        return false;
     }
 }

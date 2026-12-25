@@ -164,7 +164,7 @@ public final class at {
                 }
             }
         } else {
-            w5c.h("No available text sizes to choose from.");
+            qac.g("No available text sizes to choose from.");
             return 0;
         }
     }

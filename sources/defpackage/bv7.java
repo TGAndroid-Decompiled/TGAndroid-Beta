@@ -1,27 +1,32 @@
 package defpackage;
-public final class bv7 implements Runnable {
-    public final byte a;
-    public final dv7 b;
+public final class bv7 implements iga {
+    public final long a;
+    public final cv7[] b;
+    public final int c;
 
-    public bv7(dv7 dv7Var, byte b) {
-        this.a = b;
-        this.b = dv7Var;
+    public bv7(long j, cv7[] cv7VarArr, int i) {
+        this.a = j;
+        this.b = cv7VarArr;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dv7 dv7Var = this.b;
-        switch (b) {
-            case 0:
-                dv7Var.A();
-                return;
-            case 1:
-                dv7Var.a();
-                return;
-            default:
-                dv7Var.p(true);
-                return;
-        }
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final defpackage.hga f(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bv7.f(long):hga");
+    }
+
+    @Override
+    public final long h() {
+        return this.a;
     }
 }

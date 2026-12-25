@@ -1,79 +1,50 @@
 package defpackage;
-public final class lm2 implements cba {
-    public final mm2 a;
-    public final aba b;
-    public final int c;
-    public boolean d;
-    public final mm2 e;
 
-    public lm2(mm2 mm2Var, mm2 mm2Var2, aba abaVar, int i) {
-        this.e = mm2Var;
-        this.a = mm2Var2;
-        this.b = abaVar;
-        this.c = i;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class lm2 {
+    public final mnf a;
+
+    public lm2(mnf mnfVar) {
+        rjf.h(mnfVar);
+        this.a = mnfVar;
     }
 
-    @Override
-    public final int a() {
-        return 0;
-    }
-
-    public final void b() {
-        if (!this.d) {
-            mm2 mm2Var = this.e;
-            lr lrVar = mm2Var.h;
-            int[] iArr = mm2Var.b;
-            int i = this.c;
-            lrVar.j(iArr[i], mm2Var.c[i], 0, null, mm2Var.N);
-            this.d = true;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof lm2)) {
+            return false;
+        }
+        try {
+            mnf mnfVar = this.a;
+            mnf mnfVar2 = ((lm2) obj).a;
+            tdf tdfVar = (tdf) mnfVar;
+            Parcel R = tdfVar.R();
+            a8e.c(R, mnfVar2);
+            Parcel Q = tdfVar.Q(R, 17);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            pod.k(e);
+            return false;
         }
     }
 
-    @Override
-    public final boolean j() {
-        mm2 mm2Var = this.e;
-        if (!mm2Var.A() && this.b.A(mm2Var.V)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int o(long j) {
-        mm2 mm2Var = this.e;
-        if (mm2Var.A()) {
+    public final int hashCode() {
+        try {
+            tdf tdfVar = (tdf) this.a;
+            Parcel Q = tdfVar.Q(tdfVar.R(), 18);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            pod.k(e);
             return 0;
         }
-        boolean z = mm2Var.V;
-        aba abaVar = this.b;
-        int x = abaVar.x(j, z);
-        lj0 lj0Var = mm2Var.P;
-        if (lj0Var != null) {
-            x = Math.min(x, lj0Var.d(this.c + 1) - abaVar.v());
-        }
-        abaVar.L(x);
-        if (x > 0) {
-            b();
-        }
-        return x;
-    }
-
-    @Override
-    public final int r(aj4 aj4Var, bf3 bf3Var, int i) {
-        mm2 mm2Var = this.e;
-        if (!mm2Var.A()) {
-            lj0 lj0Var = mm2Var.P;
-            aba abaVar = this.b;
-            if (lj0Var != null && lj0Var.d(this.c + 1) <= abaVar.v()) {
-                return -3;
-            }
-            b();
-            return abaVar.F(aj4Var, bf3Var, i, mm2Var.V);
-        }
-        return -3;
-    }
-
-    @Override
-    public final void g() {
     }
 }

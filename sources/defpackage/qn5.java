@@ -1,45 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class qn5 extends FrameLayout {
-    public final vk5 a;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public abstract class qn5 extends h01 {
+    public y3d k1;
+    public on5 l1;
+    public LinearLayout m1;
+    public TextView[] n1;
+    public float o1;
+    public int p1;
 
-    public qn5(vk5 vk5Var, Context context) {
-        super(context);
-        this.a = vk5Var;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.z0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2)) {
-            z = true;
+    public final void z0() {
+        TextView textView;
+        TextView[] textViewArr = this.n1;
+        int i = this.p1;
+        TextView textView2 = textViewArr[i];
+        if (i < textViewArr.length - 1) {
+            textView = textViewArr[i + 1];
         } else {
-            z = false;
+            textView = null;
         }
-        vk5 vk5Var = this.a;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) vk5Var.l1.getLayoutParams();
-        if (z) {
-            int M = cn.M(80.0f);
-            marginLayoutParams.leftMargin = M;
-            marginLayoutParams.rightMargin = M;
-        } else {
-            int M2 = cn.M(16.0f);
-            marginLayoutParams.leftMargin = M2;
-            marginLayoutParams.rightMargin = M2;
+        this.b.getMeasuredWidth();
+        float measuredWidth = (textView2.getMeasuredWidth() / 2) + textView2.getLeft();
+        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
+        if (textView != null) {
+            measuredWidth2 -= (((textView.getMeasuredWidth() / 2) + textView.getLeft()) - measuredWidth) * this.o1;
         }
-        int E = j19.E(200.0f, View.MeasureSpec.getSize(i), 2);
-        vk5Var.k1.setPadding(E, 0, E, 0);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(370.0f), 1073741824));
-        measureChildWithMargins(vk5Var.m1, 0, 0, View.MeasureSpec.makeMeasureSpec(cn.M(64.0f), 1073741824), 0);
+        for (int i2 = 0; i2 < textViewArr.length; i2++) {
+            int i3 = this.p1;
+            float f = 0.9f;
+            float f2 = 0.7f;
+            if (i2 >= i3 && i2 <= i3 + 1) {
+                float f3 = this.o1;
+                float f4 = 0.3f * f3;
+                if (i2 == i3) {
+                    f2 = 1.0f - f4;
+                    f = 1.0f - (f3 * 0.1f);
+                } else {
+                    f2 = 0.7f + f4;
+                    f = 0.9f + (f3 * 0.1f);
+                }
+            }
+            textViewArr[i2].setAlpha(f2);
+            textViewArr[i2].setScaleX(f);
+            textViewArr[i2].setScaleY(f);
+        }
+        this.m1.setTranslationX(measuredWidth2);
+        this.l1.invalidate();
     }
 }

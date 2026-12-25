@@ -1,47 +1,19 @@
 package defpackage;
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
-public final class ktd {
-    public final String a;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+public interface ktd {
+    boolean a(jvd jvdVar);
 
-    public ktd(String str) {
-        int myUid = Process.myUid();
-        int myPid = Process.myPid();
-        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
-    }
+    void b();
 
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = yz6.n(str2, " [", TextUtils.join(", ", objArr), "]");
-            }
-        }
-        return yz6.m(str, " : ", str2);
-    }
+    fj0 c(fj0 fj0Var);
 
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
-        }
-    }
+    void d();
 
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
-    }
+    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
 
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
-    }
+    void f();
+
+    boolean g();
 }

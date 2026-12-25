@@ -1,118 +1,57 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_getUnlistedStarGifts;
-public final class dvc {
-    public final boolean a;
-    public boolean d;
-    public boolean e;
-    public final evc g;
-    public final ArrayList b = new ArrayList();
-    public String c = "";
-    public int f = -1;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class dvc extends xrc {
+    public static final int b = 0;
 
-    public dvc(evc evcVar, boolean z) {
-        this.g = evcVar;
-        this.a = z;
+    static {
+        xrc.h(new xrc());
     }
 
-    public final void a() {
-        String replace;
-        String str;
-        String str2;
-        if (!this.d && !this.e) {
-            this.d = true;
-            evc evcVar = this.g;
-            pu9 pu9Var = evcVar.S1;
-            String str3 = this.c;
-            pu9Var.getClass();
-            TLMethod_payments_getUnlistedStarGifts tLMethod_payments_getUnlistedStarGifts = new TLMethod_payments_getUnlistedStarGifts();
-            tLMethod_payments_getUnlistedStarGifts.offerable = this.a;
-            tLMethod_payments_getUnlistedStarGifts.offset = str3;
-            tLMethod_payments_getUnlistedStarGifts.limit = 30;
-            ArrayList<Long> arrayList = tLMethod_payments_getUnlistedStarGifts.gift_ids;
-            ArrayList arrayList2 = pu9Var.b;
-            arrayList.addAll(arrayList2);
-            boolean m = pu9Var.m();
-            pu9Var.l(tLMethod_payments_getUnlistedStarGifts.attributes, !m);
-            if (!TextUtils.isEmpty(pu9Var.c)) {
-                boolean startsWith = pu9Var.c.startsWith("#");
-                String str4 = pu9Var.c;
-                if (startsWith) {
-                    replace = str4.substring(1).replace(",", "");
-                } else {
-                    replace = str4.replace(",", "");
-                }
-                if (replace.matches("\\d{1,9}")) {
-                    tLMethod_payments_getUnlistedStarGifts.gift_num = Integer.parseInt(replace);
-                } else {
-                    String lowerCase = pu9Var.c.toLowerCase();
-                    int i = 0;
-                    if (!m && pu9Var.l.isEmpty()) {
-                        ArrayList arrayList3 = pu9Var.h;
-                        int size = arrayList3.size();
-                        int i2 = 0;
-                        while (i2 < size) {
-                            Object obj = arrayList3.get(i2);
-                            i2++;
-                            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj;
-                            if (stargiftattributemodel.document != null && (str2 = stargiftattributemodel.name) != null && str2.toLowerCase().contains(lowerCase)) {
-                                TL_stars.starGiftAttributeIdModel stargiftattributeidmodel = new TL_stars.starGiftAttributeIdModel();
-                                stargiftattributeidmodel.document_id = stargiftattributemodel.document.id;
-                                tLMethod_payments_getUnlistedStarGifts.attributes.add(stargiftattributeidmodel);
-                            }
-                        }
-                    }
-                    if (pu9Var.m.isEmpty()) {
-                        ArrayList arrayList4 = pu9Var.i;
-                        int size2 = arrayList4.size();
-                        int i3 = 0;
-                        while (i3 < size2) {
-                            Object obj2 = arrayList4.get(i3);
-                            i3++;
-                            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj2;
-                            String str5 = stargiftattributebackdrop.name;
-                            if (str5 != null && str5.toLowerCase().contains(lowerCase)) {
-                                TL_stars.starGiftAttributeIdBackdrop stargiftattributeidbackdrop = new TL_stars.starGiftAttributeIdBackdrop();
-                                stargiftattributeidbackdrop.backdrop_id = stargiftattributebackdrop.backdrop_id;
-                                tLMethod_payments_getUnlistedStarGifts.attributes.add(stargiftattributeidbackdrop);
-                            }
-                        }
-                    }
-                    if (pu9Var.n.isEmpty()) {
-                        ArrayList arrayList5 = pu9Var.j;
-                        int size3 = arrayList5.size();
-                        int i4 = 0;
-                        while (i4 < size3) {
-                            Object obj3 = arrayList5.get(i4);
-                            i4++;
-                            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj3;
-                            if (stargiftattributepattern.document != null && (str = stargiftattributepattern.name) != null && str.toLowerCase().contains(lowerCase)) {
-                                TL_stars.starGiftAttributeIdPattern stargiftattributeidpattern = new TL_stars.starGiftAttributeIdPattern();
-                                stargiftattributeidpattern.document_id = stargiftattributepattern.document.id;
-                                tLMethod_payments_getUnlistedStarGifts.attributes.add(stargiftattributeidpattern);
-                            }
-                        }
-                    }
-                    if (arrayList2.isEmpty()) {
-                        ArrayList arrayList6 = ygb.v(pu9Var.a, false).H;
-                        int size4 = arrayList6.size();
-                        while (i < size4) {
-                            Object obj4 = arrayList6.get(i);
-                            i++;
-                            TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
-                            String str6 = starGift.title;
-                            if (str6 != null && str6.toLowerCase().contains(lowerCase)) {
-                                tLMethod_payments_getUnlistedStarGifts.gift_ids.add(Long.valueOf(starGift.id));
-                            }
-                        }
-                    }
-                }
-            }
-            this.f = ConnectionsManager.getInstance(evcVar.a).sendRequest(tLMethod_payments_getUnlistedStarGifts, new aka(this, (byte) 19));
+    @Override
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        float f;
+        evc evcVar = (evc) view;
+        int i = yrcVar.k;
+        CharSequence charSequence = yrcVar.m;
+        CharSequence charSequence2 = yrcVar.n;
+        boolean z2 = yrcVar.r;
+        boolean z3 = yrcVar.s;
+        int i2 = yrcVar.A;
+        TextView textView = evcVar.e;
+        evcVar.h = z2;
+        evcVar.n = z3;
+        evcVar.b.setImageResource(i);
+        ImageView imageView = evcVar.f;
+        int i3 = 8;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
         }
+        evcVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        if (!TextUtils.isEmpty(charSequence2)) {
+            i3 = 0;
+        }
+        textView.setVisibility(i3);
+        if (TextUtils.isEmpty(charSequence2)) {
+            f = 15.0f;
+        } else {
+            f = 10.0f;
+        }
+        int M = cn.M(f);
+        evcVar.c.setPadding(0, M, 0, M);
+        evcVar.updateColors();
+    }
+
+    @Override
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new evc(context, z6cVar);
     }
 }

@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface nyf extends IInterface {
+public final class nyf extends pqd {
 }

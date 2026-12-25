@@ -14,8 +14,8 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class fx extends FrameLayout implements l6c, dy {
-    public final iv5 a;
+public final class fx extends FrameLayout implements e5c, dy {
+    public final ev5 a;
     public final dz b;
     public ay c;
     public final dx d;
@@ -26,16 +26,16 @@ public final class fx extends FrameLayout implements l6c, dy {
     public int r;
     public final Paint s;
 
-    public fx(Activity activity, iv5 iv5Var, dz dzVar) {
+    public fx(Activity activity, ev5 ev5Var, dz dzVar) {
         super(activity);
         this.s = new Paint();
-        this.a = iv5Var;
+        this.a = ev5Var;
         this.b = dzVar;
-        dx dxVar = new dx(this, activity, iv5Var);
+        dx dxVar = new dx(this, activity, ev5Var);
         this.d = dxVar;
         dxVar.setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
-        addView(dxVar, mgf.c(-2.0f, -1));
-        ex exVar = new ex(this, activity, iv5Var, dzVar);
+        addView(dxVar, eff.c(-2.0f, -1));
+        ex exVar = new ex(this, activity, ev5Var, dzVar);
         this.e = exVar;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);
         int M = cn.M(16.0f);
@@ -44,9 +44,9 @@ public final class fx extends FrameLayout implements l6c, dy {
         int M2 = cn.M(12.0f);
         layoutParams.bottomMargin = M2;
         layoutParams.topMargin = M2;
-        j38.i(exVar);
+        v28.i(exVar);
         dxVar.addView(exVar, layoutParams);
-        dxVar.setOnScrollChangeListener(new cx(iv5Var, (byte) 0));
+        dxVar.setOnScrollChangeListener(new cx(ev5Var, (byte) 0));
         setWillNotDraw(false);
     }
 
@@ -57,17 +57,17 @@ public final class fx extends FrameLayout implements l6c, dy {
             if (indexOf < 0) {
                 indexOf = spannableString.length();
             }
-            int e = bz6.e(i, spannableString);
+            int e = my6.e(i, spannableString);
             if (e != 1) {
                 if (e != 2) {
                     if (e == 3 && indexOf > i) {
-                        spannableString.setSpan(new vo2(6), i, indexOf, 33);
+                        spannableString.setSpan(new to2(6), i, indexOf, 33);
                     }
                 } else {
-                    spannableString.setSpan(new vo2(20), i, i + 1, 33);
+                    spannableString.setSpan(new to2(20), i, i + 1, 33);
                 }
             } else {
-                spannableString.setSpan(new vo2(19), i, i + 1, 33);
+                spannableString.setSpan(new to2(19), i, i + 1, 33);
             }
             i = indexOf + 1;
         }
@@ -77,12 +77,12 @@ public final class fx extends FrameLayout implements l6c, dy {
         char c;
         SpannableString spannableString = new SpannableString(charSequence);
         setDiffMarkerSpans(spannableString);
-        Pattern pattern = bz6.a;
+        Pattern pattern = my6.a;
         char[] cArr = new char[spannableString.length()];
         int i = 0;
         for (int i2 = 0; i2 <= spannableString.length(); i2++) {
             if (i2 >= spannableString.length() || spannableString.charAt(i2) == '\n') {
-                int e = bz6.e(i, spannableString);
+                int e = my6.e(i, spannableString);
                 for (int i3 = i; i3 < i2; i3++) {
                     if (e != 3 && i3 != i) {
                         c = spannableString.charAt(i3);
@@ -98,12 +98,12 @@ public final class fx extends FrameLayout implements l6c, dy {
             }
         }
         String str2 = new String(cArr);
-        jj2 jj2Var = new jj2(this, spannableString, (byte) 29);
-        c49 c49Var = cp2.a;
+        hj2 hj2Var = new hj2(this, spannableString, (byte) 29);
+        c39 c39Var = ap2.a;
         if (str2.length() == spannableString.length()) {
-            String b = c49.b(str);
+            String b = c39.b(str);
             if (!b.isEmpty() && !str2.isEmpty()) {
-                cp2.a.e(str2, b, new lb2(spannableString, jj2Var, (byte) 7));
+                ap2.a.e(str2, b, new jb2(spannableString, hj2Var, (byte) 7));
             }
         }
         return spannableString;
@@ -131,7 +131,7 @@ public final class fx extends FrameLayout implements l6c, dy {
             return -1;
         }
         int M = cn.M(16.0f);
-        return j19.i(this.a, 18.0f, this.c.m() + M);
+        return k09.i(this.a, 18.0f, this.c.m() + M);
     }
 
     @Override
@@ -140,7 +140,7 @@ public final class fx extends FrameLayout implements l6c, dy {
             return -1;
         }
         int M = cn.M(16.0f);
-        return j19.D(this.a, 18.0f, this.c.n() + M);
+        return k09.D(this.a, 18.0f, this.c.n() + M);
     }
 
     @Override
@@ -149,11 +149,11 @@ public final class fx extends FrameLayout implements l6c, dy {
             return -1;
         }
         int M = cn.M(16.0f);
-        return j19.D(this.a, 18.0f, this.c.o() + M);
+        return k09.D(this.a, 18.0f, this.c.o() + M);
     }
 
     public int getMinWidth() {
-        return j19.a(this);
+        return k09.a(this);
     }
 
     @Override
@@ -195,7 +195,7 @@ public final class fx extends FrameLayout implements l6c, dy {
                     int top = this.e.getTop() + this.d.getTop();
                     int lineCount = staticLayout.getLineCount();
                     for (int i3 = 0; i3 < lineCount; i3++) {
-                        int e = bz6.e(staticLayout.getLineStart(i3), text);
+                        int e = my6.e(staticLayout.getLineStart(i3), text);
                         Paint paint = this.s;
                         if (e == 1) {
                             paint.setColor(640993113);

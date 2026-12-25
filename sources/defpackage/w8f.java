@@ -1,63 +1,83 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public abstract class w8f {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr);
-            deflaterOutputStream.close();
-            deflater.end();
-            return byteArrayOutputStream.toByteArray();
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
+import android.os.Parcelable;
+import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
+import com.google.android.gms.wallet.FullWallet;
+public final class w8f implements Parcelable.Creator {
+    public final byte a;
+
+    public w8f(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w8f.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new oy6[i];
+            case 1:
+                return new n3f[i];
+            case 2:
+                return new ph0[i];
+            case 3:
+                return new rv6[i];
+            case 4:
+                return new q3f[i];
+            case 5:
+                return new ejf[i];
+            case 6:
+                return new v8f[i];
+            case 7:
+                return new oh8[i];
+            case 8:
+                return new f9a[i];
+            case 9:
+                return new oh0[i];
+            case 10:
+                return new qv6[i];
+            case 11:
+                return new y8f[i];
+            case 12:
+                return new u70[i];
+            case 13:
+                return new a9f[i];
+            case 14:
+                return new vdf[i];
+            case 15:
+                return new rh0[i];
+            case 16:
+                return new p4c[i];
+            case 17:
+                return new cef[i];
+            case 18:
+                return new v70[i];
+            case 19:
+                return new gef[i];
+            case 20:
+                return new fjf[i];
+            case 21:
+                return new qh0[i];
+            case 22:
+                return new FullWallet[i];
+            case 23:
+                return new zac[i];
+            case 24:
+                return new vx2[i];
+            case 25:
+                return new w70[i];
+            case 26:
+                return new kjf[i];
+            case 27:
+                return new th0[i];
+            case 28:
+                return new LandmarkParcel[i];
+            default:
+                return new ruc[i];
         }
-    }
-
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read >= 0) {
-                i2 += read;
-            } else {
-                w5c.h(dg9.m(i, "Not enough bytes to read: "));
-                return null;
-            }
-        }
-        return bArr;
-    }
-
-    public static byte[] c(java.io.FileInputStream r8, int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w8f.c(java.io.FileInputStream, int, int):byte[]");
-    }
-
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
-    }
-
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
-        }
-        outputStream.write(bArr);
-    }
-
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
     }
 }

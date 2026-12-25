@@ -1,268 +1,275 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_videomessage;
-public final class n0d {
-    public byte[] A;
-    public c27 B;
-    public String C;
-    public String D;
-    public String E;
-    public String F;
-    public String G;
-    public ArrayList H;
-    public s17 I;
-    public boolean J;
-    public boolean K;
-    public asb L;
-    public rp2 M;
-    public ArrayList N;
-    public boolean O;
-    public boolean P;
-    public Integer Q;
-    public Integer R;
-    public int S;
-    public boolean T;
-    public boolean V;
-    public volatile boolean W;
-    public boolean X;
-    public long a;
-    public boolean a0;
-    public long b;
-    public float d;
-    public float e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Typeface;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.Arrays;
+import org.telegram.ui.Components.s;
+public final class n0d extends View {
+    public final Paint a;
+    public final Paint b;
+    private final Path c;
+    public ho0 d;
+    public m0d e;
     public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public String o;
-    public long p;
-    public long q;
-    public long r;
-    public boolean s;
-    public TL_videomessage.TL_videoMessageDisplayMetadata t;
-    public boolean u;
-    public long w;
-    public TLRPC.InputFile x;
-    public TLRPC.InputEncryptedFile y;
-    public byte[] z;
-    public long c = -1;
-    public int n = 24;
-    public float v = 1.0f;
-    public long U = Long.MIN_VALUE;
-    public volatile boolean Y = false;
-    public boolean Z = true;
-    public final ArrayList b0 = new ArrayList();
+    public boolean h;
+    public float n;
+    public float r;
+    public long s;
+    public int w;
+    public int x;
+    public final ulc y;
 
-    public final String a() {
-        int i;
-        byte[] bArr;
-        String f;
-        Object obj;
-        ArrayList arrayList;
-        if (this.c == -1 && this.B == null && this.C == null && this.D == null && (((arrayList = this.H) == null || arrayList.isEmpty()) && this.I == null)) {
-            f = "";
-        } else {
-            if (this.B != null) {
-                i = 170;
-            } else {
-                i = 10;
-            }
-            String str = this.C;
-            byte[] bArr2 = null;
-            if (str != null) {
-                bArr = str.getBytes();
-                i += bArr.length;
-            } else {
-                bArr = null;
-            }
-            String str2 = this.D;
-            if (str2 != null) {
-                bArr2 = str2.getBytes();
-                i += bArr2.length;
-            }
-            SerializedData serializedData = new SerializedData(i);
-            serializedData.writeInt32(11);
-            serializedData.writeInt64(this.c);
-            serializedData.writeInt32(this.j);
-            if (this.B != null) {
-                serializedData.writeByte(1);
-                serializedData.writeFloat(this.B.a);
-                serializedData.writeFloat(this.B.b);
-                serializedData.writeFloat(this.B.c);
-                serializedData.writeFloat(this.B.d);
-                serializedData.writeFloat(this.B.e);
-                serializedData.writeFloat(this.B.f);
-                serializedData.writeFloat(this.B.g);
-                serializedData.writeInt32(this.B.h);
-                serializedData.writeInt32(this.B.i);
-                serializedData.writeFloat(this.B.j);
-                serializedData.writeFloat(this.B.k);
-                serializedData.writeFloat(this.B.l);
-                serializedData.writeFloat(this.B.m);
-                serializedData.writeInt32(this.B.n);
-                serializedData.writeFloat(this.B.o);
-                serializedData.writeFloat(this.B.q);
-                PointF pointF = this.B.r;
-                if (pointF != null) {
-                    serializedData.writeFloat(pointF.x);
-                    serializedData.writeFloat(this.B.r.y);
-                } else {
-                    serializedData.writeFloat(0.0f);
-                    serializedData.writeFloat(0.0f);
-                }
-                serializedData.writeFloat(this.B.s);
-                serializedData.writeFloat(this.B.t);
-                for (int i2 = 0; i2 < 4; i2++) {
-                    if (i2 == 0) {
-                        obj = this.B.p.b;
-                    } else {
-                        c27 c27Var = this.B;
-                        if (i2 == 1) {
-                            obj = c27Var.p.c;
-                        } else if (i2 == 2) {
-                            obj = c27Var.p.d;
-                        } else {
-                            obj = c27Var.p.e;
-                        }
-                    }
-                    tp8 tp8Var = (tp8) obj;
-                    serializedData.writeFloat(tp8Var.a);
-                    serializedData.writeFloat(tp8Var.b);
-                    serializedData.writeFloat(tp8Var.c);
-                    serializedData.writeFloat(tp8Var.d);
-                    serializedData.writeFloat(tp8Var.e);
-                }
-            } else {
-                serializedData.writeByte(0);
-            }
-            if (bArr != null) {
-                serializedData.writeByte(1);
-                serializedData.writeByteArray(bArr);
-            } else {
-                serializedData.writeByte(0);
-            }
-            ArrayList arrayList2 = this.H;
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                serializedData.writeByte(1);
-                serializedData.writeInt32(this.H.size());
-                int size = this.H.size();
-                for (int i3 = 0; i3 < size; i3++) {
-                    ((l0d) this.H.get(i3)).b(serializedData, false);
-                }
-                serializedData.writeByte(this.J ? 1 : 0);
-            } else {
-                serializedData.writeByte(0);
-            }
-            if (this.I != null) {
-                serializedData.writeByte(1);
-                serializedData.writeFloat(this.I.a);
-                serializedData.writeFloat(this.I.b);
-                serializedData.writeFloat(this.I.e);
-                serializedData.writeFloat(this.I.f);
-                serializedData.writeFloat(this.I.c);
-                serializedData.writeFloat(this.I.d);
-                serializedData.writeInt32(this.I.i);
-                serializedData.writeInt32(this.I.j);
-                serializedData.writeInt32(this.I.k);
-                serializedData.writeBool(this.I.l);
-            } else {
-                serializedData.writeByte(0);
-            }
-            serializedData.writeInt32(0);
-            serializedData.writeBool(this.K);
-            serializedData.writeBool(this.a0);
-            if (bArr2 != null) {
-                serializedData.writeByte(1);
-                serializedData.writeByteArray(bArr2);
-            } else {
-                serializedData.writeByte(0);
-            }
-            serializedData.writeFloat(this.v);
-            serializedData.writeBool(this.O);
-            rp2 rp2Var = this.M;
-            if (rp2Var != null && this.N != null && rp2Var.e.size() > 1 && !this.N.isEmpty()) {
-                serializedData.writeInt32(-559038737);
-                serializedData.writeString(this.M.a);
-                for (int i4 = 0; i4 < this.N.size(); i4++) {
-                    ((m0d) this.N.get(i4)).serializeToStream(serializedData);
-                }
-            } else {
-                serializedData.writeInt32(1450380236);
-            }
-            f = Utilities.f(serializedData.toByteArray());
-            serializedData.cleanup();
-        }
-        Locale locale = Locale.US;
-        long j = this.a;
-        long j2 = this.b;
-        int i5 = this.g;
-        int i6 = this.h;
-        int i7 = this.i;
-        int i8 = this.m;
-        int i9 = this.k;
-        int i10 = this.l;
-        long j3 = this.w;
-        int i11 = this.n;
-        long j4 = this.p;
-        String str3 = this.o;
-        StringBuilder o = j19.o(j, "-1_", "_");
-        o.append(j2);
-        o.append("_");
-        o.append(i5);
-        o.append("_");
-        o.append(i6);
-        o.append("_");
-        o.append(i7);
-        o.append("_");
-        o.append(i8);
-        o.append("_");
-        o.append(i9);
-        o.append("_");
-        o.append(i10);
-        o.append("_");
-        o.append(j3);
-        o.append("_");
-        o.append(i11);
-        o.append("_");
-        o.append(j4);
-        o.append("_-");
-        return yz6.o(f, "_", str3, o);
+    public n0d(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.w = -12566464;
+        this.x = -13853712;
+        this.y = new ulc(this, (byte) 19);
+        bs1.r(paint, Paint.Style.STROKE, 1.6f);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public final boolean b() {
-        boolean z = this.K;
-        ArrayList arrayList = this.b0;
-        if (z) {
-            if (this.a0 && arrayList.isEmpty() && this.H == null && this.C == null && this.D == null && this.B == null) {
-                s17 s17Var = this.I;
-                if ((s17Var == null || s17Var.b()) && this.a <= 0) {
-                    long j = this.b;
-                    if ((j == -1 || j == this.r) && this.i == this.l && this.h == this.k) {
-                        return false;
-                    }
-                    return true;
+    public int getSelectedShape() {
+        return this.f;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float min;
+        float f;
+        boolean z;
+        float f2;
+        int i;
+        float f3;
+        float f4;
+        float max;
+        boolean z2;
+        float f5;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.s;
+        if (j == 0) {
+            min = 0.016666668f;
+        } else {
+            min = Math.min(0.033f, ((float) (uptimeMillis - j)) / 1000.0f);
+        }
+        this.s = uptimeMillis;
+        if (this.h) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f6 = this.r;
+        float f7 = this.n;
+        float f8 = ((((f - f7) * 273.39624f) - (26.455519f * f6)) * min) + f6;
+        this.r = f8;
+        float f9 = (f8 * min) + f7;
+        this.n = f9;
+        int i2 = 1;
+        if (Math.abs(f9 - f) <= 0.001f && Math.abs(this.r) <= 0.01f) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            this.n = f;
+            this.r = 0.0f;
+        }
+        float M = cn.M(44.0f);
+        float f10 = 3.0f;
+        float M2 = ((cn.M(160.0f) - cn.M(44.0f)) * this.n) + cn.M(44.0f);
+        float width = getWidth() - cn.M(3.0f);
+        float f11 = width - M2;
+        float height = (getHeight() - M) / 2.0f;
+        ho0 ho0Var = this.d;
+        if (ho0Var != null) {
+            ho0Var.s(M / 2.0f);
+            f2 = 2.0f;
+            this.d.setBounds((int) f11, (int) height, (int) width, (int) (height + M));
+            this.d.draw(canvas);
+        } else {
+            f2 = 2.0f;
+        }
+        float f12 = M / f2;
+        float f13 = height + f12;
+        float M3 = cn.M(34.0f);
+        float M4 = cn.M(5.0f);
+        float O = cn.O(8.7f);
+        int i3 = 0;
+        while (i3 < 2) {
+            int i4 = 0;
+            while (i4 < 4) {
+                if (i4 == this.f) {
+                    i = i2;
+                } else {
+                    i = 0;
                 }
-                return true;
+                if (i3 != i2) {
+                    i2 = 0;
+                }
+                if (i2 != i) {
+                    f3 = M2;
+                } else {
+                    f3 = M2;
+                    int i5 = i;
+                    float B = y50.B(i4, f10, (M2 - (M4 * f2)) - M3, (M3 / f2) + f11 + M4);
+                    float f14 = width - f12;
+                    float f15 = this.n;
+                    float f16 = ((B - f14) * f15) + f14;
+                    if (i5 != 0) {
+                        f4 = 0.0f;
+                        max = 1.0f;
+                    } else {
+                        f4 = 0.0f;
+                        max = Math.max(0.0f, Math.min(1.0f, (f15 * 1.4f) - 0.2f));
+                    }
+                    if (max > f4) {
+                        Path path = this.c;
+                        float[] fArr = i6a.c[i4];
+                        z2 = z;
+                        if (i4 == 2) {
+                            f5 = 0.9f * O;
+                        } else {
+                            f5 = O;
+                        }
+                        i6a.c(path, fArr, f16, f13, f5);
+                        if (i5 != 0 && this.n > 0.02f) {
+                            int i6 = this.x;
+                            Paint paint = this.b;
+                            paint.setColor(i6);
+                            paint.setAlpha((int) (this.n * 255.0f));
+                            canvas.drawPath(this.c, paint);
+                        }
+                        int i7 = this.w;
+                        if (i5 != 0) {
+                            i7 = mr2.f(this.n, i7, this.x);
+                        }
+                        Paint paint2 = this.a;
+                        paint2.setColor(i7);
+                        paint2.setAlpha((int) (max * 255.0f));
+                        canvas.drawPath(this.c, paint2);
+                        i4++;
+                        M2 = f3;
+                        z = z2;
+                        i2 = 1;
+                        f10 = 3.0f;
+                    }
+                }
+                z2 = z;
+                i4++;
+                M2 = f3;
+                z = z2;
+                i2 = 1;
+                f10 = 3.0f;
             }
-            return true;
-        } else if (arrayList.isEmpty() && this.H == null && this.C == null && this.D == null && this.B == null && this.I == null && this.s && this.a <= 0) {
-            long j2 = this.b;
-            if (j2 == -1 || j2 == this.r) {
+            i3++;
+            i2 = 1;
+            f10 = 3.0f;
+        }
+        if (z) {
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        Typeface typeface = cn.a;
+        float width = getWidth() - cn.M(3.0f);
+        float M = ((cn.M(160.0f) - cn.M(44.0f)) * this.n) + cn.M(44.0f);
+        if (motionEvent.getActionMasked() == 0) {
+            if (motionEvent.getX() < (width - M) - cn.M(4.0f)) {
                 return false;
             }
-            return true;
-        } else {
-            return true;
+        } else if (motionEvent.getActionMasked() == 1) {
+            if (!this.h) {
+                setOpen(true);
+            } else {
+                float M2 = cn.M(5.0f);
+                int max = Math.max(0, Math.min(3, Math.round(((motionEvent.getX() - ((width - M) + M2)) / Math.max(1.0f, M - (M2 * 2.0f))) * 3.0f)));
+                if (max != this.f) {
+                    this.f = max;
+                    m0d m0dVar = this.e;
+                    if (m0dVar != null) {
+                        ci3 ci3Var = (ci3) m0dVar;
+                        s sVar = (s) ci3Var.a;
+                        sVar.T1 = max;
+                        f6a f6aVar = sVar.V;
+                        if (f6aVar != null) {
+                            f6aVar.m.a = max;
+                        }
+                        cq7.g1().edit().putInt("vm_last_shape", max).apply();
+                        s sVar2 = (s) ci3Var.a;
+                        if (!sVar2.X1) {
+                            Arrays.fill(sVar2.U1, 1.0f);
+                            sVar2.X1 = true;
+                        }
+                        sVar2.a2 = 0L;
+                        if (!sVar2.W1) {
+                            sVar2.W1 = true;
+                            sVar2.postOnAnimation(sVar2.b2);
+                        }
+                    }
+                    try {
+                        performHapticFeedback(3);
+                    } catch (Exception unused) {
+                    }
+                    removeCallbacks(this.y);
+                    postDelayed(this.y, 2800L);
+                } else {
+                    setOpen(false);
+                }
+            }
+            invalidate();
         }
+        return true;
+    }
+
+    public void setGlass(ho0 ho0Var) {
+        this.d = ho0Var;
+        invalidate();
+    }
+
+    public void setListener(m0d m0dVar) {
+        this.e = m0dVar;
+    }
+
+    public void setOpen(boolean z) {
+        float f;
+        if (this.h != z) {
+            this.h = z;
+            ulc ulcVar = this.y;
+            removeCallbacks(ulcVar);
+            if (z) {
+                postDelayed(ulcVar, 4000L);
+            }
+            this.s = 0L;
+            invalidate();
+            m0d m0dVar = this.e;
+            if (m0dVar != null) {
+                float M = cn.M(160.0f);
+                s sVar = (s) ((ci3) m0dVar).a;
+                r7c r7cVar = sVar.K;
+                if (z) {
+                    f = -(M - cn.M(44.0f));
+                } else {
+                    f = 0.0f;
+                }
+                r7cVar.animate().translationXBy(0.0f).cancel();
+                r7cVar.animate().translationX(sVar.S1 + f).setDuration(380L).setInterpolator(k93.k).start();
+            }
+        }
+    }
+
+    public void setSelected(int i) {
+        this.f = i;
+        invalidate();
     }
 }

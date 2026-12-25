@@ -1,19 +1,25 @@
 package defpackage;
-public final class rzf extends h7g {
+public final class rzf extends y5g {
     private static final rzf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+    private long zze;
+    private e6g zzf;
+    private e6g zzg;
 
     static {
-        ?? h7gVar = new h7g();
-        zzb = h7gVar;
-        h7g.e(rzf.class, h7gVar);
+        rzf rzfVar = new rzf();
+        zzb = rzfVar;
+        y5g.e(rzf.class, rzfVar);
+    }
+
+    public rzf() {
+        c7g c7gVar = c7g.d;
+        this.zzf = c7gVar;
+        this.zzg = c7gVar;
     }
 
     @Override
-    public final Object h(int i, h7g h7gVar) {
+    public final Object h(int i, y5g y5gVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +30,11 @@ public final class rzf extends h7g {
                         }
                         return zzb;
                     }
-                    return new g7g(zzb);
+                    return new x5g(zzb);
                 }
-                return new h7g();
+                return new rzf();
             }
-            return new e9g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", q6g.s, "zzf", "zzg"});
+            return new v7g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
         return (byte) 1;
     }

@@ -1,6 +1,8 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface gyc {
-    void g(Object obj, TLRPC.Document document, Boolean bool);
+import j$.util.DesugarCollections;
+import java.util.Map;
+import java.util.WeakHashMap;
+public abstract class gyc {
+    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
 }

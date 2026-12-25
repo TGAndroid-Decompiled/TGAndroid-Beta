@@ -1,7 +1,10 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
 public final class nl4 {
-    public TLObject a;
-    public long b;
+    public final String a;
+    public final String b;
+
+    public nl4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 }

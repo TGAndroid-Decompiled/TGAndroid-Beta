@@ -1,79 +1,87 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
-import java.lang.ref.WeakReference;
-public final class ova {
-    public static final Matrix e = new Matrix();
-    public static final float[] f = new float[4];
-    public final Shader.TileMode a;
-    public WeakReference b;
-    public boolean c;
-    public BitmapShader d;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+public final class ova extends e14 {
+    public boolean g0;
+    public int h0;
+    public int i0;
+    public ValueAnimator j0;
+    public final jwa k0;
 
-    public ova(Shader.TileMode tileMode) {
-        this.a = tileMode;
+    public ova(jwa jwaVar, Context context, vva vvaVar, z6c z6cVar) {
+        super(context, vvaVar, null, 1, true, z6cVar);
+        this.k0 = jwaVar;
     }
 
-    public static boolean a(float f2) {
-        if (Math.abs(f2 - 1.0f) <= 1.0E-4f) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void c() {
+        this.k0.P0();
     }
 
-    public static void d(Matrix matrix, float[] fArr) {
-        Matrix matrix2 = e;
-        matrix.invert(matrix2);
-        float[] fArr2 = f;
-        fArr2[0] = 0.0f;
-        fArr2[1] = 0.0f;
-        fArr2[2] = 1.0f;
-        fArr2[3] = 1.0f;
-        matrix2.mapPoints(fArr2);
-        fArr[0] = fArr2[2] - fArr2[0];
-        fArr[1] = fArr2[3] - fArr2[1];
-        fArr[2] = fArr2[0];
-        fArr[3] = fArr2[1];
-    }
-
-    public final void b(boolean z) {
-        int i;
-        if (this.c != z) {
-            this.c = z;
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
-                if (z) {
-                    i = 1;
-                } else {
-                    i = 2;
-                }
-                bitmapShader.setFilterMode(i);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.g0) {
+            r04 editText = this.k0.m1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new nfa(editText, (byte) 10));
+            ValueAnimator valueAnimator = this.j0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
+            this.j0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(k93.f);
+            ofFloat.start();
+            this.g0 = false;
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        n94 emojiView = getEmojiView();
+        jwa jwaVar = this.k0;
+        if (emojiView != null) {
+            emojiView.A0 = false;
+            emojiView.z2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(jwaVar.A2.d);
+        }
+        FrameLayout frameLayout = jwaVar.W1;
+        if (frameLayout != null) {
+            frameLayout.bringToFront();
+        }
+        nva nvaVar = jwaVar.l1;
+        if (nvaVar != null) {
+            nvaVar.bringToFront();
+        }
+        nva nvaVar2 = jwaVar.o1;
+        if (nvaVar2 != null) {
+            nvaVar2.bringToFront();
         }
     }
 
-    public final boolean c(Bitmap bitmap) {
-        int i;
-        WeakReference weakReference;
-        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
-            return false;
+    @Override
+    public final void t(int i, int i2) {
+        jwa jwaVar = this.k0;
+        nva nvaVar = jwaVar.l1;
+        if (!TextUtils.isEmpty(getEditText().getText())) {
+            this.g0 = true;
+            this.h0 = getEditText().getMeasuredHeight();
+            this.i0 = getEditText().getScrollY();
+            invalidate();
+        } else {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.g0 = false;
         }
-        this.b = new WeakReference(bitmap);
-        Shader.TileMode tileMode = this.a;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        this.d = bitmapShader;
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (this.c) {
-                i = 1;
-            } else {
-                i = 2;
-            }
-            bitmapShader.setFilterMode(i);
-        }
-        return true;
+        jwaVar.p2 = nvaVar.getTop() + jwaVar.o2;
+        nvaVar.invalidate();
     }
 }

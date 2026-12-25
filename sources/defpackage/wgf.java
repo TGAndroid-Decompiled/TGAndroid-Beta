@@ -1,24 +1,35 @@
 package defpackage;
-
-import java.util.List;
 public abstract class wgf {
-    public static void a(pyb pybVar, int i, ny2 ny2Var) {
-        long j = pybVar.j(i);
-        List p = pybVar.p(j);
-        if (!p.isEmpty()) {
-            if (i != pybVar.q() - 1) {
-                long j2 = pybVar.j(i + 1) - pybVar.j(i);
-                if (j2 > 0) {
-                    ny2Var.accept(new r93(j, j2, p));
-                    return;
+    public static aw8 a(aw8 aw8Var, aw8 aw8Var2) {
+        if (aw8Var != null) {
+            ft4 ft4Var = aw8Var.a;
+            if (aw8Var2 != null) {
+                zv8 zv8Var = new zv8();
+                for (int i = 0; i < ft4Var.a.size(); i++) {
+                    if (aw8Var2.a(ft4Var.a(i))) {
+                        zv8Var.a.b(ft4Var.a(i));
+                    }
                 }
-                return;
+                return zv8Var.b();
             }
-            w5c.e();
         }
+        return aw8.b;
     }
 
-    public static void b(defpackage.pyb r12, defpackage.zyb r13, defpackage.ny2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wgf.b(pyb, zyb, ny2):void");
+    public static void b(ew8 ew8Var, t97 t97Var) {
+        int i = t97Var.b;
+        long j = t97Var.c;
+        x06 x06Var = t97Var.a;
+        if (i == -1) {
+            if (ew8Var.m0(20)) {
+                ew8Var.N0(x06Var);
+            } else if (!x06Var.isEmpty()) {
+                ew8Var.D0((d67) x06Var.get(0));
+            }
+        } else if (ew8Var.m0(20)) {
+            ew8Var.T(x06Var, t97Var.b, j);
+        } else if (!x06Var.isEmpty()) {
+            ew8Var.r((d67) x06Var.get(0), j);
+        }
     }
 }

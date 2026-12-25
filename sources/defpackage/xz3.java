@@ -1,46 +1,8 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-public final class xz3 extends e2 {
-    public static final up4 n;
-    public static final up4 r;
-
-    static {
-        jg4 jg4Var = new jg4(xz3.class, "ESDescriptorBox.java");
-        jg4Var.e(jg4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
-        jg4Var.e(jg4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
-        n = jg4Var.e(jg4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
-        r = jg4Var.e(jg4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
-    }
-
-    public final boolean equals(Object obj) {
-        ds1.q(jg4.c(n, this, this, obj));
-        if (this != obj) {
-            if (obj != null && xz3.class == obj.getClass()) {
-                ByteBuffer byteBuffer = this.e;
-                ByteBuffer byteBuffer2 = ((xz3) obj).e;
-                if (byteBuffer != null) {
-                    if (byteBuffer.equals(byteBuffer2)) {
-                        return true;
-                    }
-                    return false;
-                } else if (byteBuffer2 == null) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        ds1.q(jg4.b(r, this, this));
-        ByteBuffer byteBuffer = this.e;
-        if (byteBuffer != null) {
-            return byteBuffer.hashCode();
-        }
-        return 0;
-    }
+public abstract class xz3 {
+    public static final k93 a = new k93(0.39d, 0.575d, 0.565d, 1.0d);
+    public static final k93 b = new k93(0.445d, 0.05d, 0.55d, 0.95d);
+    public static final k93 c = new k93(0.55d, 0.085d, 0.68d, 0.53d);
+    public static final k93 d = new k93(0.25d, 0.46d, 0.45d, 0.94d);
+    public static final k93 e = new k93(0.455d, 0.03d, 0.515d, 0.955d);
 }

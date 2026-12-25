@@ -1,95 +1,127 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class xff implements Cloneable {
-    public final bgf a;
-    public bgf b;
-    public boolean c = false;
-
-    public xff(bgf bgfVar) {
-        this.a = bgfVar;
-        this.b = (bgf) bgfVar.d(4);
-    }
-
-    public static void b(bgf bgfVar, bgf bgfVar2) {
-        sof sofVar = sof.c;
-        sofVar.getClass();
-        sofVar.a(bgfVar.getClass()).e(bgfVar, bgfVar2);
-    }
-
-    public final void a(bgf bgfVar) {
-        if (this.c) {
-            d();
-            this.c = false;
+import java.math.RoundingMode;
+public abstract class xff {
+    public static long a(long j, long j2) {
+        boolean z;
+        long j3 = j + j2;
+        boolean z2 = false;
+        if ((j ^ j2) < 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        b(this.b, bgfVar);
-    }
-
-    public final void c(byte[] bArr, int i, fdf fdfVar) {
-        if (this.c) {
-            d();
-            this.c = false;
+        if ((j ^ j3) >= 0) {
+            z2 = true;
         }
-        try {
-            sof sofVar = sof.c;
-            bgf bgfVar = this.b;
-            sofVar.getClass();
-            kpf a = sofVar.a(bgfVar.getClass());
-            bgf bgfVar2 = this.b;
-            ?? obj = new Object();
-            fdfVar.getClass();
-            a.c(bgfVar2, bArr, 0, i, obj);
-        } catch (IndexOutOfBoundsException unused) {
-            throw thf.a();
-        } catch (thf e) {
-            throw e;
-        } catch (IOException e2) {
-            w5c.i("Reading from byte array should not throw IOException.", e2);
+        if (z | z2) {
+            return j3;
         }
+        throw new ArithmeticException(jz6.q(k09.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
     }
 
-    public final Object clone() {
-        xff xffVar = (xff) this.a.d(5);
-        xffVar.a(e());
-        return xffVar;
-    }
-
-    public final void d() {
-        bgf bgfVar = (bgf) this.b.d(4);
-        b(bgfVar, this.b);
-        this.b = bgfVar;
-    }
-
-    public final bgf e() {
-        boolean z = this.c;
-        bgf bgfVar = this.b;
-        if (z) {
-            return bgfVar;
+    public static long b(long j, long j2, RoundingMode roundingMode) {
+        roundingMode.getClass();
+        long j3 = j / j2;
+        long j4 = j - (j2 * j3);
+        int i = (j4 > 0L ? 1 : (j4 == 0L ? 0 : -1));
+        if (i == 0) {
+            return j3;
         }
-        sof sofVar = sof.c;
-        sofVar.getClass();
-        sofVar.a(bgfVar.getClass()).b(bgfVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final bgf f() {
-        bgf e = e();
         boolean z = true;
-        byte byteValue = ((Byte) e.d(1)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue == 0) {
-                z = false;
-            } else {
-                sof sofVar = sof.c;
-                sofVar.getClass();
-                z = sofVar.a(e.getClass()).a(e);
-                e.d(2);
+        int i2 = ((int) ((j ^ j2) >> 63)) | 1;
+        switch (gv6.a[roundingMode.ordinal()]) {
+            case 1:
+                if (i != 0) {
+                    z = false;
+                }
+                ggf.b(z);
+                return j3;
+            case 2:
+                return j3;
+            case 3:
+                if (i2 >= 0) {
+                    return j3;
+                }
+                return j3 + i2;
+            case 4:
+                return j3 + i2;
+            case 5:
+                if (i2 <= 0) {
+                    return j3;
+                }
+                return j3 + i2;
+            case 6:
+            case 7:
+            case 8:
+                long abs = Math.abs(j4);
+                int i3 = ((abs - (Math.abs(j2) - abs)) > 0L ? 1 : ((abs - (Math.abs(j2) - abs)) == 0L ? 0 : -1));
+                if (i3 == 0) {
+                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
+                        return j3;
+                    }
+                } else if (i3 <= 0) {
+                    return j3;
+                }
+                return j3 + i2;
+            default:
+                bf5.i();
+                return 0L;
+        }
+    }
+
+    public static long c(long j, long j2) {
+        ggf.a(j, "a");
+        ggf.a(j2, "b");
+        if (j == 0) {
+            return j2;
+        }
+        if (j2 == 0) {
+            return j;
+        }
+        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
+        long j3 = j >> numberOfTrailingZeros;
+        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
+        long j4 = j2 >> numberOfTrailingZeros2;
+        while (j3 != j4) {
+            long j5 = j3 - j4;
+            long j6 = (j5 >> 63) & j5;
+            long j7 = (j5 - j6) - j6;
+            j4 += j6;
+            j3 = j7 >> Long.numberOfTrailingZeros(j7);
+        }
+        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
+    }
+
+    public static long d(long j, long j2) {
+        boolean z;
+        boolean z2;
+        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
+        if (numberOfLeadingZeros > 65) {
+            return j * j2;
+        }
+        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
+        boolean z3 = false;
+        if (numberOfLeadingZeros < 64) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i < 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (j2 == Long.MIN_VALUE) {
+            z3 = true;
+        }
+        if (!(z | (z2 & z3))) {
+            long j4 = j * j2;
+            if (i == 0 || j4 / j == j2) {
+                return j4;
             }
         }
-        if (z) {
-            return e;
-        }
-        throw new RuntimeException("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        return j3;
     }
 }

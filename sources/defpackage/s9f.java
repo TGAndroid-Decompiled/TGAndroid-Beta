@@ -1,17 +1,11 @@
 package defpackage;
-public final class s9f implements y68 {
-    public static final s9f a = new Object();
+public final class s9f {
+    public static final oja a;
 
     static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        int i = v9e.r;
+        Object[] objArr = ede.I;
+        new iee("FIDO");
+        a = new oja(Boolean.FALSE);
     }
 }

@@ -1,167 +1,353 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.util.SparseIntArray;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class xp3 implements wo4 {
-    public final Context a;
-    public final gq3 b;
+public final class xp3 extends j5b {
+    public final Paint a0;
+    public int b0;
+    public int c0;
+    public int d0;
+    public VelocityTracker e0;
+    public final Rect f0;
+    public boolean g0;
+    public final rn2 h0;
+    public final eq3 i0;
 
-    public xp3(gq3 gq3Var, Context context) {
-        this.b = gq3Var;
-        this.a = context;
+    public xp3(eq3 eq3Var, Context context) {
+        super(context, null);
+        this.i0 = eq3Var;
+        this.a0 = new Paint(1);
+        this.f0 = new Rect();
+        this.h0 = new rn2(new bw6(this));
+    }
+
+    public final boolean R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp3.R():boolean");
+    }
+
+    public final void S(android.graphics.Canvas r10, float r11, android.graphics.Rect r12, android.graphics.Paint r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp3.S(android.graphics.Canvas, float, android.graphics.Rect, android.graphics.Paint):void");
+    }
+
+    public final int T() {
+        a aVar;
+        float f;
+        eq3 eq3Var = this.i0;
+        aVar = ((e) eq3Var).actionBar;
+        float height = aVar.getHeight();
+        wo3 wo3Var = eq3Var.K3;
+        if (wo3Var != null && wo3Var.c()) {
+            f = eq3Var.K3.e;
+        } else {
+            f = 0.0f;
+        }
+        if (eq3Var.O) {
+            height = pl4.z(1.0f, eq3Var.z3, (1.0f - f) * (1.0f - eq3Var.C1) * cn.M(81.0f), height);
+        }
+        return (int) pl4.z(1.0f, f, (1.0f - eq3Var.C1) * (1.0f - eq3Var.z3) * cn.M(48.0f), height + eq3Var.X);
+    }
+
+    public final int U() {
+        float f;
+        eq3 eq3Var = this.i0;
+        float f2 = eq3Var.R;
+        wo3 wo3Var = eq3Var.K3;
+        if (wo3Var != null && wo3Var.c()) {
+            f = eq3Var.K3.e;
+        } else {
+            f = 0.0f;
+        }
+        return (int) pl4.z(1.0f, eq3Var.C1, pl4.h(1.0f, f, 1.0f - eq3Var.z3, f2), -getY());
+    }
+
+    public final boolean V(MotionEvent motionEvent, boolean z) {
+        int i;
+        a aVar;
+        eq3 eq3Var = this.i0;
+        sp3 sp3Var = eq3Var.D0;
+        SparseIntArray sparseIntArray = sp3Var.o0;
+        int i2 = sp3Var.O;
+        if (z) {
+            i = 1;
+        } else {
+            i = -1;
+        }
+        int i3 = sparseIntArray.get(i2 + i, -1);
+        if (i3 < 0) {
+            return false;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        eq3Var.s3 = false;
+        eq3Var.r3 = true;
+        this.c0 = (int) (motionEvent.getX() + eq3Var.o3);
+        aVar = ((e) eq3Var).actionBar;
+        aVar.setEnabled(false);
+        eq3Var.D0.setEnabled(false);
+        dq3 dq3Var = eq3Var.i0[1];
+        dq3Var.h = i3;
+        dq3Var.setVisibility(0);
+        eq3Var.n3 = z;
+        eq3Var.r5(false);
+        eq3Var.v5(true);
+        dq3[] dq3VarArr = eq3Var.i0;
+        if (z) {
+            dq3VarArr[1].setTranslationX(dq3VarArr[0].getMeasuredWidth());
+            return true;
+        }
+        dq3VarArr[1].setTranslationX(-dq3VarArr[0].getMeasuredWidth());
+        return true;
     }
 
     @Override
-    public final void a(float f) {
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        gq3 gq3Var = this.b;
-        if (i != 0 || gq3Var.i0[1].getVisibility() == 0 || gq3Var.o2) {
-            boolean z = gq3Var.n3;
-            fq3[] fq3VarArr = gq3Var.i0;
-            if (z) {
-                fq3 fq3Var = fq3VarArr[0];
-                fq3Var.setTranslationX((-f) * fq3Var.getMeasuredWidth());
-                fq3[] fq3VarArr2 = gq3Var.i0;
-                fq3VarArr2[1].setTranslationX(fq3VarArr2[0].getMeasuredWidth() - (f * gq3Var.i0[0].getMeasuredWidth()));
+    public final void dispatchDraw(android.graphics.Canvas r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp3.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.h0.a(this, motionEvent) && !super.dispatchTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar;
+        a aVar2;
+        eq3 eq3Var = this.i0;
+        if (view == eq3Var.O0) {
+            return true;
+        }
+        dq3[] dq3VarArr = eq3Var.i0;
+        int i = 0;
+        if (view != dq3VarArr[0] && ((dq3VarArr.length <= 1 || view != dq3VarArr[1]) && view != eq3Var.O1 && view != eq3Var.D0)) {
+            aVar = ((e) eq3Var).actionBar;
+            if (view == aVar && eq3Var.g4 != 1.0f) {
+                canvas.save();
+                if (eq3Var.h4) {
+                    canvas.translate((1.0f - eq3Var.g4) * cn.M(40.0f) * (-1), 0.0f);
+                } else {
+                    float d = hd9.d(1.0f, eq3Var.g4, 0.05f, 1.0f);
+                    canvas.translate((1.0f - eq3Var.g4) * (-cn.M(4.0f)), 0.0f);
+                    aVar2 = ((e) eq3Var).actionBar;
+                    if (aVar2.getOccupyStatusBar()) {
+                        i = cn.m;
+                    }
+                    canvas.scale(d, d, 0.0f, (a.getCurrentActionBarHeight() / 2.0f) + i);
+                }
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            }
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        if (view != eq3Var.O1 && view != eq3Var.D0) {
+            canvas.clipRect(0.0f, (-getY()) + U() + T(), getMeasuredWidth(), getMeasuredHeight());
+        }
+        float f = eq3Var.g4;
+        if (f != 1.0f) {
+            if (eq3Var.h4) {
+                canvas.translate((1.0f - eq3Var.g4) * cn.M(40.0f) * (-1), 0.0f);
             } else {
-                fq3 fq3Var2 = fq3VarArr[0];
-                fq3Var2.setTranslationX(fq3Var2.getMeasuredWidth() * f);
-                fq3[] fq3VarArr3 = gq3Var.i0;
-                fq3VarArr3[1].setTranslationX((f * fq3VarArr3[0].getMeasuredWidth()) - gq3Var.i0[0].getMeasuredWidth());
-            }
-            if (i == 0) {
-                fq3[] fq3VarArr4 = gq3Var.i0;
-                fq3 fq3Var3 = fq3VarArr4[0];
-                fq3VarArr4[0] = fq3VarArr4[1];
-                fq3VarArr4[1] = fq3Var3;
-                fq3Var3.setVisibility(8);
-                gq3Var.r5(true);
-                gq3Var.x5(false);
-                gq3Var.N5(-1, true);
-                gq3Var.D0.T = false;
-                gq3Var.T2(gq3Var.i0[0]);
-                gq3Var.i0[0].d.getClass();
-                gq3Var.i0[1].d.getClass();
+                float d2 = hd9.d(1.0f, f, 0.05f, 1.0f);
+                canvas.translate((1.0f - eq3Var.g4) * (-cn.M(4.0f)), 0.0f);
+                canvas.scale(d2, d2, 0.0f, (-getY()) + eq3Var.R + T());
             }
         }
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 
     @Override
-    public final boolean b() {
-        return !this.b.o2;
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
-    public final void c(vp7 vp7Var) {
-        boolean c = vp7Var.c();
-        gq3 gq3Var = this.b;
-        if (c) {
-            nw4.X0(gq3Var, vp7Var.a, null);
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(gq3Var.getParentActivity());
-        String M0 = xo6.M0(2131750713, null);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        efVar.X = xo6.M0(2131750712, null);
-        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
-        alertDialog$Builder.j(xo6.M0(2131751521, null), new lb2(this, vp7Var, (byte) 28));
-        gq3Var.showDialog(efVar);
-        TextView textView = (TextView) efVar.d(-1);
-        if (textView != null) {
-            n9c.X(textView, l8c.k7, gq3Var.getResourceProvider());
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        pn pnVar = this.i0.I3;
+        if (pnVar != null) {
+            pnVar.a();
         }
     }
 
     @Override
-    public final void e() {
-        this.b.Z4(true, false);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pn pnVar = this.i0.I3;
+        if (pnVar != null) {
+            pnVar.b();
+        }
     }
 
     @Override
-    public final boolean f(defpackage.zo4 r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp3.f(zo4):boolean");
-    }
-
-    @Override
-    public final boolean h() {
-        g76 g76Var = this.b.P0;
-        if (g76Var != null && g76Var.G()) {
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        sp3 sp3Var;
+        int actionMasked = motionEvent.getActionMasked();
+        eq3 eq3Var = this.i0;
+        if (actionMasked == 1 || actionMasked == 3) {
+            aVar = ((e) eq3Var).actionBar;
+            if (aVar.E()) {
+                eq3Var.d1 = true;
+            }
+        }
+        if (R() || (((sp3Var = eq3Var.D0) != null && sp3Var.T) || onTouchEvent(motionEvent))) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final void i(int i) {
-        c((vp7) this.b.getMessagesController().U0().get(i));
+    public final void onLayout(boolean r17, int r18, int r19, int r20, int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp3.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
-    public final void m(int i, int i2) {
-        int i3 = 0;
-        while (true) {
-            fq3[] fq3VarArr = this.b.i0;
-            if (i3 < fq3VarArr.length) {
-                fq3 fq3Var = fq3VarArr[i3];
-                int i4 = fq3Var.h;
-                if (i4 == i) {
-                    fq3Var.h = i2;
-                } else if (i4 == i2) {
-                    fq3Var.h = i;
-                }
-                i3++;
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        a aVar;
+        a aVar2;
+        int i3;
+        a aVar3;
+        int i4;
+        a aVar4;
+        a aVar5;
+        int i5;
+        eq3 eq3Var = this.i0;
+        byte b = eq3Var.a;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        if (size2 > size) {
+            z = true;
+        } else {
+            z = false;
+        }
+        setMeasuredDimension(size, size2);
+        t7 t7Var = eq3Var.q0;
+        if (t7Var != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) t7Var.getLayoutParams();
+            aVar5 = ((e) eq3Var).actionBar;
+            if (aVar5.getOccupyStatusBar()) {
+                i5 = cn.m;
             } else {
-                return;
+                i5 = 0;
             }
+            layoutParams.topMargin = i5;
+            layoutParams.height = a.getCurrentActionBarHeight();
+        }
+        aVar = ((e) eq3Var).actionBar;
+        measureChildWithMargins(aVar, i, 0, i2, 0);
+        int J = J();
+        int childCount = getChildCount();
+        for (int i6 = 0; i6 < childCount; i6++) {
+            View childAt = getChildAt(i6);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                aVar2 = ((e) eq3Var).actionBar;
+                if (childAt != aVar2) {
+                    if (childAt instanceof ge3) {
+                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        int size3 = View.MeasureSpec.getSize(i2);
+                        int M = cn.M(10.0f);
+                        int M2 = cn.M(2.0f) + size3;
+                        aVar4 = ((e) eq3Var).actionBar;
+                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.max(M, M2 - aVar4.getMeasuredHeight()), 1073741824));
+                    } else if (childAt instanceof dq3) {
+                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        int M3 = cn.M(2.0f) + size2;
+                        if (eq3Var.K3.c()) {
+                            if (eq3Var.x) {
+                                M3 = cn.M(50.0f) + M3;
+                            }
+                            if (eq3Var.O) {
+                                M3 = cn.M(81.0f) + M3;
+                            }
+                            M3 = cn.M(48.0f) + M3;
+                        }
+                        int i7 = M3 + eq3Var.T;
+                        if (eq3Var.A3 == null) {
+                            childAt.setTranslationY(0.0f);
+                        }
+                        if (eq3Var.i4) {
+                            i4 = (int) (i7 * 0.05f);
+                        } else {
+                            i4 = 0;
+                        }
+                        childAt.setPadding(childAt.getPaddingLeft(), childAt.getPaddingTop(), childAt.getPaddingRight(), i4);
+                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.max(cn.M(10.0f), i7 + i4), 1073741824));
+                        childAt.setPivotX(childAt.getMeasuredWidth() / 2.0f);
+                    } else {
+                        lp3 lp3Var = eq3Var.G0;
+                        if (childAt == lp3Var) {
+                            lp3Var.setTranslationY(eq3Var.M0);
+                            eq3Var.G0.v0.setKeyboardHeight(J);
+                            int makeMeasureSpec3 = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                            int makeMeasureSpec4 = View.MeasureSpec.makeMeasureSpec(cn.M(b) + View.MeasureSpec.getSize(i2), 1073741824);
+                            eq3Var.j3(true);
+                            childAt.measure(makeMeasureSpec3, makeMeasureSpec4);
+                            childAt.setPivotX(childAt.getMeasuredWidth() / 2.0f);
+                            Rect rect = cn.Q;
+                            aVar3 = ((e) eq3Var).actionBar;
+                            rect.set(0, (cn.M(b) + aVar3.getMeasuredHeight()) - cn.M(2.0f), childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+                        } else {
+                            mo3 mo3Var = eq3Var.G1;
+                            if (mo3Var != null && mo3Var.a1(childAt)) {
+                                if (cn.E) {
+                                    if (cn.S1()) {
+                                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(320.0f), getPaddingTop() + (size2 - cn.m)), 1073741824));
+                                    } else {
+                                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (size2 - cn.m), 1073741824));
+                                    }
+                                } else {
+                                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                                }
+                            } else if (childAt == eq3Var.K3) {
+                                int size4 = View.MeasureSpec.getSize(i2);
+                                if (eq3Var.i4) {
+                                    i3 = (int) (size4 * 0.05f);
+                                } else {
+                                    i3 = 0;
+                                }
+                                eq3Var.K3.setTransitionPaddingBottom(i3);
+                                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(Math.max(cn.M(10.0f), size4 + i3), 1073741824));
+                            } else {
+                                measureChildWithMargins(childAt, i, 0, i2, 0);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (z != this.g0) {
+            post(new wp3(this, (byte) 1));
+            this.g0 = z;
         }
     }
 
     @Override
-    public final int o(int i) {
-        gq3 gq3Var = this.b;
-        if (gq3Var.W0 != 3) {
-            if (i == gq3Var.D0.getDefaultTabId()) {
-                return gq3Var.getMessagesStorage().O;
-            }
-            ArrayList U0 = gq3Var.getMessagesController().U0();
-            if (i >= 0 && i < U0.size()) {
-                return ((vp7) gq3Var.getMessagesController().U0().get(i)).d;
-            }
-            return 0;
-        }
-        return 0;
+    public final boolean onTouchEvent(android.view.MotionEvent r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp3.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final void r(xo4 xo4Var, boolean z) {
-        int i;
-        int i2;
-        gq3 gq3Var = this.b;
-        int i3 = gq3Var.i0[0].h;
-        int i4 = xo4Var.a;
-        if (i3 != i4) {
-            if (xo4Var.f) {
-                gq3Var.D0.n(i4);
-                i2 = ((e) gq3Var).currentAccount;
-                gq3Var.showDialog(new rh6(3, i2, null, this.a, gq3Var));
-                return;
-            }
-            ArrayList U0 = gq3Var.getMessagesController().U0();
-            if (!xo4Var.e && ((i = xo4Var.a) < 0 || i >= U0.size())) {
-                return;
-            }
-            fq3 fq3Var = gq3Var.i0[1];
-            fq3Var.h = xo4Var.a;
-            fq3Var.setVisibility(0);
-            fq3[] fq3VarArr = gq3Var.i0;
-            fq3VarArr[1].setTranslationX(fq3VarArr[0].getMeasuredWidth());
-            gq3Var.r5(false);
-            gq3Var.v5(true);
-            gq3Var.N5(xo4Var.a, true);
-            gq3Var.n3 = z;
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        eq3 eq3Var = this.i0;
+        if (eq3Var.s3 && !eq3Var.r3) {
+            onTouchEvent(null);
         }
+        super.requestDisallowInterceptTouchEvent(z);
     }
 }

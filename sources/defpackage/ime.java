@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class ime {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            throw new NullPointerException("null value in entry: " + obj + "=null");
-        }
-        throw new NullPointerException("null key in entry: null=" + obj2);
+public final class ime implements k68 {
+    public static final ime a = new Object();
+
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)));
     }
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+        throw new ClassCastException();
     }
 }

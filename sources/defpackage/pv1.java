@@ -1,31 +1,25 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-public final class pv1 extends a7c {
-    public final yx1 O;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class pv1 extends ws8 {
+    public final Bitmap a;
+    public final ArrayList b;
+    public final wx1 c;
 
-    public pv1(yx1 yx1Var, h8c h8cVar, Activity activity) {
-        super(activity, h8cVar);
-        this.O = yx1Var;
-    }
-
-    public final void d() {
-        int i = -(cn.M(16.0f) + getMeasuredHeight());
-        yx1 yx1Var = this.O;
-        int top = yx1Var.e0.getTop() - yx1Var.q1.getMeasuredHeight();
-        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
+    public pv1(wx1 wx1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = wx1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d();
+    public final void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.L((l17) this.b.get(0), bzcVar, z, i2, z2, 0L);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        d();
+    public final vz5 k(int i) {
+        return new vz5(this.a, null, 0);
     }
 }

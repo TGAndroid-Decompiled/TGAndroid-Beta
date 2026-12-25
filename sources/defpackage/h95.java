@@ -1,69 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class h95 extends ewc {
-    public final a33 f0;
-    public TL_stories.PrepaidGiveaway g0;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class h95 implements Runnable {
+    public final byte a;
+    public final i95 b;
+    public final qh7 c;
+    public final TLRPC.TL_messageMediaGiveawayResults d;
 
-    public h95(Context context) {
-        super(context, 0, 0, false);
-        this.f0 = new a33(context);
-    }
-
-    public TL_stories.PrepaidGiveaway getPrepaidGiveaway() {
-        return this.g0;
+    public h95(i95 i95Var, qh7 qh7Var, TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults, byte b) {
+        this.a = b;
+        this.b = i95Var;
+        this.c = qh7Var;
+        this.d = tL_messageMediaGiveawayResults;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.W) {
-            if (xo6.a0) {
-                M = 0.0f;
-            } else {
-                M = cn.M(70.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (xo6.a0) {
-                i = cn.M(70.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = this.d;
+        qh7 qh7Var = this.c;
+        i95 i95Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new h95(i95Var, qh7Var, tL_messageMediaGiveawayResults, (byte) 1));
+                return;
+            default:
+                dg2 dg2Var = i95Var.c;
+                if (qh7.E0(qh7Var.k) == (-tL_messageMediaGiveawayResults.channel_id)) {
+                    dg2Var.getDelegate().F(dg2Var, tL_messageMediaGiveawayResults.launch_msg_id, 0.0f, 0.0f, false);
+                    return;
+                }
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", tL_messageMediaGiveawayResults.channel_id);
+                bundle.putInt("message_id", tL_messageMediaGiveawayResults.launch_msg_id);
+                LaunchActivity.R().presentFragment(new wx1(bundle));
+                return;
         }
-    }
-
-    public void setImage(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.g0 = prepaidGiveaway;
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        a33 a33Var = this.f0;
-        le0 le0Var = this.I;
-        if (z) {
-            le0Var.f(26);
-            String valueOf = String.valueOf(((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars / 500);
-            a33Var.c = valueOf;
-            a33Var.e = a33Var.b.measureText(valueOf);
-            a33Var.invalidateSelf();
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            le0Var.f(16);
-            int i = ((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months;
-            if (i == 12) {
-                le0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                le0Var.h(-10703110, -12481584);
-            } else {
-                le0Var.h(-6631068, -11945404);
-            }
-            String valueOf2 = String.valueOf(nq0.h() * prepaidGiveaway.quantity);
-            a33Var.c = valueOf2;
-            a33Var.e = a33Var.b.measureText(valueOf2);
-            a33Var.invalidateSelf();
-        }
-        this.b.i(a33Var);
     }
 }

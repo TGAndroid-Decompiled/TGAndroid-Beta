@@ -1,18 +1,17 @@
 package defpackage;
-public enum fue implements pgf {
-    FORMAT_UNKNOWN(0),
-    FORMAT_LUMINANCE(1),
-    FORMAT_RGB8(2),
-    FORMAT_MONOCHROME(3);
-    
-    public final byte a;
+public final class fue implements k68 {
+    public static final fue a = new Object();
 
-    fue(int i) {
-        this.a = i;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + fue.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

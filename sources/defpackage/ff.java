@@ -79,7 +79,7 @@ public class ff extends er implements DialogInterface {
                 frameLayout.setPadding(0, 0, 0, 0);
             }
             if (feVar.e != null) {
-                ((LinearLayout.LayoutParams) ((xh6) viewGroup.getLayoutParams())).weight = 0.0f;
+                ((LinearLayout.LayoutParams) ((vh6) viewGroup.getLayoutParams())).weight = 0.0f;
             }
         } else {
             viewGroup.setVisibility(8);
@@ -239,8 +239,8 @@ public class ff extends er implements DialogInterface {
                 }
                 View findViewById10 = window.findViewById(2131296632);
                 View findViewById11 = window.findViewById(2131296631);
-                WeakHashMap weakHashMap = m4d.a;
-                f4d.b(view3, i | i4, 3);
+                WeakHashMap weakHashMap = b3d.a;
+                u2d.b(view3, i | i4, 3);
                 if (findViewById10 != null) {
                     b2.removeView(findViewById10);
                 }

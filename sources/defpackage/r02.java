@@ -1,18 +1,31 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class r02 extends o8 {
-    public final ChatActivityEnterView p;
+public final class r02 extends qj7 {
+    public final byte H0;
+    public final Object I0;
 
-    public r02(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = chatActivityEnterView;
+    public r02(Object obj, Context context, z6c z6cVar, byte b) {
+        super(context, z6cVar);
+        this.H0 = b;
+        this.I0 = obj;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        this.p.N0.invalidate();
+    public final void m(long j) {
+        byte b = this.H0;
+        Object obj = this.I0;
+        switch (b) {
+            case 0:
+                ((ChatActivityEnterView) obj).setEffectId(j);
+                return;
+            default:
+                y42 y42Var = (y42) obj;
+                a42 a42Var = y42Var.U1;
+                y42Var.Z1 = j;
+                a42Var.setEffect(j);
+                return;
+        }
     }
 }

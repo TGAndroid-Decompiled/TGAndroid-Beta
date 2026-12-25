@@ -1,4 +1,4 @@
 package defpackage;
 public interface gj0 {
-    void a(vv9 vv9Var);
+    void a(vu9 vu9Var);
 }

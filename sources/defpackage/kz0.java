@@ -1,107 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-public final class kz0 extends my0 {
-    public final byte X0;
-    public final Object Y0;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_bots_toggleUserEmojiStatusPermission;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class kz0 implements Runnable {
+    public final byte a;
+    public final mz0 b;
 
-    public kz0(Object obj, Context context, h8c h8cVar, int i, byte b) {
-        super(i, h8cVar, context, true);
-        this.X0 = b;
-        this.Y0 = obj;
+    public kz0(mz0 mz0Var, byte b) {
+        this.a = b;
+        this.b = mz0Var;
     }
 
     @Override
-    public final void B(boolean z, String str) {
-        String r;
-        boolean z2;
-        switch (this.X0) {
-            case 0:
-                sz0 sz0Var = (sz0) this.Y0;
-                Paint paint = sz0Var.U;
-                if (z) {
-                    sz0Var.j();
-                    cy cyVar = sz0Var.c1;
-                    if (sz0Var.o()) {
-                        r = sz0Var.A0.e;
-                    } else {
-                        r = uwc.r(pq7.v1(sz0Var.L).a2(Long.valueOf(sz0Var.M)));
-                    }
-                    cyVar.a(r, str);
-                    cy cyVar2 = sz0Var.c1;
-                    if (cn.B(paint.getColor()) <= 0.721f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    cyVar2.b(z2, false);
-                    sz0Var.c1.setBackgroundColor(paint.getColor());
-                    sz0Var.b1 = str;
-                }
-                cy cyVar3 = sz0Var.c1;
-                sz0Var.a1 = z;
-                cn.X3(cyVar3, z, 1.0f, true, false);
-                invalidate();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void H(hy0 hy0Var) {
-        byte b = this.X0;
-        Object obj = this.Y0;
+    public final void run() {
+        byte b = this.a;
+        mz0 mz0Var = this.b;
         switch (b) {
             case 0:
-                sz0 sz0Var = (sz0) obj;
-                sz0Var.x.setWebView(hy0Var);
-                tu0 tu0Var = sz0Var.G0;
-                if (tu0Var != null) {
-                    tu0Var.k = hy0Var;
-                }
-                sz0Var.r0.setWebView(hy0Var);
-                sz0Var.K();
+                TLMethod_bots_toggleUserEmojiStatusPermission tLMethod_bots_toggleUserEmojiStatusPermission = new TLMethod_bots_toggleUserEmojiStatusPermission();
+                rz0 rz0Var = mz0Var.d;
+                tLMethod_bots_toggleUserEmojiStatusPermission.bot = cq7.w1(rz0Var.L).s1(rz0Var.M);
+                tLMethod_bots_toggleUserEmojiStatusPermission.enabled = false;
+                ConnectionsManager.getInstance(rz0Var.L).sendRequest(tLMethod_bots_toggleUserEmojiStatusPermission, new lz0(mz0Var, (byte) 1));
                 return;
-            default:
-                ((u52) obj).a0.setWebView(hy0Var);
-                return;
-        }
-    }
-
-    @Override
-    public final void I(hy0 hy0Var) {
-        switch (this.X0) {
-            case 0:
-                sz0 sz0Var = (sz0) this.Y0;
-                tu0 tu0Var = sz0Var.G0;
-                if (tu0Var != null && tu0Var.k == hy0Var) {
-                    tu0Var.k = null;
-                    tu0Var.b();
-                }
-                sz0Var.r0.setWebView(null);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.X0) {
             case 1:
-                if (motionEvent.getAction() == 0) {
-                    u52 u52Var = (u52) this.Y0;
-                    if (!u52Var.f0) {
-                        u52Var.f0 = true;
-                        u52Var.M.O();
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                rz0 rz0Var2 = mz0Var.d;
+                rt0.d(rz0Var2.getContext(), rz0Var2.L, rz0Var2.M).k(false, null);
+                return;
             default:
-                return super.dispatchTouchEvent(motionEvent);
+                rz0 rz0Var3 = mz0Var.d;
+                e T = LaunchActivity.T();
+                if (T != null && T.getParentLayout() != null) {
+                    dx5 parentLayout = T.getParentLayout();
+                    T.presentFragment(ProfileActivity.m3(rz0Var3.M));
+                    cn.j3(parentLayout, "botPermissionLocation");
+                    rz0Var3.m(true);
+                    return;
+                }
+                return;
         }
     }
 }

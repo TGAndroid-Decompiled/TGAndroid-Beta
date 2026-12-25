@@ -1,115 +1,87 @@
 package defpackage;
-public final class wmc {
-    public final nmc a;
-    public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
 
-    public wmc(nmc nmcVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        boolean z2;
-        boolean z3;
-        if (iArr.length == jArr2.length) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        alf.f(z2);
-        if (jArr.length == jArr2.length) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        alf.f(z3);
-        alf.f(iArr2.length == jArr2.length);
-        this.a = nmcVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | 536870912;
-        }
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class wmc implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+
+    public wmc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        int i = 0;
-        if (this.j) {
-            return ayc.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int h = j19.h(length, i, 2, i);
-            if (jArr[iArr[h]] <= j) {
-                i = h + 1;
-                i2 = h;
-            } else {
-                length = h - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
-    }
-
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        if (this.j) {
-            return ayc.b(jArr, j, true);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int h = j19.h(length, i, 2, i);
-            if (jArr[iArr[h]] >= j) {
-                length = h - 1;
-                i2 = h;
-            } else {
-                i = h + 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
-                    break;
+    @Override
+    public final void onClick(View view) {
+        TLRPC.Chat chat;
+        int i;
+        float f;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((onc) obj).dismiss();
+                return;
+            case 1:
+                wx1 wx1Var = ((vu1) obj).H;
+                if (!wx1Var.getUserConfig().p() && ((chat = wx1Var.e) == null || !chat.autotranslation)) {
+                    i = ((e) wx1Var).currentAccount;
+                    SharedPreferences.Editor edit = cq7.w1(i).c4.edit();
+                    edit.putInt("dialog_show_translate_count" + wx1Var.a(), 14).commit();
+                    wx1Var.showDialog(new a19((e) wx1Var, 13, false));
+                } else {
+                    yoc yocVar = wx1Var.getMessagesController().o4;
+                    long a = wx1Var.a();
+                    yocVar.L(a, !yocVar.B(a));
                 }
-                i2 = i3;
-            }
+                wx1Var.Od(true);
+                return;
+            case 2:
+                ((vtc) obj).dismiss();
+                return;
+            case 3:
+                k31.w((Activity) obj, "https://fragment.com/", false);
+                return;
+            case 4:
+                ((vbd) obj).dismiss();
+                return;
+            case 5:
+                ded dedVar = (ded) obj;
+                if (!dedVar.y && dedVar.r && !dedVar.h.b()) {
+                    dedVar.h.setProgress(0.0f);
+                    dedVar.h.d();
+                    return;
+                }
+                return;
+            case 6:
+                ufd ufdVar = (ufd) obj;
+                ufdVar.b(!ufdVar.H);
+                return;
+            case 7:
+                fgd fgdVar = ((jgd) obj).c;
+                fgdVar.requestFocus();
+                cn.I3(fgdVar);
+                return;
+            case 8:
+                ((gbd) obj).run();
+                return;
+            default:
+                vjd vjdVar = (vjd) obj;
+                hl2 hl2Var = vjdVar.a;
+                hl2Var.c(!hl2Var.b(), true);
+                vjdVar.c.setEnabled(vjdVar.a.b());
+                ViewPropertyAnimator animate = vjdVar.c.animate();
+                if (vjdVar.a.b()) {
+                    f = 1.0f;
+                } else {
+                    f = 0.5f;
+                }
+                animate.alpha(f).start();
+                return;
         }
-        return iArr[i2];
     }
 }

@@ -1,48 +1,50 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class zb2 extends hqb {
-    public final byte S = 0;
-    public final View T;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class zb2 implements t90 {
+    public final o8[] a;
+    public final cc2 b;
 
-    public zb2(ewc ewcVar) {
-        super(null, false);
-        this.T = ewcVar;
+    public zb2(cc2 cc2Var, o8[] o8VarArr) {
+        this.b = cc2Var;
+        this.a = o8VarArr;
     }
 
     @Override
-    public final void f(long j) {
-        byte b = this.S;
-        View view = this.T;
-        switch (b) {
-            case 0:
-                ac2 ac2Var = (ac2) view;
-                ac2Var.L.getOrCreateStoryViewer().H(ac2Var.getContext(), j, new af1(this, (byte) 23));
-                return;
-            case 1:
-                ((zk9) view).b(j);
-                return;
-            default:
-                ewc ewcVar = (ewc) view;
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    R.getOrCreateStoryViewer().getClass();
-                    R.getOrCreateStoryViewer().H(ewcVar.getContext(), j, cqb.a((uo9) ewcVar.getParent()));
-                    return;
-                }
-                return;
+    public final void dismiss() {
+        o8 o8Var = this.a[0];
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
     }
 
-    public zb2(zk9 zk9Var, h8c h8cVar) {
-        super(h8cVar, false);
-        this.T = zk9Var;
+    @Override
+    public final void f(int i, int i2) {
+        int i3;
+        wx1 wx1Var = this.b.K;
+        if (wx1Var != null) {
+            wx1Var.getMessagesController().b5(i, wx1Var.a());
+            TLRPC.ChatFull chatFull = wx1Var.x8;
+            TLRPC.UserFull userFull = wx1Var.y8;
+            if (userFull != null || chatFull != null) {
+                wx1Var.o6();
+                UndoView undoView = wx1Var.R3;
+                if (undoView != null) {
+                    long a = wx1Var.a();
+                    TLRPC.User j = wx1Var.j();
+                    if (userFull != null) {
+                        i3 = userFull.ttl_period;
+                    } else {
+                        i3 = chatFull.ttl_period;
+                    }
+                    undoView.k(a, i2, j, Integer.valueOf(i3), null, null);
+                }
+            }
+        }
     }
 
-    public zb2(ac2 ac2Var) {
-        super(null, true);
-        this.T = ac2Var;
+    @Override
+    public final void l() {
     }
 }

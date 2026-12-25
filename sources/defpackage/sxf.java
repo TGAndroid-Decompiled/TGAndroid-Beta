@@ -1,42 +1,36 @@
 package defpackage;
+public final class sxf extends y5g {
+    private static final sxf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private g6g zzh = u7g.d;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class sxf extends yb5 {
+    static {
+        sxf sxfVar = new sxf();
+        zzb = sxfVar;
+        y5g.e(sxf.class, sxfVar);
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new x5g(zzb);
+                }
+                return new sxf();
+            }
+            return new v7g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", qxf.class});
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        if (queryLocalInterface instanceof i0e) {
-            return (i0e) queryLocalInterface;
-        }
-        return new yrd(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
-    }
-
-    @Override
-    public final pg4[] f() {
-        return g7e.e;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return (byte) 1;
     }
 }

@@ -1,22 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class yle {
-    public static final yle b;
-    public static final yle c;
-    public final CancellationException a;
+public final class yle implements k68 {
+    public static final yle a = new Object();
 
     static {
-        if (mxf.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new yle(null);
-        b = new yle(null);
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
-    public yle(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

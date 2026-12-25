@@ -1,7 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_fragment;
-public final class c05 extends i01 {
-    public TL_fragment.TL_collectibleInfo k1;
-    public fl7 l1;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class c05 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.baselineShift = Math.round(textPaint.getTextSize() * 0.0375f) + textPaint.baselineShift;
+    }
 }

@@ -96,7 +96,7 @@ public final class ag0 extends Drawable {
             this.c = System.currentTimeMillis();
             invalidateSelf();
         }
-        int f4 = or2.f(this.e, this.i, this.j);
+        int f4 = mr2.f(this.e, this.i, this.j);
         Paint paint = this.a;
         paint.setColor(f4);
         canvas.save();

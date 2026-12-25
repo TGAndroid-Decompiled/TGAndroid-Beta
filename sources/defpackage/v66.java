@@ -1,69 +1,23 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class v66 implements View.OnClickListener {
-    public final byte a;
-    public final g76 b;
-    public final Runnable c;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class v66 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final d76 a0;
 
-    public v66(g76 g76Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = g76Var;
-        this.c = runnable;
+    public v66(d76 d76Var, Context context, z6c z6cVar, int i) {
+        super(2131232598, i, z6cVar, context);
+        this.a0 = d76Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        g76 g76Var = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                if (g76Var.Q) {
-                    g76Var.v();
-                    return;
-                }
-                return;
-            case 1:
-                g76Var.v();
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    int i = -g76Var.R;
-                    g76Var.R = i;
-                    cn.E3(i, view, null);
-                    tz0.APP_ERROR.a();
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                runnable.run();
-                if (g76Var.Q) {
-                    g76Var.v();
-                    return;
-                }
-                return;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g76Var.Q) {
-                    g76Var.v();
-                    return;
-                }
-                return;
-            default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g76Var.Q) {
-                    g76Var.v();
-                    return;
-                }
-                return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        d76 d76Var = this.a0;
+        if (this == d76Var.H && (i3 = d76Var.p0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
         }
+        super.onMeasure(i, i2);
     }
 }

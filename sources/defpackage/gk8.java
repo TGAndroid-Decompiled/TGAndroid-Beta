@@ -1,39 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-public final class gk8 extends ik8 {
-    public int K;
-    public final dl8 L;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
+public final class gk8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final RTCStatsCollectorCallback c;
 
-    public gk8(dl8 dl8Var, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.L = dl8Var;
-        this.K = 0;
+    public gk8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = rTCStatsCollectorCallback;
     }
 
     @Override
-    public final void a() {
-        dl8 dl8Var = this.L;
-        if (dl8Var.getParentActivity() != null) {
-            cn.o3(dl8Var.getParentActivity(), dl8Var.isLightStatusBar());
+    public final void run(long j) {
+        byte b = this.a;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                return;
+            default:
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                return;
         }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.K != actionBarButtonColor) {
-            ImageView imageView = dl8Var.N;
-            if (imageView != null) {
-                this.K = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-            ImageView imageView2 = dl8Var.O;
-            if (imageView2 != null) {
-                this.K = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-        }
-        dl8Var.S0();
-        dl8Var.L0();
+    }
+
+    @Override
+    public final void run() {
+        this.b.lambda$getStats$33(this.c);
     }
 }

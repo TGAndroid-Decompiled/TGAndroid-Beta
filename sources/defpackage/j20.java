@@ -18,6 +18,6 @@ public final class j20 extends ContentObserver {
 
     @Override
     public final void onChange(boolean z) {
-        this.c.p();
+        this.c.q();
     }
 }

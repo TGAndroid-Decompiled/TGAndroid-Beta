@@ -1,366 +1,207 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.media.AudioManager;
-import android.os.SystemClock;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.utils.twidget.z;
-import org.webrtc.VideoSource;
-public final class ad8 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
+public final class ad8 extends View {
+    public final io H;
+    public fr9 I;
+    public float J;
+    public float K;
+    public lzb L;
+    public Runnable M;
+    public boolean N;
+    public zc8 O;
+    public final Paint a;
+    public final Paint b;
+    private Path c;
+    public final jo4 d;
+    public final RectF e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public float r;
+    public long s;
+    public boolean w;
+    public final io x;
+    public final io y;
 
-    public ad8(zp8 zp8Var, IOException iOException, boolean z) {
-        this.a = (byte) 17;
-        this.c = zp8Var;
-        this.b = z;
+    public ad8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new Path();
+        this.e = new RectF();
+        this.w = true;
+        this.x = new io(this);
+        this.y = new io(this);
+        this.H = new io(this);
+        this.L = new lzb(1.0f, 0.016773745f, -1);
+        this.N = true;
+        this.d = new jo4(context, new yc8(this));
+        paint2.setColor(-1);
+        paint2.setShadowLayer(cn.M(4.0f), 0.0f, cn.M(2.0f), 1342177280);
+        paint.setColor(1090519039);
+        paint.setShadowLayer(cn.M(3.0f), 0.0f, cn.M(1.0f), 637534208);
     }
 
-    @Override
-    public final void run() {
-        int i;
-        String str;
-        float f;
-        int i2;
-        CheckBoxBase checkBoxBase;
-        CheckBoxBase[] checkBoxBaseArr;
-        CheckBoxBase checkBoxBase2;
-        int i3 = 8;
-        int i4 = 0;
-        r6 = null;
-        r6 = null;
-        Object[] objArr = null;
-        r6 = false;
-        boolean z = false;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                xd8 xd8Var = (xd8) this.c;
-                if (!this.b) {
-                    xd8Var.B0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 1:
-                ((pk8) this.c).e.t0.M.E(1 - (this.b ? 1 : 0));
-                return;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) this.c;
-                boolean z3 = this.b;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                if (!z3) {
-                    photoViewer.Z0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 3:
-                boolean z4 = this.b;
-                RectF rectF = ProfileActivity.o7;
-                ((ProfileActivity) this.c).w4(z4, true);
-                return;
-            case 4:
-                FrameLayout frameLayout = (FrameLayout) this.c;
-                if (this.b) {
-                    i4 = 4;
-                }
-                frameLayout.setVisibility(i4);
-                return;
-            case 5:
-                boolean z5 = this.b;
-                Activity parentActivity = ((e99) this.c).e.getParentActivity();
-                if (z5) {
-                    i = 2131746265;
-                } else {
-                    i = 2131746267;
-                }
-                m31.u(parentActivity, xo6.M0(i, null));
-                return;
-            case 6:
-                p1a p1aVar = (p1a) this.c;
-                t2a t2aVar = p1aVar.a;
-                boolean z6 = !this.b;
-                TLObject tLObject = p1aVar.K;
-                if (tLObject instanceof TL_iv.PageListItem) {
-                    ((TL_iv.PageListItem) tLObject).checked = z6;
-                } else if (tLObject instanceof TL_iv.PageListOrderedItem) {
-                    ((TL_iv.PageListOrderedItem) tLObject).checked = z6;
-                }
-                View view = t2aVar.Q;
-                if (view != null) {
-                    p1aVar.r.a = view;
-                }
-                p1aVar.r.f(-1, z6, true);
-                View view2 = t2aVar.Q;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                z3a z3aVar = (z3a) this.c;
-                if (this.b) {
-                    str = "shown after a change away";
-                } else {
-                    str = "shown, height differs";
-                }
-                z3aVar.r0(str, false);
-                return;
-            case 8:
-                e9a e9aVar = (e9a) this.c;
-                boolean z7 = this.b;
-                f9a f9aVar = e9aVar.S;
-                if (z7) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                f9aVar.a0 = f;
-                e9aVar.O = true;
-                e9aVar.requestLayout();
-                return;
-            case 9:
-                boolean z8 = this.b;
-                w21 w21Var = ((s9a) this.c).e;
-                boolean z9 = !z8;
-                w21Var.getClass();
-                if (z9) {
-                    z2 = true;
-                }
-                w21Var.y = z2;
-                return;
-            case 10:
-                uka ukaVar = (uka) this.c;
-                if (!this.b) {
-                    ukaVar.setVisibility(8);
-                    return;
-                }
-                return;
-            case 11:
-                k4b k4bVar = (k4b) this.c;
-                k4bVar.v("permission result: " + this.b);
-                if (k4bVar.r()) {
-                    k4bVar.d("permission_result", true);
-                    return;
-                } else {
-                    k4bVar.u(null);
-                    return;
-                }
-            case 12:
-                i6b i6bVar = (i6b) this.c;
-                boolean z10 = this.b;
-                ArrayList arrayList = i6bVar.r;
-                h6b h6bVar = i6bVar.n;
-                if (h6bVar != null) {
-                    h6bVar.Q(i6bVar.f, z10);
-                }
-                for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    ((h6b) arrayList.get(i5)).Q(i6bVar.f, z10);
-                }
-                return;
-            case 13:
-                j6b j6bVar = (j6b) this.c;
-                boolean z11 = this.b;
-                ArrayList arrayList2 = j6bVar.r;
-                h6b h6bVar2 = j6bVar.n;
-                if (h6bVar2 != null) {
-                    h6bVar2.Q(j6bVar.c0, z11);
-                }
-                for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                    ((h6b) arrayList2.get(i6)).Q(j6bVar.c0, z11);
-                }
-                return;
-            case 14:
-                pab pabVar = (pab) this.c;
-                if (!this.b) {
-                    pabVar.k2.setVisibility(8);
-                    return;
-                }
-                return;
-            case 15:
-                meb mebVar = (meb) this.c;
-                if (this.b) {
-                    i2 = 2131750305;
-                } else {
-                    i2 = 2131750302;
-                }
-                mebVar.x2(mebVar.n3, cn.W2(xo6.a0(null, null, i2, mebVar.r1())), true);
-                return;
-            case 16:
-                boolean z12 = this.b;
-                meb mebVar2 = ((scb) this.c).c0;
-                TL_stars.SavedStarGift w1 = mebVar2.w1(z12);
-                if (w1 != null) {
-                    mebVar2.f3 = true;
-                    mebVar2.n2(w1, mebVar2.D2);
-                } else {
-                    TL_stars.TL_starGiftUnique x1 = mebVar2.x1(z12);
-                    if (x1 != null) {
-                        mebVar2.f3 = true;
-                        mebVar2.m2(x1.slug, x1, mebVar2.D2);
-                    }
-                }
-                mebVar2.T2 = -1;
-                w51 w51Var = w51.x;
-                if (w51Var != null) {
-                    w51Var.c(0L, false);
-                    return;
-                }
-                return;
-            case 17:
-                boolean z13 = this.b;
-                up4 up4Var = (up4) ((a36) ((zp8) this.c).b).f;
-                up4Var.getClass();
-                ft5 ft5Var = (ft5) up4Var.b;
-                alf.q(ft5Var.k);
-                if (z13 && ft5Var.m == null) {
-                    ft5Var.f();
-                    return;
-                }
-                return;
-            case 18:
-                xub xubVar = (xub) this.c;
-                if (!this.b) {
-                    xubVar.k2.n1.setVisibility(8);
-                    return;
-                }
-                return;
-            case 19:
-                kec kecVar = (kec) this.c;
-                boolean z14 = this.b;
-                cn.g3(new cec(kecVar, (byte) 1));
-                eg2 eg2Var = kecVar.O;
-                if (eg2Var != null) {
-                    eg2Var.setVisibility(0);
-                    if (!z14) {
-                        eg2 eg2Var2 = kecVar.O;
-                        int i22 = eg2Var2.i2(kecVar.S);
-                        iec iecVar = kecVar.M;
-                        CheckBoxBase[] checkBoxBaseArr2 = eg2Var2.n7;
-                        if (checkBoxBaseArr2 != null && i22 >= 0 && i22 < checkBoxBaseArr2.length && (checkBoxBase = checkBoxBaseArr2[i22]) != null && iecVar != null && (checkBoxBaseArr = iecVar.n7) != null && i22 >= 0 && i22 < checkBoxBaseArr.length && (checkBoxBase2 = checkBoxBaseArr[i22]) != null) {
-                            ObjectAnimator objectAnimator = checkBoxBase.p;
-                            if (objectAnimator != null) {
-                                objectAnimator.cancel();
-                                checkBoxBase.p = null;
-                            }
-                            checkBoxBase.setProgress(checkBoxBase2.getProgress());
-                            checkBoxBase.f(-1, checkBoxBase2.q, true);
-                        }
-                    }
-                    eg2 eg2Var3 = kecVar.O;
-                    eg2Var3.i6 = -1;
-                    eg2Var3.invalidate();
-                }
-                qw1 qw1Var = kecVar.g0;
-                if (qw1Var != null) {
-                    cn.g3(qw1Var);
-                    kecVar.g0 = null;
-                    return;
-                }
-                return;
-            case 20:
-                ((dyc) this.c).a(null, Boolean.valueOf(this.b));
-                return;
-            case 21:
-                ((suc) this.c).Q(this.b);
-                return;
-            case 22:
-                ((VideoCapturerDevice) this.c).lambda$new$0(this.b);
-                return;
-            case 23:
-                VideoSource.g((VideoSource) this.c, this.b);
-                return;
-            case 24:
-                ((VoIPService) this.c).lambda$startGroupCall$30(this.b);
-                return;
-            case 25:
-                ((AudioManager) this.c).setSpeakerphoneOn(this.b);
-                return;
-            case 26:
-                View view3 = (View) this.c;
-                if (this.b) {
-                    i3 = 0;
-                }
-                view3.setVisibility(i3);
-                return;
-            default:
-                z zVar = (z) this.c;
-                boolean z15 = this.b;
-                if (!zVar.A && zVar.v != 0) {
-                    zVar.v = 0L;
-                    zVar.o.set(false);
-                    zVar.U = "Widget engine stopped";
-                    wod wodVar = zVar.R;
-                    if (wodVar != null) {
-                        if (z15) {
-                            if (wodVar.n && wodVar.m && !wodVar.o) {
-                                objArr = 1;
-                            }
-                            wodVar.n();
-                            if (objArr != null) {
-                                if (wodVar.d != null) {
-                                    kod.b(wodVar, true);
-                                    return;
-                                } else {
-                                    wodVar.a();
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                        long elapsedRealtime = SystemClock.elapsedRealtime();
-                        if (elapsedRealtime - wodVar.C > 60000) {
-                            wodVar.C = elapsedRealtime;
-                            wodVar.B = 0;
-                        }
-                        if (wodVar.n) {
-                            int i7 = wodVar.B;
-                            wodVar.B = i7 + 1;
-                            if (i7 < 2) {
-                                z = true;
-                            }
-                        }
-                        wodVar.n();
-                        if (wodVar.d != null) {
-                            kod.b(wodVar, z);
-                        } else if (z) {
-                            wodVar.a();
-                        }
-                        if (!z) {
-                            wodVar.g("Widget engine stopped");
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void a(float f, float f2, float f3, Canvas canvas, boolean z) {
+        if (z) {
+            RectF rectF = cn.P;
+            rectF.set((f - f3) - cn.M(6.0f), (f2 - f3) - cn.M(6.0f), f + f3 + cn.M(6.0f), f2 + f3 + cn.M(6.0f));
+            canvas.saveLayerAlpha(rectF, (int) (this.r * 255.0f), 31);
+        }
+        canvas.drawCircle(f, f2, f3, this.b);
+        if (z) {
+            canvas.restore();
         }
     }
 
-    public ad8(pk8 pk8Var, int i) {
-        this.a = (byte) 1;
-        this.c = pk8Var;
-        this.b = i;
+    public final void b(float f, float f2) {
+        this.J = f;
+        this.K = f2;
+        invalidate();
     }
 
-    public ad8(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.s);
+        this.s = System.currentTimeMillis();
+        zc8 zc8Var = this.O;
+        if (zc8Var != null) {
+            f = zc8Var.get();
+        } else {
+            f = this.L.c;
+        }
+        float f2 = this.x.f(false, f);
+        float f3 = this.y.f(false, this.J);
+        float f4 = this.H.f(false, this.K);
+        boolean z = this.h;
+        float f5 = this.n;
+        if (z) {
+            if (f5 != 1.0f) {
+                this.n = jz6.A((float) min, 200.0f, f5, 1.0f);
+                invalidate();
+            }
+        } else if (f5 != 0.0f) {
+            this.n = bs1.v((float) min, 200.0f, f5, 0.0f);
+            invalidate();
+        }
+        boolean z2 = this.f;
+        float f6 = this.r;
+        if (z2) {
+            if (f6 != 1.0f) {
+                this.r = jz6.A((float) min, 200.0f, f6, 1.0f);
+                invalidate();
+            }
+        } else if (f6 != 0.0f) {
+            this.r = bs1.v((float) min, 200.0f, f6, 0.0f);
+            invalidate();
+        }
+        RectF rectF = this.e;
+        float height = rectF.height();
+        int M = cn.M(16.0f);
+        int M2 = cn.M(3.0f);
+        int M3 = cn.M(3.0f);
+        this.c.rewind();
+        this.c.moveTo(0.0f, 0.0f);
+        RectF rectF2 = cn.P;
+        int i = -M3;
+        int i2 = -M;
+        rectF2.set(cn.Y1(this.r, i, i2), 0.0f, cn.Y1(this.r, M3, M), cn.Y1(this.r, M3, M) << 1);
+        this.c.arcTo(rectF2, -90.0f, 90.0f);
+        this.c.lineTo(cn.Y1(this.r, M3, M2), height);
+        rectF2.set(cn.Y1(this.r, i, -M2), height - (M2 << 1), cn.Y1(this.r, M3, M2), height);
+        this.c.arcTo(rectF2, 0.0f, 180.0f);
+        float f7 = M;
+        this.c.lineTo(cn.Y1(this.r, i, i2), f7);
+        rectF2.set(cn.Y1(this.r, i, i2), 0.0f, cn.Y1(this.r, M3, M), M << 1);
+        this.c.arcTo(rectF2, -180.0f, 90.0f);
+        this.c.close();
+        if (this.n != 0.0f) {
+            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.saveLayerAlpha(rectF2, (int) ((1.0f - this.n) * 255.0f), 31);
+        }
+        canvas.save();
+        k93 k93Var = k93.f;
+        canvas.translate(k93Var.getInterpolation(this.r) * cn.M(32.0f), rectF.top);
+        canvas.drawPath(this.c, this.a);
+        canvas.restore();
+        float f8 = (f2 - f3) / (f4 - f3);
+        float f9 = M2 * 1.5f;
+        a(k93Var.getInterpolation(this.r) * cn.M(32.0f), igf.a(pl4.z(1.0f, f8, rectF.height(), rectF.top), rectF.top + f7, rectF.bottom - Math.min(f9, f7)), cn.V1(cn.M(12.0f), cn.V1(Math.min(f9, f7), f7, f8), this.r), canvas, false);
+        if (this.N && this.r != 0.0f && this.w && this.I != null) {
+            fr9 fr9Var = this.I;
+            float f10 = fr9Var.c.g.a;
+            a(getWidth() / 2.0f, getHeight() / 2.0f, fr9Var.getCurrentBrush().g() * y50.y(f10, 0.043945312f, f2, 0.00390625f * f10) * this.I.getCurrentBrush().f(), canvas, true);
+        }
+        if (this.n != 0.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int height = (int) (getHeight() * 0.3f);
+        this.e.set(0.0f, (getHeight() - height) / 2.0f, cn.M(32.0f), (getHeight() + height) / 2.0f);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean onTouchEvent = ((GestureDetector) this.d.b).onTouchEvent(motionEvent);
+        if (motionEvent.getActionMasked() != 1 && motionEvent.getActionMasked() != 3) {
+            return onTouchEvent;
+        }
+        this.f = false;
+        invalidate();
+        return onTouchEvent;
+    }
+
+    public void setBrushWeight(float f) {
+        this.L.c = f;
+        invalidate();
+    }
+
+    public void setColorSwatch(lzb lzbVar) {
+        this.L = lzbVar;
+        invalidate();
+    }
+
+    public void setDrawCenter(boolean z) {
+        this.N = z;
+        invalidate();
+    }
+
+    public void setOnUpdate(Runnable runnable) {
+        this.M = runnable;
+    }
+
+    public void setRenderView(fr9 fr9Var) {
+        this.I = fr9Var;
+    }
+
+    public void setShowPreview(boolean z) {
+        this.w = z;
+        invalidate();
+    }
+
+    public void setValueOverride(zc8 zc8Var) {
+        this.O = zc8Var;
+        invalidate();
+    }
+
+    public void setViewHidden(boolean z) {
+        this.h = z;
+        invalidate();
     }
 }

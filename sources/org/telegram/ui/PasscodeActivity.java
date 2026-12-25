@@ -18,7 +18,7 @@ import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38 {
+public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements r28 {
     public boolean H;
     public boolean I;
     public String J;
@@ -34,33 +34,33 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
     public int T;
     public t7 U;
     public boolean V;
-    public final ff8 W;
-    public gf8 X;
-    public dj6 Y;
-    public ln4 Z;
-    public yj9 a;
+    public final fe8 W;
+    public ge8 X;
+    public bj6 Y;
+    public jn4 Z;
+    public yi9 a;
     private int autoLockRow;
-    public ta2 b;
-    public uo9 c;
+    public ra2 b;
+    public un9 c;
     private int changePasscodeRow;
     public TextView d;
     private int disablePasscodeRow;
-    public h7c e;
-    public ab8 f;
+    public a6c e;
+    public da8 f;
     private int fingerprintRow;
     public EditTextBoldCursor h;
-    public ms6 n;
+    public ks6 n;
     public TextView r;
     public ImageView s;
-    public ma3 w;
-    public wy4 x;
+    public ka3 w;
+    public uy4 x;
     public final byte y;
 
     public PasscodeActivity(int i) {
         super(null);
         this.H = false;
         this.I = false;
-        this.W = new ff8(this, (byte) 5);
+        this.W = new fe8(this, (byte) 5);
         this.y = i;
     }
 
@@ -92,8 +92,8 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         return passcodeActivity.currentAccount;
     }
 
-    public static org.telegram.ui.ActionBar.e u0() {
-        if (!yxa.q.isEmpty()) {
+    public static org.telegram.ui.ActionBar.e v0() {
+        if (!xwa.q.isEmpty()) {
             return new PasscodeActivity(2);
         }
         return new x8(6);
@@ -103,53 +103,53 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         if (view.isEnabled()) {
             if (i == this.disablePasscodeRow) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = xo6.M0(2131751356, null);
+                String M0 = uo6.M0(2131751356, null);
                 ef efVar = alertDialog$Builder.a;
                 efVar.V = M0;
-                efVar.X = xo6.M0(2131751355, null);
-                alertDialog$Builder.g(xo6.M0(2131752532, null), null);
-                alertDialog$Builder.j(xo6.M0(2131751354, null), new xc8(this, (byte) 3));
+                efVar.X = uo6.M0(2131751355, null);
+                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+                alertDialog$Builder.j(uo6.M0(2131751354, null), new dc8(this, (byte) 2));
                 efVar.show();
-                n9c.X((TextView) efVar.d(-1), l8c.k7, null);
+                f8c.X((TextView) efVar.d(-1), d7c.k7, null);
             } else if (i == this.changePasscodeRow) {
                 presentFragment(new PasscodeActivity(1));
             } else if (i == this.autoLockRow) {
                 if (getParentActivity() != null) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                    String M02 = xo6.M0(2131753754, null);
+                    String M02 = uo6.M0(2131753754, null);
                     ef efVar2 = alertDialog$Builder2.a;
                     efVar2.V = M02;
-                    h68 h68Var = new h68(getParentActivity(), null);
-                    h68Var.setMinValue(0);
-                    h68Var.setMaxValue(4);
-                    int i2 = yxa.w;
+                    t58 t58Var = new t58(getParentActivity(), null);
+                    t58Var.setMinValue(0);
+                    t58Var.setMaxValue(4);
+                    int i2 = xwa.w;
                     if (i2 == 0) {
-                        h68Var.setValue(0);
+                        t58Var.setValue(0);
                     } else if (i2 == 60) {
-                        h68Var.setValue(1);
+                        t58Var.setValue(1);
                     } else if (i2 == 300) {
-                        h68Var.setValue(2);
+                        t58Var.setValue(2);
                     } else if (i2 == 3600) {
-                        h68Var.setValue(3);
+                        t58Var.setValue(3);
                     } else if (i2 == 18000) {
-                        h68Var.setValue(4);
+                        t58Var.setValue(4);
                     }
-                    h68Var.setFormatter(new ft7((byte) 29));
-                    alertDialog$Builder2.n(h68Var);
-                    alertDialog$Builder2.g(xo6.M0(2131751277, null), new xg(this, h68Var, i, (byte) 12));
+                    t58Var.setFormatter(new rs7((byte) 29));
+                    alertDialog$Builder2.n(t58Var);
+                    alertDialog$Builder2.g(uo6.M0(2131751277, null), new xg(this, t58Var, i, (byte) 12));
                     showDialog(efVar2);
                 }
             } else if (i == this.fingerprintRow) {
-                yxa.B = !yxa.B;
-                hwc.h(this.currentAccount).u(false);
-                ((g5c) view).setChecked(yxa.B);
+                xwa.B = !xwa.B;
+                yuc.h(this.currentAccount).u(false);
+                ((a4c) view).setChecked(xwa.B);
             } else if (i == this.R) {
-                yxa.y = !yxa.y;
-                hwc.h(this.currentAccount).u(false);
-                ((g5c) view).setChecked(yxa.y);
-                j38.e().k(j38.p0, Boolean.FALSE);
-                if (!yxa.y) {
-                    el.r0(this, null, xo6.M0(2131745403, null), null);
+                xwa.y = !xwa.y;
+                yuc.h(this.currentAccount).u(false);
+                ((a4c) view).setChecked(xwa.y);
+                v28.e().k(v28.p0, Boolean.FALSE);
+                if (!xwa.y) {
+                    el.r0(this, null, uo6.M0(2131745406, null), null);
                 }
             } else if (i == this.N) {
                 org.telegram.ui.Wallet.c F = org.telegram.ui.Wallet.c.F(this.currentAccount);
@@ -162,19 +162,19 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
                         org.telegram.ui.Wallet.c.p("failed to save prefs", e);
                     }
                 }
-                hwc.h(this.currentAccount).u(false);
-                ((g5c) view).setChecked(F.Y());
+                yuc.h(this.currentAccount).u(false);
+                ((a4c) view).setChecked(F.Y());
             } else if (i == this.O) {
                 org.telegram.ui.Wallet.c F2 = org.telegram.ui.Wallet.c.F(this.currentAccount);
                 boolean X = F2.X();
                 boolean z2 = !X;
                 va vaVar = new va((byte) 3, view, X);
-                pf5 pf5Var = F2.c;
-                if (pf5Var == null) {
+                lf5 lf5Var = F2.c;
+                if (lf5Var == null) {
                     vaVar.a(Boolean.FALSE);
                     return;
                 }
-                pf5.i.execute(new m91(pf5Var, pf5Var.l(), z2, new lq3(vaVar, (byte) 14), (byte) 1));
+                lf5.i.execute(new k91(lf5Var, lf5Var.l(), z2, new jq3(vaVar, (byte) 14), (byte) 1));
             }
         }
     }
@@ -190,8 +190,8 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         } catch (Exception unused) {
         }
         if (y0()) {
-            for (ep2 ep2Var : this.n.f) {
-                ep2Var.B(1.0f);
+            for (cp2 cp2Var : this.n.f) {
+                cp2Var.B(1.0f);
             }
         } else {
             this.f.a(1.0f);
@@ -206,13 +206,13 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         } else {
             f = 4.0f;
         }
-        cn.E3(f, view, new ff8(this, (byte) 3));
+        cn.E3(f, view, new fe8(this, (byte) 3));
     }
 
     public final void C0() {
         String obj;
-        ep2[] ep2VarArr;
-        ep2[] ep2VarArr2;
+        cp2[] cp2VarArr;
+        cp2[] cp2VarArr2;
         if (x0() && this.h.getText().length() == 0) {
             B0();
             return;
@@ -226,8 +226,8 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         if (b == 1) {
             if (!this.J.equals(obj)) {
                 cn.V3(this.r, true);
-                for (ep2 ep2Var : this.n.f) {
-                    ep2Var.setText("");
+                for (cp2 cp2Var : this.n.f) {
+                    cp2Var.setText("");
                 }
                 if (y0()) {
                     this.n.f[0].requestFocus();
@@ -235,70 +235,70 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
                 this.h.setText("");
                 B0();
                 this.n.removeCallbacks(this.W);
-                this.n.post(new ff8(this, (byte) 0));
+                this.n.post(new fe8(this, (byte) 0));
                 return;
             }
-            boolean isEmpty = yxa.q.isEmpty();
+            boolean isEmpty = xwa.q.isEmpty();
             try {
-                yxa.u = new byte[16];
-                Utilities.b.nextBytes(yxa.u);
+                xwa.u = new byte[16];
+                Utilities.b.nextBytes(xwa.u);
                 byte[] bytes = this.J.getBytes(StandardCharsets.UTF_8);
                 int length = bytes.length + 32;
                 byte[] bArr = new byte[length];
-                System.arraycopy(yxa.u, 0, bArr, 0, 16);
+                System.arraycopy(xwa.u, 0, bArr, 0, 16);
                 System.arraycopy(bytes, 0, bArr, 16, bytes.length);
-                System.arraycopy(yxa.u, 0, bArr, bytes.length + 16, 16);
-                yxa.q = Utilities.f(Utilities.o(length, bArr));
+                System.arraycopy(xwa.u, 0, bArr, bytes.length + 16, 16);
+                xwa.q = Utilities.f(Utilities.o(length, bArr));
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
-            yxa.y = true;
-            yxa.p = this.H ? 1 : 0;
-            yxa.z();
+            xwa.y = true;
+            xwa.p = this.H ? 1 : 0;
+            xwa.z();
             this.h.clearFocus();
             cn.x1(this.h);
-            for (ep2 ep2Var2 : this.n.f) {
-                ep2Var2.clearFocus();
-                cn.x1(ep2Var2);
+            for (cp2 cp2Var2 : this.n.f) {
+                cp2Var2.clearFocus();
+                cn.x1(cp2Var2);
             }
             this.w.setEditText(null);
-            t0(new gf8(this, isEmpty, (byte) 0));
+            t0(new ge8(this, isEmpty, (byte) 0));
         } else if (b == 2 || b == 3) {
-            long j = yxa.r;
+            long j = xwa.r;
             if (j > 0) {
-                Toast.makeText(getParentActivity(), xo6.a0("TooManyTries", null, 2131743481, xo6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
-                for (ep2 ep2Var3 : this.n.f) {
-                    ep2Var3.setText("");
+                Toast.makeText(getParentActivity(), uo6.a0("TooManyTries", null, 2131743484, uo6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
+                for (cp2 cp2Var3 : this.n.f) {
+                    cp2Var3.setText("");
                 }
                 this.h.setText("");
                 if (y0()) {
                     this.n.f[0].requestFocus();
                 }
                 B0();
-            } else if (!yxa.g(obj)) {
-                yxa.r();
+            } else if (!xwa.g(obj)) {
+                xwa.r();
                 this.h.setText("");
-                for (ep2 ep2Var4 : this.n.f) {
-                    ep2Var4.setText("");
+                for (cp2 cp2Var4 : this.n.f) {
+                    cp2Var4.setText("");
                 }
                 if (y0()) {
                     this.n.f[0].requestFocus();
                 }
                 B0();
             } else {
-                yxa.t = 0;
-                yxa.z();
+                xwa.t = 0;
+                xwa.z();
                 this.h.clearFocus();
                 cn.x1(this.h);
-                for (ep2 ep2Var5 : this.n.f) {
-                    ep2Var5.clearFocus();
-                    cn.x1(ep2Var5);
+                for (cp2 cp2Var5 : this.n.f) {
+                    cp2Var5.clearFocus();
+                    cn.x1(cp2Var5);
                 }
                 this.w.setEditText(null);
                 if (b == 3) {
-                    t0(new ff8(this, (byte) 1));
+                    t0(new fe8(this, (byte) 1));
                 } else {
-                    t0(new ff8(this, (byte) 2));
+                    t0(new fe8(this, (byte) 2));
                 }
             }
         }
@@ -314,8 +314,8 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         if (t7Var != null) {
             t7Var.setVisibility(8);
         }
-        this.d.setText(xo6.M0(2131751738, null));
-        this.e.setText(cn.W2(xo6.M0(2131747218, null)));
+        this.d.setText(uo6.M0(2131751738, null));
+        this.e.setText(cn.W2(uo6.M0(2131747221, null)));
         if (y0()) {
             obj = this.n.getCode();
         } else {
@@ -324,15 +324,15 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         this.J = obj;
         this.h.setText("");
         this.h.setInputType(524417);
-        for (ep2 ep2Var : this.n.f) {
-            ep2Var.setText("");
+        for (cp2 cp2Var : this.n.f) {
+            cp2Var.setText("");
         }
         F0();
         this.I = true;
     }
 
     public final void E0(boolean z, boolean z2) {
-        m93 m93Var;
+        k93 k93Var;
         if (z) {
             cn.x1(this.fragmentView);
             cn.a3(getParentActivity(), this.classGuid);
@@ -343,21 +343,21 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         float f = 1.0f;
         float f2 = 0.0f;
         if (!z2) {
-            ma3 ma3Var = this.w;
+            ka3 ka3Var = this.w;
             if (!z) {
                 i = 8;
             }
-            ma3Var.setVisibility(i);
-            ma3 ma3Var2 = this.w;
+            ka3Var.setVisibility(i);
+            ka3 ka3Var2 = this.w;
             if (!z) {
                 f = 0.0f;
             }
-            ma3Var2.setAlpha(f);
-            ma3 ma3Var3 = this.w;
+            ka3Var2.setAlpha(f);
+            ka3 ka3Var3 = this.w;
             if (!z) {
                 f2 = cn.M(230.0f);
             }
-            ma3Var3.setTranslationY(f2);
+            ka3Var3.setTranslationY(f2);
             this.fragmentView.requestLayout();
             return;
         }
@@ -367,13 +367,13 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         }
         ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(150L);
         if (z) {
-            m93Var = m93.f;
+            k93Var = k93.f;
         } else {
-            m93Var = zz3.e;
+            k93Var = xz3.e;
         }
-        duration.setInterpolator(m93Var);
-        duration.addUpdateListener(new bm6(this, (byte) 12));
-        duration.addListener(new yp4((byte) 17, this, z));
+        duration.setInterpolator(k93Var);
+        duration.addUpdateListener(new qg6(this, (byte) 13));
+        duration.addListener(new wp4((byte) 17, this, z));
         duration.start();
     }
 
@@ -396,16 +396,16 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         int i2 = 2131751629;
         byte b = this.y;
         if (b == 2) {
-            charSequence = xo6.M0(2131751034, null);
+            charSequence = uo6.M0(2131751034, null);
         } else if (b == 3) {
-            charSequence = xo6.M0(2131742634, null);
+            charSequence = uo6.M0(2131742637, null);
         } else if (!this.I) {
             if (!this.H) {
                 i = 2131751630;
             } else {
                 i = 2131751629;
             }
-            charSequence = xo6.M0(i, null);
+            charSequence = uo6.M0(i, null);
         } else {
             charSequence = this.e.getCurrentView().getText().toString();
         }
@@ -415,15 +415,15 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
             z = false;
         }
         if (b == 2) {
-            this.e.a(xo6.M0(2131751034, null), z, false);
+            this.e.a(uo6.M0(2131751034, null), z, false);
         } else if (b == 3) {
-            this.e.setText(xo6.M0(2131742634, null));
+            this.e.setText(uo6.M0(2131742637, null));
         } else if (!this.I) {
-            h7c h7cVar = this.e;
+            a6c a6cVar = this.e;
             if (!this.H) {
                 i2 = 2131751630;
             }
-            h7cVar.a(xo6.M0(i2, null), z, false);
+            a6cVar.a(uo6.M0(i2, null), z, false);
         }
         if (y0()) {
             cn.X3(this.n, true, 1.0f, true, z);
@@ -433,9 +433,9 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
             cn.X3(this.f, true, 1.0f, true, z);
         }
         if (x0()) {
-            gf8 gf8Var = new gf8(this, z, (byte) 1);
-            this.X = gf8Var;
-            cn.h3(gf8Var, 3000L);
+            ge8 ge8Var = new ge8(this, z, (byte) 1);
+            this.X = ge8Var;
+            cn.h3(ge8Var, 3000L);
         } else {
             this.x.e(false, z);
         }
@@ -462,7 +462,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
                 }
             }
         } catch (Throwable th) {
-            tk4.g(th, true);
+            rk4.g(th, true);
         }
         int i2 = this.T;
         this.autoLockRow = i2;
@@ -473,7 +473,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
             this.M = i3;
             this.T = i3 + 2;
             this.N = i3 + 1;
-            if (pf5.i(org.telegram.messenger.a.b)) {
+            if (lf5.i(org.telegram.messenger.a.b)) {
                 int i4 = this.T;
                 this.T = i4 + 1;
                 this.O = i4;
@@ -493,53 +493,53 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(l8c.v6));
-        hashSet.add(Integer.valueOf(l8c.C6));
-        hashSet.add(Integer.valueOf(l8c.X6));
-        hashSet.add(Integer.valueOf(l8c.n8));
-        hashSet.add(Integer.valueOf(l8c.u8));
-        hashSet.add(Integer.valueOf(l8c.p8));
-        hashSet.add(Integer.valueOf(l8c.m8));
+        hashSet.add(Integer.valueOf(d7c.v6));
+        hashSet.add(Integer.valueOf(d7c.C6));
+        hashSet.add(Integer.valueOf(d7c.X6));
+        hashSet.add(Integer.valueOf(d7c.n8));
+        hashSet.add(Integer.valueOf(d7c.u8));
+        hashSet.add(Integer.valueOf(d7c.p8));
+        hashSet.add(Integer.valueOf(d7c.m8));
     }
 
     @Override
-    public final android.view.View createView(android.content.Context r31) {
+    public final android.view.View createView(android.content.Context r33) {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.PasscodeActivity.createView(android.content.Context):android.view.View");
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == j38.p0) {
+        if (i == v28.p0) {
             if ((objArr.length == 0 || ((Boolean) objArr[0]).booleanValue()) && this.y == 0) {
                 H0();
-                ta2 ta2Var = this.b;
-                if (ta2Var != null) {
-                    ta2Var.f();
+                ra2 ra2Var = this.b;
+                if (ra2Var != null) {
+                    ra2Var.f();
                 }
             }
         }
     }
 
     @Override
-    public final uo9 getListViewForSimpleGlass() {
+    public final un9 getListViewForSimpleGlass() {
         return this.c;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new p9c(this.fragmentView, 262145, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.U6));
+        arrayList.add(new h8c(this.fragmentView, 262145, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.U6));
         if (this.y != 0) {
-            arrayList.add(new p9c(this.actionBar, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.m8));
+            arrayList.add(new h8c(this.actionBar, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.m8));
         }
-        arrayList.add(new p9c(this.actionBar, Integer.MIN_VALUE, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.A8));
-        arrayList.add(new p9c(this.actionBar, 1073741824, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.y8));
-        arrayList.add(new p9c(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.z8));
-        arrayList.add(new p9c(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.x6));
-        arrayList.add(new p9c(this.h, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.e6));
-        arrayList.add(new p9c(this.h, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.f6));
-        arrayList.add(new p9c(this.c, 0, new Class[]{g5c.class}, new String[]{"checkBox"}, (Drawable[]) null, (o9c) null, l8c.G6));
-        arrayList.add(new p9c(this.c, 0, new Class[]{g5c.class}, new String[]{"checkBox"}, (Drawable[]) null, (o9c) null, l8c.H6));
+        arrayList.add(new h8c(this.actionBar, Integer.MIN_VALUE, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.A8));
+        arrayList.add(new h8c(this.actionBar, 1073741824, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.y8));
+        arrayList.add(new h8c(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.z8));
+        arrayList.add(new h8c(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.x6));
+        arrayList.add(new h8c(this.h, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.e6));
+        arrayList.add(new h8c(this.h, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.f6));
+        arrayList.add(new h8c(this.c, 0, new Class[]{a4c.class}, new String[]{"checkBox"}, (Drawable[]) null, (g8c) null, d7c.G6));
+        arrayList.add(new h8c(this.c, 0, new Class[]{a4c.class}, new String[]{"checkBox"}, (Drawable[]) null, (g8c) null, d7c.H6));
         return arrayList;
     }
 
@@ -561,26 +561,26 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
 
     @Override
     public final void onConfigurationChanged(Configuration configuration) {
-        ep2[] ep2VarArr;
+        cp2[] cp2VarArr;
         int i;
         super.onConfigurationChanged(configuration);
         E0(w0(), false);
-        yj9 yj9Var = this.a;
-        if (yj9Var != null) {
+        yi9 yi9Var = this.a;
+        if (yi9Var != null) {
             if (!cn.Q1()) {
                 Point point = cn.q;
                 if (point.x < point.y) {
                     i = 0;
-                    yj9Var.setVisibility(i);
+                    yi9Var.setVisibility(i);
                 }
             }
             i = 8;
-            yj9Var.setVisibility(i);
+            yi9Var.setVisibility(i);
         }
-        ms6 ms6Var = this.n;
-        if (ms6Var != null && (ep2VarArr = ms6Var.f) != null) {
-            for (ep2 ep2Var : ep2VarArr) {
-                ep2Var.setShowSoftInputOnFocusCompat(!w0());
+        ks6 ks6Var = this.n;
+        if (ks6Var != null && (cp2VarArr = ks6Var.f) != null) {
+            for (cp2 cp2Var : cp2VarArr) {
+                cp2Var.setShowSoftInputOnFocusCompat(!w0());
             }
         }
     }
@@ -590,7 +590,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         super.onFragmentCreate();
         H0();
         if (this.y == 0) {
-            j38.e().b(this, j38.p0);
+            v28.e().b(this, v28.p0);
             return true;
         }
         return true;
@@ -600,7 +600,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
         if (this.y == 0) {
-            j38.e().n(this, j38.p0);
+            v28.e().n(this, v28.p0);
         }
         cn.C2(getParentActivity(), this.classGuid);
     }
@@ -614,12 +614,12 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
     @Override
     public final void onResume() {
         super.onResume();
-        ta2 ta2Var = this.b;
-        if (ta2Var != null) {
-            ta2Var.f();
+        ra2 ra2Var = this.b;
+        if (ra2Var != null) {
+            ra2Var.f();
         }
         if (this.y != 0 && !w0()) {
-            cn.h3(new ff8(this, (byte) 6), 200L);
+            cn.h3(new fe8(this, (byte) 6), 200L);
         }
         cn.Z2(getParentActivity(), this.classGuid);
         if (w0()) {
@@ -633,10 +633,10 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         try {
             EditTextBoldCursor editTextBoldCursor = this.h;
             if (editTextBoldCursor != null) {
-                n9c.l(editTextBoldCursor, 30, l8c.f6, null);
+                f8c.l(editTextBoldCursor, 30, d7c.f6, null);
             }
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
@@ -654,14 +654,14 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
         }
         int i = 0;
         while (true) {
-            ms6 ms6Var = this.n;
-            ep2[] ep2VarArr = ms6Var.f;
-            if (i < ep2VarArr.length) {
-                ep2 ep2Var = ep2VarArr[i];
-                ep2Var.postDelayed(new hf8(ep2Var, (byte) 0), i * 75);
+            ks6 ks6Var = this.n;
+            cp2[] cp2VarArr = ks6Var.f;
+            if (i < cp2VarArr.length) {
+                cp2 cp2Var = cp2VarArr[i];
+                cp2Var.postDelayed(new he8(cp2Var, (byte) 0), i * 75);
                 i++;
             } else {
-                ms6Var.postDelayed(new d28(this, runnable, (byte) 19), (ep2VarArr.length * 75) + 350);
+                ks6Var.postDelayed(new t18(this, runnable, (byte) 16), (cp2VarArr.length * 75) + 350);
                 return;
             }
         }
@@ -688,7 +688,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
 
     public final boolean x0() {
         byte b = this.y;
-        if ((b == 1 && this.H) || ((b == 2 || b == 3) && yxa.p == 1)) {
+        if ((b == 1 && this.H) || ((b == 2 || b == 3) && xwa.p == 1)) {
             return true;
         }
         return false;
@@ -696,26 +696,26 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements f38
 
     public final boolean y0() {
         byte b = this.y;
-        if ((b == 1 && !this.H) || ((b == 2 || b == 3) && yxa.p == 0)) {
+        if ((b == 1 && !this.H) || ((b == 2 || b == 3) && xwa.p == 0)) {
             return true;
         }
         return false;
     }
 
-    public final void z0(h68 h68Var, int i) {
-        int value = h68Var.getValue();
+    public final void z0(t58 t58Var, int i) {
+        int value = t58Var.getValue();
         if (value == 0) {
-            yxa.w = 0;
+            xwa.w = 0;
         } else if (value == 1) {
-            yxa.w = 60;
+            xwa.w = 60;
         } else if (value == 2) {
-            yxa.w = 300;
+            xwa.w = 300;
         } else if (value == 3) {
-            yxa.w = 3600;
+            xwa.w = 3600;
         } else if (value == 4) {
-            yxa.w = 18000;
+            xwa.w = 18000;
         }
         this.b.g(i);
-        hwc.h(this.currentAccount).u(false);
+        yuc.h(this.currentAccount).u(false);
     }
 }

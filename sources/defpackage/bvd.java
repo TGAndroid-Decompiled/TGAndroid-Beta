@@ -1,16 +1,25 @@
 package defpackage;
-public final class bvd {
-    public final gl6 a;
-    public final pg4[] b;
-    public final boolean c;
-    public final short d;
-    public final wq9 e;
 
-    public bvd(wq9 wq9Var, gl6 gl6Var, pg4[] pg4VarArr, boolean z, int i) {
-        this.e = wq9Var;
-        this.a = gl6Var;
-        this.b = pg4VarArr;
-        this.c = z;
-        this.d = i;
+import j$.util.Objects;
+public final class bvd implements kv2, c6g {
+    public final byte a;
+
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
+        }
+        return obj.toString();
+    }
+
+    @Override
+    public final Object w(pq2 pq2Var) {
+        switch (this.a) {
+            case 0:
+                return new Object();
+            default:
+                dn2 dn2Var = (dn2) pq2Var.a(dn2.class);
+                return new fo2((byte) 0);
+        }
     }
 }

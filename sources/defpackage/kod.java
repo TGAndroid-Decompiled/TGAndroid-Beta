@@ -1,78 +1,146 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
-public final class kod implements Continuation, fl6, mv2, caf {
-    public static final kod b = new kod((byte) 1);
-    public final byte a;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
+public final class kod extends i9 implements ze7 {
+    public final Context c;
+    public final bf7 d;
+    public la7 e;
+    public WeakReference f;
+    public final lod h;
 
-    public kod(byte b2) {
-        this.a = b2;
+    public kod(lod lodVar, Context context, la7 la7Var) {
+        this.h = lodVar;
+        this.c = context;
+        this.e = la7Var;
+        bf7 bf7Var = new bf7(context);
+        bf7Var.l = true;
+        this.d = bf7Var;
+        bf7Var.e = this;
     }
 
-    public static void b(wod wodVar, boolean z) {
-        String str;
-        ou0 ou0Var;
-        z3a z3aVar;
-        lod g = ood.g(wodVar);
-        StringBuilder sb = new StringBuilder("widget ");
-        sb.append(wodVar.a);
-        sb.append(": engine process died");
-        if (z) {
-            str = ", restarting";
-        } else {
-            str = "";
-        }
-        dg9.s(str, sb);
-        if (z && g != null && (z3aVar = g.y) != null) {
-            if (z3aVar.k0 && z3aVar.d0 != null) {
-                z3aVar.t0();
-                z3aVar.s0();
+    @Override
+    public final void P1(bf7 bf7Var) {
+        if (this.e != null) {
+            h();
+            e9 e9Var = this.h.f.d;
+            if (e9Var != null) {
+                e9Var.l();
             }
-        } else if (z && g != null && (ou0Var = g.p) != null && ou0Var.J) {
-            ou0Var.g();
-            ou0Var.f();
         }
     }
 
     @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public final void b() {
+        lod lodVar = this.h;
+        if (lodVar.i != this) {
+            return;
+        }
+        if (lodVar.p) {
+            lodVar.j = this;
+            lodVar.k = this.e;
+        } else {
+            this.e.u(this);
+        }
+        this.e = null;
+        lodVar.a(false);
+        ActionBarContextView actionBarContextView = lodVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        lodVar.c.setHideOnContentScrollEnabled(lodVar.t);
+        lodVar.i = null;
     }
 
     @Override
-    public final void c(Object obj) {
-        ((lc5) obj).getClass();
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
     }
 
     @Override
-    public final Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
+    public final bf7 d() {
+        return this.d;
     }
 
     @Override
-    public final Object w(rq2 rq2Var) {
-        switch (this.a) {
-            case 3:
-                fu7 fu7Var = (fu7) rq2Var.a(fu7.class);
-                synchronized (l6g.class) {
-                    l6g.a(new Object());
-                }
-                return new Object();
-            default:
-                return new f2b((Context) rq2Var.a(Context.class));
+    public final vyb e() {
+        return new vyb(this.c);
+    }
+
+    @Override
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override
+    public final void h() {
+        if (this.h.i != this) {
+            return;
         }
+        bf7 bf7Var = this.d;
+        bf7Var.w();
+        try {
+            this.e.E(this, bf7Var);
+        } finally {
+            bf7Var.v();
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        return this.h.f.M;
+    }
+
+    @Override
+    public final void l(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override
+    public final boolean m(bf7 bf7Var, MenuItem menuItem) {
+        la7 la7Var = this.e;
+        if (la7Var != null) {
+            return ((qqa) la7Var.b).Q(this, menuItem);
+        }
+        return false;
+    }
+
+    @Override
+    public final void n(int i) {
+        o(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void o(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override
+    public final void p(int i) {
+        q(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void q(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override
+    public final void r(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
     }
 }

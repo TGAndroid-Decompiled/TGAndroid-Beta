@@ -1,9 +1,18 @@
 package defpackage;
-public abstract class zy3 {
-    public static final int a = 0;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-        }
+import java.util.concurrent.TimeUnit;
+public enum zy3 {
+    NANOSECONDS(TimeUnit.NANOSECONDS),
+    MICROSECONDS(TimeUnit.MICROSECONDS),
+    MILLISECONDS(TimeUnit.MILLISECONDS),
+    SECONDS(TimeUnit.SECONDS),
+    MINUTES(TimeUnit.MINUTES),
+    HOURS(TimeUnit.HOURS),
+    DAYS(TimeUnit.DAYS);
+    
+    public final TimeUnit a;
+
+    zy3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

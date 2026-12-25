@@ -1,66 +1,115 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
 public final class mlc {
-    public final Context a;
-    public final pt7 b;
-    public final xh8 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final klc g;
-    public final ru d = new f5b(0);
-    public boolean f = false;
+    public final dlc a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-    public mlc(pt7 pt7Var, klc klcVar, xh8 xh8Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = pt7Var;
-        this.g = klcVar;
-        this.c = xh8Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
-    }
-
-    public static boolean a() {
-        if (!Log.isLoggable("FirebaseMessaging", 3)) {
-            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
-                return false;
-            }
-            return true;
+    public mlc(dlc dlcVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+        boolean z2;
+        boolean z3;
+        if (iArr.length == jArr2.length) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return true;
-    }
-
-    public final void b(yic yicVar) {
-        synchronized (this.d) {
-            String str = yicVar.c;
-            if (!this.d.containsKey(str)) {
-                return;
-            }
-            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(null);
-            }
-            if (arrayDeque.isEmpty()) {
-                this.d.remove(str);
-            }
+        tjf.f(z2);
+        if (jArr.length == jArr2.length) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        tjf.f(z3);
+        tjf.f(iArr2.length == jArr2.length);
+        this.a = dlcVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | 536870912;
         }
     }
 
-    public final synchronized void c(boolean z) {
-        this.f = z;
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        int i = 0;
+        if (this.j) {
+            return swc.f(jArr, j, false);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int h = k09.h(length, i, 2, i);
+            if (jArr[iArr[h]] <= j) {
+                i = h + 1;
+                i2 = h;
+            } else {
+                length = h - 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
+        }
+        return iArr[i2];
     }
 
-    public final boolean d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mlc.d():boolean");
-    }
-
-    public final void e(long j) {
-        this.e.schedule(new olc(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        if (this.j) {
+            return swc.b(jArr, j, true);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int h = k09.h(length, i, 2, i);
+            if (jArr[iArr[h]] >= j) {
+                length = h - 1;
+                i2 = h;
+            } else {
+                i = h + 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

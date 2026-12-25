@@ -1,27 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Wallet.c;
-public final class ddd implements dyc {
-    public final byte a = 1;
-    public final c b;
-    public final Object c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+public final class ddd extends FrameLayout {
+    private final Path a;
 
-    public ddd(xcd xcdVar, c cVar, ConnectionsManager connectionsManager) {
-        this.c = xcdVar;
-        this.b = cVar;
-        this.d = connectionsManager;
+    public ddd(Context context) {
+        super(context);
+        this.a = new Path();
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final void a(java.lang.Object r20, java.lang.Object r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ddd.a(java.lang.Object, java.lang.Object):void");
+    public final void dispatchDraw(Canvas canvas) {
+        int save = canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restoreToCount(save);
     }
 
-    public ddd(wgd wgdVar, ef efVar, c cVar) {
-        this.c = wgdVar;
-        this.d = efVar;
-        this.b = cVar;
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Path path = this.a;
+        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
+        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
+        path.rewind();
+        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
+        this.a.offset(getPaddingLeft(), getPaddingTop());
     }
 }

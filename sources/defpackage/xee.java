@@ -1,17 +1,15 @@
 package defpackage;
-public final class xee implements y68 {
-    public static final xee a = new Object();
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
-    }
-
+import dalvik.system.PathClassLoader;
+public final class xee extends PathClassLoader {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
+            try {
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
+            }
         }
-        throw new ClassCastException();
+        return super.loadClass(str, z);
     }
 }

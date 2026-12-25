@@ -1,81 +1,265 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
-public final class rz9 extends npf {
-    public final zz9 a;
-    public final b0a b;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class rz9 extends lv9 implements w6c, e5c, wv9 {
+    public static final int Q = 0;
+    public final ImageReceiver H;
+    public final Drawable I;
+    public final View J;
+    public pz9 K;
+    public int L;
+    public String M;
+    public Drawable N;
+    public int O;
+    public final vv9 P;
+    public final int n;
+    public final z6c r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final TextPaint y;
 
-    public rz9(b0a b0aVar, zz9 zz9Var) {
-        this.b = b0aVar;
-        this.a = zz9Var;
+    public rz9(int i, z6c z6cVar, Context context) {
+        super(context);
+        this.s = new Paint(1);
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.y = textPaint;
+        this.n = i;
+        this.r = z6cVar;
+        setWillNotDraw(false);
+        textPaint.setTextSize(cn.M(15.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        this.H = new ImageReceiver(this);
+        this.I = getContext().getResources().getDrawable(2131232228).mutate();
+        f(cn.M(16.0f), cn.M(6.0f), cn.M(16.0f), cn.M(4.0f));
+        View view = new View(context);
+        this.J = view;
+        view.setOnClickListener(new uy8(this, (byte) 16));
+        addView(view, eff.e(-1, -2, 51));
+        vv9 vv9Var = new vv9(context, z6cVar, new dv8(this, (byte) 11));
+        this.P = vv9Var;
+        addView(vv9Var.a, eff.e(-2, -2, 51));
+        updateColors();
+    }
+
+    private TL_iv.pageBlockMap getMap() {
+        mn0 mn0Var = this.a;
+        if (mn0Var != null) {
+            TL_iv.PageBlock pageBlock = mn0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockMap) {
+                return (TL_iv.pageBlockMap) pageBlock;
+            }
+            return null;
+        }
+        return null;
     }
 
     @Override
-    public final void a(boolean z) {
-        this.a.y();
-        b0a b0aVar = this.b;
-        if (z) {
-            pz9 pz9Var = b0aVar.y3;
-            b0aVar.A3 = pz9Var.B0;
-            b0aVar.B3 = pz9Var.C0;
-            b0aVar.C3 = pz9Var.D0;
-            b0aVar.setEditTextsLocked(true);
-            b0aVar.r3();
-            b0aVar.Z2();
+    public final boolean a(int i, int i2) {
+        return this.P.f(i, i2);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.af));
+        hashSet.add(Integer.valueOf(d7c.re));
+        hashSet.add(Integer.valueOf(d7c.fg));
+        hashSet.add(Integer.valueOf(d7c.A6));
+    }
+
+    @Override
+    public final void b() {
+        this.P.i();
+    }
+
+    @Override
+    public final int d() {
+        return 0;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.P.c(canvas);
+    }
+
+    @Override
+    public final void g(ArrayList arrayList) {
+        this.P.e(arrayList);
+    }
+
+    @Override
+    public pw9 getCaptionEditText() {
+        return this.P.a;
+    }
+
+    @Override
+    public mn0 getRow() {
+        return this.a;
+    }
+
+    public final void h(mn0 mn0Var, pz9 pz9Var) {
+        this.a = mn0Var;
+        this.K = pz9Var;
+        c(mn0Var);
+        this.M = null;
+        this.P.b();
+        j();
+        requestLayout();
+        invalidate();
+    }
+
+    public final void j() {
+        TL_iv.pageBlockMap map = getMap();
+        ImageReceiver imageReceiver = this.H;
+        if (map != null && (map.geo instanceof TLRPC.TL_geoPoint)) {
+            int measuredWidth = getMeasuredWidth();
+            int i = this.O;
+            if (measuredWidth > 0 && i > 0) {
+                float f = cn.p;
+                int i2 = (int) (measuredWidth / f);
+                int i3 = (int) (i / f);
+                String str = map.geo.lat + "_" + map.geo._long + "_" + i2 + "x" + i3;
+                if (!str.equals(this.M)) {
+                    this.M = str;
+                    int i4 = cq7.w1(this.n).k3;
+                    this.L = i4;
+                    if (i4 == 2) {
+                        imageReceiver.c0(tz5.p(bkd.b(map.geo, i2, i3, 15, Math.min(2, (int) Math.ceil(cn.p)))), null, null, null, null, 0);
+                        return;
+                    }
+                    TLRPC.GeoPoint geoPoint = map.geo;
+                    imageReceiver.d0(cn.f0(this.n, geoPoint.lat, geoPoint._long, i2, i3, true, 15, -1), null, null, null, 0L);
+                    return;
+                }
+                return;
+            }
             return;
         }
-        final int i = b0aVar.A3;
-        final int i2 = b0aVar.B3;
-        final int i3 = b0aVar.C3;
-        b0aVar.A3 = -1;
-        b0aVar.B3 = -1;
-        b0aVar.C3 = 0;
-        boolean z2 = b0aVar.D3;
-        final float f = b0aVar.E3;
-        final float f2 = b0aVar.F3;
-        b0aVar.D3 = false;
-        b0aVar.setEditTextsLocked(false);
-        b0aVar.Z2();
-        if (z2) {
-            b0aVar.post(new Runnable() {
-                @Override
-                public final void run() {
-                    b0a b0aVar2 = rz9.this.b;
-                    for (int i4 = 0; i4 < b0aVar2.getChildCount(); i4++) {
-                        View childAt = b0aVar2.getChildAt(i4);
-                        boolean z3 = childAt instanceof w3a;
-                        float f3 = f;
-                        float f4 = f2;
-                        if (z3) {
-                            w3a w3aVar = (w3a) childAt;
-                            if (!b0a.p4(w3aVar.getEditText(), f3, f4)) {
-                                if (w3aVar.l() && b0a.p4(w3aVar.getAuthorEditText(), f3, f4)) {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else if (childAt instanceof ww9) {
-                            if (b0a.p4(((ww9) childAt).getCaptionEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if ((childAt instanceof dx9) && b0a.p4(((dx9) childAt).getEditText(), f3, f4)) {
-                            return;
-                        }
-                    }
-                    int i5 = i;
-                    if (i5 >= 0) {
-                        b0aVar2.G4(i5, i3, i2);
-                    }
-                }
-            });
-        } else if (i >= 0) {
-            b0aVar.post(new yp2(this, i, i3, i2, (byte) 3));
-        } else {
-            View findFocus = b0aVar.findFocus();
-            if (findFocus instanceof px9) {
-                b0aVar.post(new kx9((px9) findFocus, (byte) 2));
+        imageReceiver.f0(null);
+        this.M = null;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.H.H();
+        this.M = null;
+        j();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.H.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        f5c textSelectionHelper;
+        if (getMap() != null) {
+            ImageReceiver imageReceiver = this.H;
+            canvas2 = canvas;
+            canvas2.drawRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), imageReceiver.w(), this.s);
+            int q = (int) imageReceiver.q();
+            int r = (int) imageReceiver.r();
+            Drawable drawable = this.I;
+            if (drawable != null) {
+                int z = bs1.z(2, q, drawable);
+                int y = bs1.y(2, r, drawable);
+                drawable.setBounds(z, y, drawable.getIntrinsicWidth() + z, drawable.getIntrinsicHeight() + y);
+                drawable.draw(canvas2);
             }
+            TL_iv.pageBlockMap map = getMap();
+            if (map != null && (map.geo instanceof TLRPC.TL_geoPoint)) {
+                imageReceiver.g(canvas2);
+                if (this.L == 2 && imageReceiver.D()) {
+                    Drawable drawable2 = this.N;
+                    if (drawable2 == null) {
+                        drawable2 = getContext().getResources().getDrawable(2131231656).mutate();
+                        this.N = drawable2;
+                    }
+                    int intrinsicWidth = (int) (drawable2.getIntrinsicWidth() * 0.8f);
+                    int intrinsicHeight = (int) (this.N.getIntrinsicHeight() * 0.8f);
+                    int q2 = (int) (imageReceiver.q() - (intrinsicWidth / 2.0f));
+                    int r2 = (int) (imageReceiver.r() - intrinsicHeight);
+                    this.N.setAlpha((int) (imageReceiver.l1 * 255.0f));
+                    this.N.setBounds(q2, r2, intrinsicWidth + q2, intrinsicHeight + r2);
+                    this.N.draw(canvas2);
+                }
+            }
+        } else {
+            canvas2 = canvas;
+        }
+        pz9 pz9Var = this.K;
+        if (pz9Var != null && (textSelectionHelper = ((wy9) pz9Var).a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
+            ((RecyclerView) getParent()).getClass();
+            int U = RecyclerView.U(this);
+            if (U >= 0 && U > textSelectionHelper.p0 && U <= textSelectionHelper.s0) {
+                canvas2.drawRect(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop() + this.O, this.x);
+            }
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int paddingLeft = getPaddingLeft();
+        int paddingRight = getPaddingRight();
+        int i5 = i3 - i;
+        int max = Math.max(0, (i5 - paddingLeft) - paddingRight);
+        this.H.h0(paddingLeft, getPaddingTop(), max, this.O);
+        int paddingTop = getPaddingTop() + this.O;
+        this.J.layout(paddingLeft, getPaddingTop(), max + paddingLeft, paddingTop);
+        this.P.g(paddingLeft, paddingRight, i5, getPaddingTop() + this.O);
+        j();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int paddingLeft = getPaddingLeft();
+        int paddingRight = getPaddingRight();
+        int max = Math.max(0, (size - paddingLeft) - paddingRight);
+        TL_iv.pageBlockMap map = getMap();
+        if (map != null && map.w > 0 && map.h > 0) {
+            this.O = Math.max(Math.min((int) (((max - cn.M(32.0f)) * map.h) / map.w), cn.M(420.0f)), cn.M(120.0f));
+        } else {
+            this.O = (cn.M(200.0f) - getPaddingTop()) - getPaddingBottom();
+        }
+        int h = this.P.h(paddingLeft, paddingRight, size);
+        this.J.measure(View.MeasureSpec.makeMeasureSpec(max, 1073741824), View.MeasureSpec.makeMeasureSpec(this.O, 1073741824));
+        setMeasuredDimension(size, getPaddingBottom() + getPaddingTop() + this.O + h);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = d7c.af;
+        z6c z6cVar = this.r;
+        this.s.setColor(d7c.u0(i, z6cVar));
+        this.w.setColor(d7c.u0(d7c.re, z6cVar));
+        this.x.setColor(d7c.u0(d7c.fg, z6cVar));
+        int i2 = d7c.A6;
+        this.y.setColor(d7c.q1(0.5f, d7c.u0(i2, z6cVar)));
+        this.I.setColorFilter(new PorterDuffColorFilter(d7c.q1(0.5f, d7c.u0(i2, z6cVar)), PorterDuff.Mode.SRC_IN));
+        vv9 vv9Var = this.P;
+        if (vv9Var != null) {
+            vv9Var.a();
         }
     }
 }

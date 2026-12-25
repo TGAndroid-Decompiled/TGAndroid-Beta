@@ -1,69 +1,79 @@
 package defpackage;
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
-public final class t08 extends lp9 {
-    public final int a;
-    public final x08 b;
-    public final y08 c;
-    public final c18 d;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
+public final class t08 extends xrc {
+    public static final int b = 0;
 
-    public t08(c18 c18Var, int i, x08 x08Var, y08 y08Var) {
-        this.d = c18Var;
-        this.a = i;
-        this.b = x08Var;
-        this.c = y08Var;
+    static {
+        xrc.h(new xrc());
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            c18 c18Var = this.d;
-            u08[] u08VarArr = c18Var.b0;
-            int i2 = this.a;
-            u08VarArr[i2] = null;
-            if (i2 != 2) {
-                if (c18Var.Q && TextUtils.isEmpty(c18Var.U)) {
-                    c18Var.E0();
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        String M0;
+        String str;
+        int i;
+        ww6 ww6Var = (ww6) view;
+        long j = yrcVar.y;
+        ww6Var.setDelegate(new j32((vwc) yrcVar.H, j, (byte) 10));
+        TLRPC.Chat O0 = cq7.w1(yuc.w0).O0(Long.valueOf(j));
+        if (O0 != null && (i = O0.participants_count) > 0) {
+            M0 = uo6.H(',', "Subscribers", i);
+        } else {
+            M0 = uo6.M0(2131752247, null);
+        }
+        if (O0 != null) {
+            str = O0.title;
+        } else {
+            str = "";
+        }
+        ww6Var.c(O0, str, M0, z);
+    }
+
+    @Override
+    public final boolean c(yrc yrcVar, yrc yrcVar2) {
+        if (yrcVar.y == yrcVar2.y) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        int i2;
+        ww6 ww6Var = new ww6(6, 2, z6cVar, context, true);
+        for (int i3 = 0; i3 < ww6Var.getChildCount(); i3++) {
+            View childAt = ww6Var.getChildAt(i3);
+            if ((childAt instanceof ImageView) && uo6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                layoutParams.width = cn.M(50.0f);
+                childAt.setLayoutParams(layoutParams);
+                if (uo6.a0) {
+                    i2 = cn.M(2.7f);
+                } else {
+                    i2 = -cn.M(2.7f);
                 }
-            } else if (c18Var.getParentActivity() != null) {
-                cn.x1(c18Var.getParentActivity().getCurrentFocus());
+                childAt.setTranslationX(i2);
+                childAt.setBackground(d7c.d0(d7c.u0(d7c.c6, z6cVar), 1, -1));
             }
         }
+        return ww6Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        c18 c18Var = this.d;
-        ws5 ws5Var = c18Var.E0;
-        if (ws5Var != null) {
-            ws5Var.invalidate();
+    public final boolean e(yrc yrcVar, yrc yrcVar2) {
+        if (yrcVar.y == yrcVar2.y) {
+            return true;
         }
-        int i3 = this.a;
-        if (i3 == 0) {
-            c18Var.B1();
-        }
-        if (i3 != 2) {
-            c18Var.m2();
-            c18Var.d2(i3);
-            c18Var.j2(i3, true);
-        }
-        y08 y08Var = this.c;
-        if (i2 >= 0) {
-            x08 x08Var = this.b;
-            if (x08Var.i3.M0() >= x08Var.j3.H.size() - 5 && !y08Var.w) {
-                c18Var.y1(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            c18Var.z1(y08Var);
-        }
-        if (c18Var.c1()) {
-            return;
-        }
-        c18Var.e2(i3);
-        c18Var.l2(i3);
-        c18Var.J1(i3);
-        c18Var.H1(i3);
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

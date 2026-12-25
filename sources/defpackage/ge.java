@@ -40,7 +40,7 @@ public final class ge implements Runnable {
                     efVar.dismiss();
                     return;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             case 4:
@@ -55,14 +55,14 @@ public final class ge implements Runnable {
                     efVar.dismiss();
                     return;
                 } catch (Exception e2) {
-                    tk4.g(e2, true);
+                    rk4.g(e2, true);
                     return;
                 }
             default:
                 efVar.dismiss();
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    w51 Q = d61.b0(T).Q(2131624012, 36, xo6.M0(2131748188, null));
+                    u51 Q = b61.b0(T).Q(2131624012, 36, uo6.M0(2131748191, null));
                     Q.u = true;
                     Q.j();
                     return;

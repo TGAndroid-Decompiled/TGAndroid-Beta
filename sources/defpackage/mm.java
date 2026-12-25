@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-public final class mm implements cyc {
+public final class mm implements uwc {
     public final SpannableStringBuilder a;
     public final byte b;
     public final boolean c;
@@ -49,7 +49,7 @@ public final class mm implements cyc {
                         break;
                     }
                     URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof ntc) || z3) {
+                    if (!(uRLSpan instanceof esc) || z3) {
                         spannableStringBuilder2.removeSpan(uRLSpan);
                     }
                     length--;
@@ -60,7 +60,7 @@ public final class mm implements cyc {
                 if (!z6 && (this.b & 4) != 0) {
                     Linkify.addLinks(spannableStringBuilder2, 4);
                 }
-                Pattern pattern = bk6.a;
+                Pattern pattern = zj6.a;
                 String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
                 dm dmVar = cn.d0;
                 if (TextUtils.indexOf((CharSequence) spannableStringBuilder2, (char) 9472) >= 0) {
@@ -105,7 +105,7 @@ public final class mm implements cyc {
                         }
                         if (z6) {
                             z4 = true;
-                            if (!m31.g(Uri.parse(group), true, null)) {
+                            if (!k31.g(Uri.parse(group), true, null)) {
                             }
                         } else {
                             z4 = true;
@@ -156,7 +156,7 @@ public final class mm implements cyc {
                             for (int i16 = i9; i16 < uRLSpanArr2.length; i16++) {
                                 URLSpan uRLSpan2 = uRLSpanArr2[i16];
                                 spannableStringBuilder2.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof ntc) || z3) {
+                                if (!(uRLSpan2 instanceof esc) || z3) {
                                     spannableStringBuilder2.removeSpan(uRLSpan2);
                                 }
                             }
@@ -165,7 +165,7 @@ public final class mm implements cyc {
                         if (str3 != null) {
                             str3 = str3.replaceAll("∕|⁄|%E2%81%84|%E2%88%95", "/");
                         }
-                        if (!m31.l(str3)) {
+                        if (!k31.l(str3)) {
                             spannableStringBuilder2.setSpan(new URLSpan(str3), zmVar3.b, zmVar3.c, 33);
                         }
                     }

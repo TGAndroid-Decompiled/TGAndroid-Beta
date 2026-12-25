@@ -1,68 +1,36 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public class c16 extends ej0 implements Serializable {
-    public final transient er9 e;
-    public final transient int f;
+import j$.util.Objects;
+import java.util.Map;
+public final class c16 extends wtc {
+    public final wtc b;
+    public Object c;
+    public wtc d;
 
-    public c16(er9 er9Var, int i) {
-        this.e = er9Var;
-        this.f = i;
+    public c16(y06 y06Var) {
+        super((byte) 0);
+        this.b = y06Var.e.entrySet().n();
+        this.c = null;
+        this.d = n76.e;
     }
 
     @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
+    public final boolean hasNext() {
+        if (!this.d.hasNext() && !this.b.hasNext()) {
+            return false;
         }
-        return false;
+        return true;
     }
 
     @Override
-    public final Collection e() {
-        return new h16(this);
-    }
-
-    @Override
-    public final Collection g() {
-        return (w06) super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new g16(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        b16 b16Var = (b16) this.e.get(obj);
-        if (b16Var == null) {
-            bw4 bw4Var = b16.b;
-            return zq9.e;
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((s06) entry.getValue()).n();
         }
-        return b16Var;
-    }
-
-    @Override
-    public final Set j() {
-        return this.e.keySet();
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    @Override
-    public f16 a() {
-        return this.e;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new t06(obj, this.d.next());
     }
 }

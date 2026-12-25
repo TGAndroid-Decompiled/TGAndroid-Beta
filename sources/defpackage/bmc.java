@@ -1,30 +1,21 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class bmc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final dmc b;
-
-    public bmc(dmc dmcVar, byte b) {
-        this.a = b;
-        this.b = dmcVar;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bmc extends c4 {
+    public static final Parcelable.Creator<bmc> CREATOR = new jwd((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dmc dmcVar = this.b;
-        switch (b) {
-            case 0:
-                dd ddVar = dmcVar.f;
-                ddVar.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                ddVar.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                ddVar.invalidate();
-                return;
-            default:
-                dmcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dmcVar.h();
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        int i2 = this.a;
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        nlf.l(parcel, 2, this.b);
+        nlf.l(parcel, 3, this.c);
+        nlf.s(parcel, r);
     }
 }

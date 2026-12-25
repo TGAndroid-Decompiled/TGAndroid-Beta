@@ -46,7 +46,7 @@ public final class yj0 extends Drawable {
         this.i = ofFloat;
         ofFloat.addUpdateListener(new f0(this, (byte) 15));
         this.i.addListener(new v7(this, max, (byte) 1));
-        this.i.setInterpolator(m93.h);
+        this.i.setInterpolator(k93.h);
         this.i.setDuration(200L);
         this.i.start();
     }

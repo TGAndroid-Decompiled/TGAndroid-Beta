@@ -1,61 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ez8 implements Runnable {
-    public final byte a = 1;
-    public final kz8 b;
-    public final boolean c;
-    public final TLRPC.PollAnswer d;
-    public final e e;
-    public final ArrayList f;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PopupNotificationActivity;
+public final class ez8 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final PopupNotificationActivity b;
 
-    public ez8(kz8 kz8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = kz8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public ez8(PopupNotificationActivity popupNotificationActivity, byte b) {
+        this.a = b;
+        this.b = popupNotificationActivity;
     }
 
     @Override
-    public final void run() {
+    public final boolean onPreDraw() {
         byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        kz8 kz8Var = this.b;
+        PopupNotificationActivity popupNotificationActivity = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    eVar.getSendMessagesHelper().v0(kz8Var.L, null, null);
-                } else {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(kz8Var.L, arrayList, null);
+                FrameLayout frameLayout = popupNotificationActivity.f;
+                if (frameLayout != null) {
+                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
                 }
-                kz8Var.b(true);
-                return;
+                int E = k09.E(48.0f, a.getCurrentActionBarHeight(), 2);
+                FrameLayout frameLayout2 = popupNotificationActivity.f;
+                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
+                return true;
             default:
-                if (!z) {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(kz8Var.L, arrayList2, null);
-                } else {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(kz8Var.L, arrayList, null);
+                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (!popupNotificationActivity.c() && !popupNotificationActivity.b0) {
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
+                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
+                    marginLayoutParams.bottomMargin = cn.M(48.0f);
+                    marginLayoutParams.width = -1;
+                    marginLayoutParams.height = -1;
+                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
+                    popupNotificationActivity.a(0);
                 }
-                kz8Var.b(true);
-                return;
+                return true;
         }
-    }
-
-    public ez8(kz8 kz8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = kz8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
     }
 }

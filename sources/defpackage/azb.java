@@ -1,10 +1,32 @@
 package defpackage;
-public interface azb {
-    pyb j(int i, int i2, byte[] bArr);
 
-    void reset();
+import org.webrtc.SurfaceTextureHelper;
+public final class azb implements Runnable {
+    public final byte a;
+    public final SurfaceTextureHelper b;
 
-    void s(byte[] bArr, int i, int i2, zyb zybVar, ny2 ny2Var);
+    public azb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
+    }
 
-    int t();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                SurfaceTextureHelper.c(surfaceTextureHelper);
+                return;
+            case 1:
+                SurfaceTextureHelper.b(surfaceTextureHelper);
+                return;
+            case 2:
+                SurfaceTextureHelper.a(surfaceTextureHelper);
+                return;
+            default:
+                SurfaceTextureHelper.g(surfaceTextureHelper);
+                return;
+        }
+    }
 }

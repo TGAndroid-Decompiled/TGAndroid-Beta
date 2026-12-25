@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_agent;
-public final class zc extends to9 {
+public final class zc extends tn9 {
     public final fd c;
 
     public zc(fd fdVar) {
@@ -14,8 +14,8 @@ public final class zc extends to9 {
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        if (vp9Var.f == 0) {
+    public final boolean D(vo9 vo9Var) {
+        if (vo9Var.f == 0) {
             return true;
         }
         return false;
@@ -32,11 +32,11 @@ public final class zc extends to9 {
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
+    public final void t(vo9 vo9Var, int i) {
         TL_agent.agentModel agentmodel;
         fd fdVar = this.c;
         cd cdVar = (cd) fdVar.V.get(i);
-        View view = vp9Var.a;
+        View view = vo9Var.a;
         if ((view instanceof ed) && (agentmodel = cdVar.b) != null) {
             ed edVar = (ed) view;
             String str = fdVar.P;
@@ -55,13 +55,13 @@ public final class zc extends to9 {
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
+    public final vo9 x(ViewGroup viewGroup, int i) {
         View view;
         int M;
         Context context = viewGroup.getContext();
-        int i2 = l8c.y8;
+        int i2 = d7c.y8;
         fd fdVar = this.c;
-        int q1 = l8c.q1(0.5f, l8c.u0(i2, fdVar.d));
+        int q1 = d7c.q1(0.5f, d7c.u0(i2, fdVar.d));
         int i3 = 55;
         if (i == 0) {
             view = new ed(fdVar, context);
@@ -70,11 +70,11 @@ public final class zc extends to9 {
         } else {
             int i4 = 5;
             if (i == 3) {
-                TextView k = dg9.k(context, 1, 13.0f);
+                TextView k = hd9.k(context, 1, 13.0f);
                 k.setTypeface(cn.o());
                 k.setTextColor(q1);
                 k.setSingleLine();
-                if (!xo6.a0) {
+                if (!uo6.a0) {
                     i4 = 3;
                 }
                 k.setGravity(i4 | 80);
@@ -85,12 +85,12 @@ public final class zc extends to9 {
                 TextView textView = new TextView(context);
                 textView.setTextSize(1, 14.0f);
                 textView.setTextColor(q1);
-                if (!xo6.a0) {
+                if (!uo6.a0) {
                     i4 = 3;
                 }
                 textView.setGravity(i4 | 16);
                 textView.setPadding(cn.M(16.0f), 0, cn.M(16.0f), 0);
-                textView.setText(xo6.M0(2131754270, null));
+                textView.setText(uo6.M0(2131754270, null));
                 i3 = 48;
                 view = textView;
             }
@@ -100,7 +100,7 @@ public final class zc extends to9 {
         } else {
             M = cn.M(i3);
         }
-        view.setLayoutParams(new hp9(-1, M));
-        return new vp9(view);
+        view.setLayoutParams(new ho9(-1, M));
+        return new vo9(view);
     }
 }

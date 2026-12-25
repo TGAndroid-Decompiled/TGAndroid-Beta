@@ -1,61 +1,104 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_stories;
-public final class yob implements kyc {
-    public final byte a;
-    public final upb b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class yob extends View {
+    public final hm8 a;
+    public boolean b;
+    public final io c;
+    public final ImageReceiver d;
+    public final ImageReceiver e;
+    public rn f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public yob(upb upbVar, byte b) {
-        this.a = b;
-        this.b = upbVar;
+    public yob(Context context, hm8 hm8Var) {
+        super(context);
+        this.c = new io(this);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        this.e = new ImageReceiver(this);
+        this.h = true;
+        this.a = hm8Var;
+        imageReceiver.C1 = true;
+        imageReceiver.y = true;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        upb upbVar = this.b;
-        switch (b) {
-            case 0:
-                mpb mpbVar = (mpb) obj;
-                HashMap hashMap = upbVar.H;
-                byte b2 = mpbVar.e;
-                int i = mpbVar.f;
-                long j = mpbVar.d;
-                if (b2 == 0 && i > 0) {
-                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
-                    if (hashMap2 != null) {
-                        hashMap2.remove(Integer.valueOf(i));
-                        if (hashMap2.isEmpty()) {
-                            hashMap.remove(Long.valueOf(j));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                HashMap hashMap3 = upbVar.G[b2];
-                if (hashMap3 != null) {
-                    hashMap3.remove(Long.valueOf(j));
-                    return;
-                }
-                return;
-            case 1:
-                upbVar.f = (LongSparseIntArray) obj;
-                return;
-            default:
-                TL_stories.TL_stories_allStories tL_stories_allStories = (TL_stories.TL_stories_allStories) obj;
-                upbVar.n = false;
-                if (tL_stories_allStories != null) {
-                    upbVar.a0(tL_stories_allStories, false, true, false);
-                    upbVar.S(false);
-                    upbVar.S(true);
-                    return;
-                }
-                upbVar.p();
-                upbVar.V();
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.H();
+        this.e.H();
+        this.s = true;
+        rn rnVar = this.f;
+        if (rnVar != null) {
+            rnVar.b(this);
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.J();
+        this.e.J();
+        this.s = false;
+        rn rnVar = this.f;
+        if (rnVar != null) {
+            rnVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yob.onDraw(android.graphics.Canvas):void");
+    }
+
+    public void setAllowDrawReaction(boolean z) {
+        if (this.h == z) {
+            return;
+        }
+        this.h = z;
+        invalidate();
+    }
+
+    public void setReaction(pl9 pl9Var) {
+        boolean z;
+        String str;
+        String str2;
+        if (pl9Var != null && ((str2 = pl9Var.f) == null || !str2.equals("❤"))) {
+            z = false;
+        } else {
+            z = true;
+        }
+        this.n = z;
+        if (pl9Var != null && (str = pl9Var.f) != null && str.equals("❤")) {
+            this.b = true;
+        } else {
+            this.b = false;
+        }
+        rn rnVar = this.f;
+        if (rnVar != null) {
+            rnVar.o(this);
+        }
+        this.f = null;
+        if (pl9Var != null) {
+            if (pl9Var.g != 0) {
+                rn rnVar2 = new rn(3, yuc.w0, pl9Var.g);
+                this.f = rnVar2;
+                if (this.s) {
+                    rnVar2.b(this);
+                }
+            } else {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) i57.e0(yuc.w0).r.get(pl9Var.f);
+                if (tL_availableReaction != null) {
+                    this.d.c0(tz5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", fw3.f(tL_availableReaction.static_icon, d7c.U6, 1.0f, null), "webp", tL_availableReaction, 1);
+                }
+            }
+        }
+        invalidate();
     }
 }

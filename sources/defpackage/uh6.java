@@ -1,91 +1,132 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-public class uh6 {
-    public final tn1 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Path e;
-    public final Path f;
-    public final Path g;
-    public ValueAnimator h;
-    public ValueAnimator i;
-    public int j;
-    public final float[] k;
-    public final float[] l;
-    public int m;
-    public boolean n;
-    public float o;
-    public final h8c p;
-
-    public uh6(tn1 tn1Var, boolean z, h8c h8cVar) {
-        int i;
-        int i2;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = new Path();
-        this.f = new Path();
-        this.g = new Path();
-        this.n = true;
-        this.o = 1.0f;
-        this.p = h8cVar;
-        this.a = tn1Var;
-        paint2.setStrokeWidth(cn.O(2.0f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        if (!ji0.E1) {
-            paint2.setStrokeJoin(Paint.Join.ROUND);
-        }
-        paint2.setColor(tn1Var.h);
-        paint.setStrokeWidth(cn.O(1.0f));
-        paint.setStyle(style);
-        paint.setColor(tn1Var.h);
-        paint3.setStrokeWidth(cn.O(10.0f));
-        paint3.setStyle(style);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setColor(tn1Var.h);
-        long[] jArr = tn1Var.a;
-        int length = jArr.length;
-        if (z) {
-            i = length << 3;
-        } else {
-            i = length << 2;
-        }
-        this.k = new float[i];
-        int length2 = jArr.length;
-        if (z) {
-            i2 = length2 << 3;
-        } else {
-            i2 = length2 << 2;
-        }
-        this.l = new float[i2];
+import java.util.ArrayList;
+public final class uh6 extends ji0 {
+    @Override
+    public final sh6 h(rn1 rn1Var) {
+        return new sh6(rn1Var, false, null);
     }
 
-    public void a() {
+    @Override
+    public final void k(android.graphics.Canvas r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh6.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
+        boolean z;
+        ArrayList arrayList;
         int i;
-        tn1 tn1Var = this.a;
-        int i2 = tn1Var.g;
-        h8c h8cVar = this.p;
-        if (i2 >= 0 && l8c.e1(i2)) {
-            i = l8c.u0(tn1Var.g, h8cVar);
-            this.m = i;
-        } else {
-            if (or2.h(l8c.u0(l8c.X5, h8cVar)) < 0.5d) {
-                i = tn1Var.i;
-            } else {
-                i = tn1Var.h;
+        float f;
+        ArrayList arrayList2;
+        int i2;
+        float f2;
+        float f3;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.l0 != null) {
+            int i3 = 0;
+            while (i3 < size) {
+                sh6 sh6Var = (sh6) arrayList3.get(i3);
+                boolean z2 = sh6Var.n;
+                float[] fArr = sh6Var.l;
+                Paint paint = sh6Var.b;
+                float f4 = 0.0f;
+                if (!z2 && sh6Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
+                } else {
+                    sh6Var.e.reset();
+                    int length = this.l0.b.length;
+                    long[] jArr = sh6Var.a.a;
+                    sh6Var.f.reset();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (true) {
+                        z = ji0.E1;
+                        if (i4 >= length) {
+                            break;
+                        }
+                        float f5 = f4;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i4];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i2 = size;
+                            f = f5;
+                        } else {
+                            f = f5;
+                            sn1 sn1Var = this.l0;
+                            arrayList2 = arrayList3;
+                            float f6 = sn1Var.b[i4] * this.G0;
+                            if (ji0.F1) {
+                                f3 = this.n0;
+                                f2 = this.o0;
+                                i2 = size;
+                            } else {
+                                i2 = size;
+                                float f7 = (float) sn1Var.e;
+                                f2 = (float) sn1Var.f;
+                                f3 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.F0;
+                            if (z) {
+                                int i6 = i5 + 1;
+                                if (i5 == 0) {
+                                    fArr[i5] = f6;
+                                    i5 += 2;
+                                    fArr[i6] = f8;
+                                } else {
+                                    fArr[i5] = f6;
+                                    fArr[i6] = f8;
+                                    int i7 = i5 + 3;
+                                    fArr[i5 + 2] = f6;
+                                    i5 += 4;
+                                    fArr[i7] = f8;
+                                }
+                            } else {
+                                Path path = sh6Var.e;
+                                if (i4 == 0) {
+                                    path.moveTo(f6, f8);
+                                } else {
+                                    path.lineTo(f6, f8);
+                                }
+                            }
+                        }
+                        i4++;
+                        jArr = jArr2;
+                        f4 = f;
+                        arrayList3 = arrayList2;
+                        size = i2;
+                    }
+                    arrayList = arrayList3;
+                    i = size;
+                    float f9 = f4;
+                    sh6Var.j = i5;
+                    if (sh6Var.n || sh6Var.o != f9) {
+                        paint.setAlpha((int) (sh6Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, sh6Var.j, paint);
+                        } else {
+                            canvas.drawPath(sh6Var.e, paint);
+                        }
+                    }
+                }
+                i3++;
+                arrayList3 = arrayList;
+                size = i;
             }
-            this.m = i;
         }
-        this.c.setColor(i);
-        this.b.setColor(this.m);
-        this.d.setColor(this.m);
+    }
+
+    @Override
+    public final void t() {
+        this.T0 = true;
+        super.t();
     }
 }

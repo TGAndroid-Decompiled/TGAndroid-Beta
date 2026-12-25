@@ -18,7 +18,7 @@ public final class nu extends AbstractSet {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
                 if (!contains(entry)) {
-                    ((z6b) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                    ((a6b) this.b).put((Comparable) entry.getKey(), entry.getValue());
                     return true;
                 }
                 return false;
@@ -31,7 +31,7 @@ public final class nu extends AbstractSet {
     public final void clear() {
         switch (this.a) {
             case 1:
-                ((z6b) this.b).clear();
+                ((a6b) this.b).clear();
                 return;
             default:
                 super.clear();
@@ -44,7 +44,7 @@ public final class nu extends AbstractSet {
         switch (this.a) {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((z6b) this.b).get(entry.getKey());
+                Object obj2 = ((a6b) this.b).get(entry.getKey());
                 Object value = entry.getValue();
                 if (obj2 != value && (obj2 == null || !obj2.equals(value))) {
                     return false;
@@ -63,7 +63,7 @@ public final class nu extends AbstractSet {
             case 0:
                 return new qu((ru) map);
             default:
-                return new b7b((z6b) map);
+                return new c6b((a6b) map);
         }
     }
 
@@ -73,7 +73,7 @@ public final class nu extends AbstractSet {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
                 if (contains(entry)) {
-                    ((z6b) this.b).remove(entry.getKey());
+                    ((a6b) this.b).remove(entry.getKey());
                     return true;
                 }
                 return false;
@@ -90,7 +90,7 @@ public final class nu extends AbstractSet {
             case 0:
                 return ((ru) map).c;
             default:
-                return ((z6b) map).size();
+                return ((a6b) map).size();
         }
     }
 }

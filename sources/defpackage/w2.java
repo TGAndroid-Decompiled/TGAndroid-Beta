@@ -11,7 +11,7 @@ public final class w2 extends v2 implements ListIterator {
         if (i >= 0 && i <= c) {
             this.b = i;
         } else {
-            hv3.e(y50.h(i, c, "index: ", ", size: "));
+            fv3.g(y50.h(i, c, "index: ", ", size: "));
             throw null;
         }
     }
@@ -41,7 +41,7 @@ public final class w2 extends v2 implements ListIterator {
             this.b = i;
             return this.d.get(i);
         }
-        ff5.o();
+        bf5.n();
         return null;
     }
 

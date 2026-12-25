@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class cnf {
-    public static final rha a(Object obj) {
-        if (obj != ik3.a) {
-            return (rha) obj;
-        }
-        w5c.h("Does not contain segment");
-        return null;
+public final class cnf implements k68 {
+    public static final cnf a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == ik3.a) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

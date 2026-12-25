@@ -1,31 +1,162 @@
 package defpackage;
-public final class jze extends a0f {
-    public final char[] e;
-
-    public jze(dze dzeVar) {
-        super(dzeVar, (Character) null);
-        this.e = new char[512];
-        if (dzeVar.b.length == 16) {
-            for (int i = 0; i < 256; i++) {
-                char[] cArr = this.e;
-                char[] cArr2 = dzeVar.b;
-                cArr[i] = cArr2[i >>> 4];
-                cArr[i | 256] = cArr2[i & 15];
-            }
-            return;
-        }
-        qf8.d();
-        throw null;
-    }
+public final class jze implements k68 {
+    public static final jze a = new Object();
+    public static final hj4 b = new hj4("systemInfo", y50.o(u9e.i(tbe.class, new lae(1))));
+    public static final hj4 c = new hj4("eventName", y50.o(u9e.i(tbe.class, new lae(2))));
+    public static final hj4 d = new hj4("isThickClient", y50.o(u9e.i(tbe.class, new lae(37))));
+    public static final hj4 e = new hj4("clientType", y50.o(u9e.i(tbe.class, new lae(61))));
+    public static final hj4 f = new hj4("modelDownloadLogEvent", y50.o(u9e.i(tbe.class, new lae(3))));
+    public static final hj4 g = new hj4("customModelLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(20))));
+    public static final hj4 h = new hj4("customModelInferenceLogEvent", y50.o(u9e.i(tbe.class, new lae(4))));
+    public static final hj4 i = new hj4("customModelCreateLogEvent", y50.o(u9e.i(tbe.class, new lae(29))));
+    public static final hj4 j = new hj4("onDeviceFaceDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(5))));
+    public static final hj4 k = new hj4("onDeviceFaceLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(59))));
+    public static final hj4 l = new hj4("onDeviceTextDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(6))));
+    public static final hj4 m = new hj4("onDeviceTextDetectionLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(79))));
+    public static final hj4 n = new hj4("onDeviceBarcodeDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(7))));
+    public static final hj4 o = new hj4("onDeviceBarcodeLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(58))));
+    public static final hj4 p = new hj4("onDeviceImageLabelCreateLogEvent", y50.o(u9e.i(tbe.class, new lae(48))));
+    public static final hj4 q = new hj4("onDeviceImageLabelLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(49))));
+    public static final hj4 r = new hj4("onDeviceImageLabelDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(18))));
+    public static final hj4 s = new hj4("onDeviceObjectCreateLogEvent", y50.o(u9e.i(tbe.class, new lae(26))));
+    public static final hj4 t = new hj4("onDeviceObjectLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(27))));
+    public static final hj4 u = new hj4("onDeviceObjectInferenceLogEvent", y50.o(u9e.i(tbe.class, new lae(28))));
+    public static final hj4 v = new hj4("onDevicePoseDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(44))));
+    public static final hj4 w = new hj4("onDeviceSegmentationLogEvent", y50.o(u9e.i(tbe.class, new lae(45))));
+    public static final hj4 x = new hj4("onDeviceSmartReplyLogEvent", y50.o(u9e.i(tbe.class, new lae(19))));
+    public static final hj4 y = new hj4("onDeviceLanguageIdentificationLogEvent", y50.o(u9e.i(tbe.class, new lae(21))));
+    public static final hj4 z = new hj4("onDeviceTranslationLogEvent", y50.o(u9e.i(tbe.class, new lae(22))));
+    public static final hj4 A = new hj4("cloudFaceDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(8))));
+    public static final hj4 B = new hj4("cloudCropHintDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(9))));
+    public static final hj4 C = new hj4("cloudDocumentTextDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(10))));
+    public static final hj4 D = new hj4("cloudImagePropertiesDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(11))));
+    public static final hj4 E = new hj4("cloudImageLabelDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(12))));
+    public static final hj4 F = new hj4("cloudLandmarkDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(13))));
+    public static final hj4 G = new hj4("cloudLogoDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(14))));
+    public static final hj4 H = new hj4("cloudSafeSearchDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(15))));
+    public static final hj4 I = new hj4("cloudTextDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(16))));
+    public static final hj4 J = new hj4("cloudWebSearchDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(17))));
+    public static final hj4 K = new hj4("automlImageLabelingCreateLogEvent", y50.o(u9e.i(tbe.class, new lae(23))));
+    public static final hj4 L = new hj4("automlImageLabelingLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(24))));
+    public static final hj4 M = new hj4("automlImageLabelingInferenceLogEvent", y50.o(u9e.i(tbe.class, new lae(25))));
+    public static final hj4 N = new hj4("isModelDownloadedLogEvent", y50.o(u9e.i(tbe.class, new lae(39))));
+    public static final hj4 O = new hj4("deleteModelLogEvent", y50.o(u9e.i(tbe.class, new lae(40))));
+    public static final hj4 P = new hj4("aggregatedAutomlImageLabelingInferenceLogEvent", y50.o(u9e.i(tbe.class, new lae(30))));
+    public static final hj4 Q = new hj4("aggregatedCustomModelInferenceLogEvent", y50.o(u9e.i(tbe.class, new lae(31))));
+    public static final hj4 R = new hj4("aggregatedOnDeviceFaceDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(32))));
+    public static final hj4 S = new hj4("aggregatedOnDeviceBarcodeDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(33))));
+    public static final hj4 T = new hj4("aggregatedOnDeviceImageLabelDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(34))));
+    public static final hj4 U = new hj4("aggregatedOnDeviceObjectInferenceLogEvent", y50.o(u9e.i(tbe.class, new lae(35))));
+    public static final hj4 V = new hj4("aggregatedOnDeviceTextDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(36))));
+    public static final hj4 W = new hj4("aggregatedOnDevicePoseDetectionLogEvent", y50.o(u9e.i(tbe.class, new lae(46))));
+    public static final hj4 X = new hj4("aggregatedOnDeviceSegmentationLogEvent", y50.o(u9e.i(tbe.class, new lae(47))));
+    public static final hj4 Y = new hj4("pipelineAccelerationInferenceEvents", y50.o(u9e.i(tbe.class, new lae(69))));
+    public static final hj4 Z = new hj4("remoteConfigLogEvent", y50.o(u9e.i(tbe.class, new lae(42))));
+    public static final hj4 a0 = new hj4("inputImageConstructionLogEvent", y50.o(u9e.i(tbe.class, new lae(50))));
+    public static final hj4 b0 = new hj4("leakedHandleEvent", y50.o(u9e.i(tbe.class, new lae(51))));
+    public static final hj4 c0 = new hj4("cameraSourceLogEvent", y50.o(u9e.i(tbe.class, new lae(52))));
+    public static final hj4 d0 = new hj4("imageLabelOptionalModuleLogEvent", y50.o(u9e.i(tbe.class, new lae(53))));
+    public static final hj4 e0 = new hj4("languageIdentificationOptionalModuleLogEvent", y50.o(u9e.i(tbe.class, new lae(54))));
+    public static final hj4 f0 = new hj4("faceDetectionOptionalModuleLogEvent", y50.o(u9e.i(tbe.class, new lae(60))));
+    public static final hj4 g0 = new hj4("nlClassifierOptionalModuleLogEvent", y50.o(u9e.i(tbe.class, new lae(55))));
+    public static final hj4 h0 = new hj4("nlClassifierClientLibraryLogEvent", y50.o(u9e.i(tbe.class, new lae(56))));
+    public static final hj4 i0 = new hj4("accelerationAllowlistLogEvent", y50.o(u9e.i(tbe.class, new lae(57))));
+    public static final hj4 j0 = new hj4("toxicityDetectionCreateEvent", y50.o(u9e.i(tbe.class, new lae(62))));
+    public static final hj4 k0 = new hj4("toxicityDetectionLoadEvent", y50.o(u9e.i(tbe.class, new lae(63))));
+    public static final hj4 l0 = new hj4("toxicityDetectionInferenceEvent", y50.o(u9e.i(tbe.class, new lae(64))));
+    public static final hj4 m0 = new hj4("barcodeDetectionOptionalModuleLogEvent", y50.o(u9e.i(tbe.class, new lae(65))));
+    public static final hj4 n0 = new hj4("customImageLabelOptionalModuleLogEvent", y50.o(u9e.i(tbe.class, new lae(66))));
+    public static final hj4 o0 = new hj4("codeScannerScanApiEvent", y50.o(u9e.i(tbe.class, new lae(67))));
+    public static final hj4 p0 = new hj4("codeScannerOptionalModuleEvent", y50.o(u9e.i(tbe.class, new lae(68))));
+    public static final hj4 q0 = new hj4("onDeviceExplicitContentCreateLogEvent", y50.o(u9e.i(tbe.class, new lae(70))));
+    public static final hj4 r0 = new hj4("onDeviceExplicitContentLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(71))));
+    public static final hj4 s0 = new hj4("onDeviceExplicitContentInferenceLogEvent", y50.o(u9e.i(tbe.class, new lae(72))));
+    public static final hj4 t0 = new hj4("aggregatedOnDeviceExplicitContentLogEvent", y50.o(u9e.i(tbe.class, new lae(73))));
+    public static final hj4 u0 = new hj4("onDeviceSelfieFaceCreateLogEvent", y50.o(u9e.i(tbe.class, new lae(74))));
+    public static final hj4 v0 = new hj4("onDeviceSelfieFaceLoadLogEvent", y50.o(u9e.i(tbe.class, new lae(75))));
+    public static final hj4 w0 = new hj4("onDeviceSelfieFaceLogEvent", y50.o(u9e.i(tbe.class, new lae(76))));
+    public static final hj4 x0 = new hj4("aggregatedOnDeviceSelfieFaceLogEvent", y50.o(u9e.i(tbe.class, new lae(77))));
+    public static final hj4 y0 = new hj4("smartReplyOptionalModuleLogEvent", y50.o(u9e.i(tbe.class, new lae(78))));
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        vtf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
-        }
+    public final void a(Object obj, Object obj2) {
+        ukf ukfVar = (ukf) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, ukfVar.a);
+        l68Var.a(c, ukfVar.b);
+        l68Var.a(d, null);
+        l68Var.a(e, ukfVar.c);
+        l68Var.a(f, null);
+        l68Var.a(g, null);
+        l68Var.a(h, null);
+        l68Var.a(i, null);
+        l68Var.a(j, null);
+        l68Var.a(k, null);
+        l68Var.a(l, null);
+        l68Var.a(m, null);
+        l68Var.a(n, null);
+        l68Var.a(o, null);
+        l68Var.a(p, null);
+        l68Var.a(q, ukfVar.d);
+        l68Var.a(r, ukfVar.e);
+        l68Var.a(s, null);
+        l68Var.a(t, null);
+        l68Var.a(u, null);
+        l68Var.a(v, null);
+        l68Var.a(w, null);
+        l68Var.a(x, null);
+        l68Var.a(y, null);
+        l68Var.a(z, null);
+        l68Var.a(A, null);
+        l68Var.a(B, null);
+        l68Var.a(C, null);
+        l68Var.a(D, null);
+        l68Var.a(E, null);
+        l68Var.a(F, null);
+        l68Var.a(G, null);
+        l68Var.a(H, null);
+        l68Var.a(I, null);
+        l68Var.a(J, null);
+        l68Var.a(K, null);
+        l68Var.a(L, null);
+        l68Var.a(M, null);
+        l68Var.a(N, null);
+        l68Var.a(O, null);
+        l68Var.a(P, null);
+        l68Var.a(Q, null);
+        l68Var.a(R, null);
+        l68Var.a(S, null);
+        l68Var.a(T, ukfVar.f);
+        l68Var.a(U, null);
+        l68Var.a(V, null);
+        l68Var.a(W, null);
+        l68Var.a(X, null);
+        l68Var.a(Y, null);
+        l68Var.a(Z, null);
+        l68Var.a(a0, null);
+        l68Var.a(b0, null);
+        l68Var.a(c0, null);
+        l68Var.a(d0, null);
+        l68Var.a(e0, null);
+        l68Var.a(f0, null);
+        l68Var.a(g0, null);
+        l68Var.a(h0, null);
+        l68Var.a(i0, null);
+        l68Var.a(j0, null);
+        l68Var.a(k0, null);
+        l68Var.a(l0, null);
+        l68Var.a(m0, null);
+        l68Var.a(n0, null);
+        l68Var.a(o0, null);
+        l68Var.a(p0, null);
+        l68Var.a(q0, null);
+        l68Var.a(r0, null);
+        l68Var.a(s0, null);
+        l68Var.a(t0, null);
+        l68Var.a(u0, null);
+        l68Var.a(v0, null);
+        l68Var.a(w0, null);
+        l68Var.a(x0, null);
+        l68Var.a(y0, null);
     }
 }

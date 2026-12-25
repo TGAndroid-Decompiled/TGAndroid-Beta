@@ -1,46 +1,58 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class pm8 implements am9 {
-    public final jn8 a;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class pm8 extends nj9 {
+    public static final String c;
+    public final float b;
 
-    public pm8(jn8 jn8Var) {
-        this.a = jn8Var;
+    static {
+        String str = swc.a;
+        c = "1";
     }
 
-    @Override
-    public final boolean A() {
-        ((cwb) this.a.u1).b(false);
-        return false;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void y(View view, pm9 pm9Var, boolean z, boolean z2) {
-        r98 r98Var = new r98(this, pm9Var, view, (byte) 10);
-        if (!z) {
-            this.a.X(r98Var);
+    public pm8(float f) {
+        boolean z;
+        if (f >= 0.0f && f <= 100.0f) {
+            z = true;
         } else {
-            r98Var.run();
+            z = false;
         }
+        tjf.e("percent must be in the range of [0, 100]", z);
+        this.b = f;
     }
 
     @Override
-    public final boolean z() {
+    public final boolean b() {
+        if (this.b != -1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(nj9.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pm8)) {
+            return false;
+        }
+        if (this.b != ((pm8) obj).b) {
+            return false;
+        }
         return true;
     }
 
-    @Override
-    public final void M() {
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
     }
 
-    @Override
-    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public pm8() {
+        this.b = -1.0f;
     }
 }

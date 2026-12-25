@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class t64 extends FrameLayout {
-    public final p94 a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class t64 extends fo9 {
+    public final n94 a;
 
-    public t64(p94 p94Var, Context context) {
-        super(context);
-        this.a = p94Var;
+    public t64(n94 n94Var) {
+        this.a = n94Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        p94 p94Var = this.a;
-        w64 w64Var = p94Var.s0;
-        if (view == p94Var.l0) {
-            canvas.save();
-            canvas.clipRect(0.0f, w64Var.getY() + w64Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    public final void d(Rect rect, View view, RecyclerView recyclerView, so9 so9Var) {
+        int U = RecyclerView.U(view);
+        n94 n94Var = this.a;
+        zn9 adapter = n94Var.l0.getAdapter();
+        s84 s84Var = n94Var.r0;
+        int i = 0;
+        if (adapter == s84Var && U == s84Var.M) {
+            rect.set(0, 0, 0, 0);
+            return;
         }
-        return super.drawChild(canvas, view, j);
+        if (U == 0) {
+            s84Var.getClass();
+        }
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = cn.M(2.0f);
+        t84 t84Var = n94Var.m0;
+        s84Var.getClass();
+        if (!t84Var.C1(U)) {
+            i = cn.M(2.0f);
+        }
+        rect.right = i;
     }
 }

@@ -1,17 +1,42 @@
 package defpackage;
-public final class kge implements y68 {
-    public static final kge a = new Object();
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+public abstract class kge {
+    public static u8f a;
+
+    public static pm0 a(Bitmap bitmap) {
+        try {
+            u8f u8fVar = a;
+            rjf.i(u8fVar, "IBitmapDescriptorFactory is not initialized");
+            exe exeVar = (exe) u8fVar;
+            Parcel R = exeVar.R();
+            a8e.b(R, bitmap);
+            Parcel Q = exeVar.Q(R, 6);
+            hx5 T = m68.T(Q.readStrongBinder());
+            Q.recycle();
+            return new pm0(T, (byte) 0);
+        } catch (RemoteException e) {
+            pod.k(e);
+            return null;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public static pm0 b(int i) {
+        try {
+            u8f u8fVar = a;
+            rjf.i(u8fVar, "IBitmapDescriptorFactory is not initialized");
+            exe exeVar = (exe) u8fVar;
+            Parcel R = exeVar.R();
+            R.writeInt(i);
+            Parcel Q = exeVar.Q(R, 1);
+            hx5 T = m68.T(Q.readStrongBinder());
+            Q.recycle();
+            return new pm0(T, (byte) 0);
+        } catch (RemoteException e) {
+            pod.k(e);
+            return null;
         }
-        throw new ClassCastException();
     }
 }

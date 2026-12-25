@@ -4,11 +4,11 @@ import android.content.ContentValues;
 import android.net.Uri;
 import java.util.Arrays;
 import java.util.List;
-public class NotificationBadge$NovaHomeBadger implements w28 {
+public class NotificationBadge$NovaHomeBadger implements j28 {
     @Override
     public final void a(int i) {
         ContentValues contentValues = new ContentValues();
-        contentValues.put("tag", z28.d.getPackageName() + "/" + z28.d.getClassName());
+        contentValues.put("tag", l28.d.getPackageName() + "/" + l28.d.getClassName());
         contentValues.put("count", Integer.valueOf(i));
         a.b.getContentResolver().insert(Uri.parse("content://com.teslacoilsw.notifier/unread_count"), contentValues);
     }

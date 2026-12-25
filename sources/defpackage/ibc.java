@@ -1,8 +1,170 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class ibc extends BitmapDrawable {
-    public ibc(java.io.File r34, defpackage.gw3 r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ibc.<init>(java.io.File, gw3):void");
+import j$.util.Objects;
+public final class ibc {
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public Object a;
+    public Object b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
+
+    static {
+        String str = swc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+        l = "5";
+        m = "6";
+    }
+
+    public ibc() {
+        ha haVar = ha.c;
+    }
+
+    public final long a(int i2, int i3) {
+        fa a = ha.c.a(i2);
+        if (a.a != -1) {
+            return a.e[i3];
+        }
+        return -9223372036854775807L;
+    }
+
+    public final int b(long j2) {
+        int i2;
+        fa a;
+        int i3;
+        ha haVar = ha.c;
+        long j3 = this.d;
+        int i4 = haVar.a;
+        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
+            int i5 = 0;
+            while (i5 < i4) {
+                haVar.a(i5).getClass();
+                haVar.a(i5).getClass();
+                if (0 > j2 && ((i3 = (a = haVar.a(i5)).a) == -1 || a.a(-1) < i3)) {
+                    break;
+                }
+                i5++;
+            }
+            if (i5 < i4) {
+                if (i2 != 0) {
+                    haVar.a(i5).getClass();
+                    if (0 <= j3) {
+                    }
+                }
+                return i5;
+            }
+        }
+        return -1;
+    }
+
+    public final int c(long j2) {
+        ha haVar = ha.c;
+        int i2 = haVar.a;
+        int i3 = i2 - 1;
+        if (i3 == i2 - 1) {
+            haVar.a(i3).getClass();
+        }
+        while (i3 >= 0 && j2 != Long.MIN_VALUE) {
+            haVar.a(i3).getClass();
+            if (j2 >= 0) {
+                break;
+            }
+            i3--;
+        }
+        if (i3 >= 0) {
+            fa a = haVar.a(i3);
+            int i4 = a.a;
+            if (i4 != -1) {
+                for (int i5 = 0; i5 < i4; i5++) {
+                    int i6 = a.d[i5];
+                    if (i6 != 0 && i6 != 1) {
+                    }
+                }
+            }
+            return i3;
+        }
+        return -1;
+    }
+
+    public final long d(int i2) {
+        ha.c.a(i2).getClass();
+        return 0L;
+    }
+
+    public final int e(int i2) {
+        return ha.c.a(i2).a(-1);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ibc.class.equals(obj.getClass())) {
+                ibc ibcVar = (ibc) obj;
+                if (Objects.equals(this.a, ibcVar.a) && Objects.equals(this.b, ibcVar.b) && this.c == ibcVar.c && this.d == ibcVar.d && this.e == ibcVar.e && this.f == ibcVar.f) {
+                    ha haVar = ha.c;
+                    if (haVar.equals(haVar)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean f(int i2) {
+        ha haVar = ha.c;
+        int i3 = haVar.a;
+        if (i2 == i3 - 1 && i2 == i3 - 1) {
+            haVar.a(i2).getClass();
+            return false;
+        }
+        return false;
+    }
+
+    public final boolean g(int i2) {
+        ha.c.a(i2).getClass();
+        return false;
+    }
+
+    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
+        ha haVar = ha.c;
+        this.a = obj;
+        this.b = obj2;
+        this.c = i2;
+        this.d = j2;
+        this.e = j3;
+        this.f = z;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        Object obj = this.a;
+        int i2 = 0;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        int i3 = (217 + hashCode) * 31;
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i2 = obj2.hashCode();
+        }
+        long j2 = this.d;
+        long j3 = this.e;
+        return ha.c.hashCode() + ((((((((((i3 + i2) * 31) + this.c) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
     }
 }

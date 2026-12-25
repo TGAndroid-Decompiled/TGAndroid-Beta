@@ -1,94 +1,61 @@
 package defpackage;
+public final class r99 {
+    public double A;
+    public double B;
+    public double C;
+    public double D;
+    public double E;
+    public boolean F;
+    public double G;
+    public double H;
+    public double I;
+    public boolean K;
+    public double L;
+    public double M;
+    public boolean N;
+    public final long a;
+    public int b;
+    public final qc6 c;
+    public final byte d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public double j;
+    public double k;
+    public double l;
+    public double m;
+    public double n;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double t;
+    public double u;
+    public double v;
+    public double w;
+    public boolean x;
+    public double y;
+    public double z;
+    public double o = Double.NaN;
+    public double J = 1.0d;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class r99 extends Drawable {
-    public final jp a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final qm1 f;
-    public fo1 g;
-
-    public r99(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new qm1(this);
-        jp jpVar = new jp(false, false, false);
-        this.a = jpVar;
-        jpVar.setCallback(new lp(this, (byte) 7));
-        jpVar.t(str, true, true);
-        jpVar.w(cn.M(11.0f));
-        jpVar.b = 17;
-        paint.setColor(520093696);
-    }
-
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
+    public r99(long j, int i, double d, double d2) {
+        this.a = j;
+        this.b = i;
+        int i2 = i % 3;
+        byte b = 1;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                b = 0;
+            } else {
+                b = 2;
+            }
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
-        }
-        RectF rectF = cn.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, cn.M(20.0f), cn.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        jp jpVar = this.a;
-        jpVar.u(i);
-        jpVar.C = (int) (f * 255.0f);
-        jpVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        jpVar.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(17.33f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + cn.M(11.0f));
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        this.d = b;
+        this.c = s99.y[b];
+        this.e = d;
+        this.f = d2;
     }
 }

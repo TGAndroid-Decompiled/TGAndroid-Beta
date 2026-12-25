@@ -1,87 +1,73 @@
 package defpackage;
-public final class sl1 {
-    public final int a;
-    public final int b;
-    public final float[] c;
-    public final boolean d;
-    public final boolean e;
 
-    public sl1(int i, int i2, float[] fArr) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        alf.e("Input channel count must be positive.", z);
-        if (i2 > 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        alf.e("Output channel count must be positive.", z2);
-        if (fArr.length == i * i2) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        alf.e("Coefficient array length is invalid.", z3);
-        this.a = i;
-        this.b = i2;
-        for (int i3 = 0; i3 < fArr.length; i3++) {
-            if (fArr[i3] < 0.0f) {
-                wo6.j(rl4.p(i3, "Coefficient at index ", " is negative."));
-                throw null;
-            }
-        }
-        this.c = fArr;
-        boolean z6 = true;
-        boolean z7 = true;
-        boolean z8 = true;
-        for (int i4 = 0; i4 < i; i4++) {
-            for (int i5 = 0; i5 < i2; i5++) {
-                float f = this.c[(this.b * i4) + i5];
-                if (i4 == i5) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                if (f != 1.0f && z4) {
-                    z8 = false;
-                }
-                if (f != 0.0f) {
-                    z6 = false;
-                    if (!z4) {
-                        z7 = false;
-                    }
-                }
-            }
-        }
-        this.d = z6;
-        if (this.a == this.b && z7 && z8) {
-            z5 = true;
-        }
-        this.e = z5;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_channels_restrictSponsoredMessages;
+public final class sl1 implements Runnable {
+    public final byte a;
+    public final nm1 b;
+
+    public sl1(nm1 nm1Var, byte b) {
+        this.a = b;
+        this.b = nm1Var;
     }
 
-    public static sl1 a(int i, int i2) {
-        float[] fArr;
-        if (i == i2) {
-            fArr = new float[i2 * i2];
-            for (int i3 = 0; i3 < i2; i3++) {
-                fArr[(i2 * i3) + i3] = 1.0f;
-            }
-        } else if (i == 1 && i2 == 2) {
-            fArr = new float[]{1.0f, 1.0f};
-        } else if (i == 2 && i2 == 1) {
-            fArr = new float[]{0.5f, 0.5f};
-        } else {
-            throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+    @Override
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        boolean z2 = false;
+        nm1 nm1Var = this.b;
+        switch (b) {
+            case 0:
+                k31.u(nm1Var.getContext(), uo6.M0(2131748038, null));
+                return;
+            case 1:
+                k31.u(nm1Var.getContext(), uo6.M0(2131748004, null));
+                return;
+            case 2:
+                ptc ptcVar = nm1Var.a1;
+                if (ptcVar != null) {
+                    boolean z3 = nm1Var.i0;
+                    if (nm1Var.U0 != -1) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    jtc jtcVar = ptcVar.j3;
+                    if (z == nm1Var.d1.a()) {
+                        z2 = true;
+                    }
+                    jtcVar.O(z2);
+                    if (z3 && nm1Var.U0 != -1) {
+                        nm1Var.a();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                nm1Var.n1 = nm1Var.m1;
+                return;
+            case 4:
+                nm1Var.M0.setLoading(false);
+                return;
+            case 5:
+                nm1Var.b1.setVisibility(8);
+                return;
+            case 6:
+                nm1Var.b1.setVisibility(8);
+                return;
+            default:
+                int i = nm1Var.r0;
+                cn.r(nm1Var.v1);
+                if (nm1Var.m1 != nm1Var.n1) {
+                    TLMethod_channels_restrictSponsoredMessages tLMethod_channels_restrictSponsoredMessages = new TLMethod_channels_restrictSponsoredMessages();
+                    tLMethod_channels_restrictSponsoredMessages.channel = cq7.w1(i).j1(-nm1Var.s0);
+                    tLMethod_channels_restrictSponsoredMessages.restricted = nm1Var.m1;
+                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_channels_restrictSponsoredMessages, new wl1(nm1Var, (byte) 0));
+                    return;
+                }
+                return;
         }
-        return new sl1(i, i2, fArr);
     }
 }

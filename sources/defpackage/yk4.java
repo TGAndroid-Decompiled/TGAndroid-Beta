@@ -1,23 +1,7 @@
 package defpackage;
-public final class yk4 implements Runnable {
-    public final bl4 a;
-    public final long b;
-    public final int c;
-    public final byte d;
-    public final String e;
-    public final boolean f;
-
-    public yk4(bl4 bl4Var, long j, int i, int i2, String str, int i3) {
-        this.a = bl4Var;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = str;
-        this.f = i3;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk4.run():void");
-    }
+public final class yk4 {
+    public long a;
+    public int b;
+    public int c;
+    public long d;
 }

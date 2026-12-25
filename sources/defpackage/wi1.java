@@ -1,117 +1,85 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class wi1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final View b;
-    public final Object c;
-    public final Object d;
+public abstract class wi1 extends j5b {
+    public final yi1 a0;
 
-    public wi1(Object obj, View view, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = view;
-        this.c = obj2;
+    public wi1(yi1 yi1Var, Context context) {
+        super(context, null);
+        this.a0 = yi1Var;
     }
 
-    @Override
-    public final boolean onPreDraw() {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        final float f;
-        byte b = this.a;
+    public final void R(Canvas canvas, RectF rectF) {
+        boolean z;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        yi1 yi1Var = this.a0;
+        if (yi1Var.w.f1()) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            drawChild(canvas, yi1Var.w, uptimeMillis);
+            canvas.restore();
+            return;
+        }
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(0.0f, yi1Var.w.getY());
+        yi1Var.w.getClass();
         int i = 0;
-        boolean z = false;
-        Object obj = this.c;
-        View view = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                view.getViewTreeObserver().removeOnPreDrawListener(this);
-                aj1 aj1Var = ((xi1) obj2).n;
-                int measuredHeight = aj1Var.w.getMeasuredHeight();
-                int top = view.getTop();
-                view.getBottom();
-                if (top < 0) {
-                    i = -top;
+        while (true) {
+            int childCount = yi1Var.w.getChildCount();
+            ew ewVar = yi1Var.w;
+            if (i < childCount) {
+                View childAt = ewVar.getChildAt(i);
+                RectF rectF2 = yi1Var.T0;
+                if (rectF != null && yi1Var.w != null && childAt != null) {
+                    rectF2.set(childAt.getX(), yi1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), yi1Var.w.getY() + childAt.getY() + childAt.getHeight());
+                    z = !rectF2.intersect(rectF);
+                } else {
+                    z = false;
                 }
-                int i2 = i;
-                int measuredHeight2 = view.getMeasuredHeight();
-                if (measuredHeight2 > measuredHeight) {
-                    measuredHeight2 = i2 + measuredHeight;
-                }
-                View view2 = ((vp9) obj).a;
-                if (view2 instanceof eg2) {
-                    int i3 = measuredHeight2 - i2;
-                    int heightWithKeyboard = (aj1Var.b0.getHeightWithKeyboard() - cn.M(48.0f)) - aj1Var.w.getTop();
-                    float y = view.getY();
-                    aVar3 = ((e) aj1Var).actionBar;
-                    ((eg2) view).T3(i2, i3, heightWithKeyboard, 0.0f, (y + aVar3.getMeasuredHeight()) - aj1Var.b0.getBackgroundTranslationY(), aj1Var.b0.getMeasuredWidth(), aj1Var.b0.getBackgroundSizeY(), 0, 0, 0);
-                } else if (view2 instanceof fo1) {
-                    aVar = ((e) aj1Var).actionBar;
-                    if (aVar != null && aj1Var.b0 != null) {
-                        float y2 = view.getY();
-                        aVar2 = ((e) aj1Var).actionBar;
-                        ((fo1) view).f0((y2 + aVar2.getMeasuredHeight()) - aj1Var.b0.getBackgroundTranslationY(), aj1Var.b0.getBackgroundSizeY());
-                    }
-                }
-                return true;
-            default:
-                final a52 a52Var = (a52) obj2;
-                a52Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
-                o42 o42Var = (o42) view;
-                if (a52Var.L1 == o42Var) {
-                    ut0 ut0Var = (ut0) obj;
-                    u72 u72Var = a52Var.l2;
-                    AnimatorSet animatorSet = a52Var.s2;
-                    if (animatorSet != null) {
-                        a52Var.s2 = null;
-                        animatorSet.cancel();
-                    }
-                    int currentItemTop = o42Var.getCurrentItemTop();
-                    if (currentItemTop != Integer.MAX_VALUE) {
-                        if (dg9.f(13.0f, a52Var.p0(), currentItemTop) <= o42Var.getButtonsHideOffset()) {
-                            z = true;
+                if (!z) {
+                    if (childAt instanceof dg2) {
+                        canvas.save();
+                        canvas.translate(childAt.getX(), childAt.getY());
+                        dg2 dg2Var = (dg2) childAt;
+                        if (dg2Var.M0()) {
+                            canvas.save();
+                            canvas.translate(0.0f, dg2Var.c0);
+                            dg2Var.N0(canvas, true, false);
+                            canvas.restore();
+                        }
+                        canvas.restore();
+                        yi1Var.w.drawChild(canvas, childAt, uptimeMillis);
+                        if (dg2Var.s2()) {
+                            canvas.save();
+                            canvas.translate(dg2Var.getX(), dg2Var.getY());
+                            dg2Var.j1(canvas);
+                            canvas.restore();
                         }
                     } else {
-                        z = u72Var.f;
-                    }
-                    final float f2 = u72Var.d;
-                    if (z) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    g9b g9bVar = new g9b(new tt4(0.0f));
-                    g9bVar.b(new mz3() {
-                        @Override
-                        public final void a(g9b g9bVar2, float f3, float f4) {
-                            float f5 = f3 / 500.0f;
-                            a52 a52Var2 = a52.this;
-                            g42 g42Var = a52Var2.m1;
-                            o42 o42Var2 = a52Var2.K1;
-                            Float valueOf = Float.valueOf(f5);
-                            g42Var.getClass();
-                            g42Var.a(o42Var2, valueOf);
-                            a52Var2.l2.b(cn.V1(f2, f, f5));
-                            a52Var2.q1(a52Var2.K1, 0);
-                            a52Var2.q1(a52Var2.L1, 0);
+                        boolean z2 = childAt instanceof do1;
+                        ew ewVar2 = yi1Var.w;
+                        if (z2) {
+                            ewVar2.drawChild(canvas, childAt, uptimeMillis);
+                            canvas.save();
+                            canvas.translate(childAt.getX(), childAt.getY());
+                            ((do1) childAt).I(canvas);
+                            canvas.restore();
+                        } else {
+                            ewVar2.drawChild(canvas, childAt, uptimeMillis);
                         }
-                    });
-                    g9bVar.a(new y41(a52Var, ut0Var, (byte) 1));
-                    h9b h9bVar = new h9b(500.0f);
-                    g9bVar.m = h9bVar;
-                    h9bVar.a(1.0f);
-                    g9bVar.m.b(1000.0f);
-                    g9bVar.h();
-                    a52Var.C2 = g9bVar;
+                    }
                 }
-                return true;
+                i++;
+            } else {
+                ewVar.getClass();
+                canvas.restore();
+                return;
+            }
         }
     }
 }

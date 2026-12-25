@@ -1,23 +1,128 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cfa extends w1 {
-    public static final Parcelable.Creator<cfa> CREATOR = new v1((byte) 2);
-    public boolean c;
+import android.view.WindowManager;
+import java.util.Arrays;
+import java.util.Locale;
+import org.telegram.ui.SecretMediaViewer;
+public final class cfa implements Runnable {
+    public final byte a;
+    public final SecretMediaViewer b;
 
-    public cfa(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
-    }
-
-    public final String toString() {
-        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
+    public cfa(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeValue(Boolean.valueOf(this.c));
+    public final void run() {
+        Locale locale;
+        String format;
+        String format2;
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                secretMediaViewer.M0 = null;
+                secretMediaViewer.o0 = (byte) 0;
+                secretMediaViewer.e.setLayerType(0, null);
+                secretMediaViewer.e.setVisibility(4);
+                secretMediaViewer.s = false;
+                secretMediaViewer.P = null;
+                secretMediaViewer.O = false;
+                secretMediaViewer.j();
+                cn.h3(new cfa(secretMediaViewer, (byte) 4), 50L);
+                return;
+            case 1:
+                xfa xfaVar = secretMediaViewer.e;
+                if (xfaVar != null) {
+                    xfaVar.setLayerType(0, null);
+                    secretMediaViewer.e.setVisibility(4);
+                    secretMediaViewer.o0 = (byte) 0;
+                    secretMediaViewer.s = false;
+                    secretMediaViewer.P = null;
+                    secretMediaViewer.O = false;
+                    secretMediaViewer.j();
+                    cn.h3(new cfa(secretMediaViewer, (byte) 4), 50L);
+                    secretMediaViewer.e.setScaleX(1.0f);
+                    secretMediaViewer.e.setScaleY(1.0f);
+                    return;
+                }
+                return;
+            case 2:
+                yr8 yr8Var = secretMediaViewer.H;
+                if (yr8Var != null) {
+                    long S = yr8Var.S();
+                    long U = secretMediaViewer.H.U();
+                    if (U == -9223372036854775807L) {
+                        S = 0;
+                        U = 0;
+                    }
+                    if (U > 0) {
+                        i1d i1dVar = secretMediaViewer.S;
+                        if (!i1dVar.f) {
+                            i1dVar.h(false, ((float) S) / ((float) U));
+                            secretMediaViewer.T.invalidate();
+                        }
+                    }
+                    int[] iArr = secretMediaViewer.l1;
+                    Arrays.fill(iArr, 0);
+                    int[] iArr2 = secretMediaViewer.m1;
+                    Arrays.fill(iArr2, 0);
+                    yr8 yr8Var2 = secretMediaViewer.H;
+                    if (yr8Var2 != null) {
+                        long max = Math.max(0L, yr8Var2.S()) / 1000;
+                        long max2 = Math.max(0L, secretMediaViewer.H.U()) / 1000;
+                        iArr[0] = (int) (max / 60);
+                        iArr[1] = (int) (max % 60);
+                        iArr2[0] = (int) (max2 / 60);
+                        iArr2[1] = (int) (max2 % 60);
+                    }
+                    int i = iArr[0];
+                    if (i >= 60) {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
+                    } else {
+                        locale = Locale.ROOT;
+                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
+                    }
+                    int i2 = iArr2[0];
+                    if (i2 >= 60) {
+                        format2 = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1]));
+                    } else {
+                        format2 = String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
+                    }
+                    secretMediaViewer.U.l(format + " / " + format2, false);
+                    if (secretMediaViewer.H.c0()) {
+                        cn.h3(secretMediaViewer.k1, 17L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                secretMediaViewer.n(false, true);
+                return;
+            default:
+                vz5 vz5Var = secretMediaViewer.k0;
+                if (vz5Var != null) {
+                    vz5Var.a();
+                    secretMediaViewer.k0 = null;
+                }
+                secretMediaViewer.h.f0(null);
+                try {
+                    if (secretMediaViewer.d.getParent() != null) {
+                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
+                    }
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                }
+                secretMediaViewer.l0 = false;
+                return;
+        }
+    }
+
+    public cfa(SecretMediaViewer secretMediaViewer, dt8 dt8Var, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 }

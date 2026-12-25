@@ -1,10 +1,24 @@
 package defpackage;
+public final class ne2 implements Runnable {
+    public final byte a;
+    public final oe2 b;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ne2 extends FrameLayout {
+    public ne2(oe2 oe2Var, byte b) {
+        this.a = b;
+        this.b = oe2Var;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void run() {
+        byte b = this.a;
+        oe2 oe2Var = this.b;
+        switch (b) {
+            case 0:
+                oe2Var.y.d.T = false;
+                return;
+            default:
+                oe2Var.y.d.T = false;
+                return;
+        }
     }
 }

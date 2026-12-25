@@ -1,268 +1,219 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
 import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-public final class z4c {
-    public final TextPaint a;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public int f;
-    public Layout.Alignment g;
-    public float h;
-    public boolean i;
-    public View j;
-    public yn k;
-    public byte l;
-    public PorterDuffColorFilter m;
-    public int n;
-    public boolean o;
-    public float p;
-    public LinearGradient q;
-    public Matrix r;
-    public Paint s;
-    public int t;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class z4c extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public RadioButton c;
+    public boolean d;
+    public int e;
+    public float f;
+    public boolean h;
+    public byte n;
 
-    public z4c(CharSequence charSequence, float f, Typeface typeface) {
-        this.e = 9999.0f;
-        this.f = 1;
-        this.g = Layout.Alignment.ALIGN_NORMAL;
-        this.l = (byte) 0;
-        this.p = -1.0f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        textPaint.setTextSize(cn.M(f));
-        textPaint.setTypeface(typeface);
-        p(charSequence);
+    static {
+        new ro("animationProgress", (byte) 19);
     }
 
-    public final void a() {
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        if (this.g != alignment) {
-            this.g = alignment;
-            p(this.b.getText());
-        }
+    public void setAnimationProgress(float f) {
+        this.f = f;
+        getMeasuredWidth();
+        cn.M(40.0f);
+        getMeasuredHeight();
     }
 
-    public final float b() {
-        float f = 0.0f;
-        for (int i = 0; i < this.b.getLineCount(); i++) {
-            f = Math.max(f, this.b.getLineWidth(i));
-        }
-        return f;
+    public final void b(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        this.c.a(false, false);
+        this.d = z;
+        textView2.setVisibility(0);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setPadding(0, 0, 0, 0);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -2;
+        layoutParams.topMargin = cn.M(10.0f);
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z);
     }
 
-    public final void c(float f, float f2, float f3, int i, Canvas canvas) {
-        float height;
-        if (this.b == null) {
+    public final void c() {
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        RadioButton radioButton = this.c;
+        TextView textView = this.b;
+        TextView textView2 = this.a;
+        byte b = this.n;
+        boolean z = this.h;
+        boolean z2 = uo6.a0;
+        if (z == z2) {
             return;
         }
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i);
-        textPaint.linkColor = i;
-        int alpha = textPaint.getAlpha();
-        if (f3 != 1.0f) {
-            textPaint.setAlpha((int) (alpha * f3));
-        }
-        canvas.save();
-        if (this.f > 1) {
-            height = 0.0f;
+        this.h = z2;
+        int i5 = 3;
+        if (z2) {
+            i = 5;
         } else {
-            height = this.b.getHeight() / 2.0f;
+            i = 3;
         }
-        canvas.translate(f, f2 - height);
-        d(canvas);
-        canvas.restore();
-        textPaint.setAlpha(alpha);
+        textView2.setGravity(i | 16);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        boolean z3 = uo6.a0;
+        if (z3) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        layoutParams.gravity = i2 | 48;
+        float f4 = 64.0f;
+        if (z3) {
+            f = b;
+        } else {
+            f = 64.0f;
+        }
+        layoutParams.leftMargin = cn.M(f);
+        if (uo6.a0) {
+            f2 = 64.0f;
+        } else {
+            f2 = b;
+        }
+        layoutParams.rightMargin = cn.M(f2);
+        textView2.setLayoutParams(layoutParams);
+        if (uo6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3);
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        boolean z4 = uo6.a0;
+        if (z4) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        layoutParams2.gravity = i4 | 48;
+        if (z4) {
+            f3 = b;
+        } else {
+            f3 = 64.0f;
+        }
+        layoutParams2.leftMargin = cn.M(f3);
+        if (!uo6.a0) {
+            f4 = b;
+        }
+        layoutParams2.rightMargin = cn.M(f4);
+        textView.setLayoutParams(layoutParams2);
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
+        if (uo6.a0) {
+            i5 = 5;
+        }
+        layoutParams3.gravity = i5 | 16;
+        radioButton.setLayoutParams(layoutParams3);
     }
 
-    public final void d(Canvas canvas) {
-        StaticLayout staticLayout = this.b;
-        if (staticLayout != null) {
-            float f = this.p;
-            if (f >= 0.0f && this.c > f) {
-                canvas.saveLayerAlpha(0.0f, -this.t, f - 1.0f, staticLayout.getHeight() + this.t, 255, 31);
-            }
-            canvas.save();
-            canvas.translate(-this.d, 0.0f);
-            boolean z = this.o;
-            StaticLayout staticLayout2 = this.b;
-            TextPaint textPaint = this.a;
-            if (z) {
-                canvas.drawText(staticLayout2.getText().toString(), 0.0f, -textPaint.getFontMetricsInt().ascent, textPaint);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (uo6.a0) {
+                M = 0.0f;
             } else {
-                staticLayout2.draw(canvas);
+                M = cn.M(64.0f);
             }
-            if (this.i) {
-                if (this.m == null || textPaint.getColor() != this.n) {
-                    int color = textPaint.getColor();
-                    this.n = color;
-                    this.m = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
-                }
-                co.drawAnimatedEmojis(canvas, this.b, this.k, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.m);
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (uo6.a0) {
+                i = cn.M(64.0f);
+            } else {
+                i = 0;
             }
-            canvas.restore();
-            float f2 = this.p;
-            if (f2 >= 0.0f && this.c > f2) {
-                if (this.q == null) {
-                    this.q = new LinearGradient(0.0f, 0.0f, cn.M(8.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                    this.r = new Matrix();
-                    Paint paint = new Paint(1);
-                    this.s = paint;
-                    paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                    this.s.setShader(this.q);
-                }
-                canvas.save();
-                this.r.reset();
-                this.r.postTranslate(this.p - cn.M(8.0f), 0.0f);
-                this.q.setLocalMatrix(this.r);
-                canvas.drawRect(this.p - cn.M(8.0f), 0.0f, this.p, this.b.getHeight(), this.s);
-                canvas.restore();
-                canvas.restore();
-            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, d7c.h0);
         }
     }
 
-    public final void e(Canvas canvas, float f, float f2) {
-        f(canvas, f, f2, 1.0f);
-    }
-
-    public final void f(Canvas canvas, float f, float f2, float f3) {
-        float height;
-        if (this.b == null) {
-            return;
-        }
-        canvas.save();
-        if (this.f > 1) {
-            height = 0.0f;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        TextView textView = this.b;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setCheckable(true);
+        RadioButton radioButton = this.c;
+        accessibilityNodeInfo.setChecked(radioButton.f);
+        if (radioButton.f) {
+            i = 2131747457;
         } else {
-            height = this.b.getHeight() / 2.0f;
+            i = 2131747459;
         }
-        canvas.translate(f, f2 - height);
-        TextPaint textPaint = this.a;
-        int alpha = textPaint.getAlpha();
-        textPaint.setAlpha((int) (alpha * f3));
-        d(canvas);
-        textPaint.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    public final Paint.FontMetricsInt g() {
-        return this.a.getFontMetricsInt();
-    }
-
-    public final float h() {
-        return this.b.getHeight();
-    }
-
-    public final CharSequence i() {
-        StaticLayout staticLayout = this.b;
-        if (staticLayout != null && staticLayout.getText() != null) {
-            return this.b.getText();
+        accessibilityNodeInfo.setContentDescription(uo6.M0(i, null));
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (!TextUtils.isEmpty(textView.getText())) {
+            sb.append("\n");
+            sb.append(textView.getText());
         }
-        return "";
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
     }
 
-    public final float j() {
-        float f = this.p;
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        float f2 = this.c;
-        if (i >= 0) {
-            return Math.min(f, f2);
-        }
-        return f2;
-    }
-
-    public final void k(float f) {
-        if (this.h != f) {
-            this.h = f;
-            p(this.b.getText());
-        }
-    }
-
-    public final void l(int i) {
-        this.f = i;
-        p(this.b.getText());
-    }
-
-    public final void m(int i) {
-        this.a.setColor(i);
-    }
-
-    public final void n(int i) {
-        if (this.l != i) {
-            this.l = i;
-            if (this.i) {
-                co.release(this.j, this.k);
-                this.k = co.update(this.l, this.j, this.k, this.b);
-            }
-        }
-    }
-
-    public final void o(float f) {
-        this.e = f;
-        p(this.b.getText());
-    }
-
-    public final void p(CharSequence charSequence) {
-        StaticLayout staticLayout;
-        if (this.f > 1) {
-            staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, (int) Math.max(this.e, 1.0f)).setAlignment(this.g).setMaxLines(this.f).setLineSpacing(this.h, 1.0f).build();
-            this.b = staticLayout;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.b.getVisibility() == 0) {
+            f = 64.0f;
         } else {
-            StaticLayout staticLayout2 = new StaticLayout(cn.N2(charSequence), this.a, (int) Math.max(this.e, 1.0f), this.g, 1.0f, this.h, false);
-            this.b = staticLayout2;
-            staticLayout = staticLayout2;
+            f = this.e;
         }
-        if (this.g == Layout.Alignment.ALIGN_CENTER) {
-            this.c = staticLayout.getWidth();
-            this.d = 0.0f;
-        } else {
-            this.c = 0.0f;
-            this.d = staticLayout.getWidth();
-            for (int i = 0; i < this.b.getLineCount(); i++) {
-                this.c = Math.max(this.c, this.b.getLineWidth(i));
-                this.d = Math.min(this.d, this.b.getLineLeft(i));
-            }
-        }
-        View view = this.j;
-        if (view != null && view.isAttachedToWindow()) {
-            this.k = co.update(this.l, this.j, this.k, this.b);
-        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(cn.M(f) + (this.d ? 1 : 0), 1073741824));
     }
 
-    public final void q(View view) {
-        this.i = true;
-        this.j = view;
-        if (view.isAttachedToWindow()) {
-            this.k = co.update(this.l, view, this.k, this.b);
-        }
-        view.addOnAttachStateChangeListener(new vo0(this, view, (byte) 1));
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        motionEvent.getX();
+        return super.onTouchEvent(motionEvent);
     }
 
-    public z4c(String str, float f) {
-        this(str, f, null);
+    @Override
+    public void setBackgroundColor(int i) {
+        clearAnimation();
+        super.setBackgroundColor(i);
     }
 
-    public z4c(CharSequence charSequence, TextPaint textPaint) {
-        this.e = 9999.0f;
-        this.f = 1;
-        this.g = Layout.Alignment.ALIGN_NORMAL;
-        this.l = (byte) 0;
-        this.p = -1.0f;
-        this.a = textPaint;
-        p(charSequence);
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setHeight(int i) {
+        this.e = i;
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.a.setTypeface(typeface);
     }
 }

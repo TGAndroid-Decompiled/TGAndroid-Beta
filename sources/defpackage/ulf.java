@@ -1,19 +1,17 @@
 package defpackage;
-
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
 public abstract class ulf {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = mf9.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
+    public static final rga a(Object obj) {
+        if (obj != gk3.a) {
+            return (rga) obj;
         }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        qac.g("Does not contain segment");
+        return null;
+    }
+
+    public static final boolean b(Object obj) {
+        if (obj == gk3.a) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class w2e extends xrd implements a3e {
-    public static final int b = 0;
+
+import java.util.concurrent.Callable;
+public final class w2e implements Callable {
+    public static final w2e a = new Object();
+
+    @Override
+    public final Object call() {
+        j5 j5Var = wt7.e;
+        return null;
+    }
 }

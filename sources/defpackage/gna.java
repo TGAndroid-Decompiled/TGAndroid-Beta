@@ -1,82 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class gna implements co1 {
-    @Override
-    public final boolean Y0(fo1 fo1Var, float f, float f2) {
-        return false;
+import java.util.ArrayList;
+public final class gna implements Runnable {
+    public final fk7 H;
+    public final ly8 I;
+    public final ArrayList J;
+    public final ArrayList K;
+    public final ArrayList a;
+    public final ArrayList b;
+    public final k5 c;
+    public final ArrayList d;
+    public final long e;
+    public final qh7 f;
+    public final qh7 h;
+    public final lx1 n;
+    public final boolean r;
+    public final int s;
+    public final pma w;
+    public final long x;
+    public final long y;
+
+    public gna(ArrayList arrayList, ArrayList arrayList2, k5 k5Var, ArrayList arrayList3, long j, qh7 qh7Var, qh7 qh7Var2, lx1 lx1Var, boolean z, int i, pma pmaVar, long j2, long j3, fk7 fk7Var, ly8 ly8Var, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = arrayList;
+        this.b = arrayList2;
+        this.c = k5Var;
+        this.d = arrayList3;
+        this.e = j;
+        this.f = qh7Var;
+        this.h = qh7Var2;
+        this.n = lx1Var;
+        this.r = z;
+        this.s = i;
+        this.w = pmaVar;
+        this.x = j2;
+        this.y = j3;
+        this.H = fk7Var;
+        this.I = ly8Var;
+        this.J = arrayList4;
+        this.K = arrayList5;
     }
 
     @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final long c() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final e x() {
-        return null;
-    }
-
-    @Override
-    public final void B0(fo1 fo1Var) {
-    }
-
-    @Override
-    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void l(fo1 fo1Var) {
-    }
-
-    @Override
-    public final void q0(long j) {
-    }
-
-    @Override
-    public final void r(fo1 fo1Var) {
-    }
-
-    @Override
-    public final void u0(fo1 fo1Var) {
-    }
-
-    @Override
-    public final void z0(fo1 fo1Var) {
-    }
-
-    @Override
-    public final void L(fo1 fo1Var, int i) {
-    }
-
-    @Override
-    public final void n(fo1 fo1Var, String str) {
-    }
-
-    @Override
-    public final void D0(zd2 zd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void N0(fo1 fo1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void p(fo1 fo1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void K(fo1 fo1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void run() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.b;
+        if (isEmpty && arrayList2.isEmpty()) {
+            return;
+        }
+        epa.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.H, this.I, this.w, null, null, arrayList, this.d, arrayList2, null, this.J, this.K, null, this.r, false);
     }
 }

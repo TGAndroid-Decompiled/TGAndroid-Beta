@@ -1,63 +1,17 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.ArrayList;
-public final class qme extends x2e {
-    public static final qme c;
-    public final ArrayList b;
+public final class qme implements k68 {
+    public static final qme a = new Object();
 
     static {
-        qme qmeVar = new qme(new ArrayList(10));
-        c = qmeVar;
-        qmeVar.a = false;
-    }
-
-    public qme(ArrayList arrayList) {
-        this.b = arrayList;
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        c();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final dde i(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new qme(arrayList2);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        qf8.d();
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        c();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        c();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
+        throw new ClassCastException();
     }
 }

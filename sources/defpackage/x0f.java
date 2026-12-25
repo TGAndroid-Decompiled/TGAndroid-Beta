@@ -1,17 +1,12 @@
 package defpackage;
-public final class x0f implements y68 {
-    public static final x0f a = new Object();
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class x0f {
+    public static wo6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new wo6(new zo6(gk0.j(configuration)));
         }
-        throw new ClassCastException();
+        return wo6.a(configuration.locale);
     }
 }

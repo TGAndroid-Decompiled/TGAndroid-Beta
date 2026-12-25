@@ -1,51 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class tv0 extends ab8 {
-    public final byte P;
-    public final Object Q;
+import android.view.View;
+public final class tv0 extends g4d {
+    public final uv0[] a = new uv0[3];
+    public final Context b;
+    public final xn9 c;
+    public final vv0 d;
 
-    public tv0(byte b, Context context, Object obj) {
-        super(context, null);
-        this.P = b;
-        this.Q = obj;
+    public tv0(vv0 vv0Var, Context context, xn9 xn9Var) {
+        this.d = vv0Var;
+        this.b = context;
+        this.c = xn9Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.P;
-        Object obj = this.Q;
-        switch (b) {
-            case 0:
-                wv0 wv0Var = (wv0) obj;
-                ad adVar = wv0Var.d0;
-                if (adVar != null && !adVar.isFocusable()) {
-                    wv0Var.d0.setFocusable(true);
-                    wv0Var.d0.setFocusableInTouchMode(true);
-                    int I1 = wv0Var.e.I1(1);
-                    if (I1 >= 0 && I1 < wv0Var.e.j3.H.size()) {
-                        wv0Var.e.I0();
-                        wv0Var.e.E0(I1);
-                    }
-                    wv0Var.d0.requestFocus();
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                pm1 pm1Var = (pm1) obj;
-                yuc yucVar = pm1Var.a1;
-                ad adVar2 = pm1Var.R0;
-                if (adVar2 != null && !adVar2.isFocusable()) {
-                    adVar2.setFocusable(true);
-                    adVar2.setFocusableInTouchMode(true);
-                    int I12 = yucVar.I1(3);
-                    if (I12 >= 0 && I12 < yucVar.j3.H.size()) {
-                        yucVar.I0();
-                        yucVar.E0(I12);
-                    }
-                    adVar2.requestFocus();
-                }
-                return super.dispatchTouchEvent(motionEvent);
+    public final void b(View view, int i, int i2) {
+        this.c.L(view);
+    }
+
+    @Override
+    public final View d(int i) {
+        uv0[] uv0VarArr = this.a;
+        if (uv0VarArr[i] == null) {
+            uv0VarArr[i] = new uv0(this.d, this.b, i);
         }
+        return uv0VarArr[i];
+    }
+
+    @Override
+    public final int e() {
+        return this.a.length;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        int i2;
+        if (i == 1) {
+            i2 = 2131744372;
+        } else if (i == 2) {
+            i2 = 2131744371;
+        } else {
+            i2 = 2131744373;
+        }
+        return uo6.M0(i2, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
     }
 }

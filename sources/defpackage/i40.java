@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class i40 extends uo9 {
+public final class i40 extends un9 {
     public boolean i3;
     public final a50 j3;
 

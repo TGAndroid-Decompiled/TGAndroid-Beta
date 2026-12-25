@@ -1,14 +1,20 @@
 package defpackage;
 
-import android.text.Spannable;
-public abstract class snf {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        Object[] spans;
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
-        }
-        spannable.setSpan(obj, i, i2, 33);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class snf extends c4 {
+    public static final Parcelable.Creator<snf> CREATOR = new grf((byte) 3);
+    public final int a;
+
+    public snf(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.s(parcel, r);
     }
 }

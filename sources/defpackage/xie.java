@@ -1,35 +1,95 @@
 package defpackage;
-
-import android.graphics.Path;
-import android.graphics.RectF;
 public abstract class xie {
-    public static RectF a;
+    public static void a(long j, yd8 yd8Var, llc[] llcVarArr) {
+        int i;
+        int i2;
+        boolean z;
+        while (true) {
+            boolean z2 = true;
+            if (yd8Var.a() > 1) {
+                int i3 = 0;
+                while (true) {
+                    if (yd8Var.a() == 0) {
+                        i = -1;
+                        break;
+                    }
+                    int A = yd8Var.A();
+                    i3 += A;
+                    if (A != 255) {
+                        i = i3;
+                        break;
+                    }
+                }
+                int i4 = 0;
+                while (true) {
+                    if (yd8Var.a() == 0) {
+                        i4 = -1;
+                        break;
+                    }
+                    int A2 = yd8Var.A();
+                    i4 += A2;
+                    if (A2 != 255) {
+                        break;
+                    }
+                }
+                int i5 = yd8Var.b + i4;
+                if (i4 != -1 && i4 <= yd8Var.a()) {
+                    if (i == 4 && i4 >= 8) {
+                        int A3 = yd8Var.A();
+                        int H = yd8Var.H();
+                        if (H == 49) {
+                            i2 = yd8Var.m();
+                        } else {
+                            i2 = 0;
+                        }
+                        int A4 = yd8Var.A();
+                        if (H == 47) {
+                            yd8Var.O(1);
+                        }
+                        if (A3 == 181 && ((H == 49 || H == 47) && A4 == 3)) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (H == 49) {
+                            if (i2 != 1195456820) {
+                                z2 = false;
+                            }
+                            z &= z2;
+                        }
+                        if (z) {
+                            b(j, yd8Var, llcVarArr);
+                        }
+                    }
+                } else {
+                    b2e.g("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                    i5 = yd8Var.c;
+                }
+                yd8Var.N(i5);
+            } else {
+                return;
+            }
+        }
+    }
 
-    public static void a(Path path, RectF rectF, float f) {
-        if (path == null) {
-            return;
+    public static void b(long j, yd8 yd8Var, llc[] llcVarArr) {
+        boolean z;
+        int A = yd8Var.A();
+        if ((A & 64) != 0) {
+            yd8Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = yd8Var.b;
+            for (llc llcVar : llcVarArr) {
+                yd8Var.N(i2);
+                llcVar.e(i, yd8Var);
+                if (j != -9223372036854775807L) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                tjf.q(z);
+                llcVar.a(j, 1, i, 0, null);
+            }
         }
-        if (a == null) {
-            a = new RectF();
-        }
-        float f2 = 2.0f * f;
-        path.rewind();
-        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
-        path.arcTo(a, 180.0f, 90.0f);
-        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
-        path.arcTo(a, 270.0f, 90.0f);
-        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
-        path.arcTo(a, 0.0f, 90.0f);
-        path.quadTo(f, 0.0f, f, 0.0f);
-        path.cubicTo(cn.M(7.62f), cn.M(-0.5f), cn.M(5.807f), cn.M(-1.502f), cn.M(6.02f), cn.M(-1.386f));
-        path.cubicTo(cn.M(4.814f), cn.M(-0.81f), cn.M(2.706f), cn.M(-0.133f), cn.M(3.6f), cn.M(-0.44f));
-        path.cubicTo(cn.M(1.004f), cn.M(-0.206f), cn.M(-0.047f), cn.M(-0.32f), cn.M(0.247f), cn.M(-0.29f));
-        path.cubicTo(cn.M(-0.334f), cn.M(-1.571f), 0.0f, cn.M(-1.155f), cn.M(-0.06f), cn.M(-1.154f));
-        path.cubicTo(cn.M(1.083f), cn.M(-2.123f), cn.M(1.667f), cn.M(-3.667f), cn.M(1.453f), cn.M(-3.12f));
-        path.cubicTo(cn.M(2.1f), cn.M(-4.793f), cn.M(1.24f), cn.M(-6.267f), cn.M(1.67f), cn.M(-5.53f));
-        float f3 = -f;
-        path.quadTo(0.0f, cn.M(2.187f) + f3, 0.0f, f3);
-        path.close();
-        path.offset(rectF.left, rectF.bottom);
     }
 }

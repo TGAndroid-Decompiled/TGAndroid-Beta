@@ -1,3 +1,6 @@
 package defpackage;
-public final class sk4 extends Exception {
+public interface sk4 {
+    void b();
+
+    String c();
 }

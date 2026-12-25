@@ -13,6 +13,6 @@ public final class hw extends zq {
     public final int i(int i) {
         lw lwVar = this.c;
         ArrayList<TL_iv.PageBlock> arrayList = lwVar.s.items;
-        return ((xh7) lwVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
+        return ((ih7) lwVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
     }
 }

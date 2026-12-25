@@ -1,41 +1,81 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
-public final class sh2 extends yg0 {
-    Path K;
-    public final y8b L;
-    public final th2 M;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class sh2 implements we, op7, ks7 {
+    public final byte a;
+    public final bi2 b;
 
-    public sh2(th2 th2Var, Context context, y8b y8bVar) {
-        super(context);
-        this.M = th2Var;
-        this.L = y8bVar;
-        this.K = new Path();
+    public sh2(bi2 bi2Var, byte b) {
+        this.a = b;
+        this.b = bi2Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.M.h) {
-            this.K.rewind();
-            RectF rectF = cn.P;
-            ImageReceiver imageReceiver = this.a;
-            rectF.set(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), this.a.w());
-            this.K.addRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.K);
-            int p = or2.p(-1, 82);
-            y8b y8bVar = this.L;
-            y8bVar.h(p);
-            ImageReceiver imageReceiver2 = this.a;
-            y8bVar.setBounds((int) imageReceiver2.O0, (int) imageReceiver2.P0, (int) imageReceiver2.v(), (int) this.a.w());
-            y8bVar.draw(canvas);
-            invalidate();
-            canvas.restore();
+    public final boolean b(TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        bi2 bi2Var = this.b;
+        switch (b) {
+            case 2:
+                bi2Var.y0(false);
+                return true;
+            case 3:
+                bi2Var.y0(false);
+                return true;
+            default:
+                return bi2Var.v0(tL_error);
+        }
+    }
+
+    @Override
+    public final void run(long j) {
+        this.b.t0(j);
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
+        TLRPC.TL_chatAdminRights l0;
+        byte b = this.a;
+        bi2 bi2Var = this.b;
+        switch (b) {
+            case 0:
+                bi2Var.w0(true);
+                return;
+            case 1:
+                bi2 bi2Var2 = this.b;
+                bi2Var2.y0(true);
+                uh2 uh2Var = new uh2(bi2Var2, (byte) 0);
+                if (!bi2Var2.O && !bi2Var2.P) {
+                    bi2Var2.getMessagesController().k(bi2Var2.x.id, bi2Var2.w, bi2Var2.c1, bi2Var2, true, uh2Var, new sh2(bi2Var2, (byte) 3));
+                    return;
+                }
+                cq7 messagesController = bi2Var2.getMessagesController();
+                long j = bi2Var2.x.id;
+                TLRPC.User user = bi2Var2.w;
+                if (bi2Var2.O) {
+                    l0 = bi2Var2.Q;
+                } else {
+                    l0 = bi2.l0(false);
+                }
+                messagesController.j5(j, user, l0, bi2Var2.W, false, bi2Var2, bi2Var2.d1, bi2Var2.O, bi2Var2.c1, uh2Var, new sh2(bi2Var2, (byte) 2));
+                return;
+            case 2:
+            case 3:
+            default:
+                bi2Var.getClass();
+                bi2Var.presentFragment(new lrc(6, null));
+                return;
+            case 4:
+                bi2Var.finishFragment();
+                return;
+            case 5:
+                bi2Var.getClass();
+                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                jb2 jb2Var = new jb2(bi2Var, twoStepVerificationActivity, (byte) 5);
+                twoStepVerificationActivity.c0 = (byte) 0;
+                twoStepVerificationActivity.e0 = jb2Var;
+                bi2Var.presentFragment(twoStepVerificationActivity);
+                return;
         }
     }
 }

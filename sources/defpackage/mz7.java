@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
-public final class mz7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final w03 a;
+import android.view.View;
+public final class mz7 implements View.OnClickListener {
+    public final byte a;
+    public final o08 b;
 
-    public mz7(w03 w03Var) {
-        this.a = w03Var;
+    public mz7(o08 o08Var, byte b) {
+        this.a = b;
+        this.b = o08Var;
     }
 
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        boolean z;
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        int i = 5;
-        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
-            z = false;
-        } else {
-            z = true;
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        o08 o08Var = this.b;
+        switch (b) {
+            case 0:
+                o08Var.k1();
+                return;
+            default:
+                o08Var.finishPreviewFragment();
+                return;
         }
-        if (z) {
-            i = 10;
-        }
-        this.a.i(i);
     }
 }

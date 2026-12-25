@@ -1,118 +1,34 @@
 package defpackage;
-
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-public final class b0g {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final xh8 c;
-    public static final xh8 d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final k0e i;
-    public final Context a;
+public final class b0g extends y5g {
+    private static final b0g zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
     static {
-        xh8 xh8Var = new xh8(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", false, (byte) 27);
-        c = xh8Var;
-        d = new xh8(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", false, (byte) 27);
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new k0e(xh8Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
+        b0g b0gVar = new b0g();
+        zzb = b0gVar;
+        y5g.e(b0g.class, b0gVar);
     }
 
-    public b0g(Context context) {
-        this.a = context;
-        if (context != null) {
-            bzd.b(context);
-        }
-    }
-
-    public static long a(long j, String str) {
-        if (str != null && !str.isEmpty()) {
-            byte[] bytes = str.getBytes(b);
-            ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-            allocate.put(bytes);
-            allocate.putLong(j);
-            return hxf.c(allocate.array());
-        }
-        return hxf.c(ByteBuffer.allocate(8).putLong(j).array());
-    }
-
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 >= 0 && j3 > 0) {
-            if (j < 0) {
-                j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-            }
-            if (j % j3 >= j2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean c(Context context) {
-        boolean z;
-        Boolean bool = g;
-        if (bool == null) {
-            if (lrd.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            g = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static long d(Context context) {
-        Object obj;
-        long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 == null) {
-            if (context == null) {
-                return 0L;
-            }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = cag.a;
-                synchronized (cag.class) {
-                    cag.c(contentResolver);
-                    obj = cag.k;
-                }
-                HashMap hashMap = cag.i;
-                Long l3 = (Long) cag.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = cag.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
+    @Override
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
+                        return zzb;
                     }
-                    cag.e(obj, hashMap, "android_id", l3);
+                    return new x5g(zzb);
                 }
-                l = Long.valueOf(j);
+                return new b0g();
             }
-            h = l;
-        } else {
-            l = l2;
+            return new v7g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return l.longValue();
+        return (byte) 1;
     }
 }

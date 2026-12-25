@@ -1,19 +1,8 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
+import java.util.HashSet;
 public interface w6c {
-    Layout a();
+    void addColorKeys(HashSet hashSet);
 
-    Rect c();
-
-    CharSequence getPrefix();
-
-    int getRow();
-
-    CharSequence getText();
-
-    int getX();
-
-    int getY();
+    void updateColors();
 }

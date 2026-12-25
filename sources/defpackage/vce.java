@@ -1,15 +1,17 @@
 package defpackage;
-public final class vce {
-    public static final vce a;
-    public static final vce[] b;
+public final class vce implements k68 {
+    public static final vce a = new Object();
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new vce[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
-    public static vce[] values() {
-        return (vce[]) b.clone();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

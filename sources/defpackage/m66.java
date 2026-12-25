@@ -1,22 +1,16 @@
 package defpackage;
-public final class m66 extends l86 {
-    public static final long f = ez.a.objectFieldOffset(m66.class.getDeclaredField("_invoked$volatile"));
-    private volatile int _invoked$volatile = 0;
-    public final c15 e;
-
-    public m66(c15 c15Var) {
-        this.e = c15Var;
+public abstract class m66 extends uj0 {
+    static {
+        or6.a(m66.class);
     }
 
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        if (ez.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    public static byte[] e(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
         }
+        return bArr;
     }
 }

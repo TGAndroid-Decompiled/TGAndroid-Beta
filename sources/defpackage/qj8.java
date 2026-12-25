@@ -1,72 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.p;
-public final class qj8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final p c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class qj8 extends dac {
+    public final byte N = 1;
 
-    public qj8(p pVar, boolean z, byte b) {
-        this.a = b;
-        this.c = pVar;
-        this.b = z;
+    public qj8(Context context, dx5 dx5Var, int i) {
+        super(context, dx5Var, i);
+    }
+
+    public final void c(Canvas canvas) {
+        super.draw(canvas);
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
+    public final void draw(Canvas canvas) {
+        switch (this.N) {
             case 0:
-                AnimatorSet animatorSet = pVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    pVar.w = null;
+                if (canvas.isHardwareAccelerated()) {
+                    super.draw(canvas);
+                    return;
+                } else {
+                    s3d.a(canvas, this, new bi7(this, (byte) 12));
                     return;
                 }
-                return;
             default:
-                AnimatorSet animatorSet2 = pVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    pVar.w = null;
-                    return;
-                }
+                super.draw(canvas);
                 return;
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = pVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        pVar.r.setVisibility(4);
-                        return;
-                    } else {
-                        pVar.n.getContentView().setVisibility(4);
-                        return;
-                    }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.N) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
                 }
-                return;
+                return super.onInterceptTouchEvent(motionEvent);
             default:
-                AnimatorSet animatorSet2 = pVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        pVar.s.setVisibility(4);
-                        return;
-                    } else {
-                        pVar.Y.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
+                return super.onInterceptTouchEvent(motionEvent);
         }
+    }
+
+    public qj8(Context context, dx5 dx5Var, int i, long j, z6c z6cVar) {
+        super(context, dx5Var, i, j, z6cVar);
     }
 }

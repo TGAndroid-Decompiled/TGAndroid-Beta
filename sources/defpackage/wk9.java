@@ -1,19 +1,33 @@
 package defpackage;
+public final class wk9 implements Runnable {
+    public final byte a;
+    public final zk9 b;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wk9 {
-    public final TLObject a;
-    public final long b;
-    public int c;
+    public wk9(zk9 zk9Var, byte b) {
+        this.a = b;
+        this.b = zk9Var;
+    }
 
-    public wk9(int i, TLObject tLObject) {
-        this.a = tLObject;
-        this.c = i;
-        if (tLObject instanceof TLRPC.User) {
-            this.b = ((TLRPC.User) tLObject).id;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            this.b = -((TLRPC.Chat) tLObject).id;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                if (this.b.a.getImageReceiver().x() != null && !this.b.a.getImageReceiver().x().m0 && !this.b.a.getImageReceiver().x().u()) {
+                    this.b.a.getImageReceiver().x().start();
+                }
+                this.b.I = false;
+                return;
+            default:
+                zk9 zk9Var = this.b;
+                bl9 bl9Var = zk9Var.T;
+                try {
+                    zk9Var.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                bl9Var.q0 = bl9Var.a0.indexOf(zk9Var.e);
+                bl9Var.p0 = zk9Var.e;
+                bl9Var.invalidate();
+                return;
         }
     }
 }

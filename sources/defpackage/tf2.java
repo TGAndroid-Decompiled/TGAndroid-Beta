@@ -1,14 +1,13 @@
 package defpackage;
-public final class tf2 extends zga {
-    public final eg2 H;
+public final class tf2 extends qo {
+    public final dg2 p;
 
-    public tf2(eg2 eg2Var, eg2 eg2Var2) {
-        super(eg2Var2);
-        this.H = eg2Var;
+    public tf2(dg2 dg2Var) {
+        this.p = dg2Var;
     }
 
     @Override
-    public final void d(ltc ltcVar) {
-        this.H.F3(ltcVar);
+    public final void invalidateSelf() {
+        this.p.invalidate();
     }
 }

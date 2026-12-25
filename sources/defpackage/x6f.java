@@ -1,34 +1,38 @@
 package defpackage;
-public abstract class x6f {
-    public static final Class a;
-    public static final boolean b;
 
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
+public abstract class x6f implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
+    public static x6f d(byte... bArr) {
+        bArr.getClass();
+        m7f m7fVar = new m7f(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return nvf.a(m7fVar);
+        } finally {
+            try {
+                m7fVar.close();
+            } catch (IOException unused) {
+            }
         }
-        return false;
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final x6f b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (x6f) cls.cast(this);
+        }
+        throw new Exception(jz6.o("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

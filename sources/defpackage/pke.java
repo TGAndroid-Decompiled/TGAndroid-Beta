@@ -1,17 +1,22 @@
 package defpackage;
-public final class pke implements y68 {
-    public static final pke a = new Object();
+
+import java.util.concurrent.CancellationException;
+public final class pke {
+    public static final pke b;
+    public static final pke c;
+    public final CancellationException a;
 
     static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+        if (dwf.d) {
+            c = null;
+            b = null;
+            return;
+        }
+        c = new pke(null);
+        b = new pke(null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public pke(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

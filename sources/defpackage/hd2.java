@@ -1,46 +1,36 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class hd2 implements TextWatcher {
-    public final byte a = 0;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class hd2 extends ClickableSpan {
+    public final byte a;
 
-    public hd2() {
+    @Override
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                k31.u(view.getContext(), "https://t.me/BotFather");
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            default:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
+                return;
+        }
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public hd2(usc uscVar) {
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    private final void a(View view) {
     }
 }

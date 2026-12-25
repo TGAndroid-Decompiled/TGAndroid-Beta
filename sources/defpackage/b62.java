@@ -1,24 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class b62 extends ei6 {
-    public final c62 r;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class b62 {
+    public final int a;
+    public final long b;
 
-    public b62(c62 c62Var, Context context) {
-        super(context);
-        this.r = c62Var;
+    public b62(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        n62 n62Var = (n62) this.r.V;
-        return dg9.f(8.0f, n62Var.O.getPaddingTop() - n62Var.d.W.c, k);
+    public static b62 a(Object obj) {
+        if (obj instanceof e03) {
+            return new b62(2, ((e03) obj).a);
+        }
+        if (obj instanceof TLRPC.User) {
+            return new b62(1, ((TLRPC.User) obj).id);
+        }
+        return null;
     }
 
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && b62.class == obj.getClass()) {
+                b62 b62Var = (b62) obj;
+                if (this.b == b62Var.b && this.a == b62Var.a) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(k09.b(this.a), Long.valueOf(this.b));
     }
 }

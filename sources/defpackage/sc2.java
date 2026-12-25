@@ -1,29 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class sc2 extends oa3 {
-    public final vc2 m2;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class sc2 extends co {
+    public final Bitmap a;
 
-    public sc2(vc2 vc2Var, Context context, h8c h8cVar, int i) {
-        super(i, h8cVar, context);
-        this.m2 = vc2Var;
+    public sc2(tc2 tc2Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(cn.M(24.0f), cn.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = tc2Var.getParentActivity().getResources().getDrawable(2131232791).mutate();
+        mutate.setBounds(0, 0, cn.M(24.0f), cn.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
     @Override
-    public final void H(int i, int i2) {
-        if (i2 > i) {
-            this.m2.I.C0(0, cn.M(30.0f), null);
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - cn.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + cn.M(12.0f), cn.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
     }
 
     @Override
-    public final boolean onTextContextMenuItem(int i) {
-        if (i != 2131296496 && i != 16908320) {
-            if (i != 16908322 && i != 16908321) {
-                return super.onTextContextMenuItem(i);
-            }
-            return false;
-        }
-        return this.m2.n0();
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return cn.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

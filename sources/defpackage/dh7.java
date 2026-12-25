@@ -1,59 +1,85 @@
 package defpackage;
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 public abstract class dh7 {
-    public static void a(TLRPC.Message message, TLRPC.TL_message tL_message) {
-        tL_message.voiceTranscription = message.voiceTranscription;
-        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
-        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
-        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
-        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
-        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
-        tL_message.voiceTranscriptionLocal = message.voiceTranscriptionLocal;
-        tL_message.voiceTranscriptionWords = message.voiceTranscriptionWords;
-        tL_message.voiceTranscriptionExpanded = message.voiceTranscriptionExpanded;
-        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
-        tL_message.originalLanguage = message.originalLanguage;
-        tL_message.videoSpeechLanguage = message.videoSpeechLanguage;
-        tL_message.translatedToLanguage = message.translatedToLanguage;
-        tL_message.translatedPoll = message.translatedPoll;
-        tL_message.translatedText = message.translatedText;
-        tL_message.translatedRichMessage = message.translatedRichMessage;
-        tL_message.errorAllowedPriceStars = message.errorAllowedPriceStars;
-        tL_message.errorNewPriceStars = message.errorNewPriceStars;
-        tL_message.translatedVoiceTranscription = message.translatedVoiceTranscription;
-        tL_message.summarizedOpen = message.summarizedOpen;
-        tL_message.summaryText = message.summaryText;
-        tL_message.translatedSummaryText = message.translatedSummaryText;
-        tL_message.translatedSummaryLanguage = message.translatedSummaryLanguage;
+    public static final char[] a;
+
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public static void b(TLRPC.Message message, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new ch7(message).readParams(nativeByteBuffer, true);
+    }
+
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
         } else {
-            jr4.h(dg9.m(readInt32, "can't read params version = "));
+            sb.append('\n');
+            a(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                o81 o81Var = o81.c;
+                sb.append(cof.a(new o81(((String) obj).getBytes(i46.a))));
+                sb.append('\"');
+            } else if (obj instanceof o81) {
+                sb.append(": \"");
+                sb.append(cof.a((o81) obj));
+                sb.append('\"');
+            } else if (obj instanceof f45) {
+                sb.append(" {");
+                c((f45) obj, sb, i + 2);
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i3 = i + 2;
+                b(sb, i3, "key", entry2.getKey());
+                b(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj);
+            }
         }
     }
 
-    public static NativeByteBuffer c(TLRPC.Message message) {
-        TLRPC.MessageAction messageAction = message.action;
-        if ((!(messageAction instanceof TLRPC.TL_messageActionGramTransfer) || !((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) && message.voiceTranscription == null && message.translatedVoiceTranscription == null && !message.voiceTranscriptionOpen && !message.summarizedOpen && message.summaryText == null && message.translatedSummaryLanguage == null && message.translatedSummaryText == null && !message.voiceTranscriptionFinal && !message.voiceTranscriptionRated && !message.voiceTranscriptionForce && message.voiceTranscriptionId == 0 && !message.voiceTranscriptionLocal && message.voiceTranscriptionWords == null && !message.voiceTranscriptionExpanded && !message.premiumEffectWasPlayed && message.originalLanguage == null && message.videoSpeechLanguage == null && message.translatedToLanguage == null && message.translatedPoll == null && message.translatedText == null && message.translatedRichMessage == null && message.errorAllowedPriceStars == 0 && message.errorNewPriceStars == 0) {
-            return null;
-        }
-        ch7 ch7Var = new ch7(message);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(ch7Var.getObjectSize());
-            ch7Var.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public static void c(defpackage.f45 r21, java.lang.StringBuilder r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dh7.c(f45, java.lang.StringBuilder, int):void");
     }
 }

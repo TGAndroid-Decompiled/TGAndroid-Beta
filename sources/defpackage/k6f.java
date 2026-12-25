@@ -1,28 +1,17 @@
 package defpackage;
+public final class k6f implements k68 {
+    public static final k6f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class k6f extends c4 {
-    public static final Parcelable.Creator<k6f> CREATOR = new gre((byte) 28);
-    public final int a;
-    public final long b;
-    public final ArrayList c;
-
-    public k6f(int i, long j, ArrayList arrayList) {
-        this.a = i;
-        this.b = j;
-        this.c = arrayList;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        umf.p(parcel, 4, this.c);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

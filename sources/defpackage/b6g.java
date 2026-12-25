@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class b6g {
+public interface b6g extends g6g {
 }

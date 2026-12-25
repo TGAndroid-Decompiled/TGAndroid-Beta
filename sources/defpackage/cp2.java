@@ -1,207 +1,211 @@
 package defpackage;
 
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public abstract class cp2 {
-    public static int c;
-    public static final c49 a = new c49(new b02((byte) 18), new b02((byte) 19));
-    public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
-    public static final Object d = new Object();
-    public static final ArrayList e = new ArrayList();
+import android.animation.ValueAnimator;
+import android.content.ClipData;
+import android.content.ClipDescription;
+import android.content.ClipboardManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class cp2 extends EditTextBoldCursor {
+    public static final n4b h2;
+    public static final n4b i2;
+    public static final n4b j2;
+    public static final n4b k2;
+    public float Q1;
+    public float R1;
+    public float S1;
+    public float T1;
+    public h8b U1;
+    public h8b V1;
+    public h8b W1;
+    public h8b X1;
+    public boolean Y1;
+    public float Z1;
+    public float a2;
+    public boolean b2;
+    public Bitmap c2;
+    public Canvas d2;
+    public ValueAnimator e2;
+    public ValueAnimator f2;
+    public boolean g2;
 
-    public static void a(Spannable spannable, int i, int i2, of6 of6Var) {
-        Object[] spans;
-        vo2[] vo2VarArr;
-        Object[] spans2;
-        ap2[] ap2VarArr;
-        if (i != i2) {
-            boolean z = spannable instanceof wo2;
-            if (z) {
-                int i3 = wo2.b;
-                spans = ((wo2) spannable).c(i, i2, vo2.class);
-            } else {
-                spans = spannable.getSpans(i, i2, vo2.class);
-            }
-            for (vo2 vo2Var : (vo2[]) spans) {
-                d(spannable, i, i2, vo2Var);
-                spannable.removeSpan(vo2Var);
-            }
-            if (z) {
-                int i4 = wo2.b;
-                spans2 = ((wo2) spannable).c(i, i2, ap2.class);
-            } else {
-                spans2 = spannable.getSpans(i, i2, ap2.class);
-            }
-            for (ap2 ap2Var : (ap2[]) spans2) {
-                d(spannable, i, i2, ap2Var);
-                spannable.removeSpan(ap2Var);
-            }
-            if (of6Var != null) {
-                int[] b2 = of6Var.b();
-                for (int i5 = 0; i5 < b2.length; i5 += 3) {
-                    int i6 = b2[i5] + i;
-                    int i7 = b2[i5 + 1] + i;
-                    int i8 = b2[i5 + 2];
-                    if (i6 >= i && i7 <= i2 && i6 < i7) {
-                        int i9 = i8 & 255;
-                        if (i9 != 0) {
-                            spannable.setSpan(new vo2(i9), i6, i7, 33);
-                        }
-                        if ((i8 & 768) != 0) {
-                            spannable.setSpan(new ap2(i8), i6, i7, 33);
-                        }
-                    }
-                }
-            }
-        }
+    static {
+        n4b n4bVar = new n4b(new zz1((byte) 20), new zz1((byte) 21));
+        n4bVar.c = 100.0f;
+        h2 = n4bVar;
+        n4b n4bVar2 = new n4b(new zz1((byte) 22), new zz1((byte) 23));
+        n4bVar2.c = 100.0f;
+        i2 = n4bVar2;
+        n4b n4bVar3 = new n4b(new zz1((byte) 24), new zz1((byte) 25));
+        n4bVar3.c = 100.0f;
+        j2 = n4bVar3;
+        n4b n4bVar4 = new n4b(new zz1((byte) 26), new zz1((byte) 27));
+        n4bVar4.c = 100.0f;
+        k2 = n4bVar4;
     }
 
-    public static SpannableString b(CharSequence charSequence, String str) {
-        boolean z;
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        String b2 = c49.b(str);
-        if (!b2.isEmpty() && charSequence.length() != 0) {
-            String charSequence2 = charSequence.toString();
-            uo2 uo2Var = new uo2(b2, charSequence2);
-            if (!(charSequence instanceof Spanned) && charSequence2.length() <= 65536) {
-                z = true;
-            } else {
-                z = false;
-            }
-            LinkedHashMap linkedHashMap = b;
-            synchronized (linkedHashMap) {
-                if (z) {
-                    SpannableString spannableString = (SpannableString) linkedHashMap.get(uo2Var);
-                    if (spannableString != null) {
-                        return spannableString;
-                    }
-                }
-                wo2 wo2Var = new wo2(charSequence);
-                if (z) {
-                    linkedHashMap.put(uo2Var, wo2Var);
-                    c += charSequence2.length();
-                    while (true) {
-                        LinkedHashMap linkedHashMap2 = b;
-                        if (linkedHashMap2.size() <= 8 && c <= 65536) {
-                            break;
-                        }
-                        Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
-                        c -= ((uo2) entry.getKey()).b.length();
-                        linkedHashMap2.remove(entry.getKey());
-                    }
-                }
-                c(wo2Var, 0, wo2Var.length(), b2);
-                return wo2Var;
-            }
-        }
-        return new SpannableString(charSequence);
-    }
-
-    public static void c(Spannable spannable, final int i, final int i2, String str) {
-        bp2 bp2Var;
-        b49 b49Var;
-        if (spannable == null) {
+    public static void D(h8b h8bVar, float f) {
+        i8b i8bVar = h8bVar.m;
+        if (i8bVar != null && f == ((float) i8bVar.i)) {
             return;
         }
-        if (i >= 0 && i2 >= i && i2 <= spannable.length()) {
-            final yo2 yo2Var = new yo2(spannable.subSequence(i, i2).toString());
-            final long j = (i << 32) | (i2 & 4294967295L);
-            synchronized (d) {
-                ArrayList arrayList = e;
-                Iterator it = arrayList.iterator();
-                while (true) {
-                    if (it.hasNext()) {
-                        bp2Var = (bp2) it.next();
-                        Spannable spannable2 = (Spannable) bp2Var.a.get();
-                        if (spannable2 == null) {
-                            it.remove();
-                        } else if (spannable2 == spannable) {
-                            break;
-                        }
+        h8bVar.d();
+        i8b i8bVar2 = new i8b(f);
+        i8bVar2.b(400.0f);
+        i8bVar2.a(1.0f);
+        i8bVar2.i = f;
+        h8bVar.m = i8bVar2;
+        h8bVar.h();
+    }
+
+    public final void B(float f) {
+        D(this.V1, f * 100.0f);
+    }
+
+    public final void C(float f) {
+        D(this.U1, f * 100.0f);
+    }
+
+    public final void E(float f) {
+        D(this.W1, f * 100.0f);
+        h8b h8bVar = this.X1;
+        h8bVar.d();
+        if (f != 0.0f) {
+            i8b k = bs1.k(1.0f, 500.0f, 0.75f);
+            k.i = 100.0d;
+            h8bVar.m = k;
+            h8bVar.b = 100.0f;
+            h8bVar.c = true;
+            h8bVar.a = 4000.0f;
+            h8bVar.h();
+            return;
+        }
+        this.T1 = 1.0f;
+    }
+
+    public final void F() {
+        if (getMeasuredHeight() != 0 && getMeasuredWidth() != 0 && getLayout() != null) {
+            Bitmap bitmap = this.c2;
+            if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.c2.getWidth() != getMeasuredWidth()) {
+                Bitmap bitmap2 = this.c2;
+                if (bitmap2 != null) {
+                    bitmap2.recycle();
+                }
+                this.c2 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                this.d2 = new Canvas(this.c2);
+            }
+            this.c2.eraseColor(0);
+            CharSequence transformation = getTransformationMethod().getTransformation(getText(), this);
+            StaticLayout staticLayout = new StaticLayout(transformation, getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(transformation, 0, transformation.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
+            this.d2.save();
+            this.d2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
+            staticLayout.draw(this.d2);
+            this.d2.restore();
+            this.a2 = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.f2 = ofFloat;
+            ofFloat.addUpdateListener(new av1(this, (byte) 15));
+            this.f2.setDuration(220L);
+            this.f2.start();
+        }
+    }
+
+    public float getErrorProgress() {
+        return this.R1;
+    }
+
+    public float getFocusedProgress() {
+        return this.Q1;
+    }
+
+    public float getSuccessProgress() {
+        return this.S1;
+    }
+
+    public float getSuccessScaleProgress() {
+        return this.T1;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.U1.d();
+        this.V1.d();
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        super.onFocusChanged(z, i, rect);
+        if (!isFocused()) {
+            m();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        po2 po2Var;
+        ClipDescription primaryClipDescription;
+        String str;
+        int i;
+        if (motionEvent.getAction() == 0) {
+            this.g2 = true;
+            motionEvent.getX();
+            motionEvent.getY();
+        }
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (getParent() instanceof po2) {
+                po2Var = (po2) getParent();
+            } else {
+                po2Var = null;
+            }
+            if (motionEvent.getAction() == 1 && this.g2) {
+                if (isFocused() && po2Var != null) {
+                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
+                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
+                        return false;
+                    }
+                    primaryClipDescription.hasMimeType("text/plain");
+                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
+                    if (itemAt != null && itemAt.getText() != null) {
+                        str = itemAt.getText().toString();
                     } else {
-                        bp2Var = new bp2(spannable);
-                        arrayList.add(bp2Var);
-                        break;
+                        str = "";
                     }
-                }
-                yo2 yo2Var2 = (yo2) bp2Var.b.put(Long.valueOf(j), yo2Var);
-                if (yo2Var2 != null && (b49Var = yo2Var2.b) != null) {
-                    b49Var.a = null;
-                }
-            }
-            final bp2 bp2Var2 = bp2Var;
-            b49 e2 = a.e(yo2Var.a, str, new z39() {
-                @Override
-                public final void g(ct4 ct4Var) {
-                    boolean z;
-                    bp2 bp2Var3 = bp2.this;
-                    long j2 = j;
-                    yo2 yo2Var3 = yo2Var;
-                    int i3 = i;
-                    int i4 = i2;
-                    synchronized (cp2.d) {
-                        Spannable spannable3 = (Spannable) bp2Var3.a.get();
-                        if (spannable3 != null && bp2Var3.b.get(Long.valueOf(j2)) == yo2Var3) {
-                            if ((spannable3 instanceof wo2) && !((wo2) spannable3).a) {
-                                cp2.a(spannable3, i3, i4, (of6) ct4Var.b);
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            cn.g3(new e37(bp2Var3, j2, yo2Var3, i3, i4, z, ct4Var));
-                        }
+                    try {
+                        i = Integer.parseInt(str);
+                    } catch (Exception unused) {
+                        i = -1;
                     }
-                }
-            });
-            synchronized (d) {
-                if (bp2Var2.b.get(Long.valueOf(j)) == yo2Var) {
-                    yo2Var.b = e2;
+                    if (i > 0) {
+                        startActionMode(new bp2(this, (byte) 0));
+                    }
                 } else {
-                    e2.a = null;
+                    requestFocus();
+                }
+                setSelection(0);
+                if (this.Y1) {
+                    cn.I3(this);
                 }
             }
-            return;
+            this.g2 = false;
         }
-        throw new IndexOutOfBoundsException();
+        return this.g2;
     }
 
-    public static void d(Spannable spannable, int i, int i2, CharacterStyle characterStyle) {
-        int spanStart;
-        int spanEnd;
-        Object ap2Var;
-        Object ap2Var2;
-        if (spannable instanceof wo2) {
-            wo2 wo2Var = (wo2) spannable;
-            int i3 = wo2.b;
-            spanStart = wo2Var.b(characterStyle);
-            spanEnd = wo2Var.a(characterStyle);
-        } else {
-            spanStart = spannable.getSpanStart(characterStyle);
-            spanEnd = spannable.getSpanEnd(characterStyle);
-        }
-        if (spanStart >= 0 && spanStart < i) {
-            if (characterStyle instanceof vo2) {
-                ap2Var2 = new vo2(((vo2) characterStyle).a);
-            } else {
-                ap2Var2 = new ap2(((ap2) characterStyle).b);
-            }
-            spannable.setSpan(ap2Var2, spanStart, Math.min(i, spanEnd), 33);
-        }
-        if (spanEnd > i2) {
-            if (characterStyle instanceof vo2) {
-                ap2Var = new vo2(((vo2) characterStyle).a);
-            } else {
-                ap2Var = new ap2(((ap2) characterStyle).b);
-            }
-            spannable.setSpan(ap2Var, Math.max(i2, spanStart), spanEnd, 33);
-        }
+    @Override
+    public final boolean requestFocus(int i, Rect rect) {
+        ((ViewGroup) getParent()).invalidate();
+        return super.requestFocus(i, rect);
+    }
+
+    public void setShowSoftInputOnFocusCompat(boolean z) {
+        this.Y1 = z;
+        setShowSoftInputOnFocus(z);
     }
 }

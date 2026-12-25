@@ -1,31 +1,30 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class t02 extends fk7 {
-    public final byte H0;
-    public final Object I0;
+public final class t02 implements in9 {
+    public final ChatActivityEnterView a;
 
-    public t02(Object obj, Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.H0 = b;
-        this.I0 = obj;
+    public t02(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
     @Override
-    public final void m(long j) {
-        byte b = this.H0;
-        Object obj = this.I0;
-        switch (b) {
-            case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                return;
-            default:
-                a52 a52Var = (a52) obj;
-                c42 c42Var = a52Var.U1;
-                a52Var.Z1 = j;
-                c42Var.setEffect(j);
-                return;
+    public final void d(int i, View view) {
+        if (view instanceof as0) {
+            String command = ((as0) view).getCommand();
+            if (!TextUtils.isEmpty(command)) {
+                ChatActivityEnterView chatActivityEnterView = this.a;
+                if (chatActivityEnterView.d()) {
+                    el.I(chatActivityEnterView.G3, chatActivityEnterView.I3, new e31(this, command, (byte) 21), chatActivityEnterView.N4);
+                    return;
+                }
+                wx1 wx1Var = chatActivityEnterView.H3;
+                if (wx1Var == null || !wx1Var.w5(view)) {
+                    el.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new uw1(this, command, (byte) 2));
+                }
+            }
         }
     }
 }

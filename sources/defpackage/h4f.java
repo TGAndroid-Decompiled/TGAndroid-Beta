@@ -1,17 +1,15 @@
 package defpackage;
-public final class h4f implements y68 {
+public final class h4f implements k68 {
     public static final h4f a = new Object();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)), 13)), 14)));
-    }
+    public static final hj4 b = new hj4("maxLabels", y50.o(u9e.i(tbe.class, new lae(1))));
+    public static final hj4 c = new hj4("confidenceThreshold", y50.o(u9e.i(tbe.class, new lae(2))));
+    public static final hj4 d = new hj4("customLocalModelOptions", y50.o(u9e.i(tbe.class, new lae(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, null);
+        l68Var.a(c, ((oof) obj).a);
+        l68Var.a(d, null);
     }
 }

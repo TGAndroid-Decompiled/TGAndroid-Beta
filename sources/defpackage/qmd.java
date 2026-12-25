@@ -1,21 +1,11 @@
 package defpackage;
 
-import j$.util.function.IntUnaryOperator$CC;
-import java.util.function.IntUnaryOperator;
-public final class qmd implements IntUnaryOperator {
-    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
-    }
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface qmd {
+    Bitmap canvasBitmap(int i);
 
-    @Override
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
-        }
-        return i + 1;
-    }
+    Paint font(int i);
 
-    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
-    }
+    Bitmap image(int i);
 }

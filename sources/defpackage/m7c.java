@@ -1,80 +1,39 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-public final class m7c extends v6d implements TextureView.SurfaceTextureListener {
-    public n7c P;
-    public final Object Q;
-    public boolean R;
-    public boolean S;
-    public int T;
-    public int U;
-    public int V;
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
+public final class m7c implements fn9, we {
+    public final byte a;
+    public final ThemeActivity b;
 
-    public m7c(String str) {
-        super(str);
-        this.Q = new Object();
+    public m7c(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
     @Override
-    public final void g(float f) {
-        boolean z;
-        synchronized (this.Q) {
-            if (f == 0.0f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.R = z;
-        }
-        super.g(f);
+    public final int run() {
+        return this.b.I0();
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.Q) {
-            if (!this.R) {
-                if (this.T != videoFrame.getRotatedWidth() || this.U != videoFrame.getRotatedHeight() || this.V != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    n7c n7cVar = this.P;
-                    if (n7cVar != null) {
-                        n7cVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                el.T(themeActivity, 0, null, null);
+                return;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        return;
+                    } catch (Exception unused) {
+                        return;
                     }
-                    this.T = videoFrame.getRotatedWidth();
-                    this.U = videoFrame.getRotatedHeight();
-                    this.V = videoFrame.getRotation();
                 }
-            }
+                return;
         }
-        super.onFrame(videoFrame);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new gu3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

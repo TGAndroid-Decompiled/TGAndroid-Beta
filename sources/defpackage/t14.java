@@ -1,34 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.metrics.EditingSession;
-import android.media.metrics.LogSessionId;
-import android.media.metrics.MediaMetricsManager;
-public final class t14 implements AutoCloseable {
-    public EditingSession a;
-    public boolean b;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.view.inputmethod.EditorInfo;
+public abstract class t14 {
+    public static final String[] a = new String[0];
 
-    public t14(Context context) {
-        MediaMetricsManager g = wo6.g(context.getSystemService("media_metrics"));
-        if (g != null) {
-            this.a = g.createEditingSession();
+    public static String[] a(EditorInfo editorInfo) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            String[] strArr = editorInfo.contentMimeTypes;
+            if (strArr != null) {
+                return strArr;
+            }
+        } else {
+            Bundle bundle = editorInfo.extras;
+            if (bundle != null) {
+                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                if (stringArray == null) {
+                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                }
+                if (stringArray != null) {
+                    return stringArray;
+                }
+            }
         }
+        return a;
     }
 
-    public final LogSessionId a() {
-        EditingSession editingSession = this.a;
-        if (editingSession != null) {
-            return editingSession.getSessionId();
+    public static void b(EditorInfo editorInfo, String[] strArr) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            editorInfo.contentMimeTypes = strArr;
+            return;
         }
-        return null;
+        Bundle bundle = editorInfo.extras;
+        if (bundle == null) {
+            bundle = new Bundle();
+            editorInfo.extras = bundle;
+        }
+        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
     }
 
-    @Override
-    public final void close() {
-        EditingSession editingSession = this.a;
-        if (editingSession != null) {
-            editingSession.close();
-            this.a = null;
+    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (editorInfo.extras == null) {
+            editorInfo.extras = new Bundle();
         }
+        if (charSequence != null) {
+            spannableStringBuilder = new SpannableStringBuilder(charSequence);
+        } else {
+            spannableStringBuilder = null;
+        }
+        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", spannableStringBuilder);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
     }
 }

@@ -8,7 +8,7 @@ public final class b3 implements Iterator {
     public final Iterator a;
     public Object b = null;
     public Collection c = null;
-    public Iterator d = s76.a;
+    public Iterator d = p76.a;
     public final z2 e;
     public final byte f;
 
@@ -41,7 +41,7 @@ public final class b3 implements Iterator {
             case 0:
                 return next;
             default:
-                return new x06(obj, next);
+                return new t06(obj, next);
         }
     }
 

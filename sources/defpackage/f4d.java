@@ -1,21 +1,30 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.view.WindowInsets;
-public abstract class f4d {
-    public static rqd a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        rqd h = rqd.h(null, rootWindowInsets);
-        oqd oqdVar = h.a;
-        oqdVar.r(h);
-        oqdVar.d(view.getRootView());
-        return h;
+public final class f4d extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final o4d d;
+
+    public f4d(o4d o4dVar, View view, float f) {
+        this.d = o4dVar;
+        this.b = view;
+        this.c = f;
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.F(this.b, this.c);
+        }
     }
 }

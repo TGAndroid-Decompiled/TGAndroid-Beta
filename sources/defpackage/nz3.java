@@ -1,11 +1,8 @@
 package defpackage;
 
-import dalvik.system.DelegateLastClassLoader;
-public abstract class nz3 {
-    public static DelegateLastClassLoader a(ClassLoader classLoader, String str) {
-        return new DelegateLastClassLoader(str, classLoader);
-    }
+import android.content.Context;
+public interface nz3 {
+    int a(Context context, String str, boolean z);
 
-    public static void b() {
-    }
+    int b(Context context, String str);
 }

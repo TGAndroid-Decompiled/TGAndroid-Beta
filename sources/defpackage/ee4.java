@@ -1,20 +1,14 @@
 package defpackage;
 public final class ee4 {
-    public final ke4 a;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final k2b d;
 
-    public ee4(ke4 ke4Var) {
-        this.a = ke4Var;
-    }
-
-    public final void a() {
-        ke4 ke4Var = this.a;
-        if (!ke4Var.P) {
-            if (ke4Var.X) {
-                ke4Var.W.getClass();
-            } else if (!ke4Var.n0) {
-                return;
-            }
-        }
-        ke4Var.h.j(2);
+    public ee4(int i, int i2, int i3, k2b k2bVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = k2bVar;
     }
 }

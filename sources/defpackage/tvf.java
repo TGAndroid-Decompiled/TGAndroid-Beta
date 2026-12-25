@@ -1,3 +1,6 @@
 package defpackage;
-public final class tvf extends g7g {
+public abstract class tvf {
+    public static int a(int i) {
+        return (i >>> 1) ^ (-(i & 1));
+    }
 }

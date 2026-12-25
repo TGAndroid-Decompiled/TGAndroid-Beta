@@ -23,7 +23,7 @@ public final class ah0 extends Drawable implements Drawable.Callback {
         jp jpVar = new jp(false, false, false);
         this.b = jpVar;
         jpVar.x(cn.r1("fonts/rcondensedbold.ttf"));
-        jpVar.n(0.2f, 160L, m93.h);
+        jpVar.n(0.2f, 160L, k93.h);
         jpVar.w(cn.M(10.0f));
         jpVar.b = 17;
         jpVar.setCallback(this);
@@ -86,7 +86,7 @@ public final class ah0 extends Drawable implements Drawable.Callback {
 
     @Override
     public final void setAlpha(int i) {
-        int p = or2.p(this.e, i);
+        int p = mr2.p(this.e, i);
         if (this.e != p) {
             this.e = p;
             Drawable drawable = this.c;
@@ -95,7 +95,7 @@ public final class ah0 extends Drawable implements Drawable.Callback {
                 invalidateSelf();
             }
         }
-        int p2 = or2.p(this.f, i);
+        int p2 = mr2.p(this.f, i);
         if (this.f != p2) {
             this.f = p2;
             if (this.c != null) {
@@ -103,7 +103,7 @@ public final class ah0 extends Drawable implements Drawable.Callback {
                 invalidateSelf();
             }
         }
-        int p3 = or2.p(this.h, i);
+        int p3 = mr2.p(this.h, i);
         if (this.h != p3) {
             this.h = p3;
             this.b.v(p3, false);

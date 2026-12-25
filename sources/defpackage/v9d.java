@@ -1,19 +1,41 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-public abstract class v9d {
-    public static final int[] a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class v9d extends View {
+    public final byte a;
+    public final x9d b;
 
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+    public v9d(x9d x9dVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = x9dVar;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        int i = -1;
+        x9d x9dVar = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = cn.P;
+                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                if (!x9dVar.m0) {
+                    i = x9dVar.n0;
+                }
+                x9dVar.j(canvas, rectF, i, 1.0f);
+                return;
+            default:
+                RectF rectF2 = cn.P;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                if (!x9dVar.m0) {
+                    i = x9dVar.n0;
+                }
+                x9dVar.e(canvas, rectF2, i, 1.0f);
+                return;
         }
     }
 }

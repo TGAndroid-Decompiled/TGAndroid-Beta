@@ -1,9 +1,6 @@
 package defpackage;
-public final class rfa {
-    public final byte a;
-    public byte b;
+public interface rfa {
+    void a(yd8 yd8Var);
 
-    public rfa(int i) {
-        this.a = i;
-    }
+    void b(kcc kccVar, tf4 tf4Var, iqc iqcVar);
 }

@@ -1,75 +1,29 @@
 package defpackage;
-public abstract class mrd extends aw2 {
-    public final nj0 k;
 
-    public mrd(nj0 nj0Var) {
-        this.k = nj0Var;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mrd extends c4 {
+    public static final Parcelable.Creator<mrd> CREATOR = new ha7((byte) 22);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public void A(wcc wccVar) {
-        n(new pv6(wccVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override
-    public boolean a(s67 s67Var) {
-        return this.k.a(s67Var);
+    public mrd(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
     @Override
-    public wcc h() {
-        return this.k.h();
-    }
-
-    @Override
-    public final s67 i() {
-        return this.k.i();
-    }
-
-    @Override
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override
-    public final void m(snc sncVar) {
-        this.j = ayc.r(null);
-        B();
-    }
-
-    @Override
-    public void t(s67 s67Var) {
-        this.k.t(s67Var);
-    }
-
-    @Override
-    public final fd7 u(Integer num, fd7 fd7Var) {
-        Void r1 = (Void) num;
-        return z(fd7Var);
-    }
-
-    @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
-    }
-
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, nj0 nj0Var, wcc wccVar) {
-        Void r1 = (Void) num;
-        A(wccVar);
-    }
-
-    public fd7 z(fd7 fd7Var) {
-        return fd7Var;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.l(parcel, 2, this.b);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        nlf.s(parcel, r);
     }
 }

@@ -1,24 +1,47 @@
 package defpackage;
+public final class pcb {
+    public final byte a;
+    public final byte b;
+    public float c;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class pcb extends ClickableSpan {
-    public final long a;
-    public final meb b;
-
-    public pcb(meb mebVar, long j) {
-        this.b = mebVar;
-        this.a = j;
+    public pcb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void onClick(View view) {
-        this.b.Y1(this.a);
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
+            }
+            return this.c;
+        } else if (b2 == i) {
+            return 1.0f - this.c;
+        } else {
+            return 0.0f;
+        }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public final boolean b(int i) {
+        if (this.a != i && this.b != i) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
     }
 }

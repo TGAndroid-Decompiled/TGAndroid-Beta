@@ -1,204 +1,154 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.TreeSet;
-public final class trc {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final long d;
-    public final long e;
-    public final xrc f;
-    public final String[] g;
-    public final String h;
-    public final String i;
-    public final trc j;
-    public final HashMap k;
-    public final HashMap l;
-    public ArrayList m;
-
-    public trc(String str, String str2, long j, long j2, xrc xrcVar, String[] strArr, String str3, String str4, trc trcVar) {
-        boolean z;
-        this.a = str;
-        this.b = str2;
-        this.i = str4;
-        this.f = xrcVar;
-        this.g = strArr;
-        if (str2 != null) {
-            z = true;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.graphics.fonts.Font;
+import android.graphics.fonts.FontFamily;
+import android.graphics.fonts.FontStyle;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import java.io.IOException;
+import java.util.List;
+public final class trc extends jpf {
+    public static Font f(FontFamily fontFamily, int i) {
+        int i2;
+        int i3;
+        if ((i & 1) != 0) {
+            i2 = 700;
         } else {
-            z = false;
+            i2 = 400;
         }
-        this.c = z;
-        this.d = j;
-        this.e = j2;
-        str3.getClass();
-        this.h = str3;
-        this.j = trcVar;
-        this.k = new HashMap();
-        this.l = new HashMap();
-    }
-
-    public static trc a(String str) {
-        return new trc(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
-    }
-
-    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
-        if (!treeMap.containsKey(str)) {
-            n93 n93Var = new n93();
-            n93Var.a = new SpannableStringBuilder();
-            n93Var.b = null;
-            treeMap.put(str, n93Var);
+        if ((i & 2) != 0) {
+            i3 = 1;
+        } else {
+            i3 = 0;
         }
-        CharSequence charSequence = ((n93) treeMap.get(str)).a;
-        charSequence.getClass();
-        return (SpannableStringBuilder) charSequence;
-    }
-
-    public final trc b(int i) {
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            return (trc) arrayList.get(i);
-        }
-        throw new IndexOutOfBoundsException();
-    }
-
-    public final int c() {
-        ArrayList arrayList = this.m;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
-    }
-
-    public final void d(TreeSet treeSet, boolean z) {
-        boolean z2;
-        String str = this.a;
-        boolean equals = "p".equals(str);
-        boolean equals2 = "div".equals(str);
-        if (z || equals || (equals2 && this.i != null)) {
-            long j = this.d;
-            if (j != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j));
-            }
-            long j2 = this.e;
-            if (j2 != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j2));
+        FontStyle fontStyle = new FontStyle(i2, i3);
+        Font font = fontFamily.getFont(0);
+        int h = h(fontStyle, font.getStyle());
+        for (int i4 = 1; i4 < fontFamily.getSize(); i4++) {
+            Font font2 = fontFamily.getFont(i4);
+            int h2 = h(fontStyle, font2.getStyle());
+            if (h2 < h) {
+                font = font2;
+                h = h2;
             }
         }
-        if (this.m != null) {
-            for (int i = 0; i < this.m.size(); i++) {
-                trc trcVar = (trc) this.m.get(i);
-                if (!z && !equals) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+        return font;
+    }
+
+    public static FontFamily g(cx4[] cx4VarArr, ContentResolver contentResolver) {
+        ParcelFileDescriptor openFileDescriptor;
+        FontFamily.Builder builder = null;
+        for (cx4 cx4Var : cx4VarArr) {
+            try {
+                openFileDescriptor = contentResolver.openFileDescriptor(cx4Var.a, "r", null);
+            } catch (IOException e) {
+                Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            }
+            if (openFileDescriptor == null) {
+                if (openFileDescriptor == null) {
                 }
-                trcVar.d(treeSet, z2);
-            }
-        }
-    }
-
-    public final boolean f(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
-        long j3 = this.e;
-        if (i != 0 || j3 != -9223372036854775807L) {
-            if (j2 > j || j3 != -9223372036854775807L) {
-                if (j2 != -9223372036854775807L || j >= j3) {
-                    if (j2 <= j && j < j3) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void g(long j, String str, ArrayList arrayList) {
-        String str2;
-        String str3 = this.h;
-        if (!"".equals(str3)) {
-            str = str3;
-        }
-        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
-            arrayList.add(new Pair(str, str2));
-            return;
-        }
-        for (int i = 0; i < c(); i++) {
-            b(i).g(j, str, arrayList);
-        }
-    }
-
-    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.trc.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
-    }
-
-    public final void i(long j, boolean z, String str, TreeMap treeMap) {
-        String str2;
-        boolean z2;
-        HashMap hashMap = this.k;
-        hashMap.clear();
-        HashMap hashMap2 = this.l;
-        hashMap2.clear();
-        String str3 = this.a;
-        if (!"metadata".equals(str3)) {
-            String str4 = this.h;
-            if ("".equals(str4)) {
-                str2 = str;
             } else {
-                str2 = str4;
-            }
-            if (this.c && z) {
-                SpannableStringBuilder e = e(str2, treeMap);
-                String str5 = this.b;
-                str5.getClass();
-                e.append((CharSequence) str5);
-            } else if ("br".equals(str3) && z) {
-                e(str2, treeMap).append('\n');
-            } else if (f(j)) {
-                for (Map.Entry entry : treeMap.entrySet()) {
-                    CharSequence charSequence = ((n93) entry.getValue()).a;
-                    charSequence.getClass();
-                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
+                Font build = new Font.Builder(openFileDescriptor).setWeight(cx4Var.c).setSlant(cx4Var.d ? 1 : 0).setTtcIndex(cx4Var.b).build();
+                if (builder == null) {
+                    builder = new FontFamily.Builder(build);
+                } else {
+                    builder.addFont(build);
                 }
-                boolean equals = "p".equals(str3);
-                for (int i = 0; i < c(); i++) {
-                    trc b = b(i);
-                    if (!z && !equals) {
-                        z2 = false;
+            }
+            openFileDescriptor.close();
+        }
+        if (builder == null) {
+            return null;
+        }
+        return builder.build();
+    }
+
+    public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
+        int i;
+        int abs = Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100;
+        if (fontStyle.getSlant() == fontStyle2.getSlant()) {
+            i = 0;
+        } else {
+            i = 2;
+        }
+        return abs + i;
+    }
+
+    @Override
+    public final Typeface a(Context context, yw4 yw4Var, Resources resources, int i) {
+        zw4[] zw4VarArr;
+        try {
+            FontFamily.Builder builder = null;
+            for (zw4 zw4Var : yw4Var.a) {
+                try {
+                    Font build = new Font.Builder(resources, zw4Var.f).setWeight(zw4Var.b).setSlant(zw4Var.c ? 1 : 0).setTtcIndex(zw4Var.e).setFontVariationSettings(zw4Var.d).build();
+                    if (builder == null) {
+                        builder = new FontFamily.Builder(build);
                     } else {
-                        z2 = true;
+                        builder.addFont(build);
                     }
-                    b.i(j, z2, str2, treeMap);
-                }
-                if (equals) {
-                    SpannableStringBuilder e2 = e(str2, treeMap);
-                    int length = e2.length() - 1;
-                    while (true) {
-                        if (length < 0) {
-                            break;
-                        } else if (e2.charAt(length) == ' ') {
-                            length--;
-                        } else if (e2.charAt(length) != '\n') {
-                            e2.append('\n');
-                        }
-                    }
-                }
-                for (Map.Entry entry2 : treeMap.entrySet()) {
-                    CharSequence charSequence2 = ((n93) entry2.getValue()).a;
-                    charSequence2.getClass();
-                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
+                } catch (IOException unused) {
                 }
             }
+            if (builder == null) {
+                return null;
+            }
+            FontFamily build2 = builder.build();
+            return new Typeface.CustomFallbackBuilder(build2).setStyle(f(build2, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override
+    public final Typeface b(Context context, cx4[] cx4VarArr, int i) {
+        try {
+            FontFamily g = g(cx4VarArr, context.getContentResolver());
+            if (g == null) {
+                return null;
+            }
+            return new Typeface.CustomFallbackBuilder(g).setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override
+    public final Typeface c(Context context, List list, int i) {
+        ContentResolver contentResolver = context.getContentResolver();
+        try {
+            FontFamily g = g((cx4[]) list.get(0), contentResolver);
+            if (g == null) {
+                return null;
+            }
+            Typeface.CustomFallbackBuilder customFallbackBuilder = new Typeface.CustomFallbackBuilder(g);
+            for (int i2 = 1; i2 < list.size(); i2++) {
+                FontFamily g2 = g((cx4[]) list.get(i2), contentResolver);
+                if (g2 != null) {
+                    customFallbackBuilder.addCustomFallback(g2);
+                }
+            }
+            return customFallbackBuilder.setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override
+    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        try {
+            Font build = new Font.Builder(resources, i).build();
+            return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(build).build()).setStyle(build.getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
         }
     }
 }

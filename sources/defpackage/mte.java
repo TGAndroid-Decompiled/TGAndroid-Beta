@@ -1,42 +1,17 @@
 package defpackage;
-public final class mte {
-    public final byte a;
+public final class mte implements k68 {
+    public static final mte a = new Object();
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = kse.a(j, bArr);
-                    byte a2 = kse.a(j + 1, bArr);
-                    mte mteVar = bte.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    ff5.i();
-                    return 0;
-                }
-            } else {
-                byte a3 = kse.a(j, bArr);
-                mte mteVar2 = bte.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
-        }
-        mte mteVar3 = bte.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mte.b(byte[], int, int):boolean");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

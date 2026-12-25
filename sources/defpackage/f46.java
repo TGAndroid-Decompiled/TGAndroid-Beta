@@ -1,20 +1,34 @@
 package defpackage;
-public final class f46 implements ia6 {
-    public static final f46 a = new Object();
-    public static final u39 b = new u39("kotlin.Int", t39.d);
 
-    @Override
-    public final void b(u50 u50Var, Object obj) {
-        u50Var.d(((Number) obj).intValue());
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class f46 implements Parcelable {
+    public static final Parcelable.Creator<f46> CREATOR = new e61((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
+
+    public f46(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final Object c(u8g u8gVar) {
-        return Integer.valueOf(u8gVar.d());
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final fra d() {
-        return b;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

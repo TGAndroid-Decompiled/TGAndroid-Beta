@@ -1,63 +1,158 @@
 package defpackage;
-public final class ja4 {
-    public static final ja4 H;
-    public static final ja4[] I;
-    public static final ja4 a;
-    public static final ja4 b;
-    public static final ja4 c;
-    public static final ja4 d;
-    public static final ja4 e;
-    public static final ja4 f;
-    public static final ja4 h;
-    public static final ja4 n;
-    public static final ja4 r;
-    public static final ja4 s;
-    public static final ja4 w;
-    public static final ja4 x;
-    public static final ja4 y;
 
-    static {
-        ?? r0 = new Enum("ERROR_CORRECTION", 0);
-        a = r0;
-        ?? r1 = new Enum("CHARACTER_SET", 1);
-        b = r1;
-        Enum r3 = new Enum("DATA_MATRIX_SHAPE", 2);
-        Enum r5 = new Enum("DATA_MATRIX_COMPACT", 3);
-        Enum r7 = new Enum("MIN_SIZE", 4);
-        Enum r9 = new Enum("MAX_SIZE", 5);
-        ?? r11 = new Enum("MARGIN", 6);
-        c = r11;
-        ?? r13 = new Enum("PDF417_COMPACT", 7);
-        d = r13;
-        ?? r15 = new Enum("PDF417_COMPACTION", 8);
-        e = r15;
-        ?? r2 = new Enum("PDF417_DIMENSIONS", 9);
-        f = r2;
-        ?? r4 = new Enum("PDF417_AUTO_ECI", 10);
-        h = r4;
-        ?? r6 = new Enum("AZTEC_LAYERS", 11);
-        n = r6;
-        ?? r8 = new Enum("QR_VERSION", 12);
-        r = r8;
-        ?? r10 = new Enum("QR_MASK_PATTERN", 13);
-        s = r10;
-        ?? r12 = new Enum("QR_COMPACT", 14);
-        w = r12;
-        ?? r14 = new Enum("GS1_FORMAT", 15);
-        x = r14;
-        ?? r02 = new Enum("FORCE_CODE_SET", 16);
-        y = r02;
-        Enum r16 = new Enum("FORCE_C40", 17);
-        ?? r22 = new Enum("CODE128_COMPACT", 18);
-        H = r22;
-        I = new ja4[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22};
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicLong;
+public final class ja4 extends x9a implements qh5 {
+    public static final ByteBuffer q = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+    public final gx4 e;
+    public final long f;
+    public final AtomicLong g;
+    public final ConcurrentLinkedQueue h;
+    public final ConcurrentLinkedQueue i;
+    public volatile boolean j;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public long n;
+    public ze3 o;
+    public boolean p;
+
+    public ja4(gx4 gx4Var, mmc mmcVar, nx7 nx7Var, pq2 pq2Var, long j) {
+        super(gx4Var, nx7Var);
+        this.e = gx4Var;
+        this.f = j;
+        this.g = new AtomicLong();
+        this.h = new ConcurrentLinkedQueue();
+        this.i = new ConcurrentLinkedQueue();
+        pq2Var.C(mmcVar);
     }
 
-    public static ja4 valueOf(String str) {
-        return (ja4) Enum.valueOf(ja4.class, str);
+    @Override
+    public final Surface a() {
+        throw new UnsupportedOperationException();
     }
 
-    public static ja4[] values() {
-        return (ja4[]) I.clone();
+    @Override
+    public final ze3 b() {
+        if (this.o == null) {
+            ze3 ze3Var = (ze3) this.h.poll();
+            this.o = ze3Var;
+            if (!this.m) {
+                if (ze3Var == null) {
+                    ze3 ze3Var2 = new ze3(2, 0);
+                    this.o = ze3Var2;
+                    ze3Var2.c = q;
+                } else {
+                    long j = this.n;
+                    ByteBuffer byteBuffer = ze3Var.c;
+                    byteBuffer.getClass();
+                    this.n = j - byteBuffer.capacity();
+                }
+            }
+        }
+        return this.o;
+    }
+
+    @Override
+    public final void c(o14 o14Var, long j, gx4 gx4Var, boolean z) {
+        AtomicLong atomicLong = this.g;
+        this.k = atomicLong.get();
+        this.l = z;
+        atomicLong.addAndGet(j);
+        this.p = false;
+    }
+
+    @Override
+    public final int d() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int e(Bitmap bitmap, hy2 hy2Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void f() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean g() {
+        ByteBuffer byteBuffer;
+        boolean z;
+        ze3 ze3Var = this.o;
+        ze3Var.getClass();
+        this.o = null;
+        if (ze3Var.isEndOfStream()) {
+            this.j = true;
+        } else {
+            long j = this.k + this.f + ze3Var.e;
+            ze3Var.e = j;
+            if (!this.l && j >= this.g.get() + this.f) {
+                this.p = true;
+            }
+            if (this.p) {
+                ze3Var.clear();
+                ze3Var.e = 0L;
+                this.h.add(ze3Var);
+            } else {
+                this.i.add(ze3Var);
+            }
+        }
+        if (!this.m) {
+            int size = this.i.size() + this.h.size();
+            long j2 = this.n;
+            ze3Var.c.getClass();
+            long capacity = j2 + byteBuffer.capacity();
+            this.n = capacity;
+            if (size >= 10 && (size >= 200 || capacity >= 2097152)) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.m = z;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean h(long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final ze3 k() {
+        return (ze3) this.i.peek();
+    }
+
+    @Override
+    public final gx4 l() {
+        return this.e;
+    }
+
+    @Override
+    public final boolean m() {
+        if (this.j && this.i.isEmpty()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void p() {
+        ze3 ze3Var = (ze3) this.i.remove();
+        ze3Var.clear();
+        ze3Var.e = 0L;
+        this.h.add(ze3Var);
+    }
+
+    @Override
+    public final qh5 j(o14 o14Var, gx4 gx4Var, int i) {
+        return this;
     }
 }

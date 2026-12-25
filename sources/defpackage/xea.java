@@ -1,59 +1,57 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class xea implements TextWatcher {
-    public final j40 a;
-    public final n7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class xea implements Runnable {
+    public final byte a;
+    public final bfa b;
+    public final Activity c;
+    public final ef d;
 
-    public xea(n7 n7Var, j40 j40Var) {
-        this.a = j40Var;
-        this.b = n7Var;
-    }
-
-    public final void a() {
-        this.e = true;
+    public xea(bfa bfaVar, Activity activity, ef efVar, byte b) {
+        this.a = b;
+        this.b = bfaVar;
+        this.c = activity;
+        this.d = efVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (!isEmpty && isEmpty2 && !this.e) {
-            b(false);
-        }
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            j40 j40Var = this.a;
-            if (!j40Var.c()) {
+    public final void run() {
+        byte b = this.a;
+        ef efVar = this.d;
+        Activity activity = this.c;
+        bfa bfaVar = this.b;
+        switch (b) {
+            case 0:
+                bfaVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        efVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        rk4.g(e, true);
+                        return;
+                    }
+                }
                 return;
-            }
-            if (z) {
-                j40Var.i();
-            } else {
-                j40Var.h();
-            }
-            this.d = z;
+            default:
+                if (!activity.isFinishing()) {
+                    bfaVar.n = false;
+                    try {
+                        efVar.dismiss();
+                    } catch (Exception e2) {
+                        rk4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = uo6.M0(2131689472, null);
+                    ef efVar2 = alertDialog$Builder.a;
+                    efVar2.V = M0;
+                    efVar2.X = uo6.M0(2131751673, null);
+                    alertDialog$Builder.j(uo6.M0(2131747396, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

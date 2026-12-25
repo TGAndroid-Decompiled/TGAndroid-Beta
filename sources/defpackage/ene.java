@@ -1,17 +1,23 @@
 package defpackage;
-public final class ene implements y68 {
-    public static final ene a = new Object();
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ene extends c4 {
+    public static final Parcelable.Creator<ene> CREATOR = new yge((byte) 25);
+    public final int a;
+    public final String b;
+
+    public ene(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.l(parcel, 3, this.b);
+        nlf.s(parcel, r);
     }
 }

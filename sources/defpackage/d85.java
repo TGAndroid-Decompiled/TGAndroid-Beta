@@ -2,50 +2,31 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class d85 extends gtc {
+import org.telegram.tgnet.TLRPC;
+public final class d85 extends xrc {
     public static final int b = 0;
 
     static {
-        gtc.h(new gtc());
+        xrc.h(new xrc());
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        int i;
-        rla rlaVar = (rla) view;
-        sr2 sr2Var = htcVar.l;
-        CharSequence charSequence = htcVar.m;
-        CharSequence charSequence2 = htcVar.n;
-        rlaVar.x.setVisibility(8);
-        rlaVar.L = null;
-        rlaVar.M = null;
-        yg0 yg0Var = rlaVar.c;
-        yg0Var.setRoundRadius(cn.M(20.0f));
-        yg0Var.setImageDrawable(sr2Var);
-        ai0 ai0Var = rlaVar.d;
-        ai0Var.k(charSequence);
-        boolean[] zArr = rlaVar.s;
-        zArr[0] = false;
-        rlaVar.setSubtitle(charSequence2);
-        p5b p5bVar = rlaVar.e;
-        if (zArr[0]) {
-            i = l8c.h5;
-        } else {
-            i = l8c.l5;
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        qka qkaVar = (qka) view;
+        qkaVar.setUser((TLRPC.User) yrcVar.H);
+        CharSequence charSequence = yrcVar.n;
+        if (charSequence != null) {
+            qkaVar.setSubtitle(charSequence);
+            qkaVar.setSubtitleColorKey(d7c.l5);
         }
-        n9c.W(p5bVar, i, rlaVar.a);
-        fl2 fl2Var = rlaVar.w;
-        if (fl2Var != null) {
-            fl2Var.setAlpha(1.0f);
-        }
-        ai0Var.i(null);
-        rlaVar.setDivider(z);
+        qkaVar.setOptions(yrcVar.E);
+        qkaVar.setDivider(z);
     }
 
     @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        rla rlaVar = new rla(context, false, false, h8cVar, false);
-        rlaVar.setCellBackgroundVisible(false);
-        return rlaVar;
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        qka qkaVar = new qka(context, false, false, z6cVar, false);
+        qkaVar.setCellBackgroundVisible(false);
+        return qkaVar;
     }
 }

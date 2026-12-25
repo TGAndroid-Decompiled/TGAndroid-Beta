@@ -1,47 +1,38 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.ConnectionsManager;
 public final class yx2 implements Runnable {
     public final byte a;
-    public final int b;
+    public final boolean b;
     public final int c;
+    public final int d;
 
-    public yx2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public yx2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
+                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
                 return;
             case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                return;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                j38.f(i2).k(159, Integer.valueOf(i));
+                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
                 return;
             default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
                 return;
         }
+    }
+
+    public yx2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

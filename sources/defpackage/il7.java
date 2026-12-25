@@ -1,52 +1,82 @@
 package defpackage;
 
-import android.util.SparseIntArray;
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.ui.NotificationsSettingsActivity;
-public final class il7 implements Runnable {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class il7 implements vwc {
     public final byte a;
-    public final f38 b;
-    public final Cloneable c;
-    public final Cloneable d;
-    public final Cloneable e;
-    public final Cloneable f;
-    public final Cloneable h;
-    public final Cloneable n;
-    public final Cloneable r;
-    public final Object s;
-    public final Cloneable w;
+    public final cq7 b;
 
-    public il7(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, zz2 zz2Var) {
-        this.a = (byte) 2;
-        this.b = notificationsSettingsActivity;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.w = arrayList3;
-        this.e = arrayList4;
-        this.f = arrayList5;
-        this.h = arrayList6;
-        this.n = arrayList7;
-        this.r = arrayList8;
-        this.s = zz2Var;
+    public il7(cq7 cq7Var, byte b) {
+        this.a = b;
+        this.b = cq7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.il7.run():void");
-    }
-
-    public il7(pq7 pq7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, mv6 mv6Var, mv6 mv6Var2, mv6 mv6Var3, mv6 mv6Var4, mv6 mv6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
-        this.a = b;
-        this.b = pq7Var;
-        this.c = longSparseIntArray;
-        this.d = longSparseIntArray2;
-        this.e = sparseIntArray;
-        this.f = mv6Var;
-        this.h = mv6Var2;
-        this.n = mv6Var3;
-        this.r = mv6Var4;
-        this.s = mv6Var5;
-        this.w = longSparseIntArray3;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        cq7 cq7Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                cn.g3(new bm7(cq7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 0));
+                return;
+            case 1:
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    cq7Var.k5((TL_account.TL_webBrowserSettings) webBrowserSettings);
+                    return;
+                }
+                return;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (updates != null) {
+                    cq7Var.e4(updates, false);
+                }
+                cn.g3(new on7(cq7Var, (byte) 0));
+                return;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (updates2 != null) {
+                    cq7Var.e4(updates2, false);
+                }
+                cn.g3(new on7(cq7Var, (byte) 2));
+                return;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    cq7Var.k5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    return;
+                }
+                return;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
+                if (emojiGameInfo != null) {
+                    cq7Var.u5 = emojiGameInfo;
+                }
+                ArrayList arrayList = cq7Var.t5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((cxc) obj3).a(Boolean.valueOf(cq7Var.u5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                cq7Var.t5 = null;
+                return;
+            default:
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
+                if (updates3 != null) {
+                    cq7Var.e4(updates3, false);
+                    return;
+                }
+                return;
+        }
     }
 }

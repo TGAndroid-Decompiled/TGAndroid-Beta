@@ -1,48 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-public final class cr5 extends a2b {
-    public final fr5 n2;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class cr5 implements axc, bxc {
+    public final dr5 a;
 
-    public cr5(fr5 fr5Var, Context context, s1b s1bVar, fr5 fr5Var2, br5 br5Var, h8c h8cVar) {
-        super(context, 0L, s1bVar, 0, null, null, null, 8, 0, fr5Var2, br5Var, 0, h8cVar, null);
-        this.n2 = fr5Var;
+    public cr5(dr5 dr5Var) {
+        this.a = dr5Var;
     }
 
     @Override
-    public final int getInitialTab() {
-        return 8;
+    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
+        int i = yrcVar.d;
+        boolean z = false;
+        if (i != 0) {
+            dr5 dr5Var = this.a;
+            String str = (String) dr5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, dr5Var.b, dr5Var.getContext());
+            String M0 = uo6.M0(2131751977, null);
+            ef efVar = alertDialog$Builder.a;
+            efVar.V = M0;
+            efVar.X = uo6.a0(null, null, 2131751975, str);
+            alertDialog$Builder.j(uo6.M0(2131751978, null), new v44(dr5Var, str, (byte) 10));
+            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+            efVar.show();
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final String getStoriesHashtag() {
-        return this.n2.b;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.n2.c;
-    }
-
-    @Override
-    public final boolean w0() {
-        return true;
-    }
-
-    @Override
-    public final void P0(SparseArray sparseArray) {
-    }
-
-    @Override
-    public final void X0(boolean z) {
-    }
-
-    @Override
-    public final void Z0(float f) {
-    }
-
-    @Override
-    public final void r1(boolean z) {
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        int i = ((yrc) obj).d;
+        dr5 dr5Var = this.a;
+        if (i == 0) {
+            kr5 a = kr5.a(dr5Var.a);
+            a.f.clear();
+            a.d();
+            dr5Var.f.O(true);
+            return;
+        }
+        cxc cxcVar = dr5Var.h;
+        if (cxcVar != null) {
+            cxcVar.a((String) dr5Var.c.get(i - 1));
+        }
     }
 }

@@ -1,153 +1,222 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.BlendMode;
+import android.graphics.BlendModeColorFilter;
 import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class zx1 extends LinearLayout {
-    public final h8c a;
-    public final fr b;
-    public final fr c;
-    public Boolean d;
-    public boolean e;
-    public float f;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class zx1 extends FrameLayout implements fg4, w6c {
+    public final ep0 a;
+    public final ep0 b;
+    public ImageView c;
+    public ImageView d;
+    public rm2 e;
+    public z6c f;
+    public float h;
+    public int n;
+    public ho0 r;
 
-    public zx1(ko0 ko0Var, kt1 kt1Var, h8c h8cVar, Context context) {
+    public zx1(Context context) {
         super(context);
-        fr frVar = new fr(this);
-        this.b = frVar;
-        fr frVar2 = new fr(this);
-        this.c = frVar2;
-        this.a = h8cVar;
-        by1 c = by1.c(ko0Var, kt1Var, h8cVar, context);
-        frVar.a = c;
-        c.setOnClickListener(new q30((byte) 1));
-        anf.b((by1) frVar.a, 0.065f, 2.0f);
-        by1 c2 = by1.c(ko0Var, kt1Var, h8cVar, context);
-        frVar2.a = c2;
-        c2.setOnClickListener(new q30((byte) 1));
-        anf.b((by1) frVar2.a, 0.065f, 2.0f);
-        a(frVar, xo6.M0(2131745822, null), 2131231520, false);
-        a(frVar2, xo6.M0(2131750505, null), 2131231512, true);
-        setOrientation(0);
-        setClipChildren(false);
-        addView((by1) frVar.a, mgf.m(1.0f, 0, 56, 1, -1, 0));
-        addView((by1) frVar2.a, mgf.m(1.0f, 0, 56, -1, 1, 0));
+        k93 k93Var = k93.h;
+        this.a = new ep0(0, this, k93Var, 320L, false);
+        this.b = new ep0(1, this, k93Var, 320L, true);
+        this.h = 1.0f;
     }
 
-    public final void a(fr frVar, String str, int i, boolean z) {
-        Drawable drawable;
-        Drawable drawable2;
-        TextView textView = new TextView(getContext());
-        textView.setText(str);
-        textView.setGravity(16);
-        textView.setTextSize(1, 15.0f);
-        textView.setPadding(cn.M(21.0f), 0, cn.M(21.0f), 0);
-        textView.setCompoundDrawablePadding(cn.M(6.0f));
-        textView.setTypeface(cn.o());
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (z) {
-            drawable2 = mutate;
-            drawable = null;
-        } else {
-            drawable = mutate;
-            drawable2 = null;
-        }
-        textView.setCompoundDrawablesWithIntrinsicBounds(drawable2, (Drawable) null, drawable, (Drawable) null);
-        frVar.b = textView;
-        frVar.c = mutate;
-        b(frVar);
-        ((by1) frVar.a).addView(textView, mgf.e(-2, -2, 17));
+    public static zx1 c(jo0 jo0Var, it1 it1Var, z6c z6cVar, Context context) {
+        int i = d7c.Fl;
+        int u0 = d7c.u0(i, z6cVar);
+        zx1 zx1Var = new zx1(context);
+        zx1Var.f = z6cVar;
+        zx1Var.setBlurredBackgroundDrawable(jo0Var.c(zx1Var, it1Var, false));
+        zx1Var.setIconColor(u0);
+        int M = cn.M(22.0f);
+        int q1 = d7c.q1(0.15f, u0);
+        int M2 = cn.M(6.0f);
+        k3a U = d7c.U(M, q1, M2, M2, M2, M2);
+        b8c K = f8c.K(0.15f, i);
+        zx1Var.setBackground(U);
+        f8c.j(zx1Var, U, null, K, z6cVar);
+        return zx1Var;
     }
 
-    public final void b(fr frVar) {
+    public static zx1 d(Context context, jo0 jo0Var, zn0 zn0Var, z6c z6cVar, int i, int i2) {
+        int i3 = d7c.Fl;
+        int u0 = d7c.u0(i3, z6cVar);
+        zx1 zx1Var = new zx1(context);
+        zx1Var.f = z6cVar;
+        zx1Var.setBlurredBackgroundDrawable(jo0Var.c(zx1Var, zn0Var, false));
+        zx1Var.f(i, i2);
+        zx1Var.setIconColor(u0);
+        int M = cn.M(22.0f);
+        int q1 = d7c.q1(0.15f, u0);
+        int M2 = cn.M(6.0f);
+        k3a U = d7c.U(M, q1, M2, M2, M2, M2);
+        b8c K = f8c.K(0.15f, i3);
+        zx1Var.setBackground(U);
+        f8c.j(zx1Var, U, null, K, z6cVar);
+        return zx1Var;
+    }
+
+    public final void a() {
         int i;
-        int i2;
-        h8c h8cVar = this.a;
-        boolean h1 = l8c.h1(h8cVar);
-        if (h1) {
-            i = l8c.A6;
-        } else {
-            i = l8c.Gl;
+        float f = 1.0f - this.a.e;
+        float V1 = cn.V1(f / 2.0f, f, this.b.e);
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            imageView.setAlpha(V1);
+            this.c.setScaleX(cn.V1(0.4f, 1.0f, f));
+            this.c.setScaleY(cn.V1(0.4f, 1.0f, f) * this.h);
+            ImageView imageView2 = this.c;
+            if (f > 0.0f) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            imageView2.setVisibility(i);
         }
-        int u0 = l8c.u0(i, h8cVar);
-        if (h1) {
-            i2 = l8c.A6;
-        } else {
-            i2 = l8c.Fl;
-        }
-        int u02 = l8c.u0(i2, h8cVar);
-        ((TextView) frVar.b).setTextColor(u0);
-        ((Drawable) frVar.c).setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.MULTIPLY));
     }
 
-    public final void c(fr frVar) {
+    public final void b() {
         int i;
-        float f = this.f * ((fp0) frVar.d).e;
-        float f2 = (1.0f - f) * (-cn.M(54.0f));
-        float interpolation = (1.0f - wp.a.getInterpolation(f)) * (getMeasuredWidth() / 2.0f);
-        if (frVar == this.b) {
-            interpolation *= -1.0f;
+        float f = this.a.e;
+        float V1 = cn.V1(f / 2.0f, f, this.b.e);
+        ImageView imageView = this.d;
+        if (imageView != null) {
+            imageView.setAlpha(V1);
+            this.d.setScaleX(cn.V1(0.4f, 1.0f, f));
+            this.d.setScaleY(cn.V1(0.4f, 1.0f, f));
+            if (f > 0.0f) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            if (this.d.getVisibility() != i) {
+                this.d.setVisibility(i);
+                this.e.c = -1L;
+            }
         }
-        ((by1) frVar.a).setTranslationX(interpolation);
-        ((by1) frVar.a).setTranslationY(f2);
-        ((by1) frVar.a).setAlpha(f);
-        by1 by1Var = (by1) frVar.a;
-        if (f > 0.0f) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        by1Var.setVisibility(i);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        boolean o;
-        h8c h8cVar = this.a;
-        if (h8cVar != null) {
-            o = h8cVar.a();
-        } else {
-            o = l8c.I.o();
-        }
-        Boolean bool = this.d;
-        if (bool == null || o != bool.booleanValue() || l8c.h1(h8cVar) != this.e) {
-            this.e = l8c.h1(h8cVar);
-            this.d = Boolean.valueOf(o);
-            b(this.b);
-            b(this.c);
-        }
         super.dispatchDraw(canvas);
     }
 
-    public View getForwardButton() {
-        return (by1) this.c.a;
+    @Override
+    public final void draw(Canvas canvas) {
+        this.r.draw(canvas);
+        super.draw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.a(z, z2);
+    }
+
+    public final void f(int i, int i2) {
+        if (this.c == null) {
+            if (i == 0) {
+                return;
+            }
+            ImageView imageView = new ImageView(getContext());
+            this.c = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            addView(this.c, eff.e(i2, i2, 17));
+            a();
+        }
+        this.c.setImageResource(i);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        c(this.c);
-        c(this.b);
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.r.setBounds(0, 0, i, i2);
     }
 
-    public void setForwardButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((by1) this.c.a).setOnClickListener(onClickListener);
+    public void setBlurredBackgroundDrawable(ho0 ho0Var) {
+        this.r = ho0Var;
+        ho0Var.r(cn.M(6.0f));
+        this.r.s(cn.M(22.0f));
     }
 
-    public void setReplyButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((by1) this.b.a).setOnClickListener(onClickListener);
+    @Override
+    public void setEnabled(boolean z) {
+        e(z, false);
     }
 
-    public void setTotalVisibilityFactor(float f) {
-        if (this.f != f) {
-            this.f = f;
-            c(this.c);
-            c(this.b);
+    public void setIcon(int i) {
+        f(i, 48);
+    }
+
+    public void setIconColor(int i) {
+        BlendMode blendMode;
+        ImageView imageView = this.c;
+        if (imageView == null) {
+            return;
         }
+        this.n = i;
+        if (Build.VERSION.SDK_INT >= 29) {
+            yx1.j();
+            blendMode = BlendMode.SRC_IN;
+            imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
+            return;
+        }
+        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+    }
+
+    public void setIconPadding(int i) {
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            imageView.setPadding(0, i, 0, 0);
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        ho0 ho0Var = this.r;
+        if (ho0Var != null) {
+            ho0Var.updateColors();
+            invalidate();
+        }
+        int u0 = d7c.u0(d7c.Fl, this.f);
+        if (this.c != null && u0 != this.n) {
+            setIconColor(u0);
+        }
+        int M = cn.M(22.0f);
+        int q1 = d7c.q1(0.15f, u0);
+        if (getBackground() instanceof RippleDrawable) {
+            d7c.G1(getBackground(), q1, true);
+            return;
+        }
+        int M2 = cn.M(6.0f);
+        setBackground(d7c.U(M, q1, M2, M2, M2, M2));
+    }
+
+    @Override
+    public final void w(int i, float f, float f2, gg4 gg4Var) {
+        if (i == 0) {
+            a();
+            b();
+        }
+        if (i == 1) {
+            a();
+            b();
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override
+    public final void u0(float f, int i) {
     }
 }

@@ -3,15 +3,15 @@ package defpackage;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 public final class c50 {
-    public final b16 a;
+    public final x06 a;
     public final ArrayList b = new ArrayList();
     public ByteBuffer[] c = new ByteBuffer[0];
     public d50 d;
     public d50 e;
     public boolean f;
 
-    public c50(b16 b16Var) {
-        this.a = b16Var;
+    public c50(x06 x06Var) {
+        this.a = x06Var;
         d50 d50Var = d50.e;
         this.d = d50Var;
         this.e = d50Var;
@@ -22,12 +22,12 @@ public final class c50 {
         if (!d50Var.equals(d50.e)) {
             int i = 0;
             while (true) {
-                b16 b16Var = this.a;
-                if (i < b16Var.size()) {
-                    h50 h50Var = (h50) b16Var.get(i);
+                x06 x06Var = this.a;
+                if (i < x06Var.size()) {
+                    h50 h50Var = (h50) x06Var.get(i);
                     d50 g = h50Var.g(d50Var);
                     if (h50Var.isActive()) {
-                        alf.q(!g.equals(d50.e));
+                        tjf.q(!g.equals(d50.e));
                         d50Var = g;
                     }
                     i++;
@@ -48,11 +48,11 @@ public final class c50 {
         this.f = false;
         int i = 0;
         while (true) {
-            b16 b16Var = this.a;
-            if (i >= b16Var.size()) {
+            x06 x06Var = this.a;
+            if (i >= x06Var.size()) {
                 break;
             }
-            h50 h50Var = (h50) b16Var.get(i);
+            h50 h50Var = (h50) x06Var.get(i);
             h50Var.e(f50Var);
             if (h50Var.isActive()) {
                 ?? obj = new Object();
@@ -102,13 +102,13 @@ public final class c50 {
         if (!(obj instanceof c50)) {
             return false;
         }
-        b16 b16Var = ((c50) obj).a;
-        b16 b16Var2 = this.a;
-        if (b16Var2.size() != b16Var.size()) {
+        x06 x06Var = ((c50) obj).a;
+        x06 x06Var2 = this.a;
+        if (x06Var2.size() != x06Var.size()) {
             return false;
         }
-        for (int i = 0; i < b16Var2.size(); i++) {
-            if (b16Var2.get(i) != b16Var.get(i)) {
+        for (int i = 0; i < x06Var2.size(); i++) {
+            if (x06Var2.get(i) != x06Var.get(i)) {
                 return false;
             }
         }
@@ -175,9 +175,9 @@ public final class c50 {
     public final void j() {
         int i = 0;
         while (true) {
-            b16 b16Var = this.a;
-            if (i < b16Var.size()) {
-                h50 h50Var = (h50) b16Var.get(i);
+            x06 x06Var = this.a;
+            if (i < x06Var.size()) {
+                h50 h50Var = (h50) x06Var.get(i);
                 h50Var.e(f50.d);
                 h50Var.reset();
                 i++;

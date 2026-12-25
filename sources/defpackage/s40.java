@@ -2,11 +2,11 @@ package defpackage;
 
 import android.app.Activity;
 import android.view.MotionEvent;
-public final class s40 extends dha {
+public final class s40 extends dga {
     public final a50 q0;
 
-    public s40(a50 a50Var, Activity activity, h8c h8cVar) {
-        super(h8cVar, activity, false);
+    public s40(a50 a50Var, Activity activity, z6c z6cVar) {
+        super(z6cVar, activity, false);
         this.q0 = a50Var;
     }
 

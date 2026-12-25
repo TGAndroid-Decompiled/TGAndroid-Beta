@@ -1,12 +1,13 @@
 package defpackage;
+public final class a97 {
+    public final g97 a;
+    public final z87 b;
+    public y87 c = y87.c;
+    public int d;
+    public long e;
 
-import android.widget.TextView;
-public final class a97 extends y87 {
-    public final int A;
-    public final e97 B;
-    public final TextView z;
-
-    public a97(defpackage.e97 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a97.<init>(e97, android.view.View):void");
+    public a97(g97 g97Var, z87 z87Var) {
+        this.a = g97Var;
+        this.b = z87Var;
     }
 }

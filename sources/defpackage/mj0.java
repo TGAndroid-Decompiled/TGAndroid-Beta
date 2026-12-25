@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class mj0 implements h07 {
+public abstract class mj0 implements sz6 {
     public final long a;
     public final long b;
     public long c;
@@ -15,7 +15,7 @@ public abstract class mj0 implements h07 {
         if (j >= this.a && j <= this.b) {
             return;
         }
-        ff5.o();
+        bf5.n();
     }
 
     @Override

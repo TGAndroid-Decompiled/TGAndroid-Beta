@@ -1,20 +1,15 @@
 package defpackage;
+public final class n76 extends u2 {
+    public static final n76 e = new n76(new Object[0]);
+    public final Object[] d;
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-public final class n76 extends dw4 {
-    public final AbstractCollection a;
-    public final q09 b;
-
-    public n76(AbstractCollection abstractCollection, q09 q09Var) {
-        this.a = abstractCollection;
-        this.b = q09Var;
+    public n76(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
     @Override
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        return new o76(it, this.b);
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

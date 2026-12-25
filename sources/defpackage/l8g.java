@@ -1,210 +1,94 @@
 package defpackage;
+public abstract class l8g {
+    public static final rud a;
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-public final class l8g extends x5g implements RandomAccess, n7g, b9g {
-    public static final l8g d = new l8g(new long[0], 0, false);
-    public long[] b;
-    public int c;
-
-    public l8g(long[] jArr, int i, boolean z) {
-        super(z);
-        this.b = jArr;
-        this.c = i;
+    static {
+        if (j8g.e && j8g.d) {
+            int i = q4g.a;
+        }
+        a = new rud((byte) 5);
     }
 
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        long longValue = ((Long) obj).longValue();
-        c();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            long[] jArr = this.b;
-            if (i2 < jArr.length) {
-                System.arraycopy(jArr, i, jArr, i3, i2 - i);
+    public static int a(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4 = i2 - i;
+        int i5 = bArr[i - 1];
+        if (i4 != 0) {
+            if (i4 != 1) {
+                if (i4 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
+                        i3 = i7 << 16;
+                        i5 ^= i6 << 8;
+                    } else {
+                        return -1;
+                    }
+                } else {
+                    bf5.i();
+                    return 0;
+                }
             } else {
-                long[] jArr2 = new long[yz6.z(i2, 3, 2, 1)];
-                System.arraycopy(jArr, 0, jArr2, 0, i);
-                System.arraycopy(this.b, i, jArr2, i3, this.c - i);
-                this.b = jArr2;
+                int i8 = bArr[i];
+                if (i5 <= -12 && i8 <= -65) {
+                    i3 = i8 << 8;
+                } else {
+                    return -1;
+                }
             }
-            this.b[i] = longValue;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
-        }
-        hv3.e(y50.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        c();
-        Charset charset = q7g.a;
-        collection.getClass();
-        if (!(collection instanceof l8g)) {
-            return super.addAll(collection);
-        }
-        l8g l8gVar = (l8g) collection;
-        int i = l8gVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (Integer.MAX_VALUE - i2 >= i) {
-            int i3 = i2 + i;
-            long[] jArr = this.b;
-            if (i3 > jArr.length) {
-                jArr = Arrays.copyOf(jArr, i3);
-                this.b = jArr;
-            }
-            System.arraycopy(l8gVar.b, 0, jArr, this.c, l8gVar.c);
-            this.c = i3;
-            ((AbstractList) this).modCount++;
-            return true;
-        }
-        throw new OutOfMemoryError();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof l8g)) {
-            return super.equals(obj);
-        }
-        l8g l8gVar = (l8g) obj;
-        if (this.c != l8gVar.c) {
-            return false;
-        }
-        long[] jArr = l8gVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != jArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void g(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        hv3.e(y50.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object get(int i) {
-        g(i);
-        return Long.valueOf(this.b[i]);
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            long j = this.b[i2];
-            Charset charset = q7g.a;
-            i = (i * 31) + ((int) (j ^ (j >>> 32)));
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Long)) {
+            return i5 ^ i3;
+        } else if (i5 <= -12) {
+            return i5;
+        } else {
             return -1;
         }
-        long longValue = ((Long) obj).longValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == longValue) {
-                return i2;
+    }
+
+    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l8g.b(java.lang.String, byte[], int, int):int");
+    }
+
+    public static int c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (charAt2 >= 55296 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new k8g(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
             }
         }
-        return -1;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        c();
-        g(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(jArr, i + 1, jArr, i, (i2 - i) - 1);
+        if (i2 >= length) {
+            return i2;
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Long.valueOf(j);
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        c();
-        if (i2 >= i) {
-            long[] jArr = this.b;
-            System.arraycopy(jArr, i2, jArr, i, this.c - i2);
-            this.c -= i2 - i;
-            ((AbstractList) this).modCount++;
-            return;
-        }
-        hv3.e("toIndex < fromIndex");
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        long longValue = ((Long) obj).longValue();
-        c();
-        g(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        jArr[i] = longValue;
-        return Long.valueOf(j);
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final p7g zzg(int i) {
-        if (i >= this.c) {
-            return new l8g(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        qf8.d();
-        return null;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        long longValue = ((Long) obj).longValue();
-        c();
-        int i = this.c;
-        long[] jArr = this.b;
-        if (i == jArr.length) {
-            long[] jArr2 = new long[yz6.z(i, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            this.b = jArr2;
-            jArr = jArr2;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        jArr[i2] = longValue;
-        return true;
+        pod.i(i2 + 4294967296L);
+        return 0;
     }
 }

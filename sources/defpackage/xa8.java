@@ -1,78 +1,38 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaMetadataRetriever;
-import java.io.File;
-public final class xa8 extends y20 {
-    public final MediaMetadataRetriever r;
-    public final boolean s;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class xa8 extends View {
+    public int a;
+    public float b;
+    public final ya8 c;
 
-    public xa8(File file) {
-        long j;
-        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-        this.r = mediaMetadataRetriever;
-        try {
-            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
-            this.a = "OTHER";
-            try {
-                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
-            } catch (Exception unused) {
-                j = 0;
-            }
-            this.b = j;
-            this.c = c(7);
-            this.d = c(2);
-            this.e = c(13);
-            this.f = c(1);
-            this.g = b(8);
-            this.h = c(6);
-            this.j = b(0);
-            b(10);
-            this.k = b(14);
-            this.m = c(4);
-            byte[] embeddedPicture = this.r.getEmbeddedPicture();
-            if (embeddedPicture != null) {
-                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
-            }
-            Bitmap bitmap = this.o;
-            if (bitmap != null) {
-                float max = Math.max(bitmap.getWidth(), this.o.getHeight()) / 120.0f;
-                int i = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
-                Bitmap bitmap2 = this.o;
-                if (i > 0) {
-                    this.p = Bitmap.createScaledBitmap(bitmap2, (int) (bitmap2.getWidth() / max), (int) (this.o.getHeight() / max), true);
-                } else {
-                    this.p = bitmap2;
-                }
-            }
-        } catch (Exception e) {
-            this.s = true;
-            tk4.g(e, true);
-        }
-        try {
-            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
-            if (mediaMetadataRetriever2 != null) {
-                yz6.s(mediaMetadataRetriever2);
-            }
-        } catch (Exception e2) {
-            tk4.g(e2, true);
-        }
+    public xa8(ya8 ya8Var, Context context) {
+        super(context);
+        this.c = ya8Var;
+        setPadding(cn.M(4.0f), cn.M(4.0f), cn.M(4.0f), cn.M(4.0f));
+        setLayoutParams(new ho9(-2, 0));
     }
 
-    public final short b(int i) {
-        try {
-            return Short.parseShort(this.r.extractMetadata(i));
-        } catch (Exception unused) {
-            return (short) 0;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        ya8 ya8Var = this.c;
+        Paint paint = ya8Var.j3;
+        ya8Var.i3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + cn.M(3.0f)) * this.b;
         }
-    }
-
-    public final String c(int i) {
-        try {
-            return this.r.extractMetadata(i);
-        } catch (Exception unused) {
-            return null;
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        ya8.J1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(255);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - cn.M(2.0f), paint);
         }
     }
 }

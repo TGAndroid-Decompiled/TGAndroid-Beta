@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class da extends c4 {
-    public static final Parcelable.Creator<da> CREATOR = new d2e((byte) 19);
+    public static final Parcelable.Creator<da> CREATOR = new u0e((byte) 19);
     public final long a;
     public final String b;
     public final long c;
@@ -32,7 +32,7 @@ public final class da extends c4 {
         try {
             jSONObject.put("id", this.b);
             long j = this.a;
-            Pattern pattern = vg1.a;
+            Pattern pattern = tg1.a;
             jSONObject.put("position", j / 1000.0d);
             jSONObject.put("isWatched", this.d);
             jSONObject.put("isEmbedded", this.f);
@@ -59,7 +59,7 @@ public final class da extends c4 {
             return false;
         }
         da daVar = (da) obj;
-        if (vg1.d(this.b, daVar.b) && this.a == daVar.a && this.c == daVar.c && this.d == daVar.d && Arrays.equals(this.e, daVar.e) && this.f == daVar.f && this.h == daVar.h) {
+        if (tg1.d(this.b, daVar.b) && this.a == daVar.a && this.c == daVar.c && this.d == daVar.d && Arrays.equals(this.e, daVar.e) && this.f == daVar.f && this.h == daVar.h) {
             return true;
         }
         return false;
@@ -71,19 +71,19 @@ public final class da extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 8);
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        umf.l(parcel, 3, this.b);
-        umf.q(parcel, 4, 8);
+        nlf.l(parcel, 3, this.b);
+        nlf.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        umf.q(parcel, 5, 4);
+        nlf.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        umf.m(parcel, 6, this.e);
-        umf.q(parcel, 7, 4);
+        nlf.m(parcel, 6, this.e);
+        nlf.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        umf.q(parcel, 8, 4);
+        nlf.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        umf.s(parcel, r);
+        nlf.s(parcel, r);
     }
 }

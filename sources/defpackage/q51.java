@@ -2,54 +2,42 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Typeface;
-import android.view.View;
-import android.widget.ImageView;
+import android.text.method.LinkMovementMethod;
 import android.widget.LinearLayout;
-public final class q51 extends r41 {
-    public final yj9 a;
-    public final kp b;
-    public final kp c;
+import android.widget.TextView;
+public class q51 extends p41 {
+    public final yg0 a;
+    public final TextView b;
+    public final TextView c;
 
-    public q51(Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        int i = l8c.qj;
+    public q51(Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        int i = d7c.qj;
         getThemedColor(i);
-        setBackground(getThemedColor(l8c.oj));
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, mgf.h(56.0f, 48.0f, 8388627));
-        getThemedColor(i);
-        getThemedColor(l8c.pj);
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        addView(yg0Var, eff.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, mgf.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        kp kpVar = new kp(context, true, true, true);
-        this.b = kpVar;
-        kpVar.setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
-        n9c.U(kpVar, i, h8cVar);
-        kpVar.setTextSize(cn.M(14.0f));
-        kpVar.setTypeface(cn.o());
-        kpVar.setEllipsizeByGradient(true);
-        linearLayout.addView(kpVar, mgf.o(-1, 20));
-        kp kpVar2 = new kp(context, true, true, true);
-        this.c = kpVar2;
-        kpVar2.setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
-        n9c.U(kpVar2, i, h8cVar);
-        kpVar2.setTypeface(Typeface.SANS_SERIF);
-        kpVar2.setTextSize(cn.M(13.0f));
-        kpVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(kpVar2, mgf.o(-1, 18));
+        addView(linearLayout, eff.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setSingleLine();
+        pl4.w(textView, i, z6cVar, 1, 14.0f);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setMaxLines(2);
+        f8c.X(textView2, i, z6cVar);
+        f8c.G(textView2, d7c.pj, z6cVar);
+        textView2.setMovementMethod(new LinkMovementMethod());
+        textView2.setTypeface(Typeface.SANS_SERIF);
+        textView2.setTextSize(1, 13.0f);
+        linearLayout.addView(textView2);
     }
 
     @Override
     public CharSequence getAccessibilityText() {
         return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
-    }
-
-    @Override
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
     }
 }

@@ -1,71 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class o19 extends kp {
-    public final byte s;
-    public final q19 w;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class o19 implements Runnable {
+    public final byte a;
+    public final PremiumPreviewFragment b;
 
-    public o19(q19 q19Var, Context context, byte b) {
-        super(context, true, true, true);
-        this.s = b;
-        this.w = q19Var;
+    public o19(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+        this.a = b;
+        this.b = premiumPreviewFragment;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        q19 q19Var = this.w;
+    public final void run() {
+        byte b = this.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.b;
         switch (b) {
             case 0:
-                if (q19Var.U > 0.0f) {
-                    if (q19Var.T == null) {
-                        q19Var.T = new tm2(q19Var.n.getTextColor());
-                    }
-                    int M = (int) ((1.0f - q19Var.U) * cn.M(24.0f));
-                    q19Var.T.setBounds(0, M, getWidth(), getHeight() + M);
-                    q19Var.T.setAlpha((int) (q19Var.U * 255.0f));
-                    q19Var.T.draw(canvas);
-                    invalidate();
-                }
-                float f = q19Var.U;
-                if (f < 1.0f) {
-                    if (f != 0.0f) {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (q19Var.U * cn.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (q19Var.U * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        return;
-                    }
-                    super.onDraw(canvas);
-                    return;
-                }
+                premiumPreviewFragment.a.postOnAnimation(new o19(premiumPreviewFragment, (byte) 2));
+                return;
+            case 1:
+                premiumPreviewFragment.getMediaDataController().V0(false);
                 return;
             default:
-                if (q19Var.U > 0.0f) {
-                    if (q19Var.T == null) {
-                        q19Var.T = new tm2(q19Var.n.getTextColor());
-                    }
-                    int M2 = (int) ((1.0f - q19Var.U) * cn.M(24.0f));
-                    q19Var.T.setBounds(0, M2, getWidth(), getHeight() + M2);
-                    q19Var.T.setAlpha((int) (q19Var.U * 255.0f));
-                    q19Var.T.draw(canvas);
-                    invalidate();
-                }
-                float f2 = q19Var.U;
-                if (f2 < 1.0f) {
-                    if (f2 != 0.0f) {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (q19Var.U * cn.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (q19Var.U * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        return;
-                    }
-                    super.onDraw(canvas);
-                    return;
-                }
+                premiumPreviewFragment.v0();
                 return;
         }
     }

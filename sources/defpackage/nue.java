@@ -1,64 +1,18 @@
 package defpackage;
-public final class nue extends bgf {
-    private static final nue zzi;
-    private static volatile qof zzj;
-    private int zzc;
-    private ute zzd;
-    private iue zze;
-    private eue zzf;
-    private int zzg;
-    private boolean zzh;
-
-    static {
-        ?? bgfVar = new bgf();
-        zzi = bgfVar;
-        bgf.g(nue.class, bgfVar);
-    }
-
-    public static mue k() {
-        return (mue) ((xff) zzi.d(5));
-    }
+public final class nue implements k68 {
+    public static final nue a = new Object();
+    public static final hj4 b = new hj4("errorCode", y50.o(u9e.h(o9e.class, new j7e(1))));
+    public static final hj4 c = new hj4("isColdCall", y50.o(u9e.h(o9e.class, new j7e(2))));
+    public static final hj4 d = new hj4("imageInfo", y50.o(u9e.h(o9e.class, new j7e(3))));
+    public static final hj4 e = new hj4("subjectSegmenterOptions", y50.o(u9e.h(o9e.class, new j7e(4))));
 
     @Override
-    public final Object d(int i) {
-        qof qofVar;
-        switch (bve.a[i - 1]) {
-            case 1:
-                return new bgf();
-            case 2:
-                return new xff(zzi);
-            case 3:
-                return new fpf(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
-            case 4:
-                return zzi;
-            case 5:
-                qof qofVar2 = zzj;
-                if (qofVar2 == null) {
-                    synchronized (nue.class) {
-                        qof qofVar3 = zzj;
-                        qofVar = qofVar3;
-                        if (qofVar3 == null) {
-                            ?? obj = new Object();
-                            zzj = obj;
-                            qofVar = obj;
-                        }
-                    }
-                    return qofVar;
-                }
-                return qofVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                uod.b();
-                break;
-        }
-        return null;
-    }
-
-    public final void j(eue eueVar) {
-        this.zzf = eueVar;
-        this.zzc |= 4;
+    public final void a(Object obj, Object obj2) {
+        qje qjeVar = (qje) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, qjeVar.a);
+        l68Var.a(c, qjeVar.b);
+        l68Var.a(d, null);
+        l68Var.a(e, qjeVar.c);
     }
 }

@@ -1,204 +1,135 @@
 package defpackage;
 
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class tg7 extends aw2 {
-    public static final s67 s;
-    public final nj0[] k;
-    public final ArrayList l;
-    public final wcc[] m;
-    public final ArrayList n;
-    public final ho2 o;
-    public int p;
-    public long[][] q;
-    public np2 r;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+public final class tg7 extends FrameLayout {
+    public final Matrix a;
+    public final float[] b;
+    private final Path c;
+    public final pc8 d;
 
-    static {
-        f67 f67Var = new f67();
-        f67Var.b = "MergingMediaSource";
-        s = f67Var.a();
-    }
-
-    public tg7(nj0... nj0VarArr) {
-        ho2 ho2Var = new ho2((byte) 18);
-        this.k = nj0VarArr;
-        this.o = ho2Var;
-        this.n = new ArrayList(Arrays.asList(nj0VarArr));
-        this.p = -1;
-        this.l = new ArrayList(nj0VarArr.length);
-        for (int i = 0; i < nj0VarArr.length; i++) {
-            this.l.add(new ArrayList());
-        }
-        this.m = new wcc[nj0VarArr.length];
-        this.q = new long[0];
-        ime.b(8, "expectedKeys");
-        ime.b(2, "expectedValuesPerKey");
-        eu2 c = eu2.c(8);
-        ?? obj = new Object();
-        ime.b(2, "expectedValuesPerKey");
-        new z2(c).h = obj;
+    public tg7(pc8 pc8Var, Context context) {
+        super(context);
+        this.d = pc8Var;
+        this.a = new Matrix();
+        this.b = new float[8];
+        this.c = new Path();
     }
 
     @Override
-    public final boolean a(s67 s67Var) {
-        nj0[] nj0VarArr = this.k;
-        if (nj0VarArr.length <= 0 || !nj0VarArr[0].a(s67Var)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final j77 c(fd7 fd7Var, b73 b73Var, long j) {
-        nj0[] nj0VarArr = this.k;
-        int length = nj0VarArr.length;
-        j77[] j77VarArr = new j77[length];
-        wcc[] wccVarArr = this.m;
-        int b = wccVarArr[0].b(fd7Var.a);
-        for (int i = 0; i < length; i++) {
-            fd7 a = fd7Var.a(wccVarArr[i].l(b));
-            j77VarArr[i] = nj0VarArr[i].c(a, b73Var, j - this.q[b][i]);
-            ((List) this.l.get(i)).add(new sg7(a, j77VarArr[i]));
-        }
-        return new rg7(this.o, this.q[b], j77VarArr);
-    }
-
-    @Override
-    public final s67 i() {
-        nj0[] nj0VarArr = this.k;
-        if (nj0VarArr.length > 0) {
-            return nj0VarArr[0].i();
-        }
-        return s;
-    }
-
-    @Override
-    public final void k() {
-        np2 np2Var = this.r;
-        if (np2Var == null) {
-            super.k();
-            return;
-        }
-        throw np2Var;
-    }
-
-    @Override
-    public final void m(snc sncVar) {
-        this.j = ayc.r(null);
-        int i = 0;
-        while (true) {
-            nj0[] nj0VarArr = this.k;
-            if (i < nj0VarArr.length) {
-                y(Integer.valueOf(i), nj0VarArr[i]);
-                i++;
-            } else {
-                return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        dg2 cell;
+        ImageReceiver photoImage;
+        pc8 pc8Var = this.d;
+        ug7 ug7Var = pc8Var.w0;
+        if (view == pc8Var.B0) {
+            cell = pc8Var.getCell();
+            int i = 0;
+            if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
+                return false;
             }
-        }
-    }
-
-    @Override
-    public final void o(j77 j77Var) {
-        j77 j77Var2;
-        j77 j77Var3;
-        rg7 rg7Var = (rg7) j77Var;
-        int i = 0;
-        while (true) {
-            nj0[] nj0VarArr = this.k;
-            if (i < nj0VarArr.length) {
-                List list = (List) this.l.get(i);
-                boolean[] zArr = rg7Var.b;
-                j77[] j77VarArr = rg7Var.a;
-                if (zArr[i]) {
-                    j77Var2 = ((mcc) j77VarArr[i]).a;
+            Matrix matrix = this.a;
+            matrix.reset();
+            float max = Math.max(photoImage.Q0 / pc8Var.D0, photoImage.R0 / pc8Var.E0);
+            matrix.postScale((pc8Var.D0 / pc8Var.B0.getWidth()) * max, (pc8Var.E0 / pc8Var.B0.getHeight()) * max);
+            matrix.postTranslate((photoImage.q() + (cell.getX() + ug7Var.getX())) - ((pc8Var.D0 * max) / 2.0f), (photoImage.r() + (cell.getY() + ug7Var.getY())) - ((pc8Var.E0 * max) / 2.0f));
+            pc8Var.B0.setTransform(matrix);
+            canvas.save();
+            this.c.rewind();
+            cn.P.set(cell.getX() + ug7Var.getX() + photoImage.O0, cell.getY() + ug7Var.getY() + photoImage.P0, photoImage.v() + cell.getX() + ug7Var.getX(), photoImage.w() + cell.getY() + ug7Var.getY());
+            while (true) {
+                int[] iArr = photoImage.a1;
+                int length = iArr.length;
+                float[] fArr = this.b;
+                if (i < length) {
+                    int i2 = i << 1;
+                    float f = iArr[i];
+                    fArr[i2] = f;
+                    fArr[i2 + 1] = f;
+                    i++;
                 } else {
-                    j77Var2 = j77VarArr[i];
+                    this.c.addRoundRect(cn.P, fArr, Path.Direction.CW);
+                    canvas.clipPath(this.c);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
                 }
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= list.size()) {
-                        break;
-                    } else if (((sg7) list.get(i2)).b.equals(j77Var2)) {
-                        list.remove(i2);
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                nj0 nj0Var = nj0VarArr[i];
-                if (rg7Var.b[i]) {
-                    j77Var3 = ((mcc) j77VarArr[i]).a;
-                } else {
-                    j77Var3 = j77VarArr[i];
-                }
-                nj0Var.o(j77Var3);
-                i++;
+            }
+        } else {
+            return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        pc8 pc8Var = this.d;
+        ug7 ug7Var = pc8Var.w0;
+        int measuredWidth = ug7Var.getMeasuredWidth();
+        for (int i5 = 0; i5 < ug7Var.getChildCount(); i5++) {
+            View childAt = ug7Var.getChildAt(i5);
+            int left = childAt.getLeft();
+            childAt.getRight();
+            if (childAt instanceof dg2) {
+                dg2 dg2Var = (dg2) childAt;
+                left = childAt.getLeft() + dg2Var.getBoundsLeft();
+                childAt.getLeft();
+                dg2Var.getBoundsRight();
+            } else if (childAt instanceof do1) {
+                do1 do1Var = (do1) childAt;
+                left = childAt.getLeft() + do1Var.getBoundsLeft();
+                childAt.getLeft();
+                do1Var.getBoundsRight();
+            }
+            measuredWidth = Math.min(left, measuredWidth);
+        }
+        ug7Var.layout(-measuredWidth, 0, ug7Var.getMeasuredWidth() - measuredWidth, ug7Var.getMeasuredHeight());
+        TextureView textureView = pc8Var.B0;
+        if (textureView != null) {
+            textureView.layout(0, 0, getMeasuredWidth(), ug7Var.getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int left;
+        int boundsRight;
+        pc8 pc8Var = this.d;
+        ug7 ug7Var = pc8Var.w0;
+        ug7Var.measure(i, 0);
+        TextureView textureView = pc8Var.B0;
+        if (textureView != null) {
+            textureView.measure(View.MeasureSpec.makeMeasureSpec(ug7Var.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(ug7Var.getMeasuredHeight(), 1073741824));
+        }
+        int measuredWidth = ug7Var.getMeasuredWidth();
+        int i3 = 0;
+        for (int i4 = 0; i4 < ug7Var.getChildCount(); i4++) {
+            View childAt = ug7Var.getChildAt(i4);
+            int left2 = childAt.getLeft();
+            int right = childAt.getRight();
+            if (childAt instanceof dg2) {
+                dg2 dg2Var = (dg2) childAt;
+                left2 = childAt.getLeft() + dg2Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = dg2Var.getBoundsRight();
+            } else if (childAt instanceof do1) {
+                do1 do1Var = (do1) childAt;
+                left2 = childAt.getLeft() + do1Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = do1Var.getBoundsRight();
             } else {
-                return;
+                measuredWidth = Math.min(left2, measuredWidth);
+                i3 = Math.max(right, i3);
             }
+            right = boundsRight + left;
+            measuredWidth = Math.min(left2, measuredWidth);
+            i3 = Math.max(right, i3);
         }
-    }
-
-    @Override
-    public final void q() {
-        super.q();
-        Arrays.fill(this.m, (Object) null);
-        this.p = -1;
-        this.r = null;
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        Collections.addAll(arrayList, this.k);
-    }
-
-    @Override
-    public final void t(s67 s67Var) {
-        this.k[0].t(s67Var);
-    }
-
-    @Override
-    public final fd7 u(Integer num, fd7 fd7Var) {
-        int intValue = num.intValue();
-        ArrayList arrayList = this.l;
-        List list = (List) arrayList.get(intValue);
-        for (int i = 0; i < list.size(); i++) {
-            if (((sg7) list.get(i)).a.equals(fd7Var)) {
-                return ((sg7) ((List) arrayList.get(0)).get(i)).a;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final void x(Integer num, nj0 nj0Var, wcc wccVar) {
-        int i;
-        if (this.r == null) {
-            if (this.p == -1) {
-                i = wccVar.h();
-                this.p = i;
-            } else {
-                int h = wccVar.h();
-                int i2 = this.p;
-                if (h != i2) {
-                    this.r = new IOException();
-                    return;
-                }
-                i = i2;
-            }
-            int length = this.q.length;
-            wcc[] wccVarArr = this.m;
-            if (length == 0) {
-                this.q = (long[][]) Array.newInstance(Long.TYPE, i, wccVarArr.length);
-            }
-            ArrayList arrayList = this.n;
-            arrayList.remove(nj0Var);
-            wccVarArr[num.intValue()] = wccVar;
-            if (arrayList.isEmpty()) {
-                n(wccVarArr[0]);
-            }
-        }
+        setMeasuredDimension(i3 - measuredWidth, ug7Var.getMeasuredHeight());
     }
 }

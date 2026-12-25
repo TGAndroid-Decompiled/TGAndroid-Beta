@@ -1,12 +1,12 @@
 package defpackage;
 public interface mz {
-    void a(xe4 xe4Var);
+    void a(ve4 ve4Var);
 
     void c(int i);
 
-    uaa d(ix4 ix4Var);
+    u9a d(gx4 gx4Var);
 
     void f(long j);
 
-    boolean g(int i, ix4 ix4Var);
+    boolean g(int i, gx4 gx4Var);
 }

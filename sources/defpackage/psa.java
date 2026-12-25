@@ -1,63 +1,30 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class psa {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_resetAuthorization;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.SessionsActivity;
+public final class psa extends UndoView {
+    public final SessionsActivity n0;
 
-    static {
-        String str = ayc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public psa(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.n0 = sessionsActivity;
     }
 
-    public psa(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    @Override
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            TLMethod_account_resetAuthorization tLMethod_account_resetAuthorization = new TLMethod_account_resetAuthorization();
+            tLMethod_account_resetAuthorization.hash = tL_authorization.hash;
+            i2 = ((e) this.n0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_resetAuthorization, new ao7(this, tL_authorization, (byte) 23));
         }
-        alf.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof psa)) {
-            return false;
-        }
-        psa psaVar = (psa) obj;
-        if (this.a == psaVar.a && Objects.equals(this.b, psaVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public psa(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+        super.d(i, z);
     }
 }

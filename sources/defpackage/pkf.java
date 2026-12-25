@@ -1,3 +1,4 @@
 package defpackage;
-public final class pkf extends yrd implements gaf {
+public abstract class pkf {
+    public static final int a = 56;
 }

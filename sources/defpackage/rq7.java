@@ -1,21 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class rq7 extends gtc {
-    public static final int b = 0;
+import java.util.concurrent.CountDownLatch;
+public final class rq7 implements Runnable {
+    public final byte a;
+    public final qs7 b;
+    public final long c;
+    public final boolean[] d;
+    public final CountDownLatch e;
 
-    static {
-        gtc.h(new gtc());
+    public rq7(qs7 qs7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = qs7Var;
+        this.c = j;
+        this.d = zArr;
+        this.e = countDownLatch;
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((sq7) view).a((hpb) htcVar.H);
-    }
-
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new sq7(context, h8cVar);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rq7.run():void");
     }
 }

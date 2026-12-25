@@ -1,12 +1,17 @@
 package defpackage;
+public final class uje implements k68 {
+    public static final uje a = new Object();
 
-import java.util.List;
-public abstract class uje {
-    public static String a(String str) {
-        if (str != null) {
-            return e6b.h(new e6b(str, (List) null));
+    static {
+        bxb.w(bxb.o(syd.class, new rxd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        wo6.j("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

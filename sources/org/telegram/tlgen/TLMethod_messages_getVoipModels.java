@@ -10,7 +10,7 @@ public class TLMethod_messages_getVoipModels extends TLMethod<Vector<TLRPC.TL_vo
 
     @Override
     public Vector<TLRPC.TL_voipModel> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 8));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 8));
     }
 
     @Override

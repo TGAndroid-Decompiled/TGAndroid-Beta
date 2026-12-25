@@ -1,61 +1,93 @@
 package defpackage;
-public final class rjf extends sue {
-    private static final rjf zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
 
-    static {
-        ?? sueVar = new sue();
-        zzb = sueVar;
-        sue.k(rjf.class, sueVar);
-    }
-
-    public static void n(rjf rjfVar, boolean z) {
-        rjfVar.zzd |= 8;
-        rjfVar.zzh = z;
-    }
-
-    public static void o(rjf rjfVar) {
-        rjfVar.zzd |= 16;
-        rjfVar.zzi = 0;
-    }
-
-    public static void p(rjf rjfVar, long j) {
-        rjfVar.zzd |= 4;
-        rjfVar.zzg = j;
-    }
-
-    public static void q(rjf rjfVar) {
-        rjfVar.zzd |= 2;
-        rjfVar.zzf = true;
-    }
-
-    public static jjf r() {
-        return (jjf) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new use(zzb);
-                }
-                return new sue();
-            }
-            return new j3f(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+public abstract class rjf {
+    public static void a(String str, boolean z) {
+        if (z) {
+            return;
         }
-        return (byte) 1;
+        to6.k(str);
+    }
+
+    public static void b(boolean z) {
+        if (z) {
+            return;
+        }
+        qe8.d();
+    }
+
+    public static void c(boolean z, String str, Object... objArr) {
+        if (z) {
+            return;
+        }
+        throw new IllegalArgumentException(String.format(str, objArr));
+    }
+
+    public static void d(Handler handler) {
+        String str;
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != handler.getLooper()) {
+            if (myLooper != null) {
+                str = myLooper.getThread().getName();
+            } else {
+                str = "null current looper";
+            }
+            String name = handler.getLooper().getThread().getName();
+            int length = String.valueOf(name).length();
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + length + 35 + 1);
+            jz6.w(sb, "Must be called on ", name, " thread, but got ", str);
+            qac.i(sb, ".");
+        }
+    }
+
+    public static void e(String str) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            return;
+        }
+        qac.g(str);
+    }
+
+    public static void f(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            return;
+        }
+        to6.k("Given String is empty or null");
+    }
+
+    public static void g(String str, String str2) {
+        if (!TextUtils.isEmpty(str)) {
+            return;
+        }
+        to6.k(str2);
+    }
+
+    public static void h(Object obj) {
+        if (obj != null) {
+            return;
+        }
+        pod.j("null reference");
+    }
+
+    public static void i(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        pod.j(str);
+    }
+
+    public static void j(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        qac.g(str);
+    }
+
+    public static void k(boolean z) {
+        if (z) {
+            return;
+        }
+        qac.e();
     }
 }

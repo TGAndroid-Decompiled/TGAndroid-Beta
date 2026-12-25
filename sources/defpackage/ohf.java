@@ -1,16 +1,24 @@
 package defpackage;
-public abstract class ohf {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+public enum ohf implements hbe {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
+
+    ohf(int i) {
+        this.a = i;
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
-        }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

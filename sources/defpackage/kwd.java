@@ -1,25 +1,24 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class kwd implements mv2, l7g {
-    public final byte a;
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kwd extends c4 {
+    public static final Parcelable.Creator<kwd> CREATOR = new q7e((byte) 4);
+    public final PointF[] a;
+    public final int b;
 
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
+    public kwd(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
     @Override
-    public final Object w(rq2 rq2Var) {
-        switch (this.a) {
-            case 0:
-                return new Object();
-            default:
-                fn2 fn2Var = (fn2) rq2Var.a(fn2.class);
-                return new ho2((byte) 0);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.o(parcel, 2, this.a, i);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        nlf.s(parcel, r);
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
-public final class kba extends lba {
-    public long d;
+public final class kba {
+    public final byte a;
 }

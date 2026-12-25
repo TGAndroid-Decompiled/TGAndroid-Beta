@@ -1,23 +1,16 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.accounts.Account;
+import java.util.HashMap;
+import java.util.HashSet;
 public final class vc5 {
-    public final byte a;
-    public final wga b;
-
-    public vc5(wga wgaVar, byte b) {
-        this.a = b;
-        this.b = wgaVar;
-    }
-
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        wga wgaVar = this.b;
-        switch (b) {
-            case 0:
-                return wgaVar.c(motionEvent);
-            default:
-                return wgaVar.d(motionEvent);
-        }
-    }
+    public HashSet a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public Account f;
+    public String g;
+    public HashMap h;
+    public String i;
 }

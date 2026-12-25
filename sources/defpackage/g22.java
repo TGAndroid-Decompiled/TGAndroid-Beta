@@ -1,491 +1,162 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public abstract class g22 extends View implements f76 {
-    public ValueAnimator A0;
-    public final RectF B0;
-    public final jp H;
-    public final io I;
-    public final Paint J;
-    public boolean K;
-    public boolean L;
-    public Drawable M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public final Paint R;
-    public float S;
-    public float T;
-    public final pr2[] U;
-    public final io V;
-    public final v71 W;
-    public boolean a;
-    public boolean a0;
-    public final io b;
-    public final mg4 b0;
-    public final h8c c;
-    public boolean c0;
-    public int d;
-    public float d0;
-    public Drawable e;
-    public final io e0;
-    public Drawable f;
-    public final io f0;
-    private final Path g0;
-    public Drawable h;
-    public final Paint h0;
-    public final jp i0;
-    public float j0;
-    public qd k0;
-    public final RectF l0;
-    public ChatActivityEnterView m0;
-    public final pn n;
-    public float n0;
-    public float o0;
-    public float p0;
-    public int q0;
-    public float r;
-    public int r0;
-    public float s;
-    public boolean s0;
-    public final io t0;
-    public Drawable u0;
-    public io0 v0;
-    public long w;
-    public boolean w0;
-    public int x;
-    public int x0;
-    public boolean y;
-    public int y0;
-    public int z0;
+import org.telegram.messenger.Utilities;
+public final class g22 extends ss5 {
+    public final RectF o1;
+    private final Path p1;
+    private final Path q1;
+    public float r1;
+    public float s1;
+    public float t1;
+    public float u1;
+    public int v1;
+    public float w1;
+    public final Paint x1;
 
-    public g22(int i, h8c h8cVar, Context context, boolean z) {
-        super(context);
-        m93 m93Var = m93.h;
-        this.b = new io(this, 0L, 260L, m93Var);
-        this.I = new io(this, 0L, 320L, m93Var);
-        this.J = new Paint(1);
-        this.O = -1;
-        this.P = -1;
-        this.R = new Paint(1);
-        this.U = new pr2[1];
-        this.V = new io(this, 0L, 420L, m93Var);
-        this.W = new v71(this);
-        this.b0 = new mg4((byte) 1);
-        this.e0 = new io(this, 0L, 420L, m93Var);
-        this.f0 = new io(this, 0L, 500L, m93Var);
-        this.g0 = new Path();
-        Paint paint = new Paint(1);
-        this.h0 = paint;
-        jp jpVar = new jp(true, true, true);
-        this.i0 = jpVar;
-        this.j0 = 1.0f;
-        this.l0 = new RectF();
-        this.t0 = new io(1.0f, this, 0L, 320L, m93Var);
-        this.B0 = new RectF();
-        this.d = i;
-        this.c = h8cVar;
-        this.K = z;
-        jp jpVar2 = new jp(false, false, false);
-        this.H = jpVar2;
-        jpVar2.w(cn.M(15.0f));
-        jpVar2.x(cn.o());
-        jpVar2.u(-1);
-        jpVar2.b = 3;
-        jpVar2.setCallback(this);
-        jpVar2.N = cn.q.x;
-        this.e = y50.e(context, i);
-        this.f = y50.e(context, i);
-        this.h = y50.e(context, i);
-        this.n = new pn(cn.M(14.0f), this);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.M(2.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        jpVar.setCallback(this);
-        jpVar.u(-1);
-        jpVar.w(cn.M(12.0f));
-        jpVar.x(cn.o());
-        jpVar.b = 17;
+    public g22(Context context) {
+        super(context, 2);
+        this.o1 = new RectF();
+        this.p1 = new Path();
+        this.q1 = new Path();
+        this.r1 = -1.0f;
+        this.s1 = -1.0f;
+        this.t1 = -1.0f;
+        this.v1 = -1;
+        this.w1 = cn.O(7.0f);
+        this.x1 = new Paint(1);
+        this.H = cn.O(8.0f);
+        this.I = cn.O(7.0f);
     }
 
-    public final void a() {
-        ValueAnimator valueAnimator = this.A0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public static void C(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7) {
+        double acos = Math.acos(Utilities.i((f4 * f6) + (f3 * f5), 1.0f, -1.0f));
+        float tan = (float) (Math.tan(acos / 2.0d) * f7);
+        float tan2 = ((float) (Math.tan(acos / 4.0d) * 1.3333333333333333d)) * f7;
+        float f8 = f - (f3 * tan);
+        float f9 = f2 - (f4 * tan);
+        float f10 = (f5 * tan) + f;
+        float f11 = (tan * f6) + f2;
+        path.lineTo(f8, f9);
+        path.cubicTo((f3 * tan2) + f8, (f4 * tan2) + f9, f10 - (f5 * tan2), f11 - (f6 * tan2), f10, f11);
+    }
+
+    @Override
+    public final void c(Canvas canvas, float f) {
+        float O;
+        Paint paint;
+        if (-1 != this.v1) {
+            this.v1 = -1;
+            this.L.u(-1);
+            this.N.setColor(-1);
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
-        this.A0 = ofFloat;
-        ofFloat.addUpdateListener(new cv1(this, (byte) 2));
-        this.A0.addListener(new q01(this, (byte) 15));
-        this.A0.setDuration(180L);
-        this.A0.setInterpolator(new OvershootInterpolator());
-        this.A0.start();
-    }
-
-    public boolean b() {
-        return false;
-    }
-
-    public boolean c() {
-        return false;
-    }
-
-    @Override
-    public final void d(RectF rectF) {
-        float measuredWidth = (getMeasuredWidth() - cn.M(4.0f)) - this.S;
-        float measuredHeight = (getMeasuredHeight() - cn.M(4.0f)) - this.T;
-        rectF.set(measuredWidth - getCircleWidth(), measuredHeight - getCircleHeight(), measuredWidth, measuredHeight);
-    }
-
-    @Override
-    public void draw(Canvas canvas) {
-        if (!this.L) {
-            super.draw(canvas);
+        Path path = this.I0;
+        RectF rectF = this.o1;
+        path.computeBounds(rectF, true);
+        rectF.right -= this.w1;
+        if (rectF.height() < cn.O(44.0f)) {
+            O = Math.round(rectF.height() * 0.36f);
+        } else {
+            O = cn.O(7.0f);
+        }
+        if (Math.abs(O - this.w1) > 0.5f) {
+            this.w1 = O;
+            float f2 = O / cn.p;
+            this.H = cn.O(8.0f);
+            this.I = cn.O(f2);
+            q(0.0f, this.u1 + 0.01f);
+            this.r1 = -1.0f;
+            invalidate();
             return;
         }
-        canvas.saveLayerAlpha(-cn.M(6.0f), -cn.M(6.0f), getWidth(), getHeight(), 255, 31);
-        super.draw(canvas);
-        RectF rectF = this.B0;
-        float M = cn.M(18.0f) / 2.0f;
-        float M2 = (rectF.left + M) - cn.M(6.0f);
-        float M3 = (rectF.top + M) - cn.M(6.0f);
-        canvas.drawCircle(M2, M3, cn.M(2.0f) + M, l8c.ym);
-        canvas.drawCircle(M2, M3, M, this.J);
-        if (this.M == null) {
-            Drawable mutate = getContext().getResources().getDrawable(2131231990).mutate();
-            this.M = mutate;
-            int i = this.x0;
-            this.N = i;
-            mutate.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-        }
-        if (this.N != this.x0) {
-            Drawable drawable = this.M;
-            int i2 = this.x0;
-            this.N = i2;
-            drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        }
-        this.M.setBounds((int) (M2 - cn.M(8.0f)), (int) (M3 - cn.M(8.0f)), (int) (M2 + cn.M(8.0f)), (int) (M3 + cn.M(8.0f)));
-        this.M.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void e(Canvas canvas, float f) {
-        float V1;
-        float V12;
-        float Y1;
-        float f2;
-        float f3;
-        float f4;
-        int i = this.Q;
-        if (i != 0) {
-            Paint paint = this.R;
-            paint.setColor(i);
-            paint.setAlpha((int) (Color.alpha(this.Q) * f));
-            float f5 = this.V.c;
-            float f6 = this.I.c;
-            if (this.w0) {
-                V1 = cn.V1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - cn.M(4.0f), f5) - this.S;
-                Y1 = getCircleHeight() * f5;
-                V12 = ((getMeasuredHeight() - this.T) - cn.M(4.0f)) - (Y1 / 2.0f);
+        float i = Utilities.i(this.u1, rectF.bottom - cn.O(8.0f), cn.O(8.0f) + rectF.top) - rectF.top;
+        if (Math.abs(rectF.width() - this.r1) > 0.5f || Math.abs(rectF.height() - this.s1) > 0.5f || Math.abs(i - this.t1) > 0.5f) {
+            float width = rectF.width();
+            float height = rectF.height();
+            this.r1 = width;
+            this.s1 = height;
+            this.t1 = i;
+            if (height < cn.O(44.0f)) {
+                float f3 = height / 2.0f;
+                float f4 = this.w1;
+                float O2 = cn.O(7.0f);
+                float O3 = cn.O(4.0f);
+                double d = f3;
+                double d2 = O3;
+                float O4 = ((f4 + width) - cn.O(2.0f)) + ((float) ((d2 / Math.sin(Math.atan2(f4, d))) - d2));
+                float f5 = O4 - width;
+                float hypot = (float) Math.hypot(f5, d);
+                float f6 = f5 / hypot;
+                float f7 = f3 / hypot;
+                Path path2 = this.p1;
+                path2.rewind();
+                path2.moveTo(f3, 0.0f);
+                C(path2, width, 0.0f, 1.0f, 0.0f, f6, f7, O2);
+                float f8 = -f6;
+                C(path2, O4, f3, f6, f7, f8, f7, O3);
+                C(path2, width, height, f8, f7, -1.0f, 0.0f, O2);
+                path2.lineTo(f3, height);
+                path2.arcTo(0.0f, 0.0f, f3 * 2.0f, height, 90.0f, 180.0f, false);
+                path2.close();
             } else {
-                V1 = cn.V1(cn.V1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - cn.M(4.0f), f5) - this.S, getMeasuredWidth() - cn.M(9.0f), f6);
-                V12 = cn.V1(((getMeasuredHeight() - this.T) - cn.M(4.0f)) - (getCircleHeight() / 2.0f), getMeasuredHeight() - cn.M(24.0f), f6);
-                Y1 = cn.Y1(f6, getCircleHeight(), cn.M(32.0f)) * f5;
+                float O5 = cn.O(8.0f);
+                float O6 = cn.O(7.0f);
+                float min = Math.min(height / 2.0f, cn.O(18.0f));
+                float f9 = i - O5;
+                float max = Math.max(cn.O(4.0f), Math.min(min, Math.min(f9, (height - i) - O5)));
+                Path path3 = this.p1;
+                path3.rewind();
+                path3.moveTo(min, 0.0f);
+                float f10 = width - max;
+                path3.lineTo(f10, 0.0f);
+                path3.quadTo(width, 0.0f, width, max);
+                float max2 = Math.max(max, f9);
+                float f11 = height - max;
+                float min2 = Math.min(f11, i + O5);
+                path3.lineTo(width, max2);
+                float O7 = cn.O(2.0f);
+                float O8 = cn.O(1.5f);
+                double d3 = O7;
+                float O9 = ((O6 + width) - cn.O(2.0f)) + ((float) ((d3 / Math.sin(Math.atan2(O5, O6))) - d3));
+                float f12 = O9 - width;
+                double d4 = f12;
+                float f13 = i - max2;
+                float hypot2 = (float) Math.hypot(d4, f13);
+                float f14 = f12 / hypot2;
+                float f15 = f13 / hypot2;
+                float f16 = min2 - i;
+                float hypot3 = (float) Math.hypot(d4, f16);
+                float f17 = (-f12) / hypot3;
+                float f18 = f16 / hypot3;
+                C(path3, width, max2, 0.0f, 1.0f, f14, f15, O8);
+                C(path3, O9, i, f14, f15, f17, f18, O7);
+                C(path3, width, min2, f17, f18, 0.0f, 1.0f, O8);
+                path3.lineTo(width, f11);
+                path3.quadTo(width, height, f10, height);
+                path3.lineTo(min, height);
+                float f19 = min * 2.0f;
+                path3.arcTo(0.0f, height - f19, f19, height, 90.0f, 90.0f, false);
+                path3.lineTo(0.0f, min);
+                path3.arcTo(0.0f, 0.0f, f19, f19, 180.0f, 90.0f, false);
+                path3.close();
             }
-            float circleWidth = getCircleWidth();
-            if (this.K) {
-                f2 = 20.0f;
-            } else {
-                f2 = 22.0f;
-            }
-            float V13 = cn.V1(circleWidth, this.H.c() + cn.M(f2), f6) * f5;
-            if (f5 > 0.0f && V13 > 0.0f && Y1 > 0.0f) {
-                RectF rectF = cn.P;
-                float f7 = Y1 / 2.0f;
-                rectF.set(V1 - V13, V12 - f7, V1, f7 + V12);
-                rectF.inset(-cn.M(4.0f), -cn.M(4.0f));
-                float min = (Math.min(V13, Y1) / 2.0f) + cn.M(4.0f);
-                canvas.drawRoundRect(rectF, min, min, paint);
-            }
-            jp jpVar = this.i0;
-            float i2 = (1.0f - f6) * jpVar.i();
-            if (i2 > 0.0f) {
-                float max = Math.max(jpVar.c() + cn.M(9.0f), cn.M(18.0f));
-                if (this.w0) {
-                    f3 = V1 - cn.M(50.0f);
-                    f4 = (max / 2.0f) + (V12 - (getCircleHeight() / 2.0f));
-                } else {
-                    float f8 = max / 2.0f;
-                    float measuredWidth = (getMeasuredWidth() - this.S) - f8;
-                    float measuredHeight = (getMeasuredHeight() - this.T) - f8;
-                    f3 = measuredWidth;
-                    f4 = measuredHeight;
-                }
-                canvas.drawCircle(f3, f4, ((max / 2.0f) + cn.M(2.0f)) * i2 * this.j0, paint);
-            }
         }
-        draw(canvas);
-    }
-
-    public boolean f() {
-        return true;
-    }
-
-    public final void g(int i, boolean z) {
-        String valueOf;
-        if (i <= 0) {
-            valueOf = "";
-        } else {
-            valueOf = String.valueOf(i);
-        }
-        this.i0.t(valueOf, z, true);
-        invalidate();
-    }
-
-    public int getCircleHeight() {
-        int i = this.P;
-        if (i >= 0) {
-            return i;
-        }
-        return getMeasuredHeight() - cn.M(8.0f);
-    }
-
-    public int getCircleWidth() {
-        int i = this.O;
-        if (i >= 0) {
-            return i;
-        }
-        return getMeasuredHeight() - cn.M(8.0f);
-    }
-
-    public int getFillColor() {
-        return l8c.u0(l8c.Je, this.c);
-    }
-
-    public final void h(boolean z) {
-        long j;
-        float f = -3.0f;
-        if (this.c0 == z && ((!z || Math.abs(this.d0 - (-3.0f)) < 0.01f) && this.a0)) {
-            return;
-        }
-        this.a0 = true;
-        if (!this.c0 && z) {
-            this.f0.f(true, 0.0f);
-        }
-        io ioVar = this.e0;
-        if (z && ioVar.c >= 1.0f) {
-            j = 650;
-        } else {
-            j = 0;
-        }
-        ioVar.f = (int) j;
-        this.c0 = z;
-        if (!z) {
-            f = 1.0f;
-        }
-        this.d0 = f;
-        invalidate();
-    }
-
-    public final void i(int i, long j, boolean z) {
-        if (this.w == j && this.x == i) {
-            return;
-        }
-        this.w = j;
-        this.x = i;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        boolean z2 = false;
-        jp jpVar = this.H;
-        if (i2 > 0) {
-            jpVar.t(djb.h1(false, "⭐️".concat(xo6.E(j * Math.max(1, i), ',')), this.U), z, true);
-        } else {
-            jpVar.t("", z, true);
-        }
-        if (!z) {
-            if (this.w > 0) {
-                z2 = true;
-            }
-            this.I.a(z2);
-            return;
-        }
-        invalidate();
-    }
-
-    public boolean j() {
-        return this instanceof c42;
-    }
-
-    public final void k() {
-        int u0;
-        boolean z = this.K;
-        h8c h8cVar = this.c;
-        if (z) {
-            u0 = -1;
-        } else {
-            u0 = l8c.u0(l8c.Je, h8cVar);
-        }
-        int u02 = l8c.u0(l8c.Fl, h8cVar);
-        int u03 = l8c.u0(l8c.Nf, h8cVar);
-        if (u0 != this.x0 || u02 != this.y0 || u03 != this.z0) {
-            this.x0 = u0;
-            this.y0 = u02;
-            this.z0 = u03;
-            Drawable drawable = this.e;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            drawable.setColorFilter(new PorterDuffColorFilter(u0, mode));
-            this.f.setColorFilter(new PorterDuffColorFilter(Color.argb(180, Color.red(u02), Color.green(u02), Color.blue(u02)), mode));
-            this.h.setColorFilter(new PorterDuffColorFilter(u03, mode));
-        }
-        boolean z2 = this.K;
-        Paint paint = this.J;
-        if (z2) {
-            paint.setColor(l8c.u0(l8c.Je, h8cVar));
-        } else if (j()) {
-            paint.setColor(getFillColor());
-        } else {
-            paint.setColor(or2.p(-1, 75));
-        }
-    }
-
-    public final int l() {
-        getMeasuredHeight();
-        return m();
-    }
-
-    public final int m() {
-        float f;
-        float f2;
-        float f3 = 0.0f;
-        if (f()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (this.w > 0) {
-            f3 = 1.0f;
-        }
-        float circleWidth = this.S + getCircleWidth() + this.S;
-        int M = cn.M(18.0f);
-        if (this.K) {
-            f2 = 20.0f;
-        } else {
-            f2 = 22.0f;
-        }
-        return (int) cn.V1(circleWidth, cn.M(f2) + M + this.H.d, f3 * f);
+        this.p1.offset(rectF.left, rectF.top, this.q1);
+        int color = this.J.getColor();
+        Paint paint2 = this.x1;
+        paint2.setColor(color);
+        paint2.setAlpha((int) (Color.alpha(paint.getColor()) * f));
+        canvas.drawPath(this.q1, paint2);
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r44) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g22.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g22.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setBlurredBackgroundDrawable(io0 io0Var) {
-        this.v0 = io0Var;
-        io0Var.s(cn.M(22.0f));
-        this.v0.r(cn.M(4.0f));
-    }
-
-    public void setCircleSize(int i) {
-        this.O = i;
-        this.P = i;
-    }
-
-    public void setEffect(long j) {
-        q24 q24Var;
-        TLRPC.TL_availableEffect a1 = pq7.v1(hwc.w0).a1(j);
-        if (a1 != null) {
-            q24Var = u24.g(a1.emoticon);
-        } else {
-            q24Var = null;
-        }
-        setEmoji(q24Var);
-    }
-
-    public void setEmoji(Drawable drawable) {
-        this.n.g(drawable, true);
-    }
-
-    public void setEphemeralFactor(float f) {
-        if (this.r != f) {
-            this.r = f;
-            invalidate();
-        }
-    }
-
-    public void setIconDimmed(boolean z) {
-        if (this.a != z) {
-            this.a = z;
-            invalidate();
-        }
-    }
-
-    public void setLocked(boolean z) {
-        if (this.L == z) {
-            return;
-        }
-        this.L = z;
-        invalidate();
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.W.c(z);
-    }
-
-    public void setResourceId(int i) {
-        if (this.d != i) {
-            this.d = i;
-            this.e = getContext().getResources().getDrawable(i).mutate();
-            this.f = getContext().getResources().getDrawable(i).mutate();
-            this.h = getContext().getResources().getDrawable(i).mutate();
-            invalidate();
-        }
-    }
-
-    public void setSameWidthFactor(float f) {
-        if (this.s != f) {
-            this.s = f;
-            invalidate();
-        }
-    }
-
-    @Override
-    public void setScrimHidden(boolean z) {
-        rl4.b(this, z);
-    }
-
-    public void setScrimViewBackgroundColor(int i) {
-        this.Q = i;
-        this.R.setColor(i);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.i0 && drawable != this.n && drawable != this.H && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void q(float f, float f2) {
+        this.u1 = f2;
+        super.q(f, f2);
     }
 }

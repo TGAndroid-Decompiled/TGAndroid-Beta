@@ -1,41 +1,20 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class m0e extends esd implements Set, j$.util.Set {
-    public transient mzd n;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class m0e {
+    public static final int a = 0;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    static {
+        m0e.class.getClassLoader();
     }
 
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return i2;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

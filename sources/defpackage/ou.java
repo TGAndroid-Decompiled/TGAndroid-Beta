@@ -52,7 +52,7 @@ public final class ou implements Iterator {
             this.c = true;
             return f;
         }
-        ff5.o();
+        bf5.n();
         return null;
     }
 
@@ -78,7 +78,7 @@ public final class ou implements Iterator {
             this.c = false;
             return;
         }
-        w5c.h("Call next() before removing an element.");
+        qac.g("Call next() before removing an element.");
     }
 
     public ou(tu tuVar) {

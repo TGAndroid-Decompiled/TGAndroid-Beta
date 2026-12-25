@@ -1,52 +1,61 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-public final class bkc extends AnimatorListenerAdapter {
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class bkc implements Callable {
     public final byte a;
-    public final boolean b;
-    public final qkc c;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public bkc(qkc qkcVar, boolean z, byte b) {
+    public bkc(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
         this.a = b;
-        this.c = qkcVar;
-        this.b = z;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        int i;
-        byte b = this.a;
-        qkc qkcVar = this.c;
-        boolean z = this.b;
-        switch (b) {
+    public final Object call() {
+        akc akcVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
             case 0:
-                super.onAnimationEnd(animator);
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                bt7 bt7Var = (bt7) this.d;
+                fr4 fr4Var = (fr4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                or4 or4Var = (or4) this.g;
+                synchronized (akc.class) {
+                    WeakReference weakReference = akc.d;
+                    if (weakReference != null) {
+                        akcVar = (akc) weakReference.get();
+                    } else {
+                        akcVar = null;
+                    }
+                    if (akcVar == null) {
+                        akc akcVar2 = new akc(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        akcVar2.b();
+                        akc.d = new WeakReference(akcVar2);
+                        akcVar = akcVar2;
+                    }
                 }
-                qkcVar.e1(f);
-                if (z) {
-                    qkcVar.u0.setVisibility(8);
-                    return;
-                }
-                Activity parentActivity = qkcVar.getParentActivity();
-                i = ((e) qkcVar).classGuid;
-                cn.k3(parentActivity, i);
-                qkcVar.v0.setVisibility(8);
-                qkcVar.c1(true);
-                return;
+                return new ckc(bt7Var, akcVar, new xg8(fr4Var, firebaseMessaging, or4Var), context, scheduledThreadPoolExecutor);
             default:
-                if (!z) {
-                    qkcVar.s0.setVisibility(8);
-                    return;
-                }
-                return;
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (vwc) this.g);
+                return lambda$emulateSendNFT$23;
         }
     }
 }

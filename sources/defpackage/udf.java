@@ -1,12 +1,10 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.logging.Logger;
 public abstract class udf {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(udf.class.getName());
     }
 }

@@ -1,217 +1,159 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.a;
-public final class rdc extends Drawable {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public int e;
-    public int f;
-    public Drawable g;
-    public int h;
-    public final Context i;
-    public final h8c j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public ColorFilter n;
+import java.util.Arrays;
+public final class rdc {
+    public static final char[] r;
+    public static final int[] s = {8364, 129, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, 352, 8249, 338, 141, 381, 143, 144, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, 353, 8250, 339, 157, 382, 376};
+    public final mn1 a;
+    public final zd8 b;
+    public g76 d;
+    public mdc i;
+    public final ldc j;
+    public final kdc k;
+    public final gdc l;
+    public final idc m;
+    public final hdc n;
+    public String o;
+    public final int[] p;
+    public final int[] q;
+    public hgc c = hgc.a;
+    public boolean e = false;
+    public String f = null;
+    public final StringBuilder g = new StringBuilder(1024);
+    public final StringBuilder h = new StringBuilder(1024);
 
-    public rdc(Context context, h8c h8cVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = 0.0f;
-        this.e = 0;
-        this.f = -1;
-        this.i = context;
-        this.j = h8cVar;
-        textPaint.setTypeface(cn.r1("fonts/rcondensedbold.ttf"));
-        paint.setStrokeWidth(cn.M(1.0f));
-        paint.setStyle(Paint.Style.STROKE);
+    static {
+        char[] cArr = {'\t', '\n', '\r', '\f', ' ', '<', '&'};
+        r = cArr;
+        Arrays.sort(cArr);
     }
 
-    public static rdc a(int i) {
-        rdc rdcVar = new rdc(a.b, null);
-        rdcVar.b(i);
-        rdcVar.l = true;
-        return rdcVar;
+    public rdc(mn1 mn1Var, zd8 zd8Var) {
+        ?? mdcVar = new mdc(2);
+        mdcVar.m = new w00();
+        this.j = mdcVar;
+        this.k = new mdc(3);
+        this.l = new g76(5, (byte) 2);
+        this.m = new idc();
+        this.n = new hdc();
+        this.p = new int[1];
+        this.q = new int[2];
+        this.a = mn1Var;
+        this.b = zd8Var;
     }
 
-    public final void b(int i) {
-        int i2;
-        String valueOf;
-        if (this.f != i) {
-            this.f = i;
-            boolean z = this.m;
-            Context context = this.i;
-            if (z) {
-                this.g = context.getDrawable(2131232080).mutate();
-            } else {
-                if (i == 0) {
-                    i2 = 2131232245;
-                } else {
-                    i2 = 2131232246;
-                }
-                Drawable mutate = context.getDrawable(i2).mutate();
-                this.g = mutate;
-                mutate.setColorFilter(this.n);
-            }
-            invalidateSelf();
-            int i3 = this.f;
-            if (i3 >= 1 && i3 < 60) {
-                valueOf = String.valueOf(i);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xo6.M0(2131745247, null));
-                }
-            } else if (i3 >= 60 && i3 < 3600) {
-                valueOf = String.valueOf(i / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xo6.M0(2131745249, null));
-                }
-            } else if (i3 >= 3600 && i3 < 86400) {
-                valueOf = String.valueOf((i / 60) / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xo6.M0(2131745250, null));
-                }
-            } else if (i3 >= 86400 && i3 < 604800) {
-                valueOf = String.valueOf(((i / 60) / 60) / 24);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xo6.M0(2131745251, null));
-                }
-            } else if (i3 < 2678400) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xo6.M0(2131745246, null));
-                } else if (valueOf.length() > 2) {
-                    valueOf = "c";
-                }
-            } else if (i3 < 31449600) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xo6.M0(2131745248, null));
-                }
-            } else {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(xo6.M0(2131745245, null));
-                }
-            }
-            String str = valueOf;
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(cn.M(11.0f));
-            float measureText = textPaint.measureText(str);
-            this.d = measureText;
-            if (measureText > cn.M(13.0f)) {
-                textPaint.setTextSize(cn.M(9.0f));
-                this.d = textPaint.measureText(str);
-            }
-            if (this.d > cn.M(13.0f)) {
-                textPaint.setTextSize(cn.M(6.0f));
-                this.d = textPaint.measureText(str);
-            }
-            try {
-                StaticLayout staticLayout = new StaticLayout(str, textPaint, (int) Math.ceil(this.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.c = staticLayout;
-                this.e = staticLayout.getHeight();
-            } catch (Exception e) {
-                this.c = null;
-                tk4.g(e, true);
-            }
-            invalidateSelf();
+    public final void a(hgc hgcVar) {
+        this.a.a();
+        this.c = hgcVar;
+    }
+
+    public final void b(String str) {
+        zd8 zd8Var = this.b;
+        if (zd8Var.size() < 0) {
+            mn1 mn1Var = this.a;
+            zd8Var.add(new wu5(mn1Var.f + mn1Var.e, "Invalid character reference: %s", new Object[]{str}));
         }
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int M = cn.M(23.0f);
-        int M2 = cn.M(23.0f);
-        boolean z = this.m;
-        Paint paint = this.b;
-        int i = -1;
-        TextPaint textPaint = this.a;
-        h8c h8cVar = this.j;
+    public final int[] c(java.lang.Character r18, boolean r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rdc.c(java.lang.Character, boolean):int[]");
+    }
+
+    public final mdc d(boolean z) {
+        mdc mdcVar;
         if (z) {
-            textPaint.setColor(-1);
-        } else if (!this.l) {
-            if (!this.k) {
-                paint.setColor(l8c.u0(l8c.m8, h8cVar));
-            }
-            textPaint.setColor(l8c.u0(l8c.u8, h8cVar));
+            mdcVar = this.j;
+            mdcVar.B();
         } else {
-            textPaint.setColor(l8c.u0(l8c.z8, h8cVar));
+            mdcVar = this.k;
+            mdcVar.s();
         }
-        if (this.g != null) {
-            if (!this.l && !this.m) {
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-                int u0 = l8c.u0(l8c.u8, h8cVar);
-                if (this.h != u0) {
-                    this.h = u0;
-                    this.g.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+        this.i = mdcVar;
+        return mdcVar;
+    }
+
+    public final void e() {
+        g76.t(this.h);
+    }
+
+    public final void f(char c) {
+        h(String.valueOf(c));
+    }
+
+    public final void g(g76 g76Var) {
+        if (!this.e) {
+            this.d = g76Var;
+            this.e = true;
+            int i = g76Var.b;
+            if (i == 2) {
+                this.o = ((ldc) g76Var).e;
+                return;
+            } else if (i == 3 && ((kdc) g76Var).m != null) {
+                zd8 zd8Var = this.b;
+                if (zd8Var.size() < 0) {
+                    mn1 mn1Var = this.a;
+                    wu5 wu5Var = new wu5();
+                    wu5Var.b = mn1Var.f + mn1Var.e;
+                    wu5Var.c = "Attributes incorrectly present on end tag";
+                    zd8Var.add(wu5Var);
+                    return;
                 }
-            }
-            if (this.m) {
-                this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
-                this.g.draw(canvas);
+                return;
             } else {
-                Rect rect = cn.Q;
-                rect.set(getBounds().centerX() - cn.M(10.5f), getBounds().centerY() - cn.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - cn.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - cn.M(10.5f)));
-                this.g.setBounds(rect);
-                this.g.draw(canvas);
+                return;
             }
         }
-        if (this.f != 0 && this.c != null) {
-            if (cn.p != 3.0f) {
-                i = 0;
-            }
-            canvas.save();
-            if (this.m) {
-                canvas.translate((float) (((getBounds().width() / 2) - Math.ceil(this.d / 2.0f)) + i), (getBounds().height() - this.e) / 2.0f);
-                this.c.draw(canvas);
-            } else {
-                canvas.translate(((int) ((M / 2) - Math.ceil(this.d / 2.0f))) + i, (M2 - this.e) / 2.0f);
-                this.c.draw(canvas);
-            }
-            canvas.restore();
+        to6.k("There is an unread token pending!");
+    }
+
+    public final void h(String str) {
+        if (this.f == null) {
+            this.f = str;
+            return;
         }
+        StringBuilder sb = this.g;
+        if (sb.length() == 0) {
+            sb.append(this.f);
+        }
+        sb.append(str);
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(23.0f);
+    public final void i() {
+        g(this.n);
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(23.0f);
+    public final void j() {
+        g(this.m);
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final void k() {
+        mdc mdcVar = this.i;
+        if (mdcVar.g != null) {
+            mdcVar.A();
+        }
+        g(this.i);
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.n = colorFilter;
-        if (this.l) {
-            this.g.setColorFilter(colorFilter);
+    public final void l(hgc hgcVar) {
+        zd8 zd8Var = this.b;
+        if (zd8Var.size() < 0) {
+            mn1 mn1Var = this.a;
+            zd8Var.add(new wu5(mn1Var.f + mn1Var.e, "Unexpectedly reached end of file (EOF) in input state [%s]", new Object[]{hgcVar}));
         }
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    public final void m(hgc hgcVar) {
+        zd8 zd8Var = this.b;
+        if (zd8Var.size() < 0) {
+            mn1 mn1Var = this.a;
+            zd8Var.add(new wu5(mn1Var.f + mn1Var.e, "Unexpected character '%s' in input state [%s]", new Object[]{Character.valueOf(mn1Var.i()), hgcVar}));
+        }
+    }
+
+    public final boolean n() {
+        if (this.o != null && this.i.z().equalsIgnoreCase(this.o)) {
+            return true;
+        }
+        return false;
     }
 }

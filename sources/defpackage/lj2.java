@@ -1,65 +1,62 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class lj2 implements RequestDelegate {
-    public final byte a;
+import android.os.SystemClock;
+public final class lj2 implements tz6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public lj2(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                cn.g3(new wd((byte) 10));
-                return;
-            case 2:
-                cn.g3(new am1(tL_error, (byte) 1));
-                return;
-            case 3:
-                cn.g3(new wm7(tLObject, (byte) 1));
-                return;
-            case 4:
-                RectF rectF = ProfileActivity.o7;
-                return;
-            case 5:
-                cn.g3(new wd((byte) 10));
-                return;
-            case 6:
-                cn.g3(new wd((byte) 10));
-                return;
-            case 7:
-                cn.g3(new wd((byte) 10));
-                return;
-            case 8:
-                cn.g3(new wd((byte) 10));
-                return;
-            case 9:
-                cn.g3(new wd((byte) 10));
-                return;
-            case 10:
-                cn.g3(new wd((byte) 10));
-                return;
-            case 11:
-                cn.g3(new wd((byte) 10));
-                return;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
-                return;
-            default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                return;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((yzb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
         }
     }
 
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override
+    public final void b(ov8 ov8Var) {
+        if (this.c) {
+            a(p());
+        }
+        this.e = ov8Var;
+    }
+
+    public final void c() {
+        if (!this.c) {
+            ((yzb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+            this.c = true;
+        }
+    }
+
+    @Override
+    public final ov8 j() {
+        return (ov8) this.e;
+    }
+
+    @Override
+    public final long p() {
+        long j;
+        long j2 = this.a;
+        if (this.c) {
+            ((yzb) this.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+            ov8 ov8Var = (ov8) this.e;
+            if (ov8Var.a == 1.0f) {
+                j = swc.X(elapsedRealtime);
+            } else {
+                j = elapsedRealtime * ov8Var.c;
+            }
+            return j + j2;
+        }
+        return j2;
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
     }
 }

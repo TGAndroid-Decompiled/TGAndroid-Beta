@@ -1,23 +1,20 @@
 package defpackage;
-public abstract class hm2 implements wn6 {
-    public final long a = rn6.h.getAndIncrement();
-    public final sc3 b;
-    public final byte c;
-    public final ix4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final qlb r;
+public abstract class hm2 extends g2 {
+    public static final sp4 e;
 
-    public hm2(mc3 mc3Var, sc3 sc3Var, int i, ix4 ix4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new qlb(mc3Var);
-        this.b = sc3Var;
-        this.c = i;
-        this.d = ix4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+    static {
+        hg4 hg4Var = new hg4(hm2.class, "ChunkOffsetBox.java");
+        e = hg4Var.e(hg4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
+    }
+
+    public final String toString() {
+        qqa b = hg4.b(e, this, this);
+        ss9.a().getClass();
+        ss9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        ejb ejbVar = (ejb) this;
+        bs1.q(hg4.b(ejb.h, ejbVar, ejbVar));
+        return bxb.j(sb, ejbVar.f.length, "]");
     }
 }

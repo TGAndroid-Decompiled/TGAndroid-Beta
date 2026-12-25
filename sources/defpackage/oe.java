@@ -12,34 +12,34 @@ public final class oe extends FrameLayout {
     public final TextView a;
     public final ImageView b;
 
-    public oe(Context context, h8c h8cVar) {
+    public oe(Context context, z6c z6cVar) {
         super(context);
         int i;
-        int i2 = l8c.C5;
-        Drawable d0 = l8c.d0(l8c.u0(i2, h8cVar), 2, -1);
-        j9c M = n9c.M(i2);
+        int i2 = d7c.C5;
+        Drawable d0 = d7c.d0(d7c.u0(i2, z6cVar), 2, -1);
+        b8c M = f8c.M(i2);
         setBackground(d0);
-        n9c.j(this, d0, null, M, h8cVar);
+        f8c.j(this, d0, null, M, z6cVar);
         setPadding(cn.M(23.0f), 0, cn.M(23.0f), 0);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        n9c.s(imageView, l8c.D5, h8cVar, PorterDuff.Mode.MULTIPLY);
-        if (xo6.a0) {
+        f8c.s(imageView, d7c.D5, z6cVar, PorterDuff.Mode.MULTIPLY);
+        if (uo6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        addView(imageView, mgf.e(-2, 40, i | 16));
+        addView(imageView, eff.e(-2, 40, i | 16));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        n9c.X(textView, l8c.d5, h8cVar);
+        f8c.X(textView, d7c.d5, z6cVar);
         textView.setTextSize(1, 16.0f);
-        addView(textView, mgf.e(-2, -2, (xo6.a0 ? 5 : 3) | 16));
+        addView(textView, eff.e(-2, -2, (uo6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(int i, CharSequence charSequence) {
@@ -51,12 +51,12 @@ public final class oe extends FrameLayout {
         if (i != 0) {
             imageView.setImageResource(i);
             imageView.setVisibility(0);
-            if (xo6.a0) {
+            if (uo6.a0) {
                 M = 0;
             } else {
                 M = cn.M(56.0f);
             }
-            if (xo6.a0) {
+            if (uo6.a0) {
                 i2 = cn.M(56.0f);
             } else {
                 i2 = 0;

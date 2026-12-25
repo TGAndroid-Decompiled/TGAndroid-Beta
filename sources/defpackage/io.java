@@ -19,7 +19,7 @@ public final class io {
     public io(float f, View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        m93 m93Var = m93.f;
+        k93 k93Var = k93.f;
         this.a = view;
         this.d = f;
         this.c = f;
@@ -43,13 +43,13 @@ public final class io {
         if (!this.i) {
             return 0.0f;
         }
-        return qhf.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+        return igf.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
     }
 
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = qhf.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+            float a = igf.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 float f = this.k;
                 float f2 = this.d;
@@ -117,21 +117,21 @@ public final class io {
         return f(z2, f);
     }
 
-    public io(long j, long j2, m93 m93Var) {
+    public io(long j, long j2, k93 k93Var) {
         this.f = (short) 0;
         this.g = 200L;
-        m93 m93Var2 = m93.f;
+        k93 k93Var2 = k93.f;
         this.a = null;
         this.f = (int) j;
         this.g = j2;
-        this.h = m93Var;
+        this.h = k93Var;
         this.e = true;
     }
 
     public io(View view) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = m93.f;
+        this.h = k93.f;
         this.a = view;
         this.e = true;
     }
@@ -139,7 +139,7 @@ public final class io {
     public io(long j, View view, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        m93 m93Var = m93.f;
+        k93 k93Var = k93.f;
         this.a = view;
         this.g = j;
         this.h = interpolator;
@@ -149,7 +149,7 @@ public final class io {
     public io(View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        m93 m93Var = m93.f;
+        k93 k93Var = k93.f;
         this.a = view;
         this.f = (int) j;
         this.g = j2;
@@ -160,52 +160,52 @@ public final class io {
     public io(Runnable runnable) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = m93.f;
+        this.h = k93.f;
         this.b = runnable;
         this.e = true;
     }
 
-    public io(Runnable runnable, long j, m93 m93Var) {
+    public io(Runnable runnable, long j, k93 k93Var) {
         this.f = (short) 0;
         this.g = 200L;
-        m93 m93Var2 = m93.f;
+        k93 k93Var2 = k93.f;
         this.b = runnable;
         this.g = j;
-        this.h = m93Var;
+        this.h = k93Var;
         this.e = true;
     }
 
-    public io(Runnable runnable, long j, m93 m93Var, int i) {
+    public io(Runnable runnable, long j, k93 k93Var, int i) {
         this.f = (short) 0;
         this.g = 200L;
-        m93 m93Var2 = m93.f;
+        k93 k93Var2 = k93.f;
         this.b = runnable;
         this.f = (short) 0;
         this.g = j;
-        this.h = m93Var;
+        this.h = k93Var;
         this.e = true;
     }
 
     public io(long j, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        m93 m93Var = m93.f;
+        k93 k93Var = k93.f;
         this.a = null;
         this.g = j;
         this.h = interpolator;
         this.e = true;
     }
 
-    public io(float f, Runnable runnable, long j, long j2, m93 m93Var) {
+    public io(float f, Runnable runnable, long j, long j2, k93 k93Var) {
         this.f = (short) 0;
         this.g = 200L;
-        m93 m93Var2 = m93.f;
+        k93 k93Var2 = k93.f;
         this.b = runnable;
         this.d = f;
         this.c = f;
         this.f = (int) j;
         this.g = j2;
-        this.h = m93Var;
+        this.h = k93Var;
         this.e = false;
     }
 }

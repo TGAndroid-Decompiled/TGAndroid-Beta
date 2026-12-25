@@ -1,12 +1,10 @@
 package defpackage;
-public final class sz6 {
-    public long a;
-    public long b;
-    public long c;
-    public boolean d;
-    public long e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
+public interface sz6 {
+    public static final mqf z = new mqf((byte) 22);
+
+    long B();
+
+    boolean next();
+
+    long t0();
 }

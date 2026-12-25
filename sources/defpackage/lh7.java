@@ -1,94 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class lh7 extends to9 {
-    public final Context c;
-    public final to0 d;
-    public final g30 e;
-    public final boolean f;
-    public final pd8 h;
+import java.util.HashMap;
+import org.telegram.messenger.a;
+public final class lh7 {
+    public long a;
+    public boolean b;
+    public boolean c;
+    public qh7 h;
+    public boolean i;
+    public boolean j;
+    public final kh7 m;
+    public boolean n;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final HashMap f = new HashMap();
+    public final jv6 g = new jv6();
+    public int k = -1;
+    public int l = 800;
 
-    public lh7(pd8 pd8Var, Context context, to0 to0Var, g30 g30Var, boolean z) {
-        this.h = pd8Var;
-        this.c = context;
-        this.d = to0Var;
-        this.e = g30Var;
-        this.f = z;
+    public lh7() {
+        ?? obj = new Object();
+        obj.n = 1.0f;
+        this.m = obj;
     }
 
-    @Override
-    public final boolean D(vp9 vp9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.h.x0.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        ArrayList arrayList = this.h.x0;
-        return fe2.c((fi7) arrayList.get((arrayList.size() - 1) - i)).ordinal();
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        boolean z;
-        boolean z2;
-        xh7 e;
-        boolean z3;
-        pd8 pd8Var = this.h;
-        ArrayList arrayList = pd8Var.x0;
-        fi7 fi7Var = (fi7) arrayList.get((arrayList.size() - 1) - i);
-        View view = vp9Var.a;
-        if (view instanceof eg2) {
-            eg2 eg2Var = (eg2) view;
-            ai7 ai7Var = pd8Var.y0;
-            if (ai7Var != null && (e = ai7Var.e(fi7Var)) != null) {
-                if (e.c != 0) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                z = z3;
-            } else {
-                z = false;
+    public static int d() {
+        int i = cn.q.x;
+        if (!cn.E && cn.S1()) {
+            if (!cn.R1() || a.b.getResources().getConfiguration().orientation == 2) {
+                return i - cn.o1(i, 0, 0);
             }
-            ai7 ai7Var2 = pd8Var.y0;
-            if (ai7Var2 != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            eg2Var.L3(fi7Var, ai7Var2, z2, z, false);
-        } else if (view instanceof fo1) {
-            ((fo1) view).setMessageObject(fi7Var);
+            return i;
         }
+        return i;
     }
 
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        nh7 nh7Var = this.h.I0;
-        fe2 fe2Var = fe2.P[i];
-        boolean b = fe2Var.b();
-        Context context = this.c;
-        if (b) {
-            fo1 z = fo1.z(context, fe2Var, false, nh7Var);
-            xo0 xo0Var = new xo0(this.d, z, 10, false);
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTypeface(cn.o());
-            textPaint.setTextSize(cn.M(Math.max(16, yxa.S0) - 2));
-            textPaint.setColor(-1);
-            z.setPaintsOverride(new b73(this, textPaint, xo0Var));
-            return new vp9(z);
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lh7.a():void");
+    }
+
+    public final qh7 b(int i) {
+        ArrayList arrayList = this.d;
+        boolean isEmpty = arrayList.isEmpty();
+        HashMap hashMap = this.f;
+        if (!isEmpty && hashMap.isEmpty()) {
+            a();
         }
-        kh7 kh7Var = new kh7(this, context, hwc.w0, nh7Var);
-        kh7Var.l6 = true;
-        return new vp9(kh7Var);
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            qh7 qh7Var = (qh7) arrayList.get(i2);
+            ih7 ih7Var = (ih7) hashMap.get(qh7Var);
+            if (ih7Var != null && (ih7Var.l & i) == i) {
+                return qh7Var;
+            }
+        }
+        return null;
+    }
+
+    public final qh7 c() {
+        int i;
+        if (this.n) {
+            i = 10;
+        } else {
+            i = 5;
+        }
+        return b(i);
+    }
+
+    public final ih7 e(qh7 qh7Var) {
+        if (qh7Var == null) {
+            return null;
+        }
+        ih7 ih7Var = (ih7) this.f.get(qh7Var);
+        if (ih7Var == null) {
+            return (ih7) this.g.f(qh7Var.i1());
+        }
+        return ih7Var;
+    }
+
+    public final float f(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
+        }
+        return this.l / f;
     }
 }

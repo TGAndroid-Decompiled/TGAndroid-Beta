@@ -1,24 +1,295 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class q12 extends p94 {
-    public final ChatActivityEnterView X2;
+import org.telegram.ui.PhotoViewer;
+public final class q12 implements ct8 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final l17 d;
+    public final s12 e;
 
-    public q12(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, h8c h8cVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, h8cVar, z3, z4);
-        this.X2 = chatActivityEnterView;
+    public q12(s12 s12Var, Object obj, Object obj2, l17 l17Var) {
+        this.e = s12Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = l17Var;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.X2;
-        if (chatActivityEnterView.Z0 != null && chatActivityEnterView.g4 == 0) {
-            chatActivityEnterView.R3.i(f);
+    public final CharSequence B(int i) {
+        return null;
+    }
+
+    @Override
+    public final int D(int i, bzc bzcVar) {
+        return 0;
+    }
+
+    @Override
+    public final void E(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final int G() {
+        return 0;
+    }
+
+    @Override
+    public final boolean H() {
+        return true;
+    }
+
+    @Override
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
+        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
+    }
+
+    @Override
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override
+    public final boolean N() {
+        return true;
+    }
+
+    @Override
+    public final boolean O() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final int R(Object obj) {
+        return 0;
+    }
+
+    @Override
+    public final int S(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final qh7 V() {
+        return null;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final String c0() {
+        return "";
+    }
+
+    @Override
+    public final ArrayList d() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override
+    public final void e() {
+        le1 le1Var;
+        ve1 d0 = PhotoViewer.r0().d0();
+        if (d0 != null && (le1Var = d0.f) != null) {
+            y04 y04Var = le1Var.a;
+            y04Var.requestFocus();
+            d14 d14Var = le1Var.T;
+            if (d14Var != null) {
+                ((y42) ((wvd) d14Var).b).v(y04Var);
+            } else {
+                cn.I3(y04Var);
+            }
         }
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final vz5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return false;
+    }
+
+    @Override
+    public final boolean q() {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return true;
+    }
+
+    @Override
+    public final boolean t() {
+        return false;
+    }
+
+    @Override
+    public final HashMap u() {
+        return null;
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        return false;
+    }
+
+    @Override
+    public final int x() {
+        return 0;
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a;
+    }
+
+    @Override
+    public final void C() {
+    }
+
+    @Override
+    public final void F() {
+    }
+
+    @Override
+    public final void I() {
+    }
+
+    @Override
+    public final void W() {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void A(int i) {
+    }
+
+    @Override
+    public final void X(int i) {
+    }
+
+    @Override
+    public final void Y(wx1 wx1Var) {
+    }
+
+    @Override
+    public final void Z(int i) {
+    }
+
+    @Override
+    public final void b0(int i) {
+    }
+
+    @Override
+    public final void c(bzc bzcVar) {
+    }
+
+    @Override
+    public final void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
     }
 }

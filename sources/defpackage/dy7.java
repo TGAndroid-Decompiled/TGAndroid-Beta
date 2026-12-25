@@ -1,10 +1,16 @@
 package defpackage;
-public final class dy7 {
-    public final int a;
-    public final int b;
 
-    public dy7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import java.io.IOException;
+public final class dy7 extends Exception {
+    public final int a;
+
+    public dy7(String str) {
+        super(str);
+        this.a = 13;
+    }
+
+    public dy7(String str, IOException iOException) {
+        super(str, iOException);
+        this.a = 29;
     }
 }

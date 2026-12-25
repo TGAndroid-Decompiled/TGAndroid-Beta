@@ -1,15 +1,11 @@
 package defpackage;
+public abstract class gge {
+    public void b() {
+    }
 
-import dalvik.system.PathClassLoader;
-public final class gge extends PathClassLoader {
-    @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
-        }
-        return super.loadClass(str, z);
+    public void c(bm0 bm0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
     }
 }

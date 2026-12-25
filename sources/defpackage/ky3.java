@@ -1,6 +1,8 @@
 package defpackage;
-public interface ky3 {
-    public static final hv3 t = new hv3((byte) 1);
 
-    void release();
+import android.view.View;
+public abstract class ky3 {
+    public static void a(View view, float f, float f2) {
+        view.drawableHotspotChanged(f, f2);
+    }
 }

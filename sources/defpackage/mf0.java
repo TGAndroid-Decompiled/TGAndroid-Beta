@@ -1,31 +1,31 @@
 package defpackage;
 
 import java.util.List;
-public final class mf0 implements tf4 {
-    public final ye8 a;
+public final class mf0 implements rf4 {
+    public final yd8 a;
     public final lf0 b;
     public final boolean c;
-    public final wuf d;
+    public final ntf d;
     public byte e;
-    public vf4 f;
+    public tf4 f;
     public nf0 g;
     public long h;
-    public km2[] i;
+    public im2[] i;
     public long j;
-    public km2 k;
+    public im2 k;
     public int l;
     public long m;
     public long n;
     public int o;
     public boolean p;
 
-    public mf0(int i, wuf wufVar) {
-        this.d = wufVar;
+    public mf0(int i, ntf ntfVar) {
+        this.d = ntfVar;
         this.c = (i & 1) == 0;
-        this.a = new ye8(12);
+        this.a = new yd8(12);
         this.b = new Object();
-        this.f = new wuf((byte) 23);
-        this.i = new km2[0];
+        this.f = new ntf((byte) 23);
+        this.i = new im2[0];
         this.m = -1L;
         this.n = -1L;
         this.l = -1;
@@ -33,18 +33,18 @@ public final class mf0 implements tf4 {
     }
 
     @Override
-    public final int b(defpackage.uf4 r26, defpackage.w41 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mf0.b(uf4, w41):int");
+    public final int b(defpackage.sf4 r26, defpackage.u41 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mf0.b(sf4, u41):int");
     }
 
     @Override
-    public final boolean c(uf4 uf4Var) {
-        ye8 ye8Var = this.a;
-        ((xg3) uf4Var).h(ye8Var.a, 0, 12, false);
-        ye8Var.N(0);
-        if (ye8Var.o() == 1179011410) {
-            ye8Var.O(4);
-            if (ye8Var.o() == 541677121) {
+    public final boolean c(sf4 sf4Var) {
+        yd8 yd8Var = this.a;
+        ((vg3) sf4Var).h(yd8Var.a, 0, 12, false);
+        yd8Var.N(0);
+        if (yd8Var.o() == 1179011410) {
+            yd8Var.O(4);
+            if (yd8Var.o() == 541677121) {
                 return true;
             }
         }
@@ -53,14 +53,14 @@ public final class mf0 implements tf4 {
 
     @Override
     public final void d(long j, long j2) {
-        km2[] km2VarArr;
+        im2[] im2VarArr;
         this.j = -1L;
         this.k = null;
-        for (km2 km2Var : this.i) {
-            if (km2Var.l == 0) {
-                km2Var.j = 0;
+        for (im2 im2Var : this.i) {
+            if (im2Var.l == 0) {
+                im2Var.j = 0;
             } else {
-                km2Var.j = km2Var.o[ayc.f(km2Var.n, j, true)];
+                im2Var.j = im2Var.o[swc.f(im2Var.n, j, true)];
             }
         }
         if (j == 0) {
@@ -77,22 +77,22 @@ public final class mf0 implements tf4 {
 
     @Override
     public final List e() {
-        bw4 bw4Var = b16.b;
-        return zq9.e;
+        zv4 zv4Var = x06.b;
+        return zp9.e;
     }
 
     @Override
-    public final void f(vf4 vf4Var) {
+    public final void f(tf4 tf4Var) {
         this.e = (byte) 0;
         if (this.c) {
-            vf4Var = new vq4(vf4Var, this.d);
+            tf4Var = new tq4(tf4Var, this.d);
         }
-        this.f = vf4Var;
+        this.f = tf4Var;
         this.j = -1L;
     }
 
     @Override
-    public final tf4 a() {
+    public final rf4 a() {
         return this;
     }
 

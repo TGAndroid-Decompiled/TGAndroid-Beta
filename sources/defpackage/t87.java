@@ -1,24 +1,16 @@
 package defpackage;
+public final class t87 {
+    public final z77 a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-public final class t87 extends vp9 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final u87 z;
-
-    public t87(u87 u87Var, View view) {
-        super(view);
-        this.z = u87Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(2131296570);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296572);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(2131296571);
-        aif.i(u87Var.r.n, progressBar);
+    public t87(z77 z77Var, int i, boolean z, boolean z2, boolean z3) {
+        this.a = z77Var;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

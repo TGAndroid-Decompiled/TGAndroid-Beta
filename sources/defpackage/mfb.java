@@ -1,30 +1,62 @@
 package defpackage;
-public final class mfb implements Runnable {
-    public final byte a;
-    public final g55 b;
 
-    public mfb(g55 g55Var, byte b) {
-        this.a = b;
-        this.b = g55Var;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class mfb implements cxc {
+    public final zfb a;
+    public final long b;
+    public final int c;
+    public final boolean[] d;
+    public final vwc e;
+    public final Context f;
+    public final z6c g;
+    public final TLRPC.ChatInvite h;
+    public final String i;
+
+    public mfb(zfb zfbVar, long j, int i, boolean[] zArr, vwc vwcVar, Context context, z6c z6cVar, TLRPC.ChatInvite chatInvite, String str) {
+        this.a = zfbVar;
+        this.b = j;
+        this.c = i;
+        this.d = zArr;
+        this.e = vwcVar;
+        this.f = context;
+        this.g = z6cVar;
+        this.h = chatInvite;
+        this.i = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        g55 g55Var = this.b;
-        switch (b) {
-            case 0:
-                g55Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+    public final void a(Object obj) {
+        cxc cxcVar = (cxc) obj;
+        zfb zfbVar = this.a;
+        long j = zfbVar.f.amount;
+        long j2 = this.b;
+        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        boolean[] zArr = this.d;
+        vwc vwcVar = this.e;
+        TLRPC.ChatInvite chatInvite = this.h;
+        String str = this.i;
+        if (i < 0) {
+            boolean o5 = cq7.w1(this.c).o5();
+            Context context = this.f;
+            z6c z6cVar = this.g;
+            if (!o5) {
+                if (cxcVar != null) {
+                    cxcVar.a(Boolean.FALSE);
+                }
+                if (!zArr[0]) {
+                    vwcVar.a("cancelled", 0L);
+                    zArr[0] = true;
+                }
+                zfb.d0(context, z6cVar);
                 return;
-            case 1:
-                g55Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 2:
-                cn.g3(new mfb(g55Var, (byte) 3));
-                return;
-            default:
-                g55Var.a(Boolean.FALSE, null);
-                return;
+            }
+            boolean[] zArr2 = {false};
+            thb thbVar = new thb(context, z6cVar, j2, 1, chatInvite.title, new xn7(zfbVar, zArr2, str, chatInvite, zArr, vwcVar, cxcVar, (byte) 17), 0L);
+            thbVar.setOnDismissListener(new hx0(zfbVar, cxcVar, zArr2, zArr, vwcVar, (byte) 2));
+            thbVar.show();
+            return;
         }
+        zfbVar.Z(str, chatInvite, new deb(cxcVar, zArr, vwcVar));
     }
 }

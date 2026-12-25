@@ -216,10 +216,10 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             if (asList.contains(this.cameraName)) {
                 return;
             }
-            wo6.j(y50.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
+            to6.k(y50.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
             throw null;
         }
-        jr4.h("No cameras attached.");
+        hr4.g("No cameras attached.");
         throw null;
     }
 
@@ -228,7 +228,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             return;
         }
         Logging.e("CameraCapturer", "Check is on camera thread failed.");
-        jr4.h("Not on camera thread.");
+        hr4.g("Not on camera thread.");
     }
 
     public void createSessionInternal(int i) {
@@ -298,7 +298,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
 
     @Override
     public void changeCaptureFormat(int i, int i2, int i3) {
-        StringBuilder p = ax2.p("changeCaptureFormat: ", i, "x", i2, "@");
+        StringBuilder p = yw2.p("changeCaptureFormat: ", i, "x", i2, "@");
         p.append(i3);
         Logging.d("CameraCapturer", p.toString());
         synchronized (this.stateLock) {
@@ -375,7 +375,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
 
     @Override
     public void startCapture(int i, int i2, int i3) {
-        StringBuilder p = ax2.p("startCapture: ", i, "x", i2, "@");
+        StringBuilder p = yw2.p("startCapture: ", i, "x", i2, "@");
         p.append(i3);
         Logging.d("CameraCapturer", p.toString());
         if (this.applicationContext != null) {
@@ -393,7 +393,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
                 return;
             }
         }
-        jr4.h("CameraCapturer must be initialized before calling startCapture.");
+        hr4.g("CameraCapturer must be initialized before calling startCapture.");
     }
 
     @Override

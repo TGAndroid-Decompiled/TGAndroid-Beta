@@ -1,52 +1,17 @@
 package defpackage;
-public final class jue extends bgf {
-    private static final jue zzf;
-    private static volatile qof zzg;
-    private int zzc;
-    private long zzd;
-    private long zze;
+public final class jue implements k68 {
+    public static final jue a = new Object();
 
     static {
-        ?? bgfVar = new bgf();
-        zzf = bgfVar;
-        bgf.g(jue.class, bgfVar);
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        qof qofVar;
-        switch (bve.a[i - 1]) {
-            case 1:
-                return new bgf();
-            case 2:
-                return new xff(zzf);
-            case 3:
-                return new fpf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                qof qofVar2 = zzg;
-                if (qofVar2 == null) {
-                    synchronized (jue.class) {
-                        qof qofVar3 = zzg;
-                        qofVar = qofVar3;
-                        if (qofVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            qofVar = obj;
-                        }
-                    }
-                    return qofVar;
-                }
-                return qofVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                uod.b();
-                break;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

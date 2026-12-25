@@ -25,10 +25,10 @@ public final class rv implements Runnable {
     public final Object h;
     public final Object n;
 
-    public rv(ef efVar, l31 l31Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
+    public rv(ef efVar, j31 j31Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
         this.a = (byte) 8;
         this.e = efVar;
-        this.f = l31Var;
+        this.f = j31Var;
         this.c = tLObject;
         this.d = i;
         this.b = activity;
@@ -52,20 +52,20 @@ public final class rv implements Runnable {
         this.n = tLMethod_stickers_addStickerToSet;
     }
 
-    public rv(my0 my0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, hy0 hy0Var, jy0 jy0Var) {
+    public rv(ly0 ly0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, gy0 gy0Var, iy0 iy0Var) {
         this.a = (byte) 1;
-        this.e = my0Var;
+        this.e = ly0Var;
         this.b = str;
         this.c = tLObject;
         this.f = tL_error;
         this.d = i;
-        this.h = hy0Var;
-        this.n = jy0Var;
+        this.h = gy0Var;
+        this.n = iy0Var;
     }
 
-    public rv(nu6 nu6Var, String str, bl0 bl0Var, List list, String str2, String str3, int i) {
+    public rv(ku6 ku6Var, String str, bl0 bl0Var, List list, String str2, String str3, int i) {
         this.a = (byte) 13;
-        this.e = nu6Var;
+        this.e = ku6Var;
         this.b = str;
         this.f = bl0Var;
         this.c = list;
@@ -74,20 +74,20 @@ public final class rv implements Runnable {
         this.d = i;
     }
 
-    public rv(ye7 ye7Var, int i, ArrayList arrayList, mv6 mv6Var, TLRPC.TL_error tL_error, TLObject tLObject, pq7 pq7Var) {
+    public rv(je7 je7Var, int i, ArrayList arrayList, jv6 jv6Var, TLRPC.TL_error tL_error, TLObject tLObject, cq7 cq7Var) {
         this.a = (byte) 14;
-        this.e = ye7Var;
+        this.e = je7Var;
         this.d = i;
         this.f = arrayList;
-        this.b = mv6Var;
+        this.b = jv6Var;
         this.h = tL_error;
         this.c = tLObject;
-        this.n = pq7Var;
+        this.n = cq7Var;
     }
 
-    public rv(f38 f38Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+    public rv(r28 r28Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
         this.a = b;
-        this.e = f38Var;
+        this.e = r28Var;
         this.c = tLObject;
         this.f = obj;
         this.h = tLObject2;
@@ -96,14 +96,14 @@ public final class rv implements Runnable {
         this.b = str;
     }
 
-    public rv(dza dzaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, h8c h8cVar, e eVar) {
+    public rv(dya dyaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, z6c z6cVar, e eVar) {
         this.a = (byte) 16;
-        this.e = dzaVar;
+        this.e = dyaVar;
         this.d = i;
         this.b = str;
         this.f = tL_starGiftCollection;
         this.c = context;
-        this.h = h8cVar;
+        this.h = z6cVar;
         this.n = eVar;
     }
 
@@ -129,18 +129,18 @@ public final class rv implements Runnable {
         this.n = obj6;
     }
 
-    public rv(TLObject tLObject, ef efVar, Context context, int i, TLMethod_phone_exportGroupCallInvite tLMethod_phone_exportGroupCallInvite, h8c h8cVar, to5 to5Var) {
+    public rv(TLObject tLObject, ef efVar, Context context, int i, TLMethod_phone_exportGroupCallInvite tLMethod_phone_exportGroupCallInvite, z6c z6cVar, po5 po5Var) {
         this.a = (byte) 2;
         this.c = tLObject;
         this.e = efVar;
         this.f = context;
         this.d = i;
         this.b = tLMethod_phone_exportGroupCallInvite;
-        this.h = h8cVar;
-        this.n = to5Var;
+        this.h = z6cVar;
+        this.n = po5Var;
     }
 
-    public rv(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, jr1 jr1Var) {
+    public rv(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, hr1 hr1Var) {
         this.a = (byte) 5;
         this.e = tL_error;
         this.c = tLObject;
@@ -148,49 +148,49 @@ public final class rv implements Runnable {
         this.d = i;
         this.b = atomicInteger;
         this.h = arrayList2;
-        this.n = jr1Var;
+        this.n = hr1Var;
     }
 
-    public rv(c cVar, fbd fbdVar, qb5 qb5Var, ArrayList arrayList, ArrayList arrayList2, int i, yad yadVar) {
+    public rv(c cVar, v9d v9dVar, ob5 ob5Var, ArrayList arrayList, ArrayList arrayList2, int i, n9d n9dVar) {
         this.a = (byte) 4;
         this.e = cVar;
-        this.f = fbdVar;
-        this.c = qb5Var;
+        this.f = v9dVar;
+        this.c = ob5Var;
         this.b = arrayList;
         this.h = arrayList2;
         this.d = i;
-        this.n = yadVar;
+        this.n = n9dVar;
     }
 
-    public rv(LaunchActivity launchActivity, TLObject tLObject, int i, gq3 gq3Var, e eVar, TLRPC.User user, String str) {
-        this.a = (byte) 12;
+    public rv(LaunchActivity launchActivity, TLObject tLObject, int i, eq3 eq3Var, e eVar, TLRPC.User user, String str) {
+        this.a = (byte) 11;
         this.e = launchActivity;
         this.c = tLObject;
         this.d = i;
-        this.f = gq3Var;
+        this.f = eq3Var;
         this.h = eVar;
         this.n = user;
         this.b = str;
     }
 
-    public rv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, ef efVar, pc6 pc6Var, String str) {
-        this.a = (byte) 10;
+    public rv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, ef efVar, mc6 mc6Var, String str) {
+        this.a = (byte) 12;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.d = i;
         this.h = efVar;
-        this.n = pc6Var;
+        this.n = mc6Var;
         this.b = str;
     }
 
-    public rv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, pc6 pc6Var, int i, String str) {
+    public rv(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, mc6 mc6Var, int i, String str) {
         this.a = (byte) 9;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.h = tL_inputInvoiceSlug;
-        this.n = pc6Var;
+        this.n = mc6Var;
         this.d = i;
         this.b = str;
     }

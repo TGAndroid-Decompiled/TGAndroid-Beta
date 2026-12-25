@@ -26,7 +26,7 @@ public final class ii0 {
         this.d = jpVar;
         jp jpVar2 = new jp(true, true, true);
         this.e = jpVar2;
-        this.f = new io(vvVar, 0L, 300L, m93.h);
+        this.f = new io(vvVar, 0L, 300L, k93.h);
         this.b = false;
         jpVar.L = true;
         jpVar.w(cn.M(18.33f));
@@ -79,7 +79,7 @@ public final class ii0 {
         float f4 = i2 * i;
         canvas.save();
         float f5 = 0.82f * f2;
-        canvas.translate(0.0f, rl4.z(1.0f, vvVar.K, f5, -cn.M(1.0f)));
+        canvas.translate(0.0f, pl4.z(1.0f, vvVar.K, f5, -cn.M(1.0f)));
         canvas.translate(0.0f, (-cn.M(4.0f)) * f4);
         float V1 = cn.V1(1.0f, 0.86f, f4) * vvVar.K;
         canvas.scale(V1, V1, 0.0f, 0.0f);
@@ -88,10 +88,10 @@ public final class ii0 {
         canvas.restore();
         float e = ((io) this.f).e(this.b);
         canvas.save();
-        canvas.translate(0.0f, dg9.d(1.0f, f4, cn.M(4.0f), (cn.M(14.0f) * f4) + ((1.0f - vvVar.K) * f5 * f4) + (-cn.M(1.0f))));
+        canvas.translate(0.0f, hd9.d(1.0f, f4, cn.M(4.0f), (cn.M(14.0f) * f4) + ((1.0f - vvVar.K) * f5 * f4) + (-cn.M(1.0f))));
         float V12 = cn.V1(1.15f, 0.9f, f4) * vvVar.K;
         canvas.scale(V12, V12, 0.0f, 0.0f);
-        jpVar2.u(or2.f(e, this.a, l8c.v0(null, l8c.k7, false)));
+        jpVar2.u(mr2.f(e, this.a, d7c.v0(null, d7c.k7, false)));
         if (e > 0.0f) {
             if (this.c != textPaint.getColor()) {
                 int color = textPaint.getColor();
@@ -114,7 +114,7 @@ public final class ii0 {
         Canvas canvas;
         Paint paint = (Paint) this.g;
         RectF rectF = (RectF) this.f;
-        int u0 = l8c.u0(l8c.X5, (h8c) this.h);
+        int u0 = d7c.u0(d7c.X5, (z6c) this.h);
         int i3 = (i + i2) << 10;
         if (i3 == this.a && !this.b) {
             if (u0 != this.c && (canvas = (Canvas) this.e) != null && ((Bitmap) this.d) != null) {
@@ -172,15 +172,15 @@ public final class ii0 {
             f = ((float) (j - ((long[]) this.e)[i3])) / ((float) j2);
         }
         if (this.b) {
-            d = n7a.d(f, 0.3f, 0.0f, 0.2f);
+            d = n6a.d(f, 0.3f, 0.0f, 0.2f);
         } else {
-            d = n7a.d(f, 0.25f, 0.1f, 0.25f);
+            d = n6a.d(f, 0.25f, 0.1f, 0.25f);
         }
         int i6 = i3 * i;
         for (int i7 = 0; i7 < i; i7++) {
             int i8 = i6 + i7;
             float f2 = ((float[]) this.g)[i8];
-            fArr[i7] = rl4.z(((float[]) this.h)[i8], f2, d, f2);
+            fArr[i7] = pl4.z(((float[]) this.h)[i8], f2, d, f2);
         }
         return fArr;
     }
@@ -197,7 +197,7 @@ public final class ii0 {
         this.h = new float[i];
     }
 
-    public ii0(h8c h8cVar) {
+    public ii0(z6c z6cVar) {
         this.f = new RectF();
         Paint paint = new Paint(1);
         this.g = paint;
@@ -205,6 +205,6 @@ public final class ii0 {
         this.b = true;
         paint.setColor(0);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = h8cVar;
+        this.h = z6cVar;
     }
 }

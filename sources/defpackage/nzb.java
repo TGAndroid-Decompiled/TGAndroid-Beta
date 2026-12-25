@@ -1,37 +1,30 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import java.util.ArrayList;
-public final class nzb {
-    public final h8c a;
-    public StaticLayout b;
-    public final ArrayList c = new ArrayList(2);
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public final ora i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class nzb extends t58 {
+    public final ozb C0;
 
-    public nzb(h8c h8cVar, ora oraVar) {
-        this.a = h8cVar;
-        this.i = oraVar;
+    public nzb(ozb ozbVar, Context context) {
+        super(13, null, context);
+        this.C0 = ozbVar;
     }
 
-    public static void b(StringBuilder sb, int i, boolean z) {
-        if (sb.length() > 0) {
-            if (z) {
-                sb.append(' ');
-                sb.append(xo6.M0(2131743791, null));
-                sb.append(' ');
-            } else {
-                sb.append(", ");
-            }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int v0 = d7c.v0(null, d7c.d5, false);
+        ozb ozbVar = this.C0;
+        Paint paint = ozbVar.e;
+        if (v0 != ozbVar.a) {
+            ozbVar.a = v0;
+            setTextColor(v0);
         }
-        sb.append(xo6.M0(i, null));
-    }
-
-    public final void a(defpackage.fi7 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nzb.a(fi7):void");
+        super.onDraw(canvas);
+        float M = cn.M(31.0f);
+        paint.setColor(d7c.v0(null, d7c.b7, false));
+        canvas.drawLine(cn.M(2.0f), M, getMeasuredWidth() - cn.M(2.0f), M, paint);
+        float measuredHeight = getMeasuredHeight() - cn.M(31.0f);
+        canvas.drawLine(cn.M(2.0f), measuredHeight, getMeasuredWidth() - cn.M(2.0f), measuredHeight, paint);
     }
 }

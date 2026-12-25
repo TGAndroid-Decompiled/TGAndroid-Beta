@@ -1,27 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-public final class gw7 extends jla {
-    public final byte n;
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+public final class gw7 extends w13 {
+    public ix7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public Object e;
+    public final hw7 f;
+    public int h;
 
-    public gw7(Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.n = b;
+    public gw7(hw7 hw7Var, v13 v13Var) {
+        super(v13Var);
+        this.f = hw7Var;
     }
 
     @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return cn.M(48.0f);
-                }
-                return cn.M(54.0f);
-            default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return cn.M(48.0f);
-                }
-                return cn.M(54.0f);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.e(null, this);
     }
 }

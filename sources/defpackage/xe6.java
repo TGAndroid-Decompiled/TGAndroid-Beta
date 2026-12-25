@@ -1,22 +1,53 @@
 package defpackage;
 
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-public final class xe6 implements ai2 {
-    public final gq3 a;
-    public final int b;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class xe6 implements rp7 {
+    public final mc6 a;
+    public final boolean[] b;
+    public final Bundle c;
+    public final TLRPC.ChatInvite d;
+    public final LaunchActivity e;
 
-    public xe6(gq3 gq3Var, int i) {
-        this.a = gq3Var;
-        this.b = i;
+    public xe6(LaunchActivity launchActivity, mc6 mc6Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
+        this.e = launchActivity;
+        this.a = mc6Var;
+        this.b = zArr;
+        this.c = bundle;
+        this.d = chatInvite;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        this.a.removeSelfFromStack();
-        j38.f(this.b).k(j38.s, new Object[0]);
+    public final void a() {
+        LaunchActivity launchActivity = this.e;
+        if (!launchActivity.isFinishing()) {
+            el.r0((e) y50.g(1, launchActivity.h0), null, uo6.M0(2131748717, null), null);
+        }
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
     }
 
     @Override
-    public final void a(TLRPC.User user) {
+    public final void f(boolean z) {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+        if (this.b[0]) {
+            return;
+        }
+        wx1 wx1Var = new wx1(this.c);
+        TLRPC.ChatInvite chatInvite = this.d;
+        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
+            wx1Var.g6 = chatInvite;
+        }
+        ((ActionBarLayout) this.e.O()).S(wx1Var);
     }
 }

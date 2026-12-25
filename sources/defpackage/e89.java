@@ -1,20 +1,61 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ProfileActivity;
-public final class e89 extends v4b {
-    public final ProfileActivity T0;
+public final class e89 extends View {
+    public int a;
+    public int b;
+    public final h89 c;
 
-    public e89(ProfileActivity profileActivity, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.T0 = profileActivity;
+    public e89(h89 h89Var, Context context) {
+        super(context);
+        this.c = h89Var;
+        this.a = 0;
+        this.b = 0;
     }
 
     @Override
-    public final void w(int i, float f, float f2, ig4 ig4Var) {
-        super.w(i, f, f2, ig4Var);
-        RectF rectF = ProfileActivity.o7;
-        this.T0.p4();
+    public final void onMeasure(int i, int i2) {
+        int measuredHeight;
+        int i3 = this.b;
+        ProfileActivity profileActivity = this.c.e;
+        int i4 = 0;
+        if (i3 != profileActivity.a.getMeasuredHeight()) {
+            this.a = 0;
+        }
+        this.b = profileActivity.a.getMeasuredHeight();
+        int childCount = profileActivity.a.getChildCount();
+        if (childCount == profileActivity.d.e.R2) {
+            int i5 = 0;
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = profileActivity.a.getChildAt(i6);
+                profileActivity.a.getClass();
+                int U = RecyclerView.U(childAt);
+                if (U >= 0 && U != profileActivity.G3) {
+                    i5 += profileActivity.a.getChildAt(i6).getMeasuredHeight();
+                }
+            }
+            View view = profileActivity.fragmentView;
+            if (view == null) {
+                measuredHeight = 0;
+            } else {
+                measuredHeight = view.getMeasuredHeight();
+            }
+            int currentActionBarHeight = ((measuredHeight - a.getCurrentActionBarHeight()) - cn.m) - i5;
+            if (currentActionBarHeight > profileActivity.r2()) {
+                currentActionBarHeight = 0;
+            }
+            if (currentActionBarHeight > 0) {
+                i4 = currentActionBarHeight;
+            }
+            int measuredWidth = profileActivity.a.getMeasuredWidth();
+            this.a = i4;
+            setMeasuredDimension(measuredWidth, i4);
+            return;
+        }
+        setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
     }
 }

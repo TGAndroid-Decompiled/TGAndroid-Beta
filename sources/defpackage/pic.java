@@ -1,125 +1,167 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-public final class pic extends LinearLayout implements e8c {
-    public final h8c a;
-    public final yg0 b;
-    public final vj6 c;
-    public final vj6 d;
-    public int e;
-    public int f;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class pic extends j5b {
+    public boolean a0;
+    public final Paint b0;
+    public final gjc c0;
 
-    public pic(Context context, h8c h8cVar) {
-        super(context);
-        this.e = 90;
-        this.a = h8cVar;
-        setOrientation(1);
-        yg0 yg0Var = new yg0(context);
-        this.b = yg0Var;
-        yg0Var.getImageReceiver().M(1);
-        yg0Var.getImageReceiver().L(1);
-        yg0Var.setOnClickListener(new rxa(this, (byte) 28));
-        addView(yg0Var, mgf.t(90, 90, 17, 0, 9, 0, 9));
-        vj6 vj6Var = new vj6(context, null);
-        this.c = vj6Var;
-        vj6Var.setTextSize(1, 20.0f);
-        vj6Var.setGravity(17);
-        vj6Var.setTypeface(cn.o());
-        vj6Var.setTextAlignment(4);
-        addView(vj6Var, mgf.t(-1, -2, 17, 48, 0, 48, 10));
-        vj6 vj6Var2 = new vj6(context, null);
-        this.d = vj6Var2;
-        vj6Var2.setTextSize(1, 14.0f);
-        vj6Var2.setGravity(17);
-        vj6Var2.setTextAlignment(4);
-        addView(vj6Var2, mgf.t(-1, -2, 17, 48, 0, 48, 17));
-        updateColors();
-    }
-
-    public final void a(CharSequence charSequence, CharSequence charSequence2) {
-        vj6 vj6Var = this.c;
-        vj6Var.setText(charSequence);
-        vj6Var.setVisibility(0);
-        vj6 vj6Var2 = this.d;
-        vj6Var2.setText(charSequence2);
-        vj6Var2.setMaxWidth(ws5.a(charSequence2, vj6Var2.getPaint()));
-        vj6Var2.requestLayout();
-        updateColors();
+    public pic(gjc gjcVar, Context context) {
+        super(context, null);
+        this.c0 = gjcVar;
+        setWillNotDraw(false);
+        this.b0 = new Paint();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.A6));
-        hashSet.add(Integer.valueOf(l8c.Rc));
-        hashSet.add(Integer.valueOf(l8c.v6));
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int measuredWidth;
+        int measuredHeight;
+        gjc gjcVar = this.c0;
+        jb5 jb5Var = gjcVar.n1;
+        jb5 jb5Var2 = gjcVar.m1;
+        ox3 ox3Var = gjcVar.l1;
+        if (Build.VERSION.SDK_INT >= 31 && ox3Var != null) {
+            gjcVar.G0();
+            eq3 eq3Var = gjcVar.Q0;
+            if (eq3Var != null) {
+                measuredWidth = eq3Var.fragmentView.getMeasuredWidth();
+            } else {
+                measuredWidth = getMeasuredWidth();
+            }
+            eq3 eq3Var2 = gjcVar.Q0;
+            if (eq3Var2 != null) {
+                measuredHeight = eq3Var2.fragmentView.getMeasuredHeight();
+            } else {
+                measuredHeight = getMeasuredHeight();
+            }
+            if (jb5Var2 != null && !jb5Var2.r && jb5Var2.l(measuredWidth, measuredHeight)) {
+                ox3Var.b(jb5Var2.j(measuredWidth, measuredHeight), -3);
+                jb5Var2.k();
+            }
+            if (jb5Var != null && !jb5Var.r && jb5Var.l(measuredWidth, measuredHeight)) {
+                ox3Var.b(jb5Var.j(measuredWidth, measuredHeight), -2);
+                jb5Var.k();
+            }
+        }
+        super.dispatchDraw(canvas);
+        if (gjcVar.isInPreviewMode()) {
+            int themedColor = gjcVar.getThemedColor(d7c.X5);
+            Paint paint = this.b0;
+            paint.setColor(themedColor);
+            paint.setAlpha((int) (gjcVar.a0 * 255.0f));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), cn.m, paint);
+            canvas2.drawLine(0.0f, 0.0f, 0.0f, getHeight(), d7c.h0);
+        } else {
+            canvas2 = canvas;
+        }
+        if (gjcVar.Q0 == null) {
+            cn.P(canvas2, this, gjcVar.getThemedColor(d7c.X5), gjcVar.k1, 1.0f);
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        float f;
+        gjc gjcVar = this.c0;
+        aVar = ((e) gjcVar).actionBar;
+        if (view == aVar && !gjcVar.isInPreviewMode()) {
+            aVar2 = ((e) gjcVar).actionBar;
+            float y = aVar2.getY();
+            aVar3 = ((e) gjcVar).actionBar;
+            float height = aVar3.getHeight();
+            n4d n4dVar = gjcVar.e1;
+            if (n4dVar != null && n4dVar.getVisibility() != 8) {
+                f = gjcVar.e1.getMeasuredHeight();
+            } else {
+                f = 0.0f;
+            }
+            int i = (int) (y + ((int) ((f * gjcVar.a0) + height)));
+            ((ActionBarLayout) gjcVar.getParentLayout()).o(canvas, (int) ((1.0f - gjcVar.a0) * 255.0f), i);
+            float f2 = gjcVar.a0;
+            if (f2 > 0.0f) {
+                if (f2 < 1.0f) {
+                    int alpha = d7c.h0.getAlpha();
+                    d7c.h0.setAlpha((int) (alpha * gjcVar.a0));
+                    float f3 = i;
+                    canvas.drawLine(0.0f, f3, getMeasuredWidth(), f3, d7c.h0);
+                    d7c.h0.setAlpha(alpha);
+                } else {
+                    float f4 = i;
+                    canvas.drawLine(0.0f, f4, getMeasuredWidth(), f4, d7c.h0);
+                }
+            }
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean r10, int r11, int r12, int r13, int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pic.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setEmoji(int i) {
-        if (this.f != i) {
-            this.f = i;
-            vj9 vj9Var = new vj9(i, cn.M(90.0f), cn.M(90.0f));
-            yg0 yg0Var = this.b;
-            yg0Var.setImageDrawable(vj9Var);
-            yg0Var.getImageReceiver().L(2);
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        gjc gjcVar = this.c0;
+        s79 s79Var = gjcVar.s0;
+        if (s79Var != null) {
+            this.a0 = true;
+            ViewGroup.LayoutParams layoutParams = s79Var.getLayoutParams();
+            int M = cn.M(51.0f);
+            int i4 = gjcVar.k1;
+            layoutParams.height = M + i4;
+            gjcVar.s0.setPadding(0, 0, 0, i4);
+            this.a0 = false;
         }
-    }
-
-    public void setEmojiSize(int i) {
-        if (this.e != i) {
-            this.e = i;
-            updateColors();
+        int i5 = 0;
+        for (int i6 = 0; i6 < getChildCount(); i6++) {
+            View childAt = getChildAt(i6);
+            if (childAt instanceof a) {
+                childAt.measure(i, 0);
+                i5 = childAt.getMeasuredHeight();
+            }
         }
-    }
-
-    public void setEmojiStatic(int i) {
-        if (this.f != i) {
-            yg0 yg0Var = this.b;
-            yg0Var.c();
-            this.f = i;
-            yg0Var.setImageResource(i);
+        int i7 = 0;
+        while (i7 < getChildCount()) {
+            View childAt2 = getChildAt(i7);
+            if (!(childAt2 instanceof a)) {
+                if (childAt2.getFitsSystemWindows()) {
+                    measureChildWithMargins(childAt2, i, 0, i2, 0);
+                } else {
+                    i3 = i5;
+                    measureChildWithMargins(childAt2, i, 0, i2, i3);
+                    i7++;
+                    i5 = i3;
+                }
+            }
+            i3 = i5;
+            i7++;
+            i5 = i3;
         }
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.c.setVisibility(8);
-        vj6 vj6Var = this.d;
-        vj6Var.setText(charSequence);
-        vj6Var.setMaxWidth(ws5.a(charSequence, vj6Var.getPaint()));
-        vj6Var.requestLayout();
-        updateColors();
+        setMeasuredDimension(size, size2);
     }
 
     @Override
-    public final void updateColors() {
-        int i;
-        int i2 = l8c.A6;
-        h8c h8cVar = this.a;
-        int u0 = l8c.u0(i2, h8cVar);
-        vj6 vj6Var = this.c;
-        vj6Var.setTextColor(u0);
-        int i3 = l8c.Rc;
-        vj6Var.setLinkTextColor(l8c.u0(i3, h8cVar));
-        if (vj6Var.getVisibility() != 0) {
-            i2 = l8c.v6;
+    public final void requestLayout() {
+        if (this.a0) {
+            return;
         }
-        int u02 = l8c.u0(i2, h8cVar);
-        vj6 vj6Var2 = this.d;
-        vj6Var2.setTextColor(u02);
-        vj6Var2.setLinkTextColor(l8c.u0(i3, h8cVar));
-        int i4 = this.e;
-        if (vj6Var.getVisibility() == 0) {
-            i = 0;
-        } else {
-            i = 9;
-        }
-        this.b.setLayoutParams(mgf.t(i4, i4, 17, 0, i, 0, 9));
+        super.requestLayout();
     }
 }

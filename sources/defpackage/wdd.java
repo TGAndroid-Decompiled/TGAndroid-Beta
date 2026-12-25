@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class wdd extends ved {
-    public final ied q0;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+public final class wdd {
+    public final xdd a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile vdd e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    public wdd(ied iedVar, Context context) {
-        super(context);
-        this.q0 = iedVar;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        ied iedVar = this.q0;
-        if (iedVar.r > 0 && getMeasuredHeight() > iedVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, iedVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
-        }
-    }
-
-    @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        ied iedVar = this.q0;
-        iedVar.k1(iedVar.I0);
-        iedVar.l1(fArr);
+    public wdd(xdd xddVar, Surface surface, int i) {
+        this.a = xddVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

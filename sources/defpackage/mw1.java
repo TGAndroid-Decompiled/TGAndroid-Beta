@@ -1,135 +1,155 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.os.Bundle;
-import android.util.SparseArray;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class mw1 extends n6c {
-    public yx1 w0;
+import android.graphics.Rect;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class mw1 extends ws8 {
+    public final ArrayList a;
+    public final int[] b = new int[2];
+    public final wx1 c;
+
+    public mw1(wx1 wx1Var, ArrayList arrayList) {
+        this.c = wx1Var;
+        this.a = arrayList;
+    }
 
     @Override
-    public final void H(int i, int i2, fi7 fi7Var) {
-        a aVar;
-        a aVar2;
-        ai7 a7;
-        yx1 yx1Var = this.w0;
-        if (yx1Var != null) {
-            int min = Math.min(i2, yx1Var.getMessagesController().r4.c2.f() + i);
-            if (fi7Var.g1() != 0 && (a7 = this.w0.a7(fi7Var.g1())) != null && !a7.i) {
-                fi7Var = a7.h;
-            }
-            if (fi7Var != null) {
-                nx1 b = nx1.b(i, min, fi7Var);
-                if (b.i != null) {
-                    lu1 lu1Var = this.w0.e0;
-                    boolean z = false;
-                    if (lu1Var != null && lu1Var.getVisibility() == 0) {
-                        aVar = ((e) this.w0).actionBar;
-                        if (aVar != null) {
-                            aVar2 = ((e) this.w0).actionBar;
-                            if (aVar2.D()) {
-                                this.w0.R5(false);
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        char c;
+        char c2;
+        ImageReceiver imageReceiver;
+        dg2 dg2Var;
+        qh7 messageObject;
+        s1a s1aVar;
+        TL_iv.PageBlock pageBlock;
+        ImageReceiver imageReceiver2;
+        mw1 mw1Var = this;
+        wx1 wx1Var = mw1Var.c;
+        if (wx1Var.E0 != null && i >= 0) {
+            ArrayList arrayList = mw1Var.a;
+            if (i < arrayList.size()) {
+                TL_iv.PageBlock pageBlock2 = (TL_iv.PageBlock) arrayList.get(i);
+                int childCount = wx1Var.E0.getChildCount();
+                int i2 = 0;
+                while (i2 < childCount) {
+                    View childAt = wx1Var.E0.getChildAt(i2);
+                    boolean z3 = childAt instanceof dg2;
+                    int[] iArr = mw1Var.b;
+                    if (z3 && (messageObject = (dg2Var = (dg2) childAt).getMessageObject()) != null && (s1aVar = messageObject.z2) != null) {
+                        int[] iArr2 = new int[2];
+                        ArrayList arrayList2 = s1aVar.g;
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 < arrayList2.size()) {
+                                o0a o0aVar = (o0a) arrayList2.get(i3);
+                                if (o0aVar instanceof b1a) {
+                                    b1a b1aVar = (b1a) o0aVar;
+                                    pageBlock = b1aVar.w0;
+                                    imageReceiver2 = b1aVar.d0;
+                                } else if (o0aVar instanceof n1a) {
+                                    n1a n1aVar = (n1a) o0aVar;
+                                    TL_iv.pageBlockVideo pageblockvideo = n1aVar.w0;
+                                    imageReceiver2 = n1aVar.d0;
+                                    pageBlock = pageblockvideo;
+                                } else if (o0aVar instanceof t0a) {
+                                    ArrayList arrayList3 = ((t0a) o0aVar).d0;
+                                    int size = arrayList3.size();
+                                    c = 0;
+                                    int i4 = 0;
+                                    while (i4 < size) {
+                                        Object obj = arrayList3.get(i4);
+                                        i4++;
+                                        c2 = 1;
+                                        i0a i0aVar = (i0a) obj;
+                                        if (i0aVar.b == pageBlock2) {
+                                            Rect rect = o0aVar.b;
+                                            iArr2[0] = rect.left;
+                                            iArr2[1] = o0aVar.Z + rect.top;
+                                            imageReceiver = i0aVar.c;
+                                            break;
+                                        }
+                                    }
+                                    continue;
+                                    i3++;
+                                } else {
+                                    c = 0;
+                                    c2 = 1;
+                                    if (o0aVar instanceof f1a) {
+                                        f1a f1aVar = (f1a) o0aVar;
+                                        ArrayList arrayList4 = f1aVar.d0;
+                                        int i5 = f1aVar.g0;
+                                        if (i5 >= 0 && i5 < arrayList4.size() && ((i0a) arrayList4.get(i5)).b == pageBlock2) {
+                                            Rect rect2 = o0aVar.b;
+                                            iArr2[0] = rect2.left;
+                                            iArr2[1] = o0aVar.Z + rect2.top;
+                                            imageReceiver = ((i0a) arrayList4.get(i5)).c;
+                                            break;
+                                        }
+                                        i3++;
+                                    } else {
+                                        pageBlock = null;
+                                        imageReceiver2 = null;
+                                        if (pageBlock == pageBlock2 && imageReceiver2 != null) {
+                                            Rect rect3 = o0aVar.b;
+                                            iArr2[c] = rect3.left;
+                                            iArr2[c2] = o0aVar.Z + rect3.top;
+                                            imageReceiver = imageReceiver2;
+                                            break;
+                                        }
+                                        i3++;
+                                    }
+                                }
+                                c = 0;
+                                c2 = 1;
+                                if (pageBlock == pageBlock2) {
+                                    Rect rect32 = o0aVar.b;
+                                    iArr2[c] = rect32.left;
+                                    iArr2[c2] = o0aVar.Z + rect32.top;
+                                    imageReceiver = imageReceiver2;
+                                    break;
+                                }
+                                continue;
+                                i3++;
+                            } else {
+                                c = 0;
+                                c2 = 1;
+                                imageReceiver = null;
+                                break;
                             }
                         }
-                        this.w0.pc(fi7Var, b);
-                        lu1 lu1Var2 = this.w0.e0;
-                        if (lu1Var2 != null) {
-                            lu1Var2.u1();
-                            return;
+                        if (imageReceiver != null) {
+                            childAt.getLocationInWindow(iArr);
+                            iArr[c] = dg2Var.getTextX() + iArr2[c] + iArr[c];
+                            iArr[c2] = dg2Var.getTextY() + iArr2[c2] + iArr[c2];
                         }
-                        return;
+                    } else {
+                        c = 0;
+                        c2 = 1;
+                        imageReceiver = null;
                     }
-                    yx1 yx1Var2 = this.w0;
-                    yx1Var2.H5 = b;
-                    yx1Var2.J5 = fi7Var;
-                    if (yx1Var2.h != null) {
-                        z = true;
+                    if (imageReceiver == null) {
+                        i2++;
+                        mw1Var = this;
+                    } else {
+                        dt8 dt8Var = new dt8();
+                        dt8Var.b = iArr[c];
+                        dt8Var.c = iArr[c2];
+                        dt8Var.d = wx1Var.E0;
+                        dt8Var.a = imageReceiver;
+                        dt8Var.e = imageReceiver.o();
+                        dt8Var.h = imageReceiver.y();
+                        dt8Var.j = (int) ((wx1Var.X9 - wx1Var.Z9) - cn.M(4.0f));
+                        dt8Var.i = (int) (wx1Var.z7(ukc.c) + wx1Var.w.d() + cn.M(9.0f) + wx1Var.jb + wx1Var.Id);
+                        return dt8Var;
                     }
-                    yx1Var2.B5 = new ji7(z, yx1Var2.e8(), hh2.p0(this.w0.e));
-                    yx1 yx1Var3 = this.w0;
-                    yx1Var3.B5.f(yx1Var3.J5, yx1Var3.a7(fi7Var.g1()), this.w0.a(), this.w0.H5);
-                    Bundle k = rl4.k(3, "onlySelect", "dialogsType", true);
-                    k.putBoolean("quote", true);
-                    k.putInt("messagesCount", 1);
-                    k.putBoolean("canSelectTopics", true);
-                    gq3 gq3Var = new gq3(k);
-                    yx1 yx1Var4 = this.w0;
-                    gq3Var.H2 = yx1Var4;
-                    yx1Var4.presentFragment(gq3Var);
                 }
+                return null;
             }
-        }
-    }
-
-    @Override
-    public final boolean a() {
-        yx1 yx1Var;
-        yx1 yx1Var2 = this.w0;
-        if ((yx1Var2 == null || yx1Var2.a() != 489000) && (yx1Var = this.w0) != null) {
-            if (km3.B(yx1Var.a()) || !this.w0.e8()) {
-                t6c t6cVar = this.W;
-                if (t6cVar != null && ((eg2) t6cVar).getMessageObject() != null && ((eg2) this.W).getMessageObject().k != null && ((eg2) this.W).getMessageObject().k.noforwards) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final void c0(yx1 yx1Var) {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.p0;
-            if (i < sparseArray.size()) {
-                ((Animator) sparseArray.get(sparseArray.keyAt(i))).cancel();
-                i++;
-            } else {
-                sparseArray.clear();
-                e(false);
-                this.C = null;
-                this.w0 = yx1Var;
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final boolean d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mw1.d():boolean");
-    }
-
-    @Override
-    public final int n() {
-        yx1 yx1Var = this.w0;
-        if (yx1Var == null) {
-            return 0;
-        }
-        return yx1Var.jb;
-    }
-
-    @Override
-    public final int o() {
-        yx1 yx1Var = this.w0;
-        if (yx1Var == null) {
-            return 0;
-        }
-        return (int) yx1Var.X9;
-    }
-
-    @Override
-    public final h8c p() {
-        yx1 yx1Var = this.w0;
-        if (yx1Var != null) {
-            return yx1Var.Ma;
+            return null;
         }
         return null;
-    }
-
-    @Override
-    public final int s(int i) {
-        return l8c.u0(i, this.w0.Ma);
     }
 }

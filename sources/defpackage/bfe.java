@@ -1,39 +1,17 @@
 package defpackage;
+public final class bfe implements k68 {
+    public static final bfe a = new Object();
 
-import java.io.Serializable;
-public final class bfe extends cee implements Serializable {
-    public final cee a;
-
-    public bfe(cee ceeVar) {
-        this.a = ceeVar;
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
     @Override
-    public final cee a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        if (obj instanceof bfe) {
-            return this.a.equals(((bfe) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        throw new ClassCastException();
     }
 }

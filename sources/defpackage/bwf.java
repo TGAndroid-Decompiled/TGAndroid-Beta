@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 import java.util.ArrayList;
-public final class bwf implements lwf {
-    public final ArrayList a;
+public final class bwf extends c4 implements vu9 {
+    public static final Parcelable.Creator<bwf> CREATOR = new grf((byte) 12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
 
-    public bwf(Context context, uvf uvfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        uvfVar.getClass();
-        arrayList.add(new exf(context, uvfVar));
+    @Override
+    public final Status a() {
+        return this.a;
     }
 
     @Override
-    public final void a(tz tzVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((lwf) obj).a(tzVar);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.p(parcel, 2, this.b);
+        nlf.m(parcel, 3, this.c);
+        nlf.s(parcel, r);
     }
 }

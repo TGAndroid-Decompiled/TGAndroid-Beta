@@ -1,10 +1,8 @@
 package defpackage;
-public final class ze7 {
-    public final String a;
-    public final long b;
 
-    public ze7(String str, long j) {
-        this.a = str;
-        this.b = j;
-    }
+import android.view.MenuItem;
+public interface ze7 {
+    void P1(bf7 bf7Var);
+
+    boolean m(bf7 bf7Var, MenuItem menuItem);
 }

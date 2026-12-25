@@ -1,9 +1,9 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class i4a {
-    public TLRPC.Document a;
-    public String b;
-    public int c;
-    public boolean d;
+    public volatile int a;
+    public volatile int b;
+    public volatile byte c;
+    public volatile boolean d;
+    public volatile float e;
+    public volatile float f;
 }

@@ -1,36 +1,32 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class in3 implements DialogInterface.OnDismissListener {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class in3 implements Runnable {
     public final byte a;
-    public final gq3 b;
+    public final eq3 b;
+    public final TLRPC.TL_attachMenuBot c;
+    public final LaunchActivity d;
 
-    public in3(gq3 gq3Var, byte b) {
+    public in3(eq3 eq3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = gq3Var;
+        this.b = eq3Var;
+        this.c = tL_attachMenuBot;
+        this.d = launchActivity;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        gq3 gq3Var = this.b;
+        LaunchActivity launchActivity = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        eq3 eq3Var = this.b;
         switch (b) {
             case 0:
-                gq3Var.f4();
-                return;
-            case 1:
-                if (gq3Var.b4 != null) {
-                    gq3Var.getMessagesController().A4(0L, gq3Var.b4);
-                    gq3Var.b4 = null;
-                    gq3Var.o5();
-                    return;
-                }
-                return;
-            case 2:
-                gq3Var.H3(true);
+                eq3Var.l4(tL_attachMenuBot, launchActivity);
                 return;
             default:
-                gq3Var.H3(true);
+                eq3Var.j4(tL_attachMenuBot, launchActivity);
                 return;
         }
     }

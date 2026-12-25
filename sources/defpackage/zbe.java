@@ -1,22 +1,11 @@
 package defpackage;
-public final class zbe {
-    public static final zbe c;
-    public static final zbe d;
-    public final boolean a;
-    public final RuntimeException b;
+public abstract class zbe {
+    public static final ng4 a;
+    public static final ng4[] b;
 
     static {
-        if (rce.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new zbe(false, null);
-        c = new zbe(true, null);
-    }
-
-    public zbe(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+        ng4 ng4Var = new ng4("register", -1, 1L, true);
+        a = ng4Var;
+        b = new ng4[]{ng4Var, new ng4("unregister", -1, 1L, true)};
     }
 }

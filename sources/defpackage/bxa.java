@@ -1,5 +1,10 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class bxa extends TLRPC.Dialog {
+public interface bxa {
+    void a(TLRPC.WebPage webPage, qh7 qh7Var);
+
+    boolean b();
+
+    void c(String str, boolean z);
 }

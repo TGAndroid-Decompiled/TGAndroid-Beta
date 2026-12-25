@@ -1,3 +1,3 @@
 package defpackage;
-public interface p15 extends r15 {
+public interface p15 {
 }

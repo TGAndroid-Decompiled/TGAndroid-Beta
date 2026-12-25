@@ -1,25 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-public final class jp4 extends pt4 {
-    public final byte b0;
-    public final Object c0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jp4 extends AnimatorListenerAdapter {
+    public final byte a = 0;
+    public final b72 b;
 
-    public jp4(byte b, Context context, Object obj) {
-        super(context, null);
-        this.b0 = b;
-        this.c0 = obj;
+    public jp4(b72 b72Var) {
+        this.b = b72Var;
     }
 
     @Override
-    public final int getColumnsCount() {
-        byte b = this.b0;
-        Object obj = this.c0;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        b72 b72Var = this.b;
         switch (b) {
             case 0:
-                return ((xp4) obj).s;
+                ((vp4) b72Var.d).p0.e();
+                return;
             default:
-                return ((vp4) obj).d.s;
+                nt4 nt4Var = b72Var.b;
+                nt4Var.setAlpha(1.0f);
+                go9.w0(nt4Var);
+                ((vp4) b72Var.d).b.removeView(nt4Var);
+                return;
         }
+    }
+
+    public jp4(b72 b72Var, go9 go9Var) {
+        this.b = b72Var;
     }
 }

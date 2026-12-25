@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
-public final class l extends my0 {
+public final class l extends ly0 {
     public final m X0;
 
     public l(m mVar, Context context, int i) {
@@ -22,7 +22,7 @@ public final class l extends my0 {
                 iy iyVar = mVar.e;
                 cy cyVar = new cy(mVar.getContext());
                 mVar.r = cyVar;
-                iyVar.addView(cyVar, mgf.c(-1.0f, -1));
+                iyVar.addView(cyVar, eff.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new j1(mVar, (byte) 13));
                 cn.X3(mVar.r, mVar.n, 1.0f, true, false);
             }
@@ -33,24 +33,24 @@ public final class l extends my0 {
                 str2 = null;
             }
             TextView textView = cyVar2.e;
-            cyVar2.d.setText(xo6.M0(2131742265, null));
-            String r = my0.r(str2);
+            cyVar2.d.setText(uo6.M0(2131742268, null));
+            String r = ly0.r(str2);
             if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
-                M0 = xo6.a0(null, null, 2131742266, Uri.parse(r).getAuthority());
+                M0 = uo6.a0(null, null, 2131742269, Uri.parse(r).getAuthority());
             } else {
-                M0 = xo6.M0(2131742268, null);
+                M0 = uo6.M0(2131742271, null);
             }
-            textView.setText(u24.m(cn.W2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(s24.m(cn.W2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
             cyVar2.f.setText(str);
             cy cyVar3 = mVar.r;
-            int i = l8c.yl;
-            if (cn.B(l8c.v0(null, i, false)) <= 0.721f) {
+            int i = d7c.yl;
+            if (cn.B(d7c.v0(null, i, false)) <= 0.721f) {
                 z2 = true;
             } else {
                 z2 = false;
             }
             cyVar3.b(z2, false);
-            n9c.h(i, null, mVar.r);
+            f8c.h(i, null, mVar.r);
         }
         cy cyVar4 = mVar.r;
         mVar.n = z;
@@ -120,16 +120,16 @@ public final class l extends my0 {
     }
 
     @Override
-    public final void H(hy0 hy0Var) {
-        this.X0.e.setWebView(hy0Var);
+    public final void H(gy0 gy0Var) {
+        this.X0.e.setWebView(gy0Var);
     }
 
     @Override
     public final void S(String str, boolean z) {
-        qld qldVar;
+        hkd hkdVar;
         m mVar = this.X0;
         o oVar = mVar.P;
-        if (oVar.l0 != null && mVar == oVar.y0[0] && (qldVar = mVar.I) != null && qldVar.b() == null) {
+        if (oVar.l0 != null && mVar == oVar.y0[0] && (hkdVar = mVar.I) != null && hkdVar.b() == null) {
             mVar.I.d(getWebView());
         }
         super.S(str, z);

@@ -1,18 +1,12 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class qs0 {
     public final long a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public Runnable f;
-    public TLRPC.TL_textWithEntities g;
-    public fi7 h;
+    public final long b;
+    public final int c;
 
-    public qs0(long j, int i) {
+    public qs0(long j, int i, long j2) {
         this.a = j;
-        this.b = i;
+        this.b = j2;
+        this.c = i;
     }
 }

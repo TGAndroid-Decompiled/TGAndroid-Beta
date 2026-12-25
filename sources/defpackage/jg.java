@@ -20,13 +20,13 @@ public final class jg implements Runnable {
         int i = this.b;
         switch (b) {
             case 0:
-                pq7.v1(i).d4(updates, false);
+                cq7.w1(i).e4(updates, false);
                 return;
             case 1:
                 ConnectionsManager.lambda$onUnparsedMessageReceived$12(i, updates);
                 return;
             default:
-                pq7.v1(i).d4(updates, false);
+                cq7.w1(i).e4(updates, false);
                 return;
         }
     }

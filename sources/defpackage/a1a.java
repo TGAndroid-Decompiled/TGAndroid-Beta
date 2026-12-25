@@ -1,132 +1,404 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.MediaController;
-public final class a1a implements f38 {
-    public final int a;
-    public final xh8 b;
-    public fi7 c;
-    public n0d d;
-    public String e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.RadialProgress2;
+public abstract class a1a extends o0a implements ex3 {
+    public static Paint u0;
+    public static ColorMatrixColorFilter v0;
+    public final boolean c0;
+    public final ImageReceiver d0;
+    public final ImageReceiver e0;
+    public Bitmap f0;
+    public RadialProgress2 g0;
+    public int h0;
+    public int i0;
+    public boolean j0;
+    public final int k0;
+    public int l0;
+    public boolean m0;
+    public boolean n0;
+    public int o0;
+    public int p0;
+    public final int q0;
+    public boolean r0;
+    private final Path s0;
+    public final o1a t0;
 
-    public a1a(int i, a27 a27Var, xh8 xh8Var) {
-        this.a = i;
-        this.b = xh8Var;
+    public a1a(s1a s1aVar, Rect rect, int i, boolean z) {
+        super(s1aVar, rect, i);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.d0 = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(null);
+        this.e0 = imageReceiver2;
+        this.l0 = -1;
+        this.q0 = cn.M(48.0f);
+        this.s0 = new Path();
+        this.t0 = new o1a();
+        this.c0 = z;
+        this.k0 = gx3.q(s1aVar.a).k();
+        imageReceiver.C1 = true;
+        imageReceiver2.C1 = true;
+        imageReceiver.k1 = new ap8(this, (byte) 13);
     }
 
-    public static boolean c(a27 a27Var) {
-        ArrayList arrayList;
-        if (!a27Var.b) {
-            ArrayList arrayList2 = a27Var.q;
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                arrayList = a27Var.q;
-            } else {
-                arrayList = a27Var.p;
+    @Override
+    public final void B(int i, Rect rect) {
+        int i2;
+        Rect rect2 = this.b;
+        int i3 = rect2.left;
+        int i4 = (this.a.C - i3) - rect2.right;
+        int i5 = this.h0;
+        if (i4 > i5) {
+            i2 = (i4 - i5) / 2;
+        } else {
+            i2 = 0;
+        }
+        int i6 = i2 + i3;
+        int i7 = ((int) this.S) + rect2.top;
+        rect.set(i6, i7, i5 + i6, this.i0 + i7);
+    }
+
+    @Override
+    public final int C() {
+        return 1;
+    }
+
+    @Override
+    public final CharSequence E(int i) {
+        int i2;
+        if (r0()) {
+            i2 = 2131753886;
+        } else {
+            i2 = 2131753901;
+        }
+        String M0 = uo6.M0(i2, null);
+        if (s0() && !this.t0.b()) {
+            return TextUtils.concat(M0, ", ", uo6.M0(2131744715, null));
+        }
+        return M0;
+    }
+
+    @Override
+    public final void G(boolean z) {
+        u0(false);
+    }
+
+    @Override
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.i0 + rect.bottom;
+    }
+
+    @Override
+    public final int K() {
+        return L();
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return rect.left + this.h0 + rect.right;
+    }
+
+    @Override
+    public final void S(String str) {
+        RadialProgress2 radialProgress2 = this.g0;
+        if (radialProgress2 != null) {
+            radialProgress2.n(true, 1.0f);
+        }
+        if (q0() && (j0() || this.r0)) {
+            k0(true);
+        }
+        u0(true);
+    }
+
+    @Override
+    public final void U() {
+        View view = this.b0;
+        ImageReceiver imageReceiver = this.d0;
+        imageReceiver.o0(view);
+        imageReceiver.H();
+        View view2 = this.b0;
+        ImageReceiver imageReceiver2 = this.e0;
+        imageReceiver2.o0(view2);
+        imageReceiver2.H();
+        u0(false);
+    }
+
+    @Override
+    public final boolean V(int i, View view) {
+        if (s0()) {
+            o1a o1aVar = this.t0;
+            if (!o1aVar.b && o1aVar.f == null) {
+                ImageReceiver imageReceiver = this.d0;
+                float f = imageReceiver.Q0;
+                float f2 = imageReceiver.R0;
+                o1aVar.c(this.b0, (f / 2.0f) + imageReceiver.O0, (f2 / 2.0f) + imageReceiver.P0, f, f2);
+                return true;
             }
-            if (arrayList != null) {
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    l0d l0dVar = (l0d) arrayList.get(i);
-                    if (l0dVar != null) {
-                        if (l0dVar.a == 0) {
-                            byte b = l0dVar.b;
-                            if ((b & 1) != 0 || (b & 4) != 0) {
-                                return true;
-                            }
-                        }
-                        ArrayList arrayList3 = l0dVar.k;
-                        if (arrayList3 != null && !arrayList3.isEmpty()) {
-                            return true;
-                        }
-                    }
-                }
-            }
+        }
+        s1a s1aVar = this.a;
+        wf2 wf2Var = s1aVar.F;
+        if (wf2Var != null) {
+            wf2Var.P0(s1aVar.E, o0());
+            return true;
         }
         return false;
     }
 
-    public final void a() {
-        if (!this.n && !this.h) {
-            this.h = true;
-            if (this.c != null && this.d != null) {
-                try {
-                    MediaController.x().c(this.c);
-                } catch (Throwable unused) {
-                }
-            }
-            d();
-        }
-    }
-
-    public final void b() {
-        if (this.n) {
-            return;
-        }
-        this.n = true;
-        d();
-        xh8 xh8Var = this.b;
-        b0a b0aVar = (b0a) xh8Var.d;
-        IdentityHashMap identityHashMap = b0aVar.l4;
-        ae7 ae7Var = (ae7) xh8Var.b;
-        identityHashMap.remove(ae7Var);
-        ae7Var.a = (byte) 3;
-        b0aVar.z4((nn0) xh8Var.c, ae7Var);
-        b0aVar.s3.onContentChanged();
-    }
-
-    public final void d() {
-        j38 f = j38.f(this.a);
-        f.n(this, j38.c2);
-        f.n(this, j38.d2);
-        f.n(this, j38.e2);
+    @Override
+    public final void W() {
+        this.d0.J();
+        this.e0.J();
+        this.f0 = null;
+        gx3.q(this.a.a).v(this);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        xh8 xh8Var = this.b;
-        nn0 nn0Var = (nn0) xh8Var.c;
-        ae7 ae7Var = (ae7) xh8Var.b;
-        b0a b0aVar = (b0a) xh8Var.d;
-        if (!this.h && !this.n && i2 == this.a && objArr.length != 0 && objArr[0] == this.c) {
-            if (i == j38.d2) {
-                long longValue = ((Long) objArr[3]).longValue();
-                ae7Var.f = ((Float) objArr[4]).floatValue();
-                View K1 = b0aVar.K1(nn0Var);
-                if (K1 instanceof y0a) {
-                    K1.requestLayout();
-                    K1.invalidate();
+    public final void X(android.graphics.Canvas r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a1a.X(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean Z(android.view.MotionEvent r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a1a.Z(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final int getObserverTag() {
+        return this.k0;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        float f;
+        RadialProgress2 radialProgress2 = this.g0;
+        if (radialProgress2 != null) {
+            if (j2 <= 0) {
+                f = 0.0f;
+            } else {
+                f = ((float) j) / ((float) j2);
+            }
+            radialProgress2.n(true, Math.min(1.0f, f));
+        }
+        if (this.l0 != 1) {
+            u0(true);
+        }
+    }
+
+    public boolean j0() {
+        return true;
+    }
+
+    public abstract void k0(boolean z);
+
+    public boolean l0() {
+        if ((gx3.q(this.a.a).m() & 1) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public abstract boolean m0();
+
+    public final void n0() {
+        boolean z;
+        this.d0.h0(0.0f, 0.0f, this.h0, this.i0);
+        int i = this.h0;
+        int i2 = this.q0;
+        this.o0 = (i - i2) / 2;
+        this.p0 = (this.i0 - i2) / 2;
+        boolean l0 = l0();
+        this.j0 = l0;
+        if (!l0 && !m0()) {
+            z = false;
+        } else {
+            z = true;
+        }
+        k0(z);
+    }
+
+    public abstract TL_iv.PageBlock o0();
+
+    public abstract String p0();
+
+    public boolean q0() {
+        return false;
+    }
+
+    public boolean r0() {
+        return false;
+    }
+
+    public abstract boolean s0();
+
+    public final void t0() {
+        Bitmap m;
+        ImageReceiver imageReceiver = this.e0;
+        Bitmap m2 = imageReceiver.m();
+        ImageReceiver imageReceiver2 = this.d0;
+        if ((m2 == null || imageReceiver2.l() == null) && (m = imageReceiver2.m()) != null && !m.isRecycled()) {
+            if (m != this.f0 || imageReceiver.m() == null) {
+                this.f0 = m;
+                imageReceiver.e0(Utilities.D(m, false));
+                ColorMatrixColorFilter colorMatrixColorFilter = v0;
+                if (colorMatrixColorFilter == null) {
+                    ColorMatrix colorMatrix = new ColorMatrix();
+                    cn.p2(colorMatrix, 0.9f);
+                    cn.i(colorMatrix, 0.6f);
+                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
+                    v0 = colorMatrixColorFilter2;
+                    colorMatrixColorFilter = colorMatrixColorFilter2;
                 }
-                if (longValue > 0) {
-                    this.n = true;
-                    d();
-                    String str = this.e;
-                    n0d n0dVar = this.d;
-                    int i3 = n0dVar.k;
-                    int i4 = n0dVar.l;
-                    int ceil = (int) Math.ceil(n0dVar.r / 1000.0d);
-                    b0aVar.l4.remove(ae7Var);
-                    ae7Var.b = true;
-                    ae7Var.e = str;
-                    if (i3 > 0) {
-                        ae7Var.j = i3;
-                    }
-                    if (i4 > 0) {
-                        ae7Var.k = i4;
-                    }
-                    ae7Var.l = 0;
-                    ae7Var.m = 0;
-                    ae7Var.f = 0.0f;
-                    b0aVar.w4(nn0Var);
-                    b0aVar.W4((nn0) xh8Var.c, ae7Var, str, true, ae7Var.j, ae7Var.k, ceil);
-                }
-            } else if (i == j38.e2) {
-                b();
+                imageReceiver.r1 = colorMatrixColorFilter;
             }
         }
+    }
+
+    public final void u0(boolean z) {
+        boolean z2;
+        RadialProgress2 radialProgress2 = this.g0;
+        View view = this.b0;
+        int i = this.q0;
+        if (radialProgress2 == null) {
+            if (view != null) {
+                RadialProgress2 radialProgress22 = new RadialProgress2(view, null);
+                this.g0 = radialProgress22;
+                radialProgress22.d = -1;
+                radialProgress22.setColors(1711276032, 2130706432, -1, -2500135);
+                RadialProgress2 radialProgress23 = this.g0;
+                int i2 = this.o0;
+                int i3 = this.p0;
+                radialProgress23.o(i2, i3, i2 + i, i + i3);
+            }
+        } else if (view != null) {
+            radialProgress2.l(view);
+            RadialProgress2 radialProgress24 = this.g0;
+            int i4 = this.o0;
+            int i5 = this.p0;
+            radialProgress24.o(i4, i5, i4 + i, i + i5);
+        }
+        String p0 = p0();
+        if (TextUtils.isEmpty(p0)) {
+            this.l0 = -1;
+            RadialProgress2 radialProgress25 = this.g0;
+            if (radialProgress25 != null) {
+                radialProgress25.setIcon(4, false, false);
+                return;
+            }
+            return;
+        }
+        ImageReceiver imageReceiver = this.d0;
+        ho l = imageReceiver.l();
+        if (l != null && (l.s() || imageReceiver.E())) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        boolean m0 = m0();
+        s1a s1aVar = this.a;
+        if (!m0 && (!q0() || !z2)) {
+            gx3.q(s1aVar.a).a(p0, null, this);
+            float f = 0.0f;
+            if (!this.j0 && !this.r0 && !mk4.I(s1aVar.a).V(p0)) {
+                if (r0()) {
+                    this.l0 = 3;
+                    RadialProgress2 radialProgress26 = this.g0;
+                    if (radialProgress26 != null) {
+                        radialProgress26.setIcon(0, true, z);
+                    }
+                } else {
+                    this.l0 = 0;
+                    RadialProgress2 radialProgress27 = this.g0;
+                    if (radialProgress27 != null) {
+                        radialProgress27.setIcon(2, true, z);
+                    }
+                }
+            } else {
+                this.l0 = 1;
+                Float s = sz5.z().s(p0);
+                if (s != null) {
+                    f = s.floatValue();
+                }
+                RadialProgress2 radialProgress28 = this.g0;
+                if (radialProgress28 != null) {
+                    radialProgress28.setIcon(3, true, z);
+                }
+            }
+            RadialProgress2 radialProgress29 = this.g0;
+            if (radialProgress29 != null) {
+                radialProgress29.n(false, f);
+            }
+        } else {
+            gx3.q(s1aVar.a).v(this);
+            if (r0() && !z2) {
+                this.l0 = 3;
+                RadialProgress2 radialProgress210 = this.g0;
+                if (radialProgress210 != null) {
+                    radialProgress210.setIcon(0, false, z);
+                }
+            } else if (q0() && !z2 && !j0() && !this.r0) {
+                this.l0 = 2;
+                RadialProgress2 radialProgress211 = this.g0;
+                if (radialProgress211 != null) {
+                    radialProgress211.setIcon(8, false, z);
+                }
+            } else {
+                this.l0 = -1;
+                RadialProgress2 radialProgress212 = this.g0;
+                if (radialProgress212 != null) {
+                    radialProgress212.setIcon(4, false, z);
+                }
+            }
+        }
+        View view2 = this.b0;
+        if (view2 != null) {
+            view2.invalidate();
+        }
+    }
+
+    public final void v0(ImageReceiver imageReceiver, boolean z) {
+        int M;
+        int i;
+        if (z) {
+            imageReceiver.p0(0);
+            return;
+        }
+        int i2 = xwa.U0;
+        if (i2 > 2) {
+            M = cn.M(i2 - 2);
+        } else {
+            M = cn.M(i2);
+        }
+        int min = Math.min(cn.M(3.0f), M);
+        s1a s1aVar = this.a;
+        if (s1aVar.C()) {
+            imageReceiver.p0(cn.M(12.0f));
+            return;
+        }
+        boolean z2 = this.c0;
+        if (z2 && !s1aVar.A() && (s1aVar.D() || !s1aVar.F())) {
+            i = M;
+        } else {
+            i = min;
+        }
+        if (!z2 || (s1aVar.D() && s1aVar.F())) {
+            M = min;
+        }
+        imageReceiver.q0(i, M, min, min);
+    }
+
+    @Override
+    public final void n(long j, long j2) {
     }
 }

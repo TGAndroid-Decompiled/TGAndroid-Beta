@@ -1,6 +1,13 @@
 package defpackage;
-public interface z41 {
-    void g(a51 a51Var, k41 k41Var, qu0 qu0Var, o82 o82Var);
+public final class z41 extends b51 {
+    public tj6 d;
 
-    void p(a51 a51Var, k41 k41Var, l41 l41Var, gy gyVar);
+    @Override
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        tj6 tj6Var = this.d;
+        if (tj6Var != null) {
+            tj6Var.setTextColor(i);
+        }
+    }
 }

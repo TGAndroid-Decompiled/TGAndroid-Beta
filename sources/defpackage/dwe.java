@@ -1,6 +1,17 @@
 package defpackage;
-public final class dwe extends jwe {
-    public dwe() {
-        super("Protocol message tag had invalid wire type.");
+public final class dwe implements k68 {
+    public static final dwe a = new Object();
+
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

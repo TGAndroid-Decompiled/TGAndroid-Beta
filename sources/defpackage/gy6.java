@@ -1,16 +1,12 @@
 package defpackage;
-public final class gy6 implements Runnable {
-    public final byte a;
-    public final hy6 b;
 
-    public gy6(hy6 hy6Var, byte b) {
-        this.a = b;
-        this.b = hy6Var;
-    }
+import org.telegram.tgnet.tl.TL_iv;
+public final class gy6 {
+    public final TL_iv.PageBlock a;
+    public final int b;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.l();
+    public gy6(int i, TL_iv.PageBlock pageBlock) {
+        this.a = pageBlock;
+        this.b = i;
     }
 }

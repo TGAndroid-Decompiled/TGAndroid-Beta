@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_agent;
-public final class pc implements dyc {
+public final class pc implements vwc {
     public final byte a;
     public final qc b;
 

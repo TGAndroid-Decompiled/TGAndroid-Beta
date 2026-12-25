@@ -1,48 +1,18 @@
 package defpackage;
-public final class w7g extends szf {
-    public static final w7g r = new w7g(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public interface w7g {
+    void a(Object obj);
 
-    public w7g(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-    }
+    boolean b(y5g y5gVar, y5g y5gVar2);
 
-    @Override
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
+    void c(Object obj, Object obj2);
 
-    @Override
-    public final int g() {
-        return this.n;
-    }
+    int d(y5g y5gVar);
 
-    @Override
-    public final Object get(int i) {
-        yuf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
+    int e(y5g y5gVar);
 
-    @Override
-    public final int h() {
-        return 0;
-    }
+    boolean f(Object obj);
 
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
+    void g(Object obj, mkd mkdVar);
 
-    @Override
-    public final int size() {
-        return this.n;
-    }
+    y5g zzc();
 }

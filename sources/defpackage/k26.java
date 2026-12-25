@@ -1,51 +1,51 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public abstract class k26 {
-    public fz6 a;
-    public lw6 b;
-    public String c;
-    public int d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class k26 extends AnimatorListenerAdapter {
+    public final ww8 a;
+    public final float b;
+    public final t31 c;
+    public final boolean d;
+    public final zq9 e;
+    public final l26 f;
 
-    public final String a(Pattern pattern) {
-        fz6 fz6Var = this.a;
-        fz6Var.g = this.d;
-        String c = fz6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
+    public k26(l26 l26Var, ww8 ww8Var, float f, t31 t31Var, boolean z, zq9 zq9Var) {
+        this.f = l26Var;
+        this.a = ww8Var;
+        this.b = f;
+        this.c = t31Var;
+        this.d = z;
+        this.e = zq9Var;
     }
 
-    public lw6 b() {
-        String a = a(od0.e);
-        if (a != null) {
-            String n = ax2.n(1, 1, a);
-            py5 py5Var = new py5("mailto:".concat(n), null, (byte) 1);
-            py5Var.b(new a5c(n));
-            return py5Var;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int currentColor;
+        er9 er9Var;
+        l26 l26Var = this.f;
+        l26Var.x = null;
+        fh8 fh8Var = new fh8(new ww8[]{this.a});
+        fr9 fr9Var = l26Var.a;
+        fh8Var.c = fr9Var.getCurrentColor();
+        fh8Var.d = this.b * 1.0f;
+        t31 t31Var = this.c;
+        fh8Var.e = t31Var;
+        t31Var.getClass();
+        if (t31Var instanceof p31) {
+            currentColor = -1;
+        } else {
+            currentColor = fr9Var.getCurrentColor();
         }
-        String a2 = a(od0.f);
-        if (a2 == null) {
-            return null;
+        hd8 painting = fr9Var.getPainting();
+        boolean z = this.d;
+        painting.c(fh8Var, currentColor, z, null);
+        if (z && (er9Var = fr9Var.a) != null) {
+            er9Var.j0();
         }
-        String n2 = ax2.n(1, 1, a2);
-        py5 py5Var2 = new py5(n2, null, (byte) 1);
-        py5Var2.b(new a5c(n2));
-        return py5Var2;
-    }
-
-    public char c() {
-        return '<';
-    }
-
-    public final void d() {
-        fz6 fz6Var = this.a;
-        fz6Var.g = this.d;
-        fz6Var.c(fz6.k);
-        this.d = this.a.g;
-    }
-
-    public final a5c e(String str) {
-        this.a.getClass();
-        return new a5c(str);
+        zq9 zq9Var = this.e;
+        if (zq9Var != null) {
+            zq9Var.run();
+        }
     }
 }

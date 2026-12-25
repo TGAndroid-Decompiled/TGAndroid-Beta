@@ -1,24 +1,17 @@
 package defpackage;
+public final class epb implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
-public final class epb extends TL_stories.StoryItem {
-    public final gpb a;
+    public epb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
 
-    public epb(gpb gpbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
-        this.a = gpbVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = botpreviewmedia.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = botpreviewmedia.date;
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.epb.run():void");
     }
 }

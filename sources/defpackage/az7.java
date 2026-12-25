@@ -1,51 +1,108 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ScrollView;
-import androidx.core.widget.NestedScrollView;
-public final class az7 extends r4 {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public class az7 extends j11 implements w6c {
+    public jtc R1;
+    public final ViewGroup S1;
+    public final Paint T1;
+    public float U1;
+
+    public az7(Context context, ViewGroup viewGroup, z6c z6cVar) {
+        super(context, (e) null, true, false, z6cVar);
+        this.T1 = new Paint();
+        this.t1 = 0.1f;
+        this.S1 = viewGroup;
+        un9 un9Var = this.m1;
+        int i = this.v0;
+        un9Var.setPadding(i, 0, i, 0);
+        updateColors();
+        this.R1.O(false);
+    }
+
     @Override
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+    public final tn9 C0(un9 un9Var) {
+        jtc jtcVar = new jtc(un9Var, getContext(), this.a, 0, true, new m35(this, (byte) 22), this.K0);
+        this.R1 = jtcVar;
+        return jtcVar;
+    }
+
+    @Override
+    public void K0(float f) {
+        this.U1 = f;
+        if (this.H != null) {
+            this.H.setTranslationY(Math.max((this.b.getY() + f) + this.u0, this.H.getHeight() + (cn.M(56.0f) + cn.m)) - this.H.getBottom());
+        }
+    }
+
+    @Override
+    public final void T(Canvas canvas) {
+        float width;
+        float f;
+        yz0 yz0Var = this.c;
+        float height = yz0Var.getHeight();
+        float max = Math.max(height - cn.n, this.b.getY() + this.U1 + this.u0);
+        if (max >= height) {
+            return;
+        }
+        if (this.b.getWidth() < yz0Var.getWidth()) {
+            f = this.b.getX() + this.v0;
+            width = (this.b.getX() + this.b.getWidth()) - this.v0;
+        } else {
+            width = yz0Var.getWidth();
+            f = 0.0f;
+        }
+        canvas.drawRect(f, max, width, height, this.T1);
+    }
+
+    public int U0() {
+        return d7c.u0(d7c.U6, this.K0);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.U6));
+    }
+
+    @Override
+    public void show() {
         boolean z;
-        super.b(view, accessibilityEvent);
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        accessibilityEvent.setClassName(ScrollView.class.getName());
-        if (nestedScrollView.getScrollRange() > 0) {
+        if (getWindow() != null) {
+            cn.T(getWindow());
+        }
+        super.show();
+        int U0 = U0();
+        t0(U0);
+        if (cn.B(U0) > 0.721f) {
             z = true;
         } else {
             z = false;
         }
-        accessibilityEvent.setScrollable(z);
-        accessibilityEvent.setScrollX(nestedScrollView.getScrollX());
-        accessibilityEvent.setScrollY(nestedScrollView.getScrollY());
-        accessibilityEvent.setMaxScrollX(nestedScrollView.getScrollX());
-        accessibilityEvent.setMaxScrollY(nestedScrollView.getScrollRange());
-    }
-
-    @Override
-    public final void c(View view, v4 v4Var) {
-        int scrollRange;
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        this.a.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        v4Var.i("android.widget.ScrollView");
-        if (nestedScrollView.isEnabled() && (scrollRange = nestedScrollView.getScrollRange()) > 0) {
-            accessibilityNodeInfo.setScrollable(true);
-            if (nestedScrollView.getScrollY() > 0) {
-                v4Var.b(s4.g);
-                v4Var.b(s4.h);
-            }
-            if (nestedScrollView.getScrollY() < scrollRange) {
-                v4Var.b(s4.f);
-                v4Var.b(s4.i);
-            }
+        cn.m3(this, z);
+        if (getWindow() != null) {
+            getWindow().getDecorView().requestApplyInsets();
         }
     }
 
     @Override
-    public final boolean d(android.view.View r4, int r5, android.os.Bundle r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.az7.d(android.view.View, int, android.os.Bundle):boolean");
+    public final void t0(int i) {
+        super.t0(i);
+        cn.s3(this, 0, false, null);
+    }
+
+    @Override
+    public final void updateColors() {
+        int U0 = U0();
+        this.T1.setColor(U0);
+        o0(U0);
+        F(U0);
+        ViewGroup viewGroup = this.S1;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
     }
 }

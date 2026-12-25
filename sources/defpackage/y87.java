@@ -1,71 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-public abstract class y87 extends vp9 {
-    public t97 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final g97 y;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public final class y87 {
+    public static final y87 c = new y87(new Bundle(), null);
+    public final Bundle a;
+    public List b;
 
-    public y87(g97 g97Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = g97Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = g97Var.H;
-        Drawable a = kfe.a(context, 2131232009);
-        if (aif.h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        imageButton.setImageDrawable(a);
-        if (aif.h(context)) {
-            color = context.getColor(2131099757);
-            color2 = context.getColor(2131099755);
-        } else {
-            color = context.getColor(2131099756);
-            color2 = context.getColor(2131099754);
-        }
-        mediaRouteVolumeSlider.a(color, color2);
+    public y87(Bundle bundle, ArrayList arrayList) {
+        this.a = bundle;
+        this.b = arrayList;
     }
 
-    public final void t(t97 t97Var) {
-        boolean z;
-        this.v = t97Var;
-        int i = t97Var.p;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
+    public static y87 b(Bundle bundle) {
+        if (bundle == null) {
+            return null;
         }
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new h6(this, (byte) 10));
-        t97 t97Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(t97Var2);
-        mediaRouteVolumeSlider.setMax(t97Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.O);
+        return new y87(bundle, null);
     }
 
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
-            return;
+    public final void a() {
+        if (this.b == null) {
+            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
+            this.b = stringArrayList;
+            if (stringArrayList == null || stringArrayList.isEmpty()) {
+                this.b = Collections.EMPTY_LIST;
+            }
         }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.R;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
+    }
+
+    public final ArrayList c() {
+        a();
+        return new ArrayList(this.b);
+    }
+
+    public final boolean d() {
+        a();
+        return this.b.isEmpty();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof y87) {
+            y87 y87Var = (y87) obj;
+            a();
+            y87Var.a();
+            return this.b.equals(y87Var.b);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

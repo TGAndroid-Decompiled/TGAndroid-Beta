@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class sp0 implements we, x78, ha5 {
-    public final i01 a;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class sp0 implements Runnable {
+    public final byte a;
+    public final AtomicBoolean b;
 
-    public sp0(i01 i01Var) {
-        this.a = i01Var;
+    public sp0(AtomicBoolean atomicBoolean, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
     }
 
     @Override
-    public final rqd A1(View view, rqd rqdVar) {
-        return this.a.V(rqdVar);
-    }
-
-    @Override
-    public final int i() {
-        return l8c.u0(l8c.b5, this.a.K0);
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        this.a.dismiss();
-        g85.c1(false, null);
+    public final void run() {
+        byte b = this.a;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                atomicBoolean.set(true);
+                return;
+            default:
+                atomicBoolean.set(true);
+                return;
+        }
     }
 }

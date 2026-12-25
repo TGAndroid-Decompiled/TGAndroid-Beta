@@ -1,12 +1,37 @@
 package defpackage;
-public final class zv2 {
-    public final nj0 a;
-    public final xv2 b;
-    public final yv2 c;
 
-    public zv2(nj0 nj0Var, xv2 xv2Var, yv2 yv2Var) {
-        this.a = nj0Var;
-        this.b = xv2Var;
-        this.c = yv2Var;
+import java.util.List;
+public final class zv2 implements zpa {
+    public final zpa a;
+    public final x06 b;
+
+    public zv2(zpa zpaVar, List list) {
+        this.a = zpaVar;
+        this.b = x06.q(list);
+    }
+
+    @Override
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override
+    public final long h() {
+        return this.a.h();
+    }
+
+    @Override
+    public final boolean t(co6 co6Var) {
+        return this.a.t(co6Var);
+    }
+
+    @Override
+    public final long v() {
+        return this.a.v();
+    }
+
+    @Override
+    public final void w(long j) {
+        this.a.w(j);
     }
 }

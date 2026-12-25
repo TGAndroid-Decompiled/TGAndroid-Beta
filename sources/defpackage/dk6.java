@@ -1,14 +1,8 @@
 package defpackage;
 public interface dk6 {
-    void I();
+    int b(boolean z);
 
-    void c();
+    int getHeight();
 
-    void i(boolean z);
-
-    boolean j();
-
-    boolean k(float f);
-
-    void o();
+    int getWidth();
 }

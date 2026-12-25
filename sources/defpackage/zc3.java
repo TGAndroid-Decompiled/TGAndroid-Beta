@@ -1,85 +1,125 @@
 package defpackage;
-public final class zc3 extends i0c implements q15 {
+
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public final class zc3 extends bzb implements o15 {
     public final byte a;
-    public boolean b;
+    public Object b;
     public final Object c;
 
-    public zc3(Object obj, x13 x13Var, byte b) {
-        super(2, x13Var);
+    public zc3(Object obj, v13 v13Var, byte b) {
+        super(2, v13Var);
         this.a = b;
         this.c = obj;
     }
 
     @Override
-    public final x13 create(Object obj, x13 x13Var) {
+    public final v13 create(Object obj, v13 v13Var) {
         byte b = this.a;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                return new zc3((td3) obj2, x13Var, (byte) 0);
+                zc3 zc3Var = new zc3((zib) obj2, v13Var, (byte) 0);
+                zc3Var.b = obj;
+                return zc3Var;
+            case 1:
+                zc3 zc3Var2 = new zc3((xu2) obj2, v13Var, (byte) 1);
+                zc3Var2.b = obj;
+                return zc3Var2;
+            case 2:
+                zc3 zc3Var3 = new zc3((a15) obj2, v13Var, (byte) 2);
+                zc3Var3.b = obj;
+                return zc3Var3;
             default:
-                return new zc3((d86) obj2, x13Var, (byte) 1);
+                zc3 zc3Var4 = new zc3((Set) obj2, v13Var, (byte) 3);
+                zc3Var4.b = obj;
+                return zc3Var4;
         }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        nuc nucVar = nuc.a;
+        etc etcVar = etc.a;
         switch (b) {
             case 0:
-                return ((zc3) create((jv4) obj, (x13) obj2)).invokeSuspend(nucVar);
+                return ((zc3) create((zib) obj, (v13) obj2)).invokeSuspend(etcVar);
+            case 1:
+                ((zc3) create((q23) obj, (v13) obj2)).invokeSuspend(etcVar);
+                return etcVar;
+            case 2:
+                ((zc3) create((cx7) obj, (v13) obj2)).invokeSuspend(etcVar);
+                return etcVar;
             default:
-                return ((zc3) create((s23) obj, (x13) obj2)).invokeSuspend(nucVar);
+                return ((zc3) create((cx7) obj, (v13) obj2)).invokeSuspend(etcVar);
         }
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
         byte b = this.a;
+        etc etcVar = etc.a;
+        boolean z = false;
         Object obj2 = this.c;
-        t23 t23Var = t23.a;
         switch (b) {
             case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        jmf.b(obj);
-                    } else {
-                        w5c.h("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    jmf.b(obj);
-                    this.b = true;
-                    if (((td3) obj2).e(this) == t23Var) {
-                        return t23Var;
-                    }
+                blf.b(obj);
+                zib zibVar = (zib) this.b;
+                if ((zibVar instanceof nb3) && zibVar.a <= ((zib) obj2).a) {
+                    z = true;
                 }
-                return nuc.a;
+                return Boolean.valueOf(z);
+            case 1:
+                blf.b(obj);
+                i23 c = ((q23) this.b).c();
+                xu2 xu2Var = (xu2) obj2;
+                try {
+                    pac pacVar = new pac();
+                    pacVar.f = ief.c(ief.b(c), true, pacVar);
+                    while (true) {
+                        Unsafe unsafe = ez.a;
+                        long j = pac.h;
+                        int intVolatile = unsafe.getIntVolatile(pacVar, j);
+                        if (intVolatile != 0) {
+                            if (intVolatile != 2 && intVolatile != 3) {
+                                pac.n(intVolatile);
+                                throw null;
+                            }
+                        } else if (unsafe.compareAndSwapInt(pacVar, j, intVolatile, 0)) {
+                        }
+                    }
+                    xu2Var.invoke();
+                    pacVar.m();
+                    return etcVar;
+                } catch (InterruptedException e) {
+                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
+                }
+            case 2:
+                blf.b(obj);
+                ((a15) obj2).invoke((cx7) this.b);
+                return etcVar;
             default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        jmf.b(obj);
-                    } else {
-                        w5c.h("call to 'resume' before 'invoke' with coroutine");
-                        return null;
+                blf.b(obj);
+                Set<b09> keySet = ((cx7) this.b).a().keySet();
+                ArrayList arrayList = new ArrayList(jq2.c(keySet, 10));
+                for (b09 b09Var : keySet) {
+                    arrayList.add(b09Var.a);
+                }
+                Set<String> set = (Set) obj2;
+                if (set != k1b.a) {
+                    if (!set.isEmpty()) {
+                        for (String str : set) {
+                            if (!arrayList.contains(str)) {
+                                z = true;
+                            }
+                        }
                     }
                 } else {
-                    jmf.b(obj);
-                    iv4 data = ((d86) obj2).c.a.getData();
-                    this.b = true;
-                    obj = obf.b(data, this);
-                    if (obj == t23Var) {
-                        return t23Var;
-                    }
+                    z = true;
                 }
-                qx7 qx7Var = (qx7) obj;
-                if (qx7Var != null) {
-                    return qx7Var.a();
-                }
-                return z94.a;
+                return Boolean.valueOf(z);
         }
     }
 }

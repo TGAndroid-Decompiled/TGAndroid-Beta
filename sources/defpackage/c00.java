@@ -59,7 +59,7 @@ public final class c00 {
         Drawable drawable = this.a;
         drawable.setAlpha(255);
         int i5 = this.b;
-        drawable.setBounds(0, i2 - i5, i, dg9.w(45.0f, p00Var.e, i5));
+        drawable.setBounds(0, i2 - i5, i, hd9.v(45.0f, p00Var.e, i5));
         drawable.draw(canvas);
         if (p00Var.v < 1.0f) {
             int i6 = p00Var.w;

@@ -1,9 +1,13 @@
 package defpackage;
+public final class eea extends rh3 {
+    public final lp3 F;
 
-import org.telegram.messenger.MediaController;
-public final class eea extends wxa {
+    public eea(lp3 lp3Var) {
+        this.F = lp3Var;
+    }
+
     @Override
-    public final boolean d(fi7 fi7Var) {
-        return MediaController.x().Q(fi7Var);
+    public final void P(vo9 vo9Var) {
+        this.F.invalidate();
     }
 }

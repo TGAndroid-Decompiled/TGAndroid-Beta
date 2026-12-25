@@ -1,85 +1,134 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class e06 extends ReplacementSpan {
-    public final Paint a;
-    public final ImageReceiver b;
-    public final float c;
-    public float d;
-    public final View e;
-    public boolean f;
-    public float h;
-    public int n;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class e06 implements s42 {
+    public final i06 a;
 
-    public e06(float f, int i, View view) {
-        ke keVar = new ke(this, (byte) 11);
-        this.f = true;
-        this.n = 255;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.b = imageReceiver;
-        imageReceiver.d = i;
-        this.c = f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setShadowLayer(cn.M(1.0f), 0.0f, cn.M(0.66f), 855638016);
-        View view2 = this.e;
-        if (view2 != view) {
-            if (view2 != null) {
-                view2.removeOnAttachStateChangeListener(keVar);
-                if (this.e.isAttachedToWindow() && !view.isAttachedToWindow()) {
-                    imageReceiver.J();
+    public e06(i06 i06Var) {
+        this.a = i06Var;
+    }
+
+    @Override
+    public final void I0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        y42 y42Var;
+        i06 i06Var = this.a;
+        e eVar = i06Var.a;
+        if (eVar != null && eVar.getParentActivity() != null && (y42Var = i06Var.c) != null) {
+            if (i != 8 && i != 7) {
+                y42Var.X(i);
+                if (i == 0) {
+                    i06Var.l();
+                    return;
+                }
+                return;
+            }
+            HashMap<Object, Object> selectedPhotos = y42Var.s1.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = i06Var.c.s1.getSelectedPhotosOrder();
+            ArrayList arrayList = new ArrayList();
+            boolean z5 = false;
+            for (int i4 = 0; i4 < selectedPhotosOrder.size(); i4++) {
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                ?? obj2 = new Object();
+                arrayList.add(obj2);
+                String str = null;
+                if (obj instanceof l17) {
+                    l17 l17Var = (l17) obj;
+                    String str2 = l17Var.h;
+                    if (str2 != null) {
+                        obj2.c = str2;
+                    } else {
+                        obj2.c = l17Var.I;
+                    }
+                    obj2.e = l17Var.c;
+                    obj2.f = l17Var.g;
+                    obj2.k = l17Var.s;
+                    obj2.p = l17Var.d();
+                    obj2.o = l17Var.b;
+                    obj2.z = l17Var.m;
+                    obj2.q = true;
+                    CharSequence charSequence = l17Var.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = l17Var.n;
+                    obj2.j = l17Var.r;
+                    obj2.h = l17Var.x;
+                    TLRPC.VideoSize videoSize = l17Var.S;
+                    obj2.v = videoSize;
+                    z5 = videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup;
+                } else if (obj instanceof p17) {
+                    p17 p17Var = (p17) obj;
+                    String str3 = p17Var.h;
+                    if (str3 != null) {
+                        obj2.c = str3;
+                    } else {
+                        obj2.l = p17Var;
+                    }
+                    obj2.e = p17Var.c;
+                    obj2.f = p17Var.g;
+                    obj2.k = p17Var.s;
+                    CharSequence charSequence2 = p17Var.I;
+                    if (charSequence2 != null) {
+                        str = charSequence2.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = p17Var.n;
+                    obj2.j = p17Var.r;
+                    obj2.h = p17Var.x;
+                    TLRPC.BotInlineResult botInlineResult = p17Var.N;
+                    if (botInlineResult != null && p17Var.H) {
+                        obj2.m = botInlineResult;
+                        obj2.n = p17Var.O;
+                    }
+                    System.currentTimeMillis();
                 }
             }
-            View view3 = this.e;
-            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
-                imageReceiver.H();
-            }
-            this.e = view;
-            imageReceiver.o0(view);
-            if (view != null) {
-                view.addOnAttachStateChangeListener(keVar);
+            i06Var.e(arrayList, z5);
+            if (i != 8) {
+                i06Var.c.V(true);
             }
         }
     }
 
-    public final void a(float f) {
-        float M = cn.M(f);
-        this.d = M;
-        this.b.p0((int) M);
+    @Override
+    public final boolean K() {
+        return false;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z = this.f;
-        Paint paint2 = this.a;
-        if (z && this.n != paint.getAlpha()) {
-            int alpha = paint.getAlpha();
-            this.n = alpha;
-            paint2.setAlpha(alpha);
-            paint2.setShadowLayer(cn.M(1.0f), 0.0f, cn.M(0.66f), l8c.q1(this.n / 255.0f, 855638016));
-        }
-        float f2 = this.h + f;
-        float f3 = this.c;
-        float M = (((i3 + i5) / 2.0f) + 0.0f) - (cn.M(f3) / 2.0f);
-        if (this.f) {
-            RectF rectF = cn.P;
-            rectF.set(f2, M, cn.M(f3) + f2, cn.M(f3) + M);
-            float f4 = this.d;
-            canvas.drawRoundRect(rectF, f4, f4, paint2);
-        }
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(f2, M, cn.M(f3), cn.M(f3));
-        imageReceiver.setAlpha(paint.getAlpha() / 255.0f);
-        imageReceiver.g(canvas);
+    public final boolean M0() {
+        return false;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return cn.M(this.c);
+    public final void g0() {
+        this.a.q();
+    }
+
+    @Override
+    public final void j0() {
+        cn.x1(this.a.a.getFragmentView().findFocus());
+    }
+
+    @Override
+    public final void u(o1 o1Var) {
+        o1Var.run();
+    }
+
+    @Override
+    public final void A0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void x0(Object obj) {
+    }
+
+    @Override
+    public final void y0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

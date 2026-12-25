@@ -1,16 +1,17 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
 public final class wa5 {
-    public final va5 a;
-    public final va5 b;
-    public float c;
-    public float d;
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    static {
-        va5 va5Var = va5.c;
-    }
-
-    public wa5(va5 va5Var, va5 va5Var2) {
-        this.a = va5Var;
-        this.b = va5Var2;
+    public wa5(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

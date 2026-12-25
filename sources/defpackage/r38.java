@@ -1,75 +1,29 @@
 package defpackage;
 
-import android.app.Notification;
-import java.util.ArrayList;
-public final class r38 extends f48 {
-    public final byte e;
-    public Object f;
+import android.os.Bundle;
+public abstract class r38 {
+    public i38 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
 
-    public r38(byte b) {
-        this.e = b;
-        switch (b) {
-            case 1:
-                this.f = new ArrayList();
-                return;
-            default:
-                return;
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
         }
     }
 
-    @Override
-    public final void b(q61 q61Var) {
-        switch (this.e) {
-            case 0:
-                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) q61Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
-                if (this.d) {
-                    bigText.setSummaryText(this.c);
-                    return;
-                }
-                return;
-            default:
-                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) q61Var.c).setBigContentTitle(this.b);
-                if (this.d) {
-                    bigContentTitle.setSummaryText(this.c);
-                }
-                ArrayList arrayList = (ArrayList) this.f;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    bigContentTitle.addLine((CharSequence) obj);
-                }
-                return;
-        }
-    }
+    public abstract void b(o61 o61Var);
 
-    @Override
-    public final String c() {
-        switch (this.e) {
-            case 0:
-                return "androidx.core.app.NotificationCompat$BigTextStyle";
-            default:
-                return "androidx.core.app.NotificationCompat$InboxStyle";
-        }
-    }
-
-    public final void d(String str) {
-        if (str != null) {
-            ((ArrayList) this.f).add(w38.c(str));
-        }
-    }
-
-    public final void e(String str) {
-        this.f = w38.c(str);
-    }
-
-    public final void f(String str) {
-        this.b = w38.c(str);
-    }
-
-    public final void g(String str) {
-        this.c = w38.c(str);
-        this.d = true;
+    public String c() {
+        return null;
     }
 }

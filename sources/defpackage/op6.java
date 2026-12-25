@@ -1,48 +1,52 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class op6 implements Runnable {
+import androidx.recyclerview.widget.RecyclerView;
+public final class op6 extends lo9 {
     public final byte a;
-    public final eq6 b;
-    public final iw5 c;
+    public final bq6 b;
 
-    public op6(eq6 eq6Var, iw5 iw5Var, byte b) {
+    public op6(bq6 bq6Var, byte b) {
         this.a = b;
-        this.b = eq6Var;
-        this.c = iw5Var;
+        this.b = bq6Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        boolean z = true;
+        bq6 bq6Var = this.b;
+        switch (b) {
             case 0:
-                eq6 eq6Var = this.b;
-                iw5 iw5Var = this.c;
-                if (eq6Var.K != null && eq6Var.getParentActivity() != null) {
-                    try {
-                        ((rq2) iw5Var).x();
-                        ((sye) a.j()).initializeMaps(a.b);
-                        ((rq2) eq6Var.K).m(new gy(eq6Var, (byte) 9));
-                        eq6Var.A0 = true;
-                        if (eq6Var.B0) {
-                            ((rq2) eq6Var.K).B();
-                            return;
-                        }
-                        return;
-                    } catch (Exception e) {
-                        tk4.g(e, true);
-                        return;
-                    }
+                if (i == 1 && bq6Var.x0 && bq6Var.y0) {
+                    cn.x1(bq6Var.getParentActivity().getCurrentFocus());
+                    return;
                 }
                 return;
             default:
-                eq6 eq6Var2 = this.b;
-                iw5 iw5Var2 = this.c;
-                try {
-                    ((rq2) iw5Var2).x();
-                } catch (Exception unused) {
+                if (i == 0) {
+                    z = false;
                 }
-                cn.g3(new op6(eq6Var2, iw5Var2, (byte) 0));
+                bq6Var.Q = z;
+                if (!z && bq6Var.L != null) {
+                    bq6Var.L = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                bq6 bq6Var = this.b;
+                bq6Var.V0(false);
+                if (bq6Var.L != null) {
+                    bq6Var.N += i2;
+                    return;
+                }
+                return;
+            default:
                 return;
         }
     }

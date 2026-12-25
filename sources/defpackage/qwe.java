@@ -1,12 +1,12 @@
 package defpackage;
-public final class qwe {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public qwe(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import java.nio.charset.Charset;
+public abstract class qwe {
+    public static final Object a;
+
+    static {
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        a = new Object();
     }
 }

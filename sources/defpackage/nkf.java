@@ -1,21 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class nkf extends c4 {
-    public static final Parcelable.Creator<nkf> CREATOR = new faf((byte) 5);
-    public int a;
-    public boolean b;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class nkf {
+    public static fkf a(Object obj, Object obj2) {
+        fkf fkfVar = (fkf) obj;
+        fkf fkfVar2 = (fkf) obj2;
+        if (!fkfVar2.isEmpty()) {
+            if (!fkfVar.a) {
+                if (fkfVar.isEmpty()) {
+                    fkfVar = new fkf();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(fkfVar);
+                    linkedHashMap.a = true;
+                    fkfVar = linkedHashMap;
+                }
+            }
+            fkfVar.c();
+            if (!fkfVar2.isEmpty()) {
+                fkfVar.putAll(fkfVar2);
+            }
+        }
+        return fkfVar;
+    }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        int i2 = this.a;
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        umf.s(parcel, r);
+    public static void b(Object obj, Object obj2) {
+        fkf fkfVar = (fkf) obj;
+        if (obj2 == null) {
+            if (!fkfVar.isEmpty()) {
+                Iterator it = fkfVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
+            }
+            return;
+        }
+        qac.n();
     }
 }

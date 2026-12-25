@@ -1,6 +1,7 @@
 package defpackage;
-public interface qga {
-    void a(ye8 ye8Var);
+public abstract class qga {
+    public long a;
+    public long b;
 
-    void b(udc udcVar, vf4 vf4Var, rrc rrcVar);
+    public abstract void a();
 }

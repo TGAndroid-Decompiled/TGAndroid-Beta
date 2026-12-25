@@ -38,7 +38,7 @@ public class bo extends TextView {
         } else {
             f = 0.0f;
         }
-        if (xo6.a0) {
+        if (uo6.a0) {
             paddingLeft = getPaddingRight();
         } else {
             paddingLeft = getPaddingLeft();

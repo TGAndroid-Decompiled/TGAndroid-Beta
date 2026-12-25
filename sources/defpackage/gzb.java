@@ -1,25 +1,12 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface gzb {
-    boolean a();
+import android.graphics.RectF;
+public final class gzb {
+    public final RectF a;
+    public final float b;
 
-    void c(TextWatcher textWatcher);
-
-    EditTextBoldCursor getEditField();
-
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    public gzb(RectF rectF, float f) {
+        this.a = rectF;
+        this.b = f;
+    }
 }

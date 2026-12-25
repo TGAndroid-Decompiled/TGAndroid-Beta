@@ -1,17 +1,31 @@
 package defpackage;
-public final class cfe implements y68 {
-    public static final cfe a = new Object();
-
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+public abstract class cfe {
+    public static final int a(tu tuVar, Object obj, int i) {
+        int i2 = tuVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw new ClassCastException();
+        try {
+            int a = kx3.a(i2, i, tuVar.a);
+            if (a < 0 || n46.a(obj, tuVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && tuVar.a[i3] == i) {
+                if (n46.a(obj, tuVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && tuVar.a[i4] == i; i4--) {
+                if (n46.a(obj, tuVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            wh.b();
+            return 0;
+        }
     }
 }

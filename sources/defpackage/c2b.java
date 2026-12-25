@@ -1,3 +1,3 @@
 package defpackage;
-public interface c2b {
+public final class c2b extends d2b {
 }

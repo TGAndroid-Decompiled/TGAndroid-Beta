@@ -1,28 +1,17 @@
 package defpackage;
+public final class eqf implements k68 {
+    public static final eqf a = new Object();
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
-public abstract class eqf {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            lic.a(view, charSequence);
-            return;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        nic nicVar = nic.w;
-        if (nicVar != null && nicVar.a == view) {
-            nic.b(null);
-        }
-        if (TextUtils.isEmpty(charSequence)) {
-            nic nicVar2 = nic.x;
-            if (nicVar2 != null && nicVar2.a == view) {
-                nicVar2.a();
-            }
-            view.setOnLongClickListener(null);
-            view.setLongClickable(false);
-            view.setOnHoverListener(null);
-            return;
-        }
-        new nic(view, charSequence);
+        throw new ClassCastException();
     }
 }

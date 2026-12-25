@@ -1,40 +1,34 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.regex.Pattern;
+import java.util.Arrays;
 public final class klc {
-    public static WeakReference d;
-    public final SharedPreferences a;
-    public xh8 b;
-    public final ScheduledThreadPoolExecutor c;
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public klc(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.c = scheduledThreadPoolExecutor;
-        this.a = sharedPreferences;
+    public klc(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public final synchronized yic a() {
-        yic yicVar;
-        String U = this.b.U();
-        Pattern pattern = yic.d;
-        yicVar = null;
-        if (!TextUtils.isEmpty(U)) {
-            String[] split = U.split("!", -1);
-            if (split.length == 2) {
-                yicVar = new yic(split[0], split[1]);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && klc.class == obj.getClass()) {
+                klc klcVar = (klc) obj;
+                if (this.a == klcVar.a && this.c == klcVar.c && this.d == klcVar.d && Arrays.equals(this.b, klcVar.b)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return yicVar;
+        return true;
     }
 
-    public final synchronized void b() {
-        this.b = xh8.C(this.a, this.c);
-    }
-
-    public final synchronized void c(yic yicVar) {
-        this.b.Y(yicVar.c);
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

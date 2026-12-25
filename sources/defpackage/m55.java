@@ -1,307 +1,614 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import j$.util.Comparator$CC;
-import j$.util.List;
-import java.util.ArrayList;
+import android.content.Context;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import java.util.HashMap;
-import java.util.Iterator;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tlgen.TLMethod_payments_getPaymentForm;
-import org.telegram.tlgen.TLMethod_payments_getStarGiftAuctionAcquiredGifts;
-import org.telegram.tlgen.TLMethod_payments_getStarGiftAuctionState;
-import org.telegram.tlgen.TLMethod_payments_getStarGiftUpgradeAttributes;
-public final class m55 extends li0 {
-    public static volatile m55[] h = new m55[4];
-    public final aj4 a;
-    public final LongSparseArray b;
-    public final ArrayList c;
-    public boolean d;
-    public final LongSparseArray e;
-    public final hq9 f;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class m55 extends w71 {
+    public static final HashMap k0;
+    public TLRPC.Document g0;
+    public TLRPC.VideoSize h0;
+    public boolean i0;
+    public final v44 j0;
 
-    public m55(int i) {
-        super(i);
-        this.a = new aj4((byte) 24);
-        this.b = new LongSparseArray();
-        this.c = new ArrayList();
-        this.e = new LongSparseArray();
-        this.f = new hq9(0, false);
+    static {
+        HashMap hashMap = new HashMap();
+        k0 = hashMap;
+        y50.s(1, hashMap, "1⃣", 3, "2⃣");
+        y50.s(6, hashMap, "3⃣", 12, "4⃣");
+        hashMap.put(24, "5⃣");
     }
 
-    public static m55 c(int i) {
-        m55 m55Var;
-        m55 m55Var2 = h[i];
-        if (m55Var2 == null) {
-            synchronized (m55.class) {
-                m55Var = h[i];
-                if (m55Var == null) {
-                    m55[] m55VarArr = h;
-                    m55 m55Var3 = new m55(i);
-                    m55VarArr[i] = m55Var3;
-                    m55Var = m55Var3;
-                }
-            }
-            return m55Var;
-        }
-        return m55Var2;
+    public m55(yd2 yd2Var, int i, z6c z6cVar) {
+        super(yd2Var, i, z6cVar);
+        this.j0 = new v44(this, yd2Var, (byte) 5);
     }
 
-    public final void a(TL_stars.StarGift starGift, TL_stars.StarGiftAuctionState starGiftAuctionState, TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState) {
-        j55 d = d(starGift.id);
-        i55 i55Var = d.b;
-        if (i55Var == null) {
-            i55 i55Var2 = new i55(this.currentAccount, starGift, starGiftAuctionState, tL_StarGiftAuctionUserState);
-            d.b = i55Var2;
-            i55Var2.h = d.c;
-        } else {
-            i55Var.d = starGift;
-            i55Var.a(starGiftAuctionState);
-            i55 i55Var3 = d.b;
-            i55Var3.e = tL_StarGiftAuctionUserState;
-            i55Var3.h();
-        }
-        o();
-        g(starGift.id);
+    @Override
+    public final boolean C() {
+        return this.j;
     }
 
-    public final i55 b(long j) {
-        j55 j55Var = (j55) this.b.get(j);
-        if (j55Var != null) {
-            return j55Var.b;
-        }
-        return null;
-    }
-
-    public final j55 d(long j) {
-        LongSparseArray longSparseArray = this.b;
-        j55 j55Var = (j55) longSparseArray.get(j);
-        if (j55Var == null) {
-            j55 j55Var2 = new j55(j);
-            longSparseArray.put(j, j55Var2);
-            return j55Var2;
-        }
-        return j55Var;
-    }
-
-    public final void e(long j, kyc kycVar) {
-        i55 i55Var;
-        j55 j55Var = (j55) this.b.get(j);
-        if (j55Var != null && (i55Var = j55Var.b) != null) {
-            ArrayList arrayList = j55Var.g;
-            if (arrayList != null && i55Var.e.acquired_count == arrayList.size()) {
-                kycVar.a(j55Var.g);
-                return;
-            }
-            TLMethod_payments_getStarGiftAuctionAcquiredGifts tLMethod_payments_getStarGiftAuctionAcquiredGifts = new TLMethod_payments_getStarGiftAuctionAcquiredGifts();
-            tLMethod_payments_getStarGiftAuctionAcquiredGifts.gift_id = j;
-            getConnectionsManager().sendRequestTyped(tLMethod_payments_getStarGiftAuctionAcquiredGifts, new oc((byte) 0), new o(this, kycVar, j55Var, (byte) 9));
+    @Override
+    public final void I(qh7 qh7Var, ao1 ao1Var) {
+        if (ao1Var == null) {
             return;
         }
-        kycVar.a(null);
+        this.a.playSoundEffect(0);
+        K(qh7Var, ao1Var);
     }
 
-    public final void f(long j, TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState) {
-        a(tL_StarGiftAuctionState.gift, tL_StarGiftAuctionState.state, tL_StarGiftAuctionState.user_state);
-        j55 j55Var = (j55) this.b.get(j);
-        if (j55Var != null && j55Var.e) {
-            ij2 ij2Var = new ij2(this, j55Var, j, (byte) 24);
-            j55Var.d = ij2Var;
-            cn.h3(ij2Var, tL_StarGiftAuctionState.timeout * 1000);
-        }
-    }
-
-    public final void g(long j) {
-        Iterator it;
-        i55 b = b(j);
-        aj4 aj4Var = this.a;
-        Long valueOf = Long.valueOf(j);
-        synchronized (((HashMap) aj4Var.c)) {
-            hq9 hq9Var = (hq9) ((HashMap) aj4Var.c).get(valueOf);
-            if (hq9Var != null) {
-                it = hq9Var.iterator();
-            } else {
-                it = null;
-            }
-        }
-        if (b != null && it != null) {
-            while (it.hasNext()) {
-                ((l55) it.next()).q(b);
-            }
-        }
-    }
-
-    public final void h(TL_update.TL_updateStarGiftAuctionState tL_updateStarGiftAuctionState) {
-        i55 i55Var;
-        j55 j55Var = (j55) this.b.get(tL_updateStarGiftAuctionState.gift_id);
-        if (j55Var != null && (i55Var = j55Var.b) != null && i55Var.a(tL_updateStarGiftAuctionState.state)) {
-            o();
-            g(j55Var.a);
-        }
-    }
-
-    public final void i(TL_update.TL_updateStarGiftAuctionUserState tL_updateStarGiftAuctionUserState) {
-        i55 i55Var;
-        j55 j55Var = (j55) this.b.get(tL_updateStarGiftAuctionUserState.gift_id);
-        if (j55Var != null && (i55Var = j55Var.b) != null) {
-            i55Var.e = tL_updateStarGiftAuctionUserState.user_state;
-            i55Var.h();
-            o();
-            g(j55Var.a);
-        }
-    }
-
-    public final void j(long j, kyc kycVar) {
-        TLMethod_payments_getStarGiftUpgradeAttributes tLMethod_payments_getStarGiftUpgradeAttributes = new TLMethod_payments_getStarGiftUpgradeAttributes();
-        tLMethod_payments_getStarGiftUpgradeAttributes.gift_id = j;
-        getConnectionsManager().sendRequestTyped(tLMethod_payments_getStarGiftUpgradeAttributes, new oc((byte) 0), new h55(kycVar, (byte) 0));
-    }
-
-    public final void k(long j, j10 j10Var, long j2, a10 a10Var) {
-        boolean z;
-        j55 j55Var = (j55) this.b.get(j);
-        if (j55Var != null && !j55Var.f) {
-            if (!ygb.v(this.currentAccount, false).e) {
-                ygb.v(this.currentAccount, false).o(new f55(this, a10Var, j, j10Var, j2));
+    @Override
+    public final void K(qh7 qh7Var, ao1 ao1Var) {
+        TLRPC.Message message;
+        int i = qh7Var.D;
+        gc2 gc2Var = this.a;
+        if (i == 25) {
+            ao1 delegate = gc2Var.getDelegate();
+            if (delegate != null) {
+                cn.g3(new on4(this, delegate, (TLRPC.TL_messageActionGiftCode) this.i.k.action, (byte) 9));
                 return;
             }
-            i55 i55Var = j55Var.b;
-            if (i55Var != null && i55Var.e.bid_amount > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            j55Var.f = true;
-            TLMethod_payments_getPaymentForm tLMethod_payments_getPaymentForm = new TLMethod_payments_getPaymentForm();
-            TLRPC.TL_inputInvoiceStarGiftAuctionBid tL_inputInvoiceStarGiftAuctionBid = new TLRPC.TL_inputInvoiceStarGiftAuctionBid();
-            tL_inputInvoiceStarGiftAuctionBid.gift_id = j;
-            tL_inputInvoiceStarGiftAuctionBid.bid_amount = j2;
-            tL_inputInvoiceStarGiftAuctionBid.update_bid = z;
-            if (j10Var != null) {
-                long j3 = j10Var.a;
-                if (j3 == 0) {
-                    tL_inputInvoiceStarGiftAuctionBid.peer = new TLRPC.TL_inputPeerSelf();
-                } else {
-                    tL_inputInvoiceStarGiftAuctionBid.peer = getMessagesController().m1(j3);
-                }
-                tL_inputInvoiceStarGiftAuctionBid.message = j10Var.c;
-                tL_inputInvoiceStarGiftAuctionBid.hide_name = j10Var.b;
-            } else if (!z) {
-                tL_inputInvoiceStarGiftAuctionBid.peer = new TLRPC.TL_inputPeerSelf();
-                tL_inputInvoiceStarGiftAuctionBid.hide_name = false;
-            }
-            tLMethod_payments_getPaymentForm.invoice = tL_inputInvoiceStarGiftAuctionBid;
-            getConnectionsManager().sendRequestTyped(tLMethod_payments_getPaymentForm, new oc((byte) 0), new jx0(this, a10Var, j55Var, tLMethod_payments_getPaymentForm, (byte) 1));
             return;
         }
-        a10Var.a(Boolean.FALSE, null);
-    }
-
-    public final i55 l(long j, l55 l55Var) {
-        aj4 aj4Var = this.a;
-        Long valueOf = Long.valueOf(j);
-        synchronized (((HashMap) aj4Var.c)) {
-            hq9 hq9Var = (hq9) ((HashMap) aj4Var.c).get(valueOf);
-            if (hq9Var == null) {
-                hq9Var = (hq9) aj4Var.b;
-                if (hq9Var != null) {
-                    aj4Var.b = hq9Var.h;
-                    hq9Var.h = null;
-                } else {
-                    hq9Var = new hq9(0, false);
-                }
-                ((HashMap) aj4Var.c).put(valueOf, hq9Var);
+        String str = null;
+        if (i == 18) {
+            TLRPC.TL_premiumGiftOption tL_premiumGiftOption = new TLRPC.TL_premiumGiftOption();
+            qh7 qh7Var2 = this.i;
+            TLRPC.MessageAction messageAction = qh7Var2.k.action;
+            tL_premiumGiftOption.amount = messageAction.amount;
+            tL_premiumGiftOption.months = messageAction.months;
+            tL_premiumGiftOption.currency = messageAction.currency;
+            if (qh7Var2 != null && (messageAction instanceof TLRPC.TL_messageActionGiftCode) && !V()) {
+                str = ((TLRPC.TL_messageActionGiftCode) this.i.k.action).slug;
             }
-            hq9Var.add(l55Var);
+            String str2 = str;
+            ao1 delegate2 = gc2Var.getDelegate();
+            if (delegate2 != null) {
+                cn.g3(new br1(this, delegate2, tL_premiumGiftOption, str2, (byte) 20));
+                return;
+            }
+            return;
         }
-        m(j);
-        return b(j);
+        qh7 qh7Var3 = this.i;
+        if (qh7Var3 != null && (message = qh7Var3.k) != null) {
+            z6c z6cVar = gc2Var.L0.J;
+            TLRPC.MessageAction messageAction2 = message.action;
+            if (messageAction2 instanceof TLRPC.TL_messageActionGiftStars) {
+                Context context = gc2Var.getContext();
+                TLRPC.Message message2 = qh7Var3.k;
+                int i2 = message2.date;
+                TLRPC.Peer peer = message2.from_id;
+                TLRPC.Peer peer2 = message2.peer_id;
+                TLRPC.TL_messageActionGiftStars tL_messageActionGiftStars = (TLRPC.TL_messageActionGiftStars) message2.action;
+                TL_stars.StarsTransaction starsTransaction = new TL_stars.StarsTransaction();
+                starsTransaction.title = null;
+                starsTransaction.description = null;
+                starsTransaction.photo = null;
+                TL_stars.TL_starsTransactionPeer tL_starsTransactionPeer = new TL_stars.TL_starsTransactionPeer();
+                starsTransaction.peer = tL_starsTransactionPeer;
+                tL_starsTransactionPeer.peer = peer;
+                starsTransaction.date = i2;
+                starsTransaction.amount = TL_stars.StarsAmount.ofStars(tL_messageActionGiftStars.stars);
+                starsTransaction.id = tL_messageActionGiftStars.transaction_id;
+                starsTransaction.gift = true;
+                starsTransaction.sent_by = peer;
+                starsTransaction.received_by = peer2;
+                eib.t1(context, false, 0L, this.c, starsTransaction, z6cVar);
+            } else if (messageAction2 instanceof TLRPC.TL_messageActionPrizeStars) {
+                Context context2 = gc2Var.getContext();
+                TLRPC.Message message3 = qh7Var3.k;
+                int i3 = message3.date;
+                TLRPC.Peer peer3 = message3.from_id;
+                TLRPC.Peer peer4 = message3.peer_id;
+                TLRPC.TL_messageActionPrizeStars tL_messageActionPrizeStars = (TLRPC.TL_messageActionPrizeStars) message3.action;
+                TL_stars.StarsTransaction starsTransaction2 = new TL_stars.StarsTransaction();
+                starsTransaction2.title = null;
+                starsTransaction2.description = null;
+                starsTransaction2.photo = null;
+                TL_stars.TL_starsTransactionPeer tL_starsTransactionPeer2 = new TL_stars.TL_starsTransactionPeer();
+                starsTransaction2.peer = tL_starsTransactionPeer2;
+                tL_starsTransactionPeer2.peer = tL_messageActionPrizeStars.boost_peer;
+                starsTransaction2.date = i3;
+                starsTransaction2.amount = TL_stars.StarsAmount.ofStars(tL_messageActionPrizeStars.stars);
+                starsTransaction2.id = tL_messageActionPrizeStars.transaction_id;
+                starsTransaction2.gift = true;
+                starsTransaction2.flags |= 8192;
+                starsTransaction2.giveaway_post_id = tL_messageActionPrizeStars.giveaway_msg_id;
+                starsTransaction2.sent_by = peer3;
+                starsTransaction2.received_by = peer4;
+                eib.t1(context2, false, 0L, this.c, starsTransaction2, z6cVar);
+            } else if (messageAction2 instanceof TLRPC.TL_messageActionGiftTon) {
+                Context context3 = gc2Var.getContext();
+                TLRPC.Message message4 = qh7Var3.k;
+                int i4 = message4.date;
+                TLRPC.Peer peer5 = message4.from_id;
+                TLRPC.Peer peer6 = message4.peer_id;
+                TLRPC.TL_messageActionGiftTon tL_messageActionGiftTon = (TLRPC.TL_messageActionGiftTon) message4.action;
+                TL_stars.StarsTransaction starsTransaction3 = new TL_stars.StarsTransaction();
+                starsTransaction3.title = null;
+                starsTransaction3.description = null;
+                starsTransaction3.photo = null;
+                TL_stars.TL_starsTransactionPeer tL_starsTransactionPeer3 = new TL_stars.TL_starsTransactionPeer();
+                starsTransaction3.peer = tL_starsTransactionPeer3;
+                tL_starsTransactionPeer3.peer = peer5;
+                starsTransaction3.date = i4;
+                TL_stars.TL_starsTonAmount tL_starsTonAmount = new TL_stars.TL_starsTonAmount();
+                starsTransaction3.amount = tL_starsTonAmount;
+                tL_starsTonAmount.amount = tL_messageActionGiftTon.cryptoAmount;
+                starsTransaction3.id = tL_messageActionGiftTon.transaction_id;
+                starsTransaction3.gift = true;
+                starsTransaction3.sent_by = peer5;
+                starsTransaction3.received_by = peer6;
+                eib.t1(context3, false, 0L, this.c, starsTransaction3, z6cVar);
+            } else if (messageAction2 instanceof TLRPC.TL_messageActionStarGift) {
+                if (!((TLRPC.TL_messageActionStarGift) messageAction2).forceIn) {
+                    ndb ndbVar = new ndb(gc2Var.getContext(), this.c, qh7.E0(qh7Var3.k), this.d, null);
+                    ndbVar.l2(qh7Var3, null);
+                    ndbVar.show();
+                }
+            } else if (messageAction2 instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                if (((TLRPC.TL_messageActionStarGiftUnique) messageAction2).gift.burned) {
+                    e T = LaunchActivity.T();
+                    if (T != null) {
+                        yw2.v(null, 2131743329, b61.b0(T), 2131624021, 36);
+                        return;
+                    }
+                    return;
+                }
+                ndb ndbVar2 = new ndb(gc2Var.getContext(), this.c, qh7.E0(qh7Var3.k), this.d, null);
+                ndbVar2.l2(qh7Var3, null);
+                ndbVar2.show();
+            } else if (messageAction2 instanceof TLRPC.TL_messageActionSetChatTheme) {
+                TLRPC.ChatTheme chatTheme = ((TLRPC.TL_messageActionSetChatTheme) messageAction2).theme;
+                if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+                    TL_stars.StarGift starGift = ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        ndb ndbVar3 = new ndb(gc2Var.getContext(), this.c, 0L, this.d, null);
+                        ndbVar3.m2(starGift.slug, (TL_stars.TL_starGiftUnique) starGift, null);
+                        ndbVar3.show();
+                    }
+                }
+            }
+        }
     }
 
-    public final void m(long j) {
+    @Override
+    public final void P(defpackage.qh7 r23, boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m55.P(qh7, boolean):void");
+    }
+
+    public final boolean V() {
+        qh7 qh7Var = this.i;
+        if (qh7Var != null) {
+            TLRPC.Message message = qh7Var.k;
+            TLRPC.MessageAction messageAction = message.action;
+            if (((messageAction instanceof TLRPC.TL_messageActionGiftCode) || (messageAction instanceof TLRPC.TL_messageActionGiftStars)) && (message.from_id instanceof TLRPC.TL_peerUser)) {
+                return lvc.D(cq7.w1(this.c).b2(Long.valueOf(this.i.k.from_id.user_id)));
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
         int i;
-        j55 d = d(j);
-        d.e = true;
-        ij2 ij2Var = d.d;
-        if (ij2Var != null) {
-            cn.r(ij2Var);
-            d.d = null;
+        qh7 qh7Var = this.i;
+        if (qh7Var == null || (i = qh7Var.D) == 18 || i == 25) {
+            return false;
         }
-        TLMethod_payments_getStarGiftAuctionState tLMethod_payments_getStarGiftAuctionState = new TLMethod_payments_getStarGiftAuctionState();
-        TL_stars.TL_inputStarGiftAuction tL_inputStarGiftAuction = new TL_stars.TL_inputStarGiftAuction();
-        tL_inputStarGiftAuction.gift_id = d.a;
-        tLMethod_payments_getStarGiftAuctionState.auction = tL_inputStarGiftAuction;
-        i55 i55Var = d.b;
-        if (i55Var != null) {
-            if (i55Var.f()) {
-                i = Integer.MAX_VALUE;
+        if (i != 30) {
+            return true;
+        }
+        TLRPC.MessageAction messageAction = qh7Var.k.action;
+        if ((messageAction instanceof TLRPC.TL_messageActionGiftStars) || (messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void l(CharSequence charSequence) {
+        TLRPC.TL_textWithEntities tL_textWithEntities;
+        String str;
+        CharSequence charSequence2;
+        int i;
+        String str2;
+        String a0;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i2;
+        TL_stars.StarGift starGift;
+        String str3;
+        boolean z4;
+        CharSequence W2;
+        String M0;
+        String str4;
+        String str5;
+        SpannableStringBuilder spannableStringBuilder;
+        String q;
+        int i3;
+        int i4;
+        char c;
+        Object valueOf;
+        TLRPC.Peer peer;
+        int i5;
+        String M02;
+        String str6;
+        String M03;
+        String G;
+        SpannableStringBuilder spannableStringBuilder2;
+        String a02;
+        qh7 qh7Var = this.i;
+        int i6 = qh7Var.D;
+        gc2 gc2Var = this.a;
+        int i7 = this.c;
+        TextPaint textPaint = this.g;
+        if (i6 == 25) {
+            int M = this.n - cn.M(16.0f);
+            TextPaint textPaint2 = this.f;
+            textPaint2.setTextSize(cn.M(14.0f));
+            textPaint.setTextSize(cn.M(13.0f));
+            TLRPC.TL_messageActionGiftCode tL_messageActionGiftCode = (TLRPC.TL_messageActionGiftCode) this.i.k.action;
+            int i8 = tL_messageActionGiftCode.months;
+            TLRPC.Chat O0 = cq7.w1(i7).O0(Long.valueOf(-im3.n(tL_messageActionGiftCode.boost_peer)));
+            if (O0 == null) {
+                str6 = null;
             } else {
-                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = i55Var.f;
-                if (tL_starGiftAuctionState != null) {
-                    i = tL_starGiftAuctionState.version;
-                }
+                str6 = O0.title;
             }
-            tLMethod_payments_getStarGiftAuctionState.version = i;
-            getConnectionsManager().sendRequestTyped(tLMethod_payments_getStarGiftAuctionState, new oc((byte) 0), new a10(this, j, (byte) 2));
+            boolean z5 = tL_messageActionGiftCode.via_giveaway;
+            if (tL_messageActionGiftCode.unclaimed) {
+                M03 = uo6.M0(2131753131, null);
+            } else {
+                M03 = uo6.M0(2131753497, null);
+            }
+            if (i8 == 12) {
+                G = uo6.G(1, "BoldYears", new Object[0]);
+            } else {
+                G = uo6.G(i8, "BoldMonths", new Object[0]);
+            }
+            if (z5) {
+                if (tL_messageActionGiftCode.unclaimed) {
+                    spannableStringBuilder2 = new SpannableStringBuilder(cn.W2(uo6.a0(null, null, 2131753121, str6)));
+                    spannableStringBuilder2.append((CharSequence) "\n\n");
+                    jz6.u(null, null, 2131753130, new Object[]{G}, spannableStringBuilder2);
+                } else {
+                    spannableStringBuilder2 = new SpannableStringBuilder(cn.W2(uo6.a0(null, null, 2131753262, str6)));
+                    spannableStringBuilder2.append((CharSequence) "\n\n");
+                    jz6.u(null, null, 2131753263, new Object[]{G}, spannableStringBuilder2);
+                }
+            } else {
+                if (str6 == null) {
+                    a02 = uo6.M0(2131753265, null);
+                } else {
+                    a02 = uo6.a0(null, null, 2131753266, str6);
+                }
+                spannableStringBuilder2 = new SpannableStringBuilder(cn.W2(a02));
+                spannableStringBuilder2.append((CharSequence) "\n\n");
+                jz6.u(null, null, 2131753267, new Object[]{G}, spannableStringBuilder2);
+            }
+            String M04 = uo6.M0(2131753264, null);
+            SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(M03);
+            valueOf2.setSpan(new vrc(cn.o()), 0, valueOf2.length(), 33);
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+            this.y = new StaticLayout(valueOf2, textPaint2, M, alignment, 1.1f, 0.0f, false);
+            this.B = null;
+            this.A = null;
+            v71 v71Var = this.H;
+            if (v71Var != null) {
+                co.release(v71Var.i.a, v71Var.h);
+            }
+            v71 v71Var2 = new v71(this);
+            this.H = v71Var2;
+            v71Var2.a(M, textPaint, spannableStringBuilder2);
+            SpannableStringBuilder valueOf3 = SpannableStringBuilder.valueOf(M04);
+            valueOf3.setSpan(new vrc(cn.o()), 0, valueOf3.length(), 33);
+            this.D = false;
+            this.E = 0;
+            this.L = null;
+            StaticLayout staticLayout = new StaticLayout(valueOf3, (TextPaint) gc2Var.Q("paintChatActionText"), M, alignment, 1.0f, 0.0f, false);
+            this.M = staticLayout;
+            this.O = true;
+            this.N = w71.H(staticLayout);
+        } else if (i6 == 30) {
+            TLRPC.User b2 = cq7.w1(i7).b2(Long.valueOf(qh7.E0(qh7Var.k)));
+            TLRPC.MessageAction messageAction = qh7Var.k.action;
+            if (messageAction instanceof TLRPC.TL_messageActionGiftStars) {
+                CharSequence H = uo6.H(',', "ActionGiftStarsTitle", (int) ((TLRPC.TL_messageActionGiftStars) messageAction).stars);
+                if (qh7Var.a4()) {
+                    M02 = uo6.a0(null, null, 2131754624, lvc.l(b2));
+                } else {
+                    M02 = uo6.M0(2131754623, null);
+                }
+                n(H, null, cn.W2(M02), false, uo6.M0(2131754619, null), 11, null, this.n, true);
+            } else if ((messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) && ((TLRPC.TL_messageActionStarGiftUnique) messageAction).refunded) {
+                long e = yuc.h(i7).e();
+                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) qh7Var.k.action;
+                if (qh7Var.a4() != (!tL_messageActionStarGiftUnique.upgrade)) {
+                    e = qh7.E0(qh7Var.k);
+                }
+                TLRPC.User b22 = cq7.w1(i7).b2(Long.valueOf(e));
+                SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
+                if (tL_messageActionStarGiftUnique.prepaid_upgrade) {
+                    i5 = 2131750308;
+                } else {
+                    i5 = 2131750317;
+                }
+                spannableStringBuilder3.append((CharSequence) uo6.M0(i5, null)).append((CharSequence) " ");
+                if (b22 != null && b22.photo != null) {
+                    spannableStringBuilder3.append((CharSequence) "a ");
+                    af0 af0Var = new af0(18.0f, i7, gc2Var);
+                    af0Var.e(b22);
+                    spannableStringBuilder3.setSpan(af0Var, spannableStringBuilder3.length() - 2, spannableStringBuilder3.length() - 1, 33);
+                }
+                spannableStringBuilder3.append((CharSequence) lvc.l(b22));
+                n(spannableStringBuilder3, null, uo6.M0(2131750309, null), false, uo6.M0(2131754619, null), 12, uo6.M0(2131749760, null), this.n, true);
+            } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                long j = tL_messageActionStarGift.convert_stars;
+                long e2 = yuc.h(i7).e();
+                TLRPC.Peer peer2 = tL_messageActionStarGift.peer;
+                if (peer2 != null && (!tL_messageActionStarGift.prepaid_upgrade || (peer2 instanceof TLRPC.TL_peerChannel))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (qh7.E0(qh7Var.k) == e2 && !z) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                long d1 = qh7Var.d1();
+                if (!tL_messageActionStarGift.prepaid_upgrade && (peer = tL_messageActionStarGift.from_id) != null) {
+                    d1 = im3.n(peer);
+                }
+                SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder();
+                boolean z6 = z;
+                TLObject f2 = cq7.w1(i7).f2(d1);
+                long n = im3.n(tL_messageActionStarGift.to_id);
+                boolean z7 = z2;
+                TLObject f22 = cq7.w1(i7).f2(n);
+                if (tL_messageActionStarGift.can_upgrade && !tL_messageActionStarGift.converted && tL_messageActionStarGift.upgrade_stars > 0 && !tL_messageActionStarGift.upgraded) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                if (n != 0 && tL_messageActionStarGift.auction_acquired && f22 != null) {
+                    spannableStringBuilder4.append((CharSequence) uo6.M0(2131750314, null)).append((CharSequence) " ");
+                    if (!(f22 instanceof TLRPC.User) ? !(!(f22 instanceof TLRPC.Chat) || ((TLRPC.Chat) f22).photo == null) : ((TLRPC.User) f22).photo != null) {
+                        spannableStringBuilder4.append((CharSequence) "a ");
+                        af0 af0Var2 = new af0(18.0f, i7, gc2Var);
+                        le0 le0Var = af0Var2.c;
+                        le0Var.o(f22);
+                        af0Var2.b.T(f22, le0Var, null);
+                        spannableStringBuilder4.setSpan(af0Var2, spannableStringBuilder4.length() - 2, spannableStringBuilder4.length() - 1, 33);
+                    }
+                    spannableStringBuilder4.append((CharSequence) im3.t(f22));
+                } else if (z7) {
+                    if (tL_messageActionStarGift.gift_num > 0 && (starGift = tL_messageActionStarGift.gift) != null && (str3 = starGift.title) != null) {
+                        spannableStringBuilder4.append((CharSequence) str3).append((CharSequence) " #").append((CharSequence) uo6.E(tL_messageActionStarGift.gift_num, ','));
+                    } else {
+                        spannableStringBuilder4.append((CharSequence) uo6.M0(2131750319, null));
+                    }
+                } else {
+                    if (tL_messageActionStarGift.prepaid_upgrade) {
+                        i2 = 2131750308;
+                    } else {
+                        i2 = 2131750317;
+                    }
+                    spannableStringBuilder4.append((CharSequence) uo6.M0(i2, null)).append((CharSequence) " ");
+                    if (!(f2 instanceof TLRPC.User) ? !(!(f2 instanceof TLRPC.Chat) || ((TLRPC.Chat) f2).photo == null) : ((TLRPC.User) f2).photo != null) {
+                        spannableStringBuilder4.append((CharSequence) "a ");
+                        af0 af0Var3 = new af0(18.0f, i7, gc2Var);
+                        le0 le0Var2 = af0Var3.c;
+                        le0Var2.o(f2);
+                        af0Var3.b.T(f2, le0Var2, null);
+                        spannableStringBuilder4.setSpan(af0Var3, spannableStringBuilder4.length() - 2, spannableStringBuilder4.length() - 1, 33);
+                    }
+                    spannableStringBuilder4.append((CharSequence) im3.t(f2));
+                }
+                int g = ((int) cq7.w1(i7).r4.K3.g(TimeUnit.SECONDS)) - (ConnectionsManager.getInstance(i7).getCurrentTime() - qh7Var.k.date);
+                if (((qh7Var.a4() && !z7) || !tL_messageActionStarGift.converted) && tL_messageActionStarGift.convert_stars > 0 && g > 0 && !tL_messageActionStarGift.refunded) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                if (tL_messageActionStarGift.refunded) {
+                    W2 = uo6.M0(2131750345, null);
+                } else {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = tL_messageActionStarGift.message;
+                    if (tL_textWithEntities2 != null && !TextUtils.isEmpty(tL_textWithEntities2.text)) {
+                        SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder(tL_messageActionStarGift.message.text);
+                        textPaint.setTextSize(cn.M(13.0f));
+                        qh7.b(spannableStringBuilder5, tL_messageActionStarGift.message.entities, false, false, true, true, 0);
+                        W2 = qh7.O5(s24.m(spannableStringBuilder5, textPaint.getFontMetricsInt(), false, null, 0), tL_messageActionStarGift.message.entities, textPaint.getFontMetricsInt(), false);
+                    } else if (tL_messageActionStarGift.auction_acquired) {
+                        W2 = uo6.a0(null, null, 2131750300, uo6.E(tL_messageActionStarGift.gift.stars + tL_messageActionStarGift.upgrade_stars, ','));
+                    } else if (z6) {
+                        if (tL_messageActionStarGift.converted) {
+                            W2 = uo6.H(',', "Gift2ActionConvertedInfo", (int) j);
+                        } else if (z4 && j > 0) {
+                            W2 = cn.W2(uo6.H(',', "Gift2ActionInfoChannel", (int) j));
+                        } else {
+                            W2 = cn.W2(uo6.M0(2131750338, null));
+                        }
+                    } else if (z7) {
+                        if (tL_messageActionStarGift.converted && j > 0) {
+                            W2 = uo6.H(',', "Gift2ActionConvertedInfo", (int) j);
+                        } else if (tL_messageActionStarGift.can_upgrade) {
+                            W2 = cn.W2(uo6.M0(2131750322, null));
+                        } else {
+                            W2 = cn.W2(uo6.M0(2131750323, null));
+                        }
+                    } else if (z3) {
+                        if (qh7Var.a4()) {
+                            M0 = uo6.a0(null, null, 2131750310, lvc.l(b2));
+                        } else {
+                            M0 = uo6.M0(2131750311, null);
+                        }
+                        W2 = cn.W2(M0);
+                    } else if (qh7Var.a4()) {
+                        if (z4 && j > 0) {
+                            W2 = cn.W2(uo6.K("Gift2ActionOutInfo", (int) j, ',', lvc.l(b2)));
+                        } else if (tL_messageActionStarGift.can_upgrade) {
+                            W2 = cn.W2(uo6.a0(null, null, 2131750331, lvc.l(b2)));
+                        } else {
+                            W2 = cn.W2(uo6.a0(null, null, 2131750332, lvc.l(b2)));
+                        }
+                    } else if (tL_messageActionStarGift.converted) {
+                        W2 = uo6.H(',', "Gift2ActionConvertedInfo", (int) j);
+                    } else if (tL_messageActionStarGift.saved) {
+                        if (!z4) {
+                            W2 = uo6.M0(2131750346, null);
+                        } else {
+                            W2 = uo6.M0(2131750325, null);
+                        }
+                    } else if (!z4) {
+                        W2 = uo6.M0(2131750347, null);
+                    } else {
+                        W2 = cn.W2(uo6.H(',', "Gift2ActionInfo", (int) j));
+                    }
+                }
+                TL_stars.StarGift starGift2 = tL_messageActionStarGift.gift;
+                if (starGift2 != null && starGift2.limited) {
+                    int i9 = starGift2.availability_total;
+                    if (i9 > 1500) {
+                        c = 0;
+                        valueOf = cn.p0(i9, 0);
+                    } else {
+                        c = 0;
+                        valueOf = Integer.valueOf(i9);
+                    }
+                    Object[] objArr = new Object[1];
+                    objArr[c] = valueOf;
+                    str4 = null;
+                    str5 = uo6.a0(null, null, 2131750013, objArr);
+                } else {
+                    str4 = null;
+                    str5 = null;
+                }
+                CharSequence M05 = uo6.M0(2131754619, str4);
+                SpannableStringBuilder spannableStringBuilder6 = M05;
+                spannableStringBuilder6 = M05;
+                if (!qh7Var.a4() && z3) {
+                    SpannableStringBuilder spannableStringBuilder7 = new SpannableStringBuilder();
+                    spannableStringBuilder7.append("^  ");
+                    nr2 nr2Var = new nr2(2131231228, 0);
+                    nr2Var.L = 0.8f;
+                    nr2Var.M = 0.8f;
+                    spannableStringBuilder7.setSpan(nr2Var, 0, 1, 33);
+                    spannableStringBuilder7.append(uo6.M0(2131749751, null));
+                    spannableStringBuilder6 = spannableStringBuilder7;
+                }
+                TL_stars.StarGift starGift3 = tL_messageActionStarGift.gift;
+                if (starGift3 != null && starGift3.released_by != null && (q = im3.q(cq7.w1(i7).f2(im3.n(tL_messageActionStarGift.gift.released_by)))) != null) {
+                    String a03 = uo6.a0(null, null, 2131750327, "@".concat(q));
+                    int[] iArr = ndb.E3;
+                    int indexOf = a03.indexOf("**");
+                    int indexOf2 = a03.indexOf("**", indexOf + 1);
+                    String replace = a03.replace("**", "");
+                    if (indexOf >= 0 && indexOf2 >= 0 && (i4 = indexOf2 - indexOf) > 2) {
+                        i3 = i4 - 2;
+                    } else {
+                        indexOf = -1;
+                        i3 = 0;
+                    }
+                    spannableStringBuilder = new SpannableStringBuilder(replace);
+                    if (indexOf >= 0) {
+                        spannableStringBuilder.setSpan(new hd2((byte) 1), indexOf, i3 + indexOf, 0);
+                    }
+                } else {
+                    spannableStringBuilder = null;
+                }
+                n(spannableStringBuilder4, spannableStringBuilder, W2, false, spannableStringBuilder6, 11, str5, this.n, true);
+            } else if (messageAction instanceof TLRPC.TL_messageActionGiftTon) {
+                n(uo6.M0(2131754617, null), null, qh7Var.v, false, uo6.M0(2131754619, null), 11, null, this.n, true);
+            } else {
+                n(uo6.M0(2131754546, null), null, qh7Var.v, false, uo6.M0(2131754619, null), 11, null, this.n, true);
+            }
+        } else if (i6 == 31) {
+            TL_stars.StarGift starGift4 = ((TLRPC.TL_chatThemeUniqueGift) ((TLRPC.TL_messageActionSetChatTheme) qh7Var.k.action).theme).gift;
+            StringBuilder sb = new StringBuilder();
+            sb.append(starGift4.title);
+            sb.append(" #");
+            String l = jz6.l(starGift4.num, ',', sb);
+            long d12 = qh7Var.d1();
+            if (yuc.h(i7).e() == d12) {
+                str2 = null;
+                a0 = uo6.a0(null, null, 2131749268, l);
+            } else {
+                str2 = null;
+                a0 = uo6.a0(null, null, 2131749269, im3.r(i7, d12), l);
+            }
+            n(null, null, cn.W2(a0), false, uo6.M0(2131749270, str2), 11, null, this.n, true);
+        } else if (i6 == 18) {
+            TLRPC.MessageAction messageAction2 = qh7Var.k.action;
+            if (messageAction2 instanceof TLRPC.TL_messageActionGiftPremium) {
+                tL_textWithEntities = ((TLRPC.TL_messageActionGiftPremium) messageAction2).message;
+            } else if (messageAction2 instanceof TLRPC.TL_messageActionGiftCode) {
+                tL_textWithEntities = ((TLRPC.TL_messageActionGiftCode) messageAction2).message;
+            } else {
+                tL_textWithEntities = null;
+            }
+            if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
+                SpannableStringBuilder spannableStringBuilder8 = new SpannableStringBuilder(tL_textWithEntities.text);
+                textPaint.setTextSize(cn.M(13.0f));
+                qh7.b(spannableStringBuilder8, tL_textWithEntities.entities, false, false, true, true, 0);
+                str = null;
+                charSequence2 = qh7.O5(s24.m(spannableStringBuilder8, textPaint.getFontMetricsInt(), false, null, 0), tL_textWithEntities.entities, textPaint.getFontMetricsInt(), false);
+            } else {
+                str = null;
+                charSequence2 = null;
+            }
+            if (charSequence2 == null) {
+                charSequence2 = uo6.M0(2131754634, str);
+            }
+            CharSequence charSequence3 = charSequence2;
+            qh7 qh7Var2 = this.i;
+            if (qh7Var2 != null && (qh7Var2.k.action instanceof TLRPC.TL_messageActionGiftCode) && !V()) {
+                i = 2131749349;
+            } else {
+                i = 2131754627;
+            }
+            CharSequence M06 = uo6.M0(i, null);
+            TLRPC.MessageAction messageAction3 = qh7Var.k.action;
+            int i10 = messageAction3.months;
+            if (i10 >= 1) {
+                n(uo6.H(',', "ActionGiftPremiumTitle2", i10), null, charSequence3, true, M06, 11, null, this.n, false);
+            } else {
+                n(uo6.H(',', "ActionGiftPremiumTitle2Days", messageAction3.days), null, charSequence3, true, M06, 11, null, this.n, false);
+            }
         }
-        i = 0;
-        tLMethod_payments_getStarGiftAuctionState.version = i;
-        getConnectionsManager().sendRequestTyped(tLMethod_payments_getStarGiftAuctionState, new oc((byte) 0), new a10(this, j, (byte) 2));
     }
 
-    public final void n(long j, l55 l55Var) {
-        aj4 aj4Var = this.a;
-        Long valueOf = Long.valueOf(j);
-        synchronized (((HashMap) aj4Var.c)) {
-            hq9 hq9Var = (hq9) ((HashMap) aj4Var.c).get(valueOf);
-            if (hq9Var != null) {
-                hq9Var.remove(l55Var);
-                if (hq9Var.isEmpty()) {
-                    ((HashMap) aj4Var.c).remove(valueOf);
-                    hq9Var.h = (hq9) aj4Var.b;
-                    aj4Var.b = hq9Var;
-                }
-            }
+    @Override
+    public final int x() {
+        qh7 qh7Var = this.i;
+        if (qh7Var != null && qh7Var.D == 30) {
+            return cn.M(16.0f);
         }
-        j55 j55Var = (j55) this.b.get(j);
-        if (j55Var != null) {
-            j55Var.e = this.a.p(Long.valueOf(j));
-            ij2 ij2Var = j55Var.d;
-            if (ij2Var != null) {
-                cn.r(ij2Var);
-                j55Var.d = null;
-            }
-        }
+        return 0;
     }
 
-    public final void o() {
-        SharedPreferences sharedPreferences = getMessagesController().d4;
-        if (sharedPreferences != null) {
-            sharedPreferences.edit().putLong("lastGiftAuctionTimeUpdate", System.currentTimeMillis()).apply();
+    @Override
+    public final int z() {
+        qh7 qh7Var = this.i;
+        if (qh7Var != null && qh7Var.D == 30) {
+            return 14;
         }
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        LongSparseArray longSparseArray = this.b;
-        int size = longSparseArray.size();
-        for (int i = 0; i < size; i++) {
-            j55 j55Var = (j55) longSparseArray.valueAt(i);
-            i55 i55Var = j55Var.b;
-            if (i55Var != null && !i55Var.f()) {
-                i55 i55Var2 = j55Var.b;
-                if (i55Var2.e.bid_amount > 0) {
-                    arrayList.add(i55Var2);
-                }
-            }
-        }
-        List.EL.sort(arrayList, Comparator$CC.comparingInt(new jo((byte) 5)));
-        Iterator it = this.f.iterator();
-        while (it.hasNext()) {
-            ((k55) it.next()).c(arrayList);
-        }
-        j38.f(this.currentAccount).k(j38.X3, new Object[0]);
+        return 16;
     }
 }

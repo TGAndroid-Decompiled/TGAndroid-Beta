@@ -1,39 +1,40 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class ena implements Runnable {
     public final byte a;
-    public final nna b;
+    public final epa b;
+    public final TLRPC.Message c;
+    public final int d;
 
-    public ena(nna nnaVar, byte b) {
+    public ena(epa epaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = nnaVar;
+        this.b = epaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        nna nnaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        epa epaVar = this.b;
+        boolean z = true;
         switch (b) {
             case 0:
-                nnaVar.W0(false);
-                return;
-            case 1:
-                nnaVar.W0(true);
-                return;
-            case 2:
-                meb mebVar = new meb(nnaVar.getContext(), nnaVar.S1, nnaVar.T1, nnaVar.K0, null);
-                long j = nnaVar.W1.id;
-                String str = nnaVar.Z1;
-                mebVar.r3 = true;
-                ygb.v(mebVar.a, false).H(j, new vh9(mebVar, str, (byte) 16));
-                return;
-            case 3:
-                v10.X0(nnaVar.K0, nnaVar.getContext(), nnaVar.W1);
-                return;
-            case 4:
-                new tib(nnaVar.getContext(), nnaVar.K0).show();
+                message.send_state = 2;
+                epaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                epaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                epaVar.h0(i2, z);
                 return;
             default:
-                nnaVar.dismiss();
+                message.send_state = 0;
+                epaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 return;
         }
     }

@@ -21,13 +21,13 @@ public final class qu implements Iterator, Map.Entry {
                 Object key = entry.getKey();
                 int i = this.b;
                 ru ruVar = this.d;
-                if (q46.a(key, ruVar.f(i)) && q46.a(entry.getValue(), ruVar.i(this.b))) {
+                if (n46.a(key, ruVar.f(i)) && n46.a(entry.getValue(), ruVar.i(this.b))) {
                     return true;
                 }
             }
             return false;
         }
-        w5c.h("This container does not support retaining Map.Entry objects");
+        qac.g("This container does not support retaining Map.Entry objects");
         return false;
     }
 
@@ -36,7 +36,7 @@ public final class qu implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.f(this.b);
         }
-        w5c.h("This container does not support retaining Map.Entry objects");
+        qac.g("This container does not support retaining Map.Entry objects");
         return null;
     }
 
@@ -45,7 +45,7 @@ public final class qu implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.i(this.b);
         }
-        w5c.h("This container does not support retaining Map.Entry objects");
+        qac.g("This container does not support retaining Map.Entry objects");
         return null;
     }
 
@@ -76,7 +76,7 @@ public final class qu implements Iterator, Map.Entry {
             }
             return hashCode ^ i;
         }
-        w5c.h("This container does not support retaining Map.Entry objects");
+        qac.g("This container does not support retaining Map.Entry objects");
         return 0;
     }
 
@@ -87,7 +87,7 @@ public final class qu implements Iterator, Map.Entry {
             this.c = true;
             return this;
         }
-        ff5.o();
+        bf5.n();
         return null;
     }
 
@@ -100,7 +100,7 @@ public final class qu implements Iterator, Map.Entry {
             this.c = false;
             return;
         }
-        w5c.e();
+        qac.e();
     }
 
     @Override
@@ -108,7 +108,7 @@ public final class qu implements Iterator, Map.Entry {
         if (this.c) {
             return this.d.h(this.b, obj);
         }
-        w5c.h("This container does not support retaining Map.Entry objects");
+        qac.g("This container does not support retaining Map.Entry objects");
         return null;
     }
 

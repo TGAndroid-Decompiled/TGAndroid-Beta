@@ -1,48 +1,47 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.util.LruCache;
-public final class d35 extends LruCache {
-    public final byte a;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+public final class d35 extends View {
+    public int a;
+    public final g35 b;
 
-    public d35(int i, byte b) {
-        super(i);
-        this.a = b;
+    public d35(g35 g35Var, Context context) {
+        super(context);
+        this.b = g35Var;
     }
 
     @Override
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                Bitmap bitmap = (Bitmap) obj2;
-                Bitmap bitmap2 = (Bitmap) obj3;
-                if (!bitmap.isRecycled() && !e35.i0.containsKey(str)) {
-                    bitmap.recycle();
-                    return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        g35 g35Var = this.b;
+        u52 u52Var = g35Var.e;
+        ArrayList arrayList = g35Var.f0;
+        int size = View.MeasureSpec.getSize(i);
+        int i5 = this.a;
+        if (i5 == -1) {
+            if (g35Var.i0 == g35.p0) {
+                i3 = arrayList.size();
+            } else {
+                List list = g35Var.j0;
+                if (list != null) {
+                    int size2 = list.size() + (g35Var.g0 ? 1 : 0);
+                    if (g35Var.h0) {
+                        i4 = arrayList.size();
+                    } else {
+                        i4 = 0;
+                    }
+                    i3 = i4 + size2;
+                } else {
+                    i3 = 0;
                 }
-                return;
-            default:
-                super.entryRemoved(z, obj, obj2, obj3);
-                return;
+            }
+            setMeasuredDimension(size, Math.max(0, (cn.q.y - cn.M(62.0f)) - (((int) (((int) (size / u52Var.J)) * g35Var.S)) * ((int) Math.ceil(i3 / u52Var.J)))));
+            return;
         }
-    }
-
-    @Override
-    public final int sizeOf(Object obj, Object obj2) {
-        switch (this.a) {
-            case 1:
-                Long l = (Long) obj;
-                return ((ya5) obj2).d;
-            case 2:
-                Long l2 = (Long) obj;
-                return ((Bitmap) obj2).getByteCount() / 1024;
-            case 3:
-                Long l3 = (Long) obj;
-                pv8 pv8Var = (pv8) obj2;
-                return Math.max(1, uv8.a(pv8Var.q) + uv8.a(pv8Var.o) + uv8.a(pv8Var.n) + uv8.a(pv8Var.m) + uv8.a(pv8Var.l) + uv8.a(pv8Var.k) + uv8.a(pv8Var.j));
-            default:
-                return super.sizeOf(obj, obj2);
-        }
+        setMeasuredDimension(size, i5);
     }
 }

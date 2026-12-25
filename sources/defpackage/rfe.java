@@ -1,60 +1,35 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class rfe extends dbe {
-    public final transient Object s;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.location.LocationRequest;
+public final class rfe extends c4 {
+    public static final Parcelable.Creator<rfe> CREATOR = new q7e((byte) 28);
+    public final LocationRequest a;
 
-    public rfe(Object obj) {
-        super((byte) 4);
-        this.s = obj;
+    public rfe(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rfe.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
     }
 
-    @Override
-    public final oae A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            u8e u8eVar = oae.n;
-            if (objArr[i] == null) {
-                uod.j(dg9.m(i, "at index "));
-                return null;
-            }
+    public final boolean equals(Object obj) {
+        if (obj instanceof rfe) {
+            return lif.a(this.a, ((rfe) obj).a);
         }
-        return oae.A(1, objArr);
+        return false;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
     public final int hashCode() {
-        return this.s.hashCode();
+        return this.a.hashCode();
     }
 
-    @Override
-    public final Iterator iterator() {
-        return new xce(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
     public final String toString() {
-        return yz6.m("[", this.s.toString(), "]");
+        return this.a.toString();
     }
 
     @Override
-    public final fvc u() {
-        return new xce(this.s);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.s(parcel, r);
     }
 }

@@ -1,29 +1,35 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class fva implements kyc {
+public final class fva implements Runnable {
     public final byte a;
-    public final uw0 b;
-    public final TLRPC.Document c;
+    public final jwa b;
 
-    public fva(uw0 uw0Var, TLRPC.Document document, byte b) {
+    public fva(jwa jwaVar, byte b) {
         this.a = b;
-        this.b = uw0Var;
-        this.c = document;
+        this.b = jwaVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        TLRPC.Document document = this.c;
-        uw0 uw0Var = this.b;
-        String str = (String) obj;
+        jwa jwaVar = this.b;
         switch (b) {
             case 0:
-                uw0Var.a(str, document);
+                jwaVar.u2 = true;
+                mz4 mz4Var = jwaVar.s2;
+                mz4Var.r.setText("");
+                cn.I3(mz4Var.r);
                 return;
             default:
-                uw0Var.a(str, document);
+                sy6 sy6Var = new sy6((byte) 23);
+                if (jwaVar.d) {
+                    mz4 mz4Var2 = jwaVar.s2;
+                    if (mz4Var2 != null) {
+                        cn.x1(mz4Var2.r);
+                    }
+                    cn.h3(sy6Var, 300L);
+                    return;
+                }
+                sy6Var.run();
                 return;
         }
     }

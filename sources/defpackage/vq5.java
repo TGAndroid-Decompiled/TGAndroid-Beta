@@ -1,38 +1,26 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class vq5 implements aw3 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vq5 extends c4 {
+    public static final Parcelable.Creator<vq5> CREATOR = new q7e((byte) 3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
 
-    public vq5(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public vq5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
     @Override
-    public final void dispose() {
-        switch (this.a) {
-            case 0:
-                ((wq5) this.b).c.removeCallbacks((ndc) this.c);
-                return;
-            default:
-                String str = (String) this.b;
-                xw7 xw7Var = (xw7) this.c;
-                synchronized (yw7.b) {
-                    LinkedHashMap linkedHashMap = yw7.c;
-                    yw7 yw7Var = (yw7) linkedHashMap.get(str);
-                    if (yw7Var != null) {
-                        yw7Var.a.remove(xw7Var);
-                        if (yw7Var.a.isEmpty()) {
-                            linkedHashMap.remove(str);
-                            yw7Var.stopWatching();
-                        }
-                    }
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.c(parcel, 3, this.b);
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        nlf.s(parcel, r);
     }
 }

@@ -1,19 +1,67 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tv6 extends c4 {
-    public static final Parcelable.Creator<tv6> CREATOR = new faf((byte) 10);
-    public String a;
-    public uv6 b;
-    public kcc c;
+import java.util.LinkedHashMap;
+public class tv6 {
+    public final byte a;
+    public final jo4 b;
+    public final xr5 c;
+    public int d;
+    public int e;
+    public int f;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.k(parcel, 3, this.b, i);
-        umf.k(parcel, 5, this.c, i);
-        umf.s(parcel, r);
+    public tv6(int i) {
+        this.a = i;
+        if (i > 0) {
+            this.b = new jo4((byte) 15);
+            this.c = new Object();
+            return;
+        }
+        to6.k("maxSize <= 0");
+        throw null;
+    }
+
+    public final Object a(Object obj) {
+        synchronized (this.c) {
+            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
+            if (obj2 != null) {
+                this.e++;
+                return obj2;
+            }
+            this.f++;
+            return null;
+        }
+    }
+
+    public final Object b(Object obj, Object obj2) {
+        Object put;
+        synchronized (this.c) {
+            this.d++;
+            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
+            if (put != null) {
+                this.d--;
+            }
+        }
+        c(this.a);
+        return put;
+    }
+
+    public final void c(int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tv6.c(int):void");
+    }
+
+    public final String toString() {
+        int i;
+        String str;
+        synchronized (this.c) {
+            int i2 = this.e;
+            int i3 = this.f + i2;
+            if (i3 != 0) {
+                i = (i2 * 100) / i3;
+            } else {
+                i = 0;
+            }
+            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
+        }
+        return str;
     }
 }

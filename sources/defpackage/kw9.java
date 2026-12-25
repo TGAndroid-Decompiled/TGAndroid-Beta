@@ -1,28 +1,37 @@
 package defpackage;
+public final class kw9 implements Runnable {
+    public final byte a;
+    public final pw9 b;
 
-import android.content.Context;
-import android.view.View;
-public final class kw9 extends gtc {
-    public static final int b = 0;
-
-    static {
-        gtc.h(new gtc());
+    public kw9(pw9 pw9Var, byte b) {
+        this.a = b;
+        this.b = pw9Var;
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((lw9) view).j((nn0) htcVar.H, (vz9) htcVar.I);
-    }
-
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        lw9 lw9Var = new lw9(i, h8cVar, context);
-        lw9Var.setBackground(new iy9(l8c.u0(l8c.X5, h8cVar)));
-        return lw9Var;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void run() {
+        byte b = this.a;
+        pw9 pw9Var = this.b;
+        switch (b) {
+            case 0:
+                oz9 oz9Var = pw9Var.P2;
+                if (oz9Var != null && pw9Var.j2 != null) {
+                    pw9Var.Q2 = true;
+                    oz9Var.b().a.m(false);
+                    try {
+                        pw9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((ay9) pw9Var.j2).a(pw9Var, pw9Var.P2, true);
+                    return;
+                }
+                return;
+            case 1:
+                pw9Var.L();
+                return;
+            default:
+                pw9Var.Q();
+                return;
+        }
     }
 }

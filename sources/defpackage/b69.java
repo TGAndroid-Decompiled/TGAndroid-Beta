@@ -1,115 +1,44 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class b69 {
-    public final String a;
-    public final JSONObject b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+import android.graphics.RectF;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class b69 implements hs7, yy2 {
+    public final ProfileActivity a;
+    public final TLRPC.User b;
 
-    public b69(String str) {
-        ArrayList arrayList;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString("type");
-        this.d = optString2;
-        if (!TextUtils.isEmpty(optString)) {
-            if (!TextUtils.isEmpty(optString2)) {
-                this.e = jSONObject.optString("title");
-                jSONObject.optString("name");
-                jSONObject.optString("description");
-                jSONObject.optString("packageDisplayName");
-                jSONObject.optString("iconUrl");
-                this.f = jSONObject.optString("skuDetailsToken");
-                this.g = jSONObject.optString("serializedDocid");
-                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
-                if (optJSONArray != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < optJSONArray.length(); i++) {
-                        arrayList2.add(new a69(optJSONArray.getJSONObject(i)));
-                    }
-                    this.h = arrayList2;
-                } else {
-                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
-                        arrayList = null;
-                    } else {
-                        arrayList = new ArrayList();
-                    }
-                    this.h = arrayList;
-                }
-                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-                ArrayList arrayList3 = new ArrayList();
-                if (optJSONArray2 != null) {
-                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                        arrayList3.add(new y59(optJSONArray2.getJSONObject(i2)));
-                    }
-                    this.i = arrayList3;
-                    return;
-                } else if (optJSONObject != null) {
-                    arrayList3.add(new y59(optJSONObject));
-                    this.i = arrayList3;
-                    return;
-                } else {
-                    this.i = null;
-                    return;
-                }
+    public b69(ProfileActivity profileActivity, TLRPC.User user) {
+        this.a = profileActivity;
+        this.b = user;
+    }
+
+    @Override
+    public final void b() {
+        RectF rectF = ProfileActivity.o7;
+        this.a.d3(this.b);
+    }
+
+    @Override
+    public final void p(boolean z) {
+        e eVar;
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (fragmentStack != null && fragmentStack.size() >= 2) {
+                eVar = (e) bs1.n(2, fragmentStack);
+            } else {
+                eVar = null;
             }
-            wo6.j("Product type cannot be empty.");
-            throw null;
+            if (eVar instanceof wx1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
         }
-        wo6.j("Product id cannot be empty.");
-        throw null;
-    }
-
-    public final y59 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return (y59) arrayList.get(0);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof b69)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((b69) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        yz6.v(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
+        profileActivity.Q1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(v28.L2, Long.valueOf(profileActivity.l1), this.b, profileActivity.I2, Boolean.valueOf(z));
     }
 }

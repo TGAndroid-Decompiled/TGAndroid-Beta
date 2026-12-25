@@ -1,41 +1,32 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-public final class d62 {
-    public final int a;
-    public final long b;
+import java.util.ArrayList;
+public final class d62 implements j62 {
+    public final byte a;
+    public final e03 b;
 
-    public d62(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public d62(e03 e03Var, byte b) {
+        this.a = b;
+        this.b = e03Var;
     }
 
-    public static d62 a(Object obj) {
-        if (obj instanceof g03) {
-            return new d62(2, ((g03) obj).a);
-        }
-        if (obj instanceof TLRPC.User) {
-            return new d62(1, ((TLRPC.User) obj).id);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && d62.class == obj.getClass()) {
-                d62 d62Var = (d62) obj;
-                if (this.b == d62Var.b && this.a == d62Var.a) {
-                    return true;
+    @Override
+    public final String run() {
+        byte b = this.a;
+        e03 e03Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = e03Var.e;
+                if (arrayList.isEmpty()) {
+                    return "";
                 }
-                return false;
-            }
-            return false;
+                return an8.g().f((String) arrayList.get(0));
+            default:
+                ArrayList arrayList2 = e03Var.e;
+                if (arrayList2.isEmpty()) {
+                    return "";
+                }
+                return an8.g().f((String) arrayList2.get(0));
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(j19.b(this.a), Long.valueOf(this.b));
     }
 }

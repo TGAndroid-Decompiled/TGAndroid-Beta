@@ -1,81 +1,72 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import com.google.firebase.components.ComponentRegistrar;
-import java.nio.charset.Charset;
-import java.util.List;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
-public final class gs2 implements jyc, nv2, we, NativeLifecycleLock.NativeDisposer, xnc, q95, hl6 {
-    public final byte a;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class gs2 extends FrameLayout implements w6c {
+    public final yg0 a;
+    public final z6c b;
+    public final TextView c;
+    public final TextView d;
 
-    @Override
-    public final Object apply(Object obj) {
-        ud3.b.getClass();
-        return c53.a.H0((a53) obj).getBytes(Charset.forName("UTF-8"));
+    public gs2(Context context, z6c z6cVar) {
+        super(context);
+        this.b = z6cVar;
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        yg0Var.setRoundRadius(cn.M(20.0f));
+        addView(yg0Var, eff.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(cn.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, eff.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setLineSpacing(cn.M(2.0f), 1.0f);
+        addView(textView2, eff.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        updateColors();
     }
 
     @Override
-    public final void c(v0d v0dVar) {
-        j3e.e("DebugViewShaderProgram", "Exception caught by errorListener.", v0dVar);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.A6));
+        hashSet.add(Integer.valueOf(d7c.t6));
     }
 
     @Override
-    public final List d(ComponentRegistrar componentRegistrar) {
-        return componentRegistrar.getComponents();
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = d7c.P0;
+        yg0 yg0Var = this.a;
+        wx3.a(canvas, drawable, (yg0Var.getWidth() / 2.0f) + yg0Var.getLeft(), (yg0Var.getHeight() / 2.0f) + yg0Var.getTop(), yg0Var.getHeight());
     }
 
     @Override
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(218.0f), 1073741824));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
     }
 
     @Override
-    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        ql qlVar = (ql) obj;
-        switch (this.a) {
-            case 21:
-                qlVar.getClass();
-                return;
-            case 22:
-                qlVar.getClass();
-                return;
-            case 23:
-                qlVar.getClass();
-                return;
-            case 24:
-                qlVar.getClass();
-                return;
-            case 25:
-                qlVar.getClass();
-                return;
-            case 26:
-                qlVar.getClass();
-                return;
-            case 27:
-                qlVar.getClass();
-                return;
-            case 28:
-                qlVar.getClass();
-                return;
-            default:
-                qlVar.getClass();
-                return;
-        }
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        efVar.dismiss();
-    }
-
-    public gs2(byte b) {
-        this.a = b;
+    public final void updateColors() {
+        int i = d7c.A6;
+        z6c z6cVar = this.b;
+        this.c.setTextColor(d7c.u0(i, z6cVar));
+        this.d.setTextColor(d7c.u0(d7c.t6, z6cVar));
     }
 }

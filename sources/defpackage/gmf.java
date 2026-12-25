@@ -1,78 +1,201 @@
 package defpackage;
 
+import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
+import android.text.TextUtils;
 import android.util.Log;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.concurrent.Executor;
+import android.util.Xml;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlSerializer;
 public abstract class gmf {
-    public static void a(int i, int i2, Intent intent, Executor executor, i73 i73Var, CancellationSignal cancellationSignal) {
-        z45 z45Var;
-        String string;
-        Bundle bundle;
-        boolean z = s73.c;
-        if (i != z) {
-            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
-            return;
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        if (attributeValue == null) {
+            return xmlPullParser.getAttributeValue(null, str);
         }
-        n73 n73Var = s73.a;
-        if (i2 != -1) {
-            w45 v45Var = new v45(i5f.a(i2), (byte) 2);
-            if (i2 == 0) {
-                v45Var = new t45("activity is cancelled by the user.");
-            }
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (!f83.a(cancellationSignal)) {
-                executor.execute(new b83(i73Var, v45Var, (byte) 2));
-            }
-        } else if (intent == null) {
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (!f83.a(cancellationSignal)) {
-                executor.execute(new k63(i73Var, (byte) 10));
-            }
-        } else {
-            int i3 = Build.VERSION.SDK_INT;
-            w45 w45Var = null;
-            if (i3 >= 34) {
-                z45Var = u4.e(intent);
-            } else {
-                Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
-                if (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) {
-                    z45Var = null;
-                } else {
-                    z45Var = new z45(b5f.a(string, bundle));
-                }
-            }
-            if (z45Var != null) {
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!f83.a(cancellationSignal)) {
-                    executor.execute(new bh9(i73Var, z45Var, (byte) 29));
-                    return;
-                }
-                return;
-            }
-            if (i3 >= 34) {
-                w45Var = u4.d(intent);
-            } else {
-                int i4 = w45.a;
-                Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
-                if (bundleExtra2 != null) {
-                    String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
-                    if (string2 != null) {
-                        w45Var = o2f.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
-                    } else {
-                        wo6.j("Bundle was missing exception type.");
-                        return;
+        return attributeValue;
+    }
+
+    public static ru b(File file, Context context) {
+        h2b c;
+        ?? f4bVar = new f4b(0);
+        try {
+            FileInputStream fileInputStream = new FileInputStream(file);
+            if (file.exists()) {
+                XmlPullParser newPullParser = Xml.newPullParser();
+                newPullParser.setInput(fileInputStream, "UTF_8");
+                while (true) {
+                    int next = newPullParser.next();
+                    if (next == 1) {
+                        break;
+                    } else if (next == 2 && newPullParser.getName().equals("target") && (c = c(newPullParser, context)) != null) {
+                        f4bVar.put(c.c.b, c);
                     }
                 }
             }
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (f83.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new b83(i73Var, w45Var, (byte) 1));
+            fileInputStream.close();
+            return f4bVar;
+        } catch (Exception e) {
+            file.delete();
+            Log.e("ShortcutInfoCompatSaver", "Failed to load saved values from file " + file.getAbsolutePath() + ". Old state removed, new added", e);
+            return f4bVar;
         }
+    }
+
+    public static h2b c(XmlPullParser xmlPullParser, Context context) {
+        ComponentName unflattenFromString;
+        h2b h2bVar;
+        Intent intent;
+        if (xmlPullParser.getName().equals("target")) {
+            String a = a(xmlPullParser, "id");
+            String a2 = a(xmlPullParser, "short_label");
+            if (!TextUtils.isEmpty(a) && !TextUtils.isEmpty(a2)) {
+                int parseInt = Integer.parseInt(a(xmlPullParser, "rank"));
+                String a3 = a(xmlPullParser, "long_label");
+                String a4 = a(xmlPullParser, "disabled_message");
+                String a5 = a(xmlPullParser, "component");
+                if (TextUtils.isEmpty(a5)) {
+                    unflattenFromString = null;
+                } else {
+                    unflattenFromString = ComponentName.unflattenFromString(a5);
+                }
+                String a6 = a(xmlPullParser, "icon_resource_name");
+                String a7 = a(xmlPullParser, "icon_bitmap_path");
+                ArrayList arrayList = new ArrayList();
+                HashSet hashSet = new HashSet();
+                while (true) {
+                    int next = xmlPullParser.next();
+                    if (next != 1) {
+                        if (next == 2) {
+                            String name = xmlPullParser.getName();
+                            name.getClass();
+                            if (!name.equals("intent")) {
+                                if (name.equals("categories")) {
+                                    String a8 = a(xmlPullParser, "name");
+                                    if (!TextUtils.isEmpty(a8)) {
+                                        hashSet.add(a8);
+                                    }
+                                }
+                            } else {
+                                String a9 = a(xmlPullParser, "action");
+                                String a10 = a(xmlPullParser, "targetPackage");
+                                String a11 = a(xmlPullParser, "targetClass");
+                                if (a9 == null) {
+                                    intent = null;
+                                } else {
+                                    intent = new Intent(a9);
+                                    if (!TextUtils.isEmpty(a10) && !TextUtils.isEmpty(a11)) {
+                                        intent.setClassName(a10, a11);
+                                    }
+                                }
+                                if (intent != null) {
+                                    arrayList.add(intent);
+                                }
+                            }
+                        } else {
+                            h2bVar = null;
+                            if (next == 3 && xmlPullParser.getName().equals("target")) {
+                                break;
+                            }
+                        }
+                    } else {
+                        h2bVar = null;
+                        break;
+                    }
+                }
+                ?? obj = new Object();
+                obj.a = context;
+                obj.b = a;
+                obj.e = a2;
+                obj.m = parseInt;
+                if (!TextUtils.isEmpty(a3)) {
+                    obj.f = a3;
+                }
+                if (!TextUtils.isEmpty(a4)) {
+                    obj.g = a4;
+                }
+                if (unflattenFromString != null) {
+                    obj.d = unflattenFromString;
+                }
+                if (!arrayList.isEmpty()) {
+                    obj.c = (Intent[]) arrayList.toArray(new Intent[0]);
+                }
+                if (!hashSet.isEmpty()) {
+                    tu tuVar = new tu(0);
+                    tuVar.addAll(hashSet);
+                    obj.j = tuVar;
+                }
+                if (!TextUtils.isEmpty(obj.e)) {
+                    Intent[] intentArr = obj.c;
+                    if (intentArr != null && intentArr.length != 0) {
+                        return new h2b(obj, a6, a7);
+                    }
+                    to6.k("Shortcut must have an intent");
+                    return h2bVar;
+                }
+                to6.k("Shortcut must have a non-empty label");
+                return h2bVar;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public static void d(XmlSerializer xmlSerializer, String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return;
+        }
+        xmlSerializer.attribute(null, str, str2);
+    }
+
+    public static void e(XmlSerializer xmlSerializer, h2b h2bVar) {
+        Intent[] intentArr;
+        xmlSerializer.startTag(null, "target");
+        b2b b2bVar = h2bVar.c;
+        String str = h2bVar.b;
+        String str2 = h2bVar.a;
+        d(xmlSerializer, "id", b2bVar.b);
+        d(xmlSerializer, "short_label", b2bVar.e.toString());
+        d(xmlSerializer, "rank", Integer.toString(b2bVar.m));
+        if (!TextUtils.isEmpty(b2bVar.f)) {
+            d(xmlSerializer, "long_label", b2bVar.f.toString());
+        }
+        if (!TextUtils.isEmpty(b2bVar.g)) {
+            d(xmlSerializer, "disabled_message", b2bVar.g.toString());
+        }
+        ComponentName componentName = b2bVar.d;
+        if (componentName != null) {
+            d(xmlSerializer, "component", componentName.flattenToString());
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            d(xmlSerializer, "icon_resource_name", str2);
+        }
+        if (!TextUtils.isEmpty(str)) {
+            d(xmlSerializer, "icon_bitmap_path", str);
+        }
+        Intent[] intentArr2 = b2bVar.c;
+        for (Intent intent : (Intent[]) Arrays.copyOf(intentArr2, intentArr2.length)) {
+            xmlSerializer.startTag(null, "intent");
+            d(xmlSerializer, "action", intent.getAction());
+            if (intent.getComponent() != null) {
+                d(xmlSerializer, "targetPackage", intent.getComponent().getPackageName());
+                d(xmlSerializer, "targetClass", intent.getComponent().getClassName());
+            }
+            xmlSerializer.endTag(null, "intent");
+        }
+        for (String str3 : b2bVar.j) {
+            if (!TextUtils.isEmpty(str3)) {
+                xmlSerializer.startTag(null, "categories");
+                d(xmlSerializer, "name", str3);
+                xmlSerializer.endTag(null, "categories");
+            }
+        }
+        xmlSerializer.endTag(null, "target");
     }
 }

@@ -25,39 +25,39 @@ public final class p40 extends a {
     }
 
     @Override
-    public final void C() {
+    public final void D() {
         switch (this.L1) {
             case 1:
-                super.C();
-                ((gq3) this.M1).h.a(false, true);
+                super.D();
+                ((eq3) this.M1).h.a(false, true);
                 return;
             default:
-                super.C();
+                super.D();
                 return;
         }
     }
 
     @Override
-    public final boolean F() {
+    public final boolean G() {
         switch (this.L1) {
             case 1:
-                yo3 yo3Var = ((gq3) this.M1).K3;
-                if (yo3Var != null && yo3Var.c()) {
+                wo3 wo3Var = ((eq3) this.M1).K3;
+                if (wo3Var != null && wo3Var.c()) {
                     return true;
                 }
                 return false;
             default:
-                return super.F();
+                return super.G();
         }
     }
 
     @Override
-    public final void G(boolean z) {
+    public final void H(boolean z) {
         float f;
         switch (this.L1) {
             case 1:
-                yo3 yo3Var = ((gq3) this.M1).K3;
-                if (yo3Var != null && yo3Var.c() && getBackButton() != null) {
+                wo3 wo3Var = ((eq3) this.M1).K3;
+                if (wo3Var != null && wo3Var.c() && getBackButton() != null) {
                     ViewPropertyAnimator animate = getBackButton().animate();
                     if (z) {
                         f = 1.0f;
@@ -66,34 +66,34 @@ public final class p40 extends a {
                     }
                     animate.alpha(f).start();
                 }
-                super.G(z);
+                super.H(z);
                 return;
             default:
-                super.G(z);
+                super.H(z);
                 return;
         }
     }
 
     @Override
-    public final void I(String str) {
+    public final void J(String str) {
         switch (this.L1) {
             case 1:
-                ((gq3) this.M1).c0.b(true);
+                ((eq3) this.M1).c0.b(true);
                 setSearchFieldText("");
                 return;
             default:
-                super.I(str);
+                super.J(str);
                 return;
         }
     }
 
     @Override
-    public final void L(int i, boolean z) {
+    public final void M(int i, boolean z) {
         ImageView imageView;
         switch (this.L1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.M1;
-                super.L(i, z);
+                super.M(i, z);
                 if (!z) {
                     profileActivity.T5 = i;
                     profileActivity.t4();
@@ -108,33 +108,33 @@ public final class p40 extends a {
                 }
                 return;
             default:
-                super.L(i, z);
+                super.M(i, z);
                 return;
         }
     }
 
     @Override
-    public final boolean U(View view) {
+    public final boolean V(View view) {
         switch (this.L1) {
             case 1:
-                if (!super.U(view) && view != ((gq3) this.M1).q0) {
+                if (!super.V(view) && view != ((eq3) this.M1).q0) {
                     return false;
                 }
                 return true;
             default:
-                return super.U(view);
+                return super.V(view);
         }
     }
 
     @Override
-    public final void V(View[] viewArr, boolean[] zArr) {
+    public final void W(View[] viewArr, boolean[] zArr) {
         switch (this.L1) {
             case 1:
-                super.V(viewArr, zArr);
-                ((gq3) this.M1).h.a(true, true);
+                super.W(viewArr, zArr);
+                ((eq3) this.M1).h.a(true, true);
                 return;
             default:
-                super.V(viewArr, zArr);
+                super.W(viewArr, zArr);
                 return;
         }
     }
@@ -143,9 +143,9 @@ public final class p40 extends a {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.L1) {
             case 1:
-                gq3 gq3Var = (gq3) this.M1;
-                tp3 tp3Var = gq3Var.b0;
-                if (tp3Var != null && tp3Var.getAlpha() > 0.0f && gq3Var.b.f) {
+                eq3 eq3Var = (eq3) this.M1;
+                rp3 rp3Var = eq3Var.b0;
+                if (rp3Var != null && rp3Var.getAlpha() > 0.0f && eq3Var.b.f) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -173,33 +173,15 @@ public final class p40 extends a {
         switch (this.L1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.M1;
-                if6 if6Var = profileActivity.b0;
+                ff6 ff6Var = profileActivity.b0;
                 Rect rect = profileActivity.P2;
-                if6Var.getHitRect(rect);
+                ff6Var.getHitRect(rect);
                 if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     return false;
                 }
                 return super.onTouchEvent(motionEvent);
             default:
                 return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void s(boolean z) {
-        switch (this.L1) {
-            case 1:
-                gq3 gq3Var = (gq3) this.M1;
-                gq3Var.b0.r.getText().clear();
-                if (z && gq3Var.b0.r.isFocused()) {
-                    cn.x1(gq3Var.b0.r);
-                }
-                gq3Var.b0.r.clearFocus();
-                gq3Var.c0.b(false);
-                return;
-            default:
-                super.s(z);
-                return;
         }
     }
 
@@ -223,12 +205,12 @@ public final class p40 extends a {
                 return;
             case 3:
                 super.setAlpha(f);
-                ((wz8) obj).b.invalidate();
+                ((xy8) obj).b.invalidate();
                 return;
             case 4:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((z19) obj).b.invalidate();
+                    ((a19) obj).b.invalidate();
                     return;
                 }
                 return;
@@ -245,9 +227,9 @@ public final class p40 extends a {
     public final void setSearchFieldText(String str) {
         switch (this.L1) {
             case 1:
-                gq3 gq3Var = (gq3) this.M1;
-                gq3Var.b0.r.setText(str);
-                n7 n7Var = gq3Var.b0.r;
+                eq3 eq3Var = (eq3) this.M1;
+                eq3Var.b0.r.setText(str);
+                n7 n7Var = eq3Var.b0.r;
                 n7Var.setSelection(n7Var.length());
                 return;
             default:
@@ -262,20 +244,20 @@ public final class p40 extends a {
         switch (this.L1) {
             case 4:
                 super.setTag(obj);
-                z19 z19Var = (z19) this.M1;
-                p40 p40Var = z19Var.G1;
+                a19 a19Var = (a19) this.M1;
+                p40 p40Var = a19Var.G1;
                 if (p40Var != null && p40Var.getTag() != null) {
-                    if (or2.h(l8c.u0(l8c.b5, z19Var.K0)) > 0.699999988079071d) {
+                    if (mr2.h(d7c.u0(d7c.b5, a19Var.K0)) > 0.699999988079071d) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    cn.p3(z19Var, z);
+                    cn.p3(a19Var, z);
                     return;
                 }
-                e eVar = z19Var.k1;
+                e eVar = a19Var.k1;
                 if (eVar != null) {
-                    cn.p3(z19Var, eVar.isLightStatusBar());
+                    cn.p3(a19Var, eVar.isLightStatusBar());
                     return;
                 }
                 return;
@@ -290,7 +272,7 @@ public final class p40 extends a {
         View view;
         switch (this.L1) {
             case 1:
-                if (f != getTranslationY() && (view = ((gq3) this.M1).fragmentView) != null) {
+                if (f != getTranslationY() && (view = ((eq3) this.M1).fragmentView) != null) {
                     view.invalidate();
                 }
                 super.setTranslationY(f);
@@ -301,9 +283,27 @@ public final class p40 extends a {
         }
     }
 
-    public p40(f38 f38Var, Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
+    @Override
+    public final void t(boolean z) {
+        switch (this.L1) {
+            case 1:
+                eq3 eq3Var = (eq3) this.M1;
+                eq3Var.b0.r.getText().clear();
+                if (z && eq3Var.b0.r.isFocused()) {
+                    cn.x1(eq3Var.b0.r);
+                }
+                eq3Var.b0.r.clearFocus();
+                eq3Var.c0.b(false);
+                return;
+            default:
+                super.t(z);
+                return;
+        }
+    }
+
+    public p40(r28 r28Var, Context context, z6c z6cVar, byte b) {
+        super(context, z6cVar);
         this.L1 = b;
-        this.M1 = f38Var;
+        this.M1 = r28Var;
     }
 }

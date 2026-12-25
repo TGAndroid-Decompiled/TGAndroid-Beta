@@ -1,17 +1,19 @@
 package defpackage;
-public final class hmf implements y68 {
-    public static final hmf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class hmf {
+    public final ct7 a(et7 et7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = et7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        tjf.f(z);
+        return b(et7Var, byteBuffer);
     }
+
+    public abstract ct7 b(et7 et7Var, ByteBuffer byteBuffer);
 }

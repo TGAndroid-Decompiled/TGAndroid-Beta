@@ -1,24 +1,24 @@
 package defpackage;
 
 import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
-import java.util.ArrayList;
 public final class eje extends c4 {
-    public static final Parcelable.Creator<eje> CREATOR = new hie((byte) 2);
+    public static final Parcelable.Creator<eje> CREATOR = new yge((byte) 8);
     public final int a;
-    public final ArrayList b;
+    public final ParcelFileDescriptor b;
 
-    public eje(int i, ArrayList arrayList) {
+    public eje(int i, ParcelFileDescriptor parcelFileDescriptor) {
         this.a = i;
-        this.b = arrayList;
+        this.b = parcelFileDescriptor;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        umf.p(parcel, 3, this.b);
-        umf.s(parcel, r);
+        nlf.k(parcel, 3, this.b, i);
+        nlf.s(parcel, r);
     }
 }

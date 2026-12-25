@@ -1,16 +1,23 @@
 package defpackage;
-
-import android.text.TextPaint;
-import java.util.ArrayList;
-public final class mpd {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
-
-    public mpd(ArrayList arrayList) {
-        this.a = arrayList;
+public final class mpd extends lpd {
+    @Override
+    public final boolean b() {
+        if ((this.a.getSystemBarsAppearance() & 16) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    public static defpackage.mpd a(java.lang.String r38, defpackage.red r39, float r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mpd.a(java.lang.String, red, float):mpd");
+    @Override
+    public final boolean c() {
+        if ((this.a.getSystemBarsAppearance() & 8) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        this.a.setSystemBarsBehavior(2);
     }
 }

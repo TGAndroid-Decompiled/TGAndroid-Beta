@@ -1,29 +1,22 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ssd {
-    public static final int a = 0;
+import java.lang.ref.WeakReference;
+public final class ssd extends ksd {
+    public final WeakReference c;
 
-    static {
-        ssd.class.getClassLoader();
+    public ssd(usd usdVar) {
+        super((byte) 1);
+        this.c = new WeakReference(usdVar);
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
+    @Override
+    public final void U(nud nudVar) {
+        usd usdVar = (usd) this.c.get();
+        if (usdVar == null) {
             return;
         }
-        throw new BadParcelableException(dg9.m(dataAvail, "Parcel data not fully consumed, unread size: "));
+        qsd qsdVar = new qsd(this, usdVar, usdVar, nudVar);
+        vsd vsdVar = usdVar.a.e;
+        vsdVar.sendMessage(vsdVar.obtainMessage(1, qsdVar));
     }
 }

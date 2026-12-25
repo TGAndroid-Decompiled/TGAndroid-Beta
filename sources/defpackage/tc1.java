@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.view.View;
-public abstract class tc1 extends View {
-    public static final int a = 0;
+import java.io.Serializable;
+public final class tc1 implements Serializable {
+    public static final tc1 a = new Object();
 }

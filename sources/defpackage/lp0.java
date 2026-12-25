@@ -1,102 +1,100 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.util.Pair;
-public final class lp0 extends ReplacementSpan {
-    public final Drawable a;
-    public final Drawable b;
-    public boolean c;
-    public boolean d;
-    public final jp e;
-    public final TextPaint f;
-    public final int h;
+import android.graphics.RectF;
+import android.view.View;
+public final class lp0 extends View {
+    public final jp a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    public lp0(eg2 eg2Var, TextPaint textPaint, int i) {
-        this.f = textPaint;
+    public lp0(Context context) {
+        super(context);
+        this.b = 1.0f;
         jp jpVar = new jp(false, false, true);
-        this.e = jpVar;
-        jpVar.n(0.3f, 250L, m93.h);
-        jpVar.setCallback(eg2Var);
+        this.a = jpVar;
+        jpVar.n(0.3f, 250L, k93.h);
+        jpVar.setCallback(this);
         jpVar.w(cn.M(11.5f));
         jpVar.x(cn.o());
+        jpVar.u(-1);
         jpVar.t("", true, true);
         jpVar.b = 17;
-        Drawable mutate = eg2Var.getContext().getDrawable(2131231943).mutate();
-        this.a = mutate;
-        Drawable mutate2 = eg2Var.getContext().getDrawable(2131231944).mutate();
-        this.b = mutate2;
-        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-        this.h = i;
-        jpVar.t(i > 1 ? String.valueOf(i) : "", false, true);
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
     }
 
-    public static Pair a(eg2 eg2Var, TextPaint textPaint, int i) {
-        SpannableString spannableString = new SpannableString("d");
-        lp0 lp0Var = new lp0(eg2Var, textPaint, i);
-        spannableString.setSpan(lp0Var, 0, 1, 33);
-        return new Pair(spannableString, lp0Var);
-    }
-
-    public final int b() {
-        int i;
-        if (this.d) {
-            i = 8;
-        } else {
+    public final void a(int i, boolean z) {
+        if (!mq0.k()) {
             i = 0;
         }
-        return (int) (this.e.e() + cn.M(i + 16));
+        if (i > 0) {
+            setVisibility(0);
+        }
+        jp jpVar = this.a;
+        if (z) {
+            jpVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new f0(this, (byte) 17));
+                this.c.addListener(new g0(this, (byte) 24));
+                y50.p(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
+            }
+        }
+        this.d = i;
+        int length = jpVar.i.length();
+        jpVar.t("x" + i, z, true);
+        int length2 = jpVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
+        }
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        TextPaint textPaint = this.f;
-        int color = textPaint.getColor();
-        jp jpVar = this.e;
-        TextPaint textPaint2 = jpVar.a;
-        TextPaint textPaint3 = jpVar.a;
-        int color2 = textPaint2.getColor();
-        Drawable drawable = this.b;
-        Drawable drawable2 = this.a;
-        if (color != color2) {
-            jpVar.u(textPaint.getColor());
-            int color3 = textPaint3.getColor();
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
-            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
-        }
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
         canvas.save();
-        if (this.d && !this.c) {
-            i6 = cn.M(8.0f);
-        } else {
-            i6 = 0;
-        }
-        canvas.translate(f + i6, -cn.M(0.2f));
-        if (this.h == 1) {
-            canvas.translate(cn.M(1.5f), 0.0f);
-            drawable2.draw(canvas);
-        } else {
-            drawable.draw(canvas);
-        }
-        canvas.translate(cn.M(16.0f), 0.0f);
+        canvas.translate(cn.M(3.0f), cn.M(3.0f));
         Rect rect = cn.Q;
-        rect.set(0, 0, (int) jpVar.c(), (int) jpVar.e);
+        int M = cn.M(8.0f);
+        jp jpVar = this.a;
+        rect.set(0, 0, M + ((int) jpVar.c()), cn.M(20.0f));
+        RectF rectF = cn.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
+        }
+        canvas.drawRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), cn.M(19.0f));
         jpVar.setBounds(rect);
         jpVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
+        }
         canvas.restore();
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + cn.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(26.0f), 1073741824));
     }
 }

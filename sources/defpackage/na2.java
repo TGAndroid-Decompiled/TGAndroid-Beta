@@ -1,182 +1,70 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.view.View;
-public final class na2 extends View {
-    public final byte a;
+import android.view.ActionMode;
+import android.view.Menu;
+import java.util.ArrayList;
+public final class na2 extends ay8 {
+    public final int J;
+    public final ra2 K;
 
-    public na2(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public na2(ra2 ra2Var, Context context, int i, z6c z6cVar, int i2) {
+        super(context, i, null, z6cVar);
+        this.K = ra2Var;
+        this.J = i2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void h(g10 g10Var, ActionMode actionMode) {
+        ta2 ta2Var = (ta2) this.K.e;
+        if (!ta2Var.M && this.J == 11 && g10Var.isFocused() && g10Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                wx1.L6(menu, ((wx1) ta2Var.d.n1).h, false, true, true, true);
+            }
+        }
+    }
+
+    @Override
+    public final void j(boolean z) {
+        k93 k93Var = ta2.H1;
+        ((ta2) this.K.e).p0(this, z);
+    }
+
+    @Override
+    public final void k(ay8 ay8Var) {
+        k93 k93Var = ta2.H1;
+        ((ta2) this.K.e).q0(ay8Var);
+    }
+
+    @Override
+    public final void l(g10 g10Var) {
+        ((ta2) this.K.e).d.A0(g10Var, true);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        ta2 ta2Var = (ta2) this.K.e;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        g10 g10Var = this.d;
+        g10Var.getText().replace(g10Var.getSelectionStart(), g10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
         int i = 0;
-        float f = 0.0f;
-        switch (this.a) {
-            case 14:
-                if (!xo6.a0) {
-                    f = cn.M(20.0f);
-                }
-                float f2 = f;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (xo6.a0) {
-                    i = cn.M(20.0f);
-                }
-                canvas.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
-                return;
-            case 15:
-                if (!xo6.a0) {
-                    f = cn.M(20.0f);
-                }
-                float f3 = f;
-                float measuredHeight2 = getMeasuredHeight() - 1;
-                int measuredWidth2 = getMeasuredWidth();
-                if (xo6.a0) {
-                    i = cn.M(20.0f);
-                }
-                canvas.drawLine(f3, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, l8c.h0);
-                return;
-            case 16:
-                if (!xo6.a0) {
-                    f = cn.M(20.0f);
-                }
-                float f4 = f;
-                float measuredHeight3 = getMeasuredHeight() - 1;
-                int measuredWidth3 = getMeasuredWidth();
-                if (xo6.a0) {
-                    i = cn.M(20.0f);
-                }
-                canvas.drawLine(f4, measuredHeight3, measuredWidth3 - i, getMeasuredHeight() - 1, l8c.h0);
-                return;
-            case 17:
-                if (!xo6.a0) {
-                    f = cn.M(20.0f);
-                }
-                float f5 = f;
-                float measuredHeight4 = getMeasuredHeight() - 1;
-                int measuredWidth4 = getMeasuredWidth();
-                if (xo6.a0) {
-                    i = cn.M(20.0f);
-                }
-                canvas.drawLine(f5, measuredHeight4, measuredWidth4 - i, getMeasuredHeight() - 1, l8c.h0);
-                return;
-            case 27:
-                super.onDraw(canvas);
-                canvas.drawLine(0.0f, cn.M(14.0f), 2.0f, getMeasuredHeight() - cn.M(14.0f), l8c.h0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+        while (!arrayList.isEmpty() && i < ta2Var.b0) {
+            for (int length = ta2Var.c0.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = ta2Var.c0;
+                charSequenceArr[length] = charSequenceArr[length - 1];
+            }
+            ta2Var.c0[i] = (CharSequence) arrayList.remove(0);
+            ta2Var.e0++;
+            i++;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        float f;
-        float f2 = 8.0f;
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(6.0f), 1073741824));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (cn.q.y * 0.4f), 1073741824));
-                return;
-            case 3:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(300.0f), 1073741824));
-                return;
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(60.0f), 1073741824));
-                return;
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), 1073741824));
-                return;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(4.0f), 1073741824));
-                return;
-            case 7:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(81.0f), 1073741824));
-                return;
-            case 8:
-                Point point = cn.q;
-                int i3 = point.x;
-                int i4 = point.y;
-                if (i3 < i4) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                float f3 = i4;
-                if (z) {
-                    f = 0.56f;
-                } else {
-                    f = 0.3f;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f3 * f), 1073741824));
-                return;
-            case 9:
-                if (yl5.t5) {
-                    f2 = 0.0f;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(f2), 1073741824));
-                return;
-            case 10:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(5.0f), 1073741824));
-                return;
-            case 11:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), 1073741824));
-                return;
-            case 12:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), 1073741824));
-                return;
-            case 13:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(8.0f), 1073741824));
-                return;
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 27:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 18:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(12.0f), 1073741824));
-                return;
-            case 19:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(36.0f));
-                return;
-            case 20:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(68.0f), 1073741824));
-                return;
-            case 21:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(7.33f), 1073741824));
-                return;
-            case 22:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), 1073741824));
-                return;
-            case 23:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), 1073741824));
-                return;
-            case 24:
-                super.onMeasure(i, i2);
-                setPivotX(getMeasuredWidth() / 2);
-                setPivotY(getMeasuredHeight());
-                return;
-            case 25:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), 1073741824));
-                return;
-            case 26:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(32.0f), 1073741824));
-                return;
-            case 28:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(4.0f), 1073741824));
-                return;
-        }
+        k93 k93Var = ta2.H1;
+        ta2Var.C0();
+        ta2Var.z0 = (ta2Var.I0 + i) - 1;
+        ta2Var.O.setItemAnimator(ta2Var.P);
+        ta2Var.N.f();
+        return true;
     }
 }

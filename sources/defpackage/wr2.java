@@ -1,46 +1,31 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class wr2 extends iy5 {
-    public final String b;
-    public final String c;
-    public final String d;
+import android.content.res.Resources;
+import android.graphics.drawable.AdaptiveIconDrawable;
+import android.os.Build;
+import android.os.SystemClock;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class wr2 {
+    public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
 
-    public wr2(String str, String str2, String str3) {
-        super("COMM");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+    public static defpackage.la7 a(com.google.firebase.messaging.FirebaseMessagingService r18, defpackage.jo4 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wr2.a(com.google.firebase.messaging.FirebaseMessagingService, jo4):la7");
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && wr2.class == obj.getClass()) {
-                wr2 wr2Var = (wr2) obj;
-                if (this.c.equals(wr2Var.c) && this.b.equals(wr2Var.b) && Objects.equals(this.d, wr2Var.d)) {
-                    return true;
-                }
-                return false;
+    public static boolean b(Resources resources, int i) {
+        if (Build.VERSION.SDK_INT != 26) {
+            return true;
+        }
+        try {
+            if (!(resources.getDrawable(i, null) instanceof AdaptiveIconDrawable)) {
+                return true;
             }
+            Log.e("FirebaseMessaging", "Adaptive icons cannot be used in notifications. Ignoring icon id: " + i);
+            return false;
+        } catch (Resources.NotFoundException unused) {
+            Log.e("FirebaseMessaging", "Couldn't find resource " + i + ", treating it as an invalid icon");
             return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int k = ax2.k(ax2.k(527, 31, this.b), 31, this.c);
-        String str = this.d;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return k + i;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }
 }

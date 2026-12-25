@@ -3,13 +3,13 @@ package defpackage;
 import android.graphics.Paint;
 import android.view.View;
 public final class to extends Paint {
-    public final h8c a;
+    public final z6c a;
     public final gn b;
 
-    public to(View view, h8c h8cVar) {
+    public to(View view, z6c z6cVar) {
         super(3);
-        m93 m93Var = m93.h;
-        this.a = h8cVar;
-        this.b = new gn(view, 320L, m93Var);
+        k93 k93Var = k93.h;
+        this.a = z6cVar;
+        this.b = new gn(view, 320L, k93Var);
     }
 }

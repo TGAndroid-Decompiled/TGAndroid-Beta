@@ -1,24 +1,29 @@
 package defpackage;
-public final class mu6 implements Runnable {
-    public final byte a;
-    public final lq3 b;
 
-    public mu6(lq3 lq3Var, byte b) {
-        this.a = b;
-        this.b = lq3Var;
+import android.view.View;
+public final class mu6 implements View.OnClickListener {
+    public final byte a = 0;
+    public final pu6 b;
+
+    public mu6(pu6 pu6Var) {
+        this.b = pu6Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        lq3 lq3Var = this.b;
+        pu6 pu6Var = this.b;
         switch (b) {
             case 0:
-                cn.g3(new mu6(lq3Var, (byte) 1));
+                pu6Var.a();
                 return;
             default:
-                lq3Var.a("CANCELLED");
+                pu6Var.a();
                 return;
         }
+    }
+
+    public mu6(pu6 pu6Var, ci3 ci3Var) {
+        this.b = pu6Var;
     }
 }

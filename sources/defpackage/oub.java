@@ -1,30 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class oub extends lx7 {
-    private final Path R;
-    public final svb S;
+import org.telegram.ui.LaunchActivity;
+public final class oub extends pub {
+    public final bn3 g;
+    public final float h;
 
-    public oub(svb svbVar, Activity activity, cb3 cb3Var, to0 to0Var) {
-        super(activity, cb3Var, to0Var);
-        this.S = svbVar;
-        this.R = new Path();
+    public oub(bn3 bn3Var, float f) {
+        this.g = bn3Var;
+        this.h = f;
     }
 
     @Override
-    public final void a(xo0 xo0Var, Canvas canvas, RectF rectF, float f) {
-        if (!canvas.isHardwareAccelerated()) {
-            return;
+    public final void a(Canvas canvas, float f) {
+        float pow = (float) Math.pow(f, 16.0d);
+        bn3 bn3Var = this.g;
+        float f2 = this.h;
+        bn3Var.c(canvas, f2, f2, pow);
+    }
+
+    @Override
+    public final void e() {
+        bn3 bn3Var = this.g;
+        bn3Var.post(new an3(bn3Var, (byte) 1));
+    }
+
+    @Override
+    public final void f(boolean z) {
+        bn3 bn3Var = this.g;
+        bn3Var.x = true;
+        bn3Var.invalidate();
+        if (z) {
+            int[] iArr = new int[2];
+            bn3Var.getLocationInWindow(iArr);
+            LaunchActivity.b0((bn3Var.getWidth() / 2.0f) + iArr[0], (bn3Var.getHeight() / 2.0f) + iArr[1], 1.0f);
         }
-        canvas.save();
-        this.R.rewind();
-        this.R.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.R);
-        canvas.translate(0.0f, 0.0f);
-        xo0Var.b(canvas, true);
-        canvas.restore();
     }
 }

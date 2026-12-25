@@ -1,64 +1,109 @@
 package defpackage;
-public final class qr9 implements yua {
-    public static final int g;
-    public static final kq9 h;
-    public final ncc a;
-    public final qr4 b;
-    public final tt c;
-    public final sr9 d;
-    public final vua e;
-    public final wx7 f;
 
-    static {
-        int i = xy3.d;
-        g = (int) xy3.d(i8f.c(24, bz3.HOURS), bz3.SECONDS);
-        h = new kq9("com/google/firebase/sessions//");
-    }
+import android.content.Context;
+import android.opengl.GLES20;
+import java.io.IOException;
+import java.util.ArrayDeque;
+public final class qr9 extends aj0 {
+    public final bh0 h;
+    public final gbc[] i;
+    public int j;
 
-    public qr9(ncc nccVar, qr4 qr4Var, tt ttVar, sr9 sr9Var, vua vuaVar) {
-        nccVar.getClass();
-        qr4Var.getClass();
-        ttVar.getClass();
-        sr9Var.getClass();
-        vuaVar.getClass();
-        this.a = nccVar;
-        this.b = qr4Var;
-        this.c = ttVar;
-        this.d = sr9Var;
-        this.e = vuaVar;
-        this.f = new wx7();
-    }
-
-    public static String e(String str) {
-        kq9 kq9Var = h;
-        kq9Var.getClass();
-        String replaceAll = kq9Var.a.matcher(str).replaceAll("");
-        replaceAll.getClass();
-        return replaceAll;
-    }
-
-    @Override
-    public final java.lang.Object a(defpackage.x13 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qr9.a(x13):java.lang.Object");
-    }
-
-    @Override
-    public final Boolean b() {
-        return this.e.a().a;
-    }
-
-    @Override
-    public final xy3 c() {
-        Integer num = this.e.a().c;
-        if (num != null) {
-            int i = xy3.d;
-            return new xy3(i8f.c(num.intValue(), bz3.SECONDS));
+    public qr9(Context context, boolean z) {
+        super(2, z);
+        try {
+            bh0 bh0Var = new bh0(context, 2131624343, 2131624038);
+            this.h = bh0Var;
+            float[] g = i1e.g();
+            bh0Var.h("uTexTransformationMatrix", g);
+            bh0Var.h("uTransformationMatrix", g);
+            bh0Var.h("uRgbMatrix", g);
+            bh0Var.f("aFramePosition", i1e.r());
+            this.i = new gbc[2];
+        } catch (IOException | u95 e) {
+            throw jzc.a(e, -9223372036854775807L);
         }
-        return null;
     }
 
     @Override
-    public final Double d() {
-        return this.e.a().b;
+    public final void c(l95 l95Var, s95 s95Var, long j) {
+        boolean z;
+        s95 s95Var2;
+        if (this.j < 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tjf.q(z);
+        super.c(l95Var, s95Var, j);
+        int i = this.j;
+        this.j = i + 1;
+        ArrayDeque arrayDeque = this.a.b;
+        if (arrayDeque.isEmpty()) {
+            s95Var2 = null;
+        } else {
+            s95Var2 = (s95) arrayDeque.getLast();
+        }
+        s95Var2.getClass();
+        this.i[i] = new gbc(s95Var2, j);
+    }
+
+    @Override
+    public final void flush() {
+        this.j = 0;
+        super.flush();
+    }
+
+    @Override
+    public final void h(int i, long j) {
+        bh0 bh0Var = this.h;
+        try {
+            GLES20.glUseProgram(bh0Var.a);
+            i1e.d();
+            bh0Var.j(i, 0, "uTexSampler");
+            bh0Var.b();
+            GLES20.glDrawArrays(5, 0, 4);
+        } catch (u95 e) {
+            throw jzc.a(e, -9223372036854775807L);
+        }
+    }
+
+    public final void j(long j) {
+        int i = this.j;
+        if (i >= 2) {
+            gbc[] gbcVarArr = this.i;
+            gbc gbcVar = gbcVarArr[1];
+            if (j >= gbcVar.b) {
+                gbc gbcVar2 = gbcVarArr[0];
+                gbcVarArr[0] = gbcVar;
+                this.j = i - 1;
+                super.d(gbcVar2.a);
+            }
+        }
+    }
+
+    public final void k() {
+        for (int i = 0; i < this.j; i++) {
+            super.d(this.i[i].a);
+        }
+        this.j = 0;
+    }
+
+    @Override
+    public final void release() {
+        try {
+            this.a.b();
+            try {
+                this.h.c();
+            } catch (u95 e) {
+                throw new jzc(e);
+            }
+        } catch (u95 e2) {
+            throw new jzc(e2);
+        }
+    }
+
+    @Override
+    public final void d(s95 s95Var) {
     }
 }

@@ -1,12 +1,13 @@
 package defpackage;
 
 import android.app.Activity;
-import android.os.Bundle;
-public final class ig6 extends s94 {
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        int i = jt9.b;
-        ht9.b(activity);
-    }
+import android.content.Intent;
+public interface ig6 {
+    void a(String str, eg6 eg6Var);
+
+    eg6 b(Class cls, String str);
+
+    Activity e();
+
+    void startActivityForResult(Intent intent, int i);
 }

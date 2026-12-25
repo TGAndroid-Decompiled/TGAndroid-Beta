@@ -1,53 +1,34 @@
 package defpackage;
-public final class cfb implements dyc {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final dyc c;
-    public final kyc d;
 
-    public cfb(kyc kycVar, boolean[] zArr, dyc dycVar) {
-        this.d = kycVar;
-        this.b = zArr;
-        this.c = dycVar;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class cfb implements Runnable {
+    public final byte a;
+    public final ProfileActivity b;
+
+    public cfb(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        String str = "failed";
-        kyc kycVar = this.d;
-        dyc dycVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                if (kycVar != null) {
-                    kycVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (bool.booleanValue()) {
-                    str = "paid";
-                }
-                dycVar.a(str, l);
-                return;
-            default:
-                zArr[0] = true;
-                if (bool.booleanValue()) {
-                    str = "paid";
-                }
-                dycVar.a(str, l);
-                if (kycVar != null) {
-                    kycVar.a(Boolean.TRUE);
+                g69 g69Var = profileActivity.R;
+                if (g69Var != null) {
+                    g69Var.l1(14);
+                    profileActivity.H3(false);
                     return;
                 }
                 return;
+            default:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.getClass();
+                profileActivity.presentFragment(new yh1(null));
+                return;
         }
-    }
-
-    public cfb(boolean[] zArr, dyc dycVar, kyc kycVar) {
-        this.b = zArr;
-        this.c = dycVar;
-        this.d = kycVar;
     }
 }

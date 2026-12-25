@@ -1,83 +1,183 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_channels_getParticipants;
-public final class mka implements f38 {
-    public final int a;
-    public final TLRPC.Chat b;
-    public TLRPC.ChannelParticipantsFilter c;
-    public boolean f;
-    public boolean h;
-    public boolean r;
-    public boolean s;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public int n = -1;
+public final class mka extends ViewGroup {
+    public final byte a = 0;
+    public AnimatorSet b;
+    public boolean c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ScrollView n;
 
-    public mka(int i, long j, TLRPC.ChannelParticipantsFilter channelParticipantsFilter) {
-        this.a = i;
-        this.b = pq7.v1(i).N0(Long.valueOf(j));
-        TLRPC.ChatFull O0 = pq7.v1(i).O0(j);
-        this.c = channelParticipantsFilter;
-        if (O0 == null) {
-            if (!this.s) {
-                this.s = true;
-                j38.f(i).b(this, j38.V);
-            }
-            pq7.v1(i).i3(0, j, false);
-        }
+    public mka(nka nkaVar, Context context) {
+        super(context);
+        this.n = nkaVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 
     public final void a() {
-        if (!this.s) {
-            return;
+        vsb vsbVar = (vsb) this.n;
+        vsbVar.L = true;
+        ArrayList arrayList = vsbVar.e;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        ArrayList arrayList3 = this.h;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
+        arrayList.clear();
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((hp5) arrayList2.get(i)).setOnClickListener(null);
         }
-        this.s = false;
-        int i = this.a;
-        j38.f(i).n(this, j38.V);
-        if (this.n >= 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
-            this.n = -1;
+        c();
+        this.c = false;
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.b = animatorSet;
+        animatorSet.addListener(new usb(this, arrayList2, (byte) 1));
+        ArrayList arrayList4 = this.f;
+        arrayList4.clear();
+        ArrayList arrayList5 = this.d;
+        arrayList5.clear();
+        this.e.clear();
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            hp5 hp5Var = (hp5) arrayList2.get(i2);
+            arrayList5.add(hp5Var);
+            arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.SCALE_X, 1.0f, 0.01f));
+            arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.SCALE_Y, 1.0f, 0.01f));
+            arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.ALPHA, 1.0f, 0.0f));
         }
-        this.f = false;
+        requestLayout();
     }
 
-    public final void b() {
-        int size;
-        if (!this.f && !this.h) {
-            TLRPC.ChannelParticipantsFilter channelParticipantsFilter = this.c;
-            if (!(channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) || !TextUtils.isEmpty(channelParticipantsFilter.q)) {
-                this.f = true;
-                TLRPC.Chat chat = this.b;
-                if (hh2.T(chat)) {
-                    TLMethod_channels_getParticipants tLMethod_channels_getParticipants = new TLMethod_channels_getParticipants();
-                    tLMethod_channels_getParticipants.channel = pq7.j1(chat);
-                    tLMethod_channels_getParticipants.filter = this.c;
-                    tLMethod_channels_getParticipants.limit = 30;
-                    if (this.r) {
-                        size = 0;
-                    } else {
-                        size = this.d.size();
-                    }
-                    tLMethod_channels_getParticipants.offset = size;
-                    ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod_channels_getParticipants, new oc((byte) 0), new mz8(this, (byte) 19));
-                }
+    public final void b(boolean z) {
+        nka nkaVar = (nka) this.n;
+        nkaVar.L = true;
+        ArrayList arrayList = nkaVar.e;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        ArrayList arrayList3 = this.h;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
+        arrayList.clear();
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((hp5) arrayList2.get(i)).setOnClickListener(null);
+        }
+        c();
+        if (z) {
+            this.c = false;
+            AnimatorSet animatorSet = new AnimatorSet();
+            this.b = animatorSet;
+            animatorSet.addListener(new lka(this, arrayList2, (byte) 1));
+            ArrayList arrayList4 = this.f;
+            arrayList4.clear();
+            ArrayList arrayList5 = this.d;
+            arrayList5.clear();
+            this.e.clear();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hp5 hp5Var = (hp5) arrayList2.get(i2);
+                arrayList5.add(hp5Var);
+                arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.SCALE_X, 1.0f, 0.01f));
+                arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.SCALE_Y, 1.0f, 0.01f));
+                arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.ALPHA, 1.0f, 0.0f));
             }
+        } else {
+            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                removeView((View) arrayList2.get(i3));
+            }
+            arrayList3.clear();
+            this.b = null;
+            this.c = false;
+            nkaVar.b.setAllowDrawCursor(true);
+        }
+        requestLayout();
+    }
+
+    public final void c() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        ArrayList arrayList2 = this.e;
+        int i = 0;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = this.b;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((View) arrayList.get(i2)).setScaleX(1.0f);
+                    ((View) arrayList.get(i2)).setScaleY(1.0f);
+                    ((View) arrayList.get(i2)).setAlpha(1.0f);
+                }
+                while (i < arrayList2.size()) {
+                    ((View) arrayList2.get(i)).setScaleX(0.0f);
+                    ((View) arrayList2.get(i)).setScaleY(0.0f);
+                    ((View) arrayList2.get(i)).setAlpha(0.0f);
+                    i++;
+                }
+                arrayList.clear();
+                arrayList2.clear();
+                return;
+            default:
+                AnimatorSet animatorSet2 = this.b;
+                if (animatorSet2 != null) {
+                    animatorSet2.cancel();
+                }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    ((View) arrayList.get(i3)).setScaleX(1.0f);
+                    ((View) arrayList.get(i3)).setScaleY(1.0f);
+                    ((View) arrayList.get(i3)).setAlpha(1.0f);
+                }
+                while (i < arrayList2.size()) {
+                    ((View) arrayList2.get(i)).setScaleX(0.0f);
+                    ((View) arrayList2.get(i)).setScaleY(0.0f);
+                    ((View) arrayList2.get(i)).setAlpha(0.0f);
+                    i++;
+                }
+                arrayList.clear();
+                arrayList2.clear();
+                return;
         }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == j38.V) {
-            long j = ((TLRPC.ChatFull) objArr[0]).id;
-            TLRPC.Chat chat = this.b;
-            if (j == chat.id && !hh2.T(chat) && this.f) {
-                this.f = false;
-                b();
-            }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int childCount = getChildCount();
+                for (int i5 = 0; i5 < childCount; i5++) {
+                    View childAt = getChildAt(i5);
+                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+                }
+                return;
+            default:
+                int childCount2 = getChildCount();
+                for (int i6 = 0; i6 < childCount2; i6++) {
+                    View childAt2 = getChildAt(i6);
+                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
+                }
+                return;
         }
+    }
+
+    @Override
+    public final void onMeasure(int r30, int r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mka.onMeasure(int, int):void");
+    }
+
+    public mka(vsb vsbVar, Context context) {
+        super(context);
+        this.n = vsbVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 }

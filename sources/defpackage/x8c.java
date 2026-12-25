@@ -2,52 +2,49 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-public final class x8c extends View {
-    public static final int c = 0;
-    public final Paint a;
-    public int[] b;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class x8c extends FrameLayout {
+    public final byte a;
+    public final RectF b;
+    public final oqa c;
+    public final y9c d;
 
-    public x8c(Context context) {
+    public x8c(y9c y9cVar, Context context, byte b) {
         super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = cn.M(5.0f);
-        float M2 = cn.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
-            d += 1.0471975511965976d;
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = y9cVar;
+                super(context);
+                this.b = new RectF();
+                this.c = new oqa(y9cVar.a);
+                return;
+            default:
+                this.d = y9cVar;
+                this.b = new RectF();
+                this.c = new oqa(y9cVar.a);
+                return;
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(xo6.M0(2131751938, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(62.0f), 1073741824));
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        oqa oqaVar = this.c;
+        y9c y9cVar = this.d;
+        RectF rectF = this.b;
+        switch (b) {
+            case 0:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                d7c.H1(y9cVar.I0, y9cVar.C0, oqaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, oqaVar.b(1.0f, 1));
+                return;
+            default:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                d7c.H1(y9cVar.J0, y9cVar.C0, oqaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, oqaVar.b(1.0f, 1));
+                return;
+        }
     }
 }

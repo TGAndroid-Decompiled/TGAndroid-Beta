@@ -1,32 +1,26 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-public final class ju0 implements Runnable {
-    public final byte a;
-    public final nu0 b;
-    public final AnimatorSet c;
+import org.telegram.ui.ActionBar.e;
+public final class ju0 {
+    public final mu0 a;
 
-    public ju0(nu0 nu0Var, AnimatorSet animatorSet, byte b) {
-        this.a = b;
-        this.b = nu0Var;
-        this.c = animatorSet;
+    public ju0(mu0 mu0Var) {
+        this.a = mu0Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        AnimatorSet animatorSet = this.c;
-        nu0 nu0Var = this.b;
-        switch (b) {
-            case 0:
-                nu0Var.c.postOnAnimation(new ju0(nu0Var, animatorSet, (byte) 1));
-                return;
-            default:
-                if (nu0Var.y == animatorSet) {
-                    animatorSet.start();
-                    return;
-                }
-                return;
+    public final void a() {
+        ia5 ia5Var;
+        mu0 mu0Var = this.a;
+        hu0 hu0Var = mu0Var.n;
+        ia5Var = ((e) mu0Var).glassEngine;
+        ia5Var.g();
+        xfa xfaVar = mu0Var.c;
+        if (xfaVar != null) {
+            xfaVar.invalidate();
+        }
+        if (mu0Var.s == null) {
+            cn.r(hu0Var);
+            cn.h3(hu0Var, 300L);
         }
     }
 }

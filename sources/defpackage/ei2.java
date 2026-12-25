@@ -1,33 +1,66 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
 import android.widget.FrameLayout;
-public final class ei2 implements g09 {
-    public final byte a;
-    public final ViewGroup b;
+public abstract class ei2 extends FrameLayout {
+    public n4d a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public ei2(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        float f;
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        float f2 = this.d;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new av1(this, (byte) 12));
+        this.e.setInterpolator(k93.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new a8((byte) 18, this, z));
+        this.e.start();
+    }
+
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
     @Override
-    public final void a(float f, float f2) {
-        byte b = this.a;
-        ViewGroup viewGroup = this.b;
-        switch (b) {
-            case 0:
-                fi2 fi2Var = (fi2) viewGroup;
-                FrameLayout frameLayout = fi2Var.c;
-                if (frameLayout != null) {
-                    frameLayout.setAlpha(1.0f - f2);
-                }
-                fi2Var.f = f2;
-                fi2Var.b();
-                return;
-            default:
-                ((e5b) viewGroup).invalidate();
-                return;
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        n4d n4dVar = this.a;
+        if (n4dVar != null) {
+            n4dVar.setPivotX(n4dVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(cn.V1(0.8f, 1.0f, f));
+            this.a.setScaleY(cn.V1(0.8f, 1.0f, f));
         }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(n4d n4dVar) {
+        this.a = n4dVar;
+        addView(n4dVar, eff.c(-1.0f, -1));
     }
 }

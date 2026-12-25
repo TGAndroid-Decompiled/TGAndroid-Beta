@@ -1,28 +1,12 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class flc {
-    public TLRPC.TL_forumTopic a;
-    public pba b;
-    public final jlc c;
+    public final boolean a;
+    public final String b;
+    public final klc c;
+    public final short d;
+    public final byte[] e;
 
-    public flc(jlc jlcVar) {
-        this.c = jlcVar;
-    }
-
-    public final long a() {
-        pba pbaVar = this.b;
-        if (pbaVar != null) {
-            return pbaVar.a;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = jlc.u0;
-        if (this.c.c) {
-            return km3.n(tL_forumTopic.from_id);
-        }
-        return tL_forumTopic.id;
+    public flc(boolean r5, java.lang.String r6, int r7, byte[] r8, int r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.flc.<init>(boolean, java.lang.String, int, byte[], int, int, byte[]):void");
     }
 }

@@ -1,17 +1,16 @@
 package defpackage;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.os.Build;
 public abstract class mud {
-    public static final ExecutorService a;
+    public static final int a;
 
     static {
-        k68 k68Var = new k68();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), k68Var);
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
     }
 }

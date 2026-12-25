@@ -1,10 +1,24 @@
 package defpackage;
-public final class mzb {
-    public final z4c a;
-    public final z4c b;
 
-    public mzb(z4c z4cVar, z4c z4cVar2) {
-        this.a = z4cVar;
-        this.b = z4cVar2;
+import org.telegram.messenger.a;
+public final class mzb implements p58, r58 {
+    public final ozb a;
+
+    @Override
+    public final String c(int i) {
+        return this.a.n[i];
+    }
+
+    @Override
+    public final void g(t58 t58Var, int i) {
+        ozb ozbVar = this.a;
+        ozbVar.b();
+        xwa.n1 = i;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", xwa.n1).apply();
+        ozbVar.invalidate();
+        try {
+            t58Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
     }
 }

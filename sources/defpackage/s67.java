@@ -1,401 +1,402 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.content.Context;
+import android.media.metrics.LogSessionId;
+import android.media.metrics.MediaMetricsManager;
+import android.media.metrics.NetworkEvent;
+import android.media.metrics.PlaybackErrorEvent;
+import android.media.metrics.PlaybackMetrics;
+import android.media.metrics.PlaybackSession;
+import android.media.metrics.PlaybackStateEvent;
+import android.media.metrics.TrackChangeEvent;
+import android.os.SystemClock;
+import android.util.Pair;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-public final class s67 {
-    public static final s67 g = new f67().a();
-    public static final String h = "0";
-    public static final String i = "1";
-    public static final String j = "2";
-    public static final String k = "3";
-    public static final String l = "4";
-    public static final String m = "5";
-    public final String a;
-    public final n67 b;
-    public final m67 c;
-    public final a77 d;
-    public final i67 e;
-    public final o67 f;
+import java.util.concurrent.Executor;
+public final class s67 implements ql {
+    public hd4 I;
+    public lr J;
+    public lr K;
+    public lr L;
+    public gx4 M;
+    public gx4 N;
+    public gx4 O;
+    public boolean P;
+    public byte Q;
+    public boolean R;
+    public int S;
+    public int T;
+    public int U;
+    public boolean V;
+    public final Context a;
+    public final hi3 c;
+    public final PlaybackSession d;
+    public String s;
+    public PlaybackMetrics.Builder w;
+    public byte x;
+    public final Executor b = lg0.a();
+    public final kbc f = new kbc();
+    public final ibc h = new ibc();
+    public final HashMap r = new HashMap();
+    public final HashMap n = new HashMap();
+    public final long e = SystemClock.elapsedRealtime();
+    public byte y = 0;
+    public byte H = 0;
 
-    public s67(String str, i67 i67Var, n67 n67Var, m67 m67Var, a77 a77Var, o67 o67Var) {
-        this.a = str;
-        this.b = n67Var;
-        this.c = m67Var;
-        this.d = a77Var;
-        this.e = i67Var;
-        this.f = o67Var;
+    public s67(Context context, PlaybackSession playbackSession) {
+        this.a = context.getApplicationContext();
+        this.d = playbackSession;
+        hi3 hi3Var = new hi3();
+        this.c = hi3Var;
+        hi3Var.d = this;
     }
 
-    public static s67 a(int i2, Bundle bundle) {
-        m67 m67Var;
-        a77 b;
-        boolean z;
-        i67 i67Var;
-        o67 o67Var;
-        Map b2;
-        byte[] bArr;
-        k67 k67Var;
-        e67 e67Var;
-        zq9 g2;
-        zq9 b3;
-        n67 n67Var;
-        String string = bundle.getString(h, "");
-        string.getClass();
-        Bundle bundle2 = bundle.getBundle(i);
-        if (bundle2 == null) {
-            m67Var = m67.f;
-        } else {
-            l67 l67Var = new l67();
-            String str = m67.g;
-            m67 m67Var2 = m67.f;
-            l67Var.a = bundle2.getLong(str, m67Var2.a);
-            l67Var.b = bundle2.getLong(m67.h, m67Var2.b);
-            l67Var.c = bundle2.getLong(m67.i, m67Var2.c);
-            l67Var.d = bundle2.getFloat(m67.j, m67Var2.d);
-            l67Var.e = bundle2.getFloat(m67.k, m67Var2.e);
-            m67Var = new m67(l67Var);
+    public static s67 c(Context context) {
+        MediaMetricsManager g = to6.g(context.getSystemService("media_metrics"));
+        if (g == null) {
+            return null;
         }
-        m67 m67Var3 = m67Var;
-        Bundle bundle3 = bundle.getBundle(j);
-        if (bundle3 == null) {
-            b = a77.M;
-        } else {
-            b = a77.b(i2, bundle3);
-        }
-        a77 a77Var = b;
-        Bundle bundle4 = bundle.getBundle(k);
-        if (bundle4 == null) {
-            i67Var = i67.r;
-        } else {
-            g67 g67Var = new g67();
-            String str2 = h67.j;
-            h67 h67Var = h67.i;
-            long j2 = h67Var.a;
-            long j3 = h67Var.d;
-            long j4 = h67Var.b;
-            long X = ayc.X(bundle4.getLong(str2, j2));
-            boolean z2 = true;
-            if (X >= 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            alf.f(z);
-            g67Var.a = X;
-            g67Var.a(ayc.X(bundle4.getLong(h67.k, h67Var.c)));
-            g67Var.c = bundle4.getBoolean(h67.l, h67Var.e);
-            g67Var.d = bundle4.getBoolean(h67.m, h67Var.f);
-            g67Var.e = bundle4.getBoolean(h67.n, h67Var.g);
-            g67Var.f = bundle4.getBoolean(h67.q, h67Var.h);
-            long j5 = bundle4.getLong(h67.o, j4);
-            if (j5 != j4) {
-                if (j5 < 0) {
-                    z2 = false;
-                }
-                alf.f(z2);
-                g67Var.a = j5;
-            }
-            long j6 = bundle4.getLong(h67.p, j3);
-            if (j6 != j3) {
-                g67Var.a(j6);
-            }
-            i67Var = new h67(g67Var);
-        }
-        i67 i67Var2 = i67Var;
-        Bundle bundle5 = bundle.getBundle(l);
-        if (bundle5 == null) {
-            o67Var = o67.d;
-        } else {
-            b73 b73Var = new b73((byte) 22, false);
-            b73Var.b = (Uri) bundle5.getParcelable(o67.e);
-            b73Var.c = bundle5.getString(o67.f);
-            b73Var.d = ayc.p(bundle5.getBundle(o67.g));
-            o67Var = new o67(b73Var);
-        }
-        o67 o67Var2 = o67Var;
-        Bundle bundle6 = bundle.getBundle(m);
-        if (bundle6 == null) {
-            n67Var = null;
-        } else {
-            Bundle bundle7 = bundle6.getBundle(n67.k);
-            if (bundle7 == null) {
-                k67Var = null;
-            } else {
-                String string2 = bundle7.getString(k67.i);
-                string2.getClass();
-                UUID fromString = UUID.fromString(string2);
-                Uri uri = (Uri) bundle7.getParcelable(k67.j);
-                String str3 = k67.k;
-                Bundle bundle8 = Bundle.EMPTY;
-                Bundle bundle9 = bundle7.getBundle(str3);
-                if (bundle9 == null) {
-                    bundle9 = bundle8;
-                }
-                if (bundle9 == bundle8) {
-                    b2 = er9.h;
-                } else {
-                    HashMap hashMap = new HashMap();
-                    if (bundle9 != bundle8) {
-                        for (String str4 : bundle9.keySet()) {
-                            String string3 = bundle9.getString(str4);
-                            if (string3 != null) {
-                                hashMap.put(str4, string3);
-                            }
-                        }
-                    }
-                    b2 = f16.b(hashMap);
-                }
-                boolean z3 = bundle7.getBoolean(k67.l, false);
-                boolean z4 = bundle7.getBoolean(k67.m, false);
-                boolean z5 = bundle7.getBoolean(k67.n, false);
-                String str5 = k67.o;
-                ArrayList<Integer> arrayList = new ArrayList<>();
-                ArrayList<Integer> integerArrayList = bundle7.getIntegerArrayList(str5);
-                if (integerArrayList != null) {
-                    arrayList = integerArrayList;
-                }
-                b16 q = b16.q(arrayList);
-                byte[] byteArray = bundle7.getByteArray(k67.p);
-                j67 j67Var = new j67();
-                j67Var.a = fromString;
-                j67Var.b = uri;
-                j67Var.c = f16.b(b2);
-                j67Var.d = z3;
-                j67Var.f = z5;
-                j67Var.e = z4;
-                j67Var.g = b16.q(q);
-                if (byteArray != null) {
-                    bArr = Arrays.copyOf(byteArray, byteArray.length);
-                } else {
-                    bArr = null;
-                }
-                j67Var.h = bArr;
-                k67Var = new k67(j67Var);
-            }
-            Bundle bundle10 = bundle6.getBundle(n67.l);
-            if (bundle10 == null) {
-                e67Var = null;
-            } else {
-                Uri uri2 = (Uri) bundle10.getParcelable(e67.b);
-                uri2.getClass();
-                lo4 lo4Var = new lo4((byte) 18, false);
-                lo4Var.b = uri2;
-                e67Var = new e67(lo4Var);
-            }
-            ArrayList parcelableArrayList = bundle6.getParcelableArrayList(n67.m);
-            if (parcelableArrayList == null) {
-                bw4 bw4Var = b16.b;
-                g2 = zq9.e;
-            } else {
-                z06 p = b16.p();
-                int i3 = 0;
-                while (i3 < parcelableArrayList.size()) {
-                    Bundle bundle11 = (Bundle) parcelableArrayList.get(i3);
-                    bundle11.getClass();
-                    p.c(new swb(bundle11.getInt(swb.d, 0), bundle11.getInt(swb.e, 0), bundle11.getInt(swb.f, 0)));
-                    i3++;
-                    parcelableArrayList = parcelableArrayList;
-                }
-                g2 = p.g();
-            }
-            zq9 zq9Var = g2;
-            ArrayList parcelableArrayList2 = bundle6.getParcelableArrayList(n67.o);
-            if (parcelableArrayList2 == null) {
-                bw4 bw4Var2 = b16.b;
-                b3 = zq9.e;
-            } else {
-                b3 = e61.b(new p61((byte) 11), parcelableArrayList2);
-            }
-            zq9 zq9Var2 = b3;
-            long j7 = bundle6.getLong(n67.p, -9223372036854775807L);
-            Uri uri3 = (Uri) bundle6.getParcelable(n67.i);
-            uri3.getClass();
-            n67Var = new n67(uri3, bundle6.getString(n67.j), k67Var, e67Var, zq9Var, bundle6.getString(n67.n), zq9Var2, j7);
-        }
-        return new s67(string, i67Var2, n67Var, m67Var3, a77Var, o67Var2);
+        return new s67(context, g.createPlaybackSession());
     }
 
-    public final Bundle b(int i2, boolean z) {
-        n67 n67Var;
-        Bundle bundle = new Bundle();
-        String str = this.a;
-        if (!str.equals("")) {
-            bundle.putString(h, str);
-        }
-        m67 m67Var = m67.f;
-        m67 m67Var2 = this.c;
-        if (!m67Var2.equals(m67Var)) {
-            bundle.putBundle(i, m67Var2.b());
-        }
-        a77 a77Var = a77.M;
-        a77 a77Var2 = this.d;
-        if (!a77Var2.equals(a77Var)) {
-            bundle.putBundle(j, a77Var2.c(i2));
-        }
-        h67 h67Var = h67.i;
-        i67 i67Var = this.e;
-        if (!i67Var.equals(h67Var)) {
-            Bundle bundle2 = new Bundle();
-            long j2 = i67Var.a;
-            if (j2 != h67Var.a) {
-                bundle2.putLong(h67.j, j2);
-            }
-            long j3 = i67Var.c;
-            if (j3 != h67Var.c) {
-                bundle2.putLong(h67.k, j3);
-            }
-            long j4 = i67Var.b;
-            if (j4 != h67Var.b) {
-                bundle2.putLong(h67.o, j4);
-            }
-            long j5 = i67Var.d;
-            if (j5 != h67Var.d) {
-                bundle2.putLong(h67.p, j5);
-            }
-            boolean z2 = i67Var.e;
-            if (z2 != h67Var.e) {
-                bundle2.putBoolean(h67.l, z2);
-            }
-            boolean z3 = i67Var.f;
-            if (z3 != h67Var.f) {
-                bundle2.putBoolean(h67.m, z3);
-            }
-            boolean z4 = i67Var.g;
-            if (z4 != h67Var.g) {
-                bundle2.putBoolean(h67.n, z4);
-            }
-            boolean z5 = i67Var.h;
-            if (z5 != h67Var.h) {
-                bundle2.putBoolean(h67.q, z5);
-            }
-            bundle.putBundle(k, bundle2);
-        }
-        o67 o67Var = o67.d;
-        o67 o67Var2 = this.f;
-        if (!o67Var2.equals(o67Var)) {
-            Bundle bundle3 = new Bundle();
-            Uri uri = o67Var2.a;
-            if (uri != null) {
-                bundle3.putParcelable(o67.e, uri);
-            }
-            String str2 = o67Var2.b;
-            if (str2 != null) {
-                bundle3.putString(o67.f, str2);
-            }
-            Bundle bundle4 = o67Var2.c;
-            if (bundle4 != null) {
-                bundle3.putBundle(o67.g, bundle4);
-            }
-            bundle.putBundle(l, bundle3);
-        }
-        if (z && (n67Var = this.b) != null) {
-            b16 b16Var = n67Var.g;
-            List list = n67Var.e;
-            Bundle bundle5 = new Bundle();
-            bundle5.putParcelable(n67.i, n67Var.a);
-            String str3 = n67Var.b;
-            if (str3 != null) {
-                bundle5.putString(n67.j, str3);
-            }
-            k67 k67Var = n67Var.c;
-            if (k67Var != null) {
-                String str4 = n67.k;
-                b16 b16Var2 = k67Var.g;
-                f16 f16Var = k67Var.c;
-                Bundle bundle6 = new Bundle();
-                bundle6.putString(k67.i, k67Var.a.toString());
-                Uri uri2 = k67Var.b;
-                if (uri2 != null) {
-                    bundle6.putParcelable(k67.j, uri2);
-                }
-                if (!f16Var.isEmpty()) {
-                    String str5 = k67.k;
-                    Bundle bundle7 = new Bundle();
-                    for (Map.Entry entry : f16Var.entrySet()) {
-                        bundle7.putString((String) entry.getKey(), (String) entry.getValue());
-                    }
-                    bundle6.putBundle(str5, bundle7);
-                }
-                boolean z6 = k67Var.d;
-                if (z6) {
-                    bundle6.putBoolean(k67.l, z6);
-                }
-                boolean z7 = k67Var.e;
-                if (z7) {
-                    bundle6.putBoolean(k67.m, z7);
-                }
-                boolean z8 = k67Var.f;
-                if (z8) {
-                    bundle6.putBoolean(k67.n, z8);
-                }
-                if (!b16Var2.isEmpty()) {
-                    bundle6.putIntegerArrayList(k67.o, new ArrayList<>(b16Var2));
-                }
-                byte[] bArr = k67Var.h;
-                if (bArr != null) {
-                    bundle6.putByteArray(k67.p, bArr);
-                }
-                bundle5.putBundle(str4, bundle6);
-            }
-            e67 e67Var = n67Var.d;
-            if (e67Var != null) {
-                String str6 = n67.l;
-                Bundle bundle8 = new Bundle();
-                bundle8.putParcelable(e67.b, e67Var.a);
-                bundle5.putBundle(str6, bundle8);
-            }
-            if (!list.isEmpty()) {
-                bundle5.putParcelableArrayList(n67.m, e61.c(list, new p61((byte) 9)));
-            }
-            String str7 = n67Var.f;
-            if (str7 != null) {
-                bundle5.putString(n67.n, str7);
-            }
-            if (!b16Var.isEmpty()) {
-                bundle5.putParcelableArrayList(n67.o, e61.c(b16Var, new p61((byte) 10)));
-            }
-            long j6 = n67Var.h;
-            if (j6 != -9223372036854775807L) {
-                bundle5.putLong(n67.p, j6);
-            }
-            bundle.putBundle(m, bundle5);
-        }
-        return bundle;
+    @Override
+    public final void a(h67 h67Var) {
+        this.Q = h67Var.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof s67) {
-                s67 s67Var = (s67) obj;
-                if (Objects.equals(this.a, s67Var.a) && this.e.equals(s67Var.e) && Objects.equals(this.b, s67Var.b) && this.c.equals(s67Var.c) && Objects.equals(this.d, s67Var.d) && Objects.equals(this.f, s67Var.f)) {
-                    return true;
-                }
-                return false;
+    public final boolean b(lr lrVar) {
+        String str;
+        if (lrVar != null) {
+            String str2 = (String) lrVar.d;
+            hi3 hi3Var = this.c;
+            synchronized (hi3Var) {
+                str = hi3Var.f;
+            }
+            if (str2.equals(str)) {
+                return true;
             }
             return false;
         }
-        return true;
+        return false;
     }
 
-    public final int hashCode() {
-        int i2;
-        int hashCode = this.a.hashCode() * 31;
-        n67 n67Var = this.b;
-        if (n67Var != null) {
-            i2 = n67Var.hashCode();
-        } else {
-            i2 = 0;
+    public final void d() {
+        long longValue;
+        long longValue2;
+        int i;
+        PlaybackMetrics.Builder builder = this.w;
+        if (builder != null && this.V) {
+            builder.setAudioUnderrunCount(this.U);
+            this.w.setVideoFramesDropped(this.S);
+            this.w.setVideoFramesPlayed(this.T);
+            Long l = (Long) this.n.get(this.s);
+            PlaybackMetrics.Builder builder2 = this.w;
+            if (l == null) {
+                longValue = 0;
+            } else {
+                longValue = l.longValue();
+            }
+            builder2.setNetworkTransferDurationMillis(longValue);
+            Long l2 = (Long) this.r.get(this.s);
+            PlaybackMetrics.Builder builder3 = this.w;
+            if (l2 == null) {
+                longValue2 = 0;
+            } else {
+                longValue2 = l2.longValue();
+            }
+            builder3.setNetworkBytesRead(longValue2);
+            PlaybackMetrics.Builder builder4 = this.w;
+            if (l2 != null && l2.longValue() > 0) {
+                i = 1;
+            } else {
+                i = 0;
+            }
+            builder4.setStreamSource(i);
+            final PlaybackMetrics build = this.w.build();
+            this.b.execute(new Runnable() {
+                @Override
+                public final void run() {
+                    s67.this.f(build);
+                }
+            });
         }
-        int hashCode2 = this.c.hashCode();
-        int hashCode3 = this.e.hashCode();
-        int hashCode4 = this.d.hashCode();
-        return this.f.hashCode() + ((hashCode4 + ((hashCode3 + ((hashCode2 + ((hashCode + i2) * 31)) * 31)) * 31)) * 31);
+        this.w = null;
+        this.s = null;
+        this.U = 0;
+        this.S = 0;
+        this.T = 0;
+        this.M = null;
+        this.N = null;
+        this.O = null;
+        this.V = false;
+    }
+
+    public final LogSessionId e() {
+        return this.d.getSessionId();
+    }
+
+    public final void f(PlaybackMetrics playbackMetrics) {
+        this.d.reportPlaybackMetrics(playbackMetrics);
+    }
+
+    public final void g(NetworkEvent networkEvent) {
+        this.d.reportNetworkEvent(networkEvent);
+    }
+
+    public final void h(PlaybackErrorEvent playbackErrorEvent) {
+        this.d.reportPlaybackErrorEvent(playbackErrorEvent);
+    }
+
+    @Override
+    public final void i(we3 we3Var) {
+        this.S += we3Var.g;
+        this.T += we3Var.e;
+    }
+
+    public final void j(PlaybackStateEvent playbackStateEvent) {
+        this.d.reportPlaybackStateEvent(playbackStateEvent);
+    }
+
+    @Override
+    public final void k(pl plVar, int i, long j) {
+        long longValue;
+        qc7 qc7Var = plVar.d;
+        if (qc7Var != null) {
+            String d = this.c.d(plVar.b, qc7Var);
+            HashMap hashMap = this.r;
+            Long l = (Long) hashMap.get(d);
+            HashMap hashMap2 = this.n;
+            Long l2 = (Long) hashMap2.get(d);
+            long j2 = 0;
+            if (l == null) {
+                longValue = 0;
+            } else {
+                longValue = l.longValue();
+            }
+            hashMap.put(d, Long.valueOf(longValue + j));
+            if (l2 != null) {
+                j2 = l2.longValue();
+            }
+            hashMap2.put(d, Long.valueOf(j2 + i));
+        }
+    }
+
+    public final void l(TrackChangeEvent trackChangeEvent) {
+        this.d.reportTrackChangeEvent(trackChangeEvent);
+    }
+
+    @Override
+    public final void m(a2d a2dVar) {
+        lr lrVar = this.J;
+        if (lrVar != null) {
+            gx4 gx4Var = (gx4) lrVar.c;
+            if (gx4Var.B == -1) {
+                fx4 a = gx4Var.a();
+                a.z = a2dVar.a;
+                a.A = a2dVar.b;
+                this.J = new lr(new gx4(a), lrVar.b, (String) lrVar.d);
+            }
+        }
+    }
+
+    public final void n(lbc lbcVar, qc7 qc7Var) {
+        int b;
+        PlaybackMetrics.Builder builder = this.w;
+        if (qc7Var == null || (b = lbcVar.b(qc7Var.a)) == -1) {
+            return;
+        }
+        ibc ibcVar = this.h;
+        int i = 0;
+        lbcVar.f(b, ibcVar, false);
+        int i2 = ibcVar.c;
+        kbc kbcVar = this.f;
+        lbcVar.n(i2, kbcVar);
+        y57 y57Var = kbcVar.b.b;
+        int i3 = 2;
+        if (y57Var != null) {
+            int O = swc.O(y57Var.a, y57Var.b);
+            if (O != 0) {
+                if (O != 1) {
+                    if (O != 2) {
+                        i = 1;
+                    } else {
+                        i = 4;
+                    }
+                } else {
+                    i = 5;
+                }
+            } else {
+                i = 3;
+            }
+        }
+        builder.setStreamType(i);
+        if (kbcVar.l != -9223372036854775807L && !kbcVar.j && !kbcVar.h && !kbcVar.a()) {
+            builder.setMediaDurationMillis(swc.n0(kbcVar.l));
+        }
+        if (!kbcVar.a()) {
+            i3 = 1;
+        }
+        builder.setPlaybackType(i3);
+        this.V = true;
+    }
+
+    @Override
+    public final void o(hd4 hd4Var) {
+        this.I = hd4Var;
+    }
+
+    public final void p(pl plVar, String str) {
+        qc7 qc7Var = plVar.d;
+        if (qc7Var != null && qc7Var.c()) {
+            return;
+        }
+        d();
+        this.s = str;
+        this.w = new PlaybackMetrics.Builder().setPlayerName("AndroidXMedia3").setPlayerVersion("1.11.1");
+        n(plVar.b, qc7Var);
+    }
+
+    public final void q(pl plVar, String str) {
+        qc7 qc7Var = plVar.d;
+        if ((qc7Var == null || !qc7Var.c()) && str.equals(this.s)) {
+            d();
+        }
+        this.n.remove(str);
+        this.r.remove(str);
+    }
+
+    public final void r(int i, long j, gx4 gx4Var, int i2) {
+        int i3;
+        String str;
+        TrackChangeEvent.Builder timeSinceCreatedMillis = new TrackChangeEvent.Builder(i).setTimeSinceCreatedMillis(j - this.e);
+        if (gx4Var != null) {
+            timeSinceCreatedMillis.setTrackState(1);
+            if (i2 != 1) {
+                i3 = 3;
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        i3 = 1;
+                    } else {
+                        i3 = 4;
+                    }
+                }
+            } else {
+                i3 = 2;
+            }
+            timeSinceCreatedMillis.setTrackChangeReason(i3);
+            String str2 = gx4Var.s;
+            if (str2 != null) {
+                timeSinceCreatedMillis.setContainerMimeType(str2);
+            }
+            String str3 = gx4Var.t;
+            if (str3 != null) {
+                timeSinceCreatedMillis.setSampleMimeType(str3);
+            }
+            String str4 = gx4Var.l;
+            if (str4 != null) {
+                timeSinceCreatedMillis.setCodecName(str4);
+            }
+            int i4 = gx4Var.k;
+            if (i4 != -1) {
+                timeSinceCreatedMillis.setBitrate(i4);
+            }
+            int i5 = gx4Var.A;
+            if (i5 != -1) {
+                timeSinceCreatedMillis.setWidth(i5);
+            }
+            int i6 = gx4Var.B;
+            if (i6 != -1) {
+                timeSinceCreatedMillis.setHeight(i6);
+            }
+            int i7 = gx4Var.N;
+            if (i7 != -1) {
+                timeSinceCreatedMillis.setChannelCount(i7);
+            }
+            int i8 = gx4Var.P;
+            if (i8 != -1) {
+                timeSinceCreatedMillis.setAudioSampleRate(i8);
+            }
+            String str5 = gx4Var.d;
+            if (str5 != null) {
+                String str6 = swc.a;
+                String[] split = str5.split("-", -1);
+                String str7 = split[0];
+                if (split.length >= 2) {
+                    str = split[1];
+                } else {
+                    str = null;
+                }
+                Pair create = Pair.create(str7, str);
+                timeSinceCreatedMillis.setLanguage((String) create.first);
+                Object obj = create.second;
+                if (obj != null) {
+                    timeSinceCreatedMillis.setLanguageRegion((String) obj);
+                }
+            }
+            float f = gx4Var.F;
+            if (f != -1.0f) {
+                timeSinceCreatedMillis.setVideoFrameRate(f);
+            }
+        } else {
+            timeSinceCreatedMillis.setTrackState(0);
+        }
+        this.V = true;
+        final TrackChangeEvent build = timeSinceCreatedMillis.build();
+        this.b.execute(new Runnable() {
+            @Override
+            public final void run() {
+                s67.this.l(build);
+            }
+        });
+    }
+
+    @Override
+    public final void t(pl plVar, h67 h67Var) {
+        qc7 qc7Var = plVar.d;
+        if (qc7Var != null) {
+            gx4 gx4Var = h67Var.c;
+            gx4Var.getClass();
+            int i = h67Var.d;
+            lbc lbcVar = plVar.b;
+            qc7Var.getClass();
+            lr lrVar = new lr(gx4Var, i, this.c.d(lbcVar, qc7Var));
+            int i2 = h67Var.b;
+            if (i2 != 0) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        if (i2 != 3) {
+                            return;
+                        }
+                        this.L = lrVar;
+                        return;
+                    }
+                } else {
+                    this.K = lrVar;
+                    return;
+                }
+            }
+            this.J = lrVar;
+        }
+    }
+
+    @Override
+    public final void v(pl plVar, int i) {
+        if (i == 1) {
+            this.P = true;
+        }
+        this.x = i;
+    }
+
+    @Override
+    public final void x(defpackage.yd4 r24, defpackage.zl2 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s67.x(yd4, zl2):void");
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(pl plVar) {
+    }
+
+    @Override
+    public final void onSeekStarted(pl plVar) {
     }
 }

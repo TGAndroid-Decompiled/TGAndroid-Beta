@@ -1,37 +1,41 @@
 package defpackage;
 
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.attribute.FileAttribute;
+import java.util.concurrent.CountDownLatch;
 public final class gs4 {
-    public static td3 a(jra jraVar, eg9 eg9Var, v13 v13Var, a15 a15Var) {
-        y94 y94Var = y94.a;
-        try {
-            System.loadLibrary("datastore_shared_counter");
-            return new td3(new vl4(jraVar, new qd3(v13Var, (byte) 1), a15Var), kq2.a(new nl1(y94Var, null, (byte) 3)), eg9Var, v13Var);
-        } catch (SecurityException | UnsatisfiedLinkError unused) {
-            return new td3(new vl4(jraVar, tl4.c, a15Var), kq2.a(new nl1(y94Var, null, (byte) 3)), eg9Var, v13Var);
-        }
+    public final CountDownLatch a;
+    public p33 b = null;
+
+    public gs4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    public static void b(File file) {
-        File parentFile = file.getParentFile();
-        if (parentFile != null) {
-            if (parentFile.exists() && !parentFile.isDirectory() && q46.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
-                a00.b(parentFile, "Failed to delete conflicting file: ");
-            } else if (!parentFile.isDirectory()) {
-                if (Build.VERSION.SDK_INT >= 26) {
-                    try {
-                        Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
-                    } catch (Exception e) {
-                        throw new IOException("Failed to create directory: " + parentFile, e);
-                    }
-                } else if (!parentFile.mkdirs() && !parentFile.isDirectory()) {
-                    a00.b(parentFile, "Failed to create directory: ");
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof gs4) {
+                gs4 gs4Var = (gs4) obj;
+                if (!this.a.equals(gs4Var.a) || !n46.a(this.b, gs4Var.b)) {
+                    return false;
                 }
+                return true;
             }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        p33 p33Var = this.b;
+        if (p33Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = p33Var.hashCode();
+        }
+        return hashCode2 + hashCode;
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

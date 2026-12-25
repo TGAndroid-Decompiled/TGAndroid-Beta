@@ -1,138 +1,109 @@
 package defpackage;
-public final class nk3 implements Runnable {
-    public final byte a;
-    public final pk3 b;
-    public final Runnable c;
-    public final ew6 d;
 
-    public nk3(pk3 pk3Var, Runnable runnable, ew6 ew6Var, byte b) {
-        this.a = b;
-        this.b = pk3Var;
-        this.c = runnable;
-        this.d = ew6Var;
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class nk3 implements ScheduledExecutorService, AutoCloseable {
+    public final ExecutorService a;
+    public final ScheduledExecutorService b;
+
+    public nk3(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
+        this.a = executorService;
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final ew6 ew6Var = this.d;
-        final Runnable runnable = this.c;
-        pk3 pk3Var = this.b;
-        switch (b) {
-            case 0:
-                pk3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ew6 ew6Var2 = ew6Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((rk3) ew6Var2.a).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((rk3) ew6Var2.a).l(e2);
-                                    return;
-                                }
-                            default:
-                                rk3 rk3Var = (rk3) ew6Var2.a;
-                                try {
-                                    runnable2.run();
-                                    rk3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    rk3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
-            case 1:
-                pk3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ew6 ew6Var2 = ew6Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((rk3) ew6Var2.a).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((rk3) ew6Var2.a).l(e2);
-                                    return;
-                                }
-                            default:
-                                rk3 rk3Var = (rk3) ew6Var2.a;
-                                try {
-                                    runnable2.run();
-                                    rk3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    rk3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
-            default:
-                pk3Var.a.execute(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ew6 ew6Var2 = ew6Var;
-                        Runnable runnable2 = runnable;
-                        switch (b2) {
-                            case 0:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e) {
-                                    ((rk3) ew6Var2.a).l(e);
-                                    throw e;
-                                }
-                            case 1:
-                                try {
-                                    runnable2.run();
-                                    return;
-                                } catch (Exception e2) {
-                                    ((rk3) ew6Var2.a).l(e2);
-                                    return;
-                                }
-                            default:
-                                rk3 rk3Var = (rk3) ew6Var2.a;
-                                try {
-                                    runnable2.run();
-                                    rk3Var.k(null);
-                                    return;
-                                } catch (Exception e3) {
-                                    rk3Var.l(e3);
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
-        }
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override
+    public final void close() {
+        a3.c(this);
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
+    }
+
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        return new pk3(new tq1(this, runnable, j, timeUnit, (byte) 1));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new pk3(new kk3(this, runnable, j, j2, timeUnit, (byte) 0));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new pk3(new kk3(this, runnable, j, j2, timeUnit, (byte) 1));
+    }
+
+    @Override
+    public final void shutdown() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override
+    public final List shutdownNow() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
+    }
+
+    @Override
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        return new pk3(new tq1(this, callable, j, timeUnit, (byte) 2));
     }
 }

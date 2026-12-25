@@ -1,30 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class z8a extends AnimatorListenerAdapter {
-    public final byte a;
-    public final f9a b;
-
-    public z8a(f9a f9aVar, byte b) {
-        this.a = b;
-        this.b = f9aVar;
-    }
+import java.nio.ByteBuffer;
+public final class z8a extends ni0 {
+    public int d;
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        f9a f9aVar = this.b;
-        switch (b) {
-            case 0:
-                f9aVar.b0 = null;
-                return;
-            case 1:
-                f9aVar.Y = null;
-                return;
-            default:
-                f9aVar.s0 = null;
-                return;
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = ldf.a(byteBuffer.get());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && z8a.class == obj.getClass() && this.d == ((z8a) obj).d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

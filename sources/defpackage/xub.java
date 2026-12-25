@@ -1,175 +1,183 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.io.File;
-import java.util.ArrayList;
-public final class xub extends xd8 {
-    public boolean j2;
-    public final svb k2;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
+public final class xub implements GestureDetector.OnGestureListener {
+    public final nvb a;
 
-    public xub(svb svbVar, Context context, boolean z, File file, boolean z2, boolean z3, rvb rvbVar, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, bsb bsbVar, int i3, int i4, s17 s17Var, to0 to0Var, cb3 cb3Var, g30 g30Var, ivb ivbVar) {
-        super(context, z, file, z2, z3, rvbVar, activity, i, bitmap, bitmap2, i2, arrayList, bsbVar, i3, i4, s17Var, to0Var, cb3Var, g30Var, ivbVar);
-        this.k2 = svbVar;
+    public xub(nvb nvbVar) {
+        this.a = nvbVar;
     }
 
     @Override
-    public final void B(boolean z) {
-        svb svbVar = this.k2;
-        svbVar.s1.a(true, z, svbVar.m0);
+    public final boolean onDown(MotionEvent motionEvent) {
+        nvb nvbVar = this.a;
+        nvbVar.j1 = false;
+        if (nvbVar.v(nvbVar.s, motionEvent.getX(), motionEvent.getY(), false)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void C() {
-        svb svbVar = this.k2;
-        svbVar.z1.I0(false);
-        svbVar.g1.clearAnimation();
-        ViewPropertyAnimator duration = svbVar.g1.animate().alpha(0.0f).setDuration(180L);
-        m93 m93Var = m93.g;
-        duration.setInterpolator(m93Var).start();
-        if (svbVar.k0 != 2) {
-            svbVar.c1.clearAnimation();
-            svbVar.c1.animate().alpha(0.0f).setDuration(180L).setInterpolator(m93Var).start();
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        boolean z;
+        nvb nvbVar = this.a;
+        if (nvbVar.d0 != 0.0f && nvbVar.x1 == null && f2 < -1000.0f && !nvbVar.e0) {
+            nvbVar.e0 = true;
+            try {
+                nvbVar.s.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
+            nvbVar.R();
         }
-        P0(o(), false);
-    }
-
-    public final void P0(boolean z, boolean z2) {
-        long j;
-        svb svbVar = this.k2;
-        qqc qqcVar = svbVar.t1;
-        if (z) {
-            qqcVar.setVisibility(0);
-            svbVar.t1.setAlpha(0.0f);
-            svbVar.t1.clearAnimation();
-            svbVar.t1.animate().alpha(1.0f).setDuration(180L).setInterpolator(m93.g).start();
-            return;
+        if (nvbVar.i0 != 0.0f) {
+            if (f2 < -1000.0f) {
+                nvbVar.k(true);
+            } else if (f2 > 1000.0f) {
+                nvbVar.k(false);
+            } else {
+                if (nvbVar.x.f > 0.5f) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                nvbVar.k(z);
+            }
         }
-        qqcVar.a(false, z2);
-        svbVar.t1.clearAnimation();
-        ViewPropertyAnimator interpolator = svbVar.t1.animate().alpha(0.0f).withEndAction(new uc8(this, (byte) 1)).setDuration(180L).setInterpolator(m93.g);
-        if (z2) {
-            j = 500;
-        } else {
-            j = 0;
-        }
-        interpolator.setStartDelay(j).start();
+        nvbVar.j1 = true;
+        return false;
     }
 
     @Override
-    public final void d(boolean z) {
-        boolean z2;
-        svb svbVar = this.k2;
-        svbVar.s1.b(svbVar.g1.getText());
-        o39 o39Var = svbVar.s1;
-        if (z && this.j2) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float f3;
+        u51 u51Var;
+        nvb nvbVar = this.a;
+        if (!nvbVar.n0) {
+            return false;
         }
-        o39Var.a(false, z2, null);
-    }
-
-    @Override
-    public final void e(boolean z) {
-        float f;
-        jb4 jb4Var;
-        if (!o()) {
-            z = false;
-        }
-        svb svbVar = this.k2;
-        svbVar.g1.clearAnimation();
-        ViewPropertyAnimator animate = svbVar.g1.animate();
-        float f2 = 0.0f;
-        if (svbVar.k0 == -1) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ViewPropertyAnimator duration = animate.alpha(f).setDuration(180L);
-        m93 m93Var = m93.g;
-        duration.setInterpolator(m93Var).start();
-        svbVar.c1.clearAnimation();
-        ViewPropertyAnimator animate2 = svbVar.c1.animate();
-        int i = svbVar.k0;
-        if (i == -1 || i == 2) {
-            f2 = 1.0f;
-        }
-        animate2.alpha(f2).setDuration(180L).setInterpolator(m93Var).start();
-        P0(false, z);
-        if (z && (jb4Var = this.n0) != null) {
-            v0(jb4Var);
-        }
-        N0();
-        this.V1 = true;
-        this.j2 = false;
-    }
-
-    @Override
-    public final void f() {
-        this.j2 = false;
-        P0(o(), false);
-        this.k2.s1.a(false, false, null);
-    }
-
-    @Override
-    public final void g() {
-        this.j2 = true;
-        this.k2.z1.I0(false);
-        P0(false, false);
-    }
-
-    @Override
-    public final void i0() {
-        svb svbVar = this.k2;
-        svbVar.g1.f.l();
-        svbVar.l0(0, false, true);
-        jb4 jb4Var = this.n0;
-        if ((jb4Var instanceof d6c) && !this.o0) {
-            d6c d6cVar = (d6c) jb4Var;
-            if (d6cVar instanceof pf1) {
-                pf1 pf1Var = (pf1) d6cVar;
-                pf1Var.z();
-                if (pf1Var.H0 == null) {
-                    return;
+        if (nvbVar.p0) {
+            nvbVar.d0 += f2;
+            float M = cn.M(200.0f);
+            if (nvbVar.d0 > M && !nvbVar.e0) {
+                nvbVar.e0 = true;
+                nvbVar.R();
+                try {
+                    nvbVar.s.performHapticFeedback(3);
+                } catch (Exception unused) {
                 }
             }
-            this.o0 = true;
-            d6cVar.q();
-            View focusedView = d6cVar.getFocusedView();
-            focusedView.requestFocus();
-            cn.I3(focusedView);
+            nvbVar.h0 = Utilities.i(nvbVar.d0 / M, 1.0f, 0.0f);
+            if (nvbVar.r0.getCurrentPeerView() != null) {
+                nvbVar.r0.getCurrentPeerView().invalidate();
+            }
+            if (nvbVar.d0 < 0.0f) {
+                nvbVar.d0 = 0.0f;
+                nvbVar.p0 = false;
+            }
+            return true;
         }
-    }
-
-    @Override
-    public final void j(boolean z) {
-        this.k2.t1.a(z, false);
-    }
-
-    @Override
-    public final void s0(boolean z) {
-        svb svbVar = this.k2;
-        ivb ivbVar = svbVar.b1;
-        if (ivbVar != null) {
-            ivbVar.x(6, z);
-            eb1 eb1Var = svbVar.n1;
-            if (eb1Var != null) {
-                ((mw8) eb1Var.c).a(svbVar.b1.j(), true);
+        if (nvbVar.g0) {
+            float f4 = nvbVar.i0;
+            if (f4 > nvbVar.x.c && f2 > 0.0f) {
+                nvbVar.i0 = (0.05f * f2) + f4;
+            } else {
+                nvbVar.i0 = f4 + f2;
+            }
+            bvb bvbVar = nvbVar.s;
+            u51 u51Var2 = u51.x;
+            if (u51Var2 != null && u51Var2.h == bvbVar) {
+                u51Var2.b();
+            }
+            if (nvbVar.r0.getCurrentPeerView() != null) {
+                nvbVar.r0.getCurrentPeerView().invalidate();
+            }
+            nvbVar.w.invalidate();
+            if (nvbVar.i0 < 0.0f) {
+                nvbVar.i0 = 0.0f;
+                nvbVar.g0 = false;
+            }
+            return true;
+        }
+        if (nvbVar.Z > 0.8f) {
+            float f5 = -f2;
+            if ((f5 > 0.0f && nvbVar.a0 > 0.0f) || (f5 < 0.0f && nvbVar.a0 < 0.0f)) {
+                f3 = 0.3f;
+                nvbVar.a0 -= f2 * f3;
+                bvb bvbVar2 = nvbVar.s;
+                u51Var = u51.x;
+                if (u51Var != null && u51Var.h == bvbVar2) {
+                    u51Var.b();
+                }
+                nvbVar.V();
+                return true;
             }
         }
-        jvb jvbVar = svbVar.g1;
-        if (jvbVar != null) {
-            jvbVar.h0 = z;
-            jvbVar.P.b(z);
+        f3 = 0.6f;
+        nvbVar.a0 -= f2 * f3;
+        bvb bvbVar22 = nvbVar.s;
+        u51Var = u51.x;
+        if (u51Var != null) {
+            u51Var.b();
         }
+        nvbVar.V();
+        return true;
     }
 
     @Override
-    public final void x() {
-        this.k2.z1.I0(false);
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        jm8 currentPeerView;
+        boolean z;
+        nvb nvbVar = this.a;
+        if (nvbVar.i0 == 0.0f && nvbVar.j0) {
+            if (!nvbVar.y && !nvbVar.O0 && !nvbVar.p1 && !nvbVar.l1 && !nvbVar.m1) {
+                jm8 w = nvbVar.w();
+                if (w == null || !w.s1.f) {
+                    if (motionEvent.getX() > nvbVar.w.getMeasuredWidth() * 0.33f) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    jm8 currentPeerView2 = nvbVar.r0.getCurrentPeerView();
+                    if (currentPeerView2 != null && !currentPeerView2.T0(z)) {
+                        if (!nvbVar.r0.E(z)) {
+                            if (z) {
+                                nvbVar.o(true);
+                                return false;
+                            }
+                            mvb mvbVar = nvbVar.D0;
+                            if (mvbVar != null) {
+                                mvbVar.loopBack();
+                                return false;
+                            }
+                        } else {
+                            dvb dvbVar = nvbVar.r0;
+                            dvbVar.P0 = true;
+                            dvbVar.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+                            l2b l2bVar = dvbVar.Q0;
+                            cn.r(l2bVar);
+                            cn.h3(l2bVar, 150L);
+                            return false;
+                        }
+                    }
+                }
+            } else {
+                dvb dvbVar2 = nvbVar.r0;
+                if (dvbVar2 != null && (currentPeerView = dvbVar2.getCurrentPeerView()) != null) {
+                    currentPeerView.c0();
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onLongPress(MotionEvent motionEvent) {
+    }
+
+    @Override
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

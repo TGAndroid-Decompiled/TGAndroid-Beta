@@ -1,20 +1,26 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ca7 {
-    public final long a;
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof ca7) && this.a == ((ca7) obj).a && tjf.a(null, null)) {
-                return true;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
+public class ca7 extends ba7 {
+    @Override
+    public final mb7 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        ?? obj = new Object();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName != null) {
+            if (!TextUtils.isEmpty(packageName)) {
+                obj.a = new pb7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+                return obj;
             }
-            return false;
+            to6.k("packageName should be nonempty");
+            return null;
         }
-        return true;
+        pod.j("package shouldn't be null");
+        return null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
+    @Override
+    public final void d(mb7 mb7Var) {
     }
 }

@@ -1,229 +1,32 @@
 package defpackage;
 
-import android.util.Pair;
-import java.nio.charset.StandardCharsets;
-public abstract class x11 {
-    public static final byte[] a;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public final class x11 {
+    public final boolean a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    static {
-        String str = ayc.a;
-        a = "OpusHead".getBytes(StandardCharsets.UTF_8);
+    public x11(u3c u3cVar, int i, x11 x11Var, bl3 bl3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = u3cVar;
+        this.b = i;
+        this.a = z;
+        this.f = x11Var;
+        this.g = bl3Var;
     }
 
-    public static void a(ye8 ye8Var) {
-        int i = ye8Var.b;
-        ye8Var.O(4);
-        if (ye8Var.m() != 1751411826) {
-            i += 4;
-        }
-        ye8Var.N(i);
-    }
-
-    public static void b(defpackage.ye8 r48, int r49, int r50, int r51, int r52, java.lang.String r53, boolean r54, defpackage.dy3 r55, defpackage.s11 r56, int r57) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x11.b(ye8, int, int, int, int, java.lang.String, boolean, dy3, s11, int):void");
-    }
-
-    public static q11 c(int i, ye8 ye8Var) {
-        long j;
-        ye8Var.N(i + 12);
-        ye8Var.O(1);
-        d(ye8Var);
-        ye8Var.O(2);
-        int A = ye8Var.A();
-        if ((A & 128) != 0) {
-            ye8Var.O(2);
-        }
-        if ((A & 64) != 0) {
-            ye8Var.O(ye8Var.A());
-        }
-        if ((A & 32) != 0) {
-            ye8Var.O(2);
-        }
-        ye8Var.O(1);
-        d(ye8Var);
-        String e = zt7.e(ye8Var.A());
-        if (!"audio/mpeg".equals(e) && !"audio/vnd.dts".equals(e) && !"audio/vnd.dts.hd".equals(e)) {
-            ye8Var.O(4);
-            long C = ye8Var.C();
-            long C2 = ye8Var.C();
-            ye8Var.O(1);
-            int d = d(ye8Var);
-            long j2 = C2;
-            byte[] bArr = new byte[d];
-            ye8Var.k(0, d, bArr);
-            if (j2 <= 0) {
-                j2 = -1;
-            }
-            if (C > 0) {
-                j = C;
-            } else {
-                j = -1;
-            }
-            return new q11(e, bArr, j2, j);
-        }
-        return new q11(e, null, -1L, -1L);
-    }
-
-    public static int d(ye8 ye8Var) {
-        int A = ye8Var.A();
-        int i = A & 127;
-        while ((A & 128) == 128) {
-            A = ye8Var.A();
-            i = (i << 7) | (A & 127);
-        }
-        return i;
-    }
-
-    public static int e(int i) {
-        return (i >> 24) & 255;
-    }
-
-    public static defpackage.qt7 f(defpackage.nv7 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x11.f(nv7):qt7");
-    }
-
-    public static vv7 g(ye8 ye8Var) {
-        long u;
-        long u2;
-        ye8Var.N(8);
-        if (e(ye8Var.m()) == 0) {
-            u = ye8Var.C();
-            u2 = ye8Var.C();
-        } else {
-            u = ye8Var.u();
-            u2 = ye8Var.u();
-        }
-        return new vv7(u, u2, ye8Var.C());
-    }
-
-    public static Pair h(ye8 ye8Var, int i, int i2) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        Integer num;
-        pmc pmcVar;
-        Pair create;
-        int i3;
-        int i4;
-        Integer num2;
-        boolean z4;
-        int i5 = ye8Var.b;
-        while (i5 - i < i2) {
-            ye8Var.N(i5);
-            int m = ye8Var.m();
-            boolean z5 = false;
-            if (m > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            u9f.a("childAtomSize must be positive", z);
-            if (ye8Var.m() == 1936289382) {
-                int i6 = i5 + 8;
-                int i7 = 0;
-                int i8 = -1;
-                Integer num3 = null;
-                String str = null;
-                while (i6 - i5 < m) {
-                    ye8Var.N(i6);
-                    int m2 = ye8Var.m();
-                    int m3 = ye8Var.m();
-                    if (m3 == 1718775137) {
-                        num3 = Integer.valueOf(ye8Var.m());
-                    } else if (m3 == 1935894637) {
-                        ye8Var.O(4);
-                        str = ye8Var.y(4, StandardCharsets.UTF_8);
-                    } else if (m3 == 1935894633) {
-                        i8 = i6;
-                        i7 = m2;
-                    }
-                    i6 += m2;
-                }
-                byte[] bArr = null;
-                if (!"cenc".equals(str) && !"cbc1".equals(str) && !"cens".equals(str) && !"cbcs".equals(str)) {
-                    create = null;
-                } else {
-                    if (num3 != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    u9f.a("frma atom is mandatory", z2);
-                    if (i8 != -1) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    u9f.a("schi atom is mandatory", z3);
-                    int i9 = i8 + 8;
-                    while (true) {
-                        if (i9 - i8 < i7) {
-                            ye8Var.N(i9);
-                            int m4 = ye8Var.m();
-                            if (ye8Var.m() == 1952804451) {
-                                int e = e(ye8Var.m());
-                                ye8Var.O(1);
-                                if (e == 0) {
-                                    ye8Var.O(1);
-                                    i4 = 0;
-                                    i3 = 0;
-                                } else {
-                                    int A = ye8Var.A();
-                                    i3 = A & 15;
-                                    i4 = (A & 240) >> 4;
-                                }
-                                if (ye8Var.A() == 1) {
-                                    num2 = num3;
-                                    z4 = true;
-                                } else {
-                                    num2 = num3;
-                                    z4 = false;
-                                }
-                                int A2 = ye8Var.A();
-                                byte[] bArr2 = new byte[16];
-                                ye8Var.k(0, 16, bArr2);
-                                if (z4 && A2 == 0) {
-                                    int A3 = ye8Var.A();
-                                    byte[] bArr3 = new byte[A3];
-                                    ye8Var.k(0, A3, bArr3);
-                                    bArr = bArr3;
-                                }
-                                num = num2;
-                                pmcVar = new pmc(z4, str, A2, bArr2, i4, i3, bArr);
-                            } else {
-                                i9 += m4;
-                            }
-                        } else {
-                            num = num3;
-                            pmcVar = null;
-                            break;
-                        }
-                    }
-                    if (pmcVar != null) {
-                        z5 = true;
-                    }
-                    u9f.a("tenc atom is mandatory", z5);
-                    String str2 = ayc.a;
-                    create = Pair.create(num, pmcVar);
-                }
-                if (create != null) {
-                    return create;
-                }
-            }
-            i5 += m;
-        }
-        return null;
-    }
-
-    public static defpackage.s11 i(defpackage.ye8 r66, defpackage.v11 r67, java.lang.String r68, defpackage.dy3 r69, boolean r70) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x11.i(ye8, v11, java.lang.String, dy3, boolean):s11");
-    }
-
-    public static java.util.ArrayList j(defpackage.nv7 r58, defpackage.b45 r59, long r60, defpackage.dy3 r62, boolean r63, boolean r64, defpackage.m15 r65, boolean r66) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x11.j(nv7, b45, long, dy3, boolean, boolean, m15, boolean):java.util.ArrayList");
-    }
-
-    public static defpackage.qt7 k(defpackage.ov7 r24, boolean r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x11.k(ov7, boolean):qt7");
+    public x11(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
     }
 }

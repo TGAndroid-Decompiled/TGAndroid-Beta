@@ -1,26 +1,139 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-public final class r0a extends gtc {
-    public static final int b = 0;
+import org.telegram.tgnet.tl.TL_iv;
+public final class r0a extends ReplacementSpan {
+    public final p0a a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    static {
-        gtc.h(new gtc());
+    public r0a(defpackage.s1a r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r0a.<init>(s1a, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
+    }
+
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((s0a) view).h((nn0) htcVar.H, (q0a) htcVar.I);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        p0a p0aVar = this.a;
+        int i7 = p0aVar.a.s;
+        int i8 = 0;
+        if (i7 > 0 && this.f > 0) {
+            i6 = 1;
+        } else {
+            i6 = 0;
+        }
+        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
+            p1a[] p1aVarArr = (p1a[]) ((Spanned) charSequence).getSpans(i, i2, p1a.class);
+            int length = p1aVarArr.length;
+            int i9 = 0;
+            while (true) {
+                if (i9 >= length) {
+                    break;
+                } else if ((p1aVarArr[i9].b & 15) == 14) {
+                    i6 = 1;
+                    break;
+                } else {
+                    i9++;
+                }
+            }
+        }
+        if (i6 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+        }
+        canvas.save();
+        if (!p0aVar.s) {
+            i8 = cn.M(1.0f);
+        }
+        int round = Math.round(f + i8);
+        int ceil = (int) Math.ceil((f2 - (p0aVar.c() / 2.0f)) + (i6 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + p0aVar.e, p0aVar.c() + ceil);
+        canvas.translate(f3, f4);
+        p0aVar.a(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new s0a(i, h8cVar, context);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        boolean z;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8 = 0;
+        if (this.e && fontMetricsInt != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = cn.M(8.0f);
+        int M2 = cn.M(10.0f);
+        p0a p0aVar = this.a;
+        if (fontMetricsInt != null && p0aVar.s) {
+            float f = this.d;
+            int i9 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i9;
+            int i10 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i10;
+            fontMetricsInt.ascent = i9;
+            fontMetricsInt.descent = i10;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i11 = this.f;
+            int i12 = i5 - i4;
+            if (i11 > i12) {
+                int i13 = i11 - i12;
+                int i14 = (i13 + 1) / 2;
+                int i15 = i4 - i14;
+                fontMetricsInt.ascent = i15;
+                fontMetricsInt.descent = i5 + (i13 - i14);
+                fontMetricsInt.top = Math.min(i3, i15);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+            }
+        }
+        int i16 = p0aVar.e;
+        if (!p0aVar.s) {
+            i8 = cn.M(1.0f) << 1;
+        }
+        return i16 + i8;
     }
 }

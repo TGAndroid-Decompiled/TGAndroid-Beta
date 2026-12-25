@@ -1,30 +1,36 @@
 package defpackage;
+public final class ck2 extends rh3 {
+    public final rp F = new rp((int[]) null);
+    public final ok2 G;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ck2 implements ai2 {
-    public final TLObject a;
-    public final qk2 b;
-
-    public ck2(qk2 qk2Var, TLObject tLObject) {
-        this.b = qk2Var;
-        this.a = tLObject;
+    public ck2(ok2 ok2Var) {
+        this.G = ok2Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.E0(user);
+    public final void N() {
+        this.F.e();
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void O() {
+        this.G.c.invalidate();
+    }
+
+    @Override
+    public final void P(vo9 vo9Var) {
+        this.G.c.invalidate();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            this.F.d();
         }
+        super.m();
     }
 }

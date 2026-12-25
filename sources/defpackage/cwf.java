@@ -1,36 +1,46 @@
 package defpackage;
-public final class cwf extends h7g {
-    private static final cwf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public final class cwf extends jyf {
+    public final transient int h;
+    public final transient int n;
+    public final jyf r;
 
-    static {
-        ?? h7gVar = new h7g();
-        zzb = h7gVar;
-        h7g.e(cwf.class, h7gVar);
+    public cwf(jyf jyfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = jyfVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new g7g(zzb);
-                }
-                return new h7g();
-            }
-            return new e9g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", nu7.r, "zzh"});
-        }
-        return (byte) 1;
+    public final int g() {
+        return this.r.h() + this.h + this.n;
+    }
+
+    @Override
+    public final Object get(int i) {
+        qtf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int h() {
+        return this.r.h() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final jyf subList(int i, int i2) {
+        qtf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

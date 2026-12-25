@@ -1,21 +1,24 @@
 package defpackage;
-public final class ts1 implements lo9 {
-    public final yx1 a;
+public final class ts1 implements hz8 {
+    public boolean a = true;
+    public final bl9 b;
 
-    public ts1(yx1 yx1Var) {
-        this.a = yx1Var;
+    public ts1(bl9 bl9Var) {
+        this.b = bl9Var;
     }
 
     @Override
-    public final boolean mo4f(float r10, float r11, int r12, android.view.View r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ts1.mo4f(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void j(float f) {
+    public final void a(float f, float f2) {
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        bl9 bl9Var = this.b;
+        if (i == 0 && !this.a) {
+            bl9Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            bl9Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
+            }
+        }
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
+public final class m8f implements k68 {
+    public static final m8f a = new Object();
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class m8f {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return b04.b(edgeEffect);
-        }
-        return 0.0f;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return b04.c(edgeEffect, f, f2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        a04.a(edgeEffect, f, f2);
-        return f;
+        throw new ClassCastException();
     }
 }

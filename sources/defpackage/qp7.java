@@ -1,8 +1,6 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qp7 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public int c;
+import org.telegram.tgnet.TLRPC;
+public interface qp7 {
+    void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str);
 }

@@ -1,114 +1,75 @@
 package defpackage;
 
+import android.media.MediaMetadata;
 import android.os.Bundle;
-public final class m67 {
-    public static final m67 f = new m67(new l67());
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final long a;
-    public final long b;
-    public final long c;
-    public final float d;
-    public final float e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class m67 implements Parcelable {
+    public static final Parcelable.Creator<m67> CREATOR;
+    public static final ru c;
+    public static final String[] d;
+    public final Bundle a;
+    public MediaMetadata b;
 
     static {
-        String str = ayc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
+        ?? f4bVar = new f4b(0);
+        c = f4bVar;
+        f4bVar.put("android.media.metadata.TITLE", 1);
+        f4bVar.put("android.media.metadata.ARTIST", 1);
+        f4bVar.put("android.media.metadata.DURATION", 0);
+        f4bVar.put("android.media.metadata.ALBUM", 1);
+        f4bVar.put("android.media.metadata.AUTHOR", 1);
+        f4bVar.put("android.media.metadata.WRITER", 1);
+        f4bVar.put("android.media.metadata.COMPOSER", 1);
+        f4bVar.put("android.media.metadata.COMPILATION", 1);
+        f4bVar.put("android.media.metadata.DATE", 1);
+        f4bVar.put("android.media.metadata.YEAR", 0);
+        f4bVar.put("android.media.metadata.GENRE", 1);
+        f4bVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        f4bVar.put("android.media.metadata.NUM_TRACKS", 0);
+        f4bVar.put("android.media.metadata.DISC_NUMBER", 0);
+        f4bVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        f4bVar.put("android.media.metadata.ART", 2);
+        f4bVar.put("android.media.metadata.ART_URI", 1);
+        f4bVar.put("android.media.metadata.ALBUM_ART", 2);
+        f4bVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        f4bVar.put("android.media.metadata.USER_RATING", 3);
+        f4bVar.put("android.media.metadata.RATING", 3);
+        f4bVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        f4bVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        f4bVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        f4bVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        f4bVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        f4bVar.put("android.media.metadata.MEDIA_ID", 1);
+        f4bVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        f4bVar.put("android.media.metadata.MEDIA_URI", 1);
+        f4bVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        f4bVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
+        CREATOR = new e61((byte) 28);
     }
 
-    public m67(l67 l67Var) {
-        long j2 = l67Var.a;
-        long j3 = l67Var.b;
-        long j4 = l67Var.c;
-        float f2 = l67Var.d;
-        float f3 = l67Var.e;
-        this.a = j2;
-        this.b = j3;
-        this.c = j4;
-        this.d = f2;
-        this.e = f3;
+    public m67(Bundle bundle) {
+        Bundle bundle2 = new Bundle(bundle);
+        this.a = bundle2;
+        ClassLoader classLoader = la7.class.getClassLoader();
+        classLoader.getClass();
+        bundle2.setClassLoader(classLoader);
     }
 
-    public final l67 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        return obj;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        m67 m67Var = f;
-        long j2 = m67Var.a;
-        long j3 = this.a;
-        if (j3 != j2) {
-            bundle.putLong(g, j3);
-        }
-        long j4 = m67Var.b;
-        long j5 = this.b;
-        if (j5 != j4) {
-            bundle.putLong(h, j5);
-        }
-        long j6 = m67Var.c;
-        long j7 = this.c;
-        if (j7 != j6) {
-            bundle.putLong(i, j7);
-        }
-        float f2 = m67Var.d;
-        float f3 = this.d;
-        if (f3 != f2) {
-            bundle.putFloat(j, f3);
-        }
-        float f4 = m67Var.e;
-        float f5 = this.e;
-        if (f5 != f4) {
-            bundle.putFloat(k, f5);
-        }
-        return bundle;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof m67)) {
-            return false;
-        }
-        m67 m67Var = (m67) obj;
-        if (this.a == m67Var.a && this.b == m67Var.b && this.c == m67Var.c && this.d == m67Var.d && this.e == m67Var.e) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i2;
-        long j2 = this.a;
-        long j3 = this.b;
-        long j4 = this.c;
-        int i3 = ((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31;
-        float f2 = this.d;
-        int i4 = 0;
-        if (f2 != 0.0f) {
-            i2 = Float.floatToIntBits(f2);
-        } else {
-            i2 = 0;
-        }
-        int i5 = (i3 + i2) * 31;
-        float f3 = this.e;
-        if (f3 != 0.0f) {
-            i4 = Float.floatToIntBits(f3);
-        }
-        return i5 + i4;
+    public m67(Parcel parcel) {
+        Bundle readBundle = parcel.readBundle(la7.class.getClassLoader());
+        readBundle.getClass();
+        this.a = readBundle;
     }
 }

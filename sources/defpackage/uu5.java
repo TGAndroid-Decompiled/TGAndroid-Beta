@@ -1,19 +1,13 @@
 package defpackage;
 
 import java.util.Map;
-public abstract class uu5 {
-    public final String a;
-    public final int b;
-    public final Map c;
-    public int d = -1;
+public final class uu5 extends su5 {
+    public final int c;
+    public final Map d;
 
-    public uu5(int i, String str, Map map) {
-        this.a = str;
-        this.b = i;
-        this.c = map;
-    }
-
-    public Map a() {
-        return this.c;
+    public uu5(int i, nc3 nc3Var, Map map) {
+        super(bxb.i(i, "Response code: "), nc3Var, 2004);
+        this.c = i;
+        this.d = map;
     }
 }

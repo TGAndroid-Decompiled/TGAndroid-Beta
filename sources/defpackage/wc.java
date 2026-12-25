@@ -25,9 +25,9 @@ import org.telegram.tlgen.TLMethod_agent_setEffort;
 public final class wc extends View {
     public static final int[] r0 = {-9648385, -13660938, -8758017};
     public static final int[] s0 = {-6650113, -11127568, -9815041};
-    public static final m93 t0 = new m93(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final m93 u0 = new m93(0.4d, 0.0d, 0.2d, 1.0d);
-    public static final m93 v0 = new m93(0.42d, 0.0d, 0.58d, 1.0d);
+    public static final k93 t0 = new k93(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final k93 u0 = new k93(0.4d, 0.0d, 0.2d, 1.0d);
+    public static final k93 v0 = new k93(0.42d, 0.0d, 0.58d, 1.0d);
     public boolean H;
     public boolean I;
     public float J;
@@ -44,7 +44,7 @@ public final class wc extends View {
     public float U;
     public float V;
     public float W;
-    public final h8c a;
+    public final z6c a;
     public float a0;
     public final byte b;
     public float b0;
@@ -75,7 +75,7 @@ public final class wc extends View {
     public ValueAnimator x;
     public ValueAnimator y;
 
-    public wc(Context context, h8c h8cVar) {
+    public wc(Context context, z6c z6cVar) {
         super(context);
         this.c = cn.M(14.0f);
         this.N = new float[64];
@@ -95,7 +95,7 @@ public final class wc extends View {
         this.j0 = new PathMeasure();
         this.k0 = new float[2];
         this.b = (byte) 4;
-        this.a = h8cVar;
+        this.a = z6cVar;
         this.M = ViewConfiguration.get(context).getScaledTouchSlop();
         paint.setDither(true);
         if (Build.VERSION.SDK_INT >= 29) {
@@ -108,7 +108,7 @@ public final class wc extends View {
             this.N[i] = random.nextFloat();
             this.O[i] = (random.nextFloat() * 2.0f) - 1.0f;
             this.P[i] = random.nextFloat() + 0.5f;
-            this.Q[i] = j19.f(random, 0.8f, 0.6f);
+            this.Q[i] = k09.f(random, 0.8f, 0.6f);
             this.R[i] = random.nextFloat() * 3.1415927f * 2.0f;
             random.nextFloat();
         }
@@ -123,7 +123,7 @@ public final class wc extends View {
     }
 
     public static int g(float f, int i, int i2) {
-        return or2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
+        return mr2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
     }
 
     private void setPos(float f) {

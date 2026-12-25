@@ -1,16 +1,30 @@
 package defpackage;
-public final class neb {
-    public final float a;
-    public final z4c b;
-    public final z4c c;
+public final class neb implements Runnable {
+    public final byte a;
+    public final e55 b;
 
-    public neb(float f, String str, CharSequence charSequence) {
-        this.b = new z4c(str, 12.0f, null);
-        this.c = new z4c(charSequence, 12.0f, cn.o());
-        this.a = (a() / 2.0f) + f;
+    public neb(e55 e55Var, byte b) {
+        this.a = b;
+        this.b = e55Var;
     }
 
-    public final float a() {
-        return Math.max(this.b.h(), this.c.h());
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e55 e55Var = this.b;
+        switch (b) {
+            case 0:
+                e55Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                return;
+            case 1:
+                e55Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                return;
+            case 2:
+                cn.g3(new neb(e55Var, (byte) 3));
+                return;
+            default:
+                e55Var.a(Boolean.FALSE, null);
+                return;
+        }
     }
 }

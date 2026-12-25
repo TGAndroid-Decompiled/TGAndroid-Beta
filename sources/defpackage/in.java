@@ -41,15 +41,15 @@ public final class in extends ImageReceiver {
                 return super.g0(drawable, str, i, z, i2);
             case 3:
                 if (drawable != null && i != 1) {
-                    j19.u(((dq6) ((ge0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), m93.k, 250L);
+                    k09.u(((aq6) ((ge0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), k93.k, 250L);
                 }
                 return super.g0(drawable, str, i, z, i2);
             case 4:
-                jn8 jn8Var = (jn8) obj;
+                jm8 jm8Var = (jm8) obj;
                 boolean g03 = super.g0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = jn8Var.M0) != null) {
+                if (i == 1 && (runnable = jm8Var.M0) != null) {
                     runnable.run();
-                    jn8Var.M0 = null;
+                    jm8Var.M0 = null;
                 }
                 return g03;
             case 5:
@@ -69,7 +69,7 @@ public final class in extends ImageReceiver {
                 super.invalidate();
                 return;
             case 2:
-                View view = ((fc2) obj).b;
+                View view = ((dc2) obj).b;
                 if (view != null) {
                     view.invalidate();
                     return;
@@ -77,9 +77,9 @@ public final class in extends ImageReceiver {
                 return;
             case 6:
                 super.invalidate();
-                mgd mgdVar = ((lgd) obj).d0;
-                int i = mgd.M1;
-                mgdVar.h0();
+                dfd dfdVar = ((cfd) obj).d0;
+                int i = dfd.M1;
+                dfdVar.h0();
                 return;
             default:
                 super.invalidate();

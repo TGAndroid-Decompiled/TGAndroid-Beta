@@ -1,185 +1,365 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public abstract class f1a {
-    public static ArrayList a(int i, ArrayList arrayList) {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
+public final class f1a extends o0a {
+    public static Paint s0;
+    public static Paint t0;
+    public final boolean c0;
+    public final ArrayList d0;
+    public final int e0;
+    public final int f0;
+    public int g0;
+    public float h0;
+    public boolean i0;
+    public boolean j0;
+    public float k0;
+    public float l0;
+    public int m0;
+    public int n0;
+    public int o0;
+    public VelocityTracker p0;
+    public ValueAnimator q0;
+    private final Path r0;
+
+    public f1a(s1a s1aVar, Rect rect, int i, TL_iv.pageBlockSlideshow pageblockslideshow, boolean z) {
+        super(s1aVar, rect, i);
+        i0a i0aVar;
+        this.d0 = new ArrayList();
+        this.r0 = new Path();
+        this.c0 = z;
+        for (int i2 = 0; i2 < pageblockslideshow.items.size(); i2++) {
+            TL_iv.PageBlock pageBlock = pageblockslideshow.items.get(i2);
+            if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+                i0aVar = new i0a(s1aVar, (TL_iv.pageBlockPhoto) pageBlock);
+            } else if (pageBlock instanceof TL_iv.pageBlockVideo) {
+                i0aVar = new i0a(s1aVar, (TL_iv.pageBlockVideo) pageBlock);
+            } else {
+                i0aVar = null;
+            }
+            if (i0aVar != null) {
+                this.d0.add(i0aVar);
+            }
+        }
+        ArrayList arrayList = this.d0;
+        if (arrayList.isEmpty()) {
+            this.f0 = 0;
+            this.e0 = 0;
+            return;
+        }
+        this.e0 = this.c;
         int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            b((TL_iv.PageBlock) obj, linkedHashSet);
-        }
-        ArrayList arrayList2 = new ArrayList(linkedHashSet.size());
-        pq7 v1 = pq7.v1(i);
-        Iterator it = linkedHashSet.iterator();
-        while (it.hasNext()) {
-            Long l = (Long) it.next();
-            l.getClass();
-            TLRPC.User a2 = v1.a2(l);
-            if (a2 != null) {
-                TLRPC.InputUser t1 = v1.t1(a2);
-                if (!(t1 instanceof TLRPC.TL_inputUserEmpty)) {
-                    arrayList2.add(t1);
-                }
+        int i3 = 0;
+        float f = 0.0f;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            float f2 = ((i0a) obj).I;
+            if (f2 <= 0.0f) {
+                f2 = 1.0f;
             }
+            f += f2;
         }
-        return arrayList2;
+        int max = (int) (this.e0 / Math.max(0.5f, f / arrayList.size()));
+        Point point = cn.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        this.f0 = max > max2 ? max2 : max;
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            Object obj2 = arrayList.get(i4);
+            i4++;
+            ((i0a) obj2).l(0, 0, this.e0, this.f0);
+        }
     }
 
-    public static void b(TL_iv.PageBlock pageBlock, LinkedHashSet linkedHashSet) {
-        ArrayList<TL_iv.pageTableCell> arrayList;
-        if (pageBlock != null) {
-            d(pageBlock.text, linkedHashSet);
-            TL_iv.PageCaption pageCaption = pageBlock.caption;
-            if (pageCaption != null) {
-                d(pageCaption.text, linkedHashSet);
-                d(pageCaption.credit, linkedHashSet);
+    @Override
+    public final void B(int i, Rect rect) {
+        Rect rect2 = this.b;
+        int i2 = rect2.left;
+        int i3 = ((int) this.S) + rect2.top;
+        rect.set(i2, i3, this.e0 + i2, this.f0 + i3);
+    }
+
+    @Override
+    public final int C() {
+        return !this.d0.isEmpty();
+    }
+
+    @Override
+    public final CharSequence E(int i) {
+        ArrayList arrayList = this.d0;
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        int max = Math.max(0, Math.min(this.g0, arrayList.size() - 1));
+        return TextUtils.concat(((i0a) arrayList.get(max)).f(), ", ", uo6.a0(null, null, 2131747394, Integer.valueOf(max + 1), Integer.valueOf(arrayList.size())));
+    }
+
+    @Override
+    public final int J() {
+        return this.f0;
+    }
+
+    @Override
+    public final int K() {
+        return L();
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return rect.left + this.c + rect.right;
+    }
+
+    @Override
+    public final boolean Q() {
+        if (!this.i0) {
+            ValueAnimator valueAnimator = this.q0;
+            if (valueAnimator == null || !valueAnimator.isRunning()) {
+                return false;
             }
-            int i = 0;
-            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                ArrayList<TL_keyboard.PageButton> arrayList2 = ((TL_iv.pageBlockButtonRow) pageBlock).buttons;
-                if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    while (i < size) {
-                        TL_keyboard.PageButton pageButton = arrayList2.get(i);
-                        i++;
-                        TL_keyboard.PageButton pageButton2 = pageButton;
-                        if (pageButton2 != null) {
-                            TL_keyboard.InlineButtonType inlineButtonType = pageButton2.type;
-                            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-                                long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
-                                if (j != 0) {
-                                    linkedHashSet.add(Long.valueOf(j));
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void U() {
+        ArrayList arrayList = this.d0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            i0a i0aVar = (i0a) obj;
+            View view = this.b0;
+            i0aVar.W = view;
+            ImageReceiver imageReceiver = i0aVar.c;
+            imageReceiver.o0(view);
+            imageReceiver.H();
+            ImageReceiver imageReceiver2 = i0aVar.d;
+            imageReceiver2.o0(view);
+            imageReceiver2.H();
+            i0aVar.d(view);
+            i0aVar.m(view, false);
+        }
+    }
+
+    @Override
+    public final boolean V(int i, View view) {
+        ArrayList arrayList = this.d0;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        return ((i0a) arrayList.get(Math.max(0, Math.min(this.g0, arrayList.size() - 1)))).j(view);
+    }
+
+    @Override
+    public final void W() {
+        int i = 0;
+        b0(false);
+        this.i0 = false;
+        this.j0 = false;
+        VelocityTracker velocityTracker = this.p0;
+        if (velocityTracker != null) {
+            velocityTracker.recycle();
+            this.p0 = null;
+        }
+        ArrayList arrayList = this.d0;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            i0a i0aVar = (i0a) obj;
+            i0aVar.c.J();
+            i0aVar.d.J();
+            i0aVar.e = null;
+            gx3.q(i0aVar.a.a).v(i0aVar);
+        }
+    }
+
+    @Override
+    public final void X(android.graphics.Canvas r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f1a.X(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        boolean k;
+        VelocityTracker velocityTracker;
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        Rect rect = this.b;
+        motionEvent.offsetLocation(-rect.left, -rect.top);
+        ArrayList arrayList = this.d0;
+        try {
+            if (actionMasked == 0) {
+                if (this.m0 == 0 && (view = this.b0) != null) {
+                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+                    this.m0 = viewConfiguration.getScaledTouchSlop();
+                    this.n0 = viewConfiguration.getScaledMinimumFlingVelocity();
+                    this.o0 = viewConfiguration.getScaledMaximumFlingVelocity();
+                }
+                this.k0 = motionEvent.getX();
+                this.l0 = motionEvent.getY();
+                this.i0 = false;
+                this.j0 = false;
+                VelocityTracker velocityTracker2 = this.p0;
+                if (velocityTracker2 == null) {
+                    this.p0 = VelocityTracker.obtain();
+                } else {
+                    velocityTracker2.clear();
+                }
+                this.p0.addMovement(motionEvent);
+                b0(true);
+                ValueAnimator valueAnimator = this.q0;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.q0 = null;
+                }
+                int i = this.g0;
+                if (i >= 0 && i < arrayList.size()) {
+                    ((i0a) arrayList.get(this.g0)).k(this.b0, motionEvent);
+                }
+            } else {
+                float f = 0.0f;
+                if (actionMasked == 2) {
+                    if (!this.j0) {
+                        VelocityTracker velocityTracker3 = this.p0;
+                        if (velocityTracker3 != null) {
+                            velocityTracker3.addMovement(motionEvent);
+                        }
+                        float x = motionEvent.getX() - this.k0;
+                        float y = motionEvent.getY() - this.l0;
+                        if (!this.i0 && Math.abs(y) > this.m0 && Math.abs(y) > Math.abs(x)) {
+                            this.j0 = true;
+                            int i2 = this.g0;
+                            if (i2 >= 0 && i2 < arrayList.size()) {
+                                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                                obtain.setAction(3);
+                                ((i0a) arrayList.get(this.g0)).k(this.b0, obtain);
+                                obtain.recycle();
+                            }
+                            b0(false);
+                        } else {
+                            if (!this.i0 && Math.abs(x) > this.m0 && Math.abs(x) > Math.abs(y)) {
+                                this.i0 = true;
+                                int i3 = this.g0;
+                                if (i3 >= 0 && i3 < arrayList.size()) {
+                                    MotionEvent obtain2 = MotionEvent.obtain(motionEvent);
+                                    obtain2.setAction(3);
+                                    ((i0a) arrayList.get(this.g0)).k(this.b0, obtain2);
+                                    obtain2.recycle();
                                 }
                             }
-                            d(pageButton2.text, linkedHashSet);
+                            if (this.i0) {
+                                float f2 = (-x) / this.e0;
+                                int i4 = this.g0;
+                                if (i4 == 0 && f2 < 0.0f) {
+                                    f2 *= 0.3f;
+                                }
+                                if (i4 == arrayList.size() - 1 && f2 > 0.0f) {
+                                    f2 *= 0.3f;
+                                }
+                                this.h0 = f2;
+                                View view2 = this.b0;
+                                if (view2 != null) {
+                                    view2.invalidate();
+                                }
+                            } else {
+                                int i5 = this.g0;
+                                if (i5 >= 0 && i5 < arrayList.size()) {
+                                    k = ((i0a) arrayList.get(this.g0)).k(this.b0, motionEvent);
+                                    return k;
+                                }
+                                return false;
+                            }
                         }
                     }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                d(((TL_iv.pageBlockBlockquote) pageBlock).caption, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                d(((TL_iv.pageBlockPullquote) pageBlock).caption, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
-                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
-                d(pageblockblockquoteblocks.caption, linkedHashSet);
-                c(pageblockblockquoteblocks.blocks, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-                d(pageblockdetails.title, linkedHashSet);
-                c(pageblockdetails.blocks, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockList) {
-                ArrayList<TL_iv.PageListItem> arrayList3 = ((TL_iv.pageBlockList) pageBlock).items;
-                if (arrayList3 != null) {
-                    int size2 = arrayList3.size();
-                    while (i < size2) {
-                        TL_iv.PageListItem pageListItem = arrayList3.get(i);
-                        i++;
-                        TL_iv.PageListItem pageListItem2 = pageListItem;
-                        if (pageListItem2 instanceof TL_iv.TL_pageListItemText) {
-                            d(((TL_iv.TL_pageListItemText) pageListItem2).text, linkedHashSet);
-                        } else if (pageListItem2 instanceof TL_iv.TL_pageListItemBlocks) {
-                            c(((TL_iv.TL_pageListItemBlocks) pageListItem2).blocks, linkedHashSet);
+                } else {
+                    if (actionMasked == 1 || actionMasked == 3) {
+                        boolean z = this.j0;
+                        this.j0 = false;
+                        if (!z && actionMasked == 1 && (velocityTracker = this.p0) != null) {
+                            velocityTracker.addMovement(motionEvent);
+                            this.p0.computeCurrentVelocity(1000, this.o0);
+                            float xVelocity = this.p0.getXVelocity();
+                            float yVelocity = this.p0.getYVelocity();
+                            if (Math.abs(xVelocity) >= this.n0 && Math.abs(xVelocity) > Math.abs(yVelocity)) {
+                                f = xVelocity;
+                            }
                         }
-                    }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockOrderedList) {
-                ArrayList<TL_iv.PageListOrderedItem> arrayList4 = ((TL_iv.pageBlockOrderedList) pageBlock).items;
-                if (arrayList4 != null) {
-                    int size3 = arrayList4.size();
-                    while (i < size3) {
-                        TL_iv.PageListOrderedItem pageListOrderedItem = arrayList4.get(i);
-                        i++;
-                        TL_iv.PageListOrderedItem pageListOrderedItem2 = pageListOrderedItem;
-                        if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemText) {
-                            d(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem2).text, linkedHashSet);
-                        } else if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemBlocks) {
-                            c(((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem2).blocks, linkedHashSet);
+                        VelocityTracker velocityTracker4 = this.p0;
+                        if (velocityTracker4 != null) {
+                            velocityTracker4.recycle();
+                            this.p0 = null;
                         }
-                    }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockTable) {
-                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
-                d(pageblocktable.title, linkedHashSet);
-                ArrayList<TL_iv.pageTableRow> arrayList5 = pageblocktable.rows;
-                if (arrayList5 != null) {
-                    int size4 = arrayList5.size();
-                    int i2 = 0;
-                    while (i2 < size4) {
-                        TL_iv.pageTableRow pagetablerow = arrayList5.get(i2);
-                        i2++;
-                        TL_iv.pageTableRow pagetablerow2 = pagetablerow;
-                        if (pagetablerow2 != null && (arrayList = pagetablerow2.cells) != null) {
-                            int size5 = arrayList.size();
-                            int i3 = 0;
-                            while (i3 < size5) {
-                                TL_iv.pageTableCell pagetablecell = arrayList.get(i3);
-                                i3++;
-                                TL_iv.pageTableCell pagetablecell2 = pagetablecell;
-                                if (pagetablecell2 != null) {
-                                    d(pagetablecell2.text, linkedHashSet);
+                        b0(false);
+                        if (!z) {
+                            if (this.i0) {
+                                this.i0 = false;
+                                j0(f);
+                            } else {
+                                int i6 = this.g0;
+                                if (i6 >= 0 && i6 < arrayList.size()) {
+                                    k = ((i0a) arrayList.get(this.g0)).k(this.b0, motionEvent);
+                                    return k;
                                 }
                             }
                         }
                     }
+                    return false;
                 }
-            } else if (pageBlock instanceof TL_iv.pageBlockCollage) {
-                c(((TL_iv.pageBlockCollage) pageBlock).items, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                c(((TL_iv.pageBlockSlideshow) pageBlock).items, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockEmbedPost) {
-                c(((TL_iv.pageBlockEmbedPost) pageBlock).blocks, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockCover) {
-                b(((TL_iv.pageBlockCover) pageBlock).cover, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockRelatedArticles) {
-                d(((TL_iv.pageBlockRelatedArticles) pageBlock).title, linkedHashSet);
             }
+            return true;
+        } finally {
+            motionEvent.offsetLocation(rect.left, rect.top);
         }
     }
 
-    public static void c(ArrayList arrayList, LinkedHashSet linkedHashSet) {
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                b((TL_iv.PageBlock) obj, linkedHashSet);
-            }
-        }
-    }
-
-    public static void d(TL_iv.RichText richText, LinkedHashSet linkedHashSet) {
-        if (richText != null) {
-            if (richText instanceof TL_iv.textButton) {
-                TL_keyboard.InlineButtonType inlineButtonType = ((TL_iv.textButton) richText).type;
-                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-                    long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
-                    if (j != 0) {
-                        linkedHashSet.add(Long.valueOf(j));
+    public final void j0(float f) {
+        int i;
+        int i2;
+        int i3 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        ArrayList arrayList = this.d0;
+        if (i3 >= 0 || this.g0 >= arrayList.size() - 1) {
+            i = -1;
+            if (f <= 0.0f || this.g0 <= 0) {
+                if (this.h0 <= 0.5f || this.g0 >= arrayList.size() - 1) {
+                    if (this.h0 >= -0.5f || this.g0 <= 0) {
+                        i = 0;
                     }
                 }
-            } else if (richText instanceof TL_iv.textDiff) {
-                d(((TL_iv.textDiff) richText).old_text, linkedHashSet);
             }
-            d(richText.text, linkedHashSet);
-            ArrayList<TL_iv.RichText> arrayList = richText.texts;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    TL_iv.RichText richText2 = arrayList.get(i);
-                    i++;
-                    d(richText2, linkedHashSet);
-                }
-            }
+            int i4 = i + this.g0;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h0, i4 - i2);
+            this.q0 = ofFloat;
+            ofFloat.setDuration(420L);
+            this.q0.setInterpolator(k93.h);
+            this.q0.addUpdateListener(new j69(this, (byte) 18));
+            this.q0.addListener(new fp(this, i4, (byte) 10));
+            this.q0.start();
         }
+        i = 1;
+        int i42 = i + this.g0;
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.h0, i42 - i2);
+        this.q0 = ofFloat2;
+        ofFloat2.setDuration(420L);
+        this.q0.setInterpolator(k93.h);
+        this.q0.addUpdateListener(new j69(this, (byte) 18));
+        this.q0.addListener(new fp(this, i42, (byte) 10));
+        this.q0.start();
     }
 }

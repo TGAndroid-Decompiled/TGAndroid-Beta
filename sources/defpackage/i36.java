@@ -1,7 +1,8 @@
 package defpackage;
 
 import android.os.SystemClock;
-import android.view.animation.OvershootInterpolator;
+import android.view.animation.AnimationUtils;
+import java.util.Arrays;
 import org.telegram.ui.Components.s;
 public final class i36 implements Runnable {
     public final byte a;
@@ -14,53 +15,168 @@ public final class i36 implements Runnable {
 
     @Override
     public final void run() {
-        e7a e7aVar;
-        byte b = this.a;
-        s sVar = this.b;
-        switch (b) {
+        float[] fArr;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        boolean z;
+        float f5;
+        float f6;
+        float f7 = 0.016666668f;
+        boolean z2 = false;
+        switch (this.a) {
             case 0:
-                r36 r36Var = sVar.x;
-                if (sVar.o0 && sVar.getVisibility() == 0 && !sVar.O(true)) {
-                    r36Var.setAlpha(1.0f);
-                    r36Var.setScaleX(1.0f);
-                    r36Var.setScaleY(1.0f);
-                    sVar.K.setAlpha(1.0f);
-                    return;
-                }
-                return;
-            case 1:
-                e7a e7aVar2 = sVar.a0;
-                if (e7aVar2 != null && e7aVar2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = sVar.K0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        sVar.a0();
-                        return;
+                s sVar = this.b;
+                sVar.W1 = false;
+                if (sVar.V != null) {
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    long j = sVar.a2;
+                    if (j != 0) {
+                        f7 = Math.min(0.033f, ((float) (uptimeMillis - j)) / 1000.0f);
                     }
+                    sVar.a2 = uptimeMillis;
+                    float[] fArr2 = i6a.c[sVar.T1];
+                    float[] fArr3 = new float[sVar.U1.length];
+                    int i = 0;
+                    boolean z3 = false;
+                    while (true) {
+                        float[] fArr4 = sVar.U1;
+                        if (i < fArr4.length) {
+                            float[] fArr5 = sVar.V1;
+                            float f8 = fArr5[i];
+                            float f9 = ((((fArr2[i] - fArr4[i]) * 186.57097f) - (27.318197f * f8)) * f7) + f8;
+                            fArr5[i] = f9;
+                            float f10 = (f9 * f7) + fArr4[i];
+                            fArr4[i] = f10;
+                            if (Math.abs(fArr2[i] - f10) > 0.0015f || Math.abs(sVar.V1[i]) > 0.01f) {
+                                z3 = true;
+                            }
+                            fArr3[i] = Math.min(1.0f, sVar.U1[i]);
+                            i++;
+                        } else if (z3) {
+                            sVar.setShapeMorphByView(sVar.N());
+                            c4a c4aVar = sVar.V.l;
+                            c4aVar.t1 = fArr3;
+                            u4a u4aVar = c4aVar.v;
+                            if (u4aVar != null) {
+                                u4aVar.j0 = fArr3;
+                            }
+                            sVar.setShownShape(fArr3);
+                            sVar.W1 = true;
+                            sVar.postOnAnimation(this);
+                            return;
+                        } else {
+                            System.arraycopy(fArr2, 0, fArr4, 0, fArr4.length);
+                            Arrays.fill(sVar.V1, 0.0f);
+                            if (sVar.T1 == 0) {
+                                fArr = null;
+                            } else {
+                                fArr = (float[]) fArr2.clone();
+                            }
+                            c4a c4aVar2 = sVar.V.l;
+                            c4aVar2.t1 = fArr;
+                            u4a u4aVar2 = c4aVar2.v;
+                            if (u4aVar2 != null) {
+                                u4aVar2.j0 = fArr;
+                            }
+                            sVar.setShownShape(fArr);
+                            if (fArr != null && sVar.N()) {
+                                z2 = true;
+                            }
+                            sVar.setShapeMorphByView(z2);
+                            return;
+                        }
+                    }
+                } else {
                     return;
                 }
-                return;
-            case 2:
-                OvershootInterpolator overshootInterpolator = s.M2;
-                sVar.Y();
-                return;
-            case 3:
-                OvershootInterpolator overshootInterpolator2 = s.M2;
-                sVar.r();
-                return;
+                break;
             default:
-                OvershootInterpolator overshootInterpolator3 = s.M2;
-                f7a f7aVar = sVar.V;
-                if (f7aVar != null && (e7aVar = sVar.a0) != null) {
-                    if (e7aVar.a == 3) {
-                        sVar.C();
-                        return;
-                    } else if (e7aVar.e) {
-                        f7aVar.v();
-                        return;
+                s sVar2 = this.b;
+                sVar2.r1 = false;
+                long uptimeMillis2 = SystemClock.uptimeMillis();
+                long j2 = sVar2.p1;
+                if (j2 != 0) {
+                    f7 = Math.min(0.033f, ((float) (uptimeMillis2 - j2)) / 1000.0f);
+                }
+                float f11 = f7;
+                sVar2.p1 = uptimeMillis2;
+                float f12 = sVar2.c1;
+                float f13 = sVar2.d1;
+                if (sVar2.Z0) {
+                    f = 0.24f;
+                    f2 = 0.8f;
+                    f3 = 1.0f;
+                } else {
+                    f = 0.18f;
+                    f2 = 1.0f;
+                    f3 = 0.0f;
+                }
+                float[] P = s.P(f12, f13, f3, f, f2, f11);
+                float f14 = P[0];
+                sVar2.c1 = f14;
+                sVar2.d1 = P[1];
+                if (sVar2.Z0) {
+                    f4 = 1.0f;
+                } else {
+                    f4 = 0.0f;
+                }
+                if (Math.abs(f14 - f4) <= 0.002f && Math.abs(sVar2.d1) <= 0.01f) {
+                    if (sVar2.Z0) {
+                        f6 = 1.0f;
                     } else {
-                        return;
+                        f6 = 0.0f;
                     }
+                    sVar2.c1 = f6;
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (!sVar2.j1) {
+                    float b = glf.b(0.44f, sVar2.b1);
+                    float c = glf.c(0.44f, sVar2.b1);
+                    float[] P2 = s.P(sVar2.e1, sVar2.g1, b, 0.42f, 0.86f, f11);
+                    sVar2.e1 = P2[0];
+                    sVar2.g1 = P2[1];
+                    float[] P3 = s.P(sVar2.f1, sVar2.h1, c, 0.42f, 0.86f, f11);
+                    sVar2.f1 = P3[0];
+                    sVar2.h1 = P3[1];
+                    sVar2.e1 = Math.max(0.19800001f, Math.min(0.802f, sVar2.e1));
+                    sVar2.f1 = Math.max(0.1872f, Math.min(0.7912f, sVar2.f1));
+                    if (Math.abs(sVar2.f1 - c) + Math.abs(sVar2.e1 - b) <= 0.001f) {
+                        if (Math.abs(sVar2.h1) + Math.abs(sVar2.g1) <= 0.01f) {
+                            sVar2.e1 = b;
+                            sVar2.f1 = c;
+                        }
+                    }
+                    z = true;
+                }
+                if (sVar2.a1) {
+                    f5 = 1.0f;
+                } else {
+                    f5 = 0.0f;
+                }
+                if (sVar2.t1 != 0) {
+                    float min = Math.min(1.0f, ((float) (AnimationUtils.currentAnimationTimeMillis() - sVar2.t1)) / 460.0f);
+                    float f15 = sVar2.u1;
+                    sVar2.i1 = (n6a.d(min, 0.3f, 0.0f, 0.2f) * (f5 - f15)) + f15;
+                    if (min >= 1.0f) {
+                        sVar2.i1 = f5;
+                        sVar2.t1 = 0L;
+                    } else {
+                        z = true;
+                    }
+                } else if (sVar2.i1 != f5) {
+                    sVar2.i1 = f5;
+                }
+                sVar2.I();
+                sVar2.W();
+                sVar2.V();
+                if (z || sVar2.j1) {
+                    sVar2.r1 = true;
+                    sVar2.postOnAnimation(this);
+                    return;
                 }
                 return;
         }

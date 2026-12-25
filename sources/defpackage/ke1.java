@@ -1,23 +1,64 @@
 package defpackage;
+public final class ke1 extends ao0 {
+    public final byte s;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class ke1 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public boolean d;
-
-    public ke1(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public ke1(int i, z6c z6cVar) {
+        super(i, z6cVar);
+        this.s = (byte) 2;
     }
 
-    public final void a(String str) {
-        if (this.d) {
-            return;
+    @Override
+    public final int A1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
+                }
+                return 536870912;
+            default:
+                return super.A1();
         }
-        this.d = true;
-        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
+    }
+
+    @Override
+    public final int E0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return 536870912;
+            default:
+                return super.E0();
+        }
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    @Override
+    public final int j0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 117440511;
+                }
+                return 285212672;
+            default:
+                return super.j0();
+        }
+    }
+
+    public ke1(z6c z6cVar, int i, float f, byte b) {
+        super(f, i, z6cVar);
+        this.s = b;
     }
 }

@@ -20,9 +20,9 @@ public final class sg0 extends GradientDrawable {
 
     public sg0(GradientDrawable.Orientation orientation, int[] iArr) {
         super(orientation, iArr);
-        this.b = new f5b(0);
-        this.c = new f5b(0);
-        this.d = new f5b(0);
+        this.b = new f4b(0);
+        this.c = new f4b(0);
+        this.d = new f4b(0);
         this.e = new ArrayList();
         Paint paint = new Paint(1);
         this.f = paint;
@@ -118,11 +118,11 @@ public final class sg0 extends GradientDrawable {
     public final void a() {
         if (!this.g) {
             for (int size = this.e.size() - 1; size >= 0; size--) {
-                pv3 pv3Var = Utilities.e;
+                nv3 nv3Var = Utilities.e;
                 Runnable[] runnableArr = (Runnable[]) this.e.remove(size);
-                pv3Var.getClass();
+                nv3Var.getClass();
                 for (Runnable runnable : runnableArr) {
-                    pv3Var.a(runnable);
+                    nv3Var.a(runnable);
                 }
             }
             for (int i = this.b.c - 1; i >= 0; i--) {
@@ -151,8 +151,8 @@ public final class sg0 extends GradientDrawable {
         while (true) {
             ru ruVar2 = this.d;
             if (i2 < i) {
-                h46 h46Var = (h46) ruVar.f(i2);
-                if (h46Var.a == width && h46Var.b == height) {
+                e46 e46Var = (e46) ruVar.f(i2);
+                if (e46Var.a == width && e46Var.b == height) {
                     Bitmap bitmap = (Bitmap) ruVar.i(i2);
                     if (bitmap != null) {
                         canvas.drawBitmap(bitmap, (Rect) null, bounds, this.f);
@@ -167,10 +167,10 @@ public final class sg0 extends GradientDrawable {
                 if (rg0Var != null) {
                     rg0Var.dispose();
                 }
-                h46 h46Var2 = new h46(width, height);
-                ruVar.put(h46Var2, null);
-                this.c.put(h46Var2, Boolean.TRUE);
-                final og0 g = g(new h46[]{h46Var2}, new pg0(this, viewGroup), 0L);
+                e46 e46Var2 = new e46(width, height);
+                ruVar.put(e46Var2, null);
+                this.c.put(e46Var2, Boolean.TRUE);
+                final og0 g = g(new e46[]{e46Var2}, new pg0(this, viewGroup), 0L);
                 rg0 rg0Var2 = (rg0) ruVar2.put(viewGroup, new rg0() {
                     @Override
                     public final void dispose() {
@@ -200,10 +200,10 @@ public final class sg0 extends GradientDrawable {
         float f = Float.MAX_VALUE;
         Bitmap bitmap2 = null;
         for (int i2 = 0; i2 < i; i2++) {
-            h46 h46Var = (h46) ruVar.f(i2);
+            e46 e46Var = (e46) ruVar.f(i2);
             float f2 = f;
-            float sqrt = (float) Math.sqrt(Math.pow(height - h46Var.b, 2.0d) + Math.pow(width - h46Var.a, 2.0d));
-            if (sqrt < f2 && (bitmap = (Bitmap) ruVar.i(i2)) != null && ((bool = (Boolean) this.c.get(h46Var)) == null || !bool.booleanValue())) {
+            float sqrt = (float) Math.sqrt(Math.pow(height - e46Var.b, 2.0d) + Math.pow(width - e46Var.a, 2.0d));
+            if (sqrt < f2 && (bitmap = (Bitmap) ruVar.i(i2)) != null && ((bool = (Boolean) this.c.get(e46Var)) == null || !bool.booleanValue())) {
                 bitmap2 = bitmap;
                 f = sqrt;
             } else {
@@ -217,7 +217,7 @@ public final class sg0 extends GradientDrawable {
         }
     }
 
-    public final void e(Runnable[] runnableArr, Bitmap bitmap, h46 h46Var, int i, dhe[] dheVarArr) {
+    public final void e(Runnable[] runnableArr, Bitmap bitmap, e46 e46Var, int i, vfe[] vfeVarArr) {
         ArrayList arrayList = this.e;
         if (!arrayList.contains(runnableArr)) {
             if (bitmap != null) {
@@ -228,10 +228,10 @@ public final class sg0 extends GradientDrawable {
         }
         ru ruVar = this.b;
         if (bitmap != null) {
-            ruVar.put(h46Var, bitmap);
+            ruVar.put(e46Var, bitmap);
         } else {
-            ruVar.remove(h46Var);
-            this.c.remove(h46Var);
+            ruVar.remove(e46Var);
+            this.c.remove(e46Var);
         }
         runnableArr[i] = null;
         boolean z = true;
@@ -246,29 +246,29 @@ public final class sg0 extends GradientDrawable {
         if (!z) {
             arrayList.remove(runnableArr);
         }
-        dhe dheVar = dheVarArr[0];
-        if (dheVar != null) {
-            dheVar.b(h46Var.a, h46Var.b);
+        vfe vfeVar = vfeVarArr[0];
+        if (vfeVar != null) {
+            vfeVar.b(e46Var.a, e46Var.b);
             if (!z) {
-                dheVarArr[0].a();
-                dheVarArr[0] = null;
+                vfeVarArr[0].a();
+                vfeVarArr[0] = null;
             }
         }
     }
 
-    public final og0 f(fxd fxdVar, dhe dheVar, long j) {
-        h46[] h46VarArr = (h46[]) fxdVar.b;
+    public final og0 f(wvd wvdVar, vfe vfeVar, long j) {
+        e46[] e46VarArr = (e46[]) wvdVar.b;
         if (!this.g) {
-            ArrayList arrayList = new ArrayList(h46VarArr.length);
-            for (h46 h46Var : h46VarArr) {
+            ArrayList arrayList = new ArrayList(e46VarArr.length);
+            for (e46 e46Var : e46VarArr) {
                 ru ruVar = this.b;
-                if (!ruVar.containsKey(h46Var)) {
-                    ruVar.put(h46Var, null);
-                    arrayList.add(h46Var);
+                if (!ruVar.containsKey(e46Var)) {
+                    ruVar.put(e46Var, null);
+                    arrayList.add(e46Var);
                 }
             }
             if (!arrayList.isEmpty()) {
-                return g((h46[]) arrayList.toArray(new h46[0]), dheVar, j);
+                return g((e46[]) arrayList.toArray(new e46[0]), vfeVar, j);
             }
         }
         return null;
@@ -282,30 +282,30 @@ public final class sg0 extends GradientDrawable {
         }
     }
 
-    public final og0 g(h46[] h46VarArr, dhe dheVar, long j) {
+    public final og0 g(e46[] e46VarArr, vfe vfeVar, long j) {
         sg0 sg0Var;
-        if (h46VarArr.length == 0) {
+        if (e46VarArr.length == 0) {
             return null;
         }
-        dhe[] dheVarArr = {dheVar};
-        Runnable[] runnableArr = new Runnable[h46VarArr.length];
+        vfe[] vfeVarArr = {vfeVar};
+        Runnable[] runnableArr = new Runnable[e46VarArr.length];
         this.e.add(runnableArr);
         int i = 0;
-        while (i < h46VarArr.length) {
-            h46 h46Var = h46VarArr[i];
-            if (h46Var.a != 0 && h46Var.b != 0) {
-                pv3 pv3Var = Utilities.e;
+        while (i < e46VarArr.length) {
+            e46 e46Var = e46VarArr[i];
+            if (e46Var.a != 0 && e46Var.b != 0) {
+                nv3 nv3Var = Utilities.e;
                 sg0Var = this;
-                ng0 ng0Var = new ng0(sg0Var, h46Var, runnableArr, i, dheVarArr);
+                ng0 ng0Var = new ng0(sg0Var, e46Var, runnableArr, i, vfeVarArr);
                 runnableArr[i] = ng0Var;
-                pv3Var.c(ng0Var, j);
+                nv3Var.c(ng0Var, j);
             } else {
                 sg0Var = this;
             }
             i++;
             this = sg0Var;
         }
-        return new og0(this, dheVarArr, runnableArr, h46VarArr);
+        return new og0(this, vfeVarArr, runnableArr, e46VarArr);
     }
 
     @Override

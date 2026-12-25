@@ -24,18 +24,18 @@ public class ri0 {
             byte[] bArr = oi0Var.g;
             if (charValue < bArr.length && bArr[charValue] != -1) {
                 z = false;
-                alf.h(z, "Padding character %s was already in alphabet", ch);
+                tjf.h(z, "Padding character %s was already in alphabet", ch);
                 this.b = ch;
             }
         }
         z = true;
-        alf.h(z, "Padding character %s was already in alphabet", ch);
+        tjf.h(z, "Padding character %s was already in alphabet", ch);
         this.b = ch;
     }
 
     public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
         boolean z;
-        alf.n(i, i + i2, bArr.length);
+        tjf.n(i, i + i2, bArr.length);
         oi0 oi0Var = this.a;
         int i3 = oi0Var.f;
         int i4 = oi0Var.d;
@@ -45,7 +45,7 @@ public class ri0 {
         } else {
             z = false;
         }
-        alf.f(z);
+        tjf.f(z);
         long j = 0;
         for (int i6 = 0; i6 < i2; i6++) {
             j = (j | (bArr[i + i6] & 255)) << 8;
@@ -66,7 +66,7 @@ public class ri0 {
 
     public void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        alf.n(0, i, bArr.length);
+        tjf.n(0, i, bArr.length);
         while (i2 < i) {
             oi0 oi0Var = this.a;
             a(i2, Math.min(oi0Var.f, i - i2), sb, bArr);

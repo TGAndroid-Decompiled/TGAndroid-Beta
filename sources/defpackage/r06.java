@@ -1,36 +1,22 @@
 package defpackage;
-
-import java.util.Set;
-public final class r06 extends lr {
-    public final yq9 D() {
-        if (this.b == 0) {
-            return yq9.r;
+public abstract class r06 {
+    public static int b(int i, int i2) {
+        if (i2 >= 0) {
+            if (i2 <= i) {
+                return i;
+            }
+            int i3 = i + (i >> 1) + 1;
+            if (i3 < i2) {
+                i3 = Integer.highestOneBit(i2 - 1) << 1;
+            }
+            if (i3 < 0) {
+                return Integer.MAX_VALUE;
+            }
+            return i3;
         }
-        return new yq9(this.b, (Object[]) this.c);
+        to6.k("cannot store more than MAX_VALUE elements");
+        return 0;
     }
 
-    public final void E(Object obj, Object obj2) {
-        super.x(obj, obj2);
-    }
-
-    public final void F(Set set) {
-        super.y(set);
-    }
-
-    @Override
-    public final f16 f() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override
-    public final lr x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override
-    public final lr y(Set set) {
-        super.y(set);
-        return this;
-    }
+    public abstract r06 a(Object obj);
 }

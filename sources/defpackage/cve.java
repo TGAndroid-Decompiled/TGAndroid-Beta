@@ -1,17 +1,17 @@
 package defpackage;
+public final class cve implements k68 {
+    public static final cve a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class cve implements vv9 {
-    public final Status a;
-    public final int b;
-
-    public cve(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        bxb.w(bxb.p(uzd.class, new nyd(1)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

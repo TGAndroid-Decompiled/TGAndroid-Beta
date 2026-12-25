@@ -1,38 +1,48 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class j9e {
-    public static final int a = 0;
+import java.util.Iterator;
+import java.util.Map;
+public final class j9e extends f7e {
+    public final transient ryd c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    static {
-        j9e.class.getClassLoader();
+    public j9e(ryd rydVar, Object[] objArr, int i) {
+        this.c = rydVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(dg9.m(dataAvail, "Parcel data not fully consumed, unread size: "));
+    @Override
+    public final int c(Object[] objArr) {
+        return k().c(objArr);
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+        return false;
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    @Override
+    public final Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override
+    public final m6e n() {
+        return new c9e(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

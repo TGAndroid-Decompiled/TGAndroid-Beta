@@ -6,13 +6,13 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 public final class mv implements RequestDelegate {
-    public final byte a = 0;
+    public final byte a = 1;
     public final long b;
     public final int c;
-    public final f38 d;
+    public final r28 d;
 
-    public mv(pq7 pq7Var, long j, int i) {
-        this.d = pq7Var;
+    public mv(cq7 cq7Var, long j, int i) {
+        this.d = cq7Var;
         this.b = j;
         this.c = i;
     }
@@ -20,17 +20,17 @@ public final class mv implements RequestDelegate {
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        f38 f38Var = this.d;
+        r28 r28Var = this.d;
         switch (b) {
             case 0:
-                cn.g3(new ll7((o) f38Var, tLObject, this.c, this.b, (byte) 2));
+                cn.g3(new vk7((o) r28Var, tLObject, this.c, this.b, (byte) 2));
                 return;
             default:
-                pq7 pq7Var = (pq7) f38Var;
-                HashMap hashMap = pq7Var.q5;
+                cq7 cq7Var = (cq7) r28Var;
+                HashMap hashMap = cq7Var.q5;
                 hashMap.remove(this.b + "_" + this.c);
                 if (tL_error == null && tLObject != null) {
-                    pq7Var.d4((TLRPC.Updates) tLObject, false);
+                    cq7Var.e4((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;

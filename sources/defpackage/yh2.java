@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class yh2 implements DialogInterface.OnClickListener {
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-    }
+import org.telegram.tgnet.TLRPC;
+public interface yh2 {
+    void a(TLRPC.User user);
+
+    void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str);
 }

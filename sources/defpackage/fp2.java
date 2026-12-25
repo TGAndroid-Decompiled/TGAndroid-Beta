@@ -1,12 +1,17 @@
 package defpackage;
+public final class fp2 {
+    public static final fp2 d = new fp2(0, 0, false);
+    public final int a;
+    public final int b;
+    public final boolean c;
 
-import android.media.metrics.LogSessionId;
-public interface fp2 {
-    zf3 a(ix4 ix4Var, LogSessionId logSessionId);
+    public fp2(int i, int i2, boolean z) {
+        this.c = z;
+        this.a = i;
+        this.b = i2;
+    }
 
-    boolean b();
-
-    boolean c();
-
-    zf3 d(ix4 ix4Var, LogSessionId logSessionId);
+    public static fp2 a(int i) {
+        return new fp2(i, -1, false);
+    }
 }

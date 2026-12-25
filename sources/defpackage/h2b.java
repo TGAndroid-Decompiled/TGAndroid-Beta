@@ -1,19 +1,12 @@
 package defpackage;
-public final class h2b extends y13 {
-    public i2b a;
-    public Object b;
-    public final i2b c;
-    public int d;
+public final class h2b {
+    public final String a;
+    public final String b;
+    public final b2b c;
 
-    public h2b(i2b i2bVar, y13 y13Var) {
-        super(y13Var);
-        this.c = i2bVar;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.a(null, this);
+    public h2b(b2b b2bVar, String str, String str2) {
+        this.c = b2bVar;
+        this.a = str;
+        this.b = str2;
     }
 }

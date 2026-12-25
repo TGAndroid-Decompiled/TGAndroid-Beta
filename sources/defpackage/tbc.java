@@ -1,63 +1,63 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class tbc extends FrameLayout {
-    public TextView a;
-    public ImageView b;
-    public boolean c;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public final class tbc {
+    public int a;
+    public boolean b;
+    public ybc c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final io k;
+    public final acc l;
 
-    public final void a(String str, boolean z, boolean z2) {
-        int i;
-        this.a.setText(str);
-        ImageView imageView = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        imageView.setVisibility(i);
-        this.c = z2;
+    public tbc(acc accVar) {
+        this.l = accVar;
+        this.k = new io(360L, accVar, k93.h);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (xo6.a0) {
-                M = 0.0f;
-            } else {
-                M = cn.M(20.0f);
+    public final void a(boolean z) {
+        acc accVar = this.l;
+        if (accVar.getMeasuredWidth() > 0) {
+            ybc ybcVar = this.c;
+            if (ybcVar != null) {
+                if (z) {
+                    ybcVar.a();
+                    this.c = null;
+                } else {
+                    return;
+                }
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (xo6.a0) {
-                i = cn.M(20.0f);
-            } else {
-                i = 0;
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = accVar.H1;
+            int i2 = accVar.K1;
+            int i3 = (i - i2) - i2;
+            int M = cn.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
+            this.c = new ybc(accVar, z2, str, i3, M, l, accVar.getMaxScrollDuration(), accVar.d1, accVar.e1, new tsb(this, (byte) 24));
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f) + (this.c ? 1 : 0), 1073741824));
-    }
-
-    public void setTypeChecked(boolean z) {
-        int i;
-        ImageView imageView = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
+    public final void b() {
+        acc accVar = this.l;
+        ArrayList arrayList = accVar.r;
+        int i = this.a;
+        if (i >= 0 && i < arrayList.size()) {
+            rbc rbcVar = (rbc) arrayList.get(this.a);
+            if (accVar.getMeasuredWidth() <= 0 || rbcVar != null) {
+                return;
+            }
+            arrayList.set(this.a, new rbc(accVar, this.d, (accVar.getMeasuredWidth() - accVar.getPaddingLeft()) - accVar.getPaddingRight()));
         }
-        imageView.setVisibility(i);
     }
 }

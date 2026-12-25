@@ -1,46 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_contacts_resolveUsername;
-public final class ve7 implements Runnable {
-    public final String a;
-    public final String b;
-    public final pq7 c;
-    public final et7 d;
-    public final cf7 e;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ve7 extends fo9 {
+    public final we7 a;
 
-    public ve7(cf7 cf7Var, String str, String str2, pq7 pq7Var, et7 et7Var) {
-        this.e = cf7Var;
-        this.a = str;
-        this.b = str2;
-        this.c = pq7Var;
-        this.d = et7Var;
+    public ve7(we7 we7Var) {
+        this.a = we7Var;
     }
 
     @Override
-    public final void run() {
-        cf7 cf7Var = this.e;
-        if (cf7Var.C0 == this) {
-            cf7Var.C0 = null;
-            TLRPC.User user = cf7Var.A0;
-            if (user == null && !cf7Var.z0) {
-                String str = this.b;
-                cf7Var.u0 = str;
-                pq7 pq7Var = this.c;
-                TLObject f2 = pq7Var.f2(str);
-                if (f2 instanceof TLRPC.User) {
-                    cf7Var.R((TLRPC.User) f2);
-                    return;
-                }
-                TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
-                tLMethod_contacts_resolveUsername.username = cf7Var.u0;
-                cf7Var.x0 = ConnectionsManager.getInstance(cf7Var.f).sendRequest(tLMethod_contacts_resolveUsername, new ww0((Object) this, str, (Object) pq7Var, (Object) this.d, (byte) 9));
-            } else if (cf7Var.z0) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, so9 so9Var) {
+        int U;
+        int i = 0;
+        rect.left = 0;
+        rect.right = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        go9 layoutManager = recyclerView.getLayoutManager();
+        xe7 xe7Var = this.a.m3;
+        if (layoutManager == xe7Var.d && (U = RecyclerView.U(view)) != 0 && !xe7Var.f.N()) {
+            if (xe7Var.f.I() == null && xe7Var.f.Y == null) {
+                rect.top = cn.M(2.0f);
             } else {
-                cf7Var.T(true, user, this.a, "");
+                U--;
+                qe7 qe7Var = xe7Var.d;
+                qe7Var.z1();
+                if (U > qe7Var.U) {
+                    rect.top = cn.M(2.0f);
+                }
             }
+            if (!xe7Var.d.C1(U)) {
+                i = cn.M(2.0f);
+            }
+            rect.right = i;
         }
     }
 }

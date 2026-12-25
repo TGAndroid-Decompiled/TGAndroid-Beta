@@ -1,25 +1,10 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-public final class qw5 implements rw5 {
-    public IBinder a;
+import android.os.IInterface;
+public interface qw5 extends IInterface {
+    void g(int i);
 
-    public final void a(int i, Bundle bundle) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            pdf.a(obtain, bundle);
-            this.a.transact(3001, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
+    void i(int i);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void j(sv8 sv8Var);
 }

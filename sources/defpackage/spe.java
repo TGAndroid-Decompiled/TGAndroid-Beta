@@ -1,15 +1,15 @@
 package defpackage;
-public final class spe implements y68 {
+public final class spe implements k68 {
     public static final spe a = new Object();
 
     static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
+        bxb.w(bxb.o(syd.class, new rxd(1)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            z68 z68Var = (z68) obj2;
+            l68 l68Var = (l68) obj2;
             throw null;
         }
         throw new ClassCastException();

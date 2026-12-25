@@ -26,13 +26,13 @@ public final class sb implements Runnable {
                 } else {
                     i = 2131754299;
                 }
-                m31.u(parentActivity, xo6.M0(i, null));
+                k31.u(parentActivity, uo6.M0(i, null));
                 return;
             case 1:
                 xb xbVar = fcVar.Z;
                 int i2 = fcVar.e0.end_date;
                 if (i2 != 0) {
-                    str = rla.f((i2 - fcVar.getConnectionsManager().getCurrentTime()) * 1000);
+                    str = qka.f((i2 - fcVar.getConnectionsManager().getCurrentTime()) * 1000);
                 }
                 xbVar.g(str, true);
                 if (fcVar.e0.end_date != 0 && fcVar.h0) {
@@ -42,7 +42,7 @@ public final class sb implements Runnable {
                 return;
             default:
                 TLMethod_bots_updateStarRefProgram tLMethod_bots_updateStarRefProgram = new TLMethod_bots_updateStarRefProgram();
-                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().r1(fcVar.V);
+                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().s1(fcVar.V);
                 TL_payments.starRefProgram starrefprogram = fcVar.e0;
                 tLMethod_bots_updateStarRefProgram.commission_permille = starrefprogram.commission_permille;
                 int i3 = starrefprogram.duration_months;

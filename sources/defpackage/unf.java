@@ -1,17 +1,12 @@
 package defpackage;
-public final class unf implements y68 {
-    public static final unf a = new Object();
+public final class unf {
+    public final qif a;
+    public final oof b;
+    public final yhf c;
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public unf(x3e x3eVar) {
+        this.a = (qif) x3eVar.b;
+        this.b = (oof) x3eVar.c;
+        this.c = (yhf) x3eVar.d;
     }
 }

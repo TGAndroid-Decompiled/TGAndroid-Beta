@@ -1,20 +1,34 @@
 package defpackage;
-public enum cdf implements rzd {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
+public final class cdf extends jte {
+    private static final cdf zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
-    cdf(int i) {
-        this.a = i;
+    static {
+        ?? jteVar = new jte();
+        zzb = jteVar;
+        jte.k(cdf.class, jteVar);
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new lre(zzb);
+                }
+                return new jte();
+            }
+            return new a2f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        return (byte) 1;
     }
 }

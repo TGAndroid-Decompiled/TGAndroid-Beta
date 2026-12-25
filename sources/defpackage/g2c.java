@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class g2c {
+public final class g2c extends ga3 {
 }

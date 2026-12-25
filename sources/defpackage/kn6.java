@@ -1,54 +1,16 @@
 package defpackage;
+public final class kn6 {
+    public final jw8 a;
+    public final lbc b;
+    public final qc7 c;
+    public final long d;
+    public final float e;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-public final class kn6 implements Runnable {
-    public final byte a;
-    public final Surface b;
-    public final SurfaceTexture c;
-
-    public kn6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    return;
-                }
-                return;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 3:
-                cn.g3(new kn6(surface, surfaceTexture, (byte) 4));
-                return;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-        }
+    public kn6(jw8 jw8Var, lbc lbcVar, qc7 qc7Var, long j, float f, boolean z, long j2) {
+        this.a = jw8Var;
+        this.b = lbcVar;
+        this.c = qc7Var;
+        this.d = j;
+        this.e = f;
     }
 }

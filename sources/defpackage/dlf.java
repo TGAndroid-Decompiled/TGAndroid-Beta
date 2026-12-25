@@ -1,16 +1,17 @@
 package defpackage;
+public final class dlf implements k68 {
+    public static final dlf a = new Object();
 
-import java.util.AbstractCollection;
-public final class dlf {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public Boolean f;
-    public Boolean g;
-    public Boolean h;
-    public Integer i;
-    public Integer j;
-    public AbstractCollection k;
+    static {
+        bxb.w(u9e.h(o9e.class, new j7e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -3,28 +3,28 @@ package defpackage;
 import org.telegram.ui.LaunchActivity;
 public final class h implements Runnable {
     public final byte a;
-    public final d61 b;
+    public final b61 b;
 
-    public h(d61 d61Var, byte b) {
+    public h(b61 b61Var, byte b) {
         this.a = b;
-        this.b = d61Var;
+        this.b = b61Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        d61 d61Var = this.b;
+        b61 b61Var = this.b;
         switch (b) {
             case 0:
-                new z19(42, d61Var.c, d61Var.X()).show();
+                new a19(42, b61Var.c, b61Var.X()).show();
                 return;
             default:
                 if (LaunchActivity.T() != null) {
-                    if (d61Var == null) {
-                        d61Var = d61.b0(LaunchActivity.T());
+                    if (b61Var == null) {
+                        b61Var = b61.b0(LaunchActivity.T());
                     }
-                    if (d61Var != null) {
-                        w51 I = d61Var.I(2131624110, xo6.M0(2131745781, null), xo6.M0(2131745744, null));
+                    if (b61Var != null) {
+                        u51 I = b61Var.I(2131624110, uo6.M0(2131745784, null), uo6.M0(2131745747, null));
                         I.j = 5000;
                         I.j();
                         return;

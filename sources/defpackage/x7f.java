@@ -1,12 +1,17 @@
 package defpackage;
-public final class x7f {
-    public final Long a;
-    public final p9f b;
-    public final Boolean c;
+public final class x7f implements k68 {
+    public static final x7f a = new Object();
 
-    public x7f(g5e g5eVar) {
-        this.a = (Long) g5eVar.b;
-        this.b = (p9f) g5eVar.c;
-        this.c = (Boolean) g5eVar.d;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

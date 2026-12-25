@@ -1,10 +1,12 @@
 package defpackage;
-public final class lsf {
-    public static final lsf c = new Object();
-    public volatile Thread a;
-    public volatile lsf b;
-
-    public lsf() {
-        mxf.f.b(this, Thread.currentThread());
+public abstract class lsf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
+        }
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
     }
 }

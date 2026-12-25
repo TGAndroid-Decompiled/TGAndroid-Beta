@@ -1,25 +1,31 @@
 package defpackage;
 public final class vgb implements Runnable {
     public final byte a;
-    public final wgb b;
-    public final long c;
+    public final Runnable b;
+    public final Runnable c;
 
-    public vgb(wgb wgbVar, long j, byte b) {
+    public vgb(Runnable runnable, Runnable runnable2, byte b) {
         this.a = b;
-        this.b = wgbVar;
-        this.c = j;
+        this.b = runnable;
+        this.c = runnable2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        wgb wgbVar = this.b;
+        Runnable runnable = this.c;
+        Runnable runnable2 = this.b;
         switch (b) {
             case 0:
-                wgbVar.q.c0(wgbVar.b, wgbVar.c, this.c, true, true, wgbVar.n);
+                runnable2.run();
+                runnable.run();
                 return;
             default:
-                wgbVar.q.c0(wgbVar.b, wgbVar.c, this.c, true, true, wgbVar.n);
+                m6c.b(runnable2);
+                if (runnable != null) {
+                    cn.g3(runnable);
+                    return;
+                }
                 return;
         }
     }

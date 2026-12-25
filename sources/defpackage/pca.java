@@ -1,95 +1,180 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-public final class pca extends Drawable {
-    public int a = 255;
-    public final lj6 b;
-    public final int[] c;
-    public final eg2 d;
-    public final int[] e;
-    public final Bitmap f;
-    public final RectF g;
-    public final Paint h;
-    public final Paint i;
-    public final StaticLayout j;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Timer;
+public abstract class pca extends tn9 {
+    public boolean H;
+    public int I;
+    public int J;
+    public ArrayList K;
+    public ArrayList L;
+    public String M;
+    public int N;
+    public Context c;
+    public ArrayList d;
+    public ArrayList e;
+    public wca f;
+    public jv6 h;
+    public Timer n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public long y;
 
-    public pca(lj6 lj6Var, int[] iArr, eg2 eg2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
-        this.b = lj6Var;
-        this.c = iArr;
-        this.d = eg2Var;
-        this.e = iArr2;
-        this.f = bitmap;
-        this.g = rectF;
-        this.h = paint;
-        this.i = paint2;
-        this.j = staticLayout;
+    @Override
+    public final boolean D(vo9 vo9Var) {
+        int i = vo9Var.f;
+        if (i != 0 && i != 2 && i != 3) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Object E(int i) {
+        int size = this.d.size();
+        int size2 = this.L.size();
+        wca wcaVar = this.f;
+        int size3 = wcaVar.e.size();
+        ArrayList arrayList = wcaVar.j;
+        int size4 = arrayList.size();
+        if (i >= 0 && i < size) {
+            return this.d.get(i);
+        }
+        int i2 = i - size;
+        if (size2 > 0) {
+            if (i2 != 0) {
+                if (i2 > 0 && i2 <= size2) {
+                    return this.L.get(i2 - 1);
+                }
+                i2 -= size2 + 1;
+            } else {
+                return null;
+            }
+        }
+        if (i2 >= 0 && i2 < size4) {
+            return arrayList.get(i2);
+        }
+        int i3 = i2 - size4;
+        if (i3 > 0 && i3 <= size3) {
+            return wcaVar.e.get(i3 - 1);
+        }
+        return null;
+    }
+
+    public abstract void F();
+
+    public final void G(String str) {
+        try {
+            Timer timer = this.n;
+            if (timer != null) {
+                timer.cancel();
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+        this.d.clear();
+        this.L.clear();
+        this.e.clear();
+        if (this.r) {
+            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
+        }
+        f();
+        if (!TextUtils.isEmpty(str)) {
+            Timer timer2 = new Timer();
+            this.n = timer2;
+            timer2.schedule(new e33((ez2) this, str, (byte) 3), 200L, 300L);
+        }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.a <= 0) {
-            return;
+    public final int b() {
+        wca wcaVar = this.f;
+        this.N = -1;
+        int size = this.d.size();
+        if (!this.L.isEmpty()) {
+            this.N = size;
+            size += this.L.size() + 1;
         }
-        RectF rectF = cn.P;
-        rectF.set(getBounds());
-        float f = rectF.left;
-        CornerPathEffect cornerPathEffect = lj6.w;
-        rectF.left = f - (cn.M(5.0f) / 2.0f);
-        canvas.save();
-        canvas.saveLayerAlpha(rectF, this.a, 31);
-        int[] iArr = this.c;
-        canvas.translate(iArr[0], iArr[1]);
-        lj6 lj6Var = this.b;
-        eg2 eg2Var = this.d;
-        if (eg2Var != null && eg2Var.M0()) {
-            fh7 fh7Var = eg2Var.T6;
-            if (fh7Var != null && fh7Var.c != null) {
-                canvas.save();
-                eg2Var.setBackgroundTopY(true);
-                canvas.translate(0.0f, -eg2Var.T6.r);
-                canvas.drawPaint(eg2Var.T6.c);
-                canvas.restore();
-            } else {
-                canvas.translate(-iArr[0], -iArr[1]);
-                int[] iArr2 = this.e;
-                canvas.translate(iArr2[0], eg2Var.getPaddingTop() + iArr2[1]);
-                eg2Var.N0(canvas, true, false);
-                canvas.translate(-iArr2[0], (-iArr2[1]) - eg2Var.getPaddingTop());
-                canvas.translate(iArr[0], iArr[1]);
+        int size2 = wcaVar.e.size();
+        if (size2 != 0) {
+            size += size2 + 1;
+        }
+        int size3 = wcaVar.j.size();
+        if (size3 != 0) {
+            return size + size3;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        Object E = E(i);
+        if (E == null) {
+            return 1;
+        }
+        if (E instanceof String) {
+            if ("section".equals((String) E)) {
+                return 1;
             }
-            Bitmap bitmap = this.f;
-            if (bitmap != null) {
-                canvas.save();
-                RectF rectF2 = this.g;
-                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
-                canvas.restore();
+            return 2;
+        } else if (E instanceof e03) {
+            return 3;
+        } else {
+            return 0;
+        }
+    }
+
+    @Override
+    public final void t(defpackage.vo9 r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pca.t(vo9, int):void");
+    }
+
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        ub9 ub9Var;
+        View view;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            view = new w3c(16, context, false);
+                        } else {
+                            nt4 nt4Var = new nt4(context, null);
+                            nt4Var.setIsSingleCell(true);
+                            nt4Var.setViewType(29);
+                            f8c.h(d7c.X5, null, nt4Var);
+                            ub9Var = nt4Var;
+                        }
+                    } else {
+                        view = new la2(context, (byte) 23);
+                        view.setId(9);
+                        view.setTag(-33024);
+                    }
+                    return new vo9(view);
+                }
+                ub9 ub9Var2 = new ub9(context, null);
+                ub9Var2.Q0 = true;
+                ub9Var2.I0 = true;
+                ub9Var = ub9Var2;
+            } else {
+                rh5 rh5Var = new rh5(26, null, context);
+                rh5Var.setNoBackground(true);
+                ub9Var = rh5Var;
             }
         } else {
-            canvas.drawPath(lj6Var, this.i);
+            ub9 ub9Var3 = new ub9(context, null);
+            ub9Var3.Q0 = true;
+            ub9Var3.I0 = true;
+            ub9Var = ub9Var3;
         }
-        canvas.clipPath(lj6Var);
-        this.j.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        view = ub9Var;
+        return new vo9(view);
     }
 }

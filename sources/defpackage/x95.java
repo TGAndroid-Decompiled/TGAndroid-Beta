@@ -1,113 +1,348 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
+import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
-import android.graphics.Shader;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 public final class x95 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
+    public static final ColorMatrixColorFilter v = new ColorMatrixColorFilter(new ColorMatrix());
+    public int b;
+    public fv5 c;
+    public FrameLayout d;
+    public boolean j;
+    public ColorMatrixColorFilter k;
+    public boolean l;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
     public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+    public final ArrayList a = new ArrayList();
+    public final RenderNode e = yx1.q();
+    public final w95 f = new w95(this, 1);
+    public final w95 g = new w95(this, 2);
+    public final w95 h = new w95(this, 3);
+    public final w95 i = new w95(this, 4);
+    public byte m = 1;
+    public byte n = 1;
+    public int o = 1;
 
-    public x95(int i) {
-        ay1.l();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        ay1.l();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(m00.o());
-        ay1.l();
-        this.g = new RenderNode("glass-frosted-" + i);
-        ay1.l();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(z95.v));
-        ay1.l();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    public static int a(int i, int i2) {
+        int i3 = i % i2;
+        if (i3 > i2 / 2) {
+            return i3 - i2;
+        }
+        if (i3 < (-i2) / 2) {
+            return i3 + i2;
+        }
+        return i3;
     }
 
-    public final RenderNode a(int i) {
-        int F = j19.F(i);
+    public final void b(int i, Canvas canvas, RectF rectF, int i2, float f, float f2) {
+        RectF rectF2;
+        byte b;
+        for (int i3 = 0; i3 < this.b; i3++) {
+            v95 v95Var = (v95) this.a.get(i3);
+            if (RectF.intersects(v95Var.a, rectF)) {
+                if (pl4.e(i)) {
+                    rectF2 = v95Var.d;
+                } else {
+                    rectF2 = v95Var.c;
+                }
+                if (pl4.e(i)) {
+                    b = v95Var.p;
+                } else {
+                    b = v95Var.o;
+                }
+                canvas.save();
+                float f3 = i2 << 1;
+                RectF rectF3 = v95Var.a;
+                float f4 = i2;
+                canvas.clipRect(((rectF3.left - f3) - f) / f4, ((rectF3.top - f3) - f2) / f4, ((rectF3.right + f3) - f) / f4, ((rectF3.bottom + f3) - f2) / f4);
+                canvas.translate((rectF2.left - f) / f4, (rectF2.top - f2) / f4);
+                if (b != i2) {
+                    float f5 = b / f4;
+                    canvas.scale(f5, f5);
+                }
+                canvas.drawRenderNode(v95Var.a(i));
+                canvas.restore();
+            }
+        }
+    }
+
+    public final void c(float f, float f2, float f3, float f4, int i, Canvas canvas) {
+        RectF rectF;
+        byte b;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            v95 v95Var = (v95) this.a.get(i2);
+            if (v95Var.a.intersects(f, f2, f3, f4)) {
+                if (pl4.e(i)) {
+                    rectF = v95Var.d;
+                } else {
+                    rectF = v95Var.c;
+                }
+                if (pl4.e(i)) {
+                    b = v95Var.p;
+                } else {
+                    b = v95Var.o;
+                }
+                RenderNode a = v95Var.a(i);
+                canvas.save();
+                canvas.clipRect(v95Var.a);
+                canvas.translate(rectF.left, rectF.top);
+                float f5 = b;
+                canvas.scale(f5, f5);
+                canvas.drawRenderNode(a);
+                canvas.restore();
+            }
+        }
+    }
+
+    public final w95 d(int i) {
+        int F = k09.F(i);
         if (F != 0) {
             if (F != 1) {
                 if (F != 2) {
                     if (F == 3) {
+                        this.j = true;
                         return this.i;
                     }
-                    wo6.j("Unknown source index: ".concat(rl4.A(i)));
+                    to6.k("Unknown source index: ".concat(pl4.A(i)));
                     return null;
                 }
-                return this.g;
+                return this.h;
             }
-            return this.f;
+            return this.g;
         }
-        return this.e;
+        return this.f;
     }
 
-    public final void b(int i, int i2, int i3) {
-        float max;
-        float f = 0.0f;
-        if (this.o != i) {
-            this.o = i;
-            float O = cn.O(7.0f);
-            if (O <= 0.0f) {
-                max = 0.0f;
+    public final void e() {
+        int i;
+        int ceil;
+        int ceil2;
+        v95 v95Var;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        int i2 = 0;
+        while (true) {
+            int i3 = this.b;
+            ArrayList arrayList = this.a;
+            if (i2 < i3) {
+                v95 v95Var2 = (v95) arrayList.get(i2);
+                fv5 fv5Var = this.c;
+                boolean z = this.j;
+                int width = this.d.getWidth();
+                int height = this.d.getHeight();
+                RectF rectF = v95Var2.c;
+                RectF rectF2 = v95Var2.d;
+                float f7 = v95Var2.s;
+                byte b = v95Var2.o;
+                if (f7 <= 0.0f) {
+                    i = i2;
+                    ceil = 0;
+                } else {
+                    i = i2;
+                    ceil = ((int) Math.ceil(bxb.A(f7, 0.57735f, 0.5f, 3.0f))) * b;
+                }
+                float f8 = v95Var2.t;
+                byte b2 = v95Var2.p;
+                if (f8 <= 0.0f) {
+                    ceil2 = 0;
+                } else {
+                    ceil2 = ((int) Math.ceil(bxb.A(f8, 0.57735f, 0.5f, 3.0f))) * b2;
+                }
+                RectF rectF3 = v95Var2.r;
+                rectF3.set(v95Var2.a);
+                float f9 = -((v95Var2.q / 2) + ceil2 + ceil + 1);
+                rectF3.inset(f9, f9);
+                Rect rect = v95Var2.b;
+                int i4 = v95Var2.q;
+                if (i4 > 0) {
+                    float f10 = i4;
+                    rect.left = ((int) Math.floor(rectF3.left / f10)) * i4;
+                    rect.top = ((int) Math.floor(rectF3.top / f10)) * i4;
+                    rect.right = ((int) Math.ceil(rectF3.right / f10)) * i4;
+                    rect.bottom = ((int) Math.ceil(rectF3.bottom / f10)) * i4;
+                    rectF.set(rect);
+                    rectF.offset(v95Var2.u, v95Var2.v);
+                    rectF2.set(rect);
+                    rectF2.offset(v95Var2.w, v95Var2.x);
+                    byte b3 = v95Var2.p;
+                    float f11 = rectF2.left;
+                    if (f11 < 0.0f) {
+                        v95Var = v95Var2;
+                        rectF2.left = (((float) Math.ceil((-f11) / f6)) * b3) + f11;
+                    } else {
+                        v95Var = v95Var2;
+                    }
+                    float f12 = rectF2.top;
+                    if (f12 < 0.0f) {
+                        rectF2.top = (((float) Math.ceil((-f12) / f5)) * b3) + f12;
+                    }
+                    if (width > 0) {
+                        float f13 = rectF2.right;
+                        if (f13 > width) {
+                            rectF2.right = f13 - (((float) Math.ceil((f13 - f3) / f4)) * b3);
+                        }
+                    }
+                    if (height > 0) {
+                        float f14 = rectF2.bottom;
+                        if (f14 > height) {
+                            rectF2.bottom = f14 - (((float) Math.ceil((f14 - f) / f2)) * b3);
+                        }
+                    }
+                    v95Var.k = rect.width() / v95Var.o;
+                    v95Var.l = rect.height() / v95Var.o;
+                    v95Var.m = hd9.e(rectF2.width(), v95Var.p, 1);
+                    v95Var.n = hd9.e(rectF2.height(), v95Var.p, 1);
+                    v95Var.e.setPosition(0, 0, v95Var.k, v95Var.l);
+                    RecordingCanvas beginRecording = v95Var.e.beginRecording();
+                    beginRecording.save();
+                    float f15 = 1.0f / v95Var.o;
+                    beginRecording.scale(f15, f15, 0.0f, 0.0f);
+                    beginRecording.translate(-rectF.left, -rectF.top);
+                    fv5Var.e(beginRecording, rectF);
+                    beginRecording.restore();
+                    v95Var.e.endRecording();
+                    v95Var.f.setPosition(0, 0, v95Var.k, v95Var.l);
+                    v95Var.f.beginRecording().drawRenderNode(v95Var.e);
+                    v95Var.f.endRecording();
+                    v95Var.g.setPosition(0, 0, v95Var.m, v95Var.n);
+                    RecordingCanvas beginRecording2 = v95Var.g.beginRecording();
+                    float f16 = rectF.left - rectF2.left;
+                    float f17 = v95Var.p;
+                    beginRecording2.translate(f16 / f17, (rectF.top - rectF2.top) / f17);
+                    byte b4 = v95Var.o;
+                    byte b5 = v95Var.p;
+                    if (b4 != b5) {
+                        float f18 = b4 / b5;
+                        beginRecording2.scale(f18, f18);
+                    }
+                    beginRecording2.drawRenderNode(v95Var.f);
+                    v95Var.g.endRecording();
+                    if (z) {
+                        v95Var.h.setPosition(0, 0, v95Var.k, v95Var.l);
+                        v95Var.h.beginRecording().drawRenderNode(v95Var.e);
+                        v95Var.h.endRecording();
+                        v95Var.i.setPosition(0, 0, v95Var.m, v95Var.n);
+                        RecordingCanvas beginRecording3 = v95Var.i.beginRecording();
+                        float f19 = rectF.left - rectF2.left;
+                        float f20 = v95Var.p;
+                        beginRecording3.translate(f19 / f20, (rectF.top - rectF2.top) / f20);
+                        byte b6 = v95Var.o;
+                        byte b7 = v95Var.p;
+                        if (b6 != b7) {
+                            float f21 = b6 / b7;
+                            beginRecording3.scale(f21, f21);
+                        }
+                        beginRecording3.drawRenderNode(v95Var.h);
+                        v95Var.i.endRecording();
+                    }
+                    i2 = i + 1;
+                } else {
+                    to6.k("n must be positive");
+                    return;
+                }
             } else {
-                max = Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+                this.e.setPosition(0, 0, this.d.getWidth(), this.d.getHeight());
+                RecordingCanvas beginRecording4 = this.e.beginRecording();
+                for (int i5 = 0; i5 < this.b; i5++) {
+                    v95 v95Var3 = (v95) arrayList.get(i5);
+                    beginRecording4.save();
+                    RectF rectF4 = v95Var3.a;
+                    RectF rectF5 = v95Var3.c;
+                    beginRecording4.clipRect(rectF4);
+                    beginRecording4.translate(rectF5.left, rectF5.top);
+                    float f22 = v95Var3.o;
+                    beginRecording4.scale(f22, f22);
+                    beginRecording4.drawRenderNode(v95Var3.e);
+                    beginRecording4.restore();
+                    beginRecording4.drawRect(v95Var3.a, d7c.Bm);
+                    beginRecording4.drawRect(rectF5, d7c.Am);
+                }
+                this.e.endRecording();
+                return;
             }
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
         }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = cn.O(36.0f);
-            if (O2 > 0.0f) {
-                f = Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
-            }
-            this.t = f;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f2 = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
-        }
-        this.q = i3;
     }
 
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = z95.v;
+    public final void f(boolean z) {
+        byte b;
+        if (this.l == z) {
+            return;
+        }
+        this.l = z;
+        byte b2 = 1;
+        if (z) {
+            b = 5;
+        } else {
+            b = 1;
+        }
+        this.m = b;
+        if (z) {
+            b2 = 10;
+        }
+        this.n = b2;
+        this.o = Math.max((int) b, (int) b2);
+        for (int i = 0; i < this.b; i++) {
+            ((v95) this.a.get(i)).b(this.m, this.n, this.o);
+        }
+        h();
+    }
+
+    public final void g(sa5 sa5Var) {
+        ArrayList arrayList;
+        this.b = sa5Var.b;
+        while (true) {
+            int i = this.b;
+            arrayList = this.a;
+            if (i <= arrayList.size()) {
+                break;
             }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+            arrayList.add(new v95(arrayList.size()));
+        }
+        for (int i2 = 0; i2 < this.b; i2++) {
+            v95 v95Var = (v95) arrayList.get(i2);
+            v95Var.a.set(sa5Var.c(i2));
+            v95Var.b(this.m, this.n, this.o);
+            v95Var.c(this.k);
+            int i3 = this.p;
+            int i4 = this.q;
+            int i5 = this.r;
+            int i6 = this.s;
+            v95Var.u = i3;
+            v95Var.v = i4;
+            v95Var.w = i5;
+            v95Var.x = i6;
+        }
+    }
+
+    public final void h() {
+        this.p = -a(this.t, this.m);
+        this.q = -a(this.u, this.m);
+        this.r = -a(this.t, this.n);
+        this.s = -a(this.u, this.n);
+        for (int i = 0; i < this.b; i++) {
+            v95 v95Var = (v95) this.a.get(i);
+            int i2 = this.p;
+            int i3 = this.q;
+            int i4 = this.r;
+            int i5 = this.s;
+            v95Var.u = i2;
+            v95Var.v = i3;
+            v95Var.w = i4;
+            v95Var.x = i5;
         }
     }
 }

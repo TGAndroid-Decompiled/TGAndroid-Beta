@@ -1,4 +1,3 @@
 package defpackage;
-public interface u23 {
-    u23 getCallerFrame();
+public final class u23 extends Error {
 }

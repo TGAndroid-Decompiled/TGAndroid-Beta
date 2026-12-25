@@ -1,10 +1,9 @@
 package defpackage;
-public final class uo5 {
-    public final byte a;
-    public final Object b;
 
-    public uo5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public interface uo5 {
+    void e(TLRPC.User user);
+
+    void f(int i, ArrayList arrayList);
 }

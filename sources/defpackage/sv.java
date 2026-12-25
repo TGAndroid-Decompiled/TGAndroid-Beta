@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class sv extends lie {
+public final class sv extends dhe {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class sv extends lie {
     public final void a() {
         switch (this.a) {
             case 3:
-                ((jxa) this.b).S1 = true;
+                ((jwa) this.b).S1 = true;
                 return;
             default:
                 return;
@@ -29,17 +29,17 @@ public final class sv extends lie {
         switch (b) {
             case 0:
                 o oVar = (o) obj;
-                m6c m6cVar = oVar.U0;
-                if (m6cVar == null || !m6cVar.w()) {
+                f5c f5cVar = oVar.U0;
+                if (f5cVar == null || !f5cVar.w()) {
                     return true;
                 }
                 oVar.U0.e(false);
                 return false;
             case 1:
-                z = ((bh5) obj).m;
+                z = ((xg5) obj).m;
                 break;
             case 2:
-                z = ((sh5) obj).d;
+                z = ((oh5) obj).d;
                 break;
             default:
                 return super.b();

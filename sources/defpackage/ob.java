@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.List;
-public final class ob implements tf4 {
+public final class ob implements rf4 {
     public final int a;
     public final pb b;
-    public final ye8 c;
-    public final ye8 d;
-    public final dh1 e;
-    public vf4 f;
+    public final yd8 c;
+    public final yd8 d;
+    public final bh1 e;
+    public tf4 f;
     public long g;
     public long h;
     public int i;
@@ -18,52 +18,52 @@ public final class ob implements tf4 {
     public ob(int i) {
         this.a = (i & 2) != 0 ? i | 1 : i;
         this.b = new pb(0, null, "audio/mp4a-latm", true);
-        this.c = new ye8(2048);
+        this.c = new yd8(2048);
         this.i = -1;
         this.h = -1L;
-        ye8 ye8Var = new ye8(10);
-        this.d = ye8Var;
-        byte[] bArr = ye8Var.a;
-        this.e = new dh1(bArr.length, bArr);
+        yd8 yd8Var = new yd8(10);
+        this.d = yd8Var;
+        byte[] bArr = yd8Var.a;
+        this.e = new bh1(bArr.length, bArr);
     }
 
     @Override
-    public final int b(defpackage.uf4 r20, defpackage.w41 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob.b(uf4, w41):int");
+    public final int b(defpackage.sf4 r20, defpackage.u41 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob.b(sf4, u41):int");
     }
 
     @Override
-    public final boolean c(uf4 uf4Var) {
-        xg3 xg3Var = (xg3) uf4Var;
-        int g = g(xg3Var);
+    public final boolean c(sf4 sf4Var) {
+        vg3 vg3Var = (vg3) sf4Var;
+        int g = g(vg3Var);
         int i = g;
         int i2 = 0;
         int i3 = 0;
         do {
-            ye8 ye8Var = this.d;
-            xg3Var.h(ye8Var.a, 0, 2, false);
-            ye8Var.N(0);
-            if ((ye8Var.H() & 65526) == 65520) {
+            yd8 yd8Var = this.d;
+            vg3Var.h(yd8Var.a, 0, 2, false);
+            yd8Var.N(0);
+            if ((yd8Var.H() & 65526) == 65520) {
                 i2++;
                 if (i2 >= 4 && i3 > 188) {
                     return true;
                 }
-                xg3Var.h(ye8Var.a, 0, 4, false);
-                dh1 dh1Var = this.e;
-                dh1Var.l(14);
-                int f = dh1Var.f(13);
+                vg3Var.h(yd8Var.a, 0, 4, false);
+                bh1 bh1Var = this.e;
+                bh1Var.l(14);
+                int f = bh1Var.f(13);
                 if (f <= 6) {
                     i++;
-                    xg3Var.f = 0;
-                    xg3Var.a(i, false);
+                    vg3Var.f = 0;
+                    vg3Var.a(i, false);
                 } else {
-                    xg3Var.a(f - 6, false);
+                    vg3Var.a(f - 6, false);
                     i3 += f;
                 }
             } else {
                 i++;
-                xg3Var.f = 0;
-                xg3Var.a(i, false);
+                vg3Var.f = 0;
+                vg3Var.a(i, false);
             }
             i2 = 0;
             i3 = 0;
@@ -80,33 +80,33 @@ public final class ob implements tf4 {
 
     @Override
     public final List e() {
-        bw4 bw4Var = b16.b;
-        return zq9.e;
+        zv4 zv4Var = x06.b;
+        return zp9.e;
     }
 
     @Override
-    public final void f(vf4 vf4Var) {
-        this.f = vf4Var;
-        this.b.g(vf4Var, new rrc(0, 1));
-        vf4Var.a0();
+    public final void f(tf4 tf4Var) {
+        this.f = tf4Var;
+        this.b.g(tf4Var, new iqc(0, 1));
+        tf4Var.Z();
     }
 
-    public final int g(xg3 xg3Var) {
+    public final int g(vg3 vg3Var) {
         int i = 0;
         while (true) {
-            ye8 ye8Var = this.d;
-            xg3Var.h(ye8Var.a, 0, 10, false);
-            ye8Var.N(0);
-            if (ye8Var.D() != 4801587) {
+            yd8 yd8Var = this.d;
+            vg3Var.h(yd8Var.a, 0, 10, false);
+            yd8Var.N(0);
+            if (yd8Var.D() != 4801587) {
                 break;
             }
-            ye8Var.O(3);
-            int z = ye8Var.z();
+            yd8Var.O(3);
+            int z = yd8Var.z();
             i += z + 10;
-            xg3Var.a(z, false);
+            vg3Var.a(z, false);
         }
-        xg3Var.f = 0;
-        xg3Var.a(i, false);
+        vg3Var.f = 0;
+        vg3Var.a(i, false);
         if (this.h == -1) {
             this.h = i;
         }
@@ -114,7 +114,7 @@ public final class ob implements tf4 {
     }
 
     @Override
-    public final tf4 a() {
+    public final rf4 a() {
         return this;
     }
 

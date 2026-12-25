@@ -1,74 +1,112 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-public final class s72 implements TextWatcher {
-    public final byte a = 0;
-    public boolean b;
-    public final TextView c;
+import org.telegram.ui.ActionBar.a;
+public final class s72 {
+    public static final ro i = new ro("headerAlpha", (byte) 9);
+    public final a a;
+    public final v3b b;
+    public final m3a c;
+    public float d;
+    public float e;
+    public boolean f;
+    public boolean g = true;
+    public boolean h = true;
 
-    public s72(r72 r72Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(r72Var.getText());
+    public s72(a aVar, v3b v3bVar, m3a m3aVar) {
+        this.a = aVar;
+        this.b = v3bVar;
+        this.c = m3aVar;
+        a();
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        int i = 2131754479;
-        TextView textView = this.c;
-        switch (b) {
-            case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    if (isEmpty) {
-                        i = 2131745882;
-                    }
-                    textView.setText(xo6.M0(i, null));
-                    return;
-                }
-                return;
-            default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    if (isEmpty2) {
-                        i = 2131745882;
-                    }
-                    textView.setText(xo6.M0(i, null));
-                    return;
-                }
-                return;
+    public final void a() {
+        float f;
+        float f2;
+        int i2;
+        boolean z = this.h;
+        if (!z && this.g) {
+            f = this.d;
+        } else {
+            f = 0.0f;
         }
+        if (z && this.g) {
+            f2 = Math.max(this.d, this.e);
+        } else {
+            f2 = 0.0f;
+        }
+        a aVar = this.a;
+        aVar.setAlpha(f);
+        int i3 = 4;
+        if (f > 0.0f) {
+            i2 = 0;
+        } else {
+            i2 = 4;
+        }
+        aVar.setVisibility(i2);
+        v3b v3bVar = this.b;
+        v3bVar.setAlpha(f2);
+        if (f2 > 0.0f) {
+            i3 = 0;
+        }
+        v3bVar.setVisibility(i3);
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public s72(r72 r72Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(r72Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final void b(float f) {
+        boolean z;
+        float f2 = this.d;
+        if (f2 != f) {
+            this.d = f;
+            a();
+            y42 y42Var = (y42) this.c.b;
+            float f3 = 0.0f;
+            int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+            if (i2 == 0) {
+                m42 m42Var = y42Var.L1;
+                if (m42Var == null) {
+                    m42Var = y42Var.K1;
+                }
+                y42Var.p1(m42Var);
+            }
+            boolean z2 = false;
+            if (f2 < 0.5f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (f < 0.5f) {
+                z2 = true;
+            }
+            if (z != z2 || i2 == 0) {
+                y42Var.E(true);
+            }
+            h42 h42Var = y42Var.d;
+            s32 s32Var = y42Var.P1;
+            s32 s32Var2 = y42Var.E2;
+            if (h42Var != null) {
+                h42Var.invalidate();
+            }
+            if (s32Var != null && s32Var2 != null) {
+                Object tag = s32Var.getTag();
+                m42 m42Var2 = y42Var.K1;
+                if (tag == null) {
+                    if (m42Var2 == null || m42Var2.X()) {
+                        s32Var2.setAlpha(1.0f - f);
+                        s32Var2.setTranslationY(cn.M(44.0f) * f);
+                    }
+                    s32Var.setTranslationY(cn.M(48.0f) * f);
+                } else if (m42Var2 == null) {
+                    if (i2 == 0) {
+                        f3 = 1.0f;
+                    }
+                    if (s32Var2.getAlpha() != f3) {
+                        s32Var2.setAlpha(f3);
+                    }
+                }
+            }
+            r72 r72Var = y42Var.F1;
+            if (r72Var != null && y42Var.K1 == r72Var) {
+                r72Var.invalidate();
+            }
+        }
     }
 }

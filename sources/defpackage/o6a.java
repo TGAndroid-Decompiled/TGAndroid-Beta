@@ -1,197 +1,173 @@
 package defpackage;
 
-import android.graphics.Path;
-import java.util.Arrays;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
 public final class o6a {
-    final Path a = new Path();
-    public final float[] b = new float[1024];
-    public final float[] c = new float[1024];
-    public final float[] d = new float[1024];
-    public final float[] e = new float[4];
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public boolean j;
+    public static final float[] o = {-1.0f, -1.0f, 0.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+    public final int a;
+    public final int b;
+    public final FloatBuffer e;
+    public final HandlerThread f;
+    public int j;
+    public int k;
+    public SurfaceTexture l;
+    public Surface m;
+    public boolean n;
+    public final Object c = new Object();
+    public final float[] d = new float[16];
+    public EGLDisplay g = EGL14.EGL_NO_DISPLAY;
+    public EGLContext h = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface i = EGL14.EGL_NO_SURFACE;
 
-    public final void a(float[] fArr, float f, float f2, float f3, float f4) {
-        boolean z;
-        float[] fArr2;
-        float f5;
-        float min;
-        float f6;
-        float[] fArr3;
-        int i;
-        float f7;
-        float f8;
-        float f9;
-        boolean z2 = this.j;
-        float[] fArr4 = this.e;
-        if (z2 && this.f == f && this.g == f2 && this.h == f3 && this.i == f4 && Arrays.equals(fArr4, fArr)) {
+    public o6a(Surface surface, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        FloatBuffer m = y50.m(ByteBuffer.allocateDirect(64));
+        this.e = m;
+        m.put(o).position(0);
+        HandlerThread handlerThread = new HandlerThread("RoundVideoTranscoderFrames");
+        this.f = handlerThread;
+        handlerThread.start();
+        try {
+            c(surface);
+            this.j = b();
+            int[] iArr = new int[1];
+            GLES20.glGenTextures(1, iArr, 0);
+            int i3 = iArr[0];
+            this.k = i3;
+            GLES20.glBindTexture(36197, i3);
+            GLES20.glTexParameteri(36197, 10241, 9729);
+            GLES20.glTexParameteri(36197, 10240, 9729);
+            GLES20.glTexParameteri(36197, 10242, 33071);
+            GLES20.glTexParameteri(36197, 10243, 33071);
+            SurfaceTexture surfaceTexture = new SurfaceTexture(this.k);
+            this.l = surfaceTexture;
+            surfaceTexture.setOnFrameAvailableListener(new rd1(this, (byte) 2), new Handler(handlerThread.getLooper()));
+            this.m = new Surface(this.l);
+        } catch (RuntimeException e) {
+            d();
+            throw e;
+        }
+    }
+
+    public static int a(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
+        }
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        qac.g(y50.i("Unable to compile shader: ", glGetShaderInfoLog));
+        return 0;
+    }
+
+    public static int b() {
+        int a = a(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * aTextureCoord).xy;\n}\n");
+        int a2 = a(35632, "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, a);
+        GLES20.glAttachShader(glCreateProgram, a2);
+        GLES20.glLinkProgram(glCreateProgram);
+        GLES20.glDeleteShader(a);
+        GLES20.glDeleteShader(a2);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateProgram;
+        }
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        qac.g(y50.i("Unable to link program: ", glGetProgramInfoLog));
+        return 0;
+    }
+
+    public final void c(Surface surface) {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.g = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (eglGetDisplay != EGL14.EGL_NO_DISPLAY && EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            int[] iArr2 = new int[1];
+            if (EGL14.eglChooseConfig(this.g, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
+                EGLContext eglCreateContext = EGL14.eglCreateContext(this.g, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
+                this.h = eglCreateContext;
+                if (eglCreateContext != EGL14.EGL_NO_CONTEXT) {
+                    EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.g, eGLConfigArr[0], surface, new int[]{12344}, 0);
+                    this.i = eglCreateWindowSurface;
+                    if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
+                        if (EGL14.eglMakeCurrent(this.g, eglCreateWindowSurface, eglCreateWindowSurface, this.h)) {
+                            return;
+                        }
+                        qac.g("Unable to make EGL context current");
+                        return;
+                    }
+                    qac.g("Unable to create EGL surface");
+                    return;
+                }
+                qac.g("Unable to create EGL context");
+                return;
+            }
+            qac.g("Unable to choose EGL config");
             return;
         }
-        float f10 = f3 / 2.0f;
-        float f11 = f + f10;
-        float f12 = f10 + f2;
-        float f13 = 0.0f;
-        int i2 = (f4 > 0.0f ? 1 : (f4 == 0.0f ? 0 : -1));
-        float[] fArr5 = this.b;
-        if (i2 > 0 && f3 > f4 * 2.0f) {
-            float[] fArr6 = this.c;
-            i7a.a(f11, f12, f3, fArr, fArr6);
-            int length = fArr6.length / 2;
-            int i3 = 0;
-            z = true;
-            while (true) {
-                fArr2 = this.d;
-                if (i3 >= length) {
-                    break;
-                }
-                int i4 = i3 + 1;
-                int i5 = (i4 % length) << 1;
-                int i6 = (((i3 + length) - 1) % length) << 1;
-                float f14 = -(fArr6[i5 + 1] - fArr6[i6 + 1]);
-                float f15 = f13;
-                float f16 = fArr6[i5] - fArr6[i6];
-                float hypot = (float) Math.hypot(f14, f16);
-                if (hypot > f15) {
-                    f9 = f14 / hypot;
-                    f16 /= hypot;
-                } else {
-                    f9 = f14;
-                }
-                int i7 = i3 << 1;
-                float f17 = fArr6[i7];
-                int i8 = i7 + 1;
-                if (rl4.z(f12, fArr6[i8], f16, (f11 - f17) * f9) < f15) {
-                    f9 = -f9;
-                    f16 = -f16;
-                }
-                fArr2[i7] = (f9 * f4) + f17;
-                fArr2[i8] = (f16 * f4) + fArr6[i8];
-                i3 = i4;
-                f13 = f15;
+        qac.g("Unable to initialize EGL");
+    }
+
+    public final void d() {
+        EGLDisplay eGLDisplay = this.g;
+        if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
+            EGLSurface eGLSurface = this.i;
+            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.h);
+            int i = this.j;
+            if (i != 0) {
+                GLES20.glDeleteProgram(i);
             }
-            float f18 = f13;
-            int i9 = 0;
-            while (i9 < length) {
-                int i10 = i9 << 1;
-                float f19 = fArr6[i10] - f11;
-                int i11 = i10 + 1;
-                float f20 = fArr6[i11] - f12;
-                int i12 = i9;
-                int i13 = length;
-                float hypot2 = (float) Math.hypot(f19, f20);
-                if (hypot2 <= f4) {
-                    fArr5[i10] = f11;
-                    fArr5[i11] = f12;
-                    fArr3 = fArr6;
-                } else {
-                    float f21 = f19 / hypot2;
-                    float f22 = f20 / hypot2;
-                    int i14 = -64;
-                    float f23 = Float.MAX_VALUE;
-                    while (true) {
-                        f5 = 1.0f;
-                        if (i14 >= 64) {
-                            break;
-                        }
-                        int i15 = (((i12 + i14) % i13) + i13) % i13;
-                        int i16 = i15 << 1;
-                        float f24 = fArr2[i16];
-                        float f25 = f24 - f11;
-                        float f26 = fArr2[i16 + 1];
-                        float f27 = f26 - f12;
-                        int i17 = ((i15 + 1) % i13) << 1;
-                        int i18 = i14;
-                        float f28 = fArr2[i17] - f24;
-                        float f29 = fArr2[i17 + 1] - f26;
-                        int i19 = i11;
-                        float f30 = (f21 * f29) - (f22 * f28);
-                        if (Math.abs(f30) < 1.0E-9f) {
-                            f8 = f22;
-                        } else {
-                            f8 = f22;
-                            float c = y50.c(f27, f28, f25 * f29, f30);
-                            float c2 = y50.c(f27, f21, f25 * f8, f30);
-                            if (c > f18 && c2 >= f18 && c2 <= 1.0f && c < f23) {
-                                f23 = c;
-                            }
-                        }
-                        i14 = i18 + 1;
-                        f22 = f8;
-                        i11 = i19;
-                    }
-                    int i20 = i11;
-                    float f31 = f22;
-                    if (f23 == Float.MAX_VALUE) {
-                        min = hypot2 - f4;
-                    } else {
-                        min = Math.min(f23, hypot2 - (0.5f * f4));
-                    }
-                    int i21 = 0;
-                    while (i21 < 4 && min > f18) {
-                        float f32 = (f21 * min) + f11;
-                        float f33 = (f31 * min) + f12;
-                        int length2 = fArr6.length / 2;
-                        f6 = min;
-                        fArr3 = fArr6;
-                        float f34 = Float.MAX_VALUE;
-                        int i22 = -64;
-                        while (i22 < 64) {
-                            int i23 = (((i12 + i22) % length2) + length2) % length2;
-                            int i24 = i23 << 1;
-                            float f35 = fArr3[i24];
-                            float f36 = fArr3[i24 + 1];
-                            int i25 = ((i23 + 1) % length2) << 1;
-                            float f37 = fArr3[i25] - f35;
-                            float f38 = fArr3[i25 + 1] - f36;
-                            float f39 = (f38 * f38) + (f37 * f37);
-                            if (f39 > f18) {
-                                float f40 = (((f33 - f36) * f38) + ((f32 - f35) * f37)) / f39;
-                                i = i22;
-                                f7 = Math.max(f18, Math.min(f5, f40));
-                            } else {
-                                i = i22;
-                                f7 = 0.0f;
-                            }
-                            float f41 = f32 - ((f37 * f7) + f35);
-                            float f42 = f33 - ((f38 * f7) + f36);
-                            f34 = Math.min(f34, (f42 * f42) + (f41 * f41));
-                            i22 = i + 1;
-                            f18 = 0.0f;
-                            f5 = 1.0f;
-                        }
-                        float sqrt = (float) Math.sqrt(f34);
-                        if (sqrt >= 0.99f * f4) {
-                            break;
-                        }
-                        min = Math.max(0.0f, f6 - (f4 - sqrt));
-                        i21++;
-                        fArr6 = fArr3;
-                        f18 = 0.0f;
-                        f5 = 1.0f;
-                    }
-                    f6 = min;
-                    fArr3 = fArr6;
-                    fArr5[i10] = (f21 * f6) + f11;
-                    fArr5[i20] = (f31 * f6) + f12;
-                }
-                i9 = i12 + 1;
-                length = i13;
-                fArr6 = fArr3;
-                f18 = 0.0f;
+            int i2 = this.k;
+            if (i2 != 0) {
+                GLES20.glDeleteTextures(1, new int[]{i2}, 0);
             }
-        } else {
-            z = true;
-            i7a.a(f11, f12, Math.max(0.0f, f3 - (f4 * 2.0f)), fArr, fArr5);
+            EGLDisplay eGLDisplay2 = this.g;
+            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
+            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
+            EGLSurface eGLSurface3 = this.i;
+            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
+                EGL14.eglDestroySurface(this.g, eGLSurface3);
+            }
+            EGLContext eGLContext = this.h;
+            if (eGLContext != EGL14.EGL_NO_CONTEXT) {
+                EGL14.eglDestroyContext(this.g, eGLContext);
+            }
+            EGL14.eglReleaseThread();
         }
-        p6a.g(fArr5, this.a);
-        System.arraycopy(fArr, 0, fArr4, 0, fArr4.length);
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = z;
+        this.g = EGL14.EGL_NO_DISPLAY;
+        this.h = EGL14.EGL_NO_CONTEXT;
+        this.i = EGL14.EGL_NO_SURFACE;
+        this.j = 0;
+        this.k = 0;
+        Surface surface = this.m;
+        if (surface != null) {
+            surface.release();
+            this.m = null;
+        }
+        SurfaceTexture surfaceTexture = this.l;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+            this.l = null;
+        }
+        this.f.quitSafely();
     }
 }

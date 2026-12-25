@@ -24,13 +24,13 @@ public final class r8 implements we {
                     x8Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             default:
-                ev6 ev6Var = new ev6();
-                ev6Var.J = (byte) 2;
-                x8Var.presentFragment(ev6Var, true);
+                bv6 bv6Var = new bv6();
+                bv6Var.J = (byte) 2;
+                x8Var.presentFragment(bv6Var, true);
                 return;
         }
     }

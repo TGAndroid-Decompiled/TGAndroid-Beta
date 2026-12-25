@@ -1,33 +1,57 @@
 package defpackage;
-public final class ssa extends i0c implements q15 {
-    public d36 a;
-    public usa b;
-    public rsa c;
-    public hr4 d;
-    public osa e;
-    public yta f;
-    public byte h;
-    public final usa n;
-    public final osa r;
 
-    public ssa(usa usaVar, osa osaVar, x13 x13Var) {
-        super(2, x13Var);
-        this.n = usaVar;
-        this.r = osaVar;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
+public final class ssa implements md1 {
+    public TLObject a = null;
+    public TLRPC.TL_error b = null;
+    public final SessionsActivity c;
+
+    public ssa(SessionsActivity sessionsActivity) {
+        this.c = sessionsActivity;
     }
 
     @Override
-    public final x13 create(Object obj, x13 x13Var) {
-        return new ssa(this.n, this.r, x13Var);
+    public final void C(String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.TL_authorization) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
+            boolean z = tL_authorization.password_pending;
+            SessionsActivity sessionsActivity = this.c;
+            if (z) {
+                sessionsActivity.e.add(0, tL_authorization);
+                sessionsActivity.Y = 4;
+                sessionsActivity.x0(false);
+            } else {
+                sessionsActivity.d.add(0, tL_authorization);
+            }
+            sessionsActivity.z0();
+            sessionsActivity.a.f();
+            sessionsActivity.r.m(0L, this.a, 11);
+        } else if (this.b != null) {
+            cn.g3(new rsa(this, (byte) 0));
+        }
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((ssa) create((s23) obj, (x13) obj2)).invokeSuspend(nuc.a);
+    public final boolean L(String str, fd1 fd1Var) {
+        this.a = null;
+        this.b = null;
+        cn.h3(new ig9(this, str, fd1Var, (byte) 29), 750L);
+        return true;
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ssa.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final String v0() {
+        return null;
+    }
+
+    @Override
+    public final void onDismiss() {
+    }
+
+    @Override
+    public final void J0(nv7 nv7Var) {
     }
 }

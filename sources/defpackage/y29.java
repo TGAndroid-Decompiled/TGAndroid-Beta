@@ -1,31 +1,25 @@
 package defpackage;
-public final class y29 implements Runnable {
-    public final byte a;
-    public final a39 b;
+public final class y29 {
+    public final at4 a;
+    public final long b;
 
-    public y29(a39 a39Var, byte b) {
-        this.a = b;
-        this.b = a39Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        a39 a39Var = this.b;
-        switch (b) {
-            case 0:
-                gq3 gq3Var = new gq3(rl4.k(3, "onlySelect", "dialogsType", true));
-                gq3Var.H2 = new ol8(a39Var, "https://t.me/giftcode/" + a39Var.L2, (byte) 13);
-                a39Var.q1.presentFragment(gq3Var);
-                a39Var.dismiss();
-                return;
-            default:
-                n29 n29Var = new n29(a39Var.q1, hwc.w0, null, null, null, a39Var.K0);
-                n29Var.D2 = true;
-                n29Var.E2 = true;
-                n29Var.W1 = true;
-                a39Var.q1.showDialog(n29Var);
-                return;
+    public y29(a39 a39Var, at4 at4Var) {
+        long length;
+        long j;
+        this.a = at4Var;
+        long length2 = ((a39Var.b.length() + a39Var.a.length()) << 1) + 128;
+        lf6 lf6Var = (lf6) at4Var.b;
+        if (lf6Var == null) {
+            j = 1024;
+        } else {
+            long length3 = (((int[]) lf6Var.b).length << 2) + 64;
+            if (((int[]) lf6Var.c) == null) {
+                length = 0;
+            } else {
+                length = ((int[]) lf6Var.c).length << 2;
+            }
+            j = length + length3;
         }
+        this.b = length2 + j;
     }
 }

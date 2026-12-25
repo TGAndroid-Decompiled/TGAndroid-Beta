@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.k;
 import org.telegram.ui.o;
-public final class ox extends FrameLayout implements l6c, e8c {
+public final class ox extends FrameLayout implements e5c, w6c {
     public final o H;
     public int a;
     public final k b;
@@ -45,7 +45,7 @@ public final class ox extends FrameLayout implements l6c, e8c {
         mx mxVar = new mx(this);
         this.c = mxVar;
         kVar.setAdapter(mxVar);
-        int v0 = l8c.v0(null, l8c.X5, false);
+        int v0 = d7c.v0(null, d7c.X5, false);
         this.a = v0;
         cn.A3(kVar, v0);
         addView(kVar);
@@ -57,7 +57,7 @@ public final class ox extends FrameLayout implements l6c, e8c {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.X5));
+        hashSet.add(Integer.valueOf(d7c.X5));
     }
 
     @Override
@@ -127,7 +127,7 @@ public final class ox extends FrameLayout implements l6c, e8c {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(xo6.M0(2131754851, null));
+        StringBuilder sb = new StringBuilder(uo6.M0(2131754851, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -174,7 +174,7 @@ public final class ox extends FrameLayout implements l6c, e8c {
             if (n != null) {
                 int height = oxVar.f.d.getHeight() + cn.M(4.0f);
                 oxVar.s = height;
-                M = dg9.w(4.0f, height, M);
+                M = hd9.v(4.0f, height, M);
                 ay ayVar = oxVar.f;
                 ayVar.s = i4;
                 ayVar.w = oxVar.r;
@@ -184,7 +184,7 @@ public final class ox extends FrameLayout implements l6c, e8c {
             TL_iv.pageBlockSlideshow pageblockslideshow2 = oxVar.e;
             TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
             if (oxVar.y.K) {
-                alignment = ekb.a();
+                alignment = fjb.a();
             }
             ay n2 = o.n(oVar, oxVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, oxVar.y);
             oxVar.h = n2;
@@ -222,13 +222,13 @@ public final class ox extends FrameLayout implements l6c, e8c {
         k kVar = this.b;
         if (kVar != null) {
             try {
-                int v0 = l8c.v0(null, l8c.X5, false);
+                int v0 = d7c.v0(null, d7c.X5, false);
                 if (v0 != this.a) {
                     this.a = v0;
                     cn.A3(kVar, v0);
                 }
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         }
     }

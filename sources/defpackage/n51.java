@@ -1,52 +1,118 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-public final class n51 extends r41 {
-    public float a;
-    public m51 b;
-    public yg0 c;
-    public kp d;
-    public boolean e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+public class n51 extends View {
+    public final Paint a;
+    public long b;
+    public int c;
+    public String d;
+    public int e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public int n;
+    public float r;
+    public final TextPaint s;
+    public long w;
+    public final RectF x;
+
+    public n51(Context context, z6c z6cVar) {
+        super(context);
+        this.r = 1.0f;
+        this.x = new RectF();
+        TextPaint textPaint = new TextPaint(1);
+        this.s = textPaint;
+        textPaint.setTextSize(cn.M(12.0f));
+        textPaint.setTypeface(cn.r1("fonts/num.otf"));
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cn.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setColor(d7c.u0(d7c.qj, z6cVar));
+    }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
-    }
-
-    public void setProgress(float f) {
-        boolean z;
-        float f2;
-        boolean z2 = this.e;
-        float f3 = 1.0f;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        boolean z3 = false;
-        if (i < 0) {
-            z = true;
+    public final void onDraw(Canvas canvas) {
+        long j;
+        int i;
+        String valueOf;
+        super.onDraw(canvas);
+        if (this.b > 0) {
+            i = (int) Math.ceil(((float) j) / 1000.0f);
         } else {
-            z = false;
+            i = 0;
         }
-        if (z2 != z) {
-            if (i < 0) {
-                z3 = true;
+        RectF rectF = this.x;
+        rectF.set(cn.M(1.0f), cn.M(1.0f), getMeasuredWidth() - cn.M(1.0f), getMeasuredHeight() - cn.M(1.0f));
+        int i2 = this.c;
+        TextPaint textPaint = this.s;
+        if (i2 != i) {
+            this.c = i;
+            this.d = String.valueOf(Math.max(0, i));
+            StaticLayout staticLayout = this.f;
+            if (staticLayout != null) {
+                this.h = staticLayout;
+                this.r = 0.0f;
+                this.n = this.e;
             }
-            this.e = z3;
-            ViewPropertyAnimator animate = this.c.animate();
-            if (this.e) {
-                f2 = 0.78f;
+            this.e = (int) Math.ceil(textPaint.measureText(valueOf));
+            this.f = new StaticLayout(this.d, textPaint, Integer.MAX_VALUE, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        float f = this.r;
+        if (f < 1.0f) {
+            float f2 = f + 0.10666667f;
+            this.r = f2;
+            if (f2 > 1.0f) {
+                this.r = 1.0f;
             } else {
-                f2 = 1.0f;
+                invalidate();
             }
-            ViewPropertyAnimator scaleX = animate.scaleX(f2);
-            if (this.e) {
-                f3 = 0.78f;
-            }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(m93.h).start();
         }
-        this.a = f;
-        this.b.invalidate();
+        int alpha = textPaint.getAlpha();
+        if (this.h != null) {
+            float f3 = this.r;
+            if (f3 < 1.0f) {
+                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
+                canvas.save();
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((cn.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - cn.M(0.5f));
+                this.h.draw(canvas);
+                textPaint.setAlpha(alpha);
+                canvas.restore();
+            }
+        }
+        if (this.f != null) {
+            float f4 = this.r;
+            if (f4 != 1.0f) {
+                textPaint.setAlpha((int) (alpha * f4));
+            }
+            canvas.save();
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), hd9.d(1.0f, this.r, cn.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - cn.M(0.5f));
+            this.f.draw(canvas);
+            if (this.r != 1.0f) {
+                textPaint.setAlpha(alpha);
+            }
+            canvas.restore();
+        }
+        canvas.drawArc(rectF, -90.0f, (((float) Math.max(0L, this.b)) / 5000.0f) * (-360.0f), false, this.a);
+        if (this.w != 0) {
+            long currentTimeMillis = System.currentTimeMillis();
+            this.b -= currentTimeMillis - this.w;
+            this.w = currentTimeMillis;
+        } else {
+            this.w = System.currentTimeMillis();
+        }
+        invalidate();
     }
 
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+    public void setColor(int i) {
+        this.s.setColor(i);
+        this.a.setColor(i);
     }
 }

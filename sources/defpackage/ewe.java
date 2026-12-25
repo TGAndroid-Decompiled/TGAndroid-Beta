@@ -1,46 +1,17 @@
 package defpackage;
-public final class ewe extends kwe {
-    public final transient int r;
-    public final transient int s;
-    public final kwe w;
+public final class ewe implements k68 {
+    public static final ewe a = new Object();
 
-    public ewe(kwe kweVar, int i, int i2) {
-        super((byte) 5);
-        this.w = kweVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        bxb.w(bxb.o(syd.class, new rxd(1)));
     }
 
     @Override
-    public final Object get(int i) {
-        xuf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override
-    public final kwe subList(int i, int i2) {
-        xuf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

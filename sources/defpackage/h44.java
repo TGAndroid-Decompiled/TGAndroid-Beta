@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class h44 {
-    public abstract void a();
+public interface h44 {
+    void a(j7f j7fVar);
 }

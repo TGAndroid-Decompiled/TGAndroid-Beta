@@ -1,238 +1,151 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public class un1 {
-    public long[] a;
-    public float[] b;
-    public String[] c;
-    public ArrayList d = new ArrayList();
-    public long e = 0;
-    public long f = Long.MAX_VALUE;
-    public float g = 0.0f;
-    public float h = 0.0f;
-    public int i;
-    public int j;
-    public long k;
+public class un1 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public final Drawable h;
+    public final int n;
+    public final z6c r;
 
-    public un1(JSONObject jSONObject) {
-        this.i = 0;
-        this.j = 0;
-        JSONArray jSONArray = jSONObject.getJSONArray("columns");
-        jSONArray.length();
-        for (int i = 0; i < jSONArray.length(); i++) {
-            JSONArray jSONArray2 = jSONArray.getJSONArray(i);
-            if (jSONArray2.getString(0).equals("x")) {
-                int length = jSONArray2.length() - 1;
-                this.a = new long[length];
-                int i2 = 0;
-                while (i2 < length) {
-                    int i3 = i2 + 1;
-                    this.a[i2] = jSONArray2.getLong(i3);
-                    i2 = i3;
-                }
-            } else {
-                tn1 tn1Var = new tn1();
-                this.d.add(tn1Var);
-                int length2 = jSONArray2.length() - 1;
-                tn1Var.c = jSONArray2.getString(0);
-                tn1Var.a = new long[length2];
-                int i4 = 0;
-                while (i4 < length2) {
-                    int i5 = i4 + 1;
-                    tn1Var.a[i4] = jSONArray2.getLong(i5);
-                    long j = tn1Var.a[i4];
-                    if (j > tn1Var.e) {
-                        tn1Var.e = j;
-                    }
-                    if (j < tn1Var.f) {
-                        tn1Var.f = j;
-                    }
-                    i4 = i5;
-                }
-            }
-            long[] jArr = this.a;
-            if (jArr.length > 1) {
-                this.k = jArr[1] - jArr[0];
-            } else {
-                this.k = 86400000L;
-            }
-            e();
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("colors");
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("names");
-        try {
-            d(jSONObject.getString("xTickFormatter"));
-            this.i = d(jSONObject.getString("yTickFormatter"));
-            d(jSONObject.getString("xTooltipFormatter"));
-            this.j = d(jSONObject.getString("yTooltipFormatter"));
-        } catch (Exception unused) {
-        }
-        Pattern compile = Pattern.compile("(.*)(#.*)");
-        for (int i6 = 0; i6 < this.d.size(); i6++) {
-            tn1 tn1Var2 = (tn1) this.d.get(i6);
-            if (optJSONObject != null) {
-                Matcher matcher = compile.matcher(optJSONObject.getString(tn1Var2.c));
-                if (matcher.matches()) {
-                    if (!TextUtils.isEmpty(matcher.group(1))) {
-                        tn1Var2.g = tpf.d("statisticChartLine_" + matcher.group(1).toLowerCase());
-                    }
-                    int parseColor = Color.parseColor(matcher.group(2));
-                    tn1Var2.h = parseColor;
-                    tn1Var2.i = or2.f(0.85f, -1, parseColor);
-                }
-            }
-            if (optJSONObject2 != null) {
-                tn1Var2.d = optJSONObject2.getString(tn1Var2.c);
-            }
-        }
+    public un1(Context context, z6c z6cVar) {
+        super(context);
+        this.e = true;
+        new SimpleDateFormat("d MMM yyyy");
+        this.r = z6cVar;
+        TextPaint textPaint = new TextPaint();
+        textPaint.setTextSize(14.0f);
+        textPaint.setTypeface(cn.o());
+        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
+        this.n = measureText;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        yw2.t(textView, 1, 15.0f);
+        addView(textView, eff.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 15.0f);
+        textView2.setTypeface(Typeface.DEFAULT_BOLD);
+        textView2.setGravity(8388627);
+        addView(textView2, eff.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.b = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setTypeface(cn.o());
+        textView3.setGravity(8388629);
+        addView(textView3, eff.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        TextView textView4 = new TextView(context);
+        this.c = textView4;
+        textView4.setTextSize(1, 13.0f);
+        textView4.setTypeface(cn.o());
+        textView4.setGravity(8388629);
+        addView(textView4, eff.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView4.setVisibility(8);
+        textView2.setVisibility(8);
+        textView2.setText(uo6.M0(2131742133, null));
+        Drawable drawable = getContext().getDrawable(2131232455);
+        this.h = drawable;
+        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
+        textView2.setCompoundDrawablePadding(cn.M(4.0f));
+        textView2.setPadding(cn.M(8.0f), cn.M(4.0f), cn.M(8.0f), cn.M(4.0f));
+        textView2.setBackground(d7c.H0(cn.M(3.0f), d7c.u0(d7c.Ai, z6cVar)));
+        textView4.addOnLayoutChangeListener(new tn1(this, (byte) 0));
+        a();
     }
 
-    public static int d(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            if (str.contains("TON")) {
-                return 1;
-            }
-            if (str.contains("XTR")) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
+    public final void a() {
+        int i = d7c.d5;
+        TextView textView = this.a;
+        z6c z6cVar = this.r;
+        f8c.X(textView, i, z6cVar);
+        f8c.X(this.b, i, z6cVar);
+        f8c.X(this.c, i, z6cVar);
+        int i2 = d7c.Oj;
+        f8c.X(this.d, i2, z6cVar);
+        f8c.x(this, this.h, i2, z6cVar, PorterDuff.Mode.SRC_IN);
     }
 
-    public final int a(float f, int i) {
-        int i2 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        int length = this.b.length - 1;
-        if (i2 == 0) {
-            return length;
-        }
-        int i3 = length;
-        while (i <= i3) {
-            int i4 = (i3 + i) >> 1;
-            float[] fArr = this.b;
-            float f2 = fArr[i4];
-            if ((f > f2 && (i4 == length || f < fArr[i4 + 1])) || f == f2) {
-                return i4;
-            }
-            if (f < f2) {
-                i3 = i4 - 1;
-            } else if (f > f2) {
-                i = i4 + 1;
-            }
-        }
-        return i3;
-    }
-
-    public final int b(float f, int i, int i2) {
-        float[] fArr = this.b;
-        int length = fArr.length;
-        if (f <= fArr[i]) {
-            return i;
-        }
-        if (f >= fArr[i2]) {
-            return i2;
-        }
-        while (i <= i2) {
-            int i3 = (i2 + i) >> 1;
-            float[] fArr2 = this.b;
-            float f2 = fArr2[i3];
-            if ((f > f2 && (i3 == length - 1 || f < fArr2[i3 + 1])) || f == f2) {
-                return i3;
-            }
-            if (f < f2) {
-                i2 = i3 - 1;
-            } else if (f > f2) {
-                i = i3 + 1;
-            }
-        }
-        return i2;
-    }
-
-    public final int c(float f) {
-        int length;
-        int i = 0;
-        if (f == 0.0f || (length = this.b.length) < 2) {
-            return 0;
-        }
-        int i2 = length - 1;
-        while (i <= i2) {
-            int i3 = (i2 + i) >> 1;
-            float[] fArr = this.b;
-            float f2 = fArr[i3];
-            if ((f < f2 && (i3 == 0 || f > fArr[i3 - 1])) || f == f2) {
-                return i3;
-            }
-            if (f < f2) {
-                i2 = i3 - 1;
-            } else if (f > f2) {
-                i = i3 + 1;
-            }
-        }
-        return i;
-    }
-
-    public void e() {
-        SimpleDateFormat simpleDateFormat;
-        long[] jArr = this.a;
-        int length = jArr.length;
-        if (length == 0) {
+    public final void b(long j, long j2) {
+        String format;
+        boolean z = this.e;
+        TextView textView = this.b;
+        if (!z) {
+            textView.setVisibility(8);
+            this.c.setVisibility(8);
             return;
         }
-        long j = jArr[0];
-        long j2 = jArr[length - 1];
-        float[] fArr = new float[length];
-        this.b = fArr;
-        if (length == 1) {
-            fArr[0] = 1.0f;
+        if (this.f) {
+            j2 += 604800000;
+        }
+        if (j2 - j >= 86400000) {
+            format = uo6.D0().B0().format(new Date(j)) + " — " + uo6.D0().B0().format(new Date(j2));
         } else {
-            for (int i = 0; i < length; i++) {
-                this.b[i] = ((float) (this.a[i] - j)) / ((float) (j2 - j));
-            }
+            format = uo6.D0().B0().format(new Date(j));
         }
-        for (int i2 = 0; i2 < this.d.size(); i2++) {
-            if (((tn1) this.d.get(i2)).e > this.e) {
-                this.e = ((tn1) this.d.get(i2)).e;
-            }
-            if (((tn1) this.d.get(i2)).f < this.f) {
-                this.f = ((tn1) this.d.get(i2)).f;
-            }
-            ((tn1) this.d.get(i2)).b = new aj4(((tn1) this.d.get(i2)).a);
+        textView.setText(format);
+        textView.setVisibility(0);
+    }
+
+    public final void c(boolean z) {
+        this.e = z;
+        TextView textView = this.a;
+        if (!z) {
+            this.c.setVisibility(8);
+            this.b.setVisibility(8);
+            textView.setLayoutParams(eff.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
+            textView.requestLayout();
+            return;
         }
-        long j3 = this.k;
-        this.c = new String[((int) ((j2 - j) / j3)) + 10];
-        if (j3 == 1) {
-            simpleDateFormat = null;
-        } else if (j3 < 86400000) {
-            simpleDateFormat = new SimpleDateFormat("HH:mm");
-        } else {
-            simpleDateFormat = new SimpleDateFormat("MMM d");
+        textView.setLayoutParams(eff.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
+    }
+
+    public final void d(long j, boolean z) {
+        b(j, j);
+        TextView textView = this.d;
+        textView.setVisibility(0);
+        TextView textView2 = this.a;
+        if (z) {
+            textView.setAlpha(0.0f);
+            textView.setScaleX(0.3f);
+            textView.setScaleY(0.3f);
+            textView.setPivotX(0.0f);
+            textView.setPivotY(cn.M(40.0f));
+            textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
+            textView2.setAlpha(1.0f);
+            textView2.setTranslationX(0.0f);
+            textView2.setTranslationY(0.0f);
+            textView2.setScaleX(1.0f);
+            textView2.setScaleY(1.0f);
+            textView2.setPivotX(0.0f);
+            textView2.setPivotY(0.0f);
+            textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
+            return;
         }
-        int i3 = 0;
-        while (true) {
-            String[] strArr = this.c;
-            int length2 = strArr.length;
-            long j4 = this.k;
-            if (i3 < length2) {
-                if (j4 == 1) {
-                    strArr[i3] = String.format(Locale.ENGLISH, "%02d:00", Integer.valueOf(i3));
-                } else {
-                    strArr[i3] = simpleDateFormat.format(new Date((i3 * this.k) + j));
-                }
-                i3++;
-            } else {
-                long[] jArr2 = this.a;
-                this.g = ((float) j4) / ((float) (jArr2[jArr2.length - 1] - jArr2[0]));
-                return;
-            }
-        }
+        textView.setAlpha(1.0f);
+        textView.setTranslationX(0.0f);
+        textView.setTranslationY(0.0f);
+        textView.setScaleX(1.0f);
+        textView.setScaleY(1.0f);
+        textView2.setAlpha(0.0f);
+    }
+
+    public void setTitle(String str) {
+        this.a.setText(str);
+    }
+
+    public void setUseWeekInterval(boolean z) {
+        this.f = z;
     }
 }

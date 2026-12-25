@@ -1,28 +1,24 @@
 package defpackage;
-public final class lxe extends fvc {
-    public boolean b;
-    public final Object c;
 
-    public lxe(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+import android.os.Bundle;
+public final class lxe extends cwd {
+    public final dj0 g;
+
+    public lxe(dj0 dj0Var, int i, Bundle bundle) {
+        super(dj0Var, i, bundle);
+        this.g = dj0Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
-        }
-        return false;
+    public final boolean a() {
+        this.g.o.a(tx2.f);
+        return true;
     }
 
     @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        ff5.o();
-        return null;
+    public final void b(tx2 tx2Var) {
+        dj0 dj0Var = this.g;
+        dj0Var.o.a(tx2Var);
+        dj0Var.s(tx2Var);
     }
 }

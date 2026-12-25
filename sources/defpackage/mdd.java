@@ -1,81 +1,114 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class mdd extends EditTextBoldCursor {
-    public int Q1;
-    public final gn R1;
-    public final jp S1;
-    public final h8c T1;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+public final class mdd implements SensorEventListener {
+    public static mdd K;
+    public float H;
+    public float I;
+    public final SensorManager a;
+    public final Sensor b;
+    public final WindowManager c;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public float x;
+    public final Handler d = new Handler(Looper.getMainLooper());
+    public final WeakHashMap e = new WeakHashMap();
+    public final float[] f = new float[9];
+    public final float[] h = new float[9];
+    public final float[] n = new float[3];
+    public int y = -1;
+    public final ldd J = new ldd(this);
 
-    public mdd(Context context, h8c h8cVar) {
-        super(context);
-        this.T1 = h8cVar;
-        this.Q1 = 960;
-        this.R1 = new gn(this);
-        jp jpVar = new jp(false, true, true);
-        this.S1 = jpVar;
-        jpVar.n(0.2f, 160L, m93.h);
-        jpVar.w(cn.M(15.33f));
-        jpVar.b = 5;
-        jpVar.setCallback(this);
+    public mdd(Context context) {
+        Sensor defaultSensor;
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = (WindowManager) context.getSystemService("window");
+        if (sensorManager == null) {
+            defaultSensor = null;
+        } else {
+            defaultSensor = sensorManager.getDefaultSensor(15);
+        }
+        if (defaultSensor == null && sensorManager != null) {
+            defaultSensor = sensorManager.getDefaultSensor(11);
+        }
+        this.b = defaultSensor;
+    }
+
+    public final void a() {
+        if (this.r) {
+            this.a.unregisterListener(this);
+        }
+        this.s = false;
+        this.r = false;
+        this.d.removeCallbacks(this.J);
+        this.I = 0.0f;
+        this.H = 0.0f;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final void onSensorChanged(SensorEvent sensorEvent) {
         int i;
-        super.dispatchDraw(canvas);
-        if (this.Q1 <= 0) {
-            i = l8c.j7;
+        float[] fArr = sensorEvent.values;
+        float[] fArr2 = this.f;
+        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
+        int rotation = this.c.getDefaultDisplay().getRotation();
+        int i2 = this.y;
+        if (i2 != rotation) {
+            this.s = false;
+            this.y = rotation;
         } else {
-            i = l8c.J5;
+            rotation = i2;
         }
-        int a = this.R1.a(l8c.u0(i, this.T1), false);
-        jp jpVar = this.S1;
-        jpVar.u(a);
-        int scrollX = getScrollX();
-        int M = cn.M(48.0f) + ((getWidth() + scrollX) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        jpVar.setBounds(M - cn.M(48.0f), height - Math.min(cn.M(44.0f), getHeight()), M, height);
-        jpVar.draw(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String str;
-        super.onTextChanged(charSequence, i, i2, i3);
-        jp jpVar = this.S1;
-        if (jpVar == null) {
-            return;
-        }
-        this.Q1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        jpVar.a();
-        int i4 = this.Q1;
-        if (i4 <= 100) {
-            str = Integer.toString(i4);
+        int i3 = 129;
+        if (rotation == 1) {
+            i = 129;
+            i3 = 2;
         } else {
-            str = "";
+            i = 130;
+            if (rotation != 2) {
+                if (rotation == 3) {
+                    i3 = 130;
+                    i = 1;
+                } else {
+                    i = 2;
+                    i3 = 1;
+                }
+            }
         }
-        jpVar.t(str, isAttachedToWindow(), true);
-        invalidate();
+        float[] fArr3 = this.h;
+        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
+        float[] fArr4 = this.n;
+        SensorManager.getOrientation(fArr3, fArr4);
+        if (!Float.isNaN(fArr4[1]) && !Float.isNaN(fArr4[2])) {
+            if (!this.s) {
+                this.w = fArr4[1];
+                this.x = fArr4[2];
+                this.s = true;
+            }
+            float y = jz6.y((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+            float y2 = jz6.y((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+            float f = this.H;
+            this.H = pl4.z(y, f, 0.12f, f);
+            float f2 = this.I;
+            this.I = pl4.z(y2, f2, 0.12f, f2);
+            for (View view : this.e.keySet()) {
+                view.invalidate();
+            }
+        }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.S1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

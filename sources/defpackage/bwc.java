@@ -1,44 +1,25 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class bwc extends iy5 {
-    public final String b;
-    public final String c;
+import android.content.Context;
+public final class bwc extends vuc {
+    public final z6c f0;
+    public qr2 g0;
+    public boolean h0;
 
-    public bwc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && bwc.class == obj.getClass()) {
-                bwc bwcVar = (bwc) obj;
-                if (this.a.equals(bwcVar.a) && Objects.equals(this.b, bwcVar.b) && this.c.equals(bwcVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int k = ax2.k(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return this.c.hashCode() + ((k + i) * 31);
+    public bwc(Context context, z6c z6cVar) {
+        super(6, 0, z6cVar, context, false, false);
+        this.f0 = z6cVar;
+        this.c.setTextSize(14);
+        this.b.setTranslationY(-cn.O(0.33f));
+        this.c.setTranslationY(-cn.O(0.67f));
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    public final void i(int i) {
+        qr2 qr2Var;
+        super.i(i);
+        if (this.h0 && (qr2Var = this.g0) != null) {
+            this.a.setImageDrawable(qr2Var);
+        }
     }
 }

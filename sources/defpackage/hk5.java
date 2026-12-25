@@ -1,20 +1,16 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
-public final class hk5 extends Paint {
-    public final yl5 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class hk5 extends AnimatorListenerAdapter {
+    public final ul5 a;
 
-    public hk5(yl5 yl5Var) {
-        this.a = yl5Var;
+    public hk5(ul5 ul5Var) {
+        this.a = ul5Var;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
+    public final void onAnimationEnd(Animator animator) {
+        this.a.P2 = null;
     }
 }

@@ -1,6 +1,12 @@
 package defpackage;
+public interface da6 extends ba6, p15 {
+    boolean isExternal();
 
-import java.util.List;
-public interface da6 {
-    List getAnnotations();
+    boolean isInfix();
+
+    boolean isInline();
+
+    boolean isOperator();
+
+    boolean isSuspend();
 }

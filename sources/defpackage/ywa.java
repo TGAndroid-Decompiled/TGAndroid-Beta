@@ -1,10 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.datastore.core.NativeSharedCounter;
 public final class ywa {
-    public final TLRPC.TL_dialog a = new TLRPC.TL_dialog();
-    public TLObject b;
-    public int c;
-    public CharSequence d;
+    public static final NativeSharedCounter b = new Object();
+    public final long a;
+
+    public ywa(long j) {
+        this.a = j;
+    }
 }

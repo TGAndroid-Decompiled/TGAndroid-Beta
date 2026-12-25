@@ -1,36 +1,46 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-public final class vz3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
-    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
-    public final Handler a;
-    public final int[] b = new int[1];
-    public EGLDisplay c;
-    public EGLContext d;
-    public EGLSurface e;
-    public SurfaceTexture f;
+import java.nio.ByteBuffer;
+public final class vz3 extends e2 {
+    public static final sp4 n;
+    public static final sp4 r;
 
-    public vz3(Handler handler) {
-        this.a = handler;
+    static {
+        hg4 hg4Var = new hg4(vz3.class, "ESDescriptorBox.java");
+        hg4Var.e(hg4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        hg4Var.e(hg4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = hg4Var.e(hg4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = hg4Var.e(hg4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    @Override
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        this.a.post(this);
-    }
-
-    @Override
-    public final void run() {
-        SurfaceTexture surfaceTexture = this.f;
-        if (surfaceTexture != null) {
-            try {
-                surfaceTexture.updateTexImage();
-            } catch (RuntimeException unused) {
+    public final boolean equals(Object obj) {
+        bs1.q(hg4.c(n, this, this, obj));
+        if (this != obj) {
+            if (obj != null && vz3.class == obj.getClass()) {
+                ByteBuffer byteBuffer = this.e;
+                ByteBuffer byteBuffer2 = ((vz3) obj).e;
+                if (byteBuffer != null) {
+                    if (byteBuffer.equals(byteBuffer2)) {
+                        return true;
+                    }
+                    return false;
+                } else if (byteBuffer2 == null) {
+                    return true;
+                } else {
+                    return false;
+                }
             }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        bs1.q(hg4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
+        return 0;
     }
 }

@@ -1,62 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-public final class hw7 extends ola {
-    public final byte O;
-    public boolean P;
-    public final k11 Q;
+import java.io.File;
+public final class hw7 implements g46 {
+    public static final zt7 j = new Object();
+    public final i23 a;
+    public final File b;
+    public final ml1 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final ix7 g;
+    public final wzb h;
+    public final wzb i;
 
-    public hw7(k11 k11Var, Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.O = b;
-        this.Q = k11Var;
+    public hw7(i23 i23Var, File file) {
+        i23Var.getClass();
+        this.a = i23Var;
+        this.b = file;
+        Object obj = kw7.b;
+        this.c = new ml1(new dd3(file, null, (byte) 1), t94.a, -2, w31.a, (byte) 0);
+        this.d = ".lock";
+        this.e = ".version";
+        this.f = "fcntl failed: EAGAIN";
+        this.g = new ix7();
+        this.h = new wzb(new ew7(this, (byte) 1));
+        this.i = new wzb(new ew7(this, (byte) 0));
+    }
+
+    public static void f(File file) {
+        File parentFile = file.getCanonicalFile().getParentFile();
+        if (parentFile != null) {
+            parentFile.mkdirs();
+            if (!parentFile.isDirectory()) {
+                a00.e(file, "Unable to create parent directories of ");
+                return;
+            }
+        }
+        if (!file.exists()) {
+            file.createNewFile();
+        }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.O;
-        k11 k11Var = this.Q;
-        switch (b) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                kw7 kw7Var = (kw7) k11Var;
-                kw7Var.f2 = cn.M(64.0f) + getMeasuredHeight();
-                kw7Var.e2.G();
-                boolean z2 = this.P;
-                boolean z3 = kw7Var.d;
-                if (z2 != z3) {
-                    this.P = z3;
-                    if (z3) {
-                        uo9 uo9Var = kw7Var.m1;
-                        fi6 fi6Var = new fi6(kw7Var.getContext(), 2, 0.6f);
-                        fi6Var.a = 1;
-                        fi6Var.p = cn.M(36.0f);
-                        uo9Var.getLayoutManager().v0(fi6Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                bxc bxcVar = (bxc) k11Var;
-                bxcVar.j2 = cn.M(64.0f) + getMeasuredHeight();
-                bxcVar.i2.G();
-                boolean z4 = this.P;
-                boolean z5 = bxcVar.d;
-                if (z4 != z5) {
-                    this.P = z5;
-                    if (z5) {
-                        uo9 uo9Var2 = bxcVar.m1;
-                        fi6 fi6Var2 = new fi6(bxcVar.getContext(), 2, 0.6f);
-                        fi6Var2.a = 1;
-                        fi6Var2.p = cn.M(36.0f);
-                        uo9Var2.getLayoutManager().v0(fi6Var2);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final Object a(qd3 qd3Var) {
+        if (this.i.b != jxe.c) {
+            return new Integer(ywa.b.nativeIncrementAndGetCounterValue(((ywa) this.i.getValue()).a));
         }
+        return the.c(this.a, new dw7(this, null, (byte) 1), qd3Var);
+    }
+
+    @Override
+    public final Object b(v13 v13Var) {
+        if (this.i.b != jxe.c) {
+            return new Integer(ywa.b.nativeGetCounterValue(((ywa) this.i.getValue()).a));
+        }
+        return the.c(this.a, new dw7(this, null, (byte) 0), v13Var);
+    }
+
+    @Override
+    public final java.lang.Object c(defpackage.a15 r9, defpackage.v13 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hw7.c(a15, v13):java.lang.Object");
+    }
+
+    @Override
+    public final gv4 d() {
+        return this.c;
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.o15 r18, defpackage.v13 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hw7.e(o15, v13):java.lang.Object");
     }
 }

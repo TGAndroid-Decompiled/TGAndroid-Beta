@@ -1,22 +1,65 @@
 package defpackage;
-public final class n4f implements y68 {
-    public static final n4f a = new Object();
-    public static final jj4 b = new jj4("maxMs", y50.o(xyb.p(xae.class, new s8e(1))));
-    public static final jj4 c = new jj4("minMs", y50.o(xyb.p(xae.class, new s8e(2))));
-    public static final jj4 d = new jj4("avgMs", y50.o(xyb.p(xae.class, new s8e(3))));
-    public static final jj4 e = new jj4("firstQuartileMs", y50.o(xyb.p(xae.class, new s8e(4))));
-    public static final jj4 f = new jj4("medianMs", y50.o(xyb.p(xae.class, new s8e(5))));
-    public static final jj4 g = new jj4("thirdQuartileMs", y50.o(xyb.p(xae.class, new s8e(6))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        qvf qvfVar = (qvf) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, qvfVar.a);
-        z68Var.a(c, qvfVar.b);
-        z68Var.a(d, qvfVar.c);
-        z68Var.a(e, qvfVar.d);
-        z68Var.a(f, qvfVar.e);
-        z68Var.a(g, qvfVar.f);
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import android.security.keystore.KeyGenParameterSpec;
+import android.util.Log;
+import java.io.IOException;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.Signature;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.Mac;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
+public abstract class n4f {
+    public static cm0 a() {
+        try {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            keyStore.load(null);
+            KeyGenParameterSpec.Builder b = h93.b("androidxBiometric", 3);
+            h93.d(b);
+            h93.e(b);
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            h93.c(keyGenerator, h93.a(b));
+            keyGenerator.generateKey();
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            cipher.init(1, (SecretKey) keyStore.getKey("androidxBiometric", null));
+            return new cm0(cipher);
+        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
+            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
+            return null;
+        }
+    }
+
+    public static BiometricPrompt.CryptoObject b(cm0 cm0Var) {
+        IdentityCredential identityCredential;
+        if (cm0Var == null) {
+            return null;
+        }
+        Cipher cipher = cm0Var.b;
+        if (cipher != null) {
+            return i93.b(cipher);
+        }
+        Signature signature = cm0Var.a;
+        if (signature != null) {
+            return i93.a(signature);
+        }
+        Mac mac = cm0Var.c;
+        if (mac != null) {
+            return i93.c(mac);
+        }
+        if (Build.VERSION.SDK_INT < 30 || (identityCredential = cm0Var.d) == null) {
+            return null;
+        }
+        return j93.a(identityCredential);
     }
 }

@@ -1,23 +1,38 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-public final class s7d implements Continuation, xnc, l7g {
-    public static final s7d a = new Object();
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class s7d implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    @Override
-    public final Object apply(Object obj) {
-        return ((ihf) obj).a();
+    public s7d(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new mo2(intent);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                return;
+            case 1:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                return;
+            case 2:
+                cn.g3(new u7d((aid) obj2, tLObject, (zhd) obj, tL_error));
+                return;
+            default:
+                cn.g3(new l9d((oid) obj2, (int[]) obj, (byte) 24));
+                return;
         }
-        return null;
     }
 }

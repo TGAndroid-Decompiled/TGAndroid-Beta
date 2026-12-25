@@ -1,45 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hbb implements RequestDelegate {
-    public final byte a = 1;
-    public final meb b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final Object f;
+import android.os.Bundle;
+import org.telegram.ui.ProfileActivity;
+public final class hbb implements Runnable {
+    public final byte a;
+    public final ndb b;
 
-    public hbb(meb mebVar, long j, long j2, kyc kycVar, long j3) {
-        this.b = mebVar;
-        this.c = j;
-        this.d = j2;
-        this.f = kycVar;
-        this.e = j3;
+    public hbb(ndb ndbVar, byte b) {
+        this.a = b;
+        this.b = ndbVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
+        ndb ndbVar = this.b;
         switch (b) {
             case 0:
-                meb mebVar = this.b;
-                mebVar.getClass();
-                cn.g3(new sbb(mebVar, (ef) obj, tLObject, this.c, this.d, this.e, tL_error));
+                ndbVar.a2();
+                return;
+            case 1:
+                ndbVar.onBackPressed();
+                return;
+            case 2:
+                u51 Q = ndbVar.U0().Q(2131624305, 24, uo6.M0(2131749637, null));
+                mcb.a(Q);
+                Q.j();
+                return;
+            case 3:
+                Bundle bundle = new Bundle();
+                long j = ndbVar.R1;
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                if (j == yuc.h(ndbVar.a).e()) {
+                    bundle.putBoolean("my_profile", true);
+                }
+                bundle.putBoolean("open_gifts", true);
+                bundle.putBoolean("open_gifts_upgradable", true);
+                ndb.h2(new ProfileActivity(bundle, null));
                 return;
             default:
-                cn.g3(new sbb(this.b, tLObject, this.c, this.d, (kyc) obj, tL_error, this.e));
+                new eq5(ndbVar.getContext()).show();
                 return;
         }
-    }
-
-    public hbb(meb mebVar, ef efVar, long j, long j2, long j3) {
-        this.b = mebVar;
-        this.f = efVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
     }
 }

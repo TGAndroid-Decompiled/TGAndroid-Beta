@@ -1,28 +1,34 @@
 package defpackage;
+
+import android.content.SharedPreferences;
 public final class ko6 implements Runnable {
     public final byte a;
-    public final k56 b;
-    public final to6 c;
+    public final uo6 b;
+    public final String c;
+    public final jc6 d;
 
-    public ko6(k56 k56Var, to6 to6Var, byte b) {
+    public ko6(uo6 uo6Var, String str, jc6 jc6Var, byte b) {
         this.a = b;
-        this.b = k56Var;
-        this.c = to6Var;
+        this.b = uo6Var;
+        this.c = str;
+        this.d = jc6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        to6 to6Var = this.c;
-        k56 k56Var = this.b;
+        jc6 jc6Var = this.d;
+        String str = this.c;
+        uo6 uo6Var = this.b;
         switch (b) {
             case 0:
-                k56Var.run();
-                to6Var.a();
+                cn.g3(new ko6(uo6Var, str, jc6Var, (byte) 1));
                 return;
             default:
-                k56Var.run();
-                to6Var.a();
+                SharedPreferences.Editor edit = cq7.g1().edit();
+                edit.putBoolean("langpack_patched" + str, true).apply();
+                jc6Var.run();
+                uo6Var.Q = false;
                 return;
         }
     }

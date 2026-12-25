@@ -1,221 +1,275 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PointF;
-import android.graphics.RectF;
+import android.util.Property;
+import android.util.SparseIntArray;
 import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class mp8 extends FrameLayout {
-    public static final float R = cn.M(20.0f);
-    public static final float S = cn.M(30.0f);
-    public static final float T = cn.M(30.0f);
-    public boolean H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
-    public int L;
-    public Paint M;
-    public Paint N;
-    public boolean O;
-    public lp8 P;
-    public int Q;
-    public PointF a;
-    public float b;
-    public float c;
-    public c6b d;
-    public PointF e;
-    public float f;
-    public float h;
-    public float n;
-    public RectF r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import android.view.VelocityTracker;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class mp8 extends j5b {
+    public int a0;
+    public boolean b0;
+    public boolean c0;
+    public int d0;
+    public int e0;
+    public VelocityTracker f0;
+    public boolean g0;
+    public final op8 h0;
 
-    public static float a(float f) {
-        return (f * 3.1415927f) / 180.0f;
+    public mp8(op8 op8Var, Context context) {
+        super(context, null);
+        this.h0 = op8Var;
     }
 
-    public static float b(MotionEvent motionEvent) {
-        if (motionEvent.getPointerCount() != 2) {
-            return 0.0f;
-        }
-        float x = motionEvent.getX(0);
-        float y = motionEvent.getY(0);
-        float x2 = x - motionEvent.getX(1);
-        float y2 = y - motionEvent.getY(1);
-        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
+    public final boolean R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp8.R():boolean");
     }
 
-    private PointF getActualCenterPoint() {
+    public final boolean S(MotionEvent motionEvent, boolean z) {
         int i;
-        c6b c6bVar = this.d;
-        float f = c6bVar.a;
-        float width = (this.e.x * f) + ((getWidth() - f) / 2.0f);
-        if (!this.O) {
-            i = cn.m;
+        a aVar;
+        op8 op8Var = this.h0;
+        np8[] np8VarArr = op8Var.n;
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = op8Var.h;
+        SparseIntArray sparseIntArray = scrollSlidingTextTabStrip.S;
+        int i2 = scrollSlidingTextTabStrip.n;
+        if (z) {
+            i = 1;
         } else {
-            i = 0;
+            i = -1;
         }
-        float height = getHeight();
-        float f2 = c6bVar.b;
-        float x = ds1.x(height, f2, 2.0f, i);
-        float f3 = c6bVar.a;
-        return new PointF(width, (this.e.y * f3) + rl4.y(f3, f2, 2.0f, x));
-    }
-
-    private float getActualInnerRadius() {
-        c6b c6bVar = this.d;
-        return Math.min(c6bVar.a, c6bVar.b) * this.f;
-    }
-
-    private float getActualOuterRadius() {
-        c6b c6bVar = this.d;
-        return Math.min(c6bVar.a, c6bVar.b) * this.h;
-    }
-
-    public final void c(int r22, android.view.MotionEvent r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp8.c(int, android.view.MotionEvent):void");
-    }
-
-    public final void d(int i, MotionEvent motionEvent) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3 || i == 4 || i == 5) {
-                    this.Q = 1;
-                    return;
-                }
-                return;
-            }
-        } else {
-            this.x = b(motionEvent);
-            this.y = 1.0f;
-            this.Q = 5;
+        int i3 = sparseIntArray.get(i2 + i, -1);
+        if (i3 < 0) {
+            return false;
         }
-        float b = b(motionEvent);
-        float B = y50.B(b - this.x, cn.p, 0.01f, this.y);
-        this.y = B;
-        float max = Math.max(0.1f, this.f * B);
-        this.f = max;
-        this.h = Math.max(max + 0.02f, this.h * this.y);
-        this.y = 1.0f;
-        this.x = b;
-        invalidate();
-        lp8 lp8Var = this.P;
-        if (lp8Var != null) {
-            PointF pointF = this.e;
-            float f = this.f;
-            float f2 = this.h;
-            wp8 wp8Var = ((pp8) lp8Var).a;
-            wp8Var.e0 = f2;
-            wp8Var.f0 = pointF;
-            wp8Var.g0 = f;
-            wp8Var.h0 = a(this.n) + 1.5707964f;
-            ko4 ko4Var = wp8Var.p0;
-            if (ko4Var != null) {
-                ko4Var.b(false, false, false);
-            }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.c0 = false;
+        this.b0 = true;
+        this.d0 = (int) motionEvent.getX();
+        aVar = ((e) op8Var).actionBar;
+        aVar.setEnabled(false);
+        op8Var.h.setEnabled(false);
+        np8 np8Var = np8VarArr[1];
+        np8Var.e = i3;
+        np8Var.setVisibility(0);
+        op8Var.w = z;
+        op8Var.w0(true);
+        if (z) {
+            np8VarArr[1].setTranslationX(np8VarArr[0].getMeasuredWidth());
+            return true;
         }
+        np8VarArr[1].setTranslationX(-np8VarArr[0].getMeasuredWidth());
+        return true;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        a aVar2;
+        super.dispatchDraw(canvas);
+        op8 op8Var = this.h0;
+        aVar = ((e) op8Var).actionBar;
+        int measuredHeight = aVar.getMeasuredHeight();
+        aVar2 = ((e) op8Var).actionBar;
+        float translationY = measuredHeight + ((int) aVar2.getTranslationY());
+        canvas.drawLine(0.0f, translationY, getWidth(), translationY, d7c.h0);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        Paint paint;
-        Canvas canvas2 = canvas;
-        Paint paint2 = this.N;
-        RectF rectF = this.r;
-        Paint paint3 = paint2;
-        Paint paint4 = this.M;
-        super.onDraw(canvas);
-        PointF actualCenterPoint = getActualCenterPoint();
-        float actualInnerRadius = getActualInnerRadius();
-        float actualOuterRadius = getActualOuterRadius();
-        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
-        int i = this.L;
-        int i2 = 0;
-        if (i == 0) {
-            canvas2.rotate(this.n);
-            float M = cn.M(6.0f);
-            float M2 = cn.M(12.0f);
-            float M3 = cn.M(1.5f);
-            int i3 = 0;
-            while (i3 < 30) {
-                float f = M2 + M;
-                float f2 = i3 * f;
-                float f3 = -actualInnerRadius;
-                float f4 = f2 + M2;
-                float f5 = M3 - actualInnerRadius;
-                canvas2.drawRect(f2, f3, f4, f5, paint4);
-                float f6 = ((-i3) * f) - M;
-                float f7 = f6 - M2;
-                canvas.drawRect(f7, f3, f6, f5, paint4);
-                float f8 = M3 + actualInnerRadius;
-                float f9 = actualInnerRadius;
-                canvas.drawRect(f2, f9, f4, f8, paint4);
-                canvas.drawRect(f7, f9, f6, f8, paint4);
-                i3++;
-                canvas2 = canvas;
-                actualInnerRadius = f9;
-            }
-            float M4 = cn.M(6.0f);
-            while (i2 < 64) {
-                float f10 = M4 + M;
-                float f11 = i2 * f10;
-                float f12 = -actualOuterRadius;
-                float f13 = M4 + f11;
-                float f14 = M3 - actualOuterRadius;
-                canvas.drawRect(f11, f12, f13, f14, paint4);
-                float f15 = ((-i2) * f10) - M;
-                float f16 = f15 - M4;
-                canvas.drawRect(f16, f12, f15, f14, paint4);
-                float f17 = M3 + actualOuterRadius;
-                float f18 = actualOuterRadius;
-                canvas.drawRect(f11, f18, f13, f17, paint4);
-                canvas.drawRect(f16, f18, f15, f17, paint4);
-                i2++;
-                actualOuterRadius = f18;
-            }
-            paint = paint4;
-        } else {
-            paint = paint4;
-            if (i == 1) {
-                float f19 = -actualInnerRadius;
-                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
-                int i4 = 0;
-                while (i4 < 22) {
-                    Paint paint5 = paint3;
-                    RectF rectF2 = rectF;
-                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
-                    i4++;
-                    rectF = rectF2;
-                    paint3 = paint5;
-                }
-                RectF rectF3 = rectF;
-                Paint paint6 = paint3;
-                float f20 = -actualOuterRadius;
-                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
-                while (i2 < 64) {
-                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
-                    i2++;
-                }
-            }
-        }
-        canvas.drawCircle(0.0f, 0.0f, cn.M(8.0f), paint);
+        a aVar;
+        a aVar2;
+        op8 op8Var = this.h0;
+        Paint paint = op8Var.f;
+        paint.setColor(d7c.v0(null, d7c.U6, false));
+        aVar = ((e) op8Var).actionBar;
+        aVar2 = ((e) op8Var).actionBar;
+        canvas.drawRect(0.0f, aVar2.getTranslationY() + aVar.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight(), paint);
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp8.onTouchEvent(android.view.MotionEvent):boolean");
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!R() && !this.h0.h.L && !onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
     }
 
-    public void setDelegate(lp8 lp8Var) {
-        this.P = lp8Var;
+    @Override
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp8.onLayout(boolean, int, int, int, int):void");
     }
 
-    public void setType(int i) {
-        this.L = i;
-        invalidate();
+    @Override
+    public final void onMeasure(int r15, int r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp8.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        dx5 dx5Var;
+        float f;
+        float f2;
+        a aVar;
+        boolean z;
+        float measuredWidth;
+        np8 np8Var;
+        np8 np8Var2;
+        int measuredWidth2;
+        np8 np8Var3;
+        np8 np8Var4;
+        boolean z2;
+        boolean z3;
+        int i;
+        op8 op8Var = this.h0;
+        np8[] np8VarArr = op8Var.n;
+        dx5Var = ((e) op8Var).parentLayout;
+        boolean z4 = false;
+        if (((ActionBarLayout) dx5Var).i() || R()) {
+            return false;
+        }
+        if (motionEvent != null) {
+            VelocityTracker velocityTracker = this.f0;
+            if (velocityTracker == null) {
+                velocityTracker = VelocityTracker.obtain();
+                this.f0 = velocityTracker;
+            }
+            velocityTracker.addMovement(motionEvent);
+        }
+        if (motionEvent != null && motionEvent.getAction() == 0 && !this.b0 && !this.c0) {
+            this.a0 = motionEvent.getPointerId(0);
+            this.c0 = true;
+            this.d0 = (int) motionEvent.getX();
+            this.e0 = (int) motionEvent.getY();
+            this.f0.clear();
+        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.a0) {
+            int x = (int) (motionEvent.getX() - this.d0);
+            int abs = Math.abs(((int) motionEvent.getY()) - this.e0);
+            if (this.b0 && (!op8Var.w ? x < 0 : x > 0)) {
+                if (x < 0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                if (!S(motionEvent, z3)) {
+                    this.c0 = true;
+                    this.b0 = false;
+                    np8VarArr[0].setTranslationX(0.0f);
+                    np8 np8Var5 = np8VarArr[1];
+                    if (op8Var.w) {
+                        i = np8VarArr[0].getMeasuredWidth();
+                    } else {
+                        i = -np8VarArr[0].getMeasuredWidth();
+                    }
+                    np8Var5.setTranslationX(i);
+                    op8Var.h.j(0.0f, np8VarArr[1].e);
+                }
+            }
+            if (this.c0 && !this.b0) {
+                if (Math.abs(x) >= cn.d1(true, 0.3f) && Math.abs(x) > abs) {
+                    if (x < 0) {
+                        z4 = true;
+                    }
+                    S(motionEvent, z4);
+                }
+            } else if (this.b0) {
+                np8VarArr[0].setTranslationX(x);
+                if (op8Var.w) {
+                    np8VarArr[1].setTranslationX(np8VarArr[0].getMeasuredWidth() + x);
+                } else {
+                    np8VarArr[1].setTranslationX(x - np8VarArr[0].getMeasuredWidth());
+                }
+                op8Var.h.j(Math.abs(x) / np8VarArr[0].getMeasuredWidth(), np8VarArr[1].e);
+            }
+        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.a0 && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
+            this.f0.computeCurrentVelocity(1000, op8Var.y);
+            if (motionEvent != null && motionEvent.getAction() != 3) {
+                f = this.f0.getXVelocity();
+                f2 = this.f0.getYVelocity();
+                if (!this.b0 && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
+                    if (f < 0.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    S(motionEvent, z2);
+                }
+            } else {
+                f = 0.0f;
+                f2 = 0.0f;
+            }
+            if (this.b0) {
+                float x2 = np8VarArr[0].getX();
+                op8Var.r = new AnimatorSet();
+                if (Math.abs(x2) < np8VarArr[0].getMeasuredWidth() / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                op8Var.x = z;
+                Property property = View.TRANSLATION_X;
+                if (z) {
+                    measuredWidth = Math.abs(x2);
+                    boolean z5 = op8Var.w;
+                    AnimatorSet animatorSet = op8Var.r;
+                    if (z5) {
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(np8VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(np8VarArr[1], property, np8Var4.getMeasuredWidth()));
+                    } else {
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(np8VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(np8VarArr[1], property, -np8Var3.getMeasuredWidth()));
+                    }
+                } else {
+                    measuredWidth = np8VarArr[0].getMeasuredWidth() - Math.abs(x2);
+                    boolean z6 = op8Var.w;
+                    AnimatorSet animatorSet2 = op8Var.r;
+                    if (z6) {
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(np8VarArr[0], property, -np8Var2.getMeasuredWidth()), ObjectAnimator.ofFloat(np8VarArr[1], property, 0.0f));
+                    } else {
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(np8VarArr[0], property, np8Var.getMeasuredWidth()), ObjectAnimator.ofFloat(np8VarArr[1], property, 0.0f));
+                    }
+                }
+                op8Var.r.setInterpolator(op8.H);
+                int measuredWidth3 = getMeasuredWidth();
+                float f3 = measuredWidth3 / 2;
+                float J = (cn.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth3)) * f3) + f3;
+                float abs2 = Math.abs(f);
+                if (abs2 > 0.0f) {
+                    measuredWidth2 = Math.round(Math.abs(J / abs2) * 1000.0f) << 2;
+                } else {
+                    measuredWidth2 = (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f);
+                }
+                op8Var.r.setDuration(Math.max(150, Math.min(measuredWidth2, 600)));
+                op8Var.r.addListener(new a58(this, (byte) 13));
+                op8Var.r.start();
+                op8Var.s = true;
+                this.b0 = false;
+            } else {
+                this.c0 = false;
+                aVar = ((e) op8Var).actionBar;
+                aVar.setEnabled(true);
+                op8Var.h.setEnabled(true);
+            }
+            VelocityTracker velocityTracker2 = this.f0;
+            if (velocityTracker2 != null) {
+                velocityTracker2.recycle();
+                this.f0 = null;
+            }
+        }
+        return this.b0;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.g0) {
+            return;
+        }
+        super.requestLayout();
     }
 }

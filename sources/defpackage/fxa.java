@@ -1,72 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class fxa extends zr3 {
-    public final gxa n;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class fxa implements View.OnClickListener {
+    public final byte a;
+    public final a1b b;
 
-    public fxa(gxa gxaVar, Context context, int i, h8c h8cVar) {
-        super(i, h8cVar, context, true, true);
-        this.n = gxaVar;
+    public fxa(a1b a1bVar, byte b) {
+        this.a = b;
+        this.b = a1bVar;
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
-        TLRPC.Chat chat;
-        boolean z;
-        String str;
-        qs5 qs5Var = (qs5) vp9Var.a;
-        jxa jxaVar = this.n.O;
-        TLRPC.User user = null;
-        if (jxaVar.b2 || jxaVar.c2) {
-            int i2 = l8c.Wg;
-            int i3 = l8c.Og;
-            n9c.X(qs5Var.b, i2, null);
-            qs5Var.L = i3;
-            qs5Var.w.b(l8c.v5, i3, l8c.w5);
-        }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) x57.e0(jxaVar.a).m1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = pq7.v1(jxaVar.a).a2(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = pq7.v1(jxaVar.a).N0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = pq7.v1(jxaVar.a).N0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
+    public final void onClick(View view) {
+        byte b = this.a;
+        a1b a1bVar = this.b;
+        switch (b) {
+            case 0:
+                int closestTab = a1bVar.getClosestTab();
+                d76 K = d76.K(a1bVar.k1, view);
+                K.Q = false;
+                if (a1bVar.M(closestTab, new dv8(K, (byte) 18))) {
+                    if (closestTab != 13 && closestTab != 11) {
+                        K.q0 = true;
+                    } else {
+                        K.d0(0.0f, -cn.M(52.0f));
+                    }
+                    K.s = (short) 0;
+                    K.c0();
+                    return;
                 }
-            }
-        }
-        boolean z2 = false;
-        if (j == qs5Var.getDialogId()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        qs5Var.setTag(Long.valueOf(j));
-        if (user != null) {
-            str = uwc.k(user, true);
-        } else if (chat != null) {
-            str = chat.title;
-        } else {
-            str = "";
-        }
-        qs5Var.a(j, true, str);
-        if (jxaVar.O1.h(j) >= 0) {
-            z2 = true;
-        }
-        if (qs5Var.x) {
-            qs5Var.w.a(z2, z);
+                return;
+            case 1:
+                c4b c4bVar = a1bVar.h;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = c4bVar.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+                }
+                if (a1bVar.M(a1bVar.getClosestTab(), new ap8(a1bVar, (byte) 19))) {
+                    c4bVar.U(null, null);
+                    return;
+                }
+                return;
+            case 2:
+                a1bVar.E(true);
+                return;
+            case 3:
+                if (a1bVar.h0.getAlpha() >= 0.1f) {
+                    dya dyaVar = a1bVar.O;
+                    if (dyaVar != null && dyaVar.h()) {
+                        dyaVar.j();
+                    }
+                    gya gyaVar = a1bVar.P;
+                    if (gyaVar != null && gyaVar.f) {
+                        a1bVar.w1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                e eVar = a1bVar.k1;
+                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
+                uub.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                return;
         }
     }
 }

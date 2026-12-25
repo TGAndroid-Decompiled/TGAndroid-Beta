@@ -1,50 +1,27 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public interface k07 {
-    void c(int i, i93 i93Var, long j, int i2);
+import android.os.Trace;
+public final class k07 implements x1d {
+    public final vz6 a;
+    public final int b;
+    public final n07 c;
 
-    void e(int i, int i2, int i3, long j);
+    public k07(n07 n07Var, vz6 vz6Var, int i, long j) {
+        this.c = n07Var;
+        this.a = vz6Var;
+        this.b = i;
+    }
 
-    void f(int i);
+    @Override
+    public final void a(long j) {
+        this.c.S0(this.a, this.b, j);
+    }
 
-    void flush();
-
-    void g();
-
-    ByteBuffer getInputBuffer(int i);
-
-    ByteBuffer getOutputBuffer(int i);
-
-    MediaFormat getOutputFormat();
-
-    boolean h(oo4 oo4Var);
-
-    void i(int i, long j);
-
-    int j();
-
-    int k(MediaCodec.BufferInfo bufferInfo);
-
-    void l(bcc bccVar);
-
-    void m(int i);
-
-    void n(Surface surface);
-
-    void o(ArrayList arrayList);
-
-    void p(b17 b17Var, Handler handler);
-
-    void q(ArrayList arrayList);
-
-    void release();
-
-    void setParameters(Bundle bundle);
+    @Override
+    public final void b() {
+        Trace.beginSection("dropVideoBuffer");
+        this.a.f(this.b);
+        Trace.endSection();
+        this.c.Y0(0, 1);
+    }
 }

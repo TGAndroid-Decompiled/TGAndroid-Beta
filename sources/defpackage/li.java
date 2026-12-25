@@ -22,11 +22,11 @@ public final class li implements we {
                     context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
                     return;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             case 1:
-                m31.u(context, g41.g);
+                k31.u(context, e41.g);
                 return;
             case 2:
                 try {

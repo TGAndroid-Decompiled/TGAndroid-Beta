@@ -1,606 +1,627 @@
 package defpackage;
 
-import android.text.Layout;
+import android.graphics.Paint;
+import android.text.Editable;
+import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
-import android.text.TextUtils;
+import android.text.style.CharacterStyle;
 import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class x2a {
-    public final ArrayList a;
-    public final int b;
+public abstract class x2a {
+    public static final int[] a = {1, 2, 16, 8, 4, 256, 16384, 32768, 65536};
 
-    public x2a(ArrayList arrayList, int i) {
-        this.a = arrayList;
-        this.b = i;
-    }
-
-    public static void a(TL_iv.RichText richText, ArrayList arrayList) {
-        if (richText != null && g(richText) > 0) {
-            arrayList.add(richText);
-        }
-    }
-
-    public static void b(TL_iv.RichText richText, StringBuilder sb, ArrayList arrayList) {
-        TLRPC.MessageEntity messageEntity;
-        int length;
-        TL_iv.RichText richText2;
+    public static void a(SpannableStringBuilder spannableStringBuilder, TL_iv.RichText richText, int i, TL_iv.PageBlock pageBlock, boolean z) {
         String str;
-        if (richText != null && !(richText instanceof TL_iv.textEmpty) && !(richText instanceof TL_iv.textImage)) {
-            if (richText instanceof TL_iv.textPlain) {
-                String str2 = ((TL_iv.textPlain) richText).text;
-                if (str2 != null) {
-                    sb.append(str2);
+        CharSequence charSequence;
+        if (richText != null && !(richText instanceof TL_iv.textEmpty)) {
+            int i2 = 0;
+            if (richText instanceof TL_iv.textConcat) {
+                ArrayList<TL_iv.RichText> arrayList = ((TL_iv.textConcat) richText).texts;
+                int size = arrayList.size();
+                while (i2 < size) {
+                    TL_iv.RichText richText2 = arrayList.get(i2);
+                    i2++;
+                    a(spannableStringBuilder, richText2, i, pageBlock, z);
+                }
+            } else if (richText instanceof TL_iv.textDiff) {
+                TL_iv.textDiff textdiff = (TL_iv.textDiff) richText;
+                boolean j = j(textdiff.text);
+                boolean j2 = j(textdiff.old_text);
+                int length = spannableStringBuilder.length();
+                if (j) {
+                    a(spannableStringBuilder, textdiff.old_text, i, pageBlock, z);
+                    if (spannableStringBuilder.length() > length) {
+                        ?? obj = new Object();
+                        obj.a = 8192;
+                        spannableStringBuilder.setSpan(new w5c(obj, 0), length, spannableStringBuilder.length(), 33);
+                        return;
+                    }
+                    return;
+                }
+                a(spannableStringBuilder, textdiff.text, i, pageBlock, z);
+                if (j2) {
+                    if (spannableStringBuilder.length() > length) {
+                        ?? obj2 = new Object();
+                        obj2.a = 4096;
+                        spannableStringBuilder.setSpan(new w5c(obj2, 0), length, spannableStringBuilder.length(), 33);
+                    }
+                } else if (spannableStringBuilder.length() > length) {
+                    spannableStringBuilder.setSpan(new j8b(), length, spannableStringBuilder.length(), 33);
+                }
+            } else if (richText instanceof TL_iv.textPlain) {
+                b(spannableStringBuilder, ((TL_iv.textPlain) richText).text, i, pageBlock);
+            } else if (richText instanceof TL_iv.textCustomEmoji) {
+                TL_iv.textCustomEmoji textcustomemoji = (TL_iv.textCustomEmoji) richText;
+                String str2 = textcustomemoji.alt;
+                if (str2 != null && !str2.isEmpty()) {
+                    charSequence = textcustomemoji.alt;
+                } else {
+                    charSequence = "😀";
+                }
+                int length2 = spannableStringBuilder.length();
+                spannableStringBuilder.append(charSequence);
+                co coVar = new co(textcustomemoji.document_id, (Paint.FontMetricsInt) null);
+                coVar.cacheType = rn.f();
+                spannableStringBuilder.setSpan(coVar, length2, spannableStringBuilder.length(), 33);
+                if (i != 0) {
+                    spannableStringBuilder.setSpan(p(i, pageBlock), length2, spannableStringBuilder.length(), 33);
+                }
+            } else if (richText instanceof TL_iv.textUrl) {
+                TL_iv.textUrl texturl = (TL_iv.textUrl) richText;
+                int length3 = spannableStringBuilder.length();
+                a(spannableStringBuilder, texturl.text, i, pageBlock, z);
+                if (spannableStringBuilder.length() > length3 && (str = texturl.url) != null) {
+                    spannableStringBuilder.setSpan(k(str), length3, spannableStringBuilder.length(), 33);
+                }
+            } else if (richText instanceof TL_iv.textDate) {
+                TL_iv.textDate textdate = (TL_iv.textDate) richText;
+                int length4 = spannableStringBuilder.length();
+                a(spannableStringBuilder, textdate.text, i, pageBlock, z);
+                if (spannableStringBuilder.length() > length4) {
+                    String charSequence2 = spannableStringBuilder.subSequence(length4, spannableStringBuilder.length()).toString();
+                    TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = new TLRPC.TL_messageEntityFormattedDate();
+                    tL_messageEntityFormattedDate.flags = textdate.flags;
+                    tL_messageEntityFormattedDate.date = textdate.date;
+                    tL_messageEntityFormattedDate.applyFlags();
+                    ?? obj3 = new Object();
+                    obj3.a |= 128;
+                    spannableStringBuilder.setSpan(new jx4(charSequence2, obj3, tL_messageEntityFormattedDate), length4, spannableStringBuilder.length(), 33);
                 }
             } else if (richText instanceof TL_iv.textMath) {
-                String str3 = ((TL_iv.textMath) richText).source;
-                if (str3 != null) {
-                    sb.append(str3);
+                TL_iv.textMath textmath = (TL_iv.textMath) richText;
+                int length5 = spannableStringBuilder.length();
+                spannableStringBuilder.append(" ");
+                Object a2 = yy6.a(textmath.source, d7c.v0(null, d7c.A6, false), cn.M(xwa.S0 + 4));
+                if (a2 != null) {
+                    spannableStringBuilder.setSpan(a2, length5, spannableStringBuilder.length(), 33);
+                } else {
+                    int length6 = spannableStringBuilder.length();
+                    CharSequence charSequence3 = textmath.source;
+                    if (charSequence3 == null) {
+                        charSequence3 = "";
+                    }
+                    spannableStringBuilder.replace(length5, length6, charSequence3);
+                }
+                if (spannableStringBuilder.length() > length5 && i != 0) {
+                    spannableStringBuilder.setSpan(p(i, pageBlock), length5, spannableStringBuilder.length(), 33);
+                }
+            } else if (richText instanceof TL_iv.textButton) {
+                TL_iv.textButton textbutton = (TL_iv.textButton) richText;
+                int length7 = spannableStringBuilder.length();
+                a(spannableStringBuilder, textbutton.text, i, pageBlock, z);
+                if (z && spannableStringBuilder.length() > length7 && oz9.c(textbutton.type)) {
+                    spannableStringBuilder.setSpan(new oz9(textbutton), length7, spannableStringBuilder.length(), 33);
                 }
             } else {
-                int length2 = sb.length();
-                if (richText instanceof TL_iv.textCustomEmoji) {
-                    TL_iv.textCustomEmoji textcustomemoji = (TL_iv.textCustomEmoji) richText;
-                    if (TextUtils.isEmpty(textcustomemoji.alt)) {
-                        str = "😀";
-                    } else {
-                        str = textcustomemoji.alt;
-                    }
-                    sb.append(str);
-                    if (arrayList != null) {
-                        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                        tL_messageEntityCustomEmoji.document_id = textcustomemoji.document_id;
-                        int length3 = sb.length();
-                        if (length3 > length2) {
-                            tL_messageEntityCustomEmoji.offset = length2;
-                            tL_messageEntityCustomEmoji.length = length3 - length2;
-                            arrayList.add(tL_messageEntityCustomEmoji);
-                        }
-                    }
-                } else if (richText instanceof TL_iv.textConcat) {
-                    ArrayList<TL_iv.RichText> arrayList2 = richText.texts;
-                    int size = arrayList2.size();
-                    int i = 0;
-                    while (i < size) {
-                        TL_iv.RichText richText3 = arrayList2.get(i);
-                        i++;
-                        b(richText3, sb, arrayList);
-                    }
-                } else if (richText instanceof TL_iv.textDiff) {
-                    TL_iv.textDiff textdiff = (TL_iv.textDiff) richText;
-                    if (y3a.j(textdiff.text)) {
-                        richText2 = textdiff.old_text;
-                    } else {
-                        richText2 = textdiff.text;
-                    }
-                    b(richText2, sb, arrayList);
+                if (richText instanceof TL_iv.textBold) {
+                    i2 = 1;
+                } else if (richText instanceof TL_iv.textItalic) {
+                    i2 = 2;
+                } else if (richText instanceof TL_iv.textUnderline) {
+                    i2 = 16;
+                } else if (richText instanceof TL_iv.textStrike) {
+                    i2 = 8;
+                } else if (richText instanceof TL_iv.textFixed) {
+                    i2 = 4;
+                } else if (richText instanceof TL_iv.textSpoiler) {
+                    i2 = 256;
+                } else if (richText instanceof TL_iv.textSubscript) {
+                    i2 = 16384;
+                } else if (richText instanceof TL_iv.textSuperscript) {
+                    i2 = 32768;
+                } else if (richText instanceof TL_iv.textMarked) {
+                    i2 = 65536;
+                }
+                if (i2 != 0) {
+                    a(spannableStringBuilder, richText.text, i | i2, pageBlock, z);
                 } else {
-                    b(richText.text, sb, arrayList);
-                    if (arrayList != null) {
-                        if (richText instanceof TL_iv.textBold) {
-                            messageEntity = new TLRPC.TL_messageEntityBold();
-                        } else if (richText instanceof TL_iv.textItalic) {
-                            messageEntity = new TLRPC.TL_messageEntityItalic();
-                        } else if (richText instanceof TL_iv.textUnderline) {
-                            messageEntity = new TLRPC.TL_messageEntityUnderline();
-                        } else if (richText instanceof TL_iv.textStrike) {
-                            messageEntity = new TLRPC.TL_messageEntityStrike();
-                        } else if (richText instanceof TL_iv.textFixed) {
-                            messageEntity = new TLRPC.TL_messageEntityCode();
-                        } else if (richText instanceof TL_iv.textSpoiler) {
-                            messageEntity = new TLRPC.TL_messageEntitySpoiler();
-                        } else if (richText instanceof TL_iv.textUrl) {
-                            TLRPC.TL_messageEntityTextUrl tL_messageEntityTextUrl = new TLRPC.TL_messageEntityTextUrl();
-                            tL_messageEntityTextUrl.url = ((TL_iv.textUrl) richText).url;
-                            messageEntity = tL_messageEntityTextUrl;
-                        } else {
-                            messageEntity = null;
-                        }
-                        if (messageEntity != null && (length = sb.length()) > length2) {
-                            messageEntity.offset = length2;
-                            messageEntity.length = length - length2;
-                            arrayList.add(messageEntity);
-                        }
-                    }
+                    b(spannableStringBuilder, l(richText), i, pageBlock);
                 }
             }
         }
     }
 
-    public static boolean c(fi7 fi7Var) {
-        TLRPC.Message message;
-        TL_iv.RichMessage richMessage;
-        t2a t2aVar;
-        if (fi7Var != null && (message = fi7Var.k) != null && (richMessage = message.rich_message) != null && (t2aVar = fi7Var.z2) != null && t2aVar.c == richMessage) {
+    public static void b(SpannableStringBuilder spannableStringBuilder, String str, int i, TL_iv.PageBlock pageBlock) {
+        if (str != null && !str.isEmpty()) {
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) str);
+            if (i != 0) {
+                spannableStringBuilder.setSpan(p(i, pageBlock), length, spannableStringBuilder.length(), 33);
+            }
+        }
+    }
+
+    public static void c(Spannable spannable, int i, int i2, int i3, TL_iv.PageBlock pageBlock) {
+        if (i < i2 && i3 != 0) {
+            spannable.setSpan(p(i3, pageBlock), i, i2, 33);
+        }
+    }
+
+    public static int d(java.lang.CharSequence r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x2a.d(java.lang.CharSequence):int");
+    }
+
+    public static int e(Spanned spanned, int i, int i2) {
+        w5c[] w5cVarArr = (w5c[]) spanned.getSpans(i, i2, w5c.class);
+        int i3 = 0;
+        for (w5c w5cVar : w5cVarArr) {
+            int i4 = w5cVar.b.a;
+            if ((i4 & 512) != 0) {
+                i4 |= 256;
+            }
+            i3 |= i4;
+        }
+        return i3 & 114975;
+    }
+
+    public static TL_iv.RichText f(CharSequence charSequence) {
+        int length;
+        if (charSequence == null) {
+            length = 0;
+        } else {
+            length = charSequence.length();
+        }
+        if (length == 0) {
+            return new TL_iv.textEmpty();
+        }
+        if (!(charSequence instanceof Spanned)) {
+            String charSequence2 = charSequence.toString();
+            TL_iv.textPlain textplain = new TL_iv.textPlain();
+            textplain.text = charSequence2;
+            return textplain;
+        }
+        Spanned spanned = (Spanned) charSequence;
+        ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
+        w2a w2aVar = null;
+        int i = 0;
+        int i2 = 0;
+        while (i < length) {
+            int nextSpanTransition = spanned.nextSpanTransition(i, length, CharacterStyle.class);
+            ?? obj = new Object();
+            obj.a = e(spanned, i, nextSpanTransition);
+            if (((bsc[]) spanned.getSpans(i, nextSpanTransition, bsc.class)).length > 0) {
+                obj.a |= 4;
+            }
+            esc[] escVarArr = (esc[]) spanned.getSpans(i, nextSpanTransition, esc.class);
+            if (escVarArr.length > 0) {
+                obj.c = escVarArr[0].getURL();
+            }
+            jx4[] jx4VarArr = (jx4[]) spanned.getSpans(i, nextSpanTransition, jx4.class);
+            if (jx4VarArr.length > 0) {
+                obj.e = jx4VarArr[0];
+            }
+            co[] coVarArr = (co[]) spanned.getSpans(i, nextSpanTransition, co.class);
+            if (coVarArr.length > 0) {
+                obj.b = coVarArr[0].getDocumentId();
+            }
+            yy6[] yy6VarArr = (yy6[]) spanned.getSpans(i, nextSpanTransition, yy6.class);
+            if (yy6VarArr.length > 0) {
+                obj.d = yy6VarArr[0].a;
+            }
+            oz9[] oz9VarArr = (oz9[]) spanned.getSpans(i, nextSpanTransition, oz9.class);
+            if (oz9VarArr.length > 0) {
+                obj.f = oz9VarArr[0];
+            }
+            if (w2aVar != null) {
+                oz9 oz9Var = (oz9) w2aVar.f;
+                oz9 oz9Var2 = (oz9) obj.f;
+                if (oz9Var == null) {
+                    if (oz9Var2 == null && w2aVar.b == 0 && obj.b == 0 && ((String) w2aVar.d) == null && ((String) obj.d) == null && w2aVar.a == obj.a) {
+                        String str = (String) w2aVar.c;
+                        String str2 = (String) obj.c;
+                        if (str != null ? str.equals(str2) : str2 == null) {
+                            if (((jx4) w2aVar.e) == ((jx4) obj.e)) {
+                                i = nextSpanTransition;
+                                w2aVar = w2aVar;
+                            }
+                        }
+                    }
+                    arrayList.add(s(charSequence.subSequence(i2, i).toString(), w2aVar));
+                    i2 = i;
+                } else {
+                    if (oz9Var == oz9Var2) {
+                        i = nextSpanTransition;
+                        w2aVar = w2aVar;
+                    }
+                    arrayList.add(s(charSequence.subSequence(i2, i).toString(), w2aVar));
+                    i2 = i;
+                }
+            }
+            w2aVar = obj;
+            i = nextSpanTransition;
+            w2aVar = w2aVar;
+        }
+        String charSequence3 = charSequence.subSequence(i2, length).toString();
+        w2a w2aVar2 = w2aVar;
+        if (w2aVar == null) {
+            w2aVar2 = new Object();
+        }
+        arrayList.add(s(charSequence3, w2aVar2));
+        if (arrayList.size() == 1) {
+            return arrayList.get(0);
+        }
+        TL_iv.textConcat textconcat = new TL_iv.textConcat();
+        textconcat.texts = arrayList;
+        return textconcat;
+    }
+
+    public static boolean g(Editable editable, int i, int i2) {
+        int length;
+        if (editable == null) {
+            length = 0;
+        } else {
+            length = editable.length();
+        }
+        int max = Math.max(0, Math.min(i, length));
+        int max2 = Math.max(0, Math.min(i2, length));
+        if (max < max2 && k09.B(editable)) {
+            while (max < max2) {
+                int nextSpanTransition = editable.nextSpanTransition(max, max2, jx4.class);
+                if (((jx4[]) editable.getSpans(max, nextSpanTransition, jx4.class)).length != 0) {
+                    max = nextSpanTransition;
+                }
+            }
             return true;
         }
         return false;
     }
 
-    public static void d(ArrayList arrayList, ArrayList arrayList2) {
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) obj;
-                if (!(pageBlock instanceof TL_iv.pageBlockParagraph) && !(pageBlock instanceof TL_iv.pageBlockHeading1) && !(pageBlock instanceof TL_iv.pageBlockHeading2) && !(pageBlock instanceof TL_iv.pageBlockHeading3) && !(pageBlock instanceof TL_iv.pageBlockHeading4) && !(pageBlock instanceof TL_iv.pageBlockHeading5) && !(pageBlock instanceof TL_iv.pageBlockHeading6) && !(pageBlock instanceof TL_iv.pageBlockFooter) && !(pageBlock instanceof TL_iv.pageBlockThinking) && !(pageBlock instanceof TL_iv.pageBlockPreformatted)) {
-                    if (pageBlock instanceof TL_iv.pageBlockMath) {
-                        String str = ((TL_iv.pageBlockMath) pageBlock).source;
-                        if (!TextUtils.isEmpty(str)) {
-                            TL_iv.textMath textmath = new TL_iv.textMath();
-                            textmath.source = str;
-                            arrayList2.add(textmath);
-                        }
-                    } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                        a(pageBlock.text, arrayList2);
-                        a(((TL_iv.pageBlockBlockquote) pageBlock).caption, arrayList2);
-                    } else if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
-                        TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
-                        d(pageblockblockquoteblocks.blocks, arrayList2);
-                        a(pageblockblockquoteblocks.caption, arrayList2);
-                    } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                        a(pageBlock.text, arrayList2);
-                        a(((TL_iv.pageBlockPullquote) pageBlock).caption, arrayList2);
-                    } else if (pageBlock instanceof TL_iv.pageBlockList) {
-                        ArrayList<TL_iv.PageListItem> arrayList3 = ((TL_iv.pageBlockList) pageBlock).items;
-                        int size2 = arrayList3.size();
-                        int i2 = 0;
-                        while (i2 < size2) {
-                            TL_iv.PageListItem pageListItem = arrayList3.get(i2);
-                            i2++;
-                            TL_iv.PageListItem pageListItem2 = pageListItem;
-                            if (pageListItem2 instanceof TL_iv.TL_pageListItemText) {
-                                a(((TL_iv.TL_pageListItemText) pageListItem2).text, arrayList2);
-                            } else if (pageListItem2 instanceof TL_iv.TL_pageListItemBlocks) {
-                                d(((TL_iv.TL_pageListItemBlocks) pageListItem2).blocks, arrayList2);
-                            }
-                        }
-                    } else if (pageBlock instanceof TL_iv.pageBlockOrderedList) {
-                        ArrayList<TL_iv.PageListOrderedItem> arrayList4 = ((TL_iv.pageBlockOrderedList) pageBlock).items;
-                        int size3 = arrayList4.size();
-                        int i3 = 0;
-                        while (i3 < size3) {
-                            TL_iv.PageListOrderedItem pageListOrderedItem = arrayList4.get(i3);
-                            i3++;
-                            TL_iv.PageListOrderedItem pageListOrderedItem2 = pageListOrderedItem;
-                            if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemText) {
-                                a(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem2).text, arrayList2);
-                            } else if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemBlocks) {
-                                d(((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem2).blocks, arrayList2);
-                            }
-                        }
-                    } else if (pageBlock instanceof TL_iv.pageBlockTable) {
-                        TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
-                        a(pageblocktable.title, arrayList2);
-                        ArrayList<TL_iv.pageTableRow> arrayList5 = pageblocktable.rows;
-                        int size4 = arrayList5.size();
-                        int i4 = 0;
-                        while (i4 < size4) {
-                            TL_iv.pageTableRow pagetablerow = arrayList5.get(i4);
-                            i4++;
-                            ArrayList<TL_iv.pageTableCell> arrayList6 = pagetablerow.cells;
-                            int size5 = arrayList6.size();
-                            int i5 = 0;
-                            while (i5 < size5) {
-                                TL_iv.pageTableCell pagetablecell = arrayList6.get(i5);
-                                i5++;
-                                a(pagetablecell.text, arrayList2);
-                            }
-                        }
-                    } else if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-                        a(pageblockdetails.title, arrayList2);
-                        d(pageblockdetails.blocks, arrayList2);
-                    } else if (!(pageBlock instanceof TL_iv.pageBlockPhoto) && !(pageBlock instanceof TL_iv.pageBlockVideo) && !(pageBlock instanceof TL_iv.pageBlockAudio) && !(pageBlock instanceof TL_iv.pageBlockMap)) {
-                        if (pageBlock instanceof TL_iv.pageBlockCollage) {
-                            d(((TL_iv.pageBlockCollage) pageBlock).items, arrayList2);
-                            TL_iv.PageCaption pageCaption = pageBlock.caption;
-                            if (pageCaption != null) {
-                                a(pageCaption.text, arrayList2);
-                                a(pageCaption.credit, arrayList2);
-                            }
-                        } else if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                            d(((TL_iv.pageBlockSlideshow) pageBlock).items, arrayList2);
-                            TL_iv.PageCaption pageCaption2 = pageBlock.caption;
-                            if (pageCaption2 != null) {
-                                a(pageCaption2.text, arrayList2);
-                                a(pageCaption2.credit, arrayList2);
-                            }
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        TL_iv.PageCaption pageCaption3 = pageBlock.caption;
-                        if (pageCaption3 != null) {
-                            a(pageCaption3.text, arrayList2);
-                            a(pageCaption3.credit, arrayList2);
-                        }
-                    }
-                } else {
-                    a(pageBlock.text, arrayList2);
-                }
-            }
-        }
-    }
-
-    public static ArrayList e(TL_iv.RichMessage richMessage) {
-        ArrayList arrayList = new ArrayList();
-        if (richMessage != null) {
-            d(richMessage.blocks, arrayList);
-        }
-        return arrayList;
-    }
-
-    public static int[] f(fi7 fi7Var, String str, int i) {
-        ArrayList arrayList;
-        int[] iArr = null;
-        if (fi7Var == null || fi7Var.z2 == null || TextUtils.isEmpty(str)) {
-            return null;
-        }
-        t2a t2aVar = fi7Var.z2;
-        TL_iv.RichMessage richMessage = t2aVar.c;
-        ArrayList arrayList2 = t2aVar.n;
-        ArrayList e = e(richMessage);
-        if (e.isEmpty()) {
-            return null;
-        }
-        int[] iArr2 = new int[e.size()];
-        StringBuilder sb = new StringBuilder();
-        int i2 = 0;
-        for (int i3 = 0; i3 < e.size(); i3++) {
-            if (i3 > 0) {
-                sb.append('\n');
-            }
-            iArr2[i3] = sb.length();
-            b((TL_iv.RichText) e.get(i3), sb, null);
-        }
-        int Z = fi7.Z(i, sb.toString(), str);
-        if (Z < 0) {
-            return null;
-        }
-        int length = str.length() + Z;
-        IdentityHashMap identityHashMap = new IdentityHashMap();
-        int i4 = 0;
-        while (i4 < arrayList2.size()) {
-            CharSequence l = l((w6c) arrayList2.get(i4));
-            if (l instanceof Spanned) {
-                Spanned spanned = (Spanned) l;
-                int intValue = ((Integer) t2aVar.o.get(i4)).intValue();
-                n1a[] n1aVarArr = (n1a[]) spanned.getSpans(i2, l.length(), n1a.class);
-                int length2 = n1aVarArr.length;
-                int i5 = i2;
-                while (i5 < length2) {
-                    n1a n1aVar = n1aVarArr[i5];
-                    int[] iArr3 = iArr;
-                    if (identityHashMap.containsKey(n1aVar.a)) {
-                        arrayList = arrayList2;
-                    } else {
-                        arrayList = arrayList2;
-                        identityHashMap.put(n1aVar.a, new int[]{spanned.getSpanStart(n1aVar) + intValue, spanned.getSpanEnd(n1aVar) + intValue, n1aVar.b});
-                    }
-                    i5++;
-                    iArr = iArr3;
-                    arrayList2 = arrayList;
-                }
-            }
-            i4++;
-            iArr = iArr;
-            arrayList2 = arrayList2;
-            i2 = 0;
-        }
-        int[] iArr4 = iArr;
-        int i6 = -1;
-        int i7 = -1;
-        for (int i8 = 0; i8 < e.size(); i8++) {
-            int g = g((TL_iv.RichText) e.get(i8)) + iArr2[i8];
-            if (i6 < 0 && Z < g && identityHashMap.containsKey(e.get(i8))) {
-                i6 = i8;
-            }
-            if (iArr2[i8] < length && identityHashMap.containsKey(e.get(i8))) {
-                i7 = i8;
-            }
-        }
-        if (i6 >= 0 && i7 >= 0 && i6 <= i7) {
-            int[] iArr5 = (int[]) identityHashMap.get(e.get(i6));
-            int[] iArr6 = (int[]) identityHashMap.get(e.get(i7));
-            int i9 = i(t2aVar, (TL_iv.RichText) e.get(i6), iArr5[2], Math.max(0, Z - iArr2[i6]), false);
-            int i10 = i(t2aVar, (TL_iv.RichText) e.get(i7), iArr6[2], Math.min(g((TL_iv.RichText) e.get(i7)), length - iArr2[i7]), true);
-            int i11 = iArr5[0];
-            int min = Math.min(i9, iArr5[1] - i11) + i11;
-            int i12 = iArr6[0];
-            int min2 = Math.min(i10, iArr6[1] - i12) + i12;
-            if (min2 <= min) {
-                return iArr4;
-            }
-            return new int[]{min, min2};
-        }
-        return iArr4;
-    }
-
-    public static int g(TL_iv.RichText richText) {
-        StringBuilder sb = new StringBuilder();
-        b(richText, sb, null);
-        return sb.toString().length();
-    }
-
-    public static String h(ArrayList arrayList, ArrayList arrayList2) {
-        StringBuilder sb = new StringBuilder();
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (i > 0) {
-                    sb.append('\n');
-                }
-                b((TL_iv.RichText) arrayList.get(i), sb, arrayList2);
-            }
-        }
-        return sb.toString();
-    }
-
-    public static int i(t2a t2aVar, TL_iv.RichText richText, int i, int i2, boolean z) {
-        IdentityHashMap identityHashMap = new IdentityHashMap();
-        SpannableStringBuilder o = t2aVar.o(richText, i, identityHashMap);
-        int j = j(richText, identityHashMap, i2, z, new int[]{0});
-        if (j < 0) {
-            return o.length();
-        }
-        return j;
-    }
-
-    public static int j(TL_iv.RichText richText, IdentityHashMap identityHashMap, int i, boolean z, int[] iArr) {
-        TL_iv.RichText richText2;
-        if (richText != null && !(richText instanceof TL_iv.textEmpty) && !(richText instanceof TL_iv.textImage)) {
-            int[] iArr2 = (int[]) identityHashMap.get(richText);
-            int i2 = 0;
-            if (richText instanceof TL_iv.textConcat) {
-                ArrayList<TL_iv.RichText> arrayList = richText.texts;
-                int size = arrayList.size();
-                while (i2 < size) {
-                    TL_iv.RichText richText3 = arrayList.get(i2);
-                    i2++;
-                    int j = j(richText3, identityHashMap, i, z, iArr);
-                    if (j >= 0) {
-                        return j;
-                    }
-                }
-                return -1;
-            } else if (richText instanceof TL_iv.textDiff) {
-                TL_iv.textDiff textdiff = (TL_iv.textDiff) richText;
-                if (y3a.j(textdiff.text)) {
-                    richText2 = textdiff.old_text;
-                } else {
-                    richText2 = textdiff.text;
-                }
-                return j(richText2, identityHashMap, i, z, iArr);
-            } else {
-                boolean z2 = richText instanceof TL_iv.textPlain;
-                if (!z2 && !(richText instanceof TL_iv.textMath) && !(richText instanceof TL_iv.textCustomEmoji) && !(richText instanceof TL_iv.textButton)) {
-                    return j(richText.text, identityHashMap, i, z, iArr);
-                }
-                int g = g(richText);
-                int i3 = iArr[0];
-                int i4 = i - i3;
-                iArr[0] = i3 + g;
-                if (iArr2 != null) {
-                    if (z) {
-                        if (i4 > g) {
-                            return -1;
-                        }
-                    } else if (i4 >= g) {
-                        return -1;
-                    }
-                    if (z2) {
-                        int i5 = iArr2[1];
-                        int i6 = iArr2[0];
-                        if (i5 - i6 == g) {
-                            return Math.max(0, i4) + i6;
-                        }
-                    }
-                    if (z && i4 > 0) {
-                        return iArr2[1];
-                    }
-                    return iArr2[0];
-                }
-                return -1;
-            }
-        }
-        return -1;
-    }
-
-    public static x2a k(int i, int i2, fi7 fi7Var) {
-        int intValue;
-        int intValue2;
-        w2a a;
-        boolean z;
-        int i3;
-        TL_iv.RichText b;
-        int i4;
-        if (c(fi7Var)) {
-            t2a t2aVar = fi7Var.z2;
-            int f = pq7.v1(fi7Var.K1).r4.c2.f();
-            ArrayList e = e(t2aVar.c);
-            IdentityHashMap identityHashMap = new IdentityHashMap();
-            for (int i5 = 0; i5 < e.size(); i5++) {
-                identityHashMap.put((TL_iv.RichText) e.get(i5), Integer.valueOf(i5));
-            }
-            boolean z2 = true;
-            js n = n(t2aVar, Math.min(i, i2), true, identityHashMap);
-            js n2 = n(t2aVar, Math.max(i, i2), false, identityHashMap);
-            if (n != null) {
-                int i6 = n.a;
-                if (n2 != null && (intValue = ((Integer) identityHashMap.get(((n1a) n.c).a)).intValue()) <= (intValue2 = ((Integer) identityHashMap.get(((n1a) n2.c).a)).intValue()) && (intValue != intValue2 || i6 < n2.a)) {
-                    w2a a2 = w2a.a(t2aVar, n);
-                    if (intValue == intValue2) {
-                        a = a2;
-                    } else {
-                        a = w2a.a(t2aVar, n2);
-                    }
-                    if (a2 != null && a != null) {
-                        v2a v2aVar = new v2a(t2aVar, e, intValue, n.a, a2, intValue2, n2.a, a);
-                        if ((intValue2 - intValue) + 1 > 32) {
-                            int i7 = intValue + 31;
-                            if (i7 != intValue2) {
-                                v2aVar.h = null;
-                            }
-                            v2aVar.f = i7;
-                            v2aVar.g = Integer.MAX_VALUE;
-                        }
-                        int i8 = 0;
-                        loop1: while (i8 < 8 && v2aVar.f >= intValue) {
-                            int i9 = intValue;
-                            int i10 = 0;
-                            while (i9 <= v2aVar.f) {
-                                TL_iv.RichText a3 = v2aVar.a(i9);
-                                StringBuilder sb = new StringBuilder();
-                                b(a3, sb, null);
-                                String sb2 = sb.toString();
-                                int codePointCount = sb2.codePointCount(0, sb2.length()) + i10;
-                                if (codePointCount > f) {
-                                    int i11 = f - i10;
-                                    int i12 = v2aVar.d;
-                                    if (i11 <= 0) {
-                                        i3 = -1;
-                                        z = z2;
-                                    } else {
-                                        int offsetByCodePoints = sb2.offsetByCodePoints(0, i11);
-                                        z = z2;
-                                        w2a b2 = v2aVar.b(i9);
-                                        if (i9 == intValue && i12 > 0 && (b = v2aVar.e.b(0, i12)) != null) {
-                                            offsetByCodePoints += g(b);
-                                        }
-                                        i3 = i(v2aVar.a, (TL_iv.RichText) v2aVar.b.get(i9), b2.d, offsetByCodePoints, false);
-                                    }
-                                    if (i11 > 0) {
-                                        if (i9 != v2aVar.c) {
-                                            i12 = 0;
-                                        }
-                                        if (i3 > i12 && (i9 != (i4 = v2aVar.f) || i3 < v2aVar.g)) {
-                                            if (i9 != i4) {
-                                                v2aVar.h = null;
-                                            }
-                                            v2aVar.f = i9;
-                                            v2aVar.g = i3;
-                                            i8++;
-                                            z2 = z;
-                                        }
-                                    }
-                                    int i13 = i9 - 1;
-                                    if (i13 != v2aVar.f) {
-                                        v2aVar.h = null;
-                                    }
-                                    v2aVar.f = i13;
-                                    v2aVar.g = Integer.MAX_VALUE;
-                                    i8++;
-                                    z2 = z;
-                                } else {
-                                    i9++;
-                                    i10 = codePointCount;
-                                }
-                            }
-                        }
-                        if (v2aVar.f >= intValue) {
-                            ArrayList arrayList = new ArrayList();
-                            for (int i14 = intValue; i14 <= v2aVar.f; i14++) {
-                                TL_iv.RichText o = o(v2aVar.a(i14));
-                                if (o != null && g(o) > 0) {
-                                    arrayList.add(o);
-                                }
-                            }
-                            if (!arrayList.isEmpty() && arrayList.size() <= 32) {
-                                int i15 = 0;
-                                for (int i16 = 0; i16 < intValue; i16++) {
-                                    i15 += g((TL_iv.RichText) e.get(i16)) + 1;
-                                }
-                                TL_iv.RichText b3 = a2.b(0, i6);
-                                if (b3 != null) {
-                                    i15 += g(b3);
-                                }
-                                return new x2a(arrayList, i15);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return null;
-    }
-
-    public static CharSequence l(w6c w6cVar) {
-        Layout a;
-        if (w6cVar == null) {
-            a = null;
+    public static boolean h(Editable editable, int i, int i2) {
+        int length;
+        if (editable == null) {
+            length = 0;
         } else {
-            a = w6cVar.a();
+            length = editable.length();
         }
-        if (a == null) {
-            return null;
-        }
-        return a.getText();
-    }
-
-    public static boolean m(TL_iv.RichText richText) {
-        if (richText == null) {
-            return false;
-        }
-        if (richText instanceof TL_iv.textButton) {
+        int max = Math.max(0, Math.min(i, length));
+        int max2 = Math.max(0, Math.min(i2, length));
+        if (max < max2 && k09.B(editable)) {
+            while (max < max2) {
+                int nextSpanTransition = editable.nextSpanTransition(max, max2, esc.class);
+                if (((esc[]) editable.getSpans(max, nextSpanTransition, esc.class)).length != 0) {
+                    max = nextSpanTransition;
+                }
+            }
             return true;
         }
-        if (richText instanceof TL_iv.textConcat) {
-            ArrayList<TL_iv.RichText> arrayList = richText.texts;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                TL_iv.RichText richText2 = arrayList.get(i);
-                i++;
-                if (m(richText2)) {
-                    return true;
-                }
-            }
+        return false;
+    }
+
+    public static boolean i(int i, int i2, int i3, CharSequence charSequence) {
+        int length;
+        if (charSequence == null) {
+            length = 0;
+        } else {
+            length = charSequence.length();
+        }
+        int max = Math.max(0, Math.min(i, length));
+        int max2 = Math.max(0, Math.min(i2, length));
+        if (max >= max2 || !(charSequence instanceof Spanned)) {
             return false;
         }
-        return m(richText.text);
+        Spanned spanned = (Spanned) charSequence;
+        while (max < max2) {
+            int nextSpanTransition = spanned.nextSpanTransition(max, max2, w5c.class);
+            if ((e(spanned, max, nextSpanTransition) & i3) == 0) {
+                return false;
+            }
+            max = nextSpanTransition;
+        }
+        return true;
     }
 
-    public static defpackage.js n(defpackage.t2a r16, int r17, final boolean r18, java.util.IdentityHashMap r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x2a.n(t2a, int, boolean, java.util.IdentityHashMap):js");
-    }
-
-    public static TL_iv.RichText o(TL_iv.RichText richText) {
-        TL_iv.RichText richText2;
-        if (richText != null && m(richText)) {
-            if (richText instanceof TL_iv.textButton) {
-                TL_iv.textPlain textplain = new TL_iv.textPlain();
-                textplain.text = t2a.w(richText.text);
-                return textplain;
+    public static boolean j(TL_iv.RichText richText) {
+        if (richText == null || (richText instanceof TL_iv.textEmpty)) {
+            return true;
+        }
+        if (richText instanceof TL_iv.textPlain) {
+            String str = ((TL_iv.textPlain) richText).text;
+            if (str == null || str.isEmpty()) {
+                return true;
+            }
+            return false;
+        } else if (richText instanceof TL_iv.textCustomEmoji) {
+            return false;
+        } else {
+            if (richText instanceof TL_iv.textMath) {
+                String str2 = ((TL_iv.textMath) richText).source;
+                if (str2 == null || str2.isEmpty()) {
+                    return true;
+                }
+                return false;
             } else if (richText instanceof TL_iv.textConcat) {
-                TL_iv.textConcat textconcat = new TL_iv.textConcat();
-                ArrayList<TL_iv.RichText> arrayList = richText.texts;
+                ArrayList<TL_iv.RichText> arrayList = ((TL_iv.textConcat) richText).texts;
                 int size = arrayList.size();
                 int i = 0;
                 while (i < size) {
-                    TL_iv.RichText richText3 = arrayList.get(i);
+                    TL_iv.RichText richText2 = arrayList.get(i);
                     i++;
-                    textconcat.texts.add(o(richText3));
+                    if (!j(richText2)) {
+                        return false;
+                    }
                 }
-                return textconcat;
+                return true;
+            } else if (richText instanceof TL_iv.textDiff) {
+                TL_iv.textDiff textdiff = (TL_iv.textDiff) richText;
+                if (j(textdiff.text) && j(textdiff.old_text)) {
+                    return true;
+                }
+                return false;
             } else {
-                try {
-                    richText2 = (TL_iv.RichText) TLObject.deepCopy(richText, new ov9((byte) 1));
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                    richText2 = null;
-                }
-                if (richText2 == null) {
-                    return null;
-                }
-                richText2.text = o(richText.text);
-                return richText2;
+                return j(richText.text);
             }
         }
-        return richText;
+    }
+
+    public static esc k(String str) {
+        ?? obj = new Object();
+        obj.a = 1024;
+        return new esc(str, obj);
+    }
+
+    public static String l(TL_iv.RichText richText) {
+        if (richText == null || (richText instanceof TL_iv.textEmpty)) {
+            return "";
+        }
+        if (richText instanceof TL_iv.textPlain) {
+            String str = ((TL_iv.textPlain) richText).text;
+            if (str == null) {
+                return "";
+            }
+            return str;
+        } else if (richText instanceof TL_iv.textCustomEmoji) {
+            String str2 = ((TL_iv.textCustomEmoji) richText).alt;
+            if (str2 == null) {
+                return "";
+            }
+            return str2;
+        } else if (richText instanceof TL_iv.textMath) {
+            return " ";
+        } else {
+            if (richText instanceof TL_iv.textConcat) {
+                StringBuilder sb = new StringBuilder();
+                ArrayList<TL_iv.RichText> arrayList = ((TL_iv.textConcat) richText).texts;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    TL_iv.RichText richText2 = arrayList.get(i);
+                    i++;
+                    sb.append(l(richText2));
+                }
+                return sb.toString();
+            } else if (richText instanceof TL_iv.textDiff) {
+                TL_iv.textDiff textdiff = (TL_iv.textDiff) richText;
+                String l = l(textdiff.text);
+                if (j(textdiff.text)) {
+                    return l(textdiff.old_text);
+                }
+                return l;
+            } else {
+                return l(richText.text);
+            }
+        }
+    }
+
+    public static void m(Editable editable, int i, int i2) {
+        int length = editable.length();
+        int max = Math.max(0, Math.min(i, length));
+        int max2 = Math.max(0, Math.min(i2, length));
+        if (max < max2) {
+            for (jx4 jx4Var : (jx4[]) editable.getSpans(max, max2, jx4.class)) {
+                editable.removeSpan(jx4Var);
+            }
+        }
+    }
+
+    public static void n(Editable editable, int i, int i2) {
+        esc[] escVarArr;
+        int length = editable.length();
+        int max = Math.max(0, Math.min(i, length));
+        int max2 = Math.max(0, Math.min(i2, length));
+        if (max < max2) {
+            for (esc escVar : (esc[]) editable.getSpans(max, max2, esc.class)) {
+                int spanStart = editable.getSpanStart(escVar);
+                int spanEnd = editable.getSpanEnd(escVar);
+                editable.removeSpan(escVar);
+                if (spanStart < max) {
+                    editable.setSpan(k(escVar.getURL()), spanStart, max, 33);
+                }
+                if (spanEnd > max2) {
+                    editable.setSpan(k(escVar.getURL()), max2, spanEnd, 33);
+                }
+            }
+        }
+    }
+
+    public static void o(Spannable spannable, int i, int i2, int i3, boolean z, TL_iv.PageBlock pageBlock) {
+        w5c[] w5cVarArr;
+        int i4;
+        int length = spannable.length();
+        int max = Math.max(0, Math.min(i, length));
+        int max2 = Math.max(0, Math.min(i2, length));
+        if (max < max2) {
+            for (w5c w5cVar : (w5c[]) spannable.getSpans(max, max2, w5c.class)) {
+                int spanStart = spannable.getSpanStart(w5cVar);
+                int spanEnd = spannable.getSpanEnd(w5cVar);
+                int i5 = w5cVar.b.a;
+                spannable.removeSpan(w5cVar);
+                c(spannable, spanStart, max, i5, pageBlock);
+                c(spannable, max2, spanEnd, i5, pageBlock);
+                int max3 = Math.max(spanStart, max);
+                int min = Math.min(spanEnd, max2);
+                if (z) {
+                    i4 = i5 | i3;
+                } else {
+                    i4 = i5 & (~i3);
+                }
+                c(spannable, max3, min, i4, pageBlock);
+            }
+            if (z) {
+                while (max < max2) {
+                    int nextSpanTransition = spannable.nextSpanTransition(max, max2, w5c.class);
+                    if (e(spannable, max, nextSpanTransition) == 0) {
+                        c(spannable, max, nextSpanTransition, i3, pageBlock);
+                    }
+                    max = nextSpanTransition;
+                }
+            }
+        }
+    }
+
+    public static w5c p(int i, TL_iv.PageBlock pageBlock) {
+        boolean z;
+        ?? obj = new Object();
+        obj.a = i;
+        if (!(pageBlock instanceof TL_iv.pageBlockTitle) && !(pageBlock instanceof TL_iv.pageBlockSubheader) && !(pageBlock instanceof TL_iv.pageBlockHeader) && !(pageBlock instanceof TL_iv.pageBlockHeading1) && !(pageBlock instanceof TL_iv.pageBlockHeading2) && !(pageBlock instanceof TL_iv.pageBlockHeading3) && !(pageBlock instanceof TL_iv.pageBlockHeading4) && !(pageBlock instanceof TL_iv.pageBlockHeading5) && !(pageBlock instanceof TL_iv.pageBlockHeading6)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        obj.e = z;
+        return new w5c(obj, 0);
+    }
+
+    public static int q(int i, int i2, CharSequence charSequence) {
+        int i3 = 0;
+        for (int i4 = 0; i4 < 9; i4++) {
+            int i5 = a[i4];
+            if (i(i, i2, i5, charSequence)) {
+                i3 |= i5;
+            }
+        }
+        return i3;
+    }
+
+    public static SpannableStringBuilder r(TL_iv.RichText richText, TL_iv.PageBlock pageBlock, boolean z) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        a(spannableStringBuilder, richText, 0, pageBlock, z);
+        return spannableStringBuilder;
+    }
+
+    public static TL_iv.RichText s(String str, w2a w2aVar) {
+        TL_iv.textCustomEmoji textcustomemoji;
+        oz9 oz9Var = (oz9) w2aVar.f;
+        if (oz9Var != null) {
+            return oz9Var.a;
+        }
+        if (((String) w2aVar.d) != null) {
+            TL_iv.textMath textmath = new TL_iv.textMath();
+            textmath.source = (String) w2aVar.d;
+            return textmath;
+        }
+        long j = w2aVar.b;
+        if (j != 0) {
+            TL_iv.textCustomEmoji textcustomemoji2 = new TL_iv.textCustomEmoji();
+            textcustomemoji2.document_id = j;
+            if (str == null) {
+                str = "";
+            }
+            textcustomemoji2.alt = str;
+            textcustomemoji = textcustomemoji2;
+        } else {
+            TL_iv.textPlain textplain = new TL_iv.textPlain();
+            textplain.text = str;
+            textcustomemoji = textplain;
+        }
+        int i = w2aVar.a;
+        TL_iv.RichText richText = textcustomemoji;
+        if ((i & 1) != 0) {
+            TL_iv.RichText textbold = new TL_iv.textBold();
+            textbold.text = textcustomemoji;
+            richText = textbold;
+        }
+        TL_iv.RichText richText2 = richText;
+        if ((i & 2) != 0) {
+            TL_iv.RichText textitalic = new TL_iv.textItalic();
+            textitalic.text = richText;
+            richText2 = textitalic;
+        }
+        TL_iv.RichText richText3 = richText2;
+        if ((i & 16) != 0) {
+            TL_iv.RichText textunderline = new TL_iv.textUnderline();
+            textunderline.text = richText2;
+            richText3 = textunderline;
+        }
+        TL_iv.RichText richText4 = richText3;
+        if ((i & 8) != 0) {
+            TL_iv.RichText textstrike = new TL_iv.textStrike();
+            textstrike.text = richText3;
+            richText4 = textstrike;
+        }
+        TL_iv.RichText richText5 = richText4;
+        if ((i & 4) != 0) {
+            TL_iv.RichText textfixed = new TL_iv.textFixed();
+            textfixed.text = richText4;
+            richText5 = textfixed;
+        }
+        TL_iv.RichText richText6 = richText5;
+        if ((i & 256) != 0) {
+            TL_iv.RichText textspoiler = new TL_iv.textSpoiler();
+            textspoiler.text = richText5;
+            richText6 = textspoiler;
+        }
+        TL_iv.RichText richText7 = richText6;
+        if ((i & 16384) != 0) {
+            TL_iv.RichText textsubscript = new TL_iv.textSubscript();
+            textsubscript.text = richText6;
+            richText7 = textsubscript;
+        }
+        TL_iv.RichText richText8 = richText7;
+        if ((32768 & i) != 0) {
+            TL_iv.RichText textsuperscript = new TL_iv.textSuperscript();
+            textsuperscript.text = richText7;
+            richText8 = textsuperscript;
+        }
+        TL_iv.RichText richText9 = richText8;
+        if ((i & 65536) != 0) {
+            TL_iv.RichText textmarked = new TL_iv.textMarked();
+            textmarked.text = richText8;
+            richText9 = textmarked;
+        }
+        TL_iv.RichText richText10 = richText9;
+        if (((String) w2aVar.c) != null) {
+            TL_iv.RichText texturl = new TL_iv.textUrl();
+            texturl.text = richText9;
+            texturl.url = (String) w2aVar.c;
+            richText10 = texturl;
+        }
+        jx4 jx4Var = (jx4) w2aVar.e;
+        if (jx4Var != null) {
+            TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = jx4Var.b;
+            TL_iv.textDate textdate = new TL_iv.textDate();
+            textdate.text = richText10;
+            textdate.flags = tL_messageEntityFormattedDate.flags;
+            textdate.relative = tL_messageEntityFormattedDate.relative;
+            textdate.short_time = tL_messageEntityFormattedDate.short_time;
+            textdate.long_time = tL_messageEntityFormattedDate.long_time;
+            textdate.short_date = tL_messageEntityFormattedDate.short_date;
+            textdate.long_date = tL_messageEntityFormattedDate.long_date;
+            textdate.day_of_week = tL_messageEntityFormattedDate.day_of_week;
+            textdate.date = tL_messageEntityFormattedDate.date;
+            return textdate;
+        }
+        return richText10;
     }
 }

@@ -1,47 +1,36 @@
 package defpackage;
-
-import org.json.JSONException;
 public final class t73 implements Runnable {
     public final byte a;
-    public final x73 b;
-    public final JSONException c;
+    public final v73 b;
 
-    public t73(x73 x73Var, JSONException jSONException, byte b) {
+    public t73(v73 v73Var, byte b) {
         this.a = b;
-        this.b = x73Var;
-        this.c = jSONException;
+        this.b = v73Var;
     }
 
     @Override
     public final void run() {
-        s63 s63Var;
         byte b = this.a;
-        JSONException jSONException = this.c;
-        x73 x73Var = this.b;
+        v73 v73Var = this.b;
         switch (b) {
             case 0:
-                i73 i73Var = x73Var.f;
-                if (i73Var != null) {
-                    i73Var.b(new s63(new h1((byte) 4), jSONException.getMessage()));
+                g73 g73Var = v73Var.f;
+                if (g73Var != null) {
+                    g73Var.b(new s53("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                     return;
                 } else {
-                    q46.e("callback");
+                    n46.e("callback");
                     throw null;
                 }
             default:
-                i73 i73Var2 = x73Var.f;
-                if (i73Var2 != null) {
-                    String message = jSONException.getMessage();
-                    if (message != null && message.length() > 0) {
-                        s63Var = new s63(new h1((byte) 4), message);
-                    } else {
-                        s63Var = new s63(new h1((byte) 4), "Unknown error");
-                    }
-                    i73Var2.b(s63Var);
+                g73 g73Var2 = v73Var.f;
+                if (g73Var2 != null) {
+                    g73Var2.b(new q63(new h1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
                     return;
+                } else {
+                    n46.e("callback");
+                    throw null;
                 }
-                q46.e("callback");
-                throw null;
         }
     }
 }

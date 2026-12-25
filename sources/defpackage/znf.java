@@ -1,32 +1,22 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
 public abstract class znf {
-    public static HashMap a(eg1 eg1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", aof.e((String) eg1Var.a));
-        hashMap2.put("cvc", aof.e((String) eg1Var.b));
-        hashMap2.put("exp_month", (Integer) eg1Var.m);
-        hashMap2.put("exp_year", (Integer) eg1Var.n);
-        hashMap2.put("name", aof.e((String) eg1Var.c));
-        hashMap2.put("currency", aof.e((String) eg1Var.l));
-        hashMap2.put("address_line1", aof.e((String) eg1Var.d));
-        hashMap2.put("address_line2", aof.e((String) eg1Var.e));
-        hashMap2.put("address_city", aof.e((String) eg1Var.f));
-        hashMap2.put("address_zip", aof.e((String) eg1Var.h));
-        hashMap2.put("address_state", aof.e((String) eg1Var.g));
-        hashMap2.put("address_country", aof.e((String) eg1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
+    public static final Object a(Task task, y26 y26Var) {
+        if (task.isComplete()) {
+            Exception exception = task.getException();
+            if (exception == null) {
+                if (!task.isCanceled()) {
+                    return task.getResult();
+                }
+                throw new CancellationException("Task " + task + " was cancelled normally.");
             }
+            throw exception;
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        xd1 xd1Var = new xd1(1, fdf.a(y26Var));
+        xd1Var.s();
+        task.addOnCompleteListener(hv3.b, new r29(xd1Var, (byte) 19));
+        return xd1Var.q();
     }
 }

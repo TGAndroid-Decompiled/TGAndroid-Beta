@@ -1,89 +1,64 @@
 package defpackage;
-public final class hsa {
-    public static final gsa Companion = new Object();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
 
-    public hsa(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 == (i & 31)) {
-            this.a = bool;
-            this.b = d;
-            this.c = num;
-            this.d = num2;
-            this.e = l;
-            return;
-        }
-        wkf.a(i, 31, fsa.a.d());
-        throw null;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class hsa {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final nc7 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
+
+    static {
+        String str = swc.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
+    }
+
+    public hsa(int i2, String str, nc7 nc7Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = nc7Var;
+        this.d = bundle;
+        this.e = token;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hsa)) {
-            return false;
-        }
-        hsa hsaVar = (hsa) obj;
-        if (q46.a(this.a, hsaVar.a) && q46.a(this.b, hsaVar.b) && q46.a(this.c, hsaVar.c) && q46.a(this.d, hsaVar.d) && q46.a(this.e, hsaVar.e)) {
-            return true;
+        if (obj instanceof hsa) {
+            hsa hsaVar = (hsa) obj;
+            if (this.a == hsaVar.a && TextUtils.equals(this.b, hsaVar.b) && this.c == hsaVar.c && Objects.equals(this.e, hsaVar.e)) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        Boolean bool = this.a;
-        if (bool == null) {
-            hashCode = 0;
-        } else {
-            hashCode = bool.hashCode();
-        }
-        int i2 = hashCode * 31;
-        Double d = this.b;
-        if (d == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = d.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        Integer num = this.c;
-        if (num == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = num.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = num2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Long l = this.e;
-        if (l != null) {
-            i = l.hashCode();
-        }
-        return i5 + i;
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
     }
 
     public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public hsa(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

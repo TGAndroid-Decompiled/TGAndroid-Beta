@@ -1,59 +1,33 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class yyc extends c4 {
-    public static final Parcelable.Creator<yyc> CREATOR = new hie((byte) 7);
-    public final String a;
-    public final String b;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class yyc extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public zyc b;
+    public byte c;
 
-    public yyc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
         }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
         }
-        if (!(obj instanceof yyc)) {
-            return false;
-        }
-        yyc yycVar = (yyc) obj;
-        if (vg1.d(this.a, yycVar.a) && vg1.d(this.b, yycVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.s(parcel, r);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (!TextUtils.isEmpty(this.a)) {
+            outputSerializedData.writeString(this.a);
+        }
     }
 }

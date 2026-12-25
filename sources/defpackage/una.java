@@ -1,95 +1,89 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 public final class una implements Runnable {
-    public final byte a;
-    public final CharSequence b;
-    public final k5 c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final int h;
-    public final int n;
+    public final pma H;
+    public final long I;
+    public final long J;
+    public final long K;
+    public final fk7 L;
+    public final boolean M;
+    public final Object N;
+    public final Object O;
+    public final Object P;
+    public final Object Q;
+    public final Object R;
+    public final byte a = 1;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final k5 e;
+    public final qh7 f;
+    public final boolean h;
+    public final qh7 n;
+    public final qh7 r;
+    public final boolean s;
+    public final int w;
+    public final TL_stories.StoryItem x;
+    public final lx1 y;
 
-    public una(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
-        this.a = b;
-        this.b = charSequence;
-        this.c = k5Var;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
+    public una(int i, int i2, long j, long j2, long j3, long j4, k5 k5Var, lx1 lx1Var, qh7 qh7Var, qh7 qh7Var2, qh7 qh7Var3, fk7 fk7Var, pma pmaVar, bzc bzcVar, CharSequence charSequence, String str, String str2, ArrayList arrayList, TLRPC.Photo photo, TL_stories.StoryItem storyItem, boolean z, boolean z2, boolean z3) {
+        this.N = bzcVar;
+        this.b = str;
+        this.c = j;
+        this.d = i;
+        this.e = k5Var;
+        this.O = str2;
+        this.P = photo;
+        this.Q = charSequence;
+        this.f = qh7Var;
+        this.h = z;
+        this.n = qh7Var2;
+        this.r = qh7Var3;
+        this.R = arrayList;
+        this.s = z2;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = lx1Var;
+        this.H = pmaVar;
+        this.I = j2;
+        this.J = j3;
+        this.K = j4;
+        this.L = fk7Var;
+        this.M = z3;
     }
 
     @Override
     public final void run() {
-        fi7 fi7Var;
-        TLRPC.TL_forumTopic g;
-        TLRPC.Message message;
-        switch (this.a) {
-            case 0:
-                CharSequence charSequence = this.b;
-                k5 k5Var = this.c;
-                long j = this.d;
-                long j2 = this.e;
-                boolean z = this.f;
-                int i = this.h;
-                int i2 = this.n;
-                CharSequence G = eqa.G(charSequence);
-                int i3 = k5Var.a;
-                int w1 = pq7.v1(i3).w1();
-                if (G != null && G.length() != 0) {
-                    int ceil = (int) Math.ceil(G.length() / w1);
-                    char c = 0;
-                    int i4 = 1;
-                    if (j != 0 && (g = pq7.v1(i3).m4.g(-j2, j)) != null && (message = g.topicStartMessage) != null) {
-                        fi7Var = new fi7(i3, message, false, false);
-                        fi7Var.p = true;
-                    } else {
-                        fi7Var = null;
-                    }
-                    int i5 = 0;
-                    while (i5 < ceil) {
-                        int i6 = i5 + 1;
-                        CharSequence[] charSequenceArr = new CharSequence[i4];
-                        charSequenceArr[c] = G.subSequence(i5 * w1, Math.min(i6 * w1, G.length()));
-                        ArrayList Z = x57.e0(i3).Z(charSequenceArr, i4, i4);
-                        int i7 = i;
-                        char c2 = c;
-                        boolean z2 = i4;
-                        int i8 = ceil;
-                        CharSequence charSequence2 = G;
-                        int i9 = i2;
-                        int i10 = w1;
-                        fi7 fi7Var2 = fi7Var;
-                        cqa b = cqa.b(charSequenceArr[c].toString(), j2, fi7Var2, fi7Var, null, true, null, null, null, z, i7, i9, null, false);
-                        b.w = Z;
-                        if (i5 == 0) {
-                            b.Q = 0L;
-                        }
-                        eqa.B(i3).q0(b);
-                        G = charSequence2;
-                        fi7Var = fi7Var2;
-                        i = i7;
-                        i2 = i9;
-                        i5 = i6;
-                        w1 = i10;
-                        c = c2;
-                        i4 = z2;
-                        ceil = i8;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                Utilities.d.b(new una(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
-                return;
-            default:
-                cn.g3(new una(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.una.run():void");
+    }
+
+    public una(qh7 qh7Var, TLRPC.TL_inputPollAnswer tL_inputPollAnswer, k5 k5Var, TLRPC.TL_document tL_document, String str, HashMap hashMap, dpa dpaVar, long j, qh7 qh7Var2, qh7 qh7Var3, boolean z, int i, int i2, TL_stories.StoryItem storyItem, lx1 lx1Var, pma pmaVar, boolean z2, long j2, boolean z3, long j3, long j4, fk7 fk7Var, ly8 ly8Var) {
+        this.f = qh7Var;
+        this.N = tL_inputPollAnswer;
+        this.e = k5Var;
+        this.O = tL_document;
+        this.b = str;
+        this.P = hashMap;
+        this.Q = dpaVar;
+        this.c = j;
+        this.n = qh7Var2;
+        this.r = qh7Var3;
+        this.h = z;
+        this.d = i;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = lx1Var;
+        this.H = pmaVar;
+        this.s = z2;
+        this.I = j2;
+        this.M = z3;
+        this.J = j3;
+        this.K = j4;
+        this.L = fk7Var;
+        this.R = ly8Var;
     }
 }

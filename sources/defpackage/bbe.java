@@ -1,32 +1,71 @@
 package defpackage;
-
-import j$.util.Objects;
-public final class bbe extends v7e {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    public bbe(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+public final class bbe extends ysf {
+    @Override
+    public final vae a(age ageVar) {
+        vae vaeVar;
+        vae vaeVar2 = vae.d;
+        synchronized (ageVar) {
+            vaeVar = ageVar.b;
+            if (vaeVar != vaeVar2) {
+                ageVar.b = vaeVar2;
+            }
+        }
+        return vaeVar;
     }
 
     @Override
-    public final Object get(int i) {
-        otf.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final dbe b(age ageVar) {
+        dbe dbeVar;
+        dbe dbeVar2 = dbe.c;
+        synchronized (ageVar) {
+            dbeVar = ageVar.c;
+            if (dbeVar != dbeVar2) {
+                ageVar.c = dbeVar2;
+            }
+        }
+        return dbeVar;
     }
 
     @Override
-    public final boolean l() {
-        return true;
+    public final void c(dbe dbeVar, dbe dbeVar2) {
+        dbeVar.b = dbeVar2;
     }
 
     @Override
-    public final int size() {
-        return this.e;
+    public final void d(dbe dbeVar, Thread thread) {
+        dbeVar.a = thread;
+    }
+
+    @Override
+    public final boolean e(age ageVar, vae vaeVar, vae vaeVar2) {
+        synchronized (ageVar) {
+            if (ageVar.b == vaeVar) {
+                ageVar.b = vaeVar2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean f(jbe jbeVar, Object obj, Object obj2) {
+        synchronized (jbeVar) {
+            if (jbeVar.a == obj) {
+                jbeVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean g(jbe jbeVar, dbe dbeVar, dbe dbeVar2) {
+        synchronized (jbeVar) {
+            if (jbeVar.c == dbeVar) {
+                jbeVar.c = dbeVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

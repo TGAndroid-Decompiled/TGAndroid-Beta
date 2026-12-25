@@ -1,34 +1,26 @@
 package defpackage;
-public final class ze1 implements kyc {
-    public final byte a;
-    public final jvb b;
 
-    public ze1(jvb jvbVar, byte b) {
-        this.a = b;
-        this.b = jvbVar;
+import android.content.Context;
+import org.telegram.messenger.camera.CameraController;
+public final class ze1 extends l5a {
+    public final bf1 J;
+
+    public ze1(bf1 bf1Var, Context context) {
+        super(context);
+        this.J = bf1Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        jvb jvbVar = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                jvbVar.setPeriod(num.intValue());
-                kyc kycVar = jvbVar.E1;
-                if (kycVar != null) {
-                    kycVar.a(num);
-                    return;
-                }
-                return;
-            default:
-                kyc kycVar2 = jvbVar.F1;
-                if (kycVar2 != null) {
-                    kycVar2.a(num);
-                    return;
-                }
-                return;
+    public final void c() {
+        cn.r(this.h);
+        if (this.c <= 0) {
+            a(true);
+        } else {
+            CameraController.getInstance().stopVideoRecording(this.a.getCameraSessionRecording(), false, false);
+        }
+        bf1 bf1Var = this.J;
+        if (bf1Var.R1) {
+            bf1Var.z(true, false);
         }
     }
 }

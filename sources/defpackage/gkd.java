@@ -1,59 +1,41 @@
 package defpackage;
 
-import java.util.List;
-public final class gkd implements tf4 {
-    public vf4 a;
-    public vmc b;
-    public byte c;
-    public long d;
-    public ekd e;
-    public int f;
-    public long g;
+import org.telegram.tgnet.TLRPC;
+public final class gkd implements cxc {
+    public final byte a;
+    public final hkd b;
 
-    @Override
-    public final int b(defpackage.uf4 r23, defpackage.w41 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gkd.b(uf4, w41):int");
+    public gkd(hkd hkdVar, byte b) {
+        this.a = b;
+        this.b = hkdVar;
     }
 
     @Override
-    public final boolean c(uf4 uf4Var) {
-        return j6e.a((xg3) uf4Var);
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        byte b;
-        if (j == 0) {
-            b = 0;
-        } else {
-            b = 4;
+    public final void a(Object obj) {
+        byte b = this.a;
+        hkd hkdVar = this.b;
+        jkd jkdVar = (jkd) obj;
+        switch (b) {
+            case 0:
+                hkdVar.l = null;
+                hkdVar.i = true;
+                TLRPC.TL_webPage tL_webPage = hkdVar.j;
+                if (tL_webPage != null) {
+                    jkd.o(tL_webPage);
+                }
+                hkdVar.j = jkdVar.c;
+                hkdVar.c();
+                return;
+            default:
+                hkdVar.l = null;
+                hkdVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = hkdVar.j;
+                if (tL_webPage2 != null) {
+                    jkd.o(tL_webPage2);
+                }
+                hkdVar.j = jkdVar.c;
+                hkdVar.c();
+                return;
         }
-        this.c = b;
-        ekd ekdVar = this.e;
-        if (ekdVar != null) {
-            ekdVar.b(j2);
-        }
-    }
-
-    @Override
-    public final List e() {
-        bw4 bw4Var = b16.b;
-        return zq9.e;
-    }
-
-    @Override
-    public final void f(vf4 vf4Var) {
-        this.a = vf4Var;
-        this.b = vf4Var.n1(0, 1);
-        vf4Var.a0();
-    }
-
-    @Override
-    public final tf4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
     }
 }

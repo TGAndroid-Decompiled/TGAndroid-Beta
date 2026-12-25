@@ -1,13 +1,23 @@
 package defpackage;
-public final class yg5 extends lie {
-    public final f81 a;
 
-    public yg5(f81 f81Var) {
-        this.a = f81Var;
-    }
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class yg5 {
+    public final String a;
+    public final byte[] b;
+    public final byte[] c;
+    public TL_wallet.walletOwnershipProof d;
 
-    @Override
-    public final boolean b() {
-        return !this.a.U;
+    public yg5(JSONObject jSONObject) {
+        byte[] bArr;
+        this.a = jSONObject.getString("clientId");
+        if (jSONObject.has("challengeAnswer")) {
+            bArr = Base64.decode(jSONObject.getString("challengeAnswer"), 2);
+        } else {
+            bArr = null;
+        }
+        this.b = bArr;
+        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
     }
 }

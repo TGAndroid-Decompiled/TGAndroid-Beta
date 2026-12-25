@@ -1,260 +1,135 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import android.view.View;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class xg6 extends View {
-    public final LimitPreviewView H;
-    Path a;
-    public final CornerPathEffect b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public float e;
-    public SpannableStringBuilder f;
-    public final ArrayList h;
-    public StaticLayout n;
-    public boolean r;
-    public float s;
-    public boolean w;
-    public final Paint x;
-    public final Paint y;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class xg6 implements View.OnClickListener {
+    public final byte a;
+    public final ph6 b;
 
-    public xg6(LimitPreviewView limitPreviewView, Context context) {
-        super(context);
-        this.H = limitPreviewView;
-        this.a = new Path();
-        this.b = new CornerPathEffect(cn.M(6.0f));
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.h = new ArrayList();
-        Paint paint = new Paint();
-        this.x = paint;
-        Paint paint2 = new Paint();
-        this.y = paint2;
-        textPaint.setTypeface(cn.o());
-        textPaint.setTextSize(cn.M(22.0f));
-        textPaint.setColor(-1);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.OVERLAY));
+    public xg6(ph6 ph6Var, byte b) {
+        this.a = b;
+        this.b = ph6Var;
     }
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i < arrayList.size()) {
-                if (((wg6) arrayList.get(i)).f != null) {
+    @Override
+    public final void onClick(View view) {
+        long j;
+        byte b = this.a;
+        ph6 ph6Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g(ph6Var.X0());
+                ph6Var.dismiss();
+                return;
+            case 1:
+                dh6 dh6Var = ph6Var.y2;
+                if (dh6Var.w) {
+                    dh6Var.r.performClick();
+                    return;
+                } else {
+                    dh6Var.y.performClick();
                     return;
                 }
-                i++;
-            } else {
-                arrayList.clear();
-                this.r = false;
-                invalidate();
-                return;
-            }
-        }
-    }
-
-    public final void b() {
-        int measuredHeight = getMeasuredHeight() - cn.M(8.0f);
-        float measuredWidth = getMeasuredWidth() * this.s;
-        float i = Utilities.i(cn.M(8.0f) + measuredWidth, getMeasuredWidth(), 0.0f);
-        float f = 10.0f;
-        float i2 = Utilities.i(cn.M(10.0f) + measuredWidth, getMeasuredWidth(), cn.M(24.0f));
-        if (this.s >= 0.7f) {
-            f = 24.0f;
-        }
-        float i3 = Utilities.i(measuredWidth - cn.M(f), getMeasuredWidth(), 0.0f);
-        float i4 = Utilities.i(measuredWidth - cn.M(8.0f), getMeasuredWidth(), 0.0f);
-        this.a.rewind();
-        float f2 = measuredHeight;
-        float f3 = f2 - (f2 / 2.0f);
-        this.a.moveTo(i3, f3 - cn.M(2.0f));
-        this.a.lineTo(i3, f2);
-        this.a.lineTo(i4, f2);
-        this.a.lineTo(measuredWidth, cn.M(8.0f) + measuredHeight);
-        if (this.s < 0.7f) {
-            this.a.lineTo(i, f2);
-        }
-        this.a.lineTo(i2, f2);
-        this.a.lineTo(i2, f3 - cn.M(2.0f));
-        this.a.close();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint e;
-        int measuredHeight = getMeasuredHeight() - cn.M(8.0f);
-        LimitPreviewView limitPreviewView = this.H;
-        Paint paint = limitPreviewView.O;
-        if (limitPreviewView.N) {
-            measuredHeight = getMeasuredHeight();
-            d29.d().f(LimitPreviewView.a(limitPreviewView) - getX(), -getTop(), limitPreviewView.getMeasuredWidth(), limitPreviewView.getMeasuredHeight());
-            RectF rectF = cn.P;
-            rectF.set(0.0f, cn.M(3.0f), getMeasuredWidth(), measuredHeight - cn.M(3.0f));
-            float f = measuredHeight / 2.0f;
-            d29 d = d29.d();
-            Paint paint2 = d.c;
-            if (paint2 == null) {
-                paint2 = new Paint(1);
-                d.c = paint2;
-            }
-            paint2.setColor(l8c.v0(null, l8c.xi, false));
-            canvas.drawRoundRect(rectF, f, f, d.c);
-        } else {
-            if (this.w) {
-                this.w = false;
-                b();
-            }
-            d29.d().f(LimitPreviewView.a(limitPreviewView) - getX(), -getTop(), limitPreviewView.getMeasuredWidth(), limitPreviewView.getMeasuredHeight());
-            RectF rectF2 = cn.P;
-            float f2 = measuredHeight;
-            rectF2.set(0.0f, 0.0f, getMeasuredWidth(), f2);
-            float f3 = f2 / 2.0f;
-            boolean z = limitPreviewView.V;
-            TextPaint textPaint = this.c;
-            if (z) {
-                e = paint;
-            } else if (limitPreviewView.e()) {
-                e = textPaint;
-            } else {
-                e = d29.d().e();
-            }
-            canvas.drawRoundRect(rectF2, f3, f3, e);
-            Paint e2 = d29.d().e();
-            CornerPathEffect cornerPathEffect = this.b;
-            e2.setPathEffect(cornerPathEffect);
-            if (limitPreviewView.e()) {
-                textPaint.setPathEffect(cornerPathEffect);
-            }
-            Path path = this.a;
-            if (!limitPreviewView.V) {
-                if (limitPreviewView.e()) {
-                    paint = textPaint;
+            case 2:
+                dh6 dh6Var2 = ph6Var.y2;
+                if (dh6Var2.w) {
+                    dh6Var2.r.performClick();
+                    return;
                 } else {
-                    paint = d29.d().e();
+                    dh6Var2.y.performClick();
+                    return;
                 }
-            }
-            canvas.drawPath(path, paint);
-            d29.d().e().setPathEffect(null);
-            if (limitPreviewView.e()) {
-                textPaint.setPathEffect(null);
-            }
-            if (limitPreviewView.h0) {
-                invalidate();
-            }
-        }
-        int i = measuredHeight;
-        if (limitPreviewView.e()) {
-            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x, 31);
-        }
-        float measuredWidth = (getMeasuredWidth() - this.e) / 2.0f;
-        float height = (i - this.d.getHeight()) / 2.0f;
-        if (!this.r) {
-            if (this.d != null) {
-                canvas.save();
-                canvas.translate(measuredWidth, height);
-                this.d.draw(canvas);
-                canvas.restore();
-            }
-        } else {
-            canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight() - cn.M(8.0f));
-            if (this.n != null) {
-                canvas.save();
-                canvas.translate(measuredWidth, height);
-                this.n.draw(canvas);
-                canvas.restore();
-            }
-            int i2 = 0;
-            while (true) {
-                ArrayList arrayList = this.h;
-                if (i2 >= arrayList.size()) {
-                    break;
-                }
-                wg6 wg6Var = (wg6) arrayList.get(i2);
-                canvas.save();
-                boolean z2 = wg6Var.a;
-                ArrayList arrayList2 = wg6Var.b;
-                if (z2) {
-                    canvas.translate(wg6Var.e + measuredWidth, ((i * wg6Var.c) + height) - ((1 - arrayList2.size()) * i));
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        canvas.translate(0.0f, -i);
-                        ((StaticLayout) arrayList2.get(i3)).draw(canvas);
-                    }
-                } else {
-                    boolean z3 = wg6Var.d;
-                    float f4 = wg6Var.e;
-                    float f5 = wg6Var.c;
-                    float f6 = f4 + measuredWidth;
-                    if (z3) {
-                        canvas.translate(f6, (height - ((i * 10) * f5)) + ((10 - arrayList2.size()) * i));
-                        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                            canvas.translate(0.0f, i);
-                            ((StaticLayout) arrayList2.get(i4)).draw(canvas);
-                        }
+            default:
+                ph6 ph6Var2 = this.b;
+                int i = ph6Var2.b2;
+                HashSet hashSet = ph6Var2.s2;
+                if (ph6Var2.d2) {
+                    e eVar = ph6Var2.E2;
+                    if (eVar != 0) {
+                        ?? obj = new Object();
+                        obj.a = true;
+                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), obj);
                     } else {
-                        canvas.translate(f6, (((i * 10) * f5) + height) - ((10 - arrayList2.size()) * i));
-                        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                            canvas.translate(0.0f, -i);
-                            ((StaticLayout) arrayList2.get(i5)).draw(canvas);
+                        return;
+                    }
+                } else if (i == 19 || i == 32 || ph6Var2.f1()) {
+                    yj1 yj1Var = ph6Var2.W1;
+                    if (yj1Var.a) {
+                        ph6Var2.y2.y.callOnClick();
+                        yj1 yj1Var2 = ph6Var2.W1;
+                        if (yj1Var2.d && yj1Var2.l) {
+                            zg6 zg6Var = new zg6(ph6Var2, (byte) 1);
+                            if (yj1Var2.e) {
+                                j = 300;
+                            } else {
+                                j = 0;
+                            }
+                            cn.h3(zg6Var, j);
+                            return;
                         }
+                        return;
+                    } else if (yj1Var.d && mq0.k() && !ph6Var2.W1.m) {
+                        wp0.i(ph6Var2.U1, ph6Var2);
+                        return;
+                    } else {
+                        ph6Var2.dismiss();
+                        return;
                     }
                 }
-                canvas.restore();
-                i2++;
-            }
-            canvas.restore();
-        }
-        if (limitPreviewView.e()) {
-            canvas.restore();
-            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.y, 31);
-            canvas.drawRect(cn.M(12.0f), cn.M(10.0f), getMeasuredWidth() - cn.M(12.0f), getMeasuredHeight() - cn.M(10.0f), ((kr0) ((wg0) limitPreviewView.i0).b).D0(getX(), getY()));
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        SpannableStringBuilder spannableStringBuilder = this.f;
-        TextPaint textPaint = this.c;
-        this.e = ws5.h(spannableStringBuilder, textPaint);
-        this.d = new StaticLayout(this.f, textPaint, cn.M(12.0f) + ((int) this.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.e = 0.0f;
-        int i3 = 0;
-        while (true) {
-            int lineCount = this.d.getLineCount();
-            float f = this.e;
-            if (i3 < lineCount) {
-                this.e = Math.max(f, this.d.getLineWidth(i3));
-                i3++;
-            } else {
-                setMeasuredDimension((int) (f + getPaddingRight() + getPaddingLeft()), cn.M(8.0f) + cn.M(44.0f));
-                b();
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void setTranslationX(float f) {
-        if (f != getTranslationX()) {
-            super.setTranslationX(f);
-            invalidate();
+                if (i != 11 && i != 34) {
+                    if (!hashSet.isEmpty()) {
+                        if (i == 2) {
+                            ArrayList arrayList = new ArrayList();
+                            Iterator it = hashSet.iterator();
+                            while (it.hasNext()) {
+                                ph6Var2.c2.add((TLRPC.Chat) it.next());
+                            }
+                            ph6Var2.k1(arrayList);
+                            return;
+                        } else if (i == 5) {
+                            TLRPC.User b2 = cq7.w1(ph6Var2.a).b2(Long.valueOf(yuc.h(ph6Var2.a).e()));
+                            ArrayList arrayList2 = new ArrayList();
+                            Iterator it2 = hashSet.iterator();
+                            while (it2.hasNext()) {
+                                arrayList2.add((TLRPC.Chat) it2.next());
+                            }
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ph6Var2.K0, ph6Var2.getContext());
+                            String G = uo6.G(arrayList2.size(), "LeaveCommunities", new Object[0]);
+                            ef efVar = alertDialog$Builder.a;
+                            efVar.V = G;
+                            if (arrayList2.size() == 1) {
+                                efVar.X = cn.W2(uo6.a0("ChannelLeaveAlertWithName", null, 2131752320, ((TLRPC.Chat) arrayList2.get(0)).title));
+                            } else {
+                                efVar.X = cn.W2(uo6.a0("ChatsLeaveAlert", null, 2131752099, new Object[0]));
+                            }
+                            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+                            alertDialog$Builder.j(uo6.M0(2131742809, null), new cz2(ph6Var2, arrayList2, b2, false, (byte) 15));
+                            efVar.show();
+                            TextView textView = (TextView) efVar.d(-1);
+                            if (textView != null) {
+                                f8c.X(textView, d7c.k7, ph6Var2.K0);
+                                return;
+                            }
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                } else if (hashSet.isEmpty()) {
+                    ph6Var2.dismiss();
+                    return;
+                } else {
+                    ph6Var2.l1(null);
+                    return;
+                }
         }
     }
 }

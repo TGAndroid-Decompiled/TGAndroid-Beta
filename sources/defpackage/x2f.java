@@ -1,12 +1,17 @@
 package defpackage;
+public final class x2f implements k68 {
+    public static final x2f a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class x2f {
-    public static final x2f c = new x2f();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final qb5 a = new qb5((byte) 2);
+    static {
+        bxb.w(u9e.i(tbe.class, new lae(1)));
+    }
 
-    public final defpackage.p3f a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x2f.a(java.lang.Class):p3f");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

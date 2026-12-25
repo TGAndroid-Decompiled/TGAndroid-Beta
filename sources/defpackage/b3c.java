@@ -1,36 +1,34 @@
 package defpackage;
-public class b3c {
-    public int a;
-    public int b;
-    public int c;
+public final class b3c extends y2c {
+    public final Runnable c;
 
-    public b3c() {
-        c();
+    public b3c(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
     }
 
-    public int a(k3c k3cVar, d3c d3cVar, w2c w2cVar, int i, boolean z) {
-        return this.a - w2cVar.a(d3cVar, i);
+    @Override
+    public final void run() {
+        this.c.run();
     }
 
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = Integer.MIN_VALUE;
-        this.b = Integer.MIN_VALUE;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            w2c w2cVar = k3c.a0;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(oe3.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        if (this.b) {
+            str = "Blocking";
+        } else {
+            str = "Non-blocking";
         }
-        return this.a + this.b;
+        sb.append(str);
+        sb.append(']');
+        return sb.toString();
     }
 }

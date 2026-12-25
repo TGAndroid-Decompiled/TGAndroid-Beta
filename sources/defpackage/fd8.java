@@ -1,25 +1,26 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class fd8 implements DialogInterface.OnDismissListener {
+public final class fd8 implements Runnable {
     public final byte a;
-    public final xd8 b;
+    public final hd8 b;
+    public final tz c;
 
-    public fd8(xd8 xd8Var, byte b) {
+    public fd8(hd8 hd8Var, tz tzVar, byte b) {
         this.a = b;
-        this.b = xd8Var;
+        this.b = hd8Var;
+        this.c = tzVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        xd8 xd8Var = this.b;
+        tz tzVar = this.c;
+        hd8 hd8Var = this.b;
         switch (b) {
             case 0:
-                xd8Var.s0(false);
+                hd8Var.p(tzVar, true);
                 return;
             default:
-                xd8Var.s0(false);
+                hd8Var.f.f(new fd8(hd8Var, tzVar, (byte) 0));
                 return;
         }
     }

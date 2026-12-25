@@ -1,17 +1,15 @@
 package defpackage;
 
+import java.lang.ref.Reference;
 import java.util.ArrayList;
 public abstract class wkf {
-    public static final void a(int i, int i2, fra fraVar) {
-        fraVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(fraVar.g(i4));
+    public static void a(ArrayList arrayList, Object obj) {
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Object obj2 = ((Reference) arrayList.get(size)).get();
+            if (obj2 == null || obj2 == obj) {
+                arrayList.remove(size);
+                return;
             }
-            i3 >>>= 1;
         }
-        throw new eu7(fraVar.a(), arrayList);
     }
 }

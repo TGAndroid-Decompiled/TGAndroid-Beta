@@ -1,18 +1,14 @@
 package defpackage;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 public interface a11 {
-    void a(boolean z);
+    Context getContext();
 
-    void b(boolean z);
+    RectF getRect();
 
-    u01 c();
+    void setDrawingFromOverlay(boolean z);
 
-    b11 mo23d();
-
-    int e(int i);
-
-    boolean i();
-
-    boolean k(o01 o01Var);
-
-    void release();
+    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
 }

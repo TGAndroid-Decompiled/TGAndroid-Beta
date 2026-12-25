@@ -1,98 +1,25 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class ske extends AbstractList implements qve {
-    public boolean a;
+import android.content.Context;
+public final class ske extends d73 {
+    public final rt7 b;
 
-    public ske(boolean z) {
-        this.a = z;
+    public ske(rt7 rt7Var) {
+        super((byte) 4);
+        this.b = rt7Var;
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
+    public final Object a(Object obj) {
+        x2e o61Var;
+        vy5 vy5Var = (vy5) obj;
+        Context b = this.b.b();
+        ac5.b.getClass();
+        if (uc5.a(b) >= 204700000) {
+            o61Var = new sad(b, vy5Var);
+        } else {
+            o61Var = new o61(b, vy5Var);
         }
-        uod.b();
-    }
-
-    @Override
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        c();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
+        return new p3f(vy5Var, o61Var, qwf.g());
     }
 }

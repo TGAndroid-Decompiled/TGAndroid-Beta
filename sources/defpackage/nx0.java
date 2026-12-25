@@ -1,26 +1,32 @@
 package defpackage;
 
 import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class nx0 extends yx1 {
-    public boolean ie;
-    public final TLRPC.User je;
-    public final long ke;
-    public final my0 le;
+import org.json.JSONObject;
+public final class nx0 extends eq3 {
+    public final boolean[] M4;
+    public final iy0 N4;
+    public final ly0 O4;
 
-    public nx0(my0 my0Var, Bundle bundle, TLRPC.User user, long j) {
+    public nx0(ly0 ly0Var, Bundle bundle, boolean[] zArr, iy0 iy0Var) {
         super(bundle);
-        this.le = my0Var;
-        this.je = user;
-        this.ke = j;
+        this.O4 = ly0Var;
+        this.M4 = zArr;
+        this.N4 = iy0Var;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.ie) {
-            this.ie = true;
-            d61.b0(this).I(2131623990, xo6.a0(null, null, 2131751662, uwc.r(this.je)), cn.R2(xo6.a0(null, null, 2131751663, uwc.r(this.le.b0)), -1, 0, new jv(this, this.ke, (byte) 3), null)).j();
+    public final void onFragmentDestroy() {
+        JSONObject jSONObject;
+        super.onFragmentDestroy();
+        boolean[] zArr = this.M4;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            try {
+                jSONObject = new JSONObject();
+            } catch (Exception unused) {
+                jSONObject = null;
+            }
+            this.O4.u(this.N4, "requested_chat_failed", jSONObject);
         }
     }
 }

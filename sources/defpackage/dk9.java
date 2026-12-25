@@ -1,128 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class dk9 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public byte d;
+import androidx.recyclerview.widget.RecyclerView;
+public final class dk9 extends lo9 {
+    public final bi6 a;
+    public final jk9 b;
 
-    public dk9(Context context, h8c h8cVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        this.d = (byte) 50;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(cn.M(20.0f));
-        n9c.O(radioButton, l8c.x5, l8c.y5, h8cVar);
-        boolean z = xo6.a0;
-        if (z) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        int i9 = i | 48;
-        if (z) {
-            i2 = 0;
-        } else {
-            i2 = 18;
-        }
-        addView(radioButton, mgf.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        n9c.X(textView, l8c.d5, h8cVar);
-        j19.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (xo6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3 | 16);
-        boolean z2 = xo6.a0;
-        if (z2) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i10 = i4 | 48;
-        if (z2) {
-            i5 = 21;
-        } else {
-            i5 = 51;
-        }
-        float f = i5;
-        if (z2) {
-            i6 = 51;
-        } else {
-            i6 = 21;
-        }
-        addView(textView, mgf.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        n9c.X(textView2, l8c.s6, h8cVar);
-        textView2.setTextSize(1, 14.0f);
-        if (xo6.a0) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        textView2.setGravity(i7 | 16);
-        textView2.setVisibility(8);
-        boolean z3 = xo6.a0;
-        int i11 = (z3 ? 5 : 3) | 48;
-        if (z3) {
-            i8 = 21;
-        } else {
-            i8 = 51;
-        }
-        addView(textView2, mgf.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
-    }
-
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
+    public dk9(jk9 jk9Var, bi6 bi6Var) {
+        this.b = jk9Var;
+        this.a = bi6Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - cn.M(72.0f), 1073741824), i2);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int loadCount;
+        jk9 jk9Var = this.b;
+        if (jk9Var.x && jk9Var.y && !jk9Var.w) {
+            int M0 = this.a.M0();
+            loadCount = jk9Var.getLoadCount();
+            if (M0 >= (jk9Var.f.b() - 1) - loadCount) {
+                jk9Var.c();
+            }
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        int M = cn.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + cn.M(4.0f);
-        } else {
-            i3 = 0;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, 1073741824));
     }
 }

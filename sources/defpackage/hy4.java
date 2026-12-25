@@ -1,234 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.res.Configuration;
-import android.os.Bundle;
-import android.util.AttributeSet;
-import android.view.MenuItem;
-import android.view.View;
-import java.util.concurrent.CopyOnWriteArraySet;
-public abstract class hy4 extends iv2 {
-    public boolean P;
-    public boolean Q;
-    public final ei3 N = new ei3(new gy4(this));
-    public final pg6 O = new pg6(this);
-    public boolean R = true;
+import java.util.Iterator;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class hy4 implements o7, nr9, we, w1b {
+    public final FragmentContextView a;
 
-    public hy4() {
-        ((pq) this.e.d).f("android:support:lifecycle", new av2(this, (byte) 1));
-        o(new oy2(this) {
-            public final hy4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void accept(Object obj) {
-                byte b = r2;
-                hy4 hy4Var = this.b;
-                switch (b) {
-                    case 0:
-                        Configuration configuration = (Configuration) obj;
-                        hy4Var.N.L0();
-                        return;
-                    default:
-                        Intent intent = (Intent) obj;
-                        hy4Var.N.L0();
-                        return;
-                }
-            }
-        });
-        this.I.add(new oy2(this) {
-            public final hy4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void accept(Object obj) {
-                byte b = r2;
-                hy4 hy4Var = this.b;
-                switch (b) {
-                    case 0:
-                        Configuration configuration = (Configuration) obj;
-                        hy4Var.N.L0();
-                        return;
-                    default:
-                        Intent intent = (Intent) obj;
-                        hy4Var.N.L0();
-                        return;
-                }
-            }
-        });
-        bv2 bv2Var = new bv2(this, (byte) 1);
-        q13 q13Var = this.b;
-        q13Var.getClass();
-        if (((iv2) q13Var.c) != null) {
-            bv2Var.a();
-        }
-        ((CopyOnWriteArraySet) q13Var.b).add(bv2Var);
+    public hy4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
     }
 
-    public static boolean u(hz4 hz4Var) {
-        hy4 hy4Var;
-        boolean z = false;
-        for (ey4 ey4Var : hz4Var.c.A()) {
-            if (ey4Var != null) {
-                gy4 gy4Var = ey4Var.O;
-                if (gy4Var == null) {
-                    hy4Var = null;
-                } else {
-                    hy4Var = gy4Var.e;
-                }
-                if (hy4Var != null) {
-                    z |= u(ey4Var.l());
-                }
-                if (ey4Var.h0.b.compareTo(eg6.d) >= 0) {
-                    pg6 pg6Var = ey4Var.h0;
-                    pg6Var.d("setCurrentState");
-                    pg6Var.f(eg6.c);
-                    z = true;
+    @Override
+    public final void a(oq6 oq6Var) {
+        float[] fArr = FragmentContextView.Z0;
+        this.a.k(oq6Var);
+    }
+
+    @Override
+    public final void e(or9 or9Var) {
+        float[] fArr = FragmentContextView.Z0;
+        FragmentContextView fragmentContextView = this.a;
+        or9 or9Var2 = fragmentContextView.X0;
+        float f = 1.0f - or9Var2.a.d.c.a;
+        fragmentContextView.d.setAlpha(f);
+        fragmentContextView.d.setScaleX(cn.V1(0.7f, 1.0f, f));
+        fragmentContextView.d.setScaleY(cn.V1(0.7f, 1.0f, f));
+        Iterator it = or9Var2.iterator();
+        while (it.hasNext()) {
+            ck6 ck6Var = (ck6) it.next();
+            float c = ck6Var.c();
+            Object obj = ck6Var.a;
+            float V1 = cn.V1(0.7f, 1.0f, c);
+            ry4 ry4Var = (ry4) obj;
+            gm5 gm5Var = ry4Var.b;
+            gm5 gm5Var2 = ry4Var.b;
+            gm5Var.setAlpha(ck6Var.c());
+            gm5Var2.setScaleX(V1);
+            gm5Var2.setScaleY(V1);
+        }
+    }
+
+    @Override
+    public final void h(int i) {
+        float[] fArr = FragmentContextView.Z0;
+        if (i >= 0) {
+            float[] fArr2 = FragmentContextView.Z0;
+            if (i < 6) {
+                MediaController x = MediaController.x();
+                FragmentContextView fragmentContextView = this.a;
+                float y = x.y(fragmentContextView.c0);
+                float f = fArr2[i];
+                MediaController.x().k0(fragmentContextView.c0, f);
+                if (y != f) {
+                    fragmentContextView.l(y, f, false);
                 }
             }
         }
-        return z;
     }
 
     @Override
-    public final void dump(java.lang.String r4, java.io.FileDescriptor r5, java.io.PrintWriter r6, java.lang.String[] r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hy4.dump(java.lang.String, java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[]):void");
-    }
-
-    @Override
-    public void onActivityResult(int i, int i2, Intent intent) {
-        this.N.L0();
-        super.onActivityResult(i, i2, intent);
-    }
-
-    @Override
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.O.e(dg6.ON_CREATE);
-        iz4 iz4Var = ((gy4) this.N.a).d;
-        iz4Var.H = false;
-        iz4Var.I = false;
-        iz4Var.O.g = false;
-        iz4Var.u(1);
-    }
-
-    @Override
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        iy4 iy4Var = (iy4) ((gy4) this.N.a).d.f.onCreateView(null, str, context, attributeSet);
-        if (iy4Var == null) {
-            return super.onCreateView(str, context, attributeSet);
+    public final void y(ef efVar, int i) {
+        FragmentContextView fragmentContextView = this.a;
+        float[] fArr = FragmentContextView.Z0;
+        e eVar = fragmentContextView.h;
+        if (eVar instanceof eq3) {
+            for (int i2 = 0; i2 < 4; i2++) {
+                Utilities.d.b(new gq6(pq6.f(i2), (byte) 5));
+            }
+            return;
         }
-        return iy4Var;
+        pq6.f(eVar.getCurrentAccount()).k(fragmentContextView.n.a());
     }
 
     @Override
-    public void onDestroy() {
-        super.onDestroy();
-        ((gy4) this.N.a).d.l();
-        this.O.e(dg6.ON_DESTROY);
-    }
-
-    @Override
-    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
-        if (super.onMenuItemSelected(i, menuItem)) {
-            return true;
-        }
-        if (i == 6) {
-            return ((gy4) this.N.a).d.j();
-        }
-        return false;
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        this.Q = false;
-        ((gy4) this.N.a).d.u(5);
-        this.O.e(dg6.ON_PAUSE);
-    }
-
-    @Override
-    public final void onPostResume() {
-        super.onPostResume();
-        this.O.e(dg6.ON_RESUME);
-        iz4 iz4Var = ((gy4) this.N.a).d;
-        iz4Var.H = false;
-        iz4Var.I = false;
-        iz4Var.O.g = false;
-        iz4Var.u(7);
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
-        this.N.L0();
-        super.onRequestPermissionsResult(i, strArr, iArr);
-    }
-
-    @Override
-    public void onResume() {
-        ei3 ei3Var = this.N;
-        ei3Var.L0();
-        super.onResume();
-        this.Q = true;
-        ((gy4) ei3Var.a).d.A(true);
-    }
-
-    @Override
-    public void onStart() {
-        ei3 ei3Var = this.N;
-        ei3Var.L0();
-        gy4 gy4Var = (gy4) ei3Var.a;
-        super.onStart();
-        this.R = false;
-        if (!this.P) {
-            this.P = true;
-            iz4 iz4Var = gy4Var.d;
-            iz4Var.H = false;
-            iz4Var.I = false;
-            iz4Var.O.g = false;
-            iz4Var.u(4);
-        }
-        gy4Var.d.A(true);
-        this.O.e(dg6.ON_START);
-        iz4 iz4Var2 = gy4Var.d;
-        iz4Var2.H = false;
-        iz4Var2.I = false;
-        iz4Var2.O.g = false;
-        iz4Var2.u(5);
-    }
-
-    @Override
-    public final void onStateNotSaved() {
-        this.N.L0();
-    }
-
-    @Override
-    public void onStop() {
-        super.onStop();
-        this.R = true;
-        do {
-        } while (u(s()));
-        iz4 iz4Var = ((gy4) this.N.a).d;
-        iz4Var.I = true;
-        iz4Var.O.g = true;
-        iz4Var.u(4);
-        this.O.e(dg6.ON_STOP);
-    }
-
-    public final iz4 s() {
-        return ((gy4) this.N.a).d;
-    }
-
-    @Override
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        iy4 iy4Var = (iy4) ((gy4) this.N.a).d.f.onCreateView(view, str, context, attributeSet);
-        return iy4Var == null ? super.onCreateView(view, str, context, attributeSet) : iy4Var;
+    public final void c() {
     }
 }

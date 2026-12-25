@@ -1,58 +1,85 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class pn8 extends ok9 {
-    public static final String c;
-    public final float b;
+import android.content.Context;
+import android.view.View;
+public final class pn8 extends j5b {
+    public int a0;
+    public boolean b0;
+    public final rn8 c0;
 
-    static {
-        String str = ayc.a;
-        c = "1";
+    public pn8(rn8 rn8Var, Context context) {
+        super(context, null);
+        this.c0 = rn8Var;
     }
 
-    public pn8(float f) {
-        boolean z;
-        if (f >= 0.0f && f <= 100.0f) {
-            z = true;
+    @Override
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pn8.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        pn8 pn8Var;
+        int i3;
+        float f;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = cn.M(20.0f);
+        int i4 = 0;
+        rn8 rn8Var = this.c0;
+        if (M >= 0) {
+            if (!cn.E) {
+                size2 -= rn8Var.S.getEmojiPadding();
+                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
+            }
         } else {
-            z = false;
+            this.b0 = true;
+            rn8Var.S.k();
+            this.b0 = false;
         }
-        alf.e("percent must be in the range of [0, 100]", z);
-        this.b = f;
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                e14 e14Var = rn8Var.S;
+                if (e14Var != null && e14Var.n(childAt)) {
+                    if (!cn.E && !cn.S1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                    } else if (cn.S1()) {
+                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        if (cn.S1()) {
+                            f = 200.0f;
+                        } else {
+                            f = 320.0f;
+                        }
+                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(f), this.getPaddingTop() + (size2 - cn.m)), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - cn.m), 1073741824));
+                    }
+                } else {
+                    pn8Var = this;
+                    i3 = i;
+                    pn8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = pn8Var;
+                    i = i3;
+                }
+            }
+            pn8Var = this;
+            i3 = i;
+            i4++;
+            this = pn8Var;
+            i = i3;
+        }
     }
 
     @Override
-    public final boolean b() {
-        if (this.b != -1.0f) {
-            return true;
+    public final void requestLayout() {
+        if (this.b0) {
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ok9.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pn8)) {
-            return false;
-        }
-        if (this.b != ((pn8) obj).b) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public pn8() {
-        this.b = -1.0f;
+        super.requestLayout();
     }
 }

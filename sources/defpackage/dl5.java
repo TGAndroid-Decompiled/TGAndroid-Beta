@@ -1,138 +1,83 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class dl5 extends k7f {
-    public final yl5 a;
+import android.graphics.Canvas;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.LaunchActivity;
+public final class dl5 extends un9 {
+    public final LongSparseIntArray i3;
+    public final ul5 j3;
 
-    public dl5(yl5 yl5Var) {
-        this.a = yl5Var;
+    public dl5(ul5 ul5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.j3 = ul5Var;
+        this.i3 = new LongSparseIntArray();
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return true;
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dl5.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.j3.L4) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
-        int i6;
-        int i7;
-        yl5 yl5Var = this.a;
-        tl5 tl5Var = yl5Var.H1;
-        int i8 = tl5Var.x;
-        if (i8 >= 0) {
-            if (i == yl5Var.V4) {
-                if (i2 != i8) {
-                    if (i2 != i8) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i8) {
-                return false;
+        super.onLayout(z, i, i2, i3, i4);
+        kl5 kl5Var = this.j3.P1;
+        HashSet hashSet = kl5Var.I;
+        ul5 ul5Var = kl5Var.L;
+        HashSet hashSet2 = kl5Var.H;
+        if (kl5Var.G == null) {
+            hashSet2.clear();
+            hashSet2.addAll(kl5Var.q);
+            hashSet.clear();
+            hashSet.addAll(kl5Var.p);
+            kl5Var.J = 0.0f;
+            kl5Var.K = Float.MAX_VALUE;
+            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+                return;
             }
-        }
-        int i9 = tl5Var.y;
-        if (i9 >= 0) {
-            if (i == yl5Var.i5) {
-                if (i2 != i9) {
-                    if (i2 != i9) {
-                        return false;
-                    }
+            dl5 dl5Var = ul5Var.I1;
+            int childCount = dl5Var.getChildCount();
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = dl5Var.getChildAt(i6);
+                vo9 J = dl5Var.J(childAt);
+                if (J != null && (i5 = J.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(J)) {
+                    kl5Var.J = Math.max(kl5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                    kl5Var.K = Math.min(kl5Var.K, Math.max(0.0f, childAt.getY()));
                 }
-                return true;
-            } else if (i2 == i9) {
-                return false;
             }
+            kl5Var.F = 0.0f;
+            dl5Var.invalidate();
         }
-        int i10 = tl5Var.H;
-        if (i10 >= 0) {
-            if (i == yl5Var.j5) {
-                if (i2 != i10) {
-                    if (i2 != i10) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i10) {
-                return false;
-            }
-        }
-        int i11 = tl5Var.O;
-        if (i11 >= 0) {
-            if (i == yl5Var.U4) {
-                if (i2 != i11) {
-                    if (i2 != i11) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i11) {
-                return false;
-            }
-        }
-        int i12 = tl5Var.N;
-        if (i12 >= 0) {
-            if (i == yl5Var.h5) {
-                if (i2 != i12) {
-                    if (i2 != i12) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i12) {
-                return false;
-            }
-        }
-        int i13 = tl5Var.M;
-        if (i13 < 0 || i13 != i2 || i != yl5Var.g5) {
-            int i14 = yl5Var.B2 - 1;
-            int i15 = tl5Var.J - 1;
-            if (i == i14) {
-                if (i2 != i15) {
-                    return false;
-                }
-            } else if (i2 != i15) {
-                if (i2 >= tl5Var.K && i2 < tl5Var.L && i >= (i7 = yl5Var.e5) && i < yl5Var.f5) {
-                    return ((gh2) yl5Var.x2.get(i - i7)).equals((gh2) yl5Var.i2.get(i2 - tl5Var.K));
-                }
-                if (i2 >= tl5Var.d && i2 < tl5Var.e && i >= (i6 = yl5Var.W4) && i < yl5Var.X4) {
-                    TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) yl5Var.w2.get(i - i6);
-                    if (fi7.F1(groupCallParticipant.peer) == fi7.F1(((TLRPC.GroupCallParticipant) yl5Var.S2.g.get(i2 - tl5Var.d)).peer)) {
-                        if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
-                            return false;
-                        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        boolean z;
+        if (getVisibility() != i) {
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof bm5) {
+                    bm5 bm5Var = (bm5) childAt;
+                    if (childAt.isAttachedToWindow() && i == 0) {
+                        z = true;
                     } else {
-                        return false;
+                        z = false;
                     }
-                } else if (i2 >= tl5Var.f && i2 < tl5Var.h && i >= (i5 = yl5Var.Y4) && i < yl5Var.Z4) {
-                    return ((Long) yl5Var.y2.get(i - i5)).equals((Long) yl5Var.S2.j.get(i2 - tl5Var.f));
-                } else {
-                    if (i2 >= tl5Var.n && i2 < tl5Var.r && i >= (i4 = yl5Var.a5) && i < yl5Var.b5) {
-                        return ((Long) yl5Var.z2.get(i - i4)).equals((Long) yl5Var.S2.m.get(i2 - tl5Var.n));
-                    }
-                    if (i2 >= tl5Var.s && i2 < tl5Var.w && i >= (i3 = yl5Var.c5) && i < yl5Var.d5) {
-                        return ((Long) yl5Var.A2.get(i - i3)).equals((Long) yl5Var.S2.l.get(i2 - tl5Var.s));
-                    }
-                    return false;
+                    this.j3.A0(bm5Var, z);
                 }
-            } else {
-                return false;
             }
         }
-        return true;
-    }
-
-    @Override
-    public final int c() {
-        return this.a.H1.J;
-    }
-
-    @Override
-    public final int d() {
-        return this.a.B2;
+        super.setVisibility(i);
     }
 }

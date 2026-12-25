@@ -1,20 +1,34 @@
 package defpackage;
-public interface ysa {
-    void a(rra rraVar, int i);
+public final class ysa {
+    public final yta a;
+    public final yta b;
 
-    void b(rra rraVar);
+    public ysa(yta ytaVar, yta ytaVar2) {
+        ytaVar.getClass();
+        ytaVar2.getClass();
+        this.a = ytaVar;
+        this.b = ytaVar2;
+    }
 
-    void d(rra rraVar, int i);
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
+            }
+        }
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
+        }
+        return 1.0d;
+    }
 
-    void e(rra rraVar);
-
-    void f(rra rraVar, boolean z);
-
-    void j(rra rraVar, int i);
-
-    void k(rra rraVar, int i);
-
-    void w(rra rraVar, String str);
-
-    void z(rra rraVar, String str);
+    public final java.lang.Object b(defpackage.w13 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ysa.b(w13):java.lang.Object");
+    }
 }

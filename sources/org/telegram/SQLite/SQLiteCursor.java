@@ -111,13 +111,13 @@ public class SQLiteCursor {
                     break;
                 }
                 try {
-                    if (g41.a) {
-                        tk4.b("sqlite busy, waiting...");
+                    if (e41.a) {
+                        rk4.b("sqlite busy, waiting...");
                     }
                     Thread.sleep(500L);
                     step = this.preparedStatement.step();
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                 }
                 if (step == 0) {
                     break;

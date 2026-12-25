@@ -1,3 +1,6 @@
 package defpackage;
-public final class rr4 extends p60 {
+
+import com.google.firebase.messaging.FirebaseMessaging;
+public final class rr4 {
+    public final FirebaseMessaging a;
 }

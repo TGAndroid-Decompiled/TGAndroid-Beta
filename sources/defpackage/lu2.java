@@ -1,8 +1,3 @@
 package defpackage;
-
-import android.animation.ObjectAnimator;
-public abstract class lu2 {
-    public static void a(ObjectAnimator objectAnimator, boolean z) {
-        objectAnimator.setAutoCancel(z);
-    }
+public interface lu2 extends ek3 {
 }

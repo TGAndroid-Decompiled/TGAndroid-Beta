@@ -1,101 +1,17 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-public final class de5 implements Runnable {
+public final class de5 implements zwc {
     public final byte a;
-    public final c b;
-    public final boolean[] c;
-    public final dyc d;
-    public final eh5 e;
+    public final Object b;
+    public final Object c;
 
-    public de5(c cVar, boolean[] zArr, dyc dycVar, eh5 eh5Var, byte b) {
+    public de5(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = cVar;
-        this.c = zArr;
-        this.d = dycVar;
-        this.e = eh5Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        eh5 eh5Var = this.e;
-        final dyc dycVar = this.d;
-        final boolean[] zArr = this.c;
-        c cVar = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine2 = cVar.b;
-                    if (walletEngine2 == null) {
-                        dycVar.a(null, "NULL_ENGINE");
-                        return;
-                    } else {
-                        walletEngine2.previewTonConnect(eh5Var, new dyc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                byte b2 = r1;
-                                dyc dycVar2 = dycVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b2) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            dycVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            dycVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine22 = cVar.b;
-                    if (walletEngine22 == null) {
-                        dycVar.a(null, "NULL_ENGINE");
-                        return;
-                    } else {
-                        walletEngine22.previewTonConnect(eh5Var, new dyc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                byte b2 = r1;
-                                dyc dycVar2 = dycVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b2) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            dycVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            dycVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                }
-                return;
-        }
+    public final void a(java.lang.Object r19, java.lang.Object r20, java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.de5.a(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object):void");
     }
 }

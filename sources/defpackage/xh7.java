@@ -1,33 +1,28 @@
 package defpackage;
-public final class xh7 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public int e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public float[] m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
 
-    public final void a(float f, int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = (byte) i;
-        this.b = (byte) i2;
-        this.c = (byte) i3;
-        this.d = (byte) i4;
-        this.e = i5;
-        this.i = i5;
-        this.f = f;
-        this.l = (byte) i6;
+import android.content.Context;
+import android.view.View;
+public final class xh7 extends g4d {
+    public final Context a;
+    public final si7 b;
+
+    public xh7(si7 si7Var, Context context) {
+        this.b = si7Var;
+        this.a = context;
+    }
+
+    @Override
+    public final View d(int i) {
+        return new mi7(this.b, this.a, i);
+    }
+
+    @Override
+    public final int e() {
+        return this.b.e.a.size();
+    }
+
+    @Override
+    public final int h(int i) {
+        return ((pi7) this.b.e.a.get(i)).a;
     }
 }

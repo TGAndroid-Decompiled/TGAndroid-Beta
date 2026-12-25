@@ -1,57 +1,24 @@
 package defpackage;
+public final class j04 extends jp {
+    public final byte e0;
+    public final r04 f0;
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
-public final class j04 implements View.OnFocusChangeListener {
-    public final byte a;
-    public final KeyEvent.Callback b;
-
-    public j04(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public j04(r04 r04Var, byte b) {
+        super(false, false, false);
+        this.e0 = b;
+        this.f0 = r04Var;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        r04 r04Var = this.f0;
         switch (b) {
             case 0:
-                k04 k04Var = (k04) callback;
-                k04Var.n = z;
-                if (k04Var.h) {
-                    k04Var.c();
-                    return;
-                }
-                return;
-            case 1:
-                v04 v04Var = (v04) callback;
-                v04Var.s = z;
-                if (v04Var.n) {
-                    v04Var.c();
-                }
-                v04Var.a(z);
-                return;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.h0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    return;
-                }
+                r04Var.invalidate();
                 return;
             default:
-                if (z) {
-                    cka ckaVar = (cka) callback;
-                    ckaVar.c2 = true;
-                    fi6 fi6Var = new fi6(ckaVar.getContext(), 2);
-                    fi6Var.a = 1;
-                    fi6Var.p = (a.getCurrentActionBarHeight() + cn.m) - cn.M(1.0f);
-                    ((di6) ckaVar.m1.getLayoutManager()).v0(fi6Var);
-                    return;
-                }
+                r04Var.invalidate();
                 return;
         }
     }

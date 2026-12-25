@@ -1,17 +1,23 @@
 package defpackage;
-public final class xne implements y68 {
-    public static final xne a = new Object();
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class xne extends c4 {
+    public static final Parcelable.Creator<xne> CREATOR = new yge((byte) 27);
+    public final int a;
+    public final f0f b;
+
+    public xne(int i, f0f f0fVar) {
+        this.a = i;
+        this.b = f0fVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.k(parcel, 3, this.b, i);
+        nlf.s(parcel, r);
     }
 }

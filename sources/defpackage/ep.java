@@ -27,26 +27,26 @@ public final class ep implements ValueAnimator.AnimatorUpdateListener {
             case 0:
                 jp jpVar = (jp) obj;
                 jpVar.getClass();
-                jpVar.u(or2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                jpVar.u(mr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
                 jpVar.invalidateSelf();
                 return;
             case 1:
                 int U0 = cn.U0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
-                yj9 yj9Var = ((mo5) obj).f;
-                yj9Var.setColorFilter(new PorterDuffColorFilter(U0, PorterDuff.Mode.SRC_IN));
-                l8c.G1(yj9Var.getDrawable(), U0 & 620756991, true);
+                yi9 yi9Var = ((io5) obj).f;
+                yi9Var.setColorFilter(new PorterDuffColorFilter(U0, PorterDuff.Mode.SRC_IN));
+                d7c.G1(yi9Var.getDrawable(), U0 & 620756991, true);
                 return;
             case 2:
-                zb6 zb6Var = (zb6) obj;
+                wb6 wb6Var = (wb6) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zb6Var.p1.a = or2.f(floatValue, i2, i);
-                zb6Var.G0.invalidate();
+                wb6Var.p1.a = mr2.f(floatValue, i2, i);
+                wb6Var.G0.invalidate();
                 return;
             case 3:
-                xd8 xd8Var = (xd8) obj;
+                xc8 xc8Var = (xc8) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xd8Var.g1.a = or2.f(floatValue2, i2, i);
-                xd8Var.x0.invalidate();
+                xc8Var.g1.a = mr2.f(floatValue2, i2, i);
+                xc8Var.x0.invalidate();
                 return;
             case 4:
                 ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
@@ -59,13 +59,13 @@ public final class ep implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 float animatedFraction = valueAnimator.getAnimatedFraction();
-                iob iobVar = (iob) ((jt8) obj).b;
-                iobVar.l1.setAlpha(animatedFraction);
-                iobVar.p1.setAlpha(animatedFraction);
+                jnb jnbVar = (jnb) ((js8) obj).b;
+                jnbVar.l1.setAlpha(animatedFraction);
+                jnbVar.p1.setAlpha(animatedFraction);
                 if (i2 != 0) {
                     int i4 = (int) ((1.0f - animatedFraction) * i2);
-                    iobVar.M0(i + i4);
-                    iobVar.l1.setTranslationY(i4);
+                    jnbVar.M0(i + i4);
+                    jnbVar.l1.setTranslationY(i4);
                     return;
                 }
                 return;

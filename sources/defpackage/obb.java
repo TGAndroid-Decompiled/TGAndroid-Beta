@@ -1,103 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class obb implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class obb extends AnimatorListenerAdapter {
     public final byte a;
-    public final meb b;
-    public final String c;
+    public final mj8 b;
+    public final ndb c;
 
-    public obb(meb mebVar, String str, byte b) {
-        this.a = b;
-        this.b = mebVar;
-        this.c = str;
+    public obb(ndb ndbVar, int i, mj8 mj8Var) {
+        this.c = ndbVar;
+        this.a = i;
+        this.b = mj8Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                meb mebVar = this.b;
-                String str = this.c;
-                Context context = mebVar.getContext();
-                m31.w(context, pq7.v1(mebVar.a).r4.V1.f + str, false);
-                return;
-            case 1:
-                meb mebVar2 = this.b;
-                String str2 = this.c;
-                Context context2 = mebVar2.getContext();
-                m31.w(context2, pq7.v1(mebVar2.a).r4.V1.f + str2, false);
-                return;
-            case 2:
-                meb mebVar3 = this.b;
-                String str3 = this.c;
-                Context context3 = mebVar3.getContext();
-                m31.w(context3, pq7.v1(mebVar3.a).r4.V1.f + str3, false);
-                return;
-            case 3:
-                meb mebVar4 = this.b;
-                String str4 = this.c;
-                Context context4 = mebVar4.getContext();
-                m31.w(context4, pq7.v1(mebVar4.a).r4.V1.f + str4, false);
-                return;
-            case 4:
-                meb mebVar5 = this.b;
-                String str5 = this.c;
-                long j = mebVar5.R1;
-                mebVar5.e2.setLoading(false);
-                if (!TextUtils.isEmpty(str5)) {
-                    mebVar5.dismiss();
-                    e R = LaunchActivity.R();
-                    if (R != null) {
-                        if (R instanceof yx1) {
-                            yx1 yx1Var = (yx1) R;
-                            if (yx1Var.a() == j) {
-                                d61.b0(yx1Var).I(2131624048, xo6.M0(2131744546, null), cn.W2(xo6.a0(null, null, 2131744544, km3.s(j)))).k(true);
-                                return;
-                            }
-                        }
-                        j38 f = j38.f(mebVar5.a);
-                        Long valueOf = Long.valueOf(j);
-                        Boolean bool = Boolean.FALSE;
-                        f.k(6, valueOf, bool);
-                        j38.f(mebVar5.a).k(5, Long.valueOf(j), bool);
-                        yx1 na = yx1.na(j);
-                        na.whenFullyVisible(new abb(mebVar5, na, (byte) 8));
-                        R.presentFragment(na);
-                        return;
-                    }
-                    return;
-                }
-                mebVar5.D2(0, true, null);
-                return;
-            case 5:
-                meb mebVar6 = this.b;
-                cn.g(this.c);
-                w51 k = mebVar6.j().k(false);
-                k.u = true;
-                k.j();
-                return;
-            case 6:
-                meb mebVar7 = this.b;
-                String str6 = this.c;
-                mebVar7.dismiss();
-                Context context5 = mebVar7.getContext();
-                m31.u(context5, "https://" + pq7.v1(mebVar7.a).S2 + "/" + str6);
-                return;
-            case 7:
-                meb mebVar8 = this.b;
-                String str7 = this.c;
-                Context context6 = mebVar8.getContext();
-                m31.w(context6, pq7.v1(mebVar8.a).r4.V1.f + str7, false);
-                return;
-            default:
-                meb mebVar9 = this.b;
-                String str8 = this.c;
-                Context context7 = mebVar9.getContext();
-                m31.w(context7, pq7.v1(mebVar9.a).r4.V1.f + str8, false);
-                return;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        int i3;
+        ndb ndbVar = this.c;
+        ndbVar.O1();
+        vbb vbbVar = ndbVar.a2;
+        int i4 = 8;
+        byte b = this.a;
+        if (b == 0) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        vbbVar.setVisibility(i);
+        vbb vbbVar2 = ndbVar.p2;
+        if (b == 1) {
+            i2 = 0;
+        } else {
+            i2 = 8;
+        }
+        vbbVar2.setVisibility(i2);
+        vbb vbbVar3 = ndbVar.y2;
+        if (b == 2) {
+            i3 = 0;
+        } else {
+            i3 = 8;
+        }
+        vbbVar3.setVisibility(i3);
+        vbb vbbVar4 = ndbVar.A2;
+        if (b == 3) {
+            i4 = 0;
+        }
+        vbbVar4.setVisibility(i4);
+        ndbVar.F2();
+        ndbVar.d3 = null;
+        mj8 mj8Var = this.b;
+        if (mj8Var != null) {
+            mj8Var.run();
         }
     }
 }

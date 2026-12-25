@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class dn extends r4d {
+public abstract class dn extends g3d {
 }

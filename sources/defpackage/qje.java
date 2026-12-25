@@ -1,78 +1,32 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
 import java.util.Arrays;
-import java.util.Collection;
-public abstract class qje extends AbstractCollection implements Serializable {
-    public static final Object[] a = new Object[0];
+public final class qje {
+    public final rwf a;
+    public final Boolean b;
+    public final r3g c;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public qje(x3e x3eVar) {
+        this.a = (rwf) x3eVar.b;
+        this.b = (Boolean) x3eVar.c;
+        this.c = (r3g) x3eVar.d;
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int c(Object[] objArr);
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int g();
-
-    public int h() {
-        return 0;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public abstract Object[] l();
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] l = l();
-            if (l == null) {
-                objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
-            } else {
-                return Arrays.copyOfRange(l, h(), g(), objArr.getClass());
-            }
-        } else if (length > size) {
-            objArr[size] = null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        c(objArr);
-        return objArr;
+        if (!(obj instanceof qje)) {
+            return false;
+        }
+        qje qjeVar = (qje) obj;
+        if (lif.a(this.a, qjeVar.a) && lif.a(this.b, qjeVar.b) && lif.a(null, null) && lif.a(this.c, qjeVar.c)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final Object[] toArray() {
-        return toArray(a);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

@@ -1,98 +1,195 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class nwc extends LinearLayout implements e8c {
-    public final h8c a;
-    public final ImageView b;
-    public final LinearLayout c;
-    public final TextView d;
-    public final TextView e;
-    public final ImageView f;
-    public boolean h;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.UsersSelectActivity;
+public final class nwc extends cn9 {
+    public final Context c;
+    public final wca f;
+    public Runnable h;
     public boolean n;
-    public int r;
+    public final int s;
+    public final UsersSelectActivity w;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public final ArrayList r = new ArrayList();
 
-    public nwc(Context context, h8c h8cVar) {
-        super(context);
-        setOrientation(0);
-        this.a = h8cVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        addView(imageView, mgf.t(40, 40, 19, 12, 0, 12, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, cn.M(10.0f), 0, cn.M(10.0f));
-        addView(linearLayout, mgf.q(0, -2, 1.0f, 23, 0, 0, 32, 0));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView l = dg9.l(linearLayout, textView, mgf.t(-1, -2, 7, 0, 0, 0, 0), context);
-        this.e = l;
-        l.setTextSize(1, 13.0f);
-        linearLayout.addView(l, mgf.s(-1, -2, 7, 0.0f, 4.33f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setScaleType(scaleType);
-        addView(imageView2, mgf.t(40, 40, 21, 12, 0, 12, 0));
+    public nwc(UsersSelectActivity usersSelectActivity, Context context) {
+        boolean z;
+        boolean z2;
+        this.w = usersSelectActivity;
+        this.c = context;
+        if (usersSelectActivity.J) {
+            this.s = 0;
+        } else {
+            byte b = usersSelectActivity.y;
+            if (b == 2) {
+                this.s = (!usersSelectActivity.M ? 1 : 0) + 5;
+            } else if (b == 0) {
+                if (usersSelectActivity.N) {
+                    this.s = 7;
+                } else {
+                    this.s = 5;
+                }
+            } else {
+                this.s = 0;
+            }
+        }
+        byte b2 = usersSelectActivity.y;
+        if (b2 == 2 && !usersSelectActivity.L) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (b2 != 2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        ArrayList arrayList = usersSelectActivity.getMessagesController().y;
+        int size = arrayList.size();
+        int i = 0;
+        boolean z3 = false;
+        while (i < size) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList.get(i);
+            if (!im3.B(dialog.id)) {
+                if (im3.D(dialog.id)) {
+                    TLRPC.User b22 = usersSelectActivity.getMessagesController().b2(Long.valueOf(dialog.id));
+                    if (b22 != null && ((usersSelectActivity.K || !lvc.D(b22)) && (!b22.bot || z))) {
+                        this.r.add(b22);
+                        if (lvc.D(b22)) {
+                            z3 = true;
+                        }
+                    }
+                } else {
+                    TLRPC.Chat O0 = usersSelectActivity.getMessagesController().O0(Long.valueOf(-dialog.id));
+                    if (z2 && O0 != null) {
+                        this.r.add(O0);
+                    }
+                }
+            }
+            i++;
+            z3 = z3;
+        }
+        if (!z3 && usersSelectActivity.K) {
+            this.r.add(0, usersSelectActivity.getMessagesController().b2(Long.valueOf(usersSelectActivity.getUserConfig().n)));
+        }
+        wca wcaVar = new wca(false);
+        this.f = wcaVar;
+        wcaVar.p = false;
+        wcaVar.a = new p0c(this, (byte) 19);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void A(vo9 vo9Var) {
+        View view = vo9Var.a;
+        if (view instanceof ip5) {
+            ((ip5) view).a.getImageReceiver().c();
+        }
     }
 
     @Override
-    public final void updateColors() {
-        int i;
-        int i2;
-        int i3;
-        if (this.n) {
-            i = l8c.k7;
-        } else if (this.h) {
-            i = l8c.h6;
-        } else {
-            i = l8c.A6;
+    public final boolean D(vo9 vo9Var) {
+        if (vo9Var.f == 1) {
+            return true;
         }
-        h8c h8cVar = this.a;
-        int u0 = l8c.u0(i, h8cVar);
-        int i4 = this.r;
-        ImageView imageView = this.f;
-        ImageView imageView2 = this.b;
-        if (u0 != i4 || imageView2.getColorFilter() == null || imageView.getColorFilter() == null) {
-            this.r = u0;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            imageView2.setColorFilter(new PorterDuffColorFilter(u0, mode));
-            imageView.setColorFilter(new PorterDuffColorFilter(u0, mode));
-        }
-        if (this.n) {
-            i2 = l8c.j7;
-        } else if (this.h) {
-            i2 = l8c.h6;
-        } else {
-            i2 = l8c.A6;
-        }
-        this.d.setTextColor(l8c.u0(i2, h8cVar));
-        if (this.n) {
-            i3 = l8c.j7;
-        } else if (this.h) {
-            i3 = l8c.h6;
-        } else {
-            i3 = l8c.s6;
-        }
-        this.e.setTextColor(l8c.u0(i3, h8cVar));
+        return false;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override
+    public final void G(un9 un9Var, float f, int[] iArr) {
+        iArr[0] = (int) (b() * f);
+        iArr[1] = 0;
+    }
+
+    public final void L(String str) {
+        boolean z;
+        boolean z2;
+        if (this.h != null) {
+            Utilities.g.a(this.h);
+            this.h = null;
+        }
+        UsersSelectActivity usersSelectActivity = this.w;
+        byte b = usersSelectActivity.y;
+        if (b == 2 && !usersSelectActivity.L) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (b != 2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (str == null) {
+            this.d.clear();
+            this.e.clear();
+            this.f.f(null, null);
+            this.f.g(null, true, false, false, false, 0L, false, 0, 0);
+            f();
+            return;
+        }
+        nv3 nv3Var = Utilities.g;
+        mwc mwcVar = new mwc(this, str, z2, z, (byte) 0);
+        this.h = mwcVar;
+        nv3Var.c(mwcVar, 300L);
+    }
+
+    @Override
+    public final int b() {
+        if (this.n) {
+            int size = this.d.size();
+            wca wcaVar = this.f;
+            return wcaVar.e.size() + wcaVar.d.size() + size;
+        }
+        UsersSelectActivity usersSelectActivity = this.w;
+        int i = 0;
+        if (!usersSelectActivity.J) {
+            byte b = usersSelectActivity.y;
+            if (b == 2) {
+                i = (!usersSelectActivity.M ? 1 : 0) + 3;
+            } else if (b == 0) {
+                i = usersSelectActivity.N ? 7 : 5;
+            }
+        }
+        return this.r.size() + i;
+    }
+
+    @Override
+    public final int d(int i) {
+        byte b;
+        if (!this.n) {
+            UsersSelectActivity usersSelectActivity = this.w;
+            if (!usersSelectActivity.J ? !((b = usersSelectActivity.y) != 2 ? b != 0 || (!usersSelectActivity.N ? !(i == 0 || i == 4) : !(i == 0 || i == 6)) : i != 0 && i != (!usersSelectActivity.M ? 1 : 0) + 4) : i == 0) {
+                return 2;
+            }
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(defpackage.vo9 r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nwc.t(vo9, int):void");
+    }
+
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        View ip5Var;
+        Context context = this.c;
+        if (i != 1) {
+            ip5Var = new rh5(context, null);
+        } else {
+            ip5Var = new ip5(context, 1, 0, true);
+        }
+        return new vo9(ip5Var);
     }
 }

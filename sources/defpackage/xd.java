@@ -8,7 +8,7 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public final class xd extends View implements e8c {
+public final class xd extends View implements w6c {
     public final ImageReceiver a;
     public final String b;
     public final String c;
@@ -20,10 +20,10 @@ public final class xd extends View implements e8c {
     public StaticLayout r;
     public float s;
     public float w;
-    public final h8c x;
+    public final z6c x;
 
-    public xd(android.content.Context r9, defpackage.a27 r10, java.lang.String r11, int r12, defpackage.h8c r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd.<init>(android.content.Context, a27, java.lang.String, int, h8c):void");
+    public xd(android.content.Context r9, defpackage.l17 r10, java.lang.String r11, int r12, defpackage.z6c r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd.<init>(android.content.Context, l17, java.lang.String, int, z6c):void");
     }
 
     @Override
@@ -116,13 +116,13 @@ public final class xd extends View implements e8c {
     public final void updateColors() {
         TextPaint textPaint = this.n;
         try {
-            int u0 = l8c.u0(l8c.y8, this.x);
+            int u0 = d7c.u0(d7c.y8, this.x);
             this.d.setColor(u0);
             textPaint.setColor(u0);
             textPaint.setAlpha(102);
             invalidate();
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 

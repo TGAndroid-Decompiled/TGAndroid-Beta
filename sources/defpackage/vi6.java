@@ -1,29 +1,29 @@
 package defpackage;
-public final class vi6 implements Runnable {
-    public final byte a;
-    public final cj6 b;
 
-    public vi6(cj6 cj6Var, byte b) {
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.EditText;
+public final class vi6 extends EditText {
+    public final byte a;
+
+    public vi6(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = cj6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cj6 cj6Var = this.b;
-        switch (b) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                m31.u(cj6Var.getParentActivity(), xo6.M0(2131745715, null));
-                return;
-            case 1:
-                cj6Var.r.d.requestFocus();
-                cn.I3(cj6Var.r.d);
-                return;
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
             default:
-                cj6Var.r.d.clearFocus();
-                cn.x1(cj6Var.r.d);
-                return;
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

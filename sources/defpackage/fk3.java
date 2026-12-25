@@ -1,4 +1,3 @@
 package defpackage;
-public interface fk3 {
-    void k(ne9 ne9Var);
+public final class fk3 extends b2 implements ek3 {
 }

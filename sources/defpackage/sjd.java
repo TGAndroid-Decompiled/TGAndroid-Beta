@@ -1,9 +1,13 @@
 package defpackage;
+public final class sjd extends tjd {
+    public final vv d;
 
-import android.graphics.Bitmap;
-import java.io.File;
-public interface sjd {
-    void a();
+    public sjd(vv vvVar) {
+        this.d = vvVar;
+    }
 
-    void b(File file, Bitmap bitmap, boolean z);
+    public final void a() {
+        invalidateSelf();
+        this.d.S.setContentDescription(uo6.M0(2131750505, null));
+    }
 }

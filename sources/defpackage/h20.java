@@ -4,22 +4,22 @@ import android.util.SparseArray;
 import j$.util.Objects;
 import java.util.List;
 public final class h20 {
-    public static final zq9 e;
+    public static final zp9 e;
     public static final h20 f;
-    public static final zq9 g;
-    public static final f16 h;
+    public static final zp9 g;
+    public static final b16 h;
     public final SparseArray a = new SparseArray();
     public final int b;
-    public final b16 c;
-    public final b16 d;
+    public final x06 c;
+    public final x06 d;
 
     static {
-        zq9 u = b16.u(12);
+        zp9 u = x06.u(12);
         e = u;
-        f = new h20(b16.u(g20.d), u, zq9.e);
+        f = new h20(x06.u(g20.d), u, zp9.e);
         Object[] objArr = {2, 5, 6};
-        ljf.a(3, objArr);
-        g = b16.o(3, objArr);
+        fif.a(3, objArr);
+        g = x06.o(3, objArr);
         lr lrVar = new lr(4);
         lrVar.x(5, 6);
         lrVar.x(17, 6);
@@ -32,9 +32,9 @@ public final class h20 {
         h = lrVar.e(true);
     }
 
-    public h20(zq9 zq9Var, b16 b16Var, List list) {
-        for (int i = 0; i < zq9Var.d; i++) {
-            g20 g20Var = (g20) zq9Var.get(i);
+    public h20(zp9 zp9Var, x06 x06Var, List list) {
+        for (int i = 0; i < zp9Var.d; i++) {
+            g20 g20Var = (g20) zp9Var.get(i);
             this.a.put(g20Var.a, g20Var);
         }
         int i2 = 0;
@@ -42,12 +42,12 @@ public final class h20 {
             i2 = Math.max(i2, ((g20) this.a.valueAt(i3)).b);
         }
         this.b = i2;
-        this.c = b16.q(b16Var);
-        this.d = b16.q(list);
+        this.c = x06.q(x06Var);
+        this.d = x06.q(list);
     }
 
-    public static zq9 a(int[] iArr, int i) {
-        z06 p = b16.p();
+    public static zp9 a(int[] iArr, int i) {
+        v06 p = x06.p();
         if (iArr == null) {
             iArr = new int[0];
         }
@@ -61,15 +61,15 @@ public final class h20 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.h20.b(android.content.Context, android.content.Intent, e20, android.media.AudioDeviceInfo, java.util.List):h20");
     }
 
-    public final android.util.Pair c(defpackage.e20 r14, defpackage.ix4 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h20.c(e20, ix4):android.util.Pair");
+    public final android.util.Pair c(defpackage.e20 r14, defpackage.gx4 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h20.c(e20, gx4):android.util.Pair");
     }
 
     public final boolean equals(Object obj) {
         if (this != obj) {
             if (obj instanceof h20) {
                 h20 h20Var = (h20) obj;
-                if (ayc.n(this.a, h20Var.a) && this.b == h20Var.b && Objects.equals(this.c, h20Var.c) && Objects.equals(this.d, h20Var.d)) {
+                if (swc.n(this.a, h20Var.a) && this.b == h20Var.b && Objects.equals(this.c, h20Var.c) && Objects.equals(this.d, h20Var.d)) {
                     return true;
                 }
                 return false;
@@ -80,7 +80,7 @@ public final class h20 {
     }
 
     public final int hashCode() {
-        int o = ayc.o(this.a);
+        int o = swc.o(this.a);
         int hashCode = Objects.hashCode(this.c);
         return Objects.hashCode(this.d) + ((hashCode + ((o + (this.b * 31)) * 31)) * 31);
     }

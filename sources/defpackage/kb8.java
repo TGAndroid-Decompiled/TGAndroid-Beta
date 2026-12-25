@@ -1,24 +1,6 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
+import java.util.ArrayList;
 public final class kb8 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public at1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
-
-    public final void a(android.graphics.Canvas r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kb8.a(android.graphics.Canvas, int):void");
-    }
+    public ArrayList a;
 }

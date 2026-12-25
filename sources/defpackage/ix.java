@@ -9,18 +9,18 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class ix extends View implements l6c, dy {
-    public final iv5 a;
+public final class ix extends View implements e5c, dy {
+    public final ev5 a;
     public final dz b;
     public ay c;
     public final int d;
     public int e;
     public TL_iv.pageBlockRelatedArticles f;
 
-    public ix(Activity activity, iv5 iv5Var, dz dzVar) {
+    public ix(Activity activity, ev5 ev5Var, dz dzVar) {
         super(activity);
         this.d = cn.M(18.0f);
-        this.a = iv5Var;
+        this.a = ev5Var;
         this.b = dzVar;
     }
 
@@ -39,7 +39,7 @@ public final class ix extends View implements l6c, dy {
             return -1;
         }
         int i = ayVar.s;
-        return j19.i(this.a, 18.0f, ayVar.m() + i);
+        return k09.i(this.a, 18.0f, ayVar.m() + i);
     }
 
     @Override
@@ -49,7 +49,7 @@ public final class ix extends View implements l6c, dy {
             return -1;
         }
         int i = ayVar.s;
-        return j19.D(this.a, 18.0f, ayVar.n() + i);
+        return k09.D(this.a, 18.0f, ayVar.n() + i);
     }
 
     @Override
@@ -59,11 +59,11 @@ public final class ix extends View implements l6c, dy {
             return -1;
         }
         int i = ayVar.s;
-        return j19.D(this.a, 18.0f, ayVar.o() + i);
+        return k09.D(this.a, 18.0f, ayVar.o() + i);
     }
 
     public int getMinWidth() {
-        return j19.a(this);
+        return k09.a(this);
     }
 
     @Override

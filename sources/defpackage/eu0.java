@@ -1,29 +1,49 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-public final class eu0 extends gtc {
-    public static final int b = 0;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class eu0 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
 
-    static {
-        gtc.h(new gtc());
-    }
-
-    @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        fu0 fu0Var = (fu0) view;
-        zpc zpcVar = (zpc) htcVar.H;
-        fu0Var.a.setText(zpcVar.b);
-        fu0Var.b.setText(zpcVar.c);
-        if (fu0Var.c != z) {
-            fu0Var.invalidate();
+    public eu0(Context context) {
+        super(context);
+        int i;
+        setPadding(cn.M(22.0f), 0, cn.M(22.0f), 0);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        f8c.X(textView, d7c.d5, null);
+        if (uo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        fu0Var.c = z;
-        fu0Var.setWillNotDraw(!z);
+        textView.setGravity(i);
+        addView(textView, eff.t(-1, -2, 51, 0, 7, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 13.0f);
+        f8c.X(textView2, d7c.k5, null);
+        textView2.setGravity(uo6.a0 ? 5 : 3);
+        addView(textView2, eff.t(-1, -2, 51, 0, 4, 0, 0));
     }
 
     @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new fu0(context);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), d7c.h0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), 1073741824));
     }
 }

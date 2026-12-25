@@ -1,23 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
-public final class ja7 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final ib7 a;
-    public fa7 b;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ja7 implements Parcelable {
+    public static final Parcelable.Creator<ja7> CREATOR = new ha7((byte) 0);
+    public final l57 a;
+    public final long b;
+    public MediaSession.QueueItem c;
 
-    public ja7(Context context, String str, ex8 ex8Var, zq9 zq9Var, zq9 zq9Var2, zq9 zq9Var3, q6g q6gVar, Bundle bundle, Bundle bundle2, tm0 tm0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (!hashMap.containsKey(str)) {
-                hashMap.put(str, this);
-            } else {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
+    public ja7(l57 l57Var, long j) {
+        if (j != -1) {
+            this.a = l57Var;
+            this.b = j;
+            this.c = null;
+            return;
         }
-        this.a = new ib7(this, context, str, ex8Var, zq9Var, zq9Var2, zq9Var3, q6gVar, bundle, bundle2, tm0Var);
+        to6.k("Id cannot be QueueItem.UNKNOWN_ID");
+        throw null;
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
+        sb.append(this.a);
+        sb.append(", Id=");
+        return jz6.q(sb, this.b, " }");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        this.a.writeToParcel(parcel, i);
+        parcel.writeLong(this.b);
+    }
+
+    public ja7(Parcel parcel) {
+        this.a = l57.CREATOR.createFromParcel(parcel);
+        this.b = parcel.readLong();
     }
 }

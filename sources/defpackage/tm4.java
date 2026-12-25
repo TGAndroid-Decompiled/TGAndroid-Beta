@@ -1,43 +1,56 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
-import android.widget.PopupWindow;
-public final class tm4 implements PopupWindow.OnDismissListener {
-    public final byte a;
-    public final FrameLayout b;
-    public final View c;
-    public final ViewTreeObserver.OnPreDrawListener d;
-    public final ViewGroup e;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public abstract class tm4 extends FrameLayout {
+    public float[] H;
+    public FrameLayout a;
+    public q4b b;
+    public q4b c;
+    public ImageView d;
+    public sm4 e;
+    public ac f;
+    public ac h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public o8 y;
 
-    public tm4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
-        this.a = b;
-        this.e = viewGroup;
-        this.c = view;
-        this.b = frameLayout;
-        this.d = onPreDrawListener;
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        FrameLayout frameLayout3 = frameLayout;
+        while (frameLayout3 != frameLayout2) {
+            float y = frameLayout3.getY() + f;
+            f2 += frameLayout3.getX();
+            if (frameLayout3 instanceof ScrollView) {
+                y -= frameLayout3.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout3.getParent() instanceof View)) {
+                break;
+            }
+            ?? r3 = (View) frameLayout3.getParent();
+            boolean z = r3 instanceof ViewGroup;
+            frameLayout3 = r3;
+            if (!z) {
+                return;
+            }
+        }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
     @Override
-    public final void onDismiss() {
-        byte b = this.a;
-        View view = this.c;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                ((bn4) viewGroup).y = null;
-                eb1 eb1Var = (eb1) view;
-                eb1Var.animate().cancel();
-                eb1Var.animate().alpha(0.0f).setDuration(150L).setListener(new zi2(this, (byte) 29));
-                return;
-            default:
-                ((pi6) viewGroup).s = null;
-                eb1 eb1Var2 = (eb1) view;
-                eb1Var2.animate().cancel();
-                eb1Var2.animate().alpha(0.0f).setDuration(150L).setListener(new so4(this, (byte) 21));
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(127.0f), 1073741824));
     }
 }

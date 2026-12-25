@@ -1,7 +1,7 @@
 package defpackage;
-public final class s10 extends nna {
+public final class s10 extends nma {
     @Override
-    public final d61 V0() {
-        return new d61(this.c, this.K0);
+    public final b61 V0() {
+        return new b61(this.c, this.K0);
     }
 }

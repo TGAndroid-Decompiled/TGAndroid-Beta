@@ -22,16 +22,16 @@ public final class mo implements Comparator {
             case 0:
                 return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
             case 1:
-                spanStart = spanned.getSpanStart((zo2) obj2);
-                spanStart2 = spanned.getSpanStart((zo2) obj);
+                spanStart = spanned.getSpanStart((xo2) obj2);
+                spanStart2 = spanned.getSpanStart((xo2) obj);
                 break;
             case 2:
-                spanStart = spanned.getSpanStart((r6c) obj2);
-                spanStart2 = spanned.getSpanStart((r6c) obj);
+                spanStart = spanned.getSpanStart((k5c) obj2);
+                spanStart2 = spanned.getSpanStart((k5c) obj);
                 break;
             default:
-                spanStart = spanned.getSpanStart((s1a) obj2);
-                spanStart2 = spanned.getSpanStart((s1a) obj);
+                spanStart = spanned.getSpanStart((r0a) obj2);
+                spanStart2 = spanned.getSpanStart((r0a) obj);
                 break;
         }
         return spanStart - spanStart2;

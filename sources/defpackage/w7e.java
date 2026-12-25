@@ -1,17 +1,8 @@
 package defpackage;
-public final class w7e implements y68 {
-    public static final w7e a = new Object();
+public abstract class w7e {
+    public static final int a = 0;
 
     static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        w7e.class.getClassLoader();
     }
 }

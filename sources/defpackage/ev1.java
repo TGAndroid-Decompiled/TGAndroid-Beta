@@ -1,39 +1,37 @@
 package defpackage;
+public final class ev1 implements Runnable {
+    public final byte a;
+    public final fv1 b;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class ev1 implements am9 {
-    public final yx1 a;
-
-    public ev1(yx1 yx1Var) {
-        this.a = yx1Var;
+    public ev1(fv1 fv1Var, byte b) {
+        this.a = b;
+        this.b = fv1Var;
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void y(android.view.View r23, defpackage.pm9 r24, boolean r25, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ev1.y(android.view.View, pm9, boolean, boolean):void");
-    }
-
-    @Override
-    public final boolean z() {
-        return true;
-    }
-
-    @Override
-    public final void M() {
-    }
-
-    @Override
-    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public final void run() {
+        byte b = this.a;
+        fv1 fv1Var = this.b;
+        switch (b) {
+            case 0:
+                ju1 ju1Var = fv1Var.L.e0;
+                if (ju1Var != null) {
+                    ju1Var.X0 = false;
+                    o12 o12Var = ju1Var.Y0;
+                    if (o12Var != null) {
+                        o12Var.s(false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ju1 ju1Var2 = fv1Var.L.e0;
+                if (ju1Var2 != null) {
+                    ju1Var2.u1();
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,101 +1,53 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class el5 implements am9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final yl5 c;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+public final class el5 extends lo9 {
+    public final ul5 a;
 
-    public el5(yl5 yl5Var) {
-        this.c = yl5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public el5(ul5 ul5Var) {
+        this.a = ul5Var;
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        Paint paint = this.b;
-        if (i2 > 0) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
-        }
-        if (Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
-            yl5 yl5Var = this.c;
-            if (yl5Var.F4 != null) {
-                canvas.save();
-                if (i2 > 0) {
-                    this.a.rewind();
-                    this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                    this.a.close();
-                    canvas.clipPath(this.a);
-                } else {
-                    canvas.clipRect(rectF);
+    public final void a(RecyclerView recyclerView, int i) {
+        en9 en9Var;
+        ul5 ul5Var = this.a;
+        dl5 dl5Var = ul5Var.I1;
+        if (i == 0) {
+            int M = cn.M(74.0f);
+            dl5Var.getChildAt(0);
+            if ((ul5Var.r2 - M) + ul5Var.u0 < a.getCurrentActionBarHeight() && dl5Var.canScrollVertically(1) && (en9Var = (en9) dl5Var.N(0)) != null) {
+                View view = en9Var.a;
+                if (view.getTop() > 0) {
+                    dl5Var.C0(0, view.getTop(), null);
+                    return;
                 }
-                canvas.translate(-yl5Var.C1.getX(), -yl5Var.C1.getY());
-                float f4 = yl5Var.G4;
-                canvas.scale(f4, f4);
-                canvas.drawRenderNode(yl5Var.F4);
-                canvas.restore();
+                return;
             }
+            return;
+        }
+        ts5 ts5Var = ul5Var.e2;
+        if (ts5Var != null) {
+            ts5Var.a();
+        }
+        ts5 ts5Var2 = ul5Var.f2;
+        if (ts5Var2 != null) {
+            ts5Var2.a();
         }
     }
 
     @Override
-    public final boolean Q() {
-        return true;
-    }
-
-    @Override
-    public final void y(View view, pm9 pm9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = pm9Var.f;
-        if (str == null) {
-            str = "👍";
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        dh2 dh2Var;
+        ul5 ul5Var = this.a;
+        if (ul5Var.I1.getChildCount() > 0 && (dh2Var = ul5Var.S2) != null) {
+            if (!dh2Var.u && !dh2Var.t && ul5Var.Q1.M0() > ul5Var.H1.J - 5) {
+                ul5Var.S2.l(false);
+            }
+            ul5Var.B1();
+            ul5Var.b.invalidate();
         }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = pm9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        yl5 yl5Var = this.c;
-        yl5Var.p1(tL_textWithEntities);
-        dk5 dk5Var = yl5Var.z1;
-        if (dk5Var.o()) {
-            dk5Var.k();
-        } else {
-            dk5Var.l();
-        }
-        ga3 reactionsWindow = yl5Var.C1.getReactionsWindow();
-        if (reactionsWindow != null && !reactionsWindow.r) {
-            yl5Var.C1.getReactionsWindow().e();
-            yl5Var.C1.k();
-        }
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void M() {
     }
 }

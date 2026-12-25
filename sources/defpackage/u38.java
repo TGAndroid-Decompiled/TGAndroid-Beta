@@ -1,10 +1,8 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public final class u38 {
-    public PendingIntent a;
-    public IconCompat b;
-    public int c;
-    public int d;
+import android.app.Notification;
+public abstract class u38 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAllowGeneratedReplies(z);
+    }
 }

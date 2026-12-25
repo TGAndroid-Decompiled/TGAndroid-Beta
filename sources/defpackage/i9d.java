@@ -1,28 +1,20 @@
 package defpackage;
-
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class i9d implements Runnable {
-    public final byte a;
-    public final AudioManager b;
-
-    public i9d(AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = audioManager;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
-                return;
-            default:
-                VoipAudioManager.a(audioManager);
-                return;
-        }
-    }
+public final class i9d {
+    public String a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public int p;
+    public boolean q;
 }

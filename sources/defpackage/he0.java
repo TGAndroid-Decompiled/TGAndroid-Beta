@@ -26,8 +26,8 @@ public abstract class he0 extends FrameLayout {
     public long a;
     public TLRPC.Document b;
     public final ge0 c;
-    public final jd5 d;
-    public final jd5 e;
+    public final gd5 d;
+    public final gd5 e;
     public float f;
     public de0 h;
     public boolean n;
@@ -40,11 +40,11 @@ public abstract class he0 extends FrameLayout {
     public he0(ie0 ie0Var, Activity activity) {
         super(activity);
         this.S = ie0Var;
-        this.d = new jd5();
-        this.e = new jd5();
+        this.d = new gd5();
+        this.e = new gd5();
         this.f = 1.0f;
         this.r = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
-        this.s = new io(200L, this, m93.g);
+        this.s = new io(200L, this, k93.g);
         this.x = -1.0f;
         this.L = Float.NaN;
         ge0 ge0Var = new ge0((byte) 0, activity, this);
@@ -52,7 +52,7 @@ public abstract class he0 extends FrameLayout {
         ge0Var.getImageReceiver().M(1);
         ge0Var.getImageReceiver().V0 = true;
         setClipChildren(false);
-        addView(ge0Var, mgf.e(70, 70, 17));
+        addView(ge0Var, eff.e(70, 70, 17));
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {
@@ -76,7 +76,7 @@ public abstract class he0 extends FrameLayout {
         }
         this.h = de0Var;
         this.n = z;
-        j38.e().k(j38.A4, new Object[0]);
+        v28.e().k(v28.A4, new Object[0]);
         invalidate();
     }
 
@@ -120,13 +120,13 @@ public abstract class he0 extends FrameLayout {
             int i3 = de0Var.d;
             int i4 = de0Var.e;
             int i5 = de0Var.f;
-            jd5 jd5Var = this.d;
-            jd5Var.d(i2, i3, i4, i5);
-            Paint paint = jd5Var.c;
+            gd5 gd5Var = this.d;
+            gd5Var.d(i2, i3, i4, i5);
+            Paint paint = gd5Var.c;
             float f4 = this.H;
             float f5 = this.y;
             float f6 = this.I;
-            jd5Var.b(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            gd5Var.b(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
             if (this.f != 1.0f) {
                 float f7 = this.H;
                 float f8 = this.y;
@@ -135,9 +135,9 @@ public abstract class he0 extends FrameLayout {
                 float f11 = f10 - f8;
                 float f12 = f7 + f8;
                 float f13 = f10 + f8;
-                jd5 jd5Var2 = this.e;
-                jd5Var2.b(f9, f11, f12, f13);
-                Paint paint2 = jd5Var2.c;
+                gd5 gd5Var2 = this.e;
+                gd5Var2.b(f9, f11, f12, f13);
+                Paint paint2 = gd5Var2.c;
                 paint2.setAlpha(255);
                 he0Var = this;
                 he0Var.a(canvas, this.H, this.I, f2, this.y, paint2);
@@ -244,7 +244,7 @@ public abstract class he0 extends FrameLayout {
             }
             ge0Var.a.v0(false);
         }
-        j38.e().k(j38.A4, new Object[0]);
+        v28.e().k(v28.A4, new Object[0]);
         invalidate();
     }
 }

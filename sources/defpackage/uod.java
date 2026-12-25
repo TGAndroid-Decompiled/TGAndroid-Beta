@@ -1,104 +1,87 @@
 package defpackage;
 
+import android.graphics.Rect;
 import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-import java.io.IOException;
-public final class uod implements Continuation {
-    public static void b() {
-        throw new UnsupportedOperationException();
+import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+public final class uod extends yod {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public x26 d;
+
+    public uod() {
+        this.c = k();
     }
 
-    public static void c(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
-    }
-
-    public static void d(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void e(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void f(int i, Object obj) {
-        String obj2 = obj.toString();
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
-    }
-
-    public static void g(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static void h(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void i(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static void j(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static void k(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static void l() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static void m(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
-    }
-
-    public static void n(String str) {
-        throw new IOException(str);
-    }
-
-    public static void o(String str) {
-        throw new zzsx(str);
+    private static WindowInsets k() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
+        }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
     }
 
     @Override
-    public final Object then(Task task) {
-        int i;
-        Task forException;
-        String message;
-        task.getClass();
-        tl4 tl4Var = tl4.e;
-        boolean isSuccessful = task.isSuccessful();
-        hk0 hk0Var = btd.b;
-        if (isSuccessful) {
-            hk0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(tl4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
+    public ipd b() {
+        a();
+        ipd h2 = ipd.h(null, this.c);
+        x26[] x26VarArr = this.b;
+        fpd fpdVar = h2.a;
+        fpdVar.q(x26VarArr);
+        fpdVar.s(this.d);
+        return h2;
+    }
+
+    @Override
+    public void f(x26 x26Var) {
+        this.d = x26Var;
+    }
+
+    @Override
+    public void h(x26 x26Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(x26Var.a, x26Var.b, x26Var.c, x26Var.d);
         }
-        Log.e(hk0Var.b, hk0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception != null && (message = exception.getMessage()) != null && dxb.f(0, 2, message, "test_number_token is invalid") >= 0) {
-            hk0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new dr4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        } else {
-            if (exception instanceof cq) {
-                i = ((cq) exception).getStatus().a;
-            } else {
-                i = 55501;
-            }
-            forException = Tasks.forException(new dr4(i, "Failed to fetch the Verification Support Info"));
-        }
-        forException.getClass();
-        return forException;
+    }
+
+    public uod(ipd ipdVar) {
+        super(ipdVar);
+        this.c = ipdVar.g();
     }
 }

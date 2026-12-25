@@ -1,16 +1,20 @@
 package defpackage;
-public final class nn6 {
-    public final jx8 a;
-    public final wcc b;
-    public final fd7 c;
-    public final long d;
-    public final float e;
 
-    public nn6(jx8 jx8Var, wcc wccVar, fd7 fd7Var, long j, float f, boolean z, long j2) {
-        this.a = jx8Var;
-        this.b = wccVar;
-        this.c = fd7Var;
-        this.d = j;
-        this.e = f;
+import android.net.Uri;
+import java.util.Map;
+public final class nn6 {
+    public long a;
+    public qc3 b;
+    public long c;
+    public Uri d;
+    public Map e = eq9.h;
+    public long f;
+    public long g;
+
+    public nn6(long j, qc3 qc3Var, long j2) {
+        this.a = j;
+        this.b = qc3Var;
+        this.d = qc3Var.a;
+        this.c = j2;
     }
 }

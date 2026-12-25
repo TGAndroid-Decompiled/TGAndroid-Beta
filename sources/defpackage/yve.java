@@ -1,79 +1,17 @@
 package defpackage;
+public final class yve implements k68 {
+    public static final yve a = new Object();
 
-import java.util.ListIterator;
-public final class yve extends fvc implements ListIterator {
-    public final int b;
-    public int c;
-    public final kwe d;
-
-    public yve(kwe kweVar, int i) {
-        super((byte) 12);
-        int size = kweVar.size();
-        xuf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = kweVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ff5.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ff5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        throw new ClassCastException();
     }
 }

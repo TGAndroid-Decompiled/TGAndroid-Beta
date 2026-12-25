@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class hu extends to9 {
+public final class hu extends tn9 {
     public final Context c;
     public final iu d;
 
@@ -16,8 +16,8 @@ public final class hu extends to9 {
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        if (vp9Var.f == 0) {
+    public final boolean D(vo9 vo9Var) {
+        if (vo9Var.f == 0) {
             return true;
         }
         return false;
@@ -44,11 +44,11 @@ public final class hu extends to9 {
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
+    public final void t(vo9 vo9Var, int i) {
         int i2;
         boolean z;
         int i3;
-        View view = vp9Var.a;
+        View view = vo9Var.a;
         iu iuVar = this.d;
         ArrayList arrayList = iuVar.h;
         if (d(i) == 0) {
@@ -62,62 +62,62 @@ public final class hu extends to9 {
                 z = false;
             }
             fuVar.b(stickerSetCovered, z);
-            md9 md9Var = fuVar.f;
+            mc9 mc9Var = fuVar.f;
             i3 = ((e) iuVar).currentAccount;
-            boolean E0 = x57.e0(i3).E0(stickerSetCovered.set.id, true);
+            boolean E0 = i57.e0(i3).E0(stickerSetCovered.set.id, true);
             fuVar.a(E0, false, false);
-            mv6 mv6Var = iuVar.a;
+            jv6 jv6Var = iuVar.a;
             if (E0) {
-                mv6Var.l(stickerSetCovered.set.id);
-                if (md9Var != null) {
-                    md9Var.a(false, false);
+                jv6Var.l(stickerSetCovered.set.id);
+                if (mc9Var != null) {
+                    mc9Var.a(false, false);
                 }
             } else {
-                if (mv6Var.h(stickerSetCovered.set.id) < 0) {
+                if (jv6Var.h(stickerSetCovered.set.id) < 0) {
                     z2 = false;
                 }
-                if (md9Var != null) {
-                    md9Var.a(z2, false);
+                if (mc9Var != null) {
+                    mc9Var.a(z2, false);
                 }
             }
             fuVar.setOnCheckedChangeListener(new n(this, stickerSetCovered, (byte) 13));
         } else if (d(i) == 2) {
-            s5c s5cVar = (s5c) view;
+            m4c m4cVar = (m4c) view;
             if (i == iuVar.x) {
-                s5cVar.setTopPadding(17);
-                s5cVar.setBottomPadding(10);
+                m4cVar.setTopPadding(17);
+                m4cVar.setBottomPadding(10);
                 if (iuVar.L == 5) {
                     i2 = 2131754088;
                 } else {
                     i2 = 2131754077;
                 }
-                s5cVar.setText(xo6.M0(i2, null));
+                m4cVar.setText(uo6.M0(i2, null));
                 return;
             }
-            s5cVar.setTopPadding(10);
-            s5cVar.setBottomPadding(17);
-            s5cVar.setText(null);
+            m4cVar.setTopPadding(10);
+            m4cVar.setBottomPadding(17);
+            m4cVar.setText(null);
         }
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
+    public final vo9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         View view = null;
         if (i != 0) {
             if (i != 1) {
                 if (i == 2) {
-                    view = new s5c(context);
+                    view = new m4c(context);
                 }
             } else {
-                view = new co6(context);
+                view = new zn6(context);
             }
         } else {
             fu fuVar = new fu(context, true);
-            n9c.h(l8c.X5, null, fuVar);
+            f8c.h(d7c.X5, null, fuVar);
             view = fuVar;
         }
-        view.setLayoutParams(new hp9(-1, -2));
-        return new vp9(view);
+        view.setLayoutParams(new ho9(-1, -2));
+        return new vo9(view);
     }
 }

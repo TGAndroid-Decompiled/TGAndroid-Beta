@@ -1,73 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class p32 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final z32 c;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class p32 extends ws8 {
+    public final l17 a;
+    public final y42 b;
 
-    public p32(z32 z32Var, boolean z, byte b) {
-        this.a = b;
-        this.c = z32Var;
-        this.b = z;
+    public p32(y42 y42Var, l17 l17Var) {
+        this.b = y42Var;
+        this.a = l17Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int M;
-        byte b = this.a;
-        boolean z = this.b;
-        z32 z32Var = this.c;
-        switch (b) {
-            case 0:
-                a52 a52Var = z32Var.e;
-                if (!z) {
-                    a52Var.L2.setVisibility(8);
-                    M = 0;
-                } else {
-                    a52Var.E2.setVisibility(8);
-                    M = cn.M(36.0f);
-                }
-                for (int i = 0; i < a52Var.J1.size(); i++) {
-                    ((u52) a52Var.J1.valueAt(i)).setMeasureOffsetY(M);
-                }
-                if (z32Var.a == animator) {
-                    z32Var.a = null;
-                    return;
-                }
-                return;
-            default:
-                a52 a52Var2 = z32Var.e;
-                a52Var2.I2 = z;
-                if (!z) {
-                    a52Var2.J2.setVisibility(8);
-                    return;
-                }
-                return;
+    public final void L(int i, bzc bzcVar, final boolean z, final int i2, int i3, final boolean z2) {
+        y42 y42Var = this.b;
+        y42Var.x4 = true;
+        if (y42Var.g3 == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a52 a52Var = this.c.e;
-                if (this.b) {
-                    a52Var.L2.setAlpha(0.0f);
-                    a52Var.L2.setVisibility(0);
-                    int M = cn.M(36.0f);
-                    for (int i = 0; i < a52Var.J1.size(); i++) {
-                        ((u52) a52Var.J1.valueAt(i)).setMeasureOffsetY(M);
-                    }
-                    return;
-                }
-                a52Var.E2.setAlpha(0.0f);
-                a52Var.E2.setVisibility(0);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+        final l17 l17Var = this.a;
+        l17Var.s = bzcVar;
+        el.X(y42Var.Q2, 0L, y42Var.e0() + 1, new cxc() {
+            @Override
+            public final void a(Object obj) {
+                ArrayList arrayList = ChatAttachAlertPhotoLayout.W1;
+                arrayList.clear();
+                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
+                hashMap.clear();
+                arrayList.add(0);
+                hashMap.put(0, l17Var);
+                p32.this.b.g3.I0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
+            }
+        });
     }
 }

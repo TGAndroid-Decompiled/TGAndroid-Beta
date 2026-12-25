@@ -1,22 +1,27 @@
 package defpackage;
-public final class axb implements ia6 {
-    public static final axb a = new Object();
-    public static final u39 b = new u39("kotlin.String", t39.f);
+public final class axb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-    @Override
-    public final void b(u50 u50Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        u50Var.k(str);
+    public axb(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.axb.<init>(int, int):void");
     }
 
-    @Override
-    public final Object c(u8g u8gVar) {
-        return u8gVar.m();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && axb.class == obj.getClass()) {
+                axb axbVar = (axb) obj;
+                if (this.a == axbVar.a && this.b == axbVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final fra d() {
-        return b;
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

@@ -1,105 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class ms2 implements dyc {
-    public final byte a;
-    public final qs2 b;
+public final class ms2 extends ws8 {
+    public final os2 a;
 
-    public ms2(qs2 qs2Var, byte b) {
-        this.a = b;
-        this.b = qs2Var;
+    public ms2(os2 os2Var) {
+        this.a = os2Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        String str;
-        String str2;
-        int i;
+    public final void F() {
+        this.a.x.getImageReceiver().u0(true, true);
+    }
+
+    @Override
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        TLRPC.FileLocation fileLocation2;
         TLRPC.ChatPhoto chatPhoto;
-        byte b = this.a;
-        int i2 = 0;
-        qs2 qs2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    d61.b0(qs2Var).g0(tL_error, false);
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList2 = (ArrayList) obj;
-                suc sucVar = (suc) obj2;
-                arrayList2.add(htc.l(140, qs2Var.s));
-                if (hh2.y(1, qs2Var.M)) {
-                    TLRPC.Chat chat = qs2Var.M;
-                    if (chat != null && (chatPhoto = chat.photo) != null && !(chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) {
-                        i = 2131751775;
-                    } else {
-                        i = 2131751774;
-                    }
-                    htc c = htc.c(141, 2131232527, xo6.M0(i, null));
-                    c.r = true;
-                    arrayList2.add(c);
-                    arrayList2.add(htc.G(2, cn.M(14.0f)));
-                    arrayList2.add(htc.u(0, xo6.M0(2131751797, null)));
-                    arrayList2.add(htc.j(7, qs2Var.r));
-                    arrayList2.add(htc.G(1, cn.M(14.0f)));
-                }
-                if (hh2.w(2, qs2Var.M)) {
-                    arrayList2.add(htc.u(3, xo6.M0(2131751795, null)));
-                    htc z = htc.z(150, xo6.M0(2131751766, null), xo6.M0(2131751765, null));
-                    z.N(qs2Var.n);
-                    arrayList2.add(z);
-                    htc z2 = htc.z(151, xo6.M0(2131751764, null), xo6.M0(2131751763, null));
-                    z2.N(!qs2Var.n);
-                    arrayList2.add(z2);
-                    arrayList2.add(htc.G(4, cn.M(14.0f)));
-                }
-                if (hh2.N(qs2Var.M)) {
-                    String M0 = xo6.M0(2131751888, null);
-                    TLRPC.ChatFull chatFull = qs2Var.N;
-                    String str3 = "";
-                    if (chatFull == null) {
-                        str = "";
-                    } else {
-                        str = Integer.toString(chatFull.admins_count);
-                    }
-                    arrayList2.add(htc.d(142, 2131232064, M0, str));
-                    String M02 = xo6.M0(2131751818, null);
-                    TLRPC.ChatFull chatFull2 = qs2Var.N;
-                    if (chatFull2 == null) {
-                        str2 = "";
-                    } else {
-                        str2 = Integer.toString(chatFull2.requests_pending);
-                    }
-                    arrayList2.add(htc.d(143, 2131231035, M02, str2));
-                    String M03 = xo6.M0(2131751804, null);
-                    TLRPC.ChatFull chatFull3 = qs2Var.N;
-                    if (chatFull3 != null) {
-                        str3 = Integer.toString(chatFull3.kicked_count);
-                    }
-                    arrayList2.add(htc.d(144, 2131232430, M03, str3));
-                }
-                arrayList2.add(htc.G(5, cn.M(14.0f)));
-                htc c2 = htc.c(146, 2131232191, xo6.M0(2131751841, null));
-                c2.r = true;
-                arrayList2.add(c2);
-                TLRPC.ChatFull chatFull4 = qs2Var.N;
-                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
-                        i2++;
-                        arrayList2.add(htc.x(qs2Var.getMessagesController().e2(km3.n(communityPeer.peer))));
-                    }
-                    return;
-                }
-                return;
+        if (fileLocation != null) {
+            os2 os2Var = this.a;
+            TLRPC.Chat O0 = os2Var.getMessagesController().O0(Long.valueOf(os2Var.c));
+            if (O0 == null || (chatPhoto = O0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
+                fileLocation2 = null;
+            }
+            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
+                int[] iArr = new int[2];
+                os2Var.x.getLocationInWindow(iArr);
+                dt8 dt8Var = new dt8();
+                dt8Var.b = iArr[0];
+                dt8Var.c = iArr[1];
+                yg0 yg0Var = os2Var.x;
+                dt8Var.d = yg0Var;
+                ImageReceiver imageReceiver = yg0Var.getImageReceiver();
+                dt8Var.a = imageReceiver;
+                dt8Var.f = -os2Var.c;
+                dt8Var.e = imageReceiver.o();
+                dt8Var.g = -1L;
+                dt8Var.h = os2Var.x.getImageReceiver().y();
+                dt8Var.k = 1.0f;
+                dt8Var.p = true;
+                return dt8Var;
+            }
         }
+        return null;
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
+        this.a.J.p(str, str2, z);
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final int x() {
+        return 1;
     }
 }

@@ -1,43 +1,73 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class jqd extends iqd {
-    public b36 n;
+import java.util.Random;
+public final class jqd extends Random {
+    public long a;
+    public long b;
 
-    public jqd(rqd rqdVar, WindowInsets windowInsets) {
-        super(rqdVar, windowInsets);
-        this.n = null;
+    @Override
+    public final int next(int i) {
+        return ((int) nextLong()) >>> (32 - i);
     }
 
     @Override
-    public rqd b() {
-        return rqd.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override
-    public rqd c() {
-        return rqd.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override
-    public final b36 i() {
-        b36 b36Var = this.n;
-        if (b36Var == null) {
-            WindowInsets windowInsets = this.c;
-            b36 b = b36.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-            this.n = b;
-            return b;
+    public final boolean nextBoolean() {
+        if (nextLong() >= 0) {
+            return true;
         }
-        return b36Var;
+        return false;
     }
 
     @Override
-    public boolean n() {
-        return this.c.isConsumed();
+    public final void nextBytes(byte[] bArr) {
+        int length = bArr.length;
+        int i = 0;
+        while (i < length) {
+            long nextLong = (int) nextLong();
+            int min = Math.min(length - i, 8);
+            while (true) {
+                int i2 = min - 1;
+                if (min > 0) {
+                    bArr[i] = (byte) nextLong;
+                    nextLong >>>= 8;
+                    i++;
+                    min = i2;
+                }
+            }
+        }
     }
 
     @Override
-    public void s(b36 b36Var) {
-        this.n = b36Var;
+    public final double nextDouble() {
+        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    }
+
+    @Override
+    public final float nextFloat() {
+        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    }
+
+    @Override
+    public final int nextInt() {
+        return (int) nextLong();
+    }
+
+    @Override
+    public final long nextLong() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = j + j2;
+        long j4 = j2 ^ j;
+        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
+        this.b = Long.rotateLeft(j4, 36);
+        return j3;
+    }
+
+    @Override
+    public final void setSeed(long j) {
+        if (this.a == 0 && this.b == 0) {
+            return;
+        }
+        hr4.g("No seed set");
     }
 }

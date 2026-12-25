@@ -1,318 +1,1066 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.text.Layout;
+import android.text.NoCopySpan;
+import android.text.SpanWatcher;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextWatcher;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class f5c extends FrameLayout {
-    public int a;
-    public final TextView b;
-    public final TextView c;
-    public final Switch d;
-    public boolean e;
-    public LinearLayout f;
-    public kp h;
-    public View n;
-    public na2 r;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
+public class f5c extends r5c {
+    public boolean E0;
+    public int r0;
+    public int u0;
+    public bi6 z0;
+    public int p0 = -1;
+    public int q0 = -1;
+    public int s0 = -1;
+    public int t0 = -1;
+    public int v0 = -1;
+    public final SparseArray w0 = new SparseArray();
+    public final SparseArray x0 = new SparseArray();
+    public final SparseIntArray y0 = new SparseIntArray();
+    public final ArrayList A0 = new ArrayList();
+    public int B0 = -1;
+    public int C0 = -1;
+    public int D0 = 0;
 
-    public f5c(Context context) {
-        super(context);
-        int i;
-        int i2;
-        float f;
-        float f2;
-        int i3;
-        int i4;
-        float f3;
-        float f4;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        n9c.X(textView, l8c.A6, null);
-        j19.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (xo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        boolean z = xo6.a0;
-        if (z) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        int i5 = i2 | 48;
-        if (z) {
-            f = 64.0f;
-        } else {
-            f = 21.0f;
-        }
-        if (z) {
-            f2 = 21.0f;
-        } else {
-            f2 = 64.0f;
-        }
-        addView(textView, mgf.d(-2, -1.0f, i5, f, 0.0f, f2, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        n9c.X(textView2, l8c.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        if (xo6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView2.setGravity(i3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setEllipsize(truncateAt);
-        boolean z2 = xo6.a0;
-        if (z2) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i6 = i4 | 48;
-        if (z2) {
-            f3 = 64.0f;
-        } else {
-            f3 = 21.0f;
-        }
-        if (z2) {
-            f4 = 21.0f;
-        } else {
-            f4 = 64.0f;
-        }
-        addView(textView2, mgf.d(-2, -2.0f, i6, f3, 35.0f, f4, 0.0f));
-        Switch r2 = new Switch(context, null);
-        this.d = r2;
-        r2.setDrawIconType(1);
-        addView(r2, mgf.d(37, 40.0f, (xo6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+    public f5c() {
+        this.Z = true;
     }
 
-    public final void a(Runnable runnable, String str, boolean z) {
-        float f;
-        int i;
-        if (this.f == null) {
-            LinearLayout linearLayout = new LinearLayout(getContext());
-            this.f = linearLayout;
-            linearLayout.setOrientation(0);
-            kp kpVar = new kp(getContext(), false, true, true);
-            this.h = kpVar;
-            kpVar.setTextSize(cn.M(14.0f));
-            this.h.getDrawable().K = true;
-            kp kpVar2 = this.h;
-            int i2 = l8c.A6;
-            n9c.U(kpVar2, i2, null);
-            this.h.setTypeface(cn.o());
-            this.h.b(0.4f, 320L, m93.h);
-            this.f.addView(this.h, mgf.c(20.0f, -2));
-            this.n = new View(getContext());
-            Drawable mutate = getContext().getResources().getDrawable(2131230875).mutate();
-            n9c.x(this, mutate, i2, null, PorterDuff.Mode.MULTIPLY);
-            this.n.setBackground(mutate);
-            this.f.addView(this.n, mgf.r(16, 16, 16));
-            this.f.setClipChildren(false);
-            setClipChildren(false);
-            addView(this.f, mgf.e(-2, -2, 16));
-            na2 na2Var = new na2(getContext(), (byte) 27);
-            this.r = na2Var;
-            na2Var.setBackground(l8c.d0(l8c.v0(null, l8c.c6, false), 2, -1));
-            na2 na2Var2 = this.r;
-            if (xo6.a0) {
-                i = 3;
-            } else {
-                i = 5;
+    public static CharSequence X(CharSequence charSequence) {
+        Object[] spans;
+        if (charSequence == null) {
+            return "";
+        }
+        if (!(charSequence instanceof Spanned)) {
+            return charSequence.toString();
+        }
+        Spanned spanned = (Spanned) charSequence;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence.toString());
+        for (Object obj : spanned.getSpans(0, spanned.length(), Object.class)) {
+            if (!(obj instanceof TextWatcher) && !(obj instanceof SpanWatcher) && !(obj instanceof NoCopySpan)) {
+                int spanStart = spanned.getSpanStart(obj);
+                int spanEnd = spanned.getSpanEnd(obj);
+                if (spanStart >= 0 && spanEnd >= spanStart && spanStart <= spannableStringBuilder.length()) {
+                    spannableStringBuilder.setSpan(obj, spanStart, Math.min(spanEnd, spannableStringBuilder.length()), spanned.getSpanFlags(obj));
+                }
             }
-            addView(na2Var2, mgf.e(76, -1, i));
         }
-        this.h.setText(str);
-        this.n.animate().cancel();
-        ViewPropertyAnimator animate = this.n.animate();
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 180.0f;
-        }
-        animate.rotation(f).setDuration(340L).setInterpolator(m93.h).start();
-        this.r.setOnClickListener(new qr3(runnable, (byte) 12));
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        float f2;
-        super.setEnabled(z);
-        Switch r0 = this.d;
-        TextView textView = this.c;
-        TextView textView2 = this.b;
-        float f3 = 0.5f;
-        if (z2) {
-            textView2.clearAnimation();
-            textView.clearAnimation();
-            r0.clearAnimation();
-            ViewPropertyAnimator animate = textView2.animate();
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.5f;
-            }
-            animate.alpha(f).start();
-            ViewPropertyAnimator animate2 = textView.animate();
-            if (z) {
-                f2 = 1.0f;
-            } else {
-                f2 = 0.5f;
-            }
-            animate2.alpha(f2).start();
-            ViewPropertyAnimator animate3 = r0.animate();
-            if (z) {
-                f3 = 1.0f;
-            }
-            animate3.alpha(f3).start();
-        } else if (z) {
-            textView2.setAlpha(1.0f);
-            textView.setAlpha(1.0f);
-            r0.setAlpha(1.0f);
-        } else {
-            r0.setAlpha(0.5f);
-            textView2.setAlpha(0.5f);
-            textView.setAlpha(0.5f);
-        }
-    }
-
-    public final void c(String str, boolean z, boolean z2) {
-        d(str, z, z2, false);
-    }
-
-    public final void d(String str, boolean z, boolean z2, boolean z3) {
-        TextView textView = this.b;
-        textView.setText(str);
-        this.d.c(z, z3);
-        this.e = z2;
-        this.c.setVisibility(8);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -1;
-        layoutParams.topMargin = 0;
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z2);
-    }
-
-    public Switch getCheckBox() {
-        return this.d;
+        return spannableStringBuilder;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
+    public void E() {
         int i;
-        if (this.e) {
-            if (xo6.a0) {
-                M = 0.0f;
-            } else {
-                M = cn.M(20.0f);
+        int c0 = c0((e5c) this.W);
+        if (this.E0) {
+            i = this.q0;
+        } else {
+            i = this.t0;
+        }
+        if (c0 == this.p0 && i == this.q0) {
+            this.r0 = this.u;
+        }
+        if (c0 == this.s0 && i == this.t0) {
+            this.u0 = this.v;
+        }
+    }
+
+    @Override
+    public final void K(m5c m5cVar, m5c m5cVar2) {
+        e5c e5cVar = (e5c) m5cVar;
+        e5c e5cVar2 = (e5c) m5cVar2;
+        int c0 = c0(e5cVar);
+        if (c0 >= 0) {
+            this.s0 = c0;
+            this.p0 = c0;
+            int i = this.v0;
+            this.t0 = i;
+            this.q0 = i;
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            e5cVar.g(arrayList);
+            int size = arrayList.size();
+            this.y0.put(c0, size);
+            for (int i2 = 0; i2 < size; i2++) {
+                V(c0, i2, (p5c) arrayList.get(i2));
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (xo6.a0) {
-                i = cn.M(20.0f);
+        }
+    }
+
+    @Override
+    public final void M() {
+        e5c e5cVar;
+        if (w()) {
+            this.E0 = false;
+            int i = this.s0;
+            if (i >= 0) {
+                bi6 bi6Var = this.z0;
+                if (bi6Var != null) {
+                    e5cVar = (e5c) bi6Var.m(i);
+                } else if (i < this.F.getChildCount()) {
+                    e5cVar = (e5c) this.F.getChildAt(this.s0);
+                } else {
+                    e5cVar = null;
+                }
+                if (e5cVar == null) {
+                    this.W = null;
+                    return;
+                }
+                this.W = e5cVar;
+                if (this.p0 != this.s0) {
+                    this.u = 0;
+                } else if (this.q0 != this.t0) {
+                    this.u = 0;
+                } else {
+                    this.u = this.r0;
+                }
+                this.v = this.u0;
+                CharSequence r = r(e5cVar, false);
+                if (this.v > r.length()) {
+                    this.v = r.length();
+                }
+                ArrayList arrayList = this.A0;
+                arrayList.clear();
+                ((e5c) this.W).g(arrayList);
+                int i2 = this.t0;
+                if (i2 >= 0 && i2 < arrayList.size()) {
+                    this.a = ((p5c) arrayList.get(this.t0)).getX();
+                    this.b = ((p5c) arrayList.get(this.t0)).getY();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void N() {
+        e5c e5cVar;
+        if (w()) {
+            this.E0 = true;
+            int i = this.p0;
+            if (i >= 0) {
+                bi6 bi6Var = this.z0;
+                if (bi6Var != null) {
+                    e5cVar = (e5c) bi6Var.m(i);
+                } else if (this.s0 < this.F.getChildCount()) {
+                    e5cVar = (e5c) this.F.getChildAt(this.p0);
+                } else {
+                    e5cVar = null;
+                }
+                if (e5cVar == null) {
+                    this.W = null;
+                    return;
+                }
+                this.W = e5cVar;
+                if (this.p0 != this.s0) {
+                    this.v = r(e5cVar, false).length();
+                } else if (this.q0 != this.t0) {
+                    this.v = r(e5cVar, false).length();
+                } else {
+                    this.v = this.u0;
+                }
+                this.u = this.r0;
+                ArrayList arrayList = this.A0;
+                arrayList.clear();
+                ((e5c) this.W).g(arrayList);
+                int i2 = this.q0;
+                if (i2 >= 0 && i2 < arrayList.size()) {
+                    this.a = ((p5c) arrayList.get(this.q0)).getX();
+                    this.b = ((p5c) arrayList.get(this.q0)).getY();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final boolean O(int i, int i2) {
+        int i3;
+        if (this.Z) {
+            if (i2 > ((e5c) this.W).getTop() && i2 < ((e5c) this.W).getBottom()) {
+                if (this.E0) {
+                    i3 = this.q0;
+                } else {
+                    i3 = this.t0;
+                }
+                int b0 = b0((int) (i - ((e5c) this.W).getX()), (int) (i2 - ((e5c) this.W).getY()), (e5c) this.W);
+                if (b0 != i3 && b0 >= 0) {
+                    e5c e5cVar = (e5c) this.W;
+                    f0(e5cVar, e5cVar, b0);
+                    return true;
+                }
             } else {
+                int childCount = this.F.getChildCount();
+                int i4 = 0;
+                while (true) {
+                    if (i4 >= childCount) {
+                        break;
+                    }
+                    if (e0(this.F.getChildAt(i4))) {
+                        e5c e5cVar2 = (e5c) this.F.getChildAt(i4);
+                        if (i2 > e5cVar2.getTop() && i2 < e5cVar2.getBottom()) {
+                            int b02 = b0((int) (i - e5cVar2.getX()), (int) (i2 - e5cVar2.getY()), e5cVar2);
+                            if (b02 >= 0) {
+                                f0((e5c) this.W, e5cVar2, b02);
+                                this.W = e5cVar2;
+                                return true;
+                            }
+                        }
+                    }
+                    i4++;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final void V(int i, int i2, p5c p5cVar) {
+        int i3 = i + (i2 << 16);
+        this.w0.put(i3, X(p5cVar.getText()));
+        CharSequence prefix = p5cVar.getPrefix();
+        SparseArray sparseArray = this.x0;
+        if (prefix == null) {
+            sparseArray.remove(i3);
+        } else {
+            sparseArray.put(i3, X(prefix));
+        }
+    }
+
+    public final void W(int i, String str) {
+        this.w0.put(i, X(str));
+        this.x0.remove(i);
+        SparseIntArray sparseIntArray = this.y0;
+        sparseIntArray.put(i, Math.max(1, sparseIntArray.get(i)));
+    }
+
+    public final void Y(Canvas canvas, e5c e5cVar, int i) {
+        p5c p5cVar;
+        int i2;
+        int i3;
+        int i4 = d7c.fg;
+        this.o.setColor(d7c.u0(i4, this.g0));
+        this.p.setColor(d7c.u0(i4, this.g0));
+        int c0 = c0(e5cVar);
+        if (c0 >= 0) {
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            e5cVar.g(arrayList);
+            if (i >= 0 && i < arrayList.size() && (p5cVar = (p5c) arrayList.get(i)) != null && p5cVar.a() != null && p5cVar.a().getText() != null) {
+                int i5 = this.u0;
+                int length = p5cVar.a().getText().length();
+                if (i5 > length) {
+                    i5 = length;
+                }
+                int i6 = this.p0;
+                if (c0 == i6) {
+                    int i7 = this.s0;
+                    int i8 = this.q0;
+                    if (c0 == i7) {
+                        int i9 = this.t0;
+                        if (i8 == i9 && i8 == i) {
+                            g(canvas, p5cVar.a(), this.r0, i5, true, true, 0.0f);
+                            return;
+                        } else if (i == i8) {
+                            g(canvas, p5cVar.a(), this.r0, length, true, false, 0.0f);
+                            return;
+                        } else {
+                            int i10 = i5;
+                            if (i == i9) {
+                                g(canvas, p5cVar.a(), 0, i10, false, true, 0.0f);
+                                return;
+                            } else if (i > i8 && i < i9) {
+                                g(canvas, p5cVar.a(), 0, length, false, false, 0.0f);
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                    }
+                    i2 = i5;
+                    i3 = length;
+                    if (i8 == i) {
+                        g(canvas, p5cVar.a(), this.r0, i3, true, false, 0.0f);
+                        return;
+                    }
+                } else {
+                    i2 = i5;
+                    i3 = length;
+                }
+                int i11 = this.s0;
+                if (c0 == i11 && this.t0 == i) {
+                    g(canvas, p5cVar.a(), 0, i2, false, true, 0.0f);
+                } else if ((c0 > i6 && c0 < i11) || ((c0 == i6 && i > this.q0) || (c0 == i11 && i < this.t0))) {
+                    g(canvas, p5cVar.a(), 0, i3, false, false, 0.0f);
+                }
+            }
+        }
+    }
+
+    public final boolean Z() {
+        int i;
+        int length;
+        if (w() && this.W != null && this.p0 == this.s0 && (i = this.q0) == this.t0) {
+            if (i < 0) {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        LinearLayout linearLayout = this.f;
-        if (linearLayout != null) {
-            boolean z2 = xo6.a0;
-            TextView textView = this.b;
-            if (z2) {
-                linearLayout.setTranslationX((textView.getLeft() - this.f.getMeasuredWidth()) - cn.M(8.0f));
-                return;
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            ((e5c) this.W).g(arrayList);
+            if (!arrayList.isEmpty() && i < arrayList.size() && (length = ((p5c) arrayList.get(i)).a().getText().length()) > 0 && (this.r0 > 0 || this.u0 < length)) {
+                return i0((e5c) this.W, i, 0, length);
             }
-            linearLayout.setTranslationX(cn.M(8.0f) + textView.getRight());
         }
+        return false;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.c.getVisibility() == 0) {
-            f = 64.0f;
+    public final boolean a0(int i, int i2, e5c e5cVar) {
+        int compare;
+        int i3;
+        int c0 = c0(e5cVar);
+        if (c0 < 0) {
+            return false;
+        }
+        if (this.B0 < 0) {
+            this.B0 = this.p0;
+            this.D0 = this.q0;
+            this.C0 = this.r0;
+        }
+        g0(e5cVar, c0);
+        int i4 = this.B0;
+        int i5 = this.D0;
+        int i6 = this.C0;
+        if (c0 != i4) {
+            compare = Integer.compare(c0, i4);
+        } else if (i != i5) {
+            compare = Integer.compare(i, i5);
         } else {
-            f = 50.0f;
+            compare = Integer.compare(i2, i6);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(cn.M(f) + (this.e ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        this.d.c(z, true);
+        int i7 = this.B0;
+        int i8 = this.D0;
+        if (compare < 0) {
+            i3 = this.C0;
+        } else {
+            i8 = i;
+            i = i8;
+            i3 = i2;
+            i2 = this.C0;
+            i7 = c0;
+            c0 = i7;
+        }
+        if (c0 == i7 && i == i8 && i2 == i3) {
+            e(false);
+            return true;
+        }
+        this.p0 = c0;
+        this.q0 = i;
+        this.r0 = i2;
+        this.s0 = i7;
+        this.t0 = i8;
+        this.u0 = i3;
+        M();
+        v();
+        q5c q5cVar = this.C;
+        if (q5cVar != null) {
+            q5cVar.invalidate();
+        }
+        tsb tsbVar = this.m0;
+        cn.r(tsbVar);
+        cn.g3(tsbVar);
+        return true;
     }
 
     @Override
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        TextView textView = this.b;
-        textView.clearAnimation();
-        TextView textView2 = this.c;
-        textView2.clearAnimation();
-        Switch r2 = this.d;
-        r2.clearAnimation();
+    public final boolean b(int i) {
+        if (this.p0 == this.s0 && this.q0 == this.t0) {
+            return super.b(i);
+        }
+        return true;
+    }
+
+    public final int b0(int i, int i2, e5c e5cVar) {
+        int i3 = 0;
+        if (e5cVar instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) e5cVar;
+            for (int i4 = 0; i4 < viewGroup.getChildCount(); i4++) {
+                View childAt = viewGroup.getChildAt(i4);
+                if (childAt instanceof e5c) {
+                    float f = i2;
+                    if (f > childAt.getY() && f < childAt.getY() + childAt.getHeight()) {
+                        return b0((int) (i - childAt.getX()), (int) (f - childAt.getY()), (e5c) childAt);
+                    }
+                }
+            }
+        }
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        e5cVar.g(arrayList);
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size() - 1;
+            int i5 = Integer.MAX_VALUE;
+            int i6 = -1;
+            int i7 = Integer.MAX_VALUE;
+            while (true) {
+                if (size >= 0) {
+                    p5c p5cVar = (p5c) arrayList.get(size);
+                    int y = p5cVar.getY();
+                    int height = p5cVar.a().getHeight() + y;
+                    if (i2 >= y && i2 < height) {
+                        break;
+                    }
+                    int min = Math.min(Math.abs(i2 - y), Math.abs(i2 - height));
+                    if (min < i7) {
+                        i6 = size;
+                        i7 = min;
+                    }
+                    size--;
+                } else {
+                    i3 = i7;
+                    size = i6;
+                    break;
+                }
+            }
+            if (size >= 0) {
+                int row = ((p5c) arrayList.get(size)).getRow();
+                if (row > 0 && i3 < cn.M(24.0f)) {
+                    for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                        p5c p5cVar2 = (p5c) arrayList.get(size2);
+                        if (p5cVar2.getRow() == row) {
+                            int x = p5cVar2.getX();
+                            int width = p5cVar2.a().getWidth() + p5cVar2.getX();
+                            if (i >= x && i <= width) {
+                                return size2;
+                            }
+                            int min2 = Math.min(Math.abs(i - x), Math.abs(i - width));
+                            if (min2 < i5) {
+                                size = size2;
+                                i5 = min2;
+                            }
+                        }
+                    }
+                }
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final boolean c() {
+        bi6 bi6Var = this.z0;
+        if (bi6Var == null) {
+            return true;
+        }
+        int K0 = bi6Var.K0();
+        int M0 = this.z0.M0();
+        int i = this.p0;
+        if ((K0 >= i && K0 <= this.s0) || (M0 >= i && M0 <= this.s0)) {
+            return true;
+        }
+        if (i >= K0 && this.s0 <= M0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int c0(e5c e5cVar) {
+        ViewGroup viewGroup;
+        View view = (View) e5cVar;
+        ViewParent parent = view.getParent();
+        while (true) {
+            viewGroup = this.F;
+            if (parent != viewGroup && parent != null) {
+                if (parent instanceof View) {
+                    view = (View) parent;
+                    parent = view.getParent();
+                } else {
+                    parent = null;
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+        if (parent != null) {
+            if (this.E != null) {
+                return RecyclerView.U(view);
+            }
+            return viewGroup.indexOfChild(view);
+        }
+        return -1;
+    }
+
+    @Override
+    public final CharSequence r(e5c e5cVar, boolean z) {
+        int i;
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        e5cVar.g(arrayList);
         if (z) {
-            textView.setAlpha(1.0f);
-            textView2.setAlpha(1.0f);
-            r2.setAlpha(1.0f);
-            kp kpVar = this.h;
-            if (kpVar != null) {
-                kpVar.setAlpha(1.0f);
+            i = this.v0;
+        } else if (this.E0) {
+            i = this.q0;
+        } else {
+            i = this.t0;
+        }
+        if (!arrayList.isEmpty() && i >= 0 && i < arrayList.size()) {
+            return ((p5c) arrayList.get(i)).a().getText();
+        }
+        return "";
+    }
+
+    @Override
+    public final void e(boolean z) {
+        super.e(z);
+        this.p0 = -1;
+        this.s0 = -1;
+        this.q0 = -1;
+        this.t0 = -1;
+        this.w0.clear();
+        this.y0.clear();
+        this.B0 = -1;
+        this.C0 = -1;
+    }
+
+    public final boolean e0(View view) {
+        if (view instanceof e5c) {
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            ((e5c) view).g(arrayList);
+            if (view instanceof tx) {
+                return true;
             }
-            View view = this.n;
-            if (view != null) {
-                view.setAlpha(1.0f);
-                return;
+            return !arrayList.isEmpty();
+        }
+        return false;
+    }
+
+    public final void f0(e5c e5cVar, e5c e5cVar2, int i) {
+        int i2;
+        int i3;
+        int c0 = c0(e5cVar2);
+        if (e5cVar != null) {
+            i2 = c0(e5cVar);
+        } else {
+            i2 = -1;
+        }
+        v();
+        if (this.R && (i3 = this.p0) == this.s0) {
+            if (c0 == i3) {
+                if (i < this.q0) {
+                    this.q0 = i;
+                    N();
+                    this.j = true;
+                    int i4 = this.v;
+                    this.r0 = i4;
+                    this.u = i4 - 1;
+                } else {
+                    this.t0 = i;
+                    M();
+                    this.j = false;
+                    this.u0 = 0;
+                }
+            } else if (c0 < i3) {
+                this.p0 = c0;
+                this.q0 = i;
+                N();
+                this.j = true;
+                int i5 = this.v;
+                this.r0 = i5;
+                this.u = i5 - 1;
+            } else {
+                this.s0 = c0;
+                this.t0 = i;
+                M();
+                this.j = false;
+                this.u0 = 0;
             }
+        } else if (this.j) {
+            if (c0 == i2) {
+                int i6 = this.t0;
+                if (i > i6 && c0 >= this.s0) {
+                    this.s0 = c0;
+                    this.q0 = i6;
+                    this.t0 = i;
+                    this.r0 = this.u0;
+                    M();
+                    this.u0 = 0;
+                    this.j = false;
+                } else {
+                    this.p0 = c0;
+                    this.q0 = i;
+                    N();
+                    this.r0 = this.v;
+                }
+            } else if (c0 <= this.s0) {
+                this.p0 = c0;
+                this.q0 = i;
+                N();
+                this.r0 = this.v;
+            } else {
+                this.s0 = c0;
+                this.q0 = this.t0;
+                this.t0 = i;
+                this.r0 = this.u0;
+                M();
+                this.u0 = 0;
+                this.j = false;
+            }
+        } else if (c0 == i2) {
+            int i7 = this.q0;
+            if (i < i7 && c0 <= this.p0) {
+                this.p0 = c0;
+                this.t0 = i7;
+                this.q0 = i;
+                this.u0 = this.r0;
+                N();
+                this.j = true;
+                this.r0 = this.v;
+            } else {
+                this.s0 = c0;
+                this.t0 = i;
+                M();
+                this.u0 = 0;
+            }
+        } else if (c0 >= this.p0) {
+            this.s0 = c0;
+            this.t0 = i;
+            M();
+            this.u0 = 0;
+        } else {
+            this.p0 = c0;
+            this.t0 = this.q0;
+            this.q0 = i;
+            this.u0 = this.r0;
+            N();
+            this.j = true;
+            this.r0 = this.v;
+        }
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        e5cVar2.g(arrayList);
+        int size = arrayList.size();
+        this.y0.put(c0, size);
+        for (int i8 = 0; i8 < size; i8++) {
+            V(c0, i8, (p5c) arrayList.get(i8));
+        }
+    }
+
+    public final void g0(e5c e5cVar, int i) {
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        e5cVar.g(arrayList);
+        int size = arrayList.size();
+        this.y0.put(i, size);
+        for (int i2 = 0; i2 < size; i2++) {
+            V(i, i2, (p5c) arrayList.get(i2));
+        }
+    }
+
+    @Override
+    public final void h(int i, rn2 rn2Var, boolean z) {
+        m5c m5cVar;
+        int i2;
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        rn2Var.e = null;
+        if (z) {
+            m5cVar = this.X;
+        } else {
+            m5cVar = this.W;
+        }
+        e5c e5cVar = (e5c) m5cVar;
+        if (e5cVar == null) {
+            rn2Var.d = null;
             return;
         }
-        r2.setAlpha(0.5f);
-        textView.setAlpha(0.5f);
-        textView2.setAlpha(0.5f);
-        kp kpVar2 = this.h;
-        if (kpVar2 != null) {
-            kpVar2.setAlpha(0.6f);
+        e5cVar.g(arrayList);
+        if (z) {
+            i2 = this.v0;
+        } else if (this.E0) {
+            i2 = this.q0;
+        } else {
+            i2 = this.t0;
         }
-        View view2 = this.n;
-        if (view2 != null) {
-            view2.setAlpha(0.6f);
+        if (i2 >= 0 && i2 < arrayList.size()) {
+            rn2Var.d = ((p5c) arrayList.get(i2)).a();
+            rn2Var.e = ((p5c) arrayList.get(i2)).c();
+            rn2Var.b = 0.0f;
+            rn2Var.c = 0.0f;
+            return;
+        }
+        rn2Var.d = null;
+    }
+
+    public final void h0(int i, int i2) {
+        int length;
+        e5c e5cVar;
+        if (i >= 0 && i2 >= i) {
+            CharSequence charSequence = (CharSequence) this.w0.get(i2);
+            if (charSequence == null) {
+                length = 0;
+            } else {
+                length = charSequence.length();
+            }
+            if (this.F != null) {
+                for (int i3 = 0; i3 < this.F.getChildCount(); i3++) {
+                    View childAt = this.F.getChildAt(i3);
+                    if (childAt instanceof e5c) {
+                        e5cVar = (e5c) childAt;
+                        if (c0(e5cVar) == i2) {
+                            break;
+                        }
+                    }
+                }
+            }
+            e5cVar = null;
+            this.W = e5cVar;
+            this.u = 0;
+            this.v = length;
+            this.p0 = i;
+            this.s0 = i2;
+            this.t0 = 0;
+            this.q0 = 0;
+            this.r0 = 0;
+            this.u0 = length;
+            SparseIntArray sparseIntArray = this.y0;
+            sparseIntArray.put(i, Math.max(1, sparseIntArray.get(i)));
+            sparseIntArray.put(i2, Math.max(1, sparseIntArray.get(i2)));
+            this.B0 = i;
+            this.C0 = 0;
+            q5c q5cVar = this.C;
+            if (q5cVar != null) {
+                q5cVar.setVisibility(0);
+            }
+            S();
+            v();
+            t();
+            tsb tsbVar = this.m0;
+            cn.r(tsbVar);
+            cn.g3(tsbVar);
+            hof hofVar = this.D;
+            if (hofVar != null) {
+                hofVar.a(true);
+            }
         }
     }
 
-    public void setIcon(int i) {
-        this.d.setIcon(i);
+    public final boolean i0(e5c e5cVar, int i, int i2, int i3) {
+        int c0 = c0(e5cVar);
+        if (c0 < 0 || i2 == i3) {
+            return false;
+        }
+        int min = Math.min(i2, i3);
+        int max = Math.max(i2, i3);
+        this.W = e5cVar;
+        this.u = min;
+        this.v = max;
+        this.s0 = c0;
+        this.p0 = c0;
+        this.t0 = i;
+        this.q0 = i;
+        this.r0 = min;
+        this.u0 = max;
+        this.B0 = c0;
+        this.C0 = i2;
+        this.D0 = i;
+        g0(e5cVar, c0);
+        ArrayList arrayList = this.A0;
+        if (!arrayList.isEmpty() && i >= 0 && i < arrayList.size()) {
+            this.a = ((p5c) arrayList.get(i)).getX();
+            this.b = ((p5c) arrayList.get(i)).getY();
+        } else if (!arrayList.isEmpty()) {
+            this.a = ((p5c) arrayList.get(0)).getX();
+            this.b = ((p5c) arrayList.get(0)).getY();
+        }
+        q5c q5cVar = this.C;
+        if (q5cVar != null) {
+            q5cVar.setVisibility(0);
+        }
+        S();
+        v();
+        t();
+        tsb tsbVar = this.m0;
+        cn.r(tsbVar);
+        cn.g3(tsbVar);
+        hof hofVar = this.D;
+        if (hofVar != null) {
+            hofVar.a(true);
+        }
+        e5cVar.invalidate();
+        return true;
+    }
+
+    @Override
+    public final int j(int i, int i2, int i3, int i4, m5c m5cVar, boolean z) {
+        int i5;
+        e5c e5cVar = (e5c) m5cVar;
+        if (e5cVar != null) {
+            int i6 = i - i3;
+            int i7 = i2 - i4;
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            e5cVar.g(arrayList);
+            if (z) {
+                i5 = this.v0;
+            } else if (this.E0) {
+                i5 = this.q0;
+            } else {
+                i5 = this.t0;
+            }
+            if (i5 >= 0 && i5 < arrayList.size()) {
+                Layout a = ((p5c) arrayList.get(i5)).a();
+                if (i6 < 0) {
+                    i6 = 1;
+                }
+                if (i7 < 0) {
+                    i7 = 1;
+                }
+                if (i6 > a.getWidth()) {
+                    i6 = a.getWidth();
+                }
+                if (i7 > a.getLineBottom(a.getLineCount() - 1)) {
+                    i7 = a.getLineBottom(a.getLineCount() - 1) - 1;
+                }
+                int i8 = 0;
+                while (true) {
+                    if (i8 < a.getLineCount()) {
+                        if (i7 >= a.getLineTop(i8) && i7 <= a.getLineBottom(i8)) {
+                            break;
+                        }
+                        i8++;
+                    } else {
+                        i8 = -1;
+                        break;
+                    }
+                }
+                if (i8 >= 0) {
+                    return a.getOffsetForHorizontal(i8, i6);
+                }
+            }
+        }
+        return -1;
+    }
+
+    public final void j0(View view, int i, int i2) {
+        if (view instanceof e5c) {
+            this.s = i;
+            this.t = i2;
+            e5c e5cVar = (e5c) view;
+            this.X = e5cVar;
+            int b0 = b0(i, i2, e5cVar);
+            this.v0 = b0;
+            if (b0 < 0) {
+                this.X = null;
+                return;
+            }
+            ArrayList arrayList = this.A0;
+            this.c = ((p5c) arrayList.get(b0)).getX();
+            this.d = ((p5c) arrayList.get(this.v0)).getY();
+        }
+    }
+
+    public final void k0() {
+        if (this.X != null) {
+            this.f0.run();
+        }
+    }
+
+    @Override
+    public final int l() {
+        int i;
+        if (this.W != null) {
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            ((e5c) this.W).g(arrayList);
+            if (this.E0) {
+                i = this.q0;
+            } else {
+                i = this.t0;
+            }
+            if (i >= 0 && i < arrayList.size()) {
+                Layout a = ((p5c) arrayList.get(i)).a();
+                int i2 = Integer.MAX_VALUE;
+                for (int i3 = 0; i3 < a.getLineCount(); i3++) {
+                    int lineBottom = a.getLineBottom(i3) - a.getLineTop(i3);
+                    if (lineBottom < i2) {
+                        i2 = lineBottom;
+                    }
+                }
+                return i2;
+            }
+        }
+        return 0;
+    }
+
+    @Override
+    public final CharSequence q() {
+        h5c[] h5cVarArr;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i = this.p0;
+        while (true) {
+            int i2 = this.s0;
+            if (i > i2) {
+                break;
+            }
+            int i3 = this.p0;
+            SparseIntArray sparseIntArray = this.y0;
+            SparseArray sparseArray = this.w0;
+            SparseArray sparseArray2 = this.x0;
+            if (i == i3) {
+                int i4 = i3 == i2 ? this.t0 : sparseIntArray.get(i) - 1;
+                for (int i5 = this.q0; i5 <= i4; i5++) {
+                    int i6 = (i5 << 16) + i;
+                    CharSequence charSequence = (CharSequence) sparseArray.get(i6);
+                    if (charSequence != null) {
+                        int i7 = this.p0;
+                        int i8 = this.s0;
+                        if (i7 == i8 && i5 == this.t0 && i5 == this.q0) {
+                            int i9 = this.u0;
+                            int i10 = this.r0;
+                            if (i9 >= i10) {
+                                i10 = i9;
+                                i9 = i10;
+                            }
+                            if (i9 < charSequence.length()) {
+                                if (i10 > charSequence.length()) {
+                                    i10 = charSequence.length();
+                                }
+                                spannableStringBuilder.append(charSequence.subSequence(i9, i10));
+                                spannableStringBuilder.append('\n');
+                            }
+                        } else if (i7 == i8 && i5 == this.t0) {
+                            CharSequence charSequence2 = (CharSequence) sparseArray2.get(i6);
+                            if (charSequence2 != null) {
+                                spannableStringBuilder.append(charSequence2).append(' ');
+                            }
+                            int i11 = this.u0;
+                            if (i11 > charSequence.length()) {
+                                i11 = charSequence.length();
+                            }
+                            spannableStringBuilder.append(charSequence.subSequence(0, i11));
+                            spannableStringBuilder.append('\n');
+                        } else if (i5 == this.q0) {
+                            int i12 = this.r0;
+                            if (i12 < charSequence.length()) {
+                                spannableStringBuilder.append(charSequence.subSequence(i12, charSequence.length()));
+                                spannableStringBuilder.append('\n');
+                            }
+                        } else {
+                            CharSequence charSequence3 = (CharSequence) sparseArray2.get(i6);
+                            if (charSequence3 != null) {
+                                spannableStringBuilder.append(charSequence3).append(' ');
+                            }
+                            spannableStringBuilder.append(charSequence);
+                            spannableStringBuilder.append('\n');
+                        }
+                    }
+                }
+            } else if (i == i2) {
+                for (int i13 = 0; i13 <= this.t0; i13++) {
+                    int i14 = (i13 << 16) + i;
+                    CharSequence charSequence4 = (CharSequence) sparseArray.get(i14);
+                    if (charSequence4 != null) {
+                        if (this.p0 == this.s0 && i13 == this.t0 && i13 == this.q0) {
+                            int i15 = this.u0;
+                            int i16 = this.r0;
+                            if (i16 < charSequence4.length()) {
+                                if (i15 > charSequence4.length()) {
+                                    i15 = charSequence4.length();
+                                }
+                                spannableStringBuilder.append(charSequence4.subSequence(i16, i15));
+                                spannableStringBuilder.append('\n');
+                            }
+                        } else if (i13 == this.t0) {
+                            CharSequence charSequence5 = (CharSequence) sparseArray2.get(i14);
+                            if (charSequence5 != null) {
+                                spannableStringBuilder.append(charSequence5).append(' ');
+                            }
+                            int i17 = this.u0;
+                            if (i17 > charSequence4.length()) {
+                                i17 = charSequence4.length();
+                            }
+                            spannableStringBuilder.append(charSequence4.subSequence(0, i17));
+                            spannableStringBuilder.append('\n');
+                        } else {
+                            CharSequence charSequence6 = (CharSequence) sparseArray2.get(i14);
+                            if (charSequence6 != null) {
+                                spannableStringBuilder.append(charSequence6).append(' ');
+                            }
+                            spannableStringBuilder.append(charSequence4);
+                            spannableStringBuilder.append('\n');
+                        }
+                    }
+                }
+            } else {
+                int i18 = sparseIntArray.get(i);
+                for (int i19 = this.q0; i19 < i18; i19++) {
+                    int i20 = (i19 << 16) + i;
+                    CharSequence charSequence7 = (CharSequence) sparseArray2.get(i20);
+                    if (charSequence7 != null) {
+                        spannableStringBuilder.append(charSequence7).append(' ');
+                    }
+                    spannableStringBuilder.append((CharSequence) sparseArray.get(i20));
+                    spannableStringBuilder.append('\n');
+                }
+            }
+            i++;
+        }
+        if (spannableStringBuilder.length() > 0) {
+            k5c[] k5cVarArr = (k5c[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length() - 1, k5c.class);
+            if (k5cVarArr != null && k5cVarArr.length > 0) {
+                Arrays.sort(k5cVarArr, new g21(spannableStringBuilder, (byte) 13));
+                for (k5c k5cVar : k5cVarArr) {
+                    int spanStart = spannableStringBuilder.getSpanStart(k5cVar);
+                    int spanEnd = spannableStringBuilder.getSpanEnd(k5cVar);
+                    if (spanStart >= 0 && spanEnd > spanStart) {
+                        String str = k5cVar.a;
+                        if (str == null) {
+                            str = "";
+                        }
+                        spannableStringBuilder.replace(spanStart, spanEnd, (CharSequence) str);
+                    }
+                }
+            }
+            for (h5c h5cVar : (h5c[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length() - 1, h5c.class)) {
+                spannableStringBuilder.delete(spannableStringBuilder.getSpanStart(h5cVar), spannableStringBuilder.getSpanEnd(h5cVar));
+            }
+            return spannableStringBuilder.subSequence(0, spannableStringBuilder.length() - 1);
+        }
+        return null;
+    }
+
+    @Override
+    public final void v() {
+        super.v();
+        if (this.F != null) {
+            for (int i = 0; i < this.F.getChildCount(); i++) {
+                this.F.getChildAt(i).invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void z(int i, int i2, boolean z, float f, float f2, m5c m5cVar) {
+        e5c e5cVar = (e5c) m5cVar;
+        if (z && e5cVar == this.W && f2 == f) {
+            if (this.j) {
+                this.u = i;
+                return;
+            } else {
+                this.v = i;
+                return;
+            }
+        }
+        super.z(i, i2, z, f, f2, e5cVar);
     }
 }

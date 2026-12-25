@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import java.util.ArrayList;
 import org.telegram.tlgen.TLMethod_messages_setDefaultHistoryTTL;
 import org.telegram.ui.ActionBar.e;
-public final class q90 extends e implements f38 {
+public final class q90 extends e implements r28 {
     public p90 a;
     public p90 b;
     public p90 c;
@@ -21,7 +21,7 @@ public final class q90 extends e implements f38 {
     public LinearLayout f;
     public final ArrayList h;
     public int n;
-    public sga r;
+    public tfa r;
 
     public q90() {
         super(null);
@@ -33,59 +33,59 @@ public final class q90 extends e implements f38 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setTitle(xo6.M0(2131753804, null));
+        this.simpleActionBar.setTitle(uo6.M0(2131753804, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 5));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         t1 t1Var = new t1(getParentActivity(), (byte) 9);
-        sga sgaVar = new sga(getParentActivity(), t1Var, this.resourceProvider, true);
-        this.r = sgaVar;
-        sgaVar.setDrawBackground(true);
+        tfa tfaVar = new tfa(getParentActivity(), t1Var, this.resourceProvider, true);
+        this.r = tfaVar;
+        tfaVar.setDrawBackground(true);
         this.r.setOverScrollMode(0);
         t1Var.setOrientation(1);
         this.r.addView(t1Var);
         frameLayout.addView(this.r);
         FrameLayout frameLayout2 = new FrameLayout(context);
-        pmb pmbVar = new pmb(context, this.currentAccount);
-        pmbVar.setStickerNum(10);
-        frameLayout2.addView(pmbVar, mgf.e(130, 130, 17));
+        qlb qlbVar = new qlb(context, this.currentAccount);
+        qlbVar.setStickerNum(10);
+        frameLayout2.addView(qlbVar, eff.e(130, 130, 17));
         frameLayout2.setTag(-33024);
-        t1Var.addView(frameLayout2, mgf.o(-1, 170));
+        t1Var.addView(frameLayout2, eff.o(-1, 170));
         LinearLayout linearLayout = new LinearLayout(getParentActivity());
         this.f = linearLayout;
         linearLayout.setOrientation(1);
-        n9c.h(l8c.X5, null, this.f);
-        t1Var.addView(this.f, mgf.o(-1, -2));
-        xr5 xr5Var = new xr5(getParentActivity());
-        xr5Var.setText(xo6.M0(2131748223, null));
-        this.f.addView(xr5Var);
-        ?? ck9Var = new ck9(getParentActivity(), null);
-        this.a = ck9Var;
-        ck9Var.c(xo6.M0(2131744914, null), false, true);
+        f8c.h(d7c.X5, null, this.f);
+        t1Var.addView(this.f, eff.o(-1, -2));
+        tr5 tr5Var = new tr5(getParentActivity());
+        tr5Var.setText(uo6.M0(2131748226, null));
+        this.f.addView(tr5Var);
+        ?? cj9Var = new cj9(getParentActivity(), null);
+        this.a = cj9Var;
+        cj9Var.c(uo6.M0(2131744917, null), false, true);
         p90 p90Var = this.a;
         p90Var.e = 0;
         this.f.addView(p90Var);
-        ?? ck9Var2 = new ck9(getParentActivity(), null);
-        this.b = ck9Var2;
-        ck9Var2.c(xo6.M0(2131753829, null), false, true);
+        ?? cj9Var2 = new cj9(getParentActivity(), null);
+        this.b = cj9Var2;
+        cj9Var2.c(uo6.M0(2131753829, null), false, true);
         p90 p90Var2 = this.b;
         p90Var2.e = 1440;
         this.f.addView(p90Var2);
-        ?? ck9Var3 = new ck9(getParentActivity(), null);
-        this.c = ck9Var3;
-        ck9Var3.c(xo6.M0(2131753827, null), false, true);
+        ?? cj9Var3 = new cj9(getParentActivity(), null);
+        this.c = cj9Var3;
+        cj9Var3.c(uo6.M0(2131753827, null), false, true);
         p90 p90Var3 = this.c;
         p90Var3.e = 10080;
         this.f.addView(p90Var3);
-        ?? ck9Var4 = new ck9(getParentActivity(), null);
-        this.d = ck9Var4;
-        ck9Var4.c(xo6.M0(2131753828, null), false, true);
+        ?? cj9Var4 = new cj9(getParentActivity(), null);
+        this.d = cj9Var4;
+        cj9Var4.c(uo6.M0(2131753828, null), false, true);
         p90 p90Var4 = this.d;
         p90Var4.e = 44640;
         this.f.addView(p90Var4);
-        ?? ck9Var5 = new ck9(getParentActivity(), null);
-        this.e = ck9Var5;
-        ck9Var5.c(xo6.M0(2131745087, null), false, false);
+        ?? cj9Var5 = new cj9(getParentActivity(), null);
+        this.e = cj9Var5;
+        cj9Var5.c(uo6.M0(2131745090, null), false, false);
         this.e.b.setVisibility(8);
         this.f.addView(this.e);
         p90 p90Var5 = this.a;
@@ -96,9 +96,9 @@ public final class q90 extends e implements f38 {
         arrayList.add(this.d);
         arrayList.add(this.e);
         j0();
-        s5c s5cVar = new s5c(12, this.resourceProvider, context);
-        s5cVar.setText(cn.R2(xo6.M0(2131749192, null), -1, 0, new o1(this, (byte) 6), null));
-        t1Var.addView(s5cVar, mgf.o(-1, -2));
+        m4c m4cVar = new m4c(12, this.resourceProvider, context);
+        m4cVar.setText(cn.R2(uo6.M0(2131749195, null), -1, 0, new o1(this, (byte) 6), null));
+        t1Var.addView(m4cVar, eff.o(-1, -2));
         h0(this.n, false);
         return this.fragmentView;
     }
@@ -119,7 +119,7 @@ public final class q90 extends e implements f38 {
     }
 
     @Override
-    public final sga getScrollViewForSimpleGlass() {
+    public final tfa getScrollViewForSimpleGlass() {
         return this.r;
     }
 
@@ -131,7 +131,7 @@ public final class q90 extends e implements f38 {
         fade.setDuration(150L);
         transitionSet.addTransition(new Fade(2).setDuration(150L)).addTransition(changeBounds).addTransition(fade);
         transitionSet.setOrdering(0);
-        transitionSet.setInterpolator((TimeInterpolator) m93.f);
+        transitionSet.setInterpolator((TimeInterpolator) k93.f);
         TransitionManager.beginDelayedTransition(this.f, transitionSet);
         int i2 = 0;
         while (true) {
@@ -164,14 +164,14 @@ public final class q90 extends e implements f38 {
                         i4++;
                     }
                 }
-                ?? ck9Var = new ck9(getParentActivity(), null);
-                ck9Var.d = true;
-                ck9Var.e = i;
-                ck9Var.c(xo6.a0("AutoDeleteAfterShort", null, 2131753826, xo6.c0(i * 60)), false, true);
-                arrayList.add(size, ck9Var);
-                this.f.addView((View) ck9Var, size);
+                ?? cj9Var = new cj9(getParentActivity(), null);
+                cj9Var.d = true;
+                cj9Var.e = i;
+                cj9Var.c(uo6.a0("AutoDeleteAfterShort", null, 2131753826, uo6.c0(i * 60)), false, true);
+                arrayList.add(size, cj9Var);
+                this.f.addView((View) cj9Var, size);
                 j0();
-                i0(ck9Var, z);
+                i0(cj9Var, z);
                 return;
             }
         }
@@ -193,7 +193,7 @@ public final class q90 extends e implements f38 {
             i2++;
         }
         if (z && (i = ((p90) view).e) > 0) {
-            y50.w(xo6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753811, xo6.c0(i * 60)), d61.b0(this), 2131624021, 36);
+            y50.w(uo6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753811, uo6.c0(i * 60)), b61.b0(this), 2131624021, 36);
         }
     }
 
@@ -207,10 +207,10 @@ public final class q90 extends e implements f38 {
         while (true) {
             ArrayList arrayList = this.h;
             if (i < arrayList.size()) {
-                int i2 = l8c.X5;
-                int v0 = l8c.v0(null, i2, false);
-                int i3 = l8c.c6;
-                n9c.R((View) arrayList.get(i), l8c.e0(v0, l8c.v0(null, i3, false)), n9c.M(i2), n9c.M(i3), null);
+                int i2 = d7c.X5;
+                int v0 = d7c.v0(null, i2, false);
+                int i3 = d7c.c6;
+                f8c.R((View) arrayList.get(i), d7c.e0(v0, d7c.v0(null, i3, false)), f8c.M(i2), f8c.M(i3), null);
                 ((p90) arrayList.get(i)).setOnClickListener(new j1(this, (byte) 15));
                 i++;
             } else {
@@ -227,14 +227,14 @@ public final class q90 extends e implements f38 {
             this.n = 0;
         }
         getUserConfig().s();
-        getNotificationCenter().b(this, j38.B5);
+        getNotificationCenter().b(this, v28.B5);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, j38.B5);
+        getNotificationCenter().n(this, v28.B5);
     }
 
     @Override
@@ -251,7 +251,7 @@ public final class q90 extends e implements f38 {
                         tLMethod_messages_setDefaultHistoryTTL.period = ((p90) arrayList.get(i)).e * 60;
                         getConnectionsManager().sendRequest(tLMethod_messages_setDefaultHistoryTTL, new Object());
                         getUserConfig().t0 = this.n;
-                        j38.f(this.currentAccount).k(j38.B5, new Object[0]);
+                        v28.f(this.currentAccount).k(v28.B5, new Object[0]);
                         return;
                     }
                     return;

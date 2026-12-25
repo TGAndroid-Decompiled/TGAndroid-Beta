@@ -1,24 +1,43 @@
 package defpackage;
-public final class zx0 implements kyc {
-    public final byte a;
-    public final t04 b;
 
-    public zx0(t04 t04Var, byte b) {
+import android.webkit.JsResult;
+public final class zx0 implements we {
+    public final byte a;
+    public final boolean[] b;
+    public final JsResult c;
+
+    public zx0(boolean[] zArr, JsResult jsResult, byte b) {
         this.a = b;
-        this.b = t04Var;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void y(ef efVar, int i) {
         byte b = this.a;
-        t04 t04Var = this.b;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                cn.x1(t04Var);
-                cn.h3((Runnable) obj, 80L);
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    return;
+                }
                 return;
             default:
-                t04Var.I(((Integer) obj).intValue());
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    return;
+                }
                 return;
         }
     }

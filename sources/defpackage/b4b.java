@@ -1,322 +1,264 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class b4b extends zh0 {
-    public int i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public int m;
-    public byte[] n;
-    public int o;
-    public int p;
-    public byte[] q;
+import android.content.Context;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class b4b extends LinearLayout {
+    public final v3b a;
+    public final boolean b;
+    public final HashMap c;
+    public final ArrayList d;
+    public final fk6 e;
+    public boolean f;
 
-    @Override
-    public final void b() {
-        if (isActive()) {
-            d50 d50Var = this.b;
-            int i = d50Var.b << 1;
-            this.i = i;
-            int i2 = ((((((int) ((100000 * d50Var.a) / 1000000)) * i) / 2) / i) * i) << 1;
-            if (this.n.length != i2) {
-                this.n = new byte[i2];
-                this.q = new byte[i2];
-            }
-        }
-        this.k = false;
-        this.l = 0L;
-        this.m = 0;
-        this.o = 0;
-        this.p = 0;
+    public b4b(Context context, v3b v3bVar, boolean z) {
+        super(context);
+        this.c = new HashMap();
+        this.d = new ArrayList();
+        this.e = new fk6(new z3b(this), k93.h, 380L);
+        this.f = true;
+        this.a = v3bVar;
+        this.b = z;
+        setOrientation(0);
+        setGravity(21);
     }
 
-    @Override
-    public final void f(ByteBuffer byteBuffer) {
-        boolean z;
-        int limit;
-        boolean z2;
-        boolean z3;
-        int position;
-        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
-            boolean z4 = this.k;
-            boolean z5 = true;
-            if (z4) {
-                if (z4) {
-                    if (this.o < this.n.length) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    alf.q(z);
-                    int limit2 = byteBuffer.limit();
-                    int position2 = byteBuffer.position() + 1;
-                    while (true) {
-                        if (position2 < byteBuffer.limit()) {
-                            if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
-                                int i = this.i;
-                                limit = (position2 / i) * i;
-                                break;
-                            }
-                            position2 += 2;
-                        } else {
-                            limit = byteBuffer.limit();
-                            break;
-                        }
-                    }
-                    int position3 = limit - byteBuffer.position();
-                    int i2 = this.o;
-                    int i3 = this.p;
-                    int i4 = i2 + i3;
-                    byte[] bArr = this.n;
-                    if (i4 < bArr.length) {
-                        i2 = bArr.length;
-                    } else {
-                        i4 = i3 - (bArr.length - i2);
-                    }
-                    int i5 = i2 - i4;
-                    if (limit < limit2) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    int min = Math.min(position3, i5);
-                    byteBuffer.limit(byteBuffer.position() + min);
-                    byteBuffer.get(this.n, i4, min);
-                    int i6 = this.p + min;
-                    this.p = i6;
-                    if (i6 <= this.n.length) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    alf.q(z3);
-                    if (!z2 || position3 >= i5) {
-                        z5 = false;
-                    }
-                    n(z5);
-                    if (z5) {
-                        this.k = false;
-                        this.m = 0;
-                    }
-                    byteBuffer.limit(limit2);
-                } else {
-                    w5c.e();
-                    return;
-                }
-            } else {
-                int limit3 = byteBuffer.limit();
-                byteBuffer.limit(Math.min(limit3, byteBuffer.position() + this.n.length));
-                int limit4 = byteBuffer.limit() - 1;
-                while (true) {
-                    if (limit4 >= byteBuffer.position()) {
-                        if (Math.abs((byteBuffer.get(limit4 - 1) & 255) | (byteBuffer.get(limit4) << 8)) > 1024) {
-                            int i7 = this.i;
-                            position = ((limit4 / i7) * i7) + i7;
-                            break;
-                        }
-                        limit4 -= 2;
-                    } else {
-                        position = byteBuffer.position();
-                        break;
-                    }
-                }
-                if (position == byteBuffer.position()) {
-                    this.k = true;
-                } else {
-                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
-                    l(byteBuffer.remaining()).put(byteBuffer).flip();
-                }
-                byteBuffer.limit(limit3);
-            }
+    public static int e(View view) {
+        int measuredWidth;
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+        if (view.getMeasuredWidth() > 0 || (measuredWidth = layoutParams.width) <= 0) {
+            measuredWidth = view.getMeasuredWidth();
         }
+        return measuredWidth + layoutParams.leftMargin + layoutParams.rightMargin;
     }
 
-    @Override
-    public final boolean isActive() {
-        if (super.isActive() && this.j) {
-            return true;
+    public static boolean g(View view) {
+        if (view.getVisibility() != 8) {
+            if (!(view instanceof c4b) || ((c4b) view).I0) {
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
-    @Override
-    public final void j() {
-        if (this.p > 0) {
-            n(true);
-            this.m = 0;
-        }
+    public final c4b a(int i, int i2) {
+        return b(i, i2, null, null, cn.M(48.0f), null);
     }
 
-    @Override
-    public final void k() {
-        this.j = false;
-        byte[] bArr = ayc.b;
-        this.n = bArr;
-        this.q = bArr;
-    }
-
-    public final int m(int i) {
+    public final c4b b(int i, int i2, String str, Drawable drawable, int i3, String str2) {
+        int i4;
+        int i5;
         boolean z;
-        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
-        if (length >= 0) {
+        LinearLayout.LayoutParams layoutParams;
+        Context context = getContext();
+        v3b v3bVar = this.a;
+        boolean z2 = this.b;
+        if (z2) {
+            i4 = v3bVar.x0;
+        } else {
+            i4 = v3bVar.w0;
+        }
+        if (z2) {
+            i5 = v3bVar.v0;
+        } else {
+            i5 = v3bVar.u0;
+        }
+        if (str != null) {
             z = true;
         } else {
             z = false;
         }
-        alf.q(z);
-        int i2 = this.i;
-        return (((int) Math.min((i * 0.2f) + 0.5f, length)) / i2) * i2;
+        c4b c4bVar = new c4b(context, this, i4, i5, z, v3bVar.a);
+        c4bVar.setTag(Integer.valueOf(i));
+        if (str != null) {
+            c4bVar.I.setText(str);
+            if (i3 == 0) {
+                i3 = -2;
+            }
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int M = cn.M(6.0f);
+            layoutParams.rightMargin = M;
+            layoutParams.leftMargin = M;
+        } else {
+            boolean z3 = drawable instanceof vi9;
+            yi9 yi9Var = c4bVar.y;
+            if (z3) {
+                yi9Var.setAnimation((vi9) drawable);
+            } else if (drawable != null) {
+                yi9Var.setImageDrawable(drawable);
+            } else if (i2 != 0) {
+                yi9Var.setImageResource(i2);
+            }
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int i6 = -cn.M(5.0f);
+            layoutParams.rightMargin = i6;
+            layoutParams.leftMargin = i6;
+        }
+        addView(c4bVar, -1, layoutParams);
+        c4bVar.setOnClickListener(new wf(this, c4bVar, i, (byte) 17));
+        if (str2 != null) {
+            c4bVar.setContentDescription(str2);
+        }
+        return c4bVar;
     }
 
-    public final void n(boolean z) {
-        int length;
-        int m;
-        boolean z2;
+    public final c4b c(int i, int i2, int i3, String str) {
+        return b(i, i2, null, null, i3, str);
+    }
+
+    public final void d() {
         int i;
-        boolean z3;
-        int i2 = this.p;
-        byte[] bArr = this.n;
-        if (i2 != bArr.length && !z) {
-            return;
-        }
-        boolean z4 = false;
-        if (this.m == 0) {
-            if (z) {
-                o(i2, 3);
-                length = i2;
-            } else {
-                if (i2 >= bArr.length / 2) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                alf.q(z3);
-                length = this.n.length / 2;
-                o(length, 0);
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
             }
-            m = length;
-        } else if (z) {
-            int length2 = i2 - (bArr.length / 2);
-            int length3 = (bArr.length / 2) + length2;
-            int m2 = m(length2) + (this.n.length / 2);
-            o(m2, 2);
-            m = m2;
-            length = length3;
-        } else {
-            length = i2 - (bArr.length / 2);
-            m = m(length);
-            o(m, 1);
+            ((a4b) it.next()).b = false;
         }
-        if (length % this.i == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+        float width = getWidth() - getPaddingRight();
+        fk6 fk6Var = this.e;
+        float f = fk6Var.d.f.a;
+        float min = Math.min(1.0f, getPillWidth() / cn.M(46.0f));
+        ArrayList arrayList = fk6Var.b;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ck6 ck6Var = (ck6) obj;
+            a4b a4bVar = (a4b) ck6Var.a;
+            View view = a4bVar.a;
+            RectF b = ck6Var.b();
+            a4bVar.b = true;
+            view.setTranslationX((((width - Math.max(f, b.right)) + b.left) + ((LinearLayout.LayoutParams) view.getLayoutParams()).leftMargin) - view.getLeft());
+            a4bVar.c(ck6Var.c(), min);
         }
-        alf.o(length, "bytesConsumed is not aligned to frame size: %s", z2);
-        if (i2 >= m) {
-            z4 = true;
-        }
-        alf.q(z4);
-        this.p -= length;
-        int i3 = this.o + length;
-        this.o = i3;
-        this.o = i3 % this.n.length;
-        this.m = (m / this.i) + this.m;
-        this.l += (length - m) / i;
     }
 
-    public final void o(int i, int i2) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        if (i == 0) {
-            return;
+    public final void f() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof t7) {
+                ((t7) childAt).p();
+            }
         }
-        if (this.p >= i) {
-            z = true;
+    }
+
+    public float getPillWidth() {
+        ek6 ek6Var = this.e.d;
+        return (cn.M(8.0f) * ek6Var.c.a) + ek6Var.f.a;
+    }
+
+    public float getTargetPillWidth() {
+        View childAt;
+        int childCount = getChildCount();
+        float f = 0.0f;
+        for (int i = 0; i < childCount; i++) {
+            if (g(getChildAt(i))) {
+                f += e(childAt);
+            }
+        }
+        if (f <= 0.0f) {
+            return 0.0f;
+        }
+        return f + cn.M(8.0f);
+    }
+
+    public final void h() {
+        int i;
+        int i2;
+        int i3;
+        v3b v3bVar = this.a;
+        boolean z = this.b;
+        if (z) {
+            i = v3bVar.v0;
         } else {
-            z = false;
+            i = v3bVar.u0;
         }
-        alf.f(z);
-        int i3 = this.o;
-        if (i2 == 2) {
-            int i4 = this.p;
-            int i5 = i3 + i4;
-            byte[] bArr = this.n;
-            if (i5 <= bArr.length) {
-                System.arraycopy(bArr, i5 - i, this.q, 0, i);
-            } else {
-                int length = i4 - (bArr.length - i3);
-                byte[] bArr2 = this.q;
-                if (length >= i) {
-                    System.arraycopy(bArr, length - i, bArr2, 0, i);
+        if (z) {
+            i2 = v3bVar.x0;
+        } else {
+            i2 = v3bVar.w0;
+        }
+        int childCount = getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt instanceof t7) {
+                t7 t7Var = (t7) childAt;
+                TextView textView = t7Var.I;
+                t7Var.setIconColor(i);
+                if (textView != null) {
+                    textView.setTextColor(i);
+                    i3 = 5;
                 } else {
-                    int i6 = i - length;
-                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
-                    System.arraycopy(this.n, 0, this.q, i6, length);
+                    i3 = 1;
                 }
-            }
-        } else {
-            int i7 = i3 + i;
-            byte[] bArr3 = this.n;
-            int length2 = bArr3.length;
-            byte[] bArr4 = this.q;
-            if (i7 <= length2) {
-                System.arraycopy(bArr3, i3, bArr4, 0, i);
-            } else {
-                int length3 = bArr3.length - i3;
-                System.arraycopy(bArr3, i3, bArr4, 0, length3);
-                System.arraycopy(this.n, 0, this.q, length3, i - length3);
+                t7Var.setBackground(d7c.d0(i2, i3, -1));
             }
         }
-        if (i % this.i == 0) {
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        HashMap hashMap;
+        boolean z2;
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        int childCount = getChildCount();
+        int i5 = 0;
+        while (true) {
+            hashMap = this.c;
+            if (i5 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i5);
+            a4b a4bVar = (a4b) hashMap.get(childAt);
+            if (a4bVar != null && g(childAt)) {
+                arrayList.add(a4bVar);
+            }
+            i5++;
+        }
+        if (!this.f && isLaidOut()) {
             z2 = true;
         } else {
             z2 = false;
         }
-        alf.c(i, "sizeToOutput is not aligned to frame size: %s", z2);
-        if (this.o < this.n.length) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        alf.q(z3);
-        byte[] bArr5 = this.q;
-        if (i % this.i == 0) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        alf.c(i, "byteOutput size is not aligned to frame size %s", z4);
-        if (i2 != 3) {
-            int i8 = (i / this.i) - 1;
-            for (int i9 = 0; i9 < i; i9 += 2) {
-                int i10 = i9 + 1;
-                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
-                int i12 = 10;
-                if (i2 == 0) {
-                    int i13 = i9 / this.i;
-                    if (i8 != 0) {
-                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
-                    }
-                } else if (i2 == 2) {
-                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
-                }
-                int i14 = (i11 * i12) / 100;
-                if (i14 >= 32767) {
-                    bArr5[i9] = -1;
-                    bArr5[i10] = Byte.MAX_VALUE;
-                } else if (i14 <= -32768) {
-                    bArr5[i9] = 0;
-                    bArr5[i10] = Byte.MIN_VALUE;
+        this.e.m(arrayList, z2);
+        this.f = false;
+        d();
+        int childCount2 = getChildCount();
+        for (int i6 = 0; i6 < childCount2; i6++) {
+            View childAt2 = getChildAt(i6);
+            a4b a4bVar2 = (a4b) hashMap.get(childAt2);
+            if (a4bVar2 != null && !a4bVar2.b && childAt2.getVisibility() != 8 && !g(childAt2)) {
+                if (childAt2 instanceof c4b) {
+                    ((c4b) childAt2).X();
                 } else {
-                    bArr5[i9] = (byte) (i14 & 255);
-                    bArr5[i10] = (byte) (i14 >> 8);
+                    childAt2.setVisibility(8);
                 }
             }
         }
-        l(i).put(bArr5, 0, i).flip();
+        this.a.invalidate();
+    }
+
+    @Override
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.c.put(view, new a4b(view));
+    }
+
+    @Override
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.c.remove(view);
     }
 }

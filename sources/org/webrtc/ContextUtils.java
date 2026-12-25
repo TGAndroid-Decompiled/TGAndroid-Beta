@@ -14,7 +14,7 @@ public class ContextUtils {
         if (context != null) {
             applicationContext = context;
         } else {
-            wo6.j("Application context cannot be null for ContextUtils.initialize.");
+            to6.k("Application context cannot be null for ContextUtils.initialize.");
         }
     }
 }

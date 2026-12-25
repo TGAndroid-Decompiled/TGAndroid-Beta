@@ -1,62 +1,32 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
-public final class era implements Executor {
-    public static final Logger f = Logger.getLogger(era.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final mee e = new mee(this);
+import j$.util.Objects;
+import java.util.HashSet;
+public final class era {
+    public static final era b = new era(new HashSet());
+    public static final String c;
+    public final j16 a;
 
-    public era(Executor executor) {
-        zkf.h(executor);
-        this.a = executor;
+    static {
+        String str = swc.a;
+        c = "0";
     }
 
-    @Override
-    public final void execute(Runnable runnable) {
-        zkf.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i != 4 && i != 3) {
-                long j = this.d;
-                boolean z = true;
-                paa paaVar = new paa(runnable, (byte) 1);
-                this.b.add(paaVar);
-                this.c = 2;
-                try {
-                    this.a.execute(this.e);
-                    if (this.c == 2) {
-                        synchronized (this.b) {
-                            if (this.d == j && this.c == 2) {
-                                this.c = 3;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Error | RuntimeException e) {
-                    synchronized (this.b) {
-                        int i2 = this.c;
-                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(paaVar)) {
-                            z = false;
-                        }
-                        if (!(e instanceof RejectedExecutionException) || z) {
-                            throw e;
-                        }
-                    }
-                    return;
-                }
-            }
-            this.b.add(runnable);
+    public era(HashSet hashSet) {
+        this.a = j16.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof era)) {
+            return false;
+        }
+        return this.a.equals(((era) obj).a);
     }
 
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

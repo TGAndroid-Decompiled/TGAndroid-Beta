@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ub5 {
+public final class ub5 extends dr6 {
 }

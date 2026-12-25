@@ -1,21 +1,12 @@
 package defpackage;
-public enum sz3 implements fl {
-    ED256(-260),
-    ED512(-261),
-    ED25519(-8),
-    ES256(-7),
-    ECDH_HKDF_256(-25),
-    ES384(-35),
-    ES512(-36);
-    
-    public final short a;
+public interface sz3 {
+    int a(int i);
 
-    sz3(int i) {
-        this.a = i;
-    }
+    boolean b(int i);
 
-    @Override
-    public final int a() {
-        return this.a;
-    }
+    char charAt(int i);
+
+    int length();
+
+    CharSequence subSequence(int i, int i2);
 }

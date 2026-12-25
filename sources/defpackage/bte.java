@@ -1,47 +1,52 @@
 package defpackage;
-public abstract class bte {
-    public static final mte a;
+public final class bte extends sef {
+    private static final bte zzf;
+    private static volatile hnf zzg;
+    private int zzc;
+    private int zzd;
+    private int zze;
 
     static {
-        mte mteVar;
-        if (kse.f && kse.e) {
-            mteVar = new mte((byte) 1);
-        } else {
-            mteVar = new mte((byte) 0);
-        }
-        a = mteVar;
+        ?? sefVar = new sef();
+        zzf = sefVar;
+        sef.g(bte.class, sefVar);
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i4 > -12 || i6 > -65 || i7 > -65) {
-                        return -1;
+    @Override
+    public final Object d(int i) {
+        hnf hnfVar;
+        switch (ste.a[i - 1]) {
+            case 1:
+                return new sef();
+            case 2:
+                return new oef(zzf);
+            case 3:
+                return new wnf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                hnf hnfVar2 = zzg;
+                if (hnfVar2 == null) {
+                    synchronized (bte.class) {
+                        hnf hnfVar3 = zzg;
+                        hnfVar = hnfVar3;
+                        if (hnfVar3 == null) {
+                            ?? obj = new Object();
+                            zzg = obj;
+                            hnfVar = obj;
+                        }
                     }
-                    i4 ^= i6 << 8;
-                    i3 = i7 << 16;
-                } else {
-                    ff5.i();
-                    return 0;
+                    return hnfVar;
                 }
-            } else {
-                int i8 = bArr[i];
-                if (i4 > -12 || i8 > -65) {
-                    return -1;
-                }
-                i3 = i8 << 8;
-            }
-            return i4 ^ i3;
-        } else if (i4 > -12) {
-            return -1;
-        } else {
-            return i4;
+                return hnfVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                pod.b();
+                break;
         }
+        return null;
     }
 }

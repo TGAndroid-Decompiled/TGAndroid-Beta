@@ -1,20 +1,14 @@
 package defpackage;
-public final class wv4 extends y13 {
-    public sv4 a;
-    public Object b;
-    public int c;
-    public final sv4 d;
-    public Object e;
-
-    public wv4(sv4 sv4Var, x13 x13Var) {
-        super(x13Var);
-        this.d = sv4Var;
-    }
+public final class wv4 extends w13 {
+    public fp9 a;
+    public vv4 b;
+    public Object c;
+    public int d;
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+        this.c = obj;
+        this.d |= Integer.MIN_VALUE;
+        return gaf.a(null, this);
     }
 }

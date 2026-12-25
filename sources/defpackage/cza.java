@@ -2,192 +2,158 @@ package defpackage;
 
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.util.SparseArray;
+import android.animation.ValueAnimator;
+import android.util.SparseBooleanArray;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class cza extends hu0 {
-    public final a2b L;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+public final class cza implements ViewTreeObserver.OnPreDrawListener {
+    public final kya a;
+    public final SparseBooleanArray b;
+    public final nt4 c;
+    public final int d;
+    public final a1b e;
 
-    public cza(a2b a2bVar, Context context, e eVar, long j) {
-        super(context, eVar, j);
-        this.L = a2bVar;
+    public cza(a1b a1bVar, kya kyaVar, SparseBooleanArray sparseBooleanArray, nt4 nt4Var, int i) {
+        this.e = a1bVar;
+        this.a = kyaVar;
+        this.b = sparseBooleanArray;
+        this.c = nt4Var;
+        this.d = i;
     }
 
     @Override
-    public final boolean c(fi7 fi7Var) {
-        char c;
-        a2b a2bVar = this.L;
-        SparseArray[] sparseArrayArr = a2bVar.S0;
-        if (fi7.E0(fi7Var.k) == a2bVar.c1) {
-            c = 0;
-        } else {
-            c = 1;
-        }
-        if (sparseArrayArr[c].indexOfKey(fi7Var.i1()) >= 0) {
+    public final boolean onPreDraw() {
+        View childAt;
+        a1b a1bVar = this.e;
+        a1bVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        final kya kyaVar = this.a;
+        zn9 adapter = kyaVar.getAdapter();
+        if (adapter != a1bVar.n && adapter != a1bVar.s && adapter != a1bVar.x && adapter != a1bVar.w) {
+            int childCount = kyaVar.getChildCount();
+            AnimatorSet animatorSet = new AnimatorSet();
+            for (int i = 0; i < childCount; i++) {
+                View childAt2 = kyaVar.getChildAt(i);
+                nt4 nt4Var = this.c;
+                if (childAt2 != nt4Var && RecyclerView.U(childAt2) >= this.d - 1) {
+                    childAt2.setAlpha(0.0f);
+                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt2, View.ALPHA, 0.0f, 1.0f);
+                    ofFloat.setStartDelay((int) ((Math.min(kyaVar.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / kyaVar.getMeasuredHeight()) * 100.0f));
+                    ofFloat.setDuration(200L);
+                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                        @Override
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                            byte b = r2;
+                            kya kyaVar2 = kyaVar;
+                            switch (b) {
+                                case 0:
+                                    if (kyaVar2.h1()) {
+                                        kyaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    if (kyaVar2.h1()) {
+                                        kyaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (kyaVar2.h1()) {
+                                        kyaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    animatorSet.playTogether(ofFloat);
+                }
+                if (nt4Var != null && nt4Var.getParent() == null) {
+                    kyaVar.addView(nt4Var);
+                    go9 layoutManager = kyaVar.getLayoutManager();
+                    if (layoutManager != null) {
+                        layoutManager.L(nt4Var);
+                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(nt4Var, View.ALPHA, nt4Var.getAlpha(), 0.0f);
+                        ofFloat2.addListener(new k49(this, layoutManager));
+                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                            @Override
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                byte b = r2;
+                                kya kyaVar2 = kyaVar;
+                                switch (b) {
+                                    case 0:
+                                        if (kyaVar2.h1()) {
+                                            kyaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                    case 1:
+                                        if (kyaVar2.h1()) {
+                                            kyaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (kyaVar2.h1()) {
+                                            kyaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        ofFloat2.start();
+                    }
+                }
+            }
+            animatorSet.start();
             return true;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean e(fi7 fi7Var) {
-        char c;
-        int i;
-        int i2;
-        a2b a2bVar = this.L;
-        ArrayList arrayList = a2bVar.E0;
-        SparseArray[] sparseArrayArr = a2bVar.S0;
-        if (fi7Var != null) {
-            if (fi7.E0(fi7Var.k) == a2bVar.c1) {
-                c = 0;
-            } else {
-                c = 1;
-            }
-            if (sparseArrayArr[c].indexOfKey(fi7Var.i1()) < 0) {
-                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() < 100) {
-                    sparseArrayArr[c].put(fi7Var.i1(), fi7Var);
-                    if (!fi7Var.s(null, false)) {
-                        a2bVar.T0++;
-                    }
-                    if (!a2bVar.r1) {
-                        cn.x1(a2bVar.k1.getParentActivity().getCurrentFocus());
-                        t7 t7Var = a2bVar.c0;
-                        int i3 = 8;
-                        if (a2bVar.T0 == 0) {
-                            i = 0;
-                        } else {
-                            i = 8;
-                        }
-                        t7Var.setVisibility(i);
-                        t7 t7Var2 = a2bVar.l0;
-                        if (t7Var2 != null) {
-                            if (a2bVar.getClosestTab() != 8 && a2bVar.getClosestTab() != 13) {
-                                i2 = 0;
-                            } else {
-                                i2 = 8;
+        SparseBooleanArray sparseBooleanArray = this.b;
+        if (sparseBooleanArray != null) {
+            int childCount2 = kyaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount2; i2++) {
+                int R = a1b.R(kyaVar.getChildAt(i2));
+                if (R != 0 && sparseBooleanArray.get(R, false)) {
+                    a1bVar.F1.put(R, Float.valueOf(0.0f));
+                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ofFloat3.addUpdateListener(new da4(this, R, kyaVar, (byte) 4));
+                    ofFloat3.addListener(new fp(this, R, (byte) 11));
+                    ofFloat3.setStartDelay((int) ((Math.min(kyaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / kyaVar.getMeasuredHeight()) * 100.0f));
+                    ofFloat3.setDuration(250L);
+                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                        @Override
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                            byte b = r2;
+                            kya kyaVar2 = kyaVar;
+                            switch (b) {
+                                case 0:
+                                    if (kyaVar2.h1()) {
+                                        kyaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    if (kyaVar2.h1()) {
+                                        kyaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (kyaVar2.h1()) {
+                                        kyaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
                             }
-                            t7Var2.setVisibility(i2);
                         }
-                        t7 t7Var3 = a2bVar.m0;
-                        if (t7Var3 != null) {
-                            t7Var3.setVisibility(8);
-                        }
-                        t7 t7Var4 = a2bVar.n0;
-                        if (t7Var4 != null) {
-                            t7Var4.setVisibility(8);
-                        }
-                        t7 t7Var5 = a2bVar.k0;
-                        if (t7Var5 != null) {
-                            if (a2bVar.getClosestTab() != 8 && a2bVar.getClosestTab() != 13) {
-                                i3 = 0;
-                            }
-                            t7Var5.setVisibility(i3);
-                        }
-                        a2bVar.p1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), false);
-                        AnimatorSet animatorSet = new AnimatorSet();
-                        ArrayList arrayList2 = new ArrayList();
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            View view = (View) arrayList.get(i4);
-                            cn.y(view);
-                            arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.1f, 1.0f));
-                        }
-                        animatorSet.playTogether(arrayList2);
-                        animatorSet.setDuration(250L);
-                        animatorSet.start();
-                        a2bVar.U0 = false;
-                        a2bVar.r1(true);
-                    } else {
-                        a2bVar.p1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
-                    }
-                    j();
-                    return true;
+                    });
+                    ofFloat3.start();
                 }
+                kyaVar.invalidate();
             }
         }
-        return false;
-    }
-
-    @Override
-    public final boolean g(fi7 fi7Var) {
-        char c;
-        int i;
-        int i2;
-        a2b a2bVar = this.L;
-        ArrayList arrayList = a2bVar.E0;
-        SparseArray[] sparseArrayArr = a2bVar.S0;
-        if (fi7Var != null) {
-            if (fi7.E0(fi7Var.k) == a2bVar.c1) {
-                c = 0;
-            } else {
-                c = 1;
-            }
-            if (sparseArrayArr[c].indexOfKey(fi7Var.i1()) >= 0) {
-                sparseArrayArr[c].remove(fi7Var.i1());
-                if (!fi7Var.s(null, false)) {
-                    a2bVar.T0--;
-                }
-                if (sparseArrayArr[0].size() == 0 && sparseArrayArr[1].size() == 0) {
-                    cn.x1(a2bVar.k1.getParentActivity().getCurrentFocus());
-                    sparseArrayArr[0].clear();
-                    sparseArrayArr[1].clear();
-                    t7 t7Var = a2bVar.c0;
-                    int i3 = 8;
-                    if (a2bVar.T0 == 0) {
-                        i = 0;
-                    } else {
-                        i = 8;
-                    }
-                    t7Var.setVisibility(i);
-                    t7 t7Var2 = a2bVar.l0;
-                    if (t7Var2 != null) {
-                        if (a2bVar.getClosestTab() != 8 && a2bVar.getClosestTab() != 13) {
-                            i2 = 0;
-                        } else {
-                            i2 = 8;
-                        }
-                        t7Var2.setVisibility(i2);
-                    }
-                    t7 t7Var3 = a2bVar.m0;
-                    if (t7Var3 != null) {
-                        t7Var3.setVisibility(8);
-                    }
-                    t7 t7Var4 = a2bVar.n0;
-                    if (t7Var4 != null) {
-                        t7Var4.setVisibility(8);
-                    }
-                    t7 t7Var5 = a2bVar.k0;
-                    if (t7Var5 != null) {
-                        if (a2bVar.getClosestTab() != 8 && a2bVar.getClosestTab() != 13) {
-                            i3 = 0;
-                        }
-                        t7Var5.setVisibility(i3);
-                    }
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        View view = (View) arrayList.get(i4);
-                        cn.y(view);
-                        arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 1.0f, 0.1f));
-                    }
-                    animatorSet.playTogether(arrayList2);
-                    animatorSet.setDuration(250L);
-                    animatorSet.start();
-                    a2bVar.U0 = false;
-                    cn.h3(new fka(this, (byte) 16), 20L);
-                } else {
-                    a2bVar.p1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
-                }
-                j();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int getStartedTrackingX() {
-        return this.L.o1;
+        return true;
     }
 }

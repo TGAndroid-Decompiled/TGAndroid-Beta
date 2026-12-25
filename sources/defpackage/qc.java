@@ -21,7 +21,7 @@ public final class qc {
 
     public qc(int i2) {
         this.a = i2;
-        String string = pq7.v1(i2).d4.getString("agentSettings", null);
+        String string = cq7.w1(i2).d4.getString("agentSettings", null);
         if (TextUtils.isEmpty(string)) {
             return;
         }
@@ -30,12 +30,12 @@ public final class qc {
             this.d = TL_agent.settings.TLdeserialize(serializedData, serializedData.readInt32(false), false);
             serializedData.cleanup();
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
     public static qc c(int i2) {
-        return pq7.v1(i2).D0();
+        return cq7.w1(i2).E0();
     }
 
     public final void a(TL_agent.settings settingsVar) {
@@ -49,7 +49,7 @@ public final class qc {
         } else {
             str = null;
         }
-        pq7.v1(this.a).d4.edit().putString("agentSettings", str).apply();
+        cq7.w1(this.a).d4.edit().putString("agentSettings", str).apply();
         i();
     }
 
@@ -79,7 +79,7 @@ public final class qc {
     public final ArrayList e(String str) {
         ArrayList arrayList = new ArrayList();
         if (!TextUtils.isEmpty(str)) {
-            String string = pq7.v1(this.a).d4.getString("agentRecentModels_" + str, null);
+            String string = cq7.w1(this.a).d4.getString("agentRecentModels_" + str, null);
             if (!TextUtils.isEmpty(string)) {
                 try {
                     SerializedData serializedData = new SerializedData(Utilities.v(string));
@@ -93,7 +93,7 @@ public final class qc {
                     serializedData.cleanup();
                     return arrayList;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return arrayList;
                 }
             }
@@ -102,7 +102,7 @@ public final class qc {
     }
 
     public final boolean f(long j) {
-        return pq7.v1(this.a).r4.G0.f.contains(Long.valueOf(j));
+        return cq7.w1(this.a).r4.G0.f.contains(Long.valueOf(j));
     }
 
     public final void g() {
@@ -124,6 +124,6 @@ public final class qc {
     }
 
     public final void i() {
-        j38.f(this.a).k(j38.g4, new Object[0]);
+        v28.f(this.a).k(v28.g4, new Object[0]);
     }
 }

@@ -1,226 +1,188 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public final class gq7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final mv6 d = new mv6();
+public final class gq7 extends tn9 implements r28 {
+    public iob H;
+    public final Context c;
+    public final wx1 f;
+    public int h;
+    public int n;
+    public final z6c s;
+    public final int w;
+    public final boolean x;
+    public String y;
+    public final HashSet d = new HashSet();
+    public final ArrayList e = new ArrayList();
+    public final int r = yuc.w0;
+    public final r17 I = new r17(this, (byte) 13);
 
-    public gq7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public gq7(Context context, wx1 wx1Var, z6c z6cVar, int i, boolean z) {
+        this.s = z6cVar;
+        this.c = context;
+        this.f = wx1Var;
+        this.w = i;
+        this.x = z;
     }
 
-    public static defpackage.gq7 b(int r19, java.lang.String r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gq7.b(int, java.lang.String):gq7");
+    @Override
+    public final boolean D(vo9 vo9Var) {
+        int i = vo9Var.f;
+        if (i != 0 && i != 2) {
+            return false;
+        }
+        return true;
     }
 
-    public static gq7 c(int i, TLRPC.TL_help_peerColors tL_help_peerColors) {
-        boolean z;
-        try {
-            gq7 gq7Var = new gq7(i, tL_help_peerColors.hash);
-            for (int i2 = 0; i2 < tL_help_peerColors.colors.size(); i2++) {
-                fq7 b = fq7.b(tL_help_peerColors.colors.get(i2));
-                if (b != null) {
-                    if (b.c < 7 && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    b.b = z;
-                    if (!b.d) {
-                        gq7Var.c.add(b);
-                    }
-                    gq7Var.d.k(b.c, b);
-                }
+    public final Object E(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                return arrayList.get(i);
             }
-            return gq7Var;
-        } catch (Exception e) {
-            tk4.g(e, true);
             return null;
         }
+        return null;
     }
 
-    public final int a(int i, boolean z) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                fq7 fq7Var = (fq7) arrayList.get(i2);
-                if (!fq7Var.d && i >= fq7Var.l(z)) {
-                    i3++;
-                }
-                i2++;
-            } else {
-                return i3;
-            }
+    @Override
+    public final int b() {
+        return this.e.size() + this.n;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i < this.e.size()) {
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v28.G5 && objArr[0] == this.H) {
+            f();
         }
     }
 
-    public final fq7 d(int i) {
-        return (fq7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                fq7 fq7Var = (fq7) arrayList.get(i);
-                if (!fq7Var.d) {
-                    i2 = Math.max(i2, fq7Var.l(z));
-                }
-                i++;
-            } else {
-                return i2;
-            }
-        }
-    }
-
-    public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                fq7 fq7Var = (fq7) arrayList.get(i);
-                if (!fq7Var.d) {
-                    e = Math.min(e, fq7Var.e);
-                }
-                i++;
-            } else {
-                return e;
-            }
-        }
-    }
-
-    public final boolean g() {
+    @Override
+    public final void f() {
         ArrayList arrayList;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (((fq7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((fq7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
-            i++;
+        int b = b();
+        ArrayList arrayList2 = this.e;
+        arrayList2.clear();
+        HashSet hashSet = this.d;
+        hashSet.clear();
+        int i = this.w;
+        int i2 = this.r;
+        if (i == 0) {
+            arrayList = i57.e0(i2).c1;
+        } else {
+            arrayList = kr5.a(i2).b(i).a;
         }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    if (((fq7) obj).f > 0) {
-                        z = false;
-                        break;
-                    }
-                } else {
-                    z = true;
-                    break;
-                }
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            qh7 qh7Var = (qh7) arrayList.get(i4);
+            if ((!qh7Var.J2() || qh7Var.V2) && !hashSet.contains(Integer.valueOf(qh7Var.i1()))) {
+                arrayList2.add(qh7Var);
+                hashSet.add(Integer.valueOf(qh7Var.i1()));
             }
         }
-        if (z || (!z3 && !z2)) {
-            return true;
+        int i5 = this.n;
+        this.h = arrayList2.size();
+        if (i != 0) {
+            if (!kr5.a(i2).b(i).n && this.h != 0) {
+                i3 = Utilities.j(kr5.a(i2).b(i).m - this.h, 3, 0);
+            }
+            this.n = i3;
+        } else {
+            if (!i57.e0(i2).a2() && this.h != 0) {
+                i3 = Utilities.j(i57.e0(i2).l0() - this.h, 3, 0);
+            }
+            this.n = i3;
         }
-        return false;
+        int b2 = b();
+        if (b < b2) {
+            if (i5 > 0) {
+                m(b - i5, i5);
+            }
+            p(b, b2 - b);
+            return;
+        }
+        super.f();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                fq7 fq7Var = (fq7) arrayList.get(i2);
-                if (i2 > 0) {
-                    sb.append(";");
-                }
-                int[] iArr = fq7Var.h;
-                int[] iArr2 = fq7Var.g;
-                sb.append("#");
-                if (fq7Var.d) {
-                    sb.append("H");
-                }
-                if (fq7Var.e != 0 || fq7Var.f != 0) {
-                    sb.append("[");
-                    sb.append(fq7Var.e);
-                    sb.append(",");
-                    sb.append(fq7Var.f);
-                    sb.append("]");
-                }
-                sb.append(fq7Var.c);
-                sb.append("{");
-                sb.append(iArr2[0]);
-                if (iArr2[1] != iArr2[0]) {
-                    sb.append(",");
-                    sb.append(iArr2[1]);
-                    int i3 = iArr2[2];
-                    int i4 = iArr2[0];
-                    if (i3 != i4 || iArr2[3] != i4) {
-                        sb.append(",");
-                        sb.append(iArr2[2]);
-                        sb.append(",");
-                        sb.append(iArr2[3]);
-                        int i5 = iArr2[4];
-                        int i6 = iArr2[0];
-                        if (i5 != i6 || iArr2[5] != i6) {
-                            sb.append(",");
-                            sb.append(iArr2[4]);
-                            sb.append(",");
-                            sb.append(iArr2[5]);
+    @Override
+    public final void t(vo9 vo9Var, int i) {
+        boolean z;
+        int i2;
+        int i3 = vo9Var.f;
+        View view = vo9Var.a;
+        if (i3 == 0) {
+            am3 am3Var = (am3) view;
+            am3Var.v2 = true;
+            qh7 qh7Var = (qh7) E(i);
+            long E0 = qh7.E0(qh7Var.k);
+            int i4 = qh7Var.k.date;
+            if (this.x) {
+                am3Var.u0 = true;
+                long W1 = qh7Var.W1();
+                TLRPC.Message message = qh7Var.k;
+                TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                if (messageFwdHeader != null) {
+                    i2 = messageFwdHeader.date;
+                    if (i2 == 0) {
+                        int i5 = messageFwdHeader.saved_date;
+                        if (i5 != 0) {
+                            i2 = i5;
                         }
                     }
+                    z = false;
+                    E0 = W1;
                 }
-                if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                    sb.append("@");
-                    sb.append(iArr[0]);
-                    if (iArr[1] != iArr[0]) {
-                        sb.append(",");
-                        sb.append(iArr[1]);
-                        int i7 = iArr[2];
-                        int i8 = iArr[0];
-                        if (i7 != i8 || iArr[3] != i8) {
-                            sb.append(",");
-                            sb.append(iArr[2]);
-                            sb.append(",");
-                            sb.append(iArr[3]);
-                            int i9 = iArr[4];
-                            int i10 = iArr[0];
-                            if (i9 != i10 || iArr[5] != i10) {
-                                sb.append(",");
-                                sb.append(iArr[4]);
-                                sb.append(",");
-                                sb.append(iArr[5]);
-                            }
-                        }
-                    }
-                }
-                sb.append("}");
-                i2++;
+                i2 = message.date;
+                z = false;
+                E0 = W1;
             } else {
-                return sb.toString();
+                if (qh7Var.a4() || fh2.o0(this.r, E0)) {
+                    E0 = qh7Var.d1();
+                }
+                z = true;
+                i2 = i4;
             }
+            am3Var.b0(E0, qh7Var, i2, z, false);
+            am3Var.setDialogCellDelegate(new dq7(this));
+        } else if (i3 == 2) {
+            ((fq7) view).a(this.H);
         }
+    }
+
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        nt4 am3Var;
+        Context context = this.c;
+        if (i != 0) {
+            z6c z6cVar = this.s;
+            if (i != 1) {
+                if (i != 2) {
+                    am3Var = null;
+                } else {
+                    am3Var = new fq7(context, z6cVar);
+                }
+            } else {
+                nt4 nt4Var = new nt4(context, z6cVar);
+                nt4Var.setIsSingleCell(true);
+                nt4Var.setViewType(7);
+                am3Var = nt4Var;
+            }
+        } else {
+            am3Var = new am3(null, context, true, this.r, this.s);
+        }
+        return jz6.h(am3Var, am3Var, -1, -2);
     }
 }

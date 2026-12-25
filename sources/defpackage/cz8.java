@@ -1,48 +1,40 @@
 package defpackage;
-public final class cz8 implements Runnable {
-    public final byte a;
-    public final kz8 b;
 
-    public cz8(kz8 kz8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = kz8Var;
+import android.view.View;
+import android.widget.RelativeLayout;
+import org.telegram.ui.PopupNotificationActivity;
+public final class cz8 extends RelativeLayout {
+    public final PopupNotificationActivity a;
+
+    public cz8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
+        super(popupNotificationActivity2);
+        this.a = popupNotificationActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        kz8 kz8Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new cz8(kz8Var, (byte) 3));
-                eg2 eg2Var = kz8Var.P;
-                if (eg2Var != null) {
-                    eg2Var.setVisibility(0);
-                    eg2 eg2Var2 = kz8Var.P;
-                    eg2Var2.j6 = null;
-                    eg2Var2.invalidate();
-                }
-                qw1 qw1Var = kz8Var.i0;
-                if (qw1Var != null) {
-                    cn.g3(qw1Var);
-                    kz8Var.i0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                kz8Var.b(false);
-                return;
-            case 2:
-                kz8Var.b(false);
-                return;
-            default:
-                kz8Var.c();
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTag() instanceof String) {
+                int left = childAt.getLeft();
+                PopupNotificationActivity popupNotificationActivity = this.a;
+                childAt.layout(left, cn.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
+            }
         }
     }
 
-    public cz8(kz8 kz8Var, byte b) {
-        this.a = b;
-        this.b = kz8Var;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
+        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getTag() instanceof String) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight - cn.M(3.0f), 1073741824));
+            }
+        }
     }
 }

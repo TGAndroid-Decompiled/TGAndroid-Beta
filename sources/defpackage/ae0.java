@@ -21,8 +21,8 @@ public final class ae0 extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         Paint paint = this.b;
-        l8c.m(paint);
-        paint.setColor(l8c.u0(l8c.A8, this.c.getResourceProvider()));
+        d7c.m(paint);
+        paint.setColor(d7c.u0(d7c.A8, this.c.getResourceProvider()));
         paint.setAlpha((int) (getAlpha() * 255.0f));
         RectF rectF = cn.P;
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());

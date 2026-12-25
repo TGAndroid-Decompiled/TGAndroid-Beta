@@ -1,9 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public interface e62 {
-    void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2);
+public final class e62 implements j62 {
+    public final byte a;
+    public final TLRPC.User b;
 
-    void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j);
+    public e62(TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = user;
+    }
+
+    @Override
+    public final String run() {
+        an8 g;
+        StringBuilder sb;
+        String str;
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                g = an8.g();
+                sb = new StringBuilder("+");
+                str = user.phone;
+                break;
+            default:
+                g = an8.g();
+                sb = new StringBuilder("+");
+                str = user.phone;
+                break;
+        }
+        return bxb.k(sb, str, g);
+    }
 }

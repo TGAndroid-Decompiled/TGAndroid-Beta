@@ -1,29 +1,17 @@
 package defpackage;
-
-import org.telegram.ui.LanguageSelectActivity;
 public final class mc6 implements Runnable {
     public final byte a;
-    public final LanguageSelectActivity b;
+    public final Object b;
+    public final Object c;
 
-    public mc6(LanguageSelectActivity languageSelectActivity, byte b) {
+    public mc6(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = languageSelectActivity;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.s0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.o0();
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mc6.run():void");
     }
 }

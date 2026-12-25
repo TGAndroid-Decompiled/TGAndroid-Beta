@@ -1,5 +1,5 @@
 package defpackage;
-public final class hc0 extends y43 {
+public final class hc0 extends w43 {
     public final String a;
 
     public hc0(String str) {
@@ -10,8 +10,8 @@ public final class hc0 extends y43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof y43) {
-            return this.a.equals(((hc0) ((y43) obj)).a);
+        if (obj instanceof w43) {
+            return this.a.equals(((hc0) ((w43) obj)).a);
         }
         return false;
     }

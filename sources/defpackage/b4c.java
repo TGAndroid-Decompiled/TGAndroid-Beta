@@ -1,226 +1,227 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
 import android.text.TextUtils;
-import android.view.ViewOutlineProvider;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class b4c extends LinearLayout {
-    public final int a;
-    public final long b;
-    public final i1b c;
-    public final le0 d;
-    public final yg0 e;
-    public final az8 f;
-    public final kp h;
-    public fi7 n;
-    public boolean r;
-    public boolean s;
-    public kyc w;
-    public boolean x;
-    public float y;
+public final class b4c extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final dl2 c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public float h;
 
-    public b4c(int i, long j, h8c h8cVar, Context context) {
+    static {
+        new ro("animationProgress", (byte) 18);
+    }
+
+    public b4c(Context context) {
         super(context);
-        this.y = -6.0f;
-        this.a = i;
-        this.b = j;
-        setOrientation(1);
-        ac1 ac1Var = new ac1((byte) 9, context, this);
-        ac1Var.O(s39.d(null, i, j, l8c.I.o()));
-        i1b i1bVar = new i1b(context, i);
-        this.c = i1bVar;
-        ac1Var.addView(i1bVar, mgf.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
-        this.d = new le0((h8c) null);
-        yg0 yg0Var = new yg0(context);
-        this.e = yg0Var;
-        yg0Var.setRoundRadius(cn.M(21.0f));
-        ac1Var.addView(yg0Var, mgf.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
-        addView(ac1Var, mgf.r(-1, -2, 7));
-        az8 az8Var = new az8(context, 0, null, h8cVar);
-        this.f = az8Var;
-        EditTextBoldCursor textView = az8Var.getTextView();
-        textView.setEnabled(true);
-        textView.setSingleLine(true);
-        textView.setImeOptions(6);
-        az8Var.setTextRight(114);
-        ImageView l = rl4.l(context, 2131231798);
-        n9c.s(l, l8c.s6, h8cVar, PorterDuff.Mode.SRC_IN);
-        az8Var.addView(l, mgf.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
-        anf.a(l);
-        l.setOnClickListener(new j(textView, (byte) 3));
-        kp kpVar = new kp(context, false, true, false);
-        this.h = kpVar;
-        kpVar.n = false;
-        kpVar.setTypeface(cn.o());
-        n9c.U(kpVar, l8c.k7, h8cVar);
-        kpVar.setTextSize(cn.M(14.0f));
-        kpVar.setGravity(17);
-        kpVar.setAllowCancel(true);
-        kpVar.setScaleProperty(0.6f);
-        az8Var.addView(kpVar, mgf.d(56, 50.0f, 117, 0.0f, 0.0f, 44.0f, 0.0f));
-        textView.addTextChangedListener(new os6(this, (byte) 20));
-        addView(az8Var, mgf.r(-1, -2, 7));
-        i1bVar.setDelegate(new e6b(this, textView, false, (byte) 4));
-    }
-
-    public static void b(final android.content.Context r37, final int r38, final long r39, final org.telegram.tgnet.TLRPC.User r41, final java.lang.String r42, final boolean r43, final boolean r44, boolean r45, final defpackage.h8c r46) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b4c.b(android.content.Context, int, long, org.telegram.tgnet.TLRPC$User, java.lang.String, boolean, boolean, boolean, h8c):void");
-    }
-
-    public static void c(Context context, int i, long j, TLRPC.User user, String str, final boolean z, boolean z2, h8c h8cVar) {
-        boolean z3;
-        int i2;
-        String str2;
-        String a0;
-        boolean z4;
-        pq7 v1 = pq7.v1(i);
-        v1.N0(Long.valueOf(-j));
-        i01 h = dg9.h(1, h8cVar, context, true);
-        LinearLayout j2 = dg9.j(context, 1);
-        h.Q = j2;
-        LinearLayout linearLayout = new LinearLayout(context);
-        int i3 = l8c.A6;
-        TextView b = lpf.b(context, 20.0f, i3, true, null);
-        b.setText(xo6.M0(2131748263, null));
-        linearLayout.addView(b, mgf.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231278);
-        n9c.s(imageView, i3, h8cVar, PorterDuff.Mode.SRC_IN);
-        int i4 = l8c.c6;
-        l4a d0 = l8c.d0(l8c.u0(i4, h8cVar), 1, cn.M(18.0f));
-        j9c M = n9c.M(i4);
-        imageView.setBackground(d0);
-        n9c.j(imageView, d0, null, M, h8cVar);
-        linearLayout.addView(imageView, mgf.t(32, 32, 21, 0, 0, 10, 0));
-        j2.addView(linearLayout, mgf.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
-        final f81 g = xyb.g(24, h8cVar, context, true);
-        if (TextUtils.isEmpty(str) && !z) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        if (TextUtils.isEmpty(str) && !z && z3) {
-            i2 = 2131748268;
-        } else if (z3) {
-            i2 = 2131748269;
-        } else {
-            i2 = 2131748270;
-        }
-        g.setText(xo6.M0(i2, null));
-        if (str == null) {
-            str2 = "";
-        } else {
-            str2 = str;
-        }
-        final String[] strArr = {str2};
-        final boolean z5 = z3;
-        b4c b4cVar = new b4c(i, j, h8cVar, context);
-        b4cVar.setClipToOutline(true);
-        b4cVar.setOutlineProvider(new ViewOutlineProvider());
-        n9c.h(l8c.X5, h8cVar, b4cVar);
-        b4cVar.a(user, str, z, z2, new kyc() {
-            @Override
-            public final void a(Object obj) {
-                int i5;
-                String str3 = (String) obj;
-                strArr[0] = str3;
-                boolean isEmpty = TextUtils.isEmpty(str3);
-                boolean z6 = z5;
-                if (isEmpty && !z && z6) {
-                    i5 = 2131748268;
-                } else if (z6) {
-                    i5 = 2131748269;
-                } else {
-                    i5 = 2131748270;
-                }
-                g.i(xo6.M0(i5, null), true, true);
-            }
-        });
-        j2.addView(b4cVar, mgf.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
-        s5c s5cVar = new s5c(22, h8cVar, context);
-        if (uwc.D(user)) {
-            a0 = xo6.M0(2131748265, null);
-        } else {
-            a0 = xo6.a0(null, null, 2131748264, uwc.r(user));
-        }
-        s5cVar.setText(a0);
-        j2.addView(s5cVar, mgf.t(-1, -2, 7, 0, 0, 0, 0));
-        j2.addView(g, mgf.t(-1, 48, 7, 14, 19, 14, 12));
-        h.R0 = true;
-        h.p0(l8c.U6);
-        if (TextUtils.isEmpty(str) && !z && !z2) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        g.setOnClickListener(new dj1(g, b4cVar, v1, j, user, strArr, i, h, z4, h8cVar));
-        imageView.setOnClickListener(new mi(h, (byte) 6));
-        h.show();
-        EditTextBoldCursor textView = b4cVar.f.getTextView();
-        textView.post(new k(textView, (byte) 8));
-    }
-
-    public final void a(TLRPC.User user, String str, boolean z, boolean z2, kyc kycVar) {
-        boolean z3;
-        boolean z4;
         int i;
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        int i2 = this.a;
-        tL_message.from_id = pq7.v1(i2).B1(user.id);
-        pq7 v1 = pq7.v1(i2);
-        long j = this.b;
-        tL_message.peer_id = v1.B1(j);
-        tL_message.message = "";
-        tL_message.date = ConnectionsManager.getInstance(i2).getCurrentTime();
-        tL_message.out = false;
-        this.r = z;
-        this.s = z2;
-        fi7 fi7Var = new fi7(i2, tL_message, true, false);
-        this.n = fi7Var;
-        fi7Var.m2 = true;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("_\n_  ");
-        Point point = cn.q;
-        spannableStringBuilder.setSpan(new al8((int) Math.min(point.x * 0.5f, cn.M(200.0f))), 0, 1, 33);
-        spannableStringBuilder.setSpan(new al8((int) Math.min(point.x * 0.44f, cn.M(160.0f))), 2, 3, 33);
-        this.n.v = spannableStringBuilder;
-        TLRPC.Chat N0 = pq7.v1(i2).N0(Long.valueOf(-j));
-        if (N0 != null) {
-            z3 = true;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.f = 50;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        f8c.X(textView, d7c.A6, null);
+        k09.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (uo6.a0) {
+            i = 5;
         } else {
-            z3 = false;
+            i = 3;
         }
-        i1b i1bVar = this.c;
-        i1bVar.l6 = z3;
-        if (hh2.T(N0) && N0.megagroup) {
-            z4 = true;
+        textView.setGravity(i | 16);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        boolean z = uo6.a0;
+        if (z) {
+            i2 = 5;
         } else {
-            z4 = false;
+            i2 = 3;
         }
-        i1bVar.q6 = z4;
-        yxa.y();
-        this.n.o0(null);
-        yxa.x();
-        i1bVar.L3(this.n, null, false, false, false);
-        le0 le0Var = this.d;
-        le0Var.q(user);
-        this.e.g(user, le0Var);
-        this.w = kycVar;
-        this.x = true;
-        if (TextUtils.isEmpty(str) && !z) {
-            i = 2131748267;
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
         } else {
-            i = 2131748266;
+            f = 64.0f;
         }
-        this.f.o(str, xo6.M0(i, null), false);
-        this.x = false;
+        if (z) {
+            f2 = 64.0f;
+        } else {
+            f2 = 21.0f;
+        }
+        addView(textView, eff.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        f8c.X(textView2, d7c.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        if (uo6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setEllipsize(truncateAt);
+        boolean z2 = uo6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 64.0f;
+        }
+        if (z2) {
+            f4 = 64.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(textView2, eff.d(-2, -2.0f, i6, f3, 36.0f, f4, 0.0f));
+        dl2 dl2Var = new dl2(21, null, context);
+        this.c = dl2Var;
+        dl2Var.setDrawUnchecked(true);
+        dl2Var.setDrawBackgroundAsArc(10);
+        dl2Var.setDuration(100L);
+        dl2Var.b(d7c.b7, d7c.d7, d7c.e7);
+        addView(dl2Var, eff.d(20, 20.0f, (uo6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        setClipChildren(false);
+    }
+
+    public void setAnimationProgress(float f) {
+        this.h = f;
+        getMeasuredWidth();
+        cn.M(40.0f);
+        getMeasuredHeight();
+    }
+
+    public final void b(String str, String str2, boolean z, boolean z2) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        this.d = z2;
+        textView2.setVisibility(0);
+        this.e = z;
+        if (z) {
+            textView2.setLines(0);
+            textView2.setMaxLines(0);
+            textView2.setSingleLine(false);
+            textView2.setEllipsize(null);
+            textView2.setPadding(0, 0, 0, cn.M(11.0f));
+        } else {
+            textView2.setLines(1);
+            textView2.setMaxLines(1);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            textView2.setPadding(0, 0, 0, 0);
+        }
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -2;
+        layoutParams.topMargin = cn.M(10.0f);
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z2);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (uo6.a0) {
+                M = 0.0f;
+            } else {
+                M = cn.M(64.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (uo6.a0) {
+                i = cn.M(64.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, d7c.h0);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.checkbox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.a.q);
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        TextView textView = this.b;
+        if (textView != null) {
+            sb.append("\n");
+            sb.append(textView.getText());
+        }
+        accessibilityNodeInfo.setText(sb);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        if (this.e) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+            return;
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.b.getVisibility() == 0) {
+            f = 64.0f;
+        } else {
+            f = this.f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(cn.M(f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        motionEvent.getX();
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public void setBackgroundColor(int i) {
+        clearAnimation();
+        super.setBackgroundColor(i);
+    }
+
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setHeight(int i) {
+        this.f = i;
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.a.setTypeface(typeface);
     }
 }

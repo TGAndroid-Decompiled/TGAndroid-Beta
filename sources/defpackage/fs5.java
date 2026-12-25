@@ -1,127 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import j$.time.ZoneOffset;
-import j$.time.format.DateTimeFormatter;
-import j$.util.DateRetargetClass;
-import java.text.SimpleDateFormat;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 public final class fs5 {
-    public static final a19 b = new a19("fire-global");
-    public static final a19 c = new a19("fire-count");
-    public static final a19 d = new a19("last-used-date");
-    public final d86 a;
+    public boolean a;
+    public float b;
+    public float c;
+    public int d;
+    public StaticLayout e;
+    public Bitmap f;
+    public int g;
+    public int h;
+    public int i;
+    public long j;
+    public float k;
+    public float l;
+    public final gs5 m;
 
-    public fs5(Context context, String str) {
-        this.a = new d86(context, "FirebaseHeartBeat".concat(str));
+    public fs5(gs5 gs5Var) {
+        this.m = gs5Var;
     }
 
-    public static String c(long j) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return DateRetargetClass.toInstant(new Date(j)).atOffset(ZoneOffset.UTC).toLocalDateTime().format(DateTimeFormatter.ISO_LOCAL_DATE);
+    public final void a(int i, boolean z) {
+        float f;
+        ArrayList arrayList;
+        gs5 gs5Var = this.m;
+        ArrayList arrayList2 = gs5Var.g;
+        HashMap hashMap = gs5Var.c;
+        RectF rectF = gs5Var.d;
+        jqd jqdVar = Utilities.c;
+        this.j = Math.abs(jqdVar.nextLong() % 2250) + 2250;
+        this.k = (Math.abs(jqdVar.nextFloat()) * 0.45f) + 0.6f;
+        String str = p1e.a[Math.abs(((int) jqdVar.nextLong()) % 49)];
+        if (str.length() > 7) {
+            this.k *= 0.6f;
+        } else if (str.length() > 5) {
+            this.k *= 0.75f;
         }
-        return new SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(new Date(j));
-    }
-
-    public static a19 d(qx7 qx7Var, String str) {
-        for (Map.Entry entry : qx7Var.a().entrySet()) {
-            if (entry.getValue() instanceof Set) {
-                for (String str2 : (Set) entry.getValue()) {
-                    if (str.equals(str2)) {
-                        String str3 = ((a19) entry.getKey()).a;
-                        str3.getClass();
-                        return new a19(str3);
+        StaticLayout staticLayout = new StaticLayout(str, gs5Var.a, cn.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.e = staticLayout;
+        if (staticLayout.getLineCount() <= 0) {
+            this.i = 0;
+            this.h = 0;
+            this.g = 0;
+        } else {
+            this.g = (int) this.e.getLineLeft(0);
+            this.h = (int) this.e.getLineWidth(0);
+            this.i = this.e.getHeight();
+        }
+        Bitmap bitmap = (Bitmap) hashMap.get(str);
+        this.f = bitmap;
+        if (bitmap == null) {
+            this.f = Bitmap.createBitmap(Math.max(1, this.h - Math.max(0, this.g)), Math.max(1, this.i), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(this.f);
+            canvas.translate(-this.g, 0.0f);
+            this.e.draw(canvas);
+            hashMap.put(str, this.f);
+        }
+        float f2 = this.h / 4.0f;
+        float f3 = rectF.left + f2;
+        float f4 = rectF.right - f2;
+        if (i % 2 == 0) {
+            f4 = rectF.centerX() - (this.h / 2.0f);
+        } else {
+            f3 = rectF.centerX() + (this.h / 2.0f);
+        }
+        float f5 = f4 - f3;
+        float abs = Math.abs(((int) jqdVar.nextLong()) % f5) + f3;
+        float abs2 = Math.abs(((int) jqdVar.nextLong()) % rectF.height()) + rectF.top;
+        int i2 = 0;
+        float f6 = 0.0f;
+        while (i2 < 10) {
+            jqd jqdVar2 = Utilities.c;
+            float abs3 = Math.abs(((int) jqdVar2.nextLong()) % f5) + f3;
+            float abs4 = Math.abs(((int) jqdVar2.nextLong()) % rectF.height()) + rectF.top;
+            float f7 = 2.1474836E9f;
+            int i3 = 0;
+            while (i3 < arrayList2.size()) {
+                fs5 fs5Var = (fs5) arrayList2.get(i3);
+                if (!fs5Var.a) {
+                    arrayList = arrayList2;
+                } else {
+                    arrayList = arrayList2;
+                    float min = Math.min(Math.abs(((((this.k / gs5Var.b) * fs5Var.h) * 1.1f) + fs5Var.b) - abs3), Math.abs(fs5Var.b - abs3));
+                    float f8 = fs5Var.c - abs4;
+                    float f9 = (f8 * f8) + (min * min);
+                    if (f9 < f7) {
+                        f7 = f9;
                     }
                 }
-                continue;
+                i3++;
+                arrayList2 = arrayList;
             }
-        }
-        return null;
-    }
-
-    public static void f(qx7 qx7Var, String str) {
-        a19 d2 = d(qx7Var, str);
-        if (d2 == null) {
-            return;
-        }
-        HashSet hashSet = new HashSet((Collection) bff.a(qx7Var, d2, new HashSet()));
-        hashSet.remove(str);
-        if (hashSet.isEmpty()) {
-            qx7Var.b();
-            qx7Var.a.remove(d2);
-            return;
-        }
-        qx7Var.d(d2, hashSet);
-    }
-
-    public final synchronized void a() {
-        this.a.a(new l23(this));
-    }
-
-    public final synchronized ArrayList b() {
-        ArrayList arrayList;
-        arrayList = new ArrayList();
-        String c2 = c(System.currentTimeMillis());
-        for (Map.Entry entry : ((Map) yie.a(new zc3(this.a, null, (byte) 1))).entrySet()) {
-            if (entry.getValue() instanceof Set) {
-                HashSet hashSet = new HashSet((Set) entry.getValue());
-                hashSet.remove(c2);
-                if (!hashSet.isEmpty()) {
-                    arrayList.add(new qc0(((a19) entry.getKey()).a, new ArrayList(hashSet)));
-                }
+            ArrayList arrayList3 = arrayList2;
+            if (f7 > f6) {
+                abs2 = abs4;
+                f6 = f7;
+                abs = abs3;
             }
+            i2++;
+            arrayList2 = arrayList3;
         }
-        j(System.currentTimeMillis());
-        return arrayList;
-    }
-
-    public final synchronized void e() {
-        this.a.a(new z1(this, c(System.currentTimeMillis())));
-    }
-
-    public final synchronized boolean g(long j) {
-        return h(b, j);
-    }
-
-    public final synchronized boolean h(a19 a19Var, long j) {
-        if (c(((Long) this.a.b(a19Var, -1L)).longValue()).equals(c(j))) {
-            return false;
+        this.b = abs;
+        this.c = abs2;
+        rectF.centerX();
+        rectF.centerY();
+        jqd jqdVar3 = Utilities.c;
+        this.d = (int) (((jqdVar3.nextInt(50) + 50) / 100.0f) * 255.0f);
+        if (z) {
+            f = Math.abs((jqdVar3.nextFloat() % 1.0f) * 0.9f);
+        } else {
+            f = 0.0f;
         }
-        qx7 qx7Var = (qx7) yie.a(new b86(this.a, a19Var, Long.valueOf(j), null, (byte) 1));
-        return true;
-    }
-
-    public final synchronized void i(long j, String str) {
-        try {
-            try {
-                String c2 = c(j);
-                str.getClass();
-                a19 a19Var = new a19(str);
-                this.a.a(new m63(this, c2, str, a19Var, (byte) 2));
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            throw th;
-        }
-    }
-
-    public final synchronized void j(final long j) {
-        this.a.a(new c15() {
-            @Override
-            public final Object invoke(Object obj) {
-                ((qx7) obj).c(fs5.b, Long.valueOf(j));
-                return null;
-            }
-        });
+        this.l = f;
+        this.a = true;
     }
 }

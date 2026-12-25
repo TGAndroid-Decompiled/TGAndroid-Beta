@@ -1,28 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class wi6 extends t1 {
-    public final byte b = 1;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class wi6 implements TextWatcher {
+    public final byte a;
+    public final aj6 b;
 
-    public wi6(Context context) {
-        super(context, (byte) 9);
+    public wi6(aj6 aj6Var, byte b) {
+        this.a = b;
+        this.b = aj6Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        aj6 aj6Var = this.b;
+        switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
+                if (!aj6Var.R) {
+                    if (editable.toString().equals("0")) {
+                        aj6Var.J.setText("");
+                        return;
+                    }
+                    try {
+                        int parseInt = Integer.parseInt(editable.toString());
+                        if (parseInt > 100000) {
+                            aj6Var.j0();
+                            return;
+                        } else {
+                            aj6Var.i0(parseInt);
+                            return;
+                        }
+                    } catch (NumberFormatException unused) {
+                        aj6Var.j0();
+                        return;
+                    }
+                }
                 return;
             default:
-                super.dispatchDraw(canvas);
-                invalidate();
+                s24.l(editable, aj6Var.O.getPaint().getFontMetricsInt(), false);
                 return;
         }
     }
 
-    public wi6(cj6 cj6Var, Context context) {
-        super(context, (byte) 9);
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,14 +1,19 @@
 package defpackage;
-public abstract class o7e {
-    public static final pg4 a;
-    public static final pg4 b;
-    public static final pg4[] c;
+public final class o7e extends ryd {
+    public final transient Object[] e;
 
-    static {
-        pg4 pg4Var = new pg4("EXECUTE", 1L);
-        a = pg4Var;
-        pg4 pg4Var2 = new pg4("INIT", 1L);
-        b = pg4Var2;
-        c = new pg4[]{pg4Var, pg4Var2};
+    public o7e(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
+    }
+
+    @Override
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o7e.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

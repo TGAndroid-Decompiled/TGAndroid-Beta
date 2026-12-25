@@ -11,10 +11,10 @@ public final class n40 extends tp {
     public final byte b;
     public final Object c;
 
-    public n40(djd djdVar) {
+    public n40(thd thdVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = djdVar;
+        this.c = thdVar;
     }
 
     @Override
@@ -27,7 +27,7 @@ public final class n40 extends tp {
                 a aVar = (a) obj;
                 a50 a50Var = (a50) obj2;
                 a50Var.J2 = f;
-                p5b titleTextView = aVar.getTitleTextView();
+                q4b titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f3 = 1.0f - f;
                 titleTextView.setTranslationX(cn.M(-52.0f) * f3);
@@ -59,52 +59,52 @@ public final class n40 extends tp {
                 a50Var.b.invalidate();
                 return;
             case 1:
-                yx1.Yd = f;
-                yx1 yx1Var = (yx1) obj2;
-                ColorMatrix colorMatrix = yx1Var.n7;
+                wx1.Yd = f;
+                wx1 wx1Var = (wx1) obj2;
+                ColorMatrix colorMatrix = wx1Var.n7;
                 colorMatrix.setSaturation(f);
-                yx1Var.m7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                wx1Var.m7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 return;
             case 2:
-                t13 t13Var = (t13) obj;
-                t13 t13Var2 = (t13) obj2;
-                t13Var2.l0 = f;
-                t13Var2.invalidate();
+                r13 r13Var = (r13) obj;
+                r13 r13Var2 = (r13) obj2;
+                r13Var2.l0 = f;
+                r13Var2.invalidate();
                 return;
             case 3:
-                bp4 bp4Var = (bp4) obj2;
-                bp4Var.B0 = f;
-                int i = bp4Var.c0;
-                h8c h8cVar = bp4Var.a;
-                bp4Var.b0.setColor(or2.f(f, l8c.u0(i, h8cVar), l8c.u0(bp4Var.h0, h8cVar)));
-                ew ewVar = bp4Var.J;
+                ap4 ap4Var = (ap4) obj2;
+                ap4Var.B0 = f;
+                int i = ap4Var.c0;
+                z6c z6cVar = ap4Var.a;
+                ap4Var.b0.setColor(mr2.f(f, d7c.u0(i, z6cVar), d7c.u0(ap4Var.h0, z6cVar)));
+                ew ewVar = ap4Var.J;
                 ewVar.n1();
                 ewVar.invalidate();
-                ((bp4) obj).invalidate();
+                ((ap4) obj).invalidate();
                 return;
             case 4:
                 ((View) obj).setAlpha(f);
-                fp8 fp8Var = ((PhotoViewer) obj2).G1;
-                if (fp8Var != null) {
-                    fp8Var.setVideoThumbFlashAlpha(f);
+                fo8 fo8Var = ((PhotoViewer) obj2).G1;
+                if (fo8Var != null) {
+                    fo8Var.setVideoThumbFlashAlpha(f);
                     return;
                 }
                 return;
             case 5:
-                djd djdVar = (djd) obj;
-                djd djdVar2 = (djd) obj2;
-                djdVar2.H = f;
-                djdVar2.invalidate();
+                thd thdVar = (thd) obj;
+                thd thdVar2 = (thd) obj2;
+                thdVar2.H = f;
+                thdVar2.invalidate();
                 return;
             default:
-                urd urdVar = (urd) obj;
-                urd urdVar2 = (urd) obj2;
-                urdVar2.I = f;
-                trd trdVar = urdVar2.P;
-                if (trdVar != null) {
-                    trdVar.b(f);
+                lqd lqdVar = (lqd) obj;
+                lqd lqdVar2 = (lqd) obj2;
+                lqdVar2.I = f;
+                kqd kqdVar = lqdVar2.P;
+                if (kqdVar != null) {
+                    kqdVar.b(f);
                 }
-                urdVar2.invalidate();
+                lqdVar2.invalidate();
                 return;
         }
     }
@@ -118,21 +118,21 @@ public final class n40 extends tp {
                 a aVar = (a) obj;
                 return Float.valueOf(((a50) obj2).J2);
             case 1:
-                return Float.valueOf(yx1.Yd);
+                return Float.valueOf(wx1.Yd);
             case 2:
-                t13 t13Var = (t13) obj;
-                return Float.valueOf(((t13) obj2).l0);
+                r13 r13Var = (r13) obj;
+                return Float.valueOf(((r13) obj2).l0);
             case 3:
-                bp4 bp4Var = (bp4) obj;
-                return Float.valueOf(((bp4) obj2).B0);
+                ap4 ap4Var = (ap4) obj;
+                return Float.valueOf(((ap4) obj2).B0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                djd djdVar = (djd) obj;
-                return Float.valueOf(((djd) obj2).H);
+                thd thdVar = (thd) obj;
+                return Float.valueOf(((thd) obj2).H);
             default:
-                urd urdVar = (urd) obj;
-                return Float.valueOf(((urd) obj2).I);
+                lqd lqdVar = (lqd) obj;
+                return Float.valueOf(((lqd) obj2).I);
         }
     }
 
@@ -142,10 +142,10 @@ public final class n40 extends tp {
         this.c = frameLayout;
     }
 
-    public n40(urd urdVar) {
+    public n40(lqd lqdVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = urdVar;
+        this.c = lqdVar;
     }
 
     public n40(PhotoViewer photoViewer) {
@@ -154,10 +154,10 @@ public final class n40 extends tp {
         this.c = photoViewer;
     }
 
-    public n40(yx1 yx1Var) {
+    public n40(wx1 wx1Var) {
         super("", (byte) 0);
         this.b = (byte) 1;
-        this.c = yx1Var;
+        this.c = wx1Var;
     }
 
     public n40(a50 a50Var) {

@@ -16,7 +16,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 public class yg0 extends View {
-    public z4c H;
+    public t3c H;
     private Path I;
     public ColorMatrixColorFilter J;
     public ImageReceiver a;
@@ -126,7 +126,7 @@ public class yg0 extends View {
     public le0 getAvatarDrawable() {
         le0 le0Var = this.h;
         if (le0Var == null) {
-            le0 le0Var2 = new le0((h8c) null);
+            le0 le0Var2 = new le0((z6c) null);
             this.h = le0Var2;
             return le0Var2;
         }
@@ -141,31 +141,31 @@ public class yg0 extends View {
         return this.a.a1;
     }
 
-    public final void h(int i, long j, xz5 xz5Var, xz5 xz5Var2, Object obj, String str, String str2, String str3) {
-        this.a.Y(xz5Var, str, xz5Var2, str2, null, j, str3, obj, i);
+    public final void h(int i, long j, tz5 tz5Var, tz5 tz5Var2, Object obj, String str, String str2, String str3) {
+        this.a.Y(tz5Var, str, tz5Var2, str2, null, j, str3, obj, i);
         f();
     }
 
-    public final void j(xz5 xz5Var, String str, xz5 xz5Var2, String str2, int i, Object obj) {
-        l(xz5Var, str, xz5Var2, str2, null, null, i, obj);
+    public final void j(tz5 tz5Var, String str, tz5 tz5Var2, String str2, int i, Object obj) {
+        l(tz5Var, str, tz5Var2, str2, null, null, i, obj);
     }
 
-    public final void k(xz5 xz5Var, String str, xz5 xz5Var2, String str2, Drawable drawable, Object obj) {
-        this.a.X(xz5Var, str, xz5Var2, str2, null, null, drawable, 0L, null, obj, 1);
+    public final void k(tz5 tz5Var, String str, tz5 tz5Var2, String str2, Drawable drawable, Object obj) {
+        this.a.X(tz5Var, str, tz5Var2, str2, null, null, drawable, 0L, null, obj, 1);
         f();
     }
 
-    public final void l(xz5 xz5Var, String str, xz5 xz5Var2, String str2, Drawable drawable, String str3, int i, Object obj) {
-        this.a.Y(xz5Var, str, xz5Var2, str2, drawable, i, str3, obj, 0);
+    public final void l(tz5 tz5Var, String str, tz5 tz5Var2, String str2, Drawable drawable, String str3, int i, Object obj) {
+        this.a.Y(tz5Var, str, tz5Var2, str2, drawable, i, str3, obj, 0);
         f();
     }
 
-    public final void m(xz5 xz5Var, String str, Drawable drawable, Object obj) {
-        l(xz5Var, str, null, null, drawable, null, 0, obj);
+    public final void m(tz5 tz5Var, String str, Drawable drawable, Object obj) {
+        l(tz5Var, str, null, null, drawable, null, 0, obj);
     }
 
-    public final void o(xz5 xz5Var, String str, String str2, Drawable drawable, Object obj) {
-        l(xz5Var, str, null, null, drawable, str2, 0, obj);
+    public final void o(tz5 tz5Var, String str, String str2, Drawable drawable, Object obj) {
+        l(tz5Var, str, null, null, drawable, str2, 0, obj);
     }
 
     @Override
@@ -246,11 +246,11 @@ public class yg0 extends View {
     }
 
     public final void p(String str, String str2, Drawable drawable) {
-        l(xz5.g(str), str2, null, null, drawable, null, 0, null);
+        l(tz5.g(str), str2, null, null, drawable, null, 0, null);
     }
 
-    public final void q(xz5 xz5Var, String str, Drawable drawable, Object obj) {
-        l(xz5Var, str, null, null, drawable, null, 0, obj);
+    public final void q(tz5 tz5Var, String str, Drawable drawable, Object obj) {
+        l(tz5Var, str, null, null, drawable, null, 0, obj);
     }
 
     public final void r() {
@@ -289,7 +289,7 @@ public class yg0 extends View {
             }
             return;
         }
-        w5c.h("You should call setBlurAllowed(...) only when detached!");
+        qac.g("You should call setBlurAllowed(...) only when detached!");
     }
 
     public void setBlurredText(CharSequence charSequence) {
@@ -297,7 +297,7 @@ public class yg0 extends View {
             this.H = null;
             return;
         }
-        this.H = new z4c(charSequence, 16.5f, cn.o());
+        this.H = new t3c(charSequence, 16.5f, cn.o());
         if (this.J == null) {
             ColorMatrix colorMatrix = new ColorMatrix();
             colorMatrix.setSaturation(1.2f);
@@ -317,7 +317,7 @@ public class yg0 extends View {
 
     public void setHasBlur(boolean z) {
         if (z && !this.s) {
-            w5c.h("You should call setBlurAllowed(...) before calling setHasBlur(true)!");
+            qac.g("You should call setBlurAllowed(...) before calling setHasBlur(true)!");
             return;
         }
         this.r = z;

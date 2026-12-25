@@ -1,5 +1,5 @@
 package defpackage;
-public final class pl0 implements b78 {
+public final class pl0 implements n68 {
     public final byte a;
     public final wl0 b;
 
@@ -9,7 +9,7 @@ public final class pl0 implements b78 {
     }
 
     @Override
-    public final void k1(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl0.k1(java.lang.Object):void");
+    public final void j1(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl0.j1(java.lang.Object):void");
     }
 }

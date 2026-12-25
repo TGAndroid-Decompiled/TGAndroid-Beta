@@ -1,33 +1,33 @@
 package defpackage;
 
 import java.util.List;
-public final class h4 implements tf4 {
+public final class h4 implements rf4 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final ye8 b = new ye8(16384);
+    public final yd8 b = new yd8(16384);
     public boolean c;
 
     @Override
-    public final int b(uf4 uf4Var, w41 w41Var) {
-        ye8 ye8Var = this.b;
-        int read = ((xg3) uf4Var).read(ye8Var.a, 0, 16384);
+    public final int b(sf4 sf4Var, u41 u41Var) {
+        yd8 yd8Var = this.b;
+        int read = ((vg3) sf4Var).read(yd8Var.a, 0, 16384);
         if (read == -1) {
             return -1;
         }
-        ye8Var.N(0);
-        ye8Var.M(read);
+        yd8Var.N(0);
+        yd8Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.a(ye8Var);
+        g4Var.a(yd8Var);
         return 0;
     }
 
     @Override
-    public final boolean c(defpackage.uf4 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4.c(uf4):boolean");
+    public final boolean c(defpackage.sf4 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4.c(sf4):boolean");
     }
 
     @Override
@@ -38,19 +38,19 @@ public final class h4 implements tf4 {
 
     @Override
     public final List e() {
-        bw4 bw4Var = b16.b;
-        return zq9.e;
+        zv4 zv4Var = x06.b;
+        return zp9.e;
     }
 
     @Override
-    public final void f(vf4 vf4Var) {
-        this.a.g(vf4Var, new rrc(0, 1));
-        vf4Var.a0();
-        vf4Var.A1(new kf0(-9223372036854775807L));
+    public final void f(tf4 tf4Var) {
+        this.a.g(tf4Var, new iqc(0, 1));
+        tf4Var.Z();
+        tf4Var.z1(new kf0(-9223372036854775807L));
     }
 
     @Override
-    public final tf4 a() {
+    public final rf4 a() {
         return this;
     }
 

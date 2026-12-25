@@ -1,43 +1,30 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sf9 implements Parcelable {
-    sf9 EF5;
-    public static final sf9[] a = {new Enum("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<sf9> CREATOR = new d2e((byte) 1);
+import android.graphics.Canvas;
+public final class sf9 extends un9 {
+    public q33 i3;
+    public fg9 j3;
 
-    public static sf9 a(String str) {
-        sf9[] values;
-        for (sf9 sf9Var : values()) {
-            sf9Var.getClass();
-            if (str.equals("public-key")) {
-                return sf9Var;
-            }
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.j3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
         }
-        throw new Exception(yz6.m("PublicKeyCredentialType ", str, " not supported"));
-    }
-
-    public static sf9 valueOf(String str) {
-        return (sf9) Enum.valueOf(sf9.class, str);
-    }
-
-    public static sf9[] values() {
-        return (sf9[]) a.clone();
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+        q33 q33Var = this.i3;
+        if (q33Var != null) {
+            q33Var.accept(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        fg9 fg9Var = this.j3;
+        if (fg9Var != null) {
+            fg9Var.accept(canvas2);
+            canvas2.restoreToCount(i);
+        }
     }
 }

@@ -1,20 +1,38 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class zuc extends ni0 {
-    public ByteBuffer d;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.UserInfoActivity;
+public final class zuc implements Runnable {
+    public final byte a;
+    public final UserInfoActivity b;
 
-    static {
-        Logger.getLogger(zuc.class.getName());
+    public zuc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
-
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    public final void run() {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
+                return;
+            case 1:
+                za zaVar = userInfoActivity.y;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                    return;
+                }
+                return;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
+                return;
+            default:
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
+                return;
+        }
     }
 }

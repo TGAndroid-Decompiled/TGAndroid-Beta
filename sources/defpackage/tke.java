@@ -1,17 +1,16 @@
 package defpackage;
-public final class tke implements y68 {
-    public static final tke a = new Object();
+public final class tke extends d73 {
+    public final rt7 b;
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
+    public tke(rt7 rt7Var) {
+        super((byte) 4);
+        this.b = rt7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(Object obj) {
+        v5g b = d6g.b();
+        rt7 rt7Var = this.b;
+        return new aef(rt7Var, (gxb) obj, b, new t7b(rt7Var.b()));
     }
 }

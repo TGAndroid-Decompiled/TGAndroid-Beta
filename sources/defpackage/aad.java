@@ -1,163 +1,235 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-public abstract class aad extends FrameLayout {
-    public Activity a;
-    public boolean b;
-    public rp c;
-    public VelocityTracker d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public boolean r;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.animation.LinearInterpolator;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.RadialProgress2;
+public final class aad implements rg7 {
+    public final dg2 a;
+    public final un9 b;
+    public final float c;
+    public float d;
+    public final Paint e = new Paint(1);
+    public final ValueAnimator f;
+    public final ChatActivityEnterView.RecordCircle g;
+    public final int h;
+    public final sg7 i;
+    public final z6c j;
+    public float k;
+    public float l;
 
-    public static WindowManager.LayoutParams a() {
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        layoutParams.height = -1;
-        layoutParams.format = -2;
-        layoutParams.width = -1;
-        layoutParams.gravity = 51;
-        layoutParams.type = 99;
-        layoutParams.screenOrientation = 1;
-        cn.m(layoutParams);
-        layoutParams.flags = -2144665216;
-        return layoutParams;
+    public aad(dg2 dg2Var, ju1 ju1Var, un9 un9Var, sg7 sg7Var, z6c z6cVar) {
+        this.j = z6cVar;
+        this.a = dg2Var;
+        this.i = sg7Var;
+        this.b = un9Var;
+        dg2Var.setEnterTransitionInProgress(true);
+        ChatActivityEnterView.RecordCircle recordCircle = ju1Var.getRecordCircle();
+        this.g = recordCircle;
+        if (recordCircle != null) {
+            this.c = recordCircle.P;
+            recordCircle.Q = true;
+            recordCircle.R = true;
+        }
+        Paint paint = new Paint(1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        paint.setShader(new LinearGradient(0.0f, cn.M(12.0f), 0.0f, 0.0f, 0, -16777216, Shader.TileMode.CLAMP));
+        this.h = dg2Var.getMessageObject().m1;
+        sg7Var.a.add(this);
+        sg7Var.a();
+        sg7Var.c.invalidate();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new snb(this, sg7Var, (byte) 5));
+        ofFloat.setInterpolator(new LinearInterpolator());
+        ofFloat.setDuration(220L);
+        ofFloat.addListener(new z9d(this, dg2Var, sg7Var));
+        if (dg2Var.getSeekBarWaveform() != null) {
+            gga seekBarWaveform = dg2Var.getSeekBarWaveform();
+            seekBarWaveform.v.f(true, 0.0f);
+            dg2 dg2Var2 = seekBarWaveform.n;
+            if (dg2Var2 != null) {
+                dg2Var2.invalidate();
+            }
+        }
     }
 
-    public final void b() {
-        c(330L);
-    }
-
-    public final void c(long j) {
-        if (!this.f) {
-            this.f = true;
-            if (r7d.p1 != null) {
-                if (VoIPService.getSharedInstance() != null) {
-                    int measuredHeight = r7d.p1.x0.getMeasuredHeight();
-                    if (r7d.p1.G0 && !VoIPService.getSharedInstance().isConverting()) {
-                        r7d r7dVar = r7d.p1;
-                        k8d.f(r7dVar.b, r7dVar.a, r7dVar.x0.getMeasuredWidth(), measuredHeight, 0);
-                        WindowInsets windowInsets = r7d.p1.u0;
-                        if (windowInsets != null) {
-                            k8d.Z = windowInsets.getSystemWindowInsetTop();
-                            r7d.p1.u0.getSystemWindowInsetBottom();
+    @Override
+    public final void a(final Canvas canvas) {
+        float f;
+        float x;
+        final float y;
+        float y2;
+        float x2;
+        float f2;
+        float f3;
+        final float f4 = this.d;
+        if (f4 > 0.6f) {
+            f = 1.0f;
+        } else {
+            f = f4 / 0.6f;
+        }
+        ChatActivityEnterView.RecordCircle recordCircle = this.g;
+        sg7 sg7Var = this.i;
+        if (recordCircle == null) {
+            x = 0.0f;
+            y = 0.0f;
+        } else {
+            x = (recordCircle.getX() + recordCircle.N) - sg7Var.getX();
+            y = (recordCircle.getY() + recordCircle.O) - sg7Var.getY();
+        }
+        dg2 dg2Var = this.a;
+        int i = dg2Var.getMessageObject().m1;
+        int i2 = this.h;
+        un9 un9Var = this.b;
+        if (i != i2) {
+            x2 = this.k;
+            y2 = this.l;
+        } else {
+            y2 = (un9Var.getY() + (dg2Var.getY() + dg2Var.getRadialProgress().a.centerY())) - sg7Var.getY();
+            x2 = (un9Var.getX() + (dg2Var.getX() + dg2Var.getRadialProgress().a.centerX())) - sg7Var.getX();
+        }
+        this.k = x2;
+        this.l = y2;
+        float interpolation = k93.f.getInterpolation(f4);
+        float interpolation2 = k93.h.getInterpolation(f4);
+        final float f5 = (x2 * interpolation2) + ((1.0f - interpolation2) * x);
+        float f6 = 1.0f - interpolation;
+        final float f7 = (y2 * interpolation) + (y * f6);
+        float height = dg2Var.getRadialProgress().a.height() / 2.0f;
+        float f8 = (height * interpolation) + (this.c * f6);
+        un9Var.getY();
+        sg7Var.getY();
+        un9Var.getMeasuredHeight();
+        if (sg7Var.getMeasuredHeight() > 0) {
+            sg7Var.getMeasuredHeight();
+        }
+        int i3 = dg2Var.getRadialProgress().p;
+        int i4 = d7c.Je;
+        z6c z6cVar = this.j;
+        float f9 = f;
+        int u0 = d7c.u0(i4, z6cVar);
+        if (i3 < 0) {
+            i3 = i4;
+        }
+        int f10 = mr2.f(interpolation, u0, d7c.u0(i3, z6cVar));
+        Paint paint = this.e;
+        paint.setColor(f10);
+        if (recordCircle != null) {
+            float f11 = 1.0f - f9;
+            gn0 gn0Var = recordCircle.h;
+            gn0 gn0Var2 = recordCircle.n;
+            f2 = x;
+            float interpolation3 = k93.g.getInterpolation(recordCircle.L);
+            ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
+            float f12 = chatActivityEnterView.a5;
+            if (f12 > 0.7f) {
+                f3 = 1.0f;
+            } else {
+                f3 = f12 / 0.7f;
+            }
+            int save = canvas.save();
+            float f13 = f3;
+            float f14 = ((gn0Var2.t * 1.4f) + 0.878f) * chatActivityEnterView.Y4 * f13 * interpolation3 * f11;
+            canvas.scale(f14, f14, f5, f7);
+            gn0Var2.a(f5, f7, canvas, gn0Var2.d);
+            canvas.restoreToCount(save);
+            float f15 = ((gn0Var.t * 1.4f) + 0.926f) * chatActivityEnterView.Y4 * f13 * interpolation3 * f11;
+            int save2 = canvas.save();
+            canvas.scale(f15, f15, f5, f7);
+            gn0Var.a(f5, f7, canvas, gn0Var.d);
+            canvas.restoreToCount(save2);
+        } else {
+            f2 = x;
+        }
+        canvas.drawCircle(f5, f7, f8, paint);
+        canvas.save();
+        final float f16 = f8 / height;
+        canvas.scale(f16, f16, f5, f7);
+        final float centerX = f5 - dg2Var.getRadialProgress().a.centerX();
+        final float centerY = f7 - dg2Var.getRadialProgress().a.centerY();
+        canvas.translate(centerX, centerY);
+        dg2Var.getRadialProgress().E = interpolation;
+        dg2Var.getRadialProgress().B = false;
+        final float f17 = f2;
+        dg2Var.G1(canvas, interpolation, new Runnable() {
+            @Override
+            public final void run() {
+                float f18;
+                Canvas canvas2;
+                Drawable drawable;
+                Drawable drawable2;
+                Drawable drawable3;
+                aad aadVar = aad.this;
+                RadialProgress2 radialProgress = aadVar.a.getRadialProgress();
+                Canvas canvas3 = canvas;
+                radialProgress.draw(canvas3);
+                float f19 = centerX;
+                float f20 = centerY;
+                canvas3.translate(-f19, -f20);
+                float f21 = f16;
+                float f22 = 1.0f / f21;
+                float f23 = f5;
+                float f24 = f7;
+                canvas3.scale(f22, f22, f23, f24);
+                ChatActivityEnterView.RecordCircle recordCircle2 = aadVar.g;
+                if (recordCircle2 != null) {
+                    int i5 = (int) f17;
+                    int i6 = (int) y;
+                    float f25 = 1.0f - f4;
+                    recordCircle2.b();
+                    ChatActivityEnterView chatActivityEnterView2 = ChatActivityEnterView.this;
+                    boolean z = chatActivityEnterView2.m5;
+                    Rect rect = chatActivityEnterView2.K4;
+                    Drawable drawable4 = null;
+                    if (z) {
+                        if (recordCircle2.f != 1.0f) {
+                            if (chatActivityEnterView2.g1) {
+                                drawable3 = chatActivityEnterView2.H4;
+                            } else {
+                                drawable3 = chatActivityEnterView2.G4;
+                            }
+                            drawable4 = drawable3;
                         }
+                        drawable2 = chatActivityEnterView2.I4;
+                        f18 = f25;
+                        canvas2 = canvas3;
+                        rect.set(bs1.z(2, i5, drawable2), bs1.y(2, i6, drawable2), bs1.w(2, i5, drawable2), bs1.j(2, i6, drawable2));
+                        if (drawable4 != null) {
+                            drawable4.setBounds(bs1.z(2, i5, drawable4), bs1.y(2, i6, drawable4), bs1.w(2, i5, drawable4), bs1.j(2, i6, drawable4));
+                        }
+                    } else {
+                        f18 = f25;
+                        canvas2 = canvas3;
+                        if (chatActivityEnterView2.g1) {
+                            drawable = chatActivityEnterView2.H4;
+                        } else {
+                            drawable = chatActivityEnterView2.G4;
+                        }
+                        drawable2 = drawable;
+                        rect.set(i5 - cn.M(12.0f), i6 - cn.M(12.0f), cn.M(12.0f) + i5, cn.M(12.0f) + i6);
                     }
+                    Drawable drawable5 = drawable2;
+                    Drawable drawable6 = drawable4;
+                    drawable5.setBounds(rect);
+                    recordCircle2.k0 = ChatActivityEnterView.RecordCircle.c((recordCircle2.P - cn.M(19.0f)) / Math.max(1.0f, recordCircle2.r - cn.M(19.0f)));
+                    canvas3 = canvas2;
+                    recordCircle2.d(canvas3, drawable5, drawable6, recordCircle2.f, (int) (255.0f * f18));
                 }
-                r7d.p1.g0.d.e();
-                r7d.p1.h0.d.e();
-                r7d.p1.f0.e();
-                r7d.p1.b();
+                canvas3.scale(f21, f21, f23, f24);
+                canvas3.translate(f19, f20);
             }
-            r7d.p1 = null;
-            l8d.d();
-            if (this.b) {
-                try {
-                    ((WindowManager) this.a.getSystemService("window")).removeView(this);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            }
-            this.c.d();
-            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new q9d(this, (byte) 2)).setDuration(j).setInterpolator(m93.f).start();
-        }
-    }
-
-    public final void d() {
-        if (getParent() != null) {
-            cn.O3(this.a);
-            setVisibility(8);
-            ((WindowManager) this.a.getSystemService("window")).removeView(this);
-            OrientationHelper.cameraRotationDisabled = false;
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (!this.e) {
-            this.e = true;
-            if (!this.b) {
-                setTranslationY(getMeasuredHeight());
-                setAlpha(0.0f);
-                animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(m93.f).start();
-            }
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.b) {
-            if (motionEvent.getAction() == 0) {
-                this.h = motionEvent.getX();
-                this.n = motionEvent.getY();
-                VelocityTracker velocityTracker = this.d;
-                if (velocityTracker == null) {
-                    velocityTracker = VelocityTracker.obtain();
-                    this.d = velocityTracker;
-                }
-                velocityTracker.clear();
-                return false;
-            }
-            float f = 0.0f;
-            if (motionEvent.getAction() == 2) {
-                float x = motionEvent.getX() - this.h;
-                float y = motionEvent.getY() - this.n;
-                if (!this.r && Math.abs(y) > cn.d1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
-                    this.n = motionEvent.getY();
-                    this.r = true;
-                    y = 0.0f;
-                }
-                if (this.r) {
-                    if (y >= 0.0f) {
-                        f = y;
-                    }
-                    VelocityTracker velocityTracker2 = this.d;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.d = velocityTracker2;
-                    }
-                    velocityTracker2.addMovement(motionEvent);
-                    setTranslationY(f);
-                }
-                return this.r;
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                float translationY = getTranslationY();
-                VelocityTracker velocityTracker3 = this.d;
-                if (velocityTracker3 == null) {
-                    velocityTracker3 = VelocityTracker.obtain();
-                    this.d = velocityTracker3;
-                }
-                velocityTracker3.computeCurrentVelocity(1000);
-                float xVelocity = this.d.getXVelocity();
-                float yVelocity = this.d.getYVelocity();
-                if (translationY < getMeasuredHeight() / 3.0f && (xVelocity < 3500.0f || xVelocity < yVelocity)) {
-                    animate().translationY(0.0f).start();
-                } else {
-                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
-                }
-                this.r = false;
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public void setLockOnScreen(boolean z) {
-        this.b = z;
+        });
+        dg2Var.getRadialProgress().B = true;
+        dg2Var.getRadialProgress().E = 1.0f;
+        canvas.restore();
     }
 }

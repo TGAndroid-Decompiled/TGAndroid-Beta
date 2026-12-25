@@ -1,25 +1,18 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
-public final class wed implements Runnable {
-    public final xed a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class wed extends View {
+    public final dfd a;
 
-    public wed(xed xedVar) {
-        this.a = xedVar;
+    public wed(dfd dfdVar, Context context) {
+        super(context);
+        this.a = dfdVar;
     }
 
     @Override
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        xed xedVar = this.a;
-        WeakHashMap weakHashMap = xedVar.e;
-        Collection.EL.removeIf(weakHashMap.entrySet(), new cj((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            xedVar.a();
-        } else {
-            xedVar.d.postDelayed(this, 250L);
-        }
+    public final void onDraw(Canvas canvas) {
+        this.a.s(canvas);
     }
 }

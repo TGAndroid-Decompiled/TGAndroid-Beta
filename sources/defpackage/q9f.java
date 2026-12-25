@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class q9f {
-    public static void a(ye4 ye4Var, zq9 zq9Var, String str, String str2) {
-        ye4Var.a.d(zq9Var);
-        if (str != null) {
-            ye4Var.g = str;
+public final class q9f implements k68 {
+    public static final q9f a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        if (str2 != null) {
-            ye4Var.n = str2;
-        }
+        throw new ClassCastException();
     }
 }

@@ -1,4 +1,15 @@
 package defpackage;
-public interface ctf {
-    void a(s8b s8bVar);
+
+import android.os.StrictMode;
+import java.util.concurrent.Callable;
+public abstract class ctf {
+    public static Object a(Callable callable) {
+        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
+        try {
+            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
+            return callable.call();
+        } finally {
+            StrictMode.setThreadPolicy(threadPolicy);
+        }
+    }
 }

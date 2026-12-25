@@ -1,71 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class sia extends FrameLayout {
-    private final Path a;
-    public final Paint b;
-    public final boolean c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class sia extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final ria b;
+    public final boolean[] c;
     public final boolean d;
-    public final h8c e;
-    public final Integer f;
-    public final xja h;
+    public final ria e;
+    public final tia f;
 
-    public sia(xja xjaVar, Context context, boolean z, boolean z2, h8c h8cVar, Integer num) {
-        super(context);
-        this.h = xjaVar;
-        this.c = z;
+    public sia(tia tiaVar, boolean z, ria riaVar, boolean[] zArr, boolean z2, ria riaVar2) {
+        this.f = tiaVar;
+        this.a = z;
+        this.b = riaVar;
+        this.c = zArr;
         this.d = z2;
-        this.e = h8cVar;
-        this.f = num;
-        this.a = new Path();
-        this.b = new Paint(1);
+        this.e = riaVar2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float intValue;
-        RectF rectF;
-        xja xjaVar = this.h;
-        if (!xjaVar.U0) {
-            super.dispatchDraw(canvas);
-        } else if (this.c) {
-            canvas.save();
-            boolean z = this.d;
-            Paint paint = this.b;
-            if (z) {
-                l8c.m(paint);
-            }
-            paint.setColor(l8c.u0(l8c.A8, this.e));
-            paint.setAlpha((int) (getAlpha() * 255.0f));
-            Integer num = this.f;
-            if (num == null) {
-                intValue = getWidth() / 2.0f;
-            } else {
-                intValue = num.intValue();
-            }
-            float M = intValue + cn.M(20.0f);
-            float width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-            float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
-            if (xjaVar.l()) {
-                rectF = cn.P;
-                rectF.set((M - (xjaVar.e1 * M)) + getPaddingLeft(), rl4.z(1.0f, xjaVar.f1, height, getPaddingTop()), ((width - M) * xjaVar.e1) + getPaddingLeft() + M, getPaddingTop() + height);
-            } else {
-                rectF = cn.P;
-                rectF.set((M - (xjaVar.e1 * M)) + getPaddingLeft(), getPaddingTop(), ((width - M) * xjaVar.e1) + getPaddingLeft() + M, (height * xjaVar.f1) + getPaddingTop());
-            }
-            this.a.rewind();
-            this.a.addRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), Path.Direction.CW);
-            canvas.drawPath(this.a, paint);
-            canvas.clipPath(this.a);
-            super.dispatchDraw(canvas);
-            canvas.restore();
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        ria riaVar;
+        tia tiaVar = this.f;
+        ff6 ff6Var = tiaVar.s;
+        boolean z = this.a;
+        if (z) {
+            f = 1.0f;
         } else {
-            super.dispatchDraw(canvas);
+            f = 0.0f;
+        }
+        tiaVar.M = f;
+        cn.a2(tiaVar.c, tiaVar.d, f, tiaVar.e);
+        ff6Var.invalidate();
+        if (!z) {
+            tiaVar.w.setAlpha(tiaVar.M);
+        }
+        if (tiaVar.M < 0.5f && !z && (riaVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                riaVar.run();
+            }
+        }
+        if (!z) {
+            if (this.d) {
+                tiaVar.a.b = false;
+                tiaVar.T.l0.invalidate();
+            }
+            v28.e().k(v28.m1, 4);
+        }
+        tiaVar.O = null;
+        ff6Var.invalidate();
+        ria riaVar2 = this.e;
+        if (riaVar2 != null) {
+            riaVar2.run();
         }
     }
 }

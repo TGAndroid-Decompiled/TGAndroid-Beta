@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 public class TLMethod_wallet_getBackupHolderDcs extends TLMethod<Vector<TL_wallet.holderDc>> {
     @Override
     public Vector<TL_wallet.holderDc> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 16));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 16));
     }
 
     @Override

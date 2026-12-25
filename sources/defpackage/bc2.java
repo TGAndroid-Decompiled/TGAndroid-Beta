@@ -1,50 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class bc2 implements t90 {
-    public final o8[] a;
-    public final ec2 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bc2 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final cc2 b;
 
-    public bc2(ec2 ec2Var, o8[] o8VarArr) {
-        this.b = ec2Var;
-        this.a = o8VarArr;
+    public bc2(cc2 cc2Var, byte b) {
+        this.a = b;
+        this.b = cc2Var;
     }
 
     @Override
-    public final void dismiss() {
-        o8 o8Var = this.a[0];
-        if (o8Var != null) {
-            o8Var.dismiss();
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.U = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final void f(int i, int i2) {
-        int i3;
-        yx1 yx1Var = this.b.K;
-        if (yx1Var != null) {
-            yx1Var.getMessagesController().a5(i, yx1Var.a());
-            TLRPC.ChatFull chatFull = yx1Var.x8;
-            TLRPC.UserFull userFull = yx1Var.y8;
-            if (userFull != null || chatFull != null) {
-                yx1Var.o6();
-                UndoView undoView = yx1Var.R3;
-                if (undoView != null) {
-                    long a = yx1Var.a();
-                    TLRPC.User j = yx1Var.j();
-                    if (userFull != null) {
-                        i3 = userFull.ttl_period;
-                    } else {
-                        i3 = chatFull.ttl_period;
-                    }
-                    undoView.k(a, i2, j, Integer.valueOf(i3), null, null);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        cc2 cc2Var = this.b;
+        switch (b) {
+            case 0:
+                if (cc2Var.U == animator) {
+                    cc2Var.getSubtitleTextView().setVisibility(4);
+                    cc2Var.U = null;
+                    return;
                 }
-            }
+                return;
+            default:
+                cc2Var.U = null;
+                return;
         }
-    }
-
-    @Override
-    public final void l() {
     }
 }

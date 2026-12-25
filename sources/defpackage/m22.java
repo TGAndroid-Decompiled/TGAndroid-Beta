@@ -1,34 +1,75 @@
 package defpackage;
-public final class m22 {
-    public static final m22 a;
-    public static final m22 b;
-    public static final m22 c;
-    public static final m22 d;
-    public static final m22 e;
-    public static final m22 f;
-    public static final m22[] h;
 
-    static {
-        ?? r0 = new Enum("VOICE", 0);
-        a = r0;
-        ?? r1 = new Enum("VIDEO", 1);
-        b = r1;
-        ?? r3 = new Enum("STICKER", 2);
-        c = r3;
-        ?? r5 = new Enum("KEYBOARD", 3);
-        d = r5;
-        ?? r7 = new Enum("SMILE", 4);
-        e = r7;
-        ?? r9 = new Enum("GIF", 5);
-        f = r9;
-        h = new m22[]{r0, r1, r3, r5, r7, r9};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public class m22 extends yi9 {
+    public final io H;
+    public final j22 I;
+    public k22 r;
+    public l22 s;
+    public final byte w;
+    public boolean x;
+    public Drawable y;
+
+    public m22(Context context, int i) {
+        super(context);
+        this.H = new io(this, 0L, 320L, k93.h);
+        this.I = new j22(this, (byte) 0);
+        this.w = i;
     }
 
-    public static m22 valueOf(String str) {
-        return (m22) Enum.valueOf(m22.class, str);
+    public k22 getCurrentState() {
+        return this.r;
     }
 
-    public static m22[] values() {
-        return (m22[]) h.clone();
+    public final void j(defpackage.k22 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m22.j(k22, boolean):void");
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.H.e(this.x);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        if (e < 1.0f) {
+            if (e > 0.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
+            } else {
+                canvas2 = canvas;
+                canvas2.save();
+            }
+            float z = pl4.z(1.0f, e, 0.6f, 0.4f);
+            canvas2.scale(z, z, width, height);
+            super.onDraw(canvas);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (e > 0.0f) {
+            Drawable drawable = this.y;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131232131).mutate();
+                this.y = drawable;
+            }
+            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
+            int i = (int) width;
+            int i2 = (int) height;
+            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
+            this.y.setColorFilter(getColorFilter());
+            this.y.setAlpha((int) (255.0f * e));
+            canvas2.save();
+            float f = (e * 0.6f) + 0.4f;
+            canvas2.scale(f, f, width, height);
+            this.y.draw(canvas2);
+            canvas2.restore();
+        }
+    }
+
+    public m22(Context context) {
+        this(context, 32);
     }
 }

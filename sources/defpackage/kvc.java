@@ -1,127 +1,74 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class kvc extends mvc {
-    public final byte b;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_contacts_resolvePhone;
+import org.telegram.tlgen.TLMethod_contacts_resolveUsername;
+public final class kvc {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
 
-    public kvc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public kvc(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (nvc.g) {
-                    return nvc.e(j, obj);
+    public final vcc a(String str, String str2, cxc cxcVar) {
+        TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            jvc jvcVar = (jvc) lruCache.get(str);
+            if (jvcVar != null) {
+                long j = jvcVar.a;
+                if (System.currentTimeMillis() - jvcVar.b < 3600000) {
+                    cxcVar.a(Long.valueOf(j));
+                    rk4.b("resolve username from cache " + str + " " + j);
+                    return null;
                 }
-                if (((byte) ((nvc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (nvc.g) {
-                    return nvc.e(j, obj);
-                }
-                if (((byte) ((nvc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
+                lruCache.remove(str);
+            }
         }
-    }
-
-    @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(cxcVar);
+            return null;
         }
-    }
-
-    @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(cxcVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = cn.a;
+        try {
+            Double.parseDouble(str);
+            TLMethod_contacts_resolvePhone tLMethod_contacts_resolvePhone = new TLMethod_contacts_resolvePhone();
+            tLMethod_contacts_resolvePhone.phone = str;
+            tLMethod_contacts_resolveUsername = tLMethod_contacts_resolvePhone;
+        } catch (NumberFormatException unused) {
+            TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername2 = new TLMethod_contacts_resolveUsername();
+            tLMethod_contacts_resolveUsername2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tLMethod_contacts_resolveUsername2.referer = str2;
+            }
+            tLMethod_contacts_resolveUsername = tLMethod_contacts_resolveUsername2;
         }
+        return new vcc(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_contacts_resolveUsername, new g3b(this, str, (byte) 25)), (byte) 2);
     }
 
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (nvc.g) {
-                    nvc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    nvc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (nvc.g) {
-                    nvc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    nvc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
+    public final void b(TLRPC.User user, TLRPC.User user2) {
+        String str;
+        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
+            String str2 = user.username;
+            LruCache lruCache = this.b;
+            lruCache.remove(str2);
+            String str3 = user2.username;
+            if (str3 != null) {
+                lruCache.put(str3, new jvc(user2.id));
+            }
         }
-    }
-
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (nvc.g) {
-                    nvc.k(j, obj, b);
-                    return;
-                } else {
-                    nvc.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (nvc.g) {
-                    nvc.k(j, obj, b);
-                    return;
-                } else {
-                    nvc.l(j, obj, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
-        return false;
     }
 }

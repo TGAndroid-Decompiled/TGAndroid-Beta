@@ -1,47 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class wwa extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final jxa c;
+import android.text.TextUtils;
+import org.telegram.tgnet.SerializedData;
+public final class wwa {
+    public ce9 a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
 
-    public wwa(jxa jxaVar) {
-        this.c = jxaVar;
+    public wwa(ce9 ce9Var) {
+        this.a = ce9Var;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = cn.M(25.0f);
-        jxa jxaVar = this.c;
-        float min = Math.min(bounds.top, jxaVar.q1 - jxaVar.k1.getY());
-        int u0 = l8c.u0(l8c.b5, jxaVar.K0);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static wwa a(int i, SerializedData serializedData) {
+        long j;
+        long j2;
+        qj6 a = ce9.a();
+        boolean z = false;
+        String readString = serializedData.readString(false);
+        String str = "";
+        if (readString == null) {
+            readString = "";
+        }
+        a.c = readString;
+        a.b = serializedData.readInt32(false);
+        String readString2 = serializedData.readString(false);
+        if (readString2 == null) {
+            readString2 = "";
+        }
+        a.d = readString2;
+        String readString3 = serializedData.readString(false);
+        if (readString3 == null) {
+            readString3 = "";
+        }
+        a.e = readString3;
+        String readString4 = serializedData.readString(false);
+        if (readString4 != null) {
+            str = readString4;
+        }
+        a.f = str;
+        int i2 = 2;
+        if (i >= 2) {
+            j = serializedData.readInt64(false);
+            j2 = serializedData.readInt64(false);
+        } else {
+            j = 0;
+            j2 = 0;
+        }
+        if (i >= 3) {
+            a.o(ce9.f(serializedData.readInt32(false)));
+        } else {
+            if (TextUtils.isEmpty(readString4)) {
+                i2 = 1;
+            }
+            a.o(i2);
+        }
+        wwa wwaVar = new wwa(a.c());
+        wwaVar.e = j2;
+        wwaVar.b = j;
+        if (j > 0) {
+            z = true;
+        }
+        wwaVar.d = z;
+        return wwaVar;
     }
 }

@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.drawable.AdaptiveIconDrawable;
-import android.os.Build;
-import android.os.SystemClock;
+import android.content.Context;
+import android.content.pm.PackageManager;
 import android.util.Log;
-import java.util.concurrent.atomic.AtomicInteger;
 public abstract class yr2 {
-    public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
+    public static final j5 a = new j5("CommonUtils", "");
 
-    public static defpackage.ab7 a(com.google.firebase.messaging.FirebaseMessagingService r18, defpackage.lo4 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yr2.a(com.google.firebase.messaging.FirebaseMessagingService, lo4):ab7");
-    }
-
-    public static boolean b(Resources resources, int i) {
-        if (Build.VERSION.SDK_INT != 26) {
-            return true;
-        }
+    public static String a(Context context) {
         try {
-            if (!(resources.getDrawable(i, null) instanceof AdaptiveIconDrawable)) {
-                return true;
+            return String.valueOf(context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode);
+        } catch (PackageManager.NameNotFoundException e) {
+            String concat = "Exception thrown when trying to get app version ".concat(e.toString());
+            j5 j5Var = a;
+            if (Log.isLoggable(j5Var.a, 6)) {
+                String str = j5Var.b;
+                if (str != null) {
+                    concat = str.concat(concat);
+                }
+                Log.e("CommonUtils", concat);
+                return "";
             }
-            Log.e("FirebaseMessaging", "Adaptive icons cannot be used in notifications. Ignoring icon id: " + i);
-            return false;
-        } catch (Resources.NotFoundException unused) {
-            Log.e("FirebaseMessaging", "Couldn't find resource " + i + ", treating it as an invalid icon");
-            return false;
+            return "";
         }
     }
 }

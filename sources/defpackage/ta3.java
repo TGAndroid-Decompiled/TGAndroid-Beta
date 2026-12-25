@@ -1,128 +1,65 @@
 package defpackage;
-public final class ta3 extends va3 {
-    public static final ta3 c = new ta3("", (byte) 0);
-    public static final ta3 d = new ta3("", (byte) 1);
-    public final byte b;
 
-    public ta3(Comparable comparable, byte b) {
-        super(comparable);
-        this.b = b;
+import java.io.Serializable;
+public abstract class ta3 implements Comparable, Serializable {
+    public final Comparable a;
+
+    public ta3(Comparable comparable) {
+        this.a = comparable;
     }
 
     @Override
-    public final int a(va3 va3Var) {
-        switch (this.b) {
-            case 0:
-                if (va3Var == this) {
-                    return 0;
+    public int compareTo(ta3 ta3Var) {
+        if (ta3Var == ra3.d) {
+            return 1;
+        }
+        if (ta3Var == ra3.c) {
+            return -1;
+        }
+        Comparable comparable = ta3Var.a;
+        int i = gj9.c;
+        int compareTo = this.a.compareTo(comparable);
+        if (compareTo != 0) {
+            return compareTo;
+        }
+        return Boolean.compare(this instanceof sa3, ta3Var instanceof sa3);
+    }
+
+    public void b(StringBuilder sb) {
+        sb.append('(');
+        sb.append(this.a);
+    }
+
+    public void c(StringBuilder sb) {
+        sb.append(this.a);
+        sb.append(']');
+    }
+
+    public Comparable d() {
+        return this.a;
+    }
+
+    public boolean e(Comparable comparable) {
+        int i = gj9.c;
+        if (this.a.compareTo(comparable) < 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ta3) {
+            try {
+                if (compareTo((ta3) obj) == 0) {
+                    return true;
                 }
-                return 1;
-            case 1:
-                if (va3Var == this) {
-                    return 0;
-                }
-                return -1;
-            default:
-                return super.compareTo(va3Var);
+            } catch (ClassCastException unused) {
+            }
         }
+        return false;
     }
 
-    @Override
-    public final void b(StringBuilder sb) {
-        switch (this.b) {
-            case 0:
-                throw new AssertionError();
-            case 1:
-                sb.append("(-∞");
-                return;
-            default:
-                sb.append('[');
-                sb.append(this.a);
-                return;
-        }
-    }
-
-    @Override
-    public final void c(StringBuilder sb) {
-        switch (this.b) {
-            case 0:
-                sb.append("+∞)");
-                return;
-            case 1:
-                throw new AssertionError();
-            default:
-                sb.append(this.a);
-                sb.append(')');
-                return;
-        }
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        switch (this.b) {
-            case 0:
-                if (((va3) obj) == this) {
-                    return 0;
-                }
-                return 1;
-            case 1:
-                if (((va3) obj) == this) {
-                    return 0;
-                }
-                return -1;
-            default:
-                return super.compareTo(obj);
-        }
-    }
-
-    @Override
-    public final Comparable d() {
-        switch (this.b) {
-            case 0:
-                throw new IllegalStateException("range unbounded on this side");
-            case 1:
-                throw new IllegalStateException("range unbounded on this side");
-            default:
-                return super.d();
-        }
-    }
-
-    @Override
-    public final boolean e(Comparable comparable) {
-        switch (this.b) {
-            case 0:
-                return false;
-            case 1:
-                return true;
-            default:
-                int i = gk9.c;
-                if (this.a.compareTo(comparable) > 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final int hashCode() {
-        switch (this.b) {
-            case 0:
-                return System.identityHashCode(this);
-            case 1:
-                return System.identityHashCode(this);
-            default:
-                return this.a.hashCode();
-        }
-    }
-
-    public final String toString() {
-        switch (this.b) {
-            case 0:
-                return "+∞";
-            case 1:
-                return "-∞";
-            default:
-                return "\\" + this.a + "/";
-        }
+    public int hashCode() {
+        return ~this.a.hashCode();
     }
 }

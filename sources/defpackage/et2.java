@@ -1,203 +1,194 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class et2 extends LinearLayout implements e8c {
-    public final h8c a;
-    public final bj7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final boolean h;
-    public boolean n;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class et2 implements axc, a78, bxc {
+    public final byte a;
+    public final ot2 b;
 
-    public et2(h8c h8cVar, Context context, boolean z) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        this.a = h8cVar;
-        this.h = z;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        bj7 bj7Var = new bj7((byte) 1);
-        this.b = bj7Var;
-        frameLayout.setBackground(bj7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, mgf.e(24, 24, 17));
-        LinearLayout j = dg9.j(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView l = dg9.l(j, textView, mgf.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = l;
-        l.setGravity(17);
-        l.setMinWidth(cn.M(20.66f));
-        l.setPadding(cn.M(6.33f), 0, cn.M(6.33f), 0);
-        l.setTextSize(1, 16.0f);
-        if (xo6.a0) {
-            addView(l, mgf.j(13.33f, 0.0f));
-            if (z) {
-                i3 = 12;
-            } else {
-                i3 = 16;
-            }
-            addView(j, mgf.q(0, -2, 1.0f, 23, 20, 0, i3, 0));
-            if (z) {
-                i4 = 9;
-            } else {
-                i4 = 14;
-            }
-            addView(frameLayout, mgf.t(28, 28, 21, 0, 0, i4, 0));
-        } else {
-            if (z) {
-                i = 9;
-            } else {
-                i = 14;
-            }
-            addView(frameLayout, mgf.t(28, 28, 19, i, 0, 0, 0));
-            if (z) {
-                i2 = 12;
-            } else {
-                i2 = 16;
-            }
-            addView(j, mgf.q(0, -2, 1.0f, 23, i2, 0, 20, 0));
-            addView(l, mgf.j(0.0f, 13.33f));
-        }
-        updateColors();
-        setUnreadMode(true);
-    }
-
-    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        int i4;
-        float f;
-        if (i3 != 0) {
-            i4 = 0;
-        } else {
-            i4 = 8;
-        }
-        this.c.setVisibility(i4);
-        if (i3 == 0) {
-            f = cn.M(2.0f);
-        } else {
-            f = 0.0f;
-        }
-        this.e.setTranslationX(f);
-        this.b.b(i, i2);
-        this.d.setImageResource(i3);
-        setTitle(charSequence);
-        setValue(charSequence2);
-        setUnreadMode(z);
+    public et2(ot2 ot2Var, byte b) {
+        this.a = b;
+        this.b = ot2Var;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.A6));
-        hashSet.add(Integer.valueOf(l8c.O8));
+    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        long j;
+        boolean z2;
+        boolean z3;
+        int i = ot2.O1;
+        Object obj = yrcVar.H;
+        boolean z4 = obj instanceof TLRPC.Chat;
+        ot2 ot2Var = this.b;
+        boolean z5 = true;
+        if (z4) {
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            long j2 = -chat.id;
+            boolean V = fh2.V(chat);
+            TLRPC.Chat chat2 = ot2Var.o1;
+            if (chat2 != null && (chat.creator || fh2.y(27, chat2))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            j = j2;
+            z3 = V;
+            z2 = false;
+        } else {
+            if (obj instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) obj;
+                long j3 = user.id;
+                boolean v = lvc.v(user);
+                TLRPC.Chat chat3 = ot2Var.o1;
+                if (chat3 != null && ((user.bot && user.bot_can_edit) || fh2.y(27, chat3))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                j = j3;
+                z2 = v;
+                z3 = false;
+            }
+            z5 = false;
+            return Boolean.valueOf(z5);
+        }
+        if (z) {
+            d76 I = d76.I(ot2Var.c, null, view);
+            I.b(2131232102, uo6.M0(2131751838, null), new cp1(ot2Var, z2, z3, j, (byte) 2), true);
+            I.Z(ot2Var.t1.d.c1(view, true));
+            I.c0();
+            return Boolean.valueOf(z5);
+        }
+        z5 = false;
+        return Boolean.valueOf(z5);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.h) {
-            f = 44.0f;
-        } else {
-            f = 50.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(cn.M(f), 1073741824));
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.e.setText(charSequence);
-    }
-
-    public void setUnreadMode(boolean z) {
-        float f;
-        Typeface typeface;
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        long j;
+        TLRPC.Chat chat;
         int i;
-        if (this.n != z) {
-            this.n = z;
-            if (z) {
-                f = 13.0f;
-            } else {
-                f = 16.0f;
-            }
-            TextView textView = this.f;
-            textView.setTextSize(1, f);
-            ShapeDrawable shapeDrawable = null;
-            if (z) {
-                typeface = cn.o();
-            } else {
-                typeface = null;
-            }
-            textView.setTypeface(typeface);
-            if (z) {
-                i = l8c.Q8;
-            } else {
-                i = l8c.h6;
-            }
-            h8c h8cVar = this.a;
-            n9c.X(textView, i, h8cVar);
-            if (z) {
-                shapeDrawable = l8c.Z(cn.M(10.33f), l8c.u0(l8c.O8, h8cVar));
-            }
-            textView.setBackground(shapeDrawable);
+        byte b = this.a;
+        ot2 ot2Var = this.b;
+        yrc yrcVar = (yrc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        switch (b) {
+            case 0:
+                ot2Var.C0(yrcVar);
+                return;
+            case 1:
+            default:
+                int i2 = ot2.O1;
+                ot2Var.z0(yrcVar);
+                return;
+            case 2:
+                int i3 = ot2.O1;
+                ot2Var.C0(yrcVar);
+                return;
+            case 3:
+                int i4 = ot2.O1;
+                e eVar = ot2Var.s1;
+                if (!ot2Var.z0(yrcVar)) {
+                    int i5 = yrcVar.d;
+                    boolean z = false;
+                    if (i5 == 101) {
+                        ot2Var.p1 = !ot2Var.p1;
+                        cq7.w1(ot2Var.a).y5(ot2Var.n1, ot2Var.p1);
+                        if (view instanceof z3c) {
+                            ((z3c) view).getCheckBox().c(ot2Var.p1, true);
+                            return;
+                        } else {
+                            ot2Var.t1.d.j3.O(false);
+                            return;
+                        }
+                    } else if (i5 == 100) {
+                        ot2Var.m1.E(1);
+                        ot2Var.F1.e();
+                        return;
+                    } else {
+                        Object obj3 = yrcVar.H;
+                        if (obj3 instanceof TLRPC.Chat) {
+                            TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
+                            z = fh2.V(chat2);
+                            j = -chat2.id;
+                            chat = chat2;
+                        } else if (obj3 instanceof TLRPC.User) {
+                            j = ((TLRPC.User) obj3).id;
+                            chat = null;
+                        } else {
+                            return;
+                        }
+                        int b2 = xt2.b(ot2Var.a, j);
+                        if (b2 != 1 && b2 != 2) {
+                            if (b2 == 3) {
+                                i96 i96Var = new i96(ot2Var.getContext(), chat, null, ot2Var.s1, ot2Var.K0);
+                                i96Var.r1 = new b61((FrameLayout) ot2Var.b, ot2Var.K0);
+                                i96Var.show();
+                                return;
+                            } else if (b2 == 4) {
+                                b61 b61Var = new b61((FrameLayout) ot2Var.b, ot2Var.K0);
+                                if (z) {
+                                    i = 2131751853;
+                                } else {
+                                    i = 2131751850;
+                                }
+                                yw2.v(null, i, b61Var, 2131624007, 36);
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                        if (eVar instanceof wx1) {
+                            wx1 wx1Var = (wx1) eVar;
+                            TLRPC.Chat chat3 = wx1Var.e;
+                            TLRPC.User j2 = wx1Var.j();
+                            if ((chat3 != null && chat3.id == (-j)) || (j2 != null && j2.id == j)) {
+                                ot2Var.dismiss();
+                                return;
+                            }
+                        }
+                        Bundle bundle = new Bundle();
+                        if (j > 0) {
+                            bundle.putLong("user_id", j);
+                        } else {
+                            bundle.putLong("chat_id", -j);
+                        }
+                        if (fh2.c0(chat)) {
+                            if (fh2.a(chat)) {
+                                wx1 wx1Var2 = new wx1(bundle);
+                                nx4.a(wx1Var2, ps7.a(j, cq7.w1(ot2Var.a).d4.getLong(jz6.m(chat.id, "forumlasttopic"), 1L)));
+                                eVar.presentFragment(wx1Var2);
+                            } else {
+                                eVar.presentFragment(new gjc(bundle));
+                            }
+                        } else {
+                            eVar.presentFragment(new wx1(bundle));
+                        }
+                        ot2Var.dismiss();
+                        return;
+                    }
+                }
+                return;
         }
-    }
-
-    public void setValue(CharSequence charSequence) {
-        int i;
-        if (!TextUtils.isEmpty(charSequence)) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        TextView textView = this.f;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
     }
 
     @Override
-    public final void updateColors() {
-        int i;
-        ShapeDrawable shapeDrawable;
-        boolean o;
-        int i2 = l8c.A6;
-        h8c h8cVar = this.a;
-        this.e.setTextColor(l8c.u0(i2, h8cVar));
-        if (this.n) {
-            i = l8c.Q8;
-        } else {
-            i = l8c.h6;
-        }
-        int u0 = l8c.u0(i, h8cVar);
-        TextView textView = this.f;
-        textView.setTextColor(u0);
-        if (this.n) {
-            shapeDrawable = l8c.Z(cn.M(10.33f), l8c.u0(l8c.O8, h8cVar));
-        } else {
-            shapeDrawable = null;
-        }
-        textView.setBackground(shapeDrawable);
-        if (h8cVar != null) {
-            o = h8cVar.a();
-        } else {
-            o = l8c.I.o();
-        }
-        this.b.b = o;
+    public final ipd z1(View view, ipd ipdVar) {
+        fpd fpdVar = ipdVar.a;
+        x26 f = fpdVar.f(527);
+        ot2 ot2Var = this.b;
+        ot2Var.M1 = f;
+        ot2Var.N1 = fpdVar.f(519);
+        ot2Var.y1.j(cn.M(56.0f) + ot2Var.M1.b, ot2Var.M1.d, false);
+        ot2Var.A1.invalidate();
+        return ipd.b;
     }
 }

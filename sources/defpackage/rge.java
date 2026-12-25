@@ -1,78 +1,76 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public abstract class rge {
-    public static boolean a(d50 d50Var) {
-        if (d50Var.a == -1 || d50Var.b == -1) {
-            return false;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+import java.util.HashMap;
+import java.util.Map;
+public final class rge extends c4 {
+    public static final Parcelable.Creator<rge> CREATOR = new yge((byte) 0);
+    public final Uri a;
+    public final HashMap b;
+    public final byte[] c;
+
+    public rge(Uri uri, Bundle bundle, byte[] bArr) {
+        this.a = uri;
+        HashMap hashMap = new HashMap();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        rjf.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (String str : bundle.keySet()) {
+            Parcelable parcelable = bundle.getParcelable(str);
+            rjf.h(parcelable);
+            hashMap.put(str, (DataItemAssetParcelable) parcelable);
         }
-        int i = d50Var.c;
-        if (i != 2 && i != 4) {
-            return false;
-        }
-        return true;
+        this.b = hashMap;
+        this.c = bArr;
     }
 
-    public static float b(ByteBuffer byteBuffer, boolean z, boolean z2) {
-        int i = 32767;
-        if (z2) {
-            if (z) {
-                return byteBuffer.getShort();
-            }
-            float f = byteBuffer.getFloat();
-            if (f < 0.0f) {
-                i = 32768;
-            }
-            return ayc.i(f * i, -32768.0f, 32767.0f);
-        } else if (z) {
-            short s = byteBuffer.getShort();
-            float f2 = s;
-            if (s < 0) {
-                i = 32768;
-            }
-            return f2 / i;
+    public final String toString() {
+        Object valueOf;
+        boolean isLoggable = Log.isLoggable("DataItem", 3);
+        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
+        sb.append(Integer.toHexString(hashCode()));
+        byte[] bArr = this.c;
+        if (bArr == null) {
+            valueOf = "null";
         } else {
-            return byteBuffer.getFloat();
+            valueOf = Integer.valueOf(bArr.length);
         }
+        sb.append(",dataSz=".concat(valueOf.toString()));
+        HashMap hashMap = this.b;
+        int size = hashMap.size();
+        sb.append(", numAssets=" + size);
+        sb.append(", uri=".concat(String.valueOf(this.a)));
+        if (!isLoggable) {
+            sb.append("]");
+            return sb.toString();
+        }
+        sb.append("]\n  assets: ");
+        for (String str : hashMap.keySet()) {
+            String valueOf2 = String.valueOf(hashMap.get(str));
+            sb.append("\n    " + str + ": " + valueOf2);
+        }
+        sb.append("\n  ]");
+        return sb.toString();
     }
 
-    public static void c(ByteBuffer byteBuffer, d50 d50Var, ByteBuffer byteBuffer2, d50 d50Var2, sl1 sl1Var, int i, boolean z) {
-        boolean z2;
-        int i2 = sl1Var.b;
-        boolean z3 = true;
-        if (d50Var.c == 2) {
-            z2 = true;
-        } else {
-            z2 = false;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 2, this.a, i);
+        Bundle bundle = new Bundle();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        rjf.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (Map.Entry entry : this.b.entrySet()) {
+            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
         }
-        if (d50Var2.c != 2) {
-            z3 = false;
-        }
-        int i3 = sl1Var.a;
-        float[] fArr = new float[i3];
-        float[] fArr2 = new float[i2];
-        for (int i4 = 0; i4 < i; i4++) {
-            if (z) {
-                int position = byteBuffer2.position();
-                for (int i5 = 0; i5 < i2; i5++) {
-                    fArr2[i5] = b(byteBuffer2, z3, z3);
-                }
-                byteBuffer2.position(position);
-            }
-            for (int i6 = 0; i6 < i3; i6++) {
-                fArr[i6] = b(byteBuffer, z2, z3);
-            }
-            for (int i7 = 0; i7 < i2; i7++) {
-                for (int i8 = 0; i8 < i3; i8++) {
-                    fArr2[i7] = (sl1Var.c[(i8 * i2) + i7] * fArr[i8]) + fArr2[i7];
-                }
-                if (z3) {
-                    byteBuffer2.putShort((short) ayc.i(fArr2[i7], -32768.0f, 32767.0f));
-                } else {
-                    byteBuffer2.putFloat(ayc.i(fArr2[i7], -1.0f, 1.0f));
-                }
-                fArr2[i7] = 0.0f;
-            }
-        }
+        nlf.b(parcel, 4, bundle);
+        nlf.c(parcel, 5, this.c);
+        nlf.s(parcel, r);
     }
 }

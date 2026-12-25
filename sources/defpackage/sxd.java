@@ -1,81 +1,98 @@
 package defpackage;
 
-import android.os.Parcelable;
-public final class sxd implements Parcelable.Creator {
-    public final byte a;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+public abstract class sxd {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final xg8 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile exd e = null;
 
-    public sxd(byte b) {
-        this.a = b;
+    public sxd(xg8 xg8Var, String str, Object obj) {
+        String str2;
+        String str3;
+        if (((Uri) xg8Var.b) != null) {
+            this.a = xg8Var;
+            String valueOf = String.valueOf((String) xg8Var.c);
+            if (str.length() != 0) {
+                str2 = valueOf.concat(str);
+            } else {
+                str2 = new String(valueOf);
+            }
+            this.c = str2;
+            String valueOf2 = String.valueOf((String) xg8Var.d);
+            if (str.length() != 0) {
+                str3 = valueOf2.concat(str);
+            } else {
+                str3 = new String(valueOf2);
+            }
+            this.b = str3;
+            this.d = obj;
+            return;
+        }
+        to6.k("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        throw null;
     }
 
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sxd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new ih0[i];
-            case 1:
-                return new mo2[i];
-            case 2:
-                return new vx2[i];
-            case 3:
-                return new zq6[i];
-            case 4:
-                return new qi8[i];
-            case 5:
-                return new p48[i];
-            case 6:
-                return new nag[i];
-            case 7:
-                return new iag[i];
-            case 8:
-                return new ar6[i];
-            case 9:
-                return new ri8[i];
-            case 10:
-                return new kyd[i];
-            case 11:
-                return new lyd[i];
-            case 12:
-                return new tyd[i];
-            case 13:
-                return new zj8[i];
-            case 14:
-                return new wyd[i];
-            case 15:
-                return new ak8[i];
-            case 16:
-                return new cd5[i];
-            case 17:
-                return new o4a[i];
-            case 18:
-                return new nzd[i];
-            case 19:
-                return new yzd[i];
-            case 20:
-                return new g0e[i];
-            case 21:
-                return new r0e[i];
-            case 22:
-                return new y2b[i];
-            case 23:
-                return new nf9[i];
-            case 24:
-                return new lf9[i];
-            case 25:
-                return new jnc[i];
-            case 26:
-                return new k1e[i];
-            case 27:
-                return new of9[i];
-            case 28:
-                return new pf9[i];
-            default:
-                return new qf9[i];
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
+            }
         }
     }
+
+    public static Object c(szd szdVar) {
+        try {
+            return szdVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return szdVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
+        }
+    }
+
+    public static boolean e() {
+        String str;
+        if (h == null) {
+            Context context = g;
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (Binder.getCallingPid() == Process.myPid()) {
+                str = context.getPackageName();
+            } else {
+                str = null;
+            }
+            if (yif.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+        }
+        return h.booleanValue();
+    }
+
+    public final java.lang.Object a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sxd.a():java.lang.Object");
+    }
+
+    public abstract Object d(String str);
 }

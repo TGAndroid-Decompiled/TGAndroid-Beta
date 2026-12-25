@@ -1,20 +1,17 @@
 package defpackage;
-public final class ace implements Runnable {
-    public final jhe a;
-    public final qfe b;
+public final class ace implements k68 {
+    public static final ace a = new Object();
 
-    public ace(jhe jheVar, qfe qfeVar) {
-        this.a = jheVar;
-        this.b = qfeVar;
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            qfe qfeVar = this.b;
-            if (rce.h.f(this.a, this, jhe.h(qfeVar))) {
-                jhe.j(this.a);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -4,14 +4,14 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.view.View;
-public final class x10 extends ieb {
+public final class x10 extends jdb {
     Path L0;
     public final float[] M0;
     public final short N0;
     public final c20 O0;
 
-    public x10(c20 c20Var, Context context, h8c h8cVar, h00 h00Var, q30 q30Var, q30 q30Var2, q30 q30Var3, q30 q30Var4, q30 q30Var5, q30 q30Var6, int i) {
-        super(context, h8cVar, h00Var, q30Var, null, q30Var2, q30Var3, q30Var4, q30Var5, q30Var6);
+    public x10(c20 c20Var, Context context, z6c z6cVar, h00 h00Var, q30 q30Var, q30 q30Var2, q30 q30Var3, q30 q30Var4, q30 q30Var5, q30 q30Var6, int i) {
+        super(context, z6cVar, h00Var, q30Var, null, q30Var2, q30Var3, q30Var4, q30Var5, q30Var6);
         this.O0 = c20Var;
         this.N0 = i;
         this.L0 = new Path();

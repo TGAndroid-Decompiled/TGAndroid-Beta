@@ -1,13 +1,21 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-public final class bh4 extends hj0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
-
-    public bh4(int r22, defpackage.h8c r23, android.content.Context r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bh4.<init>(int, h8c, android.content.Context):void");
-    }
+import android.graphics.RectF;
+public final class bh4 {
+    public float f;
+    public float g;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public int p;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public RectF[] e = new RectF[0];
+    public float h = 1.0f;
 }

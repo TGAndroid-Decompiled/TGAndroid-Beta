@@ -1,37 +1,41 @@
 package defpackage;
-public final class eba {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public eba(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class eba extends gba {
+    public final TLRPC.User b;
+
+    public eba(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || eba.class != obj.getClass()) {
-            return false;
-        }
-        eba ebaVar = (eba) obj;
-        if (this.a == ebaVar.a && this.c == ebaVar.c && this.b == ebaVar.b) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String b() {
+        return lvc.r(this.b);
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
+    @Override
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id == yuc.h(yuc.w0).e()) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", user.id);
+            bundle.putBoolean("my_profile", true);
+            eVar.presentFragment(new ProfileActivity(bundle, null));
+            return;
+        }
+        eVar.presentFragment(ProfileActivity.m3(user.id));
     }
 
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        le0 le0Var = new le0((z6c) null);
+        TLRPC.User user = this.b;
+        le0Var.q(user);
+        imageReceiver.T(user, le0Var, null);
     }
 }

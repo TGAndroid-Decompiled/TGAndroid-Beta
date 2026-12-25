@@ -1,71 +1,40 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
-public final class hj5 extends yj9 {
-    public final yl5 r;
+import org.telegram.tgnet.ConnectionsManager;
+public final class hj5 implements Runnable {
+    public final ul5 a;
 
-    public hj5(yl5 yl5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.r = yl5Var;
+    public hj5(ul5 ul5Var) {
+        this.a = ul5Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        yl5 yl5Var = this.r;
-        byte b = yl5Var.y3;
-        if (b != 0 && b != 1) {
-            z = false;
-        } else {
-            z = true;
-        }
-        accessibilityNodeInfo.setEnabled(z);
-        if (yl5Var.y3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, xo6.M0(2131742735, null)));
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yl5 yl5Var = this.r;
-        ni5 ni5Var = yl5Var.p4;
-        ArrayList arrayList = yl5Var.R3;
-        if (motionEvent.getAction() == 0 && yl5Var.y3 == 0 && yl5Var.S2 != null) {
-            cn.h3(ni5Var, 300L);
-            yl5Var.J3 = true;
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (yl5Var.J3) {
-                cn.r(ni5Var);
-                yl5Var.J3 = false;
-            } else if (yl5Var.K3) {
-                cn.r(yl5Var.o4);
-                yl5Var.D1(0, true);
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, true, false);
-                    try {
-                        yl5Var.u1.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
+    public final void run() {
+        int i;
+        ul5 ul5Var = this.a;
+        q4b q4bVar = ul5Var.M1;
+        cl5 cl5Var = ul5Var.N1;
+        if (cl5Var != null && !ul5Var.L) {
+            dh2 dh2Var = ul5Var.S2;
+            if (dh2Var != null) {
+                i = dh2Var.b.schedule_date;
+            } else {
+                i = ul5Var.b4;
+            }
+            if (i != 0) {
+                int currentTime = i - ConnectionsManager.getInstance(ul5Var.m1.a).getCurrentTime();
+                if (currentTime >= 86400) {
+                    cl5Var.l(uo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+                } else {
+                    cl5Var.l(cn.k0(Math.abs(currentTime)), false);
+                    if (currentTime < 0 && q4bVar.getTag() == null) {
+                        q4bVar.setTag(1);
+                        q4bVar.l(uo6.M0(2131742886, null), false);
                     }
                 }
-                arrayList.clear();
-                arrayList.addAll(yl5Var.Q3);
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((ym5) arrayList.get(i)).j(true);
-                }
-                yl5Var.K3 = false;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                super.onTouchEvent(obtain);
-                obtain.recycle();
-                return true;
+                ul5Var.O1.l(uo6.W(3, i, true), false);
+                cn.h3(ul5Var.n4, 1000L);
             }
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

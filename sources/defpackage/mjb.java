@@ -1,66 +1,60 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class mjb extends AnimatorListenerAdapter {
-    public final nm9 a;
-    public final View b;
-    public final qm6[] c;
-    public final boolean[] d;
-    public final RectF e;
-    public final ugb f;
-    public final ujb h;
+import android.widget.FrameLayout;
+public final class mjb extends g4d {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final FrameLayout d;
+    public final mkb e;
 
-    public mjb(ujb ujbVar, nm9 nm9Var, View view, qm6[] qm6VarArr, boolean[] zArr, RectF rectF, ugb ugbVar) {
-        this.h = ujbVar;
-        this.a = nm9Var;
-        this.b = view;
-        this.c = qm6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = ugbVar;
+    public mjb(mkb mkbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = mkbVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        df6 df6Var;
-        ujb ujbVar = this.h;
-        xg4 xg4Var = ujbVar.D1;
-        xg4Var.setVisibility(4);
-        xg4Var.setPaused(true);
-        nm9 nm9Var = this.a;
-        if (nm9Var != null) {
-            nm9Var.k = true;
+    public final View d(int i) {
+        mkb mkbVar = this.e;
+        if (mkbVar.r0) {
+            return mkbVar.m0;
         }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
-        }
-        qm6 qm6Var = this.c[0];
-        if (qm6Var != null) {
-            qm6Var.setDrawStar(true);
-        }
-        super/*i01*/.D();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.b0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                ujbVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
+        if (this.a) {
+            if (i != 0) {
+                i--;
             }
-            ugb ugbVar = this.f;
-            if (ugbVar != null) {
-                ugbVar.run();
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return mkbVar.m0;
             }
+            i--;
         }
-        LaunchActivity launchActivity = LaunchActivity.O1;
-        if (launchActivity != null && (df6Var = launchActivity.z0) != null) {
-            df6Var.c(true);
+        if (this.c && i == 0) {
+            return mkbVar.n0;
         }
+        return this.d;
+    }
+
+    @Override
+    public final int e() {
+        if (this.e.r0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

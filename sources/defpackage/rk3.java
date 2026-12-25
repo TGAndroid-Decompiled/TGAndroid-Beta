@@ -1,35 +1,15 @@
 package defpackage;
+public final class rk3 implements vwc {
+    public final byte a;
+    public final zk3 b;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class rk3 extends b4 implements ScheduledFuture {
-    public final ScheduledFuture n;
-
-    public rk3(qk3 qk3Var) {
-        this.n = qk3Var.b(new ew6(this));
+    public rk3(zk3 zk3Var, byte b) {
+        this.a = b;
+        this.b = zk3Var;
     }
 
     @Override
-    public final int compareTo(Delayed delayed) {
-        return this.n.compareTo(delayed);
-    }
-
-    @Override
-    public final void d() {
-        boolean z;
-        ScheduledFuture scheduledFuture = this.n;
-        Object obj = this.a;
-        if ((obj instanceof u3) && ((u3) obj).a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        scheduledFuture.cancel(z);
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.n.getDelay(timeUnit);
+    public final void a(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.a(java.lang.Object, java.lang.Object):void");
     }
 }

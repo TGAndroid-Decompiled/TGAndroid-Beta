@@ -71,7 +71,7 @@ public class jp extends Drawable {
     public CharSequence u;
     public boolean v;
     public short w;
-    public m93 x;
+    public k93 x;
     public float y;
     public float z;
 
@@ -84,7 +84,7 @@ public class jp extends Drawable {
         this.r = 0.0f;
         this.s = true;
         this.w = (short) 320;
-        this.x = m93.h;
+        this.x = k93.h;
         this.y = -1.0f;
         this.z = 0.3f;
         this.B = 0.0f;
@@ -223,15 +223,15 @@ public class jp extends Drawable {
         hpVar.c(charSequence);
     }
 
-    public final void m(float f, long j, float f2, m93 m93Var) {
+    public final void m(float f, long j, float f2, k93 k93Var) {
         this.z = f;
         this.w = (int) j;
         this.y = f2;
-        this.x = m93Var;
+        this.x = k93Var;
     }
 
-    public final void n(float f, long j, m93 m93Var) {
-        m(f, j, 1.0f, m93Var);
+    public final void n(float f, long j, k93 k93Var) {
+        m(f, j, 1.0f, k93Var);
     }
 
     public final void o(float f, float f2, float f3, float f4) {
@@ -309,7 +309,7 @@ public class jp extends Drawable {
         ofFloat.addUpdateListener(new ep(this, color, i, (byte) 0));
         this.Z.addListener(new fp(this, i, (byte) 0));
         this.Z.setDuration(240L);
-        this.Z.setInterpolator(m93.h);
+        this.Z.setInterpolator(k93.h);
         this.Z.start();
     }
 

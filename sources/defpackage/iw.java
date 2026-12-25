@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class iw extends zo9 {
+public final class iw extends zn9 {
     public final lw c;
 
     public iw(lw lwVar) {
@@ -31,27 +31,27 @@ public final class iw extends zo9 {
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
+    public final void t(vo9 vo9Var, int i) {
         lw lwVar = this.c;
         kw kwVar = lwVar.w;
         ArrayList<TL_iv.PageBlock> arrayList = lwVar.s.items;
         TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
-        int i2 = vp9Var.f;
-        View view = vp9Var.a;
+        int i2 = vo9Var.f;
+        View view = vo9Var.a;
         if (i2 != 0) {
             wx wxVar = (wx) view;
-            wxVar.a0 = (xh7) kwVar.b.get(pageBlock);
+            wxVar.a0 = (ih7) kwVar.b.get(pageBlock);
             TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
             wxVar.b(pageblockvideo, (xx) lwVar.y.H.f(pageblockvideo.video_id), false, true);
             return;
         }
         bx bxVar = (bx) view;
-        bxVar.V = (xh7) kwVar.b.get(pageBlock);
+        bxVar.V = (ih7) kwVar.b.get(pageBlock);
         bxVar.a((TL_iv.pageBlockPhoto) pageBlock, lwVar.x.I.cached_page, false, true);
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
+    public final vo9 x(ViewGroup viewGroup, int i) {
         View bxVar;
         lw lwVar = this.c;
         dz dzVar = lwVar.x;
@@ -61,6 +61,6 @@ public final class iw extends zo9 {
         } else {
             bxVar = new bx(lwVar.getContext(), oVar, dzVar, 2);
         }
-        return new vp9(bxVar);
+        return new vo9(bxVar);
     }
 }

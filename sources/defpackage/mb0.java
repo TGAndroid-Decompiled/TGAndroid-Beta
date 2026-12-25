@@ -31,7 +31,7 @@ public final class mb0 implements nz {
         if (((zb0) this.e) == null) {
             sb.append(" device");
         }
-        w5c.h(ax2.o("Missing required properties:", sb));
+        qac.g(yw2.o("Missing required properties:", sb));
         return null;
     }
 
@@ -39,20 +39,20 @@ public final class mb0 implements nz {
     public final int b(z50 z50Var) {
         if (this.a == 2) {
             long j = this.b / 1000;
-            z50Var.a = ayc.b0(Math.min(((ae4) this.f).k(), j), j);
+            z50Var.a = swc.b0(Math.min(((yd4) this.f).k(), j), j);
         }
         return this.a;
     }
 
     @Override
-    public final f16 e() {
+    public final b16 e() {
         lr lrVar = new lr(4);
-        bb7 bb7Var = (bb7) this.e;
-        String str = (String) bb7Var.c;
+        ma7 ma7Var = (ma7) this.e;
+        String str = (String) ma7Var.c;
         if (str != null) {
             lrVar.x(1, str);
         }
-        String str2 = (String) bb7Var.d;
+        String str2 = (String) ma7Var.d;
         if (str2 != null) {
             lrVar.x(2, str2);
         }
@@ -61,20 +61,20 @@ public final class mb0 implements nz {
 
     @Override
     public final void release() {
-        ((ae4) this.f).h1();
+        ((yd4) this.f).h1();
         this.a = (byte) 0;
     }
 
     @Override
     public final void start() {
-        ae4 ae4Var = (ae4) this.f;
-        nj0 d = ((di3) this.g).d(((q14) this.d).a);
-        ae4Var.B1();
+        yd4 yd4Var = (yd4) this.f;
+        nj0 d = ((bi3) this.g).d(((o14) this.d).a);
+        yd4Var.B1();
         List singletonList = Collections.singletonList(d);
-        ae4Var.B1();
-        ae4Var.B1();
-        ae4Var.p1(-1, -9223372036854775807L, singletonList, true);
-        ae4Var.d();
+        yd4Var.B1();
+        yd4Var.B1();
+        yd4Var.p1(-1, -9223372036854775807L, singletonList, true);
+        yd4Var.d();
         this.a = (byte) 1;
     }
 }

@@ -1,64 +1,40 @@
 package defpackage;
 
-import java.util.Iterator;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class dw2 {
-    public final byte a = 0;
-    public b16 b;
-    public wuf c;
-    public x14 d;
-    public boolean e;
-    public boolean f;
+public final class dw2 extends g2 {
+    public static final sp4 f;
+    public List e;
 
-    public dw2(List list, wuf wufVar, x14 x14Var, boolean z, boolean z2) {
-        boolean z3 = true;
-        Iterator it = list.iterator();
-        if (it.hasNext()) {
-            ((r14) it.next()).getClass();
-        } else {
-            z3 = false;
-        }
-        alf.e("Composition must have at least one non-looping sequence.", z3);
-        this.b = b16.q(list);
-        this.c = wufVar;
-        this.d = x14Var;
-        this.e = z;
-        this.f = z2;
+    static {
+        hg4 hg4Var = new hg4(dw2.class, "CompositionTimeToSample.java");
+        hg4Var.e(hg4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = hg4Var.e(hg4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
     }
 
-    public final dw2 a() {
-        return new dw2(this.b, this.c, this.d, this.e, this.f);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                b16 b16Var = this.b;
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i = 0; i < b16Var.size(); i++) {
-                        jSONArray.put(((r14) b16Var.get(i)).b());
-                    }
-                    jSONObject.put("sequences", jSONArray);
-                    jSONObject.put("effects", this.d.a());
-                    jSONObject.put("transmuxAudio", false);
-                    jSONObject.put("transmuxVideo", this.e);
-                    jSONObject.put("hdrMode", 0);
-                    jSONObject.put("retainHdrFromUltraHdrImage", this.f);
-                } catch (JSONException e) {
-                    j3e.h("Composition", "JSON conversion failed.", e);
-                    jSONObject = new JSONObject();
-                }
-                return jSONObject.toString();
-            default:
-                return super.toString();
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = rie.a(ldf.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new cw2(rie.a(ldf.g(byteBuffer)), byteBuffer.getInt()));
         }
     }
 
-    public dw2() {
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (cw2 cw2Var : this.e) {
+            byteBuffer.putInt(cw2Var.a);
+            byteBuffer.putInt(cw2Var.b);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
     }
 }

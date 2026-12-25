@@ -1,129 +1,100 @@
 package defpackage;
+public final class jga {
+    public static final jga c;
+    public static final jga d;
+    public static final jga e;
+    public static final jga f;
+    public final long a;
+    public final long b;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.ui.SecretMediaViewer;
-public final class jga extends FrameLayout {
-    public float a;
-    public final boolean b;
-    public final boolean c;
-    public boolean d;
-    public int e;
-    public final tt4 f;
-    public final g9b h;
-    public final ro n;
-    public final SecretMediaViewer r;
-
-    public jga(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.r = secretMediaViewer;
-        this.a = 1.0f;
-        this.b = true;
-        this.c = true;
-        tt4 tt4Var = new tt4(0.0f);
-        this.f = tt4Var;
-        g9b g9bVar = new g9b(tt4Var);
-        g9bVar.m = ds1.k(0.0f, 750.0f, 1.0f);
-        g9bVar.b(new a40(this, (byte) 15));
-        this.h = g9bVar;
-        this.n = new ro("progress", (byte) 16);
-        setWillNotDraw(false);
+    static {
+        jga jgaVar = new jga(0L, 0L);
+        c = jgaVar;
+        d = new jga(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new jga(Long.MAX_VALUE, 0L);
+        new jga(0L, Long.MAX_VALUE);
+        f = jgaVar;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.a = 0.0f;
-        this.e = 0;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float f;
-        super.onLayout(z, i, i2, i3, i4);
-        SecretMediaViewer secretMediaViewer = this.r;
-        ys8 ys8Var = secretMediaViewer.H;
-        if (ys8Var != null) {
-            f = ((float) ys8Var.S()) / ((float) secretMediaViewer.H.U());
+    public jga(long j, long j2) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
         } else {
-            f = 0.0f;
+            z = false;
         }
-        secretMediaViewer.S.h(false, f);
+        tjf.f(z);
+        tjf.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        Locale locale;
-        String format;
-        this.d = true;
-        SecretMediaViewer secretMediaViewer = this.r;
-        ((FrameLayout.LayoutParams) secretMediaViewer.U.getLayoutParams()).rightMargin = cn.M(12.0f);
-        this.d = false;
-        super.onMeasure(i, i2);
-        ys8 ys8Var = secretMediaViewer.H;
-        long j = 0;
-        if (ys8Var != null) {
-            long U = ys8Var.U();
-            if (U != -9223372036854775807L) {
-                j = U;
+    public final long a(long j, long j2, long j3) {
+        boolean z;
+        boolean z2;
+        long j4;
+        boolean z3;
+        long j5 = this.a;
+        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
+        long j6 = this.b;
+        if (i == 0 && j6 == 0) {
+            return j;
+        }
+        String str = swc.a;
+        long j7 = j - j5;
+        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
+        boolean z4 = true;
+        if (i2 >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if ((j ^ j7) >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z | z2) {
+            j4 = j7;
+        } else {
+            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+        }
+        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
+            j4 = Long.MIN_VALUE;
+        }
+        long a = swc.a(j, j6);
+        if (j4 <= j2 && j2 <= a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (j4 > j3 || j3 > a) {
+            z4 = false;
+        }
+        if (z3) {
+            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z4) {
+            return j4;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && jga.class == obj.getClass()) {
+            jga jgaVar = (jga) obj;
+            if (this.a == jgaVar.a && this.b == jgaVar.b) {
+                return true;
             }
         }
-        long j2 = j / 1000;
-        long j3 = j2 / 60;
-        if (j3 > 60) {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
-        } else {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
-        }
-        int ceil = (int) Math.ceil(secretMediaViewer.U.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
-        g9b g9bVar = this.h;
-        g9bVar.d();
-        int i3 = this.e;
-        tt4 tt4Var = this.f;
-        if (i3 != 0) {
-            float f = ceil;
-            if (tt4Var.a != f) {
-                g9bVar.m.i = f;
-                g9bVar.h();
-                this.e = ceil;
-            }
-        }
-        u2d u2dVar = secretMediaViewer.S;
-        int y = yz6.y(16.0f, getMeasuredWidth(), ceil);
-        int measuredHeight = getMeasuredHeight();
-        u2dVar.h = y;
-        u2dVar.i = measuredHeight;
-        View view = u2dVar.v;
-        if (view != null) {
-            view.invalidate();
-        }
-        tt4Var.a = ceil;
-        this.e = ceil;
+        return false;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.a < 1.0f) {
-            return false;
-        }
-        SecretMediaViewer secretMediaViewer = this.r;
-        if (secretMediaViewer.S.e(motionEvent.getX() - cn.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            secretMediaViewer.T.invalidate();
-        }
-        return true;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

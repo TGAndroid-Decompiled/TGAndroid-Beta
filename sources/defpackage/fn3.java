@@ -1,34 +1,26 @@
 package defpackage;
-public final class fn3 implements xs7 {
-    public final byte a;
-    public final gq3 b;
 
-    public fn3(gq3 gq3Var, byte b) {
+import org.telegram.tgnet.tl.TL_account;
+public final class fn3 implements cxc {
+    public final byte a;
+    public final eq3 b;
+
+    public fn3(eq3 eq3Var, byte b) {
         this.a = b;
-        this.b = gq3Var;
+        this.b = eq3Var;
     }
 
     @Override
-    public final void a(int i) {
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z = true;
-        gq3 gq3Var = this.b;
+        eq3 eq3Var = this.b;
         switch (b) {
             case 0:
-                if (i == 0) {
-                    z = false;
-                }
-                gq3Var.Z1 = z;
-                pq7.g1().edit().putBoolean("askAboutContacts", gq3Var.Z1).apply();
-                gq3Var.J2(false);
+                eq3Var.T1 = (Long) obj;
+                eq3Var.y5();
                 return;
             default:
-                if (i == 0) {
-                    z = false;
-                }
-                gq3Var.Z1 = z;
-                pq7.g1().edit().putBoolean("askAboutContacts", gq3Var.Z1).commit();
-                gq3Var.J2(false);
+                eq3Var.y4((TL_account.TL_birthday) obj);
                 return;
         }
     }

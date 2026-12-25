@@ -1,83 +1,50 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class czd extends fvc implements ListIterator {
-    public final int b;
-    public int c;
-    public final vzd d;
+import j$.util.Objects;
+public final class czd extends myd {
+    public static final czd w = new czd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public czd(vzd vzdVar, int i) {
-        super((byte) 5);
-        int size = vzdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = vzdVar;
-            return;
-        }
-        hv3.e(wyf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public czd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object get(int i) {
+        oxf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public final Object[] r() {
+        return this.r;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final int s() {
+        return 0;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ff5.o();
-        return null;
+    public final int size() {
+        return this.s;
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final int t() {
+        return this.s;
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ff5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

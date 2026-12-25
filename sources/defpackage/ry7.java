@@ -1,16 +1,14 @@
 package defpackage;
 
-import java.io.IOException;
-public final class ry7 extends Exception {
-    public final int a;
+import android.view.View;
+public interface ry7 {
+    void k(int i, View view);
 
-    public ry7(String str) {
-        super(str);
-        this.a = 13;
-    }
+    void m(View view, int i, int i2, int i3, int i4, int i5);
 
-    public ry7(String str, IOException iOException) {
-        super(str, iOException);
-        this.a = 29;
-    }
+    boolean n(View view, View view2, int i, int i2);
+
+    void q(View view, View view2, int i, int i2);
+
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

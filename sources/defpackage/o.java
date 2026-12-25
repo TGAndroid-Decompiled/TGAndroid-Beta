@@ -2,17 +2,17 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Wallet.c;
-public final class o implements dyc {
+public final class o implements vwc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public o(r18 r18Var, String str, vn7 vn7Var, Activity activity) {
+    public o(d18 d18Var, String str, gn7 gn7Var, Activity activity) {
         this.a = (byte) 23;
-        this.b = r18Var;
+        this.b = d18Var;
         this.c = str;
-        this.d = vn7Var;
+        this.d = gn7Var;
     }
 
     @Override
@@ -27,9 +27,9 @@ public final class o implements dyc {
         this.d = obj3;
     }
 
-    public o(c cVar, jx0 jx0Var, String str, String str2) {
+    public o(c cVar, ix0 ix0Var, String str, String str2) {
         this.a = (byte) 16;
-        this.b = jx0Var;
+        this.b = ix0Var;
         this.c = str;
         this.d = str2;
     }

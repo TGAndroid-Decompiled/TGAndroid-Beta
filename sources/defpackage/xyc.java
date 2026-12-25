@@ -1,182 +1,157 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.widget.FrameLayout;
-import java.lang.ref.WeakReference;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.security.MessageDigest;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class xyc implements x74 {
-    public static final long[] d = {128, 64, 32, 16, 8, 4, 2, 1};
-    public boolean a;
-    public int b;
-    public Object c;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class xyc extends TextureView implements TextureView.SurfaceTextureListener {
+    public a1d a;
+    public io4 b;
+    public final sm9 c;
+    public int d;
+    public int e;
+    public brb f;
+    public wyc h;
+    public int n;
+    public int r;
+    public so0 s;
 
-    public xyc(MessageDigest messageDigest, int i) {
-        ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
-        this.c = messageDigest;
-        this.b = i;
+    public xyc(a1d a1dVar, Context context) {
+        super(context);
+        this.c = new Object();
+        this.a = a1dVar;
+        setSurfaceTextureListener(this);
     }
 
-    public static long b(int i, boolean z, byte[] bArr) {
-        long j = bArr[0] & 255;
-        if (z) {
-            j &= ~d[i - 1];
-        }
-        for (int i2 = 1; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
-        }
-        return j;
+    public final void a(float f, float f2, float f3, float f4) {
+        sm9 sm9Var = this.c;
+        sm9Var.a = f;
+        sm9Var.b = f2;
+        sm9Var.c = f3;
+        sm9Var.d = f4;
     }
 
-    public final boolean a() {
-        h94 h94Var;
-        w02 w02Var;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        if (chatActivityEnterView.p4) {
-            if ((chatActivityEnterView.r4 || (w02Var = chatActivityEnterView.I0) == null || w02Var.length() <= 0) && (h94Var = chatActivityEnterView.Y0.C0) != null && h94Var.b() > 0 && !chatActivityEnterView.c4) {
-                return true;
+    public Bitmap getUiBlurBitmap() {
+        xo0 xo0Var;
+        io4 io4Var = this.b;
+        if (io4Var == null || (xo0Var = io4Var.M) == null) {
+            return null;
+        }
+        synchronized (xo0Var.n) {
+            if (!xo0Var.q) {
+                return null;
             }
-            return false;
+            return xo0Var.p;
         }
-        return false;
     }
 
-    public final boolean c(Bitmap bitmap) {
-        Bitmap bitmap2;
-        int i;
-        if (this.a) {
-            WeakReference weakReference = (WeakReference) this.c;
-            if (weakReference != null) {
-                bitmap2 = (Bitmap) weakReference.get();
-            } else {
-                bitmap2 = null;
-            }
-            if (bitmap2 == bitmap) {
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    i = bitmap.getGenerationId();
-                } else {
-                    i = 0;
+    public int getVideoHeight() {
+        return this.e;
+    }
+
+    public int getVideoWidth() {
+        return this.d;
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int i3;
+        if (this.b == null && surfaceTexture != null && this.a != null) {
+            io4 io4Var = new io4(surfaceTexture, new p0c(this, (byte) 21), this.f, this.s, i, i2);
+            this.b = io4Var;
+            io4Var.f(this.n, this.r);
+            io4 io4Var2 = this.b;
+            so0 so0Var = this.s;
+            xo0 xo0Var = io4Var2.M;
+            if (xo0Var != null) {
+                so0 so0Var2 = xo0Var.t;
+                if (so0Var2 != null && so0Var2.m != null) {
+                    so0Var2.m = null;
                 }
-                if (i == this.b) {
-                    return false;
+                xo0Var.t = so0Var;
+                if (so0Var != null && so0Var.m != xo0Var) {
+                    so0Var.m = xo0Var;
+                    so0Var.d();
                 }
-                return true;
             }
+            int i4 = this.d;
+            if (i4 != 0 && (i3 = this.e) != 0) {
+                io4 io4Var3 = this.b;
+                io4Var3.getClass();
+                io4Var3.postRunnable(new fo4(io4Var3, i4, i3, (byte) 0));
+            }
+            this.b.b(true, true, false);
+            wyc wycVar = this.h;
+            if (wycVar != null) {
+                wycVar.a(this.b);
+            }
+        }
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        io4 io4Var = this.b;
+        if (io4Var != null) {
+            io4Var.postRunnable(new go4(io4Var, (byte) 0));
+            this.b = null;
             return true;
         }
         return true;
     }
 
-    public final void d() {
-        int i;
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        i6b i6bVar = chatActivityEnterView.e2;
-        if (a()) {
-            AnimatorSet animatorSet = chatActivityEnterView.t4;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            chatActivityEnterView.w4 = true;
-            this.a = chatActivityEnterView.r4;
-            chatActivityEnterView.r4 = true;
-            j38.e().k(j38.l1, 1);
-            int height = ((((i6bVar.getHeight() - cn.m) - cn.n) - cn.M(6.0f)) - a.getCurrentActionBarHeight()) - chatActivityEnterView.getHeight();
-            chatActivityEnterView.v4 = height;
-            if (chatActivityEnterView.J2 == 2) {
-                int M = cn.M(175.0f);
-                Point point = cn.q;
-                if (point.x > point.y) {
-                    i = chatActivityEnterView.q3;
-                } else {
-                    i = chatActivityEnterView.p3;
-                }
-                chatActivityEnterView.v4 = Math.min(height, M + i);
-            }
-            if (chatActivityEnterView.d9 == null) {
-                chatActivityEnterView.Y0.getLayoutParams().height = chatActivityEnterView.v4;
-            }
-            chatActivityEnterView.Y0.setLayerType(2, null);
-            i6bVar.requestLayout();
-            if (chatActivityEnterView.l6) {
-                i6bVar.setForeground(new ce1(chatActivityEnterView));
-            }
-            this.b = (int) chatActivityEnterView.getTranslationY();
-            a22 a22Var = chatActivityEnterView.R3;
-            if (a22Var != null) {
-                a22Var.K0();
-            }
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        io4 io4Var = this.b;
+        if (io4Var != null) {
+            io4Var.postRunnable(new fo4(io4Var, i, i2, (byte) 1));
+            this.b.b(false, true, false);
+            this.b.postRunnable(new ulc(this, (byte) 13));
         }
     }
 
-    public final long e(xg3 xg3Var, boolean z, boolean z2, int i) {
-        int i2;
-        byte[] bArr = (byte[]) this.c;
-        if (!this.a) {
-            if (!xg3Var.f(bArr, 0, 1, z)) {
-                return -1L;
-            }
-            int i3 = bArr[0] & 255;
-            int i4 = 0;
-            while (true) {
-                if (i4 < 8) {
-                    if ((d[i4] & i3) != 0) {
-                        i2 = i4 + 1;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    i2 = -1;
-                    break;
-                }
-            }
-            this.b = i2;
-            if (i2 != -1) {
-                this.a = true;
+    public void setDelegate(wyc wycVar) {
+        this.h = wycVar;
+        io4 io4Var = this.b;
+        if (io4Var != null) {
+            if (wycVar == null) {
+                io4Var.c(null);
             } else {
-                w5c.h("No valid varint length mask found");
-                return 0L;
+                wycVar.a(io4Var);
             }
         }
-        int i5 = this.b;
-        if (i5 > i) {
-            this.a = false;
-            return -2L;
-        }
-        if (i5 != 1) {
-            xg3Var.f(bArr, 1, i5 - 1, false);
-        }
-        this.a = false;
-        return b(this.b, z2, bArr);
     }
 
-    public final void f(Bitmap bitmap) {
-        WeakReference weakReference;
-        int i;
-        if (bitmap != null) {
-            weakReference = new WeakReference(bitmap);
-        } else {
-            weakReference = null;
+    public void setHDRInfo(brb brbVar) {
+        this.f = brbVar;
+        io4 io4Var = this.b;
+        if (io4Var != null) {
+            io4Var.postRunnable(new jn4(io4Var, brbVar, (byte) 5));
         }
-        this.c = weakReference;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            i = bitmap.getGenerationId();
-        } else {
-            i = 0;
-        }
-        this.b = i;
-        this.a = true;
     }
 
-    public xyc(FrameLayout frameLayout) {
-        this.c = frameLayout;
+    @Override
+    public void setTransform(Matrix matrix) {
+        super.setTransform(matrix);
+        io4 io4Var = this.b;
+        if (io4Var != null) {
+            int width = getWidth();
+            int height = getHeight();
+            xo0 xo0Var = io4Var.M;
+            if (xo0Var != null) {
+                Matrix matrix2 = xo0Var.v;
+                matrix.invert(matrix2);
+                float f = width;
+                float f2 = height;
+                matrix2.preScale(f, f2);
+                matrix2.postScale(1.0f / f, 1.0f / f2);
+                xo0Var.c(matrix2);
+                io4Var.b(false, false, false);
+            }
+        }
     }
 
-    public xyc() {
-        this.c = new byte[8];
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

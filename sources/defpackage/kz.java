@@ -28,7 +28,7 @@ public final class kz extends mi0 {
                     inputStream.close();
                 }
             } catch (IOException e) {
-                throw new pc3(e, 2000);
+                throw new nc3(e, 2000);
             }
         } finally {
             this.c = null;
@@ -45,11 +45,11 @@ public final class kz extends mi0 {
     }
 
     @Override
-    public final long open(sc3 sc3Var) {
+    public final long open(qc3 qc3Var) {
         int i;
         try {
-            Uri uri = sc3Var.a;
-            long j = sc3Var.e;
+            Uri uri = qc3Var.a;
+            long j = qc3Var.e;
             this.b = uri;
             String path = uri.getPath();
             path.getClass();
@@ -58,11 +58,11 @@ public final class kz extends mi0 {
             } else if (path.startsWith("/")) {
                 path = path.substring(1);
             }
-            transferInitializing(sc3Var);
+            transferInitializing(qc3Var);
             InputStream open = this.a.open(path, 1);
             this.c = open;
             if (open.skip(j) >= j) {
-                long j2 = sc3Var.f;
+                long j2 = qc3Var.f;
                 if (j2 != -1) {
                     this.d = j2;
                 } else {
@@ -73,10 +73,10 @@ public final class kz extends mi0 {
                     }
                 }
                 this.e = true;
-                transferStarted(sc3Var);
+                transferStarted(qc3Var);
                 return this.d;
             }
-            throw new pc3((Exception) null, 2008);
+            throw new nc3((Exception) null, 2008);
         } catch (jz e) {
             throw e;
         } catch (IOException e2) {
@@ -85,7 +85,7 @@ public final class kz extends mi0 {
             } else {
                 i = 2000;
             }
-            throw new pc3(e2, i);
+            throw new nc3(e2, i);
         }
     }
 
@@ -100,11 +100,11 @@ public final class kz extends mi0 {
                 try {
                     i2 = (int) Math.min(j, i2);
                 } catch (IOException e) {
-                    throw new pc3(e, 2000);
+                    throw new nc3(e, 2000);
                 }
             }
             InputStream inputStream = this.c;
-            String str = ayc.a;
+            String str = swc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.d;

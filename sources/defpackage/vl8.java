@@ -1,31 +1,42 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class vl8 implements ValueAnimator.AnimatorUpdateListener {
+public final class vl8 implements Runnable {
     public final byte a;
-    public final jn8 b;
+    public final em8 b;
 
-    public vl8(jn8 jn8Var, byte b) {
+    public vl8(em8 em8Var, byte b) {
         this.a = b;
-        this.b = jn8Var;
+        this.b = em8Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        jn8 jn8Var = this.b;
+        em8 em8Var = this.b;
         switch (b) {
             case 0:
-                jn8Var.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jn8Var.invalidate();
+                jm8 jm8Var = em8Var.x;
+                fm8 fm8Var = jm8Var.u1;
+                if (fm8Var != null) {
+                    nvb nvbVar = ((evb) fm8Var).d;
+                    nvbVar.c1 = false;
+                    nvbVar.U();
+                }
+                jm8Var.W0(false);
+                jm8Var.L2 = true;
+                jm8Var.o0.E(true);
                 return;
             case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jn8Var.X2 = floatValue;
-                jn8Var.V2.setTransitionProgress(floatValue);
+                jm8 jm8Var2 = em8Var.x;
+                jm8Var2.x3 = true;
+                jm8Var2.setActive(false);
+                return;
+            case 2:
+                jm8 jm8Var3 = em8Var.x;
+                jm8Var3.x3 = true;
+                jm8Var3.setActive(false);
                 return;
             default:
-                jn8Var.x0(valueAnimator);
+                ((evb) em8Var.x.u1).g(false);
                 return;
         }
     }

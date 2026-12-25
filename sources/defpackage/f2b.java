@@ -1,30 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.UUID;
-public final class f2b {
-    public static final yu2 b;
-    public final Context a;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
+public final class f2b implements Callable {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
 
-    static {
-        xu2 b2 = yu2.b(f2b.class);
-        b2.a(fl3.b(fu7.class));
-        b2.a(fl3.b(Context.class));
-        b2.f = new kod((byte) 5);
-        b = b2.b();
+    public f2b(wt7 wt7Var, t26 t26Var) {
+        this.b = wt7Var;
+        this.c = t26Var;
     }
 
-    public f2b(Context context) {
-        this.a = context;
-    }
-
-    public final synchronized String a() {
-        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
-        if (string != null) {
-            return string;
+    @Override
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return (h2b) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+            default:
+                int i = nqf.a;
+                ntf.N1();
+                int i2 = jtf.a;
+                ntf.N1();
+                int i3 = nqf.a;
+                return ((wt7) obj2).b.u((t26) obj);
         }
-        String uuid = UUID.randomUUID().toString();
-        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
-        return uuid;
+    }
+
+    public f2b(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

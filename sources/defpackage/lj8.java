@@ -1,58 +1,60 @@
 package defpackage;
 
-import org.telegram.ui.p;
-public final class lj8 extends d6 {
-    public final p a;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class lj8 extends un9 {
+    public final boolean i3;
+    public final vj8 j3;
 
-    public lj8(p pVar) {
-        this.a = pVar;
+    public lj8(vj8 vj8Var, Context context, z6c z6cVar, int i) {
+        super(context, z6cVar);
+        this.j3 = vj8Var;
+        this.i3 = i;
     }
 
     @Override
-    public final void b(int i) {
-        p pVar = this.a;
-        if (i == -1) {
-            if (!pVar.T0) {
-                pVar.finishFragment();
-            }
-        } else if (i == 1 && !pVar.T0) {
-            if (pVar.y0 != 3) {
-                cn.x1(pVar.getParentActivity().getCurrentFocus());
-            }
-            byte b = pVar.y0;
-            if (b != 0) {
-                int i2 = 0;
-                if (b != 1) {
-                    if (b != 2) {
-                        if (b != 3) {
-                            if (b == 6) {
-                                pVar.O0(false);
-                                return;
-                            }
-                            return;
-                        }
-                        pVar.h0();
-                        return;
-                    }
-                    pVar.L0();
-                    return;
-                }
-                while (true) {
-                    ck9[] ck9VarArr = pVar.h;
-                    if (i2 >= ck9VarArr.length) {
-                        break;
-                    } else if (ck9VarArr[i2].b.f) {
-                        pVar.K0 = pVar.I0.shipping_options.get(i2);
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                pVar.p0();
+    public final Integer d1(int i) {
+        vj8 vj8Var = this.j3;
+        if ((i >= vj8Var.f0 && i < vj8Var.g0) || (i >= vj8Var.h0 && i < vj8Var.i0)) {
+            return 0;
+        }
+        return super.d1(i);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        vj8 vj8Var = this.j3;
+        bk8 bk8Var = vj8Var.I;
+        if (vj8Var.K && bk8Var != null && vj8Var.J != null) {
+            int save = canvas.save();
+            canvas.translate(bk8Var.getLeft() + vj8Var.J.getLeft(), vj8Var.J.getTop());
+            bk8Var.draw(canvas);
+            canvas.restoreToCount(save);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        qfb qfbVar;
+        super.onLayout(z, i, i2, i3, i4);
+        vj8 vj8Var = this.j3;
+        vj8Var.h();
+        if (vj8Var.O != null) {
+            if (vj8Var.N != null && vj8Var.b()) {
+                vj8Var.N.q(false);
                 return;
             }
-            pVar.R0(true);
-            pVar.N0();
+            return;
+        }
+        ck8 ck8Var = vj8Var.t0;
+        if (this.i3) {
+            qfbVar = ck8Var.c;
+        } else {
+            qfbVar = ck8Var.b;
+        }
+        if (qfbVar != null && vj8Var.b()) {
+            qfbVar.a();
         }
     }
 }

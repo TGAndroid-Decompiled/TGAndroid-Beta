@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class xc0 extends or6 {
+public final class xc0 extends lr6 {
     public final long a;
     public final long b;
     public final ta0 c;
@@ -10,7 +10,7 @@ public final class xc0 extends or6 {
     public final ArrayList f;
 
     public xc0(long j, long j2, ta0 ta0Var, Integer num, String str, ArrayList arrayList) {
-        ig9 ig9Var = ig9.a;
+        if9 if9Var = if9.a;
         this.a = j;
         this.b = j2;
         this.c = ta0Var;
@@ -21,8 +21,8 @@ public final class xc0 extends or6 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof or6) {
-                xc0 xc0Var = (xc0) ((or6) obj);
+            if (obj instanceof lr6) {
+                xc0 xc0Var = (xc0) ((lr6) obj);
                 if (this.a == xc0Var.a && this.b == xc0Var.b && this.c.equals(xc0Var.c)) {
                     Integer num = xc0Var.d;
                     Integer num2 = this.d;
@@ -43,7 +43,7 @@ public final class xc0 extends or6 {
                         return false;
                     }
                     if (this.f.equals(xc0Var.f)) {
-                        Object obj2 = ig9.a;
+                        Object obj2 = if9.a;
                         if (obj2.equals(obj2)) {
                             return true;
                         }
@@ -75,10 +75,10 @@ public final class xc0 extends or6 {
         if (str != null) {
             i = str.hashCode();
         }
-        return ((((i2 ^ i) * 1000003) ^ this.f.hashCode()) * 1000003) ^ ig9.a.hashCode();
+        return ((((i2 ^ i) * 1000003) ^ this.f.hashCode()) * 1000003) ^ if9.a.hashCode();
     }
 
     public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + ig9.a + "}";
+        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + if9.a + "}";
     }
 }

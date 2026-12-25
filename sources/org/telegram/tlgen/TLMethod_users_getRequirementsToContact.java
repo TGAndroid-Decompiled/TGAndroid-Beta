@@ -12,7 +12,7 @@ public class TLMethod_users_getRequirementsToContact extends TLMethod<Vector<TL_
 
     @Override
     public Vector<TL_account.RequirementToContact> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 15));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 15));
     }
 
     @Override

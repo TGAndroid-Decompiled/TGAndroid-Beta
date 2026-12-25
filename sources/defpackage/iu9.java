@@ -1,12 +1,22 @@
 package defpackage;
-public final class iu9 extends rn {
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+public final class iu9 {
+    public final ColorStateList a;
+    public final Configuration b;
+    public final int c;
+
+    public iu9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
+        int hashCode;
+        this.a = colorStateList;
+        this.b = configuration;
+        if (theme == null) {
+            hashCode = 0;
+        } else {
+            hashCode = theme.hashCode();
+        }
+        this.c = hashCode;
     }
 }

@@ -1,65 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-public final class stb extends AnimatorListenerAdapter {
+import org.telegram.messenger.camera.CameraController;
+public final class stb implements Runnable {
     public final byte a;
-    public final ArrayList b;
-    public final nla c;
+    public final utb b;
 
-    public stb(nla nlaVar, ArrayList arrayList, byte b) {
+    public stb(utb utbVar, byte b) {
         this.a = b;
-        this.c = nlaVar;
-        this.b = arrayList;
+        this.b = utbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        nla nlaVar = this.c;
-        ArrayList arrayList = this.b;
+        utb utbVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    nlaVar.removeView((View) arrayList.get(i));
+                uub uubVar = utbVar.a;
+                jf1 jf1Var = uubVar.G0;
+                if (jf1Var != null) {
+                    jf1Var.g(false);
                 }
-                nlaVar.getClass();
-                ttb ttbVar = (ttb) nlaVar.n;
-                nlaVar.h.clear();
-                nlaVar.b = null;
-                nlaVar.c = false;
-                ttbVar.b.setAllowDrawCursor(true);
-                itb itbVar = ttbVar.h;
-                if (itbVar != null) {
-                    itbVar.run();
-                }
-                if (ttbVar.P) {
-                    ttbVar.fullScroll(130);
-                    ttbVar.P = false;
+                if (uubVar.U1 && uubVar.V1 && uubVar.F0 != null) {
+                    uubVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(uubVar.F0.getCameraSessionRecording(), false, false);
                     return;
                 }
                 return;
+            case 1:
+                utbVar.a.J(1, true);
+                return;
+            case 2:
+                utbVar.a.J(1, true);
+                return;
             default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    nlaVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = nlaVar.h;
-                ttb ttbVar2 = (ttb) nlaVar.n;
-                arrayList2.clear();
-                nlaVar.b = null;
-                nlaVar.c = false;
-                ttbVar2.b.setAllowDrawCursor(true);
-                itb itbVar2 = ttbVar2.h;
-                if (itbVar2 != null) {
-                    itbVar2.run();
-                }
-                if (ttbVar2.P) {
-                    ttbVar2.fullScroll(130);
-                    ttbVar2.P = false;
-                    return;
-                }
+                utbVar.a.J(1, true);
                 return;
         }
     }

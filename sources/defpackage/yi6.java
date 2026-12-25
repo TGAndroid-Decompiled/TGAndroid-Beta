@@ -1,67 +1,50 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.Editable;
-import android.text.TextWatcher;
-public final class yi6 implements TextWatcher {
-    public final byte a;
-    public final cj6 b;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class yi6 extends t04 {
+    public boolean I;
+    public final aj6 J;
 
-    public yi6(cj6 cj6Var, byte b) {
-        this.a = b;
-        this.b = cj6Var;
+    public yi6(aj6 aj6Var, Context context, String str, z6c z6cVar) {
+        super(context, str, false, false, -1, z6cVar);
+        this.J = aj6Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        cj6 cj6Var = this.b;
-        switch (b) {
-            case 0:
-                if (!cj6Var.R) {
-                    if (editable.toString().equals("0")) {
-                        cj6Var.J.setText("");
-                        return;
-                    }
-                    try {
-                        int parseInt = Integer.parseInt(editable.toString());
-                        if (parseInt > 100000) {
-                            cj6Var.j0();
-                            return;
-                        } else {
-                            cj6Var.i0(parseInt);
-                            return;
-                        }
-                    } catch (NumberFormatException unused) {
-                        cj6Var.j0();
-                        return;
-                    }
-                }
-                return;
-            default:
-                u24.l(editable, cj6Var.O.getPaint().getFontMetricsInt(), false);
-                return;
+    public final void b(Editable editable) {
+        int i;
+        int i2;
+        if (this.I) {
+            return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+        if (TextUtils.isEmpty(editable)) {
+            this.J.s.setText("");
+            return;
+        }
+        try {
+            long parseLong = Long.parseLong(editable.toString());
+            if (parseLong > this.J.getMessagesController().r4.O2.f()) {
+                this.I = true;
+                parseLong = this.J.getMessagesController().r4.O2.f();
+                setText(Long.toString(parseLong));
+                this.I = false;
+            }
+            aj6 aj6Var = this.J;
+            TextView textView = aj6Var.s;
+            if (aj6Var.getConnectionsManager().isTestBackend()) {
+                i = 2131745714;
+            } else {
+                i = 2131745717;
+            }
+            yk0 h = yk0.h();
+            i2 = ((e) this.J).currentAccount;
+            textView.setText(uo6.a0(null, null, i, h.e((long) ((parseLong / 1000.0d) * cq7.w1(i2).r4.H3.i), "USD")));
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
     }
 }

@@ -1,57 +1,44 @@
 package defpackage;
+public final class wpd {
+    public static final wpd a;
+    public static final wpd b;
+    public static final wpd c;
+    public static final wpd d;
+    public static final wpd e;
+    public static final wpd f;
+    public static final wpd h;
+    public static final wpd n;
+    public static final wpd r;
+    public static final wpd[] s;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import java.util.Collections;
-public final class wpd implements ValueAnimator.AnimatorUpdateListener {
-    public final cqd a;
-    public final rqd b;
-    public final rqd c;
-    public final int d;
-    public final View e;
-
-    public wpd(cqd cqdVar, rqd rqdVar, rqd rqdVar2, int i, View view) {
-        this.a = cqdVar;
-        this.b = rqdVar;
-        this.c = rqdVar2;
-        this.d = i;
-        this.e = view;
+    static {
+        ?? r0 = new Enum("INT", 0);
+        a = r0;
+        ?? r1 = new Enum("LONG", 1);
+        b = r1;
+        ?? r3 = new Enum("FLOAT", 2);
+        c = r3;
+        ?? r5 = new Enum("DOUBLE", 3);
+        d = r5;
+        ?? r7 = new Enum("BOOLEAN", 4);
+        e = r7;
+        ?? r9 = new Enum("STRING", 5);
+        f = r9;
+        o81 o81Var = o81.c;
+        ?? r11 = new Enum("BYTE_STRING", 6);
+        h = r11;
+        ?? r13 = new Enum("ENUM", 7);
+        n = r13;
+        ?? r15 = new Enum("MESSAGE", 8);
+        r = r15;
+        s = new wpd[]{r0, r1, r3, r5, r7, r9, r11, r13, r15};
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        hqd dqdVar;
-        float animatedFraction = valueAnimator.getAnimatedFraction();
-        cqd cqdVar = this.a;
-        bqd bqdVar = cqdVar.a;
-        bqdVar.d(animatedFraction);
-        float b = bqdVar.b();
-        PathInterpolator pathInterpolator = ypd.e;
-        int i = Build.VERSION.SDK_INT;
-        rqd rqdVar = this.b;
-        if (i >= 34) {
-            dqdVar = new gqd(rqdVar);
-        } else if (i >= 30) {
-            dqdVar = new fqd(rqdVar);
-        } else if (i >= 29) {
-            dqdVar = new eqd(rqdVar);
-        } else {
-            dqdVar = new dqd(rqdVar);
-        }
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            int i3 = this.d & i2;
-            oqd oqdVar = rqdVar.a;
-            if (i3 == 0) {
-                dqdVar.c(i2, oqdVar.f(i2));
-            } else {
-                b36 f = oqdVar.f(i2);
-                b36 f2 = this.c.a.f(i2);
-                float f3 = 1.0f - b;
-                dqdVar.c(i2, rqd.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
-            }
-        }
-        ypd.g(this.e, dqdVar.b(), Collections.singletonList(cqdVar));
+    public static wpd valueOf(String str) {
+        return (wpd) Enum.valueOf(wpd.class, str);
+    }
+
+    public static wpd[] values() {
+        return (wpd[]) s.clone();
     }
 }

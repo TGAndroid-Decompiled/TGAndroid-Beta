@@ -1,111 +1,103 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
 import android.text.TextPaint;
-import android.text.TextUtils;
-public final class j8b extends Drawable implements Drawable.Callback {
-    public final jp a;
-    public final Paint b;
+import android.text.style.CharacterStyle;
+public final class j8b extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
     public j8b() {
-        jp jpVar = new jp(false, true, true);
-        this.a = jpVar;
-        jpVar.setCallback(this);
-        jpVar.n(0.3f, 165L, m93.h);
-        jpVar.b = 1;
-        jpVar.x(cn.o());
-        jpVar.w(cn.M(10.0f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = jpVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(cn.O(0.6f));
         Paint paint = new Paint(1);
-        this.b = paint;
+        this.a = paint;
+        this.b = new Path();
         paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public static String a(float f) {
-        float round = Math.round(f * 10.0f) / 10.0f;
-        long j = round;
-        if (round == ((float) j)) {
-            return String.valueOf(j);
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        int lineStart;
+        int lineEnd;
+        Layout layout2 = layout;
+        if (layout2 != null && (text = layout2.getText()) != null && (text instanceof Spanned)) {
+            Spanned spanned = (Spanned) text;
+            j8b[] j8bVarArr = (j8b[]) spanned.getSpans(0, spanned.length(), j8b.class);
+            if (j8bVarArr != null && j8bVarArr.length != 0) {
+                int i = 0;
+                while (i < j8bVarArr.length) {
+                    j8b j8bVar = j8bVarArr[i];
+                    int spanStart = spanned.getSpanStart(j8bVar);
+                    int spanEnd = spanned.getSpanEnd(j8bVar);
+                    int lineForOffset = layout2.getLineForOffset(spanStart);
+                    int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+                    int i2 = lineForOffset;
+                    while (i2 <= lineForOffset2) {
+                        float lineBottom = layout2.getLineBottom(i2) - cn.M(1.0f);
+                        if (i2 == lineForOffset) {
+                            lineStart = spanStart;
+                        } else {
+                            lineStart = layout2.getLineStart(i2);
+                        }
+                        float primaryHorizontal = layout2.getPrimaryHorizontal(lineStart);
+                        if (i2 == lineForOffset2) {
+                            lineEnd = spanEnd;
+                        } else {
+                            lineEnd = layout2.getLineEnd(i2) - 1;
+                        }
+                        float primaryHorizontal2 = layout2.getPrimaryHorizontal(lineEnd);
+                        j8bVar.getClass();
+                        float M = cn.M(1.33f);
+                        float M2 = cn.M(10.0f);
+                        float M3 = cn.M(2.0f);
+                        Paint paint = j8bVar.a;
+                        Spanned spanned2 = spanned;
+                        j8b[] j8bVarArr2 = j8bVarArr;
+                        int i3 = i;
+                        paint.setColor(d7c.v0(null, d7c.xi, false));
+                        paint.setStrokeWidth(M);
+                        j8bVar.b.rewind();
+                        j8bVar.b.moveTo(primaryHorizontal, lineBottom);
+                        float f = primaryHorizontal;
+                        while (f < primaryHorizontal2) {
+                            j8bVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                            f += M2;
+                            j8bVar.b.quadTo(jz6.c(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                            spanStart = spanStart;
+                            spanEnd = spanEnd;
+                        }
+                        int i4 = spanStart;
+                        int i5 = spanEnd;
+                        if (f > primaryHorizontal2) {
+                            canvas.save();
+                            float f2 = M / 2.0f;
+                            canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                            canvas.drawPath(j8bVar.b, paint);
+                            canvas.restore();
+                        } else {
+                            canvas.drawPath(j8bVar.b, paint);
+                        }
+                        i2++;
+                        layout2 = layout;
+                        spanned = spanned2;
+                        j8bVarArr = j8bVarArr2;
+                        i = i3;
+                        spanStart = i4;
+                        spanEnd = i5;
+                    }
+                    i++;
+                    layout2 = layout;
+                }
+            }
         }
-        return String.valueOf(round);
-    }
-
-    public final void b(boolean z, float f) {
-        String concat = a(f).concat("X");
-        jp jpVar = this.a;
-        if (z && TextUtils.equals(jpVar.i, concat)) {
-            return;
-        }
-        jpVar.a();
-        jpVar.t(concat, z, true);
-        invalidateSelf();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        jp jpVar = this.a;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setStrokeWidth(cn.O(1.6f));
-            RectF rectF = cn.P;
-            float M = ((cn.M(24.0f) - jpVar.c()) / 2.0f) - cn.O(3.0f);
-            float O = cn.O(0.2f) + ((cn.M(24.0f) - jpVar.e) / 2.0f);
-            float c = jpVar.c();
-            rectF.set(M, O, cn.O(3.0f) + ((c + cn.M(24.0f)) / 2.0f), (cn.M(24.0f) + jpVar.e) / 2.0f);
-            canvas.drawRoundRect(rectF, cn.O(3.0f), cn.O(3.0f), paint);
-        }
-        jpVar.a.setStrokeWidth(cn.O(0.3f));
-        jpVar.setBounds(0, (int) ((cn.M(24.0f) - jpVar.e) / 2.0f), cn.M(24.0f), (int) ((cn.M(24.0f) + jpVar.e) / 2.0f));
-        jpVar.draw(canvas);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.C = i;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setAlpha(i);
-        }
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

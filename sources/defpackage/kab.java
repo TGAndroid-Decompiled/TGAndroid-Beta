@@ -1,27 +1,35 @@
 package defpackage;
+public final class kab implements Runnable {
+    public final byte a;
+    public final ndb b;
+    public final j75 c;
 
-import android.content.Context;
-import android.view.View;
-public final class kab extends suc {
-    public final pab T;
-
-    public kab(pab pabVar, uo9 uo9Var, Context context, int i, mz8 mz8Var, h8c h8cVar) {
-        super(uo9Var, context, i, 0, true, mz8Var, h8cVar);
-        this.T = pabVar;
+    public kab(ndb ndbVar, j75 j75Var, byte b) {
+        this.a = b;
+        this.b = ndbVar;
+        this.c = j75Var;
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
-        super.t(vp9Var, i);
-        View view = vp9Var.a;
-        if (!(view instanceof nab)) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        j75 j75Var = this.c;
+        ndb ndbVar = this.b;
+        switch (b) {
+            case 0:
+                if (j75Var != null) {
+                    j75Var.dismiss();
+                    ndbVar.P0 = true;
+                }
+                ndbVar.dismiss();
+                return;
+            default:
+                if (j75Var != null) {
+                    j75Var.dismiss();
+                    ndbVar.P0 = true;
+                }
+                ndbVar.dismiss();
+                return;
         }
-        nab nabVar = (nab) view;
-        lab labVar = nabVar.w;
-        boolean W0 = this.T.W0(labVar);
-        nabVar.c.f(W0, false);
-        nabVar.r.a(W0, false);
-        nabVar.setOnClickListener(new s69(this, labVar, (byte) 19));
     }
 }

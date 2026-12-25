@@ -1,26 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class eid extends FrameLayout {
-    public final gid a;
+import android.graphics.Bitmap;
+public final class eid {
+    public final pxc a;
+    public int b;
+    public Bitmap c;
 
-    public eid(gid gidVar, Context context) {
-        super(context);
-        this.a = gidVar;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        vhd vhdVar = this.a.j;
-        vhdVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (vhdVar.d()) {
-            postInvalidateOnAnimation();
+    public eid(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new Object();
+                return;
+            default:
+                this.a = new Object();
+                this.b = -1;
+                return;
         }
     }
 }

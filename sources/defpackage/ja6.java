@@ -1,3 +1,4 @@
 package defpackage;
-public interface ja6 extends da6 {
+public interface ja6 {
+    void a(int i);
 }

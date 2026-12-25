@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class rxe {
-    public static final int a = 0;
+public final class rxe implements k68 {
+    public static final rxe a = new Object();
 
     static {
-        System.currentTimeMillis();
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

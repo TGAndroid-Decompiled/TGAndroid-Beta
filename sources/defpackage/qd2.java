@@ -1,39 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class qd2 extends sga {
-    public final yd2 R;
+public final class qd2 implements mi6 {
+    public final Context a;
+    public final xd2 b;
 
-    public qd2(yd2 yd2Var, Context context, t1 t1Var, h8c h8cVar) {
-        super(context, t1Var, h8cVar, false);
-        this.R = yd2Var;
+    public qd2(xd2 xd2Var, Context context) {
+        this.b = xd2Var;
+        this.a = context;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!this.R.P && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final void d() {
+        this.b.k0(true);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        if (!this.R.P && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final void e() {
+        xd2 xd2Var = this.b;
+        x56 x56Var = new x56(this.a, xd2Var.p0, xd2Var.c0, xd2Var.s0, xd2Var, xd2Var.d0, true, fh2.T(xd2Var.b0));
+        xd2Var.t0 = x56Var;
+        x56Var.show();
     }
 
     @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        rect.bottom = cn.M(60.0f) + rect.bottom;
-        return super.requestChildRectangleOnScreen(view, rect, z);
+    public final void a() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

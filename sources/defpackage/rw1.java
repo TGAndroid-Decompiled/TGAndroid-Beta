@@ -1,51 +1,34 @@
 package defpackage;
 
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.TLRPC;
 public final class rw1 implements Runnable {
     public final byte a;
-    public final ix1 b;
-    public final fi7 c;
+    public final gx1 b;
+    public final TLRPC.Chat c;
 
-    public rw1(ix1 ix1Var, fi7 fi7Var, byte b) {
+    public rw1(gx1 gx1Var, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = ix1Var;
-        this.c = fi7Var;
+        this.b = gx1Var;
+        this.c = chat;
     }
 
     @Override
     public final void run() {
-        int i;
         byte b = this.a;
-        fi7 fi7Var = this.c;
-        ix1 ix1Var = this.b;
+        TLRPC.Chat chat = this.c;
+        gx1 gx1Var = this.b;
         switch (b) {
             case 0:
-                yx1 yx1Var = ix1Var.a;
-                yx1Var.o6();
-                UndoView undoView = yx1Var.R3;
-                if (undoView != null) {
-                    if (yx1Var.e0.getVisibility() == 0 && yx1Var.X.getVisibility() != 0) {
-                        i = 16;
-                    } else {
-                        i = 17;
-                    }
-                    undoView.k(0L, i, fi7Var.F0(), null, null, new rw1(ix1Var, fi7Var, (byte) 2));
-                    return;
-                }
+                b61.b0(gx1Var.a).Q(2131623990, 36, uo6.a0(null, null, 2131742182, chat.title)).k(true);
                 return;
             case 1:
-                yx1 yx1Var2 = ix1Var.a;
-                yx1Var2.Fc = fi7Var.i1();
-                yx1Var2.Gc = 0;
+                gx1Var.l(chat);
+                return;
+            case 2:
+                gx1Var.a(chat);
                 return;
             default:
-                yx1 yx1Var3 = ix1Var.a;
-                if (yx1Var3.x5()) {
-                    cqa b2 = cqa.b(fi7Var.F0(), yx1Var3.p6, yx1Var3.J5, yx1Var3.q4, null, false, null, null, null, true, 0, 0, null, false);
-                    b2.K = yx1Var3.e7();
-                    yx1Var3.getSendMessagesHelper().q0(b2);
-                    return;
-                }
+                gx1Var.a.Ia(chat);
                 return;
         }
     }

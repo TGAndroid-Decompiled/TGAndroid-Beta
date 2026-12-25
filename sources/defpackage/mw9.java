@@ -1,83 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public abstract class mw9 extends FrameLayout {
-    public nn0 a;
-    public final wg1 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
+import android.os.SystemClock;
+public final class mw9 implements Runnable {
+    public final byte a;
+    public final pw9 b;
 
-    public mw9(Context context) {
-        super(context);
-        ?? obj = new Object();
-        obj.b = Long.MIN_VALUE;
-        obj.a = -1;
-        this.b = obj;
+    public mw9(pw9 pw9Var, byte b) {
+        this.a = b;
+        this.b = pw9Var;
     }
 
-    public final void c(nn0 nn0Var) {
-        this.b.a(nn0Var, new jk9(this, (byte) 5));
-    }
-
-    public int d() {
-        return 0;
-    }
-
-    public void e(int i) {
-        int d;
-        int i2;
-        int i3;
-        int i4;
-        int d2 = kmf.d(this.a);
-        int i5 = 0;
-        if (i <= 0 && d2 <= 0) {
-            d = 0;
-        } else {
-            d = d();
-        }
-        nn0 nn0Var = this.a;
-        if (nn0Var != null && nn0Var.n) {
-            if (nn0Var.l <= 0) {
-                i2 = 0;
-            } else {
-                i2 = cn.M(((i4 - 1) << 4) + 10);
-            }
-        } else {
-            i2 = this.e;
-        }
-        nn0 nn0Var2 = this.a;
-        if (nn0Var2 != null && nn0Var2.o) {
-            if (nn0Var2.m > 0) {
-                i5 = cn.M(((i3 - 1) << 4) + 10);
-            }
-        } else {
-            i5 = this.h;
-        }
-        int i6 = i + d;
-        int i7 = d2 + d;
-        int i8 = this.d;
-        int i9 = this.f;
-        if (xo6.a0) {
-            setPadding(i8 + i7, i2, i9 + i6, i5);
-        } else {
-            setPadding(i8 + i6, i2, i9 + i7, i5);
-        }
-    }
-
-    public final void f(int i, int i2, int i3, int i4) {
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
-        int i5 = this.c;
-        if (xo6.a0) {
-            setPadding(i, i2, i3 + i5, i4);
-        } else {
-            setPadding(i + i5, i2, i3, i4);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        pw9 pw9Var = this.b;
+        switch (b) {
+            case 0:
+                if (pw9Var.D2 >= 0) {
+                    long uptimeMillis = (pw9Var.C2 + 500) - SystemClock.uptimeMillis();
+                    if (uptimeMillis > 0 && pw9Var.isFocused()) {
+                        pw9Var.postDelayed(this, uptimeMillis);
+                        return;
+                    }
+                    int i = pw9Var.D2;
+                    pw9Var.D2 = -1;
+                    pw9Var.setInputType(i);
+                    return;
+                }
+                return;
+            default:
+                if (d7c.g1()) {
+                    pw9Var.postDelayed(this, 100L);
+                    return;
+                } else {
+                    pw9Var.K();
+                    return;
+                }
         }
     }
 }

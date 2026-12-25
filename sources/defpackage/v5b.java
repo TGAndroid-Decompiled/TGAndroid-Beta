@@ -1,14 +1,38 @@
 package defpackage;
-public final class v5b extends i0c implements q15 {
-    @Override
-    public final x13 create(Object obj, x13 x13Var) {
-        return new i0c(2, x13Var);
+public final class v5b implements Runnable {
+    public final byte a;
+    public final x5b b;
+
+    public v5b(x5b x5bVar, byte b) {
+        this.a = b;
+        this.b = x5bVar;
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        nuc nucVar = nuc.a;
-        ((v5b) create((jv4) obj, (x13) obj2)).invokeSuspend(nucVar);
-        return nucVar;
+    public final void run() {
+        byte b = this.a;
+        x5b x5bVar = this.b;
+        switch (b) {
+            case 0:
+                x5bVar.X0 = false;
+                if (!x5bVar.a1 && x5bVar.Y0) {
+                    x5bVar.y(true);
+                    return;
+                }
+                return;
+            case 1:
+                x5bVar.X0 = false;
+                return;
+            case 2:
+                x5bVar.a1 = false;
+                if (!x5bVar.X0 && x5bVar.Y0) {
+                    x5bVar.y(true);
+                    return;
+                }
+                return;
+            default:
+                x5bVar.a1 = false;
+                return;
+        }
     }
 }

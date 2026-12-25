@@ -2,24 +2,47 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class qla extends gtc {
-    public static final int b = 0;
+public final class qla extends na8 {
+    public final nvb c;
+    public final Context d;
+    public final tla e;
 
-    static {
-        gtc.h(new gtc());
+    public qla(tla tlaVar, nvb nvbVar, Context context) {
+        this.e = tlaVar;
+        this.c = nvbVar;
+        this.d = context;
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        rla rlaVar = (rla) view;
-        rlaVar.setUser((TLRPC.User) htcVar.H);
-        rlaVar.c(htcVar.e, false);
-        rlaVar.setDivider(z);
+    public final void a(y3d y3dVar, Object obj) {
+        y3dVar.removeView((View) obj);
+        this.e.K.remove(obj);
     }
 
     @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new rla(context, true, false, h8cVar, false);
+    public final int b() {
+        return this.e.J.size();
+    }
+
+    @Override
+    public final Object e(y3d y3dVar, int i) {
+        tla tlaVar = this.e;
+        pla plaVar = new pla(this, this.c, this.d, tlaVar.L, new yw9(this, (byte) 6));
+        plaVar.setTag(Integer.valueOf(i));
+        plaVar.setShadowDrawable(tlaVar.s);
+        plaVar.setPadding(0, cn.M(16.0f), 0, 0);
+        plaVar.f(tlaVar.H, (sla) tlaVar.J.get(i));
+        plaVar.setListBottomPadding(tlaVar.d);
+        y3dVar.addView(plaVar);
+        tlaVar.K.add(plaVar);
+        return plaVar;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

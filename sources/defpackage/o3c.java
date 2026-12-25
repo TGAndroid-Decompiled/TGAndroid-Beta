@@ -1,98 +1,43 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class o3c extends FrameLayout {
-    public final r3c a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_account_deleteAccount_layer142;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class o3c implements we {
+    public final byte a;
+    public final q3c b;
 
-    public o3c(r3c r3cVar, View view, boolean z) {
-        super(r3cVar.getContext());
-        this.d = false;
-        this.e = true;
-        this.a = r3cVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(cn.M(12.66f), cn.M(9.33f), cn.M(12.66f), cn.M(9.33f));
-        }
-        addView(view, mgf.c(-1.0f, -1));
+    public o3c(q3c q3cVar, byte b) {
+        this.a = b;
+        this.b = q3cVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        Path path;
-        float f4;
-        Path path2;
-        Path path3;
-        boolean z = this.b;
-        r3c r3cVar = this.a;
-        if (!z && !this.c) {
-            float f5 = r3cVar.h;
-            float f6 = r3cVar.h;
-            canvas2 = canvas;
-            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, r3cVar.e);
-        } else {
-            canvas2 = canvas;
-            float M = cn.M(10.0f);
-            float[] fArr = r3cVar.c;
-            float f7 = r3cVar.h;
-            boolean z2 = this.b;
-            if (z2 && this.d) {
-                f = M;
-            } else {
-                f = 0.0f;
-            }
-            fArr[1] = f;
-            fArr[0] = f;
-            if (z2 && this.e) {
-                f2 = M;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            boolean z3 = this.c;
-            if (z3 && this.e) {
-                f3 = M;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (!z3 || !this.d) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = r3cVar.b;
-            path.rewind();
-            RectF rectF = cn.P;
-            float width = getWidth() - f7;
-            float height = getHeight();
-            if (this.c) {
-                f4 = -1.0f;
-            } else {
-                f4 = 1.0f;
-            }
-            rectF.set(f7, f7, width, (f4 * f7) + height);
-            if (!this.e) {
-                rectF.right += r3cVar.f;
-            }
-            path2 = r3cVar.b;
-            path2.addRoundRect(rectF, r3cVar.c, Path.Direction.CW);
-            path3 = r3cVar.b;
-            canvas2.drawPath(path3, r3cVar.e);
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        q3c q3cVar = this.b;
+        switch (b) {
+            case 0:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(q3cVar.getContext());
+                String M0 = uo6.M0(2131743425, null);
+                ef efVar2 = alertDialog$Builder.a;
+                efVar2.X = M0;
+                efVar2.V = uo6.M0(2131689472, null);
+                alertDialog$Builder.j(uo6.M0(2131751575, null), new o3c(q3cVar, (byte) 2));
+                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+                alertDialog$Builder.o();
+                return;
+            case 1:
+                q3cVar.a();
+                return;
+            default:
+                ef efVar3 = new ef(3, null, q3cVar.getContext());
+                efVar3.m0 = false;
+                TLMethod_account_deleteAccount_layer142 tLMethod_account_deleteAccount_layer142 = new TLMethod_account_deleteAccount_layer142();
+                tLMethod_account_deleteAccount_layer142.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(q3cVar.e).sendRequest(tLMethod_account_deleteAccount_layer142, new g3b(q3cVar, efVar3, (byte) 15));
+                efVar3.show();
+                return;
         }
-        super.onDraw(canvas2);
     }
 }

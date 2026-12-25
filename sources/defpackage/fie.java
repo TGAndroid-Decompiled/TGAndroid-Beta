@@ -1,281 +1,156 @@
 package defpackage;
+public final class fie {
+    public static final fie b = new fie((byte) 0);
+    public static final fie c = new fie((byte) 1);
+    public static final fie d = new fie((byte) 2);
+    public static final fie e = new fie((byte) 3);
+    public static final fie f = new fie((byte) 4);
+    public static final fie g = new fie((byte) 5);
+    public static final fie h = new fie((byte) 6);
+    public static final fie i = new fie((byte) 7);
+    public final byte a;
 
-import android.graphics.Color;
-public abstract class fie {
-    public static no0 a(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 28);
-        no0Var.f(385875968, 402653183);
-        no0Var.e(385875968, 402653183);
-        no0Var.d(285212672, 83886079);
-        float O = cn.O(2.0f);
-        float O2 = cn.O(0.33333334f);
-        no0Var.n = O;
-        no0Var.r = O2;
-        float O3 = cn.O(0.4f);
-        float O4 = cn.O(0.4f);
-        no0Var.f = O3;
-        no0Var.h = O4;
-        return no0Var;
+    public fie(byte b2) {
+        this.a = b2;
     }
 
-    public static no0 b(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new oo0(h8cVar, (byte) 0);
-        no0Var.f(-1, 687865855);
-        no0Var.e(-1, 352321535);
-        no0Var.d(536870912, 0);
-        float O = cn.O(0.5f);
-        float O2 = cn.O(0.5f);
-        no0Var.f = O;
-        no0Var.h = O2;
-        return no0Var;
-    }
-
-    public static no0 c(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 25);
-        float O = cn.O(0.5f);
-        float O2 = cn.O(0.5f);
-        no0Var.f = O;
-        no0Var.h = O2;
-        return no0Var;
-    }
-
-    public static boolean d(int i, h8c h8cVar) {
-        boolean o;
-        if (h8cVar != null) {
-            o = h8cVar.a();
-        } else {
-            o = l8c.I.o();
+    public final boolean a(int i2) {
+        ibf ibfVar;
+        switch (this.a) {
+            case 0:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                        return true;
+                    default:
+                        return false;
+                }
+            case 1:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        break;
+                    default:
+                        switch (i2) {
+                            case 22:
+                            case 23:
+                            case 24:
+                            case 25:
+                            case 26:
+                            case 27:
+                            case 28:
+                            case 29:
+                            case 30:
+                            case 31:
+                            case 32:
+                            case 33:
+                            case 34:
+                            case 35:
+                            case 36:
+                                break;
+                            default:
+                                return false;
+                        }
+                }
+                return true;
+            case 2:
+                if (u9e.b(i2) == 0) {
+                    return false;
+                }
+                return true;
+            case 3:
+                if (i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            if (i2 != 3) {
+                                ibfVar = null;
+                            } else {
+                                ibfVar = ibf.ALTERNATIVE_BILLING_ACTION;
+                            }
+                        } else {
+                            ibfVar = ibf.LOCAL_PURCHASES_UPDATED_ACTION;
+                        }
+                    } else {
+                        ibfVar = ibf.PURCHASES_UPDATED_ACTION;
+                    }
+                } else {
+                    ibfVar = ibf.BROADCAST_ACTION_UNSPECIFIED;
+                }
+                if (ibfVar == null) {
+                    return false;
+                }
+                return true;
+            case 4:
+                if (i2 != 0 && i2 != 1 && i2 != 2 && i2 != 3) {
+                    return false;
+                }
+                return true;
+            case 5:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 17:
+                    case 18:
+                    case 19:
+                    case 20:
+                        return true;
+                    case 14:
+                    case 15:
+                    case 16:
+                    default:
+                        return false;
+                }
+            case 6:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                        return true;
+                    default:
+                        return false;
+                }
+            default:
+                if (i2 != 0 && i2 != 1) {
+                    return false;
+                }
+                return true;
         }
-        boolean f = yxa.f();
-        if (f && !o && pq7.v1(i).r4.T.f) {
-            f = false;
-        }
-        if (f && o && pq7.v1(i).r4.U.f) {
-            return false;
-        }
-        return f;
-    }
-
-    public static no0 e(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 15);
-        no0Var.f(-1, 687865855);
-        no0Var.e(-1, 352321535);
-        no0Var.d(1073741824, 0);
-        float O = cn.O(3.6666667f);
-        float O2 = cn.O(0.6666667f);
-        no0Var.n = O;
-        no0Var.r = O2;
-        float O3 = cn.O(0.5f);
-        float O4 = cn.O(0.5f);
-        no0Var.f = O3;
-        no0Var.h = O4;
-        return no0Var;
-    }
-
-    public static no0 f(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 17);
-        no0Var.f(687865855, 687865855);
-        no0Var.e(352321535, 352321535);
-        no0Var.d(536870912, 0);
-        float O = cn.O(3.3333333f);
-        float O2 = cn.O(0.6666667f);
-        no0Var.n = O;
-        no0Var.r = O2;
-        float O3 = cn.O(1.0f);
-        float O4 = cn.O(0.6666667f);
-        no0Var.f = O3;
-        no0Var.h = O4;
-        return no0Var;
-    }
-
-    public static no0 g(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 27);
-        no0Var.f(285212672, 117440511);
-        no0Var.e(536870912, 301989887);
-        no0Var.d(536870912, 83886079);
-        float O = cn.O(2.667f);
-        float O2 = cn.O(0.85f);
-        no0Var.n = O;
-        no0Var.r = O2;
-        float O3 = cn.O(0.4f);
-        float O4 = cn.O(0.4f);
-        no0Var.f = O3;
-        no0Var.h = O4;
-        return no0Var;
-    }
-
-    public static no0 h(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 16);
-        no0Var.f(1157627903, 0);
-        no0Var.e(587202559, 0);
-        no0Var.d(939524096, 0);
-        no0Var.n = cn.O(3.5f);
-        no0Var.r = 0.0f;
-        float O = cn.O(0.6666667f);
-        float O2 = cn.O(0.6666667f);
-        no0Var.f = O;
-        no0Var.h = O2;
-        return no0Var;
-    }
-
-    public static no0 i(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 14);
-        no0Var.f(687865855, 687865855);
-        no0Var.e(352321535, 352321535);
-        float O = cn.O(0.6666667f);
-        float O2 = cn.O(0.6666667f);
-        no0Var.f = O;
-        no0Var.h = O2;
-        return no0Var;
-    }
-
-    public static no0 j(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 29);
-        no0Var.f(-1, 553648127);
-        no0Var.e(0, 553648127);
-        no0Var.d(1207959552, 83886079);
-        no0Var.n = cn.O(0.6666667f);
-        no0Var.r = 0.0f;
-        float O = cn.O(0.67f);
-        float O2 = cn.O(0.67f);
-        no0Var.f = O;
-        no0Var.h = O2;
-        return no0Var;
-    }
-
-    public static no0 k(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 26);
-        no0Var.f(1157627903, 0);
-        no0Var.e(587202559, 0);
-        no0Var.d(637534208, 0);
-        no0Var.n = cn.O(4.0f);
-        no0Var.r = 0.0f;
-        float O = cn.O(0.6666667f);
-        float O2 = cn.O(0.6666667f);
-        no0Var.f = O;
-        no0Var.h = O2;
-        return no0Var;
-    }
-
-    public static no0 l(int i, int i2, h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new vf(i, (byte) 2);
-        no0Var.f(-1, 553648127);
-        no0Var.e(-1, 352321535);
-        no0Var.d(i2, 0);
-        float O = cn.O(8.0f);
-        float O2 = cn.O(2.3333333f);
-        no0Var.n = O;
-        no0Var.r = O2;
-        float O3 = cn.O(0.55f);
-        float O4 = cn.O(0.55f);
-        no0Var.f = O3;
-        no0Var.h = O4;
-        return no0Var;
-    }
-
-    public static no0 m(h8c h8cVar) {
-        return l(l8c.U6, 372454195, h8cVar);
-    }
-
-    public static int n(float f, int i, int i2) {
-        float a = qhf.a(f, 0.0f, 1.0f);
-        if (a <= 0.0f) {
-            return 0;
-        }
-        if (a >= 1.0f) {
-            return Color.argb(255, Color.red(i2), Color.green(i2), Color.blue(i2));
-        }
-        int red = Color.red(i);
-        int green = Color.green(i);
-        int blue = Color.blue(i);
-        int red2 = Color.red(i2);
-        int green2 = Color.green(i2);
-        int blue2 = Color.blue(i2);
-        float f2 = 1.0f - a;
-        return Color.argb(qhf.b(Math.round(a * 255.0f), 0, 255), qhf.b(Math.round((red2 - (red * f2)) / a), 0, 255), qhf.b(Math.round((green2 - (green * f2)) / a), 0, 255), qhf.b(Math.round((blue2 - (blue * f2)) / a), 0, 255));
-    }
-
-    public static no0 o(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 18);
-        no0Var.f(285212672, 117440511);
-        no0Var.e(536870912, 301989887);
-        no0Var.d(536870912, 83886079);
-        float O = cn.O(2.667f);
-        float O2 = cn.O(0.85f);
-        no0Var.n = O;
-        no0Var.r = O2;
-        float O3 = cn.O(0.4f);
-        float O4 = cn.O(0.4f);
-        no0Var.f = O3;
-        no0Var.h = O4;
-        return no0Var;
-    }
-
-    public static qo0 p(h8c h8cVar) {
-        qo0 qo0Var = new qo0(h8cVar, h8cVar);
-        qo0Var.e = new oo0(h8cVar, (byte) 2);
-        qo0Var.f(-1, 553648127);
-        qo0Var.e(-1, 352321535);
-        qo0Var.d(536870912, 0);
-        float O = cn.O(0.55f);
-        float O2 = cn.O(0.55f);
-        qo0Var.f = O;
-        qo0Var.h = O2;
-        return qo0Var;
-    }
-
-    public static no0 q(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new po0((byte) 0);
-        no0Var.f(0, 0);
-        no0Var.e(0, 0);
-        no0Var.d(0, 0);
-        no0Var.n = 0.0f;
-        no0Var.r = 0.0f;
-        no0Var.f = 0.0f;
-        no0Var.h = 0.0f;
-        return no0Var;
-    }
-
-    public static no0 r(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new oo0(h8cVar, (byte) 1);
-        no0Var.f(0, 0);
-        no0Var.e(0, 0);
-        no0Var.d(0, 0);
-        no0Var.n = 0.0f;
-        no0Var.r = 0.0f;
-        no0Var.f = 0.0f;
-        no0Var.h = 0.0f;
-        return no0Var;
-    }
-
-    public static no0 s(h8c h8cVar) {
-        no0 no0Var = new no0(h8cVar);
-        no0Var.e = new a00((byte) 19);
-        no0Var.f(285212672, 117440511);
-        no0Var.e(536870912, 301989887);
-        no0Var.d(536870912, 83886079);
-        float O = cn.O(1.75f);
-        float O2 = cn.O(0.6f);
-        no0Var.n = O;
-        no0Var.r = O2;
-        float O3 = cn.O(0.4f);
-        float O4 = cn.O(0.4f);
-        no0Var.f = O3;
-        no0Var.h = O4;
-        return no0Var;
     }
 }

@@ -1,51 +1,69 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-public final class khb implements Runnable {
-    public final byte a;
-    public final i01[] b;
-    public final Context c;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class khb extends yg0 {
+    public y7b K;
+    private Path L;
+    public final RectF M;
+    public final Drawable N;
 
-    public khb(Context context, i01[] i01VarArr) {
-        this.a = (byte) 0;
-        this.c = context;
-        this.b = i01VarArr;
+    public khb(Context context, Context context2) {
+        super(context);
+        this.L = new Path();
+        this.M = new RectF();
+        this.N = y50.e(context2, 2131231620);
     }
 
     @Override
-    public final void run() {
-        i01 i01Var;
-        e eVar;
-        byte b = this.a;
-        Context context = this.c;
-        i01[] i01VarArr = this.b;
-        switch (b) {
-            case 0:
-                fab fabVar = new fab(context);
-                if (!cn.S1() && !cn.w1(i01VarArr[0].i1) && (i01Var = i01VarArr[0]) != null && (eVar = i01Var.i1) != null) {
-                    fabVar.U(eVar);
-                }
-                fabVar.show();
-                return;
-            case 1:
-                i01VarArr[0].dismiss();
-                m31.u(context, xo6.M0(2131751958, null));
-                return;
-            case 2:
-                i01VarArr[0].dismiss();
-                m31.w(context, xo6.M0(2131751953, null), false);
-                return;
-            default:
-                i01VarArr[0].dismiss();
-                m31.u(context, xo6.M0(2131751950, null));
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        khb khbVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        y7b y7bVar = this.K;
+        if (y7bVar == null) {
+            y7bVar = y7b.e(this);
+            this.K = y7bVar;
         }
+        if (y7bVar != null) {
+            RectF rectF = this.M;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.L.rewind();
+            this.L.addRoundRect(rectF, cn.M(24.0f), cn.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.L);
+            khbVar = this;
+            canvas2 = canvas;
+            this.K.c(canvas2, khbVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            khbVar = this;
+            canvas2 = canvas;
+        }
+        int width = khbVar.getWidth();
+        Drawable drawable = khbVar.N;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (khbVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + khbVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + khbVar.getHeight()) / 2);
+        drawable.draw(canvas2);
     }
 
-    public khb(i01[] i01VarArr, Context context, byte b) {
-        this.a = b;
-        this.b = i01VarArr;
-        this.c = context;
+    @Override
+    public final void onAttachedToWindow() {
+        y7b y7bVar = this.K;
+        if (y7bVar != null) {
+            y7bVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        y7b y7bVar = this.K;
+        if (y7bVar != null) {
+            y7bVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

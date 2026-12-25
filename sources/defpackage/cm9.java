@@ -1,106 +1,101 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
 import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-public final class cm9 extends to9 {
-    public final Context c;
-    public final gm9 d;
+public final class cm9 extends j11 {
+    public final ArrayList R1;
+    public final ArrayList S1;
+    public final TLRPC.Chat T1;
+    public final ad5 U1;
+    public bm9 V1;
+    public xl9 W1;
 
-    public cm9(gm9 gm9Var, Context context) {
-        this.d = gm9Var;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(vp9 vp9Var) {
-        int i = vp9Var.f;
-        if (i != 3 && i != 2) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        int i;
-        gm9 gm9Var = this.d;
-        int i2 = gm9Var.f;
-        if (gm9Var.e < 0) {
-            i = gm9Var.getMediaDataController().h.size();
-        } else {
-            i = 0;
-        }
-        return i2 + i + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        gm9 gm9Var = this.d;
-        if (i == gm9Var.c) {
-            return 2;
-        }
-        if (i == gm9Var.e) {
-            return 3;
-        }
-        if (i != b() - 1) {
-            return 1;
-        }
-        return 4;
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        int i2;
-        int i3;
-        if (d(i) != 1) {
-            return;
-        }
-        gm9 gm9Var = this.d;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) gm9Var.getMediaDataController().h.get(i - gm9Var.d);
-        String str = tL_availableReaction.reaction;
-        i2 = ((e) gm9Var).currentAccount;
-        boolean contains = str.contains(x57.e0(i2).T());
-        i3 = ((e) gm9Var).currentAccount;
-        ((rd0) vp9Var.a).a(tL_availableReaction, contains, i3);
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        hx5 hx5Var;
-        fm9 fm9Var;
-        gm9 gm9Var = this.d;
-        Context context = this.c;
-        if (i == 0) {
-            hx5Var = ((e) gm9Var).parentLayout;
-            mbc mbcVar = new mbc(context, hx5Var, 2);
-            mbcVar.setImportantForAccessibility(4);
-            mbcVar.y = gm9Var;
-            fm9Var = mbcVar;
-        } else if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    fm9Var = new rd0(context, true, true);
-                } else {
-                    View na2Var = new na2(context, (byte) 22);
-                    na2Var.setTag(-33024);
-                    fm9Var = na2Var;
-                }
-            } else {
-                fm9 fm9Var2 = new fm9(gm9Var, context);
-                fm9Var2.a(false);
-                fm9Var = fm9Var2;
+    public cm9(e eVar, TL_stories.TL_premium_myBoosts tL_premium_myBoosts, TLRPC.Chat chat) {
+        super(eVar, false);
+        this.R1 = new ArrayList();
+        this.S1 = new ArrayList();
+        this.t1 = 0.3f;
+        this.T1 = chat;
+        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost2 = tL_myBoost;
+            TLRPC.Peer peer = tL_myBoost2.peer;
+            if (peer != null && im3.n(peer) != (-chat.id)) {
+                this.S1.add(tL_myBoost2);
             }
-        } else {
-            s5c s5cVar = new s5c(context);
-            s5cVar.setText(xo6.M0(2131751275, null));
-            fm9Var = s5cVar;
         }
-        return new vp9(fm9Var);
+        zt0 zt0Var = new zt0(getContext(), this.K0, this.m1);
+        zt0Var.setClickable(true);
+        zt0Var.setOrientation(1);
+        zt0Var.setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
+        f8c.h(d7c.b5, this.K0, zt0Var);
+        ad5 ad5Var = new ad5(getContext(), this.K0);
+        this.U1 = ad5Var;
+        ad5Var.k();
+        ad5Var.setCounterColor(-6785796);
+        ad5Var.setOnClickListener(new t59(this, chat, (byte) 6));
+        zt0Var.addView(ad5Var, eff.r(-1, 48, 87));
+        ViewGroup viewGroup = this.b;
+        int i2 = this.v0;
+        viewGroup.addView(zt0Var, eff.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        un9 un9Var = this.m1;
+        int i3 = this.v0;
+        un9Var.setPadding(i3, 0, i3, cn.M(64.0f));
+        this.m1.setOnItemClickListener(new k0(this, chat, (byte) 20));
+        E();
+        S0();
+        U0(false);
+        u51.a(this.c, new Object());
+    }
+
+    @Override
+    public final tn9 C0(un9 un9Var) {
+        return new yl9(this);
+    }
+
+    @Override
+    public final CharSequence F0() {
+        return uo6.M0(2131753276, null);
+    }
+
+    public final void U0(boolean z) {
+        ad5 ad5Var = this.U1;
+        boolean z2 = false;
+        ad5Var.setShowZero(false);
+        ArrayList arrayList = this.R1;
+        if (arrayList.size() > 1) {
+            ad5Var.i(uo6.M0(2131753271, null), z, true);
+        } else {
+            ad5Var.i(uo6.M0(2131753276, null), z, true);
+        }
+        ad5Var.c(arrayList.size(), z);
+        if (arrayList.size() > 0) {
+            z2 = true;
+        }
+        ad5Var.setEnabled(z2);
+    }
+
+    @Override
+    public final void i0() {
+        this.W1.start();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.W1 = new xl9(this);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.W1.cancel();
     }
 }

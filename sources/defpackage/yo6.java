@@ -1,11 +1,12 @@
 package defpackage;
 
 import java.util.Locale;
-public abstract class yo6 {
-    public static final int a = 0;
+public interface yo6 {
+    String a();
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-    }
+    Object b();
+
+    Locale get(int i);
+
+    int size();
 }

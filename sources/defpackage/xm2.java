@@ -1,29 +1,22 @@
 package defpackage;
+public final class xm2 {
+    public static final xm2 a;
+    public static final xm2[] b;
+    xm2 EF0;
 
-import android.content.Context;
-public abstract class xm2 extends j5d {
-    public wm2 A0;
-
-    public xm2(Context context) {
-        super(context);
-        b(new vm2((pa9) this, (byte) 0));
+    static {
+        Enum r0 = new Enum("NONE", 0);
+        Enum r1 = new Enum("ALL_JSON_OBJECTS", 1);
+        ?? r3 = new Enum("POLYMORPHIC", 2);
+        a = r3;
+        b = new xm2[]{r0, r1, r3};
     }
 
-    public void setAdapter(wm2 wm2Var) {
-        this.A0 = wm2Var;
-        super.setAdapter((mb8) wm2Var);
-        if (wm2Var != null) {
-            x(wm2Var.j(), false);
-        }
+    public static xm2 valueOf(String str) {
+        return (xm2) Enum.valueOf(xm2.class, str);
     }
 
-    @Override
-    @Deprecated
-    public void setAdapter(mb8 mb8Var) {
-        if (mb8Var instanceof wm2) {
-            setAdapter((wm2) mb8Var);
-        } else {
-            qf8.d();
-        }
+    public static xm2[] values() {
+        return (xm2[]) b.clone();
     }
 }

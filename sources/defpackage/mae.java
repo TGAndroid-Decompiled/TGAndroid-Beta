@@ -1,10 +1,8 @@
 package defpackage;
-public final class mae extends xrd {
-    public final uzf b;
+public interface mae {
+    public static final int G = 0;
 
-    public mae(uzf uzfVar) {
-        super((byte) 3, false);
-        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
-        this.b = uzfVar;
+    static {
+        z9e.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", ibf.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", ibf.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", ibf.ALTERNATIVE_BILLING_ACTION}, null);
     }
 }

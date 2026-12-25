@@ -1,143 +1,217 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_stories_getAlbums;
-import org.telegram.tlgen.TLMethod_stories_reorderAlbums;
-public final class ipb {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public boolean i;
-    public final upb j;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public class ipb {
+    public int A;
+    public boolean D;
+    public final boolean E;
+    public float G;
+    public t71 H;
+    public z6c J;
+    public float K;
+    public boolean L;
+    public float M;
+    public boolean N;
+    public float O;
+    public float P;
+    public epb Q;
+    public View R;
+    public int c;
+    public TL_stories.StoryItem d;
+    public boolean l;
+    public boolean m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public long s;
+    public float t;
+    public boolean v;
+    public boolean w;
+    public long x;
+    public int y;
+    public int z;
+    public boolean a = true;
+    public boolean b = true;
+    public float e = 1.0f;
+    public float f = 0.0f;
+    public float g = 0.0f;
+    public float h = 0.0f;
+    public float i = 0.0f;
+    public float j = 0.0f;
+    public boolean k = true;
+    public float u = 1.0f;
+    public float B = 1.0f;
+    public boolean C = false;
+    public final RectF F = new RectF();
+    public boolean I = false;
 
-    public ipb(int i, long j, upb upbVar) {
-        boolean z;
-        this.j = upbVar;
-        this.a = i;
-        this.b = j;
-        if (j == hwc.h(i).e()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-        d();
+    public ipb(z6c z6cVar, boolean z) {
+        this.E = z;
+        this.J = z6cVar;
     }
 
-    public final boolean a() {
-        if ((this.c || this.j.h(this.b)) && this.f && this.h.size() < pq7.v1(this.a).r4.H.f()) {
-            return true;
+    public final boolean a(View view, MotionEvent motionEvent) {
+        TLRPC.TL_recentStory tL_recentStory;
+        TLRPC.TL_recentStory tL_recentStory2;
+        TLRPC.User user;
+        TLRPC.TL_recentStory tL_recentStory3;
+        boolean z;
+        TLRPC.TL_recentStory tL_recentStory4;
+        this.R = view;
+        uob S1 = cq7.w1(yuc.w0).S1();
+        boolean z2 = false;
+        if (motionEvent.getAction() == 0) {
+            if (this.F.contains(motionEvent.getX(), motionEvent.getY())) {
+                int i = (this.x > 0L ? 1 : (this.x == 0L ? 0 : -1));
+                int i2 = yuc.w0;
+                TLRPC.Chat chat = null;
+                if (i > 0) {
+                    user = cq7.w1(i2).b2(Long.valueOf(this.x));
+                } else {
+                    chat = cq7.w1(i2).O0(Long.valueOf(-this.x));
+                    user = null;
+                }
+                if (c(chat, user)) {
+                    z = true;
+                } else if (this.r) {
+                    z = !S1.h.isEmpty();
+                } else {
+                    int i3 = (this.x > 0L ? 1 : (this.x == 0L ? 0 : -1));
+                    int i4 = yuc.w0;
+                    if (i3 <= 0 ? cq7.w1(i4).S1().J(this.x) || (chat != null && !chat.stories_unavailable && (tL_recentStory3 = chat.stories_max_id) != null && tL_recentStory3.max_id > 0) : cq7.w1(i4).S1().J(this.x) || (user != null && !user.stories_unavailable && (tL_recentStory4 = user.stories_max_id) != null && tL_recentStory4.max_id > 0)) {
+                        z2 = true;
+                    }
+                    z = z2;
+                }
+                if (this.x != yuc.h(yuc.w0).n && z) {
+                    t71 t71Var = this.H;
+                    if (t71Var == null) {
+                        this.H = new t71(view, 1.5f, 5.0f);
+                    } else {
+                        t71Var.a = view;
+                    }
+                    view.getParent().requestDisallowInterceptTouchEvent(true);
+                    this.H.c(true);
+                    this.N = true;
+                    this.O = motionEvent.getX();
+                    this.P = motionEvent.getY();
+                    if (this.I) {
+                        epb epbVar = this.Q;
+                        if (epbVar != null) {
+                            cn.r(epbVar);
+                        }
+                        epb epbVar2 = new epb(this, view, (byte) 7);
+                        this.Q = epbVar2;
+                        cn.h3(epbVar2, ViewConfiguration.getLongPressTimeout());
+                    }
+                }
+                return this.N;
+            }
         }
+        if (motionEvent.getAction() == 2 && this.N) {
+            if (Math.abs(this.O - motionEvent.getX()) > cn.e || Math.abs(this.P - motionEvent.getY()) > cn.e) {
+                t71 t71Var2 = this.H;
+                if (t71Var2 != null) {
+                    t71Var2.a = view;
+                    t71Var2.c(false);
+                }
+                epb epbVar3 = this.Q;
+                if (epbVar3 != null) {
+                    cn.r(epbVar3);
+                }
+                view.getParent().requestDisallowInterceptTouchEvent(false);
+                this.N = false;
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            t71 t71Var3 = this.H;
+            if (t71Var3 != null) {
+                t71Var3.a = view;
+                t71Var3.c(false);
+            }
+            if (this.N && motionEvent.getAction() == 1 && !d(this.x)) {
+                cq7 w1 = cq7.w1(yuc.w0);
+                uob S12 = w1.S1();
+                if (this.r) {
+                    f(0L);
+                } else if (this.x != yuc.h(yuc.w0).e()) {
+                    boolean J = S12.J(this.x);
+                    long j = this.x;
+                    if (J) {
+                        f(j);
+                    } else if (j > 0) {
+                        TLRPC.User b2 = w1.b2(Long.valueOf(j));
+                        if (b2 != null && !b2.stories_unavailable && (tL_recentStory2 = b2.stories_max_id) != null && tL_recentStory2.max_id > 0) {
+                            new kpb().a(this.x, view, this);
+                        }
+                    } else {
+                        TLRPC.Chat O0 = w1.O0(Long.valueOf(-j));
+                        if (O0 != null && !O0.stories_unavailable && (tL_recentStory = O0.stories_max_id) != null && tL_recentStory.max_id > 0) {
+                            new kpb().a(this.x, view, this);
+                        }
+                    }
+                }
+            }
+            ViewParent parent = view.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).requestDisallowInterceptTouchEvent(false);
+            }
+            this.N = false;
+            epb epbVar4 = this.Q;
+            if (epbVar4 != null) {
+                cn.r(epbVar4);
+            }
+        }
+        return this.N;
+    }
+
+    public final float b() {
+        t71 t71Var = this.H;
+        if (t71Var == null) {
+            return 1.0f;
+        }
+        return t71Var.a(0.08f);
+    }
+
+    public boolean c(TLRPC.Chat chat, TLRPC.User user) {
         return false;
     }
 
-    public final npb b(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 < arrayList.size()) {
-                npb npbVar = (npb) arrayList.get(i2);
-                if (i == npbVar.a) {
-                    return npbVar;
-                }
-                i2++;
+    public boolean d(long j) {
+        return false;
+    }
+
+    public void f(long j) {
+        cpb cpbVar;
+        e R = LaunchActivity.R();
+        if (R != null && this.R != null) {
+            R.getOrCreateStoryViewer().getClass();
+            ViewParent parent = this.R.getParent();
+            if (parent instanceof RecyclerView) {
+                cpbVar = cpb.a((un9) parent);
             } else {
-                return null;
+                cpbVar = null;
             }
+            R.getOrCreateStoryViewer().H(R.getContext(), j, cpbVar);
         }
     }
 
-    public final int c(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 < arrayList.size()) {
-                if (i == ((npb) arrayList.get(i2)).a) {
-                    return i2;
-                }
-                i2++;
-            } else {
-                return -1;
-            }
-        }
+    public final void g() {
+        this.H = null;
+        this.N = false;
     }
 
-    public final void d() {
-        if (!this.e && !this.f) {
-            this.e = true;
-            boolean z = this.d;
-            long j = this.b;
-            int i = this.a;
-            if (!z) {
-                et7 a0 = et7.a0(i);
-                a0.a.b(new gp6(a0, j, new y69(this, (byte) 1), (byte) 17));
-                return;
-            }
-            TLMethod_stories_getAlbums tLMethod_stories_getAlbums = new TLMethod_stories_getAlbums();
-            tLMethod_stories_getAlbums.peer = pq7.v1(i).m1(j);
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod_stories_getAlbums, new aka(this, (byte) 10));
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            npb npbVar = (npb) obj;
-            hashMap.put(Integer.valueOf(npbVar.a), npbVar);
-        }
-        ArrayList arrayList3 = new ArrayList();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj2;
-            num.intValue();
-            npb npbVar2 = (npb) hashMap.get(num);
-            if (npbVar2 != null) {
-                arrayList3.add(npbVar2);
-            }
-        }
-        arrayList2.clear();
-        arrayList2.addAll(arrayList3);
-    }
-
-    public final void f() {
-        TLMethod_stories_reorderAlbums tLMethod_stories_reorderAlbums = new TLMethod_stories_reorderAlbums();
-        int i = this.a;
-        tLMethod_stories_reorderAlbums.peer = pq7.v1(i).m1(this.b);
-        tLMethod_stories_reorderAlbums.order = new ArrayList<>();
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            tLMethod_stories_reorderAlbums.order.add(Integer.valueOf(((npb) obj).a));
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_stories_reorderAlbums, null);
-    }
-
-    public final void g(boolean z) {
-        int i = this.a;
-        et7 a0 = et7.a0(i);
-        pv3 pv3Var = a0.a;
-        long j = this.b;
-        pv3Var.b(new ms7(a0, j, this.h, (byte) 2));
-        if (z) {
-            j38.f(i).k(j38.p3, Long.valueOf(j), this);
-        }
+    public void e() {
     }
 }

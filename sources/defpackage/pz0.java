@@ -2,8 +2,7 @@ package defpackage;
 
 import android.graphics.Point;
 import android.view.View;
-import org.telegram.ui.ActionBar.a;
-public final class pz0 extends a {
+public final class pz0 extends m52 {
     @Override
     public final void onMeasure(int i, int i2) {
         if (cn.S1() && !cn.E && !cn.R1()) {

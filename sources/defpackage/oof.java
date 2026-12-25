@@ -1,22 +1,24 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-public abstract class oof {
-    public static final Object a(Task task, c36 c36Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
-                }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
-            }
-            throw exception;
+import java.util.Arrays;
+public final class oof {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        zd1 zd1Var = new zd1(1, jef.a(c36Var));
-        zd1Var.s();
-        task.addOnCompleteListener(jv3.b, new r39(zd1Var, (byte) 19));
-        return zd1Var.q();
+        if (!(obj instanceof oof)) {
+            return false;
+        }
+        oof oofVar = (oof) obj;
+        if (lif.a(null, null) && lif.a(this.a, oofVar.a) && lif.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

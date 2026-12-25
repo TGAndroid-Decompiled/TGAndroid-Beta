@@ -1,40 +1,37 @@
 package defpackage;
 
+import android.graphics.SurfaceTexture;
 import org.telegram.messenger.camera.CameraView;
-public final class rd1 implements Runnable {
+import org.webrtc.SurfaceTextureHelper;
+public final class rd1 implements SurfaceTexture.OnFrameAvailableListener {
     public final byte a;
-    public final CameraView b;
+    public final Object b;
 
-    public rd1(CameraView cameraView, byte b) {
+    public rd1(Object obj, byte b) {
         this.a = b;
-        this.b = cameraView;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
         byte b = this.a;
-        CameraView cameraView = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                CameraView.g(cameraView);
+                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
                 return;
             case 1:
-                CameraView.b(cameraView);
+                ((io4) obj).b(false, true, true);
                 return;
             case 2:
-                CameraView.j(cameraView);
-                return;
-            case 3:
-                CameraView.m(cameraView);
-                return;
-            case 4:
-                CameraView.k(cameraView);
-                return;
-            case 5:
-                CameraView.a(cameraView);
+                o6a o6aVar = (o6a) obj;
+                synchronized (o6aVar.c) {
+                    o6aVar.n = true;
+                    o6aVar.c.notifyAll();
+                }
                 return;
             default:
-                CameraView.f(cameraView);
+                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
                 return;
         }
     }

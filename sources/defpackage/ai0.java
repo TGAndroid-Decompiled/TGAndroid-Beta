@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class ai0 extends p5b {
+public final class ai0 extends q4b {
     public final byte R0;
 
     public ai0(Context context, byte b) {
@@ -13,11 +13,11 @@ public final class ai0 extends p5b {
     public final boolean k(CharSequence charSequence) {
         switch (this.R0) {
             case 0:
-                return l(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 4:
-                return l(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 5:
-                return l(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             default:
                 return super.k(charSequence);
         }
@@ -27,9 +27,9 @@ public final class ai0 extends p5b {
     public final boolean l(CharSequence charSequence, boolean z) {
         switch (this.R0) {
             case 1:
-                return super.l(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return super.l(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 2:
-                return super.l(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+                return super.l(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
             default:
                 return super.l(charSequence, z);
         }

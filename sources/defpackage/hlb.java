@@ -1,88 +1,43 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_stats;
-public final class hlb {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getEmojiGroups;
+import org.telegram.tlgen.TLMethod_messages_getEmojiProfilePhotoGroups;
+import org.telegram.tlgen.TLMethod_messages_getEmojiStatusGroups;
+import org.telegram.tlgen.TLMethod_messages_getEmojiStickerGroups;
+public final class hlb extends da1 {
+    @Override
+    public final void e(int i, Object obj, vwc vwcVar) {
+        qs7.a0(i).a.b(new v79(i, (Integer) obj, (e) vwcVar, (byte) 19));
+    }
 
-    public static omd a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
-        float abs;
-        boolean z;
-        double d = tL_statsAbsValueAndPrev.current;
-        double d2 = tL_statsAbsValueAndPrev.previous;
-        int i = (int) (d - d2);
-        if (d2 == 0.0d) {
-            abs = 0.0f;
+    @Override
+    public final void f(int i, Object obj, long j, ca1 ca1Var) {
+        TLMethod_messages_getEmojiGroups tLMethod_messages_getEmojiGroups;
+        Integer num = (Integer) obj;
+        if (num.intValue() == 1) {
+            TLMethod_messages_getEmojiStatusGroups tLMethod_messages_getEmojiStatusGroups = new TLMethod_messages_getEmojiStatusGroups();
+            tLMethod_messages_getEmojiStatusGroups.hash = (int) j;
+            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiStatusGroups;
+        } else if (num.intValue() == 2) {
+            TLMethod_messages_getEmojiProfilePhotoGroups tLMethod_messages_getEmojiProfilePhotoGroups = new TLMethod_messages_getEmojiProfilePhotoGroups();
+            tLMethod_messages_getEmojiProfilePhotoGroups.hash = (int) j;
+            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiProfilePhotoGroups;
+        } else if (num.intValue() == 3) {
+            TLMethod_messages_getEmojiStickerGroups tLMethod_messages_getEmojiStickerGroups = new TLMethod_messages_getEmojiStickerGroups();
+            tLMethod_messages_getEmojiStickerGroups.hash = (int) j;
+            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiStickerGroups;
         } else {
-            abs = Math.abs((i / ((float) d2)) * 100.0f);
+            TLMethod_messages_getEmojiGroups tLMethod_messages_getEmojiGroups2 = new TLMethod_messages_getEmojiGroups();
+            tLMethod_messages_getEmojiGroups2.hash = (int) j;
+            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiGroups2;
         }
-        String p0 = cn.p0((int) tL_statsAbsValueAndPrev.current, 0);
-        boolean z2 = true;
-        String str = "";
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                if (i > 0) {
-                    str = "+";
-                }
-                str = (str + cn.p0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                Locale locale2 = Locale.ENGLISH;
-                if (i > 0) {
-                    str = "+";
-                }
-                str = String.format(locale2, "%s (%.1f%s)", str + cn.p0(i, 0), Float.valueOf(abs), "%");
-            }
-        }
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
-            z2 = false;
-        }
-        Boolean valueOf = Boolean.valueOf(z);
-        Boolean valueOf2 = Boolean.valueOf(z2);
-        omd omdVar = new omd((byte) 16, false);
-        omdVar.b = p0;
-        omdVar.c = str;
-        omdVar.d = valueOf;
-        omdVar.e = valueOf2;
-        return omdVar;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getEmojiGroups, new yo7(ca1Var, (byte) 2));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        qs7.a0(i).a.b(new v79(i, (TLRPC.TL_messages_emojiGroups) obj2, (Integer) obj, (byte) 20));
     }
 }

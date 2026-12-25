@@ -1,23 +1,14 @@
 package defpackage;
 
-import android.view.ContentInfo;
-import android.view.View;
-import j$.util.Objects;
-public abstract class k4d {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
-    }
+import android.text.TextPaint;
+public final class k4d {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public static z03 b(View view, z03 z03Var) {
-        ContentInfo e = z03Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
-        }
-        if (performReceiveContent == e) {
-            return z03Var;
-        }
-        return new z03(new x03(performReceiveContent));
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(ss5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

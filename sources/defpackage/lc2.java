@@ -1,145 +1,47 @@
 package defpackage;
+public final class lc2 implements Runnable {
+    public final byte a;
+    public final tc2 b;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class lc2 extends ci0 implements e8c {
-    public int H;
-    public final ImageView s;
-    public kc2 w;
-    public TLRPC.Chat x;
-    public boolean y;
-
-    public lc2(Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        int i;
-        float f;
-        float f2;
-        float f3;
-        this.d.setTypeface(cn.o());
-        ImageView imageView = new ImageView(context);
-        this.s = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int v0 = l8c.v0(null, l8c.Ei, false);
-        this.H = v0;
-        imageView.setBackground(l8c.d0(v0, 1, -1));
-        imageView.setImageResource(2131232592);
-        n9c.s(imageView, l8c.g6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(xo6.M0(2131751521, null));
-        boolean z = xo6.a0;
-        if (z) {
-            i = 3;
-        } else {
-            i = 5;
-        }
-        int i2 = i | 17;
-        if (z) {
-            f = 3.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z) {
-            f2 = 0.0f;
-        } else {
-            f2 = 3.0f;
-        }
-        addView(imageView, mgf.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
-        ai0 ai0Var = this.d;
-        if (xo6.a0) {
-            f3 = 24.0f;
-        } else {
-            f3 = 0.0f;
-        }
-        ai0Var.setPadding(cn.M(f3), 0, cn.M(xo6.a0 ? 0.0f : 24.0f), 0);
+    public lc2(tc2 tc2Var, byte b) {
+        this.a = b;
+        this.b = tc2Var;
     }
 
-    public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
-        String str;
-        int i3;
-        String M0;
-        String str2;
-        this.y = z;
-        this.x = chat;
-        le0 le0Var = this.b;
-        le0Var.p(chat);
-        int M = cn.M(20.0f);
-        yg0 yg0Var = this.c;
-        yg0Var.setRoundRadius(M);
-        yg0Var.g(chat, le0Var);
-        String str3 = chat.title;
-        ai0 ai0Var = this.d;
-        ai0Var.k(u24.m(str3, ai0Var.getPaint().getFontMetricsInt(), false, null, 0));
-        boolean V = hh2.V(chat);
-        if (z) {
-            if (i2 >= 1) {
-                if (V) {
-                    str2 = "Subscribers";
-                } else {
-                    str2 = "Members";
+    @Override
+    public final void run() {
+        byte b = this.a;
+        tc2 tc2Var = this.b;
+        switch (b) {
+            case 0:
+                tc2Var.h.requestFocus();
+                return;
+            case 1:
+                tc2Var.h.setFocusableInTouchMode(true);
+                return;
+            case 2:
+                tc2Var.finishFragment();
+                return;
+            case 3:
+                if (tc2Var.T && !tc2Var.S) {
+                    tc2Var.S = true;
+                    v28.e().k(101, 512);
+                    tc2Var.c.setVisibility(0);
+                    tc2Var.c.setLayerType(2, null);
+                    tc2Var.q0(tc2Var.U.e);
+                    tc2Var.U.a(true, true);
+                    return;
                 }
-                M0 = xo6.G(i2, str2, new Object[0]);
-            } else {
-                if (V) {
-                    i3 = 2131751313;
-                } else {
-                    i3 = 2131754872;
-                }
-                M0 = xo6.M0(i3, null);
-            }
-            setSubtitle(M0);
-        } else {
-            if (V) {
-                str = "BoostingChannelWillReceiveBoost";
-            } else {
-                str = "BoostingGroupWillReceiveBoost";
-            }
-            setSubtitle(xo6.G(i, str, new Object[0]));
+                return;
+            case 4:
+                k31.u(tc2Var.getParentActivity(), "https://t.me/stickers");
+                return;
+            case 5:
+                k31.u(tc2Var.getParentActivity(), uo6.M0(2131752340, null));
+                return;
+            default:
+                tc2Var.l0(false);
+                return;
         }
-        n9c.W(this.e, l8c.l5, this.a);
-        setDivider(true);
-        ImageView imageView = this.s;
-        if (z) {
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(4);
-        }
-        imageView.setOnClickListener(new ve1(this, chat, (byte) 14));
-    }
-
-    public TLRPC.Chat getChat() {
-        return this.x;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.s.measure(View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), 1073741824));
-    }
-
-    public void setChatDeleteListener(kc2 kc2Var) {
-        this.w = kc2Var;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int v0 = l8c.v0(null, l8c.Ei, false);
-            ImageView imageView = this.s;
-            if (imageView != null && v0 != this.H) {
-                this.H = v0;
-                l8c.G1(imageView.getBackground(), v0, true);
-                imageView.invalidate();
-            }
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class el0 extends iy5 {
+public final class el0 extends ey5 {
     public final byte[] b;
 
     public el0(String str, byte[] bArr) {
@@ -24,6 +24,6 @@ public final class el0 extends iy5 {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(this.b) + ax2.k(527, 31, this.a);
+        return Arrays.hashCode(this.b) + yw2.k(527, 31, this.a);
     }
 }

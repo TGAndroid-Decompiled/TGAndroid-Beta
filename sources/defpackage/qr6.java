@@ -1,38 +1,42 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.Writer;
-public final class qr6 extends Writer {
-    public final StringBuilder b = new StringBuilder(128);
-    public final String a = "FragmentManager";
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class qr6 implements Runnable {
+    public final byte a;
+    public final bv6 b;
 
-    public final void a() {
-        StringBuilder sb = this.b;
-        if (sb.length() > 0) {
-            Log.d(this.a, sb.toString());
-            sb.delete(0, sb.length());
-        }
+    public qr6(bv6 bv6Var, byte b) {
+        this.a = b;
+        this.b = bv6Var;
     }
 
     @Override
-    public final void close() {
-        a();
-    }
-
-    @Override
-    public final void flush() {
-        a();
-    }
-
-    @Override
-    public final void write(char[] cArr, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3++) {
-            char c = cArr[i + i3];
-            if (c == '\n') {
-                a();
-            } else {
-                this.b.append(c);
-            }
+    public final void run() {
+        byte b = this.a;
+        bv6 bv6Var = this.b;
+        switch (b) {
+            case 0:
+                bv6Var.g0 = false;
+                return;
+            case 1:
+                bv6Var.E0 = false;
+                bv6Var.e2(true, true);
+                return;
+            case 2:
+                if (bv6Var.getParentActivity() != null && !bv6Var.getParentActivity().isFinishing() && bv6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bv6Var.getParentActivity());
+                    String M0 = uo6.M0(2131745632, null);
+                    ef efVar = alertDialog$Builder.a;
+                    efVar.V = M0;
+                    efVar.X = uo6.M0(2131745511, null);
+                    alertDialog$Builder.j(uo6.M0(2131747396, null), new sr6(bv6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    return;
+                }
+                return;
+            default:
+                bv6Var.finishFragment();
+                return;
         }
     }
 }

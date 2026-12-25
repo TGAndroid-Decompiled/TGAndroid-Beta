@@ -1,27 +1,31 @@
 package defpackage;
-public final class uw8 implements Runnable {
-    public final byte a;
-    public final h3d b;
 
-    public uw8(h3d h3dVar, byte b) {
-        this.a = b;
-        this.b = h3dVar;
+import java.util.ArrayList;
+public final class uw8 implements y05 {
+    public final byte a = 1;
+
+    public uw8() {
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        h3d h3dVar = this.b;
-        switch (b) {
+    public final Object invoke() {
+        fqa[] fqaVarArr;
+        switch (this.a) {
             case 0:
-                h3dVar.m0();
-                return;
-            case 1:
-                h3dVar.g0();
-                return;
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
+                }
+                if (arrayList == null || (fqaVarArr = (fqa[]) arrayList.toArray(new fqa[0])) == null) {
+                    return r3e.a;
+                }
+                return fqaVarArr;
             default:
-                h3dVar.onFirstFrameRendered();
-                return;
+                cwb cwbVar = cwb.a;
+                return new yj6(m49.a);
         }
+    }
+
+    public uw8(vw8 vw8Var) {
     }
 }

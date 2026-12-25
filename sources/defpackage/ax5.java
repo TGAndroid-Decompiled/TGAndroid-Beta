@@ -1,40 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface ax5 {
-    boolean a();
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class ax5 {
+    public e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
+    public boolean e;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
 
-    void b(boolean z, boolean z2);
-
-    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    boolean f();
-
-    float getAlpha();
-
-    float getCheckBoxTranslation();
-
-    float getDeltaBottom();
-
-    int getHeight();
-
-    int getMeasuredHeight();
-
-    fi7 getMessageObject();
-
-    float getPivotX();
-
-    float getScaleX();
-
-    float getScaleY();
-
-    float getSlidingOffsetX();
-
-    float getX();
-
-    float getY();
-
-    boolean h();
-
-    boolean j();
+    public ax5(e eVar) {
+        this.a = eVar;
+    }
 }

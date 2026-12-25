@@ -1,8 +1,21 @@
 package defpackage;
-public final class f5d {
-    public Object a;
-    public int b;
-    public boolean c;
-    public float d;
-    public float e;
+
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
+public final class f5d implements EglBase14.Context {
+    public final EGLContext a;
+
+    public f5d(EGLContext eGLContext) {
+        this.a = eGLContext;
+    }
+
+    @Override
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
+    }
+
+    @Override
+    public final EGLContext getRawContext() {
+        return this.a;
+    }
 }

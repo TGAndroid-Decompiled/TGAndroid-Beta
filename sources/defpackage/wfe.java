@@ -1,16 +1,62 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class wfe {
-    public static final int a;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class wfe {
+    public static final pr6 j = new pr6("ConnectivityMonitor", null);
+    public final q3g a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final pfe b = new pfe(this);
 
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+    public wfe(Context context, q3g q3gVar) {
+        this.a = q3gVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    }
+
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d != null && this.e != null) {
+                j.b("a new network is available", new Object[0]);
+                if (this.d.containsKey(network)) {
+                    this.e.remove(network);
+                }
+                this.d.put(network, linkProperties);
+                this.e.add(network);
+                b();
+            }
         }
-        a = i;
+    }
+
+    public final void b() {
+        if (this.a == null) {
+            return;
+        }
+        synchronized (this.i) {
+            for (Object obj : this.i) {
+                if (obj == null) {
+                    if (!this.a.a.isShutdown()) {
+                        this.a.execute(new w3e(this, (byte) 2));
+                    }
+                } else {
+                    throw new ClassCastException();
+                }
+            }
+        }
     }
 }

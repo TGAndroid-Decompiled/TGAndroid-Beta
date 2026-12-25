@@ -1,59 +1,25 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-public final class ffe implements qfe {
-    public static final of6 b = new of6(ffe.class, (byte) 3);
-    public final Object a;
-
-    public ffe(Object obj) {
-        this.a = obj;
+public final class ffe extends cee {
+    @Override
+    public final void a(long j, Object obj) {
+        ((o1e) ((vbe) bre.l(j, obj))).a = false;
     }
 
     @Override
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor != null) {
-            try {
-                executor.execute(runnable);
-                return;
-            } catch (Exception e) {
-                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", yz6.n("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
-                return;
+    public final void b(eae eaeVar, eae eaeVar2, long j) {
+        vbe vbeVar = (vbe) bre.l(j, eaeVar);
+        vbe vbeVar2 = (vbe) bre.l(j, eaeVar2);
+        int size = vbeVar.size();
+        int size2 = vbeVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((o1e) vbeVar).a) {
+                vbeVar = vbeVar.i(size2 + size);
             }
+            vbeVar.addAll(vbeVar2);
         }
-        uod.j("Executor was null.");
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String obj2 = this.a.toString();
-        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+        if (size > 0) {
+            vbeVar2 = vbeVar;
+        }
+        bre.d(j, eaeVar, vbeVar2);
     }
 }

@@ -1,33 +1,20 @@
 package defpackage;
-public final class fwf extends h7g {
-    private static final fwf zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? h7gVar = new h7g();
-        zzb = h7gVar;
-        h7g.e(fwf.class, h7gVar);
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fwf extends c4 {
+    public static final Parcelable.Creator<fwf> CREATOR = new grf((byte) 13);
+    public final PendingIntent a;
+
+    public fwf(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
     @Override
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new g7g(zzb);
-                }
-                return new h7g();
-            }
-            return new e9g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", bs5.h});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.s(parcel, r);
     }
 }

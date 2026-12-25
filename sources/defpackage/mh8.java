@@ -1,114 +1,125 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getPassword;
-import org.telegram.tlgen.TLMethod_account_getPasswordSettings;
-import org.telegram.tlgen.TLMethod_account_updatePasswordSettings;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class mh8 implements RequestDelegate {
-    public final boolean a;
-    public final byte[] b;
-    public final TLMethod_account_getPasswordSettings c;
-    public final String d;
-    public final wh8 e;
+import android.graphics.Path;
+import android.util.Log;
+public final class mh8 {
+    public char a;
+    public final float[] b;
 
-    public mh8(wh8 wh8Var, boolean z, byte[] bArr, TLMethod_account_getPasswordSettings tLMethod_account_getPasswordSettings, String str) {
-        this.e = wh8Var;
-        this.a = z;
-        this.b = bArr;
-        this.c = tLMethod_account_getPasswordSettings;
-        this.d = str;
+    public mh8(mh8 mh8Var) {
+        this.a = mh8Var.a;
+        float[] fArr = mh8Var.b;
+        this.b = xif.b(fArr.length, fArr);
     }
 
-    public final void a() {
-        int i;
-        hx5 hx5Var;
-        hx5 hx5Var2;
-        int i2;
-        wh8 wh8Var = this.e;
-        if (wh8Var.c0 == null) {
+    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
+        double d;
+        double d2;
+        boolean z3;
+        double radians = Math.toRadians(f7);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+        double d3 = f;
+        double d4 = f2;
+        double d5 = f5;
+        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
+        double d7 = f6;
+        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
+        double d9 = f4;
+        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
+        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
+        double d12 = d6 - d10;
+        double d13 = d8 - d11;
+        double d14 = (d6 + d10) / 2.0d;
+        double d15 = (d8 + d11) / 2.0d;
+        double d16 = (d13 * d13) + (d12 * d12);
+        if (d16 == 0.0d) {
+            Log.w("PathParser", " Points are coincident");
             return;
         }
-        if (!this.a) {
-            i2 = ((e) wh8Var).currentAccount;
-            hwc h = hwc.h(i2);
-            byte[] bArr = this.b;
-            byte[] bArr2 = this.e.i1;
-            h.p0 = SystemClock.elapsedRealtime();
-            h.n0 = bArr;
-            h.o0 = bArr2;
-        }
-        int i3 = 0;
-        cn.x1(this.e.c0[0]);
-        wh8 wh8Var2 = this.e;
-        wh8Var2.j1 = true;
-        long j = wh8Var2.c;
-        if (j == 0) {
-            i3 = 8;
-        }
-        wh8 wh8Var3 = new wh8(i3, j, wh8Var2.h, wh8Var2.r, wh8Var2.d, wh8Var2.e, wh8Var2.n, wh8Var2.H, wh8Var2.N);
-        wh8 wh8Var4 = this.e;
-        wh8Var3.h1 = wh8Var4.h1;
-        i = ((e) wh8Var4).currentAccount;
-        ((e) wh8Var3).currentAccount = i;
-        wh8 wh8Var5 = this.e;
-        wh8Var3.i1 = wh8Var5.i1;
-        wh8Var3.g1 = wh8Var5.g1;
-        wh8Var3.f1 = wh8Var5.f1;
-        wh8Var3.G1 = wh8Var5.G1;
-        hx5Var = ((e) wh8Var5).parentLayout;
-        if (hx5Var != null) {
-            hx5Var2 = ((e) this.e).parentLayout;
-            if (((ActionBarLayout) hx5Var2).i()) {
-                this.e.l1 = wh8Var3;
-                return;
-            }
-        }
-        this.e.presentFragment(wh8Var3, true);
-    }
-
-    public final void b() {
-        int i;
-        TLMethod_account_updatePasswordSettings tLMethod_account_updatePasswordSettings = new TLMethod_account_updatePasswordSettings();
-        wh8 wh8Var = this.e;
-        TL_account.Password password = wh8Var.N;
-        TLRPC.PasswordKdfAlgo passwordKdfAlgo = password.current_algo;
-        if (passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-            tLMethod_account_updatePasswordSettings.password = eaa.d(this.b, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
-        }
-        TL_account.passwordInputSettings passwordinputsettings = new TL_account.passwordInputSettings();
-        tLMethod_account_updatePasswordSettings.new_settings = passwordinputsettings;
-        passwordinputsettings.new_secure_settings = new TLRPC.TL_secureSecretSettings();
-        TLRPC.TL_secureSecretSettings tL_secureSecretSettings = tLMethod_account_updatePasswordSettings.new_settings.new_secure_settings;
-        tL_secureSecretSettings.secure_secret = new byte[0];
-        tL_secureSecretSettings.secure_algo = new TLRPC.TL_securePasswordKdfAlgoUnknown();
-        TL_account.passwordInputSettings passwordinputsettings2 = tLMethod_account_updatePasswordSettings.new_settings;
-        passwordinputsettings2.new_secure_settings.secure_secret_id = 0L;
-        passwordinputsettings2.flags |= 4;
-        i = ((e) wh8Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(this.c, new jh8(this, (byte) 2));
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        if (tL_error != null) {
-            if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
-                i = ((e) this.e).currentAccount;
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new vb1((byte) 7, this, this.a), 8);
-                return;
-            }
-            cn.g3(new f57(this, this.a, tL_error, (byte) 10));
+        double d17 = (1.0d / d16) - 0.25d;
+        if (d17 < 0.0d) {
+            Log.w("PathParser", "Points are too far apart " + d16);
+            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
+            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
             return;
         }
-        Utilities.e.b(new sp7((Object) this, tLObject, (Object) this.d, this.a, (byte) 9));
+        double sqrt2 = Math.sqrt(d17);
+        double d18 = sqrt2 * d12;
+        double d19 = sqrt2 * d13;
+        if (z == z2) {
+            d = d14 - d19;
+            d2 = d15 + d18;
+        } else {
+            d = d14 + d19;
+            d2 = d15 - d18;
+        }
+        double atan2 = Math.atan2(d8 - d2, d6 - d);
+        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
+        int i = (atan22 > 0.0d ? 1 : (atan22 == 0.0d ? 0 : -1));
+        if (i >= 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (z2 != z3) {
+            if (i > 0) {
+                atan22 -= 6.283185307179586d;
+            } else {
+                atan22 += 6.283185307179586d;
+            }
+        }
+        double d20 = d * d5;
+        double d21 = d2 * d7;
+        double d22 = (d20 * cos) - (d21 * sin);
+        double d23 = (d21 * cos) + (d20 * sin);
+        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
+        double cos2 = Math.cos(radians);
+        double sin2 = Math.sin(radians);
+        double cos3 = Math.cos(atan2);
+        double sin3 = Math.sin(atan2);
+        double d24 = -d5;
+        double d25 = d24 * cos2;
+        double d26 = d7 * sin2;
+        double d27 = (d25 * sin3) - (d26 * cos3);
+        double d28 = d24 * sin2;
+        double d29 = d7 * cos2;
+        double d30 = atan22 / ceil;
+        double d31 = (cos3 * d29) + (sin3 * d28);
+        double d32 = d3;
+        double d33 = d4;
+        int i2 = 0;
+        double d34 = atan2;
+        while (i2 < ceil) {
+            double d35 = d34 + d30;
+            double sin4 = Math.sin(d35);
+            double cos4 = Math.cos(d35);
+            int i3 = ceil;
+            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
+            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
+            double d38 = (d25 * sin4) - (d26 * cos4);
+            double d39 = (cos4 * d29) + (sin4 * d28);
+            double d40 = d35 - d34;
+            double tan = Math.tan(d40 / 2.0d);
+            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
+            double d41 = (d31 * sqrt3) + d33;
+            path.rLineTo(0.0f, 0.0f);
+            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) d41, (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
+            i2++;
+            d33 = d37;
+            cos2 = cos2;
+            d28 = d28;
+            d34 = d35;
+            d31 = d39;
+            d32 = d36;
+            ceil = i3;
+            d27 = d38;
+            d30 = d30;
+        }
+    }
+
+    public mh8(char c, float[] fArr) {
+        this.a = c;
+        this.b = fArr;
     }
 }

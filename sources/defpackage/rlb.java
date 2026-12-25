@@ -1,71 +1,68 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rlb {
-    public final pn a;
-    public sr2 b;
+public abstract class rlb extends View {
+    public final Paint a;
+    private final Path b;
 
-    public rlb(int i, View view) {
-        this.a = new pn(cn.M(i), view);
+    public rlb(ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-1);
+        paint.setAlpha(40);
+        setLayerType(2, null);
     }
 
-    public final pn a(TLObject tLObject, int i, boolean z) {
-        if (tLObject instanceof TLRPC.User) {
-            return b((TLRPC.User) tLObject, null, i, z);
-        }
-        if (tLObject instanceof TLRPC.Chat) {
-            return b(null, (TLRPC.Chat) tLObject, i, z);
-        }
-        return b(null, null, i, z);
-    }
-
-    public final pn b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
-        pn pnVar = this.a;
-        if (chat != null) {
-            if (chat.verified) {
-                sr2 sr2Var = this.b;
-                if (sr2Var == null) {
-                    sr2Var = new sr2(l8c.c1, l8c.g1);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M = cn.M(10.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        canvas.save();
+        RectF rectF = cn.P;
+        float f2 = M + measuredWidth;
+        rectF.set(M, M, f2, f2);
+        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
+        float f3 = measuredWidth / 7.0f;
+        this.b.rewind();
+        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        int M2 = cn.M(10.0f);
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        float f4 = M2;
+        int width = ((int) (rectF.width() / f4)) + 1;
+        int height = ((int) (rectF.height() / f4)) + 1;
+        for (int i = 0; i < height; i++) {
+            canvas.save();
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = i2 % 2;
+                if ((i3 == 0 && i % 2 == 0) || (i3 != 0 && i % 2 != 0)) {
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
+                } else {
+                    canvas2 = canvas;
                 }
-                this.b = sr2Var;
-                pnVar.g(sr2Var, z);
-                pnVar.k(null);
-                return pnVar;
-            } else if (km3.f(chat.emoji_status) != 0) {
-                pnVar.j(km3.f(chat.emoji_status), z);
-                pnVar.k(Integer.valueOf(i));
-                return pnVar;
+                canvas2.translate(f4, 0.0f);
+                i2++;
+                canvas = canvas2;
             }
+            Canvas canvas3 = canvas;
+            canvas3.restore();
+            canvas3.translate(0.0f, f4);
         }
-        if (user != null) {
-            if (user.verified) {
-                sr2 sr2Var2 = this.b;
-                if (sr2Var2 == null) {
-                    sr2Var2 = new sr2(l8c.c1, l8c.g1);
-                }
-                this.b = sr2Var2;
-                pnVar.g(sr2Var2, z);
-                pnVar.k(null);
-                return pnVar;
-            } else if (km3.f(user.emoji_status) != 0) {
-                pnVar.j(km3.f(user.emoji_status), z);
-                pnVar.k(Integer.valueOf(i));
-                return pnVar;
-            } else if (user.premium) {
-                pnVar.g(d29.d().e, z);
-                pnVar.k(Integer.valueOf(i));
-                return pnVar;
-            }
-        }
-        pnVar.g(null, z);
-        pnVar.k(null);
-        return pnVar;
-    }
-
-    public rlb(FrameLayout frameLayout) {
-        this(18, frameLayout);
+        Canvas canvas4 = canvas;
+        canvas4.restore();
+        canvas4.restore();
     }
 }

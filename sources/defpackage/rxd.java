@@ -1,19 +1,48 @@
 package defpackage;
+public final class rxd implements syd {
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class rxd extends c4 {
-    public static final Parcelable.Creator<rxd> CREATOR = new d2e((byte) 13);
-    public final String a;
-
-    public rxd(String str) {
-        this.a = str;
+    public rxd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.s(parcel, r);
+    public final Class annotationType() {
+        return syd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof syd) {
+                syd sydVar = (syd) obj;
+                if (this.a == sydVar.zza() && kyd.a.equals(sydVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (kyd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + kyd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final kyd zzb() {
+        return kyd.a;
     }
 }

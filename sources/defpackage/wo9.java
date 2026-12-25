@@ -1,57 +1,97 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.os.Bundle;
 import android.view.View;
-public abstract class wo9 extends uo9 {
-    public boolean i3;
+import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.recyclerview.widget.RecyclerView;
+public final class wo9 extends r4 {
+    public final byte d = 0;
+    public final Object e;
+
+    public wo9(xo9 xo9Var) {
+        this.e = xo9Var;
+    }
 
     @Override
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        super.Q0(canvas, rectF, j);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof vo9) {
-                float x = childAt.getX();
-                float y = childAt.getY();
-                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
-                    canvas.save();
-                    canvas.translate(x, y);
-                    mmb mmbVar = (mmb) ((vo9) childAt);
-                    if (mmbVar.P) {
-                        mmbVar.b(canvas, this);
+    public final void b(android.view.View r2, android.view.accessibility.AccessibilityEvent r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wo9.b(android.view.View, android.view.accessibility.AccessibilityEvent):void");
+    }
+
+    @Override
+    public final void c(View view, v4 v4Var) {
+        boolean z;
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                xo9 xo9Var = (xo9) obj;
+                boolean e = xo9Var.e();
+                RecyclerView recyclerView = xo9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
+                    return;
+                }
+                return;
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(y3d.class.getName());
+                y3d y3dVar = (y3d) obj;
+                na8 na8Var = y3dVar.e;
+                if (na8Var != null && na8Var.b() > 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                accessibilityNodeInfo.setScrollable(z);
+                if (y3dVar.canScrollHorizontally(1)) {
+                    v4Var.a(4096);
+                }
+                if (y3dVar.canScrollHorizontally(-1)) {
+                    v4Var.a(8192);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final boolean d(View view, int i, Bundle bundle) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                xo9 xo9Var = (xo9) obj;
+                if (super.d(view, i, bundle)) {
+                    return true;
+                }
+                boolean e = xo9Var.e();
+                RecyclerView recyclerView = xo9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    cm2 cm2Var = recyclerView.getLayoutManager().b.b;
+                }
+                return false;
+            default:
+                y3d y3dVar = (y3d) obj;
+                if (super.d(view, i, bundle)) {
+                    return true;
+                }
+                if (i != 4096) {
+                    if (i == 8192 && y3dVar.canScrollHorizontally(-1)) {
+                        y3dVar.setCurrentItem(y3dVar.f - 1);
+                        return true;
                     }
-                    canvas.restore();
+                } else if (y3dVar.canScrollHorizontally(1)) {
+                    y3dVar.setCurrentItem(y3dVar.f + 1);
+                    return true;
                 }
-            }
+                return false;
         }
     }
 
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        this.i3 = false;
-        for (int i = 0; i < getChildCount(); i++) {
-            if (getChildAt(i) instanceof vo9) {
-                vo9 vo9Var = (vo9) getChildAt(i);
-                canvas.save();
-                canvas.translate(vo9Var.getX(), vo9Var.getY());
-                mmb mmbVar = (mmb) vo9Var;
-                if (mmbVar.P) {
-                    mmbVar.b(canvas, this);
-                }
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void invalidate() {
-        if (this.i3) {
-            return;
-        }
-        super.invalidate();
-        this.i3 = true;
+    public wo9(y3d y3dVar) {
+        this.e = y3dVar;
     }
 }

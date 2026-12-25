@@ -1,21 +1,30 @@
 package defpackage;
 
-import android.opengl.EGLContext;
-import org.webrtc.EglBase14;
-public final class q6d implements EglBase14.Context {
-    public final EGLContext a;
+import android.app.Activity;
+import android.content.Intent;
+public final class q6d implements we {
+    public final byte a;
+    public final Activity b;
+    public final Intent c;
 
-    public q6d(EGLContext eGLContext) {
-        this.a = eGLContext;
+    public q6d(Activity activity, Intent intent, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = intent;
     }
 
     @Override
-    public final long getNativeEglContext() {
-        return this.a.getNativeHandle();
-    }
-
-    @Override
-    public final EGLContext getRawContext() {
-        return this.a;
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        Intent intent = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                activity.startActivity(intent);
+                return;
+            default:
+                activity.startActivity(intent);
+                return;
+        }
     }
 }

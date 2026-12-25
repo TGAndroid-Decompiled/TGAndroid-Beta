@@ -1,26 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class y25 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final cp0 b;
+import android.text.TextUtils;
+public final class y25 extends f35 {
+    public final g35 y;
 
-    public y25(cp0 cp0Var, byte b) {
-        this.a = b;
-        this.b = cp0Var;
+    public y25(g35 g35Var) {
+        super(g35Var);
+        this.y = g35Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cp0 cp0Var = this.b;
-        switch (b) {
-            case 0:
-                ((i35) cp0Var.c).invalidate();
-                return;
-            default:
-                ((i35) cp0Var.c).invalidate();
-                return;
+    public final void F(boolean z) {
+        g35 g35Var = this.y;
+        t7 t7Var = g35Var.K;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
         }
+        g35Var.s.e(z, true);
+    }
+
+    @Override
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        plb plbVar = this.y.s;
+        if (isEmpty) {
+            plbVar.setStickerType(11);
+            plbVar.d.setText(uo6.M0(2131745322, null));
+            return;
+        }
+        plbVar.setStickerType(1);
+        plbVar.d.setText(uo6.a0(null, null, 2131747735, this.f));
     }
 }

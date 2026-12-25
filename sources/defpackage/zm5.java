@@ -1,82 +1,62 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Point;
 import android.widget.FrameLayout;
-public final class zm5 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final View b;
-    public final ViewGroup c;
-    public final FrameLayout d;
-    public final Object e;
-    public final Object f;
+import org.telegram.messenger.a;
+public final class zm5 extends FrameLayout {
+    public float a;
+    public float b;
+    public boolean c;
+    public AnimatorSet d;
+    public final ym5 e;
+    public final vs3 f;
+    public final float h;
+    public final bn5 n;
 
-    public zm5(u5c u5cVar, hh7 hh7Var, eg2 eg2Var, lu1 lu1Var, yx1 yx1Var) {
-        this.f = u5cVar;
-        this.b = hh7Var;
-        this.c = eg2Var;
-        this.d = lu1Var;
-        this.e = yx1Var;
+    public zm5(bn5 bn5Var, Context context, float f) {
+        super(context);
+        this.n = bn5Var;
+        this.h = f;
+        this.e = new ym5(this);
+        this.f = new vs3((byte) 14);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                me meVar = (me) viewGroup;
-                WindowManager windowManager = (WindowManager) obj2;
-                dn5 dn5Var = (dn5) view;
-                if (dn5Var.getParent() != null) {
-                    dn5Var.setVisibility(8);
-                    meVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(dn5Var);
-                    windowManager.removeView(meVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((db1) obj);
-                    return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Point point = cn.q;
+        int i3 = point.x;
+        bn5 bn5Var = this.n;
+        if (i3 != bn5Var.N || bn5Var.O != point.y) {
+            bn5Var.N = i3;
+            bn5Var.O = point.y;
+            if (bn5Var.P < 0.0f) {
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("groupcallpipconfig", 0);
+                this.n.P = sharedPreferences.getFloat("relativeX", 1.0f);
+                this.n.Q = sharedPreferences.getFloat("relativeY", 0.4f);
+            }
+            bn5 bn5Var2 = bn5.i0;
+            if (bn5Var2 != null) {
+                bn5 bn5Var3 = this.n;
+                float f = bn5Var3.P;
+                float f2 = bn5Var3.Q;
+                float f3 = -cn.M(36.0f);
+                bn5Var2.s.x = (int) pl4.z(point.x - (2.0f * f3), cn.M(105.0f), f, f3);
+                bn5Var2.s.y = (int) ((point.y - cn.M(105.0f)) * f2);
+                bn5Var2.i();
+                zm5 zm5Var = bn5Var2.a;
+                if (zm5Var.getParent() != null) {
+                    bn5Var2.n.updateViewLayout(zm5Var, bn5Var2.s);
                 }
-                return;
-            default:
-                yx1 yx1Var = (yx1) obj2;
-                u5c u5cVar = (u5c) obj;
-                u5cVar.E.e();
-                hh7 hh7Var = (hh7) view;
-                hh7Var.a.remove(u5cVar);
-                hh7Var.a();
-                hh7Var.c.invalidate();
-                eg2 eg2Var = (eg2) viewGroup;
-                eg2Var.setEnterTransitionInProgress(false);
-                eg2Var.getTransitionParams().E0.set(eg2Var.getBackgroundDrawableLeft(), eg2Var.getBackgroundDrawableTop(), eg2Var.getBackgroundDrawableRight(), eg2Var.getBackgroundDrawableBottom());
-                lu1 lu1Var = (lu1) frameLayout;
-                lu1Var.setTextTransitionIsRunning(false);
-                lu1Var.getEditField().setAlpha(1.0f);
-                my1 my1Var = lu1Var.l7;
-                if (lu1Var.k7) {
-                    cn.r(my1Var);
-                    my1Var.run();
-                }
-                ((th2[]) yx1Var.g0.b)[0].c.setAlpha(1.0f);
-                ((th2[]) yx1Var.g0.b)[0].d.setAlpha(1.0f);
-                co.release((View) null, u5cVar.I);
-                return;
+            }
         }
     }
 
-    public zm5(dn5 dn5Var, me meVar, FrameLayout frameLayout, WindowManager windowManager, db1 db1Var) {
-        this.b = dn5Var;
-        this.c = meVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = db1Var;
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zm5.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

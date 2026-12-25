@@ -1,10 +1,10 @@
 package defpackage;
+public final class dn0 {
+    public final int a;
+    public int b;
+    public int c;
 
-import android.graphics.Bitmap;
-public interface dn0 {
-    int a(Bitmap bitmap);
-
-    void b();
-
-    void c();
+    public dn0(int i) {
+        this.a = i;
+    }
 }

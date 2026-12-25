@@ -1,54 +1,32 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class g1e extends m0e {
-    public final transient a0e r;
-    public final transient Object[] s;
-    public final transient int w;
+import android.content.Context;
+public final class g1e implements Runnable {
+    public final byte a;
+    public final c2e b;
 
-    public g1e(a0e a0eVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = a0eVar;
-        this.s = objArr;
-        this.w = i;
+    public g1e(c2e c2eVar, byte b) {
+        this.a = b;
+        this.b = c2eVar;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    public final void run() {
+        byte b = this.a;
+        c2e c2eVar = this.b;
+        switch (b) {
+            case 0:
+                f5b f5bVar = c2eVar.e;
+                g97 g97Var = (g97) f5bVar.c;
+                if (g97Var == null) {
+                    g97Var = g97.d((Context) f5bVar.b);
+                    f5bVar.c = g97Var;
+                }
+                g97Var.h(c2eVar);
+                return;
+            default:
+                c2eVar.n();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        mzd mzdVar = this.n;
-        if (mzdVar == null) {
-            mzdVar = new c1e(this);
-            this.n = mzdVar;
-        }
-        return mzdVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        mzd mzdVar = this.n;
-        if (mzdVar == null) {
-            mzdVar = new c1e(this);
-            this.n = mzdVar;
-        }
-        return mzdVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
     }
 }

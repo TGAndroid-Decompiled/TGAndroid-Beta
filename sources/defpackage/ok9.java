@@ -1,71 +1,59 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class ok9 {
-    public static final String a;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class ok9 implements cxc {
+    public final byte a;
+    public final bl9 b;
 
-    static {
-        String str = ayc.a;
-        a = "0";
+    public ok9(bl9 bl9Var, byte b) {
+        this.a = b;
+        this.b = bl9Var;
     }
 
-    public static ok9 a(Bundle bundle) {
-        String str = a;
-        int i = bundle.getInt(str, -1);
-        boolean z = false;
-        boolean z2 = true;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i == 3) {
-                        String str2 = ccc.d;
-                        if (bundle.getInt(str, -1) != 3) {
-                            z2 = false;
+    @Override
+    public final void a(Object obj) {
+        float f;
+        byte b = this.a;
+        bl9 bl9Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = bl9Var.d;
+                bl9Var.b.getClass();
+                int U = RecyclerView.U(view);
+                if (U >= 0 && U < arrayList.size() && (view instanceof zk9)) {
+                    ((zk9) view).f(((sk9) arrayList.get(U)).c, true);
+                    return;
+                }
+                return;
+            default:
+                if (view instanceof zk9) {
+                    zk9 zk9Var = (zk9) view;
+                    yk9 yk9Var = zk9Var.b;
+                    zk9Var.R = false;
+                    float f2 = 1.0f;
+                    yk9Var.setAlpha(1.0f);
+                    if (bl9Var.R0) {
+                        float f3 = zk9Var.M;
+                        if (zk9Var.x) {
+                            f = 0.76f;
+                        } else {
+                            f = 1.0f;
                         }
-                        alf.f(z2);
-                        if (bundle.getBoolean(ccc.d, false)) {
-                            return new ccc(bundle.getBoolean(ccc.e, false));
+                        yk9Var.setScaleX(f3 * f);
+                        float f4 = zk9Var.M;
+                        if (zk9Var.x) {
+                            f2 = 0.76f;
                         }
-                        return new ccc();
+                        yk9Var.setScaleY(f4 * f2);
+                        return;
                     }
-                    wo6.j(dg9.m(i, "Unknown RatingType: "));
-                    return null;
+                    zk9Var.c();
+                    return;
                 }
-                String str3 = ueb.d;
-                if (bundle.getInt(str, -1) == 2) {
-                    z = true;
-                }
-                alf.f(z);
-                int i2 = bundle.getInt(ueb.d, 5);
-                float f = bundle.getFloat(ueb.e, -1.0f);
-                if (f == -1.0f) {
-                    return new ueb(i2);
-                }
-                return new ueb(i2, f);
-            }
-            String str4 = pn8.c;
-            if (bundle.getInt(str, -1) == 1) {
-                z = true;
-            }
-            alf.f(z);
-            float f2 = bundle.getFloat(pn8.c, -1.0f);
-            if (f2 == -1.0f) {
-                return new pn8();
-            }
-            return new pn8(f2);
+                return;
         }
-        String str5 = gs5.d;
-        if (bundle.getInt(str, -1) != 0) {
-            z2 = false;
-        }
-        alf.f(z2);
-        if (bundle.getBoolean(gs5.d, false)) {
-            return new gs5(bundle.getBoolean(gs5.e, false));
-        }
-        return new gs5();
     }
-
-    public abstract boolean b();
-
-    public abstract Bundle c();
 }

@@ -1,42 +1,35 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.graphics.Path;
+import android.graphics.RectF;
 public abstract class phe {
-    public static daf a;
+    public static RectF a;
 
-    public static pm0 a(Bitmap bitmap) {
-        try {
-            daf dafVar = a;
-            zkf.i(dafVar, "IBitmapDescriptorFactory is not initialized");
-            nye nyeVar = (nye) dafVar;
-            Parcel R = nyeVar.R();
-            j9e.b(R, bitmap);
-            Parcel Q = nyeVar.Q(R, 6);
-            lx5 T = a78.T(Q.readStrongBinder());
-            Q.recycle();
-            return new pm0(T, (byte) 0);
-        } catch (RemoteException e) {
-            uod.k(e);
-            return null;
+    public static void a(Path path, RectF rectF, float f) {
+        if (path == null) {
+            return;
         }
-    }
-
-    public static pm0 b(int i) {
-        try {
-            daf dafVar = a;
-            zkf.i(dafVar, "IBitmapDescriptorFactory is not initialized");
-            nye nyeVar = (nye) dafVar;
-            Parcel R = nyeVar.R();
-            R.writeInt(i);
-            Parcel Q = nyeVar.Q(R, 1);
-            lx5 T = a78.T(Q.readStrongBinder());
-            Q.recycle();
-            return new pm0(T, (byte) 0);
-        } catch (RemoteException e) {
-            uod.k(e);
-            return null;
+        if (a == null) {
+            a = new RectF();
         }
+        float f2 = 2.0f * f;
+        path.rewind();
+        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
+        path.arcTo(a, 180.0f, 90.0f);
+        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
+        path.arcTo(a, 270.0f, 90.0f);
+        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
+        path.arcTo(a, 0.0f, 90.0f);
+        path.quadTo(f, 0.0f, f, 0.0f);
+        path.cubicTo(cn.M(7.62f), cn.M(-0.5f), cn.M(5.807f), cn.M(-1.502f), cn.M(6.02f), cn.M(-1.386f));
+        path.cubicTo(cn.M(4.814f), cn.M(-0.81f), cn.M(2.706f), cn.M(-0.133f), cn.M(3.6f), cn.M(-0.44f));
+        path.cubicTo(cn.M(1.004f), cn.M(-0.206f), cn.M(-0.047f), cn.M(-0.32f), cn.M(0.247f), cn.M(-0.29f));
+        path.cubicTo(cn.M(-0.334f), cn.M(-1.571f), 0.0f, cn.M(-1.155f), cn.M(-0.06f), cn.M(-1.154f));
+        path.cubicTo(cn.M(1.083f), cn.M(-2.123f), cn.M(1.667f), cn.M(-3.667f), cn.M(1.453f), cn.M(-3.12f));
+        path.cubicTo(cn.M(2.1f), cn.M(-4.793f), cn.M(1.24f), cn.M(-6.267f), cn.M(1.67f), cn.M(-5.53f));
+        float f3 = -f;
+        path.quadTo(0.0f, cn.M(2.187f) + f3, 0.0f, f3);
+        path.close();
+        path.offset(rectF.left, rectF.bottom);
     }
 }

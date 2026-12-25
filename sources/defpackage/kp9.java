@@ -1,11 +1,19 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import androidx.recyclerview.widget.RecyclerView;
-public interface kp9 {
-    void a(RecyclerView recyclerView, MotionEvent motionEvent);
+import java.io.Serializable;
+import java.util.regex.Pattern;
+public final class kp9 implements Serializable {
+    public final Pattern a;
 
-    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+    public kp9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
+    }
 
-    void c(boolean z);
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
+    }
 }

@@ -1,45 +1,31 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class fl8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
-    public final byte a;
-    public final PeerConnection b;
-    public final MediaStream c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+public final class fl8 extends xe7 {
+    public final jm8 c0;
 
-    public fl8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
+    public fl8(jm8 jm8Var, Context context, long j, e eVar, ab3 ab3Var) {
+        super(context, j, 0L, eVar, ab3Var);
+        this.c0 = jm8Var;
     }
 
     @Override
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
-                return;
-            default:
-                peerConnection.lambda$dispose$47(mediaStream);
-                return;
+    public final void f(Canvas canvas, Rect rect, float f) {
+        jm8 jm8Var = this.c0;
+        fr frVar = jm8Var.t1;
+        frVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = cn.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) frVar.a);
+        canvas.drawRoundRect(rectF, f, f, jm8Var.R1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, jm8Var.f0.c("paintDivider"));
         }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
     }
 }

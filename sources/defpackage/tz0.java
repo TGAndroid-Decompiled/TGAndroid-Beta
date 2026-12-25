@@ -1,60 +1,84 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import org.telegram.messenger.a;
-public enum tz0 {
-    IMPACT_LIGHT(new long[]{7}, new int[]{65}, new long[]{60}),
-    IMPACT_MEDIUM(new long[]{7}, new int[]{145}, new long[]{70}),
-    IMPACT_HEAVY(new long[]{7}, new int[]{255}, new long[]{80}),
-    IMPACT_RIGID(new long[]{3}, new int[]{225}, new long[]{50}),
-    IMPACT_SOFT(new long[]{10}, new int[]{175}, new long[]{55}),
-    NOTIFICATION_ERROR(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{200, 0, 200, 0, 255, 0, 145}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    NOTIFICATION_SUCCESS(new long[]{14, 65, 14}, new int[]{175, 0, 255}, new long[]{50, 60, 65}),
-    NOTIFICATION_WARNING(new long[]{14, 64, 14}, new int[]{225, 0, 175}, new long[]{65, 60, 40}),
-    SELECTION_CHANGE(new long[]{1}, new int[]{65}, new long[]{30}),
-    APP_ERROR(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
-    
-    public final long[] a;
-    public final int[] b;
-    public final long[] c;
-    public Object d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class tz0 extends View {
+    public final Paint a;
+    public float b;
+    public int c;
+    public int d;
+    public final RectF e;
+    public final y3d f;
+    public final int h;
+    public int n;
+    public int r;
 
-    tz0(long[] jArr, int[] iArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = iArr;
-        this.c = jArr2;
+    public tz0(Context context, y3d y3dVar, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.e = new RectF();
+        this.n = -1;
+        this.r = -1;
+        this.f = y3dVar;
+        this.h = i;
     }
 
-    public final void a() {
-        long[] jArr = this.c;
-        if (Build.VERSION.SDK_INT >= 26) {
-            Vibrator vibrator = cn.J;
-            if (vibrator == null) {
-                vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                cn.J = vibrator;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        RectF rectF;
+        int M;
+        cn.M(5.0f);
+        int i2 = this.n;
+        Paint paint = this.a;
+        if (i2 >= 0) {
+            paint.setColor((d7c.v0(null, i2, false) & 16777215) | (-1275068416));
+        } else {
+            if (d7c.B0().o()) {
+                i = -11184811;
+            } else {
+                i = -4473925;
             }
-            Vibrator vibrator2 = vibrator;
-            if (this.d == null) {
-                if (vibrator2 == null) {
-                    vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-                    cn.J = vibrator2;
-                }
-                if (!vibrator2.hasAmplitudeControl()) {
-                    this.d = VibrationEffect.createWaveform(jArr, -1);
-                } else {
-                    this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
-                }
+            paint.setColor(i);
+        }
+        this.d = this.f.getCurrentItem();
+        int i3 = 0;
+        while (true) {
+            int i4 = this.h;
+            rectF = this.e;
+            if (i3 >= i4) {
+                break;
             }
-            vibrator.vibrate((VibrationEffect) this.d);
-            return;
+            if (i3 != this.d) {
+                rectF.set(cn.M(11.0f) * i3, 0.0f, cn.M(5.0f) + M, cn.M(5.0f));
+                canvas.drawRoundRect(rectF, cn.M(2.5f), cn.M(2.5f), paint);
+            }
+            i3++;
         }
-        Vibrator vibrator3 = cn.J;
-        if (vibrator3 == null) {
-            vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-            cn.J = vibrator3;
+        int i5 = this.r;
+        if (i5 >= 0) {
+            paint.setColor(d7c.v0(null, i5, false));
+        } else {
+            paint.setColor(-14509328);
         }
-        vibrator3.vibrate(jArr, -1);
+        int M2 = cn.M(11.0f) * this.d;
+        if (this.b != 0.0f) {
+            if (this.c >= this.d) {
+                rectF.set(M2, 0.0f, (cn.M(11.0f) * this.b) + cn.M(5.0f) + M2, cn.M(5.0f));
+            } else {
+                rectF.set(hd9.d(1.0f, this.b, cn.M(11.0f), M2), 0.0f, cn.M(5.0f) + M2, cn.M(5.0f));
+            }
+        } else {
+            rectF.set(M2, 0.0f, cn.M(5.0f) + M2, cn.M(5.0f));
+        }
+        canvas.drawRoundRect(rectF, cn.M(2.5f), cn.M(2.5f), paint);
+    }
+
+    public void setCurrentPage(int i) {
+        this.d = i;
+        invalidate();
     }
 }

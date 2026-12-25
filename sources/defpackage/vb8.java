@@ -1,39 +1,28 @@
 package defpackage;
+public final class vb8 implements Runnable {
+    public final byte a;
+    public final ytb b;
 
-import android.content.Context;
-import android.view.ViewGroup;
-public final class vb8 extends zo9 {
-    public final Context c;
-    public final xb8 d;
-
-    public vb8(xb8 xb8Var, Context context) {
-        this.d = xb8Var;
-        this.c = context;
+    public vb8(ytb ytbVar, byte b) {
+        this.a = b;
+        this.b = ytbVar;
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
-        float f;
-        wb8 wb8Var = (wb8) vp9Var.a;
-        ViewGroup.LayoutParams layoutParams = wb8Var.getLayoutParams();
-        xb8 xb8Var = this.d;
-        layoutParams.height = ((xb8Var.getHeight() - xb8Var.getPaddingTop()) - xb8Var.getPaddingBottom()) / 2;
-        vn8 vn8Var = xb8Var.l3;
-        if (vn8Var != null) {
-            wb8Var.a = vn8Var.b(i);
-            wb8Var.invalidate();
-            if (xb8Var.k3 == i) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            wb8Var.b = f;
-            wb8Var.invalidate();
+    public final void run() {
+        byte b = this.a;
+        ytb ytbVar = this.b;
+        switch (b) {
+            case 0:
+                nc8 nc8Var = ytbVar.U1;
+                if (nc8Var != null) {
+                    nc8Var.E0();
+                    return;
+                }
+                return;
+            default:
+                ytbVar.k2.t1.setVisibility(8);
+                return;
         }
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        return new vp9(new wb8(this.d, this.c));
     }
 }

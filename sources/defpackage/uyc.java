@@ -1,6 +1,26 @@
 package defpackage;
-public interface uyc {
-    uyc b(String str);
 
-    uyc c(boolean z);
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class uyc implements Runnable {
+    public final byte a;
+    public final VideoCapturerDevice b;
+
+    public uyc(VideoCapturerDevice videoCapturerDevice, byte b) {
+        this.a = b;
+        this.b = videoCapturerDevice;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onDestroy$8();
+                return;
+            default:
+                videoCapturerDevice.lambda$onDestroy$9();
+                return;
+        }
+    }
 }

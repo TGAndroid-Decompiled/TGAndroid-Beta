@@ -1,26 +1,29 @@
 package defpackage;
-public final class fua implements Runnable {
-    public final byte a;
-    public final rua b;
 
-    public fua(rua ruaVar, byte b) {
+import org.telegram.tgnet.TLRPC;
+public final class fua implements cxc {
+    public final byte a;
+    public final tw0 b;
+    public final TLRPC.Document c;
+
+    public fua(tw0 tw0Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = ruaVar;
+        this.b = tw0Var;
+        this.c = document;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        TLRPC.Document document = this.c;
+        tw0 tw0Var = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                ruaVar.j0();
-                return;
-            case 1:
-                m31.u(ruaVar.getParentActivity(), xo6.M0(2131752077, null));
+                tw0Var.a(str, document);
                 return;
             default:
-                ruaVar.c.j3.O(true);
+                tw0Var.a(str, document);
                 return;
         }
     }

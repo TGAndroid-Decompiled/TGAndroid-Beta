@@ -67,7 +67,7 @@ public final class c0 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, mgf.e(-2, -2, 49));
+        addView(linearLayout, eff.e(-2, -2, 49));
         for (int i2 = 0; i2 < 4; i2++) {
             this.n[i2] = new EditTextBoldCursor(context);
             this.n[i2].setInputType(2);
@@ -77,7 +77,7 @@ public final class c0 extends FrameLayout {
             this.n[i2].setCursorWidth(1.5f);
             this.n[i2].setTextSize(1, 18.0f);
             this.n[i2].setBackground(null);
-            n9c.F(this.n[i2], l8c.o5, l8c.p5, l8c.k7, null);
+            f8c.F(this.n[i2], d7c.o5, d7c.p5, d7c.k7, null);
             this.n[i2].setMaxLines(1);
             this.n[i2].setTag(Integer.valueOf(i2));
             this.n[i2].setGravity(17);
@@ -105,7 +105,7 @@ public final class c0 extends FrameLayout {
             } else {
                 f = 0.0f;
             }
-            linearLayout2.addView(editTextBoldCursor2, mgf.k(0.0f, 0.0f, f, 0.0f, 55, 36));
+            linearLayout2.addView(editTextBoldCursor2, eff.k(0.0f, 0.0f, f, 0.0f, 55, 36));
             this.n[i2].addTextChangedListener(new b0(this, i2));
             this.n[i2].setOnEditorActionListener(new hj((byte) 5));
         }
@@ -237,7 +237,7 @@ public final class c0 extends FrameLayout {
         }
         paint.setShader(linearGradient2);
         canvas.drawRect(i8, f3, M + i8, f4, paint);
-        a(canvas, i8 + i7, (int) rl4.z(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
+        a(canvas, i8 + i7, (int) pl4.z(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
     }
 
     @Override

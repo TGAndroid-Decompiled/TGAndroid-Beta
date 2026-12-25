@@ -22,14 +22,14 @@ public final class hz implements Runnable {
             case 1:
                 if (!this.b) {
                     this.b = true;
-                    ((yx1) obj).presentFragment(new NotificationsSettingsActivity());
+                    ((wx1) obj).presentFragment(new NotificationsSettingsActivity());
                     return;
                 }
                 return;
             default:
-                h68 h68Var = (h68) obj;
-                h68Var.a(this.b);
-                h68Var.postDelayed(this, h68Var.Q);
+                t58 t58Var = (t58) obj;
+                t58Var.a(this.b);
+                t58Var.postDelayed(this, t58Var.Q);
                 return;
         }
     }

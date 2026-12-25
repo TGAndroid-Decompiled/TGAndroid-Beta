@@ -1,167 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.List;
-public final class ls5 {
-    public final List a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final float l;
-    public final int m;
-    public final String n;
-    public final omd o;
-
-    public ls5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, omd omdVar) {
-        this.a = list;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = i10;
-        this.l = f;
-        this.m = i11;
-        this.n = str;
-        this.o = omdVar;
+public abstract class ls5 {
+    public static int[] a() {
+        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, 280, 10, -2013375, -1482439, -7666429, 500, 900, 200, 7, -1214690, -1214690, -6606592, 250, 600, 150, 4, -1926647, -1926647, -6668800, 100, 300, 110, 3, -12539616, -12539616, -15244800, 50, 120, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
     }
 
-    public static ls5 a(ye8 ye8Var, boolean z, omd omdVar) {
-        String str;
-        boolean z2;
-        List singletonList;
-        z50 h;
-        int i;
-        int i2 = 4;
-        try {
-            if (z) {
-                ye8Var.O(4);
-            } else {
-                ye8Var.O(21);
+    public static int b(int i, int i2, int i3) {
+        int[] iArr = cq7.w1(i).Z3;
+        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
+            int i5 = i4 * 7;
+            if (i2 >= iArr[i5]) {
+                return iArr[i5 + 1 + i3];
             }
-            int A = ye8Var.A() & 3;
-            int A2 = ye8Var.A();
-            int i3 = ye8Var.b;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                z2 = true;
-                if (i5 >= A2) {
-                    break;
-                }
-                ye8Var.O(1);
-                int H = ye8Var.H();
-                for (int i7 = 0; i7 < H; i7++) {
-                    int H2 = ye8Var.H();
-                    i6 += H2 + 4;
-                    ye8Var.O(H2);
-                }
-                i5++;
-            }
-            ye8Var.N(i3);
-            byte[] bArr = new byte[i6];
-            omd omdVar2 = omdVar;
-            int i8 = -1;
-            int i9 = -1;
-            int i10 = -1;
-            int i11 = -1;
-            int i12 = -1;
-            int i13 = -1;
-            int i14 = -1;
-            int i15 = -1;
-            int i16 = -1;
-            int i17 = -1;
-            float f = 1.0f;
-            String str2 = null;
-            int i18 = 0;
-            int i19 = 0;
-            while (i18 < A2) {
-                int A3 = ye8Var.A() & 63;
-                int H3 = ye8Var.H();
-                int i20 = i4;
-                omd omdVar3 = omdVar2;
-                while (i20 < H3) {
-                    boolean z3 = z2;
-                    int H4 = ye8Var.H();
-                    int i21 = A;
-                    System.arraycopy(v3e.c, i4, bArr, i19, i2);
-                    int i22 = i19 + 4;
-                    System.arraycopy(ye8Var.a, ye8Var.b, bArr, i22, H4);
-                    if (A3 == 32 && i20 == 0) {
-                        omdVar3 = v3e.j(i22, i22 + H4, bArr);
-                    } else {
-                        if (A3 == 33 && i20 == 0) {
-                            hy7 i23 = v3e.i(bArr, i22, i22 + H4, omdVar3);
-                            i8 = i23.a + 1;
-                            i9 = i23.h;
-                            int i24 = i23.i;
-                            i11 = i23.d + 8;
-                            i12 = i23.e + 8;
-                            int i25 = i23.l;
-                            i10 = i24;
-                            int i26 = i23.m;
-                            int i27 = i23.n;
-                            float f2 = i23.j;
-                            int i28 = i23.k;
-                            ey7 ey7Var = i23.b;
-                            if (ey7Var != null) {
-                                i = i28;
-                                str2 = ip2.a(ey7Var.a, ey7Var.c, ey7Var.d, ey7Var.f, ey7Var.b, ey7Var.e);
-                            } else {
-                                i = i28;
-                            }
-                            i17 = i;
-                            f = f2;
-                            i15 = i27;
-                            i14 = i26;
-                            i13 = i25;
-                        } else if (A3 == 39 && i20 == 0 && (h = v3e.h(i22, i22 + H4, bArr)) != null && omdVar3 != null) {
-                            i4 = 0;
-                            if (h.a == ((dy7) ((b16) omdVar3.b).get(0)).b) {
-                                i16 = 4;
-                            } else {
-                                i16 = 5;
-                            }
-                        }
-                        i4 = 0;
-                    }
-                    i19 = i22 + H4;
-                    ye8Var.O(H4);
-                    i20++;
-                    z2 = z3;
-                    A = i21;
-                    i2 = 4;
-                }
-                i18++;
-                omdVar2 = omdVar3;
-                i2 = 4;
-            }
-            int i29 = A;
-            if (i6 == 0) {
-                singletonList = Collections.EMPTY_LIST;
-            } else {
-                singletonList = Collections.singletonList(bArr);
-            }
-            return new ls5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, omdVar2);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            if (z) {
-                str = "L-HEVC config";
-            } else {
-                str = "HEVC config";
-            }
-            throw bf8.a("Error parsing".concat(str), e);
         }
+        return 0;
     }
 }

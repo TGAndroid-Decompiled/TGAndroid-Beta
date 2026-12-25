@@ -1,28 +1,17 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class r9b extends uh6 {
-    public final Paint q;
-    public int r;
-    public final h8c s;
+import android.view.View;
+public final class r9b implements View.OnClickListener {
+    public final byte a;
+    public final ndb b;
 
-    public r9b(tn1 tn1Var, h8c h8cVar) {
-        super(tn1Var, false, null);
-        Paint paint = new Paint();
-        this.q = paint;
-        this.r = 0;
-        this.s = h8cVar;
-        this.c.setStrokeWidth(cn.O(1.0f));
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+    public r9b(ndb ndbVar, byte b) {
+        this.a = b;
+        this.b = ndbVar;
     }
 
     @Override
-    public final void a() {
-        super.a();
-        this.r = or2.f(0.3f, l8c.u0(l8c.X5, this.s), this.m);
+    public final void onClick(android.view.View r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r9b.onClick(android.view.View):void");
     }
 }

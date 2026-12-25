@@ -1,8 +1,10 @@
 package defpackage;
 
-import java.io.Serializable;
-public interface bc9 {
-    void g(int i, Serializable serializable);
-
-    void h();
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+public abstract class bc9 {
+    public static PackageInfo a(PackageManager packageManager, Context context) {
+        return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L));
+    }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class q2f implements y68 {
-    public static final q2f a = new Object();
-
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)));
+public abstract class q2f {
+    public static final t13 a(i23 i23Var) {
+        if (i23Var.get(zt7.b) == null) {
+            i23Var = i23Var.plus(new g86());
+        }
+        return new t13(i23Var);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final Object b(o15 o15Var, v13 v13Var) {
+        nba nbaVar = new nba(v13Var, v13Var.getContext());
+        return ppf.a(nbaVar, nbaVar, o15Var);
     }
 }

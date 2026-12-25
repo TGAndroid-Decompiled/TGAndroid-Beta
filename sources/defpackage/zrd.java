@@ -1,38 +1,22 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
-public final class zrd extends mtd {
-    public final IBinder h;
-    public final nra n;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
+public final class zrd extends c4 {
+    public static final Parcelable.Creator<zrd> CREATOR = new ha7((byte) 26);
+    public final List a;
 
-    public zrd(nra nraVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = nraVar;
+    public zrd(List list) {
+        list.getClass();
+        this.a = list;
     }
 
     @Override
-    public final void b() {
-        bsd bsdVar = (bsd) this.n.b;
-        bsdVar.n = (IInterface) bsdVar.i.a(this.h);
-        ktd ktdVar = bsdVar.b;
-        int i = 0;
-        ktdVar.b("linkToDeath", new Object[0]);
-        try {
-            bsdVar.n.asBinder().linkToDeath(bsdVar.k, 0);
-        } catch (RemoteException e) {
-            ktdVar.a(e, "linkToDeath failed", new Object[0]);
-        }
-        bsdVar.g = false;
-        ArrayList arrayList = bsdVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-        bsdVar.d.clear();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = nlf.r(parcel, 20293);
+        nlf.h(parcel, 1, this.a);
+        nlf.s(parcel, r);
     }
 }

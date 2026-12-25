@@ -21,14 +21,14 @@ public final class ml0 implements Runnable {
         switch (b) {
             case 0:
                 hm0 hm0Var = wl0Var.p0;
-                mhe mheVar = hm0Var.c;
-                mhe mheVar2 = mheVar;
-                if (mheVar == null) {
+                gge ggeVar = hm0Var.c;
+                gge ggeVar2 = ggeVar;
+                if (ggeVar == null) {
                     ?? obj = new Object();
                     hm0Var.c = obj;
-                    mheVar2 = obj;
+                    ggeVar2 = obj;
                 }
-                mheVar2.a(i, charSequence);
+                ggeVar2.a(i, charSequence);
                 return;
             default:
                 wl0Var.U(i, charSequence);

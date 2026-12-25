@@ -1,227 +1,99 @@
 package defpackage;
+public abstract class nrc {
+    public static final a36 a = new a36("UNDEFINED", (byte) 2);
+    public static final a36 b = new a36("REUSABLE_CLAIMED", (byte) 2);
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.concurrent.locks.LockSupport;
-public final class nrc extends AtomicReference implements Runnable {
-    public static final rx d = new rx((byte) 8);
-    public static final rx e = new rx((byte) 8);
-    public static final rx f = new rx((byte) 16);
-    public static final rx h = new rx((byte) 16);
-    public final byte a = 0;
-    public final Callable b;
-    public final Object c;
-
-    public nrc(q5g q5gVar, Callable callable) {
-        this.c = q5gVar;
-        callable.getClass();
-        this.b = callable;
-    }
-
-    public final void a(Thread thread) {
-        Runnable runnable = (Runnable) get();
-        p46 p46Var = null;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            boolean z2 = runnable instanceof p46;
-            rx rxVar = e;
-            if (!z2) {
-                if (runnable != rxVar) {
-                    break;
-                }
-            } else {
-                p46Var = (p46) runnable;
-            }
-            i++;
-            if (i > 1000) {
-                if (runnable == rxVar || compareAndSet(runnable, rxVar)) {
-                    if (!Thread.interrupted() && !z) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    LockSupport.park(p46Var);
-                }
-            } else {
-                Thread.yield();
-            }
-            runnable = (Runnable) get();
-        }
-        if (z) {
-            thread.interrupt();
+    public static void a(int i, Object obj) {
+        if (obj != null && !b(i, obj)) {
+            ClassCastException classCastException = new ClassCastException(jz6.n(obj.getClass().getName(), " cannot be cast to ", bxb.i(i, "kotlin.jvm.functions.Function")));
+            n46.d(classCastException, nrc.class.getName());
+            throw classCastException;
         }
     }
 
-    public final void b(Thread thread) {
-        Runnable runnable = (Runnable) get();
-        v4g v4gVar = null;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            boolean z2 = runnable instanceof v4g;
-            rx rxVar = h;
-            if (!z2) {
-                if (runnable != rxVar) {
-                    break;
-                }
+    public static boolean b(int i, Object obj) {
+        int i2;
+        if (obj instanceof p15) {
+            if (obj instanceof y15) {
+                i2 = ((y15) obj).getArity();
+            } else if (obj instanceof y05) {
+                i2 = 0;
+            } else if (obj instanceof a15) {
+                i2 = 1;
+            } else if (obj instanceof o15) {
+                i2 = 2;
+            } else if (obj instanceof q15) {
+                i2 = 3;
             } else {
-                v4gVar = (v4g) runnable;
+                i2 = -1;
             }
-            i++;
-            if (i > 1000) {
-                if (runnable == rxVar || compareAndSet(runnable, rxVar)) {
-                    if (!Thread.interrupted() && !z) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    LockSupport.park(v4gVar);
-                }
-            } else {
-                Thread.yield();
+            if (i2 == i) {
+                return true;
             }
-            runnable = (Runnable) get();
         }
-        if (z) {
-            thread.interrupt();
-        }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        Object call;
-        byte b = this.a;
-        Callable callable = this.b;
-        Object obj = null;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                orc orcVar = (orc) obj2;
-                Thread currentThread = Thread.currentThread();
-                if (compareAndSet(null, currentThread)) {
-                    boolean isDone = orcVar.isDone();
-                    rx rxVar = d;
-                    if (!isDone) {
-                        try {
-                            obj = callable.call();
-                        } catch (Throwable th) {
-                            try {
-                                if (th instanceof InterruptedException) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                if (!compareAndSet(currentThread, rxVar)) {
-                                    a(currentThread);
-                                }
-                                if (!isDone) {
-                                    orcVar.m(th);
-                                    return;
-                                }
-                                return;
-                            } finally {
-                                if (!compareAndSet(currentThread, rxVar)) {
-                                    a(currentThread);
-                                }
-                                if (!isDone) {
-                                    orcVar.l(null);
-                                }
-                            }
-                        }
-                    }
-                    if (!isDone) {
-                        return;
-                    }
-                    return;
-                }
+    public static final void c(v13 v13Var, Object obj) {
+        Object pu2Var;
+        vsc vscVar;
+        if (v13Var instanceof sv3) {
+            sv3 sv3Var = (sv3) v13Var;
+            l23 l23Var = sv3Var.d;
+            w13 w13Var = sv3Var.e;
+            Throwable a2 = uu9.a(obj);
+            if (a2 == null) {
+                pu2Var = obj;
+            } else {
+                pu2Var = new pu2(a2, false);
+            }
+            if (l23Var.e(w13Var.getContext())) {
+                sv3Var.f = pu2Var;
+                sv3Var.c = 1;
+                l23Var.d(w13Var.getContext(), sv3Var);
                 return;
-            default:
-                q5g q5gVar = (q5g) obj2;
-                Thread currentThread2 = Thread.currentThread();
-                if (compareAndSet(null, currentThread2)) {
-                    boolean isDone2 = q5gVar.isDone();
-                    rx rxVar2 = f;
-                    if (!isDone2) {
-                        try {
-                            call = callable.call();
-                        } catch (Throwable th2) {
-                            try {
-                                if (th2 instanceof InterruptedException) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                if (!compareAndSet(currentThread2, rxVar2)) {
-                                    b(currentThread2);
-                                }
-                                if (h4g.f.f(q5gVar, null, new a4g(th2))) {
-                                    h4g.g(q5gVar);
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th3) {
-                                if (!compareAndSet(currentThread2, rxVar2)) {
-                                    b(currentThread2);
-                                }
-                                if (h4g.f.f(q5gVar, null, h4g.h)) {
-                                    h4g.g(q5gVar);
-                                }
-                                throw th3;
-                            }
-                        }
-                    } else {
-                        call = null;
-                    }
-                    if (!compareAndSet(currentThread2, rxVar2)) {
-                        b(currentThread2);
-                    }
-                    if (!isDone2) {
-                        if (call == null) {
-                            call = h4g.h;
-                        }
-                        if (h4g.f.f(q5gVar, null, call)) {
-                            h4g.g(q5gVar);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+            }
+            zb4 a3 = mac.a();
+            if (a3.c >= 4294967296L) {
+                sv3Var.f = pu2Var;
+                sv3Var.c = 1;
+                lu luVar = a3.e;
+                if (luVar == null) {
+                    luVar = new lu();
+                    a3.e = luVar;
                 }
+                luVar.addLast(sv3Var);
                 return;
-        }
-    }
-
-    @Override
-    public final String toString() {
-        byte b = this.a;
-        Callable callable = this.b;
-        String str = "running=[NOT STARTED YET]";
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) get();
-                if (runnable == d) {
-                    str = "running=[DONE]";
-                } else if (runnable instanceof p46) {
-                    str = "running=[INTERRUPTED]";
-                } else if (runnable instanceof Thread) {
-                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
+            }
+            a3.j(true);
+            try {
+                e86 e86Var = (e86) w13Var.getContext().get(zt7.b);
+                if (e86Var != null && !e86Var.isActive()) {
+                    sv3Var.resumeWith(blf.a(e86Var.getCancellationException()));
+                } else {
+                    Object obj2 = sv3Var.h;
+                    i23 context = w13Var.getContext();
+                    Object c = y4e.c(context, obj2);
+                    if (c != y4e.a) {
+                        vscVar = w1f.c(w13Var, context, c);
+                    } else {
+                        vscVar = null;
+                    }
+                    w13Var.resumeWith(obj);
+                    if (vscVar == null || vscVar.S()) {
+                        y4e.a(context, c);
+                    }
                 }
-                StringBuilder l = y50.l(str, ", ");
-                l.append(callable.toString());
-                return l.toString();
-            default:
-                Runnable runnable2 = (Runnable) get();
-                if (runnable2 == f) {
-                    str = "running=[DONE]";
-                } else if (runnable2 instanceof v4g) {
-                    str = "running=[INTERRUPTED]";
-                } else if (runnable2 instanceof Thread) {
-                    str = yz6.m("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
+                do {
+                } while (a3.m());
+            } finally {
+                try {
+                    return;
+                } finally {
                 }
-                return yz6.m(str, ", ", callable.toString());
+            }
+            return;
         }
-    }
-
-    public nrc(orc orcVar, Callable callable) {
-        this.c = orcVar;
-        callable.getClass();
-        this.b = callable;
+        v13Var.resumeWith(obj);
     }
 }

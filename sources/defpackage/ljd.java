@@ -1,6 +1,15 @@
 package defpackage;
 
-import java.io.InputStream;
-public interface ljd {
-    InputStream b();
+import java.util.TimeZone;
+public abstract class ljd {
+    public static String a;
+    public static kjd b;
+
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
+        }
+        return false;
+    }
 }

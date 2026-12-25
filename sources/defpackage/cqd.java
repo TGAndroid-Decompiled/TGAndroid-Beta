@@ -1,15 +1,29 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.animation.Interpolator;
+import android.content.Context;
 public final class cqd {
-    public bqd a;
+    public static final cqd b;
+    public zl0 a;
 
-    public cqd(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new aqd(si3.b(i, interpolator, j));
-        } else {
-            this.a = new bqd(i, interpolator, j);
+    static {
+        ?? obj = new Object();
+        obj.a = null;
+        b = obj;
+    }
+
+    public static zl0 a(Context context) {
+        zl0 zl0Var;
+        cqd cqdVar = b;
+        synchronized (cqdVar) {
+            zl0Var = cqdVar.a;
+            if (zl0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                zl0Var = new zl0(context, false);
+                cqdVar.a = zl0Var;
+            }
         }
+        return zl0Var;
     }
 }

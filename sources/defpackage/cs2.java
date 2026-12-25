@@ -1,78 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class cs2 extends k11 {
-    public suc R1;
-    public boolean S1;
-    public final FrameLayout T1;
-    public final boolean U1;
-    public final boolean V1;
-    public int W1;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
+public final class cs2 implements vwc {
+    public final byte a;
+    public final hs2 b;
 
-    public cs2(android.content.Context r18, org.telegram.tgnet.TLRPC.Chat r19, long r20, defpackage.kyc r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, kyc):void");
+    public cs2(hs2 hs2Var, byte b) {
+        this.a = b;
+        this.b = hs2Var;
     }
 
     @Override
-    public final to9 C0(uo9 uo9Var) {
-        suc sucVar = new suc(this.m1, getContext(), this.a, 0, false, new pc2(this, (byte) 7), this.K0);
-        this.R1 = sucVar;
-        sucVar.r = false;
-        return sucVar;
-    }
-
-    @Override
-    public final CharSequence F0() {
+    public final void a(Object obj, Object obj2) {
+        String M0;
         int i;
-        if (this.V1) {
-            i = 2131751905;
-        } else {
-            i = 2131751900;
-        }
-        return xo6.M0(i, null);
-    }
-
-    public final void U0(kyc kycVar, boolean z, boolean z2) {
-        int i;
-        if (z2 && !z && !this.V1) {
-            Context context = getContext();
-            h8c h8cVar = this.K0;
-            String M0 = xo6.M0(2131751893, null);
-            if (this.U1) {
-                i = 2131751896;
-            } else {
-                i = 2131751895;
-            }
-            el.M(context, h8cVar, M0, xo6.M0(i, null), xo6.M0(2131754479, null), new xn7(this, kycVar, z, (byte) 16)).show();
-            return;
-        }
-        kycVar.a(Boolean.valueOf(z));
-        dismiss();
-    }
-
-    public final void V0(boolean z) {
-        boolean z2;
-        if (this.S1 != z) {
-            this.S1 = z;
-            uo9 uo9Var = this.m1;
-            View b1 = uo9Var.b1(this.W1 + 1);
-            if (b1 instanceof bk9) {
-                ((bk9) b1).a(!z);
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            View b12 = uo9Var.b1(this.W1 + 2);
-            if (b12 instanceof bk9) {
-                ((bk9) b12).a(z);
-            } else {
-                z2 = true;
-            }
-            if (z2) {
-                this.R1.O(true);
-            }
+        byte b = this.a;
+        hs2 hs2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                jtc jtcVar = (jtc) obj2;
+                arrayList.add(yrc.l(0, hs2Var.h));
+                yrc c = yrc.c(1, 2131232191, uo6.M0(2131751862, null));
+                c.r = true;
+                arrayList.add(c);
+                arrayList.add(yrc.G(2, cn.M(14.0f)));
+                ArrayList arrayList2 = hs2Var.n;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    arrayList.add(yrc.u(3, uo6.M0(2131751892, null)));
+                    ArrayList arrayList3 = hs2Var.n;
+                    int size = arrayList3.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj3 = arrayList3.get(i2);
+                        i2++;
+                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                        TLRPC.ChatFull P0 = hs2Var.getMessagesController().P0(chat.id);
+                        yrc x = yrc.x(chat);
+                        long j = chat.id;
+                        x.d = (int) (j ^ (j >>> 32));
+                        if (P0 != null) {
+                            ArrayList<TL_communities.CommunityPeer> arrayList4 = P0.linked_peers;
+                            if (arrayList4 != null) {
+                                i = arrayList4.size();
+                            } else {
+                                i = 0;
+                            }
+                            M0 = uo6.G(i, "Chats", new Object[0]);
+                        } else {
+                            M0 = uo6.M0(2131748418, null);
+                        }
+                        x.n = M0;
+                        arrayList.add(x);
+                    }
+                    return;
+                }
+                return;
+            default:
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    b61.b0(hs2Var).g0(tL_error, false);
+                    return;
+                } else {
+                    xt2.d(0, hs2Var.b, hs2Var);
+                    return;
+                }
         }
     }
 }

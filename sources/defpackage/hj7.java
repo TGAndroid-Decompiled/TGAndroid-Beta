@@ -1,28 +1,43 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class hj7 extends p5b {
-    public final Paint R0;
-    public final h8c S0;
+public final class hj7 extends e22 {
+    public final e22 C0;
+    public final boolean D0;
+    public final qj7 E0;
 
-    public hj7(Context context, h8c h8cVar) {
-        super(context);
-        this.S0 = h8cVar;
-        this.R0 = new Paint(1);
+    public hj7(qj7 qj7Var, Context context, int i, z6c z6cVar, e22 e22Var, boolean z) {
+        super(i, z6cVar, context, false);
+        this.E0 = qj7Var;
+        this.C0 = e22Var;
+        this.D0 = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int u0 = l8c.u0(l8c.E5, this.S0);
-        Paint paint = this.R0;
-        paint.setColor(u0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - cn.M(8.0f), height, paint);
-        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + cn.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+    public final boolean b() {
+        return this.C0.b();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.C0.c();
+    }
+
+    @Override
+    public final boolean f() {
+        if (this.D0 && this.E0.x0 && this.w <= 0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int getFillColor() {
+        return this.C0.getFillColor();
+    }
+
+    @Override
+    public final boolean j() {
+        return this.C0.j();
     }
 }

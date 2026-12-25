@@ -1,65 +1,33 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class m51 extends FrameLayout {
-    public final io a;
-    public final io b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final n51 f;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+public class m51 extends p41 {
+    public final ImageView a;
+    public final tj6 b;
 
-    public m51(n51 n51Var, Activity activity) {
-        super(activity);
-        this.f = n51Var;
-        m93 m93Var = m93.h;
-        this.a = new io(320L, this, m93Var);
-        this.b = new io(320L, this, m93Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(cn.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public m51(Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        int i = d7c.qj;
+        getThemedColor(i);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        f8c.s(imageView, i, z6cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, eff.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        tj6 tj6Var = new tj6(context, null);
+        this.b = tj6Var;
+        tj6Var.setDisablePaddingsOffsetY(true);
+        tj6Var.setSingleLine();
+        f8c.X(tj6Var, i, z6cVar);
+        tj6Var.setTypeface(Typeface.SANS_SERIF);
+        tj6Var.setTextSize(1, 15.0f);
+        addView(tj6Var, eff.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        int i;
-        n51 n51Var = this.f;
-        float f = this.a.f(false, n51Var.a);
-        if (n51Var.a >= 1.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        float e = this.b.e(z);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        RectF rectF = this.d;
-        rectF.set(width - cn.O(13.0f), height - cn.O(13.0f), cn.O(13.0f) + width, cn.O(13.0f) + height);
-        float currentTimeMillis = (((float) (System.currentTimeMillis() - this.e)) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i2 = 0; i2 < 4; i2++) {
-            mg4 mg4Var = tm2.h;
-            mg4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
-            max += mg4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
-        }
-        int q1 = l8c.q1((1.0f - e) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(q1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, f) * (-360.0f), false, paint);
-        if (f < 1.0f && e < 1.0f) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

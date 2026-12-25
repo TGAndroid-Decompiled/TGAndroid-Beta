@@ -1,42 +1,4 @@
 package defpackage;
-
-import java.util.concurrent.ScheduledFuture;
-public final class ud1 implements vd1 {
-    public final byte a;
-    public final Object b;
-
-    public ud1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void a(Throwable th) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ScheduledFuture) obj).cancel(false);
-                return;
-            case 1:
-                ((c15) obj).invoke(th);
-                return;
-            default:
-                ((aw3) obj).dispose();
-                return;
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
-            case 1:
-                return "CancelHandler.UserSupplied[" + ((c15) obj).getClass().getSimpleName() + '@' + qe3.a(this) + ']';
-            default:
-                return "DisposeOnCancel[" + ((aw3) obj) + ']';
-        }
-    }
+public interface ud1 {
+    void cancel();
 }

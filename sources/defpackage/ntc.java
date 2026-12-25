@@ -1,41 +1,45 @@
 package defpackage;
+public final class ntc extends zq {
+    public final byte c;
+    public final ptc d;
+    public final bf4 e;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class ntc extends URLSpan {
-    public final c7c a;
-    public boolean b;
-
-    public ntc(String str, c7c c7cVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = c7cVar;
+    public ntc(ptc ptcVar, bf4 bf4Var, byte b) {
+        this.c = b;
+        this.d = ptcVar;
+        this.e = bf4Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).a1 = true;
-        }
-        m31.r(view.getContext(), Uri.parse(getURL()), true, true);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        c7c c7cVar = this.a;
-        if (c7cVar != null) {
-            c7cVar.a(textPaint);
-            if (textPaint.linkColor == color) {
-                z = true;
-            } else {
-                z = false;
-            }
-            textPaint.setUnderlineText(z);
+    public final int i(int i) {
+        int i2;
+        int i3;
+        byte b = this.c;
+        ptc ptcVar = this.d;
+        bf4 bf4Var = this.e;
+        switch (b) {
+            case 0:
+                mtc mtcVar = (mtc) bf4Var;
+                jtc jtcVar = ptcVar.j3;
+                if (jtcVar == null) {
+                    return mtcVar.J;
+                }
+                yrc G = jtcVar.G(i);
+                if (G != null && (i2 = G.v) != -1) {
+                    return i2;
+                }
+                return mtcVar.J;
+            default:
+                mtc mtcVar2 = (mtc) bf4Var;
+                jtc jtcVar2 = ptcVar.j3;
+                if (jtcVar2 == null) {
+                    return mtcVar2.J;
+                }
+                yrc G2 = jtcVar2.G(i);
+                if (G2 != null && (i3 = G2.v) != -1) {
+                    return i3;
+                }
+                return mtcVar2.J;
         }
     }
 }

@@ -1,76 +1,359 @@
 package defpackage;
 
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.regex.Pattern;
-public abstract class ip2 {
-    public static final byte[] a = {0, 0, 0, 1};
-    public static final String[] b = {"", "A", "B", "C"};
-    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
-    public static final byte[] d = {-75, 0, -112, 0, 1};
+import java.io.IOException;
+import java.util.Arrays;
+public final class ip2 extends kp2 {
+    public final byte[] c;
+    public int d;
+    public int e;
+    public int f;
+    public final int g;
+    public int h;
+    public int i = Integer.MAX_VALUE;
 
-    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        char c2;
-        String str = b[i];
-        Integer valueOf = Integer.valueOf(i2);
-        Integer valueOf2 = Integer.valueOf(i3);
-        if (z) {
-            c2 = 'H';
-        } else {
-            c2 = 'L';
+    public ip2(byte[] bArr, int i, int i2, boolean z) {
+        this.c = bArr;
+        this.d = i2 + i;
+        this.f = i;
+        this.g = i;
+    }
+
+    public final long A() {
+        int i = this.f;
+        if (this.d - i >= 8) {
+            this.f = i + 8;
+            byte[] bArr = this.c;
+            return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
         }
-        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = ayc.a;
-        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
-        int length = iArr.length;
-        while (length > 0 && iArr[length - 1] == 0) {
-            length--;
-        }
-        for (int i5 = 0; i5 < length; i5++) {
-            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
-        }
-        return sb.toString();
+        throw w46.e();
     }
 
-    public static byte[] b(java.nio.ByteBuffer r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip2.b(java.nio.ByteBuffer):byte[]");
+    public final int B() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip2.B():int");
     }
 
-    public static Pair c(ix4 ix4Var) {
-        boolean z;
-        hp2 e = e(ix4Var);
-        if (e != null && (z = e.c)) {
-            alf.q(z);
-            Integer valueOf = Integer.valueOf(e.a);
-            alf.q(z);
-            return new Pair(valueOf, Integer.valueOf(e.b));
-        }
-        return null;
+    public final long C() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip2.C():long");
     }
 
-    public static defpackage.hp2 d(java.lang.String r12, java.lang.String[] r13, defpackage.tq2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip2.d(java.lang.String, java.lang.String[], tq2):hp2");
-    }
-
-    public static defpackage.hp2 e(defpackage.ix4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip2.e(ix4):hp2");
-    }
-
-    public static boolean f(ix4 ix4Var) {
-        if (Objects.equals(ix4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : ix4Var.w) {
-                int length = bArr.length;
-                byte[] bArr2 = d;
-                if (length >= bArr2.length) {
-                    for (int i = 0; i < bArr2.length; i++) {
-                        if (bArr[i] == bArr2[i]) {
-                        }
-                    }
-                    return true;
+    public final long D() {
+        long j = 0;
+        for (int i = 0; i < 64; i += 7) {
+            int i2 = this.f;
+            if (i2 != this.d) {
+                this.f = i2 + 1;
+                byte b = this.c[i2];
+                j |= (b & Byte.MAX_VALUE) << i;
+                if ((b & 128) == 0) {
+                    return j;
                 }
+            } else {
+                throw w46.e();
             }
         }
+        throw w46.c();
+    }
+
+    public final void E() {
+        int i = this.d + this.e;
+        this.d = i;
+        int i2 = i - this.g;
+        int i3 = this.i;
+        if (i2 > i3) {
+            int i4 = i2 - i3;
+            this.e = i4;
+            this.d = i - i4;
+            return;
+        }
+        this.e = 0;
+    }
+
+    public final void F(int i) {
+        if (i >= 0) {
+            int i2 = this.d;
+            int i3 = this.f;
+            if (i <= i2 - i3) {
+                this.f = i3 + i;
+                return;
+            }
+            throw w46.e();
+        }
+        throw w46.d();
+    }
+
+    @Override
+    public final void a(int i) {
+        if (this.h == i) {
+            return;
+        }
+        throw new IOException("Protocol message end-group tag did not match expected tag.");
+    }
+
+    @Override
+    public final int b() {
+        return this.f - this.g;
+    }
+
+    @Override
+    public final boolean c() {
+        if (this.f == this.d) {
+            return true;
+        }
         return false;
+    }
+
+    @Override
+    public final void d(int i) {
+        this.i = i;
+        E();
+    }
+
+    @Override
+    public final int e(int i) {
+        if (i >= 0) {
+            int b = b() + i;
+            if (b >= 0) {
+                int i2 = this.i;
+                if (b <= i2) {
+                    this.i = b;
+                    E();
+                    return i2;
+                }
+                throw w46.e();
+            }
+            throw new IOException("Failed to parse the message.");
+        }
+        throw w46.d();
+    }
+
+    @Override
+    public final boolean f() {
+        if (C() != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final o81 g() {
+        byte[] bArr;
+        int B = B();
+        byte[] bArr2 = this.c;
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                o81 h = o81.h(i2, B, bArr2);
+                this.f += B;
+                return h;
+            }
+        }
+        if (B == 0) {
+            return o81.c;
+        }
+        if (B > 0) {
+            int i3 = this.d;
+            int i4 = this.f;
+            if (B <= i3 - i4) {
+                int i5 = B + i4;
+                this.f = i5;
+                bArr = Arrays.copyOfRange(bArr2, i4, i5);
+            } else {
+                throw w46.e();
+            }
+        } else if (B == 0) {
+            bArr = i46.b;
+        } else {
+            throw w46.d();
+        }
+        o81 o81Var = o81.c;
+        return new o81(bArr);
+    }
+
+    @Override
+    public final double h() {
+        return Double.longBitsToDouble(A());
+    }
+
+    @Override
+    public final int i() {
+        return B();
+    }
+
+    @Override
+    public final int j() {
+        return z();
+    }
+
+    @Override
+    public final long k() {
+        return A();
+    }
+
+    @Override
+    public final float l() {
+        return Float.intBitsToFloat(z());
+    }
+
+    @Override
+    public final int m() {
+        return B();
+    }
+
+    @Override
+    public final long n() {
+        return C();
+    }
+
+    @Override
+    public final int o() {
+        return z();
+    }
+
+    @Override
+    public final long p() {
+        return A();
+    }
+
+    @Override
+    public final int q() {
+        int B = B();
+        return (B >>> 1) ^ (-(B & 1));
+    }
+
+    @Override
+    public final long r() {
+        long C = C();
+        return (C >>> 1) ^ (-(C & 1));
+    }
+
+    @Override
+    public final String s() {
+        int B = B();
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                String str = new String(this.c, i2, B, i46.a);
+                this.f += B;
+                return str;
+            }
+        }
+        if (B == 0) {
+            return "";
+        }
+        if (B < 0) {
+            throw w46.d();
+        }
+        throw w46.e();
+    }
+
+    @Override
+    public final String t() {
+        int B = B();
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                String a = rwc.a.a(i2, B, this.c);
+                this.f += B;
+                return a;
+            }
+        }
+        if (B == 0) {
+            return "";
+        }
+        if (B <= 0) {
+            throw w46.d();
+        }
+        throw w46.e();
+    }
+
+    @Override
+    public final int u() {
+        if (c()) {
+            this.h = 0;
+            return 0;
+        }
+        int B = B();
+        this.h = B;
+        if ((B >>> 3) != 0) {
+            return B;
+        }
+        throw new IOException("Protocol message contained an invalid tag (zero).");
+    }
+
+    @Override
+    public final int v() {
+        return B();
+    }
+
+    @Override
+    public final long w() {
+        return C();
+    }
+
+    @Override
+    public final boolean x(int i) {
+        int i2 = i & 7;
+        int i3 = 0;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        if (i2 == 4) {
+                            return false;
+                        }
+                        if (i2 == 5) {
+                            F(4);
+                            return true;
+                        }
+                        throw w46.b();
+                    }
+                    y();
+                    a(((i >>> 3) << 3) | 4);
+                    return true;
+                }
+                F(B());
+                return true;
+            }
+            F(8);
+            return true;
+        }
+        int i4 = this.d - this.f;
+        byte[] bArr = this.c;
+        if (i4 >= 10) {
+            while (i3 < 10) {
+                int i5 = this.f;
+                this.f = i5 + 1;
+                if (bArr[i5] < 0) {
+                    i3++;
+                }
+            }
+            throw w46.c();
+        }
+        while (i3 < 10) {
+            int i6 = this.f;
+            if (i6 != this.d) {
+                this.f = i6 + 1;
+                if (bArr[i6] < 0) {
+                    i3++;
+                }
+            } else {
+                throw w46.e();
+            }
+        }
+        throw w46.c();
+        return true;
+    }
+
+    public final int z() {
+        int i = this.f;
+        if (this.d - i >= 4) {
+            this.f = i + 4;
+            byte[] bArr = this.c;
+            return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        }
+        throw w46.e();
     }
 }

@@ -1,40 +1,21 @@
 package defpackage;
-
-import android.os.SharedMemory;
-import android.system.OsConstants;
-import java.nio.ByteBuffer;
 public final class j61 {
-    public final SharedMemory a;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final byte[] a;
+    public final g61 b = new g61(this);
+    public h61 c;
+    public i61 d;
 
-    public j61(SharedMemory sharedMemory) {
-        this.a = sharedMemory;
+    static {
+        String str = swc.a;
+        e = "0";
+        f = "1";
+        g = "2";
     }
 
-    public static j61 a(byte[] bArr) {
-        SharedMemory sharedMemory;
-        try {
-            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
-        } catch (Exception e) {
-            e = e;
-            sharedMemory = null;
-        }
-        try {
-            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
-            mapReadWrite.put(bArr);
-            SharedMemory.unmap(mapReadWrite);
-            sharedMemory.setProtect(OsConstants.PROT_READ);
-            return new j61(sharedMemory);
-        } catch (Exception e2) {
-            e = e2;
-            j3e.h("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
-            if (sharedMemory != null) {
-                sharedMemory.close();
-            }
-            return null;
-        }
-    }
-
-    public static byte[] b(android.os.Bundle r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j61.b(android.os.Bundle):byte[]");
+    public j61(byte[] bArr) {
+        this.a = bArr;
     }
 }

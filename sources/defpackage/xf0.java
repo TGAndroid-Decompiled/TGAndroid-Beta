@@ -9,13 +9,13 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tlgen.TLMethod_account_updateBusinessAwayMessage;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class xf0 extends e implements f38 {
+public final class xf0 extends e implements r28 {
     public int H;
     public int I;
     public int J;
-    public y4b a;
-    public yuc b;
-    public u71 c;
+    public y3b a;
+    public ptc b;
+    public s71 c;
     public boolean d;
     public boolean e;
     public int f;
@@ -32,28 +32,28 @@ public final class xf0 extends e implements f38 {
         TL_account.TL_businessRecipients tL_businessRecipients;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setTitle(xo6.M0(2131752781, null));
+        this.simpleActionBar.setTitle(uo6.M0(2131752781, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 7));
-        this.a = this.simpleActionBar.D(1, xo6.M0(2131745505, null), null, null);
+        this.a = this.simpleActionBar.E(1, uo6.M0(2131745508, null), null, null);
         g0(false);
         FrameLayout frameLayout = new FrameLayout(context);
-        u71 u71Var = new u71(this, new h00(this, (byte) 11));
-        this.c = u71Var;
-        u71Var.h = this.s;
+        s71 s71Var = new s71(this, new h00(this, (byte) 11));
+        this.c = s71Var;
+        s71Var.h = this.s;
         TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
         if (tL_businessAwayMessage == null) {
             tL_businessRecipients = null;
         } else {
             tL_businessRecipients = tL_businessAwayMessage.recipients;
         }
-        u71Var.j(tL_businessRecipients);
-        yuc yucVar = new yuc(this, new c(this, (byte) 14), new vf0(this, (byte) 0), null);
-        this.b = yucVar;
-        yucVar.z1();
+        s71Var.j(tL_businessRecipients);
+        ptc ptcVar = new ptc(this, new c(this, (byte) 14), new vf0(this, (byte) 0), null);
+        this.b = ptcVar;
+        ptcVar.z1();
         this.b.setSectionsDrawBackground(true);
-        yuc yucVar2 = this.b;
-        yucVar2.j3.r = false;
-        frameLayout.addView(yucVar2, mgf.c(-1.0f, -1));
+        ptc ptcVar2 = this.b;
+        ptcVar2.j3.r = false;
+        frameLayout.addView(ptcVar2, eff.c(-1.0f, -1));
         k0();
         this.fragmentView = frameLayout;
         return frameLayout;
@@ -61,14 +61,14 @@ public final class xf0 extends e implements f38 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        suc sucVar;
-        if (i == j38.H1) {
-            yuc yucVar = this.b;
-            if (yucVar != null && (sucVar = yucVar.j3) != null) {
-                sucVar.O(true);
+        jtc jtcVar;
+        if (i == v28.H1) {
+            ptc ptcVar = this.b;
+            if (ptcVar != null && (jtcVar = ptcVar.j3) != null) {
+                jtcVar.O(true);
             }
             g0(true);
-        } else if (i == j38.G0) {
+        } else if (i == v28.G0) {
             k0();
         }
     }
@@ -81,39 +81,39 @@ public final class xf0 extends e implements f38 {
     }
 
     @Override
-    public final uo9 getListViewForSimpleGlass() {
+    public final un9 getListViewForSimpleGlass() {
         return this.b;
     }
 
-    public final void h0(ArrayList arrayList, suc sucVar) {
+    public final void h0(ArrayList arrayList, jtc jtcVar) {
         boolean z;
         boolean z2;
-        String M0 = xo6.M0(2131752781, null);
-        String M02 = xo6.M0(2131752778, null);
-        htc htcVar = new htc(2);
-        htcVar.m = M0;
-        htcVar.p = M02;
-        htcVar.n = "RestrictedEmoji";
-        htcVar.o = "💤";
-        arrayList.add(htcVar);
-        htc i = htc.i(1, xo6.M0(2131752764, null));
+        String M0 = uo6.M0(2131752781, null);
+        String M02 = uo6.M0(2131752778, null);
+        yrc yrcVar = new yrc(2);
+        yrcVar.m = M0;
+        yrcVar.p = M02;
+        yrcVar.n = "RestrictedEmoji";
+        yrcVar.o = "💤";
+        arrayList.add(yrcVar);
+        yrc i = yrc.i(1, uo6.M0(2131752764, null));
         i.N(this.r);
         arrayList.add(i);
-        arrayList.add(htc.E(null));
+        arrayList.add(yrc.E(null));
         if (this.r) {
-            ui9 d = vi9.f(this.currentAccount).d("away");
+            uh9 d = vh9.f(this.currentAccount).d("away");
             if (d != null) {
-                htc htcVar2 = new htc(17);
-                htcVar2.H = d;
-                arrayList.add(htcVar2);
+                yrc yrcVar2 = new yrc(17);
+                yrcVar2.H = d;
+                arrayList.add(yrcVar2);
             } else {
-                htc c = htc.c(2, 2131232036, xo6.M0(2131752780, null));
+                yrc c = yrc.c(2, 2131232036, uo6.M0(2131752780, null));
                 c.r = true;
                 arrayList.add(c);
             }
-            arrayList.add(htc.E(null));
-            arrayList.add(htc.v(xo6.M0(2131752773, null)));
-            htc y = htc.y(3, xo6.M0(2131752772, null));
+            arrayList.add(yrc.E(null));
+            arrayList.add(yrc.v(uo6.M0(2131752773, null)));
+            yrc y = yrc.y(3, uo6.M0(2131752772, null));
             boolean z3 = false;
             if (this.x == 0) {
                 z = true;
@@ -123,7 +123,7 @@ public final class xf0 extends e implements f38 {
             y.N(z);
             arrayList.add(y);
             if (this.d) {
-                htc y2 = htc.y(4, xo6.M0(2131752765, null));
+                yrc y2 = yrc.y(4, uo6.M0(2131752765, null));
                 if (this.x == 1) {
                     z2 = true;
                 } else {
@@ -132,39 +132,39 @@ public final class xf0 extends e implements f38 {
                 y2.N(z2);
                 arrayList.add(y2);
             }
-            htc y3 = htc.y(5, xo6.M0(2131752771, null));
+            yrc y3 = yrc.y(5, uo6.M0(2131752771, null));
             if (this.x == 2) {
                 z3 = true;
             }
             y3.N(z3);
             arrayList.add(y3);
             if (this.x == 2) {
-                arrayList.add(htc.E(null));
-                arrayList.add(htc.v(xo6.M0(2131752773, null)));
-                arrayList.add(htc.f(xo6.M0(2131752767, null), xo6.Q(this.I), 8));
-                arrayList.add(htc.f(xo6.M0(2131752770, null), xo6.Q(this.J), 9));
+                arrayList.add(yrc.E(null));
+                arrayList.add(yrc.v(uo6.M0(2131752773, null)));
+                arrayList.add(yrc.f(uo6.M0(2131752767, null), uo6.Q(this.I), 8));
+                arrayList.add(yrc.f(uo6.M0(2131752770, null), uo6.Q(this.J), 9));
             }
-            arrayList.add(htc.E(null));
-            htc i2 = htc.i(10, xo6.M0(2131752775, null));
+            arrayList.add(yrc.E(null));
+            yrc i2 = yrc.i(10, uo6.M0(2131752775, null));
             i2.N(this.w);
             arrayList.add(i2);
-            arrayList.add(htc.E(xo6.M0(2131752774, null)));
-            arrayList.add(htc.v(xo6.M0(2131752631, null)));
-            htc y4 = htc.y(6, xo6.M0(2131752724, null));
+            arrayList.add(yrc.E(uo6.M0(2131752774, null)));
+            arrayList.add(yrc.v(uo6.M0(2131752631, null)));
+            yrc y4 = yrc.y(6, uo6.M0(2131752724, null));
             y4.N(this.s);
             arrayList.add(y4);
-            htc y5 = htc.y(7, xo6.M0(2131752719, null));
+            yrc y5 = yrc.y(7, uo6.M0(2131752719, null));
             y5.N(!this.s);
             arrayList.add(y5);
-            arrayList.add(htc.E(null));
-            this.c.a(arrayList, sucVar, true);
-            arrayList.add(htc.E(null));
+            arrayList.add(yrc.E(null));
+            this.c.a(arrayList, jtcVar, true);
+            arrayList.add(yrc.E(null));
         }
     }
 
     public final boolean i0() {
         boolean z;
-        u71 u71Var;
+        s71 s71Var;
         if (this.e) {
             boolean z2 = this.r;
             TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
@@ -175,7 +175,7 @@ public final class xf0 extends e implements f38 {
             }
             if (z2 == z) {
                 if (z2 && tL_businessAwayMessage != null) {
-                    if (tL_businessAwayMessage.recipients.exclude_selected == this.s && ((u71Var = this.c) == null || !u71Var.g())) {
+                    if (tL_businessAwayMessage.recipients.exclude_selected == this.s && ((s71Var = this.c) == null || !s71Var.g())) {
                         byte b = this.n;
                         byte b2 = this.x;
                         if (b != b2 || this.h.offline_only != this.w || (b2 == 2 && (this.y != this.I || this.H != this.J))) {
@@ -199,23 +199,23 @@ public final class xf0 extends e implements f38 {
                 finishFragment();
                 return;
             }
-            ui9 d = vi9.f(this.currentAccount).d("away");
+            uh9 d = vh9.f(this.currentAccount).d("away");
             if (this.r) {
                 if (d == null) {
-                    tz0.APP_ERROR.a();
-                    View J1 = this.b.J1(2);
+                    sz0.APP_ERROR.a();
+                    View K1 = this.b.K1(2);
                     int i = -this.f;
                     this.f = i;
-                    cn.E3(i, J1, null);
-                    yuc yucVar = this.b;
-                    yucVar.E0(yucVar.I1(2));
+                    cn.E3(i, K1, null);
+                    ptc ptcVar = this.b;
+                    ptcVar.E0(ptcVar.J1(2));
                     return;
                 } else if (!this.c.k(this.b)) {
                     return;
                 }
             }
             this.a.b(true);
-            TLRPC.UserFull b2 = getMessagesController().b2(getUserConfig().e());
+            TLRPC.UserFull c2 = getMessagesController().c2(getUserConfig().e());
             TLMethod_account_updateBusinessAwayMessage tLMethod_account_updateBusinessAwayMessage = new TLMethod_account_updateBusinessAwayMessage();
             if (this.r) {
                 TL_account.TL_inputBusinessAwayMessage tL_inputBusinessAwayMessage = new TL_account.TL_inputBusinessAwayMessage();
@@ -234,21 +234,21 @@ public final class xf0 extends e implements f38 {
                     tL_businessAwayMessageScheduleCustom.end_date = this.J;
                     tLMethod_account_updateBusinessAwayMessage.message.schedule = tL_businessAwayMessageScheduleCustom;
                 }
-                if (b2 != null) {
-                    b2.flags2 |= 8;
+                if (c2 != null) {
+                    c2.flags2 |= 8;
                     TL_account.TL_businessAwayMessage tL_businessAwayMessage = new TL_account.TL_businessAwayMessage();
-                    b2.business_away_message = tL_businessAwayMessage;
+                    c2.business_away_message = tL_businessAwayMessage;
                     tL_businessAwayMessage.offline_only = this.w;
                     tL_businessAwayMessage.shortcut_id = d.a;
                     tL_businessAwayMessage.recipients = this.c.f();
-                    b2.business_away_message.schedule = tLMethod_account_updateBusinessAwayMessage.message.schedule;
+                    c2.business_away_message.schedule = tLMethod_account_updateBusinessAwayMessage.message.schedule;
                 }
-            } else if (b2 != null) {
-                b2.flags2 &= -9;
-                b2.business_away_message = null;
+            } else if (c2 != null) {
+                c2.flags2 &= -9;
+                c2.business_away_message = null;
             }
             getConnectionsManager().sendRequest(tLMethod_account_updateBusinessAwayMessage, new ug(this, (byte) 2));
-            getMessagesStorage().p2(b2, false);
+            getMessagesStorage().p2(c2, false);
         }
     }
 
@@ -265,12 +265,12 @@ public final class xf0 extends e implements f38 {
                     return false;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = xo6.M0(2131743281, null);
+                String M0 = uo6.M0(2131743284, null);
                 ef efVar = alertDialog$Builder.a;
                 efVar.V = M0;
-                efVar.X = xo6.M0(2131752763, null);
-                alertDialog$Builder.j(xo6.M0(2131754169, null), new vf0(this, (byte) 1));
-                alertDialog$Builder.g(xo6.M0(2131747142, null), new vf0(this, (byte) 2));
+                efVar.X = uo6.M0(2131752763, null);
+                alertDialog$Builder.j(uo6.M0(2131754169, null), new vf0(this, (byte) 1));
+                alertDialog$Builder.g(uo6.M0(2131747145, null), new vf0(this, (byte) 2));
                 showDialog(efVar);
             }
             return false;
@@ -280,17 +280,17 @@ public final class xf0 extends e implements f38 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, j38.H1);
-        getNotificationCenter().b(this, j38.G0);
-        vi9.f(this.currentAccount).h();
+        getNotificationCenter().b(this, v28.H1);
+        getNotificationCenter().b(this, v28.G0);
+        vh9.f(this.currentAccount).h();
         k0();
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, j38.H1);
-        getNotificationCenter().n(this, j38.G0);
+        getNotificationCenter().n(this, v28.H1);
+        getNotificationCenter().n(this, v28.G0);
         super.onFragmentDestroy();
     }
 

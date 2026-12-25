@@ -1,46 +1,30 @@
 package defpackage;
-public final class mb6 implements zd8 {
-    public final byte a;
-    public final d6c b;
-    public final float c;
 
-    public mb6(d6c d6cVar, float f, byte b) {
-        this.a = b;
-        this.b = d6cVar;
-        this.c = f;
+import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class mb6 extends nmb {
+    public final wb6 D0;
+
+    public mb6(wb6 wb6Var, Context context, PointF pointF, float f, float f2, d5b d5bVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, d5bVar, document, obj);
+        this.D0 = wb6Var;
     }
 
     @Override
-    public final void K1(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        d6c d6cVar = this.b;
-        switch (b) {
-            case 0:
-                d6cVar.E0 = true;
-                d6cVar.setBaseFontSize((int) (f2 * f));
-                return;
-            default:
-                d6cVar.E0 = true;
-                d6cVar.setBaseFontSize((int) (f2 * f));
-                return;
+    public final void q(vi9 vi9Var) {
+        PhotoViewer photoViewer = ((fs8) this.D0).Y1;
+        a1d a1dVar = photoViewer.J2;
+        if (a1dVar == null) {
+            return;
         }
-    }
-
-    @Override
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
+        long S = a1dVar.S();
+        long j = photoViewer.w8;
+        long j2 = 0;
+        if (j > 0) {
+            j2 = j / 1000;
         }
-        return baseFontSize / f;
+        vi9Var.Q(S - j2);
     }
 }

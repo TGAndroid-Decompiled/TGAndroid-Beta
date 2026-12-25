@@ -1,100 +1,114 @@
 package defpackage;
 
+import java.util.ArrayList;
 import sun.misc.Unsafe;
-public abstract class l86 extends fr6 implements aw3, v16 {
-    public v86 d;
+public final class l86 implements r16 {
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    private volatile Object _exceptionsHolder$volatile;
+    private volatile int _isCompleting$volatile = 0;
+    private volatile Object _rootCause$volatile;
+    public final b28 a;
 
-    @Override
-    public final o28 b() {
-        return null;
+    static {
+        Unsafe unsafe = ez.a;
+        c = unsafe.objectFieldOffset(l86.class.getDeclaredField("_isCompleting$volatile"));
+        d = unsafe.objectFieldOffset(l86.class.getDeclaredField("_rootCause$volatile"));
+        b = unsafe.objectFieldOffset(l86.class.getDeclaredField("_exceptionsHolder$volatile"));
     }
 
-    @Override
-    public final void dispose() {
-        l86 l86Var;
-        Unsafe unsafe;
-        long j;
-        v86 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof l86) {
-                if (v == this) {
-                    do {
-                        unsafe = ez.a;
-                        j = v86.b;
-                        if (unsafe.compareAndSwapObject(j2, j, v, e3e.g)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(j2, j) == v);
-                } else {
+    public l86(b28 b28Var, Throwable th) {
+        this.a = b28Var;
+        this._rootCause$volatile = th;
+    }
+
+    public final void a(Throwable th) {
+        Throwable c2 = c();
+        if (c2 == null) {
+            ez.a.putObjectVolatile(this, d, th);
+        } else if (th != c2) {
+            Unsafe unsafe = ez.a;
+            long j = b;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(this, j, th);
+            } else if (objectVolatile instanceof Throwable) {
+                if (th == objectVolatile) {
                     return;
                 }
-            } else if (!(v instanceof v16) || ((v16) v).b() == null) {
-                return;
+                ArrayList arrayList = new ArrayList(4);
+                arrayList.add(objectVolatile);
+                arrayList.add(th);
+                unsafe.putObjectVolatile(this, j, arrayList);
+            } else if (objectVolatile instanceof ArrayList) {
+                ((ArrayList) objectVolatile).add(th);
             } else {
-                while (true) {
-                    Object f = this.f();
-                    if (!(f instanceof vr9)) {
-                        if (f == this) {
-                            fr6 fr6Var = (fr6) f;
-                            return;
-                        }
-                        f.getClass();
-                        fr6 fr6Var2 = (fr6) f;
-                        Unsafe unsafe2 = ez.a;
-                        long j3 = fr6.c;
-                        vr9 vr9Var = (vr9) unsafe2.getObjectVolatile(fr6Var2, j3);
-                        if (vr9Var == null) {
-                            vr9Var = new vr9(fr6Var2);
-                            unsafe2.putObjectVolatile(fr6Var2, j3, vr9Var);
-                        }
-                        vr9 vr9Var2 = vr9Var;
-                        while (true) {
-                            Unsafe unsafe3 = ez.a;
-                            long j4 = fr6.a;
-                            l86Var = this;
-                            if (unsafe3.compareAndSwapObject(l86Var, j4, f, vr9Var2)) {
-                                fr6Var2.d();
-                                return;
-                            } else if (unsafe3.getObjectVolatile(l86Var, j4) != f) {
-                                break;
-                            } else {
-                                this = l86Var;
-                            }
-                        }
-                    } else {
-                        return;
-                    }
-                    this = l86Var;
-                }
+                bf5.j(objectVolatile, "State is ");
             }
         }
     }
 
     @Override
-    public final boolean isActive() {
-        return true;
+    public final b28 b() {
+        return this.a;
     }
 
-    public final v86 j() {
-        v86 v86Var = this.d;
-        if (v86Var != null) {
-            return v86Var;
+    public final Throwable c() {
+        return (Throwable) ez.a.getObjectVolatile(this, d);
+    }
+
+    public final boolean d() {
+        if (c() != null) {
+            return true;
         }
-        q46.e("job");
-        throw null;
-    }
-
-    public boolean k() {
         return false;
     }
 
-    public void l(Throwable th) {
-        throw null;
+    public final boolean e() {
+        if (ez.a.getIntVolatile(this, c) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ArrayList f(Throwable th) {
+        ArrayList arrayList;
+        Unsafe unsafe = ez.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        if (objectVolatile == null) {
+            arrayList = new ArrayList(4);
+        } else if (objectVolatile instanceof Throwable) {
+            ArrayList arrayList2 = new ArrayList(4);
+            arrayList2.add(objectVolatile);
+            arrayList = arrayList2;
+        } else if (objectVolatile instanceof ArrayList) {
+            arrayList = (ArrayList) objectVolatile;
+        } else {
+            bf5.j(objectVolatile, "State is ");
+            return null;
+        }
+        Throwable c2 = c();
+        if (c2 != null) {
+            arrayList.add(0, c2);
+        }
+        if (th != null && !th.equals(c2)) {
+            arrayList.add(th);
+        }
+        unsafe.putObjectVolatile(this, j, w1e.e);
+        return arrayList;
     }
 
     @Override
+    public final boolean isActive() {
+        if (c() == null) {
+            return true;
+        }
+        return false;
+    }
+
     public final String toString() {
-        return getClass().getSimpleName() + '@' + qe3.a(this) + "[job@" + qe3.a(j()) + ']';
+        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ez.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

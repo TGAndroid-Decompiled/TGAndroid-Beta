@@ -1,56 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class tf9 extends c4 {
-    public static final Parcelable.Creator<tf9> CREATOR = new d2e((byte) 2);
-    public final e3f a;
-    public final String b;
-    public final String c;
-    public final String d;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class tf9 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final lg9 c;
 
-    public tf9(String str, byte[] bArr, String str2, String str3) {
-        zkf.h(bArr);
-        this.a = e3f.o(bArr.length, bArr);
-        zkf.h(str);
-        this.b = str;
-        this.c = str2;
-        zkf.h(str3);
-        this.d = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof tf9) {
-            tf9 tf9Var = (tf9) obj;
-            if (tjf.a(this.a, tf9Var.a) && tjf.a(this.b, tf9Var.b) && tjf.a(this.c, tf9Var.c) && tjf.a(this.d, tf9Var.d)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
-    }
-
-    public final String toString() {
-        StringBuilder p = j19.p("PublicKeyCredentialUserEntity{\n id=", ehe.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return y50.k(p, this.d, "'}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.c(parcel, 2, this.a.p());
-        umf.l(parcel, 3, this.b);
-        umf.l(parcel, 4, this.c);
-        umf.l(parcel, 5, this.d);
-        umf.s(parcel, r);
+    public tf9(lg9 lg9Var, Context context) {
+        super(context);
+        this.c = lg9Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(lg9Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(cn.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, eff.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(cn.o());
+        textView2.setGravity(17);
+        textView2.setPadding(cn.M(10.0f), 0, cn.M(10.0f), 0);
+        textView2.setText(uo6.M0(2131743325, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(cn.M(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new uy8(this, (byte) 12));
+        addView(textView2, eff.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

@@ -1,22 +1,23 @@
 package defpackage;
 public final class cx5 {
-    public static final cx5 a;
-    public static final cx5 b;
-    public static final cx5[] c;
+    public final c7c a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public boolean e;
+    public gi h;
+    public ox1 i;
+    public ox1 j;
+    public rx1 k;
+    public ux1 m;
+    public boolean f = true;
+    public boolean g = true;
+    public short l = 200;
 
-    static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new cx5[]{r0, r1};
-    }
-
-    public static cx5 valueOf(String str) {
-        return (cx5) Enum.valueOf(cx5.class, str);
-    }
-
-    public static cx5[] values() {
-        return (cx5[]) c.clone();
+    public cx5(c7c c7cVar, int i, boolean z, boolean z2) {
+        this.a = c7cVar;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
     }
 }

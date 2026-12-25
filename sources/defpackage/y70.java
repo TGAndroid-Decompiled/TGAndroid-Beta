@@ -4,21 +4,21 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class y70 extends c4 {
-    public static final Parcelable.Creator<y70> CREATOR = new psf((byte) 2);
+    public static final Parcelable.Creator<y70> CREATOR = new grf((byte) 2);
     public final s00 a;
     public final Boolean b;
-    public final dxc c;
-    public final bv9 d;
+    public final uvc c;
+    public final bu9 d;
 
     public y70(String str, Boolean bool, String str2, String str3) {
         s00 a;
-        dxc a2;
+        uvc a2;
         if (str == null) {
             a = null;
         } else {
             try {
                 a = s00.a(str);
-            } catch (av9 | r00 | x4e e) {
+            } catch (au9 | o3e | r00 e) {
                 throw new IllegalArgumentException(e);
             }
         }
@@ -27,25 +27,25 @@ public final class y70 extends c4 {
         if (str2 == null) {
             a2 = null;
         } else {
-            a2 = dxc.a(str2);
+            a2 = uvc.a(str2);
         }
         this.c = a2;
-        this.d = str3 != null ? bv9.a(str3) : null;
+        this.d = str3 != null ? bu9.a(str3) : null;
     }
 
-    public final bv9 b() {
-        bv9 bv9Var = this.d;
-        if (bv9Var == null) {
-            bv9Var = null;
+    public final bu9 b() {
+        bu9 bu9Var = this.d;
+        if (bu9Var == null) {
+            bu9Var = null;
             Boolean bool = this.b;
             if (bool != null) {
                 if (!bool.booleanValue()) {
                     return null;
                 }
-                return bv9.RESIDENT_KEY_REQUIRED;
+                return bu9.RESIDENT_KEY_REQUIRED;
             }
         }
-        return bv9Var;
+        return bu9Var;
     }
 
     public final boolean equals(Object obj) {
@@ -53,7 +53,7 @@ public final class y70 extends c4 {
             return false;
         }
         y70 y70Var = (y70) obj;
-        if (!tjf.a(this.a, y70Var.a) || !tjf.a(this.b, y70Var.b) || !tjf.a(this.c, y70Var.c) || !tjf.a(b(), y70Var.b())) {
+        if (!lif.a(this.a, y70Var.a) || !lif.a(this.b, y70Var.b) || !lif.a(this.c, y70Var.c) || !lif.a(b(), y70Var.b())) {
             return false;
         }
         return true;
@@ -67,7 +67,7 @@ public final class y70 extends c4 {
         String valueOf = String.valueOf(this.a);
         String valueOf2 = String.valueOf(this.c);
         String valueOf3 = String.valueOf(this.d);
-        StringBuilder p = j19.p("AuthenticatorSelectionCriteria{\n attachment=", valueOf, ", \n requireResidentKey=");
+        StringBuilder p = k09.p("AuthenticatorSelectionCriteria{\n attachment=", valueOf, ", \n requireResidentKey=");
         p.append(this.b);
         p.append(", \n requireUserVerification=");
         p.append(valueOf2);
@@ -79,7 +79,7 @@ public final class y70 extends c4 {
     public final void writeToParcel(Parcel parcel, int i) {
         String str;
         String str2;
-        int r = umf.r(parcel, 20293);
+        int r = nlf.r(parcel, 20293);
         String str3 = null;
         s00 s00Var = this.a;
         if (s00Var == null) {
@@ -87,20 +87,20 @@ public final class y70 extends c4 {
         } else {
             str = s00Var.a;
         }
-        umf.l(parcel, 2, str);
-        umf.a(parcel, 3, this.b);
-        dxc dxcVar = this.c;
-        if (dxcVar == null) {
+        nlf.l(parcel, 2, str);
+        nlf.a(parcel, 3, this.b);
+        uvc uvcVar = this.c;
+        if (uvcVar == null) {
             str2 = null;
         } else {
-            str2 = dxcVar.a;
+            str2 = uvcVar.a;
         }
-        umf.l(parcel, 4, str2);
-        bv9 b = b();
+        nlf.l(parcel, 4, str2);
+        bu9 b = b();
         if (b != null) {
             str3 = b.a;
         }
-        umf.l(parcel, 5, str3);
-        umf.s(parcel, r);
+        nlf.l(parcel, 5, str3);
+        nlf.s(parcel, r);
     }
 }

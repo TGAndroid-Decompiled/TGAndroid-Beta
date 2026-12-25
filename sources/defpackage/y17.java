@@ -1,7 +1,5 @@
 package defpackage;
-public final class y17 {
-    public boolean a;
-    public String b;
-    public int[] c;
-    public xf5 d;
+
+import android.support.v4.media.session.a;
+public final class y17 extends a {
 }

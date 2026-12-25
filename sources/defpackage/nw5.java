@@ -1,3 +1,5 @@
 package defpackage;
-public final class nw5 extends pw5 {
+
+import android.os.IInterface;
+public interface nw5 extends IInterface {
 }

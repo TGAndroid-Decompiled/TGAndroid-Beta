@@ -1,22 +1,24 @@
 package defpackage;
-public final class o28 extends fr6 implements v16 {
-    @Override
-    public final boolean i() {
-        return false;
+
+import android.view.View;
+public final class o28 implements View.OnAttachStateChangeListener {
+    public final n28 a;
+    public final int b;
+    public final v28 c;
+
+    public o28(v28 v28Var, n28 n28Var, int i) {
+        this.c = v28Var;
+        this.a = n28Var;
+        this.b = i;
     }
 
     @Override
-    public final boolean isActive() {
-        return true;
+    public final void onViewAttachedToWindow(View view) {
+        this.c.a(this.a, this.b);
     }
 
     @Override
-    public final String toString() {
-        return super.toString();
-    }
-
-    @Override
-    public final o28 b() {
-        return this;
+    public final void onViewDetachedFromWindow(View view) {
+        this.c.n(this.a, this.b);
     }
 }

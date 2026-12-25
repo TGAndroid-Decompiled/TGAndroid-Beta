@@ -1,35 +1,17 @@
 package defpackage;
-public final class jcf extends sue {
-    private static final jcf zzb;
+public final class jcf implements k68 {
+    public static final jcf a = new Object();
 
     static {
-        ?? sueVar = new sue();
-        zzb = sueVar;
-        sue.k(jcf.class, sueVar);
-    }
-
-    public static jcf n() {
-        return zzb;
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new use(zzb);
-                }
-                return new sue();
-            }
-            return new j3f(zzb, "\u0004\u0000", null);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

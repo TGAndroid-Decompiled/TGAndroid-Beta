@@ -1,83 +1,57 @@
 package defpackage;
+public final class vl5 implements fg4 {
+    public final gg4 a;
+    public final gg4 b;
+    public final ep0 c;
+    public final ep0 d;
+    public final i8d e;
+    public final w85 f;
+    public boolean h;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-public final class vl5 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
-
-    public vl5(View view) {
-        this.e = view;
+    public vl5(i8d i8dVar, w85 w85Var) {
+        k93 k93Var = k93.h;
+        this.a = new gg4(1, this, k93Var, 350L);
+        this.b = new gg4(2, this, k93Var, 350L);
+        this.c = new ep0(0, this, k93Var, 350L, true);
+        this.d = new ep0(3, this, k93Var, 350L, true);
+        this.h = true;
+        this.e = i8dVar;
+        this.f = w85Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof p5b) {
-            M = cn.M(1.0f) + centerY;
-            centerX -= cn.M(3.0f);
-        } else {
-            M = cn.M(2.0f) + centerY;
+    public final void w(int i, float f, float f2, gg4 gg4Var) {
+        int i2;
+        i8d i8dVar = this.e;
+        if (i == 1) {
+            i8dVar.setTranslationX(this.a.f);
         }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, cn.M(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
+        if (i == 2) {
+            i8dVar.setTranslationY(this.b.f);
         }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (((float) j) / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
+        ep0 ep0Var = this.d;
+        ep0 ep0Var2 = this.c;
+        if (i == 0) {
+            i8dVar.setAlpha(cn.V1(0.5f, 1.0f, ep0Var.e) * ep0Var2.e);
+            i8dVar.setScaleX(cn.V1(0.3f, 1.0f, f));
+            i8dVar.setScaleY(cn.V1(0.3f, 1.0f, f));
+            if (f > 0.0f) {
+                i2 = 0;
+            } else {
+                i2 = 8;
             }
-        } else if (z) {
-            float f2 = this.c - (((float) j) / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
-            }
+            i8dVar.setVisibility(i2);
         }
-        view.invalidate();
+        if (i == 3) {
+            i8dVar.setAlpha(cn.V1(0.5f, 1.0f, ep0Var.e) * ep0Var2.e);
+        }
+        w85 w85Var = this.f;
+        if (w85Var != null) {
+            w85Var.run();
+        }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void u0(float f, int i) {
     }
 }

@@ -1,20 +1,32 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class j7d implements RendererCommon.RendererEvents {
-    public final r7d a;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+public final class j7d implements Runnable {
+    public final byte a;
+    public final TLObject b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final Runnable e;
 
-    public j7d(r7d r7dVar) {
-        this.a = r7dVar;
+    public j7d(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = tLObject;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = runnable;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        cn.g3(new bpc(this, (byte) 26));
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        cn.g3(new ccb((byte) 13));
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
+                return;
+            default:
+                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
+                return;
+        }
     }
 }

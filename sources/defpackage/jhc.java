@@ -1,35 +1,18 @@
 package defpackage;
-public enum jhc extends rhc {
-    public jhc() {
-        super("DoctypeSystemIdentifier_singleQuoted", 63);
-    }
+public final class jhc extends j5b {
+    public boolean a0;
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        sec secVar = bfcVar.m;
-        char d = on1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                mfc mfcVar = rhc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        secVar.g.append(d);
-                        return;
-                    }
-                    bfcVar.l(this);
-                    bfcVar.j();
-                    bfcVar.c = mfcVar;
-                    return;
-                }
-                bfcVar.m(this);
-                bfcVar.j();
-                bfcVar.c = mfcVar;
-                return;
-            }
-            bfcVar.c = rhc.F0;
-            return;
+    public final void onMeasure(int i, int i2) {
+        J();
+        if (getKeyboardHeight() == 0 && !this.a0) {
+            int i3 = cq7.f1().getInt("kbd_height", cn.M(200.0f));
+            this.f = i3;
+            setPadding(0, 0, 0, i3);
+        } else {
+            this.a0 = true;
+            setPadding(0, 0, 0, 0);
         }
-        bfcVar.m(this);
-        secVar.g.append((char) 65533);
+        super.onMeasure(i, i2);
     }
 }

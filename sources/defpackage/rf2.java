@@ -1,58 +1,59 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-public final class rf2 implements Runnable {
-    public final byte a;
-    public final eg2 b;
+import org.telegram.messenger.ImageReceiver;
+public final class rf2 extends ImageReceiver {
+    public final byte Q1 = 0;
+    public final dg2 R1;
 
-    public rf2(eg2 eg2Var, byte b) {
-        this.a = b;
-        this.b = eg2Var;
+    public rf2(dg2 dg2Var) {
+        super(null);
+        this.R1 = dg2Var;
     }
 
     @Override
-    public final void run() {
-        boolean H2;
-        switch (this.a) {
+    public final void invalidate() {
+        switch (this.Q1) {
             case 0:
-                xf2 xf2Var = this.b.rb;
-                if (xf2Var != null) {
-                    xf2Var.q();
+                super.invalidate();
+                dg2 dg2Var = this.R1;
+                if (dg2Var.F9 || dg2Var.f7 || dg2Var.n2() || dg2Var.m2()) {
+                    dg2Var.invalidate();
                     return;
                 }
                 return;
             default:
-                eg2 eg2Var = this.b;
-                rf2 rf2Var = eg2Var.Vb;
-                fi7 fi7Var = eg2Var.W5;
-                if (fi7Var != null && (H2 = eg2Var.H2(fi7Var)) != eg2Var.n3) {
-                    eg2Var.n3 = H2;
-                    if (!H2) {
-                        cn.h3(rf2Var, 1000L);
-                        eg2Var.Eb = true;
-                        int M = eg2Var.j7 - cn.M(91.0f);
-                        eg2Var.k3 = new StaticLayout(TextUtils.ellipsize(xo6.M0(2131753919, null), l8c.B2, M, TextUtils.TruncateAt.END), l8c.B2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                    } else {
-                        fi7 fi7Var2 = eg2Var.W5;
-                        eg2Var.W5 = null;
-                        eg2Var.L3(fi7Var2, eg2Var.N, eg2Var.I, eg2Var.H, eg2Var.J);
-                    }
-                }
-                if (eg2Var.n3) {
-                    eg2Var.invalidate();
-                    eg2Var.Eb = false;
-                    return;
-                }
-                RectF rectF = eg2Var.i4;
-                eg2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
-                if (eg2Var.Eb) {
-                    cn.h3(rf2Var, 1000L);
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void r0(int[] iArr) {
+        nx8 nx8Var;
+        switch (this.Q1) {
+            case 1:
+                super.r0(iArr);
+                dg2 dg2Var = this.R1;
+                int[] iArr2 = dg2Var.W0;
+                iArr2[0] = iArr[0];
+                iArr2[1] = iArr[1];
+                int M = cn.M(6.0f);
+                iArr2[3] = M;
+                iArr2[2] = M;
+                jg2 jg2Var = dg2Var.A2;
+                if (jg2Var != null && (nx8Var = jg2Var.m) != null) {
+                    nx8Var.b.r0(iArr2);
                     return;
                 }
                 return;
+            default:
+                super.r0(iArr);
+                return;
         }
+    }
+
+    public rf2(dg2 dg2Var, dg2 dg2Var2) {
+        super(dg2Var2);
+        this.R1 = dg2Var;
     }
 }

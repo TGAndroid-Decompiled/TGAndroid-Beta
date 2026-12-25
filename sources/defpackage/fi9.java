@@ -1,10 +1,15 @@
 package defpackage;
 public final class fi9 {
-    public final String a;
-    public final String b;
-
-    public fi9(z53 z53Var) {
-        this.a = z53Var.b;
-        this.b = z53Var.c;
-    }
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public int i;
+    public p5c j;
+    public float k;
+    public float l;
 }

@@ -1,17 +1,20 @@
 package defpackage;
 
+import android.view.View;
 import org.telegram.ui.LaunchActivity;
-public final class vj5 extends pa9 {
-    public final yl5 w1;
+public final class vj5 extends View {
+    public final ul5 a;
 
-    public vj5(yl5 yl5Var, LaunchActivity launchActivity, rk5 rk5Var, hl5 hl5Var, uj5 uj5Var) {
-        super(launchActivity, rk5Var, hl5Var, uj5Var);
-        this.w1 = yl5Var;
+    public vj5(ul5 ul5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = ul5Var;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.w1.b.invalidate();
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.a.E0();
+        }
     }
 }

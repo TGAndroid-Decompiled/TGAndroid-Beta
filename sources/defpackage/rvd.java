@@ -1,23 +1,46 @@
 package defpackage;
+public final class rvd extends svd {
+    public final transient int r;
+    public final transient int s;
+    public final svd w;
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-public abstract class rvd {
-    public final byte a;
-
-    public rvd(int i) {
-        this.a = i;
+    public rvd(svd svdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = svdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    @Override
+    public final Object get(int i) {
+        qrf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public abstract void a(Status status);
+    @Override
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
 
-    public abstract void b(RuntimeException runtimeException);
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
+    }
 
-    public abstract void c(s8b s8bVar, boolean z);
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
 
-    public abstract void d(oud oudVar);
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final svd subList(int i, int i2) {
+        qrf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
+    }
 }

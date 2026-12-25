@@ -1,78 +1,85 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-public final class no2 implements prd {
-    static {
-        Pattern.compile("[0-9]+");
-    }
+import android.content.Context;
+import android.view.KeyEvent;
+public final class no2 extends cp2 {
+    public final int l2;
+    public final int m2;
+    public final po2 n2;
 
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        int length = charSequence.length();
-        if (i < length) {
-            char charAt2 = charSequence.charAt(i);
-            if (charAt2 == 241) {
-                return 4;
-            }
-            if (charAt2 >= '0' && charAt2 <= '9') {
-                int i2 = i + 1;
-                if (i2 < length && (charAt = charSequence.charAt(i2)) >= '0' && charAt <= '9') {
-                    return 3;
-                }
-                return 2;
-            }
-        }
-        return 1;
-    }
-
-    public static boolean[] b(int i, ArrayList arrayList) {
-        int[] iArr;
-        int i2 = i % 103;
-        if (i2 >= 0) {
-            int[][] iArr2 = wb3.a;
-            arrayList.add(iArr2[i2]);
-            arrayList.add(iArr2[106]);
-            int size = arrayList.size();
-            int i3 = 0;
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                for (int i5 : (int[]) obj) {
-                    i3 += i5;
-                }
-            }
-            boolean[] zArr = new boolean[i3];
-            int size2 = arrayList.size();
-            int i6 = 0;
-            int i7 = 0;
-            while (i7 < size2) {
-                Object obj2 = arrayList.get(i7);
-                i7++;
-                boolean z = true;
-                int i8 = 0;
-                int i9 = i6;
-                for (int i10 : (int[]) obj2) {
-                    int i11 = 0;
-                    while (i11 < i10) {
-                        zArr[i9] = z;
-                        i11++;
-                        i9++;
-                    }
-                    i8 += i10;
-                    z = !z;
-                }
-                i6 += i8;
-            }
-            return zArr;
-        }
-        wo6.j("Unable to compute a valid input checksum");
-        return null;
+    public no2(po2 po2Var, Context context, int i, int i2) {
+        super(context);
+        this.n2 = po2Var;
+        this.l2 = i;
+        this.m2 = i2;
+        this.T1 = 1.0f;
+        this.U1 = new h8b(this, cp2.h2);
+        this.V1 = new h8b(this, cp2.i2);
+        this.W1 = new h8b(this, cp2.j2);
+        this.X1 = new h8b(this, cp2.k2);
+        this.Y1 = true;
+        this.Z1 = 1.0f;
+        this.a2 = 1.0f;
+        this.g2 = false;
+        setBackground(null);
+        f8c.X(this, d7c.A6, null);
+        setMovementMethod(null);
+        addTextChangedListener(new d7(this, (byte) 14));
     }
 
     @Override
-    public final defpackage.mm0 q0(java.lang.String r28, defpackage.wh0 r29, java.util.EnumMap r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.no2.q0(java.lang.String, wh0, java.util.EnumMap):mm0");
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() != 4) {
+            int keyCode = keyEvent.getKeyCode();
+            po2 po2Var = this.n2;
+            int length = po2Var.f.length;
+            int i = this.l2;
+            if (i < length) {
+                if (keyEvent.getAction() == 1) {
+                    if (keyCode == 67) {
+                        int length2 = po2Var.f[i].length();
+                        cp2[] cp2VarArr = po2Var.f;
+                        if (length2 == 1) {
+                            cp2VarArr[i].F();
+                            po2Var.f[i].setText("");
+                            return true;
+                        } else if (cp2VarArr[i].length() == 0 && i > 0) {
+                            int i2 = i - 1;
+                            cp2 cp2Var = po2Var.f[i2];
+                            cp2Var.setSelection(cp2Var.length());
+                            for (int i3 = 0; i3 < i; i3++) {
+                                cp2[] cp2VarArr2 = po2Var.f;
+                                if (i3 == i2) {
+                                    cp2VarArr2[i2].requestFocus();
+                                } else {
+                                    cp2VarArr2[i3].clearFocus();
+                                }
+                            }
+                            po2Var.f[i2].F();
+                            po2Var.f[i2].setText("");
+                            return true;
+                        }
+                    }
+                    if (keyCode >= 7 && keyCode <= 16) {
+                        String num = Integer.toString(keyCode - 7);
+                        if (po2Var.f[i].getText() != null && num.equals(po2Var.f[i].getText().toString())) {
+                            if (i >= this.m2 - 1) {
+                                po2Var.a();
+                                return true;
+                            }
+                            po2Var.f[i + 1].requestFocus();
+                            return true;
+                        }
+                        if (po2Var.f[i].length() > 0) {
+                            po2Var.f[i].F();
+                        }
+                        po2Var.f[i].setText(num);
+                    }
+                    return true;
+                }
+                return isFocused();
+            }
+        }
+        return false;
     }
 }

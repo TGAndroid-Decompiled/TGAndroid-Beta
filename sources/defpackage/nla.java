@@ -1,183 +1,51 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
 import java.util.ArrayList;
-public final class nla extends ViewGroup {
-    public final byte a = 0;
-    public AnimatorSet b;
-    public boolean c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ScrollView n;
+public final class nla extends tka {
+    public final nvb R;
+    public final tla S;
 
-    public nla(ola olaVar, Context context) {
+    public nla(tla tlaVar, nvb nvbVar, Context context) {
         super(context);
-        this.n = olaVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-    }
-
-    public final void a() {
-        ttb ttbVar = (ttb) this.n;
-        ttbVar.L = true;
-        ArrayList arrayList = ttbVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((lp5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        this.c = false;
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.b = animatorSet;
-        animatorSet.addListener(new stb(this, arrayList2, (byte) 1));
-        ArrayList arrayList4 = this.f;
-        arrayList4.clear();
-        ArrayList arrayList5 = this.d;
-        arrayList5.clear();
-        this.e.clear();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            lp5 lp5Var = (lp5) arrayList2.get(i2);
-            arrayList5.add(lp5Var);
-            arrayList4.add(ObjectAnimator.ofFloat(lp5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(lp5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(lp5Var, View.ALPHA, 1.0f, 0.0f));
-        }
-        requestLayout();
-    }
-
-    public final void b(boolean z) {
-        ola olaVar = (ola) this.n;
-        olaVar.L = true;
-        ArrayList arrayList = olaVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((lp5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        if (z) {
-            this.c = false;
-            AnimatorSet animatorSet = new AnimatorSet();
-            this.b = animatorSet;
-            animatorSet.addListener(new mla(this, arrayList2, (byte) 1));
-            ArrayList arrayList4 = this.f;
-            arrayList4.clear();
-            ArrayList arrayList5 = this.d;
-            arrayList5.clear();
-            this.e.clear();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                lp5 lp5Var = (lp5) arrayList2.get(i2);
-                arrayList5.add(lp5Var);
-                arrayList4.add(ObjectAnimator.ofFloat(lp5Var, View.SCALE_X, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(lp5Var, View.SCALE_Y, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(lp5Var, View.ALPHA, 1.0f, 0.0f));
-            }
-        } else {
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                removeView((View) arrayList2.get(i3));
-            }
-            arrayList3.clear();
-            this.b = null;
-            this.c = false;
-            olaVar.b.setAllowDrawCursor(true);
-        }
-        requestLayout();
-    }
-
-    public final void c() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.e;
-        int i = 0;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = this.b;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((View) arrayList.get(i2)).setScaleX(1.0f);
-                    ((View) arrayList.get(i2)).setScaleY(1.0f);
-                    ((View) arrayList.get(i2)).setAlpha(1.0f);
-                }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
-                return;
-            default:
-                AnimatorSet animatorSet2 = this.b;
-                if (animatorSet2 != null) {
-                    animatorSet2.cancel();
-                }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    ((View) arrayList.get(i3)).setScaleX(1.0f);
-                    ((View) arrayList.get(i3)).setScaleY(1.0f);
-                    ((View) arrayList.get(i3)).setAlpha(1.0f);
-                }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
-                return;
-        }
+        this.S = tlaVar;
+        this.R = nvbVar;
+        this.x = -1;
+        this.I = new ArrayList();
+        this.J = new ArrayList();
+        this.K = new ArrayList();
+        this.M = new GestureDetector(new rka(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.L = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, mr2.p(-16777216, 160)});
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int childCount = getChildCount();
-                for (int i5 = 0; i5 < childCount; i5++) {
-                    View childAt = getChildAt(i5);
-                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public final void b(int i) {
+        jvb jvbVar;
+        tla tlaVar = this.S;
+        ola olaVar = tlaVar.I;
+        if (!tlaVar.x) {
+            if (olaVar.getCurrentItem() != i) {
+                try {
+                    olaVar.x(i, false);
+                } catch (Throwable th) {
+                    rk4.g(th, true);
+                    olaVar.getAdapter().g();
+                    olaVar.x(i, false);
                 }
-                return;
-            default:
-                int childCount2 = getChildCount();
-                for (int i6 = 0; i6 < childCount2; i6++) {
-                    View childAt2 = getChildAt(i6);
-                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
+            }
+            nvb nvbVar = this.R;
+            if (nvbVar.R0 != null && (jvbVar = nvbVar.x0) != null) {
+                if (i < 10) {
+                    jvbVar.h(false);
+                } else if (i >= this.I.size() - 10) {
+                    nvbVar.x0.h(true);
                 }
-                return;
+            }
         }
-    }
-
-    @Override
-    public final void onMeasure(int r30, int r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nla.onMeasure(int, int):void");
-    }
-
-    public nla(ttb ttbVar, Context context) {
-        super(context);
-        this.n = ttbVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
     }
 }

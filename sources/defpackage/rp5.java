@@ -1,156 +1,70 @@
 package defpackage;
 
-import android.graphics.Path;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class rp5 implements gx3 {
-    public final boolean H;
-    public boolean I;
-    public TLRPC.MessageExtendedMedia J;
-    public String K;
-    public final RadialProgress2 L;
-    public int M;
-    public final int N;
-    public final int O;
-    public int P;
-    public z4c Q;
-    public boolean R;
-    public int a;
-    public int b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class rp5 extends LinearLayout implements w6c {
+    public final r04 a;
+    public boolean b;
     public int c;
-    public int d;
-    public final eg2 e;
-    public final ImageReceiver f;
-    public boolean h;
-    public final int n;
-    public final int r;
-    public final float[] s = new float[8];
-    public final Path w = new Path();
-    public String x;
-    public final boolean y;
+    public af5 d;
+    public String e;
+    public final qp5 f;
+    public final up5 h;
 
-    public rp5(eg2 eg2Var, fi7 fi7Var, TLRPC.MessageExtendedMedia messageExtendedMedia, boolean z, int i, int i2) {
-        int i3;
-        boolean z2;
-        this.M = 4;
-        this.O = 0;
-        this.P = 0;
-        this.e = eg2Var;
-        this.y = z;
-        this.H = false;
-        if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMedia) {
-            TLRPC.MessageMedia messageMedia = ((TLRPC.TL_messageExtendedMedia) messageExtendedMedia).media;
-            if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && fi7.W4(messageMedia.document)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.H = z2;
-            i3 = (int) Math.max(1L, Math.round(fi7.K0(messageMedia.document)));
-            this.O = i3;
-        } else if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMediaPreview) {
-            TLRPC.TL_messageExtendedMediaPreview tL_messageExtendedMediaPreview = (TLRPC.TL_messageExtendedMediaPreview) messageExtendedMedia;
-            if ((tL_messageExtendedMediaPreview.flags & 4) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.H = z2;
-            i3 = tL_messageExtendedMediaPreview.video_duration;
-            this.O = i3;
-        } else {
-            i3 = 0;
-            z2 = false;
-        }
-        if (z2) {
-            this.P = i3;
-            this.Q = new z4c(cn.h0(i3, true, false), 12.0f, null);
-        }
-        ImageReceiver imageReceiver = new ImageReceiver(eg2Var);
-        this.f = imageReceiver;
-        imageReceiver.r1 = null;
-        this.n = i;
-        this.r = i2;
-        this.N = ix3.q(eg2Var.g6).k();
-        c(messageExtendedMedia, fi7Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(eg2Var, eg2Var.getResourcesProvider());
-        this.L = radialProgress2;
-        int a = a();
-        this.M = a;
-        radialProgress2.setIcon(a, false, false);
-    }
-
-    public final int a() {
-        if (this.H && !this.I) {
-            return 0;
-        }
-        return 4;
-    }
-
-    public final void b(int i) {
-        if (i != this.M) {
-            this.M = i;
-            this.L.setIcon(i, true, true);
-        }
-    }
-
-    public final void c(org.telegram.tgnet.TLRPC.MessageExtendedMedia r14, defpackage.fi7 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rp5.c(org.telegram.tgnet.TLRPC$MessageExtendedMedia, fi7):void");
+    public rp5(up5 up5Var, Context context) {
+        super(context);
+        this.h = up5Var;
+        this.f = new qp5(this);
+        TextView k = hd9.k(context, 1, 16.0f);
+        f8c.X(k, d7c.d5, null);
+        k.setText("t.me/addemoji/");
+        r04 r04Var = new r04(context, null);
+        this.a = r04Var;
+        r04Var.setLines(1);
+        r04Var.setSingleLine(true);
+        r04Var.setInputType(16384);
+        r04Var.setTextSize(1, 16.0f);
+        f8c.X(r04Var, d7c.Fe, null);
+        f8c.G(r04Var, d7c.Sc, null);
+        f8c.C(r04Var, d7c.fg, null);
+        int i = d7c.Ge;
+        f8c.l(r04Var, 34, i, null);
+        f8c.D(r04Var, i, null);
+        f8c.l(r04Var, 30, d7c.He, null);
+        f8c.l(r04Var, 36, d7c.gg, null);
+        r04Var.setBackground(null);
+        r04Var.setHint(uo6.M0(2131754426, null));
+        addView(k, eff.t(-2, -2, 16, 20, 0, 0, 0));
+        addView(r04Var, eff.t(-1, -2, 16, -4, 0, 0, 0));
+        f8c.h(d7c.X5, null, this);
+        setPadding(0, cn.M(5.0f), 0, cn.M(5.0f));
+        setWillNotDraw(false);
     }
 
     @Override
-    public final int getObserverTag() {
-        return this.N;
+    public final void onDraw(Canvas canvas) {
+        if (this.b) {
+            canvas.drawLine(cn.M(20.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, d7c.h0);
+        }
     }
 
     @Override
-    public final void i(long j, long j2) {
-        float min;
-        int a;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
+    public final void updateColors() {
+        r04 r04Var = this.a;
+        try {
+            r04Var.setHintColor(d7c.v0(null, d7c.Ge, false));
+            r04Var.setCursorColor(d7c.v0(null, d7c.He, false));
+            r04Var.setHandlesColor(d7c.v0(null, d7c.gg, false));
+            invalidate();
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
-        this.J.downloadProgress = min;
-        this.L.n(true, min);
-        if (min < 1.0f) {
-            a = 3;
-        } else {
-            a = a();
-        }
-        b(a);
-        this.e.invalidate();
     }
 
     @Override
-    public final void n(long j, long j2) {
-        float min;
-        int a;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
-        }
-        this.J.uploadProgress = min;
-        this.L.n(true, min);
-        if (min < 1.0f) {
-            a = 3;
-        } else if (this.y) {
-            a = 6;
-        } else {
-            a = a();
-        }
-        b(a);
-        this.e.invalidate();
-    }
-
-    @Override
-    public final void G(boolean z) {
-    }
-
-    @Override
-    public final void S(String str) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

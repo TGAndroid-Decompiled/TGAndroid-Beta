@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.util.DisplayMetrics;
-public final class nt extends ei6 {
+public final class nt extends ci6 {
     @Override
     public final int i(int i, int i2, int i3, int i4, int i5) {
         return cn.M(16.0f) + (i3 - i);

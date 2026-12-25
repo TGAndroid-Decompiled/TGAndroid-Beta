@@ -1,17 +1,14 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class awc extends c4 {
-    public static final Parcelable.Creator<awc> CREATOR = new faf((byte) 29);
-    public String a;
-    public String b;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+public final class awc {
+    public final WeakReference a;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public wbc d;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.s(parcel, r);
+    public awc(h01 h01Var) {
+        this.a = new WeakReference(h01Var);
     }
 }

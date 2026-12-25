@@ -2355,6 +2355,7 @@ public final class R {
         public static final int settings_account = 0x7f0807d7;
         public static final int settings_arrow = 0x7f0807d8;
         public static final int settings_ask = 0x7f0807d9;
+        public static final int settings_business = 0x7f0807da;
         public static final int settings_calls = 0x7f0807db;
         public static final int settings_channel = 0x7f0807dc;
         public static final int settings_chat = 0x7f0807dd;

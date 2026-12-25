@@ -1,47 +1,44 @@
 package defpackage;
-public final class uv7 implements ot7 {
-    public final int a;
 
-    public uv7(int i) {
-        boolean z;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        } else {
-            z = true;
-        }
-        alf.e("Unsupported orientation", z);
-        this.a = i;
+import android.content.Context;
+public final class uv7 extends d81 {
+    public final byte p0;
+    public final j11 q0;
+
+    public uv7(j11 j11Var, Context context, z6c z6cVar, byte b) {
+        super(z6cVar, context, true);
+        this.p0 = b;
+        this.q0 = j11Var;
     }
 
     @Override
-    public final ix4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final float b(float f, float f2) {
+        byte b = this.p0;
+        boolean z = true;
+        j11 j11Var = this.q0;
+        switch (b) {
+            case 0:
+                wv7 wv7Var = (wv7) j11Var;
+                if (wv7Var.h2 != 0.0f) {
+                    z = false;
+                }
+                wv7Var.h2 = f;
+                if (z) {
+                    wv7Var.i2 = new il2(wv7Var, (byte) 2);
+                    wv7Var.V0(false);
+                }
+                return f;
+            default:
+                svc svcVar = (svc) j11Var;
+                if (svcVar.m2 != 0.0f) {
+                    z = false;
+                }
+                svcVar.m2 = f;
+                if (z) {
+                    svcVar.n2 = new il2(svcVar, (byte) 4);
+                    svcVar.a1(false);
+                }
+                return f;
         }
-        if ((obj instanceof uv7) && this.a == ((uv7) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 527 + this.a;
-    }
-
-    public final String toString() {
-        return "Orientation= " + this.a;
-    }
-
-    @Override
-    public final void b(y67 y67Var) {
     }
 }

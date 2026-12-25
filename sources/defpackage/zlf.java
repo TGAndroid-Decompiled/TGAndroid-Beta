@@ -1,17 +1,19 @@
 package defpackage;
-public final class zlf implements y68 {
-    public static final zlf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import android.os.Parcel;
+import android.os.RemoteException;
+public abstract class zlf {
+    public static void a(nw5 nw5Var) {
+        if (nw5Var != null) {
+            try {
+                mw5 mw5Var = (mw5) nw5Var;
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                obtain.writeInt(0);
+                mw5Var.a.transact(3006, obtain, null, 1);
+                obtain.recycle();
+            } catch (RemoteException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

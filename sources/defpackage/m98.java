@@ -1,41 +1,29 @@
 package defpackage;
 
-import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 public final class m98 implements Runnable {
-    public final Context a;
-    public final int b;
-    public final TL_stars.TL_starGiftUnique c;
-    public final long d;
-    public final TLRPC.TL_textWithEntities e;
-    public final boolean f;
-    public final h8c h;
-    public final kyc n;
-    public final d61 r;
-    public final Runnable s;
-    public final Runnable w;
-    public final h99 x;
-    public final cbb y;
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public m98(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, h8c h8cVar, kyc kycVar, d61 d61Var, Runnable runnable, Runnable runnable2, h99 h99Var, cbb cbbVar) {
-        this.a = context;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.e = tL_textWithEntities;
-        this.f = z;
-        this.h = h8cVar;
-        this.n = kycVar;
-        this.r = d61Var;
-        this.s = runnable;
-        this.w = runnable2;
-        this.x = h99Var;
-        this.y = cbbVar;
+    public m98(rm8 rm8Var, TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        this.a = (byte) 12;
+        this.d = rm8Var;
+        this.b = tL_error;
+        this.c = tLObject;
     }
 
     @Override
     public final void run() {
-        z98.d(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y);
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m98.run():void");
+    }
+
+    public m98(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

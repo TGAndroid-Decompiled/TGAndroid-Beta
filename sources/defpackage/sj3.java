@@ -1,16 +1,27 @@
 package defpackage;
-public final class sj3 implements q95, y0d {
+public final class sj3 implements Runnable {
     public final byte a;
-    public final d1d b;
+    public final yj3 b;
+    public final InterruptedException c;
 
-    public sj3(d1d d1dVar, byte b) {
+    public sj3(yj3 yj3Var, InterruptedException interruptedException, byte b) {
         this.a = b;
-        this.b = d1dVar;
+        this.b = yj3Var;
+        this.c = interruptedException;
     }
 
     @Override
-    public final void c(v0d v0dVar) {
+    public final void run() {
         byte b = this.a;
-        this.b.c(v0dVar);
+        InterruptedException interruptedException = this.c;
+        yj3 yj3Var = this.b;
+        switch (b) {
+            case 0:
+                yj3Var.h.c(jzc.a(interruptedException, -9223372036854775807L));
+                return;
+            default:
+                yj3Var.h.c(new jzc(interruptedException));
+                return;
+        }
     }
 }

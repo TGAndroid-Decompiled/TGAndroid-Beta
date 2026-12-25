@@ -1,51 +1,31 @@
 package defpackage;
+public final class rsa implements Runnable {
+    public final byte a;
+    public final ssa b;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
-public final class rsa {
-    public static final rsa a = new Object();
-    public static final ei3 b;
-
-    static {
-        w96 w96Var = new w96();
-        w96Var.c(qsa.class, oa0.a);
-        w96Var.c(wsa.class, pa0.a);
-        w96Var.c(yb3.class, ma0.a);
-        w96Var.c(tt.class, la0.a);
-        w96Var.c(tl.class, ka0.a);
-        w96Var.c(r59.class, na0.a);
-        w96Var.d = true;
-        b = new ei3(w96Var);
+    public rsa(ssa ssaVar, byte b) {
+        this.a = b;
+        this.b = ssaVar;
     }
 
-    public static tt a(hr4 hr4Var) {
-        String valueOf;
-        hr4Var.a();
-        Context context = hr4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        if (Build.VERSION.SDK_INT >= 28) {
-            valueOf = String.valueOf(packageInfo.getLongVersionCode());
-        } else {
-            valueOf = String.valueOf(packageInfo.versionCode);
+    @Override
+    public final void run() {
+        String str;
+        byte b = this.a;
+        ssa ssaVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = ssaVar.b.text;
+                if (str2 != null && str2.equals("AUTH_TOKEN_EXCEPTION")) {
+                    str = uo6.M0(2131754704, null);
+                } else {
+                    str = uo6.M0(2131751028, null) + "\n" + ssaVar.b.text;
+                }
+                el.r0(ssaVar.c, uo6.M0(2131753848, null), str, null);
+                return;
+            default:
+                el.r0(ssaVar.c, uo6.M0(2131753848, null), uo6.M0(2131751028, null), null);
+                return;
         }
-        String str = valueOf;
-        hr4Var.a();
-        String str2 = hr4Var.c.b;
-        str2.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str3 = packageInfo.versionName;
-        if (str3 == null) {
-            str3 = str;
-        }
-        Build.MANUFACTURER.getClass();
-        hr4Var.a();
-        r59 f = t4.f(context);
-        hr4Var.a();
-        return new tt(str2, new tl(packageName, str3, str, f, t4.c(context)));
     }
 }

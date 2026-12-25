@@ -1,32 +1,93 @@
 package defpackage;
-public final class pv7 implements iha {
-    public final long a;
-    public final qv7[] b;
-    public final int c;
 
-    public pv7(long j, qv7[] qv7VarArr, int i) {
-        this.a = j;
-        this.b = qv7VarArr;
-        this.c = i;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class pv7 extends Drawable {
+    public ov7 a;
+    public final Paint b;
+    public int c;
+    public int d;
+    public final long e;
+    public int f;
+
+    public pv7() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = 255;
+        this.d = 255;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(cn.M(1.0f));
+        this.e = System.currentTimeMillis();
+    }
+
+    public final void a(int i) {
+        if (i != this.f) {
+            int alpha = Color.alpha(i);
+            this.d = alpha;
+            this.b.setColor(mr2.p(i, (int) ((alpha / 255.0f) * this.c)));
+        }
+        this.f = i;
     }
 
     @Override
-    public final boolean c() {
-        return true;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int min = Math.min(bounds.width(), bounds.height());
+        Paint paint = this.b;
+        canvas.drawCircle(bounds.centerX(), bounds.centerY(), (min >> 1) - cn.M(0.5f), paint);
+        long currentTimeMillis = System.currentTimeMillis();
+        canvas.save();
+        long j = this.e;
+        canvas.rotate(((((float) (currentTimeMillis - j)) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
+        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - cn.M(3.0f), paint);
+        canvas.restore();
+        canvas.save();
+        canvas.rotate(((((float) (currentTimeMillis - j)) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
+        canvas.drawLine(bounds.centerX(), bounds.centerY(), cn.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
+        canvas.restore();
     }
 
     @Override
-    public final boolean e() {
-        return false;
+    public final Drawable.ConstantState getConstantState() {
+        ov7 ov7Var = this.a;
+        if (ov7Var == null) {
+            ?? constantState = new Drawable.ConstantState();
+            this.a = constantState;
+            return constantState;
+        }
+        return ov7Var;
     }
 
     @Override
-    public final defpackage.hha f(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pv7.f(long):hha");
+    public final int getIntrinsicHeight() {
+        return cn.M(12.0f);
     }
 
     @Override
-    public final long h() {
-        return this.a;
+    public final int getIntrinsicWidth() {
+        return cn.M(12.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            float f = this.d / 255.0f;
+            this.b.setAlpha((int) (f * i));
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

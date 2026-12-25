@@ -1,35 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_stats_loadAsyncGraph;
+import j$.util.Objects;
+import java.util.HashMap;
 public final class ykb {
-    public boolean a;
-    public String b;
-    public long c;
-    public un1 d;
-    public un1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+    public final String a;
+    public final b16 b;
+    public final b16 c;
+    public final b16 d;
 
-    public ykb(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public ykb(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = b16.b(hashMap);
+        this.c = b16.b(hashMap2);
+        this.d = b16.b(hashMap3);
     }
 
-    public final void a(int i, int i2, int i3, cyc cycVar) {
-        if (!this.k) {
-            this.k = true;
-            TLMethod_stats_loadAsyncGraph tLMethod_stats_loadAsyncGraph = new TLMethod_stats_loadAsyncGraph();
-            tLMethod_stats_loadAsyncGraph.token = this.f;
-            ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tLMethod_stats_loadAsyncGraph, new f4b(this, cycVar, (byte) 8), null, null, 0, i3, 1, true), i2);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ykb) {
+                ykb ykbVar = (ykb) obj;
+                if (Objects.equals(this.a, ykbVar.a) && this.b.equals(ykbVar.b) && this.c.equals(ykbVar.c) && this.d.equals(ykbVar.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

@@ -1,50 +1,89 @@
 package defpackage;
-public final class jbe implements fje {
-    public static final jbe b = new jbe((byte) 0);
-    public final byte a;
 
-    public jbe(byte b2) {
-        this.a = b2;
-    }
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class jbe implements hee {
+    public static final Object d = new Object();
+    public static final lf6 e = new lf6(age.class, (byte) 3);
+    public static final boolean f;
+    public static final ysf h;
+    public volatile Object a;
+    public volatile vae b;
+    public volatile dbe c;
 
-    @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return mbe.class.isAssignableFrom(cls);
-            default:
-                return false;
+    static {
+        boolean z;
+        Object obj;
+        Throwable th;
+        Throwable th2;
+        ?? r0;
+        Object obj2;
+        try {
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
         }
-    }
-
-    @Override
-    public final vme zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!mbe.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property != null && !property.contains("Android")) {
+            try {
+                obj2 = new Object();
+            } catch (NoClassDefFoundError unused2) {
+                obj2 = new Object();
+            }
+        } else {
+            try {
+                obj2 = new Object();
+            } catch (Error | Exception e2) {
                 try {
-                    return (vme) mbe.d(cls.asSubclass(mbe.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
+                    obj = new Object();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    obj = new Object();
                 }
-            default:
-                throw new IllegalStateException("This should never be called.");
+                th = th3;
+                th2 = e2;
+                r0 = obj;
+            }
+        }
+        th = null;
+        th2 = null;
+        r0 = obj2;
+        h = r0;
+        if (th != null) {
+            lf6 lf6Var = e;
+            Logger c = lf6Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            lf6Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
     }
+
+    public final void a(dbe dbeVar) {
+        dbeVar.a = null;
+        while (true) {
+            dbe dbeVar2 = this.c;
+            if (dbeVar2 != dbe.c) {
+                dbe dbeVar3 = null;
+                while (dbeVar2 != null) {
+                    dbe dbeVar4 = dbeVar2.b;
+                    if (dbeVar2.a != null) {
+                        dbeVar3 = dbeVar2;
+                    } else if (dbeVar3 != null) {
+                        dbeVar3.b = dbeVar4;
+                        if (dbeVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, dbeVar2, dbeVar4)) {
+                    }
+                    dbeVar2 = dbeVar4;
+                }
+                return;
+            }
+            return;
+        }
+    }
+
+    public abstract Throwable d();
 }

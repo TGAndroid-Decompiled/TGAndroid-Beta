@@ -15,7 +15,7 @@ public final class cg0 extends ImageView {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        kyc kycVar;
+        cxc cxcVar;
         int action = motionEvent.getAction();
         dg0 dg0Var = this.b;
         if (action == 0) {
@@ -28,8 +28,8 @@ public final class cg0 extends ImageView {
             cn.h3(new cf(dg0Var, 350, (byte) 9), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             dg0Var.b = false;
-            if (!dg0Var.c && (kycVar = dg0Var.d) != null) {
-                kycVar.a(Boolean.FALSE);
+            if (!dg0Var.c && (cxcVar = dg0Var.d) != null) {
+                cxcVar.a(Boolean.FALSE);
                 try {
                     dg0Var.a.performHapticFeedback(3);
                 } catch (Exception unused) {

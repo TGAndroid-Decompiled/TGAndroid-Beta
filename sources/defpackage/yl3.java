@@ -1,14 +1,31 @@
 package defpackage;
-public interface yl3 {
-    void k(cm3 cm3Var);
 
-    boolean l();
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class yl3 extends ReplacementSpan {
+    public final int a;
 
-    void o(cm3 cm3Var);
+    public yl3(int i) {
+        this.a = i;
+    }
 
-    void r();
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
+        }
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
+    }
 
-    void u(cm3 cm3Var);
-
-    void v(cm3 cm3Var);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
 }

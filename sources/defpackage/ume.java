@@ -1,32 +1,17 @@
 package defpackage;
-public final class ume extends pne {
-    public final int d;
+public final class ume implements k68 {
+    public static final ume a = new Object();
 
-    public ume(int i, byte[] bArr) {
-        super(bArr);
-        pne.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
     }
 
     @Override
-    public final byte c(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(dg9.m(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(y50.h(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte g(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int h() {
-        return this.d;
+        throw new ClassCastException();
     }
 }

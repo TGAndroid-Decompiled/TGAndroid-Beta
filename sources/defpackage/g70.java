@@ -12,34 +12,34 @@ import android.os.Looper;
 import j$.util.Objects;
 import java.util.List;
 public final class g70 implements l30 {
-    public static final vzb k = eof.a(new f70((byte) 0));
+    public static final oyb k = wmf.a(new f70((byte) 0));
     public final Context a;
-    public final sye b;
-    public final sf3 c;
-    public final ew6 d;
-    public kl6 e;
-    public f1c f;
+    public final jxe b;
+    public final qf3 c;
+    public final bw6 d;
+    public il6 e;
+    public yzb f;
     public h20 g;
     public k20 h;
     public Looper i;
     public Context j;
 
-    public g70(omd omdVar) {
-        ew6 ew6Var;
-        Context context = (Context) omdVar.b;
+    public g70(fld fldVar) {
+        bw6 bw6Var;
+        Context context = (Context) fldVar.b;
         this.a = context;
-        sf3 sf3Var = (sf3) omdVar.c;
-        sf3Var.getClass();
-        this.c = sf3Var;
-        this.b = (sye) omdVar.d;
-        this.g = (h20) omdVar.e;
+        qf3 qf3Var = (qf3) fldVar.c;
+        qf3Var.getClass();
+        this.c = qf3Var;
+        this.b = (jxe) fldVar.d;
+        this.g = (h20) fldVar.e;
         if (context == null) {
-            ew6Var = null;
+            bw6Var = null;
         } else {
-            ew6Var = new ew6(this);
+            bw6Var = new bw6(this);
         }
-        this.d = ew6Var;
-        this.f = f1c.a;
+        this.d = bw6Var;
+        this.f = yzb.a;
     }
 
     public final e70 a(k30 k30Var) {
@@ -90,15 +90,15 @@ public final class g70 implements l30 {
 
     public final h30 b(g30 g30Var) {
         e(g30Var);
-        ix4 ix4Var = (ix4) g30Var.a;
+        gx4 gx4Var = (gx4) g30Var.a;
         e20 e20Var = (e20) g30Var.b;
-        d30 a = this.c.a(e20Var, ix4Var);
+        d30 a = this.c.a(e20Var, gx4Var);
         ?? obj = new Object();
         byte b = 0;
         obj.d = (byte) 0;
-        String str = ix4Var.t;
-        int i = ix4Var.Q;
-        if (!Objects.equals(str, "audio/raw") ? this.g.c(e20Var, ix4Var) != null : i == 2) {
+        String str = gx4Var.t;
+        int i = gx4Var.Q;
+        if (!Objects.equals(str, "audio/raw") ? this.g.c(e20Var, gx4Var) != null : i == 2) {
             b = 2;
         }
         obj.d = b;
@@ -109,7 +109,7 @@ public final class g70 implements l30 {
         boolean z3 = a.c;
         obj.c = z3;
         if (!z && (z2 || z3)) {
-            w5c.h("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
+            qac.g("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
             return null;
         }
         ?? obj2 = new Object();
@@ -125,10 +125,10 @@ public final class g70 implements l30 {
     }
 
     public final void d() {
-        x7b x7bVar;
-        kl6 kl6Var = this.e;
-        if (kl6Var != null) {
-            kl6Var.d();
+        y6b y6bVar;
+        il6 il6Var = this.e;
+        if (il6Var != null) {
+            il6Var.d();
         }
         k20 k20Var = this.h;
         if (k20Var != null) {
@@ -136,8 +136,8 @@ public final class g70 implements l30 {
             if (k20Var.a) {
                 k20Var.r = null;
                 b30.e(context).unregisterAudioDeviceCallback((i20) k20Var.e);
-                if (Build.VERSION.SDK_INT >= 32 && (x7bVar = (x7b) k20Var.n) != null) {
-                    x7bVar.e();
+                if (Build.VERSION.SDK_INT >= 32 && (y6bVar = (y6b) k20Var.n) != null) {
+                    y6bVar.e();
                     k20Var.n = null;
                 }
                 context.unregisterReceiver((vl) k20Var.f);
@@ -173,10 +173,10 @@ public final class g70 implements l30 {
                         j20Var.a.registerContentObserver(j20Var.b, false, j20Var);
                     }
                     b30.e(context2).registerAudioDeviceCallback((i20) k20Var2.e, handler);
-                    if (Build.VERSION.SDK_INT >= 32 && ((x7b) k20Var2.n) == null) {
-                        k20Var2.n = new x7b(context2, new h00(k20Var2, (byte) 6), Boolean.valueOf(ayc.T(context2)));
+                    if (Build.VERSION.SDK_INT >= 32 && ((y6b) k20Var2.n) == null) {
+                        k20Var2.n = new y6b(context2, new h00(k20Var2, (byte) 6), Boolean.valueOf(swc.T(context2)));
                     }
-                    b = h20.b(context2, context2.registerReceiver((vl) k20Var2.f, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG"), null, handler), (e20) k20Var2.w, (AudioDeviceInfo) k20Var2.s, k20Var2.n());
+                    b = h20.b(context2, context2.registerReceiver((vl) k20Var2.f, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG"), null, handler), (e20) k20Var2.w, (AudioDeviceInfo) k20Var2.s, k20Var2.o());
                     k20Var2.r = b;
                 }
                 this.g = b;
@@ -185,17 +185,17 @@ public final class g70 implements l30 {
             if (audioDeviceInfo != null && !audioDeviceInfo.equals((AudioDeviceInfo) k20Var.s)) {
                 k20Var.s = audioDeviceInfo;
                 Context context3 = (Context) k20Var.b;
-                List n = k20Var.n();
-                zq9 zq9Var = h20.e;
-                k20Var.o(h20.b(context3, context3.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), (e20) k20Var.w, audioDeviceInfo, n));
+                List o = k20Var.o();
+                zp9 zp9Var = h20.e;
+                k20Var.p(h20.b(context3, context3.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), (e20) k20Var.w, audioDeviceInfo, o));
             }
             k20 k20Var3 = this.h;
             if (!Objects.equals(e20Var, (e20) k20Var3.w)) {
                 k20Var3.w = e20Var;
                 Context context4 = (Context) k20Var3.b;
-                List n2 = k20Var3.n();
-                zq9 zq9Var2 = h20.e;
-                k20Var3.o(h20.b(context4, context4.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), e20Var, (AudioDeviceInfo) k20Var3.s, n2));
+                List o2 = k20Var3.o();
+                zp9 zp9Var2 = h20.e;
+                k20Var3.p(h20.b(context4, context4.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), e20Var, (AudioDeviceInfo) k20Var3.s, o2));
             }
         }
         this.g.getClass();
@@ -226,7 +226,7 @@ public final class g70 implements l30 {
         if (z) {
             this.i = myLooper;
         } else {
-            w5c.h(wnf.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, str));
+            qac.g(omf.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, str));
         }
     }
 }

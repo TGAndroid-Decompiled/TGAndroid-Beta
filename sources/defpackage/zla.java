@@ -1,37 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-public final class zla extends iea {
-    public aha f;
-    public final mma h;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class zla extends rga {
+    public final AtomicReferenceArray g;
 
-    public zla(mma mmaVar, Context context, cb3 cb3Var) {
-        super(context, 13.0f, cb3Var);
-        this.h = mmaVar;
+    public zla(long j, zla zlaVar, int i) {
+        super(j, zlaVar, i);
+        this.g = new AtomicReferenceArray(yla.f);
     }
 
     @Override
-    public final void a(String str) {
-        aha ahaVar = this.f;
-        if (ahaVar != null) {
-            cn.r(ahaVar);
-        }
-        this.f = new aha(this, str, (byte) 4);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        aha ahaVar2 = this.f;
-        if (!isEmpty) {
-            cn.h3(ahaVar2, 300L);
-        } else {
-            ahaVar2.run();
-        }
-        if (this.f != null) {
-            mma mmaVar = this.h;
-            if (!mmaVar.U) {
-                mmaVar.U = true;
-                mmaVar.x.E();
-                mmaVar.y.g1(0, -mmaVar.r.getPaddingTop());
-            }
-        }
+    public final int g() {
+        return yla.f;
+    }
+
+    @Override
+    public final void h(int i, i23 i23Var) {
+        this.g.set(i, yla.e);
+        i();
+    }
+
+    public final String toString() {
+        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
     }
 }

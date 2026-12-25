@@ -1,16 +1,36 @@
 package defpackage;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface le3 {
-    String c() default "";
+import android.content.DialogInterface;
+public final class le3 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final int b;
 
-    String f() default "";
+    public le3(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
 
-    int[] l() default {};
-
-    String m() default "";
-
-    int v() default 1;
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 == this.b) {
+                    xwa.v(-1);
+                    return;
+                } else {
+                    xwa.v(i2);
+                    return;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 == this.b) {
+                    xwa.v(-1);
+                    return;
+                } else {
+                    xwa.v(i3);
+                    return;
+                }
+        }
+    }
 }

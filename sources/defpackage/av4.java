@@ -1,21 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
-public final class av4 extends ImageButton {
-    public final fv4 a;
-
-    public av4(fv4 fv4Var, Context context) {
-        super(context);
-        this.a = fv4Var;
-    }
+import android.view.animation.Interpolator;
+public final class av4 implements Interpolator {
+    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final float getInterpolation(float f) {
+        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
     }
 }

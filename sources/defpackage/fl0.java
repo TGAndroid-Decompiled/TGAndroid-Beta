@@ -1,5 +1,5 @@
 package defpackage;
-public final class fl0 implements iha {
+public final class fl0 implements iga {
     public final hl0 a;
     public final long b;
     public final long c;
@@ -27,9 +27,9 @@ public final class fl0 implements iha {
     }
 
     @Override
-    public final hha f(long j) {
-        kha khaVar = new kha(j, gl0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
-        return new hha(khaVar, khaVar);
+    public final hga f(long j) {
+        kga kgaVar = new kga(j, gl0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
+        return new hga(kgaVar, kgaVar);
     }
 
     @Override

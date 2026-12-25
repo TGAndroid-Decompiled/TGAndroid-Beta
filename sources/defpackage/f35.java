@@ -1,47 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.drawable.ColorDrawable;
+import android.text.TextUtils;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.List;
-public final class f35 extends View {
-    public int a;
-    public final i35 b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_contacts_resolveUsername;
+import org.telegram.tlgen.TLMethod_messages_getInlineBotResults;
+public abstract class f35 extends tn9 {
+    public boolean d;
+    public String f;
+    public String h;
+    public TLRPC.User n;
+    public boolean r;
+    public final g35 x;
+    public final ArrayList c = new ArrayList();
+    public int e = -1;
+    public final ColorDrawable s = new ColorDrawable(285212671);
+    public final yo4 w = new yo4(this, (byte) 19);
 
-    public f35(i35 i35Var, Context context) {
-        super(context);
-        this.b = i35Var;
+    public f35(g35 g35Var) {
+        this.x = g35Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        i35 i35Var = this.b;
-        w52 w52Var = i35Var.e;
-        ArrayList arrayList = i35Var.f0;
-        int size = View.MeasureSpec.getSize(i);
-        int i5 = this.a;
-        if (i5 == -1) {
-            if (i35Var.i0 == i35.p0) {
-                i3 = arrayList.size();
-            } else {
-                List list = i35Var.j0;
-                if (list != null) {
-                    int size2 = list.size() + (i35Var.g0 ? 1 : 0);
-                    if (i35Var.h0) {
-                        i4 = arrayList.size();
-                    } else {
-                        i4 = 0;
-                    }
-                    i3 = i4 + size2;
-                } else {
-                    i3 = 0;
+    public final boolean D(vo9 vo9Var) {
+        return true;
+    }
+
+    public final void E() {
+        int i = this.x.a;
+        if (!this.d) {
+            this.d = true;
+            F(true);
+            cq7 w1 = cq7.w1(i);
+            String str = w1.v3;
+            if (this.n == null) {
+                TLObject g2 = w1.g2(str);
+                if (g2 instanceof TLRPC.User) {
+                    this.n = (TLRPC.User) g2;
                 }
             }
-            setMeasuredDimension(size, Math.max(0, (cn.q.y - cn.M(62.0f)) - (((int) (((int) (size / w52Var.J)) * i35Var.S)) * ((int) Math.ceil(i3 / w52Var.J)))));
-            return;
+            if (this.n == null) {
+                if (!this.r) {
+                    TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
+                    tLMethod_contacts_resolveUsername.username = str;
+                    this.e = ConnectionsManager.getInstance(i).sendRequest(tLMethod_contacts_resolveUsername, new o34(this, w1, (byte) 8));
+                    return;
+                }
+                return;
+            }
+            TLMethod_messages_getInlineBotResults tLMethod_messages_getInlineBotResults = new TLMethod_messages_getInlineBotResults();
+            tLMethod_messages_getInlineBotResults.bot = w1.u1(this.n);
+            String str2 = this.f;
+            String str3 = "";
+            if (str2 == null) {
+                str2 = "";
+            }
+            tLMethod_messages_getInlineBotResults.query = str2;
+            tLMethod_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+            String str4 = this.h;
+            if (str4 != null) {
+                str3 = str4;
+            }
+            tLMethod_messages_getInlineBotResults.offset = str3;
+            this.e = ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getInlineBotResults, new tb1((byte) 4, this, TextUtils.isEmpty(str3)));
         }
-        setMeasuredDimension(size, i5);
+    }
+
+    public abstract void F(boolean z);
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(vo9 vo9Var, int i) {
+        yg0 yg0Var = (yg0) vo9Var.a;
+        TLObject tLObject = (TLObject) this.c.get(i);
+        boolean z = tLObject instanceof TLRPC.Document;
+        ColorDrawable colorDrawable = this.s;
+        if (z) {
+            yg0Var.m(tz5.b((TLRPC.Document) tLObject), "200_200", colorDrawable, null);
+        } else if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
+            yg0Var.m(tz5.i(mk4.y(photo.sizes, 320, false, null, false), photo), "200_200", colorDrawable, null);
+        } else if (tLObject instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) tLObject;
+            TLRPC.WebDocument webDocument = botInlineResult.thumb;
+            if (webDocument != null) {
+                yg0Var.m(tz5.g(webDocument.url), "200_200", colorDrawable, botInlineResult);
+            } else {
+                yg0Var.c();
+            }
+        } else {
+            yg0Var.c();
+        }
+    }
+
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        return new vo9(new e35(this.x.getContext(), (byte) 0));
     }
 }

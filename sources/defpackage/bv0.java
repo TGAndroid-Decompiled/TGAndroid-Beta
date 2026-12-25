@@ -1,37 +1,82 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class bv0 implements f38 {
-    public final long a;
-    public final f38[] b;
-    public final int c;
-    public final yu0 d;
-
-    public bv0(long j, f38[] f38VarArr, int i, yu0 yu0Var) {
-        this.a = j;
-        this.b = f38VarArr;
-        this.c = i;
-        this.d = yu0Var;
+import org.telegram.ui.ActionBar.e;
+public final class bv0 implements ao1 {
+    @Override
+    public final boolean X0(do1 do1Var, float f, float f2) {
+        return false;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        mv6 mv6Var;
-        int i3 = j38.y0;
-        if (i == i3 && (mv6Var = (mv6) objArr[0]) != null) {
-            long j = this.a;
-            if (mv6Var.d(j)) {
-                TLRPC.WebPage webPage = (TLRPC.WebPage) mv6Var.f(j);
-                f38[] f38VarArr = this.b;
-                if (f38VarArr[0] != null) {
-                    j38.f(this.c).n(f38VarArr[0], i3);
-                    f38VarArr[0] = null;
-                }
-                if (!(webPage instanceof TLRPC.TL_webPage)) {
-                    webPage = null;
-                }
-                this.d.a(webPage);
-            }
-        }
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final e x() {
+        return null;
+    }
+
+    @Override
+    public final void A0(do1 do1Var) {
+    }
+
+    @Override
+    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void l(do1 do1Var) {
+    }
+
+    @Override
+    public final void p0(long j) {
+    }
+
+    @Override
+    public final void r(do1 do1Var) {
+    }
+
+    @Override
+    public final void t0(do1 do1Var) {
+    }
+
+    @Override
+    public final void y0(do1 do1Var) {
+    }
+
+    @Override
+    public final void L(do1 do1Var, int i) {
+    }
+
+    @Override
+    public final void n(do1 do1Var, String str) {
+    }
+
+    @Override
+    public final void C0(yd2 yd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void M0(do1 do1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void p(do1 do1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void K(do1 do1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

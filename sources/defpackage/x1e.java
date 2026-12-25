@@ -1,3 +1,15 @@
 package defpackage;
-public final class x1e extends yrd implements t2e {
+
+import android.os.SystemClock;
+public final class x1e {
+    public final byte a;
+
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
+        }
+    }
 }

@@ -1,78 +1,27 @@
 package defpackage;
 
-import android.database.DataSetObserver;
-import org.telegram.ui.ProfileActivity;
-public final class w93 extends DataSetObserver {
-    public final byte a;
-    public final Object b;
+import android.database.Cursor;
+import android.widget.Filter;
+public final class w93 extends Filter {
+    public v93 a;
 
-    public w93(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
     }
 
     @Override
-    public final void onChanged() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pzb pzbVar = (pzb) obj;
-                pzbVar.a = true;
-                pzbVar.notifyDataSetChanged();
-                return;
-            case 1:
-                yk6 yk6Var = (yk6) obj;
-                if (yk6Var.S.isShowing()) {
-                    yk6Var.g();
-                    return;
-                }
-                return;
-            case 2:
-                i99 i99Var = (i99) obj;
-                ProfileActivity profileActivity = i99Var.n;
-                int realCount = profileActivity.r0.getRealCount();
-                if (profileActivity.E0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.Q.I) {
-                    profileActivity.E0 = (byte) 1;
-                }
-                i99Var.a(false);
-                i99Var.b(1.0f);
-                if (profileActivity.u0 != null) {
-                    if (profileActivity.W0.y()) {
-                        cn.h3(new h99(i99Var, (byte) 0), 500L);
-                        return;
-                    } else {
-                        i99Var.c();
-                        return;
-                    }
-                }
-                return;
-            default:
-                ((j5d) obj).f();
-                return;
-        }
+    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w93.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
     }
 
     @Override
-    public final void onInvalidated() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pzb pzbVar = (pzb) obj;
-                pzbVar.a = false;
-                pzbVar.notifyDataSetInvalidated();
-                return;
-            case 1:
-                ((yk6) obj).dismiss();
-                return;
-            case 2:
-            default:
-                super.onInvalidated();
-                return;
-            case 3:
-                ((j5d) obj).f();
-                return;
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        v93 v93Var = this.a;
+        Cursor cursor = v93Var.c;
+        Object obj = filterResults.values;
+        if (obj != null && obj != cursor) {
+            v93Var.b((Cursor) obj);
         }
     }
 }

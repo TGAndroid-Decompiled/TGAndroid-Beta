@@ -1,16 +1,23 @@
 package defpackage;
 
-import j$.util.function.Consumer$CC;
-import java.util.function.Consumer;
+import android.view.View;
 import org.telegram.ui.LaunchActivity;
-public final class bf6 implements Consumer {
-    @Override
-    public final void accept(Object obj) {
-        ((Boolean) obj).getClass();
-        String str = LaunchActivity.J1;
+public final class bf6 implements View.OnAttachStateChangeListener {
+    public final LaunchActivity a;
+
+    public bf6(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    public final Consumer andThen(Consumer consumer) {
-        return Consumer$CC.$default$andThen(this, consumer);
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.g1);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.g1);
     }
 }

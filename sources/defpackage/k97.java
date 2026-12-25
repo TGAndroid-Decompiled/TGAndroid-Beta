@@ -1,19 +1,8 @@
 package defpackage;
-public abstract class k97 {
-    public abstract void f(int i);
 
-    public void h(int i) {
-        g();
-    }
+import android.media.MediaRouter;
+public interface k97 {
+    void a(MediaRouter.RouteInfo routeInfo, int i);
 
-    public abstract void i(int i);
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void g() {
-    }
+    void b(MediaRouter.RouteInfo routeInfo, int i);
 }

@@ -1,166 +1,131 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-public final class fr2 extends r5d {
-    public final byte a;
-    public final Object b;
+public final class fr2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public final Drawable f;
+    public final float[] h;
+    public final kr2 n;
 
-    public fr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public fr2(kr2 kr2Var, Context context) {
+        super(context);
+        this.n = kr2Var;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.h = new float[3];
+        setPadding(cn.M(14.0f), cn.M(3.0f), cn.M(14.0f), cn.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(cn.M(3.0f));
+        this.f = context.getDrawable(2131231609);
+    }
+
+    public final void a(MotionEvent motionEvent) {
+        float f;
+        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
+        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
+        this.e = y;
+        float[] fArr = this.h;
+        fArr[0] = y * 360.0f;
+        float f2 = this.d;
+        float f3 = 1.0f;
+        if (f2 > 0.22f) {
+            if (f2 >= 0.78f) {
+                f = (f2 - 0.78f) / 0.22000003f;
+            } else {
+                fArr[1] = 1.0f;
+                fArr[2] = 1.0f;
+                int HSVToColor = Color.HSVToColor(fArr);
+                kr2 kr2Var = this.n;
+                kr2Var.o1 = HSVToColor;
+                kr2Var.A0(HSVToColor, 0);
+                invalidate();
+            }
+        } else {
+            f = 1.0f - (f2 / 0.22f);
+        }
+        fArr[1] = cn.V1(1.0f, 0.0f, f);
+        float f4 = this.d;
+        if (f4 > 0.22f) {
+            f3 = cn.V1(1.0f, 0.0f, (f4 - 0.78f) / 0.22000003f);
+        }
+        fArr[2] = f3;
+        int HSVToColor2 = Color.HSVToColor(fArr);
+        kr2 kr2Var2 = this.n;
+        kr2Var2.o1 = HSVToColor2;
+        kr2Var2.A0(HSVToColor2, 0);
+        invalidate();
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                ((ot2) view).getClass();
-                return;
-            case 2:
-                ce3 ce3Var = (ce3) view;
-                ce3Var.j3 = i;
-                ce3Var.q3.clear();
-                if (ce3Var.H1(6) + ce3Var.J1(6) <= 0) {
-                    z = true;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = cn.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.b);
+        float M = cn.M(13.0f);
+        Paint paint = this.c;
+        float M2 = cn.M(16.0f);
+        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
+        float f = width;
+        float a = igf.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float f2 = height;
+        float a2 = igf.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = cn.Q;
+        Drawable drawable = this.f;
+        drawable.getPadding(rect);
+        float f3 = rect.bottom;
+        drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
+        drawable.draw(canvas);
+        canvas.drawCircle(a, a2, M, paint);
+        ya8.J1(a, a2, M - (paint.getStrokeWidth() / 2.0f), mr2.p(this.n.o1, 255), canvas);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
+        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked == 3) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
+                    }
                 } else {
-                    z = false;
+                    a(motionEvent);
                 }
-                ce3Var.x3 = z;
-                ce3Var.K1();
-                ce3Var.L1(false);
-                ce3Var.B0(0);
-                return;
-            case 3:
-            default:
-                return;
+            } else {
+                getParent().requestDisallowInterceptTouchEvent(false);
+                a(motionEvent);
+            }
+        } else {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            a(motionEvent);
         }
-    }
-
-    @Override
-    public final View d(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                il2 il2Var = (il2) obj;
-                if (i != 1) {
-                    if (i != 2) {
-                        return (ir2) il2Var.b;
-                    }
-                    return (lr2) il2Var.d;
-                }
-                return (hr2) il2Var.c;
-            case 1:
-                qt2 qt2Var = (qt2) obj;
-                if (i == 2) {
-                    return qt2Var.v1;
-                }
-                if (i == 0) {
-                    return qt2Var.t1;
-                }
-                return qt2Var.u1;
-            case 2:
-                fe3 fe3Var = (fe3) obj;
-                ce3 ce3Var = new ce3(fe3Var, fe3Var.getParentActivity());
-                fe3Var.e.add(ce3Var);
-                return ce3Var;
-            case 3:
-                return (View) ((xy7) obj).l1.get(i);
-            default:
-                dl8 dl8Var = (dl8) obj;
-                if (i == 1) {
-                    return dl8Var.h;
-                }
-                if (i == 0) {
-                    return dl8Var.n;
-                }
-                return null;
-        }
-    }
-
-    @Override
-    public final int e() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return 3;
-            case 1:
-                if (!((qt2) obj).G1) {
-                    return 3;
-                }
-                return 1;
-            case 2:
-                return 4;
-            case 3:
-                return ((xy7) obj).l1.size();
-            default:
-                return 2;
-        }
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        switch (this.a) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        return xo6.M0(2131747231, null).toUpperCase();
-                    }
-                    return xo6.M0(2131747230, null).toUpperCase();
-                }
-                return xo6.M0(2131747225, null).toUpperCase();
-            case 1:
-            default:
-                return super.g(i);
-            case 2:
-                if (i != 0) {
-                    if (i != 1) {
-                        if (i != 2) {
-                            if (i != 3) {
-                                return "";
-                            }
-                            return xo6.M0(2131747926, null);
-                        }
-                        return xo6.M0(2131747924, null);
-                    }
-                    return xo6.M0(2131747927, null);
-                }
-                return xo6.M0(2131747928, null);
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                return i;
-            case 1:
-                if (((qt2) this.b).G1 || i == 2) {
-                    return 2;
-                }
-                if (i == 0) {
-                    return 0;
-                }
-                return 1;
-            case 2:
-            default:
-                return super.h(i);
-            case 3:
-            case 4:
-                return i;
-        }
-    }
-
-    private final void i(View view, int i, int i2) {
-    }
-
-    private final void j(View view, int i, int i2) {
-    }
-
-    private final void k(View view, int i, int i2) {
+        return true;
     }
 }

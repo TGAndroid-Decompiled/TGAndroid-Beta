@@ -4,7 +4,7 @@ public final class e30 extends Exception {
     public final boolean b;
 
     public e30(int i, boolean z) {
-        super(dg9.m(i, "AudioOutput write failed: "));
+        super(bxb.i(i, "AudioOutput write failed: "));
         this.b = z;
         this.a = i;
     }

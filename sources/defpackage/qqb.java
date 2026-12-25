@@ -1,40 +1,71 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class qqb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xqb b;
-    public final float c;
-    public final float d;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
+public final class qqb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile zl4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    public qqb(xqb xqbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = xqbVar;
-        this.c = f;
-        this.d = f2;
+    public qqb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        xqb xqbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xqbVar.setScrollY((int) cn.V1(f2, 0.0f, floatValue));
-                wqb wqbVar = xqbVar.e0;
-                wqbVar.x = cn.V1(f, 0.0f, floatValue);
-                wqbVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xqbVar.setScrollY((int) cn.V1(f2, Math.min((xqbVar.getMeasuredHeight() - xqbVar.x0) - cn.M(64.0f), xqbVar.u0.getBottom() - xqbVar.getMeasuredHeight()), floatValue2));
-                wqb wqbVar2 = xqbVar.e0;
-                wqbVar2.x = cn.V1(f, 1.0f, floatValue2);
-                wqbVar2.invalidate();
-                return;
+    public final void close() {
+        this.e = true;
+        zl4 zl4Var = this.c;
+        if (zl4Var != null) {
+            try {
+                zl4Var.close();
+            } catch (Throwable unused) {
+            }
         }
+    }
+
+    @Override
+    public final long getSize() {
+        return this.b;
+    }
+
+    @Override
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (!this.e) {
+            int i3 = -1;
+            if (j >= this.b) {
+                return -1;
+            }
+            if (i2 == 0) {
+                return 0;
+            }
+            if (this.c == null || j != this.d) {
+                zl4 zl4Var = this.c;
+                this.c = null;
+                if (zl4Var != null) {
+                    zl4Var.close();
+                }
+                zl4 zl4Var2 = new zl4();
+                zl4Var2.open(new qc3(j, this.a));
+                this.c = zl4Var2;
+                this.d = j;
+            }
+            int read = this.c.read(bArr, i, i2);
+            if (!this.e) {
+                if (read <= 0) {
+                    if (read == 0) {
+                        i3 = 0;
+                    }
+                    return i3;
+                }
+                this.d += read;
+                return read;
+            }
+            throw new IOException("closed");
+        }
+        throw new IOException("closed");
     }
 }

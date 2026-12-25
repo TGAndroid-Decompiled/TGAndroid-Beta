@@ -1,17 +1,13 @@
 package defpackage;
-public final class see implements y68 {
-    public static final see a = new Object();
+public final class see {
+    public final ske a;
+    public final qc4 b;
+    public final evf c;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public see(ske skeVar, qc4 qc4Var) {
+        evf g = qwf.g();
+        this.a = skeVar;
+        this.b = qc4Var;
+        this.c = g;
     }
 }

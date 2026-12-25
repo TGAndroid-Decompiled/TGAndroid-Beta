@@ -1,26 +1,17 @@
 package defpackage;
-public final class pze extends a0f {
-    public pze(java.lang.String r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pze.<init>(java.lang.String, java.lang.String):void");
+public final class pze implements k68 {
+    public static final pze a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        vtf.b(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
-            dze dzeVar = this.a;
-            char[] cArr = dzeVar.b;
-            char[] cArr2 = dzeVar.b;
-            sb.append(cArr[i4 >>> 18]);
-            sb.append(cArr2[(i4 >>> 12) & 63]);
-            sb.append(cArr2[(i4 >>> 6) & 63]);
-            sb.append(cArr2[i4 & 63]);
-            i2 += 3;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        if (i2 < i) {
-            b(i2, i - i2, sb, bArr);
-        }
+        throw new ClassCastException();
     }
 }

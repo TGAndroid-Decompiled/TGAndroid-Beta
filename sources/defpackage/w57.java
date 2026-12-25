@@ -1,7 +1,8 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class w57 {
-    public final ArrayList a = new ArrayList();
-    public Integer b;
+    public long a = -9223372036854775807L;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public float d = -3.4028235E38f;
+    public float e = -3.4028235E38f;
 }

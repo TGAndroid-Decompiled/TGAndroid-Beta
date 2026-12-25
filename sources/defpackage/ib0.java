@@ -1,5 +1,5 @@
 package defpackage;
-public final class ib0 extends h43 {
+public final class ib0 extends f43 {
     public final String a;
     public final String b;
     public final String c;
@@ -20,8 +20,8 @@ public final class ib0 extends h43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof h43) {
-            ib0 ib0Var = (ib0) ((h43) obj);
+        if (obj instanceof f43) {
+            ib0 ib0Var = (ib0) ((f43) obj);
             if (this.a.equals(ib0Var.a) && this.b.equals(ib0Var.b)) {
                 String str = ib0Var.c;
                 String str2 = this.c;

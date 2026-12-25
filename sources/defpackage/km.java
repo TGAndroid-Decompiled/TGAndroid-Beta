@@ -30,9 +30,9 @@ public final class km implements PixelCopy.OnPixelCopyFinishedListener {
                 countDownLatch.countDown();
                 return;
             case 1:
-                nu0 nu0Var = (nu0) this.b;
+                mu0 mu0Var = (mu0) this.b;
                 Bitmap bitmap = (Bitmap) this.c;
-                nu0Var.getClass();
+                mu0Var.getClass();
                 if (i == 0) {
                     float f = 0.0f;
                     for (int i2 = 0; i2 < 16; i2++) {
@@ -42,22 +42,22 @@ public final class km implements PixelCopy.OnPixelCopyFinishedListener {
                     }
                     float f2 = f / 64.0f;
                     bitmap.recycle();
-                    if (Math.abs(f2 - nu0Var.r) >= 0.02f) {
-                        nu0Var.r = f2;
-                        nu0Var.checkSystemBarColors();
+                    if (Math.abs(f2 - mu0Var.r) >= 0.02f) {
+                        mu0Var.r = f2;
+                        mu0Var.checkSystemBarColors();
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                cy6 cy6Var = (cy6) this.b;
+                ux6 ux6Var = (ux6) this.b;
                 Bitmap bitmap2 = (Bitmap) this.c;
-                cy6Var.h = false;
-                if (!cy6Var.i && i == 0) {
-                    cy6Var.f = cy6Var.e;
-                    cy6Var.e = bitmap2;
-                    cy6Var.a.run();
+                ux6Var.h = false;
+                if (!ux6Var.i && i == 0) {
+                    ux6Var.f = ux6Var.e;
+                    ux6Var.e = bitmap2;
+                    ux6Var.a.run();
                     return;
                 }
                 return;

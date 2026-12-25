@@ -1,40 +1,86 @@
 package defpackage;
-public final class vd9 implements ed7 {
-    public final kc3 a;
-    public final xc8 b;
-    public final b73 c;
-    public final sye d;
-    public final int e;
 
-    public vd9(kc3 kc3Var, yg3 yg3Var) {
-        xc8 xc8Var = new xc8(yg3Var, (byte) 26);
-        b73 b73Var = new b73((byte) 3);
-        ?? obj = new Object();
-        this.a = kc3Var;
-        this.b = xc8Var;
-        this.c = b73Var;
-        this.d = obj;
-        this.e = 1048576;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class vd9 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public final Paint c;
+    public final RectF d;
+    public int e;
+    public long f;
+    public float g;
+    public boolean h;
+    public boolean i;
+
+    public vd9(Context context) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RectF();
+        this.e = 0;
+        this.a = y50.e(context, 2131232538);
+        this.b = y50.e(context, 2131232537);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cn.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.f = SystemClock.elapsedRealtime();
+    }
+
+    public final void a(Drawable drawable) {
+        Rect bounds = getBounds();
+        drawable.setBounds(bs1.z(2, bounds.centerX(), drawable), bs1.y(2, bounds.centerY(), drawable), bs1.w(2, bounds.centerX(), drawable), bs1.j(2, bounds.centerY(), drawable));
+    }
+
+    public final void b(boolean z, boolean z2, boolean z3) {
+        float f;
+        this.i = z;
+        this.h = z2;
+        this.f = SystemClock.elapsedRealtime();
+        if (!z3) {
+            if (this.h) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.g = f;
+        }
+        invalidateSelf();
     }
 
     @Override
-    public final wd9 d(s67 s67Var) {
-        s67Var.b.getClass();
-        return new wd9(s67Var, this.a, this.b, this.c.q(s67Var), this.d, this.e, null);
+    public final void draw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vd9.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final ed7 a() {
-        return this;
+    public final int getIntrinsicHeight() {
+        return cn.M(24.0f);
     }
 
     @Override
-    public final ed7 c() {
-        return this;
+    public final int getIntrinsicWidth() {
+        return cn.M(24.0f);
     }
 
     @Override
-    public final ed7 b(wuf wufVar) {
-        return this;
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

@@ -1,37 +1,20 @@
 package defpackage;
+public final class b07 {
+    public static final b07 i = new b07(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final js d = new js();
+    public long h = -9223372036854775807L;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-public final class b07 implements Runnable {
-    public final byte a;
-    public final f07 b;
-
-    public b07(f07 f07Var, byte b) {
-        this.a = b;
-        this.b = f07Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        f07 f07Var = this.b;
-        switch (b) {
-            case 0:
-                f07Var.i0();
-                return;
-            default:
-                Activity parentActivity = f07Var.getParentActivity();
-                Activity parentActivity2 = f07Var.getParentActivity();
-                qv3 qv3Var = wva.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
-                return;
-        }
+    public b07(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

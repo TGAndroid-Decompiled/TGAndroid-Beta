@@ -1,49 +1,15 @@
 package defpackage;
-public final class b2d {
-    public float a;
-    public float b;
-    public long c;
-    public long d;
-    public short e;
-    public m93 f;
+public final class b2d extends d73 {
+    public final yd8 b;
+    public final yd8 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-    public final boolean a(long j) {
-        long j2 = this.e;
-        if (j2 > 0 && j - this.c < this.d + j2) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void b(float f) {
-        this.b = f;
-        this.a = f;
-        this.e = (short) 0;
-    }
-
-    public final void c(long j, float f, long j2, long j3, m93 m93Var) {
-        this.a = d(j);
-        this.b = f;
-        this.c = j;
-        this.d = j2;
-        this.e = (int) j3;
-        this.f = m93Var;
-    }
-
-    public final float d(long j) {
-        long j2 = this.e;
-        if (j2 <= 0) {
-            return this.b;
-        }
-        long j3 = (j - this.c) - this.d;
-        if (j3 <= 0) {
-            return this.a;
-        }
-        if (j3 >= j2) {
-            this.e = (short) 0;
-            return this.b;
-        }
-        float f = this.a;
-        return (this.f.getInterpolation(((float) j3) / ((float) j2)) * (this.b - f)) + f;
+    public b2d(llc llcVar) {
+        super(llcVar);
+        this.b = new yd8(b3e.a);
+        this.c = new yd8(4);
     }
 }

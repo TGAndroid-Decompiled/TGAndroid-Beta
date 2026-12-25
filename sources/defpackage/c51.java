@@ -2,77 +2,86 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class c51 extends vj6 {
-    public final byte P;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+public final class c51 extends bl9 {
+    public final byte q1 = 0;
+    public final Object r1;
 
-    public c51(Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.P = b;
-    }
-
-    @Override
-    public final int a() {
-        switch (this.P) {
-            case 5:
-                return 3;
-            default:
-                return super.a();
-        }
+    public c51(n13 n13Var, Context context, int i, z6c z6cVar) {
+        super(4, i, z6cVar, context, null);
+        this.r1 = n13Var;
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.P) {
-            case 3:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 4:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 5:
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-            case 6:
-                if (getAlpha() < 0.9f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.P) {
-            case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.P) {
+        u51 u51Var;
+        switch (this.q1) {
             case 0:
-                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 1:
-                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 2:
-                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
+                f51 f51Var = (f51) this.r1;
+                if (motionEvent.getAction() == 0) {
+                    u51 u51Var2 = f51Var.n;
+                    if (u51Var2 != null) {
+                        u51Var2.i(false);
+                    }
+                } else if (motionEvent.getAction() == 1 && (u51Var = f51Var.n) != null) {
+                    u51Var.i(true);
+                }
+                return super.dispatchTouchEvent(motionEvent);
             default:
-                super.setText(charSequence, bufferType);
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void g() {
+        boolean z;
+        switch (this.q1) {
+            case 1:
+                super.g();
+                n13 n13Var = (n13) this.r1;
+                if (getReactionsWindow() != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                WindowManager.LayoutParams layoutParams = n13Var.x;
+                if (z) {
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) n13Var.w.getSystemService("window")).updateViewLayout(n13Var.y, n13Var.x);
+                    return;
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                    return;
+                }
+            default:
+                super.g();
                 return;
         }
+    }
+
+    @Override
+    public final void j() {
+        switch (this.q1) {
+            case 0:
+                u51 u51Var = u51.x;
+                if (u51Var != null) {
+                    u51Var.i(false);
+                }
+                ((f51) this.r1).d.getReactionsWindow().c.setOnClickListener(new j1(this, (byte) 25));
+                return;
+            default:
+                return;
+        }
+    }
+
+    public c51(f51 f51Var, e eVar, Context context, int i, z6c z6cVar) {
+        super(3, i, z6cVar, context, eVar);
+        this.r1 = f51Var;
     }
 }

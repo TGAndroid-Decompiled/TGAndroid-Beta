@@ -1,17 +1,32 @@
 package defpackage;
-public final class akf implements y68 {
-    public static final akf a = new Object();
+public final class akf implements jlf {
+    public jlf[] a;
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (jlf jlfVar : this.a) {
+            if (jlfVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final wnf zzb(Class cls) {
+        jlf[] jlfVarArr;
+        String str;
+        for (jlf jlfVar : this.a) {
+            if (jlfVar.zza(cls)) {
+                return jlfVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

@@ -97,13 +97,13 @@ public abstract class df {
                 view = null;
             }
             if (view != null && view.isAttachedToWindow()) {
-                jj2 jj2Var = new jj2(view, new cf(this, this.e, (byte) 0), (byte) 24);
+                hj2 hj2Var = new hj2(view, new cf(this, this.e, (byte) 0), (byte) 24);
                 view.invalidate();
                 if (Build.VERSION.SDK_INT >= 29) {
-                    ue.v(view, jj2Var);
+                    ue.v(view, hj2Var);
                     return;
                 } else {
-                    view.postOnAnimation(jj2Var);
+                    view.postOnAnimation(hj2Var);
                     return;
                 }
             }

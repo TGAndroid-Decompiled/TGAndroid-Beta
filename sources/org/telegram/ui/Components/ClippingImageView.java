@@ -37,7 +37,7 @@ public class ClippingImageView extends View {
     public int n;
     public final RectF r;
     public final Paint s;
-    public zz5 w;
+    public vz5 w;
     public final Matrix x;
     public boolean y;
 
@@ -61,14 +61,14 @@ public class ClippingImageView extends View {
     }
 
     public Bitmap getBitmap() {
-        zz5 zz5Var = this.w;
-        if (zz5Var != null) {
-            return zz5Var.c;
+        vz5 vz5Var = this.w;
+        if (vz5Var != null) {
+            return vz5Var.c;
         }
         return null;
     }
 
-    public zz5 getBitmapHolder() {
+    public vz5 getBitmapHolder() {
         return this.w;
     }
 
@@ -121,7 +121,7 @@ public class ClippingImageView extends View {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        zz5 zz5Var;
+        vz5 vz5Var;
         Bitmap bitmap;
         int i;
         int i2;
@@ -130,7 +130,7 @@ public class ClippingImageView extends View {
         float height2;
         boolean z;
         float[] fArr;
-        if (getVisibility() == 0 && (zz5Var = this.w) != null && (bitmap = zz5Var.c) != null && !bitmap.isRecycled()) {
+        if (getVisibility() == 0 && (vz5Var = this.w) != null && (bitmap = vz5Var.c) != null && !bitmap.isRecycled()) {
             float scaleY = getScaleY();
             canvas.save();
             boolean z2 = this.y;
@@ -268,7 +268,7 @@ public class ClippingImageView extends View {
                 try {
                     canvas.drawBitmap(this.w.c, matrix2, this.s);
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                 }
             }
             canvas.restore();
@@ -371,20 +371,20 @@ public class ClippingImageView extends View {
         invalidate();
     }
 
-    public void setImageBitmap(zz5 zz5Var) {
+    public void setImageBitmap(vz5 vz5Var) {
         Bitmap bitmap;
         int i;
         Bitmap bitmap2;
-        zz5 zz5Var2 = this.w;
-        if (zz5Var2 != null) {
-            zz5Var2.a();
+        vz5 vz5Var2 = this.w;
+        if (vz5Var2 != null) {
+            vz5Var2.a();
             this.I = null;
         }
-        if (zz5Var != null && ((bitmap2 = zz5Var.c) == null || bitmap2.isRecycled())) {
-            zz5Var = null;
+        if (vz5Var != null && ((bitmap2 = vz5Var.c) == null || bitmap2.isRecycled())) {
+            vz5Var = null;
         }
-        this.w = zz5Var;
-        if (zz5Var != null && (bitmap = zz5Var.c) != null) {
+        this.w = vz5Var;
+        if (vz5Var != null && (bitmap = vz5Var.c) != null) {
             int i2 = 0;
             if (bitmap != null) {
                 i = bitmap.getWidth();
@@ -392,7 +392,7 @@ public class ClippingImageView extends View {
                 i = 0;
             }
             float f = i;
-            Bitmap bitmap3 = zz5Var.c;
+            Bitmap bitmap3 = vz5Var.c;
             if (bitmap3 != null) {
                 i2 = bitmap3.getHeight();
             }

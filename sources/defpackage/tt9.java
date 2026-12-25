@@ -1,44 +1,25 @@
 package defpackage;
+public final class tt9 implements Runnable {
+    public final byte a;
+    public final yt9 b;
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-public abstract class tt9 {
-    public static final long[] a;
+    public tt9(yt9 yt9Var, byte b) {
+        this.a = b;
+        this.b = yt9Var;
+    }
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 == 0) {
-                    int i = available / 8;
-                    long[] jArr = new long[i];
-                    SerializedData serializedData = new SerializedData(bufferedInputStream);
-                    for (int i2 = 0; i2 < i; i2++) {
-                        jArr[i2] = serializedData.readInt64(true);
-                    }
-                    bufferedInputStream.close();
-                    a = jArr;
-                    return;
-                }
-                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            w5c.i("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (g41.a) {
-                tk4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yt9 yt9Var = this.b;
+        switch (b) {
+            case 0:
+                yt9Var.U0();
+                return;
+            default:
+                yt9Var.g2.O(true);
+                cn.h3(new tt9(yt9Var, (byte) 0), 150L);
+                return;
         }
     }
 }

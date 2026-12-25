@@ -1,25 +1,34 @@
 package defpackage;
-public final class r2c {
-    public static final r2c a;
-    public static final r2c b;
-    public static final r2c c;
-    public static final r2c[] d;
 
-    static {
-        ?? r0 = new Enum("LEFT", 0);
-        a = r0;
-        ?? r1 = new Enum("CENTER", 1);
-        b = r1;
-        ?? r3 = new Enum("RIGHT", 2);
-        c = r3;
-        d = new r2c[]{r0, r1, r3};
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class r2c extends ReplacementSpan {
+    public float a;
+    public final String b;
+    public final int c;
+    public final Paint d;
+
+    public r2c(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
-    public static r2c valueOf(String str) {
-        return (r2c) Enum.valueOf(r2c.class, str);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        paint.setColor(this.c);
+        float M = cn.M(19.0f) / 2.0f;
+        canvas.drawRoundRect(f, f2 - M, f + this.a + cn.M(11.33f), f2 + M, M, M, this.d);
+        canvas.drawText(this.b, cn.O(5.66f) + f, i5 - cn.M(6.0f), paint);
     }
 
-    public static r2c[] values() {
-        return (r2c[]) d.clone();
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = cn.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

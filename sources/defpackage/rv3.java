@@ -1,38 +1,15 @@
 package defpackage;
+public final class rv3 implements Runnable {
+    public final boolean a;
+    public final hz5 b;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public final class rv3 {
-    public static ArrayList j;
-    public static rv3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final rx m = new rx((byte) 6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public o1 i;
+    public rv3(int i, hz5 hz5Var) {
+        this.a = i;
+        this.b = hz5Var;
+    }
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = g41.a;
-            tk4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (!arrayList.isEmpty()) {
-                j = (ArrayList) rl4.n(1, arrayList);
-            } else {
-                j = new ArrayList(100);
-            }
-            cn.g3(m);
-        }
-        j.add(runnable);
+    @Override
+    public final void run() {
+        this.b.run();
     }
 }

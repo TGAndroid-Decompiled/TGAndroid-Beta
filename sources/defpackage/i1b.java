@@ -1,108 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-public final class i1b extends eg2 {
-    public final byte Ke = 1;
+import java.util.LinkedHashSet;
+import java.util.Set;
+public final class i1b {
+    public final zc3 a;
+    public final j1b b;
+    public final Context c;
+    public final String d;
+    public final wzb e;
+    public final LinkedHashSet f;
 
-    public i1b(Context context, int i) {
-        super(context, i);
-    }
-
-    @Override
-    public final void L3(fi7 fi7Var, ai7 ai7Var, boolean z, boolean z2, boolean z3) {
-        switch (this.Ke) {
-            case 1:
-                yxa.y();
-                try {
-                    M3(fi7Var, ai7Var, z, z2, z3, false);
-                    return;
-                } finally {
-                    yxa.x();
-                }
-            default:
-                super.L3(fi7Var, ai7Var, z, z2, z3);
-                return;
+    public i1b(Context context, String str, Set set, zc3 zc3Var, j1b j1bVar) {
+        LinkedHashSet linkedHashSet;
+        set.getClass();
+        a09 a09Var = new a09((byte) 1, context, str);
+        this.a = zc3Var;
+        this.b = j1bVar;
+        this.c = context;
+        this.d = str;
+        this.e = new wzb(a09Var);
+        if (set == l1b.a) {
+            linkedHashSet = null;
+        } else {
+            linkedHashSet = new LinkedHashSet(set);
         }
+        this.f = linkedHashSet;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        switch (this.Ke) {
-            case 1:
-                yxa.y();
-                try {
-                    super.draw(canvas);
-                    return;
-                } finally {
-                    yxa.x();
-                }
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final int getParentWidth() {
-        int i;
-        int M;
-        switch (this.Ke) {
-            case 1:
-                if (getMeasuredWidth() != 0) {
-                    i = getMeasuredWidth();
-                    M = cn.M(24.0f);
-                } else {
-                    i = cn.q.x;
-                    M = cn.M(24.0f);
-                }
-                return i - M;
-            default:
-                return super.getParentWidth();
-        }
-    }
-
-    @Override
-    public final boolean isPressed() {
-        byte b = this.Ke;
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.Ke) {
-            case 1:
-                yxa.y();
-                try {
-                    super.onLayout(z, i, i2, i3, i4);
-                    return;
-                } finally {
-                    yxa.x();
-                }
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.Ke) {
-            case 1:
-                yxa.y();
-                try {
-                    super.onMeasure(i, i2);
-                    return;
-                } finally {
-                    yxa.x();
-                }
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    public i1b(Context context, int i, boolean z, bb7 bb7Var, h8c h8cVar) {
-        super(context, i, z, bb7Var, h8cVar);
+    public final java.lang.Object a(java.lang.Object r5, defpackage.w13 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i1b.a(java.lang.Object, w13):java.lang.Object");
     }
 }

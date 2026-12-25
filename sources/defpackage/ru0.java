@@ -9,31 +9,46 @@ public final class ru0 implements SensorEventListener {
     public long a;
     public float[] b;
     public float[] c;
-    public final tu0 d;
+    public float[] d;
+    public final su0 e;
 
-    public ru0(tu0 tu0Var) {
-        this.d = tu0Var;
+    public ru0(su0 su0Var) {
+        this.e = su0Var;
     }
 
     public final void a() {
-        if (this.b != null && this.c != null) {
-            tu0 tu0Var = this.d;
-            if (tu0Var.k != null) {
+        if (this.b != null) {
+            su0 su0Var = this.e;
+            if (su0Var.k != null) {
                 this.a = System.currentTimeMillis();
-                float[] fArr = new float[9];
-                if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
-                    float[] fArr2 = new float[3];
-                    SensorManager.getOrientation(fArr, fArr2);
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("absolute", true);
-                        jSONObject.put("alpha", -fArr2[0]);
-                        jSONObject.put("beta", -fArr2[1]);
-                        jSONObject.put("gamma", fArr2[2]);
-                        hy0 hy0Var = tu0Var.k;
-                        hy0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                    } catch (Exception unused) {
-                    }
+                float[] fArr = this.c;
+                if (fArr == null) {
+                    fArr = new float[9];
+                    this.c = fArr;
+                }
+                float[] fArr2 = this.d;
+                if (fArr2 == null) {
+                    fArr2 = new float[4];
+                    this.d = fArr2;
+                }
+                float[] fArr3 = this.b;
+                if (fArr3.length > 4) {
+                    System.arraycopy(fArr3, 0, fArr2, 0, 4);
+                    SensorManager.getRotationMatrixFromVector(this.c, this.d);
+                } else {
+                    SensorManager.getRotationMatrixFromVector(fArr, fArr3);
+                }
+                float[] fArr4 = new float[3];
+                SensorManager.getOrientation(this.c, fArr4);
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    jSONObject.put("absolute", false);
+                    jSONObject.put("alpha", -fArr4[0]);
+                    jSONObject.put("beta", -fArr4[1]);
+                    jSONObject.put("gamma", fArr4[2]);
+                    gy0 gy0Var = su0Var.k;
+                    gy0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                } catch (Exception unused) {
                 }
             }
         }
@@ -41,26 +56,23 @@ public final class ru0 implements SensorEventListener {
 
     @Override
     public final void onSensorChanged(SensorEvent sensorEvent) {
-        tu0 tu0Var = this.d;
-        qu0 qu0Var = tu0Var.q;
-        if (qu0Var != null) {
-            cn.r(qu0Var);
-            tu0Var.q = null;
+        su0 su0Var = this.e;
+        pu0 pu0Var = su0Var.s;
+        if (pu0Var != null) {
+            cn.r(pu0Var);
+            su0Var.s = null;
         }
-        if (!tu0Var.l && tu0Var.k != null) {
+        if (!su0Var.l && su0Var.k != null) {
             long currentTimeMillis = System.currentTimeMillis() - this.a;
-            if (sensorEvent.sensor.getType() == 1) {
-                this.b = sensorEvent.values;
-            }
-            if (sensorEvent.sensor.getType() == 2) {
-                this.c = sensorEvent.values;
-            }
-            long j = tu0Var.h;
+            long j = su0Var.j;
             if (currentTimeMillis < j) {
-                qu0 qu0Var2 = new qu0(this, (byte) 1);
-                tu0Var.q = qu0Var2;
-                cn.h3(qu0Var2, j - currentTimeMillis);
+                pu0 pu0Var2 = new pu0(this, (byte) 2);
+                su0Var.s = pu0Var2;
+                cn.h3(pu0Var2, j - currentTimeMillis);
                 return;
+            }
+            if (sensorEvent.sensor.getType() == 15) {
+                this.b = sensorEvent.values;
             }
             a();
         }

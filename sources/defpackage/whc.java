@@ -1,31 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class whc extends AnimatorListenerAdapter {
+import java.util.ArrayList;
+public final class whc implements Runnable {
     public final byte a;
-    public final aic b;
+    public final gic b;
+    public final long c;
+    public final ArrayList d;
+    public final boolean e;
+    public final long f;
 
-    public whc(aic aicVar, byte b) {
+    public whc(gic gicVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
         this.a = b;
-        this.b = aicVar;
+        this.b = gicVar;
+        this.c = j;
+        this.d = arrayList;
+        this.e = z;
+        this.f = j2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        aic aicVar = this.b;
-        switch (b) {
-            case 0:
-                aicVar.w = 0;
-                aicVar.n.setVisibility(8);
-                return;
-            case 1:
-                aicVar.w = 0;
-                return;
-            default:
-                aicVar.J.setVisibility(8);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.whc.run():void");
     }
 }

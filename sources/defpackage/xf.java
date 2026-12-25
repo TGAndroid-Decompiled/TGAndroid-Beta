@@ -26,14 +26,14 @@ public final class xf implements View.OnClickListener {
     public final Object f;
     public final Object h;
 
-    public xf(int i, i01 i01Var, h8c h8cVar, LinearLayout linearLayout, long[] jArr, fl7 fl7Var) {
+    public xf(int i, h01 h01Var, z6c z6cVar, LinearLayout linearLayout, long[] jArr, pk7 pk7Var) {
         this.a = (byte) 1;
         this.b = i;
-        this.c = i01Var;
-        this.d = h8cVar;
+        this.c = h01Var;
+        this.d = z6cVar;
         this.e = linearLayout;
         this.f = jArr;
-        this.h = fl7Var;
+        this.h = pk7Var;
     }
 
     @Override
@@ -49,26 +49,26 @@ public final class xf implements View.OnClickListener {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                h68 h68Var = (h68) obj3;
-                fxd fxdVar = (fxd) obj2;
-                kyc kycVar = (kyc) obj;
+                t58 t58Var = (t58) obj3;
+                wvd wvdVar = (wvd) obj2;
+                cxc cxcVar = (cxc) obj;
                 TL_account.TL_birthday tL_birthday = new TL_account.TL_birthday();
-                tL_birthday.day = ((h68) obj5).getValue();
-                tL_birthday.month = ((h68) obj4).getValue() + 1;
-                if (h68Var.getValue() != i) {
+                tL_birthday.day = ((t58) obj5).getValue();
+                tL_birthday.month = ((t58) obj4).getValue() + 1;
+                if (t58Var.getValue() != i) {
                     tL_birthday.flags |= 1;
-                    tL_birthday.year = h68Var.getValue();
+                    tL_birthday.year = t58Var.getValue();
                 }
-                ((i01) fxdVar.b).z0.run();
-                kycVar.a(tL_birthday);
+                ((h01) wvdVar.b).z0.run();
+                cxcVar.a(tL_birthday);
                 return;
             case 1:
-                i01 i01Var = (i01) obj5;
-                h8c h8cVar = (h8c) obj4;
+                h01 h01Var = (h01) obj5;
+                z6c z6cVar = (z6c) obj4;
                 LinearLayout linearLayout = (LinearLayout) obj3;
                 long[] jArr = (long[]) obj2;
-                fl7 fl7Var = (fl7) obj;
-                gw0 g = gw0.g(i);
+                pk7 pk7Var = (pk7) obj;
+                fw0 g = fw0.g(i);
                 g.n();
                 g.o();
                 ArrayList arrayList = new ArrayList();
@@ -80,8 +80,8 @@ public final class xf implements View.OnClickListener {
                 if (arrayList3 != null) {
                     arrayList.addAll(arrayList3);
                 }
-                arrayList.add(0, hwc.h(i).f());
-                g76 g76Var = new g76(i01Var.b, h8cVar, linearLayout, false, false, true);
+                arrayList.add(0, yuc.h(i).f());
+                d76 d76Var = new d76(h01Var.b, z6cVar, linearLayout, false, false, true);
                 int size = arrayList.size();
                 int i2 = 0;
                 while (i2 < size) {
@@ -92,7 +92,7 @@ public final class xf implements View.OnClickListener {
                         j = ((TLRPC.User) tLObject).id;
                     } else if (tLObject instanceof TLRPC.Chat) {
                         TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                        if (hh2.V(chat)) {
+                        if (fh2.V(chat)) {
                             j = -chat.id;
                         }
                     }
@@ -102,105 +102,105 @@ public final class xf implements View.OnClickListener {
                     } else {
                         z = false;
                     }
-                    g76Var.f(tLObject, z, new ij2(jArr, j2, fl7Var, (byte) 13));
+                    d76Var.f(tLObject, z, new gj2(jArr, j2, pk7Var, (byte) 13));
                 }
-                g76Var.t = false;
-                g76Var.s = (short) 0;
-                g76Var.Y(5);
-                g76Var.d0(cn.M(24.0f), 0.0f);
-                g76Var.c0();
+                d76Var.t = false;
+                d76Var.s = (short) 0;
+                d76Var.Y(5);
+                d76Var.d0(cn.M(24.0f), 0.0f);
+                d76Var.c0();
                 return;
             case 2:
-                j5d j5dVar = (j5d) obj5;
+                y3d y3dVar = (y3d) obj5;
                 LinearLayout linearLayout2 = (LinearLayout) obj4;
                 AtomicBoolean atomicBoolean = (AtomicBoolean) obj3;
                 HorizontalScrollView horizontalScrollView = (HorizontalScrollView) obj2;
-                ll9 ll9Var = (ll9) obj;
-                int currentItem = j5dVar.getCurrentItem();
+                lk9 lk9Var = (lk9) obj;
+                int currentItem = y3dVar.getCurrentItem();
                 if (i != currentItem) {
-                    ll9 ll9Var2 = (ll9) linearLayout2.getChildAt(currentItem);
+                    lk9 lk9Var2 = (lk9) linearLayout2.getChildAt(currentItem);
                     atomicBoolean.set(true);
-                    j5dVar.x(i, true);
+                    y3dVar.x(i, true);
                     float scrollX = horizontalScrollView.getScrollX();
-                    float x = ll9Var.getX() - ((horizontalScrollView.getWidth() - ll9Var.getWidth()) / 2.0f);
+                    float x = lk9Var.getX() - ((horizontalScrollView.getWidth() - lk9Var.getWidth()) / 2.0f);
                     ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-                    duration.setInterpolator(m93.f);
-                    duration.addUpdateListener(new k1(horizontalScrollView, scrollX, x, ll9Var2, ll9Var));
+                    duration.setInterpolator(k93.f);
+                    duration.addUpdateListener(new k1(horizontalScrollView, scrollX, x, lk9Var2, lk9Var));
                     duration.start();
                     return;
                 }
                 return;
             case 3:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (cb3) obj3, (Context) obj4);
-                String M0 = xo6.M0(2131748434, null);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (ab3) obj3, (Context) obj4);
+                String M0 = uo6.M0(2131748437, null);
                 ef efVar = alertDialog$Builder.a;
                 efVar.V = M0;
-                efVar.X = xo6.M0(2131748435, null);
-                alertDialog$Builder.j(xo6.M0(2131745582, null), new cp((y63) obj5, (f81) obj2, (TLMethod_phone_getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
-                alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                efVar.X = uo6.M0(2131748438, null);
+                alertDialog$Builder.j(uo6.M0(2131745585, null), new cp((w63) obj5, (d81) obj2, (TLMethod_phone_getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
+                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
                 return;
             case 4:
-                f81 f81Var = (f81) obj5;
+                d81 d81Var = (d81) obj5;
                 TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj4;
-                i01[] i01VarArr = (i01[]) obj3;
+                h01[] h01VarArr = (h01[]) obj3;
                 TLObject tLObject2 = (TLObject) obj2;
                 String str = (String) obj;
-                if (!f81Var.U) {
-                    f81Var.setLoading(true);
+                if (!d81Var.U) {
+                    d81Var.setLoading(true);
                     TL_stars.TL_changeStarsSubscription tL_changeStarsSubscription = new TL_stars.TL_changeStarsSubscription();
                     tL_changeStarsSubscription.canceled = Boolean.FALSE;
                     tL_changeStarsSubscription.peer = new TLRPC.TL_inputPeerSelf();
                     tL_changeStarsSubscription.subscription_id = starsSubscription.id;
                     int i3 = this.b;
-                    ConnectionsManager.getInstance(i3).sendRequest(tL_changeStarsSubscription, new ax0(f81Var, i01VarArr, i3, tLObject2, str));
+                    ConnectionsManager.getInstance(i3).sendRequest(tL_changeStarsSubscription, new zw0(d81Var, h01VarArr, i3, tLObject2, str));
                     return;
                 }
                 return;
             default:
-                h8c h8cVar2 = (h8c) obj4;
+                z6c z6cVar2 = (z6c) obj4;
                 TL_wallet.walletTransaction[] wallettransactionArr = (TL_wallet.walletTransaction[]) obj2;
                 Context context = (Context) obj;
-                g76 I = g76.I(((oz7[]) obj5)[0].c, h8cVar2, (ImageView) obj3);
+                d76 I = d76.I(((az7[]) obj5)[0].c, z6cVar2, (ImageView) obj3);
                 if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    I.b(2131232369, xo6.M0(2131742306, null), new fec(context, i, wallettransactionArr, (byte) 6), false);
+                    I.b(2131232369, uo6.M0(2131742309, null), new vcc(context, i, wallettransactionArr, (byte) 6), false);
                 }
-                I.b(2131232860, xo6.M0(2131742304, null), new ch0(context, h8cVar2, (byte) 2), false);
+                I.b(2131232860, uo6.M0(2131742307, null), new ch0(context, z6cVar2, (byte) 2), false);
                 I.d0(0.0f, -cn.M(48.0f));
                 I.c0();
                 return;
         }
     }
 
-    public xf(f81 f81Var, TL_stars.StarsSubscription starsSubscription, int i, i01[] i01VarArr, TLObject tLObject, String str) {
+    public xf(d81 d81Var, TL_stars.StarsSubscription starsSubscription, int i, h01[] h01VarArr, TLObject tLObject, String str) {
         this.a = (byte) 4;
-        this.c = f81Var;
+        this.c = d81Var;
         this.d = starsSubscription;
         this.b = i;
-        this.e = i01VarArr;
+        this.e = h01VarArr;
         this.f = tLObject;
         this.h = str;
     }
 
-    public xf(h68 h68Var, h68 h68Var2, h68 h68Var3, int i, fxd fxdVar, kyc kycVar) {
+    public xf(t58 t58Var, t58 t58Var2, t58 t58Var3, int i, wvd wvdVar, cxc cxcVar) {
         this.a = (byte) 0;
-        this.c = h68Var;
-        this.d = h68Var2;
-        this.e = h68Var3;
+        this.c = t58Var;
+        this.d = t58Var2;
+        this.e = t58Var3;
         this.b = i;
-        this.f = fxdVar;
-        this.h = kycVar;
+        this.f = wvdVar;
+        this.h = cxcVar;
     }
 
-    public xf(j5d j5dVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, ll9 ll9Var) {
+    public xf(y3d y3dVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, lk9 lk9Var) {
         this.a = (byte) 2;
-        this.c = j5dVar;
+        this.c = y3dVar;
         this.b = i;
         this.d = linearLayout;
         this.e = atomicBoolean;
         this.f = horizontalScrollView;
-        this.h = ll9Var;
+        this.h = lk9Var;
     }
 
     public xf(Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, byte b) {

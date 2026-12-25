@@ -1,84 +1,108 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.tlgen.TLMethod_messages_sendBotRequestedPeer;
-public final class hx0 implements jw7, aq3 {
-    public final my0 a;
+import android.content.DialogInterface;
+import java.util.Arrays;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class hx0 implements DialogInterface.OnDismissListener {
+    public final byte a;
     public final boolean[] b;
-    public final String c;
-    public final TL_keyboard.TL_buttonTypeRequestPeer d;
-    public final jy0 e;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public hx0(my0 my0Var, boolean[] zArr, String str, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, jy0 jy0Var) {
-        this.a = my0Var;
+    public hx0(ly0 ly0Var, boolean[] zArr, iy0 iy0Var, String str) {
+        this.a = (byte) 0;
+        this.c = ly0Var;
         this.b = zArr;
-        this.c = str;
-        this.d = tL_buttonTypeRequestPeer;
-        this.e = jy0Var;
+        this.d = iy0Var;
+        this.e = str;
     }
 
     @Override
-    public final boolean J() {
-        return false;
-    }
-
-    @Override
-    public final void a(ArrayList arrayList) {
-        if (!arrayList.isEmpty()) {
-            this.b[0] = true;
-            TLMethod_messages_sendBotRequestedPeer tLMethod_messages_sendBotRequestedPeer = new TLMethod_messages_sendBotRequestedPeer();
-            my0 my0Var = this.a;
-            pq7.v1(my0Var.Q);
-            tLMethod_messages_sendBotRequestedPeer.peer = pq7.q1(my0Var.b0);
-            String str = this.c;
-            tLMethod_messages_sendBotRequestedPeer.webapp_req_id = str;
-            tLMethod_messages_sendBotRequestedPeer.button_id = this.d.button_id;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                tLMethod_messages_sendBotRequestedPeer.requested_peers.add(pq7.v1(my0Var.Q).m1(((Long) obj).longValue()));
-            }
-            ConnectionsManager.getInstance(my0Var.Q).sendRequestTyped(tLMethod_messages_sendBotRequestedPeer, new oc((byte) 0), new zw0(my0Var, this.e, str, (byte) 2));
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        boolean[] zArr = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                ly0 ly0Var = (ly0) obj3;
+                iy0 iy0Var = (iy0) obj2;
+                String str = (String) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    ly0Var.u(iy0Var, "requested_chat_failed", ly0.x(str, "req_id"));
+                    return;
+                }
+                return;
+            case 1:
+                TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) obj3;
+                h01[] h01VarArr = (h01[]) obj2;
+                h01[] h01VarArr2 = (h01[]) obj;
+                zArr[0] = true;
+                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
+                if (inputtonconnectoauthsession != null) {
+                    Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
+                    inputtonconnectoauthsessionArr[0] = null;
+                }
+                h01 h01Var = h01VarArr[0];
+                if (h01Var != null) {
+                    h01Var.dismiss();
+                    h01VarArr[0] = null;
+                }
+                f68.a = null;
+                h01 h01Var2 = h01VarArr2[0];
+                if (h01Var2 != null) {
+                    h01Var2.dismiss();
+                    h01VarArr2[0] = null;
+                    return;
+                }
+                return;
+            case 2:
+                cxc cxcVar = (cxc) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                vwc vwcVar = (vwc) obj;
+                if (cxcVar != null && !zArr[0]) {
+                    cxcVar.a(Boolean.FALSE);
+                    if (!zArr2[0]) {
+                        vwcVar.a("cancelled", 0L);
+                        zArr2[0] = true;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                cxc cxcVar2 = (cxc) obj3;
+                boolean[] zArr3 = (boolean[]) obj2;
+                cxc cxcVar3 = (cxc) obj;
+                if (cxcVar2 != null && !zArr[0]) {
+                    cxcVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && cxcVar3 != null) {
+                        cxcVar3.a("cancelled");
+                        zArr3[0] = true;
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final boolean t(gq3 gq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, qkc qkcVar) {
-        if (!arrayList.isEmpty()) {
-            this.b[0] = true;
-            TLMethod_messages_sendBotRequestedPeer tLMethod_messages_sendBotRequestedPeer = new TLMethod_messages_sendBotRequestedPeer();
-            my0 my0Var = this.a;
-            pq7.v1(my0Var.Q);
-            tLMethod_messages_sendBotRequestedPeer.peer = pq7.q1(my0Var.b0);
-            String str = this.c;
-            tLMethod_messages_sendBotRequestedPeer.webapp_req_id = str;
-            tLMethod_messages_sendBotRequestedPeer.button_id = this.d.button_id;
-            HashSet hashSet = new HashSet();
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                hashSet.add(Long.valueOf(((dt7) obj).a));
-            }
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                tLMethod_messages_sendBotRequestedPeer.requested_peers.add(pq7.v1(my0Var.Q).m1(((Long) it.next()).longValue()));
-            }
-            ConnectionsManager.getInstance(my0Var.Q).sendRequestTyped(tLMethod_messages_sendBotRequestedPeer, new oc((byte) 0), new zw0(my0Var, this.e, str, (byte) 1));
-        }
-        gq3Var.finishFragment();
-        return true;
+    public hx0(zfb zfbVar, cxc cxcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+        this.a = b;
+        this.c = cxcVar;
+        this.b = zArr;
+        this.d = zArr2;
+        this.e = obj;
     }
 
-    @Override
-    public final boolean v(gq3 gq3Var) {
-        return false;
+    public hx0(boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, h01[] h01VarArr, h01[] h01VarArr2) {
+        this.a = (byte) 1;
+        this.b = zArr;
+        this.c = inputtonconnectoauthsessionArr;
+        this.d = h01VarArr;
+        this.e = h01VarArr2;
     }
 }

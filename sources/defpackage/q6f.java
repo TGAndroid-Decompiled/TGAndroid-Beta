@@ -1,55 +1,17 @@
 package defpackage;
+public final class q6f implements k68 {
+    public static final q6f a = new Object();
 
-import java.util.Arrays;
-public final class q6f extends g8f {
-    public final boolean a;
-
-    public q6f(boolean z) {
-        this.a = z;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        int i;
-        g8f g8fVar = (g8f) obj;
-        int zza = g8fVar.zza();
-        int c = g8f.c((byte) -32);
-        if (c != zza) {
-            return c - g8fVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        q6f q6fVar = (q6f) g8fVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
-        } else {
-            i = 21;
-        }
-        if (true != q6fVar.a) {
-            i2 = 20;
-        }
-        return i - i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && q6f.class == obj.getClass() && this.a == ((q6f) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(g8f.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        return g8f.c((byte) -32);
+        throw new ClassCastException();
     }
 }

@@ -1,6 +1,10 @@
 package defpackage;
-public @interface fe9 {
-    ee9 intEncoding() default ee9.a;
 
-    int tag();
+import android.graphics.Canvas;
+public final class fe9 extends tfa {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        invalidate();
+    }
 }

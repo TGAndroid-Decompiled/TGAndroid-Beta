@@ -1,22 +1,35 @@
 package defpackage;
-public enum sfc extends rhc {
+public enum sfc extends hgc {
     public sfc() {
-        super("ScriptDataEscapedLessthanSign", 24);
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (on1Var.o()) {
-            bfcVar.e();
-            bfcVar.h.append(on1Var.i());
-            bfcVar.h("<" + on1Var.i());
-            bfcVar.a(rhc.U);
-        } else if (on1Var.m('/')) {
-            bfcVar.e();
-            bfcVar.a(rhc.S);
-        } else {
-            bfcVar.f('<');
-            bfcVar.c = rhc.O;
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        idc idcVar = rdcVar.m;
+        char d = mn1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                cec cecVar = hgc.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        idcVar.f.append(d);
+                        return;
+                    }
+                    rdcVar.l(this);
+                    rdcVar.j();
+                    rdcVar.c = cecVar;
+                    return;
+                }
+                rdcVar.m(this);
+                rdcVar.j();
+                rdcVar.c = cecVar;
+                return;
+            }
+            rdcVar.c = hgc.z0;
+            return;
         }
+        rdcVar.m(this);
+        idcVar.f.append((char) 65533);
     }
 }

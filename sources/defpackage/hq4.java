@@ -1,63 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class hq4 extends FrameLayout implements e8c {
-    public TextView a;
-    public TextView b;
-    public md9 c;
-    public boolean d;
-    public TLRPC.TL_dialogFilterSuggested e;
-
-    public TLRPC.TL_dialogFilterSuggested getSuggestedFilter() {
-        return this.e;
+import android.view.ViewPropertyAnimator;
+public final class hq4 extends rh3 {
+    @Override
+    public final void D(vo9 vo9Var) {
+        View view = vo9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(vo9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new d42(this, vo9Var, animate, view, (byte) 3)).start();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, l8c.h0);
-        }
+    public final long K(long j, long j2, long j3) {
+        return 0L;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setText(this.c.getText());
-        accessibilityNodeInfo.setClassName("android.widget.Button");
+    public final long L() {
+        return 0L;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(64.0f));
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        TextView textView = this.a;
-        md9 md9Var = this.c;
-        measureChildWithMargins(textView, i, md9Var.getMeasuredWidth(), i2, 0);
-        measureChildWithMargins(this.b, i, md9Var.getMeasuredWidth(), i2, 0);
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.c.setOnClickListener(onClickListener);
+    public final long h() {
+        return 220L;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.c.setProgressColor(l8c.v0(null, l8c.wi, false));
-            invalidate();
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
+    public final long j() {
+        return 220L;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void p(vo9 vo9Var) {
+        super.p(vo9Var);
+        View view = vo9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

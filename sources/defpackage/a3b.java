@@ -1,113 +1,129 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.LocusId;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import java.util.Arrays;
-public final class a3b {
-    public final b3b a;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class a3b implements h50 {
+    public long b;
+    public long c;
+    public d50 d;
+    public d50 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public ByteBuffer h;
+    public long i;
+    public long j;
+    public boolean k;
 
-    public a3b(Context context, ShortcutInfo shortcutInfo) {
-        wn8[] wn8VarArr;
-        String string;
-        ?? obj = new Object();
-        this.a = obj;
-        obj.a = context;
-        obj.b = shortcutInfo.getId();
-        shortcutInfo.getPackage();
-        Intent[] intents = shortcutInfo.getIntents();
-        obj.c = (Intent[]) Arrays.copyOf(intents, intents.length);
-        obj.d = shortcutInfo.getActivity();
-        obj.e = shortcutInfo.getShortLabel();
-        obj.f = shortcutInfo.getLongLabel();
-        obj.g = shortcutInfo.getDisabledMessage();
-        if (Build.VERSION.SDK_INT >= 28) {
-            shortcutInfo.getDisabledReason();
-        } else {
-            shortcutInfo.isEnabled();
+    @Override
+    public final boolean c() {
+        if (this.k && this.i >= this.j && !this.h.hasRemaining()) {
+            return true;
         }
-        obj.j = shortcutInfo.getCategories();
-        PersistableBundle extras = shortcutInfo.getExtras();
-        jr6 jr6Var = null;
-        if (extras != null && extras.containsKey("extraPersonCount")) {
-            int i = extras.getInt("extraPersonCount");
-            wn8VarArr = new wn8[i];
-            int i2 = 0;
-            while (i2 < i) {
-                StringBuilder sb = new StringBuilder("extraPerson_");
-                int i3 = i2 + 1;
-                sb.append(i3);
-                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
-                String string2 = persistableBundle.getString("name");
-                String string3 = persistableBundle.getString("uri");
-                String string4 = persistableBundle.getString("key");
-                boolean z = persistableBundle.getBoolean("isBot");
-                boolean z2 = persistableBundle.getBoolean("isImportant");
-                ?? obj2 = new Object();
-                obj2.a = string2;
-                obj2.b = null;
-                obj2.c = string3;
-                obj2.d = string4;
-                obj2.e = z;
-                obj2.f = z2;
-                wn8VarArr[i2] = obj2;
-                i2 = i3;
-            }
-        } else {
-            wn8VarArr = 0;
-        }
-        obj.i = wn8VarArr;
-        shortcutInfo.getUserHandle();
-        shortcutInfo.getLastChangedTimestamp();
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 30) {
-            shortcutInfo.isCached();
-        }
-        shortcutInfo.isDynamic();
-        shortcutInfo.isPinned();
-        shortcutInfo.isDeclaredInManifest();
-        shortcutInfo.isImmutable();
-        shortcutInfo.isEnabled();
-        shortcutInfo.hasKeyFieldsOnly();
-        b3b b3bVar = this.a;
-        if (i4 >= 29) {
-            if (shortcutInfo.getLocusId() != null) {
-                LocusId locusId = shortcutInfo.getLocusId();
-                elf.a(locusId, "locusId cannot be null");
-                String id = locusId.getId();
-                if (!TextUtils.isEmpty(id)) {
-                    jr6Var = new jr6(id);
-                } else {
-                    wo6.j("id cannot be empty");
-                    throw null;
-                }
-            }
-        } else {
-            PersistableBundle extras2 = shortcutInfo.getExtras();
-            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
-                jr6Var = new jr6(string);
-            }
-        }
-        b3bVar.k = jr6Var;
-        this.a.m = shortcutInfo.getRank();
-        this.a.n = shortcutInfo.getExtras();
+        return false;
     }
 
-    public final b3b a() {
-        b3b b3bVar = this.a;
-        if (!TextUtils.isEmpty(b3bVar.e)) {
-            Intent[] intentArr = b3bVar.c;
-            if (intentArr != null && intentArr.length != 0) {
-                return b3bVar;
+    @Override
+    public final ByteBuffer d() {
+        boolean z;
+        if (this.k && !this.h.hasRemaining()) {
+            long j = this.i;
+            long j2 = this.j;
+            if (j < j2) {
+                long j3 = (j2 - j) * this.d.d;
+                if (j3 >= 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                tjf.q(z);
+                if (this.g.capacity() == 0) {
+                    this.g = ByteBuffer.allocateDirect(this.d.d << 12).order(ByteOrder.nativeOrder());
+                }
+                this.g.clear();
+                if (j3 < this.g.capacity()) {
+                    this.g.limit((int) j3);
+                }
+                this.i += this.g.remaining() / this.d.d;
+                return this.g;
             }
-            wo6.j("Shortcut must have an intent");
-            return null;
         }
-        wo6.j("Shortcut must have a non-empty label");
-        return null;
+        ByteBuffer byteBuffer = this.h;
+        this.h = h50.a;
+        return byteBuffer;
+    }
+
+    @Override
+    public final void e(f50 f50Var) {
+        d50 d50Var = this.e;
+        this.d = d50Var;
+        long j = this.c;
+        this.b = j;
+        this.j = swc.s(d50Var.a, j);
+        this.i = 0L;
+        ByteBuffer byteBuffer = h50.a;
+        this.g = byteBuffer;
+        this.f = byteBuffer;
+        this.h = byteBuffer;
+        boolean z = false;
+        this.k = false;
+        tjf.q((!isActive() || f50Var.a == 0) ? true : true);
+    }
+
+    @Override
+    public final void f(ByteBuffer byteBuffer) {
+        if (!byteBuffer.hasRemaining()) {
+            return;
+        }
+        this.i += byteBuffer.remaining() / this.d.d;
+        int remaining = byteBuffer.remaining();
+        if (this.f.capacity() < remaining) {
+            this.f = ByteBuffer.allocateDirect(remaining).order(ByteOrder.nativeOrder());
+        } else {
+            this.f.clear();
+        }
+        this.f.put(byteBuffer).flip();
+        this.h = this.f;
+    }
+
+    @Override
+    public final d50 g(d50 d50Var) {
+        if (swc.P(d50Var.c)) {
+            this.e = d50Var;
+            return d50Var;
+        }
+        throw new g50(d50Var);
+    }
+
+    @Override
+    public final void h() {
+        this.k = true;
+    }
+
+    @Override
+    public final boolean isActive() {
+        if (!this.d.equals(d50.e) && this.b != -9223372036854775807L) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void reset() {
+        d50 d50Var = d50.e;
+        this.e = d50Var;
+        this.d = d50Var;
+        this.j = 0L;
+        this.b = -9223372036854775807L;
+        this.c = -9223372036854775807L;
+        this.i = 0L;
+        ByteBuffer byteBuffer = h50.a;
+        this.g = byteBuffer;
+        this.f = byteBuffer;
+        this.k = false;
+    }
+
+    @Override
+    public final long i(long j) {
+        return j;
     }
 }

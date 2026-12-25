@@ -1,23 +1,34 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class uq3 implements Runnable {
     public final byte a;
-    public final yq3 b;
+    public final vq3 b;
 
-    public uq3(yq3 yq3Var, byte b) {
+    public uq3(vq3 vq3Var, byte b) {
         this.a = b;
-        this.b = yq3Var;
+        this.b = vq3Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        yq3 yq3Var = this.b;
+        vq3 vq3Var = this.b;
         switch (b) {
             case 0:
-                yq3Var.X(false);
+                vq3Var.c = false;
+                vq3Var.b.run();
+                ArrayList arrayList = vq3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - vq3Var.f > 3600000) {
+                    arrayList.clear();
+                    vq3Var.e = false;
+                    vq3Var.g = null;
+                    vq3Var.a();
+                    return;
+                }
                 return;
             default:
-                yq3Var.O(true);
+                vq3Var.i = false;
                 return;
         }
     }

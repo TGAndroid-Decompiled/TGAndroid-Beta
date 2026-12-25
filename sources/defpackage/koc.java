@@ -1,109 +1,68 @@
 package defpackage;
 
-import android.net.Uri;
-import android.util.Log;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URI;
-import org.json.JSONArray;
-import org.json.JSONTokener;
-public final class koc extends Thread {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final dyc d;
+import org.telegram.tgnet.TLRPC;
+public final class koc implements vwc {
+    public final byte a;
+    public final yoc b;
+    public final zwc c;
+    public final boolean d;
+    public final int e;
+    public final String f;
+    public final long g;
 
-    public koc(String str, String str2, String str3, dyc dycVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = dycVar;
+    public koc(yoc yocVar, zwc zwcVar, boolean z, int i, String str, long j, byte b) {
+        this.a = b;
+        this.b = yocVar;
+        this.c = zwcVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
     @Override
-    public final void run() {
-        HttpURLConnection httpURLConnection;
-        Integer num;
-        String str;
-        dyc dycVar = this.d;
-        String str2 = this.c;
-        boolean z = false;
-        String str3 = null;
-        try {
-            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
-        } catch (Exception e) {
-            e = e;
-            httpURLConnection = null;
-        }
-        try {
-            httpURLConnection.setRequestMethod("GET");
-            httpURLConnection.setRequestProperty("User-Agent", voc.Q1[(int) Math.round(Math.random() * 5.0d)]);
-            httpURLConnection.setRequestProperty("Content-Type", "application/json");
-            StringBuilder sb = new StringBuilder();
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), rn1.a));
-            while (true) {
-                int read = bufferedReader.read();
-                if (read == -1) {
-                    break;
-                }
-                sb.append((char) read);
-            }
-            bufferedReader.close();
-            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
-            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
-            try {
-                str = jSONArray.getString(2);
-            } catch (Exception unused) {
-                str = null;
-            }
-            if (str != null && str.contains("-")) {
-                str.substring(0, str.indexOf("-"));
-            }
-            String str4 = "";
-            for (int i = 0; i < jSONArray2.length(); i++) {
-                String string = jSONArray2.getJSONArray(i).getString(0);
-                if (string != null && !string.equals("null")) {
-                    str4 = str4 + string;
-                }
-            }
-            if (str2.length() > 0 && str2.charAt(0) == '\n') {
-                str4 = "\n" + str4;
-            }
-            cn.g3(new joc(dycVar, str4, (byte) 0));
-        } catch (Exception e2) {
-            e = e2;
-            try {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append("failed to translate a text ");
-                if (httpURLConnection != null) {
-                    num = Integer.valueOf(httpURLConnection.getResponseCode());
-                } else {
-                    num = null;
-                }
-                sb2.append(num);
-                sb2.append(" ");
-                if (httpURLConnection != null) {
-                    str3 = httpURLConnection.getResponseMessage();
-                }
-                sb2.append(str3);
-                Log.e("translate", sb2.toString());
-            } catch (IOException e3) {
-                e3.printStackTrace();
-            }
-            e.printStackTrace();
-            if (httpURLConnection != null) {
-                try {
-                    if (httpURLConnection.getResponseCode() == 429) {
-                        z = true;
-                    }
-                } catch (Exception unused2) {
-                    cn.g3(new be5(dycVar, (byte) 7));
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 2131743395;
+        long j = this.g;
+        String str = this.f;
+        int i2 = this.e;
+        boolean z = this.d;
+        zwc zwcVar = this.c;
+        yoc yocVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    zwcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
                     return;
                 }
-            }
-            cn.g3(new ad8((byte) 20, dycVar, z));
+                yocVar.L(j, false);
+                v28 e = v28.e();
+                if (bool.booleanValue()) {
+                    i = 2131743396;
+                }
+                e.k(302, 1, uo6.M0(i, null));
+                return;
+            default:
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    zwcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
+                    return;
+                }
+                yocVar.L(j, false);
+                v28 e2 = v28.e();
+                if (bool2.booleanValue()) {
+                    i = 2131743396;
+                }
+                e2.k(302, 1, uo6.M0(i, null));
+                return;
         }
     }
 }

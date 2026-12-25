@@ -1,8 +1,12 @@
 package defpackage;
 
-import android.view.View;
+import android.widget.AbsListView;
 public abstract class my3 {
-    public static void a(View view, float f, float f2) {
-        view.drawableHotspotChanged(f, f2);
+    public static boolean a(AbsListView absListView) {
+        return absListView.isSelectedChildViewEnabled();
+    }
+
+    public static void b(AbsListView absListView, boolean z) {
+        absListView.setSelectedChildViewEnabled(z);
     }
 }

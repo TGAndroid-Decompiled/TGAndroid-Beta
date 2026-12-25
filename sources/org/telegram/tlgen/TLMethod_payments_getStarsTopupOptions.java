@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_stars;
 public class TLMethod_payments_getStarsTopupOptions extends TLMethod<Vector<TL_stars.TL_starsTopupOption>> {
     @Override
     public Vector<TL_stars.TL_starsTopupOption> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 13));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 13));
     }
 
     @Override

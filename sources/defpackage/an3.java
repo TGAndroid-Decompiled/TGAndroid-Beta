@@ -1,55 +1,32 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class an3 extends oa {
-    public final boolean d;
-    public final vo3 e;
+import android.animation.ValueAnimator;
+public final class an3 implements Runnable {
+    public final byte a;
+    public final bn3 b;
 
-    public an3(vo3 vo3Var, boolean z) {
-        this.e = vo3Var;
-        this.d = z;
+    public an3(bn3 bn3Var, byte b) {
+        this.a = b;
+        this.b = bn3Var;
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList;
-        boolean z = this.d;
-        vo3 vo3Var = this.e;
-        if (z) {
-            arrayList = vo3Var.H;
-        } else {
-            arrayList = vo3Var.y;
+    public final void run() {
+        byte b = this.a;
+        bn3 bn3Var = this.b;
+        switch (b) {
+            case 0:
+                to3 to3Var = bn3Var.f0;
+                ValueAnimator valueAnimator = to3Var.n0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                }
+                to3Var.o0 = null;
+                return;
+            default:
+                bn3Var.x = false;
+                bn3Var.invalidate();
+                return;
         }
-        return arrayList.size();
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        dn3 dn3Var = (dn3) vp9Var.a;
-        dn3Var.b = i;
-        boolean z = this.d;
-        vo3 vo3Var = this.e;
-        if (z) {
-            dn3Var.setDialogId(((bn3) vo3Var.H.get(i)).c);
-        } else {
-            dn3Var.setDialogId(((bn3) vo3Var.y.get(i)).c);
-        }
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        dn3 dn3Var = new dn3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        dn3Var.R = z;
-        if (z) {
-            dn3Var.d(1.0f, 1.0f, 0.0f, false);
-        }
-        return new vp9(dn3Var);
     }
 }

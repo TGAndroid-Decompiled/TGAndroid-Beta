@@ -1,5 +1,5 @@
 package defpackage;
-public final class gy implements oy2 {
+public final class gy implements my2 {
     public final byte a;
     public final Object b;
 

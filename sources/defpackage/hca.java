@@ -1,225 +1,154 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class hca extends View {
-    public boolean H;
-    public gca I;
-    public hvb J;
-    public Object K;
-    public fec L;
-    public String M;
-    public final int[] N;
-    public final int[] O;
-    public boolean P;
-    public final int a;
-    public final bub b;
-    public dub c;
-    public final io d;
-    public final RectF e;
-    public final RectF f;
-    public final ImageReceiver h;
-    public boolean n;
-    public z4c r;
-    public z4c s;
-    private final Path w;
-    public final Paint x;
-    public final v71 y;
+import android.content.Context;
+import android.view.ViewConfiguration;
+import android.view.animation.AnimationUtils;
+import android.view.animation.DecelerateInterpolator;
+public final class hca {
+    public static final float v = 0.6f;
+    public static final float[] w = new float[101];
+    public static final float x;
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public long l;
+    public int m;
+    public float n;
+    public float o;
+    public float p;
+    public final DecelerateInterpolator r;
+    public float t;
+    public final float u;
+    public boolean q = true;
+    public final boolean s = true;
 
-    public hca(Activity activity, int i, bub bubVar) {
-        super(activity);
-        this.d = new io(this, 0L, 320L, m93.h);
-        this.e = new RectF();
-        this.f = new RectF();
-        this.h = new ImageReceiver(this);
-        this.w = new Path();
-        this.x = new Paint(1);
-        this.y = new v71(this);
-        this.N = new int[2];
-        this.O = new int[2];
-        this.a = i;
-        this.b = bubVar;
+    static {
+        float f;
+        float f2;
+        float f3 = 0.0f;
+        for (int i = 0; i <= 100; i++) {
+            float f4 = i / 100.0f;
+            float f5 = 1.0f;
+            while (true) {
+                float x2 = bs1.x(f5, f3, 2.0f, f3);
+                float f6 = 1.0f - x2;
+                f = 3.0f * x2 * f6;
+                f2 = x2 * x2 * x2;
+                float A = bxb.A(x2, v, f6 * 0.4f, f) + f2;
+                if (Math.abs(A - f4) < 1.0E-5d) {
+                    break;
+                } else if (A > f4) {
+                    f5 = x2;
+                } else {
+                    f3 = x2;
+                }
+            }
+            w[i] = f + f2;
+        }
+        w[100] = 1.0f;
+        x = 1.0f;
+        x = 1.0f / e(1.0f);
+    }
+
+    public hca(Context context, DecelerateInterpolator decelerateInterpolator) {
+        this.r = decelerateInterpolator;
+        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
+    }
+
+    public static float e(float f) {
+        float z;
+        float f2 = f * 8.0f;
+        if (f2 < 1.0f) {
+            z = f2 - (1.0f - ((float) Math.exp(-f2)));
+        } else {
+            z = pl4.z(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
+        }
+        return z * x;
     }
 
     public final void a() {
-        gca gcaVar = this.I;
-        if (gcaVar == null) {
-            return;
-        }
-        this.r = new z4c(gcaVar.b(), 16.0f, cn.o());
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.I.a());
-        if (spannableStringBuilder.toString().contains(">")) {
-            spannableStringBuilder.clear();
-            spannableStringBuilder.append((CharSequence) cn.H2(this.I.a(), false));
-        } else {
-            spannableStringBuilder.append((CharSequence) " ");
-            spannableStringBuilder.append((CharSequence) ">");
-            pr2 pr2Var = new pr2(2131232728, 0);
-            pr2Var.L = 1.25f;
-            pr2Var.M = 1.25f;
-            spannableStringBuilder.setSpan(pr2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-        }
-        this.s = new z4c(spannableStringBuilder, 14.0f, null);
-        this.I.d(this.h);
-        this.n = true;
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        Object obj;
-        int[] iArr;
-        int[] iArr2;
-        float e = this.d.e(this.H);
-        z4c z4cVar = this.r;
-        if (z4cVar != null && this.s != null && e > 0.0f) {
-            z4cVar.p = getWidth() * 0.7f;
-            this.s.p = getWidth() * 0.7f;
-            float M = cn.M(5.0f);
-            float M2 = cn.M(10.0f);
-            float M3 = cn.M(32.0f);
-            float M4 = cn.M(2.0f);
-            float M5 = cn.M(11.0f);
-            float min = Math.min(cn.M(200.0f), getWidth() * 0.8f);
-            if (this.n) {
-                f = M5 + M3 + M5;
-            } else {
-                f = 0.0f;
-            }
-            float max = Math.max(min, Math.max(this.r.c, this.s.c) + f + M + cn.M(15.0f) + M);
-            if (this.n) {
-                f2 = M3;
-            } else {
-                f2 = 0.0f;
-            }
-            float max2 = Math.max(f2, this.s.h() + this.r.h() + M4) + M2 + M2;
-            float V1 = cn.V1(0.6f, 1.0f, e) * this.y.a(0.05f);
-            float M6 = (1.0f - e) * cn.M(15.0f);
-            RectF rectF = this.e;
-            rectF.set((getWidth() - max) / 2.0f, (getHeight() - max2) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + max2) / 2.0f);
-            RectF rectF2 = this.f;
-            rectF2.set(rectF);
-            cn.i3(rectF2, V1, rectF2.centerX(), rectF2.centerY());
-            rectF2.offset(0.0f, M6);
-            int i = Build.VERSION.SDK_INT;
-            Paint paint = this.x;
-            if (i >= 29 && (obj = this.K) != null && this.J != null) {
-                RenderNode f6 = po0.f(obj);
-                this.w.rewind();
-                f4 = 2.0f;
-                f3 = M;
-                this.w.addRoundRect(rectF2, cn.M(12.0f), cn.M(12.0f), Path.Direction.CW);
-                getLocationOnScreen(this.N);
-                this.J.getLocationOnScreen(this.O);
-                canvas.saveLayerAlpha(rectF2, (int) (255.0f * e), 31);
-                canvas.clipPath(this.w);
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                float max3 = Math.max(this.J.getWidth() / f6.getWidth(), this.J.getHeight() / f6.getHeight());
-                canvas.scale(max3, max3);
-                canvas.drawRenderNode(f6);
-                canvas.restore();
-                paint.setColor(l8c.q1(e, 1879048192));
-                canvas.drawRoundRect(rectF2, cn.M(12.0f), cn.M(12.0f), paint);
-            } else {
-                f3 = M;
-                f4 = 2.0f;
-                paint.setColor(l8c.q1(e, -587202560));
-                canvas.drawRoundRect(rectF2, cn.M(12.0f), cn.M(12.0f), paint);
-            }
-            canvas.save();
-            float f7 = 0.0f;
-            canvas.translate(0.0f, M6);
-            canvas.scale(V1, V1, rectF.centerX(), rectF.centerY());
-            if (this.n) {
-                float f8 = M3 / f4;
-                ImageReceiver imageReceiver = this.h;
-                imageReceiver.p0((int) f8);
-                imageReceiver.h0(rectF.left + f3 + M5, rectF.centerY() - f8, M3, M3);
-                imageReceiver.setAlpha(e);
-                imageReceiver.g(canvas);
-            }
-            float centerY = rectF.centerY() - ((this.s.h() + (this.r.h() + M4)) / f4);
-            z4c z4cVar2 = this.r;
-            float f9 = rectF.left;
-            if (this.n) {
-                f5 = M5 + M3 + M5;
-            } else {
-                f5 = 0.0f;
-            }
-            z4cVar2.c(f9 + f5 + f3, (z4cVar2.h() / f4) + centerY, e, -1, canvas);
-            z4c z4cVar3 = this.s;
-            float f10 = rectF.left;
-            if (this.n) {
-                f7 = M3 + M5 + M5;
-            }
-            z4cVar3.c(f10 + f7 + f3, (this.s.h() / f4) + this.r.h() + centerY + M4, e, l8c.s(-16777216, -1610612737), canvas);
-            canvas.restore();
+    public final boolean b() {
+        float interpolation;
+        if (this.q) {
+            return false;
         }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        dub dubVar;
-        boolean z = this.H;
-        v71 v71Var = this.y;
-        if (z && this.I != null) {
-            int action = motionEvent.getAction();
-            RectF rectF = this.e;
-            if (action == 0) {
-                if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.P = true;
-                    v71Var.c(true);
+        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
+        int i = this.m;
+        if (currentAnimationTimeMillis < i) {
+            boolean z = this.a;
+            if (z) {
+                if (z) {
+                    float f = currentAnimationTimeMillis / i;
+                    int i2 = (int) (f * 100.0f);
+                    float f2 = i2 / 100.0f;
+                    int i3 = i2 + 1;
+                    float[] fArr = w;
+                    float f3 = fArr[i2];
+                    float z2 = pl4.z(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
+                    int i4 = this.b;
+                    int round = Math.round((this.d - i4) * z2) + i4;
+                    this.j = round;
+                    int min = Math.min(round, this.g);
+                    this.j = min;
+                    this.j = Math.max(min, this.f);
+                    int i5 = this.c;
+                    int round2 = Math.round(z2 * (this.e - i5)) + i5;
+                    this.k = round2;
+                    int min2 = Math.min(round2, this.i);
+                    this.k = min2;
+                    int max = Math.max(min2, this.h);
+                    this.k = max;
+                    if (this.j == this.d && max == this.e) {
+                        this.q = true;
+                    }
                 }
-            } else if (motionEvent.getAction() == 2) {
-                if (v71Var.i && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    v71Var.c(false);
-                }
-            } else if (motionEvent.getAction() == 1) {
-                if (v71Var.i && (dubVar = this.c) != null && this.I != null) {
-                    dubVar.a(new dca(this, (byte) 1));
-                }
-                v71Var.c(false);
-                this.P = false;
-            } else if (motionEvent.getAction() == 3) {
-                v71Var.c(false);
-                this.P = false;
+                return true;
             }
-            if (!this.P && !v71Var.i) {
-                return false;
+            float f4 = currentAnimationTimeMillis * this.n;
+            DecelerateInterpolator decelerateInterpolator = this.r;
+            if (decelerateInterpolator == null) {
+                interpolation = e(f4);
+            } else {
+                interpolation = decelerateInterpolator.getInterpolation(f4);
             }
+            this.j = Math.round(this.o * interpolation) + this.b;
+            this.k = Math.round(interpolation * this.p) + this.c;
             return true;
         }
-        this.P = false;
-        v71Var.c(false);
-        return false;
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
+        return true;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.h.H();
+    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hca.c(int, int, int, int, int, int, int, int):void");
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.h.J();
-    }
-
-    public void setLink(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hca.setLink(java.lang.String):void");
+    public final void d(int i, int i2) {
+        this.a = false;
+        this.q = false;
+        this.m = i2;
+        this.l = AnimationUtils.currentAnimationTimeMillis();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+        this.o = 0.0f;
+        this.p = i;
+        this.n = 1.0f / this.m;
     }
 }

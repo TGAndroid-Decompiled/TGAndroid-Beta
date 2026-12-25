@@ -1,284 +1,78 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.ui.Components.CheckBox;
-public abstract class cjd extends FrameLayout implements e8c {
-    public int a;
-    public boolean b;
-    public final bjd[] c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Drawable w;
+import java.math.BigInteger;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Arrays;
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+public abstract class cjd {
+    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
+    public static final BigInteger b = BigInteger.valueOf(2);
+    public static h01 c;
+    public static pq2 d;
 
-    public cjd(Context context, int i) {
-        super(context);
-        this.b = true;
-        this.d = (byte) 3;
-        this.c = new bjd[i];
-        final int i2 = 0;
-        while (true) {
-            bjd[] bjdVarArr = this.c;
-            if (i2 < bjdVarArr.length) {
-                final bjd bjdVar = new bjd(this, context);
-                bjdVarArr[i2] = bjdVar;
-                bjdVar.setClipToOutline(true);
-                addView(bjdVar);
-                bjdVar.setOnClickListener(new wf(this, bjdVar, i2, (byte) 22));
-                bjdVar.setOnLongClickListener(new View.OnLongClickListener() {
-                    @Override
-                    public final boolean onLongClick(View view) {
-                        int i3 = i2;
-                        return cjd.this.b(bjdVar.h, i3);
-                    }
-                });
-                i2++;
-            } else {
-                Paint paint = new Paint();
-                this.n = paint;
-                paint.setColor(855638016);
-                this.r = new Paint(1);
-                this.w = y50.e(context, 2131230884);
-                Paint paint2 = new Paint();
-                this.s = paint2;
-                paint2.setColor(l8c.v0(null, l8c.ui, false));
-                return;
-            }
-        }
+    public static byte[] a(pq2 pq2Var, String str, int i, boolean z) {
+        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
+        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.putInt(bytes.length);
+        allocate.put(bytes);
+        allocate.putInt(i);
+        allocate.put(z ? (byte) 1 : (byte) 0);
+        byte[] array = allocate.array();
+        byte[] bArr = new byte[12];
+        new SecureRandom().nextBytes(bArr);
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(1, new SecretKeySpec((byte[]) pq2Var.f, "AES"), new GCMParameterSpec(128, bArr));
+        byte[] doFinal = cipher.doFinal(array);
+        byte[] bArr2 = new byte[doFinal.length + 28];
+        System.arraycopy((byte[]) pq2Var.b, 0, bArr2, 0, 16);
+        System.arraycopy(bArr, 0, bArr2, 16, 12);
+        System.arraycopy(doFinal, 0, bArr2, 28, doFinal.length);
+        return bArr2;
     }
 
-    public abstract void a(int i, Object obj);
-
-    public boolean b(Object obj, int i) {
-        return false;
+    public static byte[] b(BigInteger bigInteger) {
+        byte[] byteArray = bigInteger.toByteArray();
+        if (byteArray.length == 256) {
+            return byteArray;
+        }
+        if (byteArray.length == 257 && byteArray[0] == 0) {
+            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
+        }
+        if (byteArray.length < 256) {
+            byte[] bArr = new byte[256];
+            System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
+            return bArr;
+        }
+        pod.g(byteArray.length, "unexpected DH value size ");
+        return null;
     }
 
-    public final void c(int i, boolean z, boolean z2) {
-        float f;
-        float f2;
-        bjd bjdVar = this.c[i];
-        ge0 ge0Var = bjdVar.a;
-        CheckBox checkBox = bjdVar.c;
-        if (checkBox.getVisibility() != 0) {
-            checkBox.setVisibility(0);
+    public static String c(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        int length = bArr.length;
+        for (int i = 0; i < length; i++) {
+            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
         }
-        checkBox.b(z, z2);
-        AnimatorSet animatorSet = bjdVar.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            bjdVar.f = null;
-        }
-        float f3 = 1.0f;
-        if (z2) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            bjdVar.f = animatorSet2;
-            if (z) {
-                f2 = 0.8875f;
-            } else {
-                f2 = 1.0f;
-            }
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ge0Var, "scaleX", f2);
-            if (z) {
-                f3 = 0.8875f;
-            }
-            animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(ge0Var, "scaleY", f3));
-            bjdVar.f.setDuration(200L);
-            bjdVar.f.addListener(new kua((byte) 14, bjdVar, z));
-            bjdVar.f.start();
-        } else {
-            if (z) {
-                f = 0.8875f;
-            } else {
-                f = 1.0f;
-            }
-            ge0Var.setScaleX(f);
-            if (z) {
-                f3 = 0.8875f;
-            }
-            ge0Var.setScaleY(f3);
-        }
-        bjdVar.invalidate();
+        return sb.toString();
     }
 
-    public final void d(int i, boolean z, boolean z2) {
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        int i2;
-        this.d = i;
-        this.e = z;
-        this.f = z2;
-        int i3 = 0;
-        while (true) {
-            bjd[] bjdVarArr = this.c;
-            if (i3 < bjdVarArr.length) {
-                c5d c5dVar = null;
-                if ((!z && !z2) || (i3 != 0 && i3 != i - 1)) {
-                    bjdVarArr[i3].setOutlineProvider(null);
-                    z5 = z;
-                    z6 = z2;
-                } else {
-                    bjd bjdVar = bjdVarArr[i3];
-                    int M = cn.M(16.0f);
-                    if (i3 == 0) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    if (i3 == i - 1) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    tk tkVar = d5d.a;
-                    if ((!z3 && !z4) || (!z && !z2)) {
-                        z5 = z;
-                        z6 = z2;
-                    } else {
-                        z5 = z;
-                        z6 = z2;
-                        c5dVar = new c5d(M, z3, z5, z4, z6);
-                    }
-                    bjdVar.setOutlineProvider(c5dVar);
-                }
-                bjd bjdVar2 = bjdVarArr[i3];
-                if (i3 < i) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                bjdVar2.setVisibility(i2);
-                bjdVarArr[i3].clearAnimation();
-                i3++;
-                z = z5;
-                z2 = z6;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final void e(Object obj, int i, int i2, Object obj2) {
-        this.h = i;
-        bjd[] bjdVarArr = this.c;
-        if (obj == null) {
-            bjdVarArr[i2].setVisibility(8);
-            bjdVarArr[i2].clearAnimation();
-            return;
-        }
-        bjdVarArr[i2].setVisibility(0);
-        bjdVarArr[i2].a(obj, obj2);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        for (int i = 0; i < this.d; i++) {
-            this.c[i].invalidate();
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        if (this.d == 1) {
-            super.onLayout(z, i, i2, i3, i4);
-            return;
-        }
-        int M = cn.M(12.0f);
-        if (this.e) {
-            i5 = cn.M(12.0f);
-        } else {
-            i5 = 0;
-        }
-        for (int i6 = 0; i6 < this.d; i6++) {
-            bjd[] bjdVarArr = this.c;
-            int measuredWidth = bjdVarArr[i6].getMeasuredWidth();
-            bjd bjdVar = bjdVarArr[i6];
-            bjdVar.layout(M, i5, M + measuredWidth, bjdVar.getMeasuredHeight() + i5);
-            M = dg9.w(3.0f, measuredWidth, M);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int i3;
-        int i4;
-        float f = 3.0f;
-        int i5 = 0;
-        if (this.d == 1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.a, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(3.0f) + this.a, 1073741824));
-            setPadding(0, 0, 0, cn.M(3.0f));
-            return;
-        }
-        int size = View.MeasureSpec.getSize(i);
-        int M2 = size - cn.M(ds1.i(this.d, 1, 3, 24));
-        int i6 = M2 / this.d;
-        boolean z = this.h;
-        if (z && !z && !z) {
-            M = i6;
-        } else {
-            M = cn.M(180.0f);
-        }
-        if (this.e) {
-            i3 = cn.M(12.0f);
-        } else {
-            i3 = 0;
-        }
-        int i7 = i3 + M;
-        if (this.f) {
-            f = 12.0f;
-        }
-        setMeasuredDimension(size, cn.M(f) + i7);
-        while (true) {
-            byte b = this.d;
-            if (i5 < b) {
-                bjd bjdVar = this.c[i5];
-                if (i5 == b - 1) {
-                    i4 = M2;
-                } else {
-                    i4 = i6;
-                }
-                bjdVar.measure(View.MeasureSpec.makeMeasureSpec(i4, 1073741824), View.MeasureSpec.makeMeasureSpec(M, 1073741824));
-                M2 -= i6;
-                i5++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public void setSize(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
-    }
-
-    @Override
-    public final void updateColors() {
+    public static byte[] d(byte[]... bArr) {
         try {
-            this.s.setColor(l8c.v0(null, l8c.ui, false));
-            invalidate();
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            for (byte[] bArr2 : bArr) {
+                messageDigest.update(bArr2);
+            }
+            return messageDigest.digest();
         } catch (Exception e) {
-            tk4.g(e, true);
+            qac.k(e);
+            return null;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

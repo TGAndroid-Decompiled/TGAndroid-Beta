@@ -1,28 +1,74 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class sb1 implements DialogInterface.OnCancelListener {
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class sb1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final mc1 b;
-    public final int c;
+    public final AtomicBoolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
 
-    public sb1(mc1 mc1Var, int i, byte b) {
+    public sb1(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = mc1Var;
-        this.c = i;
+        this.c = view;
+        this.b = atomicBoolean;
+        this.d = obj;
+        this.e = obj2;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        int i2;
         byte b = this.a;
-        int i = this.c;
-        mc1 mc1Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        AtomicBoolean atomicBoolean = this.b;
+        View view = this.c;
         switch (b) {
             case 0:
-                mc1Var.getConnectionsManager().cancelRequest(i, true);
+                FrameLayout frameLayout = (FrameLayout) view;
+                tj6 tj6Var = (tj6) obj2;
+                String str = (String) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+                frameLayout.setScaleX(abs);
+                frameLayout.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    tj6Var.setText(str);
+                    return;
+                }
                 return;
             default:
-                mc1Var.getConnectionsManager().cancelRequest(i, true);
+                ImageView imageView = (ImageView) view;
+                boolean[] zArr = (boolean[]) obj2;
+                z6c z6cVar = (z6c) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+                imageView.setScaleX(abs2);
+                imageView.setScaleY(abs2);
+                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    if (zArr[0]) {
+                        i = d7c.xi;
+                    } else {
+                        i = d7c.t6;
+                    }
+                    f8c.s(imageView, i, z6cVar, PorterDuff.Mode.SRC_IN);
+                    if (zArr[0]) {
+                        i2 = 2131232852;
+                    } else {
+                        i2 = 2131232853;
+                    }
+                    imageView.setImageResource(i2);
+                    return;
+                }
                 return;
         }
     }

@@ -1,13 +1,13 @@
 package defpackage;
-public final class q31 extends v31 {
+public final class q31 extends t31 {
     @Override
     public final float a() {
-        return 0.3f;
+        return 0.7f;
     }
 
     @Override
     public final int b() {
-        return -10742;
+        return -13318311;
     }
 
     @Override
@@ -17,31 +17,40 @@ public final class q31 extends v31 {
 
     @Override
     public final int d() {
-        return 2131624149;
-    }
-
-    @Override
-    public final float e() {
-        return 0.45f;
+        return 2131624150;
     }
 
     @Override
     public final float f() {
-        return 0.4f;
+        return 0.2f;
     }
 
     @Override
     public final float g() {
-        return 1.5f;
+        return 1.45f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brushLight";
+            }
+            return "compositeWithMaskLight";
+        }
+        return "blitWithMaskLight";
     }
 
     @Override
     public final float j() {
-        return 0.04f;
+        return 0.07f;
     }
 
     @Override
     public final int k() {
-        return 2131232540;
+        return 2131232541;
     }
 }

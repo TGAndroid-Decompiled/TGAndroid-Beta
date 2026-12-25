@@ -1,15 +1,11 @@
 package defpackage;
-public final class jza extends zq {
-    public final hza c;
-    public final a2b d;
 
-    public jza(a2b a2bVar, hza hzaVar) {
-        this.d = a2bVar;
-        this.c = hzaVar;
-    }
-
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class jza extends ViewOutlineProvider {
     @Override
-    public final int i(int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jza.i(int):int");
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), cn.M(24.0f) + view.getHeight(), cn.M(24.0f));
     }
 }

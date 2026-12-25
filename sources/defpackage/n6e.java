@@ -1,47 +1,17 @@
 package defpackage;
+public final class n6e implements k68 {
+    public static final n6e a = new Object();
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class n6e {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
-
-    public static defpackage.pl2 a(java.lang.String r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n6e.a(java.lang.String):pl2");
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
     }
 
-    public static zq9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        z06 p = b16.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (fsf.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = fsf.a(xmlPullParser, concat3);
-                String a3 = fsf.a(xmlPullParser, concat4);
-                String a4 = fsf.a(xmlPullParser, concat5);
-                String a5 = fsf.a(xmlPullParser, concat6);
-                if (a2 != null && a3 != null) {
-                    long j2 = 0;
-                    if (a4 != null) {
-                        j = Long.parseLong(a4);
-                    } else {
-                        j = 0;
-                    }
-                    if (a5 != null) {
-                        j2 = Long.parseLong(a5);
-                    }
-                    p.c(new ev7(a2, a3, j, j2));
-                } else {
-                    return zq9.e;
-                }
-            }
-        } while (!fsf.b(xmlPullParser, concat2));
-        return p.g();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

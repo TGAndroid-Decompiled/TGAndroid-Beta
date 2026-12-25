@@ -1,25 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class p6b extends FrameLayout {
-    public final l6b a;
-    public final View b;
+import java.nio.ByteBuffer;
+public interface p6b {
+    void a(int i, ByteBuffer byteBuffer);
 
-    public p6b(Context context, h8c h8cVar) {
-        super(context);
-        View view = new View(context);
-        this.b = view;
-        addView(view, mgf.o(-1, -1));
-        n9c.h(l8c.b5, h8cVar, view);
-        l6b l6bVar = new l6b(context, h8cVar);
-        this.a = l6bVar;
-        addView(l6bVar, mgf.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        n9c.Z(this, getContext(), 2131231240, l8c.V6);
-    }
+    Object b();
 
-    public void setCallBack(k6b k6bVar) {
-        this.a.setCallback(k6bVar);
-    }
+    void c(int i, ByteBuffer byteBuffer);
+
+    void d(int i, int i2);
+
+    void e(int i, int i2);
+
+    int f(int i, int i2, int i3);
+
+    void flush();
+
+    void g();
+
+    Object h();
+
+    void i(int i);
+
+    boolean j();
+
+    void k(long j, int i, long j2);
+
+    Object l();
+
+    void m(int i, int i2, int i3, int i4, int i5);
+
+    void n(int i);
+
+    int o();
+
+    void p(int i);
+
+    int q(int i, int i2);
 }

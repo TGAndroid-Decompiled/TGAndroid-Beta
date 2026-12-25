@@ -1,8 +1,13 @@
 package defpackage;
-public final class ck5 {
-    public final yl5 a;
 
-    public ck5(yl5 yl5Var) {
-        this.a = yl5Var;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class ck5 extends FrameLayout {
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.95f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

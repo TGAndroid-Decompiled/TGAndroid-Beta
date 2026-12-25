@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class z50 implements pz3 {
+public final class z50 implements nz3 {
     public int a;
 
     @Override

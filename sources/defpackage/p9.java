@@ -38,7 +38,7 @@ public final class p9 implements Runnable {
                                 Application application = activity.getApplication();
                                 r9 r9Var = new r9(activity);
                                 application.registerActivityLifecycleCallbacks(r9Var);
-                                handler.post(new mee(r9Var, obj2, (byte) 1));
+                                handler.post(new dde(r9Var, obj2, (byte) 1));
                                 if (i != 26 && i != 27) {
                                     z = false;
                                 } else {
@@ -50,7 +50,7 @@ public final class p9 implements Runnable {
                                 } else {
                                     activity.recreate();
                                 }
-                                handler.post(new f25(application, r9Var, (byte) 2));
+                                handler.post(new d25(application, r9Var, (byte) 2));
                                 return;
                             }
                         } catch (Throwable unused) {
@@ -65,16 +65,16 @@ public final class p9 implements Runnable {
                 cn.O3(activity);
                 return;
             case 2:
-                m31.u(activity, "https://promote.telegram.org/guidelines");
+                k31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             case 3:
-                m31.u(activity, "https://promote.telegram.org/guidelines");
+                k31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             case 4:
-                m31.u(activity, "https://promote.telegram.org/guidelines");
+                k31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             default:
-                m31.u(activity, xo6.M0(2131744416, null));
+                k31.u(activity, uo6.M0(2131744419, null));
                 return;
         }
     }

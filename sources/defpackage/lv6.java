@@ -1,20 +1,20 @@
 package defpackage;
-public final class lv6 implements ia6 {
-    public static final lv6 a = new Object();
-    public static final u39 b = new u39("kotlin.Long", t39.e);
 
-    @Override
-    public final void b(u50 u50Var, Object obj) {
-        u50Var.e(((Number) obj).longValue());
-    }
+import java.util.Arrays;
+public abstract class lv6 {
+    public static final byte[] a;
 
-    @Override
-    public final Object c(u8g u8gVar) {
-        return Long.valueOf(u8gVar.g());
-    }
-
-    @Override
-    public final fra d() {
-        return b;
+    static {
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < 10; i++) {
+            bArr[i + 48] = (byte) i;
+        }
+        for (int i2 = 0; i2 < 26; i2++) {
+            byte b = (byte) (i2 + 10);
+            bArr[i2 + 65] = b;
+            bArr[i2 + 97] = b;
+        }
+        a = bArr;
     }
 }

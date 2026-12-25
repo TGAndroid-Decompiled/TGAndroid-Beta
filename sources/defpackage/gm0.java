@@ -23,12 +23,12 @@ public final class gm0 implements DialogInterface.OnClickListener {
                 }
                 return;
             default:
-                ((yq4) obj).G0.e(true);
+                ((wq4) obj).G0.e(true);
                 return;
         }
     }
 
-    public gm0(yq4 yq4Var) {
-        this.b = yq4Var;
+    public gm0(wq4 wq4Var) {
+        this.b = wq4Var;
     }
 }

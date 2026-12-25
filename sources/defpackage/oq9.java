@@ -1,36 +1,21 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class oq9 implements Runnable {
-    public final byte a;
-    public final pq9 b;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
+public final class oq9 {
+    public final HashMap a = new HashMap();
 
-    public oq9(pq9 pq9Var, byte b) {
-        this.a = b;
-        this.b = pq9Var;
+    public oq9(Set set) {
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            nq9 nq9Var = (nq9) it.next();
+            HashMap hashMap = this.a;
+            nq9Var.getClass();
+            hashMap.put(na3.class, nq9Var.a);
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        pq9 pq9Var = this.b;
-        switch (b) {
-            case 0:
-                SparseArray sparseArray = pq9Var.n;
-                int size = sparseArray.size();
-                for (int i = 0; i < size; i++) {
-                    ((sq9) sparseArray.valueAt(i)).getClass();
-                    sq9.a(null, null);
-                }
-                sparseArray.clear();
-                return;
-            default:
-                vq9 vq9Var = pq9Var.r;
-                if (vq9Var.H == pq9Var) {
-                    vq9Var.p();
-                    return;
-                }
-                return;
-        }
+    public oq9() {
     }
 }

@@ -1,14 +1,14 @@
 package defpackage;
-public final class aa0 implements y68 {
+public final class aa0 implements k68 {
     public static final aa0 a = new Object();
-    public static final jj4 b = new jj4("logSource", y50.o(y50.n(fe9.class, new yz(1))));
-    public static final jj4 c = new jj4("logEventDropped", y50.o(y50.n(fe9.class, new yz(2))));
+    public static final hj4 b = new hj4("logSource", y50.o(y50.n(fd9.class, new yz(1))));
+    public static final hj4 c = new hj4("logEventDropped", y50.o(y50.n(fd9.class, new yz(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        pr6 pr6Var = (pr6) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, pr6Var.a);
-        z68Var.a(c, pr6Var.b);
+        mr6 mr6Var = (mr6) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, mr6Var.a);
+        l68Var.a(c, mr6Var.b);
     }
 }

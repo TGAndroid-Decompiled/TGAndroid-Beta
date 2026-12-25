@@ -1,10 +1,10 @@
 package defpackage;
+public final class fn2 extends Exception {
+    public fn2(java.lang.String r1, java.lang.String r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn2.<init>(java.lang.String, java.lang.String):void");
+    }
 
-import j$.util.DesugarCollections;
-import java.lang.ref.ReferenceQueue;
-import java.util.HashSet;
-import java.util.Set;
-public final class fn2 {
-    public final ReferenceQueue a = new ReferenceQueue();
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
+    public fn2(String str) {
+        this("android.credentials.ClearCredentialStateException.TYPE_UNKNOWN", str);
+    }
 }

@@ -1,33 +1,17 @@
 package defpackage;
-public final class q6e extends i6e {
-    public final pf9 a;
+public final class q6e {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public q6e(pf9 pf9Var) {
-        this.a = pf9Var;
+    public q6e(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final Object a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof q6e) {
-            return this.a.equals(((q6e) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return yz6.m("Optional.of(", this.a.toString(), ")");
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(jz6.p(String.valueOf(obj), "=", String.valueOf(this.c), bxb.m("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

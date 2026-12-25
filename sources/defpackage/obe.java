@@ -1,17 +1,5 @@
 package defpackage;
-public final class obe implements y68 {
-    public static final obe a = new Object();
-
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class obe {
+    public static final int[] a = new int[0];
+    public static final byte[] b = new byte[0];
 }

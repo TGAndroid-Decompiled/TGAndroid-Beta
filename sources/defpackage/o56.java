@@ -1,23 +1,23 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class o56 extends lp9 {
-    public final di6 a;
-    public final a66 b;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.ActionBar.e;
+public final class o56 extends ni6 {
+    public final s56 Q;
 
-    public o56(a66 a66Var, di6 di6Var) {
-        this.b = a66Var;
-        this.a = di6Var;
+    public o56(s56 s56Var, Context context, e eVar, h01 h01Var, boolean z) {
+        super(context, eVar, h01Var, false, z);
+        this.Q = s56Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        a66 a66Var = this.b;
-        a66Var.E0();
-        if (a66Var.K1 && !a66Var.J1) {
-            if (a66Var.L1 - this.a.M0() < 10) {
-                a66Var.A0();
-            }
-        }
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        x56 x56Var = this.Q.c;
+        yz0 yz0Var = x56Var.c;
+        int i = x56.g2;
+        u51 Q = new b61(yz0Var, x56Var.K0).Q(2131624029, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

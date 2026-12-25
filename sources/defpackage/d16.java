@@ -1,62 +1,37 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class d16 implements Serializable {
-    public static final d16 c = new d16(0, new long[0]);
-    public final long[] a;
-    public final int b;
+import java.util.Collection;
+import java.util.Map;
+public final class d16 extends s06 {
+    public final y06 b;
 
-    public d16(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public d16(y06 y06Var) {
+        this.b = y06Var;
     }
 
-    public final long a(int i) {
-        alf.j(i, this.b);
-        return this.a[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof d16) {
-                d16 d16Var = (d16) obj;
-                int i = d16Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (a(i3) == d16Var.a(i3)) {
-                        }
-                    }
-                    return true;
-                }
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + ghf.b(this.a[i2]);
-        }
-        return i;
+    @Override
+    public final wtc iterator() {
+        y06 y06Var = this.b;
+        y06Var.getClass();
+        return new c16(y06Var);
     }
 
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override
+    public final int size() {
+        return this.b.f;
     }
 }

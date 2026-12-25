@@ -1,5 +1,5 @@
 package defpackage;
-public final class nb0 extends w43 {
+public final class nb0 extends u43 {
     public final long a;
     public final String b;
     public final pb0 c;
@@ -30,8 +30,8 @@ public final class nb0 extends w43 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof w43) {
-                nb0 nb0Var = (nb0) ((w43) obj);
+            if (obj instanceof u43) {
+                nb0 nb0Var = (nb0) ((u43) obj);
                 if (this.a == nb0Var.a && this.b.equals(nb0Var.b) && this.c.equals(nb0Var.c) && this.d.equals(nb0Var.d)) {
                     ac0 ac0Var = nb0Var.e;
                     ac0 ac0Var2 = this.e;

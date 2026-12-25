@@ -5,9 +5,9 @@ public final class jd0 {
     public final String c;
     public final String d;
     public final byte e;
-    public final ab7 f;
+    public final la7 f;
 
-    public jd0(String str, String str2, String str3, String str4, int i, ab7 ab7Var) {
+    public jd0(String str, String str2, String str3, String str4, int i, la7 la7Var) {
         if (str != null) {
             this.a = str;
             if (str2 != null) {
@@ -17,19 +17,19 @@ public final class jd0 {
                     if (str4 != null) {
                         this.d = str4;
                         this.e = i;
-                        this.f = ab7Var;
+                        this.f = la7Var;
                         return;
                     }
-                    uod.j("Null installUuid");
+                    pod.j("Null installUuid");
                     throw null;
                 }
-                uod.j("Null versionName");
+                pod.j("Null versionName");
                 throw null;
             }
-            uod.j("Null versionCode");
+            pod.j("Null versionCode");
             throw null;
         }
-        uod.j("Null appIdentifier");
+        pod.j("Null appIdentifier");
         throw null;
     }
 

@@ -1,50 +1,17 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-public final class kv5 implements mv5 {
-    public IBinder a;
+import java.nio.charset.Charset;
+public enum kv5 {
+    ISO_8859_1(Charset.forName("ISO-8859-1"), 1),
+    UTF_16(Charset.forName("UTF-16"), 2),
+    UTF_16BE(Charset.forName("UTF-16BE"), 2),
+    UTF_8(Charset.forName("UTF-8"), 1);
+    
+    public final Charset a;
+    public final byte b;
 
-    public final boolean a(ra3 ra3Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeStrongBinder(ra3Var);
-            boolean z = false;
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    public final boolean b() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeLong(0L);
-            boolean z = false;
-            this.a.transact(2, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    kv5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

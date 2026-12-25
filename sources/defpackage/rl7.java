@@ -1,42 +1,35 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
-public final class rl7 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+public final class rl7 implements RequestDelegate {
     public final byte a;
-    public final boolean[] b;
-    public final Runnable[] c;
+    public final Object b;
+    public final long c;
+    public final Object d;
 
-    public rl7(boolean[] zArr, Runnable[] runnableArr, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = runnableArr;
+    public rl7(xfb xfbVar, cq7 cq7Var, long j) {
+        this.a = (byte) 18;
+        this.d = xfbVar;
+        this.b = cq7Var;
+        this.c = j;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable[] runnableArr = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                Runnable runnable = runnableArr[0];
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 1:
-                OpusDred.f(zArr, runnableArr);
-                return;
-            default:
-                zArr[0] = true;
-                Runnable runnable2 = runnableArr[0];
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r24, org.telegram.tgnet.TLRPC.TL_error r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rl7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+    public rl7(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.d = obj2;
+    }
+
+    public rl7(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = j;
     }
 }

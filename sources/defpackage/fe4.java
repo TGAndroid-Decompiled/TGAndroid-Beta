@@ -1,16 +1,24 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class fe4 {
-    public final ArrayList a;
-    public final k3b b;
-    public final int c;
-    public final long d;
+    public boolean a;
+    public nv8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public fe4(ArrayList arrayList, k3b k3bVar, int i, long j) {
-        this.a = arrayList;
-        this.b = k3bVar;
-        this.c = i;
-        this.d = j;
+    public fe4(nv8 nv8Var) {
+        this.b = nv8Var;
+    }
+
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a = z2 | z;
+        this.c += i;
     }
 }

@@ -1,32 +1,37 @@
 package defpackage;
-public enum d69 {
-    d(2131231160, 2131232525, "MESSAGE"),
-    e(2131231161, 2131232526, "NOTIFICATION_MUTE"),
-    f(2131231167, 2131232531, "NOTIFICATION_UNMUTE"),
-    h(2131231160, 2131232525, "DISCUSS"),
-    n(2131231225, 2131231513, "GIFT"),
-    r(2131230863, 2131232378, "SHARE"),
-    s(2131231157, 2131232522, "CALL"),
-    w(2131231168, 2131232532, "VIDEO"),
-    x(2131231159, 2131232524, "JOIN"),
-    y(2131232706, 2131232348, "REPORT"),
-    H(2131231630, 2131231630, "LEAVE"),
-    I(2131231643, 2131231643, "VOICE_CHAT"),
-    J(2131231643, 2131231643, "STREAM"),
-    K(2131231166, 2131232530, "STORY"),
-    L(2131231165, 2131232529, "STOP"),
-    M(2131231162, 2131232527, "SET_PHOTO"),
-    EF16(2131231158, 2131232523, "EDIT_USERNAME"),
-    N(2131231158, 2131232523, "EDIT_INFO"),
-    O(2131231164, 2131232528, "SETTINGS");
-    
-    public final int a;
-    public final int b;
-    public final int c;
 
-    d69(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class d69 implements Runnable {
+    public final byte a;
+    public final TLRPC.User b;
+
+    public d69(TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = user;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                cn.g("@" + lvc.p(user));
+                return;
+            case 1:
+                d29.c1(new ArrayList(Arrays.asList(user)));
+                return;
+            case 2:
+                d29.c1(new ArrayList(Arrays.asList(user)));
+                return;
+            default:
+                d29.c1(new ArrayList(Arrays.asList(user)));
+                return;
+        }
     }
 }

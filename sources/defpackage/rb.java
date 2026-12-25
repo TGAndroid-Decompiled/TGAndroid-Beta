@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class rb implements kyc {
+public final class rb implements cxc {
     public final byte a;
     public final fc b;
 
@@ -16,7 +16,7 @@ public final class rb implements kyc {
         fc fcVar = this.b;
         switch (b) {
             case 0:
-                cn.g3(new jj2(fcVar, (TLRPC.UserFull) obj, (byte) 22));
+                cn.g3(new hj2(fcVar, (TLRPC.UserFull) obj, (byte) 22));
                 return;
             case 1:
                 fcVar.e0.commission_permille = ((Integer) obj).intValue();

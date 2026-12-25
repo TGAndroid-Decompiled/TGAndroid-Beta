@@ -1,16 +1,16 @@
 package defpackage;
 
+import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
-public final class dvd extends g4c {
-    public final f4c d;
+public final class dvd extends nx5 {
+    public final TaskCompletionSource b;
 
-    public dvd(f4c f4cVar, pg4[] pg4VarArr, boolean z, int i) {
-        super(pg4VarArr, z, i);
-        this.d = f4cVar;
+    public dvd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void c(yb5 yb5Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(yb5Var, taskCompletionSource);
+    public final void T(Status status) {
+        fnf.a(status, null, this.b);
     }
 }

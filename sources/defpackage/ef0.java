@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-public final class ef0 implements fk6, kl3 {
+public final class ef0 implements dk6, il3 {
     public final ImageReceiver a;
     public final le0 b;
     public long c;
@@ -14,7 +14,7 @@ public final class ef0 implements fk6, kl3 {
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.a = imageReceiver;
         imageReceiver.p0(ff0Var.e / 2);
-        le0 le0Var = new le0((h8c) null);
+        le0 le0Var = new le0((z6c) null);
         this.b = le0Var;
         le0Var.s(cn.M(22.0f));
     }

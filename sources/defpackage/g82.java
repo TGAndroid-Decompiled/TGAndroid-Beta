@@ -1,50 +1,68 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class g82 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final h82 b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class g82 implements my2 {
+    public final byte a;
 
-    public g82(h82 h82Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = h82Var;
-        this.a = surfaceTextureListener;
+    public g82(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        h82 h82Var = this.b;
-        if (h82Var.V && ka5.f().a) {
-            h82Var.o();
+    public final void accept(Object obj) {
+        boolean z;
+        boolean z2;
+        long j;
+        boolean z3 = true;
+        switch (this.a) {
+            case 0:
+                View view = (View) obj;
+                boolean z4 = ChatAttachAlertPhotoLayout.T1;
+                if (view instanceof yn8) {
+                    yn8 yn8Var = (yn8) view;
+                    if (yn8Var.getPhotoEntry() != null && yn8Var.getPhotoEntry().M) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    yn8Var.g(z, Float.valueOf(250.0f));
+                    if (yn8Var.getPhotoEntry() != null && yn8Var.getPhotoEntry().c()) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    yn8Var.setHighQuality(z2);
+                    if (yn8Var.getPhotoEntry() != null) {
+                        j = yn8Var.getPhotoEntry().N;
+                    } else {
+                        j = 0;
+                    }
+                    if (ChatAttachAlertPhotoLayout.V1.size() <= 1) {
+                        z3 = false;
+                    }
+                    yn8Var.j(j, z3);
+                    return;
+                }
+                return;
+            case 1:
+                TLRPC.User user = (TLRPC.User) obj;
+                return;
+            case 2:
+                View view2 = (View) obj;
+                if (view2 instanceof tda) {
+                    ((tda) view2).a(false, true);
+                    return;
+                }
+                return;
+            default:
+                View view3 = (View) obj;
+                if (view3 instanceof tda) {
+                    ((tda) view3).a(false, true);
+                    return;
+                }
+                return;
         }
     }
 }

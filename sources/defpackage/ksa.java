@@ -1,88 +1,159 @@
 package defpackage;
 
-import java.util.Map;
-public final class ksa {
-    public static final jsa Companion = new Object();
-    public static final mf6[] d = {null, null, ngf.a(new ux8())};
-    public final osa a;
-    public final jcc b;
-    public final Map c;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
+public final class ksa implements RequestDelegate {
+    public final byte a;
+    public final SessionsActivity b;
 
-    public ksa(int i, osa osaVar, jcc jccVar, Map map) {
-        if (1 == (i & 1)) {
-            this.a = osaVar;
-            if ((i & 2) == 0) {
-                this.b = null;
-            } else {
-                this.b = jccVar;
-            }
-            if ((i & 4) == 0) {
-                this.c = null;
+    public ksa(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+    }
+
+    @Override
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new kia(sessionsActivity, (byte) 14));
                 return;
-            } else {
-                this.c = map;
+            case 1:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b2) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        yw2.v(null, 2131754238, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    } else {
+                                        yw2.v(null, 2131743328, b61.b0(sessionsActivity2), 2131624012, 36);
+                                    }
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    yw2.v(null, 2131754243, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    yw2.v(null, 2131754243, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                for (int i = 0; i < 4; i++) {
+                    yuc h = yuc.h(i);
+                    if (h.o()) {
+                        h.d = false;
+                        h.u(false);
+                        cq7.w1(i).q4(xwa.e, xwa.f);
+                        ConnectionsManager.getInstance(i).setUserId(h.e());
+                    }
+                }
                 return;
-            }
+            case 2:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b2) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        yw2.v(null, 2131754238, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    } else {
+                                        yw2.v(null, 2131743328, b61.b0(sessionsActivity2), 2131624012, 36);
+                                    }
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    yw2.v(null, 2131754243, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    yw2.v(null, 2131754243, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                for (int i2 = 0; i2 < 4; i2++) {
+                    yuc h2 = yuc.h(i2);
+                    if (h2.o()) {
+                        h2.d = false;
+                        h2.u(false);
+                        cq7.w1(i2).q4(xwa.e, xwa.f);
+                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
+                    }
+                }
+                return;
+            default:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b2) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        yw2.v(null, 2131754238, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    } else {
+                                        yw2.v(null, 2131743328, b61.b0(sessionsActivity2), 2131624012, 36);
+                                    }
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    yw2.v(null, 2131754243, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    yw2.v(null, 2131754243, b61.b0(sessionsActivity2), 2131623990, 36);
+                                    sessionsActivity2.x0(false);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        wkf.a(i, 1, isa.a.d());
-        throw null;
-    }
-
-    public static ksa a(ksa ksaVar, osa osaVar, jcc jccVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            osaVar = ksaVar.a;
-        }
-        if ((i & 2) != 0) {
-            jccVar = ksaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = ksaVar.c;
-        }
-        ksaVar.getClass();
-        osaVar.getClass();
-        return new ksa(osaVar, jccVar, map);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ksa)) {
-            return false;
-        }
-        ksa ksaVar = (ksa) obj;
-        if (q46.a(this.a, ksaVar.a) && q46.a(this.b, ksaVar.b) && q46.a(this.c, ksaVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 31;
-        int i = 0;
-        jcc jccVar = this.b;
-        if (jccVar == null) {
-            hashCode = 0;
-        } else {
-            hashCode = jccVar.hashCode();
-        }
-        int i2 = (hashCode2 + hashCode) * 31;
-        Map map = this.c;
-        if (map != null) {
-            i = map.hashCode();
-        }
-        return i2 + i;
-    }
-
-    public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public ksa(osa osaVar, jcc jccVar, Map map) {
-        osaVar.getClass();
-        this.a = osaVar;
-        this.b = jccVar;
-        this.c = map;
     }
 }

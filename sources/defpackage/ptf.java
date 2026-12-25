@@ -1,46 +1,54 @@
 package defpackage;
-public final class ptf {
-    public final byte a;
-
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = wsf.a(j, bArr);
-                    byte a2 = wsf.a(j + 1, bArr);
-                    ptf ptfVar = etf.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    ff5.i();
-                    return 0;
-                }
-            } else {
-                byte a3 = wsf.a(j, bArr);
-                ptf ptfVar2 = etf.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
+public abstract class ptf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                to6.k(bxb.i(i2, "negative size: "));
+                return;
             }
-            return i ^ i3;
+            a = ttf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = ttf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
-        ptf ptfVar3 = etf.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+        throw new IndexOutOfBoundsException(a);
     }
 
-    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ptf.b(java.lang.String, byte[], int, int):int");
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        fv3.g(d(i, i2, "index"));
     }
 
-    public final boolean c(int r23, int r24, byte[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ptf.c(int, int, byte[]):boolean");
+    public static void c(int i, int i2, int i3) {
+        String d;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                d = ttf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                d = d(i2, i3, "end index");
+            }
+        } else {
+            d = d(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(d);
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return ttf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return ttf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        to6.k(bxb.i(i2, "negative size: "));
+        return null;
     }
 }

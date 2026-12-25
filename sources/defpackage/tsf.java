@@ -1,17 +1,13 @@
 package defpackage;
-public final class tsf extends mvc {
-    @Override
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+public abstract class tsf {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            pod.j(jz6.n("null value in entry: ", obj.toString(), "=null"));
+            return;
+        }
+        pod.j("null key in entry: null=".concat(String.valueOf(obj2)));
     }
 }

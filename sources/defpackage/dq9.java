@@ -1,10 +1,32 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class dq9 implements Serializable {
-    public int a;
+import j$.util.Objects;
+public final class dq9 extends x06 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public dq9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        tjf.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

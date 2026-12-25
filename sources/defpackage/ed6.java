@@ -1,33 +1,32 @@
 package defpackage;
 
+import android.content.DialogInterface;
 import org.telegram.ui.LaunchActivity;
-public final class ed6 implements kyc {
+public final class ed6 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final ena b;
+    public final LaunchActivity b;
 
-    public ed6(ena enaVar, byte b) {
+    public ed6(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = enaVar;
+        this.b = launchActivity;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        ena enaVar = this.b;
-        String str = (String) obj;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.J1;
-                if (enaVar != null && "paid".equals(str)) {
-                    enaVar.run();
-                    return;
-                }
+                String str = LaunchActivity.I1;
+                launchActivity.C1 = false;
+                return;
+            case 1:
+                String str2 = LaunchActivity.I1;
+                cn.h3(new ad6(launchActivity, (byte) 1), 30000L);
                 return;
             default:
-                if (enaVar != null && "paid".equals(str)) {
-                    enaVar.run();
-                    return;
-                }
+                String str3 = LaunchActivity.I1;
+                cn.h3(new ad6(launchActivity, (byte) 0), 30000L);
                 return;
         }
     }

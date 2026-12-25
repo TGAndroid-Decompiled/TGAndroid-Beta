@@ -1,36 +1,40 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class w5b implements j46 {
-    public final wx7 a = new wx7();
-    public final fxd b = new fxd((byte) 7);
-    public final r39 c = new r39(new i0c(2, null), (byte) 10);
+import org.telegram.tgnet.TLRPC;
+public final class w5b implements Runnable {
+    public final byte a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final qh7 d;
+    public final dg2 e;
+    public final TLRPC.TL_messages_stickerSet f;
 
-    public w5b(String str) {
+    public w5b(TLRPC.Document document, int i, qh7 qh7Var, dg2 dg2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+        this.a = b;
+        this.b = document;
+        this.c = i;
+        this.d = qh7Var;
+        this.e = dg2Var;
+        this.f = tL_messages_stickerSet;
     }
 
     @Override
-    public final Object a(sd3 sd3Var) {
-        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
-    }
-
-    @Override
-    public final Object b(x13 x13Var) {
-        return new Integer(((AtomicInteger) this.b.b).get());
-    }
-
-    @Override
-    public final java.lang.Object c(defpackage.c15 r7, defpackage.x13 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w5b.c(c15, x13):java.lang.Object");
-    }
-
-    @Override
-    public final iv4 d() {
-        return this.c;
-    }
-
-    @Override
-    public final java.lang.Object e(defpackage.q15 r6, defpackage.x13 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w5b.e(q15, x13):java.lang.Object");
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
+        dg2 dg2Var = this.e;
+        qh7 qh7Var = this.d;
+        int i = this.c;
+        TLRPC.Document document = this.b;
+        switch (b) {
+            case 0:
+                gx3.q(i).a(mk4.t(null, document), qh7Var, dg2Var);
+                mk4.I(i).a0(document, tL_messages_stickerSet, 1, 1);
+                return;
+            default:
+                gx3.q(i).a(mk4.t(null, document), qh7Var, dg2Var);
+                mk4.I(i).a0(document, tL_messages_stickerSet, 1, 1);
+                return;
+        }
     }
 }

@@ -1,53 +1,100 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class i86 extends CancellationException {
-    public final transient h86 a;
+import sun.misc.Unsafe;
+public abstract class i86 extends cr6 implements yv3, r16 {
+    public s86 d;
 
-    public i86(String str, Throwable th, h86 h86Var) {
-        super(str);
-        this.a = h86Var;
-        if (th != null) {
-            initCause(th);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof i86) {
-                i86 i86Var = (i86) obj;
-                if (!q46.a(i86Var.getMessage(), getMessage()) || !q46.a(i86Var.a, this.a) || !q46.a(i86Var.getCause(), getCause())) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final b28 b() {
+        return null;
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
+    public final void dispose() {
+        i86 i86Var;
+        Unsafe unsafe;
+        long j;
+        s86 j2 = j();
+        while (true) {
+            Object v = j2.v();
+            if (v instanceof i86) {
+                if (v == this) {
+                    do {
+                        unsafe = ez.a;
+                        j = s86.b;
+                        if (unsafe.compareAndSwapObject(j2, j, v, w1e.g)) {
+                            return;
+                        }
+                    } while (unsafe.getObjectVolatile(j2, j) == v);
+                } else {
+                    return;
+                }
+            } else if (!(v instanceof r16) || ((r16) v).b() == null) {
+                return;
+            } else {
+                while (true) {
+                    Object f = this.f();
+                    if (!(f instanceof vq9)) {
+                        if (f == this) {
+                            cr6 cr6Var = (cr6) f;
+                            return;
+                        }
+                        f.getClass();
+                        cr6 cr6Var2 = (cr6) f;
+                        Unsafe unsafe2 = ez.a;
+                        long j3 = cr6.c;
+                        vq9 vq9Var = (vq9) unsafe2.getObjectVolatile(cr6Var2, j3);
+                        if (vq9Var == null) {
+                            vq9Var = new vq9(cr6Var2);
+                            unsafe2.putObjectVolatile(cr6Var2, j3, vq9Var);
+                        }
+                        vq9 vq9Var2 = vq9Var;
+                        while (true) {
+                            Unsafe unsafe3 = ez.a;
+                            long j4 = cr6.a;
+                            i86Var = this;
+                            if (unsafe3.compareAndSwapObject(i86Var, j4, f, vq9Var2)) {
+                                cr6Var2.d();
+                                return;
+                            } else if (unsafe3.getObjectVolatile(i86Var, j4) != f) {
+                                break;
+                            } else {
+                                this = i86Var;
+                            }
+                        }
+                    } else {
+                        return;
+                    }
+                    this = i86Var;
+                }
+            }
+        }
     }
 
-    public final int hashCode() {
-        int i;
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        if (cause != null) {
-            i = cause.hashCode();
-        } else {
-            i = 0;
+    @Override
+    public final boolean isActive() {
+        return true;
+    }
+
+    public final s86 j() {
+        s86 s86Var = this.d;
+        if (s86Var != null) {
+            return s86Var;
         }
-        return hashCode + i;
+        n46.e("job");
+        throw null;
+    }
+
+    public boolean k() {
+        return false;
+    }
+
+    public void l(Throwable th) {
+        throw null;
     }
 
     @Override
     public final String toString() {
-        return super.toString() + "; job=" + this.a;
+        return getClass().getSimpleName() + '@' + oe3.a(this) + "[job@" + oe3.a(j()) + ']';
     }
 }

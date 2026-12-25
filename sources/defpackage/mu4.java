@@ -1,34 +1,26 @@
 package defpackage;
-public final class mu4 implements Runnable {
-    public final byte a;
-    public final su4 b;
 
-    public mu4(su4 su4Var, byte b) {
-        this.a = b;
-        this.b = su4Var;
+import java.util.ArrayList;
+public final class mu4 implements jz3 {
+    public final ArrayList a;
+    public final m83 b;
+
+    public mu4(m83 m83Var, ArrayList arrayList) {
+        this.b = m83Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        su4 su4Var = this.b;
-        switch (b) {
-            case 0:
-                su4Var.t();
-                if (su4Var.b.g()) {
-                    cn.h3(this, 500L);
-                    return;
-                }
-                return;
-            default:
-                if (su4Var.b.B()) {
-                    cn.h3(this, 1500L);
-                    return;
-                }
-                su4Var.y = false;
-                su4Var.q(false);
-                su4Var.A = false;
-                return;
+    public final void a(h8b h8bVar, boolean z, float f, float f2) {
+        ArrayList arrayList = h8bVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(h8bVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

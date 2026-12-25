@@ -1,3 +1,4 @@
 package defpackage;
-public final class g0c extends IllegalArgumentException {
+public abstract class g0c {
+    public static final int a = Runtime.getRuntime().availableProcessors();
 }

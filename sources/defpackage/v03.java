@@ -1,13 +1,36 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-public interface v03 {
-    z03 build();
+import android.content.ClipData;
+import android.view.ContentInfo;
+public final class v03 implements w03 {
+    public final ContentInfo a;
 
-    void c(Uri uri);
+    public v03(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
+    }
 
-    void d(int i);
+    @Override
+    public final int a() {
+        return this.a.getFlags();
+    }
 
-    void setExtras(Bundle bundle);
+    @Override
+    public final ClipData b() {
+        return this.a.getClip();
+    }
+
+    @Override
+    public final ContentInfo e() {
+        return this.a;
+    }
+
+    @Override
+    public final int f() {
+        return this.a.getSource();
+    }
+
+    public final String toString() {
+        return "ContentInfoCompat{" + this.a + "}";
+    }
 }

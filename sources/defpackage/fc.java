@@ -17,13 +17,13 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class fc extends hd5 implements f38 {
+public final class fc extends ed5 implements r28 {
     public final long V;
     public FrameLayout W;
-    public q25 X;
+    public o25 X;
     public LinearLayout Y;
     public xb Z;
-    public vj6 a0;
+    public tj6 a0;
     public boolean c0;
     public TL_payments.starRefProgram d0;
     public TL_payments.starRefProgram e0;
@@ -39,7 +39,7 @@ public final class fc extends hd5 implements f38 {
         this.P = cn.M(60.0f);
     }
 
-    public static h8c J0(fc fcVar) {
+    public static z6c J0(fc fcVar) {
         return fcVar.resourceProvider;
     }
 
@@ -47,7 +47,7 @@ public final class fc extends hd5 implements f38 {
         float f = i / 10.0f;
         if (((int) f) == f) {
             Locale locale = Locale.US;
-            return ds1.o(i / 10, "%");
+            return bs1.o(i / 10, "%");
         }
         return String.format(Locale.US, "%.1f%%", Float.valueOf(f));
     }
@@ -55,7 +55,7 @@ public final class fc extends hd5 implements f38 {
     public final void K0(boolean z) {
         e eVar;
         if (getParentLayout() != null && getParentLayout().getFragmentStack() != null) {
-            hx5 parentLayout = getParentLayout();
+            dx5 parentLayout = getParentLayout();
             List fragmentStack = parentLayout.getFragmentStack();
             int size = fragmentStack.size() - 1;
             while (true) {
@@ -86,50 +86,50 @@ public final class fc extends hd5 implements f38 {
         }
         if (eVar != null) {
             if (z) {
-                d61.b0(eVar).I(2131624098, xo6.M0(2131754324, null), cn.W2(xo6.M0(2131754325, null))).j();
+                b61.b0(eVar).I(2131624098, uo6.M0(2131754324, null), cn.W2(uo6.M0(2131754325, null))).j();
             } else {
-                d61.b0(eVar).I(2131623990, xo6.M0(2131754310, null), xo6.M0(2131754311, null)).j();
+                b61.b0(eVar).I(2131623990, uo6.M0(2131754310, null), uo6.M0(2131754311, null)).j();
             }
         }
     }
 
-    public final void L0(ArrayList arrayList, suc sucVar) {
+    public final void L0(ArrayList arrayList, jtc jtcVar) {
         int i;
         if (getParentActivity() == null) {
             return;
         }
-        htc htcVar = new htc(-2);
-        htcVar.c = (wb) super.w0(getParentActivity());
-        arrayList.add(htcVar);
-        arrayList.add(dc.i(2131231823, xo6.M0(2131753106, null), xo6.M0(2131753107, null)));
-        arrayList.add(dc.i(2131232103, xo6.M0(2131753104, null), xo6.M0(2131753105, null)));
-        arrayList.add(dc.i(2131231819, xo6.M0(2131753102, null), xo6.M0(2131753103, null)));
-        arrayList.add(htc.D(1, null));
-        arrayList.add(htc.v(xo6.M0(2131754329, null)));
+        yrc yrcVar = new yrc(-2);
+        yrcVar.c = (wb) super.w0(getParentActivity());
+        arrayList.add(yrcVar);
+        arrayList.add(dc.i(2131231823, uo6.M0(2131753106, null), uo6.M0(2131753107, null)));
+        arrayList.add(dc.i(2131232103, uo6.M0(2131753104, null), uo6.M0(2131753105, null)));
+        arrayList.add(dc.i(2131231819, uo6.M0(2131753102, null), uo6.M0(2131753103, null)));
+        arrayList.add(yrc.D(1, null));
+        arrayList.add(yrc.v(uo6.M0(2131754329, null)));
         int f = getMessagesController().r4.S2.f();
         int i2 = this.e0.commission_permille;
         int f2 = getMessagesController().r4.T2.f();
         vb vbVar = new vb((byte) 0);
         rb rbVar = new rb(this, (byte) 1);
-        htc htcVar2 = new htc(15);
-        htcVar2.A = i2;
-        htcVar2.D = rbVar;
-        m6b m6bVar = new m6b();
-        m6bVar.a = f;
-        m6bVar.b = f2;
-        m6bVar.e = new wka(vbVar, (byte) 9);
-        htcVar2.H = m6bVar;
-        htcVar2.C = -1L;
+        yrc yrcVar2 = new yrc(15);
+        yrcVar2.A = i2;
+        yrcVar2.D = rbVar;
+        n5b n5bVar = new n5b();
+        n5bVar.a = f;
+        n5bVar.b = f2;
+        n5bVar.e = new cka(vbVar, (byte) 8);
+        yrcVar2.H = n5bVar;
+        yrcVar2.C = -1L;
         TL_payments.starRefProgram starrefprogram = this.d0;
         if (starrefprogram == null) {
             i = -1;
         } else {
             i = starrefprogram.commission_permille;
         }
-        htcVar2.C = i;
-        arrayList.add(htcVar2);
-        arrayList.add(htc.E(xo6.M0(2131754328, null)));
-        arrayList.add(htc.v(xo6.M0(2131754327, null)));
+        yrcVar2.C = i;
+        arrayList.add(yrcVar2);
+        arrayList.add(yrc.E(uo6.M0(2131754328, null)));
+        arrayList.add(yrc.v(uo6.M0(2131754327, null)));
         String[] strArr = this.f0;
         List list = this.g0;
         if (strArr == null) {
@@ -137,26 +137,26 @@ public final class fc extends hd5 implements f38 {
             for (int i3 = 0; i3 < list.size(); i3++) {
                 int intValue = ((Integer) list.get(i3)).intValue();
                 if (intValue == 0) {
-                    this.f0[i3] = xo6.M0(2131748837, null);
+                    this.f0[i3] = uo6.M0(2131748840, null);
                 } else if (intValue >= 12 && intValue % 12 == 0) {
-                    this.f0[i3] = xo6.G(intValue / 12, "YearsShort", new Object[0]);
+                    this.f0[i3] = uo6.G(intValue / 12, "YearsShort", new Object[0]);
                 } else {
-                    this.f0[i3] = xo6.G(intValue, "MonthsShort", new Object[0]);
+                    this.f0[i3] = uo6.G(intValue, "MonthsShort", new Object[0]);
                 }
             }
         }
         String[] strArr2 = this.f0;
         int indexOf = list.indexOf(Integer.valueOf(this.e0.duration_months));
         rb rbVar2 = new rb(this, (byte) 2);
-        htc htcVar3 = new htc(14);
-        htcVar3.q = strArr2;
-        htcVar3.A = indexOf;
-        htcVar3.D = rbVar2;
-        htcVar3.C = -1L;
+        yrc yrcVar3 = new yrc(14);
+        yrcVar3.q = strArr2;
+        yrcVar3.A = indexOf;
+        yrcVar3.D = rbVar2;
+        yrcVar3.C = -1L;
         TL_payments.starRefProgram starrefprogram2 = this.d0;
         if (starrefprogram2 != null) {
             if (starrefprogram2.duration_months <= 0) {
-                htcVar3.C = list.size() - 1;
+                yrcVar3.C = list.size() - 1;
             } else {
                 int size = list.size() - 1;
                 while (true) {
@@ -164,25 +164,25 @@ public final class fc extends hd5 implements f38 {
                         break;
                     }
                     if (((Integer) list.get(size)).intValue() > 0 && ((Integer) list.get(size)).intValue() <= this.d0.duration_months) {
-                        htcVar3.C = size;
+                        yrcVar3.C = size;
                         break;
                     }
                     size--;
                 }
             }
         }
-        arrayList.add(htcVar3);
-        arrayList.add(htc.E(xo6.M0(2131754326, null)));
-        arrayList.add(bc.i(2, getThemedColor(l8c.dk), xo6.M0(2131754322, null), xo6.M0(2131754323, null)));
-        arrayList.add(htc.D(3, null));
+        arrayList.add(yrcVar3);
+        arrayList.add(yrc.E(uo6.M0(2131754326, null)));
+        arrayList.add(bc.i(2, getThemedColor(d7c.dk), uo6.M0(2131754322, null), uo6.M0(2131754323, null)));
+        arrayList.add(yrc.D(3, null));
         if (!this.c0 && this.e0.end_date == 0) {
-            htc e = htc.e(4, xo6.M0(2131754309, null));
+            yrc e = yrc.e(4, uo6.M0(2131754309, null));
             e.s = true;
             arrayList.add(e);
-            arrayList.add(htc.D(5, null));
+            arrayList.add(yrc.D(5, null));
         }
-        arrayList.add(htc.D(6, null));
-        arrayList.add(htc.D(7, null));
+        arrayList.add(yrc.D(6, null));
+        arrayList.add(yrc.D(7, null));
     }
 
     public final TL_payments.starRefProgram M0() {
@@ -196,17 +196,17 @@ public final class fc extends hd5 implements f38 {
         efVar.dismiss();
         if (tLObject instanceof TL_payments.starRefProgram) {
             TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) tLObject;
-            pq7 messagesController = getMessagesController();
+            cq7 messagesController = getMessagesController();
             long j = this.V;
-            TLRPC.UserFull b2 = messagesController.b2(j);
-            if (b2 != null) {
-                b2.starref_program = starrefprogram;
-                getMessagesStorage().p2(b2, false);
-                j38.f(this.currentAccount).k(j38.G0, Long.valueOf(j), b2);
+            TLRPC.UserFull c2 = messagesController.c2(j);
+            if (c2 != null) {
+                c2.starref_program = starrefprogram;
+                getMessagesStorage().p2(c2, false);
+                v28.f(this.currentAccount).k(v28.G0, Long.valueOf(j), c2);
             }
             K0(false);
         } else if (tL_error != null) {
-            d61.e0(tL_error);
+            b61.e0(tL_error);
         }
     }
 
@@ -218,22 +218,22 @@ public final class fc extends hd5 implements f38 {
             return;
         }
         FrameLayout frameLayout = new FrameLayout(context);
-        r3c r3cVar = new r3c(context, this.resourceProvider);
+        l2c l2cVar = new l2c(context, this.resourceProvider);
         sb sbVar = new sb(this, (byte) 2);
-        r3cVar.g(xo6.M0(2131754329, null), R0(this.e0.commission_permille), null, null);
-        String M0 = xo6.M0(2131754327, null);
+        l2cVar.g(uo6.M0(2131754329, null), R0(this.e0.commission_permille), null, null);
+        String M0 = uo6.M0(2131754327, null);
         int i3 = this.e0.duration_months;
         if (i3 <= 0) {
-            G = xo6.M0(2131748837, null);
+            G = uo6.M0(2131748840, null);
         } else if (i3 >= 12 && i3 % 12 == 0) {
-            G = xo6.G(i3 / 12, "Years", new Object[0]);
+            G = uo6.G(i3 / 12, "Years", new Object[0]);
         } else {
-            G = xo6.G(i3, "Months", new Object[0]);
+            G = uo6.G(i3, "Months", new Object[0]);
         }
-        r3cVar.g(M0, G, null, null);
-        frameLayout.addView(r3cVar, mgf.d(-1, -2.0f, 119, 24.0f, 0.0f, 24.0f, 0.0f));
+        l2cVar.g(M0, G, null, null);
+        frameLayout.addView(l2cVar, eff.d(-1, -2.0f, 119, 24.0f, 0.0f, 24.0f, 0.0f));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, context);
-        String M02 = xo6.M0(2131754332, null);
+        String M02 = uo6.M0(2131754332, null);
         ef efVar = alertDialog$Builder.a;
         efVar.V = M02;
         if (this.c0) {
@@ -241,15 +241,15 @@ public final class fc extends hd5 implements f38 {
         } else {
             i = 2131754301;
         }
-        efVar.X = xo6.M0(i, null);
+        efVar.X = uo6.M0(i, null);
         alertDialog$Builder.n(frameLayout);
         if (this.c0) {
             i2 = 2131754316;
         } else {
             i2 = 2131754302;
         }
-        alertDialog$Builder.j(xo6.M0(i2, null), new l0(sbVar, (byte) 7));
-        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+        alertDialog$Builder.j(uo6.M0(i2, null), new l0(sbVar, (byte) 7));
+        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
         alertDialog$Builder.o();
     }
 
@@ -263,37 +263,37 @@ public final class fc extends hd5 implements f38 {
                 linearLayout.setPadding(cn.M(24.0f), 0, cn.M(24.0f), 0);
                 TextView textView = new TextView(getParentActivity());
                 textView.setTextSize(1, 16.0f);
-                int i3 = l8c.A6;
-                n9c.X(textView, i3, this.resourceProvider);
-                textView.setText(cn.W2(xo6.M0(2131754307, null)));
-                linearLayout.addView(textView, mgf.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
+                int i3 = d7c.A6;
+                f8c.X(textView, i3, this.resourceProvider);
+                textView.setText(cn.W2(uo6.M0(2131754307, null)));
+                linearLayout.addView(textView, eff.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
                 ac acVar = new ac(getParentActivity(), (byte) 0);
                 acVar.setPadding(cn.M(15.0f), 0, 0, 0);
                 acVar.setTextSize(1, 16.0f);
-                n9c.X(acVar, i3, this.resourceProvider);
-                acVar.setText(cn.W2(xo6.M0(2131754306, null)));
-                linearLayout.addView(acVar, mgf.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
+                f8c.X(acVar, i3, this.resourceProvider);
+                acVar.setText(cn.W2(uo6.M0(2131754306, null)));
+                linearLayout.addView(acVar, eff.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
                 ac acVar2 = new ac(getParentActivity(), (byte) 0);
                 acVar2.setPadding(cn.M(15.0f), 0, 0, 0);
                 acVar2.setTextSize(1, 16.0f);
-                n9c.X(acVar2, i3, this.resourceProvider);
-                acVar2.setText(cn.W2(xo6.M0(2131754305, null)));
-                linearLayout.addView(acVar2, mgf.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
+                f8c.X(acVar2, i3, this.resourceProvider);
+                acVar2.setText(cn.W2(uo6.M0(2131754305, null)));
+                linearLayout.addView(acVar2, eff.k(0.0f, 0.0f, 0.0f, 17.0f, -1, -2));
                 ac acVar3 = new ac(getParentActivity(), (byte) 0);
                 acVar3.setPadding(cn.M(15.0f), 0, 0, 0);
                 acVar3.setTextSize(1, 16.0f);
-                n9c.X(acVar3, i3, this.resourceProvider);
-                acVar3.setText(cn.W2(xo6.M0(2131754304, null)));
-                linearLayout.addView(acVar3, mgf.k(0.0f, 0.0f, 0.0f, 10.0f, -1, -2));
+                f8c.X(acVar3, i3, this.resourceProvider);
+                acVar3.setText(cn.W2(uo6.M0(2131754304, null)));
+                linearLayout.addView(acVar3, eff.k(0.0f, 0.0f, 0.0f, 10.0f, -1, -2));
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                alertDialog$Builder.a.V = xo6.M0(2131754332, null);
+                alertDialog$Builder.a.V = uo6.M0(2131754332, null);
                 alertDialog$Builder.n(linearLayout);
-                alertDialog$Builder.j(xo6.M0(2131754308, null), new l0(this, (byte) 6));
-                alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                alertDialog$Builder.j(uo6.M0(2131754308, null), new l0(this, (byte) 6));
+                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
             } else if (i2 == 2) {
-                presentFragment(new kzb(this.V));
+                presentFragment(new dyb(this.V));
             }
         }
     }
@@ -303,10 +303,10 @@ public final class fc extends hd5 implements f38 {
         efVar.dismiss();
         if (tLObject instanceof TL_payments.starRefProgram) {
             TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) tLObject;
-            pq7 messagesController = getMessagesController();
+            cq7 messagesController = getMessagesController();
             long j = this.V;
-            TLRPC.UserFull b2 = messagesController.b2(j);
-            if (b2 != null) {
+            TLRPC.UserFull c2 = messagesController.c2(j);
+            if (c2 != null) {
                 TL_payments.starRefProgram starrefprogram2 = this.e0;
                 starrefprogram2.flags |= 2;
                 int currentTime = getConnectionsManager().getCurrentTime();
@@ -316,13 +316,13 @@ public final class fc extends hd5 implements f38 {
                     i = 86400;
                 }
                 starrefprogram2.end_date = currentTime + i;
-                b2.starref_program = starrefprogram;
-                getMessagesStorage().p2(b2, false);
-                j38.f(this.currentAccount).k(j38.G0, Long.valueOf(j), b2);
+                c2.starref_program = starrefprogram;
+                getMessagesStorage().p2(c2, false);
+                v28.f(this.currentAccount).k(v28.G0, Long.valueOf(j), c2);
             }
             K0(true);
         } else if (tL_error != null) {
-            d61.e0(tL_error);
+            b61.e0(tL_error);
         }
     }
 
@@ -335,17 +335,17 @@ public final class fc extends hd5 implements f38 {
         } else {
             i = 2131754317;
         }
-        xbVar.i(xo6.M0(i, null), z, true);
+        xbVar.i(uo6.M0(i, null), z, true);
         sb sbVar = this.b0;
         cn.r(sbVar);
         sbVar.run();
-        vj6 vj6Var = this.a0;
+        tj6 tj6Var = this.a0;
         if (!this.c0 && this.e0.end_date == 0) {
             i2 = 2131754300;
         } else {
             i2 = 2131754313;
         }
-        vj6Var.setText(cn.R2(xo6.M0(i2, null), -1, 0, new sb(this, (byte) 0), null));
+        tj6Var.setText(cn.R2(uo6.M0(i2, null), -1, 0, new sb(this, (byte) 0), null));
         T0();
         zb zbVar = this.i0;
         if (zbVar != null) {
@@ -370,56 +370,56 @@ public final class fc extends hd5 implements f38 {
     public final View createView(Context context) {
         this.K = false;
         this.I = cn.M(238.0f);
-        n9c.h(l8c.c5, null, new wb((byte) 0, context, this));
+        f8c.h(d7c.c5, null, new wb((byte) 0, context, this));
         super.createView(context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.W = frameLayout;
         frameLayout.setClickable(true);
-        q25 q25Var = new q25(context, 1, 3);
-        this.X = q25Var;
-        g25 g25Var = q25Var.b;
-        g25Var.z = l8c.Ok;
-        g25Var.A = l8c.Pk;
-        g25Var.b();
+        o25 o25Var = new o25(context, 1, 3);
+        this.X = o25Var;
+        e25 e25Var = o25Var.b;
+        e25Var.z = d7c.Ok;
+        e25Var.A = d7c.Pk;
+        e25Var.b();
         this.X.setStarParticlesView(this.e);
-        this.W.addView(this.X, mgf.d(190, 190.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-        q0(xo6.M0(2131753098, null), xo6.M0(2131753099, null), this.W, null);
+        this.W.addView(this.X, eff.d(190, 190.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        q0(uo6.M0(2131753098, null), uo6.M0(2131753099, null), this.W, null);
         LinearLayout linearLayout = new LinearLayout(context);
         this.Y = linearLayout;
         linearLayout.setOrientation(1);
-        n9c.h(l8c.X5, getResourceProvider(), this.Y);
+        f8c.h(d7c.X5, getResourceProvider(), this.Y);
         View view = new View(context);
-        n9c.h(l8c.X6, getResourceProvider(), view);
-        this.Y.addView(view, new LinearLayout.LayoutParams(mgf.z(-1.0f), mgf.z(1.0f / cn.p)));
+        f8c.h(d7c.X6, getResourceProvider(), view);
+        this.Y.addView(view, new LinearLayout.LayoutParams(eff.z(-1.0f), eff.z(1.0f / cn.p)));
         xb xbVar = new xb(context, true, this.resourceProvider, (byte) 0);
         xbVar.setRoundRadius(24);
         this.Z = xbVar;
-        xbVar.i(xo6.M0(2131754317, null), false, true);
+        xbVar.i(uo6.M0(2131754317, null), false, true);
         this.Z.setOnClickListener(new s(this, context, (byte) 7));
-        this.Y.addView(this.Z, mgf.k(10.0f, 10.0f, 10.0f, 7.0f, -1, 48));
-        vj6 vj6Var = new vj6(context, this.resourceProvider);
-        this.a0 = vj6Var;
-        n9c.X(vj6Var, l8c.t6, getResourceProvider());
-        n9c.G(this.a0, l8c.Rc, getResourceProvider());
+        this.Y.addView(this.Z, eff.k(10.0f, 10.0f, 10.0f, 7.0f, -1, 48));
+        tj6 tj6Var = new tj6(context, this.resourceProvider);
+        this.a0 = tj6Var;
+        f8c.X(tj6Var, d7c.t6, getResourceProvider());
+        f8c.G(this.a0, d7c.Rc, getResourceProvider());
         this.a0.setTextSize(1, 12.0f);
         this.a0.setGravity(17);
-        this.Y.addView(this.a0, mgf.k(32.0f, 1.0f, 32.0f, 8.0f, -1, -2));
+        this.Y.addView(this.a0, eff.k(32.0f, 1.0f, 32.0f, 8.0f, -1, -2));
         S0(false);
-        ((FrameLayout) this.fragmentView).addView(this.Y, mgf.e(-1, -2, 87));
+        ((FrameLayout) this.fragmentView).addView(this.Y, eff.e(-1, -2, 87));
         this.c.setPadding(0, 0, 0, cn.M(84.0f));
         this.c.setOnItemClickListener(new t(this, (byte) 2));
-        th3 th3Var = new th3();
-        th3Var.m = false;
-        th3Var.C = false;
-        th3Var.o(m93.h);
-        th3Var.n(350L);
-        this.c.setItemAnimator(th3Var);
+        rh3 rh3Var = new rh3();
+        rh3Var.m = false;
+        rh3Var.C = false;
+        rh3Var.o(k93.h);
+        rh3Var.n(350L);
+        this.c.setItemAnimator(rh3Var);
         return this.fragmentView;
     }
 
     @Override
     public final int getNavigationBarColor() {
-        return getThemedColor(l8c.X5);
+        return getThemedColor(d7c.X5);
     }
 
     @Override
@@ -428,12 +428,12 @@ public final class fc extends hd5 implements f38 {
         this.c0 = true;
         this.e0 = M0();
         this.d0 = null;
-        pq7 messagesController = getMessagesController();
+        cq7 messagesController = getMessagesController();
         long j = this.V;
-        TLRPC.UserFull b2 = messagesController.b2(j);
-        if (b2 != null) {
+        TLRPC.UserFull c2 = messagesController.c2(j);
+        if (c2 != null) {
             this.c0 = false;
-            TL_payments.starRefProgram starrefprogram = b2.starref_program;
+            TL_payments.starRefProgram starrefprogram = c2.starref_program;
             this.e0 = starrefprogram;
             if (starrefprogram == null) {
                 this.c0 = true;
@@ -447,9 +447,9 @@ public final class fc extends hd5 implements f38 {
                 starrefprogram2.duration_months = starrefprogram3.duration_months;
             }
         } else {
-            TLRPC.User a2 = getMessagesController().a2(Long.valueOf(j));
-            if (a2 != null) {
-                getMessagesController().j3(a2, getClassGuid(), true, new rb(this, (byte) 0));
+            TLRPC.User b2 = getMessagesController().b2(Long.valueOf(j));
+            if (b2 != null) {
+                getMessagesController().k3(b2, getClassGuid(), true, new rb(this, (byte) 0));
             }
         }
         return super.onFragmentCreate();
@@ -472,9 +472,9 @@ public final class fc extends hd5 implements f38 {
     @Override
     public final void onPause() {
         super.onPause();
-        q25 q25Var = this.X;
-        if (q25Var != null) {
-            q25Var.setPaused(true);
+        o25 o25Var = this.X;
+        if (o25Var != null) {
+            o25Var.setPaused(true);
             this.X.setDialogVisible(true);
         }
     }
@@ -482,22 +482,22 @@ public final class fc extends hd5 implements f38 {
     @Override
     public final void onResume() {
         super.onResume();
-        q25 q25Var = this.X;
-        if (q25Var != null) {
-            q25Var.setPaused(false);
+        o25 o25Var = this.X;
+        if (o25Var != null) {
+            o25Var.setPaused(false);
             this.X.setDialogVisible(false);
         }
     }
 
     @Override
-    public final zo9 r0() {
+    public final zn9 r0() {
         zb zbVar = new zb(this, this.c, getParentActivity(), this.currentAccount, this.classGuid, new c(this, (byte) 7), getResourceProvider(), (byte) 0);
         this.i0 = zbVar;
         return zbVar;
     }
 
     @Override
-    public final teb t0() {
+    public final udb t0() {
         yb ybVar = new yb(getParentActivity(), (byte) 0);
         ybVar.c();
         return ybVar;

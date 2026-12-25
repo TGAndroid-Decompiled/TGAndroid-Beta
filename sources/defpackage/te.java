@@ -73,7 +73,7 @@ public final class te extends df {
         try {
             window.setAttributes(layoutParams);
         } catch (Throwable th) {
-            tk4.g(th, true);
+            rk4.g(th, true);
         }
     }
 
@@ -158,7 +158,7 @@ public final class te extends df {
             se seVar = new se(this, r2, window, (byte) 0);
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
             ofFloat.addUpdateListener(new f0(seVar, (byte) 6));
-            ofFloat.setDuration(220L).setInterpolator(m93.g);
+            ofFloat.setDuration(220L).setInterpolator(k93.g);
             this.l = ofFloat;
             ValueAnimator[] valueAnimatorArr = {ofFloat};
             return ofFloat;

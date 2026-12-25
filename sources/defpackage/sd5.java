@@ -1,76 +1,92 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLitePreparedStatement;
-public final class sd5 implements Runnable {
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class sd5 implements vwc {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final Object f;
+    public final c b;
 
-    public sd5(int i, long j, long j2, int i2, st2 st2Var) {
-        this.a = (byte) 0;
-        this.d = i;
-        this.b = j;
-        this.c = j2;
-        this.e = i2;
-        this.f = st2Var;
+    public sd5(c cVar, byte b) {
+        this.a = b;
+        this.b = cVar;
     }
 
     @Override
-    public final void run() {
-        SQLitePreparedStatement executeFast;
-        int i;
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        int i2 = this.e;
-        long j = this.b;
-        Object obj = this.f;
+        String str = "NULL_ERROR";
+        c cVar = this.b;
         switch (b) {
             case 0:
-                ud5.a(this.d, this.b, this.c, i2 + 1, (st2) obj);
-                return;
-            case 1:
-                x57 x57Var = (x57) obj;
-                long j2 = this.c;
-                int i3 = this.d;
-                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                try {
-                    if (i4 != 0) {
-                        executeFast = x57Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
-                    } else {
-                        executeFast = x57Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
-                    }
-                    executeFast.requery();
-                    executeFast.bindLong(1, j2);
-                    if (i4 != 0) {
-                        executeFast.bindLong(2, j);
-                        i = 3;
-                    } else {
-                        i = 2;
-                    }
-                    executeFast.bindInteger(i, i3);
-                    executeFast.bindInteger(i + 1, i2);
-                    executeFast.bindInteger(i + 2, 0);
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    tk4.g(e, true);
+                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cVar.F = -1;
+                if (existingbalance != null) {
+                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
+                    cVar.j = existingbalance.url;
+                }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.Z();
                     return;
                 }
+                return;
+            case 1:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cVar.D = -1;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    if (tL_error2 != null) {
+                        str = tL_error2.text;
+                    }
+                    sb.append(str);
+                    c.o(sb.toString());
+                    cVar.s0();
+                    return;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (walletState instanceof TL_wallet.TL_walletState) {
+                    TL_wallet.WalletState walletState2 = cVar.e;
+                    if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
+                        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
+                        TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
+                        if (currentTimeMillis - cVar.k < 30000) {
+                            tL_walletState2.balance = tL_walletState.balance;
+                        } else {
+                            cVar.l = false;
+                        }
+                        cVar.e = walletState;
+                        cVar.b0();
+                        cVar.Z();
+                        cVar.s0();
+                        return;
+                    }
+                }
+                cVar.l = false;
+                cVar.e = walletState;
+                cVar.b0();
+                cVar.Z();
+                cVar.s0();
+                return;
             default:
-                ((et7) obj).k2(this.d, this.e, -j, this.c);
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                cVar.E = -1;
+                if (updates == null) {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    if (tL_error3 != null) {
+                        str = tL_error3.text;
+                    }
+                    sb2.append(str);
+                    c.o(sb2.toString());
+                    return;
+                }
+                Utilities.d.b(new jn4(cVar, updates, (byte) 27));
                 return;
         }
-    }
-
-    public sd5(li0 li0Var, long j, long j2, int i, int i2, byte b) {
-        this.a = b;
-        this.f = li0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = i;
-        this.e = i2;
     }
 }

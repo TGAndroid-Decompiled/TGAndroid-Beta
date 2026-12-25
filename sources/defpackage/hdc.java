@@ -1,12 +1,20 @@
 package defpackage;
+public final class hdc extends g76 {
+    public final StringBuilder e;
 
-import android.graphics.Bitmap;
-public final class hdc {
-    public final Bitmap a;
-    public final io b;
+    public hdc() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
+    }
 
-    public hdc(idc idcVar, Bitmap bitmap) {
-        this.b = new io(0.0f, idcVar.q, 0L, 240L, m93.h);
-        this.a = bitmap;
+    @Override
+    public final g76 s() {
+        g76.t(this.e);
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        return "<!--" + this.e.toString() + "-->";
     }
 }

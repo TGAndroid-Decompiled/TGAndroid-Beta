@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-public class NotificationImageProvider extends ContentProvider implements f38 {
+public class NotificationImageProvider extends ContentProvider implements r28 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -26,7 +26,7 @@ public class NotificationImageProvider extends ContentProvider implements f38 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == j38.a2) {
+        if (i == v28.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -57,8 +57,8 @@ public class NotificationImageProvider extends ContentProvider implements f38 {
 
     @Override
     public final boolean onCreate() {
-        for (int i = 0; i < hwc.c(); i++) {
-            j38.f(i).a(this, j38.a2);
+        for (int i = 0; i < yuc.c(); i++) {
+            v28.f(i).a(this, v28.a2);
         }
         return true;
     }
@@ -99,8 +99,8 @@ public class NotificationImageProvider extends ContentProvider implements f38 {
                         }
                         while (!file.exists()) {
                             if (System.currentTimeMillis() - currentTimeMillis >= 3000) {
-                                if (g41.a) {
-                                    tk4.l("Waiting for " + str3 + " to download timed out");
+                                if (e41.a) {
+                                    rk4.l("Waiting for " + str3 + " to download timed out");
                                 }
                                 if (!TextUtils.isEmpty(queryParameter2)) {
                                     File file2 = new File(queryParameter2);
@@ -139,8 +139,8 @@ public class NotificationImageProvider extends ContentProvider implements f38 {
 
     @Override
     public final void shutdown() {
-        for (int i = 0; i < hwc.c(); i++) {
-            j38.f(i).n(this, j38.a2);
+        for (int i = 0; i < yuc.c(); i++) {
+            v28.f(i).n(this, v28.a2);
         }
     }
 

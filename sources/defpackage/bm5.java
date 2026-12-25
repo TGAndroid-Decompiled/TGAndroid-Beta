@@ -1,69 +1,83 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class bm5 extends k7f {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final em5 c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public abstract class bm5 extends FrameLayout {
+    public int a;
+    public bo5 b;
+    public um5 c;
+    public eh2 d;
+    public boolean e;
+    public final boolean f;
 
-    public bm5(em5 em5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = em5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public bm5(Context context, boolean z) {
+        super(context);
+        this.f = z;
     }
 
-    @Override
-    public final boolean a(int i, int i2) {
-        return true;
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        TLRPC.GroupCallParticipant groupCallParticipant2;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        em5 em5Var = this.c;
-        if (i < size && i2 < em5Var.e.size()) {
-            return ((gh2) arrayList.get(i)).equals(em5Var.e.get(i2));
-        }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = em5Var.e;
-        ArrayList arrayList3 = em5Var.e;
-        ArrayList arrayList4 = em5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 >= 0 && size3 < arrayList4.size() && size2 >= 0 && size2 < arrayList5.size()) {
-            if (fi7.F1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == fi7.F1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer)) {
-                return true;
-            }
-            return false;
-        }
-        if (i < arrayList.size()) {
-            groupCallParticipant = ((gh2) arrayList.get(i)).a;
+    public float getItemHeight() {
+        int measuredHeight;
+        bo5 bo5Var = this.b;
+        if (bo5Var != null) {
+            measuredHeight = bo5Var.F();
         } else {
-            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList5.get(size2);
+            measuredHeight = getMeasuredHeight();
         }
-        if (i2 < arrayList3.size()) {
-            groupCallParticipant2 = ((gh2) arrayList3.get(i2)).a;
+        return measuredHeight;
+    }
+
+    public eh2 getParticipant() {
+        return this.d;
+    }
+
+    public um5 getRenderer() {
+        return this.c;
+    }
+
+    @Override
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+    }
+
+    @Override
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int i3;
+        float f2;
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
+            return;
+        }
+        if (ul5.t5) {
+            f = 3.0f;
         } else {
-            groupCallParticipant2 = (TLRPC.GroupCallParticipant) arrayList4.get(size3);
+            f = 2.0f;
         }
-        if (fi7.F1(groupCallParticipant.peer) == fi7.F1(groupCallParticipant2.peer)) {
-            return true;
+        int M = cn.q.x - (cn.M(14.0f) << 1);
+        if (ul5.t5) {
+            i3 = -cn.M(90.0f);
+        } else {
+            i3 = 0;
         }
-        return false;
+        float f3 = M + i3;
+        if (ul5.u5) {
+            f2 = f3 / 2.0f;
+        } else {
+            f2 = f3 / f;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + cn.M(4.0f)), 1073741824));
     }
 
-    @Override
-    public final int c() {
-        em5 em5Var = this.c;
-        return em5Var.f.size() + em5Var.e.size();
-    }
-
-    @Override
-    public final int d() {
-        return this.b.size() + this.a.size();
+    public void setRenderer(um5 um5Var) {
+        this.c = um5Var;
     }
 }

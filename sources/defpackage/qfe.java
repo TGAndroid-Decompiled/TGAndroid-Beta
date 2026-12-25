@@ -1,7 +1,21 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface qfe extends Future {
-    void c(Runnable runnable, Executor executor);
+import java.nio.charset.Charset;
+public final class qfe {
+    public static final bae b = new bae((byte) 1);
+    public final ege a;
+
+    public qfe() {
+        whe wheVar;
+        try {
+            wheVar = (whe) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            wheVar = b;
+        }
+        whe[] wheVarArr = {bae.b, wheVar};
+        ?? obj = new Object();
+        obj.a = wheVarArr;
+        Charset charset = nae.a;
+        this.a = obj;
+    }
 }

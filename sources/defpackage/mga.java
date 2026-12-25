@@ -1,45 +1,22 @@
 package defpackage;
-
-import android.view.View;
-public final class mga implements x78, we {
-    public final byte a;
-    public final pga b;
-
-    public mga(pga pgaVar, byte b) {
-        this.a = b;
-        this.b = pgaVar;
+public final class mga extends kf0 implements nga {
+    @Override
+    public final long a() {
+        return -1L;
     }
 
     @Override
-    public final rqd A1(View view, rqd rqdVar) {
-        b36 J0 = cn.J0(rqdVar, false);
-        pga pgaVar = this.b;
-        pgaVar.e = J0;
-        pgaVar.c.setPadding(J0.a, J0.b, J0.c, J0.d);
-        pgaVar.b.requestLayout();
-        return rqd.b;
+    public final long b() {
+        return 0L;
     }
 
     @Override
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        pga pgaVar = this.b;
-        switch (b) {
-            case 1:
-                ef efVar2 = pgaVar.h0;
-                if (efVar2 != null) {
-                    efVar2.dismiss();
-                    return;
-                }
-                return;
-            default:
-                ef efVar3 = pgaVar.h0;
-                if (efVar3 != null) {
-                    efVar3.dismiss();
-                    pgaVar.h0 = null;
-                }
-                pgaVar.dismiss();
-                return;
-        }
+    public final long d(long j) {
+        return 0L;
+    }
+
+    @Override
+    public final int g() {
+        return -2147483647;
     }
 }

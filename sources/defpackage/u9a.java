@@ -1,21 +1,19 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
-public final class u9a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final RtpReceiver a;
+import android.graphics.Bitmap;
+import android.view.Surface;
+public interface u9a {
+    Surface a();
 
-    public u9a(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
-    }
+    ze3 b();
 
-    @Override
-    public final void dispose(long j) {
-        RtpReceiver.f(this.a, j);
-    }
+    int d();
 
-    @Override
-    public final void run(long j) {
-        RtpReceiver.e(this.a, j);
-    }
+    int e(Bitmap bitmap, hy2 hy2Var);
+
+    void f();
+
+    boolean g();
+
+    boolean h(long j);
 }

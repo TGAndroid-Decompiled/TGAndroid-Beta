@@ -1,32 +1,17 @@
 package defpackage;
 
-import java.util.concurrent.ThreadPoolExecutor;
-public final class m44 extends n8f {
-    public final n8f a;
-    public final ThreadPoolExecutor b;
-
-    public m44(n8f n8fVar, ThreadPoolExecutor threadPoolExecutor) {
-        this.a = n8fVar;
-        this.b = threadPoolExecutor;
-    }
+import android.text.Editable;
+public final class m44 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile m44 b;
+    public static Class c;
 
     @Override
-    public final void a(Throwable th) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.a(th);
-        } finally {
-            threadPoolExecutor.shutdown();
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        if (cls != null) {
+            return new v6b(cls, charSequence);
         }
-    }
-
-    @Override
-    public final void b(qra qraVar) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.b(qraVar);
-        } finally {
-            threadPoolExecutor.shutdown();
-        }
+        return super.newEditable(charSequence);
     }
 }

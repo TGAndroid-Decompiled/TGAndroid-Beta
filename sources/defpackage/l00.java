@@ -17,8 +17,8 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class l00 extends FrameLayout implements e8c {
-    public final gi9 a;
+public final class l00 extends FrameLayout implements w6c {
+    public final gh9 a;
     public final Paint b;
     public AnimatorSet c;
     public boolean d;
@@ -35,7 +35,7 @@ public final class l00 extends FrameLayout implements e8c {
         this.w = o00Var;
         this.b = new Paint();
         this.e = -1;
-        this.a = new gi9((byte) 3);
+        this.a = new gh9((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -50,9 +50,9 @@ public final class l00 extends FrameLayout implements e8c {
         ofFloat.addUpdateListener(new f0(this, (byte) 11));
         this.c.playTogether(ObjectAnimator.ofFloat(o00Var.d, View.TRANSLATION_Y, 0.0f), ofFloat);
         this.c.setDuration((int) (Math.min(1.0f, Math.max(0.0f, translationY) / d1) * 250.0f));
-        this.c.setInterpolator(m93.f);
+        this.c.setInterpolator(k93.f);
         this.c.addListener(new g0(this, (byte) 17));
-        j38.e().k(j38.l1, 512);
+        v28.e().k(v28.l1, 512);
         this.c.start();
     }
 
@@ -69,12 +69,12 @@ public final class l00 extends FrameLayout implements e8c {
         if (o00Var.Q) {
             return false;
         }
-        a52 a52Var = (a52) o00Var;
-        if (!a52Var.K1.v(motionEvent)) {
-            if (a52Var.K1.d() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.d && motionEvent.getPointerCount() == 1)) {
+        y42 y42Var = (y42) o00Var;
+        if (!y42Var.K1.v(motionEvent)) {
+            if (y42Var.K1.d() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.d && motionEvent.getPointerCount() == 1)) {
                 if (o00Var.n(motionEvent.getX(), motionEvent.getY())) {
-                    if (a52Var.K1.A()) {
-                        a52Var.dismiss();
+                    if (y42Var.K1.A()) {
+                        y42Var.dismiss();
                         return true;
                     }
                 } else {
@@ -137,7 +137,7 @@ public final class l00 extends FrameLayout implements e8c {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
             return true;
         }
     }
@@ -182,9 +182,9 @@ public final class l00 extends FrameLayout implements e8c {
     public final void onDraw(Canvas canvas) {
         Canvas canvas2;
         o00 o00Var = this.w;
-        j42 j42Var = o00Var.d;
-        if (j42Var != null) {
-            float left = j42Var.getLeft() + o00Var.w;
+        h42 h42Var = o00Var.d;
+        if (h42Var != null) {
+            float left = h42Var.getLeft() + o00Var.w;
             float right = o00Var.d.getRight() - o00Var.w;
             if (left > 0.0f) {
                 canvas2 = canvas;
@@ -215,29 +215,29 @@ public final class l00 extends FrameLayout implements e8c {
         Rect rect = o00Var.m0;
         boolean z5 = true;
         o00Var.T--;
-        j42 j42Var = o00Var.d;
+        h42 h42Var = o00Var.d;
         boolean z6 = false;
-        if (j42Var != null) {
-            int measuredHeight = (i4 - i2) - j42Var.getMeasuredHeight();
+        if (h42Var != null) {
+            int measuredHeight = (i4 - i2) - h42Var.getMeasuredHeight();
             n00 n00Var = o00Var.W;
             int i10 = n00Var.b;
             int i11 = i3 - i;
             int measuredWidth2 = ((((i11 - i10) - n00Var.d) - o00Var.d.getMeasuredWidth()) / 2) + i10;
             if (o00Var.g(rect) && rect.width() < i11) {
-                measuredWidth2 = qhf.b(rect.centerX() - (o00Var.d.getMeasuredWidth() / 2), 0, Math.max(0, i11 - o00Var.d.getMeasuredWidth()));
+                measuredWidth2 = igf.b(rect.centerX() - (o00Var.d.getMeasuredWidth() / 2), 0, Math.max(0, i11 - o00Var.d.getMeasuredWidth()));
             }
-            j42 j42Var2 = o00Var.d;
-            j42Var2.layout(measuredWidth2, measuredHeight, j42Var2.getMeasuredWidth() + measuredWidth2, o00Var.d.getMeasuredHeight() + measuredHeight);
+            h42 h42Var2 = o00Var.d;
+            h42Var2.layout(measuredWidth2, measuredHeight, h42Var2.getMeasuredWidth() + measuredWidth2, o00Var.d.getMeasuredHeight() + measuredHeight);
         }
         int childCount = getChildCount();
         int i12 = 0;
         while (i12 < childCount) {
             View childAt = getChildAt(i12);
             if (childAt.getVisibility() != 8 && childAt != o00Var.d) {
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((a52) o00Var).s1;
-                urd urdVar = chatAttachAlertPhotoLayout.A0;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((y42) o00Var).s1;
+                lqd lqdVar = chatAttachAlertPhotoLayout.A0;
                 me meVar = chatAttachAlertPhotoLayout.y0;
-                x82 x82Var = chatAttachAlertPhotoLayout.N;
+                v82 v82Var = chatAttachAlertPhotoLayout.N;
                 TextView textView = chatAttachAlertPhotoLayout.E0;
                 int i13 = i3 - i;
                 int i14 = i4 - i2;
@@ -255,34 +255,34 @@ public final class l00 extends FrameLayout implements e8c {
                 }
                 if (childAt == meVar) {
                     if (z4) {
-                        if (x82Var.getVisibility() == 0) {
-                            meVar.layout(0, yz6.y(222.0f, i4, i15), i13, yz6.y(96.0f, i4, i15));
+                        if (v82Var.getVisibility() == 0) {
+                            meVar.layout(0, jz6.z(222.0f, i4, i15), i13, jz6.z(96.0f, i4, i15));
                         } else {
-                            meVar.layout(0, yz6.y(126.0f, i4, i15), i13, i4 - i15);
+                            meVar.layout(0, jz6.z(126.0f, i4, i15), i13, i4 - i15);
                         }
-                    } else if (x82Var.getVisibility() == 0) {
-                        meVar.layout(yz6.y(222.0f, i5, i15), 0, i5 - cn.M(96.0f), i14 - i15);
+                    } else if (v82Var.getVisibility() == 0) {
+                        meVar.layout(jz6.z(222.0f, i5, i15), 0, i5 - cn.M(96.0f), i14 - i15);
                     } else {
-                        meVar.layout(yz6.y(126.0f, i5, i15), 0, i5, i14 - i15);
+                        meVar.layout(jz6.z(126.0f, i5, i15), 0, i5, i14 - i15);
                     }
-                } else if (childAt == urdVar) {
+                } else if (childAt == lqdVar) {
                     if (z4) {
-                        if (x82Var.getVisibility() == 0) {
-                            urdVar.layout(0, yz6.y(310.0f, i4, i15), i13, yz6.y(260.0f, i4, i15));
+                        if (v82Var.getVisibility() == 0) {
+                            lqdVar.layout(0, jz6.z(310.0f, i4, i15), i13, jz6.z(260.0f, i4, i15));
                         } else {
-                            urdVar.layout(0, yz6.y(176.0f, i4, i15), i13, yz6.y(126.0f, i4, i15));
+                            lqdVar.layout(0, jz6.z(176.0f, i4, i15), i13, jz6.z(126.0f, i4, i15));
                         }
-                    } else if (x82Var.getVisibility() == 0) {
-                        urdVar.layout(yz6.y(310.0f, i5, i15), 0, i5 - cn.M(260.0f), i14 - i15);
+                    } else if (v82Var.getVisibility() == 0) {
+                        lqdVar.layout(jz6.z(310.0f, i5, i15), 0, i5 - cn.M(260.0f), i14 - i15);
                     } else {
-                        urdVar.layout(yz6.y(176.0f, i5, i15), 0, i5 - cn.M(126.0f), i14 - i15);
+                        lqdVar.layout(jz6.z(176.0f, i5, i15), 0, i5 - cn.M(126.0f), i14 - i15);
                     }
                 } else if (childAt == textView) {
                     if (z4) {
                         M = (i13 - textView.getMeasuredWidth()) / 2;
                         int M2 = i4 - cn.M(167.0f);
                         textView.setRotation(0.0f);
-                        if (x82Var.getVisibility() == 0) {
+                        if (v82Var.getVisibility() == 0) {
                             M2 -= cn.M(96.0f);
                         }
                         measuredWidth = M2 - i15;
@@ -290,16 +290,16 @@ public final class l00 extends FrameLayout implements e8c {
                         M = i5 - cn.M(167.0f);
                         measuredWidth = (textView.getMeasuredWidth() / 2) + (i14 / 2);
                         textView.setRotation(-90.0f);
-                        if (x82Var.getVisibility() == 0) {
+                        if (v82Var.getVisibility() == 0) {
                             M -= cn.M(96.0f);
                         }
                     }
                     textView.layout(M, measuredWidth, textView.getMeasuredWidth() + M, textView.getMeasuredHeight() + measuredWidth);
-                } else if (childAt == x82Var) {
+                } else if (childAt == v82Var) {
                     if (z4) {
-                        int y = yz6.y(88.0f, i14, i15);
+                        int z7 = jz6.z(88.0f, i14, i15);
                         z3 = false;
-                        childAt.layout(0, y, childAt.getMeasuredWidth(), childAt.getMeasuredHeight() + y);
+                        childAt.layout(0, z7, childAt.getMeasuredWidth(), childAt.getMeasuredHeight() + z7);
                     } else {
                         z3 = false;
                         int M3 = (i + i13) - cn.M(88.0f);
@@ -378,18 +378,18 @@ public final class l00 extends FrameLayout implements e8c {
         o00Var.j0 = size;
         o00Var.k0 = size2;
         if (z) {
-            a52 a52Var = (a52) o00Var;
-            a52Var.E3 = 0;
-            a52Var.F3 = 0;
-            o42 o42Var = a52Var.K1;
-            if (o42Var != null) {
-                o42Var.S();
+            y42 y42Var = (y42) o00Var;
+            y42Var.E3 = 0;
+            y42Var.F3 = 0;
+            m42 m42Var = y42Var.K1;
+            if (m42Var != null) {
+                m42Var.S();
             }
-            o42 o42Var2 = a52Var.L1;
-            if (o42Var2 != null && o42Var2 != a52Var.K1) {
-                o42Var2.S();
+            m42 m42Var2 = y42Var.L1;
+            if (m42Var2 != null && m42Var2 != y42Var.K1) {
+                m42Var2.S();
             }
-            a52Var.J();
+            y42Var.J();
         }
         l00Var.setMeasuredDimension(size, size2);
         n00 n00Var = o00Var.W;
@@ -418,19 +418,19 @@ public final class l00 extends FrameLayout implements e8c {
         while (i6 < childCount) {
             View childAt = l00Var.getChildAt(i6);
             if (childAt.getVisibility() != 8 && childAt != o00Var.d) {
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((a52) o00Var).s1;
-                n92 n92Var = chatAttachAlertPhotoLayout.P;
-                x82 x82Var = chatAttachAlertPhotoLayout.N;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((y42) o00Var).s1;
+                l92 l92Var = chatAttachAlertPhotoLayout.P;
+                v82 v82Var = chatAttachAlertPhotoLayout.N;
                 au auVar = chatAttachAlertPhotoLayout.O;
                 if (size < size2) {
                     z3 = true;
                 } else {
                     z3 = false;
                 }
-                i92 i92Var = chatAttachAlertPhotoLayout.h0;
-                if (childAt == i92Var) {
+                g92 g92Var = chatAttachAlertPhotoLayout.h0;
+                if (childAt == g92Var) {
                     if (chatAttachAlertPhotoLayout.q0 && !chatAttachAlertPhotoLayout.s0) {
-                        i92Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                        g92Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                     }
                     l00Var.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0, View.MeasureSpec.makeMeasureSpec(size2, 1073741824), 0);
                 } else {
@@ -442,29 +442,29 @@ public final class l00 extends FrameLayout implements e8c {
                             meVar.measure(View.MeasureSpec.makeMeasureSpec(cn.M(126.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                         }
                     } else {
-                        urd urdVar = chatAttachAlertPhotoLayout.A0;
-                        if (childAt == urdVar) {
+                        lqd lqdVar = chatAttachAlertPhotoLayout.A0;
+                        if (childAt == lqdVar) {
                             if (z3) {
-                                urdVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824));
+                                lqdVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824));
                             } else {
-                                urdVar.measure(View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                                lqdVar.measure(View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                             }
                         } else {
-                            if (childAt == x82Var) {
+                            if (childAt == v82Var) {
                                 chatAttachAlertPhotoLayout.Y0 = true;
                                 if (z3) {
-                                    x82Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824));
+                                    v82Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824));
                                     if (auVar.o) {
-                                        x82Var.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
+                                        v82Var.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
                                         auVar.i1(0);
-                                        n92Var.f();
+                                        l92Var.f();
                                     }
                                 } else {
-                                    x82Var.measure(View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                                    v82Var.measure(View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                                     if (!auVar.o) {
-                                        x82Var.setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
+                                        v82Var.setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
                                         auVar.i1(1);
-                                        n92Var.f();
+                                        l92Var.f();
                                     }
                                 }
                                 chatAttachAlertPhotoLayout.Y0 = false;
@@ -487,7 +487,7 @@ public final class l00 extends FrameLayout implements e8c {
     @Override
     public final boolean onNestedPreFling(View view, float f, float f2) {
         o00 o00Var = this.w;
-        if (!o00Var.Q && ((a52) o00Var).O3 && f2 < 0.0f) {
+        if (!o00Var.Q && ((y42) o00Var).O3 && f2 < 0.0f) {
             return true;
         }
         return false;
@@ -495,18 +495,18 @@ public final class l00 extends FrameLayout implements e8c {
 
     @Override
     public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        o42 o42Var;
+        m42 m42Var;
         int currentItemTop;
         int max;
         o00 o00Var = this.w;
         if (!o00Var.Q && i2 != 0) {
-            a52 a52Var = (a52) o00Var;
+            y42 y42Var = (y42) o00Var;
             int i3 = 0;
             if (i2 < 0) {
-                if (a52Var.O3) {
+                if (y42Var.O3) {
                     i3 = i2;
-                } else if (a52Var.y0(view) && (currentItemTop = (o42Var = a52Var.K1).getCurrentItemTop()) != Integer.MAX_VALUE && (-i2) > (max = Math.max(0, a52Var.n0(o42Var) - currentItemTop))) {
-                    a52Var.t0();
+                } else if (y42Var.y0(view) && (currentItemTop = (m42Var = y42Var.K1).getCurrentItemTop()) != Integer.MAX_VALUE && (-i2) > (max = Math.max(0, y42Var.n0(m42Var) - currentItemTop))) {
+                    y42Var.t0();
                     i3 = i2 + max;
                 }
             }
@@ -519,13 +519,13 @@ public final class l00 extends FrameLayout implements e8c {
             b();
             if (o00Var.d.getTranslationY() > 0.0f && i2 > 0) {
                 iArr[1] = i2;
-                ((a52) o00Var).c0();
+                ((y42) o00Var).c0();
                 if (!this.n) {
                     this.n = true;
                     this.r = o00Var.d.getTranslationY();
                 }
-                j42 j42Var = o00Var.d;
-                j42Var.setTranslationY(Math.max(0.0f, j42Var.getTranslationY() - i2));
+                h42 h42Var = o00Var.d;
+                h42Var.setTranslationY(Math.max(0.0f, h42Var.getTranslationY() - i2));
                 invalidate();
             }
         }
@@ -538,12 +538,12 @@ public final class l00 extends FrameLayout implements e8c {
         if (!o00Var.Q) {
             if (i4 < 0 && o00Var.d.getTranslationY() == 0.0f) {
                 int i6 = -i4;
-                a52 a52Var = (a52) o00Var;
-                if (!a52Var.O3 && !a52Var.y0(view)) {
+                y42 y42Var = (y42) o00Var;
+                if (!y42Var.O3 && !y42Var.y0(view)) {
                     i5 = 0;
                 } else {
-                    if (!a52Var.O3) {
-                        a52Var.t0();
+                    if (!y42Var.O3) {
+                        y42Var.t0();
                     }
                     i5 = i6;
                 }
@@ -552,13 +552,13 @@ public final class l00 extends FrameLayout implements e8c {
             if (o00Var.M && !this.f) {
                 b();
                 if (i4 != 0) {
-                    ((a52) o00Var).c0();
+                    ((y42) o00Var).c0();
                     if (!this.n) {
                         this.n = true;
                         this.r = o00Var.d.getTranslationY();
                     }
-                    j42 j42Var = o00Var.d;
-                    j42Var.setTranslationY(Math.max(0.0f, j42Var.getTranslationY() - i4));
+                    h42 h42Var = o00Var.d;
+                    h42Var.setTranslationY(Math.max(0.0f, h42Var.getTranslationY() - i4));
                     invalidate();
                 }
             }
@@ -570,10 +570,10 @@ public final class l00 extends FrameLayout implements e8c {
         boolean z;
         this.a.b = i;
         o00 o00Var = this.w;
-        a52 a52Var = (a52) o00Var;
+        y42 y42Var = (y42) o00Var;
         boolean z2 = false;
-        a52Var.O3 = false;
-        if (!o00Var.Q && a52Var.y0(view2)) {
+        y42Var.O3 = false;
+        if (!o00Var.Q && y42Var.y0(view2)) {
             z = true;
         } else {
             z = false;
@@ -595,8 +595,8 @@ public final class l00 extends FrameLayout implements e8c {
         o00 o00Var = this.w;
         if (!o00Var.Q) {
             if (!o00Var.M) {
-                a52 a52Var = (a52) o00Var;
-                if (!a52Var.O3 && !a52Var.y0(view2)) {
+                y42 y42Var = (y42) o00Var;
+                if (!y42Var.O3 && !y42Var.y0(view2)) {
                     return false;
                 }
             }
@@ -684,18 +684,18 @@ public final class l00 extends FrameLayout implements e8c {
 
     @Override
     public final void updateColors() {
-        a52 a52Var = (a52) this.w;
+        y42 y42Var = (y42) this.w;
         try {
-            a52Var.N();
-            a52Var.o1();
-            int u0 = l8c.u0(l8c.d5, a52Var.a);
-            t7 t7Var = a52Var.z2;
-            if (t7Var != null && u0 != a52Var.Y3) {
-                a52Var.Y3 = u0;
+            y42Var.N();
+            y42Var.o1();
+            int u0 = d7c.u0(d7c.d5, y42Var.a);
+            t7 t7Var = y42Var.z2;
+            if (t7Var != null && u0 != y42Var.Y3) {
+                y42Var.Y3 = u0;
                 t7Var.setIconColor(u0);
             }
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 

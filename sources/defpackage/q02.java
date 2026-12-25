@@ -1,62 +1,51 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.util.Property;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class q02 implements View.OnTouchListener {
-    public final byte a = 2;
-    public final Rect b = new Rect();
-    public final f38 c;
+public final class q02 extends Property {
+    public final byte a;
 
-    public q02(ro8 ro8Var) {
-        this.c = ro8Var;
+    public q02(Class cls, String str, byte b) {
+        super(cls, str);
+        this.a = b;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        r02 r02Var;
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        f38 f38Var = this.c;
-        Rect rect = this.b;
-        switch (b) {
+    public final Object get(Object obj) {
+        switch (this.a) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) f38Var;
-                if (motionEvent.getActionMasked() == 0 && (r02Var = chatActivityEnterView.R0) != null && r02Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        chatActivityEnterView.R0.dismiss();
-                    }
-                }
-                return false;
+                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
             case 1:
-                ro8 ro8Var = (ro8) f38Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var = ro8Var.O) != null && o8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        ro8Var.O.d(true);
-                    }
-                }
-                return false;
+                return Float.valueOf(((dg2) obj).le);
+            case 2:
+                return Float.valueOf(((it8) obj).a);
+            case 3:
+                return Float.valueOf(((bl9) obj).w);
             default:
-                gq8 gq8Var = (gq8) f38Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = gq8Var.q0) != null && o8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        gq8Var.q0.d(true);
-                    }
-                }
-                return false;
+                return Float.valueOf(((eac) obj).h);
         }
     }
 
-    public q02(gq8 gq8Var) {
-        this.c = gq8Var;
-    }
-
-    public q02(ChatActivityEnterView chatActivityEnterView) {
-        this.c = chatActivityEnterView;
+    @Override
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setTranslationY(((Integer) obj2).intValue());
+                return;
+            case 1:
+                ((dg2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                return;
+            case 2:
+                ((it8) obj).b(((Float) obj2).floatValue());
+                return;
+            case 3:
+                ((bl9) obj).setTransitionProgress(((Float) obj2).floatValue());
+                return;
+            default:
+                eac eacVar = (eac) obj;
+                eacVar.h = ((Float) obj2).floatValue();
+                eacVar.invalidate();
+                return;
+        }
     }
 }

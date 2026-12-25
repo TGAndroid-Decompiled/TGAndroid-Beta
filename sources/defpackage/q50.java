@@ -14,6 +14,7 @@ public final class q50 implements ThreadFactory {
 
     @Override
     public final Thread newThread(Runnable runnable) {
+        Thread lambda$new$0;
         switch (this.a) {
             case 0:
                 return new Thread(runnable, "AudioRecorderFiles");
@@ -29,15 +30,16 @@ public final class q50 implements ThreadFactory {
                 thread.setDaemon(true);
                 return thread;
             case 5:
-                return new Thread(runnable, "Lottie-" + vj9.R0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + vi9.R0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + vj9.S0.getAndIncrement());
+                return new Thread(runnable, "LottieLow-" + vi9.S0.getAndIncrement());
             case 7:
                 return new Thread(runnable, "RoundVideoFiles");
             case 8:
                 return new Thread(runnable, "RoundVideoOutput");
             case 9:
-                return WalletEngine2.y(runnable);
+                lambda$new$0 = WalletEngine2.lambda$new$0(runnable);
+                return lambda$new$0;
             case 10:
                 String str = WidgetEngineService.b;
                 Thread thread2 = new Thread(runnable, "widget-engine-destroy");

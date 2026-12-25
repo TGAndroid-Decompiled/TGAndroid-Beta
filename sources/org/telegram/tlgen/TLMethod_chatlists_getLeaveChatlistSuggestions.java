@@ -11,7 +11,7 @@ public class TLMethod_chatlists_getLeaveChatlistSuggestions extends TLMethod<Vec
 
     @Override
     public Vector<TLRPC.Peer> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new oc7((byte) 26));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new zb7((byte) 26));
     }
 
     @Override

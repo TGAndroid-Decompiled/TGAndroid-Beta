@@ -2,13 +2,13 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class bc extends gtc {
+public final class bc extends xrc {
     static {
-        gtc.h(new gtc());
+        xrc.h(new xrc());
     }
 
-    public static htc i(int i, int i2, CharSequence charSequence, String str) {
-        htc M = htc.M(bc.class);
+    public static yrc i(int i, int i2, CharSequence charSequence, String str) {
+        yrc M = yrc.M(bc.class);
         M.d = i;
         M.A = i2;
         M.k = 2131231111;
@@ -18,12 +18,12 @@ public final class bc extends gtc {
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((cc) view).a(htcVar.A, htcVar.k, htcVar.m, htcVar.n);
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        ((cc) view).a(yrcVar.A, yrcVar.k, yrcVar.m, yrcVar.n);
     }
 
     @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new cc(context, h8cVar);
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new cc(context, z6cVar);
     }
 }

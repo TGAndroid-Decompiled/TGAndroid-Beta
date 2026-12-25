@@ -1,45 +1,51 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.lang.reflect.InvocationTargetException;
 public final class zy4 {
-    public boolean a = false;
-    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
-    public a15 c;
-    public final hz4 d;
+    public static final f4b b = new f4b(0);
+    public final fz4 a;
 
-    public zy4(hz4 hz4Var) {
-        this.d = hz4Var;
+    public zy4(fz4 fz4Var) {
+        this.a = fz4Var;
     }
 
-    public final void a() {
-        boolean K = hz4.K(3);
-        hz4 hz4Var = this.d;
-        if (K) {
-            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + hz4Var);
+    public static Class b(ClassLoader classLoader, String str) {
+        f4b f4bVar = b;
+        f4b f4bVar2 = (f4b) f4bVar.get(classLoader);
+        if (f4bVar2 == null) {
+            f4bVar2 = new f4b(0);
+            f4bVar.put(classLoader, f4bVar2);
         }
-        if (hz4.K(3)) {
-            Log.d("FragmentManager", "cancelBackStackTransition for transition " + hz4Var.h);
+        Class cls = (Class) f4bVar2.get(str);
+        if (cls == null) {
+            Class<?> cls2 = Class.forName(str, false, classLoader);
+            f4bVar2.put(str, cls2);
+            return cls2;
         }
-        eg0 eg0Var = hz4Var.h;
-        if (eg0Var != null) {
-            eg0Var.r = false;
-            eg0Var.d();
-            eg0 eg0Var2 = hz4Var.h;
-            dp4 dp4Var = new dp4(hz4Var, (byte) 14);
-            ArrayList arrayList = eg0Var2.p;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                eg0Var2.p = arrayList;
-            }
-            arrayList.add(dp4Var);
-            hz4Var.h.e(false, true);
-            hz4Var.i = true;
-            hz4Var.A(true);
-            hz4Var.E();
-            hz4Var.i = false;
-            hz4Var.h = null;
+        return cls;
+    }
+
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new RuntimeException(jz6.n("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new RuntimeException(jz6.n("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
+        }
+    }
+
+    public final cy4 a(String str) {
+        try {
+            return (cy4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(jz6.n("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new RuntimeException(jz6.n("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new RuntimeException(jz6.n("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new RuntimeException(jz6.n("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
         }
     }
 }

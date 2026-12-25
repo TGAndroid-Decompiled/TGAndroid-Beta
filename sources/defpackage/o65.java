@@ -1,61 +1,106 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.PasscodeActivity;
-public final class o65 implements View.OnFocusChangeListener {
-    public final byte a;
-    public final Object b;
-    public final EditTextBoldCursor c;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public final class o65 extends FrameLayout {
+    public final byte a = 0;
+    public float b;
+    public final KeyEvent.Callback c;
 
-    public o65(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = editTextBoldCursor;
+    public o65(Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = 1.0f;
+        this.c = linearLayout;
+        addView(linearLayout);
+    }
+
+    public final void a(float f) {
+        this.b = f;
+        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
+        requestLayout();
+        invalidate();
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        int i;
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        Object obj = this.b;
-        switch (b) {
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
             case 0:
-                t65 t65Var = (t65) obj;
-                if (!z) {
-                    t65Var.i(editTextBoldCursor.getText().toString());
+                float f = this.b;
+                if (f >= 1.0f) {
+                    return super.drawChild(canvas, view, j);
                 }
-                t65Var.m();
-                if (t65Var.B != z) {
-                    t65Var.B = z;
-                    EditTextBoldCursor editTextBoldCursor2 = t65Var.m;
-                    if (z) {
-                        i = cn.M(28.0f);
-                    } else {
-                        i = 0;
-                    }
-                    editTextBoldCursor2.setPadding(0, 0, i, 0);
-                    t65Var.o.animate().cancel();
-                    ImageView imageView = t65Var.o;
-                    if (z) {
-                        imageView.setVisibility(0);
-                        t65Var.o.setAlpha(0.0f);
-                        t65Var.o.setScaleX(0.6f);
-                        t65Var.o.setScaleY(0.6f);
-                        t65Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(m93.h).withEndAction(null).start();
-                    } else {
-                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(m93.h).withEndAction(new k65(t65Var, (byte) 1)).start();
-                    }
-                }
-                t65Var.l();
+                float max = Math.max(0.01f, f);
+                canvas.save();
+                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                super.onAttachedToWindow();
+                u51.a(((wkb) this.c).c, new k00(this, (byte) 22));
                 return;
             default:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                passcodeActivity.w.setEditText((ep2) editTextBoldCursor);
-                passcodeActivity.w.setDispatchBackWhenEmpty(true);
+                super.onAttachedToWindow();
                 return;
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                super.onDetachedFromWindow();
+                u51.h(((wkb) this.c).c);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int round = Math.round(cn.M(4.0f) * this.b);
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                linearLayout.measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                setMeasuredDimension(Math.round((cn.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public o65(wkb wkbVar, Context context, float f) {
+        super(context);
+        this.c = wkbVar;
+        this.b = f;
     }
 }

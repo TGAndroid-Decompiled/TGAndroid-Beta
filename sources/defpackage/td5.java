@@ -1,23 +1,13 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 public final class td5 {
-    public final int a;
-    public final long c;
-    public final int d;
-    public final WeakReference f;
-    public String g;
-    public boolean h;
-    public final long e = System.currentTimeMillis();
-    public final String b = Long.toHexString(Utilities.b.nextLong());
+    public final c a;
+    public final TL_wallet.walletTransaction b;
 
-    public td5(int i, long j, e eVar) {
-        this.a = i;
-        this.c = j;
-        this.d = ConnectionsManager.getInstance(i).getCurrentTime();
-        this.f = new WeakReference(eVar);
+    public td5(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
     }
 }

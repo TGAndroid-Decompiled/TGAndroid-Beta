@@ -1,4 +1,3 @@
 package defpackage;
-public interface jo2 {
-    void close();
+public final class jo2 extends IllegalStateException {
 }

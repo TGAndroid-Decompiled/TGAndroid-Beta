@@ -1,28 +1,65 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface q22 {
-    i6b H();
+import android.content.Context;
+import android.view.View;
+public final class q22 extends df0 {
+    public final byte e;
 
-    boolean P();
+    public q22(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
+    }
 
-    long R();
+    @Override
+    public final void invalidate() {
+        switch (this.e) {
+            case 1:
+                if (zu5.c) {
+                    zu5.b.add(this);
+                    return;
+                } else {
+                    super.invalidate();
+                    return;
+                }
+            default:
+                super.invalidate();
+                return;
+        }
+    }
 
-    long a();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        switch (this.e) {
+            case 0:
+                int i4 = this.a.n;
+                if (i4 == 0) {
+                    i3 = 0;
+                } else {
+                    i3 = bs1.i(i4, 1, 20, 24);
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(i3), 1073741824), i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
 
-    long c();
-
-    TLRPC.Chat e();
-
-    fh2 getGroupCall();
-
-    TLRPC.User j();
-
-    void l(int i, int i2, boolean z, int i3, boolean z2, int i4);
-
-    boolean p();
-
-    ec2 r();
-
-    void s();
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (zu5.c) {
+                    zu5.b.add(this);
+                    return;
+                } else {
+                    super.invalidate(i, i2, i3, i4);
+                    return;
+                }
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+        }
+    }
 }

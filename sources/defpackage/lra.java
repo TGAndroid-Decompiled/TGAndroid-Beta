@@ -1,22 +1,36 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class lra {
-    public float[] a;
-    public Bitmap g;
-    public fb5 h;
-    public Bitmap i;
-    public boolean j;
-    public int m;
-    public Bitmap n;
-    public Canvas o;
-    public final gb5 b = new gb5();
-    public final hb5 c = new hb5();
-    public final hb5 d = new hb5();
-    public final Paint e = new Paint(2);
-    public final Paint f = new Paint(5);
-    public float k = 1.0f;
-    public int l = -1;
+import java.io.FileInputStream;
+import java.io.IOException;
+public final class lra implements jqa {
+    public final vra a;
+
+    public lra(vra vraVar) {
+        vraVar.getClass();
+        this.a = vraVar;
+    }
+
+    @Override
+    public final Object c() {
+        return new kra(this.a.a(null), null, null);
+    }
+
+    @Override
+    public final void e(Object obj, lsc lscVar) {
+        byte[] bytes = o96.d.b(kra.Companion.serializer(), (kra) obj).getBytes(on1.a);
+        bytes.getClass();
+        lscVar.a.write(bytes);
+    }
+
+    @Override
+    public final Object l(FileInputStream fileInputStream) {
+        try {
+            o96 o96Var = o96.d;
+            String str = new String(eie.b(fileInputStream), on1.a);
+            h5g h5gVar = o96Var.b;
+            return (kra) o96Var.a(kra.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new IOException("Cannot parse session data", e);
+        }
+    }
 }

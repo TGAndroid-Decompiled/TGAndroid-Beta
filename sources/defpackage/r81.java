@@ -1,28 +1,54 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.IBinder;
-import java.util.UUID;
-public abstract class r81 {
-    public static final int a;
-    public static final UUID b;
-    public static final UUID c;
-    public static final UUID d;
-    public static final UUID e;
-    public static final UUID f;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+public final class r81 {
+    public static final String c;
+    public static final Set d;
+    public static final r81 e;
+    public static final r81 f;
+    public final String a;
+    public final String b;
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 30) {
-            i = IBinder.getSuggestedMaxIpcSizeBytes();
-        } else {
-            i = 65536;
+        String a = nmf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        c = a;
+        String a2 = nmf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = nmf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new pa4("proto"), new pa4("json"))));
+        e = new r81(a, null);
+        f = new r81(a2, a3);
+    }
+
+    public r81(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public static r81 a(byte[] bArr) {
+        String str = new String(bArr, Charset.forName("UTF-8"));
+        String str2 = null;
+        if (str.startsWith("1$")) {
+            String[] split = str.substring(2).split("\\Q\\\\E", 2);
+            if (split.length == 2) {
+                String str3 = split[0];
+                if (!str3.isEmpty()) {
+                    String str4 = split[1];
+                    if (!str4.isEmpty()) {
+                        str2 = str4;
+                    }
+                    return new r81(str3, str2);
+                }
+                to6.k("Missing endpoint in CCTDestination extras");
+                return null;
+            }
+            to6.k("Extra is not a valid encoded LegacyFlgDestination");
+            return null;
         }
-        a = i;
-        b = new UUID(0L, 0L);
-        c = new UUID(1186680826959645954L, -5988876978535335093L);
-        d = new UUID(-2129748144642739255L, 8654423357094679310L);
-        e = new UUID(-1301668207276963122L, -6645017420763422227L);
-        f = new UUID(-7348484286925749626L, -6083546864340672619L);
+        to6.k("Version marker missing from extras");
+        return null;
     }
 }

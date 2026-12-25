@@ -1,41 +1,27 @@
 package defpackage;
+public final class rw8 extends tx4 {
+    public final kbc f;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-public final class rw8 implements Parcelable {
-    public static final Parcelable.Creator<rw8> CREATOR = new wa7((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
-
-    public rw8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(ab7.class.getClassLoader());
+    public rw8(lbc lbcVar) {
+        super(lbcVar);
+        this.f = new kbc();
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
+    public final ibc f(int i, ibc ibcVar, boolean z) {
+        lbc lbcVar = this.e;
+        ibc f = lbcVar.f(i, ibcVar, z);
+        if (lbcVar.m(f.c, this.f, 0L).a()) {
+            Object obj = ibcVar.a;
+            Object obj2 = ibcVar.b;
+            int i2 = ibcVar.c;
+            long j = ibcVar.d;
+            long j2 = ibcVar.e;
+            ha haVar = ha.c;
+            f.h(obj, obj2, i2, j, j2, true);
+            return f;
+        }
+        f.f = true;
+        return f;
     }
 }

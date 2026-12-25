@@ -1,42 +1,92 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class phb implements Runnable {
-    public final byte a;
-    public final EditTextBoldCursor b;
-    public final i01[] c;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
+public final class phb extends xrc {
+    public static final int b = 0;
 
-    public phb(i01[] i01VarArr, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 0;
-        this.c = i01VarArr;
-        this.b = editTextBoldCursor;
+    static {
+        xrc.h(new xrc());
+    }
+
+    public static yrc i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
+        String e;
+        yrc M = yrc.M(phb.class);
+        M.d = i;
+        M.A = i2;
+        long j = tL_starsTopupOption.stars;
+        M.C = j;
+        M.m = uo6.H(' ', "StarsCount", (int) j);
+        if (tL_starsTopupOption.loadingStorePrice) {
+            e = null;
+        } else {
+            e = yk0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
+        }
+        M.n = e;
+        M.H = tL_starsTopupOption;
+        return M;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        i01[] i01VarArr = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                i01VarArr[0].r0(true);
-                editTextBoldCursor.requestFocus();
-                cn.g3(new k(editTextBoldCursor, (byte) 6));
-                return;
-            case 1:
-                cn.x1(editTextBoldCursor);
-                i01VarArr[0].dismiss();
-                return;
-            default:
-                cn.x1(editTextBoldCursor);
-                i01VarArr[0].dismiss();
-                return;
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        float f;
+        qhb qhbVar = (qhb) view;
+        int i = yrcVar.A;
+        CharSequence charSequence = yrcVar.m;
+        CharSequence charSequence2 = yrcVar.n;
+        kp kpVar = qhbVar.e;
+        TextView textView = qhbVar.d;
+        boolean equals = TextUtils.equals(textView.getText(), charSequence);
+        qhbVar.n = i;
+        if (!equals) {
+            qhbVar.r.f(true, i);
         }
+        textView.setText(charSequence);
+        if (charSequence2 == null) {
+            if (qhbVar.f == null) {
+                SpannableString spannableString = new SpannableString("x");
+                qhbVar.f = spannableString;
+                spannableString.setSpan(new do6(cn.M(55.0f), kpVar), 0, qhbVar.f.length(), 33);
+            }
+            charSequence2 = qhbVar.f;
+        }
+        kpVar.setText(charSequence2);
+        if (uo6.a0) {
+            f = -1.0f;
+        } else {
+            f = 1.0f;
+        }
+        if (equals) {
+            textView.animate().translationX(f * (i - 1) * cn.M(2.66f)).setDuration(320L).setInterpolator(k93.h).start();
+        } else {
+            textView.setTranslationX(f * (i - 1) * cn.M(2.66f));
+        }
+        qhbVar.h = z;
+        qhbVar.invalidate();
     }
 
-    public phb(EditTextBoldCursor editTextBoldCursor, i01[] i01VarArr, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-        this.c = i01VarArr;
+    @Override
+    public final boolean c(yrc yrcVar, yrc yrcVar2) {
+        if (yrcVar.A == yrcVar2.A && yrcVar.d == yrcVar2.d && TextUtils.equals(yrcVar.n, yrcVar2.n)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new qhb(context, z6cVar);
+    }
+
+    @Override
+    public final boolean e(yrc yrcVar, yrc yrcVar2) {
+        if (yrcVar.d == yrcVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

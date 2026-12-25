@@ -22,8 +22,8 @@ public abstract class lg0 {
         synchronized (lg0.class) {
             executorService = a;
             if (executorService == null) {
-                String str = ayc.a;
-                executorService = Executors.newSingleThreadExecutor(new kw2("ExoPlayer:BackgroundExecutor", (byte) 1));
+                String str = swc.a;
+                executorService = Executors.newSingleThreadExecutor(new iw2("ExoPlayer:BackgroundExecutor", (byte) 1));
                 a = executorService;
             }
         }

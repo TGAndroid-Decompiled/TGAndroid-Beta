@@ -1,57 +1,35 @@
 package defpackage;
-public abstract class iyf {
-    public static String a(gbf gbfVar) {
-        StringBuilder sb = new StringBuilder(gbfVar.g());
-        for (int i = 0; i < gbfVar.g(); i++) {
-            byte c = gbfVar.c(i);
-            if (c != 34) {
-                if (c != 39) {
-                    if (c != 92) {
-                        switch (c) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (c >= 32 && c <= 126) {
-                                    sb.append((char) c);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((c >>> 6) & 3) + 48));
-                                    sb.append((char) (((c >>> 3) & 7) + 48));
-                                    sb.append((char) ((c & 7) + 48));
-                                    break;
-                                }
-                                break;
+public final class iyf extends y5g {
+    private static final iyf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+
+    static {
+        ?? y5gVar = new y5g();
+        zzb = y5gVar;
+        y5g.e(iyf.class, y5gVar);
+    }
+
+    @Override
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                    } else {
-                        sb.append("\\\\");
+                        return zzb;
                     }
-                } else {
-                    sb.append("\\'");
+                    return new x5g(zzb);
                 }
-            } else {
-                sb.append("\\\"");
+                return new y5g();
             }
+            return new v7g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", h5g.s, "zzf", "zzg"});
         }
-        return sb.toString();
+        return (byte) 1;
     }
 }

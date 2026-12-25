@@ -1,129 +1,71 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public final class a4b implements h50 {
-    public long b;
-    public long c;
-    public d50 d;
-    public d50 e;
-    public ByteBuffer f;
-    public ByteBuffer g;
-    public ByteBuffer h;
-    public long i;
-    public long j;
-    public boolean k;
+import android.view.View;
+public final class a4b implements dk6, il3 {
+    public final View a;
+    public boolean b;
+    public float c = 1.0f;
+    public float d = 1.0f;
+    public float e = 1.0f;
 
-    @Override
-    public final boolean c() {
-        if (this.k && this.i >= this.j && !this.h.hasRemaining()) {
-            return true;
-        }
-        return false;
+    public a4b(View view) {
+        this.a = view;
     }
 
     @Override
-    public final ByteBuffer d() {
-        boolean z;
-        if (this.k && !this.h.hasRemaining()) {
-            long j = this.i;
-            long j2 = this.j;
-            if (j < j2) {
-                long j3 = (j2 - j) * this.d.d;
-                if (j3 >= 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                alf.q(z);
-                if (this.g.capacity() == 0) {
-                    this.g = ByteBuffer.allocateDirect(this.d.d << 12).order(ByteOrder.nativeOrder());
-                }
-                this.g.clear();
-                if (j3 < this.g.capacity()) {
-                    this.g.limit((int) j3);
-                }
-                this.i += this.g.remaining() / this.d.d;
-                return this.g;
+    public final void a() {
+        View view = this.a;
+        if (!b4b.g(view)) {
+            if (view instanceof c4b) {
+                ((c4b) view).X();
+            } else {
+                view.setVisibility(8);
             }
+            c(1.0f, 1.0f);
         }
-        ByteBuffer byteBuffer = this.h;
-        this.h = h50.a;
-        return byteBuffer;
     }
 
     @Override
-    public final void e(f50 f50Var) {
-        d50 d50Var = this.e;
-        this.d = d50Var;
-        long j = this.c;
-        this.b = j;
-        this.j = ayc.s(d50Var.a, j);
-        this.i = 0L;
-        ByteBuffer byteBuffer = h50.a;
-        this.g = byteBuffer;
-        this.f = byteBuffer;
-        this.h = byteBuffer;
-        boolean z = false;
-        this.k = false;
-        alf.q((!isActive() || f50Var.a == 0) ? true : true);
+    public final int b(boolean z) {
+        return 0;
     }
 
-    @Override
-    public final void f(ByteBuffer byteBuffer) {
-        if (!byteBuffer.hasRemaining()) {
+    public final void c(float f, float f2) {
+        float f3 = this.c;
+        if (f3 == f && this.d == f2) {
             return;
         }
-        this.i += byteBuffer.remaining() / this.d.d;
-        int remaining = byteBuffer.remaining();
-        if (this.f.capacity() < remaining) {
-            this.f = ByteBuffer.allocateDirect(remaining).order(ByteOrder.nativeOrder());
-        } else {
-            this.f.clear();
+        int i = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
+        View view = this.a;
+        if (i == 0) {
+            this.e = view.getAlpha();
         }
-        this.f.put(byteBuffer).flip();
-        this.h = this.f;
+        this.c = f;
+        this.d = f2;
+        view.setAlpha(this.e * f);
+        float min = Math.min(cn.V1(0.6f, 1.0f, f), f2);
+        view.setScaleX(min);
+        view.setScaleY(min);
     }
 
-    @Override
-    public final d50 g(d50 d50Var) {
-        if (ayc.P(d50Var.c)) {
-            this.e = d50Var;
-            return d50Var;
-        }
-        throw new g50(d50Var);
-    }
-
-    @Override
-    public final void h() {
-        this.k = true;
-    }
-
-    @Override
-    public final boolean isActive() {
-        if (!this.d.equals(d50.e) && this.b != -9223372036854775807L) {
+    public final boolean equals(Object obj) {
+        if ((obj instanceof a4b) && ((a4b) obj).a == this.a) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final void reset() {
-        d50 d50Var = d50.e;
-        this.e = d50Var;
-        this.d = d50Var;
-        this.j = 0L;
-        this.b = -9223372036854775807L;
-        this.c = -9223372036854775807L;
-        this.i = 0L;
-        ByteBuffer byteBuffer = h50.a;
-        this.g = byteBuffer;
-        this.f = byteBuffer;
-        this.k = false;
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
     }
 
     @Override
-    public final long i(long j) {
-        return j;
+    public final int getWidth() {
+        return b4b.e(this.a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

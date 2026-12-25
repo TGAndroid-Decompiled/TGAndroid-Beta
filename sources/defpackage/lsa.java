@@ -1,36 +1,29 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-public final class lsa implements jra {
-    public final vsa a;
+import org.telegram.ui.SessionsActivity;
+public final class lsa implements Runnable {
+    public final byte a;
+    public final SessionsActivity b;
+    public final boolean c;
 
-    public lsa(vsa vsaVar) {
-        vsaVar.getClass();
-        this.a = vsaVar;
+    public lsa(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
     @Override
-    public final Object c() {
-        return new ksa(this.a.a(null), null, null);
-    }
-
-    @Override
-    public final void e(Object obj, utc utcVar) {
-        byte[] bytes = r96.d.b(ksa.Companion.serializer(), (ksa) obj).getBytes(qn1.a);
-        bytes.getClass();
-        utcVar.a.write(bytes);
-    }
-
-    @Override
-    public final Object l(FileInputStream fileInputStream) {
-        try {
-            r96 r96Var = r96.d;
-            String str = new String(mje.b(fileInputStream), qn1.a);
-            q6g q6gVar = r96Var.b;
-            return (ksa) r96Var.a(ksa.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new IOException("Cannot parse session data", e);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.x0(z);
+                return;
+            default:
+                sessionsActivity.x0(z);
+                return;
         }
     }
 }

@@ -1,36 +1,63 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class l4d {
-    public static final ArrayList d = new ArrayList();
-    public WeakHashMap a;
-    public SparseArray b;
-    public WeakReference c;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class l4d extends View {
+    public k4d a;
+    public int b;
+    public final RectF c;
+    public CharSequence d;
+    public t3c e;
+    public boolean f;
+    public rua h;
+    public final io n;
+    public final n4d r;
 
-    public final View a(View view) {
-        int size;
-        WeakHashMap weakHashMap = this.a;
-        if (weakHashMap != null && weakHashMap.containsKey(view)) {
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
-                    View a = a(viewGroup.getChildAt(childCount));
-                    if (a != null) {
-                        return a;
-                    }
-                }
-            }
-            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
-            if (arrayList != null && arrayList.size() - 1 >= 0) {
-                arrayList.get(size).getClass();
-                w5c.o();
-            }
+    public l4d(n4d n4dVar, Context context) {
+        super(context);
+        this.r = n4dVar;
+        this.c = new RectF();
+        this.n = new io(360L, this, k93.h);
+    }
+
+    @Override
+    public int getId() {
+        return this.a.a;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l4d.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        k4d k4dVar = this.a;
+        if (k4dVar != null && (i = this.r.K) != -1 && k4dVar.a == i) {
+            z = true;
+        } else {
+            z = false;
         }
-        return null;
+        accessibilityNodeInfo.setSelected(z);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        k4d k4dVar = this.a;
+        n4d n4dVar = this.r;
+        setMeasuredDimension(cn.M(n4dVar.r << 1) + k4dVar.a(n4dVar.c) + n4dVar.M, View.MeasureSpec.getSize(i2));
+    }
+
+    public void setReordering(boolean z) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        invalidate();
     }
 }

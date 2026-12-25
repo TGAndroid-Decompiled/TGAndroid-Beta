@@ -1,67 +1,99 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.SystemClock;
-public final class cta {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final psa d;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class cta extends AbstractSet {
+    public final byte a;
 
-    static {
-        String str = ayc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+    @Override
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.add(obj);
+        }
     }
 
-    public cta(int i, Bundle bundle, long j, psa psaVar) {
-        boolean z = true;
-        if (psaVar != null && i >= 0 && i != 1) {
-            z = false;
+    @Override
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.addAll(collection);
         }
-        alf.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (psaVar == null && i < 0) {
-            psaVar = new psa(i);
-        }
-        this.d = psaVar;
     }
 
-    public static cta a(Bundle bundle) {
-        psa psaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle p = ayc.p(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(psa.d, 1000);
-            String string = bundle2.getString(psa.e, "");
-            Bundle p2 = ayc.p(bundle2.getBundle(psa.f));
-            if (p2 == null) {
-                p2 = Bundle.EMPTY;
-            }
-            psaVar = new psa(string, i2, p2);
-        } else if (i != 0) {
-            psaVar = new psa(i);
-        } else {
-            psaVar = null;
+    @Override
+    public void clear() {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                super.clear();
+                return;
         }
-        psa psaVar2 = psaVar;
-        if (p == null) {
-            p = Bundle.EMPTY;
-        }
-        return new cta(i, p, j, psaVar2);
     }
 
-    public cta(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+    @Override
+    public boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.remove(obj);
+        }
+    }
+
+    @Override
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                if (collection instanceof h16) {
+                    collection = ((fq9) ((h16) collection)).o();
+                }
+                boolean z = false;
+                if ((collection instanceof Set) && collection.size() > size()) {
+                    Iterator<E> it = iterator();
+                    while (it.hasNext()) {
+                        if (collection.contains(it.next())) {
+                            it.remove();
+                            z = true;
+                        }
+                    }
+                } else {
+                    for (Object obj : collection) {
+                        z |= remove(obj);
+                    }
+                }
+                return z;
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                return rsf.a(this, collection);
+            default:
+                return vsf.a(this, collection);
+        }
+    }
+
+    @Override
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                return super.retainAll(collection);
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                collection.getClass();
+                return super.retainAll(collection);
+            default:
+                collection.getClass();
+                return super.retainAll(collection);
+        }
     }
 }

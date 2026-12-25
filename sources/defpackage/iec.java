@@ -1,60 +1,22 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class iec extends eg2 {
-    private final Path Ke;
-    public final Paint Le;
-    public final int Me;
-    public final int Ne;
-    public final int Oe;
-    public final kec Pe;
-
-    public iec(kec kecVar, Context context, int i, h8c h8cVar, int i2, int i3, int i4) {
-        super(context, i, false, null, h8cVar);
-        this.Pe = kecVar;
-        this.Me = i2;
-        this.Ne = i3;
-        this.Oe = i4;
-        this.Ke = new Path();
-        this.Le = new Paint(1);
+public enum iec extends hgc {
+    public iec() {
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final void k1(Canvas canvas) {
-        this.Y4 = 0;
-        this.Z4 = this.W4.size() - 1;
-        super.k1(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int i2 = i2(this.Me);
-        float a2 = a2(i2);
-        float Z1 = Z1(i2);
-        RectF rectF = cn.P;
-        rectF.set(getPollButtonsLeft(), a2, getPollButtonsRight(), Z1);
-        this.Ke.rewind();
-        this.Ke.addRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Le;
-        paint.setColor(0);
-        paint.setShadowLayer(cn.M(2.0f), 0.0f, cn.M(0.66f), l8c.q1(this.Pe.y * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), paint);
-        canvas.clipPath(this.Ke);
-        e1(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Ne, this.Oe);
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        if (mn1Var.o()) {
+            rdcVar.e();
+            rdcVar.h.append(mn1Var.i());
+            rdcVar.h("<" + mn1Var.i());
+            rdcVar.a(hgc.U);
+        } else if (mn1Var.m('/')) {
+            rdcVar.e();
+            rdcVar.a(hgc.S);
+        } else {
+            rdcVar.f('<');
+            rdcVar.c = hgc.O;
+        }
     }
 }

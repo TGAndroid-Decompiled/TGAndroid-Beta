@@ -1,222 +1,132 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.HashSet;
-public final class by1 extends FrameLayout implements hg4, e8c {
-    public final fp0 a;
-    public final fp0 b;
-    public ImageView c;
-    public ImageView d;
-    public tm2 e;
-    public h8c f;
-    public float h;
-    public int n;
-    public io0 r;
+import org.telegram.ui.Components.RadialProgressView;
+public final class by1 extends FrameLayout implements w6c {
+    private Path a;
+    public float b;
+    public int c;
+    public final boolean d;
+    public int e;
+    public int f;
+    public final View h;
+    public cs0 n;
 
     public by1(Context context) {
         super(context);
-        m93 m93Var = m93.h;
-        this.a = new fp0(0, this, m93Var, 320L, false);
-        this.b = new fp0(1, this, m93Var, 320L, true);
-        this.h = 1.0f;
-    }
-
-    public static by1 c(ko0 ko0Var, kt1 kt1Var, h8c h8cVar, Context context) {
-        int i = l8c.Fl;
-        int u0 = l8c.u0(i, h8cVar);
-        by1 by1Var = new by1(context);
-        by1Var.f = h8cVar;
-        by1Var.setBlurredBackgroundDrawable(ko0Var.c(by1Var, kt1Var, false));
-        by1Var.setIconColor(u0);
-        int M = cn.M(22.0f);
-        int q1 = l8c.q1(0.15f, u0);
-        int M2 = cn.M(6.0f);
-        l4a U = l8c.U(M, q1, M2, M2, M2, M2);
-        j9c K = n9c.K(0.15f, i);
-        by1Var.setBackground(U);
-        n9c.j(by1Var, U, null, K, h8cVar);
-        return by1Var;
-    }
-
-    public static by1 d(Context context, ko0 ko0Var, ao0 ao0Var, h8c h8cVar, int i, int i2) {
-        int i3 = l8c.Fl;
-        int u0 = l8c.u0(i3, h8cVar);
-        by1 by1Var = new by1(context);
-        by1Var.f = h8cVar;
-        by1Var.setBlurredBackgroundDrawable(ko0Var.c(by1Var, ao0Var, false));
-        by1Var.f(i, i2);
-        by1Var.setIconColor(u0);
-        int M = cn.M(22.0f);
-        int q1 = l8c.q1(0.15f, u0);
-        int M2 = cn.M(6.0f);
-        l4a U = l8c.U(M, q1, M2, M2, M2, M2);
-        j9c K = n9c.K(0.15f, i3);
-        by1Var.setBackground(U);
-        n9c.j(by1Var, U, null, K, h8cVar);
-        return by1Var;
-    }
-
-    public final void a() {
-        int i;
-        float f = 1.0f - this.a.e;
-        float V1 = cn.V1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setAlpha(V1);
-            this.c.setScaleX(cn.V1(0.4f, 1.0f, f));
-            this.c.setScaleY(cn.V1(0.4f, 1.0f, f) * this.h);
-            ImageView imageView2 = this.c;
-            if (f > 0.0f) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            imageView2.setVisibility(i);
-        }
-    }
-
-    public final void b() {
-        int i;
-        float f = this.a.e;
-        float V1 = cn.V1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setAlpha(V1);
-            this.d.setScaleX(cn.V1(0.4f, 1.0f, f));
-            this.d.setScaleY(cn.V1(0.4f, 1.0f, f));
-            if (f > 0.0f) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            if (this.d.getVisibility() != i) {
-                this.d.setVisibility(i);
-                this.e.c = -1L;
-            }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        this.r.draw(canvas);
-        super.draw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.a(z, z2);
-    }
-
-    public final void f(int i, int i2) {
-        if (this.c == null) {
-            if (i == 0) {
-                return;
-            }
-            ImageView imageView = new ImageView(getContext());
-            this.c = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, mgf.e(i2, i2, 17));
-            a();
-        }
-        this.c.setImageResource(i);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.r.setBounds(0, 0, i, i2);
-    }
-
-    public void setBlurredBackgroundDrawable(io0 io0Var) {
-        this.r = io0Var;
-        io0Var.r(cn.M(6.0f));
-        this.r.s(cn.M(22.0f));
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        e(z, false);
-    }
-
-    public void setIcon(int i) {
-        f(i, 48);
-    }
-
-    public void setIconColor(int i) {
-        BlendMode blendMode;
-        ImageView imageView = this.c;
-        if (imageView == null) {
-            return;
-        }
-        this.n = i;
-        if (Build.VERSION.SDK_INT >= 29) {
-            ay1.j();
-            blendMode = BlendMode.SRC_IN;
-            imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
-            return;
-        }
-        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-    }
-
-    public void setIconPadding(int i) {
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setPadding(0, i, 0, 0);
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        io0 io0Var = this.r;
-        if (io0Var != null) {
-            io0Var.updateColors();
-            invalidate();
-        }
-        int u0 = l8c.u0(l8c.Fl, this.f);
-        if (this.c != null && u0 != this.n) {
-            setIconColor(u0);
-        }
-        int M = cn.M(22.0f);
-        int q1 = l8c.q1(0.15f, u0);
-        if (getBackground() instanceof RippleDrawable) {
-            l8c.G1(getBackground(), q1, true);
-            return;
-        }
-        int M2 = cn.M(6.0f);
-        setBackground(l8c.U(M, q1, M2, M2, M2, M2));
-    }
-
-    @Override
-    public final void w(int i, float f, float f2, ig4 ig4Var) {
-        if (i == 0) {
-            a();
-            b();
-        }
-        if (i == 1) {
-            a();
-            b();
-        }
+        this.a = new Path();
+        this.c = d7c.v0(null, d7c.xi, false);
+        this.d = true;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        textView.setAlpha(0.0f);
+        textView.setGravity(17);
+        textView.setTypeface(cn.o());
+        addView(textView, eff.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(cn.M(18.0f));
+        radialProgressView.setAlpha(0.0f);
+        radialProgressView.setScaleX(0.0f);
+        radialProgressView.setScaleY(0.0f);
+        addView(radialProgressView, eff.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        View view = new View(context);
+        this.h = view;
+        int i = d7c.zi;
+        Drawable d0 = d7c.d0(d7c.v0(null, i, false), 2, -1);
+        b8c M = f8c.M(i);
+        view.setBackground(d0);
+        f8c.j(view, d0, null, M, null);
+        addView(view, eff.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.Of));
+        hashSet.add(Integer.valueOf(d7c.xi));
     }
 
     @Override
-    public final void v0(float f, int i) {
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float height = (getHeight() - cn.M(32.0f)) / 2.0f;
+        float max = Math.max((getWidth() - this.f) - cn.M(4.0f), getHeight()) * this.b;
+        float M = cn.M(16.0f) + max;
+        RectF rectF = cn.P;
+        rectF.set(cn.M(14.0f) - max, (cn.M(4.0f) + height) - max, cn.M(6.0f) + this.f + max, (getHeight() - cn.M(12.0f)) + max);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.drawColor(this.e);
+        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
+        canvas.translate(cn.M(10.0f), height);
+        cs0 cs0Var = this.n;
+        if (cs0Var != null) {
+            cs0Var.setDrawBackgroundDrawable(false);
+            this.n.draw(canvas);
+            this.n.setDrawBackgroundDrawable(true);
+        }
+        canvas.restore();
+        canvas.translate((1.0f - this.b) * (-cn.M(8.0f)), 0.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i2);
+        if (getParent() instanceof View) {
+            i3 = ((View) getParent()).getHeight();
+        } else {
+            i3 = 0;
+        }
+        if (i3 > 0) {
+            size = Math.min(size, i3);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
+    }
+
+    public void setBotMenuButton(cs0 cs0Var) {
+        this.n = cs0Var;
+        invalidate();
+    }
+
+    public void setMeasuredButtonWidth(int i) {
+        this.f = i;
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        this.e = mr2.f(f, d7c.v0(null, d7c.Of, false), this.c);
+        for (int i = 0; i < getChildCount(); i++) {
+            getChildAt(i).setAlpha(f);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.d) {
+                this.c = d7c.v0(null, d7c.xi, false);
+            }
+            if (this.e != 0) {
+                this.e = mr2.f(this.b, d7c.v0(null, d7c.Of, false), this.c);
+                invalidate();
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
     }
 }

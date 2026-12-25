@@ -1,187 +1,88 @@
 package defpackage;
+public abstract class wld {
+    public static final eq a;
+    public static final eq b;
+    public static final eq c;
+    public static final eq d;
+    public static final eq e;
 
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class wld implements Runnable {
-    public final byte a;
-    public final yf4 b;
-
-    public wld(yf4 yf4Var, byte b) {
-        this.a = b;
-        this.b = yf4Var;
+    static {
+        new eq("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
+        new eq("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
+        new eq("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
+        new eq("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
+        new eq("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
+        new eq("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
+        new eq("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
+        new eq("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
+        new eq("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
+        new eq("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
+        new eq("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
+        new eq("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
+        new eq("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
+        new eq("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
+        new eq("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
+        new eq("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
+        new eq("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
+        new eq("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
+        new eq("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
+        new eq("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
+        new eq("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
+        new eq("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
+        new eq("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
+        new eq("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
+        new eq("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
+        new eq("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
+        new eq("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
+        new eq("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
+        a = new eq("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
+        new eq("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
+        new eq("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
+        new eq("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
+        new eq("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
+        new eq("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
+        new eq("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
+        new eq("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
+        new eq("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
+        new eq("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
+        new xib();
+        new xib();
+        new xib();
+        new eq("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
+        new uld();
+        new eq("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
+        b = new eq("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
+        new eq("FORCE_DARK", "FORCE_DARK", (byte) 6);
+        new eq("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
+        c = new eq("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
+        d = new eq("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
+        new eq("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
+        new eq("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
+        new eq("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
+        new eq("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
+        new eq("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
+        new eq("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
+        new vld("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
+        new eq("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
+        new eq("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
+        new eq("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
+        new eq("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
+        new eq("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
+        new eq("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
+        new eq("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
+        new vld("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
+        new eq("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
+        new eq("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
+        new eq("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
+        new eq("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
+        new eq("SAVE_STATE", "SAVE_STATE", (byte) 2);
+        new eq("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
+        e = new eq("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
+        new eq("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
+        new eq("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        final yf4 yf4Var = this.b;
-        switch (b) {
-            case 0:
-                if (!yf4Var.c) {
-                    yf4Var.c = true;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    final ArrayList arrayList = new ArrayList();
-                    for (zld zldVar : ((HashMap) yf4Var.d).values()) {
-                        if (!TextUtils.isEmpty(zldVar.b) && currentTimeMillis - zldVar.a <= 604800000) {
-                            arrayList.add(0, zldVar);
-                            if (arrayList.size() >= 100) {
-                                Utilities.e.b(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        ArrayList arrayList2 = arrayList;
-                                        yf4 yf4Var2 = yf4Var;
-                                        switch (b2) {
-                                            case 0:
-                                                for (int i = 0; i < arrayList2.size(); i++) {
-                                                    zld zldVar2 = (zld) arrayList2.get(i);
-                                                    ((HashMap) yf4Var2.d).put(zldVar2.b, zldVar2);
-                                                }
-                                                yf4Var2.a = true;
-                                                yf4Var2.b = false;
-                                                return;
-                                            default:
-                                                File file = new File(ok4.B(4), "webmetacache.dat");
-                                                if (!file.exists()) {
-                                                    try {
-                                                        file.createNewFile();
-                                                    } catch (Exception e) {
-                                                        tk4.g(e, true);
-                                                        yf4Var2.c = false;
-                                                        return;
-                                                    }
-                                                }
-                                                yld yldVar = new yld();
-                                                yldVar.a.addAll(arrayList2);
-                                                SerializedData serializedData = new SerializedData(yldVar.getObjectSize());
-                                                yldVar.serializeToStream(serializedData);
-                                                try {
-                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                                    fileOutputStream.write(serializedData.toByteArray());
-                                                    fileOutputStream.close();
-                                                } catch (Exception e2) {
-                                                    tk4.g(e2, true);
-                                                }
-                                                cn.g3(new wld(yf4Var2, (byte) 2));
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                            }
-                        }
-                    }
-                    Utilities.e.b(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            ArrayList arrayList2 = arrayList;
-                            yf4 yf4Var2 = yf4Var;
-                            switch (b2) {
-                                case 0:
-                                    for (int i = 0; i < arrayList2.size(); i++) {
-                                        zld zldVar2 = (zld) arrayList2.get(i);
-                                        ((HashMap) yf4Var2.d).put(zldVar2.b, zldVar2);
-                                    }
-                                    yf4Var2.a = true;
-                                    yf4Var2.b = false;
-                                    return;
-                                default:
-                                    File file = new File(ok4.B(4), "webmetacache.dat");
-                                    if (!file.exists()) {
-                                        try {
-                                            file.createNewFile();
-                                        } catch (Exception e) {
-                                            tk4.g(e, true);
-                                            yf4Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    yld yldVar = new yld();
-                                    yldVar.a.addAll(arrayList2);
-                                    SerializedData serializedData = new SerializedData(yldVar.getObjectSize());
-                                    yldVar.serializeToStream(serializedData);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                        fileOutputStream.write(serializedData.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e2) {
-                                        tk4.g(e2, true);
-                                    }
-                                    cn.g3(new wld(yf4Var2, (byte) 2));
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
-            case 1:
-                File file = new File(ok4.B(4), "webmetacache.dat");
-                if (!file.exists()) {
-                    yf4Var.a = true;
-                    return;
-                }
-                final ArrayList arrayList2 = new ArrayList();
-                try {
-                    SerializedData serializedData = new SerializedData(file);
-                    yld yldVar = new yld();
-                    yldVar.readParams(serializedData, true);
-                    arrayList2.addAll(yldVar.a);
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                }
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ArrayList arrayList22 = arrayList2;
-                        yf4 yf4Var2 = yf4Var;
-                        switch (b2) {
-                            case 0:
-                                for (int i = 0; i < arrayList22.size(); i++) {
-                                    zld zldVar2 = (zld) arrayList22.get(i);
-                                    ((HashMap) yf4Var2.d).put(zldVar2.b, zldVar2);
-                                }
-                                yf4Var2.a = true;
-                                yf4Var2.b = false;
-                                return;
-                            default:
-                                File file2 = new File(ok4.B(4), "webmetacache.dat");
-                                if (!file2.exists()) {
-                                    try {
-                                        file2.createNewFile();
-                                    } catch (Exception e2) {
-                                        tk4.g(e2, true);
-                                        yf4Var2.c = false;
-                                        return;
-                                    }
-                                }
-                                yld yldVar2 = new yld();
-                                yldVar2.a.addAll(arrayList22);
-                                SerializedData serializedData2 = new SerializedData(yldVar2.getObjectSize());
-                                yldVar2.serializeToStream(serializedData2);
-                                try {
-                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                                    fileOutputStream.write(serializedData2.toByteArray());
-                                    fileOutputStream.close();
-                                } catch (Exception e22) {
-                                    tk4.g(e22, true);
-                                }
-                                cn.g3(new wld(yf4Var2, (byte) 2));
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                yf4Var.c = false;
-                return;
-        }
+    public static boolean a(java.lang.String r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wld.a(java.lang.String):boolean");
     }
 }

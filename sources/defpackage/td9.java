@@ -1,28 +1,73 @@
 package defpackage;
-public final class td9 {
-    public final int a;
-    public final boolean b;
 
-    public td9(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class td9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ud9 b;
+
+    public td9(ud9 ud9Var, byte b) {
+        this.a = b;
+        this.b = ud9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && td9.class == obj.getClass()) {
-                td9 td9Var = (td9) obj;
-                if (this.a == td9Var.a && this.b == td9Var.b) {
-                    return true;
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ud9 ud9Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = ud9Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ud9Var.s = null;
+                    ud9Var.getClass();
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = ud9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ud9Var.s = null;
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ud9 ud9Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = ud9Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ud9Var.h = null;
+                }
+                v28.e().k(102, 512);
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = ud9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ud9Var.s = null;
+                    if (ud9Var.x) {
+                        ud9Var.setLayerType(0, null);
+                    }
+                }
+                v28.e().k(102, 512);
+                return;
+            default:
+                AnimatorSet animatorSet3 = ud9Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    ud9Var.s = null;
+                    cn.g3(new s69(this, (byte) 10));
+                }
+                v28.e().k(102, 512);
+                return;
+        }
     }
 }

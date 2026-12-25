@@ -16,28 +16,28 @@ public final class y30 implements Runnable {
     @Override
     public final void run() {
         FrameLayout frameLayout;
-        h8c h8cVar;
+        z6c z6cVar;
         byte b = this.a;
         TLRPC.TL_error tL_error = this.c;
         a50 a50Var = this.b;
         switch (b) {
             case 0:
                 frameLayout = (FrameLayout) a50Var.b;
-                h8cVar = a50Var.K0;
+                z6cVar = a50Var.K0;
                 break;
             case 1:
                 frameLayout = (FrameLayout) a50Var.b;
-                h8cVar = a50Var.K0;
+                z6cVar = a50Var.K0;
                 break;
             case 2:
                 frameLayout = (FrameLayout) a50Var.b;
-                h8cVar = a50Var.K0;
+                z6cVar = a50Var.K0;
                 break;
             default:
                 frameLayout = (FrameLayout) a50Var.b;
-                h8cVar = a50Var.K0;
+                z6cVar = a50Var.K0;
                 break;
         }
-        j19.v(frameLayout, h8cVar, tL_error, false);
+        k09.v(frameLayout, z6cVar, tL_error, false);
     }
 }

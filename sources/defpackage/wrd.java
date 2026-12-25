@@ -1,4 +1,4 @@
 package defpackage;
-public final class wrd extends bc5 {
-    public static final hk0 l = new hk0("fpnvsdk", "InternalFpnvClient");
+public abstract class wrd extends erd implements xrd {
+    public static final int i = 0;
 }

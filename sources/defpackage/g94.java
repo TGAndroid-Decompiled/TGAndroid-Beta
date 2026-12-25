@@ -1,30 +1,15 @@
 package defpackage;
+public final class g94 implements cxc {
+    public final byte a;
+    public final h94 b;
 
-import android.content.Context;
-import android.view.View;
-public final class g94 extends mmb {
-    public final byte S;
-
-    public g94(Context context, boolean z, h8c h8cVar, byte b) {
-        super(h8cVar, context, z);
-        this.S = b;
+    public g94(h94 h94Var, byte b) {
+        this.a = b;
+        this.b = h94Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.S) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), 1073741824));
-                return;
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), 1073741824));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(82.0f), 1073741824));
-                return;
-        }
+    public final void a(java.lang.Object r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g94.a(java.lang.Object):void");
     }
 }

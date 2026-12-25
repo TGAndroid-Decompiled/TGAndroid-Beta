@@ -1,5 +1,5 @@
 package defpackage;
-public final class rf0 implements vd1 {
+public final class rf0 implements td1 {
     public final qf0[] a;
 
     public rf0(qf0[] qf0VarArr) {
@@ -13,11 +13,11 @@ public final class rf0 implements vd1 {
 
     public final void b() {
         for (qf0 qf0Var : this.a) {
-            aw3 aw3Var = qf0Var.f;
-            if (aw3Var != null) {
-                aw3Var.dispose();
+            yv3 yv3Var = qf0Var.f;
+            if (yv3Var != null) {
+                yv3Var.dispose();
             } else {
-                q46.e("handle");
+                n46.e("handle");
                 throw null;
             }
         }

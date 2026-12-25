@@ -1,36 +1,12 @@
 package defpackage;
+public final class x03 {
+    public final w03 a;
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-public final class x03 implements y03 {
-    public final ContentInfo a;
-
-    public x03(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
-    }
-
-    @Override
-    public final int a() {
-        return this.a.getFlags();
-    }
-
-    @Override
-    public final ClipData b() {
-        return this.a.getClip();
-    }
-
-    @Override
-    public final ContentInfo e() {
-        return this.a;
-    }
-
-    @Override
-    public final int f() {
-        return this.a.getSource();
+    public x03(w03 w03Var) {
+        this.a = w03Var;
     }
 
     public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
+        return this.a.toString();
     }
 }

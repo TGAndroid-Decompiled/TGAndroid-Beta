@@ -1,48 +1,51 @@
 package defpackage;
-public final class zm6 extends an6 implements kg6 {
-    public final ng6 e;
-    public final px7 f;
 
-    public zm6(px7 px7Var, ng6 ng6Var, b78 b78Var) {
-        super(px7Var, b78Var);
-        this.f = px7Var;
-        this.e = ng6Var;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zm6 implements RequestDelegate {
+    public final byte a;
+    public final cn6 b;
+
+    public zm6(cn6 cn6Var, byte b) {
+        this.a = b;
+        this.b = cn6Var;
     }
 
     @Override
-    public final void b(ng6 ng6Var, dg6 dg6Var) {
-        ng6 ng6Var2 = this.e;
-        eg6 eg6Var = ng6Var2.m().b;
-        if (eg6Var == eg6.a) {
-            this.f.h(this.a);
-            return;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        cn6 cn6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.Updates) {
+                    cq7.w1(cn6Var.e).e4((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            case 1:
+                cn.g3(new h56(cn6Var, tLObject, tL_error, (byte) 19));
+                return;
+            case 2:
+                int i = cn6Var.e;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    cq7.w1(i).p4(updates.users, false);
+                    cq7.w1(i).i4(updates.chats, false);
+                    cq7.w1(i).e4(updates, false);
+                    return;
+                } else if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
+                    cn.g3(new an6(cn6Var, (byte) 7));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                if (tLObject instanceof TLRPC.Updates) {
+                    cq7.w1(cn6Var.e).e4((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
         }
-        eg6 eg6Var2 = null;
-        while (eg6Var2 != eg6Var) {
-            a(e());
-            eg6Var2 = eg6Var;
-            eg6Var = ng6Var2.m().b;
-        }
-    }
-
-    @Override
-    public final void c() {
-        this.e.m().b(this);
-    }
-
-    @Override
-    public final boolean d(ng6 ng6Var) {
-        if (this.e == ng6Var) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean e() {
-        if (this.e.m().b.compareTo(eg6.d) >= 0) {
-            return true;
-        }
-        return false;
     }
 }

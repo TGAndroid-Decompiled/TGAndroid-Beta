@@ -1,30 +1,23 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class sg1 implements mn8 {
+import android.database.ContentObserver;
+import android.os.Handler;
+public final class sg1 extends ContentObserver {
     public final byte a;
 
-    public sg1(byte b) {
+    public sg1(Handler handler, byte b) {
+        super(handler);
         this.a = b;
     }
 
     @Override
-    public final void a(Status status) {
+    public final void onChange(boolean z) {
         switch (this.a) {
             case 0:
-                hq.b.decrementAndGet();
-                return;
-            case 1:
-                hq.b.decrementAndGet();
-                return;
-            case 2:
-                hq.b.decrementAndGet();
-                return;
-            case 3:
-                hq.b.decrementAndGet();
+                hq.C(hq.g());
                 return;
             default:
-                hq.b.decrementAndGet();
+                t8g.e.set(true);
                 return;
         }
     }

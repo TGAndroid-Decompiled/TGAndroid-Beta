@@ -1,20 +1,16 @@
 package defpackage;
 
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class oj5 extends UndoView {
-    public final yl5 n0;
-
-    public oj5(yl5 yl5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n0 = yl5Var;
-    }
-
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class oj5 extends fo9 {
     @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        if (this.n0.s2 != null) {
-            return;
+    public final void d(Rect rect, View view, RecyclerView recyclerView, so9 so9Var) {
+        RecyclerView.U(view);
+        if (!ul5.t5) {
+            rect.set(cn.M(4.0f), 0, cn.M(4.0f), 0);
+        } else {
+            rect.set(0, cn.M(4.0f), 0, cn.M(4.0f));
         }
-        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

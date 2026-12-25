@@ -1,102 +1,68 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class fo5 extends to9 {
-    public fh2 c;
-    public final int d;
-    public ArrayList f;
-    public tj5 h;
-    public final yl5 n;
-    public final ArrayList e = new ArrayList();
-    public boolean r = false;
+import android.content.Context;
+public final class fo5 extends q4b {
+    public float R0;
+    public final int S0;
+    public final io5 T0;
 
-    public fo5(fh2 fh2Var, int i, yl5 yl5Var) {
-        this.c = fh2Var;
-        this.d = i;
-        this.n = yl5Var;
+    public fo5(io5 io5Var, Context context, int i) {
+        super(context);
+        this.T0 = io5Var;
+        this.S0 = i;
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        return false;
+    public final float getAlpha() {
+        return this.R0;
     }
 
-    public final void E(fm5 fm5Var, boolean z) {
-        if (z) {
-            if (fm5Var.getRenderer() == null) {
-                fm5Var.setRenderer(ym5.c(this.f, this.h, null, null, fm5Var, fm5Var.getParticipant(), this.c, this.n));
-            }
-        } else if (fm5Var.getRenderer() != null) {
-            fm5Var.getRenderer().setTabletGridView(null);
-            fm5Var.setRenderer(null);
-        }
-    }
-
-    public final int F() {
-        uo9 uo9Var = this.n.e4;
-        int size = this.e.size();
-        if (size <= 1) {
-            return uo9Var.getMeasuredHeight();
-        }
-        if (size <= 4) {
-            return uo9Var.getMeasuredHeight() / 2;
-        }
-        return (int) (uo9Var.getMeasuredHeight() / 2.5f);
-    }
-
-    public final void G(ArrayList arrayList, tj5 tj5Var) {
-        this.f = arrayList;
-        this.h = tj5Var;
-    }
-
-    public final void H(uo9 uo9Var, boolean z, boolean z2) {
-        this.r = z;
-        if (z2) {
-            for (int i = 0; i < uo9Var.getChildCount(); i++) {
-                View childAt = uo9Var.getChildAt(i);
-                if (childAt instanceof fm5) {
-                    fm5 fm5Var = (fm5) childAt;
-                    if (fm5Var.getParticipant() != null) {
-                        E(fm5Var, z);
-                    }
+    @Override
+    public final void setAlpha(float f) {
+        this.R0 = f;
+        io5 io5Var = this.T0;
+        q4b[] q4bVarArr = io5Var.d;
+        if (this.S0 == 4) {
+            float fullAlpha = q4bVarArr[4].getFullAlpha();
+            if (io5Var.c()) {
+                float f2 = io5Var.i0;
+                if (f2 > 0.0f) {
+                    super.setAlpha(1.0f - f2);
+                    return;
                 }
             }
+            if (fullAlpha > 0.0f) {
+                super.setAlpha(Math.max(f, fullAlpha));
+                return;
+            } else {
+                super.setAlpha(f);
+                return;
+            }
         }
-    }
-
-    public final void I(uo9 uo9Var, boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        if (z) {
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.addAll(arrayList);
-            arrayList.clear();
-            arrayList.addAll(this.c.f);
-            v28.a(new z82(this, arrayList2, (byte) 4), true).c(this);
-            cn.Z3(uo9Var);
-            return;
-        }
-        arrayList.clear();
-        arrayList.addAll(this.c.f);
-        f();
+        super.setAlpha((1.0f - q4bVarArr[4].getFullAlpha()) * f);
     }
 
     @Override
-    public final int b() {
-        return this.e.size();
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            q4b[] q4bVarArr = this.T0.d;
+            if (i < q4bVarArr.length) {
+                q4b q4bVar = q4bVarArr[i];
+                q4bVar.setAlpha(q4bVar.getAlpha());
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 
     @Override
-    public final void t(defpackage.vp9 r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fo5.t(vp9, int):void");
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        return new vp9(new sl5(this, viewGroup.getContext()));
+    public final void setTranslationY(float f) {
+        if (this.S0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

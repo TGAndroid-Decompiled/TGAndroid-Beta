@@ -1,77 +1,94 @@
 package defpackage;
 
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-public final class qt5 extends vt5 {
-    public final byte d;
-    public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final long h;
-    public final boolean i;
-    public final int j;
-    public final long k;
-    public final int l;
-    public final long m;
-    public final long n;
-    public final boolean o;
-    public final boolean p;
-    public final dy3 q;
-    public final b16 r;
-    public final b16 s;
-    public final f16 t;
-    public final long u;
-    public final pt5 v;
-    public final b16 w;
-    public final nt5 x;
+public final class qt5 extends rt5 {
+    public static final qt5 o;
+    public final List d;
+    public final List e;
+    public final List f;
+    public final List g;
+    public final List h;
+    public final List i;
+    public final gx4 j;
+    public final List k;
+    public final Map l;
+    public final List m;
+    public final yi4 n;
 
-    public qt5(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, dy3 dy3Var, List list2, List list3, pt5 pt5Var, Map map, List list4, nt5 nt5Var) {
-        super(str, list, z3);
-        long j6;
-        this.d = i;
-        this.h = j2;
-        this.g = z;
-        this.i = z2;
-        this.j = i2;
-        this.k = j3;
-        this.l = i3;
-        this.m = j4;
-        this.n = j5;
-        this.o = z4;
-        this.p = z5;
-        this.q = dy3Var;
-        this.r = b16.q(list2);
-        this.s = b16.q(list3);
-        this.t = f16.b(map);
-        this.w = b16.q(list4);
-        this.x = nt5Var;
-        if (!list3.isEmpty()) {
-            lt5 lt5Var = (lt5) xef.c(list3);
-            j6 = lt5Var.e + lt5Var.c;
-            this.u = j6;
-        } else if (!list2.isEmpty()) {
-            nt5 nt5Var2 = (nt5) xef.c(list2);
-            j6 = nt5Var2.e + nt5Var2.c;
-            this.u = j6;
-        } else {
-            this.u = 0L;
-            j6 = 0;
-        }
-        long j7 = -9223372036854775807L;
-        if (j != -9223372036854775807L) {
-            if (j >= 0) {
-                j7 = Math.min(j6, j);
-            } else {
-                j7 = Math.max(0L, j6 + j);
+    static {
+        List list = Collections.EMPTY_LIST;
+        o = new qt5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
+    }
+
+    public qt5(String str, List list, List list2, List list3, List list4, List list5, List list6, gx4 gx4Var, List list7, boolean z, Map map, List list8, yi4 yi4Var) {
+        super(str, list, z);
+        List list9;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list2.size(); i++) {
+            Uri uri = ((pt5) list2.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
             }
         }
-        this.e = j7;
-        this.f = j >= 0;
-        this.v = pt5Var;
+        b(arrayList, list3);
+        b(arrayList, list4);
+        b(arrayList, list5);
+        b(arrayList, list6);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
+        this.g = DesugarCollections.unmodifiableList(list4);
+        this.h = DesugarCollections.unmodifiableList(list5);
+        this.i = DesugarCollections.unmodifiableList(list6);
+        this.j = gx4Var;
+        if (list7 != null) {
+            list9 = DesugarCollections.unmodifiableList(list7);
+        } else {
+            list9 = null;
+        }
+        this.k = list9;
+        this.l = DesugarCollections.unmodifiableMap(map);
+        this.m = DesugarCollections.unmodifiableList(list8);
+        this.n = yi4Var;
+    }
+
+    public static void b(ArrayList arrayList, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            Uri uri = ((ot5) list.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
+        }
+    }
+
+    public static ArrayList c(List list, int i, List list2) {
+        ArrayList arrayList = new ArrayList(list2.size());
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 < list2.size()) {
+                    uvb uvbVar = (uvb) list2.get(i3);
+                    if (uvbVar.b == i && uvbVar.c == i2) {
+                        arrayList.add(obj);
+                        break;
+                    }
+                    i3++;
+                }
+            }
+        }
+        return arrayList;
     }
 
     @Override
     public final Object a(List list) {
-        return this;
+        ArrayList c = c(this.e, 0, list);
+        List list2 = Collections.EMPTY_LIST;
+        return new qt5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
     }
 }

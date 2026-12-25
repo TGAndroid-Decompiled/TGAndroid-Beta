@@ -1,9 +1,17 @@
 package defpackage;
+public final class yhe implements k68 {
+    public static final yhe a = new Object();
 
-import android.graphics.Canvas;
-public abstract class yhe {
-    public abstract void b(Canvas canvas, cb5 cb5Var);
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)));
+    }
 
-    public void a() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

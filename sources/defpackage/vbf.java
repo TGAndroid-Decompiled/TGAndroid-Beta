@@ -1,8 +1,17 @@
 package defpackage;
+public final class vbf implements k68 {
+    public static final vbf a = new Object();
 
-import android.view.View;
-public abstract class vbf {
-    public abstract View b(int i);
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+    }
 
-    public abstract boolean c();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

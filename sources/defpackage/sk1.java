@@ -1,22 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class sk1 extends bl8 {
-    public final tk1 K;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class sk1 implements cxc {
+    public final byte a;
+    public final wk1 b;
 
-    public sk1(tk1 tk1Var, Context context, int i, long j, h8c h8cVar) {
-        super(i, j, h8cVar, context);
-        this.K = tk1Var;
+    public sk1(wk1 wk1Var, byte b) {
+        this.a = b;
+        this.b = wk1Var;
     }
 
     @Override
-    public final void b(int i, boolean z) {
-        super.b(i, z);
-        tk1 tk1Var = this.K;
-        TextView textView = tk1Var.d;
-        if (textView != null) {
-            textView.setTextColor(tk1Var.b.h.getTextColor());
+    public final void a(Object obj) {
+        TLRPC.WallPaper wallPaper;
+        byte b = this.a;
+        wk1 wk1Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                if (view instanceof jac) {
+                    view.setBackgroundColor(d7c.u0(d7c.c5, wk1Var.b));
+                    return;
+                }
+                return;
+            default:
+                if (view instanceof jac) {
+                    jac jacVar = (jac) view;
+                    if (jacVar.K.a.b) {
+                        wallPaper = null;
+                    } else {
+                        wallPaper = wk1Var.w;
+                    }
+                    jacVar.setFallbackWallpaper(wallPaper);
+                    return;
+                }
+                return;
         }
     }
 }

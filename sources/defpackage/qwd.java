@@ -1,40 +1,56 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-public final class qwd implements Runnable {
-    public static final hk0 c = new hk0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final ulb b;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class qwd {
+    public static final pr6 a = new pr6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
 
-    public qwd(String str) {
-        zkf.f(str);
-        this.a = str;
-        this.b = new ulb(null, (byte) 0);
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    @Override
-    public final void run() {
-        hk0 hk0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(hk0Var.b, hk0Var.b("Unable to revoke access!", new Object[0]));
+    public static java.util.Calendar a(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qwd.a(java.lang.String):java.util.Calendar");
+    }
+
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ckd ckdVar = (ckd) obj;
+            ckdVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", ckdVar.b.toString());
+                jSONObject.put("width", ckdVar.c);
+                jSONObject.put("height", ckdVar.d);
+            } catch (JSONException unused) {
             }
-            hk0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(hk0Var.b, hk0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(hk0Var.b, hk0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+            jSONArray.put(jSONObject);
         }
-        this.b.a(status);
+        return jSONArray;
+    }
+
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new ckd(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused2) {
+        }
     }
 }

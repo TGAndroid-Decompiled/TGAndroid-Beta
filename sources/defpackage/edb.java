@@ -1,164 +1,102 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.opengl.Matrix;
-import java.util.ArrayList;
-public final class edb {
-    public final fdb a;
-    public bbb d;
-    public int f;
-    public byte g;
-    public float j;
-    public float k;
-    public final ArrayList b = new ArrayList();
-    public int c = 0;
-    public boolean e = false;
-    public final float[] h = new float[16];
-    public float[] i = new float[16];
-    public boolean l = false;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class edb extends FrameLayout {
+    public final aab a;
+    public final ddb b;
+    public final ddb c;
+    public final ddb d;
+    public boolean e;
+    public final z63 f;
+    public final RectF h;
 
-    public edb(fdb fdbVar) {
-        this.a = fdbVar;
+    public edb(Context context, z6c z6cVar, aab aabVar) {
+        super(context);
+        this.f = new z63((byte) 13);
+        this.h = new RectF();
+        this.a = aabVar;
+        ddb ddbVar = new ddb(context, z6cVar);
+        this.b = ddbVar;
+        ddb ddbVar2 = new ddb(context, z6cVar);
+        this.c = ddbVar2;
+        ddb ddbVar3 = new ddb(context, z6cVar);
+        this.d = ddbVar3;
+        addView(ddbVar, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(ddbVar2, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(ddbVar3, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
     }
 
-    public final void a(int i) {
-        this.b.add(new ddb(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
-    }
-
-    public final void b() {
-        bbb bbbVar;
-        boolean z = this.e;
-        fdb fdbVar = this.a;
-        if (!z) {
-            int i = this.c;
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ddb ddbVar = (ddb) arrayList.get(this.c);
-                boolean z2 = true;
-                this.c++;
-                int i2 = ddbVar.a;
-                int i3 = ddbVar.e;
-                float f = ddbVar.b;
-                byte b = ddbVar.d;
-                int F = j19.F(i2);
-                if (F != 0) {
-                    if (F != 1) {
-                        if (F != 2) {
-                            if (F != 3) {
-                                if (F != 4) {
-                                    if (F == 5) {
-                                        if (f <= 0.0f) {
-                                            z2 = false;
-                                        }
-                                        fdbVar.f = z2;
-                                        b();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                this.l = true;
-                                jdb jdbVar = ddbVar.g;
-                                int i4 = fdb.N;
-                                ValueAnimator valueAnimator = fdbVar.K;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    fdbVar.K = null;
-                                }
-                                RectF rectF = new RectF();
-                                rectF.left = jdbVar.getX() - fdbVar.getX();
-                                rectF.top = jdbVar.getY() - fdbVar.getY();
-                                rectF.right = rectF.left + jdbVar.getWidth();
-                                rectF.bottom = rectF.top + jdbVar.getHeight();
-                                cn.F2(jdbVar);
-                                int childCount = fdbVar.getChildCount();
-                                fdbVar.addView(jdbVar, mgf.e(64, 64, 17));
-                                fdbVar.w.add(Integer.valueOf(i3));
-                                fdbVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
-                                fdbVar.y.put(Integer.valueOf(childCount), rectF);
-                                fdbVar.J = childCount;
-                                fdbVar.I = 0.0f;
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                fdbVar.K = ofFloat;
-                                ofFloat.addUpdateListener(new mia(fdbVar, (byte) 17));
-                                fdbVar.K.addListener(new j59(fdbVar, (byte) 29));
-                                fdbVar.K.setDuration(b << 4);
-                                fdbVar.K.setInterpolator(m93.h);
-                                fdbVar.K.start();
-                                return;
-                            }
-                            System.arraycopy(fdbVar.c, 0, this.h, 0, 16);
-                            float f2 = ddbVar.f;
-                            float[] fArr = new float[16];
-                            Matrix.setIdentityM(fArr, 0);
-                            if (f2 != 0.0f) {
-                                Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
-                            }
-                            if (i3 != 0) {
-                                if (i3 != 1) {
-                                    if (i3 != 2) {
-                                        if (i3 != 3) {
-                                            if (i3 == 4) {
-                                                Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
-                                            }
-                                        } else {
-                                            Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
-                                        }
-                                    } else {
-                                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
-                                    }
-                                } else {
-                                    Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
-                                }
-                            } else {
-                                Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-                            }
-                            this.i = fArr;
-                            this.g = b;
-                            this.f = b;
-                            this.j = fdbVar.d;
-                            this.k = fdbVar.e;
-                            return;
-                        }
-                        this.f = b;
-                        this.g = b;
-                        return;
-                    }
-                    fdbVar.d = (ddbVar.c * 0.01f) + fdbVar.d;
-                    fdbVar.e = (f * 0.01f) + fdbVar.e;
-                    this.f = 1;
-                    this.g = (byte) 1;
-                    return;
-                }
-                s89 s89Var = ddbVar.h;
-                if (s89Var != null) {
-                    s89Var.run();
-                }
-                b();
-                return;
+    public final void a(ucb ucbVar, float f, boolean z, ucb ucbVar2, float f2, boolean z2, ucb ucbVar3, float f3, boolean z3) {
+        float f4;
+        aab aabVar = this.a;
+        ddb ddbVar = this.b;
+        if (ucbVar != null) {
+            if (z) {
+                f = Math.max(0.5f, f);
             }
-        }
-        fdbVar.L = null;
-        if (!this.e && (bbbVar = this.d) != null) {
-            bbbVar.run();
-        }
-    }
-
-    public final void c(float f, float f2) {
-        this.b.add(new ddb(2, f, f2, 0, -1, 0.0f, null, null));
-    }
-
-    public final void d(boolean z) {
-        float f;
-        if (z) {
-            f = 1.0f;
+            ddbVar.setVisibility(0);
+            ddbVar.e(ucbVar.a, ucbVar.b, aabVar);
+            ddbVar.setTranslationY(cn.M(36.0f) * ((f - 0.5f) / 1.5f));
         } else {
-            f = -1.0f;
+            ddbVar.setVisibility(4);
         }
-        this.b.add(new ddb(6, f, 0.0f, 0, -1, 0.0f, null, null));
+        ddb ddbVar2 = this.c;
+        if (ucbVar2 != null) {
+            if (z2) {
+                f4 = Math.max(0.5f, f2);
+            } else {
+                f4 = f2;
+            }
+            float f5 = (f4 - 0.5f) / 1.5f;
+            ddbVar2.setVisibility(0);
+            ddbVar2.e(ucbVar2.a, ucbVar2.b, aabVar);
+            ddbVar2.setTranslationY(cn.M(36.0f) * f5);
+            if (z2 && f5 <= 0.0f && !this.e) {
+                this.e = true;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new jm(ddbVar2, (byte) 2));
+                ofFloat.setDuration(180L);
+                ofFloat.start();
+            }
+        } else {
+            ddbVar2.setVisibility(4);
+        }
+        ddb ddbVar3 = this.d;
+        if (ucbVar3 != null) {
+            float f6 = f3;
+            if (z3) {
+                f6 = Math.max(0.5f, f6);
+            }
+            ddbVar3.setVisibility(0);
+            ddbVar3.e(ucbVar3.a, ucbVar3.b, aabVar);
+            ddbVar3.setTranslationY(cn.M(36.0f) * ((f6 - 0.5f) / 1.5f));
+            return;
+        }
+        ddbVar3.setVisibility(4);
     }
 
-    public final void e(jdb jdbVar, int i, float f) {
-        this.b.add(new ddb(5, 0.0f, 0.0f, 32, i, f, jdbVar, null));
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        super.dispatchDraw(canvas);
+        canvas.save();
+        RectF rectF = this.h;
+        rectF.set(0.0f, 0.0f, getWidth(), cn.M(8.0f));
+        z63 z63Var = this.f;
+        z63Var.l(canvas, rectF, 1, 1.0f);
+        rectF.set(0.0f, getHeight() - cn.M(8.0f), getWidth(), getHeight());
+        z63Var.l(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(37.66f), 1073741824));
     }
 }

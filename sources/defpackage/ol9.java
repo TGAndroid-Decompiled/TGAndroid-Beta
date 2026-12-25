@@ -1,59 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class ol9 implements kyc {
-    public final byte a;
-    public final bm9 b;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class ol9 extends nl9 {
+    public final ql9 g0;
 
-    public ol9(bm9 bm9Var, byte b) {
-        this.a = b;
-        this.b = bm9Var;
+    public ol9(ql9 ql9Var, nl9 nl9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(nl9Var, ql9Var.l, ql9Var.w, reactionCount, z, ql9Var.y);
+        this.g0 = ql9Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        float f;
-        byte b = this.a;
-        bm9 bm9Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = bm9Var.d;
-                bm9Var.b.getClass();
-                int U = RecyclerView.U(view);
-                if (U >= 0 && U < arrayList.size() && (view instanceof zl9)) {
-                    ((zl9) view).f(((sl9) arrayList.get(U)).c, true);
-                    return;
+    public final float j() {
+        return this.g0.a;
+    }
+
+    @Override
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override
+    public final oqa l() {
+        return this.g0.K;
+    }
+
+    @Override
+    public final boolean m() {
+        return this.g0.x.a4();
+    }
+
+    @Override
+    public final boolean n() {
+        ql9 ql9Var = this.g0;
+        int i1 = ql9Var.x.i1();
+        long g1 = ql9Var.x.g1();
+        ll9 ll9Var = ll9.B;
+        if (ll9Var != null) {
+            int i = ll9Var.a;
+            if (i == 2 || i == 0) {
+                long j = ll9Var.o;
+                if (((j != 0 && g1 == j) || i1 == ll9Var.n) && ll9Var.p.equals(this.r)) {
+                    return true;
                 }
-                return;
-            default:
-                if (view instanceof zl9) {
-                    zl9 zl9Var = (zl9) view;
-                    yl9 yl9Var = zl9Var.b;
-                    zl9Var.R = false;
-                    float f2 = 1.0f;
-                    yl9Var.setAlpha(1.0f);
-                    if (bm9Var.R0) {
-                        float f3 = zl9Var.M;
-                        if (zl9Var.x) {
-                            f = 0.76f;
-                        } else {
-                            f = 1.0f;
-                        }
-                        yl9Var.setScaleX(f3 * f);
-                        float f4 = zl9Var.M;
-                        if (zl9Var.x) {
-                            f2 = 0.76f;
-                        }
-                        yl9Var.setScaleY(f4 * f2);
-                        return;
-                    }
-                    zl9Var.c();
-                    return;
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final void o() {
+        this.g0.E.remove(this.r);
     }
 }

@@ -1,52 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
-public final class o79 implements ai2 {
-    public final TLRPC.Chat a;
-    public final di2 b;
-    public final ProfileActivity c;
+public final class o79 implements Runnable {
+    public final byte a;
+    public final p79 b;
 
-    public o79(ProfileActivity profileActivity, TLRPC.Chat chat, di2 di2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = di2Var;
+    public o79(p79 p79Var, byte b) {
+        this.a = b;
+        this.b = p79Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.P;
-        long j = -profileActivity.i1;
-        if (profileActivity.I2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
-        }
-        undoView.m(j, user, i);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User a2 = profileActivity.getMessagesController().a2(Long.valueOf(profileActivity.h1));
-        if (a2 != null && (chat = this.a) != null && profileActivity.h1 != 0) {
-            di2 di2Var = this.b;
-            if (di2Var.U && di2Var.getParentLayout() != null) {
-                for (e eVar : di2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof aj1) {
-                        aj1 aj1Var = (aj1) eVar;
-                        aj1Var.h1();
-                        cn.g3(new r98(aj1Var, a2, chat, (byte) 26));
+    public final void run() {
+        byte b = this.a;
+        p79 p79Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = p79Var.h0;
+                c79 c79Var = profileActivity.f6;
+                if (c79Var != null) {
+                    c79Var.dismiss();
+                    profileActivity.f6 = null;
+                    return;
+                }
+                return;
+            default:
+                try {
+                    un9 currentListView = p79Var.b0.R.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
                         return;
                     }
+                    return;
+                } catch (Throwable unused) {
+                    return;
                 }
-            }
         }
     }
 }

@@ -7,8 +7,8 @@ import java.lang.reflect.Method;
 public final class h70 {
     public boolean A;
     public long B;
-    public final qb5 a;
-    public final f1c b;
+    public final ob5 a;
+    public final yzb b;
     public final long[] c;
     public final AudioTrack d;
     public final int e;
@@ -34,10 +34,10 @@ public final class h70 {
     public long y;
     public long z;
 
-    public h70(qb5 qb5Var, f1c f1cVar, AudioTrack audioTrack, int i, int i2, int i3) {
+    public h70(ob5 ob5Var, yzb yzbVar, AudioTrack audioTrack, int i, int i2, int i3) {
         long j;
-        this.a = qb5Var;
-        this.b = f1cVar;
+        this.a = ob5Var;
+        this.b = yzbVar;
         this.d = audioTrack;
         try {
             this.m = AudioTrack.class.getMethod("getLatency", null);
@@ -46,13 +46,13 @@ public final class h70 {
         this.c = new long[10];
         this.z = -9223372036854775807L;
         this.y = -9223372036854775807L;
-        this.h = new v60(audioTrack, qb5Var);
+        this.h = new v60(audioTrack, ob5Var);
         int sampleRate = audioTrack.getSampleRate();
         this.e = sampleRate;
-        boolean P = ayc.P(i);
+        boolean P = swc.P(i);
         this.g = P;
         if (P) {
-            j = ayc.e0(sampleRate, i3 / i2);
+            j = swc.e0(sampleRate, i3 / i2);
         } else {
             j = -9223372036854775807L;
         }
@@ -111,16 +111,16 @@ public final class h70 {
         int i2 = this.e;
         if (i == 0) {
             if (this.u != -9223372036854775807L) {
-                F = ayc.e0(i2, c());
+                F = swc.e0(i2, c());
             } else {
-                F = ayc.e0(i2, a());
+                F = swc.e0(i2, a());
             }
         } else {
-            F = ayc.F(j + this.k, this.i);
+            F = swc.F(j + this.k, this.i);
         }
         long max = Math.max(0L, F - this.n);
         if (this.u != -9223372036854775807L) {
-            return Math.min(ayc.e0(i2, this.x), max);
+            return Math.min(swc.e0(i2, this.x), max);
         }
         return max;
     }
@@ -130,20 +130,20 @@ public final class h70 {
             return this.w;
         }
         this.b.getClass();
-        return this.w + ayc.s(this.e, ayc.F(ayc.X(SystemClock.elapsedRealtime()) - this.u, this.i));
+        return this.w + swc.s(this.e, swc.F(swc.X(SystemClock.elapsedRealtime()) - this.u, this.i));
     }
 
     public final void d(long j) {
         long j2 = this.j;
         if (j2 != -9223372036854775807L && j >= j2) {
-            long J = ayc.J(j - j2, this.i);
+            long J = swc.J(j - j2, this.i);
             this.b.getClass();
-            long currentTimeMillis = System.currentTimeMillis() - ayc.n0(J);
+            long currentTimeMillis = System.currentTimeMillis() - swc.n0(J);
             this.j = -9223372036854775807L;
-            kl6 kl6Var = ((e70) this.a.a).i;
-            kl6Var.getClass();
-            if (Thread.currentThread() == kl6Var.b) {
-                kl6Var.e(-1, new a70((byte) 0, currentTimeMillis));
+            il6 il6Var = ((e70) this.a.a).i;
+            il6Var.getClass();
+            if (Thread.currentThread() == il6Var.b) {
+                il6Var.e(-1, new a70((byte) 0, currentTimeMillis));
             }
         }
     }

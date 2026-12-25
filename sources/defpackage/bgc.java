@@ -1,11 +1,22 @@
 package defpackage;
-public enum bgc extends rhc {
+public enum bgc extends hgc {
     public bgc() {
-        super("ScriptDataDoubleEscapeEnd", 32);
+        super("BogusDoctype", 65);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        rhc.a(bfcVar, on1Var, rhc.O, rhc.V);
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        cec cecVar = hgc.a;
+        if (d != '>') {
+            if (d != 65535) {
+                return;
+            }
+            rdcVar.j();
+            rdcVar.c = cecVar;
+            return;
+        }
+        rdcVar.j();
+        rdcVar.c = cecVar;
     }
 }

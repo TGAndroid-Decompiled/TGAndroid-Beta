@@ -49,6 +49,6 @@ public final class yc0 {
     }
 
     public final String toString() {
-        return yz6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return jz6.q(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

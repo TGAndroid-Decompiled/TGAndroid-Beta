@@ -1,17 +1,26 @@
 package defpackage;
-public final class gye implements y68 {
-    public static final gye a = new Object();
-
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)));
+public final class gye extends rye {
+    public gye(java.lang.String r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gye.<init>(java.lang.String, java.lang.String):void");
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        nsf.b(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
+            uxe uxeVar = this.a;
+            char[] cArr = uxeVar.b;
+            char[] cArr2 = uxeVar.b;
+            sb.append(cArr[i4 >>> 18]);
+            sb.append(cArr2[(i4 >>> 12) & 63]);
+            sb.append(cArr2[(i4 >>> 6) & 63]);
+            sb.append(cArr2[i4 & 63]);
+            i2 += 3;
         }
-        throw new ClassCastException();
+        if (i2 < i) {
+            b(i2, i - i2, sb, bArr);
+        }
     }
 }

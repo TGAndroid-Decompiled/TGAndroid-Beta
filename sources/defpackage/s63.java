@@ -1,9 +1,18 @@
 package defpackage;
-public final class s63 extends v53 {
-    public static final int b = 0;
-    public static final int c = 0;
 
-    public s63(defpackage.h1 r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s63.<init>(h1, java.lang.String):void");
+import android.os.Bundle;
+import org.json.JSONObject;
+public final class s63 extends b63 {
+    public s63(String str, Bundle bundle) {
+        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        to6.k("registrationResponseJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

@@ -1,38 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getWebBrowserSettings;
-public final class pp7 extends fa1 {
-    public final pq7 e;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class pp7 {
+    public final String a;
+    public final String[] b;
+    public final String c;
+    public int d;
 
-    public pp7(pq7 pq7Var) {
-        super(3600000);
-        this.e = pq7Var;
+    public pp7(String str, String[] strArr, String str2) {
+        this.a = str;
+        this.b = strArr;
+        this.c = str2;
     }
 
-    @Override
-    public final void e(int i, Object obj, dyc dycVar) {
-        Void r3 = (Void) obj;
-        et7.a0(i).a.b(new n53(i, dycVar, (byte) 28));
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pp7)) {
+            return false;
+        }
+        return this.a.equals(((pp7) obj).a);
     }
 
-    @Override
-    public final void f(int i, Object obj, long j, ea1 ea1Var) {
-        Void r2 = (Void) obj;
-        TLMethod_account_getWebBrowserSettings tLMethod_account_getWebBrowserSettings = new TLMethod_account_getWebBrowserSettings();
-        tLMethod_account_getWebBrowserSettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(tLMethod_account_getWebBrowserSettings, new oc((byte) 0), new o35(ea1Var, (byte) 21));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Void r3 = (Void) obj;
-        et7.a0(i).a.b(new n53(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
-    }
-
-    @Override
-    public final boolean j(Object obj) {
-        Void r1 = (Void) obj;
-        return false;
+    public final String toString() {
+        int i;
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.d);
+        serializedData.writeInt32(0);
+        serializedData.writeString(this.a);
+        String[] strArr = this.b;
+        if (strArr != null) {
+            i = strArr.length;
+        } else {
+            i = 0;
+        }
+        serializedData.writeInt32(i);
+        if (strArr != null) {
+            for (String str : strArr) {
+                serializedData.writeString(str);
+            }
+        }
+        serializedData.writeString(this.c);
+        return Utilities.f(serializedData.toByteArray());
     }
 }

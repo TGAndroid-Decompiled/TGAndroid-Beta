@@ -1,5 +1,5 @@
 package defpackage;
-public final class gc0 extends x43 {
+public final class gc0 extends v43 {
     public final int a;
     public final String b;
     public final String c;
@@ -16,8 +16,8 @@ public final class gc0 extends x43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof x43) {
-            gc0 gc0Var = (gc0) ((x43) obj);
+        if (obj instanceof v43) {
+            gc0 gc0Var = (gc0) ((v43) obj);
             if (this.a == gc0Var.a && this.b.equals(gc0Var.b) && this.c.equals(gc0Var.c) && this.d == gc0Var.d) {
                 return true;
             }

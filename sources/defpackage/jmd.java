@@ -1,51 +1,15 @@
 package defpackage;
+public final class jmd implements Comparable {
+    public final int a;
+    public final fmd b;
 
-import android.os.AsyncTask;
-import java.util.concurrent.CountDownLatch;
-public final class jmd extends AsyncTask {
-    public static final int f = 0;
-    public final String a;
-    public final CountDownLatch b = new CountDownLatch(1);
-    public final String[] c = new String[2];
-    public String d;
-    public final kmd e;
-
-    public jmd(kmd kmdVar, String str) {
-        this.e = kmdVar;
-        this.a = str;
+    public jmd(int i, fmd fmdVar) {
+        this.a = i;
+        this.b = fmdVar;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jmd.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        String[] strArr = (String[]) obj;
-        String str = strArr[0];
-        kmd kmdVar = this.e;
-        if (str != null) {
-            if (g41.a) {
-                StringBuilder sb = new StringBuilder("start play youtube video ");
-                sb.append(strArr[1]);
-                sb.append(" ");
-                dg9.s(strArr[0], sb);
-            }
-            kmdVar.x = true;
-            kmdVar.y = strArr[0];
-            String str2 = strArr[1];
-            kmdVar.H = str2;
-            if (str2.equals("hls")) {
-                kmdVar.L = true;
-            }
-            if (kmdVar.s) {
-                kmdVar.i();
-            }
-            kmdVar.j(false, true);
-            kmdVar.j0.d(true, true);
-        } else if (!isCancelled()) {
-            kmdVar.h();
-        }
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((jmd) obj).a);
     }
 }

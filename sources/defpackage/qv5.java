@@ -1,4 +1,11 @@
 package defpackage;
 public final class qv5 {
-    public byte[] a;
+    public int a;
+    public int b;
+    public byte c;
+    public boolean d;
+
+    public final String toString() {
+        return String.format("%s[version=%s, totalTagSize=%d]", qv5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
+    }
 }

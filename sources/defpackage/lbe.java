@@ -1,15 +1,17 @@
 package defpackage;
-public final class lbe {
+public final class lbe implements k68 {
+    public static final lbe a = new Object();
+
     static {
-        int i = s7e.a;
-        Class cls = l7e.a;
-        if (cls != null) {
-            try {
-                s7e s7eVar = (s7e) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
-            }
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        int i2 = s7e.a;
+        throw new ClassCastException();
     }
 }

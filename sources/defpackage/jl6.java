@@ -1,25 +1,56 @@
 package defpackage;
-public final class jl6 {
-    public final Object a;
-    public n61 b = new n61();
-    public boolean c;
-    public boolean d;
 
-    public jl6(Object obj) {
-        this.a = obj;
+import java.util.AbstractList;
+import java.util.ListIterator;
+public final class jl6 extends nmc implements ListIterator {
+    public final byte b;
+    public final AbstractList c;
+
+    public jl6(AbstractList abstractList, ListIterator listIterator, byte b) {
+        super(listIterator);
+        this.b = b;
+        this.c = abstractList;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object a(Object obj) {
+        byte b = this.b;
+        AbstractList abstractList = this.c;
+        switch (b) {
+            case 0:
+                return ((kl6) abstractList).b.apply(obj);
+            default:
+                return ((ll6) abstractList).b.apply(obj);
         }
-        if (obj != null && jl6.class == obj.getClass()) {
-            return this.a.equals(((jl6) obj).a);
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        return ((ListIterator) this.a).hasPrevious();
+    }
+
+    @Override
+    public final int nextIndex() {
+        return ((ListIterator) this.a).nextIndex();
+    }
+
+    @Override
+    public final Object previous() {
+        return a(((ListIterator) this.a).previous());
+    }
+
+    @Override
+    public final int previousIndex() {
+        return ((ListIterator) this.a).previousIndex();
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,82 +1,67 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class z7c extends fh7 {
-    public final byte U;
-    public final Object V;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import java.lang.ref.WeakReference;
+public final class z7c {
+    public int a;
+    public int b = -1;
+    public byte c;
+    public float d;
+    public WeakReference e;
+    public z6c f;
+    public int g;
+    public PorterDuff.Mode h;
+    public PorterDuffColorFilter i;
+    public WeakReference j;
+    public boolean k;
+    public byte l;
+    public boolean m;
+    public c8c n;
+    public d8c o;
 
-    public z7c(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
-    }
-
-    @Override
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey > 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
-                }
-                return l8c.Zl[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
+    public final boolean a() {
+        WeakReference weakReference = this.e;
+        if (weakReference != null && weakReference.get() == null) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
+    public final int b() {
+        int i = this.a;
+        int i2 = this.b;
+        byte b = this.c;
+        float f = this.d;
+        z6c z6cVar = this.f;
+        if (z6cVar == null) {
+            WeakReference weakReference = this.e;
+            if (weakReference != null) {
+                z6cVar = (z6c) weakReference.get();
+            } else {
+                z6cVar = null;
+            }
         }
+        return f8c.P(i, i2, b, f, z6cVar);
     }
 
-    @Override
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((hbc) this.V).i2) {
-                    super.o(i, i2, i3);
-                    return;
-                }
-                return;
-            default:
-                super.o(i, i2, i3);
-                return;
+    public final void c(int i, int i2, int i3, float f, z6c z6cVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
+        if (z6cVar == null) {
+            this.e = null;
+            this.f = null;
+            return;
         }
-    }
-
-    @Override
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((hbc) this.V).i2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    return;
-                }
-                return;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                return;
+        Class<?> cls = z6cVar.getClass();
+        if (!cls.isSynthetic() && !cls.getName().contains("$$Lambda") && !cls.getName().contains("$$ExternalSynthetic")) {
+            this.e = new WeakReference(z6cVar);
+            this.f = null;
+            return;
         }
-    }
-
-    public z7c(hbc hbcVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = hbcVar;
+        this.e = null;
+        this.f = z6cVar;
     }
 }

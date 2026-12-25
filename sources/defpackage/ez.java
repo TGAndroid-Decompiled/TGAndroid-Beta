@@ -35,7 +35,7 @@ public abstract class ez {
         try {
             a = (Unsafe) field.get(null);
         } catch (IllegalAccessException e2) {
-            w5c.m(e2);
+            qac.k(e2);
         }
     }
 

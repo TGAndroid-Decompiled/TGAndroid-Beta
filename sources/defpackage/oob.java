@@ -1,27 +1,19 @@
 package defpackage;
-public final class oob implements Runnable {
-    public final pob a;
 
-    public oob(pob pobVar) {
-        this.a = pobVar;
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class oob {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    public final void a() {
-        pob pobVar = this.a;
-        if (pobVar.U) {
-            return;
-        }
-        pobVar.U = true;
-        pobVar.M.clear();
-        pobVar.N.clear();
-        pobVar.J.clear();
-        pobVar.I.clear();
-        pobVar.K.clear();
-        pobVar.L.clear();
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oob.run():void");
+    public static oob a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        ?? obj = new Object();
+        obj.a = tL_storyAlbum.album_id;
+        obj.b = tL_storyAlbum.title;
+        obj.c = tL_storyAlbum.icon_photo;
+        obj.d = tL_storyAlbum.icon_video;
+        return obj;
     }
 }

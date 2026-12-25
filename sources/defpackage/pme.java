@@ -1,23 +1,16 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pme extends c4 {
-    public static final Parcelable.Creator<pme> CREATOR = new hie((byte) 20);
-    public final int a;
-    public final String b;
-
-    public pme(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
+public final class pme implements k68 {
+    public static final pme a = new Object();
+    public static final hj4 b = new hj4("logEventKey", y50.o(u9e.i(tbe.class, new lae(1))));
+    public static final hj4 c = new hj4("eventCount", y50.o(u9e.i(tbe.class, new lae(2))));
+    public static final hj4 d = new hj4("inferenceDurationStats", y50.o(u9e.i(tbe.class, new lae(3))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.l(parcel, 3, this.b);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        vge vgeVar = (vge) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, vgeVar.a);
+        l68Var.a(c, vgeVar.b);
+        l68Var.a(d, vgeVar.c);
     }
 }

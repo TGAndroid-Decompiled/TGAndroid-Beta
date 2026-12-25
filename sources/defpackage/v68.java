@@ -1,161 +1,103 @@
 package defpackage;
 
-import java.util.Arrays;
+import java.nio.ByteBuffer;
 public final class v68 {
-    public transient Object[] a;
-    public transient int[] b;
-    public transient int c;
-    public transient int[] d;
-    public transient long[] e;
-    public transient float f;
-    public transient int g;
+    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
+    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
+    public ByteBuffer a;
+    public int b;
+    public int c;
 
-    public final void a(int i) {
-        if (i > this.e.length) {
-            f(i);
-        }
-        if (i >= this.g) {
-            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
-        }
-    }
-
-    public final int b(Object obj) {
-        int c = c(obj);
-        if (c == -1) {
-            return 0;
-        }
-        return this.b[c];
-    }
-
-    public final int c(Object obj) {
-        int b = tcf.b(obj);
-        int[] iArr = this.d;
-        int i = iArr[(iArr.length - 1) & b];
-        while (i != -1) {
-            long j = this.e[i];
-            if (((int) (j >>> 32)) == b && pjf.a(obj, this.a[i])) {
-                return i;
-            }
-            i = (int) j;
-        }
-        return -1;
-    }
-
-    public final void d(int i) {
-        boolean z;
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        alf.e("Initial capacity must be non-negative", z);
-        int max = Math.max(i, 2);
-        int highestOneBit = Integer.highestOneBit(max);
-        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
-            highestOneBit = 1073741824;
-        }
-        int[] iArr = new int[highestOneBit];
-        Arrays.fill(iArr, -1);
-        this.d = iArr;
-        this.f = 1.0f;
-        this.a = new Object[i];
-        this.b = new int[i];
-        long[] jArr = new long[i];
-        Arrays.fill(jArr, -1L);
-        this.e = jArr;
-        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
-    }
-
-    public final void e(int i, Object obj) {
-        long j;
-        if (i > 0) {
-            long[] jArr = this.e;
-            Object[] objArr = this.a;
-            int[] iArr = this.b;
-            int b = tcf.b(obj);
-            int[] iArr2 = this.d;
-            int length = (iArr2.length - 1) & b;
-            int i2 = this.c;
-            int i3 = iArr2[length];
-            if (i3 == -1) {
-                iArr2[length] = i2;
-                j = 4294967295L;
-            } else {
-                while (true) {
-                    long j2 = jArr[i3];
-                    j = 4294967295L;
-                    if (((int) (j2 >>> 32)) == b && pjf.a(obj, objArr[i3])) {
-                        int i4 = iArr[i3];
-                        iArr[i3] = i;
-                        return;
-                    }
-                    int i5 = (int) j2;
-                    if (i5 == -1) {
-                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
-                        break;
-                    }
-                    i3 = i5;
-                }
-            }
-            int i6 = Integer.MAX_VALUE;
-            if (i2 != Integer.MAX_VALUE) {
-                int i7 = i2 + 1;
-                int length2 = this.e.length;
-                if (i7 > length2) {
-                    int max = Math.max(1, length2 >>> 1) + length2;
-                    if (max >= 0) {
-                        i6 = max;
-                    }
-                    if (i6 != length2) {
-                        f(i6);
-                    }
-                }
-                this.e[i2] = (b << 32) | j;
-                this.a[i2] = obj;
-                this.b[i2] = i;
-                this.c = i7;
-                if (i2 >= this.g) {
-                    g(this.d.length << 1);
-                    return;
-                }
+    public v68(ByteBuffer byteBuffer, byte b) {
+        switch (b) {
+            case 2:
+                this.c = 0;
+                this.a = byteBuffer;
+                this.b = byteBuffer.position();
                 return;
+            default:
+                this.a = byteBuffer;
+                this.b = byteBuffer.position();
+                return;
+        }
+    }
+
+    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
+        byte b;
+        byteBuffer.put((byte) 79);
+        byteBuffer.put((byte) 103);
+        byteBuffer.put((byte) 103);
+        byteBuffer.put((byte) 83);
+        byteBuffer.put((byte) 0);
+        if (z) {
+            b = 2;
+        } else {
+            b = 0;
+        }
+        byteBuffer.put(b);
+        byteBuffer.putLong(j);
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(i);
+        byteBuffer.putInt(0);
+        byteBuffer.put(spf.a(i2));
+    }
+
+    public final int a(int i) {
+        int a;
+        ByteBuffer byteBuffer = this.a;
+        int i2 = this.b;
+        int i3 = byteBuffer.get((this.c / 8) + i2);
+        if (i3 < 0) {
+            i3 += 256;
+        }
+        int i4 = this.c;
+        int i5 = 8 - (i4 % 8);
+        if (i <= i5) {
+            a = ((i3 << (i4 % 8)) & 255) >> ((i5 - i) + (i4 % 8));
+            this.c = i4 + i;
+        } else {
+            int i6 = i - i5;
+            a = (a(i5) << i6) + a(i6);
+        }
+        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
+        return a;
+    }
+
+    public final boolean b() {
+        if (a(1) == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(int i, int i2) {
+        int i3 = this.b;
+        ByteBuffer byteBuffer = this.a;
+        int i4 = this.c;
+        int i5 = 8 - (i4 % 8);
+        int i6 = 1;
+        if (i2 <= i5) {
+            int i7 = byteBuffer.get((i4 / 8) + i3);
+            if (i7 < 0) {
+                i7 += 256;
             }
-            w5c.h("Cannot contain more than Integer.MAX_VALUE elements!");
-            return;
+            int i8 = i7 + (i << (i5 - i2));
+            int i9 = (this.c / 8) + i3;
+            if (i8 > 127) {
+                i8 -= 256;
+            }
+            byteBuffer.put(i9, (byte) i8);
+            this.c += i2;
+        } else {
+            int i10 = i2 - i5;
+            c(i >> i10, i5);
+            c(i & ((1 << i10) - 1), i10);
         }
-        wo6.j(dg9.m(i, "count must be positive but was: "));
-    }
-
-    public final void f(int i) {
-        this.a = Arrays.copyOf(this.a, i);
-        this.b = Arrays.copyOf(this.b, i);
-        long[] jArr = this.e;
-        int length = jArr.length;
-        long[] copyOf = Arrays.copyOf(jArr, i);
-        if (i > length) {
-            Arrays.fill(copyOf, length, i, -1L);
+        int i11 = this.c;
+        int i12 = (i11 / 8) + i3;
+        if (i11 % 8 <= 0) {
+            i6 = 0;
         }
-        this.e = copyOf;
-    }
-
-    public final void g(int i) {
-        if (this.d.length >= 1073741824) {
-            this.g = Integer.MAX_VALUE;
-            return;
-        }
-        int i2 = ((int) (i * this.f)) + 1;
-        int[] iArr = new int[i];
-        Arrays.fill(iArr, -1);
-        long[] jArr = this.e;
-        int i3 = i - 1;
-        for (int i4 = 0; i4 < this.c; i4++) {
-            int i5 = (int) (jArr[i4] >>> 32);
-            int i6 = i5 & i3;
-            int i7 = iArr[i6];
-            iArr[i6] = i4;
-            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
-        }
-        this.g = i2;
-        this.d = iArr;
+        byteBuffer.position(i12 + i6);
     }
 }

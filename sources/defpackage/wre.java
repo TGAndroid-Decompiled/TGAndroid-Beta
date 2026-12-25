@@ -1,10 +1,17 @@
 package defpackage;
-public final class wre implements y68 {
+public final class wre implements k68 {
     public static final wre a = new Object();
-    public static final jj4 b = new jj4("identifiedLanguage", y50.o(xyb.o(d1e.class, new wzd(1))));
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((z68) obj2).a(b, ((vff) obj).a);
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,49 +1,33 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class gh8 implements Comparator {
-    public final int a(TLRPC.SecureValueError secureValueError) {
-        if (secureValueError instanceof TLRPC.TL_secureValueError) {
-            return 0;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFrontSide) {
-            return 1;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorReverseSide) {
-            return 2;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorSelfie) {
-            return 3;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFile) {
-            return 4;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFiles) {
-            return 5;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFile) {
-            return 6;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFiles) {
-            return 7;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorData) {
-            return wh8.p1(((TLRPC.TL_secureValueErrorData) secureValueError).field);
-        }
-        return 100;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public abstract class gh8 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        int a = a((TLRPC.SecureValueError) obj);
-        int a2 = a((TLRPC.SecureValueError) obj2);
-        if (a < a2) {
-            return -1;
+    public static String a(m11 m11Var, String str) {
+        m03 parent = m11Var.getParent();
+        ArrayList arrayList = ((uj0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            m11 m11Var2 = (m11) obj;
+            if (m11Var2.getType().equals(m11Var.getType())) {
+                if (m11Var2 == m11Var) {
+                    break;
+                }
+                i++;
+            }
         }
-        if (a > a2) {
-            return 1;
+        String concat = String.format("/%s[%d]", m11Var.getType(), Integer.valueOf(i)).concat(str);
+        if (parent instanceof m11) {
+            return a((m11) parent, concat);
         }
-        return 0;
+        return concat;
     }
 }

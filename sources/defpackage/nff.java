@@ -1,32 +1,22 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class nff extends yb5 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class nff {
+    public static final void a(g3d g3dVar, pq pqVar, cg6 cg6Var) {
+        AutoCloseable autoCloseable;
+        pqVar.getClass();
+        cg6Var.getClass();
+        h3d h3dVar = g3dVar.a;
+        synchronized (h3dVar.a) {
+            autoCloseable = (AutoCloseable) h3dVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        if (queryLocalInterface instanceof xxf) {
-            return (xxf) queryLocalInterface;
+        saa saaVar = (saa) autoCloseable;
+        if (saaVar != null && !saaVar.c) {
+            saaVar.a(pqVar, cg6Var);
+            bg6 bg6Var = ((mg6) cg6Var).b;
+            if (bg6Var != bg6.b && bg6Var.compareTo(bg6.d) < 0) {
+                cg6Var.a(new th3(cg6Var, pqVar, (byte) 1));
+            } else {
+                pqVar.g();
+            }
         }
-        return new xxf(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
     }
 }

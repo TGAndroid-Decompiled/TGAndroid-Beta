@@ -1,327 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class nbd extends FrameLayout {
-    public boolean H;
-    public float I;
-    public float J;
-    public final RectF K;
-    public boolean L;
-    public String M;
-    public final TextPaint N;
-    public final h8c a;
-    public final k02 b;
-    public final n7 c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    public final TextPaint h;
-    public final jp n;
-    public final mw8 r;
-    public LinearGradient s;
-    public final Matrix w;
-    public final io x;
-    public final io y;
+import android.text.TextUtils;
+public final class nbd implements cxc {
+    public final byte a;
+    public final d81 b;
+    public final h01 c;
+    public final z6c d;
 
-    public nbd(Context context, h8c h8cVar, k02 k02Var) {
-        super(context);
-        this.d = new Paint(1);
-        this.e = new Paint(1);
-        this.f = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        this.w = new Matrix();
-        m93 m93Var = m93.h;
-        this.x = new io(this, 0L, 420L, m93Var);
-        this.y = new io(this, 0L, 200L, m93Var);
-        this.I = -1.0f;
-        this.J = 1.0f;
-        this.K = new RectF();
-        this.M = "0:01";
-        this.N = new TextPaint(1);
-        this.a = h8cVar;
-        this.b = k02Var;
-        setWillNotDraw(false);
-        setClipChildren(false);
-        setClipToPadding(false);
-        jp jpVar = new jp(false, false, false);
-        this.n = jpVar;
-        jpVar.n(0.35f, 260L, m93Var);
-        jpVar.setCallback(this);
-        jpVar.w(cn.M(14.0f));
-        jpVar.x(cn.r1("fonts/rmedium.ttf"));
-        jpVar.N = cn.q.x;
-        mw8 mw8Var = new mw8(10);
-        this.r = mw8Var;
-        mw8Var.f = this;
-        mw8Var.setCallback(this);
-        mw8Var.h = 260.0f;
-        textPaint.setTextSize(cn.M(15.0f));
-        n7 n7Var = new n7((byte) 11, context, this);
-        this.c = n7Var;
-        n7Var.setBackground(null);
-        n7Var.setPadding(0, 0, 0, 0);
-        n7Var.setTextSize(1, yxa.S0);
-        n7Var.setMaxLines(6);
-        n7Var.setGravity(51);
-        n7Var.setImeOptions(268435456);
-        n7Var.setInputType(147457);
-        n7Var.setCursorSize(cn.M(20.0f));
-        n7Var.setCursorWidth(1.5f);
-        n7Var.setHint("Nothing recognised — type here");
-        n7Var.setVisibility(8);
-        n7Var.setAlpha(0.0f);
-        addView(n7Var, mgf.d(-1, -2.0f, 51, 10.0f, 40.0f, 6.0f, 11.0f));
-        int u0 = l8c.u0(l8c.Je, h8cVar);
-        int i = l8c.Fe;
-        n7Var.setTextColor(l8c.u0(i, h8cVar));
-        n7Var.setHintTextColor(l8c.u0(l8c.Ge, h8cVar));
-        n7Var.setCursorColor(u0);
-        n7Var.setHandlesColor(u0);
-        n7Var.setHighlightColor(l8c.q1(0.25f, u0));
-        textPaint.setColor(l8c.q1(0.5f, l8c.u0(i, h8cVar)));
-        this.s = null;
-        invalidate();
-        setMinimumHeight(cn.M(44.0f));
-    }
-
-    public final float a() {
-        k02 k02Var = this.b;
-        if (k02Var != null) {
-            ChatActivityEnterView chatActivityEnterView = k02Var.a;
-            float f = ChatActivityEnterView.s9;
-            float k1 = chatActivityEnterView.k1(this);
-            if (!Float.isNaN(k1)) {
-                return k1;
-            }
-        }
-        if (this.I <= 0.0f) {
-            return 0.0f;
-        }
-        return getHeight() - this.I;
-    }
-
-    public final boolean b(MotionEvent motionEvent) {
-        RectF rectF = cn.P;
-        rectF.set(this.K);
-        rectF.inset(-cn.M(6.0f), -cn.M(8.0f));
-        return rectF.contains(motionEvent.getX(), motionEvent.getY());
-    }
-
-    public final void c(int i) {
-        this.M = cn.h0(Math.max(1, i), false, false);
-        TextPaint textPaint = this.N;
-        textPaint.setTextSize(cn.M(14.0f));
-        textPaint.setTypeface(cn.r1("fonts/rmedium.ttf"));
-        invalidate();
+    public nbd(d81 d81Var, h01 h01Var, z6c z6cVar, byte b) {
+        this.a = b;
+        this.b = d81Var;
+        this.c = h01Var;
+        this.d = z6cVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float M;
-        float f;
-        boolean z;
-        pn9 pn9Var;
-        int i = l8c.Je;
-        h8c h8cVar = this.a;
-        int u0 = l8c.u0(i, h8cVar);
-        io ioVar = this.x;
-        ioVar.getClass();
-        float f2 = ioVar.f(false, 0.0f);
-        float a = a();
-        float e = this.y.e(this.L);
-        n7 n7Var = this.c;
-        n7Var.setTranslationY(a);
-        if (n7Var.getVisibility() == 0) {
-            M = cn.M(11.0f) + n7Var.getBottom();
-        } else {
-            M = cn.M(44.0f);
-        }
-        if (M > cn.M(44.0f) + 1) {
-            f = Math.max(0.0f, Math.min(1.0f, ((getHeight() - a) - cn.M(44.0f)) / (M - cn.M(44.0f))));
-        } else {
-            f = 1.0f;
-        }
-        boolean z2 = this.H;
-        float f3 = this.J;
-        if (z2) {
-            f3 *= f3 * f3;
-        }
-        n7Var.setAlpha(Math.min(f2, f * f) * f3);
-        String str = this.M;
-        Paint paint = this.N;
-        float measureText = paint.measureText(str) + cn.M(36.0f);
-        float M2 = cn.M(8.0f);
-        float M3 = cn.M(26.0f) / 2.0f;
-        float V1 = cn.V1(cn.M(22.0f), cn.M(8.0f) + M3, f2) + a;
-        float f4 = measureText + M2;
-        RectF rectF = this.K;
-        rectF.set(M2, V1 - M3, f4, V1 + M3);
-        float V12 = (1.0f - (e * 0.06f)) * cn.V1(0.7f, 1.0f, this.J);
-        canvas.save();
-        canvas.scale(V12, V12, rectF.left, rectF.centerY());
-        boolean z3 = this.H;
-        float f5 = this.J;
-        if (z3) {
-            f5 *= f5;
-        }
-        int q1 = l8c.q1(0.12f * f5, u0);
-        Paint paint2 = this.d;
-        paint2.setColor(q1);
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        int M4 = cn.M(10.0f);
-        k02 k02Var = this.b;
-        if (k02Var != null && (pn9Var = k02Var.a.l1) != null && pn9Var.g()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        mw8 mw8Var = this.r;
-        mw8Var.a(z, true);
-        mw8Var.a.setColor(u0);
-        mw8Var.g = (int) (f5 * 255.0f);
-        float f6 = M4 / 2.0f;
-        mw8Var.setBounds((int) (rectF.left + cn.M(10.0f)), (int) (V1 - f6), ((int) (rectF.left + cn.M(10.0f))) + M4, (int) (f6 + V1));
-        mw8Var.draw(canvas);
-        paint.setColor(l8c.q1(f5, u0));
-        canvas.drawText(this.M, rectF.left + cn.M(26.0f), V1 - ((paint.ascent() + paint.descent()) / 2.0f), paint);
-        canvas.restore();
-        float f7 = (1.0f - f2) * this.J;
-        if (f7 > 0.0f) {
-            float M5 = f4 + cn.M(12.0f);
-            float width = getWidth() - cn.M(12.0f);
-            float f8 = (-cn.M(6.0f)) * f2;
-            Paint paint3 = this.h;
-            paint3.setAlpha((int) (127.5f * f7));
-            int i2 = l8c.Fe;
-            paint3.setColor(l8c.q1(0.5f * f7, l8c.u0(i2, h8cVar)));
-            canvas.drawText("Transcribing…", M5, cn.M(19.0f) + a + f8, paint3);
-            float M6 = a + cn.M(28.0f) + f8;
-            int u02 = l8c.u0(i2, h8cVar);
-            int q12 = l8c.q1(0.08f * f7, u02);
-            Paint paint4 = this.e;
-            paint4.setColor(q12);
-            RectF rectF2 = cn.P;
-            rectF2.set(M5, M6, width, cn.M(6.0f) + M6);
-            canvas.drawRoundRect(rectF2, cn.M(3.0f), cn.M(3.0f), paint4);
-            float f9 = width - M5;
-            if (f9 > 0.0f) {
-                LinearGradient linearGradient = this.s;
-                Paint paint5 = this.f;
-                if (linearGradient == null) {
-                    LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, cn.M(90.0f), 0.0f, new int[]{0, l8c.q1(0.14f, u02), 0}, (float[]) null, Shader.TileMode.CLAMP);
-                    this.s = linearGradient2;
-                    paint5.setShader(linearGradient2);
+    public final void a(Object obj) {
+        byte b = this.a;
+        z6c z6cVar = this.d;
+        h01 h01Var = this.c;
+        d81 d81Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                d81Var.setLoading(false);
+                if (!TextUtils.isEmpty(str)) {
+                    new b61(h01Var.H, z6cVar).f0(str, false);
+                    return;
+                } else {
+                    h01Var.dismiss();
+                    return;
                 }
-                float M7 = f9 + cn.M(90.0f);
-                m93 m93Var = m93.j;
-                Matrix matrix = this.w;
-                matrix.setTranslate((m93Var.getInterpolation(((float) (SystemClock.elapsedRealtime() % 1300)) / 1300.0f) * M7) + (M5 - cn.M(90.0f)), 0.0f);
-                this.s.setLocalMatrix(matrix);
-                paint5.setAlpha((int) (f7 * 255.0f));
-                canvas.drawRoundRect(rectF2, cn.M(3.0f), cn.M(3.0f), paint5);
-                invalidate();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public String getText() {
-        n7 n7Var = this.c;
-        if (n7Var.getText() == null) {
-            return "";
-        }
-        return n7Var.getText().toString();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && b(motionEvent)) {
-            return true;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.c.setTranslationY(a());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setMeasuredDimension(getMeasuredWidth(), cn.M(44.0f));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        k02 k02Var;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            if (!b(motionEvent)) {
-                return false;
-            }
-            this.L = true;
-            invalidate();
-            return true;
-        } else if ((actionMasked == 1 || actionMasked == 3) && this.L) {
-            this.L = false;
-            if (actionMasked == 1 && (k02Var = this.b) != null) {
-                ChatActivityEnterView chatActivityEnterView = k02Var.a;
-                pn9 pn9Var = chatActivityEnterView.l1;
-                if (pn9Var != null) {
-                    pn9Var.setPlaying(!pn9Var.g());
+            default:
+                d81Var.setLoading(false);
+                if (str != null) {
+                    new b61(h01Var.H, z6cVar).f0(str, false);
+                    return;
+                } else {
+                    h01Var.dismiss();
+                    return;
                 }
-                nbd nbdVar = chatActivityEnterView.V1;
-                if (nbdVar != null) {
-                    nbdVar.invalidate();
-                }
-            }
-            invalidate();
-            return true;
-        } else {
-            return this.L;
         }
-    }
-
-    public void setCollapsing(boolean z) {
-        if (this.H != z) {
-            this.H = z;
-            requestLayout();
-        }
-    }
-
-    public void setModeProgress(float f) {
-        this.J = f;
-        invalidate();
-    }
-
-    public void setVisibleHeight(float f) {
-        if (this.I != f) {
-            this.I = f;
-            this.c.setTranslationY(a());
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.n && drawable != this.r && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

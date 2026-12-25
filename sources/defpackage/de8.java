@@ -1,96 +1,46 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-public final class de8 implements Runnable {
-    public final byte a;
-    public final he8 b;
-    public final sva c;
+import android.net.Uri;
+public final class de8 implements tn6 {
+    public final long a;
+    public final qc3 b;
+    public final byte c;
+    public final rkb d;
+    public final ce8 e;
+    public volatile Object f;
 
-    public de8(he8 he8Var, sva svaVar, byte b) {
-        this.a = b;
-        this.b = he8Var;
-        this.c = svaVar;
+    public de8(fld fldVar) {
+        this.d = new rkb((kc3) fldVar.b);
+        this.b = (qc3) fldVar.c;
+        this.c = (byte) 4;
+        this.e = (ce8) fldVar.d;
+        this.a = on6.h.getAndIncrement();
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        float f;
-        byte b = this.a;
-        sva svaVar = this.c;
-        he8 he8Var = this.b;
-        switch (b) {
-            case 0:
-                he8Var.c = svaVar;
-                RectF rectF = he8Var.h;
-                if (rectF == null) {
-                    rectF = new RectF();
-                    he8Var.h = rectF;
-                }
-                he8Var.c.a(rectF);
-                dw8 dw8Var = he8Var.a;
-                if (dw8Var != null) {
-                    dw8Var.k2();
-                    return;
-                }
-                return;
-            default:
-                if (svaVar != null && he8Var.q == 0) {
-                    he8Var.q = j7c.b(he8Var.g);
-                }
-                boolean z3 = he8Var.H;
-                if (svaVar != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z3 != z) {
-                    if (svaVar != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    he8Var.H = z2;
-                    ValueAnimator valueAnimator = he8Var.K;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        he8Var.K = null;
-                    }
-                    float f2 = he8Var.I;
-                    if (he8Var.H) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-                    he8Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new ce8(he8Var, (byte) 0));
-                    he8Var.K.addListener(new ge8(he8Var, (byte) 0));
-                    he8Var.K.setInterpolator(m93.h);
-                    he8Var.K.start();
-                    he8Var.d = svaVar;
-                    dw8 dw8Var2 = he8Var.a;
-                    if (dw8Var2 != null) {
-                        dw8Var2.k2();
-                    }
-                    if (he8Var.H) {
-                        tz0.SELECTION_CHANGE.a();
-                        return;
-                    }
-                    return;
-                } else if (svaVar != he8Var.d) {
-                    he8Var.d = svaVar;
-                    dw8 dw8Var3 = he8Var.a;
-                    if (dw8Var3 != null) {
-                        dw8Var3.k2();
-                        return;
-                    }
-                    return;
-                } else {
-                    return;
-                }
+    public final void a() {
+        this.d.b = 0L;
+        oc3 oc3Var = new oc3(this.d, this.b);
+        try {
+            oc3Var.a.open(oc3Var.b);
+            oc3Var.d = true;
+            Uri uri = this.d.a.getUri();
+            uri.getClass();
+            this.f = this.e.a1(uri, oc3Var);
+        } finally {
+            swc.h(oc3Var);
         }
+    }
+
+    @Override
+    public final void i() {
+    }
+
+    public de8(kc3 kc3Var, qc3 qc3Var, int i, ce8 ce8Var) {
+        this.d = new rkb(kc3Var);
+        this.b = qc3Var;
+        this.c = i;
+        this.e = ce8Var;
+        this.a = on6.h.getAndIncrement();
     }
 }

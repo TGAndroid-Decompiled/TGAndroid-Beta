@@ -1,136 +1,322 @@
 package defpackage;
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-public final class b3b {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public wn8[] i;
-    public Set j;
-    public jr6 k;
-    public boolean l;
+import java.nio.ByteBuffer;
+public final class b3b extends zh0 {
+    public int i;
+    public boolean j;
+    public boolean k;
+    public long l;
     public int m;
-    public PersistableBundle n;
+    public byte[] n;
+    public int o;
+    public int p;
+    public byte[] q;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new a3b(context, (ShortcutInfo) it.next()).a());
+    @Override
+    public final void b() {
+        if (isActive()) {
+            d50 d50Var = this.b;
+            int i = d50Var.b << 1;
+            this.i = i;
+            int i2 = ((((((int) ((100000 * d50Var.a) / 1000000)) * i) / 2) / i) * i) << 1;
+            if (this.n.length != i2) {
+                this.n = new byte[i2];
+                this.q = new byte[i2];
+            }
         }
-        return arrayList;
+        this.k = false;
+        this.l = 0L;
+        this.m = 0;
+        this.o = 0;
+        this.p = 0;
     }
 
-    public final Intent b() {
-        Intent[] intentArr = this.c;
-        return intentArr[intentArr.length - 1];
-    }
-
-    public final ShortcutInfo c() {
-        String str;
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(xdf.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            wn8[] wn8VarArr = this.i;
-            if (wn8VarArr != null && wn8VarArr.length > 0) {
-                int length = wn8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    wn8 wn8Var = this.i[i];
-                    wn8Var.getClass();
-                    personArr[i] = hq.G(wn8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
-            }
-            jr6 jr6Var = this.k;
-            if (jr6Var != null) {
-                intents.setLocusId(jr6Var.b);
-            }
-            intents.setLongLived(this.l);
-        } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
-            }
-            wn8[] wn8VarArr2 = this.i;
-            if (wn8VarArr2 != null && wn8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", wn8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    wn8 wn8Var2 = this.i[i];
-                    wn8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = wn8Var2.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
+    @Override
+    public final void f(ByteBuffer byteBuffer) {
+        boolean z;
+        int limit;
+        boolean z2;
+        boolean z3;
+        int position;
+        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
+            boolean z4 = this.k;
+            boolean z5 = true;
+            if (z4) {
+                if (z4) {
+                    if (this.o < this.n.length) {
+                        z = true;
                     } else {
-                        str = null;
+                        z = false;
                     }
-                    persistableBundle4.putString("name", str);
-                    persistableBundle4.putString("uri", wn8Var2.c);
-                    persistableBundle4.putString("key", wn8Var2.d);
-                    persistableBundle4.putBoolean("isBot", wn8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", wn8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
+                    tjf.q(z);
+                    int limit2 = byteBuffer.limit();
+                    int position2 = byteBuffer.position() + 1;
+                    while (true) {
+                        if (position2 < byteBuffer.limit()) {
+                            if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
+                                int i = this.i;
+                                limit = (position2 / i) * i;
+                                break;
+                            }
+                            position2 += 2;
+                        } else {
+                            limit = byteBuffer.limit();
+                            break;
+                        }
+                    }
+                    int position3 = limit - byteBuffer.position();
+                    int i2 = this.o;
+                    int i3 = this.p;
+                    int i4 = i2 + i3;
+                    byte[] bArr = this.n;
+                    if (i4 < bArr.length) {
+                        i2 = bArr.length;
+                    } else {
+                        i4 = i3 - (bArr.length - i2);
+                    }
+                    int i5 = i2 - i4;
+                    if (limit < limit2) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    int min = Math.min(position3, i5);
+                    byteBuffer.limit(byteBuffer.position() + min);
+                    byteBuffer.get(this.n, i4, min);
+                    int i6 = this.p + min;
+                    this.p = i6;
+                    if (i6 <= this.n.length) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    tjf.q(z3);
+                    if (!z2 || position3 >= i5) {
+                        z5 = false;
+                    }
+                    n(z5);
+                    if (z5) {
+                        this.k = false;
+                        this.m = 0;
+                    }
+                    byteBuffer.limit(limit2);
+                } else {
+                    qac.e();
+                    return;
+                }
+            } else {
+                int limit3 = byteBuffer.limit();
+                byteBuffer.limit(Math.min(limit3, byteBuffer.position() + this.n.length));
+                int limit4 = byteBuffer.limit() - 1;
+                while (true) {
+                    if (limit4 >= byteBuffer.position()) {
+                        if (Math.abs((byteBuffer.get(limit4 - 1) & 255) | (byteBuffer.get(limit4) << 8)) > 1024) {
+                            int i7 = this.i;
+                            position = ((limit4 / i7) * i7) + i7;
+                            break;
+                        }
+                        limit4 -= 2;
+                    } else {
+                        position = byteBuffer.position();
+                        break;
+                    }
+                }
+                if (position == byteBuffer.position()) {
+                    this.k = true;
+                } else {
+                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
+                    l(byteBuffer.remaining()).put(byteBuffer).flip();
+                }
+                byteBuffer.limit(limit3);
+            }
+        }
+    }
+
+    @Override
+    public final boolean isActive() {
+        if (super.isActive() && this.j) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void j() {
+        if (this.p > 0) {
+            n(true);
+            this.m = 0;
+        }
+    }
+
+    @Override
+    public final void k() {
+        this.j = false;
+        byte[] bArr = swc.b;
+        this.n = bArr;
+        this.q = bArr;
+    }
+
+    public final int m(int i) {
+        boolean z;
+        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
+        if (length >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tjf.q(z);
+        int i2 = this.i;
+        return (((int) Math.min((i * 0.2f) + 0.5f, length)) / i2) * i2;
+    }
+
+    public final void n(boolean z) {
+        int length;
+        int m;
+        boolean z2;
+        int i;
+        boolean z3;
+        int i2 = this.p;
+        byte[] bArr = this.n;
+        if (i2 != bArr.length && !z) {
+            return;
+        }
+        boolean z4 = false;
+        if (this.m == 0) {
+            if (z) {
+                o(i2, 3);
+                length = i2;
+            } else {
+                if (i2 >= bArr.length / 2) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                tjf.q(z3);
+                length = this.n.length / 2;
+                o(length, 0);
+            }
+            m = length;
+        } else if (z) {
+            int length2 = i2 - (bArr.length / 2);
+            int length3 = (bArr.length / 2) + length2;
+            int m2 = m(length2) + (this.n.length / 2);
+            o(m2, 2);
+            m = m2;
+            length = length3;
+        } else {
+            length = i2 - (bArr.length / 2);
+            m = m(length);
+            o(m, 1);
+        }
+        if (length % this.i == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        tjf.o(length, "bytesConsumed is not aligned to frame size: %s", z2);
+        if (i2 >= m) {
+            z4 = true;
+        }
+        tjf.q(z4);
+        this.p -= length;
+        int i3 = this.o + length;
+        this.o = i3;
+        this.o = i3 % this.n.length;
+        this.m = (m / this.i) + this.m;
+        this.l += (length - m) / i;
+    }
+
+    public final void o(int i, int i2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        if (i == 0) {
+            return;
+        }
+        if (this.p >= i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tjf.f(z);
+        int i3 = this.o;
+        if (i2 == 2) {
+            int i4 = this.p;
+            int i5 = i3 + i4;
+            byte[] bArr = this.n;
+            if (i5 <= bArr.length) {
+                System.arraycopy(bArr, i5 - i, this.q, 0, i);
+            } else {
+                int length = i4 - (bArr.length - i3);
+                byte[] bArr2 = this.q;
+                if (length >= i) {
+                    System.arraycopy(bArr, length - i, bArr2, 0, i);
+                } else {
+                    int i6 = i - length;
+                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
+                    System.arraycopy(this.n, 0, this.q, i6, length);
                 }
             }
-            jr6 jr6Var2 = this.k;
-            if (jr6Var2 != null) {
-                this.n.putString("extraLocusId", jr6Var2.a);
+        } else {
+            int i7 = i3 + i;
+            byte[] bArr3 = this.n;
+            int length2 = bArr3.length;
+            byte[] bArr4 = this.q;
+            if (i7 <= length2) {
+                System.arraycopy(bArr3, i3, bArr4, 0, i);
+            } else {
+                int length3 = bArr3.length - i3;
+                System.arraycopy(bArr3, i3, bArr4, 0, length3);
+                System.arraycopy(this.n, 0, this.q, length3, i - length3);
             }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.k(intents);
+        if (i % this.i == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return intents.build();
+        tjf.c(i, "sizeToOutput is not aligned to frame size: %s", z2);
+        if (this.o < this.n.length) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        tjf.q(z3);
+        byte[] bArr5 = this.q;
+        if (i % this.i == 0) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        tjf.c(i, "byteOutput size is not aligned to frame size %s", z4);
+        if (i2 != 3) {
+            int i8 = (i / this.i) - 1;
+            for (int i9 = 0; i9 < i; i9 += 2) {
+                int i10 = i9 + 1;
+                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
+                int i12 = 10;
+                if (i2 == 0) {
+                    int i13 = i9 / this.i;
+                    if (i8 != 0) {
+                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
+                    }
+                } else if (i2 == 2) {
+                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
+                }
+                int i14 = (i11 * i12) / 100;
+                if (i14 >= 32767) {
+                    bArr5[i9] = -1;
+                    bArr5[i10] = Byte.MAX_VALUE;
+                } else if (i14 <= -32768) {
+                    bArr5[i9] = 0;
+                    bArr5[i10] = Byte.MIN_VALUE;
+                } else {
+                    bArr5[i9] = (byte) (i14 & 255);
+                    bArr5[i10] = (byte) (i14 >> 8);
+                }
+            }
+        }
+        l(i).put(bArr5, 0, i).flip();
     }
 }

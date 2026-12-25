@@ -1,35 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class md8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final xd8 b;
+import j$.util.Objects;
+public final class md8 {
+    public final Object a;
+    public final Object b;
 
-    public md8(xd8 xd8Var, byte b) {
-        this.a = b;
-        this.b = xd8Var;
+    public md8(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xd8 xd8Var = this.b;
-        switch (b) {
-            case 0:
-                xd8Var.H1 = 0.0f;
-                xd8Var.F1.setAlpha(1.0f);
-                xd8Var.F1.setVisibility(8);
-                xd8Var.F1.k();
-                return;
-            case 1:
-                xd8Var.Z1.setTranslationY(0.0f);
-                return;
-            default:
-                xd8Var.c2 = false;
-                xd8Var.Z1.setTranslationY(0.0f);
-                xd8Var.n0();
-                return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof md8)) {
+            return false;
         }
+        md8 md8Var = (md8) obj;
+        if (!Objects.equals(md8Var.a, this.a) || !Objects.equals(md8Var.b, this.b)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i = obj2.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    public final String toString() {
+        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

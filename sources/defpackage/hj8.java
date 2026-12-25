@@ -1,33 +1,39 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
-import org.telegram.ui.p;
-public final class hj8 implements wj8 {
-    public final p a;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class hj8 extends xrc {
+    public static final int b = 0;
 
-    public hj8(p pVar) {
-        this.a = pVar;
+    static {
+        xrc.h(new xrc());
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        ij8 ij8Var = (ij8) view;
+        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) yrcVar.H;
+        v85 v85Var = ij8Var.h;
+        r85 r85Var = ij8Var.e;
+        ij8Var.a = savedStarGift.gift.id;
+        ij8Var.setPadding(0, 0, 0, 0);
+        ij8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
+        ij8Var.b = (TL_stars.starGiftAttributeBackdrop) zfb.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        ij8Var.c = (TL_stars.starGiftAttributePattern) zfb.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
+        r85Var.d(ij8Var.b);
+        r85Var.e(ij8Var.c);
+        if (v85Var != null) {
+            v85Var.setBackdrop(ij8Var.b);
+            String concat = "#".concat(uo6.E(savedStarGift.gift.num, ','));
+            v85Var.b = concat;
+            v85Var.a.h(9, concat, false);
+        }
+        ij8Var.b(yrcVar.e, false);
     }
 
     @Override
-    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.M0 = tLMethod_payments_validateRequestedInfo;
-        pVar.P0(tLMethod_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new ij8(z6cVar, context, true);
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class y00 implements hg4, y23 {
+public final class y00 implements fg4, w23 {
     public final k10 a;
 
     @Override
@@ -9,11 +9,11 @@ public final class y00 implements hg4, y23 {
     }
 
     @Override
-    public final void w(int i, float f, float f2, ig4 ig4Var) {
+    public final void w(int i, float f, float f2, gg4 gg4Var) {
         this.a.a1();
     }
 
     @Override
-    public final void v0(float f, int i) {
+    public final void u0(float f, int i) {
     }
 }

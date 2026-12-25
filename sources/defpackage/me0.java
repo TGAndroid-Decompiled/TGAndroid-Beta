@@ -14,7 +14,7 @@ import android.text.TextPaint;
 import android.view.View;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
-public abstract class me0 extends View implements la9 {
+public abstract class me0 extends View implements m99 {
     public final GradientDrawable[] H;
     public final boolean[] I;
     public final float[] J;
@@ -27,7 +27,7 @@ public abstract class me0 extends View implements la9 {
     public int Q;
     public float R;
     public int S;
-    public pa9 T;
+    public q99 T;
     public final TextPaint U;
     public float V;
     public int W;
@@ -92,7 +92,7 @@ public abstract class me0 extends View implements la9 {
         paint3.setAlpha(66);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.setDuration(250L);
-        ofFloat.setInterpolator(m93.j);
+        ofFloat.setInterpolator(k93.j);
         ofFloat.addUpdateListener(new f0(this, (byte) 13));
         ofFloat.addListener(new g0(this, (byte) 20));
         TextPaint textPaint = new TextPaint(1);
@@ -128,7 +128,7 @@ public abstract class me0 extends View implements la9 {
         invalidate();
     }
 
-    public pa9 getProfileGalleryView() {
+    public q99 getProfileGalleryView() {
         return this.T;
     }
 
@@ -203,7 +203,7 @@ public abstract class me0 extends View implements la9 {
                 paint6.setAlpha((int) (this.K * 255.0f));
             }
             z = true;
-            int E = j19.E((realCount - 1) << 1, getMeasuredWidth() - cn.M(10.0f), realCount);
+            int E = k09.E((realCount - 1) << 1, getMeasuredWidth() - cn.M(10.0f), realCount);
             int M = cn.M(8.0f);
             int i4 = 0;
             z2 = false;
@@ -272,7 +272,7 @@ public abstract class me0 extends View implements la9 {
                 rectF.set(f17, M, (E * f4) + f17, cn.M(2.0f) + M);
                 if (i4 != this.Q) {
                     if (this.b == 3) {
-                        paint7.setAlpha((int) (cn.Y1(m93.j.getInterpolation(this.L[i4]), i2, 255) * this.K));
+                        paint7.setAlpha((int) (cn.Y1(k93.j.getInterpolation(this.L[i4]), i2, 255) * this.K));
                     }
                 } else {
                     this.L[i4] = 0.75f;
@@ -438,8 +438,8 @@ public abstract class me0 extends View implements la9 {
         gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 
-    public void setProfileGalleryView(pa9 pa9Var) {
-        this.T = pa9Var;
+    public void setProfileGalleryView(q99 q99Var) {
+        this.T = q99Var;
     }
 
     @Override

@@ -1,94 +1,47 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Handler;
 import j$.util.DesugarCollections;
 import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class tw4 implements j44 {
-    public final Context a;
-    public final sw4 b;
-    public final Object c = new Object();
-    public Handler d;
-    public ThreadPoolExecutor e;
-    public ThreadPoolExecutor f;
-    public n8f g;
+import java.util.List;
+import java.util.concurrent.Callable;
+public final class tw4 implements Callable {
+    public final byte a;
+    public final String b;
+    public final Context c;
+    public final int d;
+    public final Object e;
 
-    public tw4(Context context, sw4 sw4Var) {
-        elf.a(context, "Context cannot be null");
-        this.a = context.getApplicationContext();
-        this.b = sw4Var;
+    public tw4(String str, Context context, Object obj, int i, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
+        this.d = i;
     }
 
     @Override
-    public final void a(n8f n8fVar) {
-        synchronized (this.c) {
-            this.g = n8fVar;
-        }
-        c();
-    }
-
-    public final void b() {
-        synchronized (this.c) {
-            this.g = null;
-            Handler handler = this.d;
-            if (handler != null) {
-                handler.removeCallbacks(null);
-            }
-            this.d = null;
-            ThreadPoolExecutor threadPoolExecutor = this.f;
-            if (threadPoolExecutor != null) {
-                threadPoolExecutor.shutdown();
-            }
-            this.e = null;
-            this.f = null;
-        }
-    }
-
-    public final void c() {
-        synchronized (this.c) {
-            if (this.g == null) {
-                return;
-            }
-            ThreadPoolExecutor threadPoolExecutor = this.e;
-            if (threadPoolExecutor == null) {
-                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new kw2("emojiCompat", (byte) 0));
-                threadPoolExecutor2.allowCoreThreadTimeOut(true);
-                this.f = threadPoolExecutor2;
-                this.e = threadPoolExecutor2;
-                threadPoolExecutor = threadPoolExecutor2;
-            }
-            threadPoolExecutor.execute(new dp4(this, (byte) 13));
-        }
-    }
-
-    public final ex4 d() {
-        try {
-            Context context = this.a;
-            Object[] objArr = {this.b};
-            ArrayList arrayList = new ArrayList(1);
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            arrayList.add(obj);
-            dx4 a = rw4.a(context, DesugarCollections.unmodifiableList(arrayList));
-            boolean z = a.c;
-            if (!z) {
-                ex4[] ex4VarArr = (ex4[]) a.b.get(0);
-                if (ex4VarArr != null && ex4VarArr.length != 0) {
-                    return ex4VarArr[0];
+    public final Object call() {
+        byte b = this.a;
+        int i = this.d;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = {(qw4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return ww4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
+            default:
+                try {
+                    return ww4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new vw4(-3);
                 }
-                jr4.h("fetchFonts failed (empty result)");
-                return null;
-            }
-            jr4.h(rl4.p(z ? 1 : 0, "fetchFonts failed (", ")"));
-            return null;
-        } catch (PackageManager.NameNotFoundException e) {
-            w5c.i("provider not found", e);
-            return null;
         }
     }
 }

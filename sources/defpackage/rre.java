@@ -1,17 +1,28 @@
 package defpackage;
-public final class rre implements y68 {
-    public static final rre a = new Object();
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)));
+import java.lang.ref.WeakReference;
+public final class rre extends WeakReference {
+    public final int a;
+
+    public rre(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == rre.class) {
+            if (this == obj) {
+                return true;
+            }
+            rre rreVar = (rre) obj;
+            if (this.a == rreVar.a && get() == rreVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

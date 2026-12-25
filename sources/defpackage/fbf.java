@@ -1,17 +1,19 @@
 package defpackage;
-public final class fbf implements y68 {
-    public static final fbf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public abstract class fbf {
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

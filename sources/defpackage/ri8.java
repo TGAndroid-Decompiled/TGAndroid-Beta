@@ -1,45 +1,46 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ri8 extends c4 {
-    public static final Parcelable.Creator<ri8> CREATOR = new sxd((byte) 9);
-    public boolean a;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.p;
+public final class ri8 implements TextWatcher {
+    public int a = -1;
     public boolean b;
-    public hg1 c;
-    public boolean d;
-    public y2b e;
-    public ArrayList f;
-    public ak8 h;
-    public jnc n;
-    public boolean r;
-    public String s;
-    public Bundle w;
+    public int c;
+    public final p d;
+
+    public ri8(p pVar) {
+        this.d = pVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        boolean z = this.a;
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.b;
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        umf.k(parcel, 3, this.c, i);
-        boolean z3 = this.d;
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        umf.k(parcel, 5, this.e, i);
-        umf.h(parcel, 6, this.f);
-        umf.k(parcel, 7, this.h, i);
-        umf.k(parcel, 8, this.n, i);
-        boolean z4 = this.r;
-        umf.q(parcel, 9, 4);
-        parcel.writeInt(z4 ? 1 : 0);
-        umf.l(parcel, 10, this.s);
-        umf.b(parcel, 11, this.w);
-        umf.s(parcel, r);
+    public final void afterTextChanged(android.text.Editable r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ri8.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        boolean z = false;
+        if (i2 == 0 && i3 == 1) {
+            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
+                z = true;
+            }
+            this.b = z;
+            this.a = 1;
+        } else if (i2 == 1 && i3 == 0) {
+            if (charSequence.charAt(i) == '/' && i > 0) {
+                this.b = false;
+                this.a = 3;
+                this.c = i - 1;
+                return;
+            }
+            this.a = 2;
+        } else {
+            this.a = -1;
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

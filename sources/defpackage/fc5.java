@@ -1,4 +1,3 @@
 package defpackage;
-public interface fc5 {
-    void onConnectionFailed(vx2 vx2Var);
+public final class fc5 extends x93 {
 }

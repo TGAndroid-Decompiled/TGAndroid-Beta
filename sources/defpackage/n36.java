@@ -1,32 +1,56 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.Components.s;
-public final class n36 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final s b;
+public final class n36 extends s36 {
+    public ImageReceiver a;
+    public float b;
+    public final s c;
 
-    public n36(s sVar, byte b) {
-        this.a = b;
-        this.b = sVar;
+    public n36(s sVar, Context context) {
+        super(context);
+        this.c = sVar;
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        s sVar = this.b;
-        switch (b) {
-            case 0:
-                sVar.postDelayed(new i36(sVar, (byte) 2), 1500L);
-                return;
-            default:
-                if (animator == sVar.h0) {
-                    sVar.v();
-                    sVar.setVisibility(4);
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        s sVar = this.c;
+        me meVar = sVar.H;
+        h5a h5aVar = sVar.y;
+        l36 l36Var = sVar.I;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
         }
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
+        }
+        canvas.save();
+        canvas.translate(l36Var.getLeft() + meVar.getLeft() + h5aVar.getLeft(), l36Var.getTop() + meVar.getTop() + h5aVar.getTop());
+        if (this.a.Q0 != l36Var.getWidth()) {
+            float width = l36Var.getWidth() / this.a.Q0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.O0, -imageReceiver.P0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.g(canvas);
+        this.a.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    @Override
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
+        }
+        this.a = imageReceiver;
+        invalidate();
     }
 }

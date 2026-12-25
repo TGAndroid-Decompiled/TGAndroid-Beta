@@ -1,50 +1,34 @@
 package defpackage;
+public enum xt7 {
+    TERMINATOR(new int[]{0, 0, 0}, 0),
+    NUMERIC(new int[]{10, 12, 14}, 1),
+    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
+    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
+    BYTE(new int[]{8, 16, 16}, 4),
+    ECI(new int[]{0, 0, 0}, 7),
+    KANJI(new int[]{8, 10, 12}, 8),
+    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
+    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
+    HANZI(new int[]{8, 10, 12}, 13);
+    
+    public final int[] a;
+    public final byte b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xt7 extends c4 {
-    public static final Parcelable.Creator<xt7> CREATOR = new vtd((byte) 13);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final String f;
-    public final String h;
-    public final int n;
-    public final int r;
-
-    public xt7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = j2;
-        this.f = str;
-        this.h = str2;
-        this.n = i4;
-        this.r = i5;
+    xt7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        umf.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        umf.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        umf.l(parcel, 6, this.f);
-        umf.l(parcel, 7, this.h);
-        umf.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        umf.q(parcel, 9, 4);
-        parcel.writeInt(this.r);
-        umf.s(parcel, r);
+    public final int a(kyc kycVar) {
+        char c;
+        byte b = kycVar.a;
+        if (b <= 9) {
+            c = 0;
+        } else if (b <= 26) {
+            c = 1;
+        } else {
+            c = 2;
+        }
+        return this.a[c];
     }
 }

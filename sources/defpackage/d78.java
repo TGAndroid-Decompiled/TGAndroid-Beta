@@ -1,12 +1,24 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 public final class d78 {
-    public final byte a;
-    public final ByteBuffer b;
+    public static final d78 a = new Object();
 
-    public d78(int i, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = byteBuffer;
+    public final OnBackInvokedCallback a(y05 y05Var) {
+        y05Var.getClass();
+        return new vq(y05Var, (byte) 1);
+    }
+
+    public final void b(Object obj, int i, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
+    }
+
+    public final void c(Object obj, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

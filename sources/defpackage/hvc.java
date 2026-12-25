@@ -1,112 +1,28 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
-public final class hvc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_stories_getPeerMaxIDs;
+public final class hvc implements Runnable {
+    public final ivc a;
 
-    public hvc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public hvc(ivc ivcVar) {
+        this.a = ivcVar;
     }
 
-    public final void a() {
-        ?? r1;
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT < 28) {
-                r1 = new Object();
-            } else {
-                r1 = new Object();
+    @Override
+    public final void run() {
+        ivc ivcVar = this.a;
+        int i = ivcVar.a;
+        ArrayList arrayList = ivcVar.d;
+        if (!arrayList.isEmpty()) {
+            ArrayList arrayList2 = new ArrayList(arrayList);
+            arrayList.clear();
+            TLMethod_stories_getPeerMaxIDs tLMethod_stories_getPeerMaxIDs = new TLMethod_stories_getPeerMaxIDs();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                tLMethod_stories_getPeerMaxIDs.id.add(cq7.w1(i).n1(((Long) arrayList2.get(i2)).longValue()));
             }
-            if (r1.k(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
+            ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_stories_getPeerMaxIDs, new oc((byte) 0), new ym7(this, arrayList2, (byte) 20));
         }
-        this.a = true;
-    }
-
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override
-    public final IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final j$.util.stream.IntStream chars() {
-        return gk0.b(this.b);
-    }
-
-    @Override
-    public final j$.util.stream.IntStream codePoints() {
-        return gk0.c(this.b);
-    }
-
-    public hvc(Spannable spannable) {
-        this.b = spannable;
     }
 }

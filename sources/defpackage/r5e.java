@@ -1,98 +1,26 @@
 package defpackage;
+public final class r5e extends l1e {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class r5e {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
-
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        if (attributeValue == null) {
-            return xmlResourceParser.getAttributeValue(null, str);
-        }
-        return attributeValue;
+    public r5e(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public static pxa b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next == 2) {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (!name.equals("data")) {
-                        if (name.equals("category")) {
-                            arrayList2.add(a(xmlResourceParser, "name"));
-                        }
-                    } else {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new oxa(a(xmlResourceParser, "mimeType")));
-                    }
-                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
-            return new pxa((oxa[]) arrayList.toArray(new oxa[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
-        }
-        return null;
+    @Override
+    public final Object get(int i) {
+        pvf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
-    public static ArrayList c(Context context) {
-        pxa b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            for (ResolveInfo resolveInfo : queryIntentActivities) {
-                ActivityInfo activityInfo = resolveInfo.activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData != null) {
-                        while (true) {
-                            try {
-                                int next = loadXmlMetaData.next();
-                                if (next == 1) {
-                                    break;
-                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                    arrayList2.add(b2);
-                                }
-                            } catch (Exception e) {
-                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                            }
-                        }
-                        loadXmlMetaData.close();
-                        arrayList.addAll(arrayList2);
-                    } else {
-                        b02.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                }
-            }
-        }
-        return arrayList;
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

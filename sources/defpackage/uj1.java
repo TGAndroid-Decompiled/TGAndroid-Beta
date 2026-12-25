@@ -1,42 +1,56 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class uj1 implements Runnable {
-    public final byte a;
-    public final xj1 b;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
+public final class uj1 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    public uj1(xj1 xj1Var, byte b) {
-        this.a = b;
-        this.b = xj1Var;
+    public uj1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xj1 xj1Var = this.b;
-        switch (b) {
-            case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                xj1Var.a(countDownLatch, null);
-                xj1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this != obj) {
+            if (obj != null && uj1.class == obj.getClass()) {
+                uj1 uj1Var = (uj1) obj;
+                TL_stories.Boost boost = uj1Var.d;
+                boolean z2 = uj1Var.f;
+                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+                if (prepaidGiveaway2 != null && (prepaidGiveaway = uj1Var.e) != null) {
+                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
+                        return true;
+                    }
+                    return false;
                 }
-                cn.g3(new uj1(xj1Var, (byte) 3));
-                return;
-            case 1:
-                xj1Var.K = false;
-                xj1Var.d(true);
-                return;
-            case 2:
-                xj1Var.K = false;
-                xj1Var.d(true);
-                return;
-            default:
-                xj1Var.K = false;
-                xj1Var.d(true);
-                return;
+                TL_stories.Boost boost2 = this.d;
+                if (boost2 != null && boost != null) {
+                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == uj1Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public uj1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

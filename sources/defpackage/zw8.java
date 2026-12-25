@@ -1,47 +1,95 @@
 package defpackage;
 
-import android.util.SparseBooleanArray;
-public final class zw8 {
-    public static final ht4 b;
-    public static final ht4 c;
-    public final n61 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class zw8 extends View {
+    public final Drawable a;
+    public final ep0 b;
+    public final byte c;
+    public ax8 d;
 
-    static {
-        int[] iArr;
-        int[] iArr2;
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            alf.q(!false);
-            sparseBooleanArray.append(i, true);
+    public zw8(Context context, int i) {
+        super(context);
+        this.b = new ep0(380L, this, k93.h);
+        this.c = i;
+        Drawable e = y50.e(context, 2131232520);
+        this.a = e;
+        f8c.x(this, e, d7c.i7, null, PorterDuff.Mode.SRC_IN);
+    }
+
+    public final void a(ax8 ax8Var, boolean z) {
+        boolean z2;
+        ax8 ax8Var2;
+        ax8 ax8Var3;
+        if (ax8Var != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        alf.q(!false);
-        b = new ht4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            alf.q(!false);
-            sparseBooleanArray2.append(i2, true);
+        this.b.a(z2, z);
+        if (isAttachedToWindow() && (ax8Var3 = this.d) != null) {
+            ax8Var3.b();
         }
-        alf.q(!false);
-        c = new ht4(sparseBooleanArray2);
-    }
-
-    public zw8(ax8 ax8Var) {
-        n61 n61Var = new n61();
-        this.a = n61Var;
-        n61Var.c(ax8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
+        this.d = ax8Var;
+        if (isAttachedToWindow() && (ax8Var2 = this.d) != null) {
+            ax8Var2.a(this);
         }
     }
 
-    public final ax8 b() {
-        return new ax8(this.a.f());
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ax8 ax8Var = this.d;
+        if (ax8Var != null) {
+            ax8Var.a(this);
+        }
     }
 
-    public zw8() {
-        this.a = new n61();
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ax8 ax8Var = this.d;
+        if (ax8Var != null) {
+            ax8Var.b();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.b.e;
+        if (f < 1.0f) {
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.scale(f2, f2, width, height);
+            this.a.draw(canvas);
+            canvas.restore();
+        }
+        if (f > 0.0f) {
+            float f3 = this.c;
+            int M = cn.M(f3);
+            canvas.save();
+            canvas.translate((getWidth() - M) / 2, (getHeight() - M) / 2);
+            canvas.scale(f, f, cn.M(f3) / 2.0f, cn.M(f3) / 2.0f);
+            ax8 ax8Var = this.d;
+            if (ax8Var != null) {
+                ax8Var.c(canvas, cn.M(f3), cn.M(f3));
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = cn.M(24.0f);
+        int i5 = (i - M) / 2;
+        int i6 = (i2 - M) / 2;
+        this.a.setBounds(i5, i6, i5 + M, M + i6);
     }
 }

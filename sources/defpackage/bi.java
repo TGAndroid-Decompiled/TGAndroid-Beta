@@ -11,11 +11,11 @@ public final class bi implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public bi(int i, f81 f81Var, i01 i01Var, long j) {
+    public bi(int i, d81 d81Var, h01 h01Var, long j) {
         this.a = (byte) 0;
         this.b = i;
-        this.d = f81Var;
-        this.e = i01Var;
+        this.d = d81Var;
+        this.e = h01Var;
         this.c = j;
     }
 
@@ -28,14 +28,14 @@ public final class bi implements RequestDelegate {
         Object obj2 = this.d;
         switch (b) {
             case 0:
-                cn.g3(new dg(tLObject, this.b, (f81) obj2, (i01) obj, this.c, tL_error));
+                cn.g3(new dg(tLObject, this.b, (d81) obj2, (h01) obj, this.c, tL_error));
                 return;
             case 1:
-                cn.g3(new m10((gw0) obj2, (fw0) obj, this.b, tLObject, this.c, (byte) 2));
+                cn.g3(new m10((fw0) obj2, (ew0) obj, this.b, tLObject, this.c, (byte) 2));
                 return;
             case 2:
-                pg2 pg2Var = (pg2) obj2;
-                fi7 fi7Var = (fi7) obj;
+                ng2 ng2Var = (ng2) obj2;
+                qh7 qh7Var = (qh7) obj;
                 if (tLObject != null) {
                     TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
                     if (tL_stories_stories.stories.size() > 0) {
@@ -49,50 +49,50 @@ public final class bi implements RequestDelegate {
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    cn.g3(new qn7(pg2Var, fi7Var, this.c, storyItem2, (byte) 6));
+                    cn.g3(new bn7(ng2Var, qh7Var, this.c, storyItem2, (byte) 6));
                     return;
                 }
                 return;
             case 3:
-                cn.g3(new m10((x57) obj2, tLObject, this.b, (kyc) obj, this.c, (byte) 5));
+                cn.g3(new m10((i57) obj2, tLObject, this.b, (cxc) obj, this.c, (byte) 5));
                 return;
             case 4:
-                cn.g3(new dg((oj7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                cn.g3(new dg((aj7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
                 return;
             case 5:
-                pq7 pq7Var = (pq7) obj2;
+                cq7 cq7Var = (cq7) obj2;
                 TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) obj;
-                if (i == pq7Var.u2) {
-                    pq7Var.t2 = 0;
+                if (i == cq7Var.u2) {
+                    cq7Var.t2 = 0;
                     TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
                     if (tL_messages_peerDialogs != null && !tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        pq7Var.getMessagesStorage().q1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
+                        cq7Var.getMessagesStorage().q1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
                         TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
                         tL_messages_dialogs.chats = tL_messages_peerDialogs.chats;
                         tL_messages_dialogs.users = tL_messages_peerDialogs.users;
                         tL_messages_dialogs.dialogs = tL_messages_peerDialogs.dialogs;
                         tL_messages_dialogs.messages = tL_messages_peerDialogs.messages;
-                        pq7Var.getMessagesStorage().h1(tL_messages_dialogs, 2);
-                        cn.g3(new qn7(pq7Var, tL_help_promoData, tL_messages_peerDialogs, this.c, (byte) 1));
+                        cq7Var.getMessagesStorage().h1(tL_messages_dialogs, 2);
+                        cn.g3(new bn7(cq7Var, tL_help_promoData, tL_messages_peerDialogs, this.c, (byte) 1));
                     } else {
-                        cn.g3(new co7(pq7Var, (byte) 3));
+                        cn.g3(new on7(cq7Var, (byte) 3));
                     }
-                    pq7Var.s2 = false;
+                    cq7Var.s2 = false;
                     return;
                 }
                 return;
             case 6:
-                cn.g3(new ll7((f81) obj2, (i01[]) obj, this.b, this.c, (byte) 18));
+                cn.g3(new vk7((d81) obj2, (h01[]) obj, this.b, this.c, (byte) 18));
                 return;
             default:
-                cn.g3(new m10((upb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 12));
+                cn.g3(new m10((uob) obj2, tLObject, this.b, (String) obj, this.c, (byte) 12));
                 return;
         }
     }
 
-    public bi(oj7 oj7Var, long j, int i, TLRPC.Chat chat) {
+    public bi(aj7 aj7Var, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 4;
-        this.d = oj7Var;
+        this.d = aj7Var;
         this.c = j;
         this.b = i;
         this.e = chat;

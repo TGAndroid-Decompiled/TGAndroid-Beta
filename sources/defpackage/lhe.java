@@ -1,17 +1,15 @@
 package defpackage;
-public final class lhe implements y68 {
-    public static final lhe a = new Object();
+public abstract class lhe {
+    public static final fhe a;
+    public static final fhe b;
 
     static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+        fhe fheVar = null;
+        try {
+            fheVar = (fhe) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = fheVar;
+        b = new Object();
     }
 }

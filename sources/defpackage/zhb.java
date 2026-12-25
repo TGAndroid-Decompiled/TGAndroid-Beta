@@ -1,60 +1,27 @@
 package defpackage;
+public final class zhb implements Runnable {
+    public final long a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-public final class zhb extends LinearLayout {
-    private final Path a;
-    public final Matrix b;
-    public final RadialGradient c;
-    public final Paint d;
-    public final pn e;
-
-    public zhb(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, pn pnVar) {
-        super(context);
-        this.b = matrix;
-        this.c = radialGradient;
-        this.d = paint;
-        this.e = pnVar;
-        this.a = new Path();
+    public zhb(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float M = cn.M(10.0f);
-        RectF rectF = cn.P;
-        rectF.set(0.0f, cn.M(2.0f) + 1, getWidth(), getHeight() + M);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        Matrix matrix = this.b;
-        matrix.reset();
-        matrix.postTranslate(getWidth() / 2.0f, cn.M(100.0f));
-        this.c.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, cn.M(100.0f));
-        gab.a(canvas, 0, this.e, getWidth(), cn.M(180.0f), 1.0f, 1.0f);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e.b();
+    public final void run() {
+        long j = this.a;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i != 0) {
+            fw0.g(i2).p(i3, j);
+        } else {
+            zfb.v(i2, this.d).W(i3);
+        }
     }
 }

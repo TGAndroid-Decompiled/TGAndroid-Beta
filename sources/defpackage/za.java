@@ -3,14 +3,14 @@ package defpackage;
 import android.app.Activity;
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
-public final class za extends yuc {
+public final class za extends ptc {
     public final byte q3;
     public final Object r3;
 
-    public za(Context context, int i, mz8 mz8Var, hb9 hb9Var, hb9 hb9Var2, h8c h8cVar, dza dzaVar) {
-        super(context, i, 0, false, mz8Var, hb9Var, hb9Var2, h8cVar, 3, 1);
+    public za(Context context, int i, my8 my8Var, ia9 ia9Var, ia9 ia9Var2, z6c z6cVar, dya dyaVar) {
+        super(context, i, 0, false, my8Var, ia9Var, ia9Var2, z6cVar, 3, 1);
         this.q3 = (byte) 3;
-        this.r3 = dzaVar;
+        this.r3 = dyaVar;
     }
 
     @Override
@@ -18,10 +18,10 @@ public final class za extends yuc {
         int i;
         switch (this.q3) {
             case 1:
-                a52 a52Var = ((k52) this.r3).d;
-                int M = cn.M(30.0f) + a52Var.i3.b[0];
-                if (!a52Var.o1) {
-                    i = a52Var.W.c;
+                y42 y42Var = ((i52) this.r3).d;
+                int M = cn.M(30.0f) + y42Var.i3.b[0];
+                if (!y42Var.o1) {
+                    i = y42Var.W.c;
                 } else {
                     i = 0;
                 }
@@ -35,11 +35,11 @@ public final class za extends yuc {
     }
 
     @Override
-    public final void N1() {
+    public final void O1() {
         switch (this.q3) {
             case 1:
-                k52 k52Var = (k52) this.r3;
-                k52Var.d.q1(k52Var, 0);
+                i52 i52Var = (i52) this.r3;
+                i52Var.d.q1(i52Var, 0);
                 return;
             default:
                 return;
@@ -47,10 +47,10 @@ public final class za extends yuc {
     }
 
     @Override
-    public final void S1() {
+    public final void T1() {
         switch (this.q3) {
             case 2:
-                cn.e0(((oub) this.r3).b, new sj7(this, (byte) 3));
+                cn.e0(((qtb) this.r3).b, new bi7(this, (byte) 4));
                 return;
             default:
                 return;
@@ -77,8 +77,8 @@ public final class za extends yuc {
         switch (b) {
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
-                k52 k52Var = (k52) obj;
-                k52Var.d.q1(k52Var, 0);
+                i52 i52Var = (i52) obj;
+                i52Var.d.q1(i52Var, 0);
                 return;
             case 2:
             default:
@@ -86,15 +86,15 @@ public final class za extends yuc {
                 return;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((dza) obj).s();
+                ((dya) obj).s();
                 return;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((zu9) obj).J0();
+                ((zt9) obj).H0();
                 return;
             case 5:
                 super.onLayout(z, i, i2, i3, i4);
-                ((uuc) obj).c = -1;
+                ((ltc) obj).c = -1;
                 return;
         }
     }
@@ -114,26 +114,26 @@ public final class za extends yuc {
         }
     }
 
-    public za(oub oubVar, Activity activity, int i, gx7 gx7Var, xs6 xs6Var, cb3 cb3Var) {
-        super(activity, i, 0, false, gx7Var, xs6Var, null, cb3Var, -1, 0);
+    public za(qtb qtbVar, Activity activity, int i, sw7 sw7Var, gs6 gs6Var, ab3 ab3Var) {
+        super(activity, i, 0, false, sw7Var, gs6Var, null, ab3Var, -1, 0);
         this.q3 = (byte) 2;
-        this.r3 = oubVar;
+        this.r3 = qtbVar;
     }
 
-    public za(ib ibVar, Activity activity, int i, c cVar, xa xaVar, fx5 fx5Var) {
-        super(activity, i, 0, false, cVar, xaVar, null, fx5Var);
+    public za(ib ibVar, Activity activity, int i, c cVar, xa xaVar, bx5 bx5Var) {
+        super(activity, i, 0, false, cVar, xaVar, null, bx5Var);
         this.q3 = (byte) 0;
         this.r3 = ibVar;
     }
 
-    public za(k52 k52Var, Context context, int i, c cVar, e52 e52Var, e52 e52Var2, h8c h8cVar) {
-        super(context, i, 0, false, cVar, e52Var, e52Var2, h8cVar);
+    public za(i52 i52Var, Context context, int i, c cVar, c52 c52Var, c52 c52Var2, z6c z6cVar) {
+        super(context, i, 0, false, cVar, c52Var, c52Var2, z6cVar);
         this.q3 = (byte) 1;
-        this.r3 = k52Var;
+        this.r3 = i52Var;
     }
 
-    public za(e eVar, e eVar2, dyc dycVar, iyc iycVar, jyc jycVar, byte b) {
-        super(eVar2, dycVar, iycVar, jycVar);
+    public za(e eVar, e eVar2, vwc vwcVar, axc axcVar, bxc bxcVar, byte b) {
+        super(eVar2, vwcVar, axcVar, bxcVar);
         this.q3 = b;
         this.r3 = eVar;
     }

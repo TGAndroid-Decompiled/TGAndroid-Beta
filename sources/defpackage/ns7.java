@@ -1,19 +1,14 @@
 package defpackage;
-public final class ns7 implements Runnable {
-    public final byte a;
-    public final et7 b;
 
-    public ns7(et7 et7Var, byte b) {
-        this.a = b;
-        this.b = et7Var;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class ns7 {
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
 
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ns7.a():void");
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ns7.run():void");
+    public ns7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = qh7.X1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

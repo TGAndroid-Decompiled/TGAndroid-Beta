@@ -1,74 +1,43 @@
 package defpackage;
-public final class z08 {
-    public float a;
-    public float b;
-    public g9b c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final c18 g;
 
-    public z08(c18 c18Var, float f, float f2) {
-        this.g = c18Var;
-        this.a = f;
-        this.b = f2;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.c;
+public final class z08 implements cxc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public z08(pfd pfdVar, cxc cxcVar, c cVar, lf5 lf5Var) {
+        this.a = (byte) 19;
+        this.c = pfdVar;
+        this.d = cxcVar;
+        this.b = lf5Var;
     }
 
-    public final void a(float f) {
-        float f2;
-        boolean z = false;
-        this.f = false;
-        this.b = f;
-        if (this.c == null) {
-            g9b g9bVar = new g9b(new tt4(this.a));
-            this.c = g9bVar;
-            g9bVar.m = ds1.k(f, 460.0f, 1.0f);
-            this.c.f(0.001f);
-            this.c.b(new a40(this, (byte) 7));
-            this.c.a(new dz0(this, (byte) 6));
-        }
-        g9b g9bVar2 = this.c;
-        if (!g9bVar2.f) {
-            float f3 = this.a;
-            if (f3 == f) {
-                return;
-            }
-            g9bVar2.b = f3;
-            g9bVar2.c = true;
-        }
-        if (f > this.a) {
-            z = true;
-        }
-        this.d = z;
-        if (z) {
-            f2 = f + 0.004f;
-        } else {
-            f2 = f - 0.004f;
-        }
-        g9bVar2.c(f2);
+    @Override
+    public final void a(java.lang.Object r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z08.a(java.lang.Object):void");
     }
 
-    public final boolean b() {
-        if (!this.f) {
-            g9b g9bVar = this.c;
-            if (g9bVar == null || !g9bVar.f) {
-                return false;
-            }
-            return true;
-        }
-        return true;
+    public z08(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = obj3;
     }
 
-    public final void c(float f) {
-        this.f = true;
-        g9b g9bVar = this.c;
-        if (g9bVar != null && g9bVar.f) {
-            g9bVar.d();
-        }
-        if (this.a == f) {
-            return;
-        }
-        this.a = f;
-        this.g.D1();
+    public z08(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+    }
+
+    public z08(TLRPC.User user, CharSequence charSequence, CharSequence charSequence2) {
+        this.a = (byte) 21;
+        this.d = user;
+        this.c = charSequence;
+        this.b = charSequence2;
     }
 }

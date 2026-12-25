@@ -1,28 +1,24 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import org.webrtc.JavaI420Buffer;
-import org.webrtc.YuvConverter;
-public final class e86 implements Runnable {
-    public final byte a;
-    public final ByteBuffer b;
+import java.util.concurrent.CancellationException;
+public interface e86 extends g23 {
+    ll2 attachChild(ol2 ol2Var);
 
-    public e86(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
-    }
+    void cancel(CancellationException cancellationException);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JavaI420Buffer.a(byteBuffer);
-                return;
-            default:
-                YuvConverter.a(byteBuffer);
-                return;
-        }
-    }
+    CancellationException getCancellationException();
+
+    tpa getChildren();
+
+    yv3 invokeOnCompletion(a15 a15Var);
+
+    yv3 invokeOnCompletion(boolean z, boolean z2, a15 a15Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(v13 v13Var);
+
+    boolean start();
 }

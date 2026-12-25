@@ -1,4 +1,8 @@
 package defpackage;
-public interface hyc {
-    void a(Object obj, Object obj2, Object obj3, Object obj4);
+public final class hyc {
+    public final float[] a = new float[20];
+    public final long[] b = new long[20];
+    public float c = 0.0f;
+    public int d = 0;
+    public int e = 0;
 }

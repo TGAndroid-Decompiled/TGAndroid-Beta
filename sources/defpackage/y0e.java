@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class y0e extends xrd implements z0e {
-    public static final int b = 0;
+
+import android.os.IInterface;
+public interface y0e extends IInterface {
 }

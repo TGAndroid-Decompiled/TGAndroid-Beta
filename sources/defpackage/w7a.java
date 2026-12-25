@@ -1,131 +1,55 @@
 package defpackage;
 
-import android.app.BroadcastOptions;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
-public final class w7a {
-    public static int h;
-    public static PendingIntent i;
-    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
-    public final Context b;
-    public final l9g c;
-    public final ScheduledThreadPoolExecutor d;
-    public Messenger f;
-    public zfe g;
-    public final f5b a = new f5b(0);
-    public final Messenger e = new Messenger(new bag(this, Looper.getMainLooper()));
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+import org.telegram.messenger.voip.VoIPService;
+public final class w7a implements TextureView.SurfaceTextureListener {
+    public final f8a a;
 
-    public w7a(Context context) {
-        this.b = context;
-        this.c = new l9g(context);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new k68("fcm-rpc-timeout-executor"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = scheduledThreadPoolExecutor;
+    public w7a(f8a f8aVar) {
+        this.a = f8aVar;
     }
 
-    public static synchronized void a(Context context, Intent intent) {
-        synchronized (w7a.class) {
-            PendingIntent pendingIntent = i;
-            if (pendingIntent == null) {
-                Intent intent2 = new Intent();
-                intent2.setPackage("com.google.example.invalidpackage");
-                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, s3g.a);
-                i = pendingIntent;
-            }
-            intent.putExtra("app", pendingIntent);
-        }
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        Surface surface = new Surface(surfaceTexture);
+        f8a f8aVar = this.a;
+        f8aVar.u0 = surface;
+        f8aVar.v();
     }
 
-    public static synchronized String c() {
-        String num;
-        synchronized (w7a.class) {
-            int i2 = h;
-            h = i2 + 1;
-            num = Integer.toString(i2);
-        }
-        return num;
-    }
-
-    public final void b(String str, Bundle bundle) {
-        f5b f5bVar = this.a;
-        synchronized (f5bVar) {
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) f5bVar.remove(str);
-            if (taskCompletionSource == null) {
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
-                sb.append("Missing callback for ");
-                sb.append(str);
-                Log.w("Rpc", sb.toString());
-                return;
-            }
-            taskCompletionSource.setResult(bundle);
-        }
-    }
-
-    public final Task d(Bundle bundle) {
-        String c = c();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        f5b f5bVar = this.a;
-        synchronized (f5bVar) {
-            f5bVar.put(c, taskCompletionSource);
-        }
-        Intent intent = new Intent();
-        intent.setPackage("com.google.android.gms");
-        if (this.c.a() == 2) {
-            intent.setAction("com.google.iid.TOKEN_REQUEST");
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        f8a f8aVar = this.a;
+        Surface surface = f8aVar.u0;
+        f8aVar.u0 = null;
+        hn6 hn6Var = new hn6(surface, surfaceTexture, (byte) 3);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (f8aVar.v0 && sharedInstance != null) {
+            f8aVar.v0 = false;
+            sharedInstance.setRtmpStreamVideoOutput(null, hn6Var);
         } else {
-            intent.setAction("com.google.android.c2dm.intent.REGISTER");
+            f8aVar.v0 = false;
+            hn6Var.run();
         }
-        intent.putExtras(bundle);
-        a(this.b, intent);
-        intent.putExtra("kid", yz6.o("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
+        return false;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        f8a f8aVar = this.a;
+        if (!f8aVar.x0) {
+            f8aVar.x0 = true;
+            cn.r(f8aVar.P0);
+            f8aVar.w.setVisibility(8);
+            f8aVar.x.setVisibility(8);
+            f8aVar.p();
+            f8aVar.j();
         }
-        intent.putExtra("google.messenger", this.e);
-        if (this.f != null || this.g != null) {
-            Message obtain = Message.obtain();
-            obtain.obj = intent;
-            try {
-                Messenger messenger = this.f;
-                if (messenger != null) {
-                    messenger.send(obtain);
-                } else {
-                    this.g.a.send(obtain);
-                }
-            } catch (RemoteException unused) {
-                if (Log.isLoggable("Rpc", 3)) {
-                    Log.d("Rpc", "Messenger failed, fallback to startService");
-                }
-            }
-            taskCompletionSource.getTask().addOnCompleteListener(jv3.d, new xh8(this, c, this.d.schedule(new l3b(taskCompletionSource, (byte) 28), 30L, TimeUnit.SECONDS), false, (byte) 25));
-            return taskCompletionSource.getTask();
-        }
-        int a = this.c.a();
-        Context context = this.b;
-        if (a == 2) {
-            if (Build.VERSION.SDK_INT < 34) {
-                context.sendBroadcast(intent);
-            } else {
-                context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
-            }
-        } else {
-            context.startService(intent);
-        }
-        taskCompletionSource.getTask().addOnCompleteListener(jv3.d, new xh8(this, c, this.d.schedule(new l3b(taskCompletionSource, (byte) 28), 30L, TimeUnit.SECONDS), false, (byte) 25));
-        return taskCompletionSource.getTask();
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

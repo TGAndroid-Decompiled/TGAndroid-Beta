@@ -12,18 +12,18 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.HashSet;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class hy extends uo9 {
+public final class hy extends un9 {
     public final byte i3 = 2;
     public final Object j3;
     public final KeyEvent.Callback k3;
 
-    public hy(vp2 vp2Var, Activity activity) {
+    public hy(tp2 tp2Var, Activity activity) {
         super(activity, null);
-        this.k3 = vp2Var;
-        this.j3 = new b73((byte) 13);
+        this.k3 = tp2Var;
+        this.j3 = new z63((byte) 13);
     }
 
-    public final void H1(boolean z, int i, int i2, int i3, int i4) {
+    public final void I1(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         int childCount = getChildCount();
         for (int i5 = 0; i5 < childCount; i5++) {
@@ -48,30 +48,30 @@ public final class hy extends uo9 {
                 super.dispatchDraw(canvas);
                 return;
             case 1:
-                vp2 vp2Var = (vp2) callback;
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (vp2Var.d * 255.0f), 31);
+                tp2 tp2Var = (tp2) callback;
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (tp2Var.d * 255.0f), 31);
                 canvas.save();
                 float paddingLeft = getPaddingLeft();
                 float width = getWidth() - getPaddingRight();
                 canvas.clipRect(paddingLeft, 0.0f, width, getHeight());
-                canvas.translate((1.0f - vp2Var.d) * width, 0.0f);
+                canvas.translate((1.0f - tp2Var.d) * width, 0.0f);
                 super.dispatchDraw(canvas);
                 canvas.restore();
                 canvas.save();
                 RectF rectF = cn.P;
                 rectF.set(paddingLeft, 0.0f, cn.M(12.0f) + paddingLeft, getHeight());
-                b73 b73Var = (b73) obj;
-                b73Var.l(canvas, rectF, 0, vp2Var.d);
+                z63 z63Var = (z63) obj;
+                z63Var.l(canvas, rectF, 0, tp2Var.d);
                 rectF.set(width - cn.M(12.0f), 0.0f, width, getHeight());
-                b73Var.l(canvas, rectF, 2, vp2Var.d);
+                z63Var.l(canvas, rectF, 2, tp2Var.d);
                 canvas.restore();
                 canvas.restore();
                 return;
             default:
                 Paint paint = (Paint) obj;
-                o54 o54Var = (o54) callback;
-                io ioVar = o54Var.F1;
-                if (ioVar != null && o54Var.D1 >= 0 && o54Var.E1 >= 0 && o54Var.q1 != null && this.K) {
+                m54 m54Var = (m54) callback;
+                io ioVar = m54Var.F1;
+                if (ioVar != null && m54Var.D1 >= 0 && m54Var.E1 >= 0 && m54Var.q1 != null && this.K) {
                     float f = ioVar.f(false, 0.0f);
                     if (f > 0.0f) {
                         int i = Integer.MAX_VALUE;
@@ -79,13 +79,13 @@ public final class hy extends uo9 {
                         for (int i3 = 0; i3 < getChildCount(); i3++) {
                             View childAt = getChildAt(i3);
                             int U = RecyclerView.U(childAt);
-                            if (U != -1 && U >= o54Var.D1 && U <= o54Var.E1) {
+                            if (U != -1 && U >= m54Var.D1 && U <= m54Var.E1) {
                                 i = Math.min(i, childAt.getTop() + ((int) childAt.getTranslationY()));
                                 i2 = Math.max(i2, childAt.getBottom() + ((int) childAt.getTranslationY()));
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(l8c.q1(f, l8c.u0(l8c.we, this.r2)));
+                            paint.setColor(d7c.q1(f, d7c.u0(d7c.we, this.r2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -124,8 +124,8 @@ public final class hy extends uo9 {
         switch (this.i3) {
             case 2:
                 super.onDetachedFromWindow();
-                o54 o54Var = (o54) this.k3;
-                co.release(o54Var.b, o54Var.k1);
+                m54 m54Var = (m54) this.k3;
+                co.release(m54Var.b, m54Var.k1);
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -158,9 +158,9 @@ public final class hy extends uo9 {
                 getParent().requestDisallowInterceptTouchEvent(true);
                 return super.onInterceptTouchEvent(motionEvent);
             default:
-                p13 e = p13.e();
-                o54 o54Var = (o54) this.k3;
-                boolean h = e.h(motionEvent, o54Var.p1, o54Var.G1, this.r2);
+                n13 e = n13.e();
+                m54 m54Var = (m54) this.k3;
+                boolean h = e.h(motionEvent, m54Var.p1, m54Var.G1, this.r2);
                 if (!super.onInterceptTouchEvent(motionEvent) && !h) {
                     return false;
                 }
@@ -174,7 +174,7 @@ public final class hy extends uo9 {
         KeyEvent.Callback callback = this.k3;
         switch (b) {
             case 0:
-                H1(z, i, i2, i3, i4);
+                I1(z, i, i2, i3, i4);
                 ((m) callback).N = -1.0f;
                 return;
             case 1:
@@ -183,7 +183,7 @@ public final class hy extends uo9 {
                 return;
             case 2:
                 super.onLayout(z, i, i2, i3, i4);
-                ((o54) callback).o1.a();
+                ((m54) callback).o1.a();
                 return;
         }
     }
@@ -193,7 +193,7 @@ public final class hy extends uo9 {
         switch (this.i3) {
             case 2:
                 View.MeasureSpec.getSize(i);
-                ((o54) this.k3).w1.x1(40);
+                ((m54) this.k3).w1.x1(40);
                 super.onMeasure(i, i2);
                 return;
             default:
@@ -234,16 +234,16 @@ public final class hy extends uo9 {
             default:
                 return;
             case 2:
-                o54 o54Var = (o54) this.k3;
-                o54Var.o1.a();
-                o54Var.b.invalidate();
+                m54 m54Var = (m54) this.k3;
+                m54Var.o1.a();
+                m54Var.b.invalidate();
                 return;
         }
     }
 
-    public hy(o54 o54Var, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.k3 = o54Var;
+    public hy(m54 m54Var, Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        this.k3 = m54Var;
         this.j3 = new Paint(1);
     }
 

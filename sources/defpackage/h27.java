@@ -1,93 +1,108 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
-public final class h27 extends Binder implements uw5 {
-    public final WeakReference a;
+import android.content.SharedPreferences;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class h27 implements RequestDelegate {
+    public final byte a;
+    public final i57 b;
+    public final SharedPreferences c;
 
-    public h27() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    public h27(i57 i57Var, SharedPreferences sharedPreferences, byte b) {
+        this.a = b;
+        this.b = i57Var;
+        this.c = sharedPreferences;
     }
 
     @Override
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        w5c.o();
-    }
-
-    @Override
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        w5c.o();
-    }
-
-    @Override
-    public final void j(sw8 sw8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        w5c.o();
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        sw8 sw8Var;
-        if (i != 3) {
-            if (i != 9) {
-                if (i != 1598968902) {
-                    WeakReference weakReference = this.a;
-                    switch (i) {
-                        case 11:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            parcel.readInt();
-                            if (weakReference.get() != null) {
-                                w5c.o();
-                                return false;
-                            }
-                            break;
-                        case 12:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            i(parcel.readInt());
-                            return true;
-                        case 13:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            if (weakReference.get() != null) {
-                                w5c.o();
-                                return false;
-                            }
-                            break;
-                        default:
-                            return super.onTransact(i, parcel, parcel2, i2);
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final SharedPreferences sharedPreferences = this.c;
+        final i57 i57Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new ti5(this.b, tL_error, tLObject, this.c, (byte) 25));
+                return;
+            case 1:
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        i57 i57Var2 = i57Var;
+                        switch (b2) {
+                            case 0:
+                                i57Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    i57Var2.R1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    i57Var2.S1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                    return true;
-                }
-                parcel2.getClass();
-                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-                return true;
-            }
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
+                });
+                return;
+            default:
+                i57Var.getClass();
+                cn.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        i57 i57Var2 = i57Var;
+                        switch (b2) {
+                            case 0:
+                                i57Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    i57Var2.R1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    i57Var2.S1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        if (parcel.readInt() != 0) {
-            sw8Var = sw8.CREATOR.createFromParcel(parcel);
-        } else {
-            sw8Var = null;
-        }
-        j(sw8Var);
-        return true;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this;
     }
 }

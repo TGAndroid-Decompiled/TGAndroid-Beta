@@ -1,28 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ar1 implements Runnable {
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
+public final class ar1 implements DialogInterface.OnCancelListener {
     public final byte a;
-    public final yx1 b;
-    public final TLRPC.User c;
+    public final boolean[] b;
 
-    public ar1(yx1 yx1Var, TLRPC.User user, byte b) {
+    public ar1(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = yx1Var;
-        this.c = user;
+        this.b = zArr;
     }
 
     @Override
-    public final void run() {
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        TLRPC.User user = this.c;
-        yx1 yx1Var = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                yx1Var.presentFragment(yx1.na(user.id));
+                zArr[0] = true;
+                return;
+            case 1:
+                String str = LaunchActivity.I1;
+                zArr[0] = true;
+                return;
+            case 2:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                zArr[0] = true;
+                return;
+            case 3:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                zArr[0] = true;
                 return;
             default:
-                yx1Var.Ja(user);
+                zArr[0] = true;
                 return;
         }
     }

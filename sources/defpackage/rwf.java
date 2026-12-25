@@ -1,66 +1,68 @@
 package defpackage;
-public final class rwf extends h7g {
-    private static final rwf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
+public enum rwf implements b9e {
+    NO_ERROR(0),
+    NATIVE_LIBRARY_LOAD_ERROR(1),
+    INCOMPATIBLE_OUTPUT(2),
+    INCOMPATIBLE_TFLITE_VERSION(3),
+    MISSING_OP(4),
+    DATA_TYPE_ERROR(6),
+    TFLITE_INTERNAL_ERROR(7),
+    TFLITE_UNKNOWN_ERROR(8),
+    REMOTE_MODEL_INVALID(9),
+    TIME_OUT_FETCHING_MODEL_METADATA(5),
+    MODEL_NOT_DOWNLOADED(100),
+    URI_EXPIRED(101),
+    NO_NETWORK_CONNECTION(102),
+    METERED_NETWORK(103),
+    DOWNLOAD_FAILED(104),
+    OPTIONAL_TFLITE_MODULE_INIT_ERROR(105),
+    NATIVE_LIBRARY_LOAD_ERROR(106),
+    REMOTE_MODEL_INVALID(107),
+    OPTIONAL_TFLITE_MODULE_INIT_ERROR(108),
+    NATIVE_LIBRARY_LOAD_ERROR(109),
+    REMOTE_MODEL_INVALID(110),
+    OPTIONAL_TFLITE_MODULE_INIT_ERROR(111),
+    NATIVE_LIBRARY_LOAD_ERROR(112),
+    OPTIONAL_TFLITE_MODULE_INIT_ERROR(113),
+    NATIVE_LIBRARY_LOAD_ERROR(114),
+    OPTIONAL_TFLITE_MODULE_INIT_ERROR(115),
+    NATIVE_LIBRARY_LOAD_ERROR(116),
+    OPTIONAL_MODULE_NOT_AVAILABLE(201),
+    OPTIONAL_MODULE_INIT_ERROR(202),
+    OPTIONAL_MODULE_INFERENCE_ERROR(203),
+    NATIVE_LIBRARY_LOAD_ERROR(204),
+    OPTIONAL_TFLITE_MODULE_INIT_ERROR(205),
+    NATIVE_LIBRARY_LOAD_ERROR(206),
+    OPTIONAL_MODULE_CREATE_ERROR(207),
+    CAMERAX_SOURCE_ERROR(301),
+    CAMERA1_SOURCE_CANT_START_ERROR(302),
+    CAMERA1_SOURCE_NO_SUITABLE_SIZE_ERROR(303),
+    CAMERA1_SOURCE_NO_SUITABLE_FPS_ERROR(304),
+    CAMERA1_SOURCE_NO_BYTE_SOURCE_FOUND_ERROR(305),
+    CODE_SCANNER_UNAVAILABLE(400),
+    CODE_SCANNER_CANCELLED(401),
+    CODE_SCANNER_CAMERA_PERMISSION_NOT_GRANTED(402),
+    CODE_SCANNER_APP_NAME_UNAVAILABLE(403),
+    CODE_SCANNER_TASK_IN_PROGRESS(404),
+    CODE_SCANNER_PIPELINE_INITIALIZATION_ERROR(405),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
+    LOW_LIGHT_AUTO_EXPOSURE_COMPUTATION_FAILURE(500),
+    LOW_LIGHT_IMAGE_CAPTURE_PROCESSING_FAILURE(501),
+    PERMISSION_DENIED(600),
+    CANCELLED(601),
+    GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(602),
+    LOW_MEMORY(603),
+    UNKNOWN_ERROR(9999);
+    
+    public final short a;
 
-    static {
-        ?? h7gVar = new h7g();
-        zzb = h7gVar;
-        h7g.e(rwf.class, h7gVar);
-    }
-
-    public static pwf l() {
-        return (pwf) zzb.j();
-    }
-
-    public static void m(rwf rwfVar, int i) {
-        rwfVar.zzd |= 2;
-        rwfVar.zzf = i;
-    }
-
-    public static void n(rwf rwfVar, int i) {
-        rwfVar.zzd |= 4;
-        rwfVar.zzg = i;
-    }
-
-    public static void o(rwf rwfVar, int i) {
-        rwfVar.zzd |= 8;
-        rwfVar.zzh = i;
-    }
-
-    public static void p(rwf rwfVar, int i) {
-        rwfVar.zzd |= 16;
-        rwfVar.zzi = i;
-    }
-
-    public static void q(rwf rwfVar, int i) {
-        rwfVar.zze = i - 1;
-        rwfVar.zzd |= 1;
+    rwf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new g7g(zzb);
-                }
-                return new h7g();
-            }
-            return new e9g(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", bs5.w, "zzf", "zzg", "zzh", "zzi"});
-        }
-        return (byte) 1;
+    public final int zza() {
+        return this.a;
     }
 }

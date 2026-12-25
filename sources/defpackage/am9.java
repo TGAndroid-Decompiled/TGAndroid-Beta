@@ -1,18 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public interface am9 {
-    boolean A();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class am9 extends AnimatorListenerAdapter {
+    public final zl9 a;
+    public final bm9 b;
 
-    void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+    public am9(bm9 bm9Var, zl9 zl9Var) {
+        this.b = bm9Var;
+        this.a = zl9Var;
+    }
 
-    void M();
-
-    boolean Q();
-
-    void y(View view, pm9 pm9Var, boolean z, boolean z2);
-
-    boolean z();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        zl9 zl9Var = this.a;
+        zl9Var.setLayerType(0, null);
+        this.b.d.removeView(zl9Var);
+    }
 }

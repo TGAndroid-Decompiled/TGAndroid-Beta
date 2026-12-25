@@ -1,69 +1,113 @@
 package defpackage;
-public final class gaa extends y13 implements jv4 {
-    public final jv4 a;
-    public final k23 b;
-    public final int c;
-    public k23 d;
-    public x13 e;
 
-    public gaa(jv4 jv4Var, k23 k23Var) {
-        super(qu2.c, v94.a);
-        this.a = jv4Var;
-        this.b = k23Var;
-        this.c = ((Number) k23Var.fold(0, new qr2((byte) 5))).intValue();
+import android.os.Bundle;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+public final class gaa implements jn9, ln9, yp3 {
+    public final SaveToGallerySettingsActivity a;
+
+    public gaa(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.a = saveToGallerySettingsActivity;
     }
 
     @Override
-    public final Object c(Object obj, x13 x13Var) {
-        try {
-            Object d = d(x13Var, obj);
-            if (d == t23.a) {
-                return d;
+    public final boolean G(View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final void f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (i == saveToGallerySettingsActivity.e) {
+            laa j0 = saveToGallerySettingsActivity.j0();
+            j0.a = !j0.a;
+            saveToGallerySettingsActivity.k0();
+            saveToGallerySettingsActivity.l0();
+        } else if (i == saveToGallerySettingsActivity.f) {
+            laa j02 = saveToGallerySettingsActivity.j0();
+            j02.b = !j02.b;
+            saveToGallerySettingsActivity.k0();
+            saveToGallerySettingsActivity.l0();
+        } else if (((iaa) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putBoolean("onlySelect", true);
+            bundle.putBoolean("checkCanWrite", false);
+            int i2 = saveToGallerySettingsActivity.a;
+            if (i2 == 2) {
+                bundle.putInt("dialogsType", 6);
+            } else if (i2 == 4) {
+                bundle.putInt("dialogsType", 5);
+            } else {
+                bundle.putInt("dialogsType", 4);
             }
-            return nuc.a;
-        } catch (Throwable th) {
-            this.d = new rx3(x13Var.getContext(), th);
-            throw th;
+            bundle.putBoolean("allowGlobalSearch", false);
+            eq3 eq3Var = new eq3(bundle);
+            eq3Var.H2 = new gaa(saveToGallerySettingsActivity);
+            saveToGallerySettingsActivity.presentFragment(eq3Var);
+        } else if (((iaa) arrayList.get(i)).a == 2) {
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("dialog_id", ((iaa) arrayList.get(i)).c.d);
+            bundle2.putInt("type", saveToGallerySettingsActivity.a);
+            saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle2));
+        } else if (((iaa) arrayList.get(i)).a == 4) {
+            ef efVar = el.L(saveToGallerySettingsActivity.getParentActivity(), uo6.M0(2131747478, null), uo6.M0(2131747479, null), uo6.M0(2131751521, null), new ov9(saveToGallerySettingsActivity, (byte) 18), null).a;
+            efVar.show();
+            efVar.i();
         }
-    }
-
-    public final java.lang.Object d(defpackage.x13 r14, java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gaa.d(x13, java.lang.Object):java.lang.Object");
     }
 
     @Override
-    public final u23 getCallerFrame() {
-        x13 x13Var = this.e;
-        if (x13Var instanceof u23) {
-            return (u23) x13Var;
-        }
-        return null;
+    public final boolean t(eq3 eq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, gjc gjcVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", ((ps7) arrayList.get(0)).a);
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        bundle.putInt("type", saveToGallerySettingsActivity.a);
+        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+        return true;
     }
 
     @Override
-    public final k23 getContext() {
-        k23 k23Var = this.d;
-        if (k23Var == null) {
-            return v94.a;
-        }
-        return k23Var;
+    public final boolean v(eq3 eq3Var) {
+        return false;
     }
 
     @Override
-    public final StackTraceElement getStackTraceElement() {
-        return null;
+    public final void e() {
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        Throwable a = uv9.a(obj);
-        if (a != null) {
-            this.d = new rx3(getContext(), a);
+    public final void j(float f) {
+    }
+
+    @Override
+    public final void x(View view, float f, float f2) {
+    }
+
+    @Override
+    public final boolean mo10f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((iaa) arrayList.get(i)).a == 2) {
+            kaa kaaVar = ((iaa) arrayList.get(i)).c;
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
+            c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232121, uo6.M0(2131751203, null), false, null);
+            c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232123, uo6.M0(2131751465, null), false, null);
+            int i2 = d7c.j7;
+            c2.d(d7c.v0(null, i2, false), d7c.v0(null, i2, false));
+            o8 N = el.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
+            c.setOnClickListener(new wf(saveToGallerySettingsActivity, N, i, (byte) 14));
+            c2.setOnClickListener(new o75(saveToGallerySettingsActivity, N, kaaVar, (byte) 19));
+            return true;
         }
-        x13 x13Var = this.e;
-        if (x13Var != null) {
-            x13Var.resumeWith(obj);
-        }
-        return t23.a;
+        return false;
     }
 }

@@ -1,180 +1,624 @@
 package defpackage;
 
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-public final class ch1 {
-    public static final boolean[] A;
-    public static final int[] B;
-    public static final int[] C;
-    public static final int[] D;
-    public static final int[] E;
-    public static final int v = c(2, 2, 2, 0);
-    public static final int w;
-    public static final int[] x;
-    public static final int[] y;
-    public static final int[] z;
-    public final ArrayList a = new ArrayList();
-    public final SpannableStringBuilder b = new SpannableStringBuilder();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
+import java.util.List;
+public final class ch1 extends fh1 {
+    public final yd8 h = new yd8();
+    public final bh1 i = new bh1();
+    public int j = -1;
+    public final int k;
+    public final ah1[] l;
+    public ah1 m;
+    public List n;
+    public List o;
+    public bh1 p;
     public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
 
-    static {
-        int c = c(0, 0, 0, 0);
-        w = c;
-        int c2 = c(0, 0, 0, 3);
-        x = new int[]{0, 0, 0, 0, 0, 2, 0};
-        y = new int[]{0, 0, 0, 0, 0, 0, 2};
-        z = new int[]{3, 3, 3, 3, 3, 3, 1};
-        A = new boolean[]{false, false, false, true, true, true, false};
-        B = new int[]{c, c2, c, c, c2, c, c};
-        C = new int[]{0, 1, 2, 3, 4, 3, 4};
-        D = new int[]{0, 0, 0, 0, 0, 3, 3};
-        E = new int[]{c, c, c, c, c, c2, c2};
+    public ch1(int i, List list) {
+        this.k = i == -1 ? 1 : i;
+        if (list != null) {
+            byte[] bArr = gp2.a;
+            if (list.size() == 1 && ((byte[]) list.get(0)).length == 1) {
+                byte b = ((byte[]) list.get(0))[0];
+            }
+        }
+        this.l = new ah1[8];
+        int i2 = 0;
+        while (true) {
+            ah1[] ah1VarArr = this.l;
+            if (i2 < 8) {
+                ah1VarArr[i2] = new ah1();
+                i2++;
+            } else {
+                this.m = ah1VarArr[0];
+                return;
+            }
+        }
     }
 
-    public ch1() {
-        d();
+    @Override
+    public final ob5 f() {
+        List list = this.n;
+        this.o = list;
+        list.getClass();
+        return new ob5(list);
     }
 
-    public static int c(int r4, int r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ch1.c(int, int, int, int):int");
+    @Override
+    public final void flush() {
+        super.flush();
+        this.n = null;
+        this.o = null;
+        this.q = 0;
+        this.m = this.l[0];
+        l();
+        this.p = null;
     }
 
-    public final void a(char c) {
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (c == '\n') {
-            SpannableString b = b();
-            ArrayList arrayList = this.a;
-            arrayList.add(b);
-            spannableStringBuilder.clear();
-            if (this.o != -1) {
-                this.o = 0;
+    @Override
+    public final void g(dh1 dh1Var) {
+        boolean z;
+        bh1 bh1Var;
+        ByteBuffer byteBuffer = dh1Var.c;
+        byteBuffer.getClass();
+        byte[] array = byteBuffer.array();
+        int limit = byteBuffer.limit();
+        yd8 yd8Var = this.h;
+        yd8Var.L(limit, array);
+        while (yd8Var.a() >= 3) {
+            int A = yd8Var.A();
+            int i = A & 3;
+            boolean z2 = false;
+            if ((A & 4) == 4) {
+                z = true;
+            } else {
+                z = false;
             }
-            if (this.p != -1) {
-                this.p = 0;
-            }
-            if (this.q != -1) {
-                this.q = 0;
-            }
-            if (this.s != -1) {
-                this.s = 0;
-            }
-            while (true) {
-                if (arrayList.size() < this.j && arrayList.size() < 15) {
-                    this.u = arrayList.size();
-                    return;
+            byte A2 = (byte) yd8Var.A();
+            byte A3 = (byte) yd8Var.A();
+            if (i == 2 || i == 3) {
+                if (z) {
+                    if (i == 3) {
+                        j();
+                        int i2 = (A2 & 192) >> 6;
+                        int i3 = this.j;
+                        if (i3 != -1 && i2 != (i3 + 1) % 4) {
+                            l();
+                            b2e.g("Cea708Decoder", "Sequence number discontinuity. previous=" + this.j + " current=" + i2);
+                        }
+                        this.j = i2;
+                        int i4 = A2 & 63;
+                        if (i4 == 0) {
+                            i4 = 64;
+                        }
+                        bh1Var = new bh1(i2, i4);
+                        this.p = bh1Var;
+                        byte[] bArr = bh1Var.b;
+                        bh1Var.e = 1;
+                        bArr[0] = A3;
+                    } else {
+                        if (i == 2) {
+                            z2 = true;
+                        }
+                        tjf.f(z2);
+                        bh1 bh1Var2 = this.p;
+                        if (bh1Var2 == null) {
+                            b2e.d("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
+                        } else {
+                            byte[] bArr2 = bh1Var2.b;
+                            int i5 = bh1Var2.e;
+                            int i6 = i5 + 1;
+                            bh1Var2.e = i6;
+                            bArr2[i5] = A2;
+                            bh1Var2.e = i5 + 2;
+                            bArr2[i6] = A3;
+                            bh1Var = bh1Var2;
+                        }
+                    }
+                    if (bh1Var.e == (bh1Var.d << 1) - 1) {
+                        j();
+                    }
                 }
-                arrayList.remove(0);
             }
-        } else {
-            spannableStringBuilder.append(c);
         }
     }
 
-    public final SpannableString b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
-        int length = spannableStringBuilder.length();
-        if (length > 0) {
-            if (this.o != -1) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, length, 33);
-            }
-            if (this.p != -1) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, length, 33);
-            }
-            if (this.q != -1) {
-                spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, length, 33);
-            }
-            if (this.s != -1) {
-                spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, length, 33);
-            }
-        }
-        return new SpannableString(spannableStringBuilder);
+    @Override
+    public final String getName() {
+        return "Cea708Decoder";
     }
 
-    public final void d() {
-        this.a.clear();
-        this.b.clear();
-        this.o = -1;
-        this.p = -1;
-        this.q = -1;
-        this.s = -1;
-        this.u = 0;
-        this.c = false;
-        this.d = false;
-        this.e = 4;
-        this.f = false;
-        this.g = 0;
-        this.h = 0;
-        this.i = 0;
-        this.j = 15;
-        this.k = 0;
-        this.l = 0;
-        this.m = 0;
-        int i = w;
-        this.n = i;
-        this.r = v;
-        this.t = i;
+    @Override
+    public final boolean i() {
+        if (this.n != this.o) {
+            return true;
+        }
+        return false;
     }
 
-    public final void e(boolean z2, boolean z3) {
-        int i = this.o;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i != -1) {
-            if (!z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, spannableStringBuilder.length(), 33);
-                this.o = -1;
-            }
-        } else if (z2) {
-            this.o = spannableStringBuilder.length();
+    public final void j() {
+        boolean z;
+        int i;
+        int i2;
+        ah1 ah1Var;
+        bh1 bh1Var = this.p;
+        if (bh1Var == null) {
+            return;
         }
-        if (this.p != -1) {
-            if (!z3) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, spannableStringBuilder.length(), 33);
-                this.p = -1;
-            }
-        } else if (z3) {
-            this.p = spannableStringBuilder.length();
+        if (bh1Var.e != (bh1Var.d << 1) - 1) {
+            b2e.b("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.p.d << 1) - 1) + ", but current index is " + this.p.e + " (sequence number " + this.p.c + ");");
         }
+        bh1 bh1Var2 = this.p;
+        byte[] bArr = bh1Var2.b;
+        int i3 = bh1Var2.e;
+        bh1 bh1Var3 = this.i;
+        bh1Var3.j(i3, bArr);
+        boolean z2 = false;
+        while (true) {
+            if (bh1Var3.b() > 0) {
+                int i4 = 3;
+                int f = bh1Var3.f(3);
+                int f2 = bh1Var3.f(5);
+                int i5 = 2;
+                if (f == 7) {
+                    bh1Var3.n(2);
+                    f = bh1Var3.f(6);
+                    if (f < 7) {
+                        k09.q(f, "Invalid extended service number: ", "Cea708Decoder");
+                    }
+                }
+                if (f2 == 0) {
+                    if (f != 0) {
+                        b2e.g("Cea708Decoder", "serviceNumber is non-zero (" + f + ") when blockSize is 0");
+                    }
+                } else if (f != this.k) {
+                    bh1Var3.o(f2);
+                } else {
+                    int i6 = (bh1Var3.c << 3) + bh1Var3.d + (f2 << 3);
+                    while ((bh1Var3.c << i4) + bh1Var3.d < i6) {
+                        int f3 = bh1Var3.f(8);
+                        if (f3 != 16) {
+                            if (f3 <= 31) {
+                                if (f3 != 0) {
+                                    if (f3 != i4) {
+                                        if (f3 != 8) {
+                                            switch (f3) {
+                                                case 12:
+                                                    l();
+                                                    break;
+                                                case 13:
+                                                    this.m.a('\n');
+                                                    break;
+                                                case 14:
+                                                    break;
+                                                default:
+                                                    if (f3 >= 17 && f3 <= 23) {
+                                                        b2e.g("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + f3);
+                                                        bh1Var3.n(8);
+                                                        break;
+                                                    } else if (f3 >= 24 && f3 <= 31) {
+                                                        b2e.g("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + f3);
+                                                        bh1Var3.n(16);
+                                                        break;
+                                                    } else {
+                                                        k09.q(f3, "Invalid C0 command: ", "Cea708Decoder");
+                                                        break;
+                                                    }
+                                            }
+                                        } else {
+                                            SpannableStringBuilder spannableStringBuilder = this.m.b;
+                                            int length = spannableStringBuilder.length();
+                                            if (length > 0) {
+                                                spannableStringBuilder.delete(length - 1, length);
+                                            }
+                                        }
+                                    } else {
+                                        this.n = k();
+                                    }
+                                }
+                                i2 = i4;
+                                i = i5;
+                            } else if (f3 <= 127) {
+                                ah1 ah1Var2 = this.m;
+                                if (f3 == 127) {
+                                    ah1Var2.a((char) 9835);
+                                } else {
+                                    ah1Var2.a((char) (f3 & 255));
+                                }
+                                i2 = i4;
+                                i = i5;
+                                z2 = true;
+                            } else {
+                                if (f3 <= 159) {
+                                    ah1[] ah1VarArr = this.l;
+                                    switch (f3) {
+                                        case 128:
+                                        case 129:
+                                        case 130:
+                                        case 131:
+                                        case 132:
+                                        case 133:
+                                        case 134:
+                                        case 135:
+                                            z = true;
+                                            int i7 = f3 - 128;
+                                            if (this.q != i7) {
+                                                this.q = i7;
+                                                this.m = ah1VarArr[i7];
+                                                break;
+                                            }
+                                            break;
+                                        case 136:
+                                            z = true;
+                                            for (int i8 = 1; i8 <= 8; i8++) {
+                                                if (bh1Var3.e()) {
+                                                    ah1 ah1Var3 = ah1VarArr[8 - i8];
+                                                    ah1Var3.a.clear();
+                                                    ah1Var3.b.clear();
+                                                    ah1Var3.o = -1;
+                                                    ah1Var3.p = -1;
+                                                    ah1Var3.q = -1;
+                                                    ah1Var3.s = -1;
+                                                    ah1Var3.u = 0;
+                                                }
+                                            }
+                                            break;
+                                        case 137:
+                                            for (int i9 = 1; i9 <= 8; i9++) {
+                                                if (bh1Var3.e()) {
+                                                    ah1VarArr[8 - i9].d = true;
+                                                }
+                                            }
+                                            z = true;
+                                            break;
+                                        case 138:
+                                            for (int i10 = 1; i10 <= 8; i10++) {
+                                                if (bh1Var3.e()) {
+                                                    ah1VarArr[8 - i10].d = false;
+                                                }
+                                            }
+                                            z = true;
+                                            break;
+                                        case 139:
+                                            for (int i11 = 1; i11 <= 8; i11++) {
+                                                if (bh1Var3.e()) {
+                                                    ah1VarArr[8 - i11].d = !ah1Var.d;
+                                                }
+                                            }
+                                            z = true;
+                                            break;
+                                        case 140:
+                                            for (int i12 = 1; i12 <= 8; i12++) {
+                                                if (bh1Var3.e()) {
+                                                    ah1VarArr[8 - i12].d();
+                                                }
+                                            }
+                                            z = true;
+                                            break;
+                                        case 141:
+                                            bh1Var3.n(8);
+                                            z = true;
+                                            break;
+                                        case 142:
+                                            z = true;
+                                            break;
+                                        case 143:
+                                            l();
+                                            z = true;
+                                            break;
+                                        case 144:
+                                            int i13 = i5;
+                                            if (!this.m.c) {
+                                                bh1Var3.n(16);
+                                            } else {
+                                                bh1Var3.f(4);
+                                                bh1Var3.f(i13);
+                                                bh1Var3.f(i13);
+                                                boolean e = bh1Var3.e();
+                                                boolean e2 = bh1Var3.e();
+                                                bh1Var3.f(3);
+                                                bh1Var3.f(3);
+                                                this.m.e(e, e2);
+                                            }
+                                            z = true;
+                                            break;
+                                        case 145:
+                                            if (!this.m.c) {
+                                                bh1Var3.n(24);
+                                            } else {
+                                                int c = ah1.c(bh1Var3.f(2), bh1Var3.f(2), bh1Var3.f(2), bh1Var3.f(2));
+                                                int c2 = ah1.c(bh1Var3.f(2), bh1Var3.f(2), bh1Var3.f(2), bh1Var3.f(2));
+                                                bh1Var3.n(2);
+                                                ah1.c(bh1Var3.f(2), bh1Var3.f(2), bh1Var3.f(2), 0);
+                                                this.m.f(c, c2);
+                                            }
+                                            z = true;
+                                            break;
+                                        case 146:
+                                            if (!this.m.c) {
+                                                bh1Var3.n(16);
+                                            } else {
+                                                bh1Var3.n(4);
+                                                int f4 = bh1Var3.f(4);
+                                                bh1Var3.n(2);
+                                                bh1Var3.f(6);
+                                                ah1 ah1Var4 = this.m;
+                                                if (ah1Var4.u != f4) {
+                                                    ah1Var4.a('\n');
+                                                }
+                                                ah1Var4.u = f4;
+                                            }
+                                            z = true;
+                                            break;
+                                        case 147:
+                                        case 148:
+                                        case 149:
+                                        case 150:
+                                        default:
+                                            k09.q(f3, "Invalid C1 command: ", "Cea708Decoder");
+                                            z = true;
+                                            break;
+                                        case 151:
+                                            if (!this.m.c) {
+                                                bh1Var3.n(32);
+                                            } else {
+                                                int c3 = ah1.c(bh1Var3.f(2), bh1Var3.f(2), bh1Var3.f(2), bh1Var3.f(2));
+                                                bh1Var3.f(2);
+                                                ah1.c(bh1Var3.f(2), bh1Var3.f(2), bh1Var3.f(2), 0);
+                                                bh1Var3.e();
+                                                bh1Var3.e();
+                                                bh1Var3.f(2);
+                                                bh1Var3.f(2);
+                                                int f5 = bh1Var3.f(2);
+                                                bh1Var3.n(8);
+                                                ah1 ah1Var5 = this.m;
+                                                ah1Var5.n = c3;
+                                                ah1Var5.k = f5;
+                                            }
+                                            z = true;
+                                            break;
+                                        case 152:
+                                        case 153:
+                                        case 154:
+                                        case 155:
+                                        case 156:
+                                        case 157:
+                                        case 158:
+                                        case 159:
+                                            int i14 = f3 - 152;
+                                            ah1 ah1Var6 = ah1VarArr[i14];
+                                            bh1Var3.n(i5);
+                                            boolean e3 = bh1Var3.e();
+                                            bh1Var3.n(i5);
+                                            int f6 = bh1Var3.f(i4);
+                                            boolean e4 = bh1Var3.e();
+                                            int f7 = bh1Var3.f(7);
+                                            int f8 = bh1Var3.f(8);
+                                            int f9 = bh1Var3.f(4);
+                                            int f10 = bh1Var3.f(4);
+                                            bh1Var3.n(i5);
+                                            bh1Var3.n(6);
+                                            bh1Var3.n(i5);
+                                            int f11 = bh1Var3.f(3);
+                                            int f12 = bh1Var3.f(3);
+                                            ArrayList arrayList = ah1Var6.a;
+                                            ah1Var6.c = true;
+                                            ah1Var6.d = e3;
+                                            ah1Var6.e = f6;
+                                            ah1Var6.f = e4;
+                                            ah1Var6.g = f7;
+                                            ah1Var6.h = f8;
+                                            ah1Var6.i = f9;
+                                            int i15 = f10 + 1;
+                                            if (ah1Var6.j != i15) {
+                                                ah1Var6.j = i15;
+                                                while (true) {
+                                                    if (arrayList.size() >= ah1Var6.j || arrayList.size() >= 15) {
+                                                        arrayList.remove(0);
+                                                    }
+                                                }
+                                            }
+                                            if (f11 != 0 && ah1Var6.l != f11) {
+                                                ah1Var6.l = f11;
+                                                int i16 = f11 - 1;
+                                                int i17 = ah1.B[i16];
+                                                boolean z3 = ah1.A[i16];
+                                                int i18 = ah1.y[i16];
+                                                int i19 = ah1.z[i16];
+                                                int i20 = ah1.x[i16];
+                                                ah1Var6.n = i17;
+                                                ah1Var6.k = i20;
+                                            }
+                                            if (f12 != 0 && ah1Var6.m != f12) {
+                                                ah1Var6.m = f12;
+                                                int i21 = f12 - 1;
+                                                int i22 = ah1.D[i21];
+                                                int i23 = ah1.C[i21];
+                                                ah1Var6.e(false, false);
+                                                ah1Var6.f(ah1.v, ah1.E[i21]);
+                                            }
+                                            if (this.q != i14) {
+                                                this.q = i14;
+                                                this.m = ah1VarArr[i14];
+                                            }
+                                            z = true;
+                                            break;
+                                    }
+                                } else {
+                                    z = true;
+                                    if (f3 <= 255) {
+                                        this.m.a((char) (f3 & 255));
+                                    } else {
+                                        k09.q(f3, "Invalid base command: ", "Cea708Decoder");
+                                        i = 2;
+                                        i2 = 3;
+                                    }
+                                }
+                                z2 = z;
+                                i = 2;
+                                i2 = 3;
+                            }
+                        } else {
+                            z = true;
+                            int f13 = bh1Var3.f(8);
+                            if (f13 <= 31) {
+                                if (f13 > 7) {
+                                    if (f13 <= 15) {
+                                        bh1Var3.n(8);
+                                    } else if (f13 <= 23) {
+                                        bh1Var3.n(16);
+                                    } else if (f13 <= 31) {
+                                        bh1Var3.n(24);
+                                    }
+                                }
+                            } else if (f13 <= 127) {
+                                if (f13 != 32) {
+                                    if (f13 != 33) {
+                                        if (f13 != 37) {
+                                            if (f13 != 42) {
+                                                if (f13 != 44) {
+                                                    if (f13 != 63) {
+                                                        if (f13 != 57) {
+                                                            if (f13 != 58) {
+                                                                if (f13 != 60) {
+                                                                    if (f13 != 61) {
+                                                                        switch (f13) {
+                                                                            case 48:
+                                                                                this.m.a((char) 9608);
+                                                                                break;
+                                                                            case 49:
+                                                                                this.m.a((char) 8216);
+                                                                                break;
+                                                                            case 50:
+                                                                                this.m.a((char) 8217);
+                                                                                break;
+                                                                            case 51:
+                                                                                this.m.a((char) 8220);
+                                                                                break;
+                                                                            case 52:
+                                                                                this.m.a((char) 8221);
+                                                                                break;
+                                                                            case 53:
+                                                                                this.m.a((char) 8226);
+                                                                                break;
+                                                                            default:
+                                                                                switch (f13) {
+                                                                                    case 118:
+                                                                                        this.m.a((char) 8539);
+                                                                                        break;
+                                                                                    case 119:
+                                                                                        this.m.a((char) 8540);
+                                                                                        break;
+                                                                                    case 120:
+                                                                                        this.m.a((char) 8541);
+                                                                                        break;
+                                                                                    case 121:
+                                                                                        this.m.a((char) 8542);
+                                                                                        break;
+                                                                                    case 122:
+                                                                                        this.m.a((char) 9474);
+                                                                                        break;
+                                                                                    case 123:
+                                                                                        this.m.a((char) 9488);
+                                                                                        break;
+                                                                                    case 124:
+                                                                                        this.m.a((char) 9492);
+                                                                                        break;
+                                                                                    case 125:
+                                                                                        this.m.a((char) 9472);
+                                                                                        break;
+                                                                                    case 126:
+                                                                                        this.m.a((char) 9496);
+                                                                                        break;
+                                                                                    case 127:
+                                                                                        this.m.a((char) 9484);
+                                                                                        break;
+                                                                                    default:
+                                                                                        k09.q(f13, "Invalid G2 character: ", "Cea708Decoder");
+                                                                                        break;
+                                                                                }
+                                                                        }
+                                                                    } else {
+                                                                        this.m.a((char) 8480);
+                                                                    }
+                                                                } else {
+                                                                    this.m.a((char) 339);
+                                                                }
+                                                            } else {
+                                                                this.m.a((char) 353);
+                                                            }
+                                                        } else {
+                                                            this.m.a((char) 8482);
+                                                        }
+                                                    } else {
+                                                        this.m.a((char) 376);
+                                                    }
+                                                } else {
+                                                    this.m.a((char) 338);
+                                                }
+                                            } else {
+                                                this.m.a((char) 352);
+                                            }
+                                        } else {
+                                            this.m.a((char) 8230);
+                                        }
+                                    } else {
+                                        this.m.a((char) 160);
+                                    }
+                                } else {
+                                    this.m.a(' ');
+                                }
+                                z2 = z;
+                            } else if (f13 <= 159) {
+                                if (f13 <= 135) {
+                                    bh1Var3.n(32);
+                                } else if (f13 <= 143) {
+                                    bh1Var3.n(40);
+                                } else if (f13 <= 159) {
+                                    i = 2;
+                                    bh1Var3.n(2);
+                                    i2 = 3;
+                                    bh1Var3.n(bh1Var3.f(6) << 3);
+                                }
+                            } else {
+                                i = 2;
+                                i2 = 3;
+                                if (f13 <= 255) {
+                                    if (f13 == 160) {
+                                        this.m.a((char) 13252);
+                                    } else {
+                                        k09.q(f13, "Invalid G3 character: ", "Cea708Decoder");
+                                        this.m.a('_');
+                                    }
+                                    z2 = true;
+                                } else {
+                                    k09.q(f13, "Invalid extended command: ", "Cea708Decoder");
+                                }
+                            }
+                            i = 2;
+                            i2 = 3;
+                        }
+                        i5 = i;
+                        i4 = i2;
+                    }
+                }
+            }
+        }
+        if (z2) {
+            this.n = k();
+        }
+        this.p = null;
     }
 
-    public final void f(int i, int i2) {
-        int i3 = this.q;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i3 != -1 && this.r != i) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, spannableStringBuilder.length(), 33);
-        }
-        if (i != v) {
-            this.q = spannableStringBuilder.length();
-            this.r = i;
-        }
-        if (this.s != -1 && this.t != i2) {
-            spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, spannableStringBuilder.length(), 33);
-        }
-        if (i2 != w) {
-            this.s = spannableStringBuilder.length();
-            this.t = i2;
+    public final java.util.List k() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ch1.k():java.util.List");
+    }
+
+    public final void l() {
+        for (int i = 0; i < 8; i++) {
+            this.l[i].d();
         }
     }
 }

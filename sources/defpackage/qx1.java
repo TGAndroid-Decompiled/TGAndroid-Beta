@@ -1,55 +1,97 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
-public final class qx1 implements Runnable {
-    public final byte a;
-    public final wx1 b;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.util.Pair;
+import java.util.Random;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
+public final class qx1 implements ResultCallback, we {
+    public final int a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public qx1(wx1 wx1Var, byte b) {
-        this.a = b;
-        this.b = wx1Var;
+    public qx1(ux1 ux1Var, f64 f64Var, boolean z, pu7 pu7Var, int i) {
+        this.c = ux1Var;
+        this.d = f64Var;
+        this.b = z;
+        this.e = pu7Var;
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        hx5 hx5Var;
-        hx5 hx5Var2;
-        byte b = this.a;
-        wx1 wx1Var = this.b;
-        switch (b) {
-            case 0:
-                yx1 yx1Var = wx1Var.B;
-                wx1Var.e = new SparseIntArray();
-                if (wx1Var.a.isEmpty()) {
-                    wx1Var.n = true;
-                    wx1Var.n();
-                    wx1Var.o();
+    public final void onComplete(Object obj) {
+        ux1 ux1Var = (ux1) this.c;
+        f64 f64Var = (f64) this.d;
+        pu7 pu7Var = (pu7) this.e;
+        Pair pair = (Pair) obj;
+        if (pair != null) {
+            long longValue = ((Long) pair.first).longValue();
+            Bitmap bitmap = ((ohd) pair.second).a;
+            f64 f64Var2 = ux1Var.f;
+            if (f64Var2 != null && longValue == f64Var2.i(ux1Var.j ? 1 : 0) && bitmap != null) {
+                ValueAnimator valueAnimator = ux1Var.i;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
                 }
-                fh7 fh7Var = (fh7) yx1Var.getThemedDrawable("drawableMsgOut");
-                wx1Var.o = fh7Var;
-                hx5Var = ((e) yx1Var).parentLayout;
-                fh7Var.J = hx5Var.getMessageDrawableOutStart();
-                fh7 fh7Var2 = (fh7) yx1Var.getThemedDrawable("drawableMsgOutMedia");
-                wx1Var.p = fh7Var2;
-                hx5Var2 = ((e) yx1Var).parentLayout;
-                fh7Var2.J = hx5Var2.getMessageDrawableOutMediaStart();
-                wx1Var.o.K = 0.0f;
-                wx1Var.p.K = 0.0f;
-                yx1Var.qd();
-                wx1Var.v(0.0f);
-                return;
-            default:
-                wx1Var.o.J = null;
-                wx1Var.p.J = null;
-                wx1Var.e = null;
-                if (wx1Var.n) {
-                    wx1Var.n = false;
-                    wx1Var.a.clear();
-                    wx1Var.b.clear();
+                int i = f64Var.k(this.b ? 1 : 0).settings.intensity;
+                pu7Var.J = ((ohd) pair.second).b;
+                pu7Var.i();
+                long j = ux1Var.B.zb;
+                if (pu7Var.J != null) {
+                    pu7Var.K = new Random(j).nextInt(pu7Var.J.size());
+                    pu7Var.i();
                 }
-                wx1Var.v(1.0f);
-                return;
+                pu7Var.v(i, bitmap);
+                pu7Var.w(this.a);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ux1Var.i = ofFloat;
+                ofFloat.addUpdateListener(new px1(pu7Var, (byte) 2));
+                ux1Var.i.setDuration(250L);
+                ux1Var.i.start();
+            }
         }
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
+        String charSequence;
+        dg4 dg4Var = (dg4) this.c;
+        zf4 zf4Var = (zf4) this.d;
+        qh7 qh7Var = (qh7) this.e;
+        if (zf4Var.getText().toString().length() > this.a) {
+            cn.D3(zf4Var);
+            return;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {zf4Var.getText()};
+        tL_textWithEntities.entities = i57.e0(dg4Var.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
+        } else {
+            charSequence = charSequence2.toString();
+        }
+        tL_textWithEntities.text = charSequence;
+        dg4Var.a(qh7Var, tL_textWithEntities, this.b);
+        efVar.dismiss();
+    }
+
+    @Override
+    public final void onError(TLRPC.TL_error tL_error) {
+    }
+
+    public qx1(dg4 dg4Var, zf4 zf4Var, int i, qh7 qh7Var, boolean z) {
+        this.c = dg4Var;
+        this.d = zf4Var;
+        this.a = i;
+        this.e = qh7Var;
+        this.b = z;
+    }
+
+    @Override
+    public final void onError(Throwable th) {
     }
 }

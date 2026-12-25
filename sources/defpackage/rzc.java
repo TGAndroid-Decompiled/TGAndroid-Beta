@@ -1,8 +1,14 @@
 package defpackage;
+public interface rzc {
+    void W();
 
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
-public abstract class rzc {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+    void c(jzc jzcVar);
+
+    void e0();
+
+    void g(int i, int i2);
+
+    void i(long j, boolean z);
+
+    void k(float f);
 }

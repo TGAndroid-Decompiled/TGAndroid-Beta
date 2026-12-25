@@ -1,46 +1,67 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 public final class ey2 implements Runnable {
     public final byte a;
-    public final dyc b;
-    public final TLObject c;
-    public final TLRPC.TL_error d;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final Serializable e;
+    public final Object f;
 
-    public ey2(dyc dycVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+    public ey2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
         this.a = b;
-        this.b = dycVar;
-        this.c = tLObject;
-        this.d = tL_error;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = serializable;
+        this.f = obj;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Object obj = null;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        dyc dycVar = this.b;
+        Object obj = this.f;
+        Serializable serializable = this.e;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
         switch (b) {
             case 0:
-                dycVar.a(tLObject, tL_error);
-                return;
-            case 1:
-                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
-                    obj = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
-                }
-                dycVar.a(obj, tL_error);
-                return;
-            case 2:
-                if (tLObject instanceof TL_fragment.TL_collectibleInfo) {
-                    obj = (TL_fragment.TL_collectibleInfo) tLObject;
-                }
-                dycVar.a(obj, tL_error);
+                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) serializable, (String) obj);
                 return;
             default:
-                dycVar.a(tLObject, tL_error);
+                Bitmap[] bitmapArr = (Bitmap[]) serializable;
+                cxc cxcVar = (cxc) obj;
+                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                Path path = new Path();
+                RectF rectF = new RectF();
+                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+                float f = i;
+                path.addRoundRect(rectF, f, f, Path.Direction.CW);
+                canvas.clipPath(path);
+                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
+                    if (bitmapArr[i4] != null) {
+                        canvas.save();
+                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
+                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
+                        canvas.scale(max, max);
+                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
+                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
+                        canvas.restore();
+                        cn.A2(bitmapArr[i4]);
+                    }
+                }
+                Utilities.stackBlurBitmap(createBitmap, 1);
+                cn.g3(new vk8(cxcVar, createBitmap, (byte) 22));
                 return;
         }
     }

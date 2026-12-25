@@ -1,75 +1,36 @@
 package defpackage;
 
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
-public final class be5 implements Runnable {
-    public final byte a;
-    public final dyc b;
+public final class be5 implements xwc {
+    public final c a;
+    public final br1 b;
+    public final epa c;
+    public final qh7 d;
+    public final TL_wallet.walletTransaction e;
+    public final String f;
+    public final b g;
+    public final long h;
+    public final TLRPC.User i;
+    public final se5 j;
 
-    public be5(c cVar, dyc dycVar) {
-        this.a = (byte) 0;
-        this.b = dycVar;
+    public be5(c cVar, br1 br1Var, epa epaVar, qh7 qh7Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, se5 se5Var) {
+        this.a = cVar;
+        this.b = br1Var;
+        this.c = epaVar;
+        this.d = qh7Var;
+        this.e = wallettransaction;
+        this.f = str;
+        this.g = bVar;
+        this.h = j;
+        this.i = user;
+        this.j = se5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dyc dycVar = this.b;
-        switch (b) {
-            case 0:
-                c.o("getSecretPhrase: password request closed without a result");
-                dycVar.a(null, "WALLET_SEND_CANCELLED");
-                return;
-            case 1:
-                dycVar.a(null, "CANCELLED");
-                return;
-            case 2:
-                dycVar.a(null, "EMPTY");
-                return;
-            case 3:
-                dycVar.a(Boolean.FALSE, null);
-                return;
-            case 4:
-                dycVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                return;
-            case 5:
-                dycVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 6:
-                tk4.b("StarsController.buy onCanceled");
-                cn.g3(new be5(dycVar, (byte) 3));
-                return;
-            case 7:
-                dycVar.a(null, Boolean.FALSE);
-                return;
-            case 8:
-                dycVar.a(null, "Wallet engine is closed");
-                return;
-            case 9:
-                dycVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 10:
-                dycVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 11:
-                dycVar.a(null, "Recovery phrase is required");
-                return;
-            case 12:
-                dycVar.a(null, "Transaction hash is required");
-                return;
-            case 13:
-                dycVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 14:
-                dycVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            default:
-                dycVar.a(null, "NO_WALLET_ENGINE");
-                return;
-        }
-    }
-
-    public be5(dyc dycVar, byte b) {
-        this.a = b;
-        this.b = dycVar;
+    public final void a(java.lang.Object r27, java.lang.Object r28, java.lang.Object r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.be5.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
     }
 }

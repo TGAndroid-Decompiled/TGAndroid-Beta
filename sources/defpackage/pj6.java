@@ -1,39 +1,27 @@
 package defpackage;
+public final class pj6 implements Runnable {
+    public final byte a;
+    public final qj6 b;
+    public final uj6 c;
 
-import java.util.ArrayList;
-public final class pj6 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+    public pj6(qj6 qj6Var, uj6 uj6Var, byte b) {
+        this.a = b;
+        this.b = qj6Var;
+        this.c = uj6Var;
+    }
 
-    public final void a() {
-        String str;
-        if (!this.i) {
-            return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        uj6 uj6Var = this.c;
+        qj6 qj6Var = this.b;
+        switch (b) {
+            case 0:
+                qj6Var.l(uj6Var, false);
+                return;
+            default:
+                qj6Var.l(uj6Var, false);
+                return;
         }
-        String a = wb4.a(this.f);
-        StringBuilder sb = this.h;
-        if (sb != null) {
-            str = wb4.a(sb.toString());
-        } else {
-            str = null;
-        }
-        String str2 = this.e;
-        ?? lw6Var = new lw6();
-        lw6Var.g = str2;
-        lw6Var.h = a;
-        lw6Var.i = str;
-        this.c.add(lw6Var);
-        this.d = null;
-        this.i = false;
-        this.e = null;
-        this.f = null;
-        this.h = null;
     }
 }

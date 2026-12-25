@@ -1,15 +1,15 @@
 package defpackage;
-public final class fj9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public int i;
-    public w6c j;
-    public float k;
-    public float l;
+public abstract class fj9 {
+    public static final s3 a;
+
+    static {
+        jg4 jg4Var;
+        Integer num = s76.a;
+        if (num != null && num.intValue() < 34) {
+            jg4Var = new jg4();
+        } else {
+            jg4Var = new Object();
+        }
+        a = jg4Var;
+    }
 }

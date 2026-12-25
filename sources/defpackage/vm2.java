@@ -1,95 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class vm2 implements h5d {
-    public final byte a;
-    public int b;
-    public final View c;
+import android.content.Context;
+public abstract class vm2 extends y3d {
+    public um2 A0;
 
-    public vm2(View view, byte b) {
-        this.a = b;
-        this.c = view;
+    public vm2(Context context) {
+        super(context);
+        b(new tm2((q99) this, (byte) 0));
     }
 
-    @Override
-    public final void a(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                i99 i99Var = (i99) this.c;
-                ProfileActivity profileActivity = i99Var.n;
-                int k = profileActivity.r0.H0.k(i);
-                if (this.b != k) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                i99Var.a(z);
-                this.b = k;
-                if (profileActivity.u0 != null) {
-                    if (profileActivity.W0.y()) {
-                        cn.h3(new h99(i99Var, (byte) 0), 500L);
-                        return;
-                    } else {
-                        i99Var.c();
-                        return;
-                    }
-                }
-                return;
+    public void setAdapter(um2 um2Var) {
+        this.A0 = um2Var;
+        super.setAdapter((na8) um2Var);
+        if (um2Var != null) {
+            x(um2Var.j(), false);
         }
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        ka5 ka5Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((pa9) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    return;
-                }
-                return;
-            default:
-                ka5Var = ((e) ((i99) view).n).glassEngine;
-                ka5Var.g();
-                return;
+    @Deprecated
+    public void setAdapter(na8 na8Var) {
+        if (na8Var instanceof um2) {
+            setAdapter((um2) na8Var);
+        } else {
+            qe8.d();
         }
-    }
-
-    @Override
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void d() {
-        pa9 pa9Var = (pa9) this.c;
-        if (pa9Var.A0 != null) {
-            int currentItem = pa9Var.getCurrentItem();
-            int k = pa9Var.A0.k(currentItem) + pa9Var.A0.j();
-            if (currentItem != k) {
-                pa9Var.x(k, false);
-            }
-        }
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
     }
 }

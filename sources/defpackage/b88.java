@@ -1,35 +1,34 @@
 package defpackage;
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-public final class b88 implements OnBackAnimationCallback {
-    public final c15 a;
-    public final c15 b;
-    public final a15 c;
-    public final a15 d;
+import android.content.Context;
+public final class b88 implements cxc {
+    public final byte a;
+    public final Context b;
+    public final int c;
+    public final z6c d;
+    public final a88 e;
 
-    public b88(c15 c15Var, c15 c15Var2, a15 a15Var, a15 a15Var2) {
-        this.a = c15Var;
-        this.b = c15Var2;
-        this.c = a15Var;
-        this.d = a15Var2;
+    public b88(Context context, int i, z6c z6cVar, a88 a88Var, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = i;
+        this.d = z6cVar;
+        this.e = a88Var;
     }
 
-    public final void onBackCancelled() {
-        this.d.invoke();
-    }
-
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new bg0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new bg0(backEvent));
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        a88 a88Var = this.e;
+        switch (b) {
+            case 0:
+                b61 j = a88Var.j();
+                b98.v(this.b, this.c, this.d, j, (String) obj, null);
+                return;
+            default:
+                b61 j2 = a88Var.j();
+                b98.v(this.b, this.c, this.d, j2, (String) obj, null);
+                return;
+        }
     }
 }

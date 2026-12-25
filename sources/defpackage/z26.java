@@ -1,11 +1,11 @@
 package defpackage;
 public final class z26 {
-    public final sv2 a;
-    public qi3 b;
-    public n61 c;
-    public boolean d;
+    public static final h5g c = new h5g((byte) 21);
+    public final String a;
+    public final String b;
 
-    public z26(sv2 sv2Var) {
-        this.a = sv2Var;
+    public z26(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

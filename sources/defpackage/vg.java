@@ -23,11 +23,11 @@ public final class vg implements we {
             case 0:
                 try {
                     Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", j03.r(eVar.getCurrentAccount()).s(1));
+                    intent.putExtra("sms_body", h03.r(eVar.getCurrentAccount()).s(1));
                     eVar.getParentActivity().startActivityForResult(intent, 500);
                     return;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             default:
@@ -35,7 +35,7 @@ public final class vg implements we {
                     eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
                     return;
                 } catch (Exception e2) {
-                    tk4.g(e2, true);
+                    rk4.g(e2, true);
                     return;
                 }
         }

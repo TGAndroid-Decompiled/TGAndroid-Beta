@@ -1,33 +1,52 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class b6c extends h14 {
-    public final d6c l2;
+import android.graphics.Canvas;
+import android.widget.TextView;
+public abstract class b6c extends TextView {
+    public boolean a;
+    public final io b;
+    public final rm2 c;
 
-    public b6c(d6c d6cVar, Context context) {
+    public b6c(Context context) {
         super(context);
-        this.l2 = d6cVar;
+        this.a = false;
+        this.b = new io(320L, this, k93.h);
+        this.c = new rm2(-1);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        ib4 ib4Var = this.l2.M;
-        if (ib4Var != null && ib4Var.getVisibility() == 0) {
-            return super.dispatchTouchEvent(motionEvent);
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(this.a);
+        if (e < 1.0f) {
+            if (e <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
+            }
+            canvas2.translate(0.0f, cn.M(6.0f) * e);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        return false;
+        if (e > 0.0f) {
+            int height = getHeight() / 2;
+            int width = (getWidth() / 2) - ((int) ((1.0f - e) * cn.M(6.0f)));
+            rm2 rm2Var = this.c;
+            rm2Var.setAlpha((int) (e * 255.0f));
+            rm2Var.setBounds(width - (rm2Var.getIntrinsicWidth() / 2), height - (rm2Var.getIntrinsicWidth() / 2), (rm2Var.getIntrinsicWidth() / 2) + width, (rm2Var.getIntrinsicHeight() / 2) + height);
+            rm2Var.draw(canvas2);
+            invalidate();
+        }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.l2.m();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.l2.m();
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

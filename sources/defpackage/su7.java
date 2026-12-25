@@ -1,24 +1,54 @@
 package defpackage;
+public final class su7 implements at7 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class su7 extends c4 {
-    public static final Parcelable.Creator<su7> CREATOR = new vtd((byte) 5);
-    public final int a;
-    public final boolean b;
-
-    public su7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public su7(long j, long j2, long j3, long j4, long j5) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = j4;
+        this.e = j5;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        umf.s(parcel, r);
+    public final gx4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && su7.class == obj.getClass()) {
+            su7 su7Var = (su7) obj;
+            if (this.a == su7Var.a && this.b == su7Var.b && this.c == su7Var.c && this.d == su7Var.d && this.e == su7Var.e) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = bgf.b(this.b);
+        int b2 = bgf.b(this.c);
+        int b3 = bgf.b(this.d);
+        return bgf.b(this.e) + ((b3 + ((b2 + ((b + ((bgf.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    }
+
+    @Override
+    public final void b(j67 j67Var) {
     }
 }

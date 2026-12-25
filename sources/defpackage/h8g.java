@@ -1,36 +1,50 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class h8g extends c4 {
-    public static final Parcelable.Creator<h8g> CREATOR = new j8g((byte) 0);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class h8g extends AbstractList implements RandomAccess, v6g {
+    public final t6g a;
 
-    public h8g(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
+    public h8g(t6g t6gVar) {
+        this.a = t6gVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        umf.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        umf.s(parcel, r);
+    public final Object b(int i) {
+        return this.a.b.get(i);
+    }
+
+    @Override
+    public final Object get(int i) {
+        return this.a.get(i);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new n3e(this);
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new mqe(this, i);
+    }
+
+    @Override
+    public final int size() {
+        return this.a.b.size();
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final v6g zzd() {
+        return this;
     }
 }

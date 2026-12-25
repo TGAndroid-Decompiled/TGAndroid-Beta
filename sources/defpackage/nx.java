@@ -21,7 +21,7 @@ public final class nx extends View {
             return;
         }
         int b = oxVar.c.b();
-        int M2 = cn.M(4.0f) + dg9.y(6.0f, b - 1, cn.M(7.0f) * b);
+        int M2 = cn.M(4.0f) + hd9.x(6.0f, b - 1, cn.M(7.0f) * b);
         float f = oxVar.x + oxVar.w;
         if (M2 < getMeasuredWidth()) {
             M = (getMeasuredWidth() - M2) / 2.0f;

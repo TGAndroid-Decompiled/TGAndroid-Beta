@@ -1,13 +1,13 @@
 package defpackage;
-public final class f2 extends y13 {
-    public gaa a;
+public final class f2 extends w13 {
+    public g9a a;
     public Object b;
-    public final r39 c;
+    public final r29 c;
     public int d;
 
-    public f2(r39 r39Var, x13 x13Var) {
-        super(x13Var);
-        this.c = r39Var;
+    public f2(r29 r29Var, v13 v13Var) {
+        super(v13Var);
+        this.c = r29Var;
     }
 
     @Override

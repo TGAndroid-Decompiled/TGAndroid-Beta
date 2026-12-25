@@ -1,58 +1,60 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class y95 implements cb5, la5 {
-    public final int a;
-    public final z95 b;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public abstract class y95 extends Drawable {
+    public final Rect a = new Rect();
+    public za5 b = ia5.f();
+    public int c = 255;
+    public float d;
+    public float e;
 
-    public y95(z95 z95Var, int i) {
-        this.b = z95Var;
-        this.a = i;
+    public abstract void a();
+
+    public void b(Rect rect) {
+        rect.set(getBounds());
     }
 
+    public int c() {
+        return 0;
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public abstract boolean e();
+
+    public abstract void f(int i);
+
+    public abstract void g(za5 za5Var);
+
     @Override
-    public final int a() {
-        boolean e = rl4.e(this.a);
-        z95 z95Var = this.b;
-        if (e) {
-            return z95Var.s;
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    public final void i(float f, float f2) {
+        if (this.d == f && this.e == f2) {
+            return;
         }
-        return z95Var.q;
+        this.d = f;
+        this.e = f2;
+        h();
     }
 
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
-    }
+    public abstract boolean j();
 
     @Override
-    public final int e() {
-        boolean e = rl4.e(this.a);
-        z95 z95Var = this.b;
-        if (e) {
-            return z95Var.n;
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            f(i);
         }
-        return z95Var.m;
     }
 
-    @Override
-    public final int g() {
-        boolean e = rl4.e(this.a);
-        z95 z95Var = this.b;
-        if (e) {
-            return z95Var.r;
-        }
-        return z95Var.p;
-    }
+    public abstract void updateColors();
 
-    @Override
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(f, f2, f3, f4, this.a, canvas);
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
+    public void h() {
     }
 }

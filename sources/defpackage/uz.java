@@ -11,19 +11,19 @@ import android.os.Trace;
 import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-public final class uz implements k07 {
+public final class uz implements vz6 {
     public final MediaCodec a;
     public final xz b;
-    public final m07 c;
-    public final sv6 d;
+    public final xz6 c;
+    public final pv6 d;
     public boolean e;
     public byte f = 0;
 
-    public uz(MediaCodec mediaCodec, HandlerThread handlerThread, m07 m07Var, sv6 sv6Var) {
+    public uz(MediaCodec mediaCodec, HandlerThread handlerThread, xz6 xz6Var, pv6 pv6Var) {
         this.a = mediaCodec;
         this.b = new xz(handlerThread);
-        this.c = m07Var;
-        this.d = sv6Var;
+        this.c = xz6Var;
+        this.d = pv6Var;
     }
 
     public static String a(int i, String str) {
@@ -42,7 +42,7 @@ public final class uz implements k07 {
 
     public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
         boolean z;
-        sv6 sv6Var;
+        pv6 pv6Var;
         xz xzVar = this.b;
         HandlerThread handlerThread = xzVar.b;
         if (xzVar.c == null) {
@@ -50,7 +50,7 @@ public final class uz implements k07 {
         } else {
             z = false;
         }
-        alf.q(z);
+        tjf.q(z);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -63,15 +63,15 @@ public final class uz implements k07 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (sv6Var = this.d) != null) {
-            sv6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (pv6Var = this.d) != null) {
+            pv6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
 
     @Override
-    public final void c(int i, i93 i93Var, long j, int i2) {
-        this.c.c(i, i93Var, j, i2);
+    public final void c(int i, g93 g93Var, long j, int i2) {
+        this.c.c(i, g93Var, j, i2);
     }
 
     @Override
@@ -92,7 +92,7 @@ public final class uz implements k07 {
         synchronized (xzVar.a) {
             xzVar.l++;
             Handler handler = xzVar.c;
-            String str = ayc.a;
+            String str = swc.a;
             handler.post(new b1(xzVar, (byte) 29));
         }
         this.a.start();
@@ -127,10 +127,10 @@ public final class uz implements k07 {
     }
 
     @Override
-    public final boolean h(oo4 oo4Var) {
+    public final boolean h(mo4 mo4Var) {
         xz xzVar = this.b;
         synchronized (xzVar.a) {
-            xzVar.o = oo4Var;
+            xzVar.o = mo4Var;
         }
         return true;
     }
@@ -143,7 +143,7 @@ public final class uz implements k07 {
     @Override
     public final int j() {
         boolean z;
-        this.c.i1();
+        this.c.h1();
         xz xzVar = this.b;
         synchronized (xzVar.a) {
             xzVar.b();
@@ -178,7 +178,7 @@ public final class uz implements k07 {
     @Override
     public final int k(MediaCodec.BufferInfo bufferInfo) {
         boolean z;
-        this.c.i1();
+        this.c.h1();
         xz xzVar = this.b;
         synchronized (xzVar.a) {
             xzVar.b();
@@ -217,12 +217,12 @@ public final class uz implements k07 {
     }
 
     @Override
-    public final void l(bcc bccVar) {
+    public final void l(tac tacVar) {
         xz xzVar = this.b;
         synchronized (xzVar.a) {
             xzVar.b();
-            this.c.i1();
-            bccVar.run();
+            this.c.h1();
+            tacVar.run();
         }
     }
 
@@ -242,8 +242,8 @@ public final class uz implements k07 {
     }
 
     @Override
-    public final void p(b17 b17Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new rz(this, b17Var, (byte) 0), handler);
+    public final void p(m07 m07Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new rz(this, m07Var, (byte) 0), handler);
     }
 
     @Override

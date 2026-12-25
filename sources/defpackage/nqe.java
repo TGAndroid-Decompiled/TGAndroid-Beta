@@ -1,17 +1,10 @@
 package defpackage;
-public final class nqe implements y68 {
+public final class nqe implements k68 {
     public static final nqe a = new Object();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
-    }
+    public static final hj4 b = new hj4("identifiedLanguage", y50.o(bxb.p(uzd.class, new nyd(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ((l68) obj2).a(b, ((mef) obj).a);
     }
 }

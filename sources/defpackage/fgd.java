@@ -2,59 +2,68 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-public final class fgd extends View {
-    public final mgd a;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class fgd extends EditTextBoldCursor {
+    public final io Q1;
+    public final io R1;
+    public float S1;
+    public float T1;
+    public final jgd U1;
 
-    public fgd(mgd mgdVar, Context context) {
+    public fgd(jgd jgdVar, Context context) {
         super(context);
-        this.a = mgdVar;
+        this.U1 = jgdVar;
+        this.Q1 = new io(180L, this, k93.h);
+        this.R1 = new io(320L, this, jgd.W);
+        this.S1 = 1.0f;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float pow;
-        float f;
-        Canvas canvas2;
-        float f2;
-        float f3;
-        mgd mgdVar = this.a;
-        if (mgdVar.c1 > 0.0f) {
-            boolean z = mgdVar.b1;
-            float f4 = mgdVar.Y0;
-            if (z) {
-                pow = xyb.B(f4, 2.0f, 3.0f, f4 * f4);
-            } else {
-                pow = 1.0f - ((float) Math.pow(1.0f - f4, 4.0d));
-            }
-            boolean z2 = mgdVar.b1;
-            if (!z2 && pow < 1.0f) {
-                f = mgdVar.c1 * 1.2f * pow;
-            } else {
-                f = -1.0f;
-            }
-            float f5 = f;
-            lgd lgdVar = mgdVar.W0;
-            if (lgdVar != null && pow < 1.0f) {
-                if (z2) {
-                    f3 = 1.0f - pow;
-                } else {
-                    f3 = 1.0f;
-                }
-                canvas2 = canvas;
-                mgdVar.t(canvas2, lgdVar, f3, f5, true);
-            } else {
-                canvas2 = canvas;
-            }
-            lgd lgdVar2 = mgdVar.X0;
-            if (lgdVar2 != null) {
-                if (mgdVar.b1) {
-                    f2 = pow;
-                } else {
-                    f2 = 1.0f;
-                }
-                mgdVar.t(canvas2, lgdVar2, f2, f5, false);
-            }
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(cn.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.S1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.S1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.T1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.T1) + f2);
         }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fgd.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.U1.b();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        if (motionEvent.getActionMasked() == 0) {
+            this.U1.b();
+            if (length() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.R1.a(z);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,50 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import java.lang.ref.WeakReference;
-public final class d6d {
-    public final WeakReference a;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
+public final class d6d extends LinearLayout {
+    public final h6d a;
 
-    public d6d(View view) {
-        this.a = new WeakReference(view);
+    public d6d(h6d h6dVar, Activity activity) {
+        super(activity);
+        this.a = h6dVar;
     }
 
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(g6d g6dVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (g6dVar != null) {
-                view.animate().setListener(new fh8((Object) g6dVar, view, (byte) 23));
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.I.getText();
+        if (sharedState != null && !TextUtils.isEmpty(text)) {
+            StringBuilder sb = new StringBuilder(text);
+            sb.append(", ");
+            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
+                sb.append(uo6.M0(2131742742, null));
             } else {
-                view.animate().setListener(null);
+                sb.append(uo6.M0(2131742745, null));
             }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
+            long callDuration = sharedState.getCallDuration();
+            if (callDuration > 0) {
+                sb.append(", ");
+                sb.append(uo6.z((int) (callDuration / 1000)));
+            }
+            accessibilityNodeInfo.setText(sb);
         }
     }
 }

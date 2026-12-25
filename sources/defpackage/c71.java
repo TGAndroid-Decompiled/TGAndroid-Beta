@@ -1,46 +1,81 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class c71 extends FrameLayout {
-    public int a;
-    public final Rect b;
-    public final io c;
-    public final g71 d;
+import android.text.Editable;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
+public final class c71 extends t04 {
+    public final byte I;
+    public final e J;
 
-    public c71(g71 g71Var, Context context) {
-        super(context);
-        this.d = g71Var;
-        this.a = -1;
-        this.b = new Rect();
-        this.c = new io(220L, this, m93.h);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float width = getWidth() / 2.0f;
-        g71 g71Var = this.d;
-        float f = this.c.f(false, g71Var.n.getWidth()) / 2.0f;
-        float y = g71Var.n.getY();
-        float scaleY = 1.0f - g71Var.n.getScaleY();
-        Rect rect = this.b;
-        rect.set((int) (width - (g71Var.n.getScaleX() * f)), (int) ((scaleY * g71Var.n.getHeight()) + y), (int) ((g71Var.n.getScaleX() * f) + width), (int) (g71Var.n.getY() + g71Var.n.getHeight()));
-        g71Var.r.setBounds(rect);
-        g71Var.r.draw(canvas);
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        g71 g71Var = this.d;
-        g71Var.n.measure(i, i2);
-        invalidate();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, cn.M(36.0f) + g71Var.n.getMeasuredHeight()), 1073741824));
-        if (this.a < 0) {
-            this.a = getMeasuredHeight();
+    public c71(e71 e71Var, Context context, String str, int i, z6c z6cVar, byte b) {
+        super(context, str, false, false, i, z6cVar);
+        this.I = b;
+        switch (b) {
+            case 1:
+                this.J = e71Var;
+                super(context, str, true, false, i, z6cVar);
+                return;
+            default:
+                this.J = e71Var;
+                return;
         }
+    }
+
+    @Override
+    public final void a(boolean z) {
+        za zaVar;
+        za zaVar2;
+        byte b = this.I;
+        e eVar = this.J;
+        switch (b) {
+            case 0:
+                if (z && (zaVar = ((e71) eVar).a) != null) {
+                    zaVar.E0(2);
+                    return;
+                }
+                return;
+            case 1:
+                if (z && (zaVar2 = ((e71) eVar).a) != null) {
+                    zaVar2.E0(3);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void b(Editable editable) {
+        c71 c71Var;
+        byte b = this.I;
+        e eVar = this.J;
+        switch (b) {
+            case 0:
+                e71 e71Var = (e71) eVar;
+                e71Var.n.c(e71Var.s.getText().toString(), e71Var.w.getText().toString());
+                e71Var.n0(true);
+                return;
+            case 1:
+                e71 e71Var2 = (e71) eVar;
+                e71Var2.n.c(e71Var2.s.getText().toString(), e71Var2.w.getText().toString());
+                e71Var2.n0(true);
+                return;
+            default:
+                lh1 lh1Var = (lh1) eVar;
+                y3b y3bVar = lh1Var.c;
+                if (y3bVar != null && (c71Var = lh1Var.a) != null) {
+                    y3bVar.a(!TextUtils.isEmpty(c71Var.getText()), true);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public c71(lh1 lh1Var, Context context, String str, z6c z6cVar) {
+        super(context, str, false, false, -1, z6cVar);
+        this.I = (byte) 2;
+        this.J = lh1Var;
     }
 }

@@ -1,350 +1,281 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.MotionEvent;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PhotoViewer;
-public final class yt8 extends j6b {
-    public final Paint e0;
-    public boolean f0;
-    public boolean g0;
-    public ArrayList h0;
-    public final PhotoViewer i0;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class yt8 implements kf7 {
+    public int H;
+    public int J;
+    public int K;
+    public Runnable L;
+    public Runnable M;
+    public fj2 N;
+    public final Activity a;
+    public final View b;
+    public final ol1 c;
+    public final e4b d;
+    public final jo0 e;
+    public final gb5 f;
+    public final zn0 h;
+    public final it1 n;
+    public final z6c r;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout s;
+    public boolean w;
+    public boolean y;
+    public boolean x = true;
+    public int I = -1;
 
-    public yt8(PhotoViewer photoViewer, Activity activity, Activity activity2) {
-        super(activity, activity2);
-        this.i0 = photoViewer;
-        Paint paint = new Paint();
-        this.e0 = paint;
-        setWillNotDraw(false);
-        paint.setColor(855638016);
-        setLayerType(2, null);
+    public yt8(Activity activity, View view, ol1 ol1Var, e4b e4bVar, jo0 jo0Var, gb5 gb5Var, zn0 zn0Var, it1 it1Var, z6c z6cVar) {
+        this.a = activity;
+        this.b = view;
+        this.c = ol1Var;
+        this.d = e4bVar;
+        this.e = jo0Var;
+        this.f = gb5Var;
+        this.h = zn0Var;
+        this.n = it1Var;
+        this.r = z6cVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232596, 1, z6cVar, activity);
     }
 
     @Override
-    public final void K() {
-        float f;
-        super.K();
-        PhotoViewer photoViewer = this.i0;
-        if (photoViewer.v1) {
-            is8 is8Var = photoViewer.a1[0];
-            if (getKeyboardHeight() <= cn.M(20.0f)) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            is8Var.e(2, f, true);
-        }
-    }
-
-    public final void R() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            ArrayList arrayList = this.h0;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                this.h0 = arrayList;
-            }
-            arrayList.clear();
-            PhotoViewer photoViewer = this.i0;
-            if (photoViewer.w4 == 1 || photoViewer.q6 == 1) {
-                int measuredHeight = getMeasuredHeight();
-                int measuredWidth = getMeasuredWidth();
-                this.h0.add(new Rect(0, j19.E(200.0f, measuredHeight, 2), cn.M(100.0f), (cn.M(200.0f) + measuredHeight) / 2));
-                this.h0.add(new Rect(measuredWidth - cn.M(100.0f), j19.E(200.0f, measuredHeight, 2), measuredWidth, (cn.M(200.0f) + measuredHeight) / 2));
-            }
-            setSystemGestureExclusionRects(this.h0);
-            invalidate();
-        }
+    public final boolean a() {
+        return true;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        PhotoViewer photoViewer = this.i0;
-        photoViewer.U.m(photoViewer.k0.getContext()).draw(canvas);
+    public final void b(e4b e4bVar, t7 t7Var) {
+        boolean z;
+        if (e4bVar != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.w = z;
+        this.c.D(z);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        PhotoViewer photoViewer = this.i0;
-        x6c m = photoViewer.U.m(getContext());
-        y6c y6cVar = m.r;
-        if (motionEvent.getAction() == 0) {
-            m.h = motionEvent.getX();
-            m.n = motionEvent.getY();
-            y6cVar.e = y6cVar.w();
-        } else if (y6cVar.e && Math.abs(motionEvent.getX() - m.h) < cn.e && Math.abs(motionEvent.getY() - m.n) < cn.e && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1)) {
-            motionEvent.getX();
-            motionEvent.getY();
-            if (!y6cVar.i && y6cVar.e) {
-                y6cVar.e(false);
-            }
-        }
-        if (photoViewer.U.w()) {
-            photoViewer.U.m(getContext()).onTouchEvent(motionEvent);
+    public final boolean c(t7 t7Var, RectF rectF) {
+        this.c.H(rectF);
+        if (this.x) {
+            rectF.bottom += cn.M(6.0f);
             return true;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        rectF.top -= cn.M(6.0f);
+        return true;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        PhotoViewer photoViewer = this.i0;
-        lt8 lt8Var = photoViewer.j0;
-        if (lt8Var != null && lt8Var.y) {
-            int measuredHeight = ((int) ((photoViewer.c6 - 1.0f) * lt8Var.getWebView().getMeasuredHeight())) / 2;
-            t0d t0dVar = photoViewer.D1;
-            if (t0dVar != null && t0dVar.j) {
-                t0dVar.setBounds(photoViewer.j0.getLeft(), (photoViewer.j0.getWebView().getTop() - measuredHeight) + ((int) (photoViewer.a6 / photoViewer.c6)), photoViewer.j0.getRight(), photoViewer.j0.getWebView().getBottom() + measuredHeight + ((int) (photoViewer.a6 / photoViewer.c6)));
-                photoViewer.D1.draw(canvas);
-            }
-            lha lhaVar = photoViewer.E1;
-            if (lhaVar != null && lhaVar.a()) {
-                photoViewer.E1.setBounds(photoViewer.j0.getLeft(), (int) ((photoViewer.J.getAlpha() * cn.M(90.0f)) + cn.m), photoViewer.j0.getRight(), photoViewer.j0.getWebView().getBottom() + measuredHeight + ((int) (photoViewer.a6 / photoViewer.c6)));
-                photoViewer.E1.draw(canvas);
-            }
-        }
+    public final boolean d() {
+        return false;
+    }
+
+    public final void e(FrameLayout frameLayout, int i, Runnable runnable) {
+        frameLayout.setBackground(d7c.d0(d7c.q1(0.12f, d7c.u0(d7c.y8, this.r)), 2, -1));
+        frameLayout.setMinimumWidth(cn.M(220.0f));
+        frameLayout.setOnClickListener(new xt8(this, runnable, (byte) 0));
+        this.s.a(frameLayout, eff.o(-1, i));
+        this.J = cn.M(i) + this.J;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        PhotoViewer photoViewer = this.i0;
-        if (view != photoViewer.U.m(photoViewer.k0.getContext()) && view != photoViewer.u5 && view != photoViewer.B4 && view != photoViewer.C4 && view != photoViewer.b1) {
-            FrameLayout frameLayout = photoViewer.b8;
-            if (view == frameLayout && frameLayout.getTranslationY() > 0.0f && photoViewer.T0.getTranslationY() == 0.0f) {
-                canvas.save();
-                canvas.clipRect(photoViewer.b8.getX(), photoViewer.b8.getY(), photoViewer.b8.getX() + photoViewer.b8.getMeasuredWidth(), photoViewer.b8.getBottom());
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            try {
-                if (view != photoViewer.C2 && view != photoViewer.A4) {
-                    if (super.drawChild(canvas, view, j)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            } catch (Throwable unused) {
-                return true;
-            }
-        }
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final boolean g(t7 t7Var) {
         return false;
     }
 
     @Override
-    public final int getBottomPadding() {
-        return this.i0.T0.getHeight();
+    public final int getButtonsGlassBackgroundColor() {
+        return this.n.i();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setTag(2131296353, new k00(this, (byte) 17));
+    public final zn0 getButtonsGlassColorProvider() {
+        return this.n;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(2131296353, null);
+    public final int getMenuAnchorTint() {
+        return 0;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        p40 p40Var;
-        Canvas canvas2;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.i0;
-        photoViewer.a1(canvas);
-        if (cn.m != 0 && (p40Var = photoViewer.J) != null) {
-            Paint paint = this.e0;
-            paint.setAlpha((int) (p40Var.getAlpha() * 255.0f * 0.498f));
-            if (getPaddingRight() > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(getMeasuredWidth() - getPaddingRight(), 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-            } else {
-                canvas2 = canvas;
-            }
-            if (getPaddingLeft() > 0) {
-                canvas2.drawRect(0.0f, 0.0f, getPaddingLeft(), getMeasuredHeight(), paint);
-            }
-            if (getPaddingBottom() > 0) {
-                float alpha = (1.0f - photoViewer.J.getAlpha()) * cn.O(24.0f);
-                canvas2.drawRect(0.0f, (getMeasuredHeight() - getPaddingBottom()) + alpha, getMeasuredWidth(), getMeasuredHeight() + alpha, paint);
-            }
-        }
+    public final int getMenuDimAlpha() {
+        return 51;
     }
 
     @Override
-    public final void onLayout(boolean r22, int r23, int r24, int r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yt8.onLayout(boolean, int, int, int, int):void");
+    public final int getMenuExtraBelow() {
+        return this.H;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int p;
-        int n;
-        View view;
-        int i7;
-        yt8 yt8Var = this;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        if (yt8Var.getLayoutParams().height > 0) {
-            size2 = yt8Var.getLayoutParams().height;
-        }
-        int i8 = size2;
-        yt8Var.setMeasuredDimension(size, i8);
-        PhotoViewer photoViewer = yt8Var.i0;
-        boolean z = true;
-        if (!photoViewer.v1) {
-            yt8Var.f0 = true;
-            if (photoViewer.m2) {
-                Point point = cn.q;
-                if (point.x > point.y) {
-                    i7 = 5;
-                } else {
-                    i7 = 10;
-                }
-                photoViewer.U1.getCurrentView().setMaxLines(i7);
-                photoViewer.U1.getNextView().setMaxLines(i7);
-            } else {
-                photoViewer.U1.getCurrentView().setMaxLines(Integer.MAX_VALUE);
-                photoViewer.U1.getNextView().setMaxLines(Integer.MAX_VALUE);
-            }
-            yt8Var.f0 = false;
-        }
-        if (photoViewer.m0.getVisibility() != 8) {
-            i3 = cn.M(48.0f);
-        } else {
-            i3 = 0;
-        }
-        hq5 hq5Var = photoViewer.p1;
-        if (hq5Var != null && hq5Var.getVisibility() != 8) {
-            ((ViewGroup.MarginLayoutParams) photoViewer.p1.getLayoutParams()).bottomMargin = i3;
-            i4 = i;
-            yt8Var.measureChildWithMargins(photoViewer.p1, i4, 0, i2, 0);
-            int measuredHeight = photoViewer.p1.getMeasuredHeight();
-            yt8Var.f0 = true;
-            if (!cn.S1() && i8 < size) {
-                if (photoViewer.p1.getVisibility() != 4) {
-                    photoViewer.p1.setVisibility(4);
-                }
-            } else if (photoViewer.p1.getVisibility() != 0) {
-                photoViewer.p1.setVisibility(0);
-            }
-            yt8Var.f0 = false;
-            i5 = measuredHeight;
-        } else {
-            i4 = i;
-            i5 = 0;
-        }
-        iu8 iu8Var = photoViewer.l3;
-        if (iu8Var != null) {
-            iu8Var.e = size;
-            iu8Var.f = i8;
-        }
-        int paddingLeft = size - (yt8Var.getPaddingLeft() + yt8Var.getPaddingRight());
-        int paddingBottom = i8 - yt8Var.getPaddingBottom();
-        int childCount = yt8Var.getChildCount();
-        int i9 = 0;
-        while (i9 < childCount) {
-            View childAt = yt8Var.getChildAt(i9);
-            if (childAt.getVisibility() != 8 && childAt != photoViewer.p1) {
-                bt8 bt8Var = photoViewer.C2;
-                if (childAt == bt8Var) {
-                    childAt.measure(i4, View.MeasureSpec.makeMeasureSpec(yt8Var.getMeasuredHeight(), 1073741824));
-                } else if (childAt == photoViewer.A4) {
-                    if (bt8Var != null && bt8Var.getVisibility() == 0) {
-                        if (photoViewer.H2) {
-                            view = photoViewer.G2;
-                        } else {
-                            view = photoViewer.F2;
-                        }
-                        p = view.getMeasuredWidth();
-                        n = view.getMeasuredHeight();
-                    } else {
-                        p = photoViewer.E4.p();
-                        n = photoViewer.E4.n();
-                    }
-                    if (p == 0 || n == 0) {
-                        p = paddingLeft;
-                        n = paddingBottom;
-                    }
-                    photoViewer.A4.measure(View.MeasureSpec.makeMeasureSpec(p, 1073741824), View.MeasureSpec.makeMeasureSpec(n, 1073741824));
-                } else if (!photoViewer.Y1.f.n(childAt) && !photoViewer.Z1.f.n(childAt)) {
-                    if (childAt == photoViewer.X1) {
-                        if (photoViewer.q2) {
-                            if (yt8Var.g0) {
-                                i6 = i3 + i5;
-                                int currentActionBarHeight = (paddingBottom - (a.getCurrentActionBarHeight() + cn.m)) - i6;
-                                ((ViewGroup.MarginLayoutParams) photoViewer.X1.getLayoutParams()).bottomMargin = i6;
-                                childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(currentActionBarHeight, 1073741824));
-                            }
-                            i6 = i3;
-                            int currentActionBarHeight2 = (paddingBottom - (a.getCurrentActionBarHeight() + cn.m)) - i6;
-                            ((ViewGroup.MarginLayoutParams) photoViewer.X1.getLayoutParams()).bottomMargin = i6;
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(currentActionBarHeight2, 1073741824));
-                        } else if (photoViewer.p1.c() && (cn.S1() || paddingBottom > paddingLeft)) {
-                            i6 = i3 + i5;
-                            yt8Var.g0 = z;
-                            int currentActionBarHeight22 = (paddingBottom - (a.getCurrentActionBarHeight() + cn.m)) - i6;
-                            ((ViewGroup.MarginLayoutParams) photoViewer.X1.getLayoutParams()).bottomMargin = i6;
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(currentActionBarHeight22, 1073741824));
-                        } else {
-                            yt8Var.g0 = false;
-                            i6 = i3;
-                            int currentActionBarHeight222 = (paddingBottom - (a.getCurrentActionBarHeight() + cn.m)) - i6;
-                            ((ViewGroup.MarginLayoutParams) photoViewer.X1.getLayoutParams()).bottomMargin = i6;
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(currentActionBarHeight222, 1073741824));
-                        }
-                    } else if (childAt != photoViewer.c2 && childAt != photoViewer.U0) {
-                        if (childAt == photoViewer.Z1.Q) {
-                            childAt.measure(i4, View.MeasureSpec.makeMeasureSpec(paddingBottom - (a.getCurrentActionBarHeight() + cn.m), 1073741824));
-                        } else {
-                            yt8Var.measureChildWithMargins(childAt, i4, 0, i2, 0);
-                        }
-                    } else {
-                        childAt.measure(i4, View.MeasureSpec.makeMeasureSpec(paddingBottom - (a.getCurrentActionBarHeight() + cn.m), 1073741824));
-                    }
-                } else if (photoViewer.s) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingBottom, 1073741824));
-                } else if (cn.E) {
-                    if (cn.S1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(320.0f), paddingBottom - cn.m), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingBottom - cn.m, 1073741824));
-                    }
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height + cn.n, 1073741824));
-                }
-            }
-            i9++;
-            z = true;
-            yt8Var = this;
-        }
+    public final zn0 getMenuGlassColorProvider() {
+        return this.h;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.f0) {
+    public final View getMenuHostView() {
+        return this.c.O();
+    }
+
+    @Override
+    public final int getMenuLiftedClipTop() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuLiftedView() {
+        return null;
+    }
+
+    @Override
+    public final int getMenuMaxHeight() {
+        return this.K;
+    }
+
+    @Override
+    public final z6c getMenuResourcesProvider() {
+        return this.r;
+    }
+
+    @Override
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuView() {
+        return this.b;
+    }
+
+    @Override
+    public final e4b getOpenMenuOverlay() {
+        if (this.w) {
+            return this.d;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final float j(RectF rectF) {
+        jz6.a(this, rectF);
+        return 0.0f;
+    }
+
+    @Override
+    public final boolean k() {
+        return this.x;
+    }
+
+    @Override
+    public final boolean l(t7 t7Var) {
+        return true;
+    }
+
+    @Override
+    public final ho0 m(e4b e4bVar) {
+        ho0 c = this.e.c(e4bVar, null, false);
+        c.q(this.h);
+        k09.s(c, cn.M(22.0f), 6.0f);
+        return c;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    public final void o() {
+        boolean z;
+        e4b e4bVar = this.d;
+        if (e4bVar.g(this)) {
             return;
         }
-        super.requestLayout();
+        RectF rectF = new RectF();
+        ol1 ol1Var = this.c;
+        ol1Var.H(rectF);
+        View O = ol1Var.O();
+        int[] iArr = new int[2];
+        O.getLocationInWindow(iArr);
+        Rect rect = new Rect();
+        O.getWindowVisibleDisplayFrame(rect);
+        float M = cn.M(24.0f) + this.J;
+        int i = this.K;
+        if (i > 0) {
+            M = Math.min(M, i);
+        }
+        int i2 = this.I;
+        int i3 = rect.bottom;
+        if (i2 > 0) {
+            i3 = Math.min(i3, i2);
+        }
+        float f = iArr[1];
+        float f2 = i3 - (rectF.bottom + f);
+        float f3 = (f + rectF.top) - rect.top;
+        int i4 = 0;
+        if (f2 < M && f2 <= f3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.x = z;
+        if (z && f3 < M) {
+            i4 = (int) bxb.z(M, f3, f2 - cn.M(8.0f), 0.0f);
+        }
+        this.H = i4;
+        this.L = null;
+        e4bVar.setOnClosed(new wt8(this, (byte) 1));
+        e4bVar.h(this, null, this.s);
+    }
+
+    @Override
+    public final void setMenuGlassFrostedProgress(float f) {
+        gb5 gb5Var = this.f;
+        if (gb5Var != null) {
+            gb5Var.l(f);
+        }
+        fj2 fj2Var = this.N;
+        if (fj2Var != null) {
+            ((x9d) fj2Var.b).setEditMenuProgress(f);
+        }
+        if (f > 0.9f) {
+            this.y = true;
+        }
+        if (this.y && f < 0.06f) {
+            e4b e4bVar = this.d;
+            if (!e4bVar.L && this.w) {
+                this.y = false;
+                e4bVar.post(new wt8(this, (byte) 0));
+            }
+        }
     }
 }

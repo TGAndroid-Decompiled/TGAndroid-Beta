@@ -1,87 +1,61 @@
 package defpackage;
-public final class w42 {
-    public int a = 1;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
 
-    public final boolean a() {
-        int i;
-        int i2;
-        int i3;
-        int i4 = this.a;
-        int i5 = 2;
-        if ((i4 & 7) != 0) {
-            int i6 = this.d;
-            int i7 = this.b;
-            if (i6 > i7) {
-                i3 = 1;
-            } else if (i6 == i7) {
-                i3 = 2;
-            } else {
-                i3 = 4;
-            }
-            if ((i3 & i4) == 0) {
-                return false;
-            }
-        }
-        if ((i4 & 112) != 0) {
-            int i8 = this.d;
-            int i9 = this.c;
-            if (i8 > i9) {
-                i2 = 1;
-            } else if (i8 == i9) {
-                i2 = 2;
-            } else {
-                i2 = 4;
-            }
-            if (((i2 << 4) & i4) == 0) {
-                return false;
-            }
-        }
-        if ((i4 & 1792) != 0) {
-            int i10 = this.e;
-            int i11 = this.b;
-            if (i10 > i11) {
-                i = 1;
-            } else if (i10 == i11) {
-                i = 2;
-            } else {
-                i = 4;
-            }
-            if (((i << 8) & i4) == 0) {
-                return false;
-            }
-        }
-        if ((i4 & 28672) != 0) {
-            int i12 = this.e;
-            int i13 = this.c;
-            if (i12 > i13) {
-                i5 = 1;
-            } else if (i12 != i13) {
-                i5 = 4;
-            }
-            if ((i4 & (i5 << 12)) == 0) {
-                return false;
-            }
-        }
-        return true;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class w42 extends View {
+    public final oa5 a;
+    public final v42 b;
+
+    public w42(Context context, y42 y42Var, v42 v42Var) {
+        super(context);
+        this.b = v42Var;
+        oa5 a = zi0.a(y42Var.e, y42Var.L4, y42Var.M4, this);
+        this.a = a;
+        a.setCallback(this);
+        a.setAlpha(0);
+        y42Var.j1.add(a);
+        setVisibility(4);
     }
 
-    public final void b(int i, int i2, int i3, int i4) {
-        int max = Math.max(1, i3);
-        int max2 = Math.max(0, i4);
-        int max3 = Math.max(i2, max2);
-        int max4 = Math.max(0, i - (max3 << 1));
-        int i5 = (max - 1) * max2;
-        int max5 = Math.max(0, (max4 - i5) / max);
-        int max6 = Math.max(0, (max4 - (max5 * max)) - i5);
-        int i6 = max6 / 2;
-        this.a = max;
-        this.b = max2;
-        this.c = max5;
-        this.d = max3 + i6;
-        this.e = ((max6 - i6) + max3) - max2;
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + cn.M(5.33f)));
+        oa5 oa5Var = this.a;
+        Rect bounds = oa5Var.getBounds();
+        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
+            oa5Var.setBounds(0, 0, getWidth(), min);
+        }
+        oa5Var.draw(canvas);
+    }
+
+    public void setFadeAlpha(float f) {
+        int i;
+        int i2 = (int) (f * 255.0f);
+        oa5 oa5Var = this.a;
+        if (oa5Var.c != i2) {
+            oa5Var.setAlpha(i2);
+        }
+        if (i2 > 0) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        setVisibility(i);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

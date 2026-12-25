@@ -1,21 +1,21 @@
 package defpackage;
 
 import java.util.List;
-public final class pb0 extends q43 {
+public final class pb0 extends o43 {
     public final qb0 a;
     public final List b;
     public final List c;
     public final Boolean d;
-    public final p43 e;
+    public final n43 e;
     public final List f;
     public final int g;
 
-    public pb0(qb0 qb0Var, List list, List list2, Boolean bool, p43 p43Var, List list3, int i) {
+    public pb0(qb0 qb0Var, List list, List list2, Boolean bool, n43 n43Var, List list3, int i) {
         this.a = qb0Var;
         this.b = list;
         this.c = list2;
         this.d = bool;
-        this.e = p43Var;
+        this.e = n43Var;
         this.f = list3;
         this.g = i;
     }
@@ -35,8 +35,8 @@ public final class pb0 extends q43 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof q43) {
-                pb0 pb0Var = (pb0) ((q43) obj);
+            if (obj instanceof o43) {
+                pb0 pb0Var = (pb0) ((o43) obj);
                 if (this.a.equals(pb0Var.a)) {
                     List list = pb0Var.b;
                     List list2 = this.b;
@@ -65,13 +65,13 @@ public final class pb0 extends q43 {
                     } else if (!bool2.equals(bool)) {
                         return false;
                     }
-                    p43 p43Var = pb0Var.e;
-                    p43 p43Var2 = this.e;
-                    if (p43Var2 == null) {
-                        if (p43Var != null) {
+                    n43 n43Var = pb0Var.e;
+                    n43 n43Var2 = this.e;
+                    if (n43Var2 == null) {
+                        if (n43Var != null) {
                             return false;
                         }
-                    } else if (!p43Var2.equals(p43Var)) {
+                    } else if (!n43Var2.equals(n43Var)) {
                         return false;
                     }
                     List list5 = pb0Var.f;
@@ -123,11 +123,11 @@ public final class pb0 extends q43 {
             hashCode3 = bool.hashCode();
         }
         int i4 = (i3 ^ hashCode3) * 1000003;
-        p43 p43Var = this.e;
-        if (p43Var == null) {
+        n43 n43Var = this.e;
+        if (n43Var == null) {
             hashCode4 = 0;
         } else {
-            hashCode4 = p43Var.hashCode();
+            hashCode4 = n43Var.hashCode();
         }
         int i5 = (i4 ^ hashCode4) * 1000003;
         List list3 = this.f;
@@ -151,6 +151,6 @@ public final class pb0 extends q43 {
         sb.append(", appProcessDetails=");
         sb.append(this.f);
         sb.append(", uiOrientation=");
-        return xyb.i(sb, this.g, "}");
+        return bxb.j(sb, this.g, "}");
     }
 }

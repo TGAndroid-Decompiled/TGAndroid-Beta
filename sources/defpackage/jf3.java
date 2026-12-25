@@ -1,109 +1,23 @@
 package defpackage;
-public final class jf3 implements hl6 {
-    public final byte a;
-
-    public jf3(pl plVar) {
-        this.a = (byte) 13;
-    }
+public final class jf3 implements fl6 {
+    public final byte a = 1;
+    public final a2d b;
 
     @Override
     public final void invoke(Object obj) {
-        ql qlVar = (ql) obj;
         switch (this.a) {
             case 0:
-                qlVar.getClass();
-                return;
-            case 1:
-                qlVar.getClass();
-                return;
-            case 2:
-                qlVar.getClass();
-                return;
-            case 3:
-                qlVar.getClass();
-                return;
-            case 4:
-                qlVar.getClass();
-                return;
-            case 5:
-                qlVar.getClass();
-                return;
-            case 6:
-                qlVar.getClass();
-                return;
-            case 7:
-                qlVar.getClass();
-                return;
-            case 8:
-                qlVar.getClass();
-                return;
-            case 9:
-                qlVar.getClass();
-                return;
-            case 10:
-                qlVar.getClass();
-                return;
-            case 11:
-                qlVar.getClass();
-                return;
-            case 12:
-                qlVar.getClass();
-                return;
-            case 13:
-                qlVar.getClass();
-                return;
-            case 14:
-                qlVar.getClass();
-                return;
-            case 15:
-                qlVar.getClass();
-                return;
-            case 16:
-                qlVar.getClass();
-                return;
-            case 17:
-                qlVar.getClass();
-                return;
-            case 18:
-                qlVar.getClass();
-                return;
-            case 19:
-                qlVar.getClass();
-                return;
-            case 20:
-                qlVar.getClass();
-                return;
-            case 21:
-                qlVar.getClass();
-                return;
-            case 22:
-                qlVar.getClass();
-                return;
-            case 23:
-                qlVar.getClass();
-                return;
-            case 24:
-                qlVar.getClass();
-                return;
-            case 25:
-                qlVar.getClass();
-                return;
-            case 26:
-                qlVar.getClass();
-                return;
-            case 27:
-                qlVar.getClass();
-                return;
-            case 28:
-                qlVar.getClass();
+                a2d a2dVar = this.b;
+                ((ql) obj).m(a2dVar);
+                int i = a2dVar.a;
                 return;
             default:
-                qlVar.getClass();
+                ((cw8) obj).b(this.b);
                 return;
         }
     }
 
-    public jf3(pl plVar, int i, byte b) {
-        this.a = b;
+    public jf3(a2d a2dVar) {
+        this.b = a2dVar;
     }
 }

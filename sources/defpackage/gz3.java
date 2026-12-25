@@ -3,26 +3,17 @@ package defpackage;
 import android.util.SparseArray;
 public final class gz3 {
     public final int a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final SparseArray j;
+    public final int b;
+    public final SparseArray c = new SparseArray();
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public final SparseArray g = new SparseArray();
+    public bz3 h;
+    public nm0 i;
 
-    public gz3(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, SparseArray sparseArray) {
+    public gz3(int i, int i2) {
         this.a = i;
-        this.b = z;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = sparseArray;
+        this.b = i2;
     }
 }

@@ -1,3 +1,7 @@
 package defpackage;
-public final class hof {
+public abstract class hof {
+    public abstract void a(boolean z);
+
+    public void b() {
+    }
 }

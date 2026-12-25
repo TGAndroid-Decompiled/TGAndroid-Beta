@@ -1,21 +1,49 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum g86 {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(q81.class, q81.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import sun.misc.Unsafe;
+public class g86 extends s86 {
+    public final boolean d;
 
-    g86(Class cls, Serializable serializable) {
-        this.a = cls;
+    public g86() {
+        super(true);
+        ml2 ml2Var;
+        ml2 ml2Var2;
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = ez.a;
+        long j = s86.a;
+        ll2 ll2Var = (ll2) unsafe.getObjectVolatile(this, j);
+        if (ll2Var instanceof ml2) {
+            ml2Var = (ml2) ll2Var;
+        } else {
+            ml2Var = null;
+        }
+        if (ml2Var != null) {
+            s86 j2 = ml2Var.j();
+            while (!j2.s()) {
+                ll2 ll2Var2 = (ll2) ez.a.getObjectVolatile(j2, j);
+                if (ll2Var2 instanceof ml2) {
+                    ml2Var2 = (ml2) ll2Var2;
+                } else {
+                    ml2Var2 = null;
+                }
+                if (ml2Var2 != null) {
+                    j2 = ml2Var2.j();
+                }
+            }
+            this.d = z;
+        }
+        z = false;
+        this.d = z;
+    }
+
+    @Override
+    public final boolean s() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
     }
 }

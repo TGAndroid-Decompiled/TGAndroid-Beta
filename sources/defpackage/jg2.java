@@ -1,189 +1,356 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.drawable.Drawable;
 import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.CheckBoxBase;
 public final class jg2 {
-    public final eg2 a;
-    public cf0 b;
-    public z4c c;
-    public int d;
-    public Drawable e;
+    public int A;
+    public boolean B;
+    public boolean C;
+    public long D;
+    public float E;
+    public boolean F;
+    public byte G = -1;
+    public float H;
+    public ff0 I;
+    public Paint J;
+    public Paint K;
+    private Path L;
+    public final dg2 a;
+    public boolean b;
+    public StaticLayout c;
+    public CharSequence d;
+    public int e;
+    public int f;
+    public int g;
+    public Drawable h;
+    public int i;
+    public x23 j;
+    public by8 k;
+    public xw8 l;
+    public nx8 m;
+    public nx8 n;
+    public int o;
+    public int p;
+    public int q;
+    public float r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public long y;
+    public String z;
 
-    public jg2(eg2 eg2Var) {
-        this.a = eg2Var;
+    public jg2(dg2 dg2Var) {
+        this.a = dg2Var;
     }
 
-    public final void a(Canvas canvas) {
-        Drawable drawable;
-        Drawable drawable2;
-        String str;
-        int i;
-        int M;
-        int i2;
-        StaticLayout staticLayout;
+    public static void g(int i, ArrayList arrayList, boolean z) {
+        if (z && i != 0 && !arrayList.isEmpty()) {
+            Collections.sort(arrayList, new wa((byte) 24));
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size && i > 0; i2++) {
+                bg2 bg2Var = (bg2) arrayList.get(i2);
+                int i3 = bg2Var.d;
+                if (i3 > 0) {
+                    bg2Var.d = i3 + 1;
+                    i--;
+                }
+            }
+        }
+    }
+
+    public final boolean a(android.view.MotionEvent r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.a(android.view.MotionEvent):boolean");
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        dg2 dg2Var = this.a;
+        qh7 qh7Var = dg2Var.W5;
+        if (qh7Var != null) {
+            TLRPC.MessageMedia q1 = qh7.q1(qh7Var);
+            if (q1 instanceof TLRPC.TL_messageMediaPoll) {
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) q1;
+                byte b = 0;
+                if (dg2Var.n7 != null) {
+                    int min = Math.min(tL_messageMediaPoll.poll.answers.size(), dg2Var.n7.length);
+                    z2 = false;
+                    for (int i = 0; i < min; i++) {
+                        CheckBoxBase checkBoxBase = dg2Var.n7[i];
+                        if (checkBoxBase != null && checkBoxBase.q) {
+                            z2 = true;
+                        }
+                    }
+                } else {
+                    z2 = false;
+                }
+                TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+                boolean z5 = dg2Var.c5;
+                if (!z5 && !dg2Var.d5 && this.w && pollResults != null && pollResults.total_voters != 0 && tL_messageMediaPoll.poll.creator) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                if (!z5 && !dg2Var.d5 && !this.x) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                TLRPC.Poll poll = tL_messageMediaPoll.poll;
+                boolean z6 = poll.public_voters;
+                CharSequence charSequence = null;
+                if (this.t) {
+                    charSequence = uo6.M0(2131746741, null);
+                    b = 84;
+                } else if (z3 && (!poll.multiple_choice || !z4 || !z2)) {
+                    if (!z6) {
+                        if (qh7Var.M0) {
+                            charSequence = cn.J2(uo6.M0(2131746675, null), false, -cn.M(2.6666667f), 0.0f, 1.0f, 2131232256);
+                            b = 82;
+                        } else {
+                            charSequence = cn.H2(uo6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
+                            b = 81;
+                        }
+                    } else {
+                        charSequence = uo6.a0(null, null, 2131746669, Integer.valueOf(pollResults.total_voters));
+                        b = 80;
+                    }
+                } else if (poll.multiple_choice && z4) {
+                    charSequence = uo6.M0(2131746720, null);
+                    b = 83;
+                } else if (!dg2Var.p6 && z6 && ((z5 && (!this.v || this.w)) || (dg2Var.d5 && pollResults.total_voters != 0))) {
+                    charSequence = uo6.a0(null, null, 2131746669, Integer.valueOf(pollResults.total_voters));
+                    b = 80;
+                }
+                if (b != 0) {
+                    if (this.k == null) {
+                        by8 by8Var = new by8(dg2Var, dg2Var.pc);
+                        this.k = by8Var;
+                        by8Var.setCallback(dg2Var);
+                        by8Var.a.setCallback(dg2Var);
+                        by8Var.d.setCallback(dg2Var);
+                    }
+                    dg2Var.C2 = charSequence;
+                    this.k.d.t(charSequence, z, true);
+                    dg2Var.x2 = true;
+                    dg2Var.B2 = b;
+                    dg2Var.y0();
+                }
+                dg2Var.X(z);
+            }
+        }
+    }
+
+    public final boolean c(android.view.MotionEvent r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.c(android.view.MotionEvent):boolean");
+    }
+
+    public final boolean d(MotionEvent motionEvent) {
+        nx8 nx8Var;
+        nx8 nx8Var2;
+        dg2 dg2Var = this.a;
+        qh7 qh7Var = dg2Var.W5;
+        if (qh7Var != null && qh7Var.D == 17 && !qh7Var.z4()) {
+            int action = motionEvent.getAction();
+            int x = (int) motionEvent.getX();
+            int S1 = (int) dg2Var.S1(motionEvent);
+            nx8 nx8Var3 = this.m;
+            if (nx8Var3 != null) {
+                if (nx8Var3.b0 && nx8Var3.a.f && nx8Var3.O.e(x - nx8Var3.P, S1 - nx8Var3.Q, action)) {
+                    if (action == 0) {
+                        dg2Var.getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    dg2Var.j1 = true;
+                    dg2Var.invalidate();
+                    return true;
+                }
+                nx8 nx8Var4 = this.m;
+                if ((nx8Var4.b0 || nx8Var4.a0) && nx8Var4.h(x, S1, action)) {
+                    dg2Var.j1 = true;
+                    dg2Var.invalidate();
+                    return true;
+                }
+            }
+            if (dg2Var.W5.L0 && (nx8Var2 = this.n) != null) {
+                if (nx8Var2.b0 && nx8Var2.a.f && nx8Var2.O.e(x - nx8Var2.P, S1 - nx8Var2.Q, action)) {
+                    if (action == 0) {
+                        dg2Var.getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    dg2Var.j1 = true;
+                    dg2Var.invalidate();
+                    return true;
+                }
+                nx8 nx8Var5 = this.n;
+                if ((nx8Var5.b0 || nx8Var5.a0) && nx8Var5.h(x, S1, action)) {
+                    dg2Var.j1 = true;
+                    dg2Var.invalidate();
+                    return true;
+                }
+            }
+            if (action == 0) {
+                this.G = (byte) -1;
+                nx8 nx8Var6 = this.m;
+                if (nx8Var6 != null && nx8Var6.W && nx8Var6.getBounds().contains(x, S1)) {
+                    this.G = (byte) -2;
+                    dg2Var.invalidate();
+                    return true;
+                } else if (dg2Var.W5.L0 && (nx8Var = this.n) != null && nx8Var.W && nx8Var.getBounds().contains(x, S1)) {
+                    this.G = (byte) -3;
+                    dg2Var.invalidate();
+                    return true;
+                }
+            } else if (action == 2) {
+                if (this.G != -1) {
+                    return true;
+                }
+            } else if (action == 1 && this.G != -1) {
+                dg2Var.playSoundEffect(0);
+                byte b = this.G;
+                if (b == -2) {
+                    nx8 nx8Var7 = this.m;
+                    ImageReceiver imageReceiver = nx8Var7.b;
+                    TLRPC.MessageMedia messageMedia = nx8Var7.X;
+                    wf2 wf2Var = dg2Var.rb;
+                    if (wf2Var != null) {
+                        wf2Var.o(dg2Var, null, messageMedia, -2);
+                    }
+                } else if (b == -3) {
+                    nx8 nx8Var8 = this.n;
+                    ImageReceiver imageReceiver2 = nx8Var8.b;
+                    TLRPC.MessageMedia messageMedia2 = nx8Var8.X;
+                    wf2 wf2Var2 = dg2Var.rb;
+                    if (wf2Var2 != null) {
+                        wf2Var2.o(dg2Var, null, messageMedia2, -3);
+                    }
+                }
+                this.G = (byte) -1;
+                dg2Var.invalidate();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void e(int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.e(int):void");
+    }
+
+    public final void f(android.graphics.Canvas r65) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.f(android.graphics.Canvas):void");
+    }
+
+    public final void h() {
+        ArrayList arrayList = this.a.W4;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((bg2) arrayList.get(i)).w.setState(StateSet.NOTHING);
+            }
+        }
+        xw8 xw8Var = this.l;
+        if (xw8Var != null) {
+            xw8Var.a.setState(StateSet.NOTHING);
+        }
+    }
+
+    public final void i(defpackage.qh7 r59, boolean r60) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.i(qh7, boolean):void");
+    }
+
+    public final void j(long j) {
+        ff0 ff0Var;
+        qh7 qh7Var;
         float f;
-        int i3;
-        int i4;
-        int i5;
-        eg2 eg2Var = this.a;
-        boolean V4 = eg2Var.W5.V4();
-        fi7 fi7Var = eg2Var.W5;
-        if (fi7Var.k.action instanceof TLRPC.TL_messageActionConferenceCall) {
-            if (fi7Var.a4()) {
-                drawable = l8c.I4;
-            } else {
-                drawable = l8c.J4;
+        dg2 dg2Var = this.a;
+        ArrayList arrayList = dg2Var.W4;
+        if (dg2Var.f5) {
+            int i = 360;
+            this.E = ((((float) (360 * j)) / 2000.0f) + this.E) - (((int) (f / 360.0f)) * 360);
+            float f2 = dg2Var.n5 + ((float) j);
+            dg2Var.n5 = f2;
+            if (f2 >= 500.0f) {
+                dg2Var.n5 = 500.0f;
+                f2 = 500.0f;
             }
-            if (this.e == null) {
-                Resources resources = eg2Var.getContext().getResources();
-                if (eg2Var.W5.V4()) {
-                    i5 = 2131231191;
-                } else {
-                    i5 = 2131231097;
+            if (dg2Var.m5) {
+                dg2Var.k5 = (cn.G.getInterpolation(f2 / 500.0f) * 266.0f) + 4.0f;
+            } else {
+                if (!dg2Var.l5) {
+                    i = 270;
                 }
-                this.e = resources.getDrawable(i5).mutate();
+                dg2Var.k5 = 4.0f - ((1.0f - cn.F.getInterpolation(f2 / 500.0f)) * i);
             }
-            if (eg2Var.W5.a4()) {
-                i4 = l8c.Gb;
-            } else {
-                i4 = l8c.od;
-            }
-            int u0 = l8c.u0(i4, eg2Var.pc);
-            if (this.d != u0) {
-                Drawable drawable3 = this.e;
-                this.d = u0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-            }
-            drawable2 = this.e;
-        } else if (fi7Var.a4()) {
-            drawable = l8c.I4;
-            if (eg2Var.W5.V4()) {
-                eg2Var.J2();
-                drawable2 = eg2Var.f2("drawableMsgOutCallVideo");
-            } else {
-                if (eg2Var.J2()) {
-                    str = "drawableMsgOutCallAudioSelected";
-                } else {
-                    str = "drawableMsgOutCallAudio";
+            if (dg2Var.n5 == 500.0f) {
+                boolean z = dg2Var.m5;
+                if (z) {
+                    this.E += 270.0f;
+                    dg2Var.k5 = -266.0f;
                 }
-                drawable2 = eg2Var.f2(str);
+                dg2Var.m5 = !z;
+                if (dg2Var.l5) {
+                    dg2Var.l5 = false;
+                }
+                dg2Var.n5 = 0.0f;
+            }
+            dg2Var.invalidate();
+        }
+        if (dg2Var.x5 && ((qh7Var = dg2Var.W5) == null || !qh7Var.L0)) {
+            float f3 = dg2Var.y5;
+            if (f3 < 1.0f) {
+                float f4 = (((float) j) / 180.0f) + f3;
+                dg2Var.y5 = f4;
+                if (f4 > 1.0f) {
+                    dg2Var.y5 = 1.0f;
+                }
+                dg2Var.invalidate();
             }
         } else {
-            TLRPC.PhoneCallDiscardReason phoneCallDiscardReason = eg2Var.W5.k.action.reason;
-            if (!(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonMissed) && !(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) {
-                drawable = l8c.K4;
-            } else {
-                drawable = l8c.J4;
-            }
-            if (eg2Var.J2()) {
-                drawable2 = l8c.B4[V4 ? 1 : 0];
-            } else {
-                drawable2 = l8c.A4[V4 ? 1 : 0];
+            float f5 = dg2Var.y5;
+            if (f5 > 0.0f) {
+                float f6 = f5 - (((float) j) / 180.0f);
+                dg2Var.y5 = f6;
+                if (f6 < 0.0f) {
+                    dg2Var.y5 = 0.0f;
+                }
+                dg2Var.invalidate();
             }
         }
-        Drawable drawable4 = drawable;
-        Drawable drawable5 = drawable2;
-        if (eg2Var.W5.a4()) {
-            l8c.I2.setColor(l8c.u0(l8c.Qc, eg2Var.pc));
-            TextPaint textPaint = l8c.M2;
-            if (eg2Var.J2()) {
-                i3 = l8c.Yb;
-            } else {
-                i3 = l8c.dc;
+        if (this.B) {
+            float f7 = dg2Var.X4 + ((float) j);
+            dg2Var.X4 = f7;
+            if (f7 >= 300.0f) {
+                dg2Var.X4 = 300.0f;
+                f7 = 300.0f;
             }
-            textPaint.setColor(l8c.u0(i3, eg2Var.pc));
-        } else {
-            l8c.I2.setColor(l8c.u0(l8c.Pc, eg2Var.pc));
-            TextPaint textPaint2 = l8c.M2;
-            if (eg2Var.J2()) {
-                i = l8c.Zd;
-            } else {
-                i = l8c.Yd;
+            float interpolation = cn.F.getInterpolation(f7 / 300.0f);
+            this.r = interpolation;
+            if (interpolation >= 1.0f) {
+                this.r = 1.0f;
+                this.B = false;
+                this.C = false;
+                dg2Var.f5 = false;
+                if (dg2Var.h5 && dg2Var.i5 && (ff0Var = this.I) != null) {
+                    ff0Var.d(null, false);
+                }
+                dg2Var.h5 = false;
+                int size = arrayList.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    ((bg2) arrayList.get(i2)).k = false;
+                }
             }
-            textPaint2.setColor(l8c.u0(i, eg2Var.pc));
+            dg2Var.invalidate();
         }
-        eg2Var.ba = true;
-        if (eg2Var.W5.a4()) {
-            M = cn.M(16.0f) + (eg2Var.l7 - eg2Var.j7);
-        } else if (eg2Var.n3()) {
-            M = cn.M(74.0f);
-        } else {
-            M = cn.M(25.0f);
-        }
-        eg2Var.Y3 = M;
-        if (xo6.a0) {
-            M = dg9.w(12.0f, drawable5.getIntrinsicWidth(), M);
-        }
-        int i6 = M;
-        if (eg2Var.r2 != null) {
-            canvas.save();
-            canvas.translate(i6, cn.M(12.0f) + eg2Var.tb);
-            eg2Var.r2.draw(canvas);
-            canvas.restore();
-        }
-        float f2 = -19.0f;
-        if (eg2Var.k3 != null) {
-            canvas.save();
-            if (xo6.a0) {
-                f = -19.0f;
-            } else {
-                f = 19.0f;
-            }
-            canvas.translate(cn.M(f) + i6, cn.M(37.0f) + eg2Var.tb);
-            eg2Var.k3.draw(canvas);
-            canvas.restore();
-        }
-        if (this.c != null && this.b != null) {
-            canvas.save();
-            if (!xo6.a0) {
-                f2 = 19.0f;
-            }
-            canvas.translate(cn.M(6.0f) + cn.M(f2) + i6 + eg2Var.l3, cn.M(36.0f) + eg2Var.tb);
-            this.b.g(canvas);
-            canvas.translate(this.b.A + cn.M(5.0f), cn.M(8.0f));
-            this.c.c(0.0f, 0.0f, 1.0f, l8c.M2.getColor(), canvas);
-            canvas.restore();
-        }
-        int i7 = 0;
-        if (xo6.a0 && (staticLayout = eg2Var.k3) != null) {
-            i2 = staticLayout.getWidth() - drawable4.getIntrinsicWidth();
-        } else {
-            i2 = 0;
-        }
-        di0.o((i6 + i2) - cn.M(1.0f), cn.M(37.0f) + eg2Var.tb, drawable4);
-        drawable4.draw(canvas);
-        Drawable drawable6 = eg2Var.M2[0];
-        if (drawable6 != null && eg2Var.O2[0] == 4) {
-            drawable6.draw(canvas);
-        }
-        boolean z = eg2Var.I;
-        boolean z2 = eg2Var.H;
-        if (!z) {
-            if (!z2) {
-                eg2Var.Z3 = cn.M(18.5f);
-            } else {
-                eg2Var.Z3 = cn.M(17.0f);
-            }
-        } else if (z2) {
-            eg2Var.Z3 = cn.M(18.0f);
-        } else {
-            eg2Var.Z3 = cn.M(19.0f);
-        }
-        int i8 = eg2Var.Y3;
-        if (!xo6.a0) {
-            i7 = eg2Var.j7 - cn.M(70.0f);
-        }
-        di0.o(cn.M(!V4 ? 1 : 0) + i8 + i7, eg2Var.Z3, drawable5);
-        drawable5.draw(canvas);
-    }
-
-    public final void b(defpackage.fi7 r31, boolean r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg2.b(fi7, boolean):void");
     }
 }

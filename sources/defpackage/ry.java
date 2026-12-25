@@ -11,7 +11,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class ry extends i6b implements b11 {
+public final class ry extends j5b implements a11 {
     public final Paint a0;
     public final Paint b0;
     public final Paint c0;
@@ -33,7 +33,7 @@ public final class ry extends i6b implements b11 {
         this.c0 = new Paint(1);
         this.d0 = new Paint(1);
         new Paint(1);
-        this.e0 = new io(this, 0L, 420L, m93.h);
+        this.e0 = new io(this, 0L, 420L, k93.h);
         this.g0 = new Path();
         this.h0 = new RectF();
         this.i0 = new RectF();
@@ -104,7 +104,7 @@ public final class ry extends i6b implements b11 {
             i = 0;
             z3 = z;
             f = 0.0f;
-            paint2.setShadowLayer(cn.M(18.0f), 0.0f, -cn.M(3.0f), l8c.q1(min * 0.26f, -16777216));
+            paint2.setShadowLayer(cn.M(18.0f), 0.0f, -cn.M(3.0f), d7c.q1(min * 0.26f, -16777216));
             canvas.drawRoundRect(rectF, M, M, paint2);
         } else {
             z3 = z;
@@ -138,7 +138,7 @@ public final class ry extends i6b implements b11 {
             canvas.save();
             float Y12 = cn.Y1(e, cn.M(20.0f) + y + 1, i);
             canvas.translate(0.0f, Y12);
-            oVar.l0.a(dg9.w(20.0f, y, 1) - Y12, e, canvas, true);
+            oVar.l0.a(hd9.v(20.0f, y, 1) - Y12, e, canvas, true);
             canvas.restore();
         }
         canvas.translate(0.0f, -max);
@@ -152,7 +152,7 @@ public final class ry extends i6b implements b11 {
             } else {
                 i2 = -16777216;
             }
-            int f4 = or2.f(e, l8c.q1(0.15f, i2), -16777216);
+            int f4 = mr2.f(e, d7c.q1(0.15f, i2), -16777216);
             Paint paint4 = this.d0;
             paint4.setColor(f4);
             paint4.setAlpha((int) (paint4.getAlpha() * f3));
@@ -225,9 +225,9 @@ public final class ry extends i6b implements b11 {
             }
         }
         if (f != 0.0f || f2 != 0.0f) {
-            m6c m6cVar = oVar.T0;
-            cn.r(m6cVar.f0);
-            m6cVar.z = false;
+            f5c f5cVar = oVar.T0;
+            cn.r(f5cVar.f0);
+            f5cVar.z = false;
         }
         this.k0 = true;
         return onNestedPreFling;
@@ -262,9 +262,9 @@ public final class ry extends i6b implements b11 {
         if (i == 0 && i2 == 0) {
             return;
         }
-        m6c m6cVar = oVar.T0;
-        cn.r(m6cVar.f0);
-        m6cVar.z = false;
+        f5c f5cVar = oVar.T0;
+        cn.r(f5cVar.f0);
+        f5cVar.z = false;
     }
 
     @Override
@@ -312,7 +312,7 @@ public final class ry extends i6b implements b11 {
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         float Y1 = cn.Y1(f, cn.M(16.0f), cn.M(18.0f));
         int i = 0;
-        int v0 = l8c.v0(null, l8c.X5, false);
+        int v0 = d7c.v0(null, d7c.X5, false);
         Paint paint2 = this.c0;
         paint2.setColor(v0);
         this.j0.rewind();

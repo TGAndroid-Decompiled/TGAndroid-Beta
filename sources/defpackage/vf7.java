@@ -1,21 +1,20 @@
 package defpackage;
 
-import android.view.ActionProvider;
-public final class vf7 implements ActionProvider.VisibilityListener {
-    public final ActionProvider a;
-    public lo4 b;
+import android.content.Context;
+public interface vf7 {
+    boolean b(cxb cxbVar);
 
-    public vf7(yf7 yf7Var, ActionProvider actionProvider) {
-        this.a = actionProvider;
-    }
+    boolean c();
 
-    @Override
-    public final void onActionProviderVisibilityChanged(boolean z) {
-        lo4 lo4Var = this.b;
-        if (lo4Var != null) {
-            qf7 qf7Var = ((uf7) lo4Var.b).n;
-            qf7Var.h = true;
-            qf7Var.p(true);
-        }
-    }
+    boolean e(ff7 ff7Var);
+
+    void f(bf7 bf7Var, boolean z);
+
+    void h(uf7 uf7Var);
+
+    boolean i(ff7 ff7Var);
+
+    void j();
+
+    void k(Context context, bf7 bf7Var);
 }

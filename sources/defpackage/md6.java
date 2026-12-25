@@ -1,50 +1,34 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class md6 implements Runnable {
-    public final byte a = 1;
-    public final LaunchActivity b;
-    public final byte[] c;
-    public final int d;
-    public final Integer e;
-    public final String f;
-    public final int h;
-    public final long n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
+public final class md6 implements cxc {
+    public final byte a;
+    public final ema b;
 
-    public md6(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, uv uvVar, e eVar) {
-        this.b = launchActivity;
-        this.r = bundle;
-        this.c = bArr;
-        this.d = i;
-        this.e = num;
-        this.f = str;
-        this.h = i2;
-        this.n = j;
-        this.s = uvVar;
-        this.w = eVar;
+    public md6(ema emaVar, byte b) {
+        this.a = b;
+        this.b = emaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.md6.run():void");
-    }
-
-    public md6(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
-        this.b = launchActivity;
-        this.r = tLObject;
-        this.e = num;
-        this.s = num2;
-        this.c = bArr;
-        this.n = j;
-        this.w = runnable;
-        this.f = str;
-        this.d = i;
-        this.h = i2;
+    public final void a(Object obj) {
+        byte b = this.a;
+        ema emaVar = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.I1;
+                if (emaVar != null && "paid".equals(str)) {
+                    emaVar.run();
+                    return;
+                }
+                return;
+            default:
+                if (emaVar != null && "paid".equals(str)) {
+                    emaVar.run();
+                    return;
+                }
+                return;
+        }
     }
 }

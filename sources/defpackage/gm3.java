@@ -1,42 +1,90 @@
 package defpackage;
 
-import android.app.Dialog;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
 import android.view.View;
-public final class gm3 extends vbf {
-    public final byte a = 1;
-    public final ey4 b;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class gm3 extends di0 {
+    public boolean H;
+    public int I;
+    public boolean J;
+    public int K;
+    public TLRPC.RecentMeUrl e;
+    public ImageReceiver f;
+    public le0 h;
+    public int n;
+    public StaticLayout r;
+    public int s;
+    public int w;
+    public int x;
+    public StaticLayout y;
 
-    public gm3(hm3 hm3Var, gm3 gm3Var) {
-        this.b = hm3Var;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.H();
     }
 
     @Override
-    public final View b(int i) {
-        byte b = this.a;
-        ey4 ey4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((hm3) ey4Var).z0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + ey4Var + " does not have a view");
-        }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.J();
     }
 
     @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((hm3) this.b).D0;
-            default:
-                return false;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.J) {
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), d7c.r0);
+        } else {
+            canvas2 = canvas;
         }
+        if (this.r != null) {
+            canvas2.save();
+            canvas2.translate(this.n, cn.M(13.0f));
+            this.r.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.y != null) {
+            canvas2.save();
+            canvas2.translate(this.x, this.w);
+            try {
+                this.y.draw(canvas2);
+            } catch (Exception e) {
+                rk4.g(e, true);
+            }
+            canvas2.restore();
+        }
+        if (this.H) {
+            di0.o(this.s, cn.M(16.5f), d7c.c1);
+            di0.o(this.s, cn.M(16.5f), d7c.g1);
+            d7c.c1.draw(canvas2);
+            d7c.g1.draw(canvas2);
+        }
+        this.f.g(canvas2);
     }
 
-    public gm3(ey4 ey4Var) {
-        this.b = ey4Var;
+    @Override
+    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gm3.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(72.0f));
+    }
+
+    public void setDialogSelected(boolean z) {
+        if (this.J != z) {
+            invalidate();
+        }
+        this.J = z;
+    }
+
+    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
+        this.e = recentMeUrl;
+        requestLayout();
     }
 }

@@ -1,31 +1,32 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoTrack;
-public final class x3d implements NativeLifecycleLock.NativePointerRunnable {
-    public final byte a;
-    public final VideoTrack b;
-    public final VideoSink c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class x3d extends w1 {
+    public static final Parcelable.Creator<x3d> CREATOR = new v1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public x3d(VideoTrack videoTrack, VideoSink videoSink, byte b) {
-        this.a = b;
-        this.b = videoTrack;
-        this.c = videoSink;
+    public x3d(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? x3d.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return bxb.j(sb, this.c, "}");
     }
 
     @Override
-    public final void run(long j) {
-        byte b = this.a;
-        VideoSink videoSink = this.c;
-        VideoTrack videoTrack = this.b;
-        switch (b) {
-            case 0:
-                VideoTrack.f(videoTrack, videoSink, j);
-                return;
-            default:
-                VideoTrack.g(videoTrack, videoSink, j);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

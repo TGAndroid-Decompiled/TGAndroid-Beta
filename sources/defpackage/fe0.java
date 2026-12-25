@@ -9,7 +9,7 @@ public final class fe0 extends View {
     public final io b;
     public boolean c;
     public boolean d;
-    public final jd5 e;
+    public final gd5 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -23,7 +23,7 @@ public final class fe0 extends View {
         this.x = ie0Var;
         io ioVar = new io(400L, cn.H);
         this.b = ioVar;
-        this.e = new jd5();
+        this.e = new gd5();
         ioVar.a = this;
     }
 

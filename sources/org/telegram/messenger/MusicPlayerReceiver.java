@@ -94,7 +94,7 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
         }
         switch (c) {
             case 0:
-                yxa.F((yxa.O0 + 1) % 3);
+                xwa.F((xwa.O0 + 1) % 3);
                 return;
             case 1:
                 MediaController.x().l(true, true, false, false);
@@ -113,7 +113,7 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
                 MediaController.x().T();
                 return;
             case 7:
-                if (yxa.J0) {
+                if (xwa.J0) {
                     MediaController.x().j0(0);
                     return;
                 } else {

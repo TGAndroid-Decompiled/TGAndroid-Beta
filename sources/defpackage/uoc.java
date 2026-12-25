@@ -1,40 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class uoc extends zo9 {
-    public Context c;
-    public View d;
-    public int e;
-
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
-    }
-
-    @Override
-    public final int b() {
-        return 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            return new vp9(new toc(this.c, (byte) 0));
-        }
-        return new vp9(this.d);
-    }
+import java.util.ArrayList;
+public final class uoc {
+    public qv0 a;
+    public String e;
+    public int g;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int f = 80;
+    public int h = -1;
 }

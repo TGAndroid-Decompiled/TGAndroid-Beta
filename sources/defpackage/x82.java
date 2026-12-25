@@ -1,153 +1,183 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
-public final class x82 extends uo9 {
-    public final byte i3;
-    public final ChatAttachAlertPhotoLayout j3;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class x82 extends f6f {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public x82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.i3 = b;
-        this.j3 = chatAttachAlertPhotoLayout;
+    public x82(Object[] objArr, Object[] objArr2) {
+        this.a = (byte) 0;
+        this.b = objArr;
+        this.c = objArr2;
     }
 
     @Override
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        switch (this.i3) {
-            case 1:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.j3;
-                if (!chatAttachAlertPhotoLayout.C0()) {
-                    super.Q0(canvas, rectF, j);
-                    return;
+    public final boolean a(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                Object obj3 = ((Object[]) obj)[i];
+                Object obj4 = ((Object[]) obj2)[i2];
+                if (obj3 != obj4 && (!(obj3 instanceof Integer) || !obj3.equals(obj4))) {
+                    return false;
                 }
-                int itemDecorationCount = getItemDecorationCount();
-                for (int i = 0; i < itemDecorationCount; i++) {
-                    fp9 b0 = b0(i);
-                    if (b0 instanceof jv5) {
-                        ((jv5) b0).e(canvas, rectF);
+                return true;
+            case 1:
+                if (((nq3) ((pq3) obj2).R.get(i)).a != ((nq3) ((ArrayList) obj).get(i2)).a) {
+                    return false;
+                }
+                return true;
+            case 2:
+            case 3:
+            case 4:
+                return true;
+            case 5:
+                return b(i, i2);
+            case 6:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        TLRPC.TL_contact tL_contact;
+        String str;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Object obj3 = ((Object[]) obj2)[i];
+                Object obj4 = ((Object[]) obj)[i2];
+                if ((obj3 instanceof s25) && (obj4 instanceof s25)) {
+                    return ((s25) obj3).d((s25) obj4);
+                }
+                if (obj3 == obj4) {
+                    return true;
+                }
+                if ((obj3 instanceof Integer) && obj3.equals(obj4)) {
+                    return true;
+                }
+                return false;
+            case 1:
+                nq3 nq3Var = (nq3) ((pq3) obj).R.get(i);
+                nq3 nq3Var2 = (nq3) ((ArrayList) obj2).get(i2);
+                TLRPC.Dialog dialog = nq3Var.c;
+                int i3 = nq3Var.a;
+                int i4 = nq3Var2.a;
+                TLRPC.Dialog dialog2 = nq3Var2.c;
+                if (i3 == i4) {
+                    if (i3 == 0) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && nq3Var.h == nq3Var2.h && nq3Var.f == nq3Var2.f && nq3Var.g == nq3Var2.g) {
+                            return true;
+                        }
+                    } else if (i3 == 14) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && dialog.isFolder == dialog2.isFolder) {
+                            return true;
+                        }
+                    } else if (i3 == 4) {
+                        TLRPC.RecentMeUrl recentMeUrl = nq3Var.d;
+                        if (recentMeUrl != null && nq3Var2.d != null && (str = recentMeUrl.url) != null && str.equals(str)) {
+                            return true;
+                        }
+                    } else if (i3 == 6) {
+                        TLRPC.TL_contact tL_contact2 = nq3Var.e;
+                        if (tL_contact2 != null && (tL_contact = nq3Var2.e) != null && tL_contact2.user_id == tL_contact.user_id) {
+                            return true;
+                        }
+                    } else if (i3 == 5) {
+                        if (nq3Var.j == nq3Var2.j) {
+                            return true;
+                        }
+                    } else if (i3 != 10) {
+                        return true;
                     }
                 }
-                chatAttachAlertPhotoLayout.e1.a(canvas, rectF, j);
-                return;
-            default:
-                super.Q0(canvas, rectF, j);
-                return;
-        }
-    }
-
-    @Override
-    public final void a(zyb zybVar, RectF rectF) {
-        switch (this.i3) {
-            case 1:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (this.j3.C0()) {
-                    zybVar.b = true;
-                    return;
-                } else {
-                    super.a(zybVar, rectF);
-                    return;
+                return false;
+            case 2:
+                return ((Integer) ((ArrayList) obj2).get(i)).equals(((y74) obj).n.get(i2));
+            case 3:
+                if (((Long) ((ArrayList) obj2).get(i)).longValue() == ((c65) ((g65) obj).m1.get(i2)).a) {
+                    return true;
                 }
-            default:
-                super.a(zybVar, rectF);
-                return;
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.i3) {
-            case 1:
-                super.dispatchDraw(canvas);
-                ki5 ki5Var = this.j3.e1;
-                if (ki5Var != null) {
-                    ki5Var.a(canvas, null, getDrawingTime());
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.i3) {
-            case 1:
-                ki5 ki5Var = this.j3.e1;
-                if (ki5Var != null && !ki5Var.d && ki5Var.b.g() && (view.getLayoutParams() instanceof hp9)) {
+                return false;
+            case 4:
+                bo5 bo5Var = (bo5) obj;
+                ArrayList arrayList = (ArrayList) obj2;
+                if (i >= arrayList.size() || i2 >= bo5Var.e.size()) {
                     return false;
                 }
-                return super.drawChild(canvas, view, j);
+                return ((eh2) arrayList.get(i)).equals(bo5Var.e.get(i2));
+            case 5:
+                return Objects.equals(((ArrayList) obj2).get(i), ((pn9) obj).n.get(i2));
+            case 6:
+                return ((Long) ((ArrayList) obj2).get(i)).equals(((xia) obj).z0.get(i2));
             default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.j3.d.i3.b[0] - cn.M(80.0f)) {
-                    return false;
+                if (((vjc) ((ArrayList) obj2).get(i)).a() == ((vjc) ((ujc) obj).c.get(i2)).a()) {
+                    return true;
                 }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
+                return false;
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.i3) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.j3;
-                gi5 gi5Var = chatAttachAlertPhotoLayout.d1;
-                if (gi5Var != null) {
-                    gi5Var.i();
-                }
-                chatAttachAlertPhotoLayout.W0();
-                PhotoViewer.r0().t();
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.j3.d.i3.b[0] - cn.M(80.0f)) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.i3) {
+    public final int c() {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
             case 0:
-                if (!this.j3.Y0) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
+                return ((Object[]) obj).length;
+            case 1:
+                return ((ArrayList) this.b).size();
+            case 2:
+                return ((y74) obj).n.size();
+            case 3:
+                return ((g65) obj).m1.size();
+            case 4:
+                return ((bo5) obj).e.size();
+            case 5:
+                return ((pn9) obj).n.size();
+            case 6:
+                return ((xia) obj).z0.size();
             default:
-                super.requestLayout();
-                return;
+                return ((ujc) obj).c.size();
         }
+    }
+
+    @Override
+    public final int d() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Object[]) obj).length;
+            case 1:
+                return ((pq3) this.c).R.size();
+            case 2:
+                return ((ArrayList) obj).size();
+            case 3:
+                return ((ArrayList) obj).size();
+            case 4:
+                return ((ArrayList) obj).size();
+            case 5:
+                return ((ArrayList) obj).size();
+            case 6:
+                return ((ArrayList) obj).size();
+            default:
+                return ((ArrayList) obj).size();
+        }
+    }
+
+    public x82(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

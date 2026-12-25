@@ -1,38 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class vw3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+public final class vw3 implements Runnable {
+    public final byte a;
+    public final ax3 b;
+    public final File c;
 
-    public vw3(Context context, h8c h8cVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(cn.M(6.0f), 0, cn.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ax2.t(textView, 1, 15.0f);
-        n9c.X(textView, l8c.A6, h8cVar);
-        addView(textView, mgf.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        n9c.X(textView2, l8c.s6, h8cVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, mgf.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, h8cVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, mgf.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    public vw3(ax3 ax3Var, File file, byte b) {
+        this.a = b;
+        this.b = ax3Var;
+        this.c = file;
     }
 
-    public final void a(uw3 uw3Var) {
-        this.a.setText(uw3Var.a);
-        this.b.setText(uw3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(uw3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(uw3Var.c)));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        File file = this.c;
+        ax3 ax3Var = this.b;
+        switch (b) {
+            case 0:
+                if (ax3Var.c && ax3Var.r != null) {
+                    MediaController.b0(file.getAbsolutePath(), ax3Var.getContext(), 1, null, null, new ww3(ax3Var, (byte) 1));
+                    return;
+                }
+                return;
+            case 1:
+                ax3Var.r.c(file);
+                if (ax3Var.c && ax3Var.r != null) {
+                    cn.g3(new vw3(ax3Var, file, (byte) 2));
+                    return;
+                }
+                return;
+            default:
+                MediaController.b0(file.getAbsolutePath(), ax3Var.getContext(), 0, null, null, new ww3(ax3Var, (byte) 2));
+                return;
+        }
     }
 }

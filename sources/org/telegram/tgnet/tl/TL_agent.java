@@ -43,7 +43,7 @@ public class TL_agent {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.models = Vector.deserialize(inputSerializedData, new w1c((byte) 15), z);
+            this.models = Vector.deserialize(inputSerializedData, new q0c((byte) 15), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -77,7 +77,7 @@ public class TL_agent {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.providers = Vector.deserialize(inputSerializedData, new w1c((byte) 16), z);
+            this.providers = Vector.deserialize(inputSerializedData, new q0c((byte) 16), z);
         }
 
         @Override
@@ -258,7 +258,7 @@ public class TL_agent {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.effort_supported = TLObject.hasFlag(readInt32, 16);
-            this.keys = Vector.deserialize(inputSerializedData, new w1c((byte) 17), z);
+            this.keys = Vector.deserialize(inputSerializedData, new q0c((byte) 17), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.active_provider = inputSerializedData.readString(z);
             }

@@ -1,8 +1,16 @@
 package defpackage;
-public final class l95 {
-    public final u95 a;
 
-    public l95(u95 u95Var, cyf cyfVar) {
-        this.a = u95Var;
-    }
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+public interface l95 {
+    s95 B(int i, int i2, int i3);
+
+    EGLSurface D(EGLContext eGLContext, EGLDisplay eGLDisplay);
+
+    void N(EGLDisplay eGLDisplay);
+
+    EGLContext n(EGLDisplay eGLDisplay, int i, int[] iArr);
+
+    EGLSurface s(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
 }

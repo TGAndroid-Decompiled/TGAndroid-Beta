@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.HandlerThread;
-public final class sz implements vzb {
+public final class sz implements oyb {
     public final byte a;
     public final int b;
 

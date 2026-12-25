@@ -1,10 +1,11 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
-public interface p7a {
-    void A(MediaFormat mediaFormat);
+import java.util.function.IntSupplier;
+public final class p7a implements IntSupplier {
+    public final int a;
 
-    void y(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo);
+    @Override
+    public final int getAsInt() {
+        return this.a;
+    }
 }

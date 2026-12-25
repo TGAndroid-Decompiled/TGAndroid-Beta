@@ -1,55 +1,33 @@
 package defpackage;
+public final class ek6 {
+    public final bk6 a;
+    public final nxc b = new nxc(0.0f);
+    public final nxc c = new nxc(0.0f);
+    public final nxc d = new nxc(0.0f);
+    public final nxc e = new nxc(0.0f);
+    public final nxc f = new nxc(0.0f);
+    public final nxc g = new nxc(0.0f);
 
-import android.graphics.RectF;
-public final class ek6 implements Comparable {
-    public final Object a;
-    public int b;
-    public final vyc c;
-    public final vyc d;
-    public final wyc e;
-    public final vyc f;
-    public boolean h = false;
+    public ek6(fk6 fk6Var, bk6 bk6Var) {
+        this.a = bk6Var;
+    }
 
-    public ek6(int i, Object obj, boolean z) {
-        float f;
-        this.a = obj;
-        this.b = i;
+    public final void a(int i, boolean z) {
+        float f = 0.0f;
+        nxc nxcVar = this.c;
+        nxc nxcVar2 = this.b;
         if (z) {
+            nxcVar2.c = i;
+            if (i > 0) {
+                f = 1.0f;
+            }
+            nxcVar.c = f;
+            return;
+        }
+        nxcVar2.d(i);
+        if (i > 0) {
             f = 1.0f;
-        } else {
-            f = 0.0f;
         }
-        this.d = new vyc(f);
-        this.c = new vyc(i);
-        this.e = new wyc();
-        this.f = new vyc(0.0f);
-        a(false);
-    }
-
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof wyc) {
-            ((wyc) obj).c(z);
-        }
-    }
-
-    public final RectF b() {
-        wyc wycVar = this.e;
-        RectF rectF = wycVar.e;
-        rectF.set(wycVar.a.a, wycVar.b.a, wycVar.c.a, wycVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return qhf.a(this.d.a, 0.0f, 1.0f);
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((ek6) obj).b);
+        nxcVar.d(f);
     }
 }

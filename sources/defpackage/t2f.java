@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class t2f {
-    public static i23 a(i23 i23Var, j23 j23Var) {
-        j23Var.getClass();
-        if (q46.a(i23Var.getKey(), j23Var)) {
-            return i23Var;
-        }
-        return null;
+public final class t2f implements k68 {
+    public static final t2f a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
     }
 
-    public static k23 b(i23 i23Var, j23 j23Var) {
-        j23Var.getClass();
-        if (q46.a(i23Var.getKey(), j23Var)) {
-            return v94.a;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return i23Var;
-    }
-
-    public static k23 c(i23 i23Var, k23 k23Var) {
-        k23Var.getClass();
-        if (k23Var == v94.a) {
-            return i23Var;
-        }
-        return (k23) k23Var.fold(i23Var, new qr2((byte) 1));
+        throw new ClassCastException();
     }
 }

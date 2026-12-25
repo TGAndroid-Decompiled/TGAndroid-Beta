@@ -2,23 +2,52 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class ga4 extends gtc {
-    public static final int b = 0;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ga4 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public ca4 f;
+    public or0 h;
 
-    static {
-        gtc.h(new gtc());
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new zk2(this, (byte) 15));
+        this.simpleActionBar.setTitle(uo6.M0(2131743430, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        ca4 ca4Var = new ca4(this, new nc2(this, (byte) 27), new yx3(this, (byte) 9), null);
+        this.f = ca4Var;
+        ca4Var.z1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, eff.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
     @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ha4 ha4Var = (ha4) view;
-        ha4Var.n = (kyc) htcVar.H;
-        ha4Var.r = htcVar;
-        ha4Var.b(htcVar.A, false);
+    public final un9 getListViewForSimpleGlass() {
+        return this.f;
     }
 
     @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new ha4(context, h8cVar);
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().O0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

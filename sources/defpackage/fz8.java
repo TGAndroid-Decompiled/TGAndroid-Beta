@@ -1,27 +1,28 @@
 package defpackage;
 
-import android.view.View;
-public final class fz8 implements View.OnClickListener {
+import android.animation.ValueAnimator;
+public final class fz8 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final g76 b;
+    public final iz8 b;
 
-    public fz8(g76 g76Var, byte b) {
+    public fz8(iz8 iz8Var, byte b) {
         this.a = b;
-        this.b = g76Var;
+        this.b = iz8Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        g76 g76Var = this.b;
+        iz8 iz8Var = this.b;
         switch (b) {
             case 0:
-                w51.e();
-                g76Var.s();
+                iz8Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iz8Var.c(true);
                 return;
             default:
-                w51.e();
-                g76Var.s();
+                iz8Var.getClass();
+                iz8Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iz8Var.c(true);
                 return;
         }
     }

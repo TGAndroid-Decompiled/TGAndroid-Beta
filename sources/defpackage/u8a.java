@@ -1,25 +1,21 @@
 package defpackage;
 
-import android.view.Surface;
-public final class u8a implements r9a {
-    public final f9a a;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
+public final class u8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final RtpReceiver a;
 
-    public u8a(f9a f9aVar) {
-        this.a = f9aVar;
+    public u8a(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        cn.g3(new iv(this, i / i2, (byte) 5));
+    public final void dispose(long j) {
+        RtpReceiver.f(this.a, j);
     }
 
     @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a.u0;
+    public final void run(long j) {
+        RtpReceiver.e(this.a, j);
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class f10 implements s41 {
+public final class f10 implements q41 {
     public final byte a;
 
     public f10(byte b) {
@@ -18,7 +18,7 @@ public final class f10 implements s41 {
     }
 
     @Override
-    public final void c(w51 w51Var) {
+    public final void c(u51 u51Var) {
         byte b = this.a;
     }
 
@@ -98,7 +98,7 @@ public final class f10 implements s41 {
     }
 
     @Override
-    public final void g(w51 w51Var) {
+    public final void g(u51 u51Var) {
         byte b = this.a;
     }
 
@@ -131,103 +131,103 @@ public final class f10 implements s41 {
         }
     }
 
-    private final void A(w51 w51Var) {
+    private final void A(u51 u51Var) {
     }
 
-    private final void B(w51 w51Var) {
+    private final void B(u51 u51Var) {
     }
 
-    private final void C(w51 w51Var) {
+    private final void C(u51 u51Var) {
     }
 
-    private final void D(w51 w51Var) {
+    private final void D(u51 u51Var) {
     }
 
-    private final void E(w51 w51Var) {
+    private final void E(u51 u51Var) {
     }
 
-    private final void F(w51 w51Var) {
+    private final void F(u51 u51Var) {
     }
 
-    private final void G(w51 w51Var) {
+    private final void G(u51 u51Var) {
     }
 
-    private final void H(w51 w51Var) {
+    private final void H(u51 u51Var) {
     }
 
-    private final void I(w51 w51Var) {
+    private final void I(u51 u51Var) {
     }
 
-    private final void J(w51 w51Var) {
+    private final void J(u51 u51Var) {
     }
 
-    private final void K(w51 w51Var) {
+    private final void K(u51 u51Var) {
     }
 
-    private final void L(w51 w51Var) {
+    private final void L(u51 u51Var) {
     }
 
-    private final void M(w51 w51Var) {
+    private final void M(u51 u51Var) {
     }
 
-    private final void N(w51 w51Var) {
+    private final void N(u51 u51Var) {
     }
 
-    private final void O(w51 w51Var) {
+    private final void O(u51 u51Var) {
     }
 
-    private final void P(w51 w51Var) {
+    private final void P(u51 u51Var) {
     }
 
-    private final void Q(w51 w51Var) {
+    private final void Q(u51 u51Var) {
     }
 
-    private final void R(w51 w51Var) {
+    private final void R(u51 u51Var) {
     }
 
-    private final void S(w51 w51Var) {
+    private final void S(u51 u51Var) {
     }
 
-    private final void T(w51 w51Var) {
+    private final void T(u51 u51Var) {
     }
 
-    private final void U(w51 w51Var) {
+    private final void U(u51 u51Var) {
     }
 
-    private final void V(w51 w51Var) {
+    private final void V(u51 u51Var) {
     }
 
-    private final void W(w51 w51Var) {
+    private final void W(u51 u51Var) {
     }
 
-    private final void X(w51 w51Var) {
+    private final void X(u51 u51Var) {
     }
 
-    private final void Y(w51 w51Var) {
+    private final void Y(u51 u51Var) {
     }
 
-    private final void Z(w51 w51Var) {
+    private final void Z(u51 u51Var) {
     }
 
-    private final void a0(w51 w51Var) {
+    private final void a0(u51 u51Var) {
     }
 
-    private final void b0(w51 w51Var) {
+    private final void b0(u51 u51Var) {
     }
 
-    private final void c0(w51 w51Var) {
+    private final void c0(u51 u51Var) {
     }
 
-    private final void d0(w51 w51Var) {
+    private final void d0(u51 u51Var) {
     }
 
-    private final void e0(w51 w51Var) {
+    private final void e0(u51 u51Var) {
     }
 
-    private final void f0(w51 w51Var) {
+    private final void f0(u51 u51Var) {
     }
 
-    private final void g0(w51 w51Var) {
+    private final void g0(u51 u51Var) {
     }
 
     private final void i(float f) {
@@ -281,6 +281,6 @@ public final class f10 implements s41 {
     private final void y(float f) {
     }
 
-    private final void z(w51 w51Var) {
+    private final void z(u51 u51Var) {
     }
 }

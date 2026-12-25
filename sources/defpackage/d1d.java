@@ -1,14 +1,38 @@
 package defpackage;
-public interface d1d {
-    void W();
 
-    void c(v0d v0dVar);
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class d1d implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
 
-    void f0();
+    public d1d(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+    }
 
-    void g(int i, int i2);
-
-    void i(long j, boolean z);
-
-    void k(float f);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerHolderBase.k(videoPlayerHolderBase);
+                return;
+            case 1:
+                VideoPlayerHolderBase.j(videoPlayerHolderBase);
+                return;
+            case 2:
+                VideoPlayerHolderBase.h(videoPlayerHolderBase);
+                return;
+            case 3:
+                VideoPlayerHolderBase.g(videoPlayerHolderBase);
+                return;
+            case 4:
+                VideoPlayerHolderBase.a(videoPlayerHolderBase);
+                return;
+            default:
+                VideoPlayerHolderBase.f(videoPlayerHolderBase);
+                return;
+        }
+    }
 }

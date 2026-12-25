@@ -3,46 +3,46 @@ package defpackage;
 import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
-public abstract class rj0 implements ne4 {
+public abstract class rj0 implements le4 {
     public static final wa g = new wa((byte) 7);
-    public final rmc a;
+    public final hlc a;
     public final int b;
     public final int[] c;
-    public final ix4[] d;
+    public final gx4[] d;
     public final long[] e;
     public int f;
 
-    public rj0(int i, rmc rmcVar, int[] iArr) {
+    public rj0(int i, hlc hlcVar, int[] iArr) {
         boolean z;
-        ix4[] ix4VarArr;
+        gx4[] gx4VarArr;
         int i2 = 0;
         if (iArr.length > 0) {
             z = true;
         } else {
             z = false;
         }
-        alf.q(z);
-        rmcVar.getClass();
-        this.a = rmcVar;
+        tjf.q(z);
+        hlcVar.getClass();
+        this.a = hlcVar;
         int length = iArr.length;
         this.b = length;
-        this.d = new ix4[length];
+        this.d = new gx4[length];
         int i3 = 0;
         while (true) {
             int length2 = iArr.length;
-            ix4VarArr = this.d;
+            gx4VarArr = this.d;
             if (i3 >= length2) {
                 break;
             }
-            ix4VarArr[i3] = rmcVar.d[iArr[i3]];
+            gx4VarArr[i3] = hlcVar.d[iArr[i3]];
             i3++;
         }
-        Arrays.sort(ix4VarArr, g);
+        Arrays.sort(gx4VarArr, g);
         this.c = new int[this.b];
         while (true) {
             int i4 = this.b;
             if (i2 < i4) {
-                this.c[i2] = rmcVar.a(this.d[i2]);
+                this.c[i2] = hlcVar.a(this.d[i2]);
                 i2++;
             } else {
                 this.e = new long[i4];
@@ -60,14 +60,14 @@ public abstract class rj0 implements ne4 {
     }
 
     @Override
-    public final rmc c() {
+    public final hlc c() {
         return this.a;
     }
 
     @Override
-    public final int e(ix4 ix4Var) {
+    public final int e(gx4 gx4Var) {
         for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == ix4Var) {
+            if (this.d[i] == gx4Var) {
                 return i;
             }
         }
@@ -93,7 +93,7 @@ public abstract class rj0 implements ne4 {
     }
 
     @Override
-    public final boolean g(long j, hm2 hm2Var, List list) {
+    public final boolean g(long j, fm2 fm2Var, List list) {
         return false;
     }
 
@@ -108,7 +108,7 @@ public abstract class rj0 implements ne4 {
     }
 
     @Override
-    public final ix4 i(int i) {
+    public final gx4 i(int i) {
         return this.d[i];
     }
 
@@ -133,7 +133,7 @@ public abstract class rj0 implements ne4 {
     }
 
     @Override
-    public final ix4 n() {
+    public final gx4 n() {
         return this.d[d()];
     }
 
@@ -152,7 +152,7 @@ public abstract class rj0 implements ne4 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], ayc.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], swc.a(elapsedRealtime, j));
         return true;
     }
 

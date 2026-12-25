@@ -1,38 +1,42 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraView;
-public final class sd1 implements Runnable {
+import java.util.concurrent.ScheduledFuture;
+public final class sd1 implements td1 {
     public final byte a;
-    public final CameraView.CameraGLThread b;
+    public final Object b;
 
-    public sd1(CameraView.CameraGLThread cameraGLThread, byte b) {
+    public sd1(Object obj, byte b) {
         this.a = b;
-        this.b = cameraGLThread;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final void a(Throwable th) {
         byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                cameraGLThread.lambda$onDraw$4();
+                ((ScheduledFuture) obj).cancel(false);
                 return;
             case 1:
-                cameraGLThread.lambda$onDraw$5();
-                return;
-            case 2:
-                cameraGLThread.lambda$new$0();
-                return;
-            case 3:
-                cameraGLThread.lambda$new$1();
-                return;
-            case 4:
-                cameraGLThread.lambda$new$2();
+                ((a15) obj).invoke(th);
                 return;
             default:
-                cameraGLThread.lambda$new$3();
+                ((yv3) obj).dispose();
                 return;
+        }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
+            case 1:
+                return "CancelHandler.UserSupplied[" + ((a15) obj).getClass().getSimpleName() + '@' + oe3.a(this) + ']';
+            default:
+                return "DisposeOnCancel[" + ((yv3) obj) + ']';
         }
     }
 }

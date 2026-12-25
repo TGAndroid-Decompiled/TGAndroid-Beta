@@ -12,7 +12,7 @@ public final class l1 extends TextView {
         if (this.a) {
             RectF rectF = cn.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), l8c.S1);
+            canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), d7c.S1);
         }
         super.onDraw(canvas);
     }

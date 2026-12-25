@@ -1,88 +1,123 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VoIPService;
-public final class b7d implements we, y6d, x78, mad {
-    public final byte a;
-    public final r7d b;
+import android.content.Context;
+import android.content.Intent;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.utils.twidget.z;
+public final class b7d implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public b7d(r7d r7dVar, byte b) {
-        this.a = b;
-        this.b = r7dVar;
+    public b7d(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
+        this.e = intent;
+        this.f = phoneCall;
+        this.h = context;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final rqd A1(View view, rqd rqdVar) {
-        WindowInsets g = rqdVar.g();
-        r7d r7dVar = this.b;
-        r7dVar.u0 = g;
-        ((FrameLayout.LayoutParams) r7dVar.m0.getLayoutParams()).bottomMargin = r7dVar.u0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) r7dVar.i0.getLayoutParams()).bottomMargin = r7dVar.u0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) r7dVar.L.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) r7dVar.M.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) r7dVar.O.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop() + cn.M(56.0f);
-        ((FrameLayout.LayoutParams) r7dVar.b0.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop() + cn.M(135.0f);
-        ((FrameLayout.LayoutParams) r7dVar.R.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop() + cn.M(17.0f);
-        ((FrameLayout.LayoutParams) r7dVar.H.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop() + cn.M(93.0f);
-        ((FrameLayout.LayoutParams) r7dVar.S.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) r7dVar.V.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop() + cn.M(118.0f);
-        ((FrameLayout.LayoutParams) r7dVar.U.getLayoutParams()).topMargin = r7dVar.u0.getSystemWindowInsetTop() + cn.M(380.0f);
-        ((FrameLayout.LayoutParams) r7dVar.d0.getLayoutParams()).bottomMargin = r7dVar.u0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) r7dVar.P0.getLayoutParams()).bottomMargin = r7dVar.u0.getSystemWindowInsetBottom();
-        r7dVar.c0.setInsets(r7dVar.u0);
-        r7dVar.d0.setInsets(r7dVar.u0);
-        r7dVar.s.requestLayout();
-        l7d l7dVar = r7dVar.r0;
-        if (l7dVar != null) {
-            l7dVar.setBottomPadding(r7dVar.u0.getSystemWindowInsetBottom());
-        }
-        return rqd.b;
-    }
-
-    @Override
-    public final void c(nad nadVar) {
-        int i;
-        byte b = this.a;
-        r7d r7dVar = this.b;
-        switch (b) {
-            case 4:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    cn.r(r7dVar.V0);
-                    r7dVar.U0 = false;
-                    boolean isMicMute = sharedInstance.isMicMute();
-                    boolean z = !isMicMute;
-                    if (r7dVar.z0.isTouchExplorationEnabled()) {
-                        if (!isMicMute) {
-                            i = 2131754724;
-                        } else {
-                            i = 2131754723;
+    public final void run() {
+        mnd mndVar;
+        TLRPC.User user;
+        switch (this.a) {
+            case 0:
+                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                return;
+            default:
+                z zVar = (z) this.e;
+                int i = this.b;
+                long j = this.c;
+                JSONObject jSONObject = (JSONObject) this.f;
+                String str = (String) this.h;
+                boolean z = this.d;
+                if (!zVar.A && (mndVar = zVar.R) != null) {
+                    if (i == 19) {
+                        if (mndVar.d != null) {
+                            dnd g = gnd.g(mndVar);
+                            if (g != null) {
+                                long j2 = g.n;
+                                if (j2 != 0) {
+                                    user = cq7.w1(g.b).b2(Long.valueOf(j2));
+                                    e T = LaunchActivity.T();
+                                    if (g == null && gnd.F(g) && user != null && user.bot) {
+                                        if (T != null && T.getContext() != null) {
+                                            byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
+                                            Context context = T.getContext();
+                                            int i2 = g.b;
+                                            z6c resourceProvider = T.getResourceProvider();
+                                            bnd bndVar = new bnd(g, mndVar, j, bytes);
+                                            ArrayList arrayList = ph5.a;
+                                            mh5 mh5Var = new mh5(new boolean[]{false}, bndVar);
+                                            c F = c.F(i2);
+                                            boolean[] zArr = {false};
+                                            rv rvVar = new rv(zArr, context, i2, user, jSONObject, resourceProvider, mh5Var, (byte) 7);
+                                            if (F.R()) {
+                                                rvVar.run();
+                                                return;
+                                            }
+                                            ph5.a.add(rvVar);
+                                            F.H0(rvVar);
+                                            cn.h3(new on4(rvVar, zArr, mh5Var, (byte) 19), 10000L);
+                                            return;
+                                        }
+                                        mndVar.b(3, null, j);
+                                        return;
+                                    }
+                                    mndVar.b(5, null, j);
+                                    return;
+                                }
+                            }
+                            user = null;
+                            e T2 = LaunchActivity.T();
+                            if (g == null) {
+                            }
+                            mndVar.b(5, null, j);
+                            return;
                         }
-                        nadVar.announceForAccessibility(xo6.M0(i, null));
+                        mndVar.b(3, null, j);
+                        return;
                     }
-                    sharedInstance.setMicMute(z, false, true);
-                    r7dVar.t0 = r7dVar.s0;
-                    r7dVar.y();
+                    cnd cndVar = mndVar.d;
+                    if (cndVar != null) {
+                        cndVar.getClass();
+                        dnd g2 = gnd.g(mndVar);
+                        if (g2 != null && g2.i && (!z || gnd.F(g2))) {
+                            TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
+                            tL_widgetQueryTypeData.with_wallet = z;
+                            gnd.x(g2, mndVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
+                            return;
+                        }
+                        mndVar.b(3, null, j);
+                        return;
+                    }
+                    mndVar.b(3, null, j);
                     return;
                 }
                 return;
-            default:
-                cn.r(r7dVar.V0);
-                r7dVar.U0 = false;
-                if (r7dVar.b.checkSelfPermission("android.permission.CAMERA") != 0) {
-                    r7dVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, 102);
-                    return;
-                } else {
-                    r7dVar.t();
-                    return;
-                }
         }
     }
 
-    @Override
-    public final void y(ef efVar, int i) {
-        this.b.x0.b();
+    public b7d(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
+        this.e = zVar;
+        this.b = i;
+        this.c = j;
+        this.f = jSONObject;
+        this.h = str;
+        this.d = z;
     }
 }

@@ -1,112 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-public final class u13 extends View implements e8c {
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public int d;
-    public long e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+import android.content.ContextWrapper;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.view.LayoutInflater;
+public final class u13 extends ContextWrapper {
+    public int a;
+    public Resources.Theme b;
+    public LayoutInflater c;
+    public Resources d;
 
     public u13(Context context, int i) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.d = 0;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(cn.M(2.0f));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(cn.M(2.0f));
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        if (i == 0) {
-            this.f = l8c.v7;
-            this.h = l8c.w7;
-        } else if (i == 1) {
-            this.f = l8c.x7;
-            this.h = l8c.y7;
-        } else if (i == 2) {
-            this.f = l8c.z7;
-            this.h = l8c.A7;
-        } else if (i == 3) {
-            this.f = l8c.B7;
-            this.h = l8c.C7;
+        this.a = i;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            this.b = getResources().newTheme();
+            Resources.Theme theme = getBaseContext().getTheme();
+            if (theme != null) {
+                this.b.setTo(theme);
+            }
         }
-        updateColors();
-    }
-
-    public final void a(int i, int i2) {
-        this.f = -1;
-        this.h = -1;
-        this.n = i;
-        this.r = i2;
-        updateColors();
+        this.b.applyStyle(this.a, true);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = System.currentTimeMillis();
-        invalidate();
+    public final void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (getVisibility() != 0) {
-            return;
+    public final AssetManager getAssets() {
+        return getResources().getAssets();
+    }
+
+    @Override
+    public final Resources getResources() {
+        Resources resources = this.d;
+        if (resources == null) {
+            Resources resources2 = super.getResources();
+            this.d = resources2;
+            return resources2;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        this.d = (int) ((((float) (j * 360)) / 1000.0f) + this.d);
-        int measuredWidth = (getMeasuredWidth() / 2) - cn.M(9.0f);
-        int measuredHeight = (getMeasuredHeight() / 2) - cn.M(9.0f);
-        RectF rectF = this.c;
-        rectF.set(measuredWidth, measuredHeight, cn.M(18.0f) + measuredWidth, cn.M(18.0f) + measuredHeight);
-        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, cn.M(9.0f), this.a);
-        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
-        invalidate();
+        return resources;
     }
 
     @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.e = System.currentTimeMillis();
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = this.f;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor(l8c.v0(null, i, false));
-        } else {
-            paint.setColor(this.n);
+    public final Object getSystemService(String str) {
+        if ("layout_inflater".equals(str)) {
+            LayoutInflater layoutInflater = this.c;
+            if (layoutInflater == null) {
+                LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
+                this.c = cloneInContext;
+                return cloneInContext;
+            }
+            return layoutInflater;
         }
-        int i2 = this.h;
-        Paint paint2 = this.b;
-        if (i2 >= 0) {
-            paint2.setColor(l8c.v0(null, i2, false));
-        } else {
-            paint2.setColor(this.r);
-        }
-        invalidate();
+        return getBaseContext().getSystemService(str);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final Resources.Theme getTheme() {
+        Resources.Theme theme = this.b;
+        if (theme != null) {
+            return theme;
+        }
+        if (this.a == 0) {
+            this.a = 2131755303;
+        }
+        a();
+        return this.b;
+    }
+
+    @Override
+    public final void setTheme(int i) {
+        if (this.a != i) {
+            this.a = i;
+            a();
+        }
     }
 }

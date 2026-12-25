@@ -23,13 +23,13 @@ public final class ky extends URLSpan {
             case 0:
                 o oVar = lyVar.c;
                 String url = getURL();
-                wj6 wj6Var = oVar.b;
+                uj6 uj6Var = oVar.b;
                 ay ayVar = oVar.d;
                 HashSet hashSet = o.g1;
-                if (wj6Var == null) {
+                if (uj6Var == null) {
                     uvVar = null;
                 } else {
-                    uvVar = new uv(oVar, ayVar, wj6Var);
+                    uvVar = new uv(oVar, ayVar, uj6Var);
                 }
                 oVar.O(url, null, uvVar);
                 return;

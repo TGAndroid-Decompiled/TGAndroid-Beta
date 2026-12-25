@@ -1,12 +1,7 @@
 package defpackage;
-
-import android.graphics.Canvas;
-public final class okb extends xkb {
+public final class okb extends q4b {
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(l8c.v0(null, l8c.X5, false));
-        }
-        super.onDraw(canvas);
+    public final boolean k(CharSequence charSequence) {
+        return l(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
     }
 }

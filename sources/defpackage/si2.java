@@ -9,61 +9,42 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class si2 implements u42 {
-    public final a52 a;
-    public final TL_stories.TL_premium_boostsStatus b;
-    public final h8c c;
-    public final qb5 d;
-    public final long e;
-    public final ek1 f;
-    public final al1 h;
+public final class si2 implements s42 {
+    public final aj2 a;
 
-    public si2(a52 a52Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, h8c h8cVar, qb5 qb5Var, long j, ek1 ek1Var, al1 al1Var) {
-        this.a = a52Var;
-        this.b = tL_premium_boostsStatus;
-        this.c = h8cVar;
-        this.d = qb5Var;
-        this.e = j;
-        this.f = ek1Var;
-        this.h = al1Var;
+    public si2(aj2 aj2Var) {
+        this.a = aj2Var;
     }
 
     @Override
-    public final void J0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        a52 a52Var = this.a;
+    public final void I0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        aj2 aj2Var = this.a;
         try {
-            HashMap<Object, Object> selectedPhotos = a52Var.s1.getSelectedPhotos();
+            HashMap<Object, Object> selectedPhotos = aj2Var.Q1.s1.getSelectedPhotos();
             if (!selectedPhotos.isEmpty()) {
-                a27 a27Var = (a27) selectedPhotos.values().iterator().next();
-                String str = a27Var.h;
+                l17 l17Var = (l17) selectedPhotos.values().iterator().next();
+                String str = l17Var.h;
                 if (str == null) {
-                    str = a27Var.I;
+                    str = l17Var.I;
                 }
                 if (str != null) {
-                    File B = ok4.B(4);
+                    File B = mk4.B(4);
                     File file = new File(B, Utilities.b.nextInt() + ".jpg");
                     Point f1 = cn.f1();
-                    Bitmap H = wz5.H(str, null, (float) f1.x, (float) f1.y, true);
+                    Bitmap H = sz5.H(str, null, (float) f1.x, (float) f1.y, true);
                     H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                    ri2 ri2Var = new ri2(new akd(file, file, ""), H, false, (byte) 0);
-                    ri2Var.a2 = this.b;
-                    ri2Var.a.a = this.c;
-                    ri2Var.u1 = this.d;
-                    ri2Var.K1 = false;
-                    ri2Var.J1 = false;
-                    ri2Var.s1 = 0.2f;
-                    ri2Var.p1(this.e);
-                    ri2Var.N1 = new qi2(a52Var, this.f, (byte) 0);
-                    ?? obj = new Object();
-                    obj.a = true;
-                    obj.e = true;
-                    this.h.showAsSheet(ri2Var, obj);
-                    a52Var.dismiss();
+                    pi2 pi2Var = new pi2(new rid(file, file, ""), H, false, (byte) 2);
+                    pi2Var.a2 = aj2Var.X1;
+                    pi2Var.K1 = false;
+                    pi2Var.J1 = false;
+                    pi2Var.s1 = 0.2f;
+                    pi2Var.p1(aj2Var.t1.a());
+                    pi2Var.N1 = new ri2(this, (byte) 0);
+                    aj2Var.M0(pi2Var);
                 }
             }
         } catch (Throwable th) {
-            tk4.g(th, true);
+            rk4.g(th, true);
         }
     }
 
@@ -73,7 +54,7 @@ public final class si2 implements u42 {
     }
 
     @Override
-    public final boolean N0() {
+    public final boolean M0() {
         System.currentTimeMillis();
         return true;
     }
@@ -84,32 +65,28 @@ public final class si2 implements u42 {
     }
 
     @Override
-    public final void y0(Object obj) {
-        ri2 ri2Var = new ri2(obj, null, true, (byte) 1);
-        ri2Var.a2 = this.b;
-        ri2Var.a.a = this.c;
-        ri2Var.u1 = this.d;
-        ri2Var.p1(this.e);
-        ri2Var.N1 = new qi2(this.a, this.f, (byte) 1);
-        ?? obj2 = new Object();
-        obj2.a = true;
-        obj2.e = true;
-        this.h.showAsSheet(ri2Var, obj2);
+    public final void x0(Object obj) {
+        pi2 pi2Var = new pi2(obj, null, true, (byte) 3);
+        aj2 aj2Var = this.a;
+        pi2Var.a2 = aj2Var.X1;
+        pi2Var.p1(aj2Var.t1.a());
+        pi2Var.N1 = new ri2(this, (byte) 1);
+        aj2Var.M0(pi2Var);
     }
 
     @Override
-    public final void h0() {
+    public final void g0() {
     }
 
     @Override
-    public final void k0() {
+    public final void j0() {
     }
 
     @Override
-    public final void B0(TLRPC.User user) {
+    public final void A0(TLRPC.User user) {
     }
 
     @Override
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public final void y0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

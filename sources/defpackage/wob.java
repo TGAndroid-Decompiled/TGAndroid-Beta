@@ -1,27 +1,33 @@
 package defpackage;
-public final class wob implements Runnable {
-    public final byte a;
-    public final upb b;
 
-    public wob(upb upbVar, byte b) {
-        this.a = b;
-        this.b = upbVar;
+import android.view.ViewTreeObserver;
+import android.widget.TextView;
+public final class wob implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final TextView a;
+    public final bvb b;
+    public final TextView c;
+    public final ev9 d;
+
+    public wob(ev9 ev9Var, TextView textView, bvb bvbVar, TextView textView2) {
+        this.d = ev9Var;
+        this.a = textView;
+        this.b = bvbVar;
+        this.c = textView2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        upb upbVar = this.b;
-        switch (b) {
-            case 0:
-                upbVar.s = true;
-                upbVar.l.edit().putBoolean("read_loaded", true).apply();
-                return;
-            case 1:
-            default:
-                upbVar.R = false;
-                upbVar.S = null;
-                return;
+    public final void onGlobalLayout() {
+        int[] iArr = new int[2];
+        TextView textView = this.a;
+        textView.getLocationOnScreen(iArr);
+        int M = cn.M(24.0f) + iArr[1];
+        int measuredHeight = this.b.getMeasuredHeight();
+        ev9 ev9Var = this.d;
+        if (M > measuredHeight) {
+            textView.setLayoutParams(eff.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
+            this.c.setLayoutParams(eff.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
+            ev9Var.requestLayout();
         }
+        ev9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public enum crd extends erd {
+public interface crd extends frd {
 }

@@ -1,68 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class tpc implements dyc {
-    public final byte a;
-    public final hqc b;
-    public final hyc c;
-    public final boolean d;
-    public final int e;
-    public final String f;
-    public final long g;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_messages_getOldFeaturedStickers;
+public final class tpc extends lo9 {
+    public final aqc a;
 
-    public tpc(hqc hqcVar, hyc hycVar, boolean z, int i, String str, long j, byte b) {
-        this.a = b;
-        this.b = hqcVar;
-        this.c = hycVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+    public tpc(aqc aqcVar) {
+        this.a = aqcVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 2131743392;
-        long j = this.g;
-        String str = this.f;
-        int i2 = this.e;
-        boolean z = this.d;
-        hyc hycVar = this.c;
-        hqc hqcVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    hycVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
-                    return;
+    public final void a(RecyclerView recyclerView, int i) {
+        lo9 lo9Var = this.a.H;
+        if (lo9Var != null) {
+            lo9Var.a(recyclerView, i);
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        aqc aqcVar = this.a;
+        zpc zpcVar = aqcVar.s;
+        qpc qpcVar = aqcVar.n;
+        lo9 lo9Var = aqcVar.H;
+        if (lo9Var != null) {
+            lo9Var.b(qpcVar, i, i2);
+        }
+        if (i2 > 0 && qpcVar.getAdapter() == zpcVar && aqcVar.N && !zpcVar.r && !zpcVar.s) {
+            if (aqcVar.r.M0() >= ((zpcVar.x + 1) - ((zpcVar.w + 1) * 10)) - 1) {
+                aqc aqcVar2 = zpcVar.y;
+                if (aqcVar2.N && !zpcVar.r && !zpcVar.s) {
+                    zpcVar.r = true;
+                    TLMethod_messages_getOldFeaturedStickers tLMethod_messages_getOldFeaturedStickers = new TLMethod_messages_getOldFeaturedStickers();
+                    tLMethod_messages_getOldFeaturedStickers.offset = zpcVar.n.size();
+                    tLMethod_messages_getOldFeaturedStickers.limit = 40;
+                    ConnectionsManager.getInstance(aqcVar2.a).sendRequest(tLMethod_messages_getOldFeaturedStickers, new aja(zpcVar, (byte) 17));
                 }
-                hqcVar.L(j, false);
-                j38 e = j38.e();
-                if (bool.booleanValue()) {
-                    i = 2131743393;
-                }
-                e.k(302, 1, xo6.M0(i, null));
-                return;
-            default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    hycVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
-                    return;
-                }
-                hqcVar.L(j, false);
-                j38 e2 = j38.e();
-                if (bool2.booleanValue()) {
-                    i = 2131743393;
-                }
-                e2.k(302, 1, xo6.M0(i, null));
-                return;
+            }
         }
     }
 }

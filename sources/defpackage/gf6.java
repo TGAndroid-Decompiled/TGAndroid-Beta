@@ -1,33 +1,99 @@
 package defpackage;
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.view.View;
+import android.view.Window;
+import java.lang.ref.WeakReference;
 import org.telegram.ui.LaunchActivity;
-public final class gf6 implements OnBackInvokedCallback {
-    public final LaunchActivity a;
+public final class gf6 {
+    public final byte a = 0;
+    public boolean b;
+    public boolean c;
+    public final Object d;
 
-    public gf6(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public gf6(LaunchActivity launchActivity, boolean z) {
+        this.d = new WeakReference(launchActivity);
     }
 
-    public final void onBackInvoked() {
-        boolean S1 = cn.S1();
-        LaunchActivity launchActivity = this.a;
-        if (S1) {
-            launchActivity.onBackPressed();
-        } else if (!launchActivity.e0(true)) {
-        } else {
-            ActionBarLayout actionBarLayout = launchActivity.s0;
-            if (actionBarLayout != null) {
-                if (!actionBarLayout.m1) {
-                    actionBarLayout.F();
+    public final void a() {
+        switch (this.a) {
+            case 0:
+                b(false);
+                this.c = true;
+                return;
+            default:
+                b(false);
+                this.c = true;
+                return;
+        }
+    }
+
+    public final void b(boolean z) {
+        int i;
+        byte b = this.a;
+        int i2 = 8;
+        Object obj = this.d;
+        int i3 = 1;
+        boolean z2 = true;
+        switch (b) {
+            case 0:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
+                    if (launchActivity != null) {
+                        String str = LaunchActivity.I1;
+                        int i4 = launchActivity.H1;
+                        if (!z) {
+                            i3 = -1;
+                        }
+                        int i5 = i4 + i3;
+                        launchActivity.H1 = i5;
+                        ff6 ff6Var = launchActivity.y0;
+                        if (ff6Var != null) {
+                            if (i5 <= 0) {
+                                i2 = 0;
+                            }
+                            ff6Var.setVisibility(i2);
+                        }
+                        launchActivity.getWindow();
+                        return;
+                    }
                     return;
                 }
-                actionBarLayout.m1 = false;
-                actionBarLayout.d(false);
                 return;
-            }
-            launchActivity.onBackPressed();
+            default:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    pxc pxcVar = (pxc) obj;
+                    if (z) {
+                        i = pxcVar.b + 1;
+                        pxcVar.b = i;
+                    } else {
+                        i = pxcVar.b - 1;
+                        pxcVar.b = i;
+                    }
+                    if (i <= 0) {
+                        z2 = false;
+                    }
+                    if (pxcVar.a != z2) {
+                        pxcVar.a = z2;
+                        Window window = (Window) ((WeakReference) ((bfd) pxcVar.c).b).get();
+                        if (window != null) {
+                            View decorView = window.getDecorView();
+                            if (!z2) {
+                                i2 = 0;
+                            }
+                            decorView.setVisibility(i2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
+    }
+
+    public gf6(pxc pxcVar) {
+        this.d = pxcVar;
     }
 }

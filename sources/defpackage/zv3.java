@@ -1,19 +1,18 @@
 package defpackage;
+public final class zv3 extends i86 {
+    public final yv3 e;
 
-import java.util.concurrent.ScheduledFuture;
-public final class zv3 implements aw3 {
-    public final ScheduledFuture a;
-
-    public zv3(ScheduledFuture scheduledFuture) {
-        this.a = scheduledFuture;
+    public zv3(yv3 yv3Var) {
+        this.e = yv3Var;
     }
 
     @Override
-    public final void dispose() {
-        this.a.cancel(false);
+    public final boolean k() {
+        return false;
     }
 
-    public final String toString() {
-        return "DisposableFutureHandle[" + this.a + ']';
+    @Override
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

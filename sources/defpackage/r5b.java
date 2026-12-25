@@ -1,180 +1,349 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.util.SparseArray;
-import android.view.Surface;
-import java.util.List;
-import java.util.concurrent.Executor;
-public final class r5b implements o1d {
-    public final Context a;
-    public final c1d b;
-    public final tq2 c;
-    public final n1d d;
-    public final Executor e;
-    public final boolean f;
-    public e1d g;
-    public f0c h;
-    public b16 i;
-    public boolean j;
-    public volatile boolean k;
-    public int l;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import org.telegram.messenger.Utilities;
+public class r5b extends View {
+    public final jp H;
+    private final Path I;
+    private final Path J;
+    private final Path K;
+    private final Path L;
+    private final Path M;
+    public final io N;
+    public final io O;
+    public float P;
+    public long Q;
+    public float R;
+    public int S;
+    public int T;
+    public final TextPaint U;
+    public int V;
+    public final byte a;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public final io f;
+    public cxc h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final jp y;
 
-    public r5b(Context context, c1d c1dVar, tq2 tq2Var, n1d n1dVar, Executor executor, boolean z) {
-        this.a = context;
-        this.b = c1dVar;
-        this.c = tq2Var;
-        this.d = n1dVar;
-        this.e = executor;
-        bw4 bw4Var = b16.b;
-        this.i = zq9.e;
-        this.f = z;
-        this.l = -1;
-    }
-
-    @Override
-    public final void d() {
-        e1d e1dVar = this.g;
-        e1dVar.getClass();
-        ak3 ak3Var = (ak3) e1dVar;
-        qs9 qs9Var = ak3Var.v;
-        if (qs9Var != null) {
-            if (qs9Var.j == 0) {
-                return;
+    public r5b(Context context, int i) {
+        super(context);
+        this.b = 0.0f;
+        this.c = 1.0f;
+        k93 k93Var = k93.h;
+        this.f = new io(this, 0L, 320L, k93Var);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        Paint paint3 = new Paint(1);
+        this.s = paint3;
+        Paint paint4 = new Paint(1);
+        this.w = paint4;
+        Paint paint5 = new Paint(1);
+        this.x = paint5;
+        jp jpVar = new jp(false, true, true);
+        this.y = jpVar;
+        this.I = new Path();
+        this.J = new Path();
+        this.K = new Path();
+        this.L = new Path();
+        this.M = new Path();
+        this.N = new io(this, 0L, 350L, k93Var);
+        this.O = new io(this, 0L, 350L, k93Var);
+        this.U = new TextPaint(1);
+        this.a = i;
+        jpVar.x(cn.o());
+        jpVar.n(0.3f, 40L, k93Var);
+        jpVar.setCallback(this);
+        jpVar.u(-1);
+        Point point = cn.q;
+        jpVar.N = point.x;
+        if (i == 0) {
+            jpVar.w(cn.M(15.0f));
+            this.H = null;
+            paint2.setColor(-1);
+            paint3.setColor(-1);
+            paint4.setColor(-1);
+            paint5.setColor(-1);
+            paint5.setStyle(Paint.Style.STROKE);
+            paint5.setStrokeCap(Paint.Cap.ROUND);
+        } else {
+            jpVar.w(cn.M(14.0f));
+            jpVar.b = 5;
+            jp jpVar2 = new jp(false, true, true);
+            this.H = jpVar2;
+            jpVar2.N = point.x;
+            jpVar2.w(cn.M(14.0f));
+            jpVar2.x(cn.o());
+            jpVar2.n(0.3f, 40L, k93Var);
+            jpVar2.setCallback(this);
+            jpVar2.u(-1);
+            if (i == 1) {
+                jpVar2.t(uo6.M0(2131750609, null), true, true);
+            } else if (i == 2) {
+                jpVar2.t(uo6.M0(2131750610, null), true, true);
+            } else if (i == 3) {
+                jpVar2.t(uo6.M0(2131742300, null), true, true);
             }
-            ak3Var.g.f(new tj3(ak3Var, (byte) 0), true);
-            return;
         }
-        yid.d("Replaying when enableReplayableCache is set to false");
+        jpVar.t("", true, true);
+        paint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.XOR));
     }
 
-    @Override
-    public final boolean f(int i) {
-        this.g.getClass();
-        return ((ak3) this.g).g();
+    public final void a(float f) {
+        this.e = true;
+        float f2 = this.b;
+        this.d = (f - f2) / (this.c - f2);
+        d(f);
     }
 
-    @Override
-    public final void flush() {
-        this.g.getClass();
-        ((ak3) this.g).e();
+    public final void b() {
+        this.b = 0.0f;
+        this.c = 0.9f;
     }
 
-    @Override
-    public final int g(int i) {
-        this.g.getClass();
-        sv2 sv2Var = (sv2) ((ak3) this.g).f.j;
-        if (sv2Var != null) {
-            return sv2Var.g();
+    public final void c(float f) {
+        float f2 = this.b;
+        float f3 = (f - f2) / (this.c - f2);
+        this.d = f3;
+        this.f.f(true, f3);
+        d(f);
+    }
+
+    public final void d(float f) {
+        long j;
+        String str = Math.round(100.0f * f) + "%";
+        jp jpVar = this.y;
+        if (!TextUtils.equals(jpVar.i, str)) {
+            jpVar.a();
+            if (this.e) {
+                j = 320;
+            } else {
+                j = 40;
+            }
+            jpVar.n(0.3f, j, k93.h);
+            jpVar.t(str, true, true);
         }
-        return 0;
+        if (this.a == 1) {
+            this.n.setColor(lt4.f(f));
+        }
+        invalidate();
     }
 
     @Override
-    public final void h(List list) {
-        this.i = b16.q(list);
-    }
-
-    @Override
-    public final void i(int i) {
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
         boolean z;
+        super.dispatchDraw(canvas);
+        canvas.save();
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, this.S, this.T);
+        this.I.rewind();
+        Path path = this.I;
+        float f3 = this.R;
+        path.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.I);
         boolean z2 = false;
-        if (this.g == null && !this.j) {
-            z = true;
+        if (this.e) {
+            f = this.f.f(false, this.d);
         } else {
-            z = false;
+            f = this.d;
         }
-        alf.q(z);
-        if (this.l == -1) {
-            z2 = true;
-        }
-        alf.p("This VideoGraph supports only one input.", z2);
-        this.l = i;
-        e1d a = this.b.a(this.a, this.c, this.f, new pl2(this));
-        this.g = a;
-        f0c f0cVar = this.h;
-        if (f0cVar != null) {
-            ((ak3) a).j(f0cVar);
-        }
-    }
-
-    @Override
-    public final Surface j(int i) {
-        boolean z;
-        this.g.getClass();
-        SparseArray sparseArray = (SparseArray) ((ak3) this.g).f.h;
-        String str = ayc.a;
-        if (sparseArray.indexOfKey(1) >= 0) {
-            z = true;
+        float f4 = f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.S, this.T, 255, 31);
+        byte b = this.a;
+        jp jpVar = this.y;
+        if (b == 0) {
+            jpVar.setBounds(cn.M(42.0f), -cn.M(1.0f), this.S, this.T - cn.M(1.0f));
+            jpVar.draw(canvas);
+            canvas.drawPath(this.J, this.r);
+            canvas.drawPath(this.K, this.s);
+            float f5 = this.c;
+            float f6 = this.b;
+            float f7 = f5 - f6;
+            if (f7 != 0.0f) {
+                f2 = (f7 * this.d) + f6;
+            } else {
+                f2 = 0.0f;
+            }
+            double d = f2;
+            if (d > 0.25d) {
+                z = true;
+            } else {
+                z = false;
+            }
+            float e = this.N.e(z);
+            canvas.save();
+            canvas.translate((1.0f - e) * (-cn.O(0.33f)), 0.0f);
+            Paint paint = this.w;
+            paint.setAlpha((int) (e * 255.0f));
+            canvas.drawPath(this.L, paint);
+            canvas.restore();
+            if (d > 0.5d) {
+                z2 = true;
+            }
+            float e2 = this.O.e(z2);
+            canvas.save();
+            canvas.translate((1.0f - e2) * (-cn.O(0.66f)), 0.0f);
+            Paint paint2 = this.x;
+            paint2.setAlpha((int) (e2 * 255.0f));
+            canvas.drawPath(this.M, paint2);
+            canvas.restore();
         } else {
-            z = false;
+            int c = (this.S - ((int) jpVar.c())) - cn.M(6.0f);
+            int M = this.T - cn.M(1.0f);
+            jp jpVar2 = this.H;
+            jpVar2.setBounds(cn.M(12.33f), -cn.M(1.0f), c, M);
+            jpVar2.draw(canvas);
+            jpVar.setBounds(this.S - cn.M(111.0f), -cn.M(1.0f), this.S - cn.M(11.0f), this.T - cn.M(1.0f));
+            jpVar.draw(canvas);
         }
-        alf.q(z);
-        return ((z26) sparseArray.get(1)).a.f();
+        canvas.save();
+        canvas.drawRect(0.0f, 0.0f, this.S * f4, this.T, this.n);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override
-    public final void k(long j) {
-        this.g.getClass();
-        ak3 ak3Var = (ak3) this.g;
-        alf.p("Calling this method is not allowed when renderFramesAutomatically is enabled", !ak3Var.j);
-        ak3Var.g.g(new mj3(ak3Var, j, (byte) 1));
+    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float f;
+        float i;
+        boolean z = false;
+        if (this.S <= 0) {
+            return false;
+        }
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.Q = System.currentTimeMillis();
+            this.e = false;
+        } else if (motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float f2 = this.c;
+            float f3 = this.b;
+            float f4 = 0.0f;
+            if (f2 - f3 != 0.0f) {
+                f = pl4.z(f2, f3, this.d, f3);
+            } else {
+                f = 0.0f;
+            }
+            if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.Q < ViewConfiguration.getTapTimeout()) {
+                this.f.f(true, this.d);
+                i = x / this.S;
+                this.d = i;
+                this.e = true;
+            } else {
+                i = Utilities.i(((x - this.P) / this.S) + this.d, 1.0f, 0.0f);
+                this.d = i;
+                this.e = false;
+                z = true;
+            }
+            float f5 = this.c;
+            float f6 = this.b;
+            if (f5 - f6 != 0.0f) {
+                f4 = pl4.z(f5, f6, i, f6);
+            }
+            if (z) {
+                if ((f4 <= f6 && f > f4) || (f4 >= f5 && f < f4)) {
+                    try {
+                        performHapticFeedback(3, 1);
+                    } catch (Exception unused) {
+                    }
+                } else if (Math.floor(f * 5.0f) != Math.floor(5.0f * f4)) {
+                    cn.b4(this);
+                }
+            }
+            d(f4);
+            cxc cxcVar = this.h;
+            if (cxcVar != null) {
+                cxcVar.a(Float.valueOf(f4));
+            }
+        }
+        this.P = x;
+        return true;
     }
 
     @Override
-    public final void l(int i, int i2, ix4 ix4Var, List list, long j) {
-        this.g.getClass();
-        e1d e1dVar = this.g;
-        ?? u06Var = new u06(4);
-        u06Var.d(list);
-        u06Var.d(this.i);
-        ((ak3) e1dVar).h(i2, j, ix4Var, u06Var.g());
-    }
-
-    @Override
-    public final void m(wuf wufVar) {
-        alf.e("SingleInputVideoGraph does not use VideoCompositor, and therefore cannot apply VideoCompositorSettings", wufVar.equals(wuf.e));
-    }
-
-    @Override
-    public final boolean n(int i, Bitmap bitmap, jy2 jy2Var) {
-        this.g.getClass();
-        return ((ak3) this.g).f(bitmap, jy2Var);
-    }
-
-    @Override
-    public final boolean o() {
-        return this.k;
-    }
-
-    @Override
-    public final void p(f0c f0cVar) {
-        this.h = f0cVar;
-        e1d e1dVar = this.g;
-        if (e1dVar != null) {
-            ((ak3) e1dVar).j(f0cVar);
+    public final void onMeasure(int i, int i2) {
+        int M;
+        this.R = cn.M(12.0f);
+        TextPaint textPaint = this.U;
+        textPaint.setTextSize(cn.M(16.0f));
+        this.y.w(cn.M(15.0f));
+        int i3 = this.V;
+        byte b = this.a;
+        if (i3 > 0) {
+            this.S = i3;
+            M = cn.M(48.0f);
+            this.T = M;
+        } else if (b == 0) {
+            this.S = (int) Math.min(textPaint.measureText(uo6.M0(2131744173, null)) + cn.M(88.0f), View.MeasureSpec.getSize(i));
+            M = cn.M(48.0f);
+            this.T = M;
+        } else {
+            this.S = cn.M(190.0f);
+            M = cn.M(44.0f);
+            this.T = M;
+        }
+        setMeasuredDimension(this.S, M);
+        if (b == 0) {
+            float M2 = cn.M(25.0f);
+            float f = this.T / 2.0f;
+            this.r.setPathEffect(new CornerPathEffect(cn.O(1.33f)));
+            this.J.rewind();
+            this.J.moveTo(M2 - cn.O(8.66f), f - cn.O(2.9f));
+            this.J.lineTo(M2 - cn.O(3.0f), f - cn.O(2.9f));
+            this.J.lineTo(M2 - cn.O(3.0f), cn.O(2.9f) + f);
+            this.J.lineTo(M2 - cn.O(8.66f), cn.O(2.9f) + f);
+            this.J.close();
+            this.s.setPathEffect(new CornerPathEffect(cn.O(2.66f)));
+            this.K.rewind();
+            this.K.moveTo(M2 - cn.O(7.5f), f);
+            this.K.lineTo(M2, f - cn.O(7.33f));
+            this.K.lineTo(M2, cn.O(7.33f) + f);
+            this.K.close();
+            this.L.rewind();
+            RectF rectF = cn.P;
+            rectF.set((M2 - cn.O(0.33f)) - cn.M(4.33f), f - cn.M(4.33f), (M2 - cn.O(0.33f)) + cn.M(4.33f), cn.M(4.33f) + f);
+            this.L.arcTo(rectF, -60.0f, 120.0f);
+            this.L.close();
+            Paint.Style style = Paint.Style.STROKE;
+            Paint paint = this.x;
+            paint.setStyle(style);
+            paint.setStrokeWidth(cn.M(2.0f));
+            this.M.rewind();
+            rectF.set((M2 - cn.O(0.33f)) - cn.M(8.0f), f - cn.M(8.0f), (M2 - cn.O(0.33f)) + cn.M(8.0f), f + cn.M(8.0f));
+            this.M.arcTo(rectF, -70.0f, 140.0f);
         }
     }
 
     @Override
-    public final void q(int i) {
-        this.g.getClass();
-        ((ak3) this.g).k();
-    }
-
-    @Override
-    public final void release() {
-        if (this.j) {
-            return;
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.y && drawable != this.H && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        e1d e1dVar = this.g;
-        if (e1dVar != null) {
-            ((ak3) e1dVar).i();
-        }
-        this.j = true;
-    }
-
-    @Override
-    public final void e() {
+        return true;
     }
 }

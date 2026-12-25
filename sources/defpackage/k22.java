@@ -1,68 +1,34 @@
 package defpackage;
+public final class k22 {
+    public static final k22 a;
+    public static final k22 b;
+    public static final k22 c;
+    public static final k22 d;
+    public static final k22 e;
+    public static final k22 f;
+    public static final k22[] h;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class k22 implements ao0 {
-    public final ao0 a;
-    public final boolean b;
-
-    public k22(ao0 ao0Var, boolean z) {
-        this.a = ao0Var;
-        this.b = z;
+    static {
+        ?? r0 = new Enum("VOICE", 0);
+        a = r0;
+        ?? r1 = new Enum("VIDEO", 1);
+        b = r1;
+        ?? r3 = new Enum("STICKER", 2);
+        c = r3;
+        ?? r5 = new Enum("KEYBOARD", 3);
+        d = r5;
+        ?? r7 = new Enum("SMILE", 4);
+        e = r7;
+        ?? r9 = new Enum("GIF", 5);
+        f = r9;
+        h = new k22[]{r0, r1, r3, r5, r7, r9};
     }
 
-    @Override
-    public final int B1() {
-        return this.a.B1();
+    public static k22 valueOf(String str) {
+        return (k22) Enum.valueOf(k22.class, str);
     }
 
-    @Override
-    public final int F0() {
-        return this.a.F0();
-    }
-
-    @Override
-    public final float J0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final float K0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final int i() {
-        int i;
-        int i2 = this.a.i();
-        float f = ChatActivityEnterView.s9;
-        if (f <= 0.0f) {
-            return i2;
-        }
-        if (this.b) {
-            i = -394624370;
-        } else {
-            i = -253104912;
-        }
-        return or2.f(Math.min(1.0f, f), i2, i);
-    }
-
-    @Override
-    public final int k0() {
-        return this.a.k0();
-    }
-
-    @Override
-    public final float l1() {
-        return this.a.l1();
-    }
-
-    @Override
-    public final int m1() {
-        return this.a.m1();
-    }
-
-    @Override
-    public final int y0() {
-        return this.a.y0();
+    public static k22[] values() {
+        return (k22[]) h.clone();
     }
 }

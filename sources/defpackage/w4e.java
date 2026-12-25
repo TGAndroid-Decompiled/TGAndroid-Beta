@@ -1,77 +1,54 @@
 package defpackage;
 
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 import java.util.Iterator;
-import java.util.Map;
-public final class w4e implements Iterator {
-    public final byte a;
-    public Iterator b;
+public abstract class w4e extends BasePendingResult {
+    public awd o;
+    public final boolean p;
+    public final lq9 q;
 
-    public w4e(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                return;
-            default:
-                it.getClass();
-                this.b = it;
-                return;
-        }
+    public w4e(lq9 lq9Var, boolean z) {
+        super(null);
+        this.q = lq9Var;
+        this.p = z;
     }
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            case 2:
-                return this.b.hasNext();
-            case 3:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
-        }
+    public final vu9 d(Status status) {
+        return new f4e(status, (byte) 1);
     }
 
-    @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 1:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 2:
-                return (String) this.b.next();
-            case 3:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
+    public abstract void n();
+
+    public final q0e o() {
+        awd awdVar = this.o;
+        if (awdVar == null) {
+            awd awdVar2 = new awd(this, (byte) 2);
+            this.o = awdVar2;
+            return awdVar2;
         }
+        return awdVar;
     }
 
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (!it.hasNext()) {
+                Iterator it2 = this.q.i.iterator();
+                while (it2.hasNext()) {
+                    ((kq9) it2.next()).f();
+                }
+            } else {
+                throw jz6.k(it);
+            }
         }
-    }
-
-    public w4e(q9g q9gVar) {
-        this.a = (byte) 4;
-        this.b = q9gVar.a.iterator();
+        try {
+            synchronized (this.q.a) {
+                n();
+            }
+        } catch (yzd unused) {
+            a(new f4e(new Status(2100, null, null, null), (byte) 1));
+        }
     }
 }

@@ -1,36 +1,53 @@
 package defpackage;
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
 public final class hn6 implements Runnable {
     public final byte a;
-    public final jn6 b;
+    public final Surface b;
+    public final SurfaceTexture c;
 
-    public hn6(jn6 jn6Var, byte b) {
+    public hn6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
         this.a = b;
-        this.b = jn6Var;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
     @Override
     public final void run() {
-        lv8 lv8Var;
-        LaunchActivity launchActivity;
         byte b = this.a;
-        jn6 jn6Var = this.b;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
         switch (b) {
             case 0:
-                lv8 lv8Var2 = jn6Var.a;
-                if (lv8Var2 != null) {
-                    lv8Var2.e();
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
                     return;
                 }
                 return;
-            default:
-                lwb lwbVar = jn6Var.c;
-                if (lwbVar != null && jn6Var.R() && (lv8Var = jn6Var.a) != null && lv8Var.c == 0 && (launchActivity = LaunchActivity.O1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    lwbVar.S();
-                    return;
+            case 2:
+                if (surface != null) {
+                    surface.release();
                 }
+                surfaceTexture.release();
+                return;
+            case 3:
+                cn.g3(new hn6(surface, surfaceTexture, (byte) 4));
+                return;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
                 return;
         }
     }

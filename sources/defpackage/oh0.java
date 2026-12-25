@@ -3,19 +3,19 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class oh0 extends c4 {
-    public static final Parcelable.Creator<oh0> CREATOR = new faf((byte) 9);
+    public static final Parcelable.Creator<oh0> CREATOR = new w8f((byte) 9);
     public double a;
     public double b;
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
+        int r = nlf.r(parcel, 20293);
         double d = this.a;
-        umf.q(parcel, 2, 8);
+        nlf.q(parcel, 2, 8);
         parcel.writeDouble(d);
         double d2 = this.b;
-        umf.q(parcel, 3, 8);
+        nlf.q(parcel, 3, 8);
         parcel.writeDouble(d2);
-        umf.s(parcel, r);
+        nlf.s(parcel, r);
     }
 }

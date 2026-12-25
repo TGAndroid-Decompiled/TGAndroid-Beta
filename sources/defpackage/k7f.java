@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class k7f {
-    public boolean a(int i, int i2) {
-        return true;
+public final class k7f implements k68 {
+    public static final k7f a = new Object();
+
+    static {
+        bxb.w(u9e.i(tbe.class, new lae(1)));
     }
 
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

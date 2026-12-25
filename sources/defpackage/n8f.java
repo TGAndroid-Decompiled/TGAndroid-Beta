@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class n8f {
-    public abstract void a(Throwable th);
+public final class n8f implements k68 {
+    public static final n8f a = new Object();
 
-    public abstract void b(qra qraVar);
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

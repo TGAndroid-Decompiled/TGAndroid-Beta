@@ -8,12 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class e0 extends to9 {
+public final class e0 extends tn9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public s89 h;
+    public v79 h;
     public String n;
     public final ThemeEditorView.EditorAlert r;
 
@@ -60,7 +60,7 @@ public final class e0 extends to9 {
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
+    public final boolean D(vo9 vo9Var) {
         return true;
     }
 
@@ -81,39 +81,39 @@ public final class e0 extends to9 {
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
+    public final void t(vo9 vo9Var, int i) {
         int c;
-        if (vp9Var.f == 0) {
+        if (vo9Var.f == 0) {
             boolean z = true;
             int i2 = i - 1;
-            p9c p9cVar = (p9c) ((ArrayList) this.e.get(i2)).get(0);
-            if (p9cVar.e == l8c.ye) {
+            h8c h8cVar = (h8c) ((ArrayList) this.e.get(i2)).get(0);
+            if (h8cVar.e == d7c.ye) {
                 c = 0;
             } else {
-                c = p9cVar.c();
+                c = h8cVar.c();
             }
-            j5c j5cVar = (j5c) vp9Var.a;
-            j5cVar.a.setText((CharSequence) this.f.get(i2));
-            j5cVar.b = c;
+            d4c d4cVar = (d4c) vo9Var.a;
+            d4cVar.a.setText((CharSequence) this.f.get(i2));
+            d4cVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            j5cVar.setWillNotDraw(z);
-            j5cVar.invalidate();
+            d4cVar.setWillNotDraw(z);
+            d4cVar.invalidate();
         }
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View j5cVar;
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        View d4cVar;
         Context context = this.c;
         if (i != 0) {
-            j5cVar = new View(context);
-            j5cVar.setLayoutParams(new hp9(-1, cn.M(56.0f)));
+            d4cVar = new View(context);
+            d4cVar.setLayoutParams(new ho9(-1, cn.M(56.0f)));
         } else {
-            j5cVar = new j5c(context);
-            j5cVar.setLayoutParams(new hp9(-1, -2));
+            d4cVar = new d4c(context);
+            d4cVar.setLayoutParams(new ho9(-1, -2));
         }
-        return new vp9(j5cVar);
+        return new vo9(d4cVar);
     }
 }

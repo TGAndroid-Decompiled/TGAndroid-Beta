@@ -1,51 +1,35 @@
 package defpackage;
+public final class vnd {
+    public final xmd a;
+    public final wnd[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final cod g;
+    public final boolean h;
+    public final boolean i;
 
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
-public abstract class vnd {
-    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+    public vnd(xmd xmdVar, wnd[] wndVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, cod codVar, boolean z, boolean z2) {
+        this.g = codVar;
+        this.h = z;
+        this.i = z2;
+        this.a = xmdVar;
+        this.b = wndVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
+    }
 
-    public static boolean a(ye8 ye8Var) {
-        String n = ye8Var.n(StandardCharsets.UTF_8);
-        if (n != null && n.startsWith("WEBVTT")) {
+    public final boolean a() {
+        if (this.a.e()) {
+            for (wnd wndVar : this.b) {
+                if (wndVar.a.e()) {
+                }
+            }
             return true;
         }
         return false;
-    }
-
-    public static float b(String str) {
-        if (str.endsWith("%")) {
-            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
-        }
-        throw new NumberFormatException("Percentages must end with %");
-    }
-
-    public static long c(String str) {
-        String str2 = ayc.a;
-        String[] split = str.split("\\.", 2);
-        long j = 0;
-        for (String str3 : split[0].split(":", -1)) {
-            j = (j * 60) + Long.parseLong(str3);
-        }
-        long j2 = j * 1000;
-        if (split.length == 2) {
-            String trim = split[1].trim();
-            if (trim.length() == 3) {
-                j2 += Long.parseLong(trim);
-            } else {
-                wo6.j("Expected 3 decimal places, got: ".concat(trim));
-                return 0L;
-            }
-        }
-        return j2 * 1000;
-    }
-
-    public static void d(ye8 ye8Var) {
-        int i = ye8Var.b;
-        if (a(ye8Var)) {
-            return;
-        }
-        ye8Var.N(i);
-        throw bf8.a("Expected WEBVTT. Got " + ye8Var.n(StandardCharsets.UTF_8), null);
     }
 }

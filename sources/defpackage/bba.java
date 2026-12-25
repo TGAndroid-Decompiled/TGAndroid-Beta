@@ -1,81 +1,106 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class bba extends g2 {
-    public static final up4 n;
-    public static final up4 r;
-    public static final up4 s;
-    public static final up4 w;
-    public long e;
-    public long[] f;
-    public int h;
+import android.content.Context;
+import android.graphics.Matrix;
+public final class bba implements cz6 {
+    public final float a;
+    public final Matrix b;
+    public Matrix c;
 
-    static {
-        jg4 jg4Var = new jg4(bba.class, "SampleSizeBox.java");
-        n = jg4Var.e(jg4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        jg4Var.e(jg4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        jg4Var.e(jg4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = jg4Var.e(jg4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        jg4Var.e(jg4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = jg4Var.e(jg4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = jg4Var.e(jg4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
+    public bba(float f) {
+        this.a = f;
+        Matrix matrix = new Matrix();
+        this.b = matrix;
+        matrix.postScale(1.0f, 1.0f);
+        matrix.postRotate(f);
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = qef.g(byteBuffer);
-        int a = zje.a(qef.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = qef.g(byteBuffer);
+    public final Matrix a() {
+        Matrix matrix = this.c;
+        tjf.l(matrix, "configure must be called first");
+        return matrix;
+    }
+
+    @Override
+    public final float[] b(long j) {
+        return pl4.a(this, j);
+    }
+
+    @Override
+    public final int c() {
+        return 9729;
+    }
+
+    @Override
+    public final boolean d(int i, int i2) {
+        e5b e = e(i, i2);
+        Matrix matrix = this.c;
+        matrix.getClass();
+        if (matrix.isIdentity() && i == e.a && i2 == e.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final e5b e(int i, int i2) {
+        boolean z;
+        boolean z2;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tjf.e("inputWidth must be positive", z);
+        if (i2 > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        tjf.e("inputHeight must be positive", z2);
+        Matrix matrix = this.b;
+        this.c = new Matrix(matrix);
+        if (matrix.isIdentity()) {
+            return new e5b(i, i2);
+        }
+        float f = i;
+        float f2 = i2;
+        float f3 = f / f2;
+        this.c.preScale(f3, 1.0f);
+        this.c.postScale(1.0f / f3, 1.0f);
+        float[][] fArr = {new float[]{-1.0f, -1.0f, 0.0f, 1.0f}, new float[]{-1.0f, 1.0f, 0.0f, 1.0f}, new float[]{1.0f, -1.0f, 0.0f, 1.0f}, new float[]{1.0f, 1.0f, 0.0f, 1.0f}};
+        float f4 = Float.MIN_VALUE;
+        int i3 = 0;
+        float f5 = Float.MAX_VALUE;
+        float f6 = Float.MAX_VALUE;
+        float f7 = Float.MIN_VALUE;
+        while (true) {
+            Matrix matrix2 = this.c;
+            if (i3 < 4) {
+                float[] fArr2 = fArr[i3];
+                matrix2.mapPoints(fArr2);
+                f5 = Math.min(f5, fArr2[0]);
+                f4 = Math.max(f4, fArr2[0]);
+                f6 = Math.min(f6, fArr2[1]);
+                f7 = Math.max(f7, fArr2[1]);
+                i3++;
+            } else {
+                float f8 = (f4 - f5) / 2.0f;
+                float f9 = (f7 - f6) / 2.0f;
+                matrix2.postScale(1.0f / f8, 1.0f / f9);
+                return new e5b(Math.round(f * f8), Math.round(f2 * f9));
             }
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e == 0) {
-            byteBuffer.putInt(this.f.length);
-            long[] jArr = this.f;
-            for (long j : jArr) {
-                byteBuffer.putInt((int) j);
-            }
-            return;
-        }
-        byteBuffer.putInt(this.h);
+    public final r95 f(Context context, boolean z) {
+        return pl4.c(this, context, z);
     }
 
     @Override
-    public final long getContentSize() {
-        int i;
-        if (this.e == 0) {
-            i = this.f.length << 2;
-        } else {
-            i = 0;
-        }
-        return i + 12;
-    }
-
-    public final String toString() {
-        int length;
-        qra b = jg4.b(w, this, this);
-        st9.a().getClass();
-        st9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        ds1.q(jg4.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        ds1.q(jg4.b(r, this, this));
-        if (this.e > 0) {
-            length = this.h;
-        } else {
-            length = this.f.length;
-        }
-        return yz6.p(sb, length, "]");
+    public final long g(long j) {
+        return j;
     }
 }

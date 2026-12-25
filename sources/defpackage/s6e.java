@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class s6e {
-    public static final pg4 a;
-    public static final pg4 b;
-    public static final pg4[] c;
+public final class s6e implements k68 {
+    public static final s6e a = new Object();
 
     static {
-        pg4 pg4Var = new pg4("CLIENT_TELEMETRY", 1L);
-        a = pg4Var;
-        pg4 pg4Var2 = new pg4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = pg4Var2;
-        c = new pg4[]{pg4Var, pg4Var2};
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

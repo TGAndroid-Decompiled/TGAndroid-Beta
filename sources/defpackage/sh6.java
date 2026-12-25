@@ -1,81 +1,91 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
-public final class sh6 extends n23 implements kk3 {
-    public static final AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(sh6.class, "runningWorkers$volatile");
-    public static final long r = ez.a.objectFieldOffset(sh6.class.getDeclaredField("runningWorkers$volatile"));
-    public final kk3 c;
-    public final n23 d;
-    public final int e;
-    public final gr6 f;
-    public final Object h;
-    private volatile int runningWorkers$volatile;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+public class sh6 {
+    public final rn1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final z6c p;
 
-    public sh6(n23 n23Var, int i) {
-        kk3 kk3Var;
-        if (n23Var instanceof kk3) {
-            kk3Var = (kk3) n23Var;
+    public sh6(rn1 rn1Var, boolean z, z6c z6cVar) {
+        int i;
+        int i2;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = z6cVar;
+        this.a = rn1Var;
+        paint2.setStrokeWidth(cn.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!ji0.E1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
+        }
+        paint2.setColor(rn1Var.h);
+        paint.setStrokeWidth(cn.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(rn1Var.h);
+        paint3.setStrokeWidth(cn.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(rn1Var.h);
+        long[] jArr = rn1Var.a;
+        int length = jArr.length;
+        if (z) {
+            i = length << 3;
         } else {
-            kk3Var = null;
+            i = length << 2;
         }
-        this.c = kk3Var == null ? vg3.a : kk3Var;
-        this.d = n23Var;
-        this.e = i;
-        this.f = new gr6();
-        this.h = new Object();
-    }
-
-    @Override
-    public final aw3 a(long j, ndc ndcVar, k23 k23Var) {
-        return this.c.a(j, ndcVar, k23Var);
-    }
-
-    @Override
-    public final void b(long j, zd1 zd1Var) {
-        this.c.b(j, zd1Var);
-    }
-
-    @Override
-    public final void d(k23 k23Var, Runnable runnable) {
-        this.f.a(runnable);
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-        Unsafe unsafe = ez.a;
-        long j = r;
-        if (unsafe.getIntVolatile(this, j) < this.e) {
-            synchronized (this.h) {
-                if (unsafe.getIntVolatile(this, j) >= this.e) {
-                    return;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-                Runnable i = i();
-                if (i != null) {
-                    this.d.d(this, new mee(this, i, false, (byte) 6));
-                }
-            }
+        this.k = new float[i];
+        int length2 = jArr.length;
+        if (z) {
+            i2 = length2 << 3;
+        } else {
+            i2 = length2 << 2;
         }
+        this.l = new float[i2];
     }
 
-    public final Runnable i() {
-        while (true) {
-            Runnable runnable = (Runnable) this.f.d();
-            if (runnable == null) {
-                synchronized (this.h) {
-                    AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-                    atomicIntegerFieldUpdater.decrementAndGet(this);
-                    if (this.f.c() == 0) {
-                        return null;
-                    }
-                    atomicIntegerFieldUpdater.incrementAndGet(this);
-                }
+    public void a() {
+        int i;
+        rn1 rn1Var = this.a;
+        int i2 = rn1Var.g;
+        z6c z6cVar = this.p;
+        if (i2 >= 0 && d7c.e1(i2)) {
+            i = d7c.u0(rn1Var.g, z6cVar);
+            this.m = i;
+        } else {
+            if (mr2.h(d7c.u0(d7c.X5, z6cVar)) < 0.5d) {
+                i = rn1Var.i;
             } else {
-                return runnable;
+                i = rn1Var.h;
             }
+            this.m = i;
         }
-    }
-
-    @Override
-    public final String toString() {
-        return this.d + ".limitedParallelism(" + this.e + ')';
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

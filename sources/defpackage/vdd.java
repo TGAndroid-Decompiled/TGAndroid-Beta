@@ -1,11 +1,14 @@
 package defpackage;
+public final class vdd {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-public final class vdd extends ShapeDrawable.ShaderFactory {
-    @Override
-    public final Shader resize(int i, int i2) {
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
+    public vdd(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

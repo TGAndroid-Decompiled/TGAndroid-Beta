@@ -21,23 +21,23 @@ public final class cm implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = hwc.w0;
+                    int i = yuc.w0;
                     a.v();
-                    if (!cn.r2(false) && !yxa.A) {
+                    if (!cn.r2(false) && !xwa.A) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User a2 = pq7.v1(i).a2(Long.valueOf(parseLong));
-                            if (a2 == null && (a2 = et7.a0(i).j0(parseLong)) != null) {
-                                pq7.v1(i).n4(a2, true, false);
+                            TLRPC.User b2 = cq7.w1(i).b2(Long.valueOf(parseLong));
+                            if (b2 == null && (b2 = qs7.a0(i).j0(parseLong)) != null) {
+                                cq7.w1(i).o4(b2, true, false);
                             }
-                            if (a2 != null) {
-                                j03.r(i);
+                            if (b2 != null) {
+                                h03.r(i);
                                 if (stringExtra2 != null) {
-                                    Utilities.h.b(new pz2(stringExtra2, (byte) 0));
+                                    Utilities.h.b(new nz2(stringExtra2, (byte) 0));
                                 }
-                                eqa.B(i).q0(cqa.b(stringExtra, a2.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                epa.B(i).q0(cpa.b(stringExtra, b2.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 return;
                             }
                             return;
@@ -46,7 +46,7 @@ public final class cm implements Runnable {
                     }
                     return;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             case 1:

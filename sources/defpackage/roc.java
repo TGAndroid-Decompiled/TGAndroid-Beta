@@ -1,10 +1,9 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class roc extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
-    }
+import org.telegram.tgnet.TLRPC;
+public final class roc {
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.TL_textWithEntities d;
 }

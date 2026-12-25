@@ -1,10 +1,17 @@
 package defpackage;
-public final class iaf extends xrd {
-    public final p4f b;
+public final class iaf implements k68 {
+    public static final iaf a = new Object();
 
-    public iaf(p4f p4fVar) {
-        super((byte) 5, false);
-        this.b = p4fVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

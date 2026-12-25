@@ -1,17 +1,6 @@
 package defpackage;
-public final class sbf implements y68 {
-    public static final sbf a = new Object();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class sbf {
+    public static boolean a(defpackage.vg3 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sbf.a(vg3, boolean):boolean");
     }
 }

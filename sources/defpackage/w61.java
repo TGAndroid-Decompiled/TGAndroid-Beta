@@ -1,40 +1,84 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_account_disablePeerConnectedBot;
-public final class w61 implements Runnable {
-    public final byte a;
-    public final x61 b;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_getConnectedBots;
+public final class w61 {
+    public static volatile w61[] g = new w61[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public TL_account.connectedBots c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public w61(x61 x61Var, byte b) {
-        this.a = b;
-        this.b = x61Var;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        x61 x61Var = this.b;
-        switch (b) {
-            case 0:
-                x61Var.b();
+    public w61(int i) {
+        this.a = i;
+    }
+
+    public static w61 a(int i) {
+        w61 w61Var;
+        w61 w61Var2 = g[i];
+        if (w61Var2 == null) {
+            synchronized (h[i]) {
+                w61Var = g[i];
+                if (w61Var == null) {
+                    w61[] w61VarArr = g;
+                    w61 w61Var3 = new w61(i);
+                    w61VarArr[i] = w61Var3;
+                    w61Var = w61Var3;
+                }
+            }
+            return w61Var;
+        }
+        return w61Var2;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(cxc cxcVar) {
+        boolean z;
+        if (cxcVar != null) {
+            this.d.add(cxcVar);
+        }
+        if (!this.e) {
+            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
+                if (z) {
+                    d();
+                    return;
+                }
                 return;
-            case 1:
-                TLMethod_account_disablePeerConnectedBot tLMethod_account_disablePeerConnectedBot = new TLMethod_account_disablePeerConnectedBot();
-                int i = x61Var.a;
-                tLMethod_account_disablePeerConnectedBot.peer = pq7.v1(i).m1(x61Var.s);
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_disablePeerConnectedBot, null);
-                SharedPreferences.Editor edit = pq7.v1(i).c4.edit();
-                SharedPreferences.Editor remove = edit.remove("dialog_botid" + x61Var.s);
-                SharedPreferences.Editor remove2 = remove.remove("dialog_boturl" + x61Var.s);
-                remove2.remove("dialog_botflags" + x61Var.s).apply();
-                j38.f(i).k(82, Long.valueOf(x61Var.s));
-                y61.a(i).f = false;
+            }
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_account_getConnectedBots(), new ug(this, (byte) 8));
+        }
+    }
+
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                if (arrayList.get(i) != null) {
+                    ((cxc) arrayList.get(i)).a(this.c);
+                }
+                i++;
+            } else {
+                arrayList.clear();
+                v28.f(this.a).k(v28.h4, new Object[0]);
                 return;
-            default:
-                m31.u(x61Var.getContext(), x61Var.y);
-                return;
+            }
         }
     }
 }

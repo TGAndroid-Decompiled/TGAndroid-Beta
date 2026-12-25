@@ -1,24 +1,67 @@
 package defpackage;
-public final class vec extends wec {
-    @Override
-    public final wec B() {
-        super.s();
-        this.m = new w00();
-        return this;
+public enum vec extends hgc {
+    public vec() {
+        super("BeforeAttributeValue", 36);
     }
 
     @Override
-    public final j76 s() {
-        B();
-        return this;
-    }
-
-    @Override
-    public final String toString() {
-        w00 w00Var = this.m;
-        if (w00Var != null && w00Var.a > 0) {
-            return "<" + z() + " " + this.m.toString() + ">";
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        zec zecVar = hgc.g0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"') {
+                    if (d != '`') {
+                        cec cecVar = hgc.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                if (d != '&') {
+                                    if (d != '\'') {
+                                        switch (d) {
+                                            case '<':
+                                            case '=':
+                                                break;
+                                            case '>':
+                                                rdcVar.m(this);
+                                                rdcVar.k();
+                                                rdcVar.c = cecVar;
+                                                return;
+                                            default:
+                                                mn1Var.q();
+                                                rdcVar.c = zecVar;
+                                                return;
+                                        }
+                                    } else {
+                                        rdcVar.c = hgc.f0;
+                                        return;
+                                    }
+                                } else {
+                                    mn1Var.q();
+                                    rdcVar.c = zecVar;
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            rdcVar.l(this);
+                            rdcVar.k();
+                            rdcVar.c = cecVar;
+                            return;
+                        }
+                    }
+                    rdcVar.m(this);
+                    rdcVar.i.v(d);
+                    rdcVar.c = zecVar;
+                    return;
+                }
+                rdcVar.c = hgc.e0;
+                return;
+            }
+            return;
         }
-        return "<" + z() + ">";
+        rdcVar.m(this);
+        rdcVar.i.v((char) 65533);
+        rdcVar.c = zecVar;
     }
 }

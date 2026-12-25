@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class ule {
-    public static final bq a = new bq("AppDataSearch.LIGHTWEIGHT_API", new n46((byte) 15), new Object());
+public final class ule implements k68 {
+    public static final ule a = new Object();
+
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

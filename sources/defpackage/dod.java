@@ -1,58 +1,29 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-public final class dod extends fod {
-    public final RenderNode e;
-    public Bitmap f;
-    public Paint g;
-    public Rect h;
-
-    public dod(int i, int i2, int i3, int i4, String str) {
-        super(i, i2, i3, i4);
-        RenderNode renderNode = new RenderNode(str);
-        this.e = renderNode;
-        renderNode.setPosition(i, i2, i3, i4);
+import android.content.Context;
+public final class dod implements kv2, oz3 {
+    public dod(Context context) {
     }
 
     @Override
-    public final Canvas a() {
-        return this.e.beginRecording(this.c - this.a, this.d - this.b);
-    }
-
-    @Override
-    public final void b() {
-        this.e.discardDisplayList();
-    }
-
-    @Override
-    public final void c(android.graphics.Canvas r28, float r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dod.c(android.graphics.Canvas, float):void");
-    }
-
-    @Override
-    public final void d() {
-        this.e.endRecording();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.e.hasDisplayList();
-    }
-
-    @Override
-    public final void f() {
-        boolean z;
-        long j = this.c - this.a;
-        long j2 = this.d - this.b;
-        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
-            z = true;
-        } else {
-            z = false;
+    public final lf0 a(Context context, String str, nz3 nz3Var) {
+        lf0 lf0Var = new lf0();
+        int a = nz3Var.a(context, str, true);
+        lf0Var.b = a;
+        if (a != 0) {
+            lf0Var.c = 1;
+            return lf0Var;
         }
-        this.e.setUseCompositingLayer(z, null);
+        int b = nz3Var.b(context, str);
+        lf0Var.a = b;
+        if (b != 0) {
+            lf0Var.c = -1;
+        }
+        return lf0Var;
+    }
+
+    @Override
+    public final Object w(pq2 pq2Var) {
+        return new qc4(pq2Var.c(tt7.class));
     }
 }

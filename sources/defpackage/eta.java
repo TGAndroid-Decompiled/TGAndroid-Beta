@@ -1,22 +1,18 @@
 package defpackage;
 public final class eta {
-    public static final eta a;
-    public static final eta b;
-    public static final eta[] c;
+    public final z50 a;
+    public final c30 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-    static {
-        ?? r0 = new Enum("CRASHLYTICS", 0);
-        a = r0;
-        ?? r1 = new Enum("PERFORMANCE", 1);
-        b = r1;
-        c = new eta[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
-    }
-
-    public static eta valueOf(String str) {
-        return (eta) Enum.valueOf(eta.class, str);
-    }
-
-    public static eta[] values() {
-        return (eta[]) c.clone();
+    public eta(long j, z50 z50Var, c30 c30Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = z50Var;
+        this.b = c30Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
     }
 }

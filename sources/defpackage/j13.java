@@ -1,22 +1,13 @@
 package defpackage;
+public final class j13 implements Runnable {
+    public final n13 a;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class j13 extends o8 {
-    public final l13 p;
-
-    public j13(l13 l13Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = l13Var;
+    public j13(n13 n13Var) {
+        this.a = n13Var;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        p13 p13Var = this.p.a;
-        p13Var.k = null;
-        p13Var.K = false;
-        if (p13Var.R) {
-            p13Var.b();
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j13.run():void");
     }
 }

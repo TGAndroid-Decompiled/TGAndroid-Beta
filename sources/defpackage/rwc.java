@@ -1,58 +1,58 @@
 package defpackage;
+public abstract class rwc {
+    public static final pwc a;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
-public final class rwc {
-    public static final rwc[] f = new rwc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final qwc e = new qwc(this);
-
-    public rwc(int i) {
-        this.a = i;
+    static {
+        pwc pwcVar;
+        if (euc.e && euc.d && !sl.a()) {
+            pwcVar = new pwc((byte) 1);
+        } else {
+            pwcVar = new pwc((byte) 0);
+        }
+        a = pwcVar;
     }
 
-    public final void a(uo9 uo9Var) {
-        long j;
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < uo9Var.getChildCount(); i++) {
-            View childAt = uo9Var.getChildAt(i);
-            if (childAt instanceof cm3) {
-                j = ((cm3) childAt).getDialogId();
-            } else if (childAt instanceof ewc) {
-                j = ((ewc) childAt).getDialogId();
-            } else {
-                j = 0;
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
             }
-            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i3 = this.a;
-            if (i2 > 0) {
-                TLRPC.User a2 = pq7.v1(i3).a2(Long.valueOf(j));
-                if (a2 != null && !a2.bot && !a2.self && !a2.contact && (userStatus = a2.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
-                }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
             } else {
-                TLRPC.Chat N0 = pq7.v1(i3).N0(Long.valueOf(-j));
-                if (hh2.T(N0) && !hh2.p0(N0) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new qwc(i, length2);
+                            }
+                        }
+                    }
+                    i++;
                 }
+                i2 += i3;
             }
         }
-        if (!arrayList.isEmpty()) {
-            this.d.addAll(arrayList);
-            qwc qwcVar = this.e;
-            cn.r(qwcVar);
-            cn.h3(qwcVar, 300L);
+        if (i2 >= length) {
+            return i2;
         }
+        pod.i(i2 + 4294967296L);
+        return 0;
     }
 }

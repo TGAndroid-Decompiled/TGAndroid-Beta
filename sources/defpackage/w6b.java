@@ -1,259 +1,138 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RLottieNative;
-public final class w6b extends uj9 {
-    public int d1;
-    public int e1;
-    public int f1;
-    public Bitmap g1;
-    public final RLottieNative[] h1;
-    public final int[] i1;
-    public final int[] j1;
-    public final RLottieNative[] k1;
-    public final int[] l1;
-    public final int[] m1;
-    public boolean n1;
+import java.util.Arrays;
+public final class w6b implements Cloneable {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public w6b(String str, int i, int i2) {
-        super(str, i, i2);
-        this.h1 = new RLottieNative[5];
-        this.i1 = new int[5];
-        this.j1 = new int[5];
-        this.k1 = new RLottieNative[3];
-        this.l1 = new int[3];
-        this.m1 = new int[3];
-    }
-
-    public static int T(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i == 1) {
-            return 2;
-        }
-        if (i != 2) {
-            return 4;
-        }
-        return 3;
-    }
-
-    public final void S(boolean z) {
-        int i = 0;
-        int i2 = 0;
+    public w6b() {
+        int i;
+        int i2 = 4;
         while (true) {
-            RLottieNative[] rLottieNativeArr = this.h1;
-            if (i2 >= rLottieNativeArr.length) {
+            i = 40;
+            if (i2 >= 32) {
                 break;
             }
-            RLottieNative rLottieNative = rLottieNativeArr[i2];
-            if (rLottieNative != null) {
-                if (z && rLottieNative == this.o0) {
-                    this.o0 = null;
-                }
-                this.h1[i2].d();
-                this.h1[i2] = null;
+            int i3 = (1 << i2) - 12;
+            if (40 <= i3) {
+                i = i3;
+                break;
             }
             i2++;
         }
-        while (true) {
-            RLottieNative[] rLottieNativeArr2 = this.k1;
-            if (i < rLottieNativeArr2.length) {
-                RLottieNative rLottieNative2 = rLottieNativeArr2[i];
-                if (rLottieNative2 != null) {
-                    if (z && rLottieNative2 == this.W0) {
-                        this.W0 = null;
-                    }
-                    this.k1[i].d();
-                    this.k1[i] = null;
+        int i4 = i / 4;
+        this.a = new int[i4];
+        this.b = new Object[i4];
+    }
+
+    public final void a(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 != 0 && i <= this.a[i2 - 1]) {
+            c(i, obj);
+            return;
+        }
+        if (i2 >= this.a.length) {
+            int i3 = (i2 + 1) << 2;
+            int i4 = 4;
+            while (true) {
+                if (i4 >= 32) {
+                    break;
                 }
-                i++;
-            } else {
+                int i5 = (1 << i4) - 12;
+                if (i3 <= i5) {
+                    i3 = i5;
+                    break;
+                }
+                i4++;
+            }
+            int i6 = i3 / 4;
+            this.a = Arrays.copyOf(this.a, i6);
+            this.b = Arrays.copyOf(this.b, i6);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c = i2 + 1;
+    }
+
+    public final w6b clone() {
+        Object clone = super.clone();
+        clone.getClass();
+        w6b w6bVar = (w6b) clone;
+        w6bVar.a = (int[]) this.a.clone();
+        w6bVar.b = (Object[]) this.b.clone();
+        return w6bVar;
+    }
+
+    public final void c(int i, Object obj) {
+        int a = kx3.a(this.c, i, this.a);
+        if (a >= 0) {
+            this.b[a] = obj;
+            return;
+        }
+        int i2 = ~a;
+        int i3 = this.c;
+        if (i2 < i3) {
+            Object[] objArr = this.b;
+            if (objArr[i2] == u4e.a) {
+                this.a[i2] = i;
+                objArr[i2] = obj;
                 return;
             }
         }
-    }
-
-    @Override
-    public final int e() {
-        if (this.n0) {
-            return 3;
-        }
-        if (this.o0 == null || (this.N == 2 && this.W0 == null)) {
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void l() {
-        if (this.Z) {
-            i();
-            if (this.T == null) {
-                S(false);
-            }
-        }
-        if (this.o0 == null && this.W0 == null) {
-            A();
-            return;
-        }
-        this.X = true;
-        if (!r()) {
-            stop();
-        }
-        E();
-    }
-
-    @Override
-    public final int x(Bitmap bitmap, boolean z) {
-        Runnable runnable;
-        boolean z2;
-        if (this.g1 == null) {
-            try {
-                this.g1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
-            } catch (Throwable th) {
-                tk4.g(th, true);
-                return 2;
-            }
-        }
-        int i = -1;
-        if (this.N == 1) {
-            int i2 = 0;
+        if (i3 >= this.a.length) {
+            int i4 = (i3 + 1) << 2;
+            int i5 = 4;
             while (true) {
-                RLottieNative[] rLottieNativeArr = this.h1;
-                if (i2 >= rLottieNativeArr.length) {
+                if (i5 >= 32) {
                     break;
                 }
-                RLottieNative rLottieNative = rLottieNativeArr[i2];
-                int i3 = this.j1[i2];
-                Bitmap bitmap2 = this.g1;
-                if (i2 == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                i = rLottieNative.c(i3, bitmap2, z2);
-                if (i2 != 0) {
-                    int[] iArr = this.j1;
-                    int i4 = iArr[i2] + 1;
-                    if (i4 < this.i1[i2]) {
-                        iArr[i2] = i4;
-                    } else if (i2 != 4) {
-                        iArr[i2] = 0;
-                        this.R = false;
-                        if (this.W0 != null) {
-                            this.N = (byte) 2;
-                        }
-                    }
-                }
-                i2++;
-            }
-        } else {
-            if (this.Z0) {
-                int i5 = 0;
-                while (true) {
-                    int[] iArr2 = this.m1;
-                    if (i5 >= iArr2.length) {
-                        break;
-                    }
-                    iArr2[i5] = this.l1[i5] - 1;
-                    i5++;
-                }
-            }
-            if (this.n1) {
-                int[] iArr3 = this.j1;
-                int i6 = iArr3[0] + 1;
-                if (i6 < this.i1[0]) {
-                    iArr3[0] = i6;
-                } else {
-                    iArr3[0] = -1;
-                }
-            }
-            this.h1[0].c(Math.max(this.j1[0], 0), this.g1, true);
-            int i7 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr2 = this.k1;
-                if (i7 >= rLottieNativeArr2.length) {
+                int i6 = (1 << i5) - 12;
+                if (i4 <= i6) {
+                    i4 = i6;
                     break;
                 }
-                RLottieNative rLottieNative2 = rLottieNativeArr2[i7];
-                int i8 = this.m1[i7];
-                if (i8 < 0) {
-                    i8 = this.l1[i7] - 1;
-                }
-                rLottieNative2.c(i8, this.g1, false);
-                if (!this.R) {
-                    int[] iArr4 = this.m1;
-                    int i9 = iArr4[i7] + 1;
-                    if (i9 < this.l1[i7]) {
-                        iArr4[i7] = i9;
-                    } else {
-                        iArr4[i7] = -1;
-                    }
-                }
-                i7++;
+                i5++;
             }
-            int c = this.h1[4].c(this.j1[4], this.g1, false);
-            int[] iArr5 = this.j1;
-            int i10 = iArr5[4] + 1;
-            if (i10 < this.i1[4]) {
-                iArr5[4] = i10;
+            int i7 = i4 / 4;
+            this.a = Arrays.copyOf(this.a, i7);
+            this.b = Arrays.copyOf(this.b, i7);
+        }
+        int i8 = this.c;
+        if (i8 - i2 != 0) {
+            int[] iArr = this.a;
+            int i9 = i2 + 1;
+            uu.b(i9, i2, i8, iArr, iArr);
+            Object[] objArr2 = this.b;
+            uu.c(i9, i2, this.c, objArr2, objArr2);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c++;
+    }
+
+    public final String toString() {
+        int i = this.c;
+        if (i <= 0) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(i * 28);
+        sb.append('{');
+        int i2 = this.c;
+        for (int i3 = 0; i3 < i2; i3++) {
+            if (i3 > 0) {
+                sb.append(", ");
             }
-            int[] iArr6 = this.m1;
-            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
-                this.R = true;
-                this.Q++;
-            }
-            int i11 = this.d1;
-            int i12 = this.f1;
-            if (i11 == i12 && i12 == this.e1) {
-                if (this.m1[0] == this.l1[0] - 100) {
-                    this.n1 = true;
-                    if (i11 == 5) {
-                        WeakReference weakReference = this.L;
-                        if (weakReference == null) {
-                            runnable = null;
-                        } else {
-                            runnable = (Runnable) weakReference.get();
-                        }
-                        if (runnable != null) {
-                            cn.g3(runnable);
-                        }
-                    }
-                }
+            sb.append(this.a[i3]);
+            sb.append('=');
+            Object obj = this.b[i3];
+            if (obj != this) {
+                sb.append(obj);
             } else {
-                this.j1[0] = -1;
+                sb.append("(this Map)");
             }
-            i = c;
         }
-        if (i < 0) {
-            return 2;
-        }
-        Utilities.copyBitmaps(this.g1, bitmap);
-        return 1;
-    }
-
-    @Override
-    public final void y(boolean z) {
-        this.m0 = false;
-        this.n0 = true;
-        i();
-        g();
-        if (!this.a1 && !this.X0) {
-            if (this.T == null) {
-                S(true);
-                A();
-                return;
-            }
-            this.Z = true;
-            return;
-        }
-        this.Y0 = true;
-    }
-
-    @Override
-    public final void d() {
+        sb.append('}');
+        return sb.toString();
     }
 }

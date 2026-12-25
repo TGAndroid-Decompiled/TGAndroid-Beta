@@ -1,15 +1,10 @@
 package defpackage;
-
-import android.webkit.JavascriptInterface;
 public final class knd {
-    public final lnd a;
+    public final xmd a;
+    public final int b;
 
-    public knd(lnd lndVar) {
-        this.a = lndVar;
-    }
-
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        cn.g3(new ykd(this, str, (byte) 9));
+    public knd(xmd xmdVar, int i) {
+        this.a = xmdVar;
+        this.b = i;
     }
 }

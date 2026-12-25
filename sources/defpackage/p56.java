@@ -1,32 +1,28 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class p56 extends ClickableSpan {
-    public final i01[] a;
-    public final TLRPC.TL_chatInviteImporter b;
+public final class p56 implements RequestDelegate {
+    public final byte a;
+    public final r56 b;
 
-    public p56(i01[] i01VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
-        this.a = i01VarArr;
-        this.b = tL_chatInviteImporter;
+    public p56(r56 r56Var, byte b) {
+        this.a = b;
+        this.b = r56Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e T = LaunchActivity.T();
-        if (T != null) {
-            T.presentFragment(ProfileActivity.m3(this.b.user_id));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        r56 r56Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new h56(r56Var, tL_error, tLObject, (byte) 1));
+                return;
+            default:
+                cn.g3(new af5(r56Var, tL_error, (byte) 24));
+                return;
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

@@ -1,37 +1,16 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class utd extends c4 implements vv9 {
-    public static final Parcelable.Creator<utd> CREATOR = new vtd((byte) 2);
-    public final int a;
-    public final int b;
-    public final Intent c;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class utd extends a3c {
+    public final z2c d;
 
-    public utd(int i, int i2, Intent intent) {
-        this.a = i;
-        this.b = i2;
-        this.c = intent;
+    public utd(z2c z2cVar, ng4[] ng4VarArr, boolean z, int i) {
+        super(ng4VarArr, z, i);
+        this.d = z2cVar;
     }
 
     @Override
-    public final Status a() {
-        if (this.b == 0) {
-            return Status.e;
-        }
-        return Status.r;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        umf.k(parcel, 3, this.c, i);
-        umf.s(parcel, r);
+    public final void c(vb5 vb5Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(vb5Var, taskCompletionSource);
     }
 }

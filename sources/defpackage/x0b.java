@@ -1,263 +1,269 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
 import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_search;
-import org.telegram.ui.ActionBar.e;
-public final class x0b extends to9 {
-    public final Context c;
-    public aha e;
-    public int n;
-    public final byte r;
-    public int s;
-    public final a2b w;
-    public ArrayList d = new ArrayList();
-    public ArrayList f = new ArrayList();
-    public int h = 0;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class x0b extends u0b {
+    public final ArrayList H;
+    public boolean I;
+    public final a1b J;
+    public final boolean h;
+    public final int n;
+    public final ArrayList r;
+    public nob s;
+    public final int w;
+    public final v0b x;
+    public boolean y;
 
-    public x0b(a2b a2bVar, Context context, int i) {
-        this.w = a2bVar;
-        this.c = context;
-        this.r = i;
+    public x0b(defpackage.a1b r20, android.content.Context r21, int r22, boolean r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x0b.<init>(a1b, android.content.Context, int, boolean):void");
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        if (this.f.size() + this.d.size() != 0) {
-            return true;
+    public final boolean D(vo9 vo9Var) {
+        return false;
+    }
+
+    @Override
+    public final String F(int i) {
+        qh7 qh7Var;
+        TL_stories.StoryItem storyItem;
+        nob nobVar = this.s;
+        if (nobVar == null || i < 0 || i >= nobVar.i.size() || (qh7Var = (qh7) this.s.i.get(i)) == null || (storyItem = qh7Var.l) == null) {
+            return null;
+        }
+        return uo6.e0(storyItem.date, true);
+    }
+
+    @Override
+    public final void I() {
+        int i;
+        if (this.h) {
+            i = 9;
+        } else {
+            i = 8;
+        }
+        this.J.t1(i, true);
+    }
+
+    public final boolean M(int i) {
+        nob nobVar;
+        if (!this.h && (nobVar = this.s) != null) {
+            if (nobVar instanceof hob) {
+                a1b a1bVar = this.J;
+                TLRPC.User b2 = cq7.w1(a1bVar.k1.getCurrentAccount()).b2(Long.valueOf(a1bVar.c1));
+                if (b2 != null && b2.bot && b2.bot_has_main_app && b2.bot_can_edit) {
+                    return true;
+                }
+                return false;
+            } else if (i >= 0 && i < nobVar.i.size()) {
+                qh7 qh7Var = (qh7) this.s.i.get(i);
+                nob nobVar2 = this.s;
+                if (nobVar2.f > 0) {
+                    return true;
+                }
+                return nobVar2.m(qh7Var.i1());
+            } else {
+                return false;
+            }
         }
         return false;
     }
 
-    public final fi7 E(int i) {
-        if (i < this.d.size()) {
-            return (fi7) this.d.get(i);
-        }
-        return (fi7) this.f.get(i - this.d.size());
-    }
-
-    public final void F(int i, long j, long j2, String str) {
-        e eVar = this.w.k1;
-        if (!km3.B(j)) {
-            if (this.h != 0) {
-                eVar.getConnectionsManager().cancelRequest(this.h, true);
-                this.h = 0;
-                this.s--;
-            }
-            if (str != null && str.length() != 0) {
-                TLMethod_messages_search tLMethod_messages_search = new TLMethod_messages_search();
-                tLMethod_messages_search.limit = 50;
-                tLMethod_messages_search.offset_id = i;
-                byte b = this.r;
-                if (b == 1) {
-                    tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterDocument();
-                } else if (b == 3) {
-                    tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterUrl();
-                } else if (b == 4) {
-                    tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterMusic();
-                }
-                tLMethod_messages_search.q = str;
-                tLMethod_messages_search.peer = eVar.getMessagesController().m1(j);
-                if (j2 != 0) {
-                    int i2 = (j > eVar.getUserConfig().e() ? 1 : (j == eVar.getUserConfig().e() ? 0 : -1));
-                    int i3 = tLMethod_messages_search.flags;
-                    if (i2 == 0) {
-                        tLMethod_messages_search.flags = i3 | 4;
-                        tLMethod_messages_search.saved_peer_id = eVar.getMessagesController().m1(j2);
-                    } else {
-                        tLMethod_messages_search.flags = i3 | 2;
-                        tLMethod_messages_search.top_msg_id = (int) j2;
+    public final void N() {
+        wza wzaVar;
+        wza wzaVar2;
+        wza wzaVar3;
+        wza wzaVar4;
+        nob nobVar = this.s;
+        if (nobVar != null && !this.h) {
+            a1b a1bVar = this.J;
+            boolean z = a1bVar.e1;
+            wza[] wzaVarArr = a1bVar.b0;
+            int[] iArr = a1bVar.f1;
+            if ((!z || (a1bVar.d1 && nobVar.g() > 1)) && this.s.g() > 0 && !a1bVar.y0()) {
+                a1bVar.w();
+                boolean z2 = false;
+                if (this.s.g() < 5) {
+                    iArr[1] = this.s.g();
+                    if (wzaVarArr != null && (wzaVar3 = wzaVarArr[0]) != null && (wzaVar4 = wzaVarArr[1]) != null && wzaVar3.h != null && wzaVar4.h != null) {
+                        a1bVar.D1(false);
+                    }
+                    if (iArr[1] == 1) {
+                        z2 = true;
+                    }
+                    a1bVar.d1 = z2;
+                } else if (a1bVar.d1) {
+                    a1bVar.d1 = false;
+                    iArr[1] = Math.max(2, xwa.q1);
+                    if (wzaVarArr != null && (wzaVar = wzaVarArr[0]) != null && (wzaVar2 = wzaVarArr[1]) != null && wzaVar.h != null && wzaVar2.h != null) {
+                        a1bVar.D1(false);
                     }
                 }
-                if (tLMethod_messages_search.peer == null) {
-                    return;
-                }
-                int i4 = this.n + 1;
-                this.n = i4;
-                this.s++;
-                this.h = eVar.getConnectionsManager().sendRequest(tLMethod_messages_search, new fn7(this, i, i4, str, (byte) 1), 2);
-                eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
-                return;
+                a1bVar.e1 = true;
             }
-            this.f.clear();
-            this.n = 0;
-            f();
         }
     }
 
-    public final void G(String str, boolean z) {
-        aha ahaVar = this.e;
-        if (ahaVar != null) {
-            cn.r(ahaVar);
-            this.e = null;
+    public final int O() {
+        a1b a1bVar = this.J;
+        if (this == a1bVar.n) {
+            return a1bVar.f1[0];
         }
-        if (!this.d.isEmpty() || !this.f.isEmpty()) {
-            this.d.clear();
-            this.f.clear();
-            f();
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        int i = 0;
-        a2b a2bVar = this.w;
-        if (isEmpty) {
-            if (!this.d.isEmpty() || !this.f.isEmpty() || this.s != 0) {
-                this.d.clear();
-                this.f.clear();
-                if (this.h != 0) {
-                    a2bVar.k1.getConnectionsManager().cancelRequest(this.h, true);
-                    this.h = 0;
-                    this.s--;
-                    return;
-                }
-                return;
+        return a1bVar.f1[1];
+    }
+
+    public final ArrayList P() {
+        ArrayList arrayList = new ArrayList();
+        if (this.s != null) {
+            for (int i = 0; i < this.s.i.size(); i++) {
+                arrayList.add(Integer.valueOf(((qh7) this.s.i.get(i)).i1()));
             }
+        }
+        return arrayList;
+    }
+
+    public final void Q() {
+        if (this.s == null) {
             return;
         }
-        while (true) {
-            w0b[] w0bVarArr = a2bVar.b0;
-            if (i < w0bVarArr.length) {
-                w0b w0bVar = w0bVarArr[i];
-                if (w0bVar.y == this.r) {
-                    w0bVar.r.e(true, z);
-                }
-                i++;
-            } else {
-                aha ahaVar2 = new aha(this, str, (byte) 19);
-                this.e = ahaVar2;
-                cn.h3(ahaVar2, 300L);
-                return;
-            }
-        }
+        int O = O();
+        this.s.p(Math.min(100, Math.max(1, O / 2) * O * O), false);
     }
 
     @Override
     public final int b() {
-        int size = this.d.size();
-        int size2 = this.f.size();
-        if (size2 != 0) {
-            return size + size2;
+        int i = 0;
+        if (this.s == null) {
+            return 0;
         }
-        return size;
+        int size = this.r.size();
+        if (!this.s.l() || !this.J.f0()) {
+            i = this.s.g();
+        }
+        return size + i;
     }
 
     @Override
     public final int d(int i) {
-        return 24;
+        return 19;
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
+    public final int e() {
+        return b();
+    }
+
+    @Override
+    public void f() {
+        if (this.s != null) {
+            a1b a1bVar = this.J;
+            if (a1bVar.o0()) {
+                ArrayList arrayList = this.r;
+                arrayList.clear();
+                ArrayList E = cq7.w1(this.s.c).S1().E(a1bVar.c1);
+                if (E != null) {
+                    arrayList.addAll(E);
+                }
+            }
+        }
+        super.f();
+        N();
+    }
+
+    @Override
+    public final void t(vo9 vo9Var, int i) {
         boolean z;
-        char c;
         boolean z2;
-        char c2;
+        char c;
         boolean z3;
-        char c3;
-        View view = vp9Var.a;
-        a2b a2bVar = this.w;
-        long j = a2bVar.c1;
-        SparseArray[] sparseArrayArr = a2bVar.S0;
-        boolean z4 = false;
-        byte b = this.r;
-        if (b == 1) {
-            if (view instanceof aya) {
-                aya ayaVar = (aya) view;
-                fi7 E = E(i);
-                if (i != b() - 1) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                ayaVar.c(E, z3);
-                if (a2bVar.r1) {
-                    if (fi7.E0(E.k) == j) {
-                        c3 = 0;
-                    } else {
-                        c3 = 1;
+        if (this.s != null && vo9Var.f == 19) {
+            View view = vo9Var.a;
+            if (view instanceof d1b) {
+                d1b d1bVar = (d1b) view;
+                d1bVar.h0 = true;
+                ArrayList arrayList = this.r;
+                if (i >= 0 && i < arrayList.size()) {
+                    tob tobVar = (tob) arrayList.get(i);
+                    d1bVar.j0 = false;
+                    qh7 qh7Var = tobVar.O;
+                    if (qh7Var == null) {
+                        TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
+                        long j = tobVar.a;
+                        int i2 = (int) (j ^ (j >>> 32));
+                        tL_storyItem.messageId = i2;
+                        tL_storyItem.id = i2;
+                        tL_storyItem.attachPath = tobVar.f;
+                        qh7 qh7Var2 = new qh7(this.s.c, tL_storyItem);
+                        tobVar.O = qh7Var2;
+                        qh7Var2.m = tobVar;
+                        qh7Var = qh7Var2;
                     }
-                    if (sparseArrayArr[c3].indexOfKey(E.i1()) >= 0) {
-                        z4 = true;
-                    }
-                    ayaVar.b(z4, !a2bVar.U0);
+                    d1bVar.k(O(), qh7Var, false);
+                    d1bVar.h0 = true;
+                    d1bVar.setReorder(false);
+                    d1bVar.j(false, false);
                     return;
                 }
-                ayaVar.b(false, !a2bVar.U0);
-            }
-        } else if (b == 3) {
-            if (view instanceof dya) {
-                dya dyaVar = (dya) view;
-                fi7 E2 = E(i);
-                if (i != b() - 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                dyaVar.H = z2;
-                dyaVar.e();
-                dyaVar.f0 = E2;
-                dyaVar.requestLayout();
-                if (a2bVar.r1) {
-                    if (fi7.E0(E2.k) == j) {
-                        c2 = 0;
+                int size = i - arrayList.size();
+                if (size >= 0 && size < this.s.i.size()) {
+                    qh7 qh7Var3 = (qh7) this.s.i.get(size);
+                    if (qh7Var3 != null && this.s.m(qh7Var3.i1())) {
+                        z = true;
                     } else {
-                        c2 = 1;
+                        z = false;
                     }
-                    if (sparseArrayArr[c2].indexOfKey(E2.i1()) >= 0) {
-                        z4 = true;
+                    d1bVar.j0 = z;
+                    a1b a1bVar = this.J;
+                    if (!a1bVar.o0() && !d1bVar.j0) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
                     }
-                    dyaVar.f(z4, !a2bVar.U0);
+                    d1bVar.setReorder(z2);
+                    d1bVar.h = a1bVar.w0();
+                    d1bVar.k(O(), qh7Var3, false);
+                    if (a1bVar.r1 && qh7Var3 != null) {
+                        SparseArray[] sparseArrayArr = a1bVar.S0;
+                        if (qh7.E0(qh7Var3.k) == a1bVar.c1) {
+                            c = 0;
+                        } else {
+                            c = 1;
+                        }
+                        if (sparseArrayArr[c].indexOfKey(qh7Var3.i1()) >= 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        d1bVar.j(z3, true);
+                    } else {
+                        d1bVar.j(false, false);
+                    }
+                    d1bVar.l(this.y, false);
                     return;
                 }
-                dyaVar.f(false, !a2bVar.U0);
+                d1bVar.j0 = false;
+                d1bVar.k(O(), null, false);
+                d1bVar.h0 = true;
             }
-        } else if (b == 4 && (view instanceof wxa)) {
-            wxa wxaVar = (wxa) view;
-            fi7 E3 = E(i);
-            if (i != b() - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            wxaVar.f(E3, z);
-            if (a2bVar.r1) {
-                if (fi7.E0(E3.k) == j) {
-                    c = 0;
-                } else {
-                    c = 1;
-                }
-                if (sparseArrayArr[c].indexOfKey(E3.i1()) >= 0) {
-                    z4 = true;
-                }
-                wxaVar.e(z4, !a2bVar.U0);
-                return;
-            }
-            wxaVar.e(false, !a2bVar.U0);
         }
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        FrameLayout qp4Var;
-        a2b a2bVar = this.w;
-        h8c h8cVar = a2bVar.u1;
-        Context context = this.c;
-        byte b = this.r;
-        if (b == 1) {
-            qp4Var = new aya(0, h8cVar, context);
-        } else if (b == 4) {
-            qp4Var = new qp4(this, context, h8cVar, (byte) 1);
-        } else {
-            dya dyaVar = new dya(0, h8cVar, context);
-            dyaVar.setDelegate(a2bVar.J1);
-            qp4Var = dyaVar;
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        vo9 x = super.x(viewGroup, i);
+        View view = x.a;
+        if (view instanceof d1b) {
+            ((d1b) view).h0 = true;
         }
-        qp4Var.setLayoutParams(new hp9(-1, -2));
-        return new vp9(qp4Var);
+        return x;
+    }
+
+    @Override
+    public final int L(int i) {
+        return i;
     }
 }

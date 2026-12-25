@@ -1,17 +1,36 @@
 package defpackage;
-public enum xfc extends rhc {
+public enum xfc extends hgc {
     public xfc() {
-        super("CharacterReferenceInData", 1);
+        super("BeforeDoctypeSystemIdentifier", 61);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        int[] c = bfcVar.c(null, false);
-        if (c == null) {
-            bfcVar.f('&');
-        } else {
-            bfcVar.h(new String(c, 0, c.length));
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    cec cecVar = hgc.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            rdcVar.m(this);
+                            rdcVar.c = hgc.G0;
+                            return;
+                        }
+                        rdcVar.l(this);
+                        rdcVar.j();
+                        rdcVar.c = cecVar;
+                        return;
+                    }
+                    rdcVar.m(this);
+                    rdcVar.j();
+                    rdcVar.c = cecVar;
+                    return;
+                }
+                rdcVar.c = hgc.E0;
+                return;
+            }
+            rdcVar.c = hgc.D0;
         }
-        bfcVar.c = rhc.a;
     }
 }

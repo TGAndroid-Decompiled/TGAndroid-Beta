@@ -1,7 +1,4 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface dl6 extends Future {
-    void b(Runnable runnable, Executor executor);
+public interface dl6 {
+    void c(Object obj);
 }

@@ -1,8 +1,8 @@
 package defpackage;
+public final class qc4 {
+    public final od9 a;
 
-import java.io.Closeable;
-public abstract class qc4 extends n23 implements Closeable, AutoCloseable {
-    static {
-        n23.b.getClass();
+    public qc4(od9 od9Var) {
+        this.a = od9Var;
     }
 }

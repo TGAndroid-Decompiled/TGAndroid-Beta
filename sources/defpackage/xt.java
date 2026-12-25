@@ -7,7 +7,7 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Arrays;
 public final class xt extends c4 {
-    public static final Parcelable.Creator<xt> CREATOR = new z8e((byte) 27);
+    public static final Parcelable.Creator<xt> CREATOR = new q7e((byte) 27);
     public final String a;
     public final String b;
     public final ArrayList c;
@@ -34,7 +34,7 @@ public final class xt extends c4 {
         if (obj != this) {
             if (obj instanceof xt) {
                 xt xtVar = (xt) obj;
-                if (vg1.d(this.a, xtVar.a) && vg1.d(this.b, xtVar.b) && vg1.d(this.c, xtVar.c) && vg1.d(this.d, xtVar.d) && vg1.d(this.e, xtVar.e) && vg1.d(this.f, xtVar.f) && vg1.d(this.h, xtVar.h)) {
+                if (tg1.d(this.a, xtVar.a) && tg1.d(this.b, xtVar.b) && tg1.d(this.c, xtVar.c) && tg1.d(this.d, xtVar.d) && tg1.d(this.e, xtVar.e) && tg1.d(this.f, xtVar.f) && tg1.d(this.h, xtVar.h)) {
                     return true;
                 }
                 return false;
@@ -57,28 +57,28 @@ public final class xt extends c4 {
             size = arrayList.size();
         }
         String valueOf = String.valueOf(this.e);
-        StringBuilder l = xyb.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
-        l.append(size);
-        l.append(", senderAppIdentifier: ");
-        l.append(this.d);
-        l.append(", senderAppLaunchUrl: ");
-        yz6.v(l, valueOf, ", iconUrl: ", this.f, ", type: ");
-        l.append(this.h);
-        return l.toString();
+        StringBuilder m = bxb.m("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        m.append(size);
+        m.append(", senderAppIdentifier: ");
+        m.append(this.d);
+        m.append(", senderAppLaunchUrl: ");
+        jz6.w(m, valueOf, ", iconUrl: ", this.f, ", type: ");
+        m.append(this.h);
+        return m.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        umf.l(parcel, 6, this.d);
-        umf.k(parcel, 7, this.e, i);
-        umf.l(parcel, 8, this.f);
-        umf.l(parcel, 9, this.h);
-        umf.a(parcel, 10, this.n);
-        umf.a(parcel, 11, this.r);
-        umf.s(parcel, r);
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.l(parcel, 3, this.b);
+        nlf.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        nlf.l(parcel, 6, this.d);
+        nlf.k(parcel, 7, this.e, i);
+        nlf.l(parcel, 8, this.f);
+        nlf.l(parcel, 9, this.h);
+        nlf.a(parcel, 10, this.n);
+        nlf.a(parcel, 11, this.r);
+        nlf.s(parcel, r);
     }
 }

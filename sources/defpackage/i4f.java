@@ -1,20 +1,17 @@
 package defpackage;
+public final class i4f implements k68 {
+    public static final i4f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class i4f extends c4 {
-    public static final Parcelable.Creator<i4f> CREATOR = new gre((byte) 18);
-    public final int a;
-
-    public i4f(int i) {
-        this.a = i;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        umf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

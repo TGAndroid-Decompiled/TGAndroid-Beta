@@ -1,44 +1,18 @@
 package defpackage;
+public final class l0a {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class l0a implements s04, n0a {
-    public final byte a;
-    public final a0a b;
-
-    public l0a(a0a a0aVar, byte b) {
-        this.a = b;
-        this.b = a0aVar;
-    }
-
-    @Override
-    public final void a(String str) {
-        byte b = this.a;
-        a0a a0aVar = this.b;
-        switch (b) {
-            case 0:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
-                    tL_inlineButtonTypeUrl.url = str;
-                    a0aVar.a(tL_inlineButtonTypeUrl);
-                    return;
-                }
-                return;
-            default:
-                if (!TextUtils.isEmpty(str)) {
-                    TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
-                    tL_inlineButtonTypeCopy.copy_text = str;
-                    a0aVar.a(tL_inlineButtonTypeCopy);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-        tL_inlineButtonTypeUserProfile.user_id = j;
-        this.b.a(tL_inlineButtonTypeUserProfile);
+    public l0a(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

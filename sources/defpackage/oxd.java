@@ -1,26 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-public final class oxd implements i5e, pz3, mv2, l7g {
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return rz3.d(context, str, z);
-    }
+import java.util.concurrent.atomic.AtomicInteger;
+public final class oxd {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
 
-    @Override
-    public final int b(Context context, String str) {
-        return rz3.a(context, str);
-    }
-
-    @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override
-    public final Object w(rq2 rq2Var) {
-        return new nr9(rq2Var.c(sye.class));
+    public oxd(q20 q20Var) {
+        this.e = q20Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

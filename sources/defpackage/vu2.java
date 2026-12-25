@@ -1,69 +1,82 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class vu2 extends c4 {
-    public static final Parcelable.Creator<vu2> CREATOR = new z8e((byte) 6);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+import java.util.Collections;
+import java.util.HashSet;
+public final class vu2 {
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public kv2 f;
+    public final HashSet g;
 
-    public vu2(int i, int i2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vu2)) {
-            return false;
+    public vu2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(eh9.a(cls));
+        for (Class cls2 : clsArr) {
+            vjf.a(cls2, "Null interface");
+            this.b.add(eh9.a(cls2));
         }
-        vu2 vu2Var = (vu2) obj;
-        if (this.a != vu2Var.a || this.b != vu2Var.b || this.c != vu2Var.c || this.d != vu2Var.d) {
-            return false;
+    }
+
+    public final void a(dl3 dl3Var) {
+        if (!this.b.contains(dl3Var.a)) {
+            this.c.add(dl3Var);
+        } else {
+            to6.k("Components are not allowed to depend on interfaces they themselves provide.");
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
+    public final wu2 b() {
+        boolean z;
+        if (this.f != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            String str = this.a;
+            HashSet hashSet = new HashSet(this.b);
+            HashSet hashSet2 = new HashSet(this.c);
+            byte b = this.d;
+            boolean z2 = this.e;
+            return new wu2(str, hashSet, hashSet2, b, z2 ? 1 : 0, this.f, this.g);
+        }
+        qac.g("Missing required property: factory.");
+        return null;
     }
 
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        int i2 = this.b;
-        int length2 = String.valueOf(i2).length();
-        int i3 = this.c;
-        int length3 = String.valueOf(i3).length();
-        boolean z = this.d;
-        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
-        sb.append("ComplianceOptions{callerProductId=");
-        sb.append(i);
-        sb.append(", dataOwnerProductId=");
-        sb.append(i2);
-        sb.append(", processingReason=");
-        sb.append(i3);
-        sb.append(", isUserData=");
-        sb.append(z);
-        sb.append("}");
-        return sb.toString();
+    public final void c(int i) {
+        boolean z;
+        if (this.d == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            this.d = i;
+        } else {
+            qac.g("Instantiation type has already been set.");
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        umf.s(parcel, r);
+    public vu2(eh9 eh9Var, eh9... eh9VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(eh9Var);
+        for (eh9 eh9Var2 : eh9VarArr) {
+            vjf.a(eh9Var2, "Null interface");
+        }
+        Collections.addAll(this.b, eh9VarArr);
     }
 }

@@ -14,7 +14,7 @@ public final class pe implements ViewTreeObserver.OnScrollChangedListener {
     @Override
     public final void onScrollChanged() {
         boolean z;
-        z66 z66Var;
+        w66 w66Var;
         byte b = this.a;
         boolean z2 = false;
         Object obj = this.b;
@@ -36,36 +36,36 @@ public final class pe implements ViewTreeObserver.OnScrollChangedListener {
                 efVar.w.invalidate();
                 return;
             case 1:
-                ((qn4) obj).run();
+                ((on4) obj).run();
                 return;
             case 2:
-                g76 g76Var = (g76) obj;
-                if (g76Var.x0 != null && (z66Var = g76Var.m) != null && z66Var.isShowing()) {
+                d76 d76Var = (d76) obj;
+                if (d76Var.x0 != null && (w66Var = d76Var.m) != null && w66Var.isShowing()) {
                     int[] iArr = new int[2];
-                    g76Var.x0.getLocationOnScreen(iArr);
+                    d76Var.x0.getLocationOnScreen(iArr);
                     int i = iArr[0];
-                    int[] iArr2 = g76Var.A0;
+                    int[] iArr2 = d76Var.A0;
                     if (i != iArr2[0] || iArr[1] != iArr2[1]) {
                         iArr2[0] = i;
                         iArr2[1] = iArr[1];
-                        g76Var.R();
+                        d76Var.R();
                         return;
                     }
                     return;
                 }
                 return;
             case 3:
-                mgd mgdVar = (mgd) obj;
-                if (mgdVar.l1) {
-                    mgdVar.h0();
+                dfd dfdVar = (dfd) obj;
+                if (dfdVar.l1) {
+                    dfdVar.h0();
                     return;
                 }
                 return;
             default:
-                wid widVar = (wid) obj;
-                PopupWindow popupWindow = widVar.s;
+                nhd nhdVar = (nhd) obj;
+                PopupWindow popupWindow = nhdVar.s;
                 if (popupWindow != null && popupWindow.isShowing()) {
-                    widVar.c();
+                    nhdVar.c();
                     return;
                 }
                 return;

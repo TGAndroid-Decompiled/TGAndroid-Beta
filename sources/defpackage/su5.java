@@ -1,59 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Map;
-public final class su5 extends uu5 {
-    public final su5 e;
-    public ArrayList f;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
+public class su5 extends nc3 {
+    public final byte b;
 
-    public su5(String str, int i, Map map, su5 su5Var) {
-        super(i, str, map);
-        this.e = su5Var;
+    public su5(java.io.IOException r2, int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.su5.<init>(java.io.IOException, int, int):void");
     }
 
-    @Override
-    public final Map a() {
-        return this.c;
-    }
-
-    public final void b(int i) {
-        if (this.d > -1) {
-            return;
-        }
-        this.d = i;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((su5) obj).b(i);
-            }
-        }
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("BlockImpl{name='");
-        sb.append(this.a);
-        sb.append("', start=");
-        sb.append(this.b);
-        sb.append(", end=");
-        sb.append(this.d);
-        sb.append(", attributes=");
-        sb.append(this.c);
-        sb.append(", parent=");
-        su5 su5Var = this.e;
-        if (su5Var != null) {
-            str = su5Var.a;
+    public static su5 a(IOException iOException, int i) {
+        int i2;
+        String message = iOException.getMessage();
+        if (iOException instanceof SocketTimeoutException) {
+            i2 = 2002;
+        } else if (iOException instanceof InterruptedIOException) {
+            i2 = 1004;
+        } else if (message != null && ife.c(message).matches("cleartext.*not permitted.*")) {
+            i2 = 2007;
         } else {
-            str = null;
+            i2 = 2001;
         }
-        sb.append(str);
-        sb.append(", children=");
-        sb.append(this.f);
-        sb.append('}');
-        return sb.toString();
+        if (i2 == 2007) {
+            return new su5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
+        }
+        return new su5(iOException, i2, i);
+    }
+
+    public su5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
+    }
+
+    public su5() {
+        super(2008);
+        this.b = (byte) 1;
+    }
+
+    public su5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

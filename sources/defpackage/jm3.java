@@ -1,33 +1,40 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
-public abstract class jm3 {
-    public static final SparseArray a = new SparseArray(6);
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class jm3 implements yp3, iz2 {
+    public final nm3 a;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (charSequence instanceof SpannableStringBuilder) {
-            spannableStringBuilder = (SpannableStringBuilder) charSequence;
-        } else {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
+    public jm3(nm3 nm3Var) {
+        this.a = nm3Var;
+    }
+
+    @Override
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final void b(TLRPC.User user) {
+        this.a.y0(user);
+    }
+
+    @Override
+    public final boolean t(eq3 eq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, gjc gjcVar) {
+        if (!arrayList.isEmpty()) {
+            long j = ((ps7) arrayList.get(0)).a;
+            if (im3.D(j)) {
+                nm3 nm3Var = this.a;
+                nm3Var.y0(nm3Var.getMessagesController().b2(Long.valueOf(j)));
+                return true;
+            }
+            return true;
         }
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
-        }
-        SparseArray sparseArray = a;
-        pr2 pr2Var = (pr2) sparseArray.get(i);
-        if (pr2Var == null) {
-            pr2Var = new pr2(i, 0);
-            pr2Var.a(l8c.Rl);
-            sparseArray.put(i, pr2Var);
-        }
-        spannableStringBuilder.setSpan(pr2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
+        return true;
+    }
+
+    @Override
+    public final boolean v(eq3 eq3Var) {
+        return false;
     }
 }

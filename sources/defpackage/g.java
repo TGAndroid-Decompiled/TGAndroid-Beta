@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class g implements kyc {
+public final class g implements cxc {
     public final byte a;
     public final a1 b;
 
@@ -21,9 +21,9 @@ public final class g implements kyc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 z0 z0Var = a1Var.t2;
-                ws5 ws5Var = a1Var.x2;
-                if (ws5Var != null) {
-                    ws5Var.f(true);
+                ss5 ss5Var = a1Var.x2;
+                if (ss5Var != null) {
+                    ss5Var.f(true);
                 }
                 if (aiComposeTone instanceof t0) {
                     z0Var.d(aiComposeTone, true);
@@ -40,15 +40,15 @@ public final class g implements kyc {
                         i++;
                     }
                     int i3 = i2 + 1;
-                    boolean p = hwc.h(a1Var.a).p();
+                    boolean p = yuc.h(a1Var.a).p();
                     int i4 = a1Var.a;
                     if (p) {
-                        f = pq7.v1(i4).r4.l0.f();
+                        f = cq7.w1(i4).r4.l0.f();
                     } else {
-                        f = pq7.v1(i4).r4.k0.f();
+                        f = cq7.w1(i4).r4.k0.f();
                     }
                     if (i3 > f) {
-                        a1.n1(new d61(a1Var.C2, a1Var.K0), a1Var.a);
+                        a1.n1(new b61(a1Var.C2, a1Var.K0), a1Var.a);
                         return;
                     }
                     r0 r0Var = new r0(a1Var.getContext(), a1Var.K0);
@@ -66,9 +66,9 @@ public final class g implements kyc {
                     a1Var.X2[1] = null;
                     if (a1Var.d1() && sd.b(a1Var.a, a1Var.f2) != null) {
                         sd.e(a1Var.a, a1Var.f2, null);
-                        iz1 iz1Var = a1Var.S2;
-                        if (iz1Var != null) {
-                            iz1Var.run();
+                        gz1 gz1Var = a1Var.S2;
+                        if (gz1Var != null) {
+                            gz1Var.run();
                         }
                     }
                     a1Var.p1(true);
@@ -85,7 +85,7 @@ public final class g implements kyc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 a1Var.q2.b.add(0, aiComposeTone2);
                 a1Var.r1();
-                new d61(a1Var.C2, a1Var.K0).p(aiComposeTone2.emoji_id, xo6.a0(null, null, 2131754953, aiComposeTone2.title), xo6.M0(2131754954, null)).j();
+                new b61(a1Var.C2, a1Var.K0).p(aiComposeTone2.emoji_id, uo6.a0(null, null, 2131754953, aiComposeTone2.title), uo6.M0(2131754954, null)).j();
                 return;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
@@ -110,9 +110,9 @@ public final class g implements kyc {
                 int intValue = ((Integer) obj).intValue();
                 z0 z0Var2 = a1Var.s2;
                 if (z0Var2.getSelectedTab() != intValue) {
-                    ws5 ws5Var2 = a1Var.x2;
-                    if (ws5Var2 != null) {
-                        ws5Var2.f(true);
+                    ss5 ss5Var2 = a1Var.x2;
+                    if (ss5Var2 != null) {
+                        ss5Var2.f(true);
                     }
                     z0Var2.c(intValue, true);
                     a1Var.h1();

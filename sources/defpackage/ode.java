@@ -1,22 +1,17 @@
 package defpackage;
+public final class ode implements k68 {
+    public static final ode a = new Object();
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class ode extends off {
-    public final TaskCompletionSource b;
-    public final wee c;
-
-    public ode(TaskCompletionSource taskCompletionSource, wee weeVar) {
-        this.b = taskCompletionSource;
-        this.c = weeVar;
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
     }
 
     @Override
-    public final void t(mye myeVar) {
-        nof.a(myeVar.a, null, this.b);
-    }
-
-    @Override
-    public final void zze() {
-        this.c.T();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

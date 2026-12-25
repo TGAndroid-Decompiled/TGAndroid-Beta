@@ -7,7 +7,7 @@ public final class ok0 {
     public final boolean a;
 
     static {
-        n61 n61Var = o5c.c;
+        l61 l61Var = i4c.c;
         b = "\u200e";
         c = "\u200f";
         d = new ok0(false);
@@ -15,7 +15,7 @@ public final class ok0 {
     }
 
     public ok0(boolean z) {
-        n61 n61Var = o5c.a;
+        l61 l61Var = i4c.a;
         this.a = z;
     }
 

@@ -1,5 +1,5 @@
 package defpackage;
-public final class rt implements ot7 {
+public final class rt implements at7 {
     public final int a;
     public final String b;
 
@@ -9,7 +9,7 @@ public final class rt implements ot7 {
     }
 
     @Override
-    public final ix4 a() {
+    public final gx4 a() {
         return null;
     }
 
@@ -26,6 +26,6 @@ public final class rt implements ot7 {
     }
 
     @Override
-    public final void b(y67 y67Var) {
+    public final void b(j67 j67Var) {
     }
 }

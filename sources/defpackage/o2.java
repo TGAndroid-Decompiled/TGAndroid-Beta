@@ -1,3 +1,3 @@
 package defpackage;
-public interface o2 extends dl6 {
+public interface o2 extends bl6 {
 }

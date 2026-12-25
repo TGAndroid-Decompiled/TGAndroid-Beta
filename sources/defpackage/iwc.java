@@ -1,38 +1,25 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
-public final class iwc implements Runnable {
-    public final byte a;
-    public final UserInfoActivity b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class iwc extends mz4 {
+    public final n7 O;
+    public final jwc P;
 
-    public iwc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    public iwc(jwc jwcVar, Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        this.P = jwcVar;
+        n7 n7Var = this.r;
+        this.O = n7Var;
+        n7Var.setImeOptions(268435459);
+        n7Var.setHint(uo6.M0(2131742784, null));
+        n7Var.addTextChangedListener(new ms6(this, (byte) 25));
+        n7Var.setOnEditorActionListener(new irc(this, (byte) 1));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                return;
-            case 1:
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.j3.O(true);
-                    return;
-                }
-                return;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                return;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                return;
-        }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.P.A0(motionEvent, this.O);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

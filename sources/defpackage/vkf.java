@@ -1,11 +1,17 @@
 package defpackage;
+public final class vkf implements k68 {
+    public static final vkf a = new Object();
 
-import android.os.Build;
-public abstract class vkf {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

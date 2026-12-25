@@ -1,351 +1,157 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import androidx.appcompat.widget.ActionBarContainer;
-import org.telegram.messenger.ImageReceiver;
-public final class vs5 extends Drawable {
-    public static Paint c;
-    public final byte a;
-    public Object b;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.TimeZone;
+public final class vs5 extends ltc {
+    public final cxc e;
+    public ArrayList f = ohe.a(new jq3(this, (byte) 19));
+    public final ArrayList h = new ArrayList();
+    public boolean n;
+    public String r;
+    public c4b s;
+    public plb w;
 
-    public vs5(Context context) {
-        this.a = (byte) 4;
-        this.b = r0;
-        Drawable e = y50.e(context, 2131232831);
-        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
-        Drawable[] drawableArr = {e, context.getResources().getDrawable(2131232832).mutate()};
+    public vs5(zu zuVar, cxc cxcVar) {
+        this.e = cxcVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                canvas.save();
-                ws5 ws5Var = (ws5) this.b;
-                canvas.drawPath(ws5Var.I0, ws5Var.f0);
-                canvas.restore();
-                return;
-            case 1:
-                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
-                if (actionBarContainer.h) {
-                    Drawable drawable = actionBarContainer.f;
-                    if (drawable != null) {
-                        drawable.draw(canvas);
-                        return;
+    public final View createView(Context context) {
+        int i;
+        setHasOwnBackground(true);
+        View createView = super.createView(context);
+        this.fragmentView = createView;
+        f8c.h(d7c.U6, getResourceProvider(), createView);
+        this.a.z1();
+        b4b F = this.simpleActionBar.F();
+        getResourceProvider();
+        c4b a = F.a(0, 2131232517);
+        a.N();
+        a.H0 = new bp0(this);
+        this.s = a;
+        a.setSearchFieldHint(uo6.M0(2131745398, null));
+        this.s.setContentDescription(uo6.M0(2131745398, null));
+        plb plbVar = new plb(context, null, 1, null);
+        this.w = plbVar;
+        if (TextUtils.isEmpty(this.r)) {
+            i = 2131742264;
+        } else {
+            i = 2131742263;
+        }
+        plbVar.d.setText(uo6.M0(i, null));
+        this.w.e.setVisibility(8);
+        this.w.e(false, false);
+        this.w.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(this.w, eff.c(-1.0f, -1));
+        this.a.setEmptyView(this.w);
+        this.a.l(new zs2(this, (byte) 23));
+        return this.fragmentView;
+    }
+
+    @Override
+    public final void g0(ArrayList arrayList, jtc jtcVar) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeZone(TimeZone.getDefault());
+        int i = 5;
+        int i2 = 2;
+        if (TextUtils.isEmpty(this.r)) {
+            ArrayList arrayList2 = this.f;
+            if (arrayList2 != null) {
+                int size = arrayList2.size() - 1;
+                int i3 = 0;
+                while (size >= 0) {
+                    l31 l31Var = (l31) this.f.get(size);
+                    calendar.setTimeInMillis(l31Var.b);
+                    int i4 = calendar.get(i) + (calendar.get(i2) * 100) + (calendar.get(1) * 10000);
+                    if (i3 != i4) {
+                        if (i3 != 0) {
+                            arrayList.add(yrc.E(null));
+                        }
+                        arrayList.add(yrc.v(uo6.u(l31Var.b / 1000, false)));
+                        i3 = i4;
                     }
-                    return;
+                    String str = this.r;
+                    int i5 = eb.b;
+                    yrc M = yrc.M(eb.class);
+                    M.A = 3;
+                    M.r = false;
+                    M.I = l31Var;
+                    M.n = str;
+                    arrayList.add(M);
+                    size--;
+                    i = 5;
+                    i2 = 2;
                 }
-                Drawable drawable2 = actionBarContainer.d;
-                if (drawable2 != null) {
-                    drawable2.draw(canvas);
-                }
-                Drawable drawable3 = actionBarContainer.e;
-                if (drawable3 != null && actionBarContainer.n) {
-                    drawable3.draw(canvas);
-                    return;
-                }
-                return;
-            case 2:
-                canvas.save();
-                canvas.translate(0.0f, cn.M(1.0f));
-                sz0 sz0Var = (sz0) this.b;
-                sz0Var.Q0.setBounds(getBounds());
-                sz0Var.Q0.draw(canvas);
-                canvas.restore();
-                return;
-            case 3:
-                Rect bounds = getBounds();
-                j65 j65Var = (j65) this.b;
-                j65Var.t0.setBounds(bounds.left, bounds.top + j65Var.L1, bounds.right, bounds.bottom);
-                j65Var.t0.draw(canvas);
-                return;
-            case 4:
-                Drawable[] drawableArr = (Drawable[]) this.b;
-                for (int i = 0; i < drawableArr.length; i++) {
-                    drawableArr[i].setBounds(getBounds());
-                    drawableArr[i].draw(canvas);
-                }
-                return;
-            case 5:
-                c29 c29Var = (c29) this.b;
-                Rect bounds2 = getBounds();
-                c29Var.d(bounds2.left, 0.0f, bounds2.top, bounds2.right, 0.0f, bounds2.bottom);
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, c29Var.f);
-                return;
-            case 6:
-                canvas.save();
-                q24 q24Var = (q24) this.b;
-                if (q24Var.getBounds() != null) {
-                    canvas.scale(0.8333333f, 0.8333333f, q24Var.getBounds().centerX(), q24Var.getBounds().centerY());
-                }
-                q24Var.draw(canvas);
-                canvas.restore();
-                return;
-            case 7:
-                canvas.save();
-                canvas.translate(getBounds().left, getBounds().top);
-                ((ivb) this.b).draw(canvas);
-                canvas.restore();
-                return;
-            case 8:
-                ImageReceiver imageReceiver = (ImageReceiver) this.b;
-                imageReceiver.i0(getBounds());
-                imageReceiver.g(canvas);
-                return;
-            case 9:
-                Rect bounds3 = getBounds();
-                canvas.drawCircle(bounds3.centerX(), bounds3.centerY(), Math.max(bounds3.width(), bounds3.height()) / 2, (Paint) this.b);
-                return;
-            default:
-                ((z4c) this.b).c(getBounds().centerX() - (((z4c) this.b).c / 2.0f), getBounds().centerY(), 1.0f, l8c.v0(null, l8c.A6, false), canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return cn.M(20.0f);
-            case 3:
-            case 5:
-            case 6:
-            default:
-                return super.getIntrinsicHeight();
-            case 4:
-                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
-            case 7:
-                return ((ivb) this.b).getHeight();
-            case 8:
-                return cn.M(30.0f);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return cn.M(20.0f);
-            case 3:
-            case 5:
-            case 6:
-            default:
-                return super.getIntrinsicWidth();
-            case 4:
-                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
-            case 7:
-                return ((ivb) this.b).getWidth();
-            case 8:
-                return cn.M(30.0f);
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-                return 0;
-            case 2:
-                return -2;
-            case 3:
-                return -3;
-            case 4:
-            case 5:
-                return -2;
-            case 6:
-                return ((q24) this.b).getOpacity();
-            case 7:
-            case 8:
-            case 9:
-            default:
-                return -2;
-        }
-    }
-
-    @Override
-    public final void getOutline(Outline outline) {
-        switch (this.a) {
-            case 1:
-                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
-                if (actionBarContainer.h) {
-                    if (actionBarContainer.f != null) {
-                        actionBarContainer.d.getOutline(outline);
-                        return;
+            }
+        } else {
+            ArrayList arrayList3 = this.h;
+            int i6 = 0;
+            for (int size2 = arrayList3.size() - 1; size2 >= 0; size2--) {
+                l31 l31Var2 = (l31) arrayList3.get(size2);
+                calendar.setTimeInMillis(l31Var2.b);
+                int i7 = calendar.get(5) + (calendar.get(2) * 100) + (calendar.get(1) * 10000);
+                if (i6 != i7) {
+                    if (i6 != 0) {
+                        arrayList.add(yrc.E(null));
                     }
-                    return;
+                    arrayList.add(yrc.v(uo6.u(l31Var2.b / 1000, false)));
+                    i6 = i7;
                 }
-                Drawable drawable = actionBarContainer.d;
-                if (drawable != null) {
-                    drawable.getOutline(outline);
-                    return;
-                }
-                return;
-            default:
-                super.getOutline(outline);
-                return;
+                String str2 = this.r;
+                int i8 = eb.b;
+                yrc M2 = yrc.M(eb.class);
+                M2.A = 3;
+                M2.r = false;
+                M2.I = l31Var2;
+                M2.n = str2;
+                arrayList.add(M2);
+            }
+            if (this.n) {
+                arrayList.add(yrc.p(32));
+                arrayList.add(yrc.p(32));
+                arrayList.add(yrc.p(32));
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            arrayList.add(yrc.E(null));
         }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            case 2:
-                ((sz0) this.b).Q0.setAlpha(i);
-                return;
-            case 3:
-                return;
-            case 4:
-                int i2 = 0;
-                while (true) {
-                    Drawable[] drawableArr = (Drawable[]) this.b;
-                    if (i2 < drawableArr.length) {
-                        drawableArr[i2].setAlpha(i);
-                        i2++;
-                    } else {
-                        return;
-                    }
-                }
-            case 5:
-                return;
-            case 6:
-                ((q24) this.b).setAlpha(i);
-                return;
-            case 7:
-                return;
-            case 8:
-                ((ImageReceiver) this.b).setAlpha(i / 255.0f);
-                return;
-            case 9:
-            default:
-                return;
+    public final un9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final CharSequence h0() {
+        return uo6.M0(2131742266, null);
+    }
+
+    @Override
+    public final void i0(yrc yrcVar, View view) {
+        if (yrcVar.J(eb.class)) {
+            finishFragment();
+            this.e.a((l31) yrcVar.I);
         }
     }
 
     @Override
-    public final void setBounds(Rect rect) {
-        switch (this.a) {
-            case 6:
-                ((q24) this.b).setBounds(rect);
-                return;
-            default:
-                super.setBounds(rect);
-                return;
-        }
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            case 2:
-                ((sz0) this.b).Q0.setColorFilter(colorFilter);
-                return;
-            case 3:
-            case 4:
-            case 5:
-                return;
-            case 6:
-                ((q24) this.b).setColorFilter(colorFilter);
-                return;
-            case 7:
-                return;
-            case 8:
-                ((ImageReceiver) this.b).r1 = colorFilter;
-                return;
-            case 9:
-            default:
-                return;
-        }
+    public final boolean j0(yrc yrcVar, View view) {
+        return false;
     }
 
     @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 6:
-                ((q24) this.b).setBounds(i, i2, i3, i4);
-                return;
-            default:
-                super.setBounds(i, i2, i3, i4);
-                return;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(int i) {
-    }
-
-    private final void d(int i) {
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
-    }
-
-    private final void g(int i) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(ColorFilter colorFilter) {
-    }
-
-    private final void j(ColorFilter colorFilter) {
-    }
-
-    private final void k(ColorFilter colorFilter) {
-    }
-
-    private final void l(ColorFilter colorFilter) {
-    }
-
-    private final void m(ColorFilter colorFilter) {
-    }
-
-    private final void n(ColorFilter colorFilter) {
-    }
-
-    private final void o(ColorFilter colorFilter) {
-    }
-
-    public vs5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public vs5(ActionBarContainer actionBarContainer) {
-        this.a = (byte) 1;
-        this.b = actionBarContainer;
-    }
-
-    public vs5() {
-        this.a = (byte) 9;
-    }
-
-    public vs5(String str) {
-        this.a = (byte) 10;
-        this.b = new z4c(str.substring(0, !str.isEmpty()), 14.0f, cn.o());
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

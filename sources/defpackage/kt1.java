@@ -1,122 +1,48 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class kt1 extends bo0 {
-    public final byte s;
-    public final yx1 w;
+import org.telegram.tgnet.TLRPC;
+public final class kt1 implements js7 {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
 
-    public kt1(yx1 yx1Var, h8c h8cVar, int i, byte b) {
-        super(i, h8cVar);
-        this.s = b;
-        this.w = yx1Var;
+    public kt1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override
-    public final int B1() {
-        switch (this.s) {
-            case 2:
-                return e().B1();
-            default:
-                return super.B1();
-        }
-    }
-
-    @Override
-    public final int F0() {
-        switch (this.s) {
-            case 1:
-                return 0;
-            case 2:
-                return e().F0();
-            default:
-                return super.F0();
-        }
-    }
-
-    public final bo0 e() {
-        wx1 wx1Var;
-        boolean z = yxa.B0;
-        yx1 yx1Var = this.w;
-        if (z && (wx1Var = yx1Var.Ma) != null && wx1Var.a()) {
-            return yx1Var.x;
-        }
-        return yx1Var.y;
-    }
-
-    @Override
-    public final int i() {
-        int i;
-        int i2;
-        byte b = this.s;
-        yx1 yx1Var = this.w;
+    public final void a(int i) {
+        a61 a61Var;
+        byte b = this.a;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                i = ((e) yx1Var).currentAccount;
-                if (!fie.d(i, yx1Var.Ma)) {
-                    return l8c.E(or2.p(yx1Var.getThemedColor(l8c.De), 255), yx1Var.Ma);
+                wx1 wx1Var = ((mt1) obj).b;
+                if (i > 0 && wx1Var.getParentActivity() != null) {
+                    b61 b0 = b61.b0(wx1Var);
+                    if (this.b) {
+                        a61Var = a61.K;
+                    } else {
+                        a61Var = a61.M;
+                    }
+                    b0.m(a61Var, i, 0, 0, wx1Var.Ma).j();
+                    return;
                 }
-                wx1 wx1Var = yx1Var.Ma;
-                if (wx1Var != null && !wx1Var.a()) {
-                    a();
-                    return or2.p(this.d, 216);
-                }
-                a();
-                return l8c.E(this.d, yx1Var.Ma);
-            case 1:
-                return yx1Var.x.i();
-            case 2:
-                return e().i();
+                return;
             default:
-                i2 = ((e) yx1Var).currentAccount;
-                if (!fie.d(i2, yx1Var.Ma)) {
-                    return or2.p(yx1Var.getThemedColor(l8c.X5), 255);
+                lt1 lt1Var = (lt1) obj;
+                wx1 wx1Var2 = lt1Var.b.b;
+                if (i >= 50) {
+                    TLRPC.Chat chat = wx1Var2.e;
+                    TLRPC.User user = wx1Var2.f;
+                    boolean z = this.b;
+                    el.r(wx1Var2, true, chat, user, false, false, false, z, new ye1(lt1Var, z));
+                    return;
                 }
-                wx1 wx1Var2 = yx1Var.Ma;
-                if (wx1Var2 != null && !wx1Var2.a()) {
-                    a();
-                    return or2.p(this.d, 216);
-                }
-                a();
-                return this.d;
-        }
-    }
-
-    @Override
-    public final int k0() {
-        wx1 wx1Var;
-        switch (this.s) {
-            case 0:
-                int k0 = super.k0();
-                if (k0 != 0 && (wx1Var = this.w.Ma) != null && wx1Var.a()) {
-                    return 385875967;
-                }
-                return k0;
-            case 1:
-                return 0;
-            case 2:
-                return e().k0();
-            default:
-                return super.k0();
-        }
-    }
-
-    @Override
-    public final int m1() {
-        switch (this.s) {
-            case 2:
-                return e().m1();
-            default:
-                return super.m1();
-        }
-    }
-
-    @Override
-    public final int y0() {
-        switch (this.s) {
-            case 2:
-                return e().y0();
-            default:
-                return super.y0();
+                wx1Var2.Pa(wx1Var2.w4, true);
+                return;
         }
     }
 }

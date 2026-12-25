@@ -1,12 +1,14 @@
 package defpackage;
-public abstract class ylf {
-    public static boolean a(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            float f = fArr[0];
-            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
-                return true;
-            }
-        }
-        return false;
+public final class ylf implements k68 {
+    public static final ylf a = new Object();
+    public static final hj4 b = new hj4("errorCode", y50.o(u9e.h(o9e.class, new j7e(1))));
+    public static final hj4 c = new hj4("subjectSegmenterOptions", y50.o(u9e.h(o9e.class, new j7e(2))));
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        b2g b2gVar = (b2g) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, b2gVar.a);
+        l68Var.a(c, b2gVar.b);
     }
 }

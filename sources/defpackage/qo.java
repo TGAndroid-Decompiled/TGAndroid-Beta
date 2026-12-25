@@ -23,7 +23,7 @@ public abstract class qo extends Drawable {
     public final short k;
     public final float l;
     public final float m;
-    public final m93 n;
+    public final k93 n;
     public int o;
 
     public qo() {
@@ -38,7 +38,7 @@ public abstract class qo extends Drawable {
         this.k = (short) 300;
         this.l = 0.18f;
         this.m = 0.18f;
-        this.n = m93.h;
+        this.n = k93.h;
         this.o = 255;
         textPaint.setTextSize(cn.M(16.0f));
     }
@@ -120,11 +120,11 @@ public abstract class qo extends Drawable {
         if (f >= 1.0f) {
             return 1.0f;
         }
-        m93 m93Var = this.n;
-        if (m93Var == null) {
+        k93 k93Var = this.n;
+        if (k93Var == null) {
             return f;
         }
-        return m93Var.getInterpolation(f);
+        return k93Var.getInterpolation(f);
     }
 
     public final boolean d() {

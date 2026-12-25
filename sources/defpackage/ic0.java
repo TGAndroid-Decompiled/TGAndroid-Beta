@@ -1,34 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-public final class ic0 extends a73 {
+public final class ic0 extends y63 {
     public final Context a;
-    public final fo2 b;
-    public final fo2 c;
+    public final do2 b;
+    public final do2 c;
     public final String d;
 
-    public ic0(Context context, fo2 fo2Var, fo2 fo2Var2, String str) {
+    public ic0(Context context, do2 do2Var, do2 do2Var2, String str) {
         if (context != null) {
             this.a = context;
-            if (fo2Var != null) {
-                this.b = fo2Var;
-                if (fo2Var2 != null) {
-                    this.c = fo2Var2;
+            if (do2Var != null) {
+                this.b = do2Var;
+                if (do2Var2 != null) {
+                    this.c = do2Var2;
                     if (str != null) {
                         this.d = str;
                         return;
                     } else {
-                        uod.j("Null backendName");
+                        pod.j("Null backendName");
                         throw null;
                     }
                 }
-                uod.j("Null monotonicClock");
+                pod.j("Null monotonicClock");
                 throw null;
             }
-            uod.j("Null wallClock");
+            pod.j("Null wallClock");
             throw null;
         }
-        uod.j("Null applicationContext");
+        pod.j("Null applicationContext");
         throw null;
     }
 
@@ -36,8 +36,8 @@ public final class ic0 extends a73 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof a73) {
-            ic0 ic0Var = (ic0) ((a73) obj);
+        if (obj instanceof y63) {
+            ic0 ic0Var = (ic0) ((y63) obj);
             if (this.a.equals(ic0Var.a) && this.b.equals(ic0Var.b) && this.c.equals(ic0Var.c) && this.d.equals(ic0Var.d)) {
                 return true;
             }

@@ -1,136 +1,156 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.graphics.Path;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class np5 extends to9 {
-    public final Context c;
-    public final op5 d;
+import org.telegram.ui.Components.RadialProgress2;
+public final class np5 implements ex3 {
+    public final boolean H;
+    public boolean I;
+    public TLRPC.MessageExtendedMedia J;
+    public String K;
+    public final RadialProgress2 L;
+    public int M;
+    public final int N;
+    public final int O;
+    public int P;
+    public t3c Q;
+    public boolean R;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public final dg2 e;
+    public final ImageReceiver f;
+    public boolean h;
+    public final int n;
+    public final int r;
+    public final float[] s = new float[8];
+    public final Path w = new Path();
+    public String x;
+    public final boolean y;
 
-    public np5(op5 op5Var, Context context) {
-        this.d = op5Var;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(vp9 vp9Var) {
-        int b = vp9Var.b();
-        op5 op5Var = this.d;
-        if (b != op5Var.r && b != op5Var.n && b != op5Var.s && b != 0) {
-            return false;
+    public np5(dg2 dg2Var, qh7 qh7Var, TLRPC.MessageExtendedMedia messageExtendedMedia, boolean z, int i, int i2) {
+        int i3;
+        boolean z2;
+        this.M = 4;
+        this.O = 0;
+        this.P = 0;
+        this.e = dg2Var;
+        this.y = z;
+        this.H = false;
+        if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMedia) {
+            TLRPC.MessageMedia messageMedia = ((TLRPC.TL_messageExtendedMedia) messageExtendedMedia).media;
+            if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && qh7.W4(messageMedia.document)) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.H = z2;
+            i3 = (int) Math.max(1L, Math.round(qh7.K0(messageMedia.document)));
+            this.O = i3;
+        } else if (messageExtendedMedia instanceof TLRPC.TL_messageExtendedMediaPreview) {
+            TLRPC.TL_messageExtendedMediaPreview tL_messageExtendedMediaPreview = (TLRPC.TL_messageExtendedMediaPreview) messageExtendedMedia;
+            if ((tL_messageExtendedMediaPreview.flags & 4) != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.H = z2;
+            i3 = tL_messageExtendedMediaPreview.video_duration;
+            this.O = i3;
+        } else {
+            i3 = 0;
+            z2 = false;
         }
-        return true;
+        if (z2) {
+            this.P = i3;
+            this.Q = new t3c(cn.h0(i3, true, false), 12.0f, null);
+        }
+        ImageReceiver imageReceiver = new ImageReceiver(dg2Var);
+        this.f = imageReceiver;
+        imageReceiver.r1 = null;
+        this.n = i;
+        this.r = i2;
+        this.N = gx3.q(dg2Var.g6).k();
+        c(messageExtendedMedia, qh7Var);
+        RadialProgress2 radialProgress2 = new RadialProgress2(dg2Var, dg2Var.getResourcesProvider());
+        this.L = radialProgress2;
+        int a = a();
+        this.M = a;
+        radialProgress2.setIcon(a, false, false);
     }
 
-    @Override
-    public final int b() {
-        op5 op5Var = this.d;
-        if (op5Var.e) {
+    public final int a() {
+        if (this.H && !this.I) {
             return 0;
         }
-        return op5Var.x;
+        return 4;
     }
 
-    @Override
-    public final int d(int i) {
-        op5 op5Var = this.d;
-        if (i != op5Var.n && i != op5Var.s && i != op5Var.r) {
-            if (i != op5Var.w && i != op5Var.h) {
-                if (i == 0) {
-                    return 2;
-                }
-                return 0;
-            }
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        String str;
-        int i2 = vp9Var.f;
-        View view = vp9Var.a;
-        op5 op5Var = this.d;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    b5c b5cVar = (b5c) view;
-                    TLRPC.TL_chatInviteExported tL_chatInviteExported = op5Var.f;
-                    if (tL_chatInviteExported != null) {
-                        str = tL_chatInviteExported.link;
-                    } else {
-                        str = "error";
-                    }
-                    b5cVar.a.setText(str);
-                    b5cVar.setWillNotDraw(true);
-                    return;
-                }
-                return;
-            }
-            s5c s5cVar = (s5c) view;
-            if (i == op5Var.w) {
-                s5cVar.setText("");
-                return;
-            } else if (i == op5Var.h) {
-                TLRPC.Chat N0 = op5Var.getMessagesController().N0(Long.valueOf(op5Var.d));
-                if (hh2.T(N0) && !N0.megagroup) {
-                    s5cVar.setText(xo6.M0(2131752317, null));
-                    return;
-                } else {
-                    s5cVar.setText(xo6.M0(2131748547, null));
-                    return;
-                }
-            } else {
-                return;
-            }
-        }
-        b7c b7cVar = (b7c) view;
-        if (i == op5Var.n) {
-            b7cVar.b(xo6.M0(2131751685, null), true);
-        } else if (i == op5Var.s) {
-            b7cVar.b(xo6.M0(2131745011, null), false);
-        } else if (i == op5Var.r) {
-            b7cVar.b(xo6.M0(2131745581, null), true);
+    public final void b(int i) {
+        if (i != this.M) {
+            this.M = i;
+            this.L.setIcon(i, true, true);
         }
     }
 
+    public final void c(org.telegram.tgnet.TLRPC.MessageExtendedMedia r14, defpackage.qh7 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.np5.c(org.telegram.tgnet.TLRPC$MessageExtendedMedia, qh7):void");
+    }
+
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        int i2;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                ?? frameLayout2 = new FrameLayout(context);
-                TextView textView = new TextView(context);
-                frameLayout2.a = textView;
-                n9c.X(textView, l8c.A6, null);
-                textView.setTextSize(1, 16.0f);
-                int i3 = 3;
-                if (xo6.a0) {
-                    i2 = 5;
-                } else {
-                    i2 = 3;
-                }
-                textView.setGravity(i2 | 16);
-                if (xo6.a0) {
-                    i3 = 5;
-                }
-                frameLayout2.addView(textView, mgf.d(-1, -2.0f, i3 | 48, 23.0f, 10.0f, 23.0f, 10.0f));
-                n9c.h(l8c.X5, null, frameLayout2);
-                frameLayout = frameLayout2;
-            } else {
-                frameLayout = new s5c(context);
-            }
+    public final int getObserverTag() {
+        return this.N;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        float min;
+        int a;
+        if (j2 == 0) {
+            min = 0.0f;
         } else {
-            FrameLayout b7cVar = new b7c(context);
-            n9c.h(l8c.X5, null, b7cVar);
-            frameLayout = b7cVar;
+            min = Math.min(1.0f, ((float) j) / ((float) j2));
         }
-        return new vp9(frameLayout);
+        this.J.downloadProgress = min;
+        this.L.n(true, min);
+        if (min < 1.0f) {
+            a = 3;
+        } else {
+            a = a();
+        }
+        b(a);
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void n(long j, long j2) {
+        float min;
+        int a;
+        if (j2 == 0) {
+            min = 0.0f;
+        } else {
+            min = Math.min(1.0f, ((float) j) / ((float) j2));
+        }
+        this.J.uploadProgress = min;
+        this.L.n(true, min);
+        if (min < 1.0f) {
+            a = 3;
+        } else if (this.y) {
+            a = 6;
+        } else {
+            a = a();
+        }
+        b(a);
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void G(boolean z) {
+    }
+
+    @Override
+    public final void S(String str) {
     }
 }

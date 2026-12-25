@@ -1,6 +1,8 @@
 package defpackage;
-public final class t53 extends v53 {
-    public t53(CharSequence charSequence) {
-        super(charSequence, "android.credentials.CreateCredentialException.TYPE_USER_CANCELED");
+public abstract class t53 extends Exception {
+    public static final int a = 0;
+
+    public t53(java.lang.CharSequence r1, java.lang.String r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t53.<init>(java.lang.CharSequence, java.lang.String):void");
     }
 }

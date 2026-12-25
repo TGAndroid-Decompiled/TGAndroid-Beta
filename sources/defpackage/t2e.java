@@ -1,5 +1,5 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface t2e extends IInterface {
+public final class t2e {
+    public final Object a = new Object();
+    public long b = Long.MIN_VALUE;
 }

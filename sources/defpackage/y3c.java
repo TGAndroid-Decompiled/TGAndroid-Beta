@@ -1,58 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class y3c extends eg2 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class y3c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final a4c c;
+
+    public y3c(a4c a4cVar, int i, byte b) {
+        this.a = b;
+        this.c = a4cVar;
+        this.b = i;
+    }
+
     @Override
-    public final void L3(fi7 fi7Var, ai7 ai7Var, boolean z, boolean z2, boolean z3) {
-        yxa.y();
-        try {
-            M3(fi7Var, ai7Var, z, z2, z3, false);
-        } finally {
-            yxa.x();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        a4c a4cVar = this.c;
+        switch (b) {
+            case 0:
+                a4cVar.r = 0;
+                a4cVar.setBackgroundColor(i);
+                a4cVar.invalidate();
+                return;
+            default:
+                a4cVar.setBackgroundColor(i);
+                a4cVar.r = 0;
+                a4cVar.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        yxa.y();
-        try {
-            super.draw(canvas);
-        } finally {
-            yxa.x();
-        }
-    }
-
-    @Override
-    public final int getParentWidth() {
-        return j19.E(128.0f, cn.q.x, 2);
-    }
-
-    @Override
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        yxa.y();
-        try {
-            super.onLayout(z, i, i2, i3, i4);
-        } finally {
-            yxa.x();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        yxa.y();
-        try {
-            super.onMeasure(i, i2);
-        } finally {
-            yxa.x();
-        }
-    }
-
-    @Override
-    public final void v4() {
     }
 }

@@ -1,85 +1,61 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public class gr6 {
-    public static final long a = ez.a.objectFieldOffset(gr6.class.getDeclaredField("_cur$volatile"));
-    private volatile Object _cur$volatile = new ir6(8, false);
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
+public final class gr6 {
+    public final String a;
+    public final LocusId b;
 
-    public final boolean a(Runnable runnable) {
-        gr6 gr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            ir6 ir6Var = (ir6) unsafe.getObjectVolatile(this, j);
-            int a2 = ir6Var.a(runnable);
-            if (a2 == 0) {
-                return true;
-            }
-            if (a2 != 1) {
-                if (a2 != 2) {
-                    gr6Var = this;
-                } else {
-                    return false;
-                }
+    public gr6(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            this.a = str;
+            if (Build.VERSION.SDK_INT >= 29) {
+                this.b = ue.c(str);
+                return;
             } else {
-                ir6 c = ir6Var.c();
-                while (true) {
-                    Unsafe unsafe2 = ez.a;
-                    gr6Var = this;
-                    if (!unsafe2.compareAndSwapObject(gr6Var, a, ir6Var, c) && unsafe2.getObjectVolatile(gr6Var, j) == ir6Var) {
-                        this = gr6Var;
-                    }
-                }
-            }
-            this = gr6Var;
-        }
-    }
-
-    public final void b() {
-        gr6 gr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            ir6 ir6Var = (ir6) unsafe.getObjectVolatile(this, j);
-            if (ir6Var.b()) {
+                this.b = null;
                 return;
             }
-            ir6 c = ir6Var.c();
-            while (true) {
-                gr6Var = this;
-                if (!ez.a.compareAndSwapObject(gr6Var, a, ir6Var, c) && ez.a.getObjectVolatile(gr6Var, j) == ir6Var) {
-                    this = gr6Var;
-                }
-            }
-            this = gr6Var;
         }
+        to6.k("id cannot be empty");
+        throw null;
     }
 
-    public final int c() {
-        ir6 ir6Var = (ir6) ez.a.getObjectVolatile(this, a);
-        ir6Var.getClass();
-        long longVolatile = ez.a.getLongVolatile(ir6Var, ir6.g);
-        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || gr6.class != obj.getClass()) {
+            return false;
+        }
+        String str = ((gr6) obj).a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str == null) {
+                return true;
+            }
+            return false;
+        }
+        return str2.equals(str);
     }
 
-    public final Object d() {
-        gr6 gr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            ir6 ir6Var = (ir6) unsafe.getObjectVolatile(this, j);
-            Object d = ir6Var.d();
-            if (d != ir6.e) {
-                return d;
-            }
-            ir6 c = ir6Var.c();
-            while (true) {
-                gr6Var = this;
-                if (!ez.a.compareAndSwapObject(gr6Var, a, ir6Var, c) && ez.a.getObjectVolatile(gr6Var, j) == ir6Var) {
-                    this = gr6Var;
-                }
-            }
-            this = gr6Var;
+    public final int hashCode() {
+        int hashCode;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
+        return 31 + hashCode;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        int length = this.a.length();
+        sb.append(length + "_chars");
+        sb.append("]");
+        return sb.toString();
     }
 }

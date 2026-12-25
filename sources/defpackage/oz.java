@@ -1,5 +1,5 @@
 package defpackage;
-public final class oz implements el3 {
+public final class oz implements cl3 {
     public final char a;
 
     public oz(byte b) {
@@ -14,29 +14,29 @@ public final class oz implements el3 {
     }
 
     @Override
-    public final void a(a5c a5cVar, a5c a5cVar2, int i) {
-        q94 q94Var;
+    public final void a(u3c u3cVar, u3c u3cVar2, int i) {
+        o94 o94Var;
         String.valueOf(this.a);
         if (i == 1) {
-            q94Var = new q94((byte) 0);
+            o94Var = new o94((byte) 0);
         } else {
-            q94Var = new q94((byte) 3);
+            o94Var = new o94((byte) 3);
         }
-        for (lw6 lw6Var = (lw6) a5cVar.f; lw6Var != null && lw6Var != a5cVar2; lw6Var = (lw6) lw6Var.f) {
-            q94Var.b(lw6Var);
+        for (iw6 iw6Var = (iw6) u3cVar.f; iw6Var != null && iw6Var != u3cVar2; iw6Var = (iw6) iw6Var.f) {
+            o94Var.b(iw6Var);
         }
-        q94Var.g();
-        lw6 lw6Var2 = (lw6) a5cVar.f;
-        q94Var.f = lw6Var2;
-        if (lw6Var2 != null) {
-            lw6Var2.e = q94Var;
+        o94Var.g();
+        iw6 iw6Var2 = (iw6) u3cVar.f;
+        o94Var.f = iw6Var2;
+        if (iw6Var2 != null) {
+            iw6Var2.e = o94Var;
         }
-        q94Var.e = a5cVar;
-        a5cVar.f = q94Var;
-        lw6 lw6Var3 = (lw6) a5cVar.b;
-        q94Var.b = lw6Var3;
-        if (((lw6) q94Var.f) == null) {
-            lw6Var3.d = q94Var;
+        o94Var.e = u3cVar;
+        u3cVar.f = o94Var;
+        iw6 iw6Var3 = (iw6) u3cVar.b;
+        o94Var.b = iw6Var3;
+        if (((iw6) o94Var.f) == null) {
+            iw6Var3.d = o94Var;
         }
     }
 
@@ -51,14 +51,14 @@ public final class oz implements el3 {
     }
 
     @Override
-    public final int d(dl3 dl3Var, dl3 dl3Var2) {
-        if (dl3Var.d || dl3Var2.c) {
-            int i = dl3Var2.h;
-            if (i % 3 != 0 && (dl3Var.h + i) % 3 == 0) {
+    public final int d(bl3 bl3Var, bl3 bl3Var2) {
+        if (bl3Var.d || bl3Var2.c) {
+            int i = bl3Var2.h;
+            if (i % 3 != 0 && (bl3Var.h + i) % 3 == 0) {
                 return 0;
             }
         }
-        if (dl3Var.g >= 2 && dl3Var2.g >= 2) {
+        if (bl3Var.g >= 2 && bl3Var2.g >= 2) {
             return 2;
         }
         return 1;

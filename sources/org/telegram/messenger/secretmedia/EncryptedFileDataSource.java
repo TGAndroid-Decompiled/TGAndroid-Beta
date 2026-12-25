@@ -20,10 +20,10 @@ public final class EncryptedFileDataSource extends mi0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(snc sncVar) {
+    public EncryptedFileDataSource(kmc kmcVar) {
         this();
-        if (sncVar != null) {
-            addTransferListener(sncVar);
+        if (kmcVar != null) {
+            addTransferListener(kmcVar);
         }
     }
 
@@ -53,34 +53,34 @@ public final class EncryptedFileDataSource extends mi0 {
     }
 
     @Override
-    public long open(sc3 sc3Var) {
-        this.uri = sc3Var.a;
-        File file = new File(sc3Var.a.getPath());
+    public long open(qc3 qc3Var) {
+        this.uri = qc3Var.a;
+        File file = new File(qc3Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = ok4.M;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), rl4.q(name, ".key")));
+        Pattern pattern = mk4.M;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), pl4.q(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
-        encryptedFileInputStream.skip(sc3Var.e);
+        encryptedFileInputStream.skip(qc3Var.e);
         int length = (int) file.length();
-        transferInitializing(sc3Var);
-        long j = sc3Var.e;
+        transferInitializing(qc3Var);
+        long j = qc3Var.e;
         long j2 = length;
         if (j <= j2) {
             int i = (int) (j2 - j);
             this.bytesRemaining = i;
-            long j3 = sc3Var.f;
+            long j3 = qc3Var.f;
             if (j3 != -1) {
                 this.bytesRemaining = (int) Math.min(i, j3);
             }
             this.opened = true;
-            transferStarted(sc3Var);
-            long j4 = sc3Var.f;
+            transferStarted(qc3Var);
+            long j4 = qc3Var.f;
             if (j4 != -1) {
                 return j4;
             }
             return this.bytesRemaining;
         }
-        throw new pc3(2008);
+        throw new nc3(2008);
     }
 
     @Override

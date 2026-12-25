@@ -1,232 +1,168 @@
 package defpackage;
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.drawable.Drawable;
-import android.text.Editable;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.MetricAffectingSpan;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class lj9 implements LeadingMarginSpan {
-    public final float[] H;
-    private final Path I;
-    public final Paint J;
-    public final float[] K;
-    private final Path L;
-    public int M;
-    public qk4 N;
-    public SpannableString O;
-    public final boolean a;
-    public boolean b = true;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final kj9 s;
-    public um w;
-    public final Drawable x;
-    public final Paint y;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class lj9 extends FrameLayout {
+    public final yi9 a;
+    public final yi9 b;
+    public final k3a c;
+    public nk8 d;
+    public kj9 e;
+    public int f;
 
-    public lj9(boolean z, boolean z2, kj9 kj9Var) {
-        Paint paint = new Paint(1);
-        this.y = paint;
-        this.H = new float[8];
-        this.I = new Path();
-        Paint paint2 = new Paint(1);
-        this.J = paint2;
-        this.K = new float[8];
-        this.L = new Path();
-        this.M = -1;
-        this.a = z;
-        this.s = kj9Var;
-        this.e = z2;
-        this.x = y50.e(a.b, 2131231980);
-        paint2.setColor(this.M);
-        paint.setColor(or2.p(this.M, 30));
+    public lj9(Activity activity) {
+        super(activity);
+        this.f = 0;
+        setWillNotDraw(false);
+        ?? imageView = new ImageView(activity);
+        this.a = imageView;
+        ?? imageView2 = new ImageView(activity);
+        this.b = imageView2;
+        imageView.f(2131624236, 37, 37, null);
+        imageView2.f(2131624226, 37, 37, null);
+        imageView2.setAlpha(0.0f);
+        addView((View) imageView, eff.c(37.0f, 37));
+        addView((View) imageView2, eff.c(37.0f, 37));
+        k3a g0 = d7c.g0(cn.M(37.0f), 0, mr2.p(-1, 76));
+        this.c = g0;
+        g0.setCallback(this);
+        setClickable(true);
     }
 
-    public static void c(SpannableStringBuilder spannableStringBuilder) {
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         int i;
-        int i2;
-        int i3;
-        TreeSet treeSet = new TreeSet();
-        HashMap hashMap = new HashMap();
-        kj9[] kj9VarArr = (kj9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), kj9.class);
-        int i4 = 0;
-        while (true) {
-            int i5 = 1;
-            if (i4 >= kj9VarArr.length) {
-                break;
-            }
-            kj9 kj9Var = kj9VarArr[i4];
-            int spanStart = spannableStringBuilder.getSpanStart(kj9Var);
-            int spanEnd = spannableStringBuilder.getSpanEnd(kj9Var);
-            treeSet.add(Integer.valueOf(spanStart));
-            Integer valueOf = Integer.valueOf(spanStart);
-            if (hashMap.containsKey(Integer.valueOf(spanStart))) {
-                i2 = ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue();
-            } else {
-                i2 = 0;
-            }
-            if (kj9Var.a.e) {
-                i5 = 16;
-            }
-            hashMap.put(valueOf, Integer.valueOf(i2 | i5));
-            treeSet.add(Integer.valueOf(spanEnd));
-            Integer valueOf2 = Integer.valueOf(spanEnd);
-            if (hashMap.containsKey(Integer.valueOf(spanEnd))) {
-                i3 = ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue();
-            } else {
-                i3 = 0;
-            }
-            hashMap.put(valueOf2, Integer.valueOf(i3 | 2));
-            spannableStringBuilder.removeSpan(kj9Var);
-            spannableStringBuilder.removeSpan(kj9Var.a);
-            i4++;
-        }
-        Iterator it = treeSet.iterator();
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (it.hasNext()) {
-            Integer num = (Integer) it.next();
-            int intValue = num.intValue();
-            int intValue2 = ((Integer) hashMap.get(num)).intValue();
-            if (i6 != intValue) {
-                int i8 = intValue - 1;
-                if (i8 >= 0 && i8 < spannableStringBuilder.length() && spannableStringBuilder.charAt(i8) == '\n') {
-                    i = intValue - 1;
-                } else {
-                    i = intValue;
-                }
-                if (i7 > 0) {
-                    e(spannableStringBuilder, i6, i, z);
-                }
-                i6 = intValue + 1;
-                if (i6 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
-                    i6 = intValue;
-                }
-            }
-            if ((intValue2 & 2) != 0) {
-                i7--;
-            }
-            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
-                i7++;
-                if ((intValue2 & 16) != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-        }
-        if (i6 < spannableStringBuilder.length() && i7 > 0) {
-            e(spannableStringBuilder, i6, spannableStringBuilder.length(), z);
-        }
-    }
-
-    public static void d(Spannable spannable, int i, int i2, boolean z) {
-        lj9[] lj9VarArr = (lj9[]) spannable.getSpans(i, i2, lj9.class);
-        if (lj9VarArr != null && lj9VarArr.length > 0) {
-            return;
-        }
-        int j = Utilities.j(i, spannable.length(), 0);
-        int j2 = Utilities.j(i2, spannable.length(), 0);
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        lj9 lj9Var = new lj9(false, z, metricAffectingSpan);
-        metricAffectingSpan.a = lj9Var;
-        lj9Var.c = j;
-        lj9Var.d = j2;
-        spannable.setSpan(metricAffectingSpan, j, j2, 33);
-        spannable.setSpan(lj9Var, j, j2, 33);
-    }
-
-    public static int e(Editable editable, int i, int i2, boolean z) {
-        if (editable == 0) {
-            return -1;
-        }
-        int j = Utilities.j(i, editable.length(), 0);
-        int j2 = Utilities.j(i2, editable.length(), 0);
-        if (j > 0 && editable.charAt(j - 1) != '\n') {
-            editable.insert(j, "\n");
-            j++;
-            j2++;
-        }
-        int i3 = j2 + 1;
-        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
-            editable.insert(j2, "\n");
-        }
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        lj9 lj9Var = new lj9(true, z, metricAffectingSpan);
-        metricAffectingSpan.a = lj9Var;
-        lj9Var.c = j;
-        lj9Var.d = j2;
-        editable.setSpan(lj9Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.setSpan(metricAffectingSpan, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
-        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
-        return i3;
-    }
-
-    public static java.util.ArrayList f(defpackage.x04 r20, android.text.Layout r21, java.util.ArrayList r22, boolean[] r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lj9.f(x04, android.text.Layout, java.util.ArrayList, boolean[]):java.util.ArrayList");
-    }
-
-    public static ArrayList g(Layout layout, ArrayList arrayList) {
-        lj9[] lj9VarArr;
-        if (layout == null) {
-            if (arrayList != null) {
-                arrayList.clear();
-                return arrayList;
-            }
-        } else {
-            CharSequence text = layout.getText();
-            if (text != null && (text instanceof Spanned)) {
-                Spanned spanned = (Spanned) text;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                for (lj9 lj9Var : (lj9[]) spanned.getSpans(0, spanned.length(), lj9.class)) {
-                    boolean z = lj9Var.n;
-                    hj9 hj9Var = new hj9(null, layout, spanned, lj9Var);
-                    if (arrayList == null) {
-                        arrayList = new ArrayList();
+        kj9 kj9Var;
+        int action = motionEvent.getAction();
+        int i2 = 0;
+        if (action != 0) {
+            if (action != 1) {
+                if (action == 3 && (kj9Var = this.e) != null) {
+                    lj9[] lj9VarArr = (lj9[]) ((hr0) ((dc8) kj9Var).b).d;
+                    int length = lj9VarArr.length;
+                    while (i2 < length) {
+                        lj9 lj9Var = lj9VarArr[i2];
+                        yi9 yi9Var = lj9Var.a;
+                        yi9 yi9Var2 = lj9Var.b;
+                        yi9Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                        yi9Var2.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                        i2++;
                     }
-                    arrayList.add(hj9Var);
                 }
-                return arrayList;
-            } else if (arrayList != null) {
-                arrayList.clear();
+            } else {
+                kj9 kj9Var2 = this.e;
+                if (kj9Var2 != null) {
+                    lj9[] lj9VarArr2 = (lj9[]) ((hr0) ((dc8) kj9Var2).b).d;
+                    for (int i3 = 0; i3 <= this.f; i3++) {
+                        lj9 lj9Var2 = lj9VarArr2[i3];
+                        yi9 yi9Var3 = lj9Var2.a;
+                        yi9 yi9Var4 = lj9Var2.b;
+                        yi9Var3.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                        yi9Var4.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                    }
+                }
+                if (this.d != null) {
+                    int[] iArr = new int[2];
+                    getLocationOnScreen(iArr);
+                    int i4 = iArr[0];
+                    int i5 = iArr[1];
+                    nk8 nk8Var = this.d;
+                    float width = (getWidth() / 2.0f) + i4;
+                    float height = (getHeight() / 2.0f) + i5;
+                    int i6 = this.f + 1;
+                    hr0 hr0Var = (hr0) nk8Var.b;
+                    Activity activity = (Activity) nk8Var.c;
+                    if (i6 >= 4) {
+                        ?? imageView = new ImageView(activity);
+                        int M = cn.M(133.0f);
+                        imageView.f(2131624194, 133, 133, null);
+                        int[] iArr2 = new int[2];
+                        hr0Var.getLocationOnScreen(iArr2);
+                        int i7 = iArr2[0];
+                        int i8 = iArr2[1];
+                        hr0Var.addView((View) imageView, eff.c(133.0f, 133));
+                        float f = M / 2.0f;
+                        imageView.setTranslationX((width - i7) - f);
+                        imageView.setTranslationY((height - i8) - f);
+                        imageView.setOnAnimationEndListener(new jj9(hr0Var, imageView, (byte) 0));
+                        imageView.d();
+                    }
+                    q5d q5dVar = (q5d) hr0Var.e;
+                    if (q5dVar != null) {
+                        q5dVar.b.P = i6;
+                    }
+                }
+            }
+        } else {
+            kj9 kj9Var3 = this.e;
+            if (kj9Var3 != null) {
+                lj9[] lj9VarArr3 = (lj9[]) ((hr0) ((dc8) kj9Var3).b).d;
+                while (true) {
+                    i = this.f;
+                    if (i2 > i) {
+                        break;
+                    }
+                    lj9 lj9Var3 = lj9VarArr3[i2];
+                    yi9 yi9Var5 = lj9Var3.a;
+                    yi9 yi9Var6 = lj9Var3.b;
+                    yi9Var5.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
+                    yi9Var6.animate().alpha(1.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
+                    i2++;
+                }
+                for (int i9 = i + 1; i9 < lj9VarArr3.length; i9++) {
+                    lj9 lj9Var4 = lj9VarArr3[i9];
+                    yi9 yi9Var7 = lj9Var4.a;
+                    yi9 yi9Var8 = lj9Var4.b;
+                    yi9Var7.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                    yi9Var8.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                }
             }
         }
-        return arrayList;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final int getLeadingMargin(boolean z) {
-        float f;
-        if (this.b) {
-            f = 8.0f;
-        } else {
-            f = 10.0f;
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        k3a k3aVar = this.c;
+        if (k3aVar != null) {
+            k3aVar.setState(getDrawableState());
         }
-        return cn.M(f);
     }
 
     @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        k3a k3aVar = this.c;
+        if (k3aVar != null) {
+            k3aVar.jumpToCurrentState();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        k3a k3aVar = this.c;
+        k3aVar.setBounds(0, 0, width, height);
+        k3aVar.draw(canvas);
+    }
+
+    public void setAllStarsProvider(kj9 kj9Var) {
+        this.e = kj9Var;
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.c != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

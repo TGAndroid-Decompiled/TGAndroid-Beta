@@ -1,131 +1,221 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import org.json.JSONObject;
-public final class pu0 implements SensorEventListener {
+import android.content.DialogInterface;
+import android.os.StatFs;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
+public final class pu0 implements Runnable {
     public final byte a;
-    public long b;
-    public float[] c;
-    public final tu0 d;
+    public final Object b;
 
-    public pu0(tu0 tu0Var, byte b) {
+    public pu0(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        Object obj = this.b;
         switch (b) {
+            case 0:
+                ((ou0) obj).c();
+                return;
             case 1:
-                this.d = tu0Var;
-                this.c = new float[3];
+                ((qu0) obj).a();
                 return;
-            default:
-                this.d = tu0Var;
+            case 2:
+                ((ru0) obj).a();
                 return;
-        }
-    }
-
-    public final void c() {
-        byte b = this.a;
-        tu0 tu0Var = this.d;
-        switch (b) {
-            case 0:
-                if (tu0Var.k != null && this.c != null) {
-                    this.b = System.currentTimeMillis();
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("x", -this.c[0]);
-                        jSONObject.put("y", -this.c[1]);
-                        jSONObject.put("z", -this.c[2]);
-                        hy0 hy0Var = tu0Var.k;
-                        hy0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
+            case 3:
+                uv0 uv0Var = (uv0) obj;
+                if (uv0Var.isAttachedToWindow() && !uv0Var.c.canScrollVertically(1)) {
+                    uv0Var.a();
+                    return;
                 }
                 return;
-            default:
-                float[] fArr = this.c;
-                if (tu0Var.k != null) {
-                    this.b = System.currentTimeMillis();
-                    try {
-                        JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put("x", fArr[0]);
-                        jSONObject2.put("y", fArr[1]);
-                        jSONObject2.put("z", fArr[2]);
-                        hy0 hy0Var2 = tu0Var.k;
-                        hy0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
-                    } catch (Exception unused2) {
+            case 4:
+                ((r04) obj).requestFocus();
+                return;
+            case 5:
+                k31.u(((cy0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
+            case 6:
+                ((qz0) obj).invalidate();
+                return;
+            case 7:
+                ((rp) obj).e();
+                return;
+            case 8:
+                h01 h01Var = (h01) ((fp) obj).c;
+                DialogInterface.OnDismissListener onDismissListener = h01Var.J0;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(h01Var);
+                }
+                try {
+                    h01Var.D();
+                    return;
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                    return;
+                }
+            case 9:
+                try {
+                    ((a01) obj).b.D();
+                    return;
+                } catch (Exception e2) {
+                    rk4.g(e2, true);
+                    return;
+                }
+            case 10:
+                z01 z01Var = (z01) obj;
+                if (z01Var.d() != null) {
+                    z01Var.d().setDrawingFromOverlay(true);
+                    return;
+                }
+                return;
+            case 11:
+                ((c11) obj).f();
+                return;
+            case 12:
+                d31 d31Var = (d31) obj;
+                d31Var.d.C();
+                d31Var.a.quitSafely();
+                return;
+            case 13:
+                u51 u51Var = ((l41) obj).b;
+                y41 y41Var = u51Var.e;
+                y41Var.transitionRunningEnter = false;
+                y41Var.onEnterTransitionEnd();
+                if (u51Var.v) {
+                    u51Var.i(true);
+                    return;
+                }
+                return;
+            case 14:
+                cn.g(((TL_account.TL_businessChatLink) obj).link);
+                b61.b0(LaunchActivity.R()).k(false).j();
+                return;
+            case 15:
+                e91 e91Var = (e91) obj;
+                e91Var.d.clear();
+                e91Var.getMessagesController().n4.h(e91Var.e, e91Var.d);
+                e91Var.g0();
+                e91Var.finishFragment();
+                return;
+            case 16:
+                nc2 nc2Var = (nc2) obj;
+                ArrayList g1 = cn.g1();
+                File file = (File) g1.get(0);
+                file.getAbsolutePath();
+                if (!TextUtils.isEmpty(xwa.c0)) {
+                    int size = g1.size();
+                    for (int i = 0; i < size; i++) {
+                        File file2 = (File) g1.get(i);
+                        if (file2.getAbsolutePath().startsWith(xwa.c0) && file2.canWrite()) {
+                            file = file2;
+                        }
                     }
-                    fArr[0] = 0.0f;
-                    fArr[1] = 0.0f;
-                    fArr[2] = 0.0f;
+                }
+                try {
+                    StatFs statFs = new StatFs(file.getPath());
+                    cn.g3(new xs0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), nc2Var));
+                    return;
+                } catch (Exception e3) {
+                    rk4.g(e3, true);
+                    return;
+                }
+            case 17:
+                ((r91) obj).dismiss();
+                return;
+            case 18:
+                ((kc1) ((u8) obj).b).s0(true);
+                return;
+            case 19:
+                ((CameraController) obj).lambda$initCamera$1();
+                return;
+            case 20:
+                nd1 nd1Var = (nd1) ((o1) obj).b;
+                try {
+                    CameraView cameraView = nd1Var.d;
+                    cameraView.focusToPoint(cameraView.getWidth() / 2, nd1Var.d.getHeight() / 2, false);
+                } catch (Exception unused) {
+                }
+                CameraView cameraView2 = nd1Var.d;
+                if (cameraView2 != null) {
+                    nd1Var.o0(cameraView2.getTextureView().getBitmap());
+                    return;
+                }
+                return;
+            case 21:
+                ee1 ee1Var = (ee1) obj;
+                if (ml6.e(512)) {
+                    ee1Var.invalidateSelf();
+                    return;
+                }
+                return;
+            case 22:
+                ((me1) obj).c.d0 = false;
+                return;
+            case 23:
+                ((qe1) obj).invalidateSelf();
+                return;
+            case 24:
+                Runnable runnable = ((if1) obj).d;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 25:
+                jf1 jf1Var = (jf1) obj;
+                jf1Var.h = null;
+                jf1Var.g = null;
+                ((Runnable) jf1Var.f).run();
+                return;
+            case 26:
+                yh1 yh1Var = (yh1) obj;
+                String str = yh1Var.r;
+                if (str == null || str.length() > 0) {
+                    yh1Var.n = true;
+                    if (yh1Var.w.size() > 0) {
+                        z = false;
+                    }
+                    yh1Var.k0(z);
+                    yh1Var.n = false;
+                    return;
+                }
+                return;
+            case 27:
+                qi1 qi1Var = (qi1) obj;
+                if (qi1Var.W != -1) {
+                    qi1Var.Y.getNotificationCenter().j(qi1Var.W);
+                    qi1Var.W = -1;
+                }
+                if (e41.a) {
+                    rk4.b("admin logs chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
+            case 28:
+                yi1 yi1Var = ((xi1) obj).f;
+                yi1Var.getNotificationCenter().j(yi1Var.O0);
+                return;
+            default:
+                k20 k20Var = (k20) obj;
+                Runnable runnable2 = (Runnable) k20Var.w;
+                k20Var.w = null;
+                if (runnable2 != null) {
+                    runnable2.run();
                     return;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        byte b = this.a;
-        tu0 tu0Var = this.d;
-        switch (b) {
-            case 0:
-                h00 h00Var = tu0Var.m;
-                if (h00Var != null) {
-                    cn.r(h00Var);
-                    tu0Var.m = null;
-                }
-                if (!tu0Var.l && tu0Var.k != null) {
-                    long currentTimeMillis = System.currentTimeMillis() - this.b;
-                    this.c = sensorEvent.values;
-                    long j = tu0Var.c;
-                    if (currentTimeMillis < j) {
-                        h00 h00Var2 = new h00(this, (byte) 29);
-                        tu0Var.m = h00Var2;
-                        cn.h3(h00Var2, j - currentTimeMillis);
-                        return;
-                    }
-                    c();
-                    return;
-                }
-                return;
-            default:
-                qu0 qu0Var = tu0Var.o;
-                if (qu0Var != null) {
-                    cn.r(qu0Var);
-                    tu0Var.o = null;
-                }
-                if (!tu0Var.l && tu0Var.k != null) {
-                    float[] fArr = this.c;
-                    float f = fArr[0];
-                    float[] fArr2 = sensorEvent.values;
-                    fArr[0] = f + fArr2[0];
-                    fArr[1] = fArr[1] + fArr2[1];
-                    fArr[2] = fArr[2] + fArr2[2];
-                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
-                    long j2 = tu0Var.e;
-                    if (currentTimeMillis2 < j2) {
-                        qu0 qu0Var2 = new qu0(this, (byte) 0);
-                        tu0Var.o = qu0Var2;
-                        cn.h3(qu0Var2, j2 - currentTimeMillis2);
-                        return;
-                    }
-                    c();
-                    return;
-                }
-                return;
-        }
-    }
-
-    private final void a(Sensor sensor, int i) {
-    }
-
-    private final void b(Sensor sensor, int i) {
     }
 }

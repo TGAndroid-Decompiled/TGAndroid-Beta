@@ -1,35 +1,25 @@
 package defpackage;
-public final class g2g extends h7g {
-    private static final g2g zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
 
-    static {
-        ?? h7gVar = new h7g();
-        zzb = h7gVar;
-        h7g.e(g2g.class, h7gVar);
+import android.util.LruCache;
+import java.util.ArrayList;
+public final class g2g extends LruCache {
+    public final q57 a;
+
+    public g2g(q57 q57Var) {
+        super(20);
+        this.a = q57Var;
     }
 
     @Override
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new g7g(zzb);
-                }
-                return new h7g();
-            }
-            sye syeVar = sye.s;
-            return new e9g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", syeVar, "zzf", syeVar});
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) this.a.g;
+        Integer num = (Integer) obj;
+        a77 a77Var = (a77) obj2;
+        a77 a77Var2 = (a77) obj3;
+        if (!z) {
+            return;
         }
-        return (byte) 1;
+        rjf.h(arrayList);
+        arrayList.add(num);
     }
 }

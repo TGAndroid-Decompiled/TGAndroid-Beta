@@ -1,17 +1,12 @@
 package defpackage;
-public final class qie implements y68 {
-    public static final qie a = new Object();
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import java.util.List;
+public abstract class qie {
+    public static String a(String str) {
+        if (str != null) {
+            return f5b.h(new f5b(str, (List) null));
         }
-        throw new ClassCastException();
+        to6.k("applicationId cannot be null");
+        return null;
     }
 }

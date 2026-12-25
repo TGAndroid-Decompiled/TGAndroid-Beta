@@ -24,9 +24,9 @@ public final class g30 {
             }
             this.d = false;
             this.a = textureView;
-            lq3 lq3Var = (lq3) this.b;
-            if (lq3Var != null) {
-                lq3Var.a(textureView);
+            jq3 jq3Var = (jq3) this.b;
+            if (jq3Var != null) {
+                jq3Var.a(textureView);
             }
         }
     }

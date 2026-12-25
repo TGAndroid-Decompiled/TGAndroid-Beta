@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
-public final class dz extends to9 {
+public final class dz extends tn9 {
     public TLRPC.WebPage I;
     public TL_iv.pageBlockChannel J;
     public boolean K;
@@ -140,8 +140,8 @@ public final class dz extends to9 {
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        int i = vp9Var.f;
+    public final boolean D(vo9 vo9Var) {
+        int i = vo9Var.f;
         if (i != 23 && i != 24) {
             return false;
         }
@@ -156,7 +156,7 @@ public final class dz extends to9 {
             TL_iv.pageBlockPhoto pageblockphoto = (TL_iv.pageBlockPhoto) pageBlock;
             TLRPC.Photo e = cz.e(this.I, pageblockphoto.photo_id);
             if (e != null) {
-                pageblockphoto.thumb = ok4.y(e.sizes, 56, true, null, false);
+                pageblockphoto.thumb = mk4.y(e.sizes, 56, true, null, false);
                 pageblockphoto.thumbObject = e;
                 arrayList.add(pageBlock);
             }
@@ -164,7 +164,7 @@ public final class dz extends to9 {
             TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
             TLRPC.Document a = cz.a(this.I, pageblockvideo.video_id);
             if (a != null) {
-                pageblockvideo.thumb = ok4.y(a.thumbs, 56, true, null, false);
+                pageblockvideo.thumb = mk4.y(a.thumbs, 56, true, null, false);
                 pageblockvideo.thumbObject = a;
                 arrayList.add(pageBlock);
             }
@@ -212,8 +212,8 @@ public final class dz extends to9 {
         }
     }
 
-    public final void H(int r28, defpackage.vp9 r29, org.telegram.tgnet.tl.TL_iv.PageBlock r30, int r31, int r32, boolean r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dz.H(int, vp9, org.telegram.tgnet.tl.TL_iv$PageBlock, int, int, boolean):void");
+    public final void H(int r28, defpackage.vo9 r29, org.telegram.tgnet.tl.TL_iv.PageBlock r30, int r31, int r32, boolean r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dz.H(int, vo9, org.telegram.tgnet.tl.TL_iv$PageBlock, int, int, boolean):void");
     }
 
     public final boolean J(ty tyVar) {
@@ -553,7 +553,7 @@ public final class dz extends to9 {
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
+    public final void t(vo9 vo9Var, int i) {
         if (this.M) {
             i--;
         }
@@ -561,13 +561,13 @@ public final class dz extends to9 {
         if (i2 >= 0) {
             ArrayList arrayList = this.d;
             if (i2 < arrayList.size()) {
-                H(vp9Var.f, vp9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
+                H(vo9Var.f, vo9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
             }
         }
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
+    public final vo9 x(ViewGroup viewGroup, int i) {
         TextView textView;
         View axVar;
         View wxVar;
@@ -711,23 +711,23 @@ public final class dz extends to9 {
                     }
             }
         } else {
-            View na2Var = new na2(activity, (byte) 2);
-            na2Var.setImportantForAccessibility(2);
-            textView = na2Var;
+            View la2Var = new la2(activity, (byte) 2);
+            la2Var.setImportantForAccessibility(2);
+            textView = la2Var;
         }
-        textView.setLayoutParams(new hp9(-1, -2));
+        textView.setLayoutParams(new ho9(-1, -2));
         textView.setFocusable(true);
-        return new vp9(textView);
+        return new vo9(textView);
     }
 
     @Override
-    public final void y(vp9 vp9Var) {
+    public final void y(vo9 vo9Var) {
         int i;
-        int i2 = vp9Var.f;
+        int i2 = vo9Var.f;
         if (i2 != 90 && i2 != 91) {
             return;
         }
-        my myVar = (my) vp9Var.a;
+        my myVar = (my) vo9Var.a;
         TL_iv.Page page = this.I.cached_page;
         if (page != null) {
             i = page.views;
@@ -744,16 +744,16 @@ public final class dz extends to9 {
             myVar.c = true;
             textView.setVisibility(0);
             textView2.setGravity(21);
-            textView.setText(xo6.H(',', "Views", i));
+            textView.setText(uo6.H(',', "Views", i));
         }
-        int i3 = l8c.G6;
-        int v0 = l8c.v0(null, i3, false);
-        int i4 = l8c.s6;
-        textView2.setTextColor(l8c.v0(null, i4, false));
-        textView.setTextColor(l8c.v0(null, i4, false));
+        int i3 = d7c.G6;
+        int v0 = d7c.v0(null, i3, false);
+        int i4 = d7c.s6;
+        textView2.setTextColor(d7c.v0(null, i4, false));
+        textView.setTextColor(d7c.v0(null, i4, false));
         textView2.setBackgroundColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-        n9c.X(textView2, i4, null);
-        n9c.X(textView, i4, null);
-        n9c.i(textView2, n9c.g(i3, 34), null);
+        f8c.X(textView2, i4, null);
+        f8c.X(textView, i4, null);
+        f8c.i(textView2, f8c.g(i3, 34), null);
     }
 }

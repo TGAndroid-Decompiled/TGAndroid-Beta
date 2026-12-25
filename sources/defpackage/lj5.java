@@ -1,40 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class lj5 implements Runnable {
-    public final yl5 a;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.LaunchActivity;
+public final class lj5 extends un9 {
+    public final ul5 i3;
 
-    public lj5(yl5 yl5Var) {
-        this.a = yl5Var;
+    public lj5(ul5 ul5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.i3 = ul5Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        yl5 yl5Var = this.a;
-        p5b p5bVar = yl5Var.M1;
-        gl5 gl5Var = yl5Var.N1;
-        if (gl5Var != null && !yl5Var.L) {
-            fh2 fh2Var = yl5Var.S2;
-            if (fh2Var != null) {
-                i = fh2Var.b.schedule_date;
-            } else {
-                i = yl5Var.b4;
-            }
-            if (i != 0) {
-                int currentTime = i - ConnectionsManager.getInstance(yl5Var.m1.a).getCurrentTime();
-                if (currentTime >= 86400) {
-                    gl5Var.l(xo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
-                } else {
-                    gl5Var.l(cn.k0(Math.abs(currentTime)), false);
-                    if (currentTime < 0 && p5bVar.getTag() == null) {
-                        p5bVar.setTag(1);
-                        p5bVar.l(xo6.M0(2131742883, null), false);
-                    }
-                }
-                yl5Var.O1.l(xo6.W(3, i, true), false);
-                cn.h3(yl5Var.n4, 1000L);
-            }
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        zl5 zl5Var = (zl5) view;
+        ul5 ul5Var = this.i3;
+        dl5 dl5Var = ul5Var.I1;
+        pj5 pj5Var = ul5Var.S3;
+        if (pj5Var.r == null && !ul5Var.C4.k()) {
+            zl5Var.setAlpha(1.0f);
+            zl5Var.setTranslationX(0.0f);
+            zl5Var.setTranslationY(0.0f);
         }
+        lj5 lj5Var = ul5Var.d4;
+        zl5Var.getClass();
+        lj5Var.getClass();
+        if (RecyclerView.U(zl5Var) == -1 && zl5Var.getRenderer() != null) {
+            return true;
+        }
+        if (zl5Var.getTranslationY() != 0.0f && zl5Var.getRenderer() != null && zl5Var.getRenderer().c != null) {
+            float top = dl5Var.getTop() - getTop();
+            float measuredHeight = dl5Var.getMeasuredHeight() + top;
+            float f = pj5Var.c;
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
     }
 }

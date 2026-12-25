@@ -1,18 +1,12 @@
 package defpackage;
 
-import org.telegram.messenger.voip.NativeInstance;
-public final class x7a implements Runnable {
-    public final byte a;
-    public final NativeInstance b;
-
-    public x7a(NativeInstance nativeInstance, byte b) {
-        this.a = b;
-        this.b = nativeInstance;
-    }
-
+import android.view.View;
+public final class x7a extends jo0 {
     @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.stopGroup();
+    public final ho0 c(View view, zn0 zn0Var, boolean z) {
+        ho0 c = super.c(view, zn0Var, z);
+        c.S = new va5(cn.O(1.1f), (Math.round(68.85f) << 24) | 16777215, cn.O(1.05f), (Math.round(58.65f) << 24) | 16777215, cn.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

@@ -1,186 +1,166 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_getSavedRingtones;
-public final class j4a {
-    public static volatile long g;
-    public static volatile long h;
-    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
-    public final long a;
-    public final int c;
-    public int d;
-    public boolean f;
-    public String b = null;
-    public final ArrayList e = new ArrayList();
+import android.opengl.GLES20;
+public final class j4a extends aj0 {
+    public final k4a h;
+    public final bh0 i;
+    public final k6a j;
+    public final r11[] k;
+    public final float[] l;
+    public final float[] m;
+    public final float[] n;
+    public int o;
+    public int p;
+    public int q;
 
-    public j4a(int i2) {
-        this.c = i2;
-        this.a = hwc.h(i2).n;
-        SharedPreferences d = d();
+    public j4a(k4a k4aVar) {
+        super(1, false);
+        this.j = new k6a();
+        this.k = new r11[]{new r11((byte) 2), new r11((byte) 2)};
+        this.l = new float[4];
+        this.m = new float[4];
+        this.n = new float[3];
+        this.h = k4aVar;
         try {
-            g = d.getLong("hash", 0L);
-            h = d.getLong("lastReload", 0L);
-        } catch (Exception e) {
-            tk4.g(e, true);
+            bh0 bh0Var = new bh0("attribute vec4 aPosition;\nuniform vec4 uWindow;\nvarying vec2 vLocal;\nvoid main() {\n  vLocal = aPosition.xy;\n  vec2 p = uWindow.xy + aPosition.xy * uWindow.z;\n  gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0);\n}\n", "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform sampler2D uTexSampler;\nuniform sampler2D uRadii;\nuniform vec4 uSource;\nuniform float uAlpha;\nuniform float uEdge;\nuniform float uRim;\nuniform float uShadow;\nvarying vec2 vLocal;\nfloat shapeSample(float k) {\n  vec2 rg = texture2D(uRadii, vec2((k + 0.5) / 512.0, 0.5)).rg;\n  return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(vec2 p) {\n  float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n  float x = u * 512.0 - 0.5;\n  float i = floor(x);\n  float f = x - i;\n  float r0 = shapeSample(i - 1.0), r1 = shapeSample(i), r2 = shapeSample(i + 1.0), r3 = shapeSample(i + 2.0);\n  return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n  vec2 p = vLocal * 2.0 - 1.0;\n  float d = length(p);\n  if (uShadow > 0.0) {\n    float s = 1.0 - smoothstep(0.55, 1.0, d);\n    gl_FragColor = vec4(0.0, 0.0, 0.0, s * s * uShadow);\n    return;\n  }\n  float q = d / max(shapeRadius(p), 1e-3);\n  float a = (1.0 - smoothstep(1.0 - uEdge, 1.0, q)) * uAlpha;\n  if (a <= 0.0) discard;\n  vec2 frame = uSource.xy + vLocal * uSource.zw;\n  vec3 color = texture2D(uTexSampler, vec2(frame.x, 1.0 - frame.y)).rgb;\n  float rim = smoothstep(1.0 - uEdge * 3.5, 1.0 - uEdge, q) * (1.0 - smoothstep(1.0 - uEdge, 1.0, q));\n  color = mix(color, vec3(1.0), rim * uRim);\n  gl_FragColor = vec4(color * a, a);\n}\n");
+            this.i = bh0Var;
+            bh0Var.f("aPosition", new float[]{0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f});
+        } catch (u95 e) {
+            throw new jzc(e);
         }
-        cn.g3(new h4a(this, (byte) 0));
     }
 
-    public final void a(TLRPC.Document document) {
-        if (document == null || c(document.id) != null) {
-            return;
+    @Override
+    public final e5b a(int i, int i2) {
+        this.o = i;
+        this.p = i2;
+        float f = this.h.a.f;
+        int min = Math.min(i, i2);
+        if (f < 1.0f) {
+            min = Math.min(min, Math.max(16, ((int) Math.ceil((min * f) / 16.0f)) << 4));
         }
-        ?? obj = new Object();
-        obj.a = document;
-        int i2 = this.d;
-        this.d = i2 + 1;
-        obj.c = i2;
-        obj.d = false;
-        this.e.add(obj);
-        h();
+        this.q = Math.min(1280, min);
+        int i3 = this.q;
+        return new e5b(i3, i3);
     }
 
-    public final void b() {
-        if (!this.f) {
-            f(true);
-            this.f = true;
+    @Override
+    public final void h(int i, long j) {
+        int i2;
+        long j2 = j / 1000;
+        long j3 = this.h.b;
+        if (j3 > 0) {
+            j2 %= j3;
         }
-        Utilities.e.b(new hw9(this, new ArrayList(this.e), (byte) 9));
-    }
-
-    public final TLRPC.Document c(long j) {
-        ArrayList arrayList = this.e;
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            try {
-                if (arrayList.get(i2) != null && ((i4a) arrayList.get(i2)).a != null && ((i4a) arrayList.get(i2)).a.id == j) {
-                    return ((i4a) arrayList.get(i2)).a;
-                }
-            } catch (Exception e) {
-                tk4.g(e, true);
-                return null;
+        this.h.a.e(Math.max(0L, j2), this.j);
+        try {
+            float f = 0.0f;
+            if (this.h.c) {
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+                GLES20.glClear(16384);
             }
-        }
-        return null;
-    }
-
-    public final SharedPreferences d() {
-        if (this.b == null) {
-            this.b = "ringtones_pref_" + this.a;
-        }
-        return a.b.getSharedPreferences(this.b, 0);
-    }
-
-    public final String e(long j) {
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                if (((i4a) arrayList.get(i2)).a != null && ((i4a) arrayList.get(i2)).a.id == j) {
-                    if (!TextUtils.isEmpty(((i4a) arrayList.get(i2)).b)) {
-                        return ((i4a) arrayList.get(i2)).b;
+            GLES20.glUseProgram(this.i.a);
+            i1e.d();
+            this.i.j(i, 0, "uTexSampler");
+            int i3 = 3042;
+            GLES20.glEnable(3042);
+            int i4 = 1;
+            GLES20.glBlendFunc(1, 771);
+            int i5 = 0;
+            int i6 = 0;
+            int i7 = 0;
+            while (true) {
+                k6a k6aVar = this.j;
+                if (i5 < k6aVar.e) {
+                    int i8 = k6aVar.c[i5];
+                    j6a j6aVar = k6aVar.b[i8];
+                    float f2 = k6aVar.d[i5];
+                    if (i8 == 0) {
+                        i2 = i7;
+                    } else {
+                        i2 = i6;
                     }
-                    ok4.I(this.c);
-                    return ok4.L(((i4a) arrayList.get(i2)).a).toString();
-                }
-                i2++;
-            } else {
-                return "NoSound";
-            }
-        }
-    }
-
-    public final void f(boolean z) {
-        SharedPreferences d = d();
-        int i2 = d.getInt("count", 0);
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        for (int i3 = 0; i3 < i2; i3++) {
-            String string = d.getString("tone_document" + i3, "");
-            String string2 = d.getString("tone_local_path" + i3, "");
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            try {
-                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                ?? obj = new Object();
-                obj.a = TLdeserialize;
-                obj.b = string2;
-                int i4 = this.d;
-                this.d = i4 + 1;
-                obj.c = i4;
-                arrayList.add(obj);
-            } catch (Throwable th) {
-                boolean z2 = g41.a;
-                tk4.g(th, true);
-            }
-        }
-        if (z) {
-            cn.g3(new h4a(this, (byte) 1));
-        }
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        if (!z && System.currentTimeMillis() - h <= 86400000) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        TLMethod_account_getSavedRingtones tLMethod_account_getSavedRingtones = new TLMethod_account_getSavedRingtones();
-        tLMethod_account_getSavedRingtones.hash = g;
-        if (z2) {
-            ConnectionsManager.getInstance(this.c).sendRequest(tLMethod_account_getSavedRingtones, new uk5(this, (byte) 27));
-            return;
-        }
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        b();
-    }
-
-    public final void h() {
-        SharedPreferences d = d();
-        d.edit().clear().apply();
-        SharedPreferences.Editor edit = d.edit();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                if (!((i4a) arrayList.get(i2)).d) {
-                    i3++;
-                    TLRPC.Document document = ((i4a) arrayList.get(i2)).a;
-                    String str = ((i4a) arrayList.get(i2)).b;
-                    SerializedData serializedData = new SerializedData(document.getObjectSize());
-                    document.serializeToStream(serializedData);
-                    edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
-                    if (str != null) {
-                        edit.putString("tone_local_path" + i2, str);
+                    int i9 = i3;
+                    int i10 = i4;
+                    if (i2 == 0 && j6aVar.i > f) {
+                        float f3 = j6aVar.g / 2.0f;
+                        float f4 = 1.1f * f3;
+                        float[] fArr = this.l;
+                        fArr[0] = j6aVar.e - f4;
+                        fArr[i10] = ((f3 * 0.06f) + j6aVar.f) - f4;
+                        fArr[2] = f4 * 2.0f;
+                        this.i.h("uWindow", fArr);
+                        this.i.g("uShadow", j6aVar.i * 0.24f * f2);
+                        this.i.b();
+                        GLES20.glDrawArrays(5, 0, 4);
                     }
+                    if (i8 == 0) {
+                        i7 = i10;
+                    } else {
+                        i6 = i10;
+                    }
+                    f = 0.0f;
+                    this.i.g("uShadow", 0.0f);
+                    this.i.j(this.k[i8].h(j6aVar.h), i10, "uRadii");
+                    float[] fArr2 = this.l;
+                    float f5 = j6aVar.e;
+                    float f6 = j6aVar.g;
+                    float f7 = f6 / 2.0f;
+                    fArr2[0] = f5 - f7;
+                    fArr2[1] = j6aVar.f - f7;
+                    fArr2[2] = f6;
+                    this.i.h("uWindow", fArr2);
+                    float[] fArr3 = this.m;
+                    float[] fArr4 = this.n;
+                    j6aVar.a(this.o, this.p, fArr4);
+                    float f8 = fArr4[0];
+                    float f9 = this.o;
+                    fArr3[0] = f8 / f9;
+                    float f10 = fArr4[1];
+                    float f11 = this.p;
+                    fArr3[1] = f10 / f11;
+                    fArr3[2] = fArr4[2] / f9;
+                    fArr3[3] = fArr4[2] / f11;
+                    this.i.h("uSource", this.m);
+                    this.i.g("uAlpha", f2);
+                    this.i.g("uEdge", Math.max(0.004f, 1.5f / Math.max(1.0f, (j6aVar.g * this.q) / 2.0f)));
+                    this.i.g("uRim", j6aVar.i * 0.17f);
+                    this.i.b();
+                    GLES20.glDrawArrays(5, 0, 4);
+                    i5++;
+                    i3 = i9;
+                    i4 = 1;
+                } else {
+                    GLES20.glDisable(i3);
+                    i1e.d();
+                    return;
                 }
-                i2++;
-            } else {
-                edit.putInt("count", i3);
-                edit.apply();
-                j38.f(this.c).k(j38.n5, new Object[0]);
-                return;
             }
+        } catch (u95 e) {
+            throw new jzc(e, j);
+        }
+    }
+
+    @Override
+    public final void release() {
+        r11[] r11VarArr;
+        try {
+            this.a.b();
+            try {
+                this.i.c();
+                for (r11 r11Var : this.k) {
+                    int i = r11Var.a;
+                    if (i != 0) {
+                        GLES20.glDeleteTextures(1, new int[]{i}, 0);
+                        r11Var.a = 0;
+                    }
+                    r11Var.b = false;
+                }
+            } catch (u95 e) {
+                throw new jzc(e);
+            }
+        } catch (u95 e2) {
+            throw new jzc(e2);
         }
     }
 }

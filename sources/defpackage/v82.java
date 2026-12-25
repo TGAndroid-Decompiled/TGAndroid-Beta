@@ -1,58 +1,153 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSessionWrapper;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.ShutterButton;
-public final class v82 implements m3b {
-    public File a;
-    public boolean b;
-    public final h8c c;
-    public final FrameLayout d;
-    public final ChatAttachAlertPhotoLayout e;
+import org.telegram.ui.PhotoViewer;
+public final class v82 extends un9 {
+    public final byte i3;
+    public final ChatAttachAlertPhotoLayout j3;
 
-    public v82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, h8c h8cVar, FrameLayout frameLayout) {
-        this.e = chatAttachAlertPhotoLayout;
-        this.c = h8cVar;
-        this.d = frameLayout;
+    public v82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, z6c z6cVar, byte b) {
+        super(context, z6cVar);
+        this.i3 = b;
+        this.j3 = chatAttachAlertPhotoLayout;
     }
 
-    public final void a() {
-        i92 i92Var;
-        boolean z;
-        boolean z2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
-        a52 a52Var = chatAttachAlertPhotoLayout.d;
-        ShutterButton shutterButton = chatAttachAlertPhotoLayout.z0;
-        if (!chatAttachAlertPhotoLayout.H0 && (i92Var = chatAttachAlertPhotoLayout.h0) != null && i92Var.getCameraSession() != null) {
-            if (shutterButton.getState() == n3b.b) {
-                chatAttachAlertPhotoLayout.K0();
-                CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.h0.getCameraSession(), false);
-                shutterButton.a(n3b.a);
-            } else if (!chatAttachAlertPhotoLayout.M0) {
-                xyb.v(null, 2131749198, new d61(chatAttachAlertPhotoLayout.h0, this.c), null);
-            } else {
-                e eVar = a52Var.n1;
-                if ((eVar instanceof yx1) && ((yx1) eVar).B()) {
-                    z = true;
-                } else {
-                    z = false;
+    @Override
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        switch (this.i3) {
+            case 1:
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.j3;
+                if (!chatAttachAlertPhotoLayout.C0()) {
+                    super.Q0(canvas, rectF, j);
+                    return;
                 }
-                File r0 = cn.r0(null, z);
-                boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.h0.getCameraSession().isSameTakePictureOrientation();
-                CameraSessionWrapper cameraSession = chatAttachAlertPhotoLayout.h0.getCameraSession();
-                if (!(a52Var.n1 instanceof yx1) && a52Var.c2 != 2) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+                int itemDecorationCount = getItemDecorationCount();
+                for (int i = 0; i < itemDecorationCount; i++) {
+                    fo9 b0 = b0(i);
+                    if (b0 instanceof fv5) {
+                        ((fv5) b0).e(canvas, rectF);
+                    }
                 }
-                cameraSession.setFlipFront(z2);
-                chatAttachAlertPhotoLayout.H0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.h0.getCameraSessionObject(), new t82(this, r0, isSameTakePictureOrientation, (byte) 0));
-                chatAttachAlertPhotoLayout.h0.startTakePictureAnimation(true);
-            }
+                chatAttachAlertPhotoLayout.e1.a(canvas, rectF, j);
+                return;
+            default:
+                super.Q0(canvas, rectF, j);
+                return;
+        }
+    }
+
+    @Override
+    public final void a(txb txbVar, RectF rectF) {
+        switch (this.i3) {
+            case 1:
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                if (this.j3.C0()) {
+                    txbVar.b = true;
+                    return;
+                } else {
+                    super.a(txbVar, rectF);
+                    return;
+                }
+            default:
+                super.a(txbVar, rectF);
+                return;
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.i3) {
+            case 1:
+                super.dispatchDraw(canvas);
+                gi5 gi5Var = this.j3.e1;
+                if (gi5Var != null) {
+                    gi5Var.a(canvas, null, getDrawingTime());
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.i3) {
+            case 1:
+                gi5 gi5Var = this.j3.e1;
+                if (gi5Var != null && !gi5Var.d && gi5Var.b.g() && (view.getLayoutParams() instanceof ho9)) {
+                    return false;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.j3.d.i3.b[0] - cn.M(80.0f)) {
+                    return false;
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.i3) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.j3;
+                ci5 ci5Var = chatAttachAlertPhotoLayout.d1;
+                if (ci5Var != null) {
+                    ci5Var.i();
+                }
+                chatAttachAlertPhotoLayout.W0();
+                PhotoViewer.r0().t();
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.j3.d.i3.b[0] - cn.M(80.0f)) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.i3) {
+            case 0:
+                if (!this.j3.Y0) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.requestLayout();
+                return;
         }
     }
 }

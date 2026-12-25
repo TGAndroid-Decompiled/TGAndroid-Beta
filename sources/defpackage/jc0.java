@@ -2,23 +2,23 @@ package defpackage;
 public final class jc0 {
     public final Integer a;
     public final Object b;
-    public final v39 c;
+    public final v29 c;
     public final dd0 d;
 
-    public jc0(Integer num, Object obj, v39 v39Var, dd0 dd0Var) {
+    public jc0(Integer num, Object obj, v29 v29Var, dd0 dd0Var) {
         this.a = num;
         if (obj != null) {
             this.b = obj;
-            this.c = v39Var;
+            this.c = v29Var;
             this.d = dd0Var;
             return;
         }
-        uod.j("Null payload");
+        pod.j("Null payload");
         throw null;
     }
 
     public static jc0 a(Object obj) {
-        return new jc0(null, obj, v39.a, null);
+        return new jc0(null, obj, v29.a, null);
     }
 
     public final boolean equals(Object obj) {

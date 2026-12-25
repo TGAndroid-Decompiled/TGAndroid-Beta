@@ -1,115 +1,82 @@
 package defpackage;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class c96 extends to9 {
-    public final Context c;
-    public final d96 d;
+public abstract class c96 extends h01 {
+    public boolean k1;
 
-    public c96(d96 d96Var, Context context) {
-        this.d = d96Var;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(vp9 vp9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.r1.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        TLObject N0;
-        String str;
-        d96 d96Var = this.d;
-        long F1 = fi7.F1((TLRPC.Peer) d96Var.r1.get(i));
-        int i2 = (F1 > 0L ? 1 : (F1 == 0L ? 0 : -1));
-        int i3 = d96Var.a;
-        if (i2 > 0) {
-            N0 = pq7.v1(i3).a2(Long.valueOf(F1));
-            str = xo6.M0(2131742791, null);
-        } else {
-            N0 = pq7.v1(i3).N0(Long.valueOf(-F1));
-            str = null;
-        }
-        int i4 = d96Var.u1;
-        View view = vp9Var.a;
-        boolean z = false;
-        if (i4 == 0) {
-            mxa mxaVar = (mxa) view;
-            if (F1 == fi7.F1(d96Var.v1)) {
-                z = true;
-            }
-            mxaVar.c(F1, z, null);
-            return;
-        }
-        mp5 mp5Var = (mp5) view;
-        if (i != b() - 1) {
-            z = true;
-        }
-        mp5Var.e(N0, null, str, z);
-    }
-
-    @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        boolean z;
-        View mp5Var;
-        int i2 = this.d.u1;
-        if (i2 == 0) {
-            mp5Var = new mxa(2, null, this.c);
-            mp5Var.setLayoutParams(new hp9(cn.M(80.0f), cn.M(100.0f)));
-        } else {
-            if (i2 == 2) {
-                z = true;
+    public c96(Context context, TLRPC.Chat chat) {
+        super(context, true);
+        this.x0 = false;
+        this.w0 = false;
+        LinearLayout j = hd9.j(context, 1);
+        this.Q = j;
+        yg0 yg0Var = new yg0(context);
+        yg0Var.setRoundRadius(cn.M(45.0f));
+        j.addView(yg0Var, eff.t(90, 90, 49, 0, 29, 0, 0));
+        yg0Var.g(chat, new le0(chat));
+        TextView textView = new TextView(context);
+        k09.w(textView, 1, 18.0f);
+        f8c.X(textView, d7c.d5, null);
+        textView.setGravity(1);
+        TextView l = hd9.l(j, textView, eff.t(-2, -2, 49, 17, 24, 17, 0), context);
+        l.setTextSize(1, 14.0f);
+        f8c.X(l, d7c.l5, null);
+        l.setGravity(1);
+        j.addView(l, eff.t(-2, -2, 49, 30, 8, 30, 0));
+        dh2 i1 = cq7.w1(k5.a(this.a).a).i1(chat.id, false, null);
+        if (i1 != null) {
+            if (TextUtils.isEmpty(i1.b.title)) {
+                textView.setText(chat.title);
             } else {
-                z = false;
+                textView.setText(i1.b.title);
             }
-            mp5Var = new mp5(2, 0, null, this.c, false, z);
+            int i = i1.b.participants_count;
+            if (i == 0) {
+                l.setText(uo6.M0(2131747755, null));
+            } else {
+                l.setText(uo6.G(i, "Participants", new Object[0]));
+            }
+        } else {
+            textView.setText(chat.title);
+            l.setText(uo6.M0(2131747755, null));
         }
-        return new vp9(mp5Var);
+        ?? frameLayout = new FrameLayout(context);
+        View view = new View(context);
+        frameLayout.a = view;
+        view.setBackground(v6c.f(d7c.xi, 4.0f));
+        frameLayout.addView(view, eff.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView2 = new TextView(context);
+        frameLayout.b = textView2;
+        textView2.setLines(1);
+        textView2.setSingleLine(true);
+        textView2.setGravity(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setGravity(17);
+        pl4.w(textView2, d7c.Bi, null, 1, 14.0f);
+        frameLayout.addView(textView2, eff.e(-2, -2, 17));
+        frameLayout.setBackground(null);
+        if (fh2.W(chat)) {
+            frameLayout.setText(uo6.M0(2131742920, null));
+        } else {
+            frameLayout.setText(uo6.M0(2131742810, null));
+        }
+        view.setOnClickListener(new w75(this, (byte) 19));
+        j.addView((View) frameLayout, eff.t(-1, 50, 51, 0, 30, 0, 0));
     }
 
     @Override
-    public final void y(vp9 vp9Var) {
-        long j;
-        vp9Var.b();
-        long F1 = fi7.F1(this.d.v1);
-        View view = vp9Var.a;
-        boolean z = true;
-        if (view instanceof mp5) {
-            mp5 mp5Var = (mp5) view;
-            Object object = mp5Var.getObject();
-            if (object != null) {
-                if (object instanceof TLRPC.Chat) {
-                    j = -((TLRPC.Chat) object).id;
-                } else {
-                    j = ((TLRPC.User) object).id;
-                }
-            } else {
-                j = 0;
-            }
-            if (F1 != j) {
-                z = false;
-            }
-            mp5Var.c(z, false);
-            return;
+    public final void D() {
+        super.D();
+        if (this.k1) {
+            z0();
         }
-        mxa mxaVar = (mxa) view;
-        if (F1 != mxaVar.getCurrentDialog()) {
-            z = false;
-        }
-        mxaVar.b(z, false);
     }
+
+    public abstract void z0();
 }

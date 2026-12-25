@@ -1,134 +1,171 @@
 package defpackage;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.a;
 public final class xi4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final vi4 f;
-    public String g;
-    public String h;
-    public Integer i;
-    public final int j;
-    public long k;
-    public int l;
+    public final qi4 a;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int k;
+    public vi4 l;
+    public final ArrayList b = new ArrayList();
+    public final HashMap c = new HashMap();
+    public final b24 d = new b24(this, (byte) 23);
+    public int j = 100;
 
-    public xi4(long j, long j2, int i, String str, String str2, String str3, vi4 vi4Var, int i2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.d = i;
-        this.g = str;
-        this.h = str2;
-        this.e = str3;
-        this.f = vi4Var;
-        this.j = i2;
-        this.c = j3;
+    public xi4(qi4 qi4Var) {
+        this.a = qi4Var;
     }
 
-    public static xi4 a(String str) {
-        Long valueOf;
-        String str2;
-        vi4 vi4Var;
-        String[] split = str.split("\t");
-        Integer num = null;
-        if (split[6].equals("null")) {
-            valueOf = null;
-        } else {
-            valueOf = Long.valueOf(split[6]);
-        }
-        long parseLong = Long.parseLong(split[0]);
-        long parseLong2 = Long.parseLong(split[1]);
-        int parseInt = Integer.parseInt(split[2]);
-        String str3 = split[3];
-        String str4 = split[4];
-        if (str4.equals("null")) {
-            str2 = null;
-        } else {
-            str2 = str4;
-        }
-        String str5 = split[5];
-        if (valueOf == null && split[8].equals("null")) {
-            vi4Var = null;
-        } else {
-            int parseInt2 = Integer.parseInt(split[7]);
-            String str6 = split[8];
-            if (str6.equals("null")) {
-                str6 = null;
+    public final void a(int i, int i2, ArrayList arrayList) {
+        int intValue;
+        if (i == this.k && this.f) {
+            boolean z = false;
+            this.f = false;
+            int size = arrayList.size();
+            HashMap hashMap = this.c;
+            ArrayList arrayList2 = this.b;
+            if (i2 != -1 && i2 != -2) {
+                long j = 2000;
+                if (i2 >= 0) {
+                    e(Math.max(i2 * 1000, 2000L));
+                    return;
+                }
+                if (i2 == -3) {
+                    if (size > 1) {
+                        this.j = size / 2;
+                        e(0L);
+                        return;
+                    }
+                    vi4 vi4Var = (vi4) arrayList2.remove(0);
+                    Integer num = (Integer) hashMap.remove(Long.valueOf(vi4Var.c));
+                    if (num == null) {
+                        intValue = 1;
+                    } else {
+                        intValue = num.intValue() + 1;
+                    }
+                    if (intValue < 3) {
+                        arrayList2.add(vi4Var);
+                        hashMap.put(Long.valueOf(vi4Var.c), Integer.valueOf(intValue));
+                    }
+                    d();
+                    this.j = 100;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj = arrayList2.get(i3);
+                        i3++;
+                        if (!hashMap.containsKey(Long.valueOf(((vi4) obj).c))) {
+                            e(0L);
+                            return;
+                        }
+                    }
+                }
+                if (i2 != -5) {
+                    this.i = Math.min(this.i + 1, 8);
+                }
+                if (i2 == -3) {
+                    z = true;
+                }
+                this.h = z;
+                if (i2 != -5) {
+                    j = 2000 << (this.i - 1);
+                }
+                e(j);
+                return;
             }
-            vi4Var = new vi4(valueOf, parseInt2, str6);
+            arrayList2.subList(0, size).clear();
+            int size3 = arrayList.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj2 = arrayList.get(i4);
+                i4++;
+                hashMap.remove(Long.valueOf(((vi4) obj2).c));
+            }
+            d();
+            this.j = 100;
+            this.i = 0;
+            if (!arrayList2.isEmpty()) {
+                e(0L);
+            }
         }
-        xi4 xi4Var = new xi4(parseLong, parseLong2, parseInt, str3, str2, str5, vi4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
-        if (!split[9].equals("null")) {
-            num = Integer.valueOf(split[9]);
-        }
-        xi4Var.i = num;
-        xi4Var.k = Long.parseLong(split[12]);
-        xi4Var.l = Integer.parseInt(split[13]);
-        return xi4Var;
     }
 
-    public final String b() {
-        vi4 vi4Var;
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append("\t");
-        sb.append(this.b);
-        sb.append("\t");
-        sb.append(this.d);
-        sb.append("\t");
-        sb.append(this.g);
-        sb.append("\t");
-        sb.append(this.h);
-        sb.append("\t");
-        sb.append(this.e);
-        sb.append("\t");
-        if (this.f == null) {
-            str = "null\t0\tnull";
-        } else {
-            str = vi4Var.a + "\t" + vi4Var.b + "\t" + vi4Var.c;
+    public final void b(vi4 vi4Var) {
+        c();
+        vi4 vi4Var2 = this.l;
+        if (vi4Var2 != null && vi4Var2.c == vi4Var.c) {
+            this.l = null;
         }
-        sb.append(str);
-        sb.append("\t");
-        sb.append(this.i);
-        sb.append("\t");
-        sb.append(this.j);
-        sb.append("\t");
-        sb.append(this.c);
-        sb.append("\t");
-        sb.append(this.k);
-        sb.append("\t");
-        sb.append(this.l);
-        return sb.toString();
+        this.b.add(vi4Var);
+        d();
+        if (this.h) {
+            si4.e.cancelRunnable(this.d);
+            this.g = false;
+            this.h = false;
+        }
+        e(1000L);
     }
 
-    public final String toString() {
-        String str;
+    public final void c() {
+        qi4 qi4Var = this.a;
+        if (!this.e) {
+            this.e = true;
+            ArrayList arrayList = new ArrayList();
+            String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + qi4Var.a, "").split("\n");
+            int length = split.length;
+            boolean z = false;
+            for (int i = 0; i < length; i++) {
+                String trim = split[i].trim();
+                if (!trim.isEmpty()) {
+                    try {
+                        boolean startsWith = trim.startsWith("~");
+                        if (startsWith) {
+                            trim = trim.substring(1);
+                        }
+                        arrayList.add(vi4.a(trim));
+                        z |= startsWith;
+                    } catch (RuntimeException unused) {
+                        z = true;
+                    }
+                }
+            }
+            this.b.addAll(0, arrayList);
+            if (z) {
+                d();
+            }
+        }
+    }
+
+    public final void d() {
         StringBuilder sb = new StringBuilder();
-        sb.append(this.g);
-        String str2 = "";
-        if (this.h == null) {
-            str = "";
-        } else {
-            str = y50.k(new StringBuilder("("), this.h, ")");
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sb.append(((vi4) obj).b());
+            sb.append('\n');
         }
-        sb.append(str);
-        sb.append(" ");
-        sb.append(-this.a);
-        sb.append(":");
-        sb.append(this.d);
-        sb.append(" ");
-        sb.append(this.e);
-        sb.append(" ");
-        Object obj = this.f;
-        if (obj == null) {
-            obj = "-#0 -";
+        if (this.l != null) {
+            sb.append('~');
+            sb.append(this.l.b());
+            sb.append('\n');
         }
-        sb.append(obj);
-        if (this.i != null) {
-            str2 = " " + this.i + "ms";
+        qi4 qi4Var = this.a;
+        String sb2 = sb.toString();
+        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + qi4Var.a, sb2).apply();
+    }
+
+    public final void e(long j) {
+        if (!this.g && !this.f) {
+            this.g = true;
+            si4.e.postRunnable(this.d, j);
         }
-        sb.append(str2);
-        return sb.toString();
     }
 }

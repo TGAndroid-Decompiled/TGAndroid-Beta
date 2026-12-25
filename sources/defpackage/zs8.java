@@ -1,15 +1,32 @@
 package defpackage;
-public final class zs8 implements Runnable {
-    public final byte a;
-    public final n61 b;
 
-    public zs8(n61 n61Var, byte b) {
-        this.a = b;
-        this.b = n61Var;
-    }
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public interface zs8 {
+    boolean a(int i);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zs8.run():void");
-    }
+    File b(int i);
+
+    String c(int i);
+
+    TLObject d(int i);
+
+    boolean e(int i);
+
+    TLRPC.PhotoSize f(TLObject tLObject, int[] iArr);
+
+    Object g();
+
+    TL_iv.PageBlock get(int i);
+
+    List getAll();
+
+    void h(TL_iv.PageBlock pageBlock);
+
+    CharSequence i(int i);
+
+    int j();
 }

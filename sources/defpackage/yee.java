@@ -1,17 +1,16 @@
 package defpackage;
-public final class yee implements y68 {
-    public static final yee a = new Object();
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class yee extends o2e implements jke {
+    public static jke asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw new ClassCastException();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof jke) {
+            return (jke) queryLocalInterface;
+        }
+        return new q8e(iBinder);
     }
 }

@@ -1,17 +1,24 @@
 package defpackage;
-public final class n3f implements y68 {
-    public static final n3f a = new Object();
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class n3f extends c4 {
+    public static final Parcelable.Creator<n3f> CREATOR = new w8f((byte) 1);
+    public final int a;
+    public final boolean b;
+
+    public n3f(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        nlf.s(parcel, r);
     }
 }

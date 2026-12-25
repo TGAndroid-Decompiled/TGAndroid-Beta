@@ -1,30 +1,77 @@
 package defpackage;
-public abstract class z3f {
-    public static s2b a;
 
-    public static final void a() {
+import android.os.Bundle;
+import org.json.JSONObject;
+public abstract class z3f {
+    public static d73 a(String str, Bundle bundle) {
+        bundle.getClass();
         try {
-            s2b s2bVar = a;
-            if (s2bVar == null) {
-                s2bVar = (s2b) ((ya3) ((hs4) hr4.c().b(hs4.class))).o.mo24get();
-                s2bVar.getClass();
-                a = s2bVar;
-            }
-            if (s2bVar != null) {
-                if (s2bVar.i) {
-                    if (s2bVar != null) {
-                        s2bVar.a();
-                        return;
-                    } else {
-                        q46.e("sharedSessionRepository");
-                        throw null;
+            switch (str.hashCode()) {
+                case -1678407252:
+                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
+                            string.getClass();
+                            d73 d73Var = new d73("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
+                            if (string.length() != 0) {
+                                try {
+                                    new JSONObject(string);
+                                    return d73Var;
+                                } catch (Exception unused) {
+                                }
+                            }
+                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
+                        } catch (Exception unused2) {
+                            throw new Exception();
+                        }
                     }
-                }
-                return;
+                    throw new Exception();
+                case -1072734346:
+                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
+                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
+                        if (string2 != null) {
+                            d73 d73Var2 = new d73("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
+                            if (string2.length() != 0) {
+                                try {
+                                    new JSONObject(string2);
+                                    return d73Var2;
+                                } catch (Exception unused3) {
+                                }
+                            }
+                            throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
+                        }
+                        throw new z18("The device does not contain a restore credential.");
+                    }
+                    throw new Exception();
+                case -543568185:
+                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                        try {
+                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
+                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
+                            string3.getClass();
+                            string4.getClass();
+                            return new x93(string4, bundle, (byte) 2);
+                        } catch (Exception unused4) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                case -95037569:
+                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
+                            string5.getClass();
+                            return new x93(string5, bundle, (byte) 3);
+                        } catch (Exception unused5) {
+                            throw new Exception();
+                        }
+                    }
+                    throw new Exception();
+                default:
+                    throw new Exception();
             }
-            q46.e("sharedSessionRepository");
-            throw null;
-        } catch (Exception unused) {
+        } catch (s05 unused6) {
+            return new x93(str, bundle, (byte) 0);
         }
     }
 }

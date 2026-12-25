@@ -1,8 +1,6 @@
 package defpackage;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface aa6 {
-    String[] names();
+import java.util.List;
+public interface aa6 {
+    List getAnnotations();
 }

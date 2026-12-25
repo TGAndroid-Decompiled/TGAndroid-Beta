@@ -1,120 +1,61 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class lb9 extends j76 {
-    public final dza e;
-    public final ob9 f;
+import java.util.concurrent.locks.ReentrantLock;
+public final class lb9 {
+    public static final lb9 x = new lb9();
+    public volatile int b;
+    public int c;
+    public int d;
+    public int e;
+    public kb9 f;
+    public long g;
+    public int h;
+    public int k;
+    public int l;
+    public double m;
+    public double t;
+    public boolean w;
+    public final ReentrantLock a = new ReentrantLock();
+    public double i = Double.NaN;
+    public final float[] j = new float[1024];
+    public final float[] n = new float[1024];
+    public final float[] o = new float[1024];
+    public final float[] p = new float[1024];
+    public final float[] q = new float[512];
+    public final float[] r = new float[512];
+    public final float[] s = new float[512];
+    public final jb9 u = new jb9();
+    public final jb9 v = new jb9();
 
-    public lb9(ob9 ob9Var, dza dzaVar) {
-        this.f = ob9Var;
-        this.e = dzaVar;
-    }
-
-    public static TL_stars.SavedStarGift v(vp9 vp9Var) {
-        View view = vp9Var.a;
-        if (view instanceof w85) {
-            return ((w85) view).getSavedGift();
+    public lb9() {
+        for (int i = 0; i < 1024; i++) {
+            this.p[i] = (float) (0.5d - (Math.cos((i * 6.283185307179586d) / 1024.0d) * 0.5d));
         }
-        return null;
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, vp9 vp9Var) {
-        super.a(recyclerView, vp9Var);
-        vp9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, vp9 vp9Var) {
-        if (u(v(vp9Var))) {
-            return j76.m(15, 0);
+        for (int i2 = 0; i2 < 512; i2++) {
+            double d = (i2 * (-6.283185307179586d)) / 1024.0d;
+            this.q[i2] = (float) Math.cos(d);
+            this.r[i2] = (float) Math.sin(d);
         }
-        return j76.m(0, 0);
     }
 
-    @Override
-    public final boolean k() {
-        return this.f.h;
+    public final void a(float r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb9.a(float):void");
     }
 
-    @Override
-    public final boolean l() {
-        return this.f.h;
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, vp9 vp9Var, vp9 vp9Var2) {
-        vb9 vb9Var;
-        ob9 ob9Var = this.f;
-        za zaVar = ob9Var.f;
-        if (ob9Var.e != null && ob9Var.h && u(v(vp9Var)) && u(v(vp9Var2))) {
-            int b = vp9Var.b();
-            int b2 = vp9Var2.b();
-            int indexOf = ob9Var.e.l.indexOf(v(vp9Var));
-            int indexOf2 = ob9Var.e.l.indexOf(v(vp9Var2));
-            if (indexOf >= 0 && indexOf2 >= 0) {
-                boolean z = ob9Var.d;
-                pgb pgbVar = ob9Var.e;
-                dza dzaVar = this.e;
-                if (z) {
-                    pgbVar.o(indexOf, indexOf2);
-                    dzaVar.e.o(ob9Var.e.d);
-                } else {
-                    if (pgbVar.q == null) {
-                        pgbVar.q = pgbVar.i();
-                    }
-                    pgbVar.o(indexOf, indexOf2);
+    public final double b(double d) {
+        int i = 0;
+        double d2 = 0.0d;
+        while (true) {
+            jb9 jb9Var = this.u;
+            if (i < jb9Var.f) {
+                double d3 = jb9Var.d[i] - d;
+                if (d3 > 0.0d && d3 < 3.0d) {
+                    d2 += Math.sin(d3 * 13.0d) * Math.exp((-d3) / 0.32d) * jb9Var.e[i];
                 }
-                zaVar.j3.j(b, b2);
-                zaVar.j3.T();
-                if (ob9Var.d) {
-                    HashMap hashMap = sb9.d0;
-                    dzaVar.f(true);
-                }
-                e eVar = dzaVar.a;
-                if ((eVar instanceof ProfileActivity) && (vb9Var = ((ProfileActivity) eVar).z0) != null) {
-                    vb9Var.c();
-                }
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void q(vp9 vp9Var, int i) {
-        if (i != 0) {
-            za zaVar = this.f.f;
-            if (zaVar != null) {
-                zaVar.P0(false);
-            }
-            if (vp9Var != null) {
-                vp9Var.a.setPressed(true);
+                i++;
+            } else {
+                return d2 * this.t;
             }
         }
-    }
-
-    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
-        ob9 ob9Var = this.f;
-        if (ob9Var.h) {
-            if (ob9Var.e == this.e.d) {
-                if (savedStarGift == null || !savedStarGift.pinned_to_top) {
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void r(vp9 vp9Var) {
     }
 }

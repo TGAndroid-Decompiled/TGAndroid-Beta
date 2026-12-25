@@ -1,25 +1,24 @@
 package defpackage;
-public final class zt4 {
-    public final String a;
-    public final int b = 2;
-    public final Runnable c;
-    public final float d;
-    public final float e;
-    public final tp f;
+public final class zt4 implements Runnable {
+    public final byte a;
+    public final c7c b;
 
-    public zt4(String str, float f, float f2, tp tpVar) {
-        this.a = str;
-        this.d = f;
-        this.e = f2;
-        this.f = tpVar;
+    public zt4(c7c c7cVar, byte b) {
+        this.a = b;
+        this.b = c7cVar;
     }
 
-    public zt4(String str) {
-        this.a = str;
-    }
-
-    public zt4(String str, Runnable runnable) {
-        this.a = str;
-        this.c = runnable;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        c7c c7cVar = this.b;
+        switch (b) {
+            case 0:
+                v28.e().k(280, c7cVar, Boolean.TRUE, null, -1);
+                return;
+            default:
+                c7cVar.r();
+                return;
+        }
     }
 }

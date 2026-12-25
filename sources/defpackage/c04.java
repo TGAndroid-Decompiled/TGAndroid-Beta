@@ -1,53 +1,38 @@
 package defpackage;
 
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class c04 {
-    public final byte a;
-    public final Object b;
+public final class c04 extends do9 {
+    public final b04[] a = new b04[4];
+    public final ArrayList b = new ArrayList();
 
-    public c04(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        b04[] b04VarArr = this.a;
+        b04 b04Var = b04VarArr[i];
+        if (b04Var != null) {
+            b04Var.c.removeCallbacks(b04Var.d);
+            if (b04Var.e) {
+                b04Var.e = false;
+                a04 a04Var = b04Var.b;
+                if (a04Var != null) {
+                    a04Var.a(b04Var.a, false);
+                }
+            }
+            b04Var.f = true;
+        }
+        b04 b04Var2 = new b04(recyclerView, i, new a04(this, (byte) 0));
+        b04VarArr[i] = b04Var2;
+        return b04Var2;
     }
 
-    public final void a(int i, boolean z) {
-        za zaVar;
-        byte b = this.a;
-        int i2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((e04) obj).b;
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    ((c04) obj2).a(i, z);
-                }
-                return;
-            case 1:
-                ka5 ka5Var = (ka5) obj;
-                ka5Var.h++;
-                int i4 = ka5Var.j;
-                if (!z) {
-                    i2 = -1;
-                }
-                ka5Var.j = i4 + i2;
-                return;
-            case 2:
-                ((Runnable) obj).run();
-                return;
-            default:
-                ied iedVar = (ied) obj;
-                l3b l3bVar = iedVar.w;
-                if ((i == 1 || i == 3) && (zaVar = iedVar.a) != null) {
-                    iedVar.s = z;
-                    zaVar.removeCallbacks(l3bVar);
-                    l3bVar.run();
-                    return;
-                }
-                return;
+    public final float b(int i) {
+        b04 b04Var = this.a[i];
+        if (Build.VERSION.SDK_INT >= 31 && b04Var != null && !b04Var.isFinished()) {
+            return b04Var.getDistance();
         }
+        return 0.0f;
     }
 }

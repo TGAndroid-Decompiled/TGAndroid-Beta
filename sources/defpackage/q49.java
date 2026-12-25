@@ -1,55 +1,87 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_updateBirthday;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class q49 implements kyc {
-    public final byte a;
-    public final r49 b;
+import android.content.Context;
+import android.os.Process;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class q49 {
+    public final Context a;
+    public final wzb b;
+    public final int c;
+    public final wzb d;
+    public final wzb e;
+    public boolean f;
 
-    public q49(r49 r49Var, byte b) {
-        this.a = b;
-        this.b = r49Var;
+    public q49(Context context, ixc ixcVar) {
+        context.getClass();
+        ixcVar.getClass();
+        this.a = context;
+        this.b = new wzb(new y05(this) {
+            public final q49 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                byte b = r2;
+                q49 q49Var = this.b;
+                switch (b) {
+                    case 0:
+                        return ((s49) q49Var.e.getValue()).a;
+                    default:
+                        return t4.f(q49Var.a);
+                }
+            }
+        });
+        this.c = Process.myPid();
+        this.d = new wzb(new xu2(ixcVar, (byte) 2));
+        this.e = new wzb(new y05(this) {
+            public final q49 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                byte b = r2;
+                q49 q49Var = this.b;
+                switch (b) {
+                    case 0:
+                        return ((s49) q49Var.e.getValue()).a;
+                    default:
+                        return t4.f(q49Var.a);
+                }
+            }
+        });
     }
 
-    @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        int i;
-        int i2;
-        byte b = this.a;
-        r49 r49Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = r49Var.d;
-                privacyControlActivity.Q = ((Integer) obj).intValue();
-                cn.Y3(privacyControlActivity.o0, privacyControlActivity.c);
-                privacyControlActivity.W0();
-                return;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TLMethod_account_updateBirthday tLMethod_account_updateBirthday = new TLMethod_account_updateBirthday();
-                tLMethod_account_updateBirthday.birthday = tL_birthday2;
-                PrivacyControlActivity privacyControlActivity2 = r49Var.d;
-                TLRPC.UserFull b2 = privacyControlActivity2.getMessagesController().b2(privacyControlActivity2.getUserConfig().e());
-                if (b2 != null) {
-                    tL_birthday = b2.birthday;
-                    b2.flags2 |= 32;
-                    b2.birthday = tL_birthday2;
-                    privacyControlActivity2.getMessagesStorage().p2(b2, false);
-                } else {
-                    tL_birthday = null;
+    public final String a() {
+        return (String) this.b.getValue();
+    }
+
+    public final Map b(Map map) {
+        wzb wzbVar = this.d;
+        if (map != null) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(map);
+            linkedHashMap.put(a(), new o49(Process.myPid(), (String) wzbVar.getValue()));
+            int size = linkedHashMap.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return new LinkedHashMap(linkedHashMap);
                 }
-                privacyControlActivity2.getMessagesController().m2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(tLMethod_account_updateBirthday, new zi8(r49Var, b2, tL_birthday, (byte) 3), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                pq7.v1(i).A4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                j38.f(i2).k(319, new Object[0]);
-                privacyControlActivity2.Y0(true);
-                return;
+                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+                Map singletonMap = Collections.singletonMap(entry.getKey(), entry.getValue());
+                singletonMap.getClass();
+                return singletonMap;
+            }
+            return x94.a;
         }
+        Map singletonMap2 = Collections.singletonMap(a(), new o49(Process.myPid(), (String) wzbVar.getValue()));
+        singletonMap2.getClass();
+        return singletonMap2;
     }
 }

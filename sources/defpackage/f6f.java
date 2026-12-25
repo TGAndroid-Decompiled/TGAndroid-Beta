@@ -1,9 +1,12 @@
 package defpackage;
-
-import android.content.Context;
-import java.io.File;
 public abstract class f6f {
-    public static final File a(Context context, String str) {
-        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    public boolean a(int i, int i2) {
+        return true;
     }
+
+    public abstract boolean b(int i, int i2);
+
+    public abstract int c();
+
+    public abstract int d();
 }

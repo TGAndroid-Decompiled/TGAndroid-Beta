@@ -1,16 +1,15 @@
 package defpackage;
+public final class hk1 extends oia {
+    public final yk1 e;
 
-import android.app.Activity;
-public final class hk1 extends rh6 {
-    public final int R2;
-
-    public hk1(al1 al1Var, Activity activity, int i, int i2, h8c h8cVar, int i3) {
-        super(i, i2, h8cVar, activity, al1Var);
-        this.R2 = i3;
+    public hk1(yk1 yk1Var, gk1 gk1Var) {
+        super(gk1Var);
+        this.e = yk1Var;
     }
 
     @Override
-    public final int W0() {
-        return this.R2;
+    public final void dismiss() {
+        super.dismiss();
+        this.e.U = null;
     }
 }

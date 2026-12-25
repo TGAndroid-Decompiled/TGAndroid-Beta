@@ -1,51 +1,47 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class un5 extends i01 {
-    public j5d k1;
-    public sn5 l1;
-    public LinearLayout m1;
-    public TextView[] n1;
-    public float o1;
-    public int p1;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class un5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vn5 b;
 
-    public final void z0() {
-        TextView textView;
-        TextView[] textViewArr = this.n1;
-        int i = this.p1;
-        TextView textView2 = textViewArr[i];
-        if (i < textViewArr.length - 1) {
-            textView = textViewArr[i + 1];
-        } else {
-            textView = null;
-        }
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView2.getMeasuredWidth() / 2) + textView2.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView != null) {
-            measuredWidth2 -= (((textView.getMeasuredWidth() / 2) + textView.getLeft()) - measuredWidth) * this.o1;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.p1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.o1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
+    public un5(vn5 vn5Var, byte b) {
+        this.a = b;
+        this.b = vn5Var;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vn5 vn5Var = this.b;
+        switch (b) {
+            case 0:
+                vn5Var.R0 = null;
+                vn5Var.H.I = false;
+                um5 um5Var = vn5Var.I;
+                if (um5Var != null) {
+                    if (um5Var.getParent() != null) {
+                        vn5Var.removeView(vn5Var.I);
+                        vn5Var.I.e();
+                    }
+                    vn5Var.I = null;
+                    return;
                 }
-            }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                vn5Var.N0 = null;
+                vn5Var.M0 = 0.0f;
+                vn5Var.invalidate();
+                return;
+            default:
+                vn5Var.F0 = null;
+                vn5Var.C0 = 1.0f;
+                vn5Var.v0 = 0.0f;
+                vn5Var.w0 = 0.0f;
+                vn5Var.invalidate();
+                return;
         }
-        this.m1.setTranslationX(measuredWidth2);
-        this.l1.invalidate();
     }
 }

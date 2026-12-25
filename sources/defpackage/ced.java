@@ -1,24 +1,20 @@
 package defpackage;
-public final class ced implements Runnable {
-    public final byte a;
-    public final ded b;
 
-    public ced(ded dedVar, byte b) {
-        this.a = b;
-        this.b = dedVar;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class ced extends is3 {
+    public final ded P;
+
+    public ced(ded dedVar, Context context) {
+        super(context);
+        this.P = dedVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ded dedVar = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new ced(dedVar, (byte) 1));
-                return;
-            default:
-                dedVar.a();
-                return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.P.y && super.onTouchEvent(motionEvent)) {
+            return true;
         }
+        return false;
     }
 }

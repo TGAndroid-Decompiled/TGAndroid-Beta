@@ -1,130 +1,50 @@
 package defpackage;
 
-import android.util.Pair;
-import java.io.IOException;
-public final class pd7 implements jd7, jy3 {
-    public final rd7 a;
-    public final sd7 b;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class pd7 extends be7 {
+    public final byte E = 0;
+    public final Object F;
 
-    public pd7(sd7 sd7Var, rd7 rd7Var) {
-        this.b = sd7Var;
-        this.a = rd7Var;
+    public pd7(lx0 lx0Var, lx0 lx0Var2, FrameLayout frameLayout, long j) {
+        super(lx0Var2, frameLayout, j, true);
+        this.F = lx0Var;
     }
 
     @Override
-    public final void J(int i, fd7 fd7Var) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new od7(this, b, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void O(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var, int i2) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new fl7(this, b, rn6Var, w67Var, i2, (byte) 22));
-        }
-    }
-
-    @Override
-    public final void a(int i, fd7 fd7Var, Exception exc) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new yt6(this, b, exc, (byte) 19));
-        }
-    }
-
-    public final Pair b(int i, fd7 fd7Var) {
-        fd7 fd7Var2;
-        rd7 rd7Var = this.a;
-        fd7 fd7Var3 = null;
-        if (fd7Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < rd7Var.c.size()) {
-                    if (((fd7) rd7Var.c.get(i2)).d == fd7Var.d) {
-                        Object obj = fd7Var.a;
-                        Object obj2 = rd7Var.b;
-                        int i3 = sx8.n;
-                        fd7Var2 = fd7Var.a(Pair.create(obj2, obj));
-                        break;
-                    }
-                    i2++;
+    public final void f(String str, boolean z, boolean z2) {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                if (z2) {
+                    lx0.g0((lx0) obj).setSearchFieldText("");
+                    return;
                 } else {
-                    fd7Var2 = null;
-                    break;
+                    super.f(str, z, z2);
+                    return;
                 }
-            }
-            if (fd7Var2 == null) {
-                return null;
-            }
-            fd7Var3 = fd7Var2;
-        }
-        return Pair.create(Integer.valueOf(i + rd7Var.d), fd7Var3);
-    }
-
-    @Override
-    public final void i(int i, fd7 fd7Var, w67 w67Var) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new md7(this, b, w67Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void k(int i, fd7 fd7Var, w67 w67Var) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new md7(this, b, w67Var, (byte) 0));
+            default:
+                r22 r22Var = (r22) obj;
+                plb plbVar = r22Var.P1;
+                if (this.e.isEmpty()) {
+                    if (plbVar.getVisibility() != 4) {
+                        plbVar.setVisibility(4);
+                        return;
+                    }
+                    return;
+                } else if (z2) {
+                    r22Var.u1.O.setText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
+                    return;
+                }
         }
     }
 
-    @Override
-    public final void m(int i, fd7 fd7Var, o7g o7gVar) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new yt6(this, b, o7gVar, (byte) 18));
-        }
-    }
-
-    @Override
-    public final void o(int i, fd7 fd7Var, int i2) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new jk4(this, b, i2, (byte) 9));
-        }
-    }
-
-    @Override
-    public final void t(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new nd7(this, b, rn6Var, w67Var, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void v(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new nd7(this, b, rn6Var, w67Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void x(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var, IOException iOException, boolean z) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new zoa(this, b, rn6Var, w67Var, iOException, z, (byte) 10));
-        }
-    }
-
-    @Override
-    public final void z(int i, fd7 fd7Var) {
-        Pair b = b(i, fd7Var);
-        if (b != null) {
-            this.b.j.f(new od7(this, b, (byte) 1));
-        }
+    public pd7(r22 r22Var, e eVar, yz0 yz0Var, long j) {
+        super(eVar, yz0Var, j, false);
+        this.F = r22Var;
     }
 }

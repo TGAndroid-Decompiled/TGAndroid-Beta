@@ -1,81 +1,81 @@
 package defpackage;
 
 import java.util.List;
-public final class f4 implements tf4 {
+public final class f4 implements rf4 {
     public final g4 a = new g4("audio/ac3");
-    public final ye8 b = new ye8(2786);
+    public final yd8 b = new yd8(2786);
     public boolean c;
 
     @Override
-    public final int b(uf4 uf4Var, w41 w41Var) {
-        ye8 ye8Var = this.b;
-        int read = ((xg3) uf4Var).read(ye8Var.a, 0, 2786);
+    public final int b(sf4 sf4Var, u41 u41Var) {
+        yd8 yd8Var = this.b;
+        int read = ((vg3) sf4Var).read(yd8Var.a, 0, 2786);
         if (read == -1) {
             return -1;
         }
-        ye8Var.N(0);
-        ye8Var.M(read);
+        yd8Var.N(0);
+        yd8Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.a(ye8Var);
+        g4Var.a(yd8Var);
         return 0;
     }
 
     @Override
-    public final boolean c(uf4 uf4Var) {
-        xg3 xg3Var;
+    public final boolean c(sf4 sf4Var) {
+        vg3 vg3Var;
         int a;
-        ye8 ye8Var = new ye8(10);
+        yd8 yd8Var = new yd8(10);
         int i = 0;
         while (true) {
-            xg3Var = (xg3) uf4Var;
-            xg3Var.h(ye8Var.a, 0, 10, false);
-            ye8Var.N(0);
-            if (ye8Var.D() != 4801587) {
+            vg3Var = (vg3) sf4Var;
+            vg3Var.h(yd8Var.a, 0, 10, false);
+            yd8Var.N(0);
+            if (yd8Var.D() != 4801587) {
                 break;
             }
-            ye8Var.O(3);
-            int z = ye8Var.z();
+            yd8Var.O(3);
+            int z = yd8Var.z();
             i += z + 10;
-            xg3Var.a(z, false);
+            vg3Var.a(z, false);
         }
-        xg3Var.f = 0;
-        xg3Var.a(i, false);
+        vg3Var.f = 0;
+        vg3Var.a(i, false);
         int i2 = 0;
         int i3 = i;
         while (true) {
-            xg3Var.h(ye8Var.a, 0, 6, false);
-            ye8Var.N(0);
-            if (ye8Var.H() != 2935) {
-                xg3Var.f = 0;
+            vg3Var.h(yd8Var.a, 0, 6, false);
+            yd8Var.N(0);
+            if (yd8Var.H() != 2935) {
+                vg3Var.f = 0;
                 i3++;
                 if (i3 - i >= 8192) {
                     break;
                 }
-                xg3Var.a(i3, false);
+                vg3Var.a(i3, false);
                 i2 = 0;
             } else {
                 i2++;
                 if (i2 >= 4) {
                     return true;
                 }
-                byte[] bArr = ye8Var.a;
+                byte[] bArr = yd8Var.a;
                 if (bArr.length < 6) {
                     a = -1;
                 } else if (((bArr[5] & 248) >> 3) > 10) {
                     a = ((((bArr[2] & 7) << 8) | (bArr[3] & 255)) + 1) << 1;
                 } else {
                     byte b = bArr[4];
-                    a = jk3.a((b & 192) >> 6, b & 63);
+                    a = hk3.a((b & 192) >> 6, b & 63);
                 }
                 if (a == -1) {
                     break;
                 }
-                xg3Var.a(a - 6, false);
+                vg3Var.a(a - 6, false);
             }
         }
         return false;
@@ -89,19 +89,19 @@ public final class f4 implements tf4 {
 
     @Override
     public final List e() {
-        bw4 bw4Var = b16.b;
-        return zq9.e;
+        zv4 zv4Var = x06.b;
+        return zp9.e;
     }
 
     @Override
-    public final void f(vf4 vf4Var) {
-        this.a.g(vf4Var, new rrc(0, 1));
-        vf4Var.a0();
-        vf4Var.A1(new kf0(-9223372036854775807L));
+    public final void f(tf4 tf4Var) {
+        this.a.g(tf4Var, new iqc(0, 1));
+        tf4Var.Z();
+        tf4Var.z1(new kf0(-9223372036854775807L));
     }
 
     @Override
-    public final tf4 a() {
+    public final rf4 a() {
         return this;
     }
 

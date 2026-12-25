@@ -11,15 +11,15 @@ public final class i20 extends AudioDeviceCallback {
 
     @Override
     public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
-        this.a.p();
+        this.a.q();
     }
 
     @Override
     public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
         k20 k20Var = this.a;
-        if (ayc.m(audioDeviceInfoArr, (AudioDeviceInfo) k20Var.s)) {
+        if (swc.m(audioDeviceInfoArr, (AudioDeviceInfo) k20Var.s)) {
             k20Var.s = null;
         }
-        k20Var.p();
+        k20Var.q();
     }
 }

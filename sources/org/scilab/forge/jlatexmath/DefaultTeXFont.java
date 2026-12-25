@@ -60,7 +60,7 @@ public class DefaultTeXFont implements TeXFont {
                 return;
             }
         }
-        mf3.b("DefaultTeXFont.xml", "GeneralSettings", "mufontid", "contains an unknown font id!");
+        kf3.c("DefaultTeXFont.xml", "GeneralSettings", "mufontid", "contains an unknown font id!");
     }
 
     public DefaultTeXFont(float f) {

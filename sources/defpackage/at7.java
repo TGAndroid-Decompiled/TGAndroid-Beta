@@ -1,6 +1,8 @@
 package defpackage;
-public final class at7 {
-    public int a;
-    public int b;
-    public int c;
+public interface at7 {
+    gx4 a();
+
+    void b(j67 j67Var);
+
+    byte[] c();
 }

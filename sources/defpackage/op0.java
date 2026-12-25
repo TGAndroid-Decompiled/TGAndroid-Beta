@@ -1,32 +1,46 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class op0 implements Runnable {
+import java.util.Calendar;
+public final class op0 implements p58 {
     public final byte a;
-    public final SpannableStringBuilder b;
+    public final long b;
+    public final Calendar c;
+    public final int d;
 
-    public op0(SpannableStringBuilder spannableStringBuilder, byte b) {
+    public op0(long j, Calendar calendar, int i, byte b) {
         this.a = b;
-        this.b = spannableStringBuilder;
+        this.b = j;
+        this.c = calendar;
+        this.d = i;
     }
 
     @Override
-    public final void run() {
+    public final String c(int i) {
         byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
+        int i2 = this.d;
+        Calendar calendar = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                d61 Y = d61.Y();
-                if (Y != null) {
-                    Y.Q(2131624029, 30, spannableStringBuilder).j();
-                    return;
+                if (i == 0) {
+                    return uo6.M0(2131748170, "MessageScheduleToday");
                 }
-                return;
+                long j2 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j2);
+                if (calendar.get(1) == i2) {
+                    return uo6.D0().v0().format(j2);
+                }
+                return uo6.D0().x0().format(j2);
             default:
-                w51 I = g98.h().I(2131623990, xo6.M0(2131749424, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
-                return;
+                if (i == 0) {
+                    return uo6.M0(2131748170, null);
+                }
+                long j3 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j3);
+                if (calendar.get(1) == i2) {
+                    return uo6.D0().z0().format(j3) + " " + uo6.D0().v0().format(j3);
+                }
+                return uo6.D0().x0().format(j3);
         }
     }
 }

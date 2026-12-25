@@ -1,361 +1,569 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.os.SystemClock;
 import android.view.View;
-import android.widget.LinearLayout;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class in5 extends LinearLayout implements VoIPService.StateListener, f38 {
-    public boolean H;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.ui.LaunchActivity;
+public final class in5 extends ViewGroup {
+    public final hn5 H;
     public float I;
-    public float J;
-    public TextView a;
-    public TextView b;
-    public u9d c;
-    public u9d d;
-    public yg0 e;
-    public RectF f;
-    public Paint h;
-    public LinearGradient n;
-    public byte r;
-    public float s;
-    public float w;
-    public boolean x;
-    public int y;
+    public long J;
+    public long K;
+    public int[] L;
+    public final x04 M;
+    public final ln5 N;
+    public final ArrayList a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final TextView d;
+    public final ImageView e;
+    public final qc1 f;
+    public final int h;
+    public float n;
+    public float r;
+    public ValueAnimator s;
+    public boolean w;
+    public long x;
+    public boolean y;
 
-    public final void a(float f, float f2, int i) {
-        this.r = i;
-        this.s = f;
-        this.w = f2;
-        invalidate();
-        this.x = true;
+    public in5(ln5 ln5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.N = ln5Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.h = cn.M(2.0f);
+        this.r = 1.0f;
+        this.H = new hn5(this, (byte) 1);
+        this.M = new x04(this, (byte) 14);
+        setBackgroundColor(-16777216);
+        setChildrenDrawingOrderEnabled(true);
+        this.n = ln5Var.c;
+        ImageView imageView = new ImageView(launchActivity);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(-1);
+        imageView.setBackground(d7c.I(cn.M(28.0f), 1711276032));
+        addView(imageView);
+        TextView textView = new TextView(launchActivity);
+        this.d = textView;
+        textView.setTextColor(-1275068417);
+        textView.setTextSize(1, 11.0f);
+        textView.setSingleLine();
+        textView.setGravity(1);
+        textView.setShadowLayer(cn.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
+        textView.setVisibility(8);
+        addView(textView);
+        qc1 qc1Var = new qc1(launchActivity);
+        this.f = qc1Var;
+        addView(qc1Var);
     }
 
-    public final void b(boolean z) {
-        VoIPService sharedInstance;
-        boolean z2;
-        boolean z3;
+    public final void a() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            kn5 kn5Var = (kn5) obj;
+            kn5Var.a();
+            removeView(kn5Var);
+        }
+        arrayList.clear();
+        this.L = null;
+    }
+
+    public final boolean b() {
+        Activity X = cn.X(getContext());
+        if (X != null && cn.J1(X) && SystemClock.elapsedRealtime() - this.x > 1000) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(kn5 kn5Var, int i, int i2) {
         float f;
-        int i;
-        u9d u9dVar = this.d;
-        u9d u9dVar2 = this.c;
-        if (u9dVar2 != null && u9dVar != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
-            boolean isBluetoothOn = sharedInstance.isBluetoothOn();
-            if (!isBluetoothOn && sharedInstance.isSpeakerphoneOn()) {
-                z2 = true;
-            } else {
-                z2 = false;
+        float f2;
+        float f3;
+        float[] fArr = kn5Var.S;
+        float f4 = this.r;
+        for (int i3 = 0; i3 < 4; i3++) {
+            float f5 = kn5Var.Q[i3];
+            fArr[i3] = pl4.z(kn5Var.R[i3], f5, f4, f5);
+        }
+        float f6 = this.h / 2.0f;
+        float f7 = fArr[0];
+        float f8 = i;
+        float f9 = f7 * f8;
+        if (f7 > 0.001f) {
+            f = f6;
+        } else {
+            f = 0.0f;
+        }
+        int round = Math.round(f9 + f);
+        float f10 = fArr[1];
+        float f11 = i2;
+        float f12 = f10 * f11;
+        if (f10 > 0.001f) {
+            f2 = f6;
+        } else {
+            f2 = 0.0f;
+        }
+        int round2 = Math.round(f12 + f2);
+        float f13 = fArr[2];
+        float f14 = f8 * f13;
+        if (f13 < 0.999f) {
+            f3 = f6;
+        } else {
+            f3 = 0.0f;
+        }
+        int round3 = Math.round(f14 - f3);
+        float f15 = fArr[3];
+        float f16 = f11 * f15;
+        if (f15 >= 0.999f) {
+            f6 = 0.0f;
+        }
+        int round4 = Math.round(f16 - f6);
+        int max = Math.max(1, round3 - round);
+        int max2 = Math.max(1, round4 - round2);
+        if (kn5Var.getMeasuredWidth() != max || kn5Var.getMeasuredHeight() != max2 || kn5Var.isLayoutRequested()) {
+            kn5Var.measure(View.MeasureSpec.makeMeasureSpec(max, 1073741824), View.MeasureSpec.makeMeasureSpec(max2, 1073741824));
+        }
+        kn5Var.layout(round, round2, max + round, max2 + round2);
+        float f17 = this.r;
+        float f18 = kn5Var.T;
+        float f19 = ((kn5Var.U - f18) * f17) + f18;
+        kn5Var.setAlpha(f19);
+        float f20 = (f19 * 0.2f) + 0.8f;
+        kn5Var.setScaleX(f20);
+        kn5Var.setScaleY(f20);
+    }
+
+    public final void d() {
+        int width = getWidth();
+        int height = getHeight();
+        if (width != 0 && height != 0) {
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                c((kn5) obj, width, height);
             }
-            u9dVar2.b(z2, z);
-            if (isBluetoothOn) {
-                z3 = z;
-                u9dVar2.c(2131230920, -1, 0, 0.1f, true, xo6.M0(2131742945, null), false, z3);
-            } else {
-                z3 = z;
-                if (z2) {
-                    u9dVar2.c(2131230928, -1, 0, 0.3f, true, xo6.M0(2131742681, null), false, z3);
-                } else if (sharedInstance.isHeadsetPlugged()) {
-                    u9dVar2.c(2131230923, -1, 0, 0.1f, true, xo6.M0(2131742943, null), false, z3);
-                } else {
-                    u9dVar2.c(2131230928, -1, 0, 0.1f, true, xo6.M0(2131742681, null), false, z3);
-                }
-            }
-            if (sharedInstance.mutedByAdmin()) {
-                u9dVar.c(2131230929, -1, or2.p(-1, 76), 0.1f, true, xo6.M0(2131742733, null), true, z3);
-            } else {
-                if (sharedInstance.isMicMute()) {
-                    f = 0.3f;
-                } else {
-                    f = 0.15f;
-                }
-                int p = or2.p(-1, (int) (f * 255.0f));
-                if (sharedInstance.isMicMute()) {
-                    i = 2131742672;
-                } else {
-                    i = 2131742735;
-                }
-                u9dVar.c(2131230929, -1, p, 0.1f, true, xo6.M0(i, null), sharedInstance.isMicMute(), z3);
+            ArrayList arrayList2 = this.a;
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                c((kn5) obj2, width, height);
             }
             invalidate();
         }
     }
 
-    public final void c() {
-        String str;
-        TextView textView = this.b;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.groupCall != null) {
-            int callState = sharedInstance.getCallState();
-            if (!sharedInstance.isSwitchingStream() && (callState == 1 || callState == 2 || callState == 6 || callState == 5)) {
-                textView.setText(xo6.M0(2131742834, "VoipGroupConnecting"));
-                return;
-            }
-            TLRPC.GroupCall groupCall = sharedInstance.groupCall.b;
-            if (groupCall.rtmp_stream) {
-                str = "ViewersWatching";
-            } else {
-                str = "Participants";
-            }
-            textView.setText(xo6.G(groupCall.participants_count, str, new Object[0]));
+    public final boolean e(int i, int i2) {
+        if (Math.abs(Math.log((i / i2) / this.n)) < 0.06d) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        boolean mutedByAdmin;
-        if (i == j38.x2) {
-            c();
-            if (VoIPService.getSharedInstance() != null && (mutedByAdmin = VoIPService.getSharedInstance().mutedByAdmin()) != this.H) {
-                this.H = mutedByAdmin;
-                invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        long j;
-        String str;
+    public final void f(boolean z) {
         float f;
-        fh2 fh2Var;
-        int i = this.y;
-        super.onAttachedToWindow();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.groupCall != null) {
-            le0 le0Var = new le0((h8c) null);
-            TLRPC.Chat chat = sharedInstance.getChat();
-            int[] iArr = l8c.j8;
-            long j2 = 0;
-            if (chat != null) {
-                j = chat.id;
+        boolean z2;
+        int i;
+        boolean z3;
+        float f2;
+        String str;
+        float f3;
+        int i2;
+        boolean z4;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        float[] fArr = new float[size];
+        float[] fArr2 = new float[size];
+        int[] iArr = new int[size];
+        boolean z5 = false;
+        for (int i3 = 0; i3 < size; i3++) {
+            kn5 kn5Var = (kn5) arrayList.get(i3);
+            float f4 = kn5Var.N;
+            fArr[i3] = f4;
+            eh2 eh2Var = kn5Var.b;
+            if (eh2Var != null && eh2Var.b) {
+                f3 = 2.0f;
             } else {
-                j = 0;
+                f3 = 1.0f;
             }
-            int v0 = l8c.v0(null, iArr[le0.d(j)], false);
-            int[] iArr2 = l8c.k8;
-            if (chat != null) {
-                j2 = chat.id;
+            fArr2[i3] = f3;
+            boolean z6 = kn5Var.P;
+            if (z6) {
+                i2 = i3;
+            } else {
+                i2 = -1;
             }
-            le0Var.h(v0, l8c.v0(null, iArr2[le0.d(j2)], false));
-            le0Var.p(chat);
-            if (chat != null) {
-                this.e.m(xz5.e(chat.photo.photo_small), "50_50", le0Var, null);
+            iArr[i3] = i2;
+            if (z6 && kn5Var.O <= 0.0f && f4 > 0.0f) {
+                z4 = true;
+            } else {
+                z4 = false;
             }
-            if (sharedInstance.isConference() && (fh2Var = sharedInstance.groupCall) != null) {
-                if (fh2Var.e.size() == 1) {
-                    str = xo6.M0(2131751746, null);
-                } else {
-                    StringBuilder sb = new StringBuilder();
-                    for (int i2 = 0; i2 < Math.min(3, sharedInstance.groupCall.e.size()); i2++) {
-                        if (i2 > 0) {
-                            sb.append(", ");
-                        }
-                        sb.append(km3.s(km3.n(((TLRPC.GroupCallParticipant) sharedInstance.groupCall.e.get(i2)).peer)));
-                    }
-                    if (sharedInstance.groupCall.e.size() > 3) {
-                        sb.append(" ");
-                        sb.append(xo6.G(sharedInstance.groupCall.e.size() - 3, "AndOther", new Object[0]));
-                    }
-                    str = sb.toString();
-                }
-            } else if (!TextUtils.isEmpty(sharedInstance.groupCall.b.title)) {
-                str = sharedInstance.groupCall.b.title;
-            } else if (chat != null) {
-                str = chat.title;
+            z5 |= z4;
+        }
+        if (z5) {
+            f = 0.0f;
+        } else {
+            f = this.n;
+        }
+        mu7 a = hhf.a(fArr, fArr2, 0.45f, 2.35f, iArr, f);
+        int width = getWidth();
+        int height = getHeight();
+        float f5 = 0.001f;
+        if (Math.abs(a.a - this.n) <= 0.001f && width > 0 && height > 0 && !e(width, height) && b()) {
+            float f6 = width / height;
+            a = hhf.a(fArr, fArr2, f6, f6, iArr, 0.0f);
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.I = a.a;
+        if (e41.a) {
+            StringBuilder sb = new StringBuilder("group call pip: mosaic ");
+            sb.append(Arrays.toString(fArr));
+            if (z2) {
+                str = " in the window";
             } else {
                 str = "";
             }
-            if (str != null) {
-                str = str.replace("\n", " ").replaceAll(" +", " ").trim();
-            }
-            this.a.setText(str);
-            c();
-            sharedInstance.registerStateListener(this);
-            if (VoIPService.getSharedInstance() != null) {
-                this.H = VoIPService.getSharedInstance().mutedByAdmin();
-            }
-            float f2 = 0.0f;
-            if (this.H) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.J = f;
-            this.I = (VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isMicMute() || this.H) ? 1.0f : 1.0f;
+            sb.append(str);
+            sb.append(" -> ");
+            sb.append(a);
+            rk4.b(sb.toString());
         }
-        j38.f(i).b(this, j38.x2);
-        b(false);
-    }
-
-    @Override
-    public final void onAudioSettingsChanged() {
-        b(true);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            sharedInstance.unregisterStateListener(this);
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (true) {
+            i = 4;
+            if (i4 >= size2) {
+                break;
+            }
+            Object obj = arrayList.get(i4);
+            i4++;
+            kn5 kn5Var2 = (kn5) obj;
+            float f7 = this.r;
+            float f8 = f5;
+            float[] fArr3 = kn5Var2.Q;
+            for (int i5 = 0; i5 < 4; i5++) {
+                float f9 = fArr3[i5];
+                fArr3[i5] = pl4.z(kn5Var2.R[i5], f9, f7, f9);
+            }
+            float f10 = kn5Var2.T;
+            kn5Var2.T = pl4.z(kn5Var2.U, f10, f7, f10);
+            f5 = f8;
         }
-        j38.f(this.y).n(this, j38.x2);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        float translationX;
-        float measuredHeight;
-        Paint paint = this.h;
-        RectF rectF = this.f;
-        if (VoIPService.getSharedInstance() != null && !VoIPService.getSharedInstance().isMicMute() && !this.H) {
-            z = false;
+        float f11 = f5;
+        ArrayList arrayList2 = this.b;
+        int size3 = arrayList2.size();
+        int i6 = 0;
+        while (i6 < size3) {
+            Object obj2 = arrayList2.get(i6);
+            i6++;
+            kn5 kn5Var3 = (kn5) obj2;
+            float f12 = this.r;
+            float[] fArr4 = kn5Var3.Q;
+            float[] fArr5 = kn5Var3.R;
+            int i7 = 0;
+            while (i7 < i) {
+                float f13 = fArr4[i7];
+                fArr4[i7] = pl4.z(fArr5[i7], f13, f12, f13);
+                i7++;
+                i = 4;
+            }
+            float f14 = kn5Var3.T;
+            kn5Var3.T = pl4.z(kn5Var3.U, f14, f12, f14);
+            System.arraycopy(kn5Var3.Q, 0, fArr5, 0, 4);
+            kn5Var3.U = 0.0f;
+            i = 4;
+        }
+        ArrayList arrayList3 = new ArrayList(size);
+        for (int i8 = 0; i8 < size; i8++) {
+            kn5 kn5Var4 = (kn5) arrayList.get(i8);
+            System.arraycopy(a.b, i8 << 2, kn5Var4.R, 0, 4);
+            kn5Var4.U = 1.0f;
+            kn5Var4.O = fArr[i8];
+            if (!kn5Var4.P || !z) {
+                System.arraycopy(kn5Var4.R, 0, kn5Var4.Q, 0, 4);
+                if (z) {
+                    f2 = 0.0f;
+                } else {
+                    f2 = 1.0f;
+                }
+                kn5Var4.T = f2;
+                kn5Var4.P = true;
+            }
+        }
+        for (int i9 : a.c) {
+            arrayList3.add((kn5) arrayList.get(i9));
+        }
+        arrayList.clear();
+        arrayList.addAll(arrayList3);
+        this.L = null;
+        if (!z2 && Math.abs(a.a - this.n) > f11) {
+            z3 = true;
         } else {
-            z = true;
+            z3 = false;
         }
-        float f = this.I;
+        if (z3) {
+            this.n = a.a;
+            lu8 lu8Var = this.N.a;
+            if (lu8Var != null) {
+                lu8Var.e();
+            }
+        }
+        j();
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.s.cancel();
+            this.s = null;
+        }
+        this.y = false;
+        hn5 hn5Var = this.H;
+        cn.r(hn5Var);
         if (z) {
-            if (f != 1.0f) {
-                float f2 = f + 0.10666667f;
-                this.I = f2;
-                if (f2 >= 1.0f) {
-                    this.I = 1.0f;
-                }
-                this.x = true;
-                invalidate();
-            }
-        } else if (f != 0.0f) {
-            float f3 = f - 0.10666667f;
-            this.I = f3;
-            if (f3 < 0.0f) {
-                this.I = 0.0f;
-            }
-            this.x = true;
-            invalidate();
-        }
-        boolean z2 = this.H;
-        float f4 = this.J;
-        if (z2) {
-            if (f4 != 1.0f) {
-                float f5 = f4 + 0.10666667f;
-                this.J = f5;
-                if (f5 >= 1.0f) {
-                    this.J = 1.0f;
-                }
-                this.x = true;
-                invalidate();
-            }
-        } else if (f4 != 0.0f) {
-            float f6 = f4 - 0.10666667f;
-            this.J = f6;
-            if (f6 < 0.0f) {
-                this.J = 0.0f;
-            }
-            this.x = true;
-            invalidate();
-        }
-        if (this.x) {
-            int f7 = or2.f(1.0f - this.I, l8c.v0(null, l8c.Lh, false), l8c.v0(null, l8c.Nh, false));
-            int f8 = or2.f(1.0f - this.I, l8c.v0(null, l8c.Mh, false), l8c.v0(null, l8c.Oh, false));
-            int f9 = or2.f(this.J, f7, l8c.v0(null, l8c.Ph, false));
-            int f10 = or2.f(this.J, f8, l8c.v0(null, l8c.Qh, false));
-            this.x = false;
-            byte b = this.r;
-            if (b == 0) {
-                this.n = new LinearGradient(-cn.M(60.0f), this.w - getTranslationY(), getMeasuredWidth(), getMeasuredHeight() / 2.0f, new int[]{f9, f10}, (float[]) null, Shader.TileMode.CLAMP);
-            } else if (b == 1) {
-                this.n = new LinearGradient(0.0f, getMeasuredHeight() / 2.0f, cn.M(60.0f) + getMeasuredWidth(), this.w - getTranslationY(), new int[]{f10, f9}, (float[]) null, Shader.TileMode.CLAMP);
-            } else if (b == 2) {
-                this.n = new LinearGradient(this.s - getTranslationX(), -cn.M(60.0f), getMeasuredWidth() / 2.0f, getMeasuredHeight(), new int[]{f9, f10}, (float[]) null, Shader.TileMode.CLAMP);
+            this.r = 0.0f;
+            if (z3 && getWidth() > 0 && getHeight() > 0 && !e(getWidth(), getHeight())) {
+                this.y = true;
+                cn.h3(hn5Var, 500L);
             } else {
-                this.n = new LinearGradient(getMeasuredWidth() / 2.0f, 0.0f, this.s - getTranslationX(), cn.M(60.0f) + getMeasuredHeight(), new int[]{f10, f9}, (float[]) null, Shader.TileMode.CLAMP);
+                g();
+            }
+        } else {
+            this.r = 1.0f;
+            a();
+        }
+        d();
+    }
+
+    public final void g() {
+        this.y = false;
+        cn.r(this.H);
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.s.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.s = ofFloat;
+        ofFloat.setDuration(420L);
+        this.s.setInterpolator(k93.h);
+        this.s.addUpdateListener(new lh4(this, (byte) 21));
+        this.s.addListener(new qo4(this, (byte) 11));
+        this.s.start();
+    }
+
+    @Override
+    public final int getChildDrawingOrder(int i, int i2) {
+        int[] iArr = this.L;
+        if (iArr == null || iArr.length != i) {
+            iArr = new int[i];
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i3 = 0;
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                int indexOfChild = indexOfChild((kn5) obj);
+                if (indexOfChild >= 0 && i3 < i) {
+                    iArr[i3] = indexOfChild;
+                    i3++;
+                }
+            }
+            ArrayList arrayList2 = this.b;
+            int size2 = arrayList2.size();
+            int i5 = 0;
+            while (i5 < size2) {
+                Object obj2 = arrayList2.get(i5);
+                i5++;
+                int indexOfChild2 = indexOfChild((kn5) obj2);
+                if (indexOfChild2 >= 0 && i3 < i) {
+                    iArr[i3] = indexOfChild2;
+                    i3++;
+                }
+            }
+            ArrayList arrayList3 = this.a;
+            int size3 = arrayList3.size();
+            int i6 = 0;
+            while (i6 < size3) {
+                Object obj3 = arrayList3.get(i6);
+                i6++;
+                int indexOfChild3 = indexOfChild((kn5) obj3);
+                if (indexOfChild3 >= 0 && i3 < i) {
+                    iArr[i3] = indexOfChild3;
+                    i3++;
+                }
+            }
+            for (int i7 = 0; i7 < i && i3 < i; i7++) {
+                if (!(getChildAt(i7) instanceof kn5)) {
+                    iArr[i3] = i7;
+                    i3++;
+                }
+            }
+            if (i3 != i) {
+                for (int i8 = 0; i8 < i; i8++) {
+                    iArr[i8] = i8;
+                }
+            }
+            this.L = iArr;
+        }
+        return iArr[i2];
+    }
+
+    public final void h() {
+        if (!this.w) {
+            return;
+        }
+        int i = 0;
+        this.w = false;
+        cn.r(this.M);
+        this.f.b();
+        this.y = false;
+        cn.r(this.H);
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.s.cancel();
+            this.s = null;
+        }
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            kn5 kn5Var = (kn5) obj;
+            kn5Var.a();
+            removeView(kn5Var);
+        }
+        ArrayList arrayList2 = this.b;
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            kn5 kn5Var2 = (kn5) obj2;
+            kn5Var2.a();
+            removeView(kn5Var2);
+        }
+        ArrayList arrayList3 = this.c;
+        int size3 = arrayList3.size();
+        while (i < size3) {
+            Object obj3 = arrayList3.get(i);
+            i++;
+            kn5 kn5Var3 = (kn5) obj3;
+            kn5Var3.a();
+            removeView(kn5Var3);
+        }
+        arrayList.clear();
+        arrayList2.clear();
+        arrayList3.clear();
+        this.r = 1.0f;
+    }
+
+    public final void i(boolean r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.in5.i(boolean):void");
+    }
+
+    public final void j() {
+        int width = getWidth();
+        int height = getHeight();
+        if (width != 0 && height != 0) {
+            ArrayList arrayList = this.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                kn5 kn5Var = (kn5) obj;
+                float[] fArr = kn5Var.R;
+                int round = Math.round((fArr[2] - fArr[0]) * width);
+                float[] fArr2 = kn5Var.R;
+                int round2 = Math.round((fArr2[3] - fArr2[1]) * height);
+                int max = Math.max(1, round);
+                int max2 = Math.max(1, round2);
+                float f = kn5Var.N;
+                if (f > 0.0f) {
+                    float f2 = max;
+                    float f3 = max2;
+                    if (f2 / f3 > f) {
+                        max2 = Math.round(f2 / f);
+                    } else {
+                        max = Math.round(f3 * f);
+                    }
+                }
+                if (max != kn5Var.V || max2 != kn5Var.W) {
+                    kn5Var.V = max;
+                    kn5Var.W = max2;
+                    kn5Var.requestLayout();
+                }
             }
         }
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        paint.setShader(this.n);
-        canvas.drawRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), paint);
-        byte b2 = this.r;
-        if (b2 == 0) {
-            measuredHeight = this.w - getTranslationY();
-            translationX = 0.0f;
-        } else if (b2 == 1) {
-            measuredHeight = this.w - getTranslationY();
-            translationX = getMeasuredWidth();
-        } else {
-            float f11 = this.s;
-            if (b2 == 2) {
-                translationX = f11 - getTranslationX();
-                measuredHeight = 0.0f;
-            } else {
-                translationX = f11 - getTranslationX();
-                measuredHeight = getMeasuredHeight();
-            }
-        }
-        setPivotX(translationX);
-        setPivotY(measuredHeight);
-        canvas.save();
-        byte b3 = this.r;
-        if (b3 == 0) {
-            canvas.clipRect(translationX - cn.M(15.0f), measuredHeight - cn.M(15.0f), translationX, cn.M(15.0f) + measuredHeight);
-            canvas.translate(cn.M(3.0f), 0.0f);
-            canvas.rotate(45.0f, translationX, measuredHeight);
-        } else if (b3 == 1) {
-            canvas.clipRect(translationX, measuredHeight - cn.M(15.0f), cn.M(15.0f) + translationX, cn.M(15.0f) + measuredHeight);
-            canvas.translate(-cn.M(3.0f), 0.0f);
-            canvas.rotate(45.0f, translationX, measuredHeight);
-        } else if (b3 == 2) {
-            canvas.clipRect(translationX - cn.M(15.0f), measuredHeight - cn.M(15.0f), cn.M(15.0f) + translationX, measuredHeight);
-            canvas.rotate(45.0f, translationX, measuredHeight);
-            canvas.translate(0.0f, cn.M(3.0f));
-        } else {
-            canvas.clipRect(translationX - cn.M(15.0f), measuredHeight, cn.M(15.0f) + translationX, cn.M(15.0f) + measuredHeight);
-            canvas.rotate(45.0f, translationX, measuredHeight);
-            canvas.translate(0.0f, -cn.M(3.0f));
-        }
-        rectF.set(translationX - cn.M(10.0f), measuredHeight - cn.M(10.0f), translationX + cn.M(10.0f), measuredHeight + cn.M(10.0f));
-        canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), paint);
-        canvas.restore();
-        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M = cn.M(6.0f);
+        int M2 = cn.M(6.0f);
+        int M3 = cn.M(6.0f);
+        ImageView imageView = this.e;
+        imageView.layout(M, M2, imageView.getMeasuredWidth() + M3, imageView.getMeasuredHeight() + cn.M(6.0f));
+        int i5 = i3 - i;
+        TextView textView = this.d;
+        int measuredWidth = (i5 - textView.getMeasuredWidth()) / 2;
+        textView.layout(measuredWidth, cn.M(8.0f), textView.getMeasuredWidth() + measuredWidth, textView.getMeasuredHeight() + cn.M(8.0f));
+        this.f.layout(0, 0, i5, i4 - i2);
+        d();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(230.0f), 1073741824), i2);
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        this.e.measure(View.MeasureSpec.makeMeasureSpec(cn.M(28.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(28.0f), 1073741824));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - cn.M(64.0f)), 1073741824), 0);
+        this.f.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
     }
 
     @Override
-    public final void onStateChanged(int i) {
-        c();
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        j();
+        if (this.y && i > 0 && i2 > 0 && e(i, i2)) {
+            post(this.H);
+        } else if (!this.y) {
+            post(new hn5(this, (byte) 0));
+        }
     }
 
     @Override
-    public final void onCameraFirstFrameAvailable() {
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.L = null;
     }
 
     @Override
-    public final void onCameraSwitch(boolean z) {
-    }
-
-    @Override
-    public final void onScreenOnChange(boolean z) {
-    }
-
-    @Override
-    public final void onSignalBarsCountChanged(int i) {
-    }
-
-    @Override
-    public final void onVideoAvailableChange(boolean z) {
-    }
-
-    @Override
-    public final void onMediaStateUpdated(int i, int i2) {
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.L = null;
     }
 }

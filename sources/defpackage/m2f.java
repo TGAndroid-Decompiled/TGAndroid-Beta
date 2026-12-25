@@ -1,21 +1,20 @@
 package defpackage;
 public abstract class m2f {
-    public static vze a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return vze.NEVER;
-                    }
-                    return vze.FAST_IF_RADIO_AWAKE;
-                }
-                return vze.UNMETERED_OR_DAILY;
+    public static final void a(i23 i23Var, Throwable th) {
+        try {
+            zl zlVar = (zl) i23Var.get(zt7.a);
+            if (zlVar != null) {
+                zlVar.d(th);
+            } else {
+                h2f.a(i23Var, th);
             }
-            return vze.UNMETERED_ONLY;
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                b8f.a(runtimeException, th);
+                th = runtimeException;
+            }
+            h2f.a(i23Var, th);
         }
-        return vze.DEFAULT;
     }
 }

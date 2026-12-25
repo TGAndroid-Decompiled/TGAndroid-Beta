@@ -1,12 +1,19 @@
 package defpackage;
-public final class tef {
-    public final cpf a;
-    public final ief b;
-    public final ldf c;
-
-    public tef(g5e g5eVar) {
-        this.a = (cpf) g5eVar.b;
-        this.b = (ief) g5eVar.c;
-        this.c = (ldf) g5eVar.d;
+public abstract class tef {
+    public static g3d a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (g3d) newInstance;
+        } catch (IllegalAccessException e) {
+            ou9.f("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            ou9.f("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            ou9.f("Cannot create an instance of ", cls, e3);
+            return null;
+        }
     }
 }

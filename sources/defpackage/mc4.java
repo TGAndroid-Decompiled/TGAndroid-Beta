@@ -1,27 +1,35 @@
 package defpackage;
-public final class mc4 {
-    public final double a;
-    public double b;
-    public double c;
 
-    public mc4(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class mc4 extends c4 {
+    public static final Parcelable.Creator<mc4> CREATOR = new u0e((byte) 12);
+    public String a;
+    public String b;
 
-    public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof mc4) {
+            mc4 mc4Var = (mc4) obj;
+            if (lif.a(this.a, mc4Var.a) && lif.a(this.b, mc4Var.b)) {
+                return true;
             }
         }
-        return this.b;
+        return false;
     }
 
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 1, this.a);
+        nlf.l(parcel, 2, this.b);
+        nlf.s(parcel, r);
     }
 }

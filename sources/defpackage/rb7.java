@@ -1,50 +1,45 @@
 package defpackage;
 
 import android.text.TextUtils;
-public final class rb7 implements zb7 {
-    public final byte a;
-    public final ac7 b;
-    public final Object c;
+import j$.util.Objects;
+public class rb7 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public rb7(ac7 ac7Var, Object obj, byte b) {
-        this.a = b;
-        this.b = ac7Var;
-        this.c = obj;
+    public rb7(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void a(ha7 ha7Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        ac7 ac7Var = this.b;
-        switch (b) {
-            case 0:
-                ib7 ib7Var = ac7Var.j;
-                ib7Var.t();
-                ((ur2) obj).e(ib7Var.t);
-                return;
-            default:
-                String str = ((a67) obj).a;
-                if (TextUtils.isEmpty(str)) {
-                    j3e.g("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
-                    return;
-                }
-                ib7 ib7Var2 = ac7Var.j;
-                ib7Var2.t();
-                px8 px8Var = ib7Var2.t;
-                if (!px8Var.m0(17)) {
-                    j3e.g("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
-                    return;
-                }
-                wcc y0 = px8Var.y0();
-                vcc vccVar = new vcc();
-                for (int i = 0; i < y0.o(); i++) {
-                    if (TextUtils.equals(y0.m(i, vccVar, 0L).b.a, str)) {
-                        px8Var.O(i);
-                        return;
-                    }
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof rb7)) {
+            return false;
+        }
+        rb7 rb7Var = (rb7) obj;
+        int i = rb7Var.c;
+        String str = rb7Var.a;
+        int i2 = rb7Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

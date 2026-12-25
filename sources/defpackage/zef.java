@@ -1,33 +1,17 @@
 package defpackage;
-public final class zef extends sue {
-    private static final zef zzb;
-    private int zzd;
-    private int zze;
+public final class zef implements k68 {
+    public static final zef a = new Object();
 
     static {
-        ?? sueVar = new sue();
-        zzb = sueVar;
-        sue.k(zef.class, sueVar);
+        bxb.w(u9e.h(o9e.class, new j7e(1)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new use(zzb);
-                }
-                return new sue();
-            }
-            return new j3f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", oje.g});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

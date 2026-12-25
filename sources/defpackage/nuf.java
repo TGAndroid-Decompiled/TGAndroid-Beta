@@ -1,27 +1,50 @@
 package defpackage;
-public abstract class nuf {
-    public static krf a;
+public final class nuf extends y5g {
+    private static final nuf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
 
-    public static synchronized ttf a(xsf xsfVar) {
-        ttf ttfVar;
-        synchronized (nuf.class) {
-            krf krfVar = a;
-            if (krfVar == null) {
-                krfVar = new krf((byte) 1);
-                a = krfVar;
-            }
-            ttfVar = (ttf) krfVar.c(xsfVar);
-        }
-        return ttfVar;
+    static {
+        nuf nufVar = new nuf();
+        zzb = nufVar;
+        y5g.e(nuf.class, nufVar);
     }
 
-    public static boolean b(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+    public static kuf l() {
+        return (kuf) zzb.j();
+    }
+
+    public static void m(nuf nufVar, String str) {
+        str.getClass();
+        nufVar.zzd |= 1;
+        nufVar.zze = str;
+    }
+
+    public static void n(nuf nufVar, String str) {
+        str.getClass();
+        nufVar.zzd |= 2;
+        nufVar.zzf = str;
+    }
+
+    @Override
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new x5g(zzb);
+                }
+                return new nuf();
+            }
+            return new v7g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+        return (byte) 1;
     }
 }

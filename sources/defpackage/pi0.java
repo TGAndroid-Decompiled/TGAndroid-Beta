@@ -12,7 +12,7 @@ public final class pi0 extends ri0 {
         } else {
             z = false;
         }
-        alf.f(z);
+        tjf.f(z);
         for (int i = 0; i < 256; i++) {
             char[] cArr2 = this.e;
             cArr2[i] = cArr[i >>> 4];
@@ -22,7 +22,7 @@ public final class pi0 extends ri0 {
 
     @Override
     public final void b(StringBuilder sb, byte[] bArr, int i) {
-        alf.n(0, i, bArr.length);
+        tjf.n(0, i, bArr.length);
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = bArr[i2] & 255;
             char[] cArr = this.e;

@@ -1,271 +1,170 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class t6g {
-    public static final Logger e = Logger.getLogger(t6g.class.getName());
-    public static final boolean f = s9g.e;
-    public vld a;
-    public final byte[] b;
-    public final int c;
-    public int d;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public final class t6g extends o4g implements RandomAccess, v6g {
+    public final List b;
 
-    public t6g(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) >= 0) {
-            this.b = bArr;
-            this.d = 0;
-            this.c = i;
-            return;
-        }
-        throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(length), 0, Integer.valueOf(i)));
+    static {
+        new t6g();
     }
 
-    public static int m(int i) {
-        if (i >= 0) {
-            return o(i);
-        }
-        return 10;
+    public t6g(int i) {
+        super(true);
+        ArrayList arrayList = new ArrayList(i);
+        this.b = arrayList;
     }
 
-    public static int n(String str) {
-        int length;
-        try {
-            length = u9g.c(str);
-        } catch (t9g unused) {
-            length = str.getBytes(q7g.a).length;
-        }
-        return o(length) + length;
+    @Override
+    public final void add(int i, Object obj) {
+        c();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
     }
 
-    public static int o(int i) {
-        if ((i & (-128)) == 0) {
-            return 1;
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        if (collection instanceof v6g) {
+            collection = ((v6g) collection).zzh();
         }
-        if ((i & (-16384)) == 0) {
-            return 2;
-        }
-        if (((-2097152) & i) == 0) {
-            return 3;
-        }
-        if ((i & (-268435456)) == 0) {
-            return 4;
-        }
-        return 5;
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
     }
 
-    public static int p(long j) {
-        int i;
-        if (((-128) & j) == 0) {
-            return 1;
-        }
-        if (j < 0) {
-            return 10;
-        }
-        if (((-34359738368L) & j) != 0) {
-            j >>>= 28;
-            i = 6;
-        } else {
-            i = 2;
-        }
-        if (((-2097152) & j) != 0) {
-            j >>>= 14;
-            i += 2;
-        }
-        if ((j & (-16384)) != 0) {
-            return i + 1;
-        }
-        return i;
+    @Override
+    public final Object b(int i) {
+        return this.b.get(i);
     }
 
-    public final void a(byte b) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            this.d = i + 1;
-            bArr[i] = b;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new np2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+    @Override
+    public final void clear() {
+        c();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final String get(int i) {
+        String str;
+        List list = this.b;
+        Object obj = list.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
         }
-    }
-
-    public final void b(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new np2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
-        }
-    }
-
-    public final void c(int i, j6g j6gVar) {
-        j((i << 3) | 2);
-        j(j6gVar.h());
-        b(j6gVar.h(), j6gVar.b);
-    }
-
-    public final void d(int i, int i2) {
-        j((i << 3) | 5);
-        e(i2);
-    }
-
-    public final void e(int i) {
-        try {
-            byte[] bArr = this.b;
-            int i2 = this.d;
-            int i3 = i2 + 1;
-            this.d = i3;
-            bArr[i2] = (byte) (i & 255);
-            int i4 = i2 + 2;
-            this.d = i4;
-            bArr[i3] = (byte) ((i >> 8) & 255);
-            int i5 = i2 + 3;
-            this.d = i5;
-            bArr[i4] = (byte) ((i >> 16) & 255);
-            this.d = i2 + 4;
-            bArr[i5] = (byte) ((i >> 24) & 255);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new np2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void f(int i, long j) {
-        j((i << 3) | 1);
-        g(j);
-    }
-
-    public final void g(long j) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            int i2 = i + 1;
-            this.d = i2;
-            bArr[i] = (byte) (((int) j) & 255);
-            int i3 = i + 2;
-            this.d = i3;
-            bArr[i2] = (byte) (((int) (j >> 8)) & 255);
-            int i4 = i + 3;
-            this.d = i4;
-            bArr[i3] = (byte) (((int) (j >> 16)) & 255);
-            int i5 = i + 4;
-            this.d = i5;
-            bArr[i4] = (byte) (((int) (j >> 24)) & 255);
-            int i6 = i + 5;
-            this.d = i6;
-            bArr[i5] = (byte) (((int) (j >> 32)) & 255);
-            int i7 = i + 6;
-            this.d = i7;
-            bArr[i6] = (byte) (((int) (j >> 40)) & 255);
-            int i8 = i + 7;
-            this.d = i8;
-            bArr[i7] = (byte) (((int) (j >> 48)) & 255);
-            this.d = i + 8;
-            bArr[i8] = (byte) (((int) (j >> 56)) & 255);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new np2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void h(int i, String str) {
-        j((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int o = o(str.length() * 3);
-            int o2 = o(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (o2 == o) {
-                int i4 = i2 + o2;
-                this.d = i4;
-                int b = u9g.b(str, bArr, i4, i3 - i4);
-                this.d = i2;
-                j((b - i2) - o2);
-                this.d = b;
-                return;
+        if (obj instanceof a5g) {
+            a5g a5gVar = (a5g) obj;
+            Charset charset = h6g.a;
+            if (a5gVar.h() == 0) {
+                str = "";
+            } else {
+                str = new String(a5gVar.b, 0, a5gVar.h(), charset);
             }
-            j(u9g.c(str));
-            int i5 = this.d;
-            this.d = u9g.b(str, bArr, i5, i3 - i5);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new np2(e2);
-        } catch (t9g e3) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(q7g.a);
-            try {
-                int length = bytes.length;
-                j(length);
-                b(length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new np2(e4);
+            int h = a5gVar.h();
+            byte[] bArr = a5gVar.b;
+            l8g.a.getClass();
+            if (rud.b(h, bArr)) {
+                list.set(i, str);
             }
+            return str;
         }
-    }
-
-    public final void i(int i, int i2) {
-        j((i << 3) | i2);
-    }
-
-    public final void j(int i) {
-        while (true) {
-            int i2 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i3 = this.d;
-                if (i2 == 0) {
-                    this.d = i3 + 1;
-                    bArr[i3] = (byte) i;
-                    return;
-                }
-                this.d = i3 + 1;
-                bArr[i3] = (byte) ((i & 127) | 128);
-                i >>>= 7;
-            } catch (IndexOutOfBoundsException e2) {
-                throw new np2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-            }
+        byte[] bArr2 = (byte[]) obj;
+        String str2 = new String(bArr2, h6g.a);
+        rud rudVar = l8g.a;
+        int length = bArr2.length;
+        rudVar.getClass();
+        if (rud.b(length, bArr2)) {
+            list.set(i, str2);
         }
+        return str2;
     }
 
-    public final void k(int i, long j) {
-        j(i << 3);
-        l(j);
-    }
-
-    public final void l(long j) {
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i = this.c;
-        if (!z || i - this.d < 10) {
-            while (true) {
-                int i2 = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
-                try {
-                    int i3 = this.d;
-                    if (i2 == 0) {
-                        this.d = i3 + 1;
-                        bArr[i3] = (byte) j;
-                        return;
-                    }
-                    this.d = i3 + 1;
-                    bArr[i3] = (byte) ((((int) j) & 127) | 128);
-                    j >>>= 7;
-                } catch (IndexOutOfBoundsException e2) {
-                    throw new np2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
-                }
-            }
-        } else {
-            while (true) {
-                int i4 = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
-                int i5 = (int) j;
-                int i6 = this.d;
-                if (i4 == 0) {
-                    this.d = i6 + 1;
-                    s9g.c.u(bArr, s9g.f + i6, (byte) i5);
-                    return;
-                }
-                this.d = i6 + 1;
-                s9g.c.u(bArr, s9g.f + i6, (byte) ((i5 & 127) | 128));
-                j >>>= 7;
-            }
+    @Override
+    public final Object remove(int i) {
+        c();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
         }
+        if (remove instanceof a5g) {
+            a5g a5gVar = (a5g) remove;
+            Charset charset = h6g.a;
+            if (a5gVar.h() == 0) {
+                return "";
+            }
+            return new String(a5gVar.b, 0, a5gVar.h(), charset);
+        }
+        return new String((byte[]) remove, h6g.a);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        c();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (obj2 instanceof a5g) {
+            a5g a5gVar = (a5g) obj2;
+            Charset charset = h6g.a;
+            if (a5gVar.h() == 0) {
+                return "";
+            }
+            return new String(a5gVar.b, 0, a5gVar.h(), charset);
+        }
+        return new String((byte[]) obj2, h6g.a);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
+    }
+
+    @Override
+    public final v6g zzd() {
+        if (this.a) {
+            return new h8g(this);
+        }
+        return this;
+    }
+
+    @Override
+    public final g6g zzg(int i) {
+        List list = this.b;
+        if (i >= list.size()) {
+            ArrayList arrayList = new ArrayList(i);
+            arrayList.addAll(list);
+            return new t6g(arrayList);
+        }
+        qe8.d();
+        return null;
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    public t6g(ArrayList arrayList) {
+        super(true);
+        this.b = arrayList;
+    }
+
+    public t6g() {
+        super(false);
+        this.b = Collections.EMPTY_LIST;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

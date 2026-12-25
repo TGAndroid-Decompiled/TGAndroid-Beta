@@ -1,21 +1,24 @@
 package defpackage;
-public final class ykd implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public ykd(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+public interface ykd {
+    void a(boolean z, ukd ukdVar, float f, boolean z2);
 
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ykd.a():void");
-    }
+    TextureView b(View view, boolean z, float f, int i, boolean z2);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ykd.run():void");
-    }
+    void c();
+
+    void d(float f);
+
+    void e();
+
+    TextureView f(View view, boolean z, int i, int i2, boolean z2);
+
+    void g(bld bldVar, boolean z);
+
+    ViewGroup h();
+
+    boolean i();
 }

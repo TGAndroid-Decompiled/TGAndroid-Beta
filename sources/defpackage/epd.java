@@ -1,27 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class epd implements gx4 {
-    public final Context a;
+import android.view.WindowInsets;
+public final class epd extends dpd {
+    public static final ipd s;
 
-    public epd(Context context) {
-        this.a = context;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = ipd.h(null, windowInsets);
+    }
+
+    public epd(ipd ipdVar, WindowInsets windowInsets) {
+        super(ipdVar, windowInsets);
     }
 
     @Override
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
-        }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
+    public x26 f(int i) {
+        return x26.c(this.c.getInsets(hpd.a(i)));
     }
 
     @Override
-    public final void b() {
-        Utilities.e.b(new bj1(this.a, (byte) 29));
+    public x26 g(int i) {
+        return x26.c(this.c.getInsetsIgnoringVisibility(hpd.a(i)));
+    }
+
+    @Override
+    public boolean p(int i) {
+        return this.c.isVisible(hpd.a(i));
     }
 }

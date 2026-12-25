@@ -1,10 +1,17 @@
 package defpackage;
-public final class krb {
-    public int a;
-    public String b;
-    public long c = -1;
-    public long d = -1;
-    public long e = -1;
-    public String f;
-    public int[] g;
+
+import android.content.Context;
+public final class krb extends lj6 {
+    public final mrb x0;
+
+    public krb(mrb mrbVar, Context context, float f) {
+        super(context, f);
+        this.x0 = mrbVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.x0.d.invalidate();
+        super.invalidate();
+    }
 }

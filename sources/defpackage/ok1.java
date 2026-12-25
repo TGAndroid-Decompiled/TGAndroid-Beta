@@ -1,174 +1,122 @@
 package defpackage;
 
+import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class ok1 extends FrameLayout implements e8c {
-    public p5b a;
-    public z4c b;
-    public pn c;
-    public h8c d;
-    public boolean e;
-    public int f;
+public final class ok1 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    private final Path e;
+    private final Path f;
+    public boolean h;
+    public boolean n;
+    public final t71 r;
+    public boolean s;
+    public final io w;
+    public final pk1 x;
 
-    public final void a(int i, int i2, boolean z) {
-        gq7 gq7Var;
-        fq7 fq7Var = null;
-        if (i2 < 0) {
-            b(null);
-        } else if (i2 < 7) {
-            this.f = l8c.u0(l8c.l8[i2], this.d);
-        } else {
-            pq7 v1 = pq7.v1(i);
-            if (z) {
-                gq7Var = v1.K3;
-            } else {
-                gq7Var = v1.L3;
-            }
-            if (gq7Var != null) {
-                fq7Var = gq7Var.d(i2);
-            }
-            b(fq7Var);
-        }
-        invalidate();
+    public ok1(pk1 pk1Var, Activity activity) {
+        super(activity);
+        this.x = pk1Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Path();
+        this.f = new Path();
+        this.r = new t71(this);
+        this.w = new io(this, 0L, 320L, k93.h);
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void b(fq7 fq7Var) {
-        h8c h8cVar = this.d;
-        if (fq7Var == null) {
-            int i = l8c.m8;
-            if (cn.B(l8c.u0(i, h8cVar)) > 0.8f) {
-                this.f = l8c.u0(l8c.h6, h8cVar);
-                return;
-            } else if (cn.B(l8c.u0(i, h8cVar)) < 0.2f) {
-                this.f = l8c.q1(0.5f, l8c.u0(l8c.u8, h8cVar));
-                return;
-            } else {
-                this.f = l8c.s(l8c.u0(l8c.X5, h8cVar), l8c.q1(0.7f, dl8.H0(l8c.u0(i, h8cVar))));
-                return;
-            }
-        }
-        this.f = fq7Var.e(0, h8cVar);
-    }
-
-    public final void c(long j, boolean z, boolean z2) {
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        pn pnVar = this.c;
-        if (i == 0) {
-            pnVar.g(null, z2);
-            if (this.b == null) {
-                this.b = new z4c(xo6.M0(2131752236, null), 16.0f, null);
-            }
+    public final void a(sp7 sp7Var) {
+        boolean o;
+        boolean z;
+        z6c z6cVar = this.x.a;
+        if (z6cVar != null) {
+            o = z6cVar.a();
         } else {
-            pnVar.j(j, z2);
-            this.b = null;
+            o = d7c.I.o();
         }
-        pnVar.m(z, z2);
-    }
-
-    public final void d(TLRPC.Document document) {
-        pn pnVar = this.c;
-        if (document == null) {
-            pnVar.g(null, false);
-            if (this.b == null) {
-                this.b = new z4c(xo6.M0(2131752236, null), 16.0f, null);
-            }
+        boolean z2 = false;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        if (o && sp7Var.g() != sp7Var.f() && sp7Var.i() == sp7Var.f()) {
+            paint2.setColor(sp7Var.e(1, z6cVar));
+            paint.setColor(sp7Var.e(0, z6cVar));
         } else {
-            pnVar.i(document, false);
-            this.b = null;
+            paint2.setColor(sp7Var.e(0, z6cVar));
+            paint.setColor(sp7Var.e(1, z6cVar));
         }
-        pnVar.m(false, false);
+        this.d.setColor(sp7Var.e(2, z6cVar));
+        if (sp7Var.g() != sp7Var.f()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h = z;
+        if (sp7Var.i() != sp7Var.f()) {
+            z2 = true;
+        }
+        this.n = z2;
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        float M;
-        int i;
-        h8c h8cVar = this.d;
-        super.dispatchDraw(canvas);
-        f();
-        pn pnVar = this.c;
-        pnVar.k(Integer.valueOf(this.f));
-        z4c z4cVar = this.b;
-        if (z4cVar != null) {
-            canvas2 = canvas;
-            z4cVar.c((getMeasuredWidth() - this.b.j()) - cn.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, l8c.u0(l8c.k6, h8cVar), canvas2);
-        } else {
-            canvas2 = canvas;
-            pnVar.draw(canvas2);
+        canvas.save();
+        float a = this.r.a(0.05f);
+        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        canvas.save();
+        canvas.clipPath(this.e);
+        canvas.drawPaint(this.b);
+        if (this.h) {
+            canvas.drawPath(this.f, this.c);
         }
-        if (this.e) {
-            if (h8cVar != null) {
-                paint = h8cVar.c("paintDivider");
-            } else {
-                paint = l8c.h0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (xo6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = cn.M(23.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (xo6.a0) {
-                    i = cn.M(23.0f);
-                } else {
-                    i = 0;
-                }
-                canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
-            }
+        canvas.restore();
+        if (this.n) {
+            canvas.save();
+            RectF rectF = cn.P;
+            rectF.set((getMeasuredWidth() - cn.M(12.4f)) / 2.0f, (getMeasuredHeight() - cn.M(12.4f)) / 2.0f, (cn.M(12.4f) + getMeasuredWidth()) / 2.0f, (cn.M(12.4f) + getMeasuredHeight()) / 2.0f);
+            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+            canvas.drawRoundRect(rectF, cn.M(2.33f), cn.M(2.33f), this.d);
+            canvas.restore();
         }
-    }
-
-    public final void e(int i) {
-        p5b p5bVar = this.a;
-        if (i <= 0) {
-            p5bVar.i(null);
-            return;
+        float e = this.w.e(this.s);
+        if (e > 0.0f) {
+            float O = cn.O(2.0f);
+            Paint paint = this.a;
+            paint.setStrokeWidth(O);
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, cn.V1((paint.getStrokeWidth() * 0.5f) + cn.M(20.0f), cn.M(20.0f) - (paint.getStrokeWidth() * 2.0f), e), paint);
         }
-        p5bVar.i(new ud(i, this.d, getContext(), false));
-        p5bVar.setDrawablePadding(cn.M(6.0f));
-    }
-
-    public final void f() {
-        pn pnVar = this.c;
-        pnVar.setBounds((getWidth() - pnVar.s) - cn.M(21.0f), (getHeight() - pnVar.s) / 2, getWidth() - cn.M(21.0f), (getHeight() + pnVar.s) / 2);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
+        canvas.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824));
+        setMeasuredDimension(cn.M(56.0f), cn.M(56.0f));
+        this.e.rewind();
+        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, cn.M(20.0f), Path.Direction.CW);
+        this.f.rewind();
+        this.f.moveTo(getMeasuredWidth(), 0.0f);
+        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
+        this.f.lineTo(0.0f, getMeasuredHeight());
+        this.f.close();
     }
 
     @Override
-    public final void updateColors() {
-        p5b p5bVar = this.a;
-        if (p5bVar != null) {
-            p5bVar.setTextColor(l8c.u0(l8c.A6, this.d));
-        }
+    public final void setBackgroundColor(int i) {
+        this.a.setColor(i);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void setPressed(boolean z) {
+        super.setPressed(z);
+        this.r.c(z);
     }
 }

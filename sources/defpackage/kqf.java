@@ -1,60 +1,82 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.a;
 public abstract class kqf {
-    public static java.lang.String a(android.content.Context r4, defpackage.s67 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kqf.a(android.content.Context, s67):java.lang.String");
+    public static volatile File a;
+
+    public static File a(String str) {
+        File file = a;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/image");
+            a = file;
+        }
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, str);
     }
 
-    public static int b(String str) {
-        int h = zt7.h(str);
-        if (h == 4) {
-            return 2;
+    public static Bitmap b(String str) {
+        File a2 = a(str);
+        Bitmap bitmap = null;
+        if (!a2.exists()) {
+            return null;
         }
-        return h;
+        try {
+            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
+        } catch (Throwable th) {
+            rk4.g(th, true);
+        }
+        if (bitmap == null) {
+            a2.delete();
+        }
+        return bitmap;
     }
 
-    public static float c(ix4 ix4Var, b16 b16Var) {
-        int i;
-        int i2;
-        int i3 = ix4Var.G;
-        int i4 = ix4Var.B;
-        int i5 = ix4Var.A;
-        if (i3 % 180 == 0) {
-            i2 = i5;
-            i = i4;
-        } else {
-            i = i5;
-            i2 = i4;
-        }
-        float f = 0.0f;
-        for (int i6 = 0; i6 < b16Var.size(); i6++) {
-            w14 w14Var = (w14) b16Var.get(i6);
-            if (w14Var instanceof m95) {
-                m95 m95Var = (m95) w14Var;
-                if (w14Var instanceof bca) {
-                    float f2 = ((bca) w14Var).a;
-                    if (f2 % 90.0f == 0.0f) {
-                        f += f2;
-                        if (f % 180.0f == 0.0f) {
-                            i2 = i5;
-                            i = i4;
-                        } else {
-                            i = i5;
-                            i2 = i4;
-                        }
-                    } else {
-                        return -1.0f;
-                    }
-                } else if (!m95Var.d(i2, i)) {
-                    return -1.0f;
+    public static String c(long j) {
+        StringBuilder o = k09.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = did.a;
+        Point point = cn.q;
+        o.append(Math.min(1440, Math.min(point.x, point.y)));
+        return o.toString();
+    }
+
+    public static void d(String str, Bitmap bitmap) {
+        boolean compress;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            File a2 = a(str);
+            File parentFile = a2.getParentFile();
+            StringBuilder l = y50.l(str, ".");
+            l.append(Thread.currentThread().getId());
+            l.append(".tmp");
+            File file = new File(parentFile, l.toString());
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file);
+                if (bitmap.hasAlpha()) {
+                    compress = bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
+                } else {
+                    compress = bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream);
                 }
-            } else {
-                return -1.0f;
+                if (!compress) {
+                    fileOutputStream.close();
+                } else {
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    if (file.renameTo(a2)) {
+                    }
+                }
+            } finally {
+                try {
+                } finally {
+                }
             }
         }
-        float f3 = f % 360.0f;
-        if (f3 % 90.0f == 0.0f) {
-            return f3;
-        }
-        return -1.0f;
     }
 }

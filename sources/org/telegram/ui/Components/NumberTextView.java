@@ -169,6 +169,6 @@ public class NumberTextView extends View {
         a(this.f, false);
     }
 
-    public void setOnTextWidthProgressChangedListener(i68 i68Var) {
+    public void setOnTextWidthProgressChangedListener(u58 u58Var) {
     }
 }

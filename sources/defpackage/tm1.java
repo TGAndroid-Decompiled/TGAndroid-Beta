@@ -1,31 +1,27 @@
 package defpackage;
-public final class tm1 extends um1 {
-    public final Throwable a;
-
-    public tm1(Throwable th) {
-        this.a = th;
-    }
+public final class tm1 {
+    public static final sm1 b = new Object();
+    public final Object a;
 
     public final boolean equals(Object obj) {
         if (obj instanceof tm1) {
-            if (q46.a(this.a, ((tm1) obj).a)) {
-                return true;
+            if (!this.a.equals(((tm1) obj).a)) {
+                return false;
             }
-            return false;
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
+        return this.a.hashCode();
     }
 
-    @Override
     public final String toString() {
-        return "Closed(" + this.a + ')';
+        Object obj = this.a;
+        if (obj instanceof rm1) {
+            return ((rm1) obj).toString();
+        }
+        return "Value(" + obj + ')';
     }
 }

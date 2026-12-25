@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class pt extends LinearLayout implements e8c {
+public final class pt extends LinearLayout implements w6c {
     public static final int h = 0;
     public Paint a;
     public Paint b;
@@ -20,11 +20,11 @@ public final class pt extends LinearLayout implements e8c {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int v0 = l8c.v0(null, l8c.A6, false);
-        int i = l8c.C6;
-        textView.setTextColor(or2.f(f, v0, l8c.v0(null, i, false)));
+        int v0 = d7c.v0(null, d7c.A6, false);
+        int i = d7c.C6;
+        textView.setTextColor(mr2.f(f, v0, d7c.v0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(or2.f(f, or2.p(l8c.v0(null, l8c.G6, false), 63), l8c.v0(null, i, false)));
+        paint.setColor(mr2.f(f, mr2.p(d7c.v0(null, d7c.G6, false), 63), d7c.v0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, cn.M(cn.V1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -42,7 +42,7 @@ public final class pt extends LinearLayout implements e8c {
         }
         if (z2) {
             ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-            duration.setInterpolator(zz3.e);
+            duration.setInterpolator(xz3.e);
             duration.addUpdateListener(new f0(this, (byte) 8));
             duration.start();
             return;
@@ -69,7 +69,7 @@ public final class pt extends LinearLayout implements e8c {
                 a(this.e);
             }
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 

@@ -1,100 +1,51 @@
 package defpackage;
-public final class jha {
-    public static final jha c;
-    public static final jha d;
-    public static final jha e;
-    public static final jha f;
-    public final long a;
-    public final long b;
 
-    static {
-        jha jhaVar = new jha(0L, 0L);
-        c = jhaVar;
-        d = new jha(Long.MAX_VALUE, Long.MAX_VALUE);
-        e = new jha(Long.MAX_VALUE, 0L);
-        new jha(0L, Long.MAX_VALUE);
-        f = jhaVar;
+import java.util.ArrayList;
+public final class jha extends zq {
+    public final byte c;
+    public final xia d;
+
+    public jha(xia xiaVar, byte b) {
+        this.c = b;
+        this.d = xiaVar;
     }
 
-    public jha(long j, long j2) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        xia xiaVar = this.d;
+        switch (b) {
+            case 0:
+                if (xiaVar.A0.indexOfKey(i) < 0 && xiaVar.D0.indexOfKey(i) < 0 && i != xiaVar.f && i != xiaVar.H && i != xiaVar.n && i != xiaVar.h && i != xiaVar.w && i != xiaVar.a && i != xiaVar.y) {
+                    if ((i >= xiaVar.I && i < xiaVar.J) || xiaVar.U) {
+                        return 8;
+                    }
+                    return 5;
+                }
+                return xiaVar.v0.J;
+            default:
+                hia hiaVar = xiaVar.u0;
+                int d = hiaVar.d(i);
+                if (d == 6) {
+                    return xiaVar.v0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                xia xiaVar2 = hiaVar.s;
+                if (xiaVar2.d0 == 14) {
+                    ArrayList arrayList = xiaVar2.G1;
+                    if (arrayList != null && i >= (i2 = hiaVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    int i3 = hiaVar.c;
+                    if (i > i3 && (i - i3) - 1 < xiaVar2.H1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
         }
-        alf.f(z);
-        alf.f(j2 >= 0);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final long a(long j, long j2, long j3) {
-        boolean z;
-        boolean z2;
-        long j4;
-        boolean z3;
-        long j5 = this.a;
-        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
-        long j6 = this.b;
-        if (i == 0 && j6 == 0) {
-            return j;
-        }
-        String str = ayc.a;
-        long j7 = j - j5;
-        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
-        boolean z4 = true;
-        if (i2 >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if ((j ^ j7) >= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z | z2) {
-            j4 = j7;
-        } else {
-            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
-        }
-        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
-            j4 = Long.MIN_VALUE;
-        }
-        long a = ayc.a(j, j6);
-        if (j4 <= j2 && j2 <= a) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (j4 > j3 || j3 > a) {
-            z4 = false;
-        }
-        if (z3) {
-            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-                return j2;
-            }
-        } else if (!z4) {
-            return j4;
-        }
-        return j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jha.class == obj.getClass()) {
-            jha jhaVar = (jha) obj;
-            if (this.a == jhaVar.a && this.b == jhaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

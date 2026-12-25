@@ -1,175 +1,124 @@
 package defpackage;
 
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.net.URLEncoder;
-import java.util.HashMap;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import javax.net.ssl.HttpsURLConnection;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class pxb {
-    public static final rxb a = new rxb();
+public final class pxb implements rf4 {
+    public final uxb a;
+    public final gx4 b;
+    public final ArrayList c;
+    public llc f;
+    public tf4 g;
+    public v16 h;
+    public int i;
+    public byte j;
+    public long[] k;
+    public long l;
+    public byte[] e = swc.b;
+    public final yd8 d = new yd8();
 
-    public static HttpURLConnection a(String str, e36 e36Var) {
-        Throwable th;
-        OutputStream outputStream;
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.stripe.com/v1/tokens").openConnection();
-        httpURLConnection.setConnectTimeout(30000);
-        httpURLConnection.setReadTimeout(80000);
-        httpURLConnection.setUseCaches(false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Accept-Charset", "UTF-8");
-        hashMap.put("Accept", "application/json");
-        hashMap.put("User-Agent", "Stripe/v1 JavaBindings/3.5.0");
-        String str2 = e36Var.b;
-        hashMap.put("Authorization", "Bearer " + str2);
-        String[] strArr = {"os.name", "os.version", "os.arch", "java.version", "java.vendor", "java.vm.version", "java.vm.vendor"};
-        HashMap hashMap2 = new HashMap();
-        for (int i = 0; i < 7; i++) {
-            String str3 = strArr[i];
-            hashMap2.put(str3, System.getProperty(str3));
-        }
-        hashMap2.put("bindings.version", "3.5.0");
-        hashMap2.put("lang", "Java");
-        hashMap2.put("publisher", "Stripe");
-        hashMap.put("X-Stripe-Client-User-Agent", new JSONObject(hashMap2).toString());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-        }
-        if (httpURLConnection instanceof HttpsURLConnection) {
-            ((HttpsURLConnection) httpURLConnection).setSSLSocketFactory(a);
-        }
-        httpURLConnection.setDoOutput(true);
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
-        try {
-            outputStream = httpURLConnection.getOutputStream();
-            try {
-                outputStream.write(str.getBytes("UTF-8"));
-                outputStream.close();
-                return httpURLConnection;
-            } catch (Throwable th2) {
-                th = th2;
-                if (outputStream != null) {
-                    outputStream.close();
-                }
-                throw th;
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            outputStream = null;
-        }
-    }
-
-    public static String b(HashMap hashMap) {
-        String encode;
-        String encode2;
-        StringBuilder sb = new StringBuilder();
-        for (oxb oxbVar : d(null, hashMap)) {
-            if (sb.length() > 0) {
-                sb.append("&");
-            }
-            String str = oxbVar.a;
-            String str2 = oxbVar.b;
-            if (str == null) {
-                encode = null;
-            } else {
-                encode = URLEncoder.encode(str, "UTF-8");
-            }
-            if (str2 == null) {
-                encode2 = null;
-            } else {
-                encode2 = URLEncoder.encode(str2, "UTF-8");
-            }
-            sb.append(encode + "=" + encode2);
-        }
-        return sb.toString();
-    }
-
-    public static defpackage.xh8 c(java.util.HashMap r7, defpackage.e36 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pxb.c(java.util.HashMap, e36):xh8");
-    }
-
-    public static LinkedList d(String str, Map map) {
-        LinkedList linkedList = new LinkedList();
-        for (Map.Entry entry : map.entrySet()) {
-            String str2 = (String) entry.getKey();
-            Object value = entry.getValue();
-            if (str != null) {
-                str2 = yz6.n(str, "[", str2, "]");
-            }
-            linkedList.addAll(e(value, str2));
-        }
-        return linkedList;
-    }
-
-    public static List e(Object obj, String str) {
-        if (obj instanceof Map) {
-            return d(str, (Map) obj);
-        }
-        if (obj instanceof List) {
-            List<Object> list = (List) obj;
-            LinkedList linkedList = new LinkedList();
-            String q = rl4.q(str, "[]");
-            if (list.isEmpty()) {
-                linkedList.add(new oxb(str, ""));
-                return linkedList;
-            }
-            for (Object obj2 : list) {
-                linkedList.addAll(e(obj2, q));
-            }
-            return linkedList;
-        } else if (!"".equals(obj)) {
-            if (obj == null) {
-                LinkedList linkedList2 = new LinkedList();
-                linkedList2.add(new oxb(str, ""));
-                return linkedList2;
-            }
-            LinkedList linkedList3 = new LinkedList();
-            linkedList3.add(new oxb(str, obj.toString()));
-            return linkedList3;
+    public pxb(uxb uxbVar, gx4 gx4Var) {
+        gx4 gx4Var2;
+        this.a = uxbVar;
+        if (gx4Var != null) {
+            fx4 a = gx4Var.a();
+            a.s = lt7.n("application/x-media3-cues");
+            a.k = gx4Var.t;
+            a.T = uxbVar.t();
+            gx4Var2 = new gx4(a);
         } else {
-            throw new qxb(y50.j("You cannot set '", str, "' to an empty string. We interpret empty strings as null in requests. You may set '", str, "' to null to delete the property."), null, null);
+            gx4Var2 = null;
+        }
+        this.b = gx4Var2;
+        this.c = new ArrayList();
+        this.j = (byte) 0;
+        this.k = swc.c;
+        this.l = -9223372036854775807L;
+    }
+
+    @Override
+    public final int b(defpackage.sf4 r20, defpackage.u41 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pxb.b(sf4, u41):int");
+    }
+
+    @Override
+    public final boolean c(sf4 sf4Var) {
+        return true;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        boolean z;
+        byte b = this.j;
+        byte b2 = 1;
+        if (b != 0 && b != 5) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tjf.q(z);
+        this.l = j2;
+        byte b3 = this.j;
+        if (b3 == 2) {
+            this.j = (byte) 1;
+        } else {
+            b2 = b3;
+        }
+        if (b2 == 4) {
+            this.j = (byte) 3;
         }
     }
 
-    public static defpackage.lr f(java.util.HashMap r7, defpackage.e36 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pxb.f(java.util.HashMap, e36):lr");
+    @Override
+    public final List e() {
+        zv4 zv4Var = x06.b;
+        return zp9.e;
     }
 
-    public static void g(int i, String str, String str2) {
-        String str3;
-        try {
-            JSONObject jSONObject = new JSONObject(str).getJSONObject("error");
-            ynf.a(jSONObject.optString("charge"));
-            ynf.a(jSONObject.optString("code"));
-            ynf.a(jSONObject.optString("decline_code"));
-            str3 = ynf.a(jSONObject.optString("message"));
-            ynf.a(jSONObject.optString("param"));
-            ynf.a(jSONObject.optString("type"));
-        } catch (JSONException unused) {
-            str3 = "An improperly formatted error response was found.";
+    @Override
+    public final void f(tf4 tf4Var) {
+        boolean z;
+        if (this.j == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (i != 429) {
-            switch (i) {
-                case 400:
-                    throw new qxb(str3, str2, null);
-                case 401:
-                    throw new qxb(str3, str2);
-                case 402:
-                    throw new qxb(str3, str2, null);
-                case 403:
-                    throw new qxb(str3, str2);
-                case 404:
-                    throw new qxb(str3, str2, null);
-                default:
-                    throw new qxb(str3, str2, null);
-            }
+        tjf.q(z);
+        this.g = tf4Var;
+        llc m1 = tf4Var.m1(0, 3);
+        this.f = m1;
+        gx4 gx4Var = this.b;
+        if (gx4Var != null) {
+            m1.g(gx4Var);
+            tf4Var.Z();
+            v16 v16Var = new v16(-9223372036854775807L, new long[]{0}, new long[]{0});
+            this.h = v16Var;
+            tf4Var.z1(v16Var);
         }
-        throw new qxb(str3, str2, null);
+        this.j = (byte) 1;
+    }
+
+    public final void g(oxb oxbVar) {
+        this.f.getClass();
+        byte[] bArr = oxbVar.b;
+        int length = bArr.length;
+        int length2 = bArr.length;
+        yd8 yd8Var = this.d;
+        yd8Var.L(length2, bArr);
+        this.f.e(length, yd8Var);
+        this.f.a(oxbVar.a, 1, length, 0, null);
+    }
+
+    @Override
+    public final void release() {
+        if (this.j == 5) {
+            return;
+        }
+        this.a.reset();
+        this.j = (byte) 5;
+    }
+
+    @Override
+    public final rf4 a() {
+        return this;
     }
 }

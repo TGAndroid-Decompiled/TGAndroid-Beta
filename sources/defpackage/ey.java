@@ -12,7 +12,7 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class ey extends wt8 {
+public final class ey extends ws8 {
     public final int[] a = new int[2];
     public final List b;
     public final o c;
@@ -28,7 +28,7 @@ public final class ey extends wt8 {
     }
 
     @Override
-    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         if (i >= 0) {
             List list = this.b;
             if (i < list.size()) {
@@ -36,15 +36,15 @@ public final class ey extends wt8 {
                 int[] iArr = this.a;
                 ImageReceiver e0 = e0(oVar.y0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
                 if (e0 != null) {
-                    du8 du8Var = new du8();
-                    du8Var.b = iArr[0];
-                    du8Var.c = iArr[1];
-                    du8Var.d = oVar.y0[0].b;
-                    du8Var.a = e0;
-                    du8Var.e = e0.o();
-                    du8Var.h = e0.y();
-                    du8Var.j = oVar.N0;
-                    return du8Var;
+                    dt8 dt8Var = new dt8();
+                    dt8Var.b = iArr[0];
+                    dt8Var.c = iArr[1];
+                    dt8Var.d = oVar.y0[0].b;
+                    dt8Var.a = e0;
+                    dt8Var.e = e0.o();
+                    dt8Var.h = e0.y();
+                    dt8Var.j = oVar.N0;
+                    return dt8Var;
                 }
                 return null;
             }
@@ -70,7 +70,7 @@ public final class ey extends wt8 {
     }
 
     public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        eo9 eo9Var;
+        en9 en9Var;
         ImageReceiver f0;
         ImageReceiver f02;
         VideoPlayerHolderBase videoPlayerHolderBase;
@@ -116,12 +116,12 @@ public final class ey extends wt8 {
             }
             return null;
         } else if (view instanceof ww) {
-            eo9 eo9Var2 = ((ww) view).d;
-            if (eo9Var2 != null && (f02 = f0(eo9Var2.a, pageBlock, iArr)) != null) {
+            en9 en9Var2 = ((ww) view).d;
+            if (en9Var2 != null && (f02 = f0(en9Var2.a, pageBlock, iArr)) != null) {
                 return f02;
             }
             return null;
-        } else if ((view instanceof zw) && (eo9Var = ((zw) view).d) != null && (f0 = f0(eo9Var.a, pageBlock, iArr)) != null) {
+        } else if ((view instanceof zw) && (en9Var = ((zw) view).d) != null && (f0 = f0(en9Var.a, pageBlock, iArr)) != null) {
             return f0;
         } else {
             return null;

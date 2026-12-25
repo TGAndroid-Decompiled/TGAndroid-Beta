@@ -1,12 +1,12 @@
 package defpackage;
 public final class tg0 implements Runnable {
     public final byte a;
-    public final y35 b;
+    public final w35 b;
     public final Object c;
 
-    public tg0(y35 y35Var, Object obj, byte b) {
+    public tg0(w35 w35Var, Object obj, byte b) {
         this.a = b;
-        this.b = y35Var;
+        this.b = w35Var;
         this.c = obj;
     }
 
@@ -14,19 +14,19 @@ public final class tg0 implements Runnable {
     public final void run() {
         byte b = this.a;
         Object obj = this.c;
-        y35 y35Var = this.b;
+        w35 w35Var = this.b;
         switch (b) {
             case 0:
-                if (y35Var.a == 0) {
-                    y35Var.t(obj);
+                if (w35Var.a == 0) {
+                    w35Var.t(obj);
                     return;
                 }
                 return;
             default:
-                int i = y35Var.a - 1;
-                y35Var.a = i;
+                int i = w35Var.a - 1;
+                w35Var.a = i;
                 if (i == 0) {
-                    y35Var.t(obj);
+                    w35Var.t(obj);
                     return;
                 }
                 return;

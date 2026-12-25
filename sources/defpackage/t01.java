@@ -1,131 +1,79 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.Bitmap;
 import android.text.TextUtils;
-import java.util.ArrayList;
-public final class t01 extends ve4 {
-    public final RectF o;
-    public final Rect p;
-    public final v01 q;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public class t01 {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public String E;
+    public Bitmap F;
+    public boolean G;
+    public String H;
+    public float I;
+    public o J;
+    public su0 K;
+    public boolean L;
+    public amd a;
+    public gy0 b;
+    public m c;
+    public Object d;
+    public boolean e;
+    public String f;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public float k = Float.MAX_VALUE;
+    public boolean l = true;
+    public Bitmap m;
+    public boolean n;
+    public boolean o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public lr w;
+    public String x;
+    public boolean y;
+    public boolean z;
 
-    public t01(v01 v01Var, v01 v01Var2) {
-        super(v01Var2);
-        this.q = v01Var;
-        this.o = new RectF();
-        this.p = new Rect();
+    public final void a() {
+        try {
+            gy0 gy0Var = this.b;
+            if (gy0Var != null) {
+                gy0Var.destroy();
+                this.b = null;
+            }
+            o oVar = this.J;
+            if (oVar != null) {
+                oVar.p();
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
     }
 
-    @Override
-    public final int g(float f, float f2) {
-        s01 c;
-        v01 v01Var = this.q;
-        if (v01Var.b) {
-            ArrayList<u01> tabs = v01Var.getTabs();
-            if (!tabs.isEmpty() && (c = v01Var.c(tabs.get(0))) != null) {
-                float c2 = c.c();
-                RectF rectF = this.o;
-                v01Var.d(rectF, c2);
-                Rect bounds = c.l.getBounds();
-                if (!bounds.isEmpty() && bounds.contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()))) {
-                    return 2;
-                }
-                if (rectF.contains(f, f2)) {
-                    return 1;
-                }
-                return -1;
+    public String b() {
+        if (this.J != null) {
+            if (TextUtils.isEmpty(this.E)) {
+                return uo6.M0(2131742272, null);
             }
-            return -1;
+            return this.E;
         }
-        return -1;
-    }
-
-    @Override
-    public final void h(ArrayList arrayList) {
-        v01 v01Var = this.q;
-        if (v01Var.b) {
-            ArrayList<u01> tabs = v01Var.getTabs();
-            if (tabs.isEmpty() || v01Var.c(tabs.get(0)) == null) {
-                return;
-            }
-            arrayList.add(1);
-            arrayList.add(2);
+        amd amdVar = this.a;
+        if (amdVar == null) {
+            return "";
         }
-    }
-
-    @Override
-    public final boolean k(int i, int i2) {
-        if (i2 == 16) {
-            v01 v01Var = this.q;
-            ArrayList<u01> tabs = v01Var.getTabs();
-            if (!tabs.isEmpty()) {
-                u01 u01Var = tabs.get(0);
-                if (i == 1) {
-                    v01Var.b();
-                    return true;
-                } else if (i == 2) {
-                    v01Var.g(u01Var, new ap0((byte) 2));
-                    return true;
-                }
-            }
+        if (amdVar.g == 6) {
+            return amdVar.e;
         }
-        return false;
-    }
-
-    @Override
-    public final void l(int i, v4 v4Var) {
-        u01 u01Var;
-        s01 c;
-        String k;
-        String k2;
-        v01 v01Var = this.q;
-        ArrayList<u01> tabs = v01Var.getTabs();
-        if (tabs.isEmpty()) {
-            u01Var = null;
-        } else {
-            u01Var = tabs.get(0);
-        }
-        if (u01Var == null) {
-            c = null;
-        } else {
-            c = v01Var.c(u01Var);
-        }
-        v4Var.i("android.widget.Button");
-        v4Var.b(s4.e);
-        String str = "";
-        Rect rect = this.p;
-        if (c == null) {
-            rect.set(0, 0, 1, 1);
-            v4Var.h(rect);
-            v4Var.j("");
-            v4Var.p(false);
-            return;
-        }
-        float c2 = c.c();
-        RectF rectF = this.o;
-        v01Var.d(rectF, c2);
-        if (u01Var.b() != null) {
-            str = u01Var.b();
-        }
-        if (i == 2) {
-            Rect bounds = c.l.getBounds();
-            rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
-            v4Var.h(rect);
-            if (TextUtils.isEmpty(str)) {
-                k2 = xo6.M0(2131751964, null);
-            } else {
-                k2 = y50.k(new StringBuilder(xo6.M0(2131751964, null)), ", ", str);
-            }
-            v4Var.j(k2);
-            return;
-        }
-        rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        v4Var.h(rect);
-        if (TextUtils.isEmpty(str)) {
-            k = xo6.M0(2131747379, null);
-        } else {
-            k = y50.k(new StringBuilder(xo6.M0(2131747379, null)), ", ", str);
-        }
-        v4Var.j(k);
+        return lvc.r(cq7.w1(amdVar.a).b2(Long.valueOf(this.a.c)));
     }
 }

@@ -1,10 +1,91 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class vg4 extends fx4 {
+import android.content.Context;
+public final class vg4 extends o25 {
+    public final byte m0;
+
+    public vg4(v19 v19Var, Context context, int i, int i2, Context context2) {
+        super(context, i, i2);
+        this.m0 = (byte) 4;
+    }
+
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(true);
+    public final void g() {
+        switch (this.m0) {
+            case 4:
+                boolean z = e41.a;
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void n() {
+        switch (this.m0) {
+            case 5:
+                return;
+            default:
+                super.n();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.m0) {
+            case 0:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 1:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 2:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 3:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.m0) {
+            case 0:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 1:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 2:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 3:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    public vg4(Context context, int i, int i2, byte b) {
+        super(context, i, i2);
+        this.m0 = b;
+    }
+
+    private final void p() {
     }
 }

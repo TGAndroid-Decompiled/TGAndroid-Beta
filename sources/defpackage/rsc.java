@@ -1,116 +1,139 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.EditText;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class rsc implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_update;
+public final class rsc {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final nsc f = new nsc(this, (byte) 0);
 
-    public rsc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public rsc(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.d = true;
+            qs7.a0(i).a.b(new nsc(this, (byte) 2));
+        }
     }
 
-    @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                usc uscVar = (usc) obj;
-                if (i != 5 && i != 6) {
-                    return false;
+    public final void a() {
+        this.b.clear();
+        d();
+        v28.f(this.a).k(v28.g3, new Object[0]);
+        e();
+    }
+
+    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            qsc qscVar = (qsc) arrayList.get(i);
+            if (qscVar != null && !qscVar.a && qscVar.b == tL_updateNewAuthorization.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (tL_updateNewAuthorization.unconfirmed) {
+            arrayList.add(new qsc(this, tL_updateNewAuthorization));
+        }
+        v28.f(this.a).k(v28.g3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                qsc qscVar = (qsc) arrayList.get(i);
+                if (qscVar != null && qscVar.a && qscVar.c == tL_updateNewBotConnection.bot_id) {
+                    arrayList.remove(i);
+                    i--;
                 }
-                uscVar.K0();
-                return true;
-            case 1:
-                qxc qxcVar = (qxc) obj;
-                if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    cn.x1(qxcVar.O);
+                i++;
+            } else {
+                arrayList.add(new qsc(this, tL_updateNewBotConnection));
+                v28.f(this.a).k(v28.g3, new Object[0]);
+                e();
+                d();
+                return;
+            }
+        }
+    }
+
+    public final void d() {
+        if (this.g) {
+            return;
+        }
+        if (this.d) {
+            this.e = true;
+            return;
+        }
+        this.g = true;
+        qs7.a0(this.a).a.b(new nsc(this, (byte) 1));
+    }
+
+    public final void e() {
+        nsc nscVar = this.f;
+        cn.r(nscVar);
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            long j = Long.MAX_VALUE;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                j = Math.min(j, ((qsc) obj).a());
+            }
+            if (j == Long.MAX_VALUE) {
+                return;
+            }
+            cn.h3(nscVar, Math.max(0L, j * 1000));
+        }
+    }
+
+    public final void f(boolean z, ArrayList arrayList, cxc cxcVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        cxc[] cxcVarArr = new cxc[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            cxcVarArr[i] = new q62(zArr, i, z, (qsc) arrayList2.get(i));
+        }
+        Utilities.B(new bo7(this, zArr, arrayList2, z, cxcVar, (byte) 25), cxcVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((qsc) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
                 }
-                return false;
-            case 2:
-                chd chdVar = (chd) obj;
-                if (i != 3) {
-                    return false;
+                if (hashSet.contains(Long.valueOf(((qsc) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
                 }
-                cn.x1(chdVar.b);
-                return true;
-            case 3:
-                thd thdVar = (thd) obj;
-                if (i == 6) {
-                    f81 f81Var = thdVar.h0;
-                    if (f81Var.h0) {
-                        f81Var.performClick();
-                        return true;
-                    }
-                }
-                return false;
-            case 4:
-                jid jidVar = (jid) obj;
-                if (i != 6) {
-                    return false;
-                }
-                jidVar.w0();
-                return true;
-            default:
-                wid widVar = (wid) obj;
-                EditText editText = widVar.a;
-                if (keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i != 5 && !z) {
-                    return false;
-                }
-                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
-                    return true;
-                }
-                String lowerCase = editText.getText().toString().trim().toLowerCase();
-                if (!lowerCase.isEmpty() && widVar.b()) {
-                    widVar.setError(false);
-                    widVar.a();
-                    Runnable runnable = widVar.r;
-                    if (runnable == null) {
-                        return true;
-                    }
-                    editText.post(runnable);
-                    return true;
-                }
-                String str = null;
-                if (!lowerCase.isEmpty()) {
-                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
-                    int length = mnemonicWordlist.length;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < length) {
-                            String str2 = mnemonicWordlist[i2];
-                            if (str2.startsWith(lowerCase)) {
-                                str = str2;
-                            } else {
-                                i2++;
-                            }
-                        }
-                    }
-                }
-                if (str != null) {
-                    editText.setText(str);
-                    editText.setSelection(str.length());
-                    widVar.setError(false);
-                    widVar.a();
-                    Runnable runnable2 = widVar.r;
-                    if (runnable2 == null) {
-                        return true;
-                    }
-                    editText.post(runnable2);
-                    return true;
-                }
-                widVar.setError(true);
-                return true;
+                i3++;
+            }
+            if (!hashSet.isEmpty()) {
+                d();
+                v28.f(this.a).k(v28.g3, new Object[0]);
+                e();
+            }
         }
     }
 }

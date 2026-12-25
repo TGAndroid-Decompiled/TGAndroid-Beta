@@ -1,42 +1,80 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_getOldFeaturedStickers;
-public final class crc extends lp9 {
-    public final jrc a;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class crc implements Runnable {
+    public final byte a;
+    public final lrc b;
 
-    public crc(jrc jrcVar) {
-        this.a = jrcVar;
+    public crc(lrc lrcVar, byte b) {
+        this.a = b;
+        this.b = lrcVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        lp9 lp9Var = this.a.H;
-        if (lp9Var != null) {
-            lp9Var.a(recyclerView, i);
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        jrc jrcVar = this.a;
-        irc ircVar = jrcVar.s;
-        zqc zqcVar = jrcVar.n;
-        lp9 lp9Var = jrcVar.H;
-        if (lp9Var != null) {
-            lp9Var.b(zqcVar, i, i2);
-        }
-        if (i2 > 0 && zqcVar.getAdapter() == ircVar && jrcVar.N && !ircVar.r && !ircVar.s) {
-            if (jrcVar.r.M0() >= ((ircVar.x + 1) - ((ircVar.w + 1) * 10)) - 1) {
-                jrc jrcVar2 = ircVar.y;
-                if (jrcVar2.N && !ircVar.r && !ircVar.s) {
-                    ircVar.r = true;
-                    TLMethod_messages_getOldFeaturedStickers tLMethod_messages_getOldFeaturedStickers = new TLMethod_messages_getOldFeaturedStickers();
-                    tLMethod_messages_getOldFeaturedStickers.offset = ircVar.n.size();
-                    tLMethod_messages_getOldFeaturedStickers.limit = 40;
-                    ConnectionsManager.getInstance(jrcVar2.a).sendRequest(tLMethod_messages_getOldFeaturedStickers, new aka(ircVar, (byte) 17));
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        lrc lrcVar = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = lrcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() != 0) {
+                        lrcVar.f0[2].L(49);
+                        lrcVar.f0[2].P(false, 0.0f);
+                        lrcVar.a.d();
+                        return;
+                    }
+                    lrcVar.N0(true);
+                    return;
                 }
+                return;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor2 = lrcVar.n;
+                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
+                    lrcVar.n.requestFocus();
+                    cn.I3(lrcVar.n);
+                    return;
+                }
+                return;
+            case 2:
+                ks6 ks6Var = lrcVar.s;
+                if (ks6Var != null && ks6Var.getVisibility() == 0) {
+                    lrcVar.s.f[0].requestFocus();
+                    return;
+                }
+                return;
+            case 3:
+                if (lrcVar.g0 != null) {
+                    lrcVar.N0(false);
+                    return;
+                }
+                return;
+            case 4:
+                lrcVar.x0();
+                return;
+            case 5:
+                cn.h3(new crc(lrcVar, (byte) 7), 150L);
+                return;
+            case 6:
+                lrcVar.Q0();
+                return;
+            case 7:
+                cp2[] cp2VarArr = lrcVar.s.f;
+                int length = cp2VarArr.length;
+                while (i < length) {
+                    cp2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
+        }
+        while (true) {
+            cp2[] cp2VarArr2 = lrcVar.s.f;
+            if (i < cp2VarArr2.length) {
+                cp2VarArr2[i].B(0.0f);
+                i++;
+            } else {
+                return;
             }
         }
     }

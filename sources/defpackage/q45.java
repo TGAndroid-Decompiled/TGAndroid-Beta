@@ -1,49 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
-public final class q45 {
-    public static final int w = ViewConfiguration.getTapTimeout();
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final r45 f;
-    public final r45 g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public MotionEvent m;
-    public MotionEvent n;
-    public boolean o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public boolean t;
-    public VelocityTracker v;
-    public long u = ViewConfiguration.getLongPressTimeout();
-    public final c1 e = new c1(this, (byte) 5);
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class q45 implements djb {
+    public final gxc a;
+    public final TaskCompletionSource b;
 
-    public q45(Context context, r45 r45Var) {
-        this.f = r45Var;
-        this.g = r45Var;
-        if (context != null) {
-            this.t = true;
-            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-            int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
-            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
-            this.c = viewConfiguration.getScaledMinimumFlingVelocity();
-            this.d = viewConfiguration.getScaledMaximumFlingVelocity();
-            this.a = scaledTouchSlop * scaledTouchSlop;
-            this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
-            return;
+    public q45(gxc gxcVar, TaskCompletionSource taskCompletionSource) {
+        this.a = gxcVar;
+        this.b = taskCompletionSource;
+    }
+
+    @Override
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override
+    public final boolean b(cd0 cd0Var) {
+        if (cd0Var.b == 4 && !this.a.a(cd0Var)) {
+            String str = cd0Var.c;
+            if (str != null) {
+                this.b.setResult(new tc0(cd0Var.e, cd0Var.f, str));
+                return true;
+            }
+            pod.j("Null token");
         }
-        wo6.j("Context must not be null");
-        throw null;
+        return false;
     }
 }

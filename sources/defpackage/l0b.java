@@ -1,167 +1,201 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class l0b extends j76 {
-    public kza e;
-    public final a2b f;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class l0b extends tn9 {
+    public final Context c;
+    public final qaa d;
+    public boolean h;
+    public kya s;
+    public final a1b y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final kia n = new kia(this, (byte) 22);
+    public final no9 r = new no9();
+    public final j76 w = new j76(new k40(this, (byte) 7));
+    public final HashSet x = new HashSet();
 
-    public l0b(a2b a2bVar) {
-        this.f = a2bVar;
+    public l0b(a1b a1bVar, Context context) {
+        this.y = a1bVar;
+        this.c = context;
+        qaa J1 = a1bVar.k1.getMessagesController().J1();
+        this.d = J1;
+        if (a1bVar.k0()) {
+            J1.g(false);
+        }
+        C(true);
+        F(false);
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, vp9 vp9Var) {
-        super.a(recyclerView, vp9Var);
-        vp9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, vp9 vp9Var) {
-        x1b x1bVar;
-        zo9 adapter = recyclerView.getAdapter();
-        kza kzaVar = null;
-        if (adapter instanceof x1b) {
-            x1bVar = (x1b) adapter;
-        } else {
-            x1bVar = null;
-        }
-        if (l() && x1bVar != null && x1bVar.M(vp9Var.b())) {
-            w0b w0bVar = this.f.b0[0];
-            if (w0bVar != null) {
-                kzaVar = w0bVar.h;
-            }
-            this.e = kzaVar;
-            if (kzaVar != null) {
-                kzaVar.setItemAnimator(w0bVar.d);
-            }
-            return j76.m(15, 0);
-        }
-        return j76.m(0, 0);
-    }
-
-    @Override
-    public final boolean l() {
-        a2b a2bVar = this.f;
-        if (!a2bVar.r1) {
-            gza gzaVar = a2bVar.P;
-            if (gzaVar == null || !gzaVar.f) {
-                return false;
-            }
-            return true;
-        }
+    public final boolean D(vo9 vo9Var) {
         return true;
     }
 
-    @Override
-    public final boolean o(RecyclerView recyclerView, vp9 vp9Var, vp9 vp9Var2) {
-        x1b x1bVar;
-        mpb mpbVar;
+    public final void E(View view) {
         ArrayList arrayList;
-        zo9 adapter = recyclerView.getAdapter();
-        if (adapter instanceof x1b) {
-            x1bVar = (x1b) adapter;
-        } else {
-            x1bVar = null;
-        }
-        if (x1bVar == null || !x1bVar.M(vp9Var.b()) || !x1bVar.M(vp9Var2.b())) {
-            return false;
-        }
-        int b = vp9Var.b();
-        int b2 = vp9Var2.b();
-        ArrayList arrayList2 = x1bVar.H;
-        if (!x1bVar.h && (mpbVar = x1bVar.s) != null && b >= 0 && b < mpbVar.i.size() && b2 >= 0 && b2 < x1bVar.s.i.size()) {
-            if (!(x1bVar.s instanceof gpb) && x1bVar.n <= 0) {
-                arrayList = new ArrayList(x1bVar.s.g);
-            } else {
-                arrayList = new ArrayList();
-                for (int i = 0; i < x1bVar.s.i.size(); i++) {
-                    arrayList.add(Integer.valueOf(((fi7) x1bVar.s.i.get(i)).i1()));
+        paa paaVar;
+        boolean z;
+        int i;
+        if (view instanceof am3) {
+            am3 am3Var = (am3) view;
+            long dialogId = am3Var.getDialogId();
+            int i2 = 0;
+            int i3 = 0;
+            while (true) {
+                arrayList = this.f;
+                if (i3 < arrayList.size()) {
+                    if (((paa) arrayList.get(i3)).a == dialogId) {
+                        paaVar = (paa) arrayList.get(i3);
+                        break;
+                    }
+                    i3++;
+                } else {
+                    paaVar = null;
+                    break;
                 }
             }
-            if (!x1bVar.I) {
-                arrayList2.clear();
-                arrayList2.addAll(arrayList);
-                x1bVar.I = true;
+            if (paaVar == null) {
+                return;
             }
-            fi7 fi7Var = (fi7) x1bVar.s.i.get(b);
-            fi7 fi7Var2 = (fi7) x1bVar.s.i.get(b2);
-            arrayList.remove(Integer.valueOf(fi7Var.i1()));
-            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(fi7Var.i1()));
-            x1bVar.s.C(arrayList, false);
-            x1bVar.j(b, b2);
-        }
-        return true;
-    }
-
-    @Override
-    public final void q(vp9 vp9Var, int i) {
-        mpb mpbVar;
-        ArrayList arrayList;
-        boolean z;
-        kza kzaVar = this.e;
-        if (kzaVar != null && vp9Var != null) {
-            kzaVar.j1(false);
-        }
-        kza kzaVar2 = this.e;
-        if (i == 0) {
-            if (kzaVar2 != null && (kzaVar2.getAdapter() instanceof x1b)) {
-                x1b x1bVar = (x1b) this.e.getAdapter();
-                ArrayList arrayList2 = x1bVar.H;
-                if (!x1bVar.h && (mpbVar = x1bVar.s) != null && x1bVar.I) {
-                    if (x1bVar.y) {
-                        x1bVar.I = false;
-                    } else {
-                        if (!(mpbVar instanceof gpb) && x1bVar.n <= 0) {
-                            arrayList = mpbVar.g;
-                        } else {
-                            arrayList = new ArrayList();
-                            for (int i2 = 0; i2 < x1bVar.s.i.size(); i2++) {
-                                arrayList.add(Integer.valueOf(((fi7) x1bVar.s.i.get(i2)).i1()));
-                            }
-                        }
-                        if (arrayList2.size() != arrayList.size()) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (!z) {
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= arrayList2.size()) {
-                                    break;
-                                } else if (arrayList2.get(i3) != arrayList.get(i3)) {
-                                    z = true;
-                                    break;
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        if (z) {
-                            x1bVar.s.C(arrayList, true);
-                        }
-                        x1bVar.I = false;
+            Long valueOf = Long.valueOf(paaVar.a);
+            HashSet hashSet = this.x;
+            boolean contains = hashSet.contains(valueOf);
+            long j = paaVar.a;
+            a1b a1bVar = this.y;
+            if (contains) {
+                hashSet.remove(Long.valueOf(j));
+                if (hashSet.size() <= 0 && a1bVar.r1) {
+                    a1bVar.r1(false);
+                }
+            } else {
+                hashSet.add(Long.valueOf(j));
+                if (hashSet.size() > 0 && !a1bVar.r1) {
+                    a1bVar.r1(true);
+                    t7 t7Var = a1bVar.l0;
+                    if (t7Var != null) {
+                        t7Var.setVisibility(8);
+                    }
+                    t7 t7Var2 = a1bVar.k0;
+                    if (t7Var2 != null) {
+                        t7Var2.setVisibility(8);
                     }
                 }
             }
-            kza kzaVar3 = this.e;
-            if (kzaVar3 != null) {
-                kzaVar3.setItemAnimator(null);
-                return;
+            a1bVar.p1(hashSet.size(), true);
+            if (hashSet.size() > 0) {
+                z = true;
+            } else {
+                z = false;
             }
-            return;
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                long longValue = ((Long) it.next()).longValue();
+                int i4 = 0;
+                while (true) {
+                    if (i4 < arrayList.size()) {
+                        paa paaVar2 = (paa) arrayList.get(i4);
+                        if (paaVar2.a == longValue) {
+                            if (paaVar2.b) {
+                                continue;
+                            } else {
+                                z = false;
+                                continue;
+                            }
+                        } else {
+                            i4++;
+                        }
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+            }
+            t7 t7Var3 = a1bVar.m0;
+            if (t7Var3 != null) {
+                if (z) {
+                    i = 8;
+                } else {
+                    i = 0;
+                }
+                t7Var3.setVisibility(i);
+            }
+            t7 t7Var4 = a1bVar.n0;
+            if (t7Var4 != null) {
+                if (!z) {
+                    i2 = 8;
+                }
+                t7Var4.setVisibility(i2);
+            }
+            am3Var.a0(hashSet.contains(Long.valueOf(paaVar.a)), true);
         }
-        if (kzaVar2 != null) {
-            kzaVar2.P0(false);
-        }
-        if (vp9Var != null) {
-            vp9Var.a.setPressed(true);
+    }
+
+    public final void F(boolean z) {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        ArrayList arrayList2 = this.f;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.addAll(this.d.j);
+        if (z) {
+            f();
         }
     }
 
     @Override
-    public final void r(vp9 vp9Var) {
+    public final int b() {
+        return this.f.size();
+    }
+
+    @Override
+    public final long c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                return ((paa) arrayList.get(i)).a;
+            }
+        }
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 13;
+    }
+
+    @Override
+    public final void t(vo9 vo9Var, int i) {
+        View view = vo9Var.a;
+        if (!(view instanceof am3)) {
+            return;
+        }
+        am3 am3Var = (am3) view;
+        ArrayList arrayList = this.f;
+        paa paaVar = (paa) arrayList.get(i);
+        am3Var.b0(paaVar.a, paaVar.d, paaVar.c(), false, false);
+        boolean z = true;
+        am3Var.v0 = true;
+        am3Var.a0(this.x.contains(Long.valueOf(paaVar.a)), false);
+        if (i + 1 >= arrayList.size()) {
+            z = false;
+        }
+        am3Var.v2 = z;
+    }
+
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        a1b a1bVar = this.y;
+        int currentAccount = a1bVar.k1.getCurrentAccount();
+        z6c z6cVar = a1bVar.u1;
+        k0b k0bVar = new k0b(this, this.c, currentAccount, z6cVar);
+        k0bVar.setDialogCellDelegate(a1bVar);
+        k0bVar.u0 = true;
+        f8c.h(d7c.X5, z6cVar, k0bVar);
+        return new vo9(k0bVar);
     }
 }

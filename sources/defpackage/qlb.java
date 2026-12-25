@@ -1,64 +1,51 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public final class qlb implements mc3 {
-    public final mc3 a;
-    public long b;
-    public Uri c;
-    public Map d;
+import android.content.Context;
+public final class qlb extends yg0 implements r28 {
+    public final int K;
+    public int L;
+    public String M;
 
-    public qlb(mc3 mc3Var) {
-        mc3Var.getClass();
-        this.a = mc3Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    public qlb(Context context, int i) {
+        super(context);
+        this.M = "tg_placeholders_android";
+        this.K = i;
     }
 
     @Override
-    public final void addTransferListener(snc sncVar) {
-        sncVar.getClass();
-        this.a.addTransferListener(sncVar);
-    }
-
-    @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(sc3 sc3Var) {
-        mc3 mc3Var = this.a;
-        this.c = sc3Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return mc3Var.open(sc3Var);
-        } finally {
-            Uri uri = mc3Var.getUri();
-            if (uri != null) {
-                this.c = uri;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v28.A0) {
+            if (this.M.equals((String) objArr[0])) {
+                v();
             }
-            this.d = mc3Var.getResponseHeaders();
         }
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        v28.f(this.K).b(this, v28.A0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        v28.f(this.K).n(this, v28.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.L != i) {
+            this.L = i;
+            v();
         }
-        return read;
+    }
+
+    public void setStickerPackName(String str) {
+        this.M = str;
+    }
+
+    public final void v() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qlb.v():void");
     }
 }

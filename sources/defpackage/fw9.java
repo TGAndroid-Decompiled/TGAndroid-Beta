@@ -1,39 +1,43 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class fw9 extends ua8 implements Serializable {
-    public final ua8 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public final class fw9 extends View implements w6c {
+    public final z6c a;
+    public final Paint b;
+    public mn0 c;
 
-    public fw9(ua8 ua8Var) {
-        this.a = ua8Var;
+    public fw9(Context context, z6c z6cVar) {
+        super(context);
+        this.b = new Paint();
+        this.a = z6cVar;
+        updateColors();
     }
 
     @Override
-    public final ua8 a() {
-        return this.a;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.ol));
+    }
+
+    public mn0 getRow() {
+        return this.c;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, cn.M(6.0f), getMeasuredWidth(), cn.M(6.0f) + 1, this.b);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof fw9) {
-            return this.a.equals(((fw9) obj).a);
-        }
-        return false;
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(6.0f) + 1);
     }
 
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + ".reverse()";
+    @Override
+    public final void updateColors() {
+        this.b.setColor(d7c.u0(d7c.ol, this.a));
     }
 }

@@ -1,128 +1,185 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.locks.ReentrantLock;
-public final class aud implements Runnable {
-    public final dud a;
-    public final byte b;
-    public final dud c;
-    public final Object d;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
+public abstract class aud {
+    public static final f4b a = new f4b(0);
+    public static Locale b;
 
-    public aud(dud dudVar, Object obj, byte b) {
-        this.b = b;
-        this.c = dudVar;
-        this.a = dudVar;
-        this.d = obj;
-    }
-
-    public final void a() {
-        t3b t3bVar;
-        Set set;
-        byte b = this.b;
-        int i = 0;
-        Object obj = this.d;
-        dud dudVar = this.c;
-        switch (b) {
-            case 0:
-                dc5 dc5Var = dudVar.d;
-                eud eudVar = dudVar.a.e;
-                Context context = dudVar.c;
-                s8b s8bVar = new s8b(dc5Var);
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                HashMap hashMap = (HashMap) obj;
-                for (yb5 yb5Var : hashMap.keySet()) {
-                    if (yb5Var.v() && !((ytd) hashMap.get(yb5Var)).c) {
-                        arrayList.add(yb5Var);
-                    } else {
-                        arrayList2.add(yb5Var);
-                    }
-                }
-                int i2 = -1;
-                if (arrayList.isEmpty()) {
-                    int size = arrayList2.size();
-                    while (i < size) {
-                        i2 = s8bVar.G(context, (yb5) arrayList2.get(i));
-                        i++;
-                        if (i2 == 0) {
-                        }
-                    }
-                } else {
-                    int size2 = arrayList.size();
-                    while (i < size2) {
-                        i2 = s8bVar.G(context, (yb5) arrayList.get(i));
-                        i++;
-                        if (i2 != 0) {
-                        }
-                    }
-                }
-                if (i2 != 0) {
-                    eudVar.sendMessage(eudVar.obtainMessage(1, new ztd(this, dudVar, new vx2(i2, null, null))));
-                    return;
-                }
-                if (dudVar.y && (t3bVar = dudVar.w) != null) {
-                    t3bVar.a(new cj0(t3bVar));
-                }
-                for (yb5 yb5Var2 : hashMap.keySet()) {
-                    bj0 bj0Var = (bj0) hashMap.get(yb5Var2);
-                    if (yb5Var2.v() && s8bVar.G(context, yb5Var2) != 0) {
-                        eudVar.sendMessage(eudVar.obtainMessage(1, new wtd(this, dudVar, bj0Var)));
-                    } else {
-                        yb5Var2.a(bj0Var);
-                    }
-                }
-                return;
+    public static String a(Context context, int i) {
+        Resources resources = context.getResources();
+        switch (i) {
+            case 1:
+                return resources.getString(2131689564);
+            case 2:
+                return resources.getString(2131689571);
+            case 3:
+                return resources.getString(2131689561);
+            case 4:
+            case 6:
+            case 18:
+                return null;
+            case 5:
+                Log.e("GoogleApiAvailability", "An invalid account was specified when connecting. Please provide a valid account.");
+                return f(context, "common_google_play_services_invalid_account_title");
+            case 7:
+                Log.e("GoogleApiAvailability", "Network error occurred. Please retry request later.");
+                return f(context, "common_google_play_services_network_error_title");
+            case 8:
+                Log.e("GoogleApiAvailability", "Internal error occurred. Please see logs for detailed information");
+                return null;
+            case 9:
+                Log.e("GoogleApiAvailability", "Google Play services is invalid. Cannot recover.");
+                return null;
+            case 10:
+                Log.e("GoogleApiAvailability", "Developer error occurred. Please see logs for detailed information");
+                return null;
+            case 11:
+                Log.e("GoogleApiAvailability", "The application is not licensed to the user.");
+                return null;
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 19:
             default:
-                lud ludVar = dudVar.a;
-                gud gudVar = ludVar.o;
-                am4 am4Var = dudVar.L;
-                if (am4Var == null) {
-                    set = Collections.EMPTY_SET;
-                } else {
-                    HashSet hashSet = new HashSet((Set) am4Var.b);
-                    Map map = (Map) am4Var.d;
-                    for (bq bqVar : map.keySet()) {
-                        if (!ludVar.i.containsKey(bqVar.b)) {
-                            map.get(bqVar).getClass();
-                            w5c.o();
-                            return;
-                        }
-                    }
-                    set = hashSet;
-                }
-                gudVar.J = set;
-                ArrayList arrayList3 = (ArrayList) obj;
-                int size3 = arrayList3.size();
-                while (i < size3) {
-                    ((yb5) arrayList3.get(i)).j(dudVar.I, ludVar.o.J);
-                    i++;
-                }
-                return;
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 22);
+                sb.append("Unexpected error code ");
+                sb.append(i);
+                Log.e("GoogleApiAvailability", sb.toString());
+                return null;
+            case 16:
+                Log.e("GoogleApiAvailability", "One of the API components you attempted to connect to is not available.");
+                return null;
+            case 17:
+                Log.e("GoogleApiAvailability", "The specified account could not be signed in.");
+                return f(context, "common_google_play_services_sign_in_failed_title");
+            case 20:
+                Log.e("GoogleApiAvailability", "The current user profile is restricted and could not use authenticated features.");
+                return f(context, "common_google_play_services_restricted_profile_title");
         }
     }
 
-    @Override
-    public final void run() {
-        dud dudVar = this.a;
-        ReentrantLock reentrantLock = dudVar.b;
-        reentrantLock.lock();
-        try {
-            try {
-                if (!Thread.interrupted()) {
-                    a();
+    public static String b(Context context, int i) {
+        Resources resources = context.getResources();
+        String d = d(context);
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 5) {
+                        if (i != 7) {
+                            if (i != 9) {
+                                if (i != 20) {
+                                    switch (i) {
+                                        case 16:
+                                            return e(context, "common_google_play_services_api_unavailable_text", d);
+                                        case 17:
+                                            return e(context, "common_google_play_services_sign_in_failed_text", d);
+                                        case 18:
+                                            return resources.getString(2131689572, d);
+                                        default:
+                                            return resources.getString(2131689567, d);
+                                    }
+                                }
+                                return e(context, "common_google_play_services_restricted_profile_text", d);
+                            }
+                            return resources.getString(2131689568, d);
+                        }
+                        return e(context, "common_google_play_services_network_error_text", d);
+                    }
+                    return e(context, "common_google_play_services_invalid_account_text", d);
                 }
-            } catch (RuntimeException e) {
-                eud eudVar = dudVar.a.e;
-                eudVar.sendMessage(eudVar.obtainMessage(2, e));
+                return resources.getString(2131689560, d);
+            } else if (q5f.a(context)) {
+                return resources.getString(2131689573);
+            } else {
+                return resources.getString(2131689570, d);
             }
-        } finally {
-            reentrantLock.unlock();
+        }
+        return resources.getString(2131689563, d);
+    }
+
+    public static String c(Context context, int i) {
+        Resources resources = context.getResources();
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    return resources.getString(17039370);
+                }
+                return resources.getString(2131689559);
+            }
+            return resources.getString(2131689569);
+        }
+        return resources.getString(2131689562);
+    }
+
+    public static String d(Context context) {
+        String packageName = context.getPackageName();
+        try {
+            Context context2 = cqd.a(context).a;
+            return context2.getPackageManager().getApplicationLabel(context2.getPackageManager().getApplicationInfo(packageName, 0)).toString();
+        } catch (PackageManager.NameNotFoundException | NullPointerException unused) {
+            String str = context.getApplicationInfo().name;
+            if (TextUtils.isEmpty(str)) {
+                return packageName;
+            }
+            return str;
+        }
+    }
+
+    public static String e(Context context, String str, String str2) {
+        Resources resources = context.getResources();
+        String f = f(context, str);
+        if (f == null) {
+            f = resources.getString(2131689567);
+        }
+        return String.format(resources.getConfiguration().locale, f, str2);
+    }
+
+    public static String f(Context context, String str) {
+        Resources resources;
+        f4b f4bVar = a;
+        synchronized (f4bVar) {
+            Locale locale = x0f.a(context.getResources().getConfiguration()).a.get(0);
+            if (!locale.equals(b)) {
+                f4bVar.clear();
+                b = locale;
+            }
+            String str2 = (String) f4bVar.get(str);
+            if (str2 != null) {
+                return str2;
+            }
+            int i = uc5.e;
+            try {
+                resources = context.getPackageManager().getResourcesForApplication("com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException unused) {
+                resources = null;
+            }
+            if (resources != null) {
+                int identifier = resources.getIdentifier(str, "string", "com.google.android.gms");
+                if (identifier == 0) {
+                    StringBuilder sb = new StringBuilder(str.length() + 18);
+                    sb.append("Missing resource: ");
+                    sb.append(str);
+                    Log.w("GoogleApiAvailability", sb.toString());
+                } else {
+                    String string = resources.getString(identifier);
+                    if (TextUtils.isEmpty(string)) {
+                        StringBuilder sb2 = new StringBuilder(str.length() + 20);
+                        sb2.append("Got empty resource: ");
+                        sb2.append(str);
+                        Log.w("GoogleApiAvailability", sb2.toString());
+                    } else {
+                        f4bVar.put(str, string);
+                        return string;
+                    }
+                }
+            }
+            return null;
         }
     }
 }

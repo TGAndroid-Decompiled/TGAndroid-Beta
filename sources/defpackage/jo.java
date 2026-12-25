@@ -20,18 +20,18 @@ public final class jo implements ToIntFunction {
             case 1:
                 return ((ko) obj).e;
             case 2:
-                return ((en0) obj).a;
+                return ((dn0) obj).a;
             case 3:
-                return ((fi7) obj).i1();
+                return ((qh7) obj).i1();
             case 4:
                 return -((TLRPC.TL_forumTopic) obj).top_message;
             case 5:
-                return ((i55) obj).e.bid_date;
+                return ((g55) obj).e.bid_date;
             case 6:
                 return ((String) ((Map.Entry) obj).getKey()).hashCode();
             case 7:
-                uu5 uu5Var = (uu5) obj;
-                return uu5Var.d - uu5Var.b;
+                qu5 qu5Var = (qu5) obj;
+                return qu5Var.d - qu5Var.b;
             case 8:
                 return Integer.parseInt((String) obj);
             case 9:

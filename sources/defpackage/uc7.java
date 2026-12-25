@@ -1,24 +1,16 @@
 package defpackage;
-public final class uc7 implements zc7, ny2 {
-    public final ur2 a;
 
-    public uc7(ur2 ur2Var) {
-        this.a = ur2Var;
-    }
+import java.io.IOException;
+public interface uc7 {
+    void O(int i, qc7 qc7Var, on6 on6Var, h67 h67Var, int i2);
 
-    @Override
-    public final void accept(Object obj) {
-        this.a.e((px8) obj);
-    }
+    void i(int i, qc7 qc7Var, h67 h67Var);
 
-    @Override
-    public final Object n(ib7 ib7Var, ha7 ha7Var, int i) {
-        Object obj = this.a.g;
-        obj.getClass();
-        ok9 ok9Var = (ok9) obj;
-        q6g q6gVar = ib7Var.e;
-        ib7Var.q(ha7Var);
-        q6gVar.getClass();
-        return ybf.c(new cta(-6));
-    }
+    void k(int i, qc7 qc7Var, h67 h67Var);
+
+    void t(int i, qc7 qc7Var, on6 on6Var, h67 h67Var);
+
+    void v(int i, qc7 qc7Var, on6 on6Var, h67 h67Var);
+
+    void x(int i, qc7 qc7Var, on6 on6Var, h67 h67Var, IOException iOException, boolean z);
 }

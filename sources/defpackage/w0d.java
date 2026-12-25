@@ -1,9 +1,46 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-public final class w0d implements Callable {
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+public final class w0d implements kc3 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
+
+    public w0d(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
+    }
+
     @Override
-    public final Object call() {
-        return Thread.currentThread();
+    public final void addTransferListener(kmc kmcVar) {
+        this.a.addTransferListener(kmcVar);
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(qc3 qc3Var) {
+        pc3 a = qc3Var.a();
+        a.e = qc3Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

@@ -1,132 +1,70 @@
 package defpackage;
 
 import j$.util.Objects;
-import java.util.AbstractSet;
-import java.util.Iterator;
 import java.util.Map;
-public final class bu2 extends AbstractSet {
-    public final byte a;
-    public final eu2 b;
+public final class bu2 extends n3 {
+    public final Object b;
+    public int c;
+    public final cu2 d;
 
-    public bu2(eu2 eu2Var, byte b) {
-        this.a = b;
-        this.b = eu2Var;
+    public bu2(cu2 cu2Var, int i) {
+        super((byte) 0, false);
+        this.d = cu2Var;
+        Object obj = cu2.w;
+        this.b = cu2Var.g(i);
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        cu2 cu2Var = this.d;
+        if (i != -1 && i < cu2Var.size() && kif.a(obj, cu2Var.g(this.c))) {
+            return;
+        }
+        Object obj2 = cu2.w;
+        this.c = cu2Var.f(obj);
     }
 
     @Override
-    public final void clear() {
-        byte b = this.a;
-        eu2 eu2Var = this.b;
-        switch (b) {
-            case 0:
-                eu2Var.clear();
-                return;
-            default:
-                eu2Var.clear();
-                return;
-        }
+    public final Object getKey() {
+        return this.b;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        eu2 eu2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = eu2Var.d();
-                if (d != null) {
-                    return d.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int f = eu2Var.f(entry.getKey());
-                    if (f != -1 && pjf.a(eu2Var.l(f), entry.getValue())) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                return eu2Var.containsKey(obj);
+    public final Object getValue() {
+        cu2 cu2Var = this.d;
+        Map d = cu2Var.d();
+        if (d != null) {
+            return d.get(this.b);
         }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        return cu2Var.l(i);
     }
 
     @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        eu2 eu2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = eu2Var.d();
-                if (d != null) {
-                    return d.entrySet().iterator();
-                }
-                return new au2(eu2Var, (byte) 1);
-            default:
-                Map d2 = eu2Var.d();
-                if (d2 != null) {
-                    return d2.keySet().iterator();
-                }
-                return new au2(eu2Var, (byte) 0);
+    public final Object setValue(Object obj) {
+        cu2 cu2Var = this.d;
+        Map d = cu2Var.d();
+        Object obj2 = this.b;
+        if (d != null) {
+            return d.put(obj2, obj);
         }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        eu2 eu2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = eu2Var.d();
-                if (d != null) {
-                    return d.entrySet().remove(obj);
-                }
-                if (!(obj instanceof Map.Entry)) {
-                    return false;
-                }
-                Map.Entry entry = (Map.Entry) obj;
-                if (eu2Var.i()) {
-                    return false;
-                }
-                int e = eu2Var.e();
-                Object key = entry.getKey();
-                Object value = entry.getValue();
-                Object obj2 = eu2Var.b;
-                Objects.requireNonNull(obj2);
-                int[] iArr = eu2Var.c;
-                Objects.requireNonNull(iArr);
-                Object[] objArr = eu2Var.d;
-                Objects.requireNonNull(objArr);
-                Object[] objArr2 = eu2Var.e;
-                Objects.requireNonNull(objArr2);
-                int c = k1f.c(key, value, e, obj2, iArr, objArr, objArr2);
-                if (c == -1) {
-                    return false;
-                }
-                eu2Var.h(c, e);
-                eu2Var.h--;
-                eu2Var.f += 32;
-                return true;
-            default:
-                Map d2 = eu2Var.d();
-                if (d2 != null) {
-                    return d2.keySet().remove(obj);
-                }
-                if (eu2Var.j(obj) == eu2.w) {
-                    return false;
-                }
-                return true;
+        a();
+        int i = this.c;
+        if (i == -1) {
+            cu2Var.put(obj2, obj);
+            return null;
         }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        eu2 eu2Var = this.b;
-        switch (b) {
-            case 0:
-                return eu2Var.size();
-            default:
-                return eu2Var.size();
-        }
+        Object l = cu2Var.l(i);
+        int i2 = this.c;
+        Object[] objArr = cu2Var.e;
+        Objects.requireNonNull(objArr);
+        objArr[i2] = obj;
+        return l;
     }
 }

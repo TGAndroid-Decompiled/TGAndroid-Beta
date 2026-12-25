@@ -7,7 +7,7 @@ public final class qi0 extends ri0 {
     @Override
     public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        alf.n(0, i, bArr.length);
+        tjf.n(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = i2 + 2;
             i2 += 3;

@@ -19,7 +19,7 @@ public class MediaSource {
     }
 
     public MediaSource(long j) {
-        this.refCountDelegate = new RefCountDelegate(new dd7((byte) 0, j));
+        this.refCountDelegate = new RefCountDelegate(new oc7((byte) 0, j));
         this.lifecycleLock = new NativeLifecycleLock("MediaSource", j);
     }
 
@@ -32,7 +32,7 @@ public class MediaSource {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new xs6(this, (byte) 13));
+        this.lifecycleLock.dispose(new gs6(this, (byte) 13));
     }
 
     public long getNativeMediaSource() {
@@ -50,6 +50,6 @@ public class MediaSource {
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new oc7((byte) 20));
+        return (State) this.lifecycleLock.call(new zb7((byte) 20));
     }
 }

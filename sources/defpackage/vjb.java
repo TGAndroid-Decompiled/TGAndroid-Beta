@@ -1,23 +1,63 @@
 package defpackage;
-public final class vjb extends ux4 {
-    public final iha b;
-    public final pl2 c;
 
-    public vjb(pl2 pl2Var, iha ihaVar, iha ihaVar2) {
-        super(ihaVar);
-        this.c = pl2Var;
-        this.b = ihaVar2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
+public final class vjb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xjb b;
+
+    public vjb(xjb xjbVar, byte b) {
+        this.a = b;
+        this.b = xjbVar;
     }
 
     @Override
-    public final hha f(long j) {
-        hha f = this.b.f(j);
-        kha khaVar = f.a;
-        long j2 = khaVar.a;
-        long j3 = khaVar.b;
-        long j4 = this.c.b;
-        kha khaVar2 = new kha(j2, j3 + j4);
-        kha khaVar3 = f.b;
-        return new hha(khaVar2, new kha(khaVar3.a, khaVar3.b + j4));
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xjb xjbVar = this.b;
+        switch (b) {
+            case 0:
+                ji0 ji0Var = xjbVar.b;
+                ji0Var.setVisibility(4);
+                ji0Var.N = false;
+                ji0 ji0Var2 = xjbVar.c;
+                ji0Var2.N = true;
+                ji0Var.C0 = (byte) 0;
+                ji0Var2.C0 = (byte) 0;
+                Window window = xjbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    return;
+                }
+                return;
+            case 1:
+                ji0 ji0Var3 = xjbVar.c;
+                ji0Var3.setVisibility(4);
+                ji0 ji0Var4 = xjbVar.b;
+                ji0Var4.C0 = (byte) 0;
+                ji0Var3.C0 = (byte) 0;
+                ji0Var4.N = true;
+                ji0Var3.N = false;
+                if (!(ji0Var4 instanceof v8b)) {
+                    ji0Var4.y0 = true;
+                    ji0Var4.x((ji0Var4.K0 * ji0Var4.k0.k) - ji0.o1);
+                    ji0Var4.c(true);
+                    ji0Var4.invalidate();
+                } else {
+                    ji0Var4.y0 = false;
+                    ji0Var4.d();
+                }
+                Window window2 = xjbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    return;
+                }
+                return;
+            default:
+                xjbVar.b.C0 = (byte) 0;
+                xjbVar.e.setVisibility(8);
+                return;
+        }
     }
 }

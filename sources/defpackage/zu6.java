@@ -1,85 +1,49 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.concurrent.CancellationException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_getPassword;
-import org.telegram.ui.ActionBar.e;
-public final class zu6 implements h33, OnSuccessListener, OnFailureListener {
-    public final dv6 a;
+import org.telegram.ui.Components.RadialProgressView;
+public final class zu6 implements Runnable {
+    public final byte a;
+    public final ci3 b;
+    public final pu6 c;
 
-    public zu6(dv6 dv6Var) {
-        this.a = dv6Var;
+    public zu6(byte b, ci3 ci3Var, pu6 pu6Var) {
+        this.a = b;
+        this.b = ci3Var;
+        this.c = pu6Var;
     }
 
     @Override
-    public final void n0(e33 e33Var) {
-        dv6 dv6Var = this.a;
-        dv6Var.O = true;
-        String str = e33Var.c;
-        dv6Var.a.setText(str);
-        dv6Var.u(str, e33Var);
-        dv6Var.J = e33Var;
-        dv6Var.I = (byte) 0;
-        dv6Var.O = false;
-        SharedPreferences.Editor edit = pq7.f1().edit();
-        edit.putString("phone_code_last_matched_" + e33Var.c, e33Var.d).apply();
-        cn.h3(new tu6(dv6Var, (byte) 3), 300L);
-        bv6 bv6Var = dv6Var.b;
-        bv6Var.requestFocus();
-        bv6Var.setSelection(bv6Var.length());
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        int i;
-        dv6 dv6Var = this.a;
-        ev6 ev6Var = dv6Var.m0;
-        if (!dv6Var.f0) {
-            if (exc instanceof ConnectionsManager.RequestException) {
-                String message = exc.getMessage();
-                if (message != null) {
-                    if (message.contains("SESSION_PASSWORD_NEEDED")) {
-                        TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
-                        i = ((e) ev6Var).currentAccount;
-                        ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new yu6(dv6Var, (byte) 1), 10);
-                        return;
-                    }
-                    boolean z = g41.a;
-                    new d61(ev6Var.d0, null).f0(message, false);
-                }
-            } else if (!(exc instanceof CancellationException)) {
-                tk4.g(exc, true);
-            }
-            if (dv6Var.o()) {
-                dv6Var.t(false);
-            }
-        }
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
-        dv6 dv6Var = this.a;
-        ev6 ev6Var = dv6Var.m0;
-        if (dv6Var.f0) {
-            return;
-        }
-        if (auth_authorization instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-            TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) auth_authorization;
-            ev6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
-            TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
-            if (tL_help_termsOfService != null) {
-                ev6Var.y0 = tL_help_termsOfService;
-            }
-            ev6Var.a2(5, true, ax2.m("fromFirebasePhoneNumberVerification", true), false);
-        } else if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
-            ev6Var.S1((TLRPC.TL_auth_authorization) auth_authorization, false);
-        } else {
-            dv6Var.t(false);
+    public final void run() {
+        byte b = this.a;
+        pu6 pu6Var = this.c;
+        ci3 ci3Var = this.b;
+        switch (b) {
+            case 0:
+                int i = pu6.J;
+                pu6Var.a();
+                cn.h3(new zu6((byte) 1, ci3Var, pu6Var), 150L);
+                return;
+            default:
+                av6 av6Var = (av6) ci3Var.a;
+                av6Var.h(null);
+                RadialProgressView radialProgressView = av6Var.m0.R.d;
+                RadialProgressView radialProgressView2 = pu6Var.h.d;
+                radialProgressView.getClass();
+                radialProgressView.a = radialProgressView2.a;
+                radialProgressView.b = radialProgressView2.b;
+                radialProgressView.L = radialProgressView2.L;
+                radialProgressView.M = radialProgressView2.M;
+                radialProgressView.N = radialProgressView2.N;
+                radialProgressView.c = radialProgressView2.c;
+                radialProgressView.n = radialProgressView2.n;
+                radialProgressView.e = radialProgressView2.e;
+                radialProgressView.H = radialProgressView2.H;
+                radialProgressView.J = radialProgressView2.J;
+                radialProgressView.K = radialProgressView2.K;
+                radialProgressView.d = radialProgressView2.d;
+                radialProgressView.I = radialProgressView2.I;
+                radialProgressView.b(85L);
+                return;
         }
     }
 }

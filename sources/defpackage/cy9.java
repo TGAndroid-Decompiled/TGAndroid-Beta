@@ -1,58 +1,41 @@
 package defpackage;
+public final class cy9 implements Runnable {
+    public final byte a;
+    public final pw9 b;
+    public final int c;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class cy9 implements w62 {
-    public final a52 a;
-    public final ly9 b;
-
-    public cy9(ly9 ly9Var, a52 a52Var) {
-        this.b = ly9Var;
-        this.a = a52Var;
+    public cy9(pw9 pw9Var, int i, byte b) {
+        this.a = b;
+        this.b = pw9Var;
+        this.c = i;
     }
 
     @Override
-    public final void E() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            tk4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        pw9 pw9Var = this.b;
+        switch (b) {
+            case 0:
+                pw9Var.P();
+                pw9Var.setSelection(Math.max(0, Math.min(i, pw9Var.length())));
+                return;
+            case 1:
+                pw9Var.P();
+                pw9Var.setSelection(Math.max(0, Math.min(i, pw9Var.length())));
+                return;
+            case 2:
+                pw9Var.P();
+                pw9Var.setSelection(Math.max(0, Math.min(i, pw9Var.length())));
+                return;
+            case 3:
+                pw9Var.P();
+                pw9Var.setSelection(Math.min(i, pw9Var.length()));
+                return;
+            default:
+                pw9Var.P();
+                pw9Var.setSelection(Math.max(0, Math.min(i, pw9Var.length())));
+                return;
         }
-    }
-
-    @Override
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        boolean isEmpty = arrayList.isEmpty();
-        ly9 ly9Var = this.b;
-        if (!isEmpty) {
-            ly9Var.T.f2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            b0a b0aVar = ly9Var.T;
-            fi7 fi7Var = (fi7) arrayList3.get(0);
-            b0aVar.getClass();
-            if (fi7Var != null && fi7Var.I0() != null) {
-                TLRPC.Document I0 = fi7Var.I0();
-                TLRPC.Message message = fi7Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
-                }
-                b0aVar.g2(I0, str2);
-            }
-        }
-        this.a.V(true);
-    }
-
-    @Override
-    public final void Y() {
-    }
-
-    @Override
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

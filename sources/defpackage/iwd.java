@@ -1,21 +1,19 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
-public final class iwd implements mn8 {
-    public final BasePendingResult a;
-    public final s8b b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class iwd extends c4 {
+    public static final Parcelable.Creator<iwd> CREATOR = new u0e((byte) 13);
+    public final String a;
 
-    public iwd(s8b s8bVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(s8bVar);
-        this.b = s8bVar;
+    public iwd(String str) {
+        this.a = str;
     }
 
     @Override
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.s(parcel, r);
     }
 }

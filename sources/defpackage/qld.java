@@ -1,80 +1,82 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class qld {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public pp1 l;
-    public final ArrayList m = new ArrayList();
-
-    public qld(int i) {
-        this.a = i;
-    }
-
-    public final void a() {
-        pp1 pp1Var;
-        if (!this.c) {
-            this.c = true;
-            if (!this.g) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+import java.io.BufferedOutputStream;
+public final class qld extends BufferedOutputStream {
+    public final void a(pld pldVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int length;
+        int i5;
+        int length2;
+        byte[] bArr;
+        if (pldVar.a) {
+            i = 128;
+        } else {
+            i = 0;
+        }
+        if (pldVar.b) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        int i6 = i | i2;
+        if (pldVar.c) {
+            i3 = 32;
+        } else {
+            i3 = 0;
+        }
+        int i7 = i6 | i3;
+        if (pldVar.d) {
+            i4 = 16;
+        } else {
+            i4 = 0;
+        }
+        write(i7 | i4 | (pldVar.e & 15));
+        byte[] bArr2 = pldVar.g;
+        if (bArr2 == null) {
+            length = 0;
+        } else {
+            length = bArr2.length;
+        }
+        if (length <= 125) {
+            i5 = length | 128;
+        } else if (length <= 65535) {
+            i5 = 254;
+        } else {
+            i5 = 255;
+        }
+        write(i5);
+        byte[] bArr3 = pldVar.g;
+        if (bArr3 == null) {
+            length2 = 0;
+        } else {
+            length2 = bArr3.length;
+        }
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
+            } else {
+                bArr = new byte[8];
+                for (int i8 = 7; i8 >= 0; i8--) {
+                    bArr[i8] = (byte) (length2 & 255);
+                    length2 >>>= 8;
+                }
             }
-            if (!this.i && (pp1Var = this.l) != null) {
-                pp1Var.run();
-            }
+            write(bArr);
         }
-    }
-
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!yxa.r0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(hy0 hy0Var) {
-        if (this.c) {
+        byte[] bArr4 = new byte[4];
+        pt7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = pldVar.g;
+        if (bArr5 == null) {
             return;
         }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            sld.o(tL_webPage);
-            this.j = null;
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i9 = 0; i9 < bArr5.length; i9++) {
+            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
         }
-        this.i = false;
-        this.d = hy0Var.getUrl();
-        this.e = hy0Var.getProgress();
-        this.f = hy0Var.b;
-        pp1 pp1Var = this.l;
-        if (pp1Var != null) {
-            pp1Var.run();
-        }
-        this.l = sld.e(hy0Var, new pld(this, (byte) 1));
+        write(bArr6);
     }
 }

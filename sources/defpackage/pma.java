@@ -1,11 +1,13 @@
 package defpackage;
+public final class pma {
+    public static final pma d = new pma(new Object());
+    public final long a;
+    public final String b;
+    public final int c;
 
-import android.content.Context;
-public final class pma extends mma {
-    public final qma g0;
-
-    public pma(qma qmaVar, lwb lwbVar, Context context, ama amaVar, fz9 fz9Var) {
-        super(lwbVar, context, amaVar, fz9Var);
-        this.g0 = qmaVar;
+    public pma(ug1 ug1Var) {
+        this.a = ug1Var.b;
+        this.b = (String) ug1Var.c;
+        this.c = ug1Var.a;
     }
 }

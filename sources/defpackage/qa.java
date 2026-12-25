@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 public final class qa extends rj0 {
-    public final yf3 h;
+    public final wf3 h;
     public final long i;
     public final long j;
     public final long k;
@@ -13,17 +13,17 @@ public final class qa extends rj0 {
     public final short m;
     public final float n;
     public final float o;
-    public final b16 p;
-    public final f1c q;
+    public final x06 p;
+    public final yzb q;
     public float r;
     public int s;
     public int t;
     public long u;
-    public g07 v;
+    public rz6 v;
 
-    public qa(rmc rmcVar, int[] iArr, yf3 yf3Var, b16 b16Var) {
-        super(0, rmcVar, iArr);
-        this.h = yf3Var;
+    public qa(hlc hlcVar, int[] iArr, wf3 wf3Var, x06 x06Var) {
+        super(0, hlcVar, iArr);
+        this.h = wf3Var;
         this.i = 10000000L;
         this.j = 25000000L;
         this.k = 25000000L;
@@ -31,8 +31,8 @@ public final class qa extends rj0 {
         this.m = (short) 719;
         this.n = 0.7f;
         this.o = 0.75f;
-        this.p = b16.q(b16Var);
-        this.q = f1c.a;
+        this.p = x06.q(x06Var);
+        this.q = yzb.a;
         this.r = 1.0f;
         this.t = 0;
         this.u = -9223372036854775807L;
@@ -44,19 +44,19 @@ public final class qa extends rj0 {
             j += j2;
         }
         for (int i = 0; i < arrayList.size(); i++) {
-            z06 z06Var = (z06) arrayList.get(i);
-            if (z06Var != null) {
-                z06Var.c(new pa(j, jArr[i]));
+            v06 v06Var = (v06) arrayList.get(i);
+            if (v06Var != null) {
+                v06Var.c(new pa(j, jArr[i]));
             }
         }
     }
 
     public static long y(List list) {
         if (!list.isEmpty()) {
-            g07 g07Var = (g07) xef.c(list);
-            long j = g07Var.h;
+            rz6 rz6Var = (rz6) sdf.c(list);
+            long j = rz6Var.h;
             if (j != -9223372036854775807L) {
-                long j2 = g07Var.n;
+                long j2 = rz6Var.n;
                 if (j2 != -9223372036854775807L) {
                     return j2 - j;
                 }
@@ -66,23 +66,23 @@ public final class qa extends rj0 {
     }
 
     @Override
-    public final void b(long j, long j2, long j3, List list, h07[] h07VarArr) {
+    public final void b(long j, long j2, long j3, List list, sz6[] sz6VarArr) {
         long y;
         int e;
         this.q.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         int i = this.s;
-        if (i < h07VarArr.length && h07VarArr[i].next()) {
-            h07 h07Var = h07VarArr[this.s];
-            y = h07Var.u0() - h07Var.B();
+        if (i < sz6VarArr.length && sz6VarArr[i].next()) {
+            sz6 sz6Var = sz6VarArr[this.s];
+            y = sz6Var.t0() - sz6Var.B();
         } else {
-            int length = h07VarArr.length;
+            int length = sz6VarArr.length;
             int i2 = 0;
             while (true) {
                 if (i2 < length) {
-                    h07 h07Var2 = h07VarArr[i2];
-                    if (h07Var2.next()) {
-                        y = h07Var2.u0() - h07Var2.B();
+                    sz6 sz6Var2 = sz6VarArr[i2];
+                    if (sz6Var2.next()) {
+                        y = sz6Var2.t0() - sz6Var2.B();
                         break;
                     }
                     i2++;
@@ -104,10 +104,10 @@ public final class qa extends rj0 {
         if (list.isEmpty()) {
             e = -1;
         } else {
-            e = e(((g07) xef.c(list)).d);
+            e = e(((rz6) sdf.c(list)).d);
         }
         if (e != -1) {
-            i3 = ((g07) xef.c(list)).e;
+            i3 = ((rz6) sdf.c(list)).e;
             i4 = e;
         }
         int w = w(elapsedRealtime, 1, x);
@@ -144,34 +144,34 @@ public final class qa extends rj0 {
 
     @Override
     public final int k(long j, List list) {
-        g07 g07Var;
+        rz6 rz6Var;
         int i;
         int i2;
         this.q.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long j2 = this.u;
-        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((g07) xef.c(list)).equals(this.v))) {
+        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((rz6) sdf.c(list)).equals(this.v))) {
             return list.size();
         }
         this.u = elapsedRealtime;
         if (list.isEmpty()) {
-            g07Var = null;
+            rz6Var = null;
         } else {
-            g07Var = (g07) xef.c(list);
+            rz6Var = (rz6) sdf.c(list);
         }
-        this.v = g07Var;
+        this.v = rz6Var;
         if (list.isEmpty()) {
             return 0;
         }
         int size = list.size();
-        long J = ayc.J(((g07) list.get(size - 1)).h - j, this.r);
+        long J = swc.J(((rz6) list.get(size - 1)).h - j, this.r);
         long j3 = this.k;
         if (J >= j3) {
-            ix4 ix4Var = this.d[w(elapsedRealtime, -1, x(y(list)))];
+            gx4 gx4Var = this.d[w(elapsedRealtime, -1, x(y(list)))];
             for (int i3 = 0; i3 < size; i3++) {
-                g07 g07Var2 = (g07) list.get(i3);
-                ix4 ix4Var2 = g07Var2.d;
-                if (ayc.J(g07Var2.h - j, this.r) >= j3 && ix4Var2.k < ix4Var.k && (i = ix4Var2.B) != -1 && i <= this.m && (i2 = ix4Var2.A) != -1 && i2 <= this.l && i < ix4Var.B) {
+                rz6 rz6Var2 = (rz6) list.get(i3);
+                gx4 gx4Var2 = rz6Var2.d;
+                if (swc.J(rz6Var2.h - j, this.r) >= j3 && gx4Var2.k < gx4Var.k && (i = gx4Var2.B) != -1 && i <= this.m && (i2 = gx4Var2.A) != -1 && i2 <= this.l && i < gx4Var.B) {
                     return i3;
                 }
             }
@@ -200,28 +200,28 @@ public final class qa extends rj0 {
     }
 
     public final int w(long j, int i, long j2) {
-        ix4[] ix4VarArr;
+        gx4[] gx4VarArr;
         HashMap hashMap = new HashMap();
         ArrayList arrayList = new ArrayList();
         int i2 = 0;
         int i3 = 0;
         while (true) {
             int i4 = this.b;
-            ix4VarArr = this.d;
+            gx4VarArr = this.d;
             if (i3 >= i4) {
                 break;
             }
             if (j == Long.MIN_VALUE || !a(i3, j)) {
-                ix4 ix4Var = ix4VarArr[i3];
-                int max = Math.max(ix4Var.A, ix4Var.B);
+                gx4 gx4Var = gx4VarArr[i3];
+                int max = Math.max(gx4Var.A, gx4Var.B);
                 if (!hashMap.containsKey(Integer.valueOf(max))) {
                     hashMap.put(Integer.valueOf(max), Integer.valueOf(i3));
                     arrayList.add(Integer.valueOf(i3));
                 } else {
                     Integer num = (Integer) hashMap.get(Integer.valueOf(max));
-                    ix4 ix4Var2 = ix4VarArr[num.intValue()];
-                    boolean z = ix4Var2.o;
-                    if ((!z || ix4Var.o) && ((!z && ix4Var.o) || ix4Var.k < ix4Var2.k)) {
+                    gx4 gx4Var2 = gx4VarArr[num.intValue()];
+                    boolean z = gx4Var2.o;
+                    if ((!z || gx4Var.o) && ((!z && gx4Var.o) || gx4Var.k < gx4Var2.k)) {
                         hashMap.put(Integer.valueOf(max), Integer.valueOf(i3));
                         arrayList.remove(num);
                         arrayList.add(Integer.valueOf(i3));
@@ -237,7 +237,7 @@ public final class qa extends rj0 {
                 Object obj = arrayList.get(i5);
                 i5++;
                 int intValue = ((Integer) obj).intValue();
-                if (ix4VarArr[intValue].o) {
+                if (gx4VarArr[intValue].o) {
                     return intValue;
                 }
             }
@@ -248,9 +248,9 @@ public final class qa extends rj0 {
             Object obj2 = arrayList.get(i6);
             i6++;
             i2 = ((Integer) obj2).intValue();
-            ix4 ix4Var3 = ix4VarArr[i2];
-            int i7 = ix4Var3.k;
-            if (!ix4Var3.o) {
+            gx4 gx4Var3 = gx4VarArr[i2];
+            int i7 = gx4Var3.k;
+            if (!gx4Var3.o) {
                 if (i7 <= j2) {
                     break;
                 }
@@ -264,16 +264,16 @@ public final class qa extends rj0 {
     public final long x(long j) {
         long j2;
         long b = (((float) this.h.b()) * this.n) / this.r;
-        b16 b16Var = this.p;
-        if (b16Var.isEmpty()) {
+        x06 x06Var = this.p;
+        if (x06Var.isEmpty()) {
             return b;
         }
         int i = 1;
-        while (i < b16Var.size() - 1 && ((pa) b16Var.get(i)).a < b) {
+        while (i < x06Var.size() - 1 && ((pa) x06Var.get(i)).a < b) {
             i++;
         }
-        pa paVar = (pa) b16Var.get(i - 1);
-        pa paVar2 = (pa) b16Var.get(i);
+        pa paVar = (pa) x06Var.get(i - 1);
+        pa paVar2 = (pa) x06Var.get(i);
         long j3 = paVar.a;
         return paVar.b + ((((float) (b - j3)) / ((float) (paVar2.a - j3))) * ((float) (paVar2.b - j2)));
     }

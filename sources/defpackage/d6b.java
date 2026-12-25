@@ -1,48 +1,57 @@
 package defpackage;
-public final class d6b {
-    public static final d6b c = new d6b(-1, -1);
-    public final int a;
-    public final int b;
 
-    static {
-        new d6b(0, 0);
-        String str = ayc.a;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+public class d6b extends ci6 {
+    public final k93 r;
+    public int s;
+    public float t;
+
+    public d6b(Context context) {
+        super(context);
+        this.r = k93.f;
+        this.t = 1.0f;
     }
 
-    public d6b(int i, int i2) {
-        boolean z;
-        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
-            z = false;
-        } else {
-            z = true;
+    @Override
+    public final void g(View view, qo9 qo9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            qo9Var.b(-j, -k, m, this.r);
         }
-        alf.f(z);
-        this.a = i;
-        this.b = i2;
+        cn.h3(new sy6(this, (byte) 29), Math.max(0, m));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof d6b) {
-            d6b d6bVar = (d6b) obj;
-            if (this.a == d6bVar.a && this.b == d6bVar.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
+    @Override
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
     }
 
-    public final String toString() {
-        return this.a + "x" + this.b;
+    @Override
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), 150) * this.t);
+    }
+
+    @Override
+    public final void q(qo9 qo9Var) {
+        PointF a = a(this.a);
+        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+            ro9.b(a);
+            this.k = a;
+            this.o = (int) (a.x * 10000.0f);
+            this.p = (int) (a.y * 10000.0f);
+            qo9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+            return;
+        }
+        qo9Var.d = this.a;
+        h();
     }
 }

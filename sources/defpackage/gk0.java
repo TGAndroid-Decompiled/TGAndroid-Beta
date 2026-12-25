@@ -6,12 +6,16 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.icu.text.DecimalFormatSymbols;
 import android.icu.text.RelativeDateTimeFormatter;
+import android.os.Handler;
 import android.os.LocaleList;
+import android.os.Looper;
 import android.os.UserManager;
 import android.os.storage.StorageManager;
 import android.os.storage.StorageVolume;
+import android.view.FrameMetrics;
 import android.view.PointerIcon;
 import android.view.View;
+import android.view.Window;
 import j$.util.stream.IntStream;
 import java.io.File;
 import java.util.Locale;
@@ -55,7 +59,7 @@ public abstract class gk0 {
             }
             return storageVolume.getDescription(a.b);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
             return null;
         }
     }
@@ -107,7 +111,7 @@ public abstract class gk0 {
         return ((UserManager) context.getSystemService(UserManager.class)).isUserUnlocked();
     }
 
-    public static void l(View view, String str) {
+    public static void m(View view, String str) {
         str.getClass();
         int i = 0;
         char c = 65535;
@@ -400,11 +404,26 @@ public abstract class gk0 {
         view.setPointerIcon(PointerIcon.getSystemIcon(view.getContext(), i));
     }
 
-    public static void m(Notification.Action.Builder builder, boolean z) {
+    public static void n(Notification.Action.Builder builder, boolean z) {
         builder.setAllowGeneratedReplies(z);
     }
 
-    public static void n(Notification.Builder builder) {
+    public static void o(Notification.Builder builder) {
         builder.setRemoteInputHistory(null);
+    }
+
+    public static void p(Window window, p36 p36Var) {
+        window.removeOnFrameMetricsAvailableListener(p36Var);
+    }
+
+    public static p36 q(Window window, final jq3 jq3Var) {
+        ?? r0 = new Window.OnFrameMetricsAvailableListener() {
+            @Override
+            public final void onFrameMetricsAvailable(Window window2, FrameMetrics frameMetrics, int i) {
+                jq3.this.a(Long.valueOf(frameMetrics.getMetric(8)));
+            }
+        };
+        window.addOnFrameMetricsAvailableListener(r0, new Handler(Looper.getMainLooper()));
+        return r0;
     }
 }

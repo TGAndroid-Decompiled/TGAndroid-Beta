@@ -1,41 +1,49 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class kq6 implements RequestDelegate {
+import java.util.ArrayList;
+public final class kq6 implements Runnable {
     public final byte a;
-    public final sq6 b;
+    public final pq6 b;
+    public final oq6 c;
 
-    public kq6(sq6 sq6Var, byte b) {
+    public kq6(pq6 pq6Var, oq6 oq6Var, byte b) {
         this.a = b;
-        this.b = sq6Var;
+        this.b = pq6Var;
+        this.c = oq6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        sq6 sq6Var = this.b;
+        oq6 oq6Var = this.c;
+        pq6 pq6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    sq6Var.getMessagesController().d4((TLRPC.Updates) tLObject, false);
-                    return;
+                ArrayList arrayList = pq6Var.M;
+                arrayList.remove(oq6Var);
+                pq6Var.N.l(oq6Var.a);
+                if (arrayList.isEmpty()) {
+                    pq6.s();
                 }
+                v28.e().k(290, new Object[0]);
                 return;
             case 1:
-                if (tL_error == null) {
-                    sq6Var.getMessagesController().d4((TLRPC.Updates) tLObject, false);
-                    return;
+                ArrayList arrayList2 = pq6Var.M;
+                arrayList2.remove(oq6Var);
+                pq6Var.N.l(oq6Var.a);
+                if (arrayList2.isEmpty()) {
+                    pq6.s();
                 }
+                v28.e().k(290, new Object[0]);
                 return;
             default:
-                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    sq6Var.getMessagesController().b4(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
-                    return;
+                ArrayList arrayList3 = pq6Var.M;
+                arrayList3.remove(oq6Var);
+                pq6Var.N.l(oq6Var.a);
+                if (arrayList3.isEmpty()) {
+                    pq6.s();
                 }
-                sq6Var.getClass();
+                v28.e().k(290, new Object[0]);
                 return;
         }
     }

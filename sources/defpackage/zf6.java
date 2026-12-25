@@ -1,24 +1,37 @@
 package defpackage;
-public final class zf6 {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final long b;
-    public final psa c;
+public abstract class zf6 {
+    public static final int[] a;
 
     static {
-        String str = ayc.a;
-        d = "0";
-        e = "1";
-        f = "4";
-        g = "5";
-    }
-
-    public zf6(int i, long j, psa psaVar) {
-        this.a = i;
-        this.b = j;
-        this.c = psaVar;
+        int[] iArr = new int[ag6.values().length];
+        try {
+            iArr[ag6.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ag6.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[ag6.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[ag6.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[ag6.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[ag6.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[ag6.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

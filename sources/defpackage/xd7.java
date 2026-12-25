@@ -1,29 +1,11 @@
 package defpackage;
 
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-public final class xd7 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStream b;
-    public final AudioTrack c;
-
-    public xd7(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = audioTrack;
-    }
-
+import android.graphics.Canvas;
+public final class xd7 extends me0 {
     @Override
-    public final Object call(long j) {
-        byte b = this.a;
-        AudioTrack audioTrack = this.c;
-        MediaStream mediaStream = this.b;
-        switch (b) {
-            case 0:
-                return MediaStream.d(mediaStream, audioTrack, j);
-            default:
-                return MediaStream.g(mediaStream, audioTrack, j);
+    public final void onDraw(Canvas canvas) {
+        if (this.T.getRealCount() > 1) {
+            super.onDraw(canvas);
         }
     }
 }

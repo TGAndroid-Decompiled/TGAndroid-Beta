@@ -1,8 +1,16 @@
 package defpackage;
-public final class mk6 extends fr6 {
-    public final byte d;
+public abstract class mk6 {
+    public static final lk6 a;
+    public static final lk6 b;
 
-    public mk6(int i) {
-        this.d = i;
+    static {
+        gd9 gd9Var = gd9.c;
+        lk6 lk6Var = null;
+        try {
+            lk6Var = (lk6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = lk6Var;
+        b = new Object();
     }
 }

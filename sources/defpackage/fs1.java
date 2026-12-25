@@ -1,36 +1,69 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class fs1 implements Runnable {
-    public final byte a;
-    public final yx1 b;
+import android.animation.ObjectAnimator;
+import android.view.View;
+import java.util.ArrayList;
+public final class fs1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final yg0 c;
+    public final vx1 d;
+    public final q4b e;
+    public final boolean f;
+    public final kx1 h;
+    public final wx1 n;
 
-    public fs1(yx1 yx1Var, byte b) {
-        this.a = b;
-        this.b = yx1Var;
+    public fs1(wx1 wx1Var, boolean z, boolean z2, yg0 yg0Var, vx1 vx1Var, q4b q4bVar, boolean z3, kx1 kx1Var) {
+        this.n = wx1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = yg0Var;
+        this.d = vx1Var;
+        this.e = q4bVar;
+        this.f = z3;
+        this.h = kx1Var;
     }
 
     @Override
-    public final void run() {
-        c32 c32Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        yx1 yx1Var = this.b;
-        switch (b) {
-            case 0:
-                if (yx1Var.h3 == this && (c32Var = yx1Var.f1) != null && (frameLayout = yx1Var.g3) != null) {
-                    c32Var.j(frameLayout, false, true);
-                    return;
-                }
+    public final void onAnimationCancel(Animator animator) {
+        wx1 wx1Var = this.n;
+        wx1Var.a3[1] = null;
+        wx1Var.U2[1].setTranslationY(0.0f);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        Object[] objArr = this.n.a3;
+        if (animator.equals(objArr[1])) {
+            yg0 yg0Var = this.c;
+            boolean z = this.b;
+            boolean z2 = this.a;
+            if (!z2 && !z && yg0Var == null) {
+                objArr[1] = null;
                 return;
-            default:
-                AnimatorSet animatorSet = yx1Var.Da;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    yx1Var.Da.start();
-                    return;
-                }
-                return;
+            }
+            objArr[1] = new AnimatorSet();
+            objArr[1].setInterpolator(k93.h);
+            objArr[1].setDuration(360L);
+            ArrayList arrayList = new ArrayList();
+            if (z2) {
+                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
+            }
+            if (z) {
+                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
+            }
+            if (this.f) {
+                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
+            }
+            if (yg0Var != null) {
+                arrayList.add(ObjectAnimator.ofFloat(yg0Var, View.TRANSLATION_Y, 0.0f));
+            }
+            objArr[1].addListener(new p01(this, (byte) 9));
+            objArr[1].playTogether(arrayList);
+            objArr[1].start();
         }
     }
 }

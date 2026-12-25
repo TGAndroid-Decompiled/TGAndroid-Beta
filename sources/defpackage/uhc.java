@@ -1,26 +1,27 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class uhc extends AnimatorListenerAdapter {
+public final class uhc implements Runnable {
     public final byte a;
-    public final vhc b;
+    public final gic b;
+    public final long c;
 
-    public uhc(vhc vhcVar, byte b) {
+    public uhc(gic gicVar, long j, byte b) {
         this.a = b;
-        this.b = vhcVar;
+        this.b = gicVar;
+        this.c = j;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        vhc vhcVar = this.b;
+        long j = this.c;
+        gic gicVar = this.b;
         switch (b) {
             case 0:
-                vhcVar.b.s.setVisibility(8);
+                gicVar.c.put(j, 0);
+                gicVar.getNotificationCenter().k(329, Long.valueOf(j), Boolean.FALSE);
                 return;
             default:
-                vhcVar.b.a.setVisibility(8);
+                gicVar.o(0, j, false);
                 return;
         }
     }

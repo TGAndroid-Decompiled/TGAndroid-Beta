@@ -2,7 +2,7 @@ package org.telegram.ui;
 
 import android.app.Activity;
 import android.view.MotionEvent;
-public final class k extends j5d {
+public final class k extends y3d {
     public final ox A0;
 
     public k(ox oxVar, Activity activity) {

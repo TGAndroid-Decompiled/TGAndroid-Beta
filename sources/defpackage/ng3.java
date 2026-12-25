@@ -1,26 +1,73 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-public final class ng3 {
-    public final byte[] a = new byte[8];
-    public final ArrayDeque b = new ArrayDeque();
-    public final xyc c = new xyc();
-    public ei3 d;
-    public byte e;
-    public int f;
-    public long g;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaCodecInfo;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class ng3 implements pg3, Continuation, NativeLifecycleLock.NativePointerCallable, arb {
+    public final byte a;
+    public final String b;
 
-    public final boolean a(defpackage.xg3 r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ng3.a(xg3):boolean");
+    public ng3(pq2 pq2Var, String str) {
+        this.a = (byte) 3;
+        this.b = str;
     }
 
-    public final long b(xg3 xg3Var, int i) {
-        byte[] bArr = this.a;
-        xg3Var.f(bArr, 0, i, false);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (bArr[i2] & 255);
+    @Override
+    public final int a(MediaCodecInfo mediaCodecInfo) {
+        mu muVar = oa4.a;
+        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
+        encoderCapabilities.getClass();
+        if (encoderCapabilities.isBitrateModeSupported(1)) {
+            return 0;
         }
-        return j;
+        return Integer.MAX_VALUE;
+    }
+
+    @Override
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
+    }
+
+    @Override
+    public final Bitmap i(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
+            case 2:
+                if (task.isSuccessful()) {
+                    String str2 = (String) task.getResult();
+                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
+                        return str;
+                    }
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
+                }
+                throw new ExecutionException(task.getException());
+            default:
+                if (!task.isSuccessful()) {
+                    return Tasks.forException(pq2.o(task));
+                }
+                return Tasks.forResult(new Pair((String) task.getResult(), str));
+        }
+    }
+
+    public ng3(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

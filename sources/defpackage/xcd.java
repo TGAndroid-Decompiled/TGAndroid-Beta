@@ -1,45 +1,49 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class xcd implements kyc {
-    public final byte a;
-    public final f81 b;
-    public final i01 c;
-    public final h8c d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class xcd extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final RectF c = new RectF();
+    public final float[] d = {cn.M(24.0f), cn.M(24.0f), cn.M(24.0f), cn.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
 
-    public xcd(f81 f81Var, i01 i01Var, h8c h8cVar, byte b) {
-        this.a = b;
-        this.b = f81Var;
-        this.c = i01Var;
-        this.d = h8cVar;
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.b, this.a);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        h8c h8cVar = this.d;
-        i01 i01Var = this.c;
-        f81 f81Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                f81Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new d61(i01Var.H, h8cVar).f0(str, false);
-                    return;
-                } else {
-                    i01Var.dismiss();
-                    return;
-                }
-            default:
-                f81Var.setLoading(false);
-                if (str != null) {
-                    new d61(i01Var.H, h8cVar).f0(str, false);
-                    return;
-                } else {
-                    i01Var.dismiss();
-                    return;
-                }
-        }
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.c;
+        rectF.set(rect);
+        this.b.reset();
+        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
+        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

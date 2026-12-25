@@ -1,36 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class n57 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final boolean c;
-    public final ArrayList d;
-    public final byte e;
+import android.net.Uri;
+import java.io.IOException;
+import java.util.Map;
+public final class n57 extends IOException {
+    public final qc3 a;
+    public final Uri b;
+    public final Map c;
+    public final long d;
 
-    public n57(x57 x57Var, boolean z, int i, ArrayList arrayList) {
-        this.b = x57Var;
-        this.c = z;
-        this.e = i;
-        this.d = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n57.run():void");
-    }
-
-    public n57(x57 x57Var, boolean z, ArrayList arrayList, int i) {
-        this.b = x57Var;
-        this.c = z;
-        this.d = arrayList;
-        this.e = i;
-    }
-
-    public n57(wh8 wh8Var, ArrayList arrayList, int i, boolean z) {
-        this.b = wh8Var;
-        this.d = arrayList;
-        this.e = i;
-        this.c = z;
+    public n57(qc3 qc3Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = qc3Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
     }
 }

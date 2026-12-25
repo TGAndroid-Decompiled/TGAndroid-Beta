@@ -1,20 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-public interface kg7 {
-    boolean b(hyb hybVar);
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public final class kg7 extends co {
+    public final mg7 a;
 
-    boolean c();
+    public kg7(mg7 mg7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = mg7Var;
+    }
 
-    boolean e(uf7 uf7Var);
-
-    void f(qf7 qf7Var, boolean z);
-
-    void h(jg7 jg7Var);
-
-    boolean i(uf7 uf7Var);
-
-    void j();
-
-    void k(Context context, qf7 qf7Var);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        mg7 mg7Var = this.a;
+        int i6 = mg7Var.H;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        mg7Var.c.set((int) f, k09.h(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    }
 }

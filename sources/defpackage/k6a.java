@@ -1,41 +1,27 @@
 package defpackage;
+public final class k6a {
+    public int e;
+    public final float[] a = new float[4];
+    public final j6a[] b = {new j6a(), new j6a()};
+    public final int[] c = new int[3];
+    public final float[] d = new float[3];
+    public final float[] f = new float[4];
+    public final float[] g = new float[4];
+    public final float[] h = new float[1];
+    public final float[] i = new float[2];
+    public final float[] j = new float[3];
+    public final float[] k = new float[3];
+    public final float[] l = new float[3];
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class k6a implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final m6a a;
-
-    public k6a(m6a m6aVar) {
-        this.a = m6aVar;
-    }
-
-    @Override
-    public final void onCameraInit() {
-        m6a m6aVar = this.a;
-        l6a l6aVar = m6aVar.a;
-        if (m6aVar.c > 0) {
-            return;
-        }
-        CameraController.getInstance().recordVideo(l6aVar.getCameraSessionObject(), m6aVar.b, false, new k6a(m6aVar), new j6a(m6aVar, (byte) 1), l6aVar, true);
-    }
-
-    @Override
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        m6a m6aVar = this.a;
-        m6aVar.d = currentTimeMillis;
-        cn.r(m6aVar.h);
-        if (!m6aVar.y) {
-            if (j > 1000) {
-                m6aVar.a.destroy(true, null);
-                pr0 pr0Var = m6aVar.n;
-                if (pr0Var != null) {
-                    pr0Var.a(m6aVar.b, str, Long.valueOf(j));
-                    return;
-                }
-                return;
+    public final void a(float f, int i) {
+        int i2;
+        if (f > 0.0f) {
+            j6a j6aVar = this.b[i];
+            if (j6aVar.g > 0.0f && j6aVar.c > j6aVar.a && j6aVar.d > j6aVar.b && (i2 = this.e) < 3) {
+                this.c[i2] = i;
+                this.d[i2] = Math.min(1.0f, f);
+                this.e++;
             }
-            m6aVar.a(false);
         }
     }
 }

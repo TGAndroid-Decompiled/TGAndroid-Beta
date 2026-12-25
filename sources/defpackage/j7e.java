@@ -1,79 +1,48 @@
 package defpackage;
+public final class j7e implements o9e {
+    public final short a;
 
-import java.util.ListIterator;
-public final class j7e extends fvc implements ListIterator {
-    public final int b;
-    public int c;
-    public final v7e d;
-
-    public j7e(v7e v7eVar, int i) {
-        super((byte) 9);
-        int size = v7eVar.size();
-        otf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = v7eVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public j7e(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Class annotationType() {
+        return o9e.class;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof o9e) {
+                o9e o9eVar = (o9e) obj;
+                if (this.a == o9eVar.zza() && i9e.a.equals(o9eVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return false;
+        return true;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (i9e.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ff5.o();
-        return null;
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + i9e.a + ')';
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final int zza() {
+        return this.a;
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ff5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final i9e zzb() {
+        return i9e.a;
     }
 }

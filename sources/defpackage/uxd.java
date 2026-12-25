@@ -1,37 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class uxd extends c4 {
-    public static final Parcelable.Creator<uxd> CREATOR = new d2e((byte) 15);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public boolean s;
-    public String w;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class uxd extends vb5 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof wwd) {
+            return (wwd) queryLocalInterface;
+        }
+        return new wwd(iBinder);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.l(parcel, 4, this.c);
-        umf.l(parcel, 5, this.d);
-        umf.l(parcel, 6, this.e);
-        umf.l(parcel, 7, this.f);
-        umf.l(parcel, 8, this.h);
-        umf.l(parcel, 9, this.n);
-        umf.l(parcel, 10, this.r);
-        boolean z = this.s;
-        umf.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        umf.l(parcel, 12, this.w);
-        umf.s(parcel, r);
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class ur extends sx4 {
+public final class ur extends qx4 {
     public final ds s;
     public final gs w;
 
@@ -10,7 +10,7 @@ public final class ur extends sx4 {
     }
 
     @Override
-    public final i3b b() {
+    public final i2b b() {
         return this.s;
     }
 

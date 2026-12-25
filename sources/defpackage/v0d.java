@@ -1,21 +1,53 @@
 package defpackage;
-public final class v0d extends Exception {
-    public v0d(java.lang.Throwable r3, long r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v0d.<init>(java.lang.Throwable, long):void");
+
+import android.content.Context;
+import java.nio.ByteBuffer;
+public final class v0d extends ii3 {
+    public final a1d d;
+
+    public v0d(a1d a1dVar, Context context) {
+        super(context);
+        this.d = a1dVar;
     }
 
-    public static v0d a(Exception exc, long j) {
-        if (exc instanceof v0d) {
-            return (v0d) exc;
+    @Override
+    public final uf3 d(Context context) {
+        u50 u50Var = new u50(context, (byte) 2);
+        ?? obj = new Object();
+        obj.f = this.d;
+        ?? obj2 = new Object();
+        obj2.d = new float[0];
+        obj2.e = (byte) 3;
+        obj2.c = new float[513];
+        obj2.a = new float[1024];
+        obj2.b = new float[1024];
+        int[] iArr = new int[1024];
+        obj2.f = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = obj2.f;
+                iArr2[i3 + i2] = iArr2[i3] + i;
+            }
+            i2 <<= 1;
+            i >>= 1;
         }
-        return new v0d(exc, j);
-    }
-
-    public v0d(String str) {
-        super(str.concat(" @UNSET"));
-    }
-
-    public v0d(Throwable th) {
-        this(th, -9223372036854775807L);
+        obj2.g = new float[1024];
+        obj2.h = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            obj2.g[i4] = (float) Math.sin(d);
+            obj2.h[i4] = (float) Math.cos(d);
+        }
+        obj.c = obj2;
+        obj.d = new float[1024];
+        obj.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
+        obj.e = allocateDirect;
+        allocateDirect.position(0);
+        u50Var.d = new z63(new h50[]{new pl1(obj)});
+        return u50Var.b();
     }
 }

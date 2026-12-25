@@ -1,12 +1,8 @@
 package defpackage;
 public final class ws7 {
-    public int a;
-    public int b;
-    public final int c;
+    public final vs7 a;
 
-    public ws7(int i, int i2, int i3) {
-        this.c = i;
-        this.a = i2;
-        this.b = i3;
+    public ws7(vs7 vs7Var) {
+        this.a = vs7Var;
     }
 }

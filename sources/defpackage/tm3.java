@@ -1,41 +1,46 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class tm3 implements kyc {
-    public final byte a;
-    public final int b;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+public final class tm3 extends qr2 {
+    public int H;
+    public final Drawable I;
+    public final Drawable J;
+    public final to3 K;
 
-    public tm3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public tm3(to3 to3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.K = to3Var;
+        this.I = drawable3;
+        this.J = drawable4;
     }
 
     @Override
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                dn3 dn3Var = (dn3) ((View) obj);
-                dn3Var.invalidate();
-                dn3Var.H.setTextColor(i);
-                return;
-            default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        rn.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
-                    return;
-                }
-                return;
+    public final void draw(Canvas canvas) {
+        int i;
+        int i2;
+        to3 to3Var = this.K;
+        int i3 = to3Var.b;
+        if (i3 == 0) {
+            i = d7c.m8;
+        } else {
+            i = d7c.G8;
         }
+        int f = to3Var.f(i);
+        if (this.H != f) {
+            this.H = f;
+            if (i3 == 0) {
+                i2 = d7c.u8;
+            } else {
+                i2 = d7c.J8;
+            }
+            int f2 = mr2.f(0.1f, to3Var.f(i2), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.I.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.J.setColorFilter(new PorterDuffColorFilter(f, mode));
+        }
+        super.draw(canvas);
     }
 }

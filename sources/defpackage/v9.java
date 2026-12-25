@@ -1,5 +1,5 @@
 package defpackage;
-public final class v9 implements me9 {
+public final class v9 implements nd9 {
     public final Object a;
 
     @Override

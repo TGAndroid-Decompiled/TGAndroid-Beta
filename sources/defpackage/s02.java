@@ -1,51 +1,44 @@
 package defpackage;
 
-import android.util.Property;
-import android.view.View;
-public final class s02 extends Property {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Paint;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class s02 extends yr0 {
+    public boolean s;
+    public final ChatActivityEnterView w;
 
-    public s02(Class cls, String str, byte b) {
-        super(cls, str);
-        this.a = b;
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((eg2) obj).le);
-            case 2:
-                return Float.valueOf(((iu8) obj).a);
-            case 3:
-                return Float.valueOf(((bm9) obj).w);
-            default:
-                return Float.valueOf(((nbc) obj).h);
+    public s02(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new gh9((byte) 3);
+        ew ewVar = new ew((byte) 1, context, this);
+        this.c = ewVar;
+        ewVar.setOverScrollMode(2);
+        ewVar.setClipToPadding(false);
+        ewVar.setClipToOutline(true);
+        ewVar.l(new x(this, (byte) 8));
+        addView(ewVar);
+        paint.setColor(d7c.v0(null, d7c.rj, false));
+        ho0 ho0Var = this.r;
+        if (ho0Var != null) {
+            ho0Var.updateColors();
         }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
     @Override
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                return;
-            case 1:
-                ((eg2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                return;
-            case 2:
-                ((iu8) obj).b(((Float) obj2).floatValue());
-                return;
-            case 3:
-                ((bm9) obj).setTransitionProgress(((Float) obj2).floatValue());
-                return;
-            default:
-                nbc nbcVar = (nbc) obj;
-                nbcVar.h = ((Float) obj2).floatValue();
-                nbcVar.invalidate();
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.s) {
+            this.s = true;
+            float f = ChatActivityEnterView.s9;
+            this.w.B2();
         }
     }
 }

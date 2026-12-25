@@ -1,28 +1,17 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-public final class os9 implements Iterable {
-    public final hk6 a;
+import android.os.Process;
+public final class os9 extends Thread {
+    public final byte a;
 
-    public os9(ns9 ns9Var, Interpolator interpolator, long j) {
-        this.a = new hk6(new ct4(this, ns9Var, false, (byte) 25), interpolator, j);
-    }
-
-    public final void c(Object obj, boolean z) {
-        List list;
-        if (obj != null) {
-            list = Collections.singletonList(obj);
-        } else {
-            list = null;
-        }
-        this.a.m(list, z);
+    public os9(Runnable runnable) {
+        super(runnable, "fonts-androidx");
+        this.a = (byte) 10;
     }
 
     @Override
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    public final void run() {
+        Process.setThreadPriority(this.a);
+        super.run();
     }
 }

@@ -1,5 +1,4 @@
 package defpackage;
 public abstract class q1e {
-    public static final e36 a = new e36("REMOVED_TASK", (byte) 2);
-    public static final e36 b = new e36("CLOSED_EMPTY", (byte) 2);
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 }

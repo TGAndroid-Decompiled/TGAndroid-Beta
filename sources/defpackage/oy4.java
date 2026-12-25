@@ -1,41 +1,66 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.TextView;
 import org.telegram.ui.Components.FragmentContextView;
-public final class oy4 implements Runnable {
-    public final FragmentContextView a;
+public final class oy4 extends u40 {
+    public final byte H;
+    public final Context I;
+    public final FragmentContextView J;
 
-    public oy4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public oy4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
+        super(context);
+        this.H = b;
+        this.J = fragmentContextView;
+        this.I = context2;
     }
 
     @Override
-    public final void run() {
-        String k0;
-        FragmentContextView fragmentContextView = this.a;
-        e eVar = fragmentContextView.h;
-        if (fragmentContextView.j0 != null && (eVar instanceof yx1)) {
-            fh2 groupCall = fragmentContextView.n.getGroupCall();
-            if (groupCall != null && groupCall.k()) {
-                int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-                if (currentTime >= 86400) {
-                    k0 = xo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]);
+    public final TextView a() {
+        byte b = this.H;
+        FragmentContextView fragmentContextView = this.J;
+        Context context = this.I;
+        switch (b) {
+            case 0:
+                TextView textView = new TextView(context);
+                textView.setMaxLines(1);
+                textView.setLines(1);
+                textView.setSingleLine(true);
+                textView.setEllipsize(TextUtils.TruncateAt.END);
+                textView.setTextSize(1, 15.0f);
+                textView.setGravity(19);
+                z6c z6cVar = fragmentContextView.t0;
+                int i = fragmentContextView.a0;
+                if (i != 0 && i != 2) {
+                    if (i == 4) {
+                        textView.setGravity(51);
+                        f8c.X(textView, d7c.n7, z6cVar);
+                        textView.setTypeface(cn.o());
+                        textView.setTextSize(1, 15.0f);
+                    } else if (i == 1 || i == 3) {
+                        textView.setGravity(19);
+                        f8c.X(textView, d7c.u7, z6cVar);
+                        textView.setTypeface(cn.o());
+                        textView.setTextSize(1, 14.0f);
+                    }
                 } else {
-                    k0 = cn.k0(currentTime);
+                    textView.setGravity(19);
+                    textView.setTypeface(Typeface.DEFAULT);
+                    textView.setTextSize(1, 15.0f);
                 }
-                jp jpVar = fragmentContextView.m0;
-                if (!fragmentContextView.l0) {
-                    k0 = xo6.M0(2131742882, null);
-                }
-                jpVar.t(k0, true, true);
-                cn.h3(fragmentContextView.p0, 1000L);
-                fragmentContextView.r.invalidate();
-                return;
-            }
-            fragmentContextView.k0 = false;
-            fragmentContextView.o0 = false;
-            return;
+                return textView;
+            default:
+                TextView textView2 = new TextView(context);
+                textView2.setMaxLines(1);
+                textView2.setLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity(3);
+                textView2.setTextSize(1, 13.0f);
+                f8c.X(textView2, d7c.r7, fragmentContextView.t0);
+                return textView2;
         }
-        fragmentContextView.o0 = false;
     }
 }

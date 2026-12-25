@@ -1,85 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.AssetManager;
-import android.content.res.Resources;
-import android.view.LayoutInflater;
-public final class w13 extends ContextWrapper {
-    public int a;
-    public Resources.Theme b;
-    public LayoutInflater c;
-    public Resources d;
+import sun.misc.Unsafe;
+public abstract class w13 extends ki0 {
+    private final i23 _context;
+    private transient v13 intercepted;
 
-    public w13(Context context, int i) {
-        super(context);
-        this.a = i;
+    public w13(defpackage.v13 r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w13.<init>(v13):void");
     }
 
-    public final void a() {
-        if (this.b == null) {
-            this.b = getResources().newTheme();
-            Resources.Theme theme = getBaseContext().getTheme();
-            if (theme != null) {
-                this.b.setTo(theme);
+    @Override
+    public i23 getContext() {
+        i23 i23Var = this._context;
+        i23Var.getClass();
+        return i23Var;
+    }
+
+    public final v13 intercepted() {
+        v13 v13Var;
+        v13 v13Var2 = this.intercepted;
+        if (v13Var2 == null) {
+            l23 l23Var = (l23) getContext().get(xr5.a);
+            if (l23Var != null) {
+                v13Var = new sv3(l23Var, this);
+            } else {
+                v13Var = this;
+            }
+            this.intercepted = v13Var;
+            return v13Var;
+        }
+        return v13Var2;
+    }
+
+    @Override
+    public void releaseIntercepted() {
+        Unsafe unsafe;
+        long j;
+        xd1 xd1Var;
+        v13 v13Var = this.intercepted;
+        if (v13Var != null && v13Var != this) {
+            g23 g23Var = getContext().get(xr5.a);
+            g23Var.getClass();
+            l23 l23Var = (l23) g23Var;
+            sv3 sv3Var = (sv3) v13Var;
+            do {
+                unsafe = ez.a;
+                j = sv3.n;
+            } while (unsafe.getObjectVolatile(sv3Var, j) == nrc.b);
+            Object objectVolatile = unsafe.getObjectVolatile(sv3Var, j);
+            if (objectVolatile instanceof xd1) {
+                xd1Var = (xd1) objectVolatile;
+            } else {
+                xd1Var = null;
+            }
+            if (xd1Var != null) {
+                xd1Var.n();
             }
         }
-        this.b.applyStyle(this.a, true);
+        this.intercepted = ou2.b;
     }
 
-    @Override
-    public final void attachBaseContext(Context context) {
-        super.attachBaseContext(context);
-    }
-
-    @Override
-    public final AssetManager getAssets() {
-        return getResources().getAssets();
-    }
-
-    @Override
-    public final Resources getResources() {
-        Resources resources = this.d;
-        if (resources == null) {
-            Resources resources2 = super.getResources();
-            this.d = resources2;
-            return resources2;
-        }
-        return resources;
-    }
-
-    @Override
-    public final Object getSystemService(String str) {
-        if ("layout_inflater".equals(str)) {
-            LayoutInflater layoutInflater = this.c;
-            if (layoutInflater == null) {
-                LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
-                this.c = cloneInContext;
-                return cloneInContext;
-            }
-            return layoutInflater;
-        }
-        return getBaseContext().getSystemService(str);
-    }
-
-    @Override
-    public final Resources.Theme getTheme() {
-        Resources.Theme theme = this.b;
-        if (theme != null) {
-            return theme;
-        }
-        if (this.a == 0) {
-            this.a = 2131755303;
-        }
-        a();
-        return this.b;
-    }
-
-    @Override
-    public final void setTheme(int i) {
-        if (this.a != i) {
-            this.a = i;
-            a();
-        }
+    public w13(v13 v13Var, i23 i23Var) {
+        super(v13Var);
+        this._context = i23Var;
     }
 }

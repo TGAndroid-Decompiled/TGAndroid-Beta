@@ -1,32 +1,38 @@
 package defpackage;
-public final class rq5 {
-    public final vmc a;
-    public long b;
-    public boolean c;
-    public int d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public long k;
-    public long l;
-    public boolean m;
 
-    public rq5(vmc vmcVar) {
-        this.a = vmcVar;
+import java.util.LinkedHashMap;
+public final class rq5 implements yv3 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public rq5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void a(int i) {
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.b;
-            long j3 = this.k;
-            if (j2 != j3) {
-                boolean z = this.m;
-                this.a.a(j, z ? 1 : 0, (int) (j2 - j3), i, null);
-            }
+    @Override
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                ((sq5) this.b).c.removeCallbacks((dcc) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                jw7 jw7Var = (jw7) this.c;
+                synchronized (kw7.b) {
+                    LinkedHashMap linkedHashMap = kw7.c;
+                    kw7 kw7Var = (kw7) linkedHashMap.get(str);
+                    if (kw7Var != null) {
+                        kw7Var.a.remove(jw7Var);
+                        if (kw7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            kw7Var.stopWatching();
+                        }
+                    }
+                }
+                return;
         }
     }
 }

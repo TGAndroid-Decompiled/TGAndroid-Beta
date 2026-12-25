@@ -1,90 +1,93 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class t17 {
-    public s17 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public fi7 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public c27 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public n0d s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.Parcel;
+import java.lang.ref.WeakReference;
+public final class t17 extends Binder implements qw5 {
+    public final WeakReference a;
 
-    public abstract String a();
+    public t17() {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(null);
+    }
 
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
+    @Override
+    public final void g(int i) {
+        if (this.a.get() == null) {
+            return;
         }
-        n0d n0dVar = this.s;
-        if (n0dVar != null && (n0dVar.u || n0dVar.a > 0 || n0dVar.b > 0)) {
+        qac.n();
+    }
+
+    @Override
+    public final void i(int i) {
+        if (this.a.get() == null) {
+            return;
+        }
+        qac.n();
+    }
+
+    @Override
+    public final void j(sv8 sv8Var) {
+        if (this.a.get() == null) {
+            return;
+        }
+        qac.n();
+    }
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        sv8 sv8Var;
+        if (i != 3) {
+            if (i != 9) {
+                if (i != 1598968902) {
+                    WeakReference weakReference = this.a;
+                    switch (i) {
+                        case 11:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            parcel.readInt();
+                            if (weakReference.get() != null) {
+                                qac.n();
+                                return false;
+                            }
+                            break;
+                        case 12:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            i(parcel.readInt());
+                            return true;
+                        case 13:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            if (weakReference.get() != null) {
+                                qac.n();
+                                return false;
+                            }
+                            break;
+                        default:
+                            return super.onTransact(i, parcel, parcel2, i2);
+                    }
+                    return true;
+                }
+                parcel2.getClass();
+                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+                return true;
+            }
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+            g(parcel.readInt());
             return true;
         }
-        s17 s17Var = this.A;
-        if ((s17Var == null || s17Var.b()) && this.o == null && this.j == null && (((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null)) {
-            return false;
+        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        if (parcel.readInt() != 0) {
+            sv8Var = sv8.CREATOR.createFromParcel(parcel);
+        } else {
+            sv8Var = null;
         }
+        j(sv8Var);
         return true;
     }
 
-    public final boolean c() {
-        Boolean bool = this.z;
-        if (bool == null) {
-            return yxa.d1;
-        }
-        return bool.booleanValue();
-    }
-
-    public boolean d() {
-        if ((this instanceof a27) && ((a27) this).d()) {
-            return true;
-        }
-        return false;
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

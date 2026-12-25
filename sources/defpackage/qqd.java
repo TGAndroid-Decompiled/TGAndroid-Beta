@@ -1,50 +1,38 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public abstract class qqd {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 != 128) {
-                                                if (i3 == 512) {
-                                                    statusBars = WindowInsets.Type.systemOverlays();
-                                                }
-                                            } else {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
-                }
-                i2 |= statusBars;
-            }
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
+public final class qqd extends dsd {
+    public final IBinder h;
+    public final nqa n;
+
+    public qqd(nqa nqaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = nqaVar;
+    }
+
+    @Override
+    public final void b() {
+        sqd sqdVar = (sqd) this.n.b;
+        sqdVar.n = (IInterface) sqdVar.i.a(this.h);
+        bsd bsdVar = sqdVar.b;
+        int i = 0;
+        bsdVar.b("linkToDeath", new Object[0]);
+        try {
+            sqdVar.n.asBinder().linkToDeath(sqdVar.k, 0);
+        } catch (RemoteException e) {
+            bsdVar.a(e, "linkToDeath failed", new Object[0]);
         }
-        return i2;
+        sqdVar.g = false;
+        ArrayList arrayList = sqdVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        sqdVar.d.clear();
     }
 }

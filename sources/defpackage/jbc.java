@@ -1,92 +1,182 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class jbc extends eg2 {
-    public final GestureDetector Ke;
-    public final gn Le;
-    public final gn Me;
-    public final int Ne;
-    public final mbc Oe;
+import j$.util.Objects;
+import java.util.HashMap;
+public final class jbc extends lbc {
+    public final zp9 e;
+    public final zp9 f;
+    public final int[] g;
+    public final int[] h;
+    public final b16 i;
 
-    public jbc(mbc mbcVar, Context context, int i, h8c h8cVar, Context context2, int i2) {
-        super(context, i, false, null, h8cVar);
-        this.Oe = mbcVar;
-        this.Ne = i2;
-        this.Ke = new GestureDetector(context2, new js3(this, (byte) 3));
-        m93 m93Var = m93.g;
-        this.Le = new gn(this, 180L, m93Var, 0);
-        this.Me = new gn(this, 180L, m93Var, 0);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public jbc(zp9 zp9Var, zp9 zp9Var2, int[] iArr) {
+        boolean z;
         int i;
-        int u0;
-        int u02;
-        fq7 fq7Var;
-        fi7 messageObject = getMessageObject();
-        gn gnVar = this.Me;
-        gn gnVar2 = this.Le;
-        le0 le0Var = this.J7;
-        if (messageObject != null && getMessageObject().e1 >= 0) {
-            int i2 = getMessageObject().e1;
-            if (i2 >= 14) {
-                gq7 gq7Var = pq7.v1(hwc.w0).K3;
-                if (gq7Var != null) {
-                    fq7Var = gq7Var.d(i2);
-                } else {
-                    fq7Var = null;
-                }
-                if (fq7Var != null) {
-                    int f = fq7Var.f();
-                    u0 = l8c.u0(l8c.j8[le0.e(f)], this.pc);
-                    u02 = l8c.u0(l8c.k8[le0.e(f)], this.pc);
-                } else {
-                    long j = i2;
-                    u0 = l8c.u0(l8c.j8[le0.d(j)], this.pc);
-                    u02 = l8c.u0(l8c.k8[le0.d(j)], this.pc);
-                }
-            } else {
-                long j2 = i2;
-                u0 = l8c.u0(l8c.j8[le0.d(j2)], this.pc);
-                u02 = l8c.u0(l8c.k8[le0.d(j2)], this.pc);
-            }
-            le0Var.h(gnVar2.a(u0, false), gnVar.a(u02, false));
+        int i2;
+        zp9 zp9Var3 = zp9Var;
+        int i3 = zp9Var3.d;
+        int i4 = zp9Var3.d;
+        int i5 = 1;
+        if (i3 == iArr.length) {
+            z = true;
         } else {
-            gnVar2.a(le0Var.b(), false);
-            boolean z = le0Var.g;
-            int i3 = le0Var.e;
-            if (z) {
-                j8c i4 = l8c.I.i(false);
-                k8c k8cVar = l8c.I;
-                if (i4 != null) {
-                    i = i4.c;
-                } else {
-                    i = 0;
-                }
-                i3 = l8c.y(k8cVar, i, i3);
+            z = false;
+        }
+        tjf.f(z);
+        this.g = iArr;
+        this.h = new int[iArr.length];
+        for (int i6 = 0; i6 < iArr.length; i6++) {
+            this.h[iArr[i6]] = i6;
+        }
+        v06 p = x06.p();
+        int i7 = 0;
+        while (i7 < i4) {
+            kbc kbcVar = (kbc) zp9Var3.get(i7);
+            if (i4 > i5 && Objects.equals(kbcVar.a, kbc.p)) {
+                kbc kbcVar2 = new kbc();
+                i = i7;
+                i2 = i4;
+                kbcVar2.b(new Object(), kbcVar.b, kbcVar.c, kbcVar.d, kbcVar.e, kbcVar.f, kbcVar.g, kbcVar.h, kbcVar.i, kbcVar.k, kbcVar.l, kbcVar.m, kbcVar.n, kbcVar.o);
+                kbcVar2.j = kbcVar.j;
+                kbcVar = kbcVar2;
+            } else {
+                i = i7;
+                i2 = i4;
             }
-            gnVar.a(i3, false);
+            p.c(kbcVar);
+            i7 = i + 1;
+            zp9Var3 = zp9Var;
+            i4 = i2;
+            i5 = 1;
         }
-        if (getAvatarImage() != null && getAvatarImage().R0 != 0.0f) {
-            getAvatarImage().h0(getAvatarImage().O0, (getMeasuredHeight() - getAvatarImage().R0) - cn.M(4.0f), getAvatarImage().Q0, getAvatarImage().R0);
-            getAvatarImage().p0((int) (getAvatarImage().R0 / 2.0f));
-            getAvatarImage().g(canvas);
-        } else if (this.Ne == 2) {
-            invalidate();
+        this.e = p.g();
+        v06 p2 = x06.p();
+        HashMap hashMap = new HashMap(cgf.a(zp9Var2.d));
+        for (int i8 = 0; i8 < zp9Var2.d; i8++) {
+            ibc ibcVar = (ibc) zp9Var2.get(i8);
+            if (ibcVar.b == null) {
+                ibc ibcVar2 = new ibc();
+                Object obj = ibcVar.a;
+                Object obj2 = new Object();
+                int i9 = ibcVar.c;
+                long j = ibcVar.d;
+                long j2 = ibcVar.e;
+                ha haVar = ha.c;
+                ibcVar2.h(obj, obj2, i9, j, j2, ibcVar.f);
+                ibcVar = ibcVar2;
+            }
+            p2.c(ibcVar);
+            Object obj3 = ibcVar.b;
+            obj3.getClass();
+            if (!hashMap.containsKey(obj3)) {
+                hashMap.put(obj3, Integer.valueOf(i8));
+            }
         }
-        super.dispatchDraw(canvas);
+        this.f = p2.g();
+        this.i = b16.b(hashMap);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.Oe.a()) {
-            return super.onTouchEvent(motionEvent);
+    public final int a(boolean z) {
+        if (p()) {
+            return -1;
         }
-        this.Ke.onTouchEvent(motionEvent);
-        return true;
+        if (!z) {
+            return 0;
+        }
+        return this.g[0];
+    }
+
+    @Override
+    public final int b(Object obj) {
+        Integer num = (Integer) this.i.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    @Override
+    public final int c(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        zp9 zp9Var = this.e;
+        if (z) {
+            return this.g[zp9Var.d - 1];
+        }
+        return zp9Var.d - 1;
+    }
+
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == c(z)) {
+            if (i2 == 2) {
+                return a(z);
+            }
+            return -1;
+        } else if (z) {
+            return this.g[this.h[i] + 1];
+        } else {
+            return i + 1;
+        }
+    }
+
+    @Override
+    public final ibc f(int i, ibc ibcVar, boolean z) {
+        ibc ibcVar2 = (ibc) this.f.get(i);
+        Object obj = ibcVar2.a;
+        Object obj2 = ibcVar2.b;
+        int i2 = ibcVar2.c;
+        long j = ibcVar2.d;
+        long j2 = ibcVar2.e;
+        ha haVar = ha.c;
+        ibcVar.h(obj, obj2, i2, j, j2, ibcVar2.f);
+        return ibcVar;
+    }
+
+    @Override
+    public final int h() {
+        return this.f.d;
+    }
+
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == a(z)) {
+            if (i2 == 2) {
+                return c(z);
+            }
+            return -1;
+        } else if (z) {
+            return this.g[this.h[i] - 1];
+        } else {
+            return i - 1;
+        }
+    }
+
+    @Override
+    public final Object l(int i) {
+        Object obj = ((ibc) this.f.get(i)).b;
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final kbc m(int i, kbc kbcVar, long j) {
+        kbc kbcVar2 = (kbc) this.e.get(i);
+        kbcVar.b(kbcVar2.a, kbcVar2.b, kbcVar2.c, kbcVar2.d, kbcVar2.e, kbcVar2.f, kbcVar2.g, kbcVar2.h, kbcVar2.i, kbcVar2.k, kbcVar2.l, kbcVar2.m, kbcVar2.n, kbcVar2.o);
+        kbcVar.j = kbcVar2.j;
+        return kbcVar;
+    }
+
+    @Override
+    public final int o() {
+        return this.e.d;
     }
 }

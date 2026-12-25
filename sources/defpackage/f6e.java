@@ -1,54 +1,18 @@
 package defpackage;
+public abstract class f6e {
+    public static final ng4 a;
+    public static final ng4 b;
+    public static final ng4[] c;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-public abstract class f6e extends BasePendingResult {
-    public jxd o;
-    public final boolean p;
-    public final lr9 q;
-
-    public f6e(lr9 lr9Var, boolean z) {
-        super(null);
-        this.q = lr9Var;
-        this.p = z;
-    }
-
-    @Override
-    public final vv9 d(Status status) {
-        return new o5e(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final z1e o() {
-        jxd jxdVar = this.o;
-        if (jxdVar == null) {
-            jxd jxdVar2 = new jxd(this, (byte) 2);
-            this.o = jxdVar2;
-            return jxdVar2;
-        }
-        return jxdVar;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = this.q.i.iterator();
-                while (it2.hasNext()) {
-                    ((kr9) it2.next()).f();
-                }
-            } else {
-                throw yz6.j(it);
-            }
-        }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (h1e unused) {
-            a(new o5e(new Status(2100, null, null, null), (byte) 1));
-        }
+    static {
+        ng4 ng4Var = new ng4("GET_CREDENTIAL", 1L);
+        a = ng4Var;
+        ng4 ng4Var2 = new ng4("CREDENTIAL_REGISTRY", 1L);
+        ng4 ng4Var3 = new ng4("CLEAR_REGISTRY", 2L);
+        ng4 ng4Var4 = new ng4("CLEAR_CREATION_OPTIONS", 1L);
+        ng4 ng4Var5 = new ng4("CLEAR_CREDENTIAL_STATE", 1L);
+        ng4 ng4Var6 = new ng4("CREATE_CREDENTIAL", 3L);
+        b = ng4Var6;
+        c = new ng4[]{ng4Var, ng4Var2, ng4Var3, ng4Var4, ng4Var5, ng4Var6, new ng4("REGISTER_CREATION_OPTIONS", 1L), new ng4("REGISTER_EXPORT", 1L), new ng4("IMPORT_CREDENTIALS", 1L), new ng4("SIGNAL_CREDENTIAL_STATE", 1L), new ng4("CLEAR_EXPORT", 1L), new ng4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new ng4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new ng4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

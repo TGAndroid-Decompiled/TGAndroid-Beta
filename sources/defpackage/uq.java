@@ -12,15 +12,15 @@ public abstract class uq {
         }
     }
 
-    public static zo6 b(Configuration configuration) {
-        return zo6.b(configuration.getLocales().toLanguageTags());
+    public static wo6 b(Configuration configuration) {
+        return wo6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(zo6 zo6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(zo6Var.a.a()));
+    public static void c(wo6 wo6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(wo6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, zo6 zo6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(zo6Var.a.a()));
+    public static void d(Configuration configuration, wo6 wo6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(wo6Var.a.a()));
     }
 }

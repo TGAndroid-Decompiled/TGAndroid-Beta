@@ -1,268 +1,211 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class b16 extends w06 implements List, RandomAccess, j$.util.List {
-    public static final bw4 b = new bw4(zq9.e, 0);
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public abstract class b16 implements Map, Serializable, j$.util.Map {
+    public transient j16 a;
+    public transient j16 b;
+    public transient s06 c;
 
-    public static zq9 o(int i, Object[] objArr) {
-        if (i == 0) {
-            return zq9.e;
-        }
-        return new zq9(i, objArr);
-    }
-
-    public static z06 p() {
-        return new u06(4);
-    }
-
-    public static b16 q(Collection collection) {
-        if (collection instanceof w06) {
-            b16 c = ((w06) collection).c();
-            if (c.m()) {
-                Object[] array = c.toArray(w06.a);
-                return o(array.length, array);
+    public static b16 b(Map map) {
+        int i;
+        if ((map instanceof b16) && !(map instanceof SortedMap)) {
+            b16 b16Var = (b16) map;
+            if (!b16Var.g()) {
+                return b16Var;
             }
-            return c;
         }
-        Object[] array2 = collection.toArray();
-        ljf.a(array2.length, array2);
-        return o(array2.length, array2);
-    }
-
-    public static zq9 r(Object[] objArr) {
-        if (objArr.length == 0) {
-            return zq9.e;
-        }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        ljf.a(objArr2.length, objArr2);
-        return o(objArr2.length, objArr2);
-    }
-
-    public static zq9 t(Long l, Long l2, Long l3, Long l4, Long l5) {
-        Object[] objArr = {l, l2, l3, l4, l5};
-        ljf.a(5, objArr);
-        return o(5, objArr);
-    }
-
-    public static zq9 u(Object obj) {
-        Object[] objArr = {obj};
-        ljf.a(1, objArr);
-        return o(1, objArr);
-    }
-
-    public static zq9 v(Object obj, Object obj2) {
-        Object[] objArr = {obj, obj2};
-        ljf.a(2, objArr);
-        return o(2, objArr);
-    }
-
-    public static zq9 w(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, Object obj8, Object obj9, Object obj10, Object obj11, Object obj12, Object... objArr) {
-        boolean z;
-        if (objArr.length <= 2147483635) {
-            z = true;
+        Set entrySet = map.entrySet();
+        if (entrySet != null) {
+            i = entrySet.size();
         } else {
-            z = false;
+            i = 4;
         }
-        alf.e("the total number of elements must fit in an int", z);
-        int length = objArr.length + 12;
-        Object[] objArr2 = new Object[length];
-        objArr2[0] = obj;
-        objArr2[1] = obj2;
-        objArr2[2] = obj3;
-        objArr2[3] = obj4;
-        objArr2[4] = obj5;
-        objArr2[5] = obj6;
-        objArr2[6] = obj7;
-        objArr2[7] = obj8;
-        objArr2[8] = obj9;
-        objArr2[9] = obj10;
-        objArr2[10] = obj11;
-        objArr2[11] = obj12;
-        System.arraycopy(objArr, 0, objArr2, 12, objArr.length);
-        ljf.a(length, objArr2);
-        return o(length, objArr2);
+        lr lrVar = new lr(i);
+        lrVar.y(entrySet);
+        return lrVar.e(true);
     }
 
-    public static zq9 x(Comparator comparator, Iterable iterable) {
-        Collection collection;
-        comparator.getClass();
-        if (iterable instanceof Collection) {
-            collection = (Collection) iterable;
-        } else {
-            Iterator it = iterable.iterator();
-            ArrayList arrayList = new ArrayList();
-            it.getClass();
-            while (it.hasNext()) {
-                arrayList.add(it.next());
-            }
-            collection = arrayList;
-        }
-        Object[] array = collection.toArray();
-        ljf.a(array.length, array);
-        Arrays.sort(array, comparator);
-        return o(array.length, array);
-    }
+    public abstract j16 c();
 
     @Override
-    public final void add(int i, Object obj) {
+    public final void clear() {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (get(obj) != null) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (pjf.a(get(i), list.get(i))) {
-                            }
-                        }
-                    } else {
-                        Iterator it = list.iterator();
-                        for (Object obj2 : this) {
-                            if (it.hasNext()) {
-                                if (!pjf.a(obj2, it.next())) {
-                                }
-                            }
-                        }
-                        return !it.hasNext();
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
+    public final boolean containsValue(Object obj) {
+        return values().contains(obj);
+    }
+
+    public abstract j16 d();
+
+    public s06 e() {
+        throw new AssertionError("should never be called");
     }
 
     @Override
-    public int g(int i, Object[] objArr) {
-        int size = size();
-        for (int i2 = 0; i2 < size; i2++) {
-            objArr[i + i2] = get(i2);
+    public final boolean equals(Object obj) {
+        return cgf.b(this, obj);
+    }
+
+    @Override
+    public final j16 entrySet() {
+        j16 j16Var = this.a;
+        if (j16Var == null) {
+            j16 c = c();
+            this.a = c;
+            return c;
         }
-        return i + size;
+        return j16Var;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    public boolean g() {
+        return false;
+    }
+
+    @Override
+    public abstract Object get(Object obj);
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        if (obj3 != null) {
+            return obj3;
+        }
+        return obj2;
+    }
+
+    @Override
+    public final j16 keySet() {
+        j16 j16Var = this.b;
+        if (j16Var == null) {
+            j16 d = d();
+            this.b = d;
+            return d;
+        }
+        return j16Var;
     }
 
     @Override
     public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = ~(~(get(i2).hashCode() + (i * 31)));
-        }
-        return i;
+        return amf.c(entrySet());
     }
 
     @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public s06 values() {
+        s06 s06Var = this.c;
+        if (s06Var == null) {
+            s06 e = e();
+            this.c = e;
+            return e;
         }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+        return s06Var;
     }
 
     @Override
-    public Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+    public final boolean isEmpty() {
+        if (size() == 0) {
+            return true;
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public ListIterator listIterator() {
-        return listIterator(0);
+        return false;
     }
 
     @Override
-    public final fvc n() {
-        return listIterator(0);
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
     }
 
     @Override
-    public final Object remove(int i) {
+    public final Object put(Object obj, Object obj2) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final bw4 listIterator(int i) {
-        alf.m(i, size());
-        if (isEmpty()) {
-            return b;
-        }
-        return new bw4(this, i);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
+    public final void putAll(java.util.Map map) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
     }
 
     @Override
-    public b16 subList(int i, int i2) {
-        alf.n(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return zq9.e;
-        }
-        return new a16(this, i, i3);
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final b16 c() {
-        return this;
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    public final String toString() {
+        int size = size();
+        fle.b(size, "size");
+        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+        sb.append('{');
+        boolean z = true;
+        for (Map.Entry entry : entrySet()) {
+            if (!z) {
+                sb.append(", ");
+            }
+            sb.append(entry.getKey());
+            sb.append('=');
+            sb.append(entry.getValue());
+            z = false;
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        return Map.CC.$default$remove(this, obj, obj2);
     }
 }

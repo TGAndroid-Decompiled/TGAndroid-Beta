@@ -1,46 +1,60 @@
 package defpackage;
-public final class ezd extends mzd {
-    public final transient int r;
-    public final transient int s;
-    public final mzd w;
 
-    public ezd(mzd mzdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = mzdVar;
-        this.r = i;
-        this.s = i2;
+import java.util.Map;
+public final class ezd implements k68 {
+    public static final ezd b = new ezd((byte) 0);
+    public static final ezd c = new ezd((byte) 1);
+    public static final ezd d = new ezd((byte) 2);
+    public static final ezd e = new ezd((byte) 3);
+    public static final ezd f = new ezd((byte) 4);
+    public static final ezd g = new ezd((byte) 5);
+    public static final ezd h = new ezd((byte) 6);
+    public static final ezd i = new ezd((byte) 7);
+    public final byte a;
+
+    public ezd(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final Object get(int i) {
-        dzf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final mzd subList(int i, int i2) {
-        dzf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Map.Entry entry = (Map.Entry) obj;
+                l68 l68Var = (l68) obj2;
+                l68Var.a(kzd.f, entry.getKey());
+                l68Var.a(kzd.g, entry.getValue());
+                return;
+            case 1:
+                l68 l68Var2 = (l68) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 2:
+                Map.Entry entry2 = (Map.Entry) obj;
+                l68 l68Var3 = (l68) obj2;
+                l68Var3.a(a0e.f, entry2.getKey());
+                l68Var3.a(a0e.g, entry2.getValue());
+                return;
+            case 3:
+                l68 l68Var4 = (l68) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 4:
+                Map.Entry entry3 = (Map.Entry) obj;
+                l68 l68Var5 = (l68) obj2;
+                l68Var5.a(y9e.f, entry3.getKey());
+                l68Var5.a(y9e.g, entry3.getValue());
+                return;
+            case 5:
+                l68 l68Var6 = (l68) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 6:
+                Map.Entry entry4 = (Map.Entry) obj;
+                l68 l68Var7 = (l68) obj2;
+                l68Var7.a(cce.f, entry4.getKey());
+                l68Var7.a(cce.g, entry4.getValue());
+                return;
+            default:
+                l68 l68Var8 = (l68) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+        }
     }
 }

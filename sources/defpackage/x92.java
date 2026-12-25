@@ -1,26 +1,38 @@
 package defpackage;
-public final class x92 implements kyc {
-    public final byte a;
-    public final va2 b;
-    public final int c;
 
-    public x92(va2 va2Var, int i, byte b) {
+import org.telegram.tgnet.TLRPC;
+public final class x92 implements d82, we, os7 {
+    public final byte a;
+    public final cxc b;
+
+    public x92(cxc cxcVar, byte b) {
         this.a = b;
-        this.b = va2Var;
-        this.c = i;
+        this.b = cxcVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void a(String str) {
+        this.b.a(str);
+    }
+
+    @Override
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new hx8(messageMedia));
+    }
+
+    @Override
+    public final void y(ef efVar, int i) {
         byte b = this.a;
-        int i = this.c;
-        va2 va2Var = this.b;
+        cxc cxcVar = this.b;
         switch (b) {
-            case 0:
-                va2Var.w0(i, (ay8) obj);
+            case 1:
+                if (cxcVar != null) {
+                    cxcVar.a(Boolean.FALSE);
+                    return;
+                }
                 return;
             default:
-                va2Var.w0(i, new fy8((String) obj));
+                cxcVar.a(efVar.h(i, true, true));
                 return;
         }
     }

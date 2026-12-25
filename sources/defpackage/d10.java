@@ -4,161 +4,161 @@ import android.view.View;
 import org.telegram.ui.ActionBar.e;
 public final class d10 implements Runnable {
     public final byte a;
-    public final yx1 b;
+    public final wx1 b;
 
-    public d10(yx1 yx1Var, byte b) {
+    public d10(wx1 wx1Var, byte b) {
         this.a = b;
-        this.b = yx1Var;
+        this.b = wx1Var;
     }
 
     @Override
     public final void run() {
-        eg2 eg2Var;
-        fi7 messageObject;
-        vj9[] vj9VarArr;
+        dg2 dg2Var;
+        qh7 messageObject;
+        vi9[] vi9VarArr;
         byte b = this.a;
-        yx1 yx1Var = this.b;
+        wx1 wx1Var = this.b;
         switch (b) {
             case 0:
-                yx1Var.Pc();
+                wx1Var.Qc();
                 return;
             case 1:
-                yx1Var.Ia("");
+                wx1Var.Ja("");
                 return;
             case 2:
-                cn.F2(yx1Var.d1);
+                cn.F2(wx1Var.d1);
                 return;
             case 3:
-                yx1Var.Kc = true;
-                yx1Var.td(true);
+                wx1Var.Kc = true;
+                wx1Var.ud(true);
                 return;
             case 4:
-                dv1 dv1Var = yx1Var.ec;
-                if (dv1Var != null) {
-                    dv1Var.requestLayout();
+                bv1 bv1Var = wx1Var.ec;
+                if (bv1Var != null) {
+                    bv1Var.requestLayout();
                     return;
                 }
                 return;
             case 5:
-                yx1Var.hc(false, true);
+                wx1Var.ic(false, true);
                 return;
             case 6:
-                yx1Var.L9();
+                wx1Var.M9();
                 return;
             case 7:
-                yx1Var.j8 = Integer.MAX_VALUE;
-                yx1Var.l8 = false;
-                yx1Var.m8 = 0L;
-                yx1Var.n8 = null;
-                yx1Var.o8 = null;
-                yx1Var.p8 = null;
-                yx1Var.q8 = -1;
-                yx1Var.k8 = false;
-                yx1Var.Ud(false);
-                yx1Var.s8 = null;
+                wx1Var.j8 = Integer.MAX_VALUE;
+                wx1Var.l8 = false;
+                wx1Var.m8 = 0L;
+                wx1Var.n8 = null;
+                wx1Var.o8 = null;
+                wx1Var.p8 = null;
+                wx1Var.q8 = -1;
+                wx1Var.k8 = false;
+                wx1Var.Vd(false);
+                wx1Var.s8 = null;
                 return;
             case 8:
-                yx1Var.Ma(null, yx1Var.O8);
-                yx1Var.O8 = null;
+                wx1Var.Na(null, wx1Var.O8);
+                wx1Var.O8 = null;
                 return;
             case 9:
-                yx1Var.getNotificationCenter().j(yx1Var.na);
+                wx1Var.getNotificationCenter().j(wx1Var.na);
                 return;
             case 10:
-                yx1Var.k9();
+                wx1Var.l9();
                 return;
             case 11:
-                xo1 xo1Var = new xo1(yx1Var, (byte) 10);
-                if (ood.z()) {
-                    xo1Var.run();
+                vo1 vo1Var = new vo1(wx1Var, (byte) 10);
+                if (gnd.z()) {
+                    vo1Var.run();
                     return;
                 }
-                l3b l3bVar = new l3b(xo1Var, (byte) 20);
-                ood.h.add(l3bVar);
-                cn.h3(l3bVar, 150L);
+                l2b l2bVar = new l2b(vo1Var, (byte) 20);
+                gnd.h.add(l2bVar);
+                cn.h3(l2bVar, 150L);
                 return;
             case 12:
-                yx1Var.c5();
+                wx1Var.c5();
                 return;
             case 13:
-                yx1Var.Tc(true);
+                wx1Var.Uc(true);
                 return;
             case 14:
-                cn.e0(yx1Var.E0, new ap0((byte) 4));
-                gw1 gw1Var = yx1Var.H0;
-                if (gw1Var != null) {
-                    gw1Var.J(true);
+                cn.e0(wx1Var.E0, new zo0((byte) 4));
+                ew1 ew1Var = wx1Var.H0;
+                if (ew1Var != null) {
+                    ew1Var.J(true);
                     return;
                 }
                 return;
             case 15:
-                cn.e0(yx1Var.E0, new ap0((byte) 5));
-                gw1 gw1Var2 = yx1Var.H0;
-                if (gw1Var2 != null) {
-                    gw1Var2.J(false);
+                cn.e0(wx1Var.E0, new zo0((byte) 5));
+                ew1 ew1Var2 = wx1Var.H0;
+                if (ew1Var2 != null) {
+                    ew1Var2.J(false);
                     return;
                 }
                 return;
             case 16:
-                yx1Var.qd();
+                wx1Var.rd();
                 return;
             case 17:
-                yx1Var.r5();
+                wx1Var.r5();
                 return;
             case 18:
-                yx1Var.e0.u1();
+                wx1Var.e0.u1();
                 return;
             case 19:
-                yx1Var.o9();
+                wx1Var.p9();
                 return;
             case 20:
-                yx1 yx1Var2 = this.b;
-                int i = yx1Var2.zc;
+                wx1 wx1Var2 = this.b;
+                int i = wx1Var2.zc;
                 if (i != 0) {
-                    yx1Var2.l(i, yx1Var2.Ac, yx1Var2.Bc, yx1Var2.Cc ? 1 : 0, yx1Var2.Dc, yx1Var2.Ec);
-                    yx1Var2.zc = 0;
+                    wx1Var2.l(i, wx1Var2.Ac, wx1Var2.Bc, wx1Var2.Cc ? 1 : 0, wx1Var2.Dc, wx1Var2.Ec);
+                    wx1Var2.zc = 0;
                     return;
                 }
                 return;
             case 21:
-                if (!yx1Var.E3 && yx1Var.E0 != null && yx1Var.getParentActivity() != null && yx1Var.fragmentView != null) {
-                    had hadVar = yx1Var.O2;
-                    if (hadVar != null) {
-                        if (hadVar.c0) {
+                if (!wx1Var.E3 && wx1Var.E0 != null && wx1Var.getParentActivity() != null && wx1Var.fragmentView != null) {
+                    v8d v8dVar = wx1Var.O2;
+                    if (v8dVar != null) {
+                        if (v8dVar.c0) {
                             return;
                         }
                     } else {
-                        lw1 lw1Var = yx1Var.q1;
-                        int indexOfChild = lw1Var.indexOfChild(yx1Var.Y);
+                        jw1 jw1Var = wx1Var.q1;
+                        int indexOfChild = jw1Var.indexOfChild(wx1Var.Y);
                         if (indexOfChild != -1) {
-                            had hadVar2 = new had(yx1Var.getParentActivity());
-                            yx1Var.O2 = hadVar2;
-                            hadVar2.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
-                            yx1Var.O2.l(yx1Var.P, null);
-                            lw1Var.addView(yx1Var.O2, indexOfChild + 1, mgf.e(-1, 150, 55));
+                            v8d v8dVar2 = new v8d(wx1Var.getParentActivity());
+                            wx1Var.O2 = v8dVar2;
+                            v8dVar2.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
+                            wx1Var.O2.l(wx1Var.P, null);
+                            jw1Var.addView(wx1Var.O2, indexOfChild + 1, eff.e(-1, 150, 55));
                         } else {
                             return;
                         }
                     }
-                    int childCount = yx1Var.E0.getChildCount();
+                    int childCount = wx1Var.E0.getChildCount();
                     for (int i2 = 0; i2 < childCount; i2++) {
-                        View childAt = yx1Var.E0.getChildAt(i2);
-                        if ((childAt instanceof eg2) && (messageObject = (eg2Var = (eg2) childAt).getMessageObject()) != null && messageObject.a4() && messageObject.B4()) {
-                            had hadVar3 = yx1Var.O2;
-                            int[] iArr = (int[]) hadVar3.q1;
-                            if (hadVar3.getParent() instanceof View) {
-                                eg2Var.getLocationInWindow(iArr);
+                        View childAt = wx1Var.E0.getChildAt(i2);
+                        if ((childAt instanceof dg2) && (messageObject = (dg2Var = (dg2) childAt).getMessageObject()) != null && messageObject.a4() && messageObject.B4()) {
+                            v8d v8dVar3 = wx1Var.O2;
+                            int[] iArr = (int[]) v8dVar3.q1;
+                            if (v8dVar3.getParent() instanceof View) {
+                                dg2Var.getLocationInWindow(iArr);
                                 int i3 = iArr[0];
                                 int i4 = iArr[1];
-                                ((View) hadVar3.getParent()).getLocationInWindow(iArr);
+                                ((View) v8dVar3.getParent()).getLocationInWindow(iArr);
                                 float f = i4 - iArr[1];
                                 if (f > cn.M(80.0f)) {
-                                    for (vj9 vj9Var : (vj9[]) hadVar3.p1) {
-                                        vj9Var.J(0, false, false);
-                                        vj9Var.start();
+                                    for (vi9 vi9Var : (vi9[]) v8dVar3.p1) {
+                                        vi9Var.J(0, false, false);
+                                        vi9Var.start();
                                     }
-                                    hadVar3.z(cn.M(5.0f) + eg2Var.getChecksX() + (i3 - iArr[0]), f + eg2Var.getChecksY() + cn.M(6.0f), true);
-                                    yx1Var.getMessagesController().A4(0L, "NEWCOMER_TICKS");
+                                    v8dVar3.z(cn.M(5.0f) + dg2Var.getChecksX() + (i3 - iArr[0]), f + dg2Var.getChecksY() + cn.M(6.0f), true);
+                                    wx1Var.getMessagesController().B4(0L, "NEWCOMER_TICKS");
                                     return;
                                 }
                             } else {
@@ -170,45 +170,45 @@ public final class d10 implements Runnable {
                 }
                 return;
             case 22:
-                yx1Var.showDialog(new z19((e) yx1Var, 2, false));
+                wx1Var.showDialog(new a19((e) wx1Var, 2, false));
                 return;
             case 23:
-                yx1Var.l9();
+                wx1Var.m9();
                 return;
             case 24:
-                lu1 lu1Var = yx1Var.e0;
-                if (lu1Var != null && yx1Var.vc != 5) {
-                    lu1Var.u1();
+                ju1 ju1Var = wx1Var.e0;
+                if (ju1Var != null && wx1Var.vc != 5) {
+                    ju1Var.u1();
                     return;
                 }
                 return;
             case 25:
-                th2 th2Var = ((th2[]) yx1Var.g0.b)[0];
-                p5b p5bVar = th2Var.d;
-                p5b p5bVar2 = th2Var.e;
-                yx1Var.Y1 = !yx1Var.Y1;
-                p5bVar.setPivotX(0.0f);
-                p5bVar2.setPivotX(0.0f);
-                if (yx1Var.Y1) {
-                    p5bVar.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                    p5bVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                rh2 rh2Var = ((rh2[]) wx1Var.g0.b)[0];
+                q4b q4bVar = rh2Var.d;
+                q4b q4bVar2 = rh2Var.e;
+                wx1Var.Y1 = !wx1Var.Y1;
+                q4bVar.setPivotX(0.0f);
+                q4bVar2.setPivotX(0.0f);
+                if (wx1Var.Y1) {
+                    q4bVar.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                    q4bVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
                 } else {
-                    p5bVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                    p5bVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                    q4bVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                    q4bVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
                 }
-                cn.h3(yx1Var.Z1, 6000L);
+                cn.h3(wx1Var.Z1, 6000L);
                 return;
             case 26:
-                d61.b0(yx1Var).I(2131623982, xo6.M0(2131753245, null), xo6.M0(2131753246, null)).j();
+                b61.b0(wx1Var).I(2131623982, uo6.M0(2131753245, null), uo6.M0(2131753246, null)).j();
                 return;
             case 27:
-                yx1Var.s5(false);
+                wx1Var.s5(false);
                 return;
             case 28:
-                yx1Var.O9();
+                wx1Var.P9();
                 return;
             default:
-                yx1Var.X9();
+                wx1Var.Y9();
                 return;
         }
     }

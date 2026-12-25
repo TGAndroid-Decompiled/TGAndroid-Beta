@@ -1,5 +1,9 @@
 package defpackage;
 public abstract class a2e {
-    private static boolean zzey = false;
-    protected int zzex;
+    public static final f6g a = new f6g((byte) 18);
+
+    public static final void a(o96 o96Var, fqa fqaVar) {
+        fqaVar.getClass();
+        n46.a(fqaVar.e(), vwb.b);
+    }
 }

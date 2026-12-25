@@ -1,46 +1,54 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class ii2 extends bm9 {
-    public float q1;
-    public long r1;
+import org.telegram.ui.ActionBar.e;
+public final class ii2 implements Runnable {
+    public final byte a;
+    public final aj2 b;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.r1);
-        this.r1 = System.currentTimeMillis();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.q1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.q1;
-            if (f != 0.0f) {
-                this.q1 = ds1.v((float) min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.q1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.q1;
-            if (f2 != 1.0f) {
-                this.q1 = yz6.A((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public ii2(aj2 aj2Var, byte b) {
+        this.a = b;
+        this.b = aj2Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8 && this.q1 != 0.0f) {
-            this.q1 = 0.0f;
+    public final void run() {
+        byte b = this.a;
+        aj2 aj2Var = this.b;
+        switch (b) {
+            case 0:
+                aj2Var.p1.f();
+                return;
+            case 1:
+                aj2Var.A0(true);
+                return;
+            case 2:
+                wx1 wx1Var = aj2Var.t1;
+                e l0 = mkb.l0(wx1Var.getMessagesController().O0(Long.valueOf(-wx1Var.a())), true);
+                ?? obj = new Object();
+                obj.a = true;
+                l0.setResourceProvider(wx1Var.getResourceProvider());
+                obj.c = new wd((byte) 23);
+                obj.d = new ii2(aj2Var, (byte) 3);
+                obj.b = new ii2(aj2Var, (byte) 4);
+                obj.e = true;
+                aj2Var.P1 = l0;
+                wx1Var.showAsSheet(l0, obj);
+                return;
+            case 3:
+                aj2Var.E0();
+                return;
+            case 4:
+                aj2Var.P1 = null;
+                return;
+            case 5:
+                aj2Var.E0();
+                return;
+            case 6:
+                aj2Var.P1 = null;
+                return;
+            default:
+                aj2Var.M1.c(aj2Var.y1);
+                return;
         }
     }
 }

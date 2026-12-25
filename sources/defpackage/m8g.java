@@ -1,30 +1,51 @@
 package defpackage;
-public final class m8g implements p8g {
-    public final p8g[] a;
 
-    public m8g(p8g... p8gVarArr) {
-        this.a = p8gVarArr;
-    }
+import java.util.Set;
+public abstract class m8g extends i0e implements Set {
+    public transient m6g f;
 
     @Override
-    public final e9g zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            p8g p8gVar = this.a[i];
-            if (p8gVar.zzc(cls)) {
-                return p8gVar.zzb(cls);
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        yid.d("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
         return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
+    }
+
+    public final m6g l() {
+        m6g m6gVar = this.f;
+        if (m6gVar == null) {
+            c9g c9gVar = new c9g((rwd) this);
+            this.f = c9gVar;
+            return c9gVar;
+        }
+        return m6gVar;
     }
 }

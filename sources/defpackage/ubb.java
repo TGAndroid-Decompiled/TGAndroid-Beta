@@ -1,112 +1,108 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
-public final class ubb implements kyc {
-    public final meb a;
-    public final long b;
-    public final l31 c;
-    public final long d;
-    public final TL_stars.TL_starGiftUnique e;
-    public final TL_wallet.nftItem f;
-    public final g85 g;
-    public final boolean h;
-    public final String i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class ubb extends o4d {
+    public final ndb c0;
 
-    public ubb(meb mebVar, long j, l31 l31Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, g85 g85Var, boolean z, String str) {
-        this.a = mebVar;
-        this.b = j;
-        this.c = l31Var;
-        this.d = j2;
-        this.e = tL_starGiftUnique;
-        this.f = nftitem;
-        this.g = g85Var;
-        this.h = z;
-        this.i = str;
+    public ubb(ndb ndbVar, Context context) {
+        super(context, null);
+        this.c0 = ndbVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        TLRPC.User user;
-        TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-        long max = Math.max(0L, this.b) + stargiftdepositpayload.amount;
-        meb mebVar = this.a;
-        int i = (c.F(mebVar.a).C() > max ? 1 : (c.F(mebVar.a).C() == max ? 0 : -1));
-        l31 l31Var = this.c;
-        kyc kycVar = null;
-        if (i < 0) {
-            l31Var.b();
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mebVar.K0, mebVar.getContext());
-            String M0 = xo6.M0(2131742505, null);
-            ef efVar = alertDialog$Builder.a;
-            efVar.V = M0;
-            efVar.X = xo6.V(null, null, 2131742504, c.t(max, false));
-            alertDialog$Builder.g(xo6.M0(2131742503, null), null);
-            alertDialog$Builder.j(xo6.M0(2131742347, null), new lbb(mebVar, (byte) 1));
-            alertDialog$Builder.o();
+    public final void F(View view, float f) {
+        View view2;
+        o85 o85Var;
+        o85 o85Var2;
+        xbb xbbVar;
+        xbb xbbVar2;
+        xbb xbbVar3;
+        if (getMeasuredWidth() <= 0) {
+            view.setTranslationX(f);
             return;
         }
-        final long j = this.d;
-        if (j > 0) {
-            user = pq7.v1(mebVar.a).a2(Long.valueOf(j));
-        } else {
-            user = null;
+        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
+        ndb ndbVar = this.c0;
+        view.setTranslationX(((-i) * 2.0f * ndbVar.v0) + f);
+        float f2 = 0.0f;
+        if (i <= 0.0f) {
+            f2 = view.getMeasuredWidth();
         }
-        final long e = hwc.h(mebVar.a).e();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
-        final TLRPC.Document document = tL_starGiftUnique.getDocument();
-        final int i2 = mebVar.a;
-        c F = c.F(i2);
-        n18 n18Var = new n18(mebVar, l31Var, this.g, (byte) 12);
-        int i3 = (j > e ? 1 : (j == e ? 0 : -1));
-        final boolean z = this.h;
-        final String str = this.i;
-        if (i3 != 0) {
-            if (!z) {
-                kycVar = new kyc() {
-                    @Override
-                    public final void a(Object obj2) {
-                        Object a0;
-                        Boolean bool = (Boolean) obj2;
-                        if (bool.booleanValue()) {
-                            ygb.v(i2, false).M(e);
-                        }
-                        boolean booleanValue = bool.booleanValue();
-                        String str2 = str;
-                        if (booleanValue) {
-                            a0 = cn.W2(xo6.a0(null, null, 2131749765, str2, km3.s(j)));
-                        } else {
-                            a0 = xo6.a0(null, null, 2131749481, str2);
-                        }
-                        cn.g3(new sta((Object) null, document, a0, (byte) 17));
-                    }
-                };
-            }
-        } else {
-            kycVar = new kyc() {
-                @Override
-                public final void a(Object obj2) {
-                    boolean booleanValue = ((Boolean) obj2).booleanValue();
-                    TLRPC.Document document2 = document;
-                    if (!booleanValue) {
-                        if (!z) {
-                            cn.g3(new sta((Object) null, document2, xo6.a0(null, null, 2131749481, str), (byte) 17));
-                            return;
-                        }
-                        return;
-                    }
-                    int i4 = i2;
-                    ygb v = ygb.v(i4, false);
-                    long j2 = e;
-                    v.M(j2);
-                    z98.z(i4, tL_starGiftUnique.slug, false, null);
-                    cn.g3(new sta(new dd7((byte) 3, j2), document2, xo6.M0(2131749981, null), (byte) 17));
+        view.setPivotX(f2);
+        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
+        view.setScaleX(1.0f - Math.abs(0.25f * i));
+        view.setRotationY(i * 10.0f);
+        if (view instanceof FrameLayout) {
+            FrameLayout frameLayout = (FrameLayout) view;
+            if (frameLayout.getChildCount() > 0) {
+                view2 = frameLayout.getChildAt(0);
+                o85Var = ndbVar.W1;
+                if (o85Var != null && view2 == o85Var.S1 && (xbbVar3 = o85Var.Y1) != null) {
+                    xbbVar3.invalidate();
                 }
-            };
+                if (view2 == ndbVar.S1 && (xbbVar2 = ndbVar.Y1) != null) {
+                    xbbVar2.invalidate();
+                }
+                o85Var2 = ndbVar.X1;
+                if (o85Var2 == null && view2 == o85Var2.S1 && (xbbVar = o85Var2.Y1) != null) {
+                    xbbVar.invalidate();
+                    return;
+                }
+                return;
+            }
         }
-        F.j(user, this.f, stargiftdepositpayload, n18Var, kycVar);
+        view2 = null;
+        o85Var = ndbVar.W1;
+        if (o85Var != null) {
+            xbbVar3.invalidate();
+        }
+        if (view2 == ndbVar.S1) {
+            xbbVar2.invalidate();
+        }
+        o85Var2 = ndbVar.X1;
+        if (o85Var2 == null) {
+        }
+    }
+
+    @Override
+    public final void G() {
+        super.G();
+        int i = this.b;
+        ndb ndbVar = this.c0;
+        boolean z = false;
+        if (i != ndbVar.B1(false)) {
+            if (this.b > ndbVar.B1(false)) {
+                z = true;
+            }
+            cn.g3(new mj8((byte) 15, this, z));
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        ndb ndbVar = this.c0;
+        canvas.clipRect(ndbVar.v0, -getHeight(), getWidth() - ndbVar.v0, getHeight() << 1);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean f(MotionEvent motionEvent) {
+        pcb pcbVar = this.c0.c3;
+        if (pcbVar != null && !pcbVar.c(0)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth() - (this.c0.v0 << 1));
     }
 }

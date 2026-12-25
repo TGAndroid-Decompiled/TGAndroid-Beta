@@ -1,99 +1,57 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.RelativeLayout;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class hf6 extends RelativeLayout {
-    public b36 a;
-    public boolean b;
-    public final LaunchActivity c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class hf6 extends c4 {
+    public static final Parcelable.Creator<hf6> CREATOR = new u0e((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final f83 d;
 
-    public hf6(LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity2);
-        this.c = launchActivity;
-        this.a = b36.e;
-        g75 g75Var = new g75(this, (byte) 27);
-        WeakHashMap weakHashMap = m4d.a;
-        e4d.i(this, g75Var);
+    public hf6() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hf6.<init>():void");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof hf6)) {
+            return false;
+        }
+        hf6 hf6Var = (hf6) obj;
+        if (this.a == hf6Var.a && tg1.d(this.b, hf6Var.b) && this.c == hf6Var.c && tg1.d(this.d, hf6Var.d)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
+    }
+
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ActionBarLayout actionBarLayout = this.c.t0;
-        if (actionBarLayout != null) {
-            actionBarLayout.P(canvas, this);
-        }
-        super.dispatchDraw(canvas);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        nlf.l(parcel, 3, this.b);
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        nlf.k(parcel, 5, this.d, i);
+        nlf.s(parcel, r);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredWidth = getMeasuredWidth();
-        getMeasuredHeight();
-        LaunchActivity launchActivity = this.c;
-        if (!launchActivity.Q0) {
-            b36 b36Var = this.a;
-            int o1 = cn.o1(measuredWidth, b36Var.a, b36Var.c);
-            launchActivity.s0.getView().layout(0, 0, launchActivity.s0.getView().getMeasuredWidth(), launchActivity.s0.getView().getMeasuredHeight());
-            launchActivity.u0.getView().layout(o1, 0, launchActivity.u0.getView().getMeasuredWidth() + o1, launchActivity.u0.getView().getMeasuredHeight());
-        } else {
-            launchActivity.s0.getView().layout(0, 0, launchActivity.s0.getView().getMeasuredWidth(), launchActivity.s0.getView().getMeasuredHeight());
-        }
-        int measuredWidth2 = (measuredWidth - launchActivity.t0.getView().getMeasuredWidth()) / 2;
-        int M = cn.M(8.0f) + this.a.b;
-        launchActivity.t0.getView().layout(measuredWidth2, M, launchActivity.t0.getView().getMeasuredWidth() + measuredWidth2, launchActivity.t0.getView().getMeasuredHeight() + M);
-        ac1 ac1Var = launchActivity.x0;
-        ac1Var.layout(0, 0, ac1Var.getMeasuredWidth(), launchActivity.x0.getMeasuredHeight());
-        FrameLayout frameLayout = launchActivity.w0;
-        frameLayout.layout(0, 0, frameLayout.getMeasuredWidth(), launchActivity.w0.getMeasuredHeight());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        this.b = true;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        String str = LaunchActivity.J1;
-        boolean z2 = cn.E;
-        LaunchActivity launchActivity = this.c;
-        if (!z2 && (!cn.R1() || launchActivity.getResources().getConfiguration().orientation == 2)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z == launchActivity.Q0 && !launchActivity.R0) {
-            launchActivity.R0 = true;
-            cn.g3(new u46(this, (byte) 7));
-        }
-        if (!launchActivity.Q0) {
-            b36 b36Var = this.a;
-            int o1 = cn.o1(size, b36Var.a, b36Var.c);
-            launchActivity.s0.getView().measure(View.MeasureSpec.makeMeasureSpec(o1, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-            launchActivity.u0.getView().measure(View.MeasureSpec.makeMeasureSpec(size - o1, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        } else {
-            launchActivity.s0.getView().measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        }
-        launchActivity.x0.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        launchActivity.w0.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        ViewGroup view = launchActivity.t0.getView();
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(500.0f), size - cn.M(16.0f)), 1073741824);
-        b36 b36Var2 = this.a;
-        view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(((size2 - b36Var2.b) - b36Var2.d) - cn.M(16.0f), 1073741824));
-        this.b = false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
+    public hf6(boolean z, String str, boolean z2, f83 f83Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = f83Var;
     }
 }

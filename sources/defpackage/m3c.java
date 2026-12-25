@@ -1,3 +1,3 @@
 package defpackage;
-public final class m3c extends ia3 {
+public interface m3c {
 }

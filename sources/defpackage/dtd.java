@@ -1,21 +1,17 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class dtd extends c4 {
-    public static final Parcelable.Creator<dtd> CREATOR = new wa7((byte) 25);
-    public final String a;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public abstract class dtd {
+    public static final ExecutorService a;
 
-    public dtd(String str) {
-        str.getClass();
-        this.a = str;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 1, this.a);
-        umf.s(parcel, r);
+    static {
+        w58 w58Var = new w58();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), w58Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

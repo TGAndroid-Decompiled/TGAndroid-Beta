@@ -1,61 +1,81 @@
 package defpackage;
+public final class lv7 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public byte e;
+    public int f;
+    public int g;
 
-import j$.util.Objects;
-public final class lv7 implements ot7 {
-    public final float a;
-    public final kv7 b;
-    public final kv7 c;
-
-    public lv7(float f, kv7 kv7Var, kv7 kv7Var2) {
-        this.a = f;
-        this.b = kv7Var;
-        this.c = kv7Var2;
-    }
-
-    @Override
-    public final ix4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lv7)) {
+    public final boolean a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
             return false;
         }
-        lv7 lv7Var = (lv7) obj;
-        if (Float.compare(this.a, lv7Var.a) != 0 || !Objects.equals(this.b, lv7Var.b) || !Objects.equals(this.c, lv7Var.c)) {
-            return false;
+        this.a = i2;
+        this.b = k2e.a[3 - i3];
+        int i8 = k2e.b[i5];
+        this.d = i8;
+        byte b = 2;
+        if (i2 == 2) {
+            i8 /= 2;
+            this.d = i8;
+        } else if (i2 == 0) {
+            i8 /= 4;
+            this.d = i8;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        int i2 = 0;
-        kv7 kv7Var = this.b;
-        if (kv7Var != null) {
-            i = kv7Var.hashCode();
+        int i9 = (i >>> 9) & 1;
+        int i10 = 1152;
+        if (i3 != 1) {
+            if (i3 != 2) {
+                if (i3 == 3) {
+                    i10 = 384;
+                } else {
+                    qe8.d();
+                    return false;
+                }
+            }
+        } else if (i2 != 3) {
+            i10 = 576;
+        }
+        this.g = i10;
+        if (i3 == 3) {
+            if (i2 == 3) {
+                i7 = k2e.c[i4 - 1];
+            } else {
+                i7 = k2e.d[i4 - 1];
+            }
+            this.f = i7;
+            this.c = hd9.g(i7, 12, i8, i9) << 2;
         } else {
-            i = 0;
+            int i11 = 144;
+            if (i2 == 3) {
+                if (i3 == 2) {
+                    i6 = k2e.e[i4 - 1];
+                } else {
+                    i6 = k2e.f[i4 - 1];
+                }
+                this.f = i6;
+                this.c = hd9.g(i6, 144, i8, i9);
+            } else {
+                int i12 = k2e.g[i4 - 1];
+                this.f = i12;
+                if (i3 == 1) {
+                    i11 = 72;
+                }
+                this.c = hd9.g(i11, i12, i8, i9);
+            }
         }
-        int i3 = (floatToIntBits + i) * 31;
-        kv7 kv7Var2 = this.c;
-        if (kv7Var2 != null) {
-            i2 = kv7Var2.hashCode();
+        if (((i >> 6) & 3) == 3) {
+            b = 1;
         }
-        return i3 + i2;
-    }
-
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
-
-    @Override
-    public final void b(y67 y67Var) {
+        this.e = b;
+        return true;
     }
 }

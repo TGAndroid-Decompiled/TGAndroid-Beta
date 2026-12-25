@@ -1,30 +1,50 @@
 package defpackage;
-public final class xce extends fvc {
-    public static final Object c = new Object();
-    public Object b;
 
-    public xce(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+import j$.util.Objects;
+public final class xce extends f9e {
+    public static final xce w = new xce(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public xce(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
-        }
-        return false;
+    public final Object get(int i) {
+        nsf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        ff5.o();
-        return null;
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

@@ -1,146 +1,67 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ProfileActivity;
-public final class d99 extends eva {
-    public final e99 h;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class d99 implements wl3 {
+    public final e a;
+    public final Context b;
+    public final x79 c;
 
-    public d99(e99 e99Var, Context context, h8c h8cVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        this.h = e99Var;
-        this.f = hwc.w0;
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ax2.t(textView, 1, 15.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (xo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    public d99(x79 x79Var, e eVar, Context context) {
+        this.c = x79Var;
+        this.a = eVar;
+        this.b = context;
+    }
+
+    @Override
+    public final void k(am3 am3Var) {
+        e eVar = this.a;
+        if (eVar.getMessagesController().S1().J(am3Var.getDialogId())) {
+            eVar.getOrCreateStoryViewer().getClass();
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), am3Var.getDialogId(), new cpb(this.c));
         }
-        textView.setGravity(i | 16);
-        n9c.X(textView, l8c.F6, h8cVar);
-        if (xo6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final void r() {
+        boolean z;
+        e eVar = this.a;
+        uob S1 = eVar.getMessagesController().S1();
+        ArrayList arrayList = S1.h;
+        if (arrayList.isEmpty()) {
+            return;
         }
-        addView(textView, mgf.t(-1, -2, i2 | 48, 21, 15, 21, 0));
-        vj6 vj6Var = new vj6(context, h8cVar);
-        this.b = vj6Var;
-        n9c.X(vj6Var, l8c.A6, h8cVar);
-        vj6Var.setTextSize(1, 14.0f);
-        n9c.G(vj6Var, l8c.D6, h8cVar);
-        n9c.C(vj6Var, l8c.E6, h8cVar);
-        vj6Var.setMovementMethod(new ym((byte) 0));
-        if (xo6.a0) {
-            i3 = 5;
+        if (S1.D(0, im3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
+            z = true;
         } else {
-            i3 = 3;
+            z = false;
         }
-        vj6Var.setGravity(i3);
-        if (xo6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        addView(vj6Var, mgf.t(-2, -2, i4, 21, 14, 21, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, mgf.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
-        for (int i7 = 0; i7 < 2; i7++) {
-            TextView textView2 = new TextView(context);
-            textView2.setBackground(d8c.f(l8c.xi, 8.0f));
-            anf.b(textView2, 0.02f, 1.5f);
-            textView2.setLines(1);
-            textView2.setSingleLine(true);
-            textView2.setGravity(1);
-            textView2.setEllipsize(TextUtils.TruncateAt.END);
-            textView2.setGravity(17);
-            rl4.w(textView2, l8c.Bi, h8cVar, 1, 14.0f);
-            if (i7 == 0) {
-                i5 = 0;
-            } else {
-                i5 = 4;
-            }
-            if (i7 == 0) {
-                i6 = 4;
-            } else {
-                i6 = 0;
-            }
-            linearLayout.addView(textView2, mgf.m(0.5f, 0, 44, i5, i6, 0));
-            if (i7 == 0) {
-                this.c = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) {
-                    public final d99 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        d99 d99Var = this.b;
-                        switch (b) {
-                            case 0:
-                                cn.g3(new ds7(d99Var, d99Var.e, (byte) 12));
-                                return;
-                            default:
-                                int i8 = d99Var.e;
-                                ProfileActivity profileActivity = d99Var.h.e;
-                                if (i8 == 0) {
-                                    profileActivity.presentFragment(new x8(3));
-                                    return;
-                                } else {
-                                    profileActivity.presentFragment(new usc(8, null));
-                                    return;
-                                }
-                        }
-                    }
-                });
-            } else {
-                this.d = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) {
-                    public final d99 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        d99 d99Var = this.b;
-                        switch (b) {
-                            case 0:
-                                cn.g3(new ds7(d99Var, d99Var.e, (byte) 12));
-                                return;
-                            default:
-                                int i8 = d99Var.e;
-                                ProfileActivity profileActivity = d99Var.h.e;
-                                if (i8 == 0) {
-                                    profileActivity.presentFragment(new x8(3));
-                                    return;
-                                } else {
-                                    profileActivity.presentFragment(new usc(8, null));
-                                    return;
-                                }
-                        }
-                    }
-                });
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long n = im3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
+            if (!z || S1.D(0, n) != 0) {
+                arrayList2.add(Long.valueOf(n));
             }
         }
+        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new cpb(this.c), false);
+    }
+
+    @Override
+    public final void o(am3 am3Var) {
+    }
+
+    @Override
+    public final void u(am3 am3Var) {
+    }
+
+    @Override
+    public final void v(am3 am3Var) {
     }
 }

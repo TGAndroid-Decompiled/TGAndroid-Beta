@@ -1,6 +1,16 @@
 package defpackage;
 public abstract class lbf {
-    public static final java.io.Serializable a(defpackage.iv4 r4, defpackage.jv4 r5, defpackage.x13 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lbf.a(iv4, jv4, x13):java.io.Serializable");
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    }
+
+    public static int b(Object obj) {
+        int hashCode;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        return a(hashCode);
     }
 }

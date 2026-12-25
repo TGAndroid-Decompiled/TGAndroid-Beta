@@ -1,22 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
-public final class p9a extends ki3 {
-    @Override
-    public final void c(Context context, int i, r60 r60Var, Handler handler, ud4 ud4Var, ArrayList arrayList) {
-        arrayList.add(new l07(context, this.b, handler, ud4Var, r60Var));
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
+public final class p9a implements Runnable {
+    public final byte a;
+    public final Runnable b;
+
+    public p9a(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
-    public final void e(Context context, int i, Handler handler, ud4 ud4Var, ArrayList arrayList) {
-        a17 a17Var = new a17(context);
-        a17Var.c = this.b;
-        a17Var.d = (short) 5000;
-        a17Var.e = handler;
-        a17Var.f = ud4Var;
-        a17Var.g = (byte) 50;
-        arrayList.add(new c17(a17Var));
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    return;
+                } catch (Exception e) {
+                    wff.b("Executor", "Background execution failure.", e);
+                    return;
+                }
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                return;
+            case 3:
+                Deque deque = (Deque) tt7.b.get();
+                rjf.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                    return;
+                }
+                return;
+            default:
+                tt7.b.set(new ArrayDeque());
+                runnable.run();
+                return;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
+        }
     }
 }

@@ -1,21 +1,23 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public final class iad extends View {
-    public h7b a;
-    public boolean b;
+import android.media.VolumeProvider;
+public final class iad extends VolumeProvider {
+    public final p54 a;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        h7b h7bVar;
-        if (!this.b && (h7bVar = this.a) != null) {
-            h7bVar.b(canvas, this);
-        }
+    public iad(p54 p54Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = p54Var;
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override
+    public final void onAdjustVolume(int i) {
+        p54 p54Var = this.a;
+        ((sb5) ((z63) p54Var.f).d).a.post(new qb5(p54Var, i, (byte) 1));
+    }
+
+    @Override
+    public final void onSetVolumeTo(int i) {
+        p54 p54Var = this.a;
+        ((sb5) ((z63) p54Var.f).d).a.post(new qb5(p54Var, i, (byte) 0));
     }
 }

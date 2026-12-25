@@ -1,50 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-public final class x52 extends cjd {
-    public final byte x;
-    public final to9 y;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class x52 implements kn9, c62 {
+    public final l62 a;
 
-    public x52(i11 i11Var, Context context) {
-        super(context, 1);
-        this.x = (byte) 0;
-        this.y = i11Var;
+    public x52(l62 l62Var) {
+        this.a = l62Var;
     }
 
     @Override
-    public final void a(int i, Object obj) {
-        byte b = this.x;
-        to9 to9Var = this.y;
-        switch (b) {
-            case 0:
-                oy2 oy2Var = ((y52) ((i11) to9Var).f).R;
-                if (oy2Var != null) {
-                    oy2Var.accept(obj);
-                    return;
-                }
-                return;
-            case 1:
-                ((bkd) to9Var).d.N0(this, obj, i);
-                return;
-            default:
-                ((ckd) to9Var).I.presentFragment(new hbc(obj, null, true));
-                return;
-        }
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        l62 l62Var = this.a;
+        l62Var.d.V(true);
+        l62Var.b0.b(tL_userContact_old2, z, i, j);
     }
 
     @Override
-    public final boolean b(Object obj, int i) {
-        switch (this.x) {
-            case 1:
-                return ((bkd) this.y).d.O0(this, obj, i);
-            default:
-                return super.b(obj, i);
+    public final boolean d(int i, View view) {
+        Object O;
+        l62 l62Var = this.a;
+        zn9 adapter = l62Var.O.getAdapter();
+        h62 h62Var = l62Var.U;
+        if (adapter == h62Var) {
+            O = h62Var.E(i);
+        } else {
+            f62 f62Var = l62Var.T;
+            O = f62Var.O(f62Var.S(i), f62Var.Q(i));
         }
+        if (O != null) {
+            l62Var.d0((k62) view, O);
+            return true;
+        }
+        return false;
     }
 
-    public x52(to9 to9Var, Context context, byte b) {
-        super(context, 5);
-        this.x = b;
-        this.y = to9Var;
+    @Override
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
     }
 }

@@ -1,24 +1,31 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class xpf {
-    public final Float a;
+import android.content.Context;
+public final class xpf implements tof {
+    public final kf6 a;
+    public final lnf b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public xpf(Context context, lnf lnfVar) {
+        this.b = lnfVar;
+        r81 r81Var = r81.e;
+        fpc.b(context);
+        dpc c = fpc.a().c(r81Var);
+        if (r81.d.contains(new pa4("json"))) {
+            new kf6(new opf(c, (byte) 0));
         }
-        if (!(obj instanceof xpf)) {
-            return false;
-        }
-        xpf xpfVar = (xpf) obj;
-        if (tjf.a(null, null) && tjf.a(this.a, xpfVar.a) && tjf.a(null, null)) {
-            return true;
-        }
-        return false;
+        this.a = new kf6(new opf(c, (byte) 1));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final void a(tz tzVar) {
+        jc0 jc0Var;
+        this.b.getClass();
+        epc epcVar = (epc) this.a.get();
+        if (tzVar.b) {
+            jc0Var = jc0.a(tzVar.l());
+        } else {
+            jc0Var = new jc0(null, tzVar.l(), v29.b, null);
+        }
+        epcVar.a(jc0Var, new qac((byte) 10));
     }
 }

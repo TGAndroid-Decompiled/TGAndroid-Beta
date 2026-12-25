@@ -1,41 +1,28 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class mx9 implements Runnable {
-    public final byte a;
-    public final px9 b;
+import java.util.ArrayList;
+public final class mx9 {
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final ld7 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public mx9(px9 px9Var, byte b) {
-        this.a = b;
-        this.b = px9Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        px9 px9Var = this.b;
-        switch (b) {
-            case 0:
-                if (px9Var.D2 >= 0) {
-                    long uptimeMillis = (px9Var.C2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && px9Var.isFocused()) {
-                        px9Var.postDelayed(this, uptimeMillis);
-                        return;
-                    }
-                    int i = px9Var.D2;
-                    px9Var.D2 = -1;
-                    px9Var.setInputType(i);
-                    return;
-                }
-                return;
-            default:
-                if (l8c.g1()) {
-                    px9Var.postDelayed(this, 100L);
-                    return;
-                } else {
-                    px9Var.K();
-                    return;
-                }
-        }
+    public mx9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, ld7 ld7Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = ld7Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

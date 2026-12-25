@@ -1,26 +1,19 @@
 package defpackage;
 
-import java.io.UnsupportedEncodingException;
-public abstract class erf {
-    public static byte[] a(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
-        }
-        return null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class erf extends c4 {
+    public static final Parcelable.Creator<erf> CREATOR = new grf((byte) 4);
+    public final byte[] a;
+
+    public erf(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public static int b(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8").length;
-            } catch (UnsupportedEncodingException unused) {
-                throw new RuntimeException();
-            }
-        }
-        return 0;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.c(parcel, 1, this.a);
+        nlf.s(parcel, r);
     }
 }

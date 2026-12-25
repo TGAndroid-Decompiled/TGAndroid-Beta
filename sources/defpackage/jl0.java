@@ -1,6 +1,6 @@
 package defpackage;
 public interface jl0 {
-    il0 b(xg3 xg3Var, long j);
+    il0 b(vg3 vg3Var, long j);
 
     void c();
 }

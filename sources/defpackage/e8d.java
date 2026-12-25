@@ -1,82 +1,162 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.TextureView;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.WindowManager;
 import android.widget.TextView;
-public final class e8d extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final o6d e;
-    public final RectF f;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class e8d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
 
-    public e8d(Context context, o6d o6dVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = o6dVar;
-        o6dVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, mgf.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, mgf.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+    public e8d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint b;
-        Paint b2;
-        Paint b3;
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        o6d o6dVar = this.e;
-        o6dVar.d(x, y);
-        Paint paint = o6dVar.l;
-        if (this.d) {
-            b = paint;
-        } else {
-            b = o6dVar.b();
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        float f = 1.0f;
+        int i3 = 4;
+        switch (this.a) {
+            case 0:
+                f8d f8dVar = (f8d) this.b;
+                f8dVar.R = 0.0f;
+                f8dVar.S = 0.0f;
+                d8d d8dVar = f8dVar.d;
+                d8dVar.setScaleX(f8dVar.a0);
+                d8dVar.setScaleY(f8dVar.a0);
+                TextureView textureView = f8dVar.e;
+                if (textureView != null) {
+                    textureView.setScaleX(f8dVar.b0);
+                    textureView.setScaleY(f8dVar.b0);
+                }
+                f8dVar.setTranslationY(0.0f);
+                f8dVar.setTranslationX(0.0f);
+                f8dVar.d0 = f8dVar.c0;
+                f8dVar.f0 = null;
+                return;
+            case 1:
+                i8d i8dVar = (i8d) this.b;
+                if (!i8dVar.T) {
+                    f = 0.0f;
+                }
+                i8dVar.U = f;
+                i8dVar.a(i8dVar.V, i8dVar.W);
+                return;
+            case 2:
+                ((o8d) this.b).c.e();
+                cn.O3(((o8d) this.b).a);
+                if (((o8d) this.b).getParent() != null) {
+                    WindowManager windowManager = (WindowManager) ((o8d) this.b).a.getSystemService("window");
+                    ((o8d) this.b).setVisibility(8);
+                    try {
+                        windowManager.removeView((o8d) this.b);
+                    } catch (Exception unused) {
+                    }
+                    OrientationHelper.cameraRotationDisabled = false;
+                    return;
+                }
+                return;
+            case 3:
+                u8d u8dVar = (u8d) this.b;
+                AnimatorSet animatorSet = u8dVar.U;
+                u8dVar.N = false;
+                u8dVar.a0.e = false;
+                if (u8dVar.b0 && animatorSet != null) {
+                    animatorSet.cancel();
+                    animatorSet.start();
+                }
+                u8dVar.c();
+                return;
+            case 4:
+                ((c9d) this.b).e.setVisibility(8);
+                return;
+            case 5:
+                ((cbd) this.b).o();
+                return;
+            case 6:
+                ycd ycdVar = (ycd) this.b;
+                if (ycdVar.V0 == animator) {
+                    ycdVar.V0 = null;
+                    return;
+                }
+                return;
+            case 7:
+                wcd wcdVar = (wcd) this.b;
+                wcdVar.n = false;
+                wcdVar.r = null;
+                wcdVar.c.setLayerType(0, null);
+                return;
+            case 8:
+                edd eddVar = (edd) this.b;
+                eddVar.R = 0.0f;
+                eddVar.S = 0.0f;
+                eddVar.f0 = null;
+                return;
+            case 9:
+                ded dedVar = (ded) this.b;
+                dedVar.M = null;
+                dedVar.m0 = 1.0f;
+                dedVar.l0 = 0.0f;
+                dedVar.k0 = 0.0f;
+                dedVar.b();
+                return;
+            case 10:
+                ufd ufdVar = (ufd) this.b;
+                EditTextBoldCursor editTextBoldCursor = ufdVar.b;
+                if (ufdVar.s == animator) {
+                    ufdVar.s = null;
+                    View view = ufdVar.a;
+                    if (ufdVar.H) {
+                        i = 4;
+                    } else {
+                        i = 0;
+                    }
+                    view.setVisibility(i);
+                    if (ufdVar.H) {
+                        i3 = 0;
+                    }
+                    editTextBoldCursor.setVisibility(i3);
+                    if (ufdVar.H && !ufdVar.I) {
+                        editTextBoldCursor.requestFocus();
+                        cn.I3(editTextBoldCursor);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 11:
+                jgd jgdVar = (jgd) this.b;
+                jgdVar.n = null;
+                ded dedVar2 = jgdVar.d;
+                if (jgdVar.x) {
+                    i2 = 4;
+                } else {
+                    i2 = 0;
+                }
+                dedVar2.setVisibility(i2);
+                TextView textView = jgdVar.f;
+                if (jgdVar.y) {
+                    i3 = 0;
+                }
+                textView.setVisibility(i3);
+                return;
+            case 12:
+                ((bld) this.b).i0 = null;
+                return;
+            case 13:
+                ((dmd) ((rw) this.b).b).c.setVisibility(4);
+                return;
+            default:
+                ((lqd) this.b).O = null;
+                return;
         }
-        int alpha = b.getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        if (this.d) {
-            b2 = paint;
-        } else {
-            b2 = o6dVar.b();
-        }
-        b2.setAlpha(255);
-        float M = cn.M(16.0f);
-        float M2 = cn.M(16.0f);
-        if (this.d) {
-            b3 = paint;
-        } else {
-            b3 = o6dVar.b();
-        }
-        canvas.drawRoundRect(rectF, M, M2, b3);
-        if (!this.d) {
-            paint = o6dVar.b();
-        }
-        paint.setAlpha(alpha);
-        if (o6dVar.e) {
-            int alpha2 = ((Paint) o6dVar.d.a).getAlpha();
-            ((Paint) o6dVar.d.a).setAlpha(255);
-            canvas.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), (Paint) o6dVar.d.a);
-            ((Paint) o6dVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
     }
 }

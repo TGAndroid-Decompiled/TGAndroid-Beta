@@ -1,52 +1,30 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.Components.e;
-public final class nt3 implements vt3, y65 {
+public final class nt3 implements Runnable {
     public final byte a;
-    public final ut3 b;
+    public final st3 b;
+    public final String c;
 
-    public nt3(ut3 ut3Var, byte b) {
+    public nt3(st3 st3Var, String str, byte b) {
         this.a = b;
-        this.b = ut3Var;
-    }
-
-    public final int a(float f, float f2) {
-        ut3 ut3Var = this.b;
-        RectF rectF = ut3Var.y;
-        if (ut3Var.p(rectF)) {
-            return ut3Var.x.a(f, f2, rectF);
-        }
-        return 0;
+        this.b = st3Var;
+        this.c = str;
     }
 
     @Override
-    public final void b(Canvas canvas) {
+    public final void run() {
         byte b = this.a;
-        ut3 ut3Var = this.b;
+        String str = this.c;
+        st3 st3Var = this.b;
         switch (b) {
-            case 3:
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                e eVar = ut3Var.f;
-                eVar.a.e2.getLocationInWindow(iArr);
-                ut3Var.w.getLocationInWindow(iArr2);
-                canvas.save();
-                canvas.translate(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
-                eVar.a(canvas);
-                canvas.restore();
+            case 0:
+                st3Var.D(str);
                 return;
             default:
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                e eVar2 = ut3Var.f;
-                eVar2.a.e2.getLocationInWindow(iArr3);
-                ut3Var.w.getLocationInWindow(iArr4);
-                canvas.save();
-                canvas.translate(iArr3[0] - iArr4[0], iArr3[1] - iArr4[1]);
-                eVar2.a(canvas);
-                canvas.restore();
+                st3Var.O = str;
+                ls3 ls3Var = new ls3(onc.B0(onc.G0(str, null, null)), 0L, null, false);
+                ls3Var.e = str;
+                ls3Var.f = 2131232507;
+                st3Var.b(ls3Var);
                 return;
         }
     }

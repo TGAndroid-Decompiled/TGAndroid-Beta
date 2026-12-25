@@ -1,17 +1,17 @@
 package defpackage;
-public final class b90 implements y68 {
+public final class b90 implements k68 {
     public static final b90 a = new Object();
-    public static final jj4 b = jj4.c("name");
-    public static final jj4 c = jj4.c("importance");
-    public static final jj4 d = jj4.c("frames");
+    public static final hj4 b = hj4.c("name");
+    public static final hj4 c = hj4.c("importance");
+    public static final hj4 d = hj4.c("frames");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        n43 n43Var = (n43) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, ((ub0) n43Var).a);
-        ub0 ub0Var = (ub0) n43Var;
-        z68Var.e(c, ub0Var.b);
-        z68Var.a(d, ub0Var.c);
+        l43 l43Var = (l43) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, ((ub0) l43Var).a);
+        ub0 ub0Var = (ub0) l43Var;
+        l68Var.e(c, ub0Var.b);
+        l68Var.a(d, ub0Var.c);
     }
 }

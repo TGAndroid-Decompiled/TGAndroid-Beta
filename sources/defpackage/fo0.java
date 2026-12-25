@@ -1,92 +1,141 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
-public final class fo0 extends yhe {
-    public NinePatchDrawable d;
-    public long e;
-    public final io0 g;
-    public final zyb a = new Object();
-    public final Paint b = new Paint(1);
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.os.Build;
+public final class fo0 extends wge {
+    public final float a = cn.O(0.55f);
+    public final Outline b = new Outline();
     public final Rect c = new Rect();
-    public final Bitmap[] f = new Bitmap[1];
+    public final RenderNode d;
+    public final RenderNode e;
+    public final Paint f;
+    public ak6 g;
+    public boolean h;
+    public boolean i;
+    public final RectF j;
+    public final ho0 k;
 
-    public fo0(io0 io0Var) {
-        this.g = io0Var;
+    public fo0(ho0 ho0Var) {
+        this.k = ho0Var;
+        RenderNode renderNode = new RenderNode("BlurredNode");
+        this.d = renderNode;
+        this.e = new RenderNode("BlurredFill");
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = true;
+        this.i = true;
+        this.j = new RectF();
+        renderNode.setClipToOutline(true);
+        renderNode.setClipToBounds(true);
+        paint.setColor(0);
     }
 
     @Override
-    public final void b(Canvas canvas, cb5 cb5Var) {
-        int i;
-        cb5 w = io0.w(cb5Var);
-        io0 io0Var = this.g;
-        if (Color.alpha(io0Var.y) != 255 && (w instanceof hb5)) {
-            i = ((hb5) w).b;
-        } else {
-            i = 0;
-        }
-        c(canvas, or2.l(io0Var.y, i));
+    public final void a() {
+        this.d.discardDisplayList();
+        this.e.discardDisplayList();
+        this.h = true;
     }
 
-    public final void c(Canvas canvas, int i) {
-        long j;
-        int i2;
-        io0 io0Var = this.g;
-        ho0 ho0Var = io0Var.V;
-        if (Color.alpha(i) == 0 && Color.alpha(io0Var.x) == 0) {
-            return;
+    @Override
+    public final void b(Canvas canvas, ab5 ab5Var) {
+        ho0 ho0Var = this.k;
+        go0 go0Var = ho0Var.V;
+        if (!this.d.hasDisplayList() || this.h) {
+            e();
         }
-        if (ho0Var.e()) {
-            float f = io0Var.c / 255.0f;
-            int q1 = l8c.q1(f, i);
-            Paint paint = this.b;
-            paint.setColor(q1);
-            int q12 = l8c.q1(f * io0Var.a0, io0Var.x);
-            if (Color.alpha(q12) != 0) {
-                paint.setShadowLayer(io0Var.Y, 0.0f, io0Var.Z, q12);
-            } else {
-                paint.clearShadowLayer();
+        int q1 = d7c.q1(this.d.getAlpha() * ho0Var.a0, ho0Var.x);
+        int alpha = Color.alpha(q1);
+        Paint paint = this.f;
+        if (alpha != 0) {
+            paint.setShadowLayer(ho0Var.Y, 0.0f, ho0Var.Z, q1);
+            go0Var.d(canvas, paint, ho0Var.X);
+        }
+        int q12 = d7c.q1(this.d.getAlpha() * ho0Var.a0, ho0Var.J);
+        if (Color.alpha(q12) != 0) {
+            paint.setShadowLayer(this.a, 0.0f, 0.0f, q12);
+            go0Var.d(canvas, paint, ho0Var.X);
+        }
+        Rect rect = go0Var.m;
+        canvas.save();
+        if (go0Var.e()) {
+            canvas.clipPath(go0Var.k);
+        }
+        canvas.translate(rect.left, rect.top);
+        canvas.drawRenderNode(this.d);
+        canvas.restore();
+    }
+
+    public final boolean c() {
+        return this.d.hasDisplayList();
+    }
+
+    public final void d() {
+        go0 go0Var = this.k.V;
+        Rect rect = go0Var.m;
+        int width = rect.width();
+        int height = rect.height();
+        Rect rect2 = this.c;
+        boolean z = false;
+        rect2.set(0, 0, width, height);
+        float[] fArr = go0Var.b;
+        Outline outline = this.b;
+        ho0.l(outline, rect2, fArr);
+        outline.setAlpha(1.0f);
+        if (!rect.isEmpty()) {
+            this.e.setPosition(0, 0, rect.width(), rect.height());
+            this.d.setPosition(0, 0, rect.width(), rect.height());
+            this.d.setOutline(outline);
+            RenderNode renderNode = this.d;
+            if (this.i && !go0Var.e()) {
+                z = true;
             }
-            canvas.drawPath(ho0Var.k, paint);
-            return;
+            renderNode.setClipToOutline(z);
+            this.h = true;
         }
-        zyb zybVar = this.a;
-        zybVar.a = 0L;
-        zybVar.b = false;
-        zybVar.a(i);
-        zybVar.a(io0Var.x);
-        for (float f2 : ho0Var.b) {
-            zybVar.c(f2);
-        }
-        zybVar.c(io0Var.Y);
-        zybVar.c(0.0f);
-        zybVar.c(io0Var.Z);
-        if (zybVar.b) {
-            j = -1;
+    }
+
+    public final void e() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fo0.e():void");
+    }
+
+    public final void f(float f) {
+        this.d.setAlpha(f);
+    }
+
+    public final void g(boolean z) {
+        boolean z2;
+        this.i = z;
+        RenderNode renderNode = this.d;
+        if (z && !this.k.V.e()) {
+            z2 = true;
         } else {
-            j = zybVar.a;
+            z2 = false;
         }
-        NinePatchDrawable ninePatchDrawable = this.d;
-        Rect rect = this.c;
-        if (ninePatchDrawable == null || this.e != j) {
-            this.e = j;
-            if (Color.alpha(i) == 255) {
-                i2 = i;
+        renderNode.setClipToOutline(z2);
+    }
+
+    public final void h(boolean z) {
+        boolean z2;
+        if (this.g != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z != z2 && Build.VERSION.SDK_INT >= 33) {
+            if (z) {
+                this.g = new ak6(this.e);
             } else {
-                i2 = 1;
+                this.g = null;
+                this.e.setRenderEffect(null);
             }
-            NinePatchDrawable b = fjf.b(this.f, i, ho0Var.b, io0Var.Y, io0Var.x, io0Var.Z, i2);
-            this.d = b;
-            b.getPadding(rect);
+            this.h = true;
         }
-        NinePatchDrawable ninePatchDrawable2 = this.d;
-        Rect rect2 = ho0Var.m;
-        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
-        ninePatchDrawable2.setAlpha(io0Var.c);
-        ninePatchDrawable2.draw(canvas);
     }
 }

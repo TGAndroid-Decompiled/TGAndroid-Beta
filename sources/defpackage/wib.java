@@ -1,21 +1,23 @@
 package defpackage;
+public final class wib extends sx4 {
+    public final iga b;
+    public final nl2 c;
 
-import android.content.Context;
-import android.view.View;
-public final class wib extends gtc {
-    public static final int b = 0;
-
-    static {
-        gtc.h(new gtc());
+    public wib(nl2 nl2Var, iga igaVar, iga igaVar2) {
+        super(igaVar);
+        this.c = nl2Var;
+        this.b = igaVar2;
     }
 
     @Override
-    public final void b(android.view.View r32, defpackage.htc r33, boolean r34, defpackage.suc r35, defpackage.yuc r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wib.b(android.view.View, htc, boolean, suc, yuc):void");
-    }
-
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new xib(i, h8cVar, context);
+    public final hga f(long j) {
+        hga f = this.b.f(j);
+        kga kgaVar = f.a;
+        long j2 = kgaVar.a;
+        long j3 = kgaVar.b;
+        long j4 = this.c.b;
+        kga kgaVar2 = new kga(j2, j3 + j4);
+        kga kgaVar3 = f.b;
+        return new hga(kgaVar2, new kga(kgaVar3.a, kgaVar3.b + j4));
     }
 }

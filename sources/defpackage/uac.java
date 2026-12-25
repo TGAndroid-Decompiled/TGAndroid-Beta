@@ -1,26 +1,55 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class uac extends jxa {
-    public final wac T2;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class uac extends nj9 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    public uac(wac wacVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.T2 = wacVar;
+    static {
+        String str = swc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public uac() {
+        this.b = false;
+        this.c = false;
     }
 
     @Override
-    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(nj9.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof uac) {
+            uac uacVar = (uac) obj;
+            if (this.c == uacVar.c && this.b == uacVar.b) {
+                return true;
+            }
+            return false;
         }
-        int m = mv6Var.m();
-        hbc hbcVar = this.T2.a;
-        if (m == 1) {
-            hbcVar.q0.m(((TLRPC.Dialog) mv6Var.n(0)).id, Integer.valueOf(i), 61);
-        } else {
-            hbcVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(mv6Var.m()), null, null);
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public uac(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

@@ -1,67 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-public final class il1 extends RadialProgressView {
-    public final byte R;
-    public final Object S;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class il1 implements TextWatcher {
+    public final byte a;
+    public final jl1 b;
 
-    public il1(l06 l06Var, Context context, byte b) {
-        super(context, null);
-        this.R = b;
-        this.S = l06Var;
+    public il1(jl1 jl1Var, byte b) {
+        this.a = b;
+        this.b = jl1Var;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.R) {
-            case 3:
-                super.invalidate();
-                yt8 yt8Var = ((PhotoViewer) this.S).i0;
-                if (yt8Var != null) {
-                    yt8Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        byte b = this.R;
-        Object obj = this.S;
-        switch (b) {
+    public final void afterTextChanged(Editable editable) {
+        hl1 hl1Var;
+        boolean z;
+        switch (this.a) {
             case 0:
-                super.setAlpha(f);
-                ((ll1) obj).f.invalidate();
-                return;
-            case 1:
-                super.setAlpha(f);
-                ((jp5) obj).e.invalidate();
-                return;
-            case 2:
-                super.setAlpha(f);
-                ((qt6) obj).h.invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                yt8 yt8Var = ((PhotoViewer) obj).i0;
-                if (yt8Var != null) {
-                    yt8Var.invalidate();
+                jl1 jl1Var = this.b;
+                y3b y3bVar = jl1Var.a;
+                if (y3bVar != null && jl1Var.l0 == 0 && (hl1Var = jl1Var.c) != null) {
+                    if (hl1Var.a.length() > 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    y3bVar.a(z, true);
                     return;
                 }
+                return;
+            default:
                 return;
         }
     }
 
-    public il1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, h8c h8cVar) {
-        super(contextThemeWrapper, h8cVar);
-        this.R = (byte) 3;
-        this.S = photoViewer;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                jl1 jl1Var = this.b;
+                jl1Var.j0(jl1Var.x.getText().toString());
+                return;
+        }
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

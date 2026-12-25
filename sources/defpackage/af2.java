@@ -2,32 +2,84 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 public final class af2 extends AnimatorListenerAdapter {
-    public final eg2 a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final gf2 f;
+    public final byte a = 1;
+    public final View b;
+    public final vo9 c;
+    public final ff2 d;
 
-    public af2(gf2 gf2Var, eg2 eg2Var, float f, float f2, float f3, float f4) {
-        this.f = gf2Var;
-        this.a = eg2Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public af2(ff2 ff2Var, vo9 vo9Var, View view) {
+        this.d = ff2Var;
+        this.c = vo9Var;
+        this.b = view;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(1.0f);
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        eg2 eg2Var = this.a;
-        eg2Var.getTransitionParams().e();
-        eg2Var.getPhotoImage().h0(this.b, this.c, this.d, this.e);
-        de2 de2Var = this.f.P;
-        if (de2Var != null) {
-            de2Var.h.setAlpha(1.0f);
+        byte b = this.a;
+        vo9 vo9Var = this.c;
+        ff2 ff2Var = this.d;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                animator.removeAllListeners();
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleY(1.0f);
+                view.setTranslationY(0.0f);
+                view.setTranslationY(0.0f);
+                if (ff2Var.y.remove(vo9Var)) {
+                    ff2Var.u(vo9Var);
+                    ff2Var.G();
+                    return;
+                }
+                return;
+            default:
+                animator.removeAllListeners();
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleY(1.0f);
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                if (ff2Var.A.remove(vo9Var)) {
+                    ff2Var.d(vo9Var);
+                    ff2Var.G();
+                    return;
+                }
+                return;
         }
-        eg2Var.invalidate();
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
+    }
+
+    public af2(ff2 ff2Var, View view, vo9 vo9Var) {
+        this.d = ff2Var;
+        this.b = view;
+        this.c = vo9Var;
+    }
+
+    private final void a(Animator animator) {
     }
 }

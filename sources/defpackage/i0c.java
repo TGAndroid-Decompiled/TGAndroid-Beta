@@ -1,23 +1,29 @@
 package defpackage;
-public abstract class i0c extends y13 implements a25 {
-    private final int arity;
 
-    public i0c(int i, x13 x13Var) {
-        super(x13Var);
-        this.arity = i;
-    }
-
-    @Override
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            iq9.a.getClass();
-            return jq9.a(this);
+import org.telegram.tgnet.tl.TL_keyboard;
+public abstract class i0c {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto != null) {
+            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+            if (cls.isInstance(type)) {
+                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+            }
+            return null;
         }
-        return super.toString();
+        return null;
+    }
+
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (a(keyboardButtonProto, cls) != null) {
+            return true;
+        }
+        return false;
     }
 }

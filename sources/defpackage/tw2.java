@@ -1,60 +1,34 @@
 package defpackage;
+public final class tw2 extends sw2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class tw2 extends xw2 {
-    public final boolean d;
-    public final int e;
-    public volatile boolean f;
-
-    public tw2(int i, String str, boolean z) {
-        super(str);
-        this.d = z;
-        this.e = i;
-        this.f = z;
-    }
-
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+    public final uw2 u(gx2 gx2Var) {
         boolean z;
-        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
-            return false;
+        double d = this.d;
+        if (d >= this.e && d <= this.f) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.f = z;
-        editor.putBoolean(e(), z);
-        return true;
+        r(z, Double.valueOf(d));
+        uw2 uw2Var = new uw2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(gx2Var, uw2Var);
+        return uw2Var;
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2) {
-            boolean z = this.f;
-            boolean z2 = this.d;
-            if (z != z2) {
-                this.f = z2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+            return;
         }
-        return false;
+        throw new IllegalArgumentException("precision " + d);
     }
 
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getBoolean(e(), this.d);
-        } catch (ClassCastException e) {
-            tk4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final boolean f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

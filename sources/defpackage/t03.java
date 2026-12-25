@@ -1,9 +1,13 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-public abstract class t03 {
-    public static ContentInfo.Builder a(ClipData clipData, int i) {
-        return new ContentInfo.Builder(clipData, i);
-    }
+import android.net.Uri;
+import android.os.Bundle;
+public interface t03 {
+    x03 build();
+
+    void c(Uri uri);
+
+    void d(int i);
+
+    void setExtras(Bundle bundle);
 }

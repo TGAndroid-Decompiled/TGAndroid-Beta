@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.messenger.MediaController;
-public final class n30 implements o7, ko9 {
+public final class n30 implements o7, kn9 {
     public final byte a;
     public final a50 b;
 
@@ -44,25 +44,25 @@ public final class n30 implements o7, ko9 {
             case 1:
                 if (i != 1 && i != 2) {
                     if (i == 4) {
-                        if (yxa.O0 == 1) {
-                            yxa.F(0);
+                        if (xwa.O0 == 1) {
+                            xwa.F(0);
                         } else {
-                            yxa.F(1);
+                            xwa.F(1);
                         }
-                    } else if (yxa.O0 == 2) {
-                        yxa.F(0);
+                    } else if (xwa.O0 == 2) {
+                        xwa.F(0);
                     } else {
-                        yxa.F(2);
+                        xwa.F(2);
                     }
                 } else {
-                    boolean z = yxa.K0;
-                    if ((z && i == 1) || (yxa.J0 && i == 2)) {
+                    boolean z = xwa.K0;
+                    if ((z && i == 1) || (xwa.J0 && i == 2)) {
                         MediaController.x().j0(0);
                     } else {
                         MediaController.x().j0(i);
                     }
                     a50Var.s1.f();
-                    if (z != yxa.K0) {
+                    if (z != xwa.K0) {
                         a50Var.q1.I0();
                         a50Var.I0(false);
                     }

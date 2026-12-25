@@ -1,37 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_editMessage;
-import org.telegram.ui.ActionBar.e;
-public final class lpa implements Runnable {
-    public final byte a;
-    public final eqa b;
-    public final TLRPC.TL_error c;
-    public final e d;
-    public final TLMethod_messages_editMessage e;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class lpa extends FrameLayout {
+    public final opa a;
 
-    public lpa(eqa eqaVar, TLRPC.TL_error tL_error, e eVar, TLMethod_messages_editMessage tLMethod_messages_editMessage, byte b) {
-        this.a = b;
-        this.b = eqaVar;
-        this.c = tL_error;
-        this.d = eVar;
-        this.e = tLMethod_messages_editMessage;
+    public lpa(opa opaVar, Context context) {
+        super(context);
+        this.a = opaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLMethod_messages_editMessage tLMethod_messages_editMessage = this.e;
-        e eVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                el.c0(eqaVar.currentAccount, tL_error, eVar, tLMethod_messages_editMessage, new Object[0]);
-                return;
-            default:
-                el.c0(eqaVar.currentAccount, tL_error, eVar, tLMethod_messages_editMessage, new Object[0]);
-                return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        opa opaVar = this.a;
+        View contentView = opaVar.getContentView();
+        contentView.getLocationInWindow(r3);
+        int[] iArr = {iArr[0] + opaVar.F, iArr[1] + opaVar.G};
+        int[] iArr2 = new int[2];
+        getLocationInWindow(iArr2);
+        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
+            motionEvent.offsetLocation(iArr2[0] - iArr[0], (cn.m + iArr2[1]) - iArr[1]);
+            return contentView.dispatchTouchEvent(motionEvent);
         }
+        if (!opaVar.B && !opaVar.E) {
+            opaVar.E = true;
+            opaVar.l(new h8b[0]);
+        }
+        return true;
     }
 }

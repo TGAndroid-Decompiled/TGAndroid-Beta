@@ -1,10 +1,17 @@
 package defpackage;
-public final class x9e {
-    public final cme a;
-    public final sc4 b;
+public final class x9e implements k68 {
+    public static final x9e a = new Object();
 
-    public x9e(cme cmeVar, sc4 sc4Var) {
-        this.a = cmeVar;
-        this.b = sc4Var;
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

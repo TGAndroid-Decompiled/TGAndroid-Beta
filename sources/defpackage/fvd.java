@@ -1,43 +1,62 @@
 package defpackage;
 
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.Intent;
-import android.os.Message;
-import android.util.Log;
-public final class fvd extends rq9 {
-    public final Context a;
-    public final cc5 b;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class fvd extends vb5 {
+    public final Bundle F;
 
-    public fvd(defpackage.cc5 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fvd.<init>(cc5, android.content.Context):void");
+    public fvd(yl4 yl4Var, bc5 bc5Var, cc5 cc5Var, Context context, Looper looper) {
+        super(212, yl4Var, bc5Var, cc5Var, context, looper);
+        this.F = new Bundle();
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        PendingIntent activity;
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        int i2 = dc5.a;
-        cc5 cc5Var = this.b;
-        Context context = this.a;
-        int c = cc5Var.c(context, i2);
-        int i3 = xc5.e;
-        if (c != 1 && c != 2 && c != 3 && c != 9) {
-            return;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        if (queryLocalInterface instanceof zvd) {
+            return (zvd) queryLocalInterface;
         }
-        Intent a = cc5Var.a(c, context, "n");
-        if (a == null) {
-            activity = null;
-        } else {
-            activity = PendingIntent.getActivity(context, 0, a, 201326592);
-        }
-        cc5Var.g(context, c, activity);
+        return new pqd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+    }
+
+    @Override
+    public final ng4[] f() {
+        return p5e.b;
+    }
+
+    @Override
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

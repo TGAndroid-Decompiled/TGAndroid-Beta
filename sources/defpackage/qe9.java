@@ -1,50 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class qe9 extends LinearLayout {
-    public boolean a;
-    public final te9 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class qe9 extends c4 {
+    public static final Parcelable.Creator<qe9> CREATOR = new jwd((byte) 28);
+    public final te9 a;
+    public final u81 b;
 
-    public qe9(te9 te9Var, Activity activity) {
-        super(activity);
-        this.b = te9Var;
-        this.a = false;
+    public qe9(String str, int i) {
+        rjf.h(str);
+        try {
+            this.a = te9.a(str);
+            try {
+                this.b = u81.a(i);
+            } catch (t81 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (se9 e2) {
+            throw new IllegalArgumentException(e2);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof qe9) {
+            qe9 qe9Var = (qe9) obj;
+            if (this.a.equals(qe9Var.a) && this.b.equals(qe9Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return y50.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        te9 te9Var = this.b;
-        h68 h68Var = te9Var.L;
-        h68 h68Var2 = te9Var.K;
-        this.a = true;
-        Point point = cn.q;
-        if (point.x > point.y) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        h68Var2.setItemCount(i3);
-        h68Var.setItemCount(i3);
-        h68Var2.getLayoutParams().height = cn.M(54.0f) * i3;
-        h68Var.getLayoutParams().height = cn.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        te9Var.R = size;
-        if (size != 0) {
-            te9Var.c(false);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        this.a.getClass();
+        nlf.l(parcel, 2, "public-key");
+        nlf.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        nlf.s(parcel, r);
     }
 }

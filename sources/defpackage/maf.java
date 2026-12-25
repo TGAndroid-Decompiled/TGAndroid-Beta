@@ -1,5 +1,15 @@
 package defpackage;
-public final class maf {
-    public static final maf b = new maf();
-    public final m7e a = new m7e(new Object());
+public abstract class maf {
+    public final byte a = 1;
+
+    public abstract Object d();
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
+        }
+    }
 }

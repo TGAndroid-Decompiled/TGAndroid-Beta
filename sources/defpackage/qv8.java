@@ -1,8 +1,13 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.RectF;
-public final class qv8 {
-    public Bitmap a;
-    public final RectF b = new RectF();
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+public abstract class qv8 {
+    public static Bundle a(PlaybackState playbackState) {
+        return playbackState.getExtras();
+    }
+
+    public static void b(PlaybackState.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
 }

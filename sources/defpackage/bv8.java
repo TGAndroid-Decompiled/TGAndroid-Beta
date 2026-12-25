@@ -1,226 +1,178 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class bv8 extends FrameLayout {
-    public final FrameLayout a;
-    public final TextureView b;
-    public final iz c;
-    public final yg0 d;
-    private Path e;
-    public final cv8 f;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Message;
+import java.util.Locale;
+public final class bv8 extends HandlerThread implements Handler.Callback {
+    public tz3 a;
+    public Handler b;
+    public Error c;
+    public RuntimeException d;
+    public cv8 e;
 
-    public bv8(cv8 cv8Var, Context context) {
-        super(context);
-        this.f = cv8Var;
-        this.e = new Path();
-        new Paint(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        frameLayout.setOutlineProvider(new tk((byte) 8));
-        frameLayout.setClipToOutline(true);
-        yg0 yg0Var = new yg0(context);
-        this.d = yg0Var;
-        frameLayout.addView(yg0Var);
-        frameLayout.setWillNotDraw(false);
-        iz izVar = new iz(context);
-        this.c = izVar;
-        izVar.setBackgroundColor(0);
-        frameLayout.addView(izVar, mgf.e(-1, -1, 17));
-        TextureView textureView = new TextureView(context);
-        this.b = textureView;
-        textureView.setOpaque(false);
-        izVar.addView(textureView, mgf.c(-1.0f, -1));
-        addView(frameLayout, mgf.c(-2.0f, -2));
-        setWillNotDraw(false);
+    public final void a(int i) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        EGLSurface eglCreatePbufferSurface;
+        boolean z4;
+        this.a.getClass();
+        tz3 tz3Var = this.a;
+        int[] iArr = tz3Var.b;
+        boolean z5 = false;
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        if (eglGetDisplay != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        i1e.e("eglGetDisplay failed", z);
+        int[] iArr2 = new int[2];
+        i1e.e("eglInitialize failed", EGL14.eglInitialize(eglGetDisplay, iArr2, 0, iArr2, 1));
+        tz3Var.c = eglGetDisplay;
+        EGLConfig[] eGLConfigArr = new EGLConfig[1];
+        int[] iArr3 = new int[1];
+        boolean eglChooseConfig = EGL14.eglChooseConfig(eglGetDisplay, tz3.h, 0, eGLConfigArr, 0, 1, iArr3, 0);
+        if (eglChooseConfig && iArr3[0] > 0 && eGLConfigArr[0] != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        Object[] objArr = {Boolean.valueOf(eglChooseConfig), Integer.valueOf(iArr3[0]), eGLConfigArr[0]};
+        String str = swc.a;
+        i1e.e(String.format(Locale.US, "eglChooseConfig failed: success=%b, numConfigs[0]=%d, configs[0]=%s", objArr), z2);
+        EGLConfig eGLConfig = eGLConfigArr[0];
+        EGLContext eglCreateContext = EGL14.eglCreateContext(tz3Var.c, eGLConfig, EGL14.EGL_NO_CONTEXT, i == 0 ? new int[]{12440, 2, 12344} : new int[]{12440, 2, 12992, 1, 12344}, 0);
+        if (eglCreateContext != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        i1e.e("eglCreateContext failed", z3);
+        tz3Var.d = eglCreateContext;
+        EGLDisplay eGLDisplay = tz3Var.c;
+        if (i == 1) {
+            eglCreatePbufferSurface = EGL14.EGL_NO_SURFACE;
+        } else {
+            eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(eGLDisplay, eGLConfig, i == 2 ? new int[]{12375, 1, 12374, 1, 12992, 1, 12344} : new int[]{12375, 1, 12374, 1, 12344}, 0);
+            if (eglCreatePbufferSurface != null) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            i1e.e("eglCreatePbufferSurface failed", z4);
+        }
+        i1e.e("eglMakeCurrent failed", EGL14.eglMakeCurrent(eGLDisplay, eglCreatePbufferSurface, eglCreatePbufferSurface, eglCreateContext));
+        tz3Var.e = eglCreatePbufferSurface;
+        GLES20.glGenTextures(1, iArr, 0);
+        i1e.d();
+        SurfaceTexture surfaceTexture = new SurfaceTexture(iArr[0]);
+        tz3Var.f = surfaceTexture;
+        surfaceTexture.setOnFrameAvailableListener(tz3Var);
+        SurfaceTexture surfaceTexture2 = this.a.f;
+        surfaceTexture2.getClass();
+        if (i != 0) {
+            z5 = true;
+        }
+        this.e = new cv8(this, surfaceTexture2, z5);
     }
 
-    public final void a(Canvas canvas) {
-        float f;
-        float f2;
-        Path path;
-        Path path2;
-        Path path3;
-        cv8 cv8Var = this.f;
-        float[] fArr = cv8Var.m;
-        y8b y8bVar = cv8Var.j;
-        if (cv8Var.n && cv8Var.e != null && cv8Var.a != null) {
-            cv8Var.i();
-            float left = cv8Var.o - getLeft();
-            float top = cv8Var.p - getTop();
-            canvas.save();
-            float f3 = cv8Var.O;
-            float f4 = cv8Var.A;
-            float f5 = ((f3 * f4) + 1.0f) - f4;
-            canvas.scale(f5, f5, cv8Var.s + left, cv8Var.t + top);
-            float f6 = cv8Var.J;
-            float f7 = cv8Var.A;
-            canvas.translate((f6 * f7) + left, (cv8Var.K * f7) + top);
-            ImageReceiver imageReceiver = cv8Var.g;
-            if (imageReceiver != null && imageReceiver.D()) {
-                float f8 = cv8Var.B;
-                if (f8 != 1.0f) {
-                    float f9 = f8 + 0.10666667f;
-                    cv8Var.B = f9;
-                    if (f9 > 1.0f) {
-                        cv8Var.B = 1.0f;
-                    } else {
-                        cv8Var.f();
-                    }
-                }
-                cv8Var.g.setAlpha(cv8Var.B);
+    public final void b() {
+        this.a.getClass();
+        tz3 tz3Var = this.a;
+        tz3Var.a.removeCallbacks(tz3Var);
+        try {
+            SurfaceTexture surfaceTexture = tz3Var.f;
+            if (surfaceTexture != null) {
+                surfaceTexture.release();
+                GLES20.glDeleteTextures(1, tz3Var.b, 0);
             }
-            float f10 = cv8Var.u;
-            float f11 = cv8Var.v;
-            float f12 = cv8Var.w;
-            float f13 = cv8Var.y;
-            if (f12 == f13 && cv8Var.x == cv8Var.z) {
-                f2 = 1.0f;
-            } else {
-                if (f5 < 1.0f) {
-                    f = 0.0f;
-                } else if (f5 < 1.4f) {
-                    f = (f5 - 1.0f) / 0.4f;
-                } else {
-                    f = 1.0f;
-                }
-                float f14 = cv8Var.z;
-                f2 = 1.0f;
-                float f15 = cv8Var.x;
-                float f16 = ((f14 - f15) / 2.0f) * f;
-                f10 -= f16;
-                float f17 = ((f13 - f12) / 2.0f) * f;
-                f11 -= f17;
-                ImageReceiver imageReceiver2 = cv8Var.f;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.h0(f10, f11, (f16 * 2.0f) + f15, (f17 * 2.0f) + f12);
-                }
+        } finally {
+            EGLDisplay eGLDisplay = tz3Var.c;
+            if (eGLDisplay != null && !eGLDisplay.equals(EGL14.EGL_NO_DISPLAY)) {
+                EGLDisplay eGLDisplay2 = tz3Var.c;
+                EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+                EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
             }
-            if (!cv8Var.R) {
-                ImageReceiver imageReceiver3 = cv8Var.f;
-                if (imageReceiver3 != null) {
-                    if (cv8Var.B != f2) {
-                        if (imageReceiver3.x() != null || cv8Var.f.l() != null || cv8Var.g.x() != null || cv8Var.g.l() != null) {
-                            invalidate();
-                        }
-                        cv8Var.f.g(canvas);
-                        ImageReceiver imageReceiver4 = cv8Var.g;
-                        ImageReceiver imageReceiver5 = cv8Var.f;
-                        imageReceiver4.h0(imageReceiver5.O0, imageReceiver5.P0, imageReceiver5.Q0, imageReceiver5.R0);
-                        cv8Var.g.g(canvas);
-                    } else {
-                        cv8Var.g.h0(imageReceiver3.O0, imageReceiver3.P0, imageReceiver3.Q0, imageReceiver3.R0);
-                        cv8Var.g.g(canvas);
-                        if (cv8Var.g.x() != null || cv8Var.g.l() != null) {
-                            invalidate();
-                        }
-                    }
-                }
-            } else {
-                float f18 = cv8Var.s - cv8Var.u;
-                FrameLayout frameLayout = this.a;
-                frameLayout.setPivotX(f18);
-                frameLayout.setPivotY(cv8Var.t - cv8Var.v);
-                frameLayout.setScaleY(f5);
-                frameLayout.setScaleX(f5);
-                frameLayout.setTranslationX((cv8Var.J * f5 * cv8Var.A) + f10 + left);
-                frameLayout.setTranslationY((cv8Var.K * f5 * cv8Var.A) + f11 + top);
+            EGLSurface eGLSurface2 = tz3Var.e;
+            if (eGLSurface2 != null && !eGLSurface2.equals(EGL14.EGL_NO_SURFACE)) {
+                EGL14.eglDestroySurface(tz3Var.c, tz3Var.e);
             }
-            if (cv8Var.i) {
-                cv8Var.h.setAlpha(cv8Var.f.getAlpha());
-                cv8Var.h.r0(cv8Var.f.y());
-                ImageReceiver imageReceiver6 = cv8Var.h;
-                ImageReceiver imageReceiver7 = cv8Var.f;
-                imageReceiver6.h0(imageReceiver7.O0, imageReceiver7.P0, imageReceiver7.Q0, imageReceiver7.R0);
-                cv8Var.h.g(canvas);
-                int[] y = cv8Var.f.y();
-                float f19 = y[0];
-                fArr[1] = f19;
-                fArr[0] = f19;
-                float f20 = y[1];
-                fArr[3] = f20;
-                fArr[2] = f20;
-                float f21 = y[2];
-                fArr[5] = f21;
-                fArr[4] = f21;
-                float f22 = y[3];
-                fArr[7] = f22;
-                fArr[6] = f22;
-                RectF rectF = cn.P;
-                ImageReceiver imageReceiver8 = cv8Var.f;
-                rectF.set(imageReceiver8.O0, imageReceiver8.P0, imageReceiver8.v(), cv8Var.f.w());
-                path = cv8Var.l;
-                path.rewind();
-                path2 = cv8Var.l;
-                path2.addRoundRect(rectF, fArr, Path.Direction.CW);
-                canvas.save();
-                path3 = cv8Var.l;
-                canvas.clipPath(path3);
-                if (cv8Var.k != null) {
-                    ImageReceiver imageReceiver9 = cv8Var.f;
-                    canvas.translate(imageReceiver9.O0, imageReceiver9.P0);
-                    x8b x8bVar = cv8Var.k;
-                    bv8 bv8Var = cv8Var.d;
-                    ImageReceiver imageReceiver10 = cv8Var.f;
-                    x8bVar.c(canvas, bv8Var, (int) imageReceiver10.Q0, (int) imageReceiver10.R0, 1.0f, false);
-                } else {
-                    y8bVar.h(or2.p(-1, (int) (cv8Var.f.getAlpha() * 82.875f)));
-                    ImageReceiver imageReceiver11 = cv8Var.f;
-                    y8bVar.setBounds((int) imageReceiver11.O0, (int) imageReceiver11.P0, (int) imageReceiver11.v(), (int) cv8Var.f.w());
-                    y8bVar.draw(canvas);
-                }
-                canvas.restore();
-                invalidate();
+            EGLContext eGLContext = tz3Var.d;
+            if (eGLContext != null) {
+                EGL14.eglDestroyContext(tz3Var.c, eGLContext);
             }
-            canvas.restore();
+            EGL14.eglReleaseThread();
+            EGLDisplay eGLDisplay3 = tz3Var.c;
+            if (eGLDisplay3 != null && !eGLDisplay3.equals(EGL14.EGL_NO_DISPLAY)) {
+                EGL14.eglTerminate(tz3Var.c);
+            }
+            tz3Var.c = null;
+            tz3Var.d = null;
+            tz3Var.e = null;
+            tz3Var.f = null;
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        av8 av8Var;
-        cv8 cv8Var = this.f;
-        float[] fArr = cv8Var.Q;
-        if (cv8Var.C == null) {
-            float f3 = cv8Var.P;
-            if (f3 != 1.0f) {
-                float f4 = f3 + 0.07272727f;
-                cv8Var.P = f4;
-                if (f4 > 1.0f) {
-                    cv8Var.P = 1.0f;
-                } else {
-                    cv8Var.f();
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        try {
+            if (i != 1) {
+                if (i == 2) {
+                    try {
+                        b();
+                    } finally {
+                        try {
+                            return true;
+                        } finally {
+                        }
+                    }
+                    return true;
+                }
+            } else {
+                try {
+                    try {
+                        a(message.arg1);
+                        synchronized (this) {
+                            notify();
+                        }
+                        return true;
+                    } catch (RuntimeException e) {
+                        b2e.e("PlaceholderSurface", "Failed to initialize placeholder surface", e);
+                        this.d = e;
+                        synchronized (this) {
+                            notify();
+                        }
+                    }
+                } catch (Error e2) {
+                    b2e.e("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
+                    this.c = e2;
+                    synchronized (this) {
+                        notify();
+                    }
+                } catch (u95 e3) {
+                    b2e.e("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
+                    this.d = new IllegalStateException(e3);
+                    synchronized (this) {
+                        notify();
+                    }
                 }
             }
+            return true;
+        } catch (Throwable th) {
+            synchronized (this) {
+                notify();
+                throw th;
+            }
         }
-        float interpolation = m93.f.getInterpolation(cv8Var.P) * cv8Var.A;
-        float measuredHeight = getMeasuredHeight();
-        if (interpolation != 1.0f && (av8Var = cv8Var.F) != null) {
-            av8Var.b(fArr);
-            canvas.save();
-            float f5 = 1.0f - interpolation;
-            float f6 = fArr[0] * f5;
-            float measuredHeight2 = (fArr[1] * f5) + (getMeasuredHeight() * interpolation);
-            canvas.clipRect(0.0f, f6, getMeasuredWidth(), measuredHeight2);
-            a(canvas);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            f2 = measuredHeight2;
-            f = f6;
-        } else {
-            a(canvas);
-            super.dispatchDraw(canvas);
-            f = 0.0f;
-            f2 = measuredHeight;
-        }
-        cv8Var.d(canvas, 1.0f - interpolation, cv8Var.o - getLeft(), cv8Var.p - getTop(), f, f2);
     }
 }

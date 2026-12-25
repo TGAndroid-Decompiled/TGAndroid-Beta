@@ -1,37 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class zb1 implements iyc, jyc, x78 {
-    public final mc1 a;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class zb1 extends lo9 {
+    public boolean a;
+    public final kc1 b;
 
-    public zb1(mc1 mc1Var) {
-        this.a = mc1Var;
+    public zb1(kc1 kc1Var) {
+        this.b = kc1Var;
     }
 
     @Override
-    public final rqd A1(View view, rqd rqdVar) {
-        return this.a.onInsetsInternal(view, rqdVar);
-    }
-
-    @Override
-    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = htcVar.H;
-        if (obj instanceof jc1) {
-            this.a.h0(((jc1) obj).c, (ic1) view);
-            z = true;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int abs;
+        kc1 kc1Var = this.b;
+        ArrayList arrayList = kc1Var.x;
+        int K0 = kc1Var.b.K0();
+        boolean z = false;
+        if (K0 == -1) {
+            abs = 0;
         } else {
-            z = false;
+            abs = Math.abs(kc1Var.b.M0() - K0) + 1;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.q0((htc) obj, (View) obj2);
+        if (abs > 0) {
+            int size = kc1Var.c.j3.H.size();
+            if (!kc1Var.I && !kc1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                cn.g3(new f31(this, (hc1) y50.g(1, arrayList), (byte) 9));
+            }
+        }
+        if (i2 != 0 && this.a) {
+            uy4 uy4Var = kc1Var.f;
+            if (i2 < 0) {
+                z = true;
+            }
+            uy4Var.e(z, true);
+        }
+        this.a = true;
     }
 }

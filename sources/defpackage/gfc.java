@@ -1,17 +1,29 @@
 package defpackage;
-public enum gfc extends rhc {
+public enum gfc extends hgc {
     public gfc() {
-        super("RawtextLessthanSign", 13);
+        super("Comment", 46);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (on1Var.m('/')) {
-            bfcVar.e();
-            bfcVar.a(rhc.H);
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        hdc hdcVar = rdcVar.n;
+        char i = mn1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    hdcVar.e.append(mn1Var.g('-', 0));
+                    return;
+                }
+                rdcVar.l(this);
+                rdcVar.i();
+                rdcVar.c = hgc.a;
+                return;
+            }
+            rdcVar.a(hgc.o0);
             return;
         }
-        bfcVar.f('<');
-        bfcVar.c = rhc.e;
+        rdcVar.m(this);
+        mn1Var.a();
+        hdcVar.e.append((char) 65533);
     }
 }

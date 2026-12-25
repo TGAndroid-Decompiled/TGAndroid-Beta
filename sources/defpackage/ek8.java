@@ -1,57 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class ek8 implements dyc {
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class ek8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
     public final byte a;
-    public final TL_stars.TL_starGiftUnique b;
-    public final long c;
-    public final f38 d;
-    public final Object e;
-    public final Object f;
+    public final PeerConnection b;
+    public final MediaStream c;
 
-    public ek8(f38 f38Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+    public ek8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
         this.a = b;
-        this.d = f38Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
+    }
+
+    @Override
+    public final void run() {
         byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        f38 f38Var = this.d;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                ((dl8) f38Var).P0((boolean[]) obj4, this.b, this.c, (bk8) obj3, (pdb) obj, (l31) obj2);
+                peerConnection.lambda$removeStream$19(mediaStream);
                 return;
             default:
-                meb mebVar = (meb) f38Var;
-                m75 m75Var = (m75) obj3;
-                String str = (String) obj2;
-                ((l31) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    wcb wcbVar = mebVar.O2;
-                    if (wcbVar != null) {
-                        if (m75Var != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        wcbVar.a(this.b, this.c, z);
-                    }
-                    if (m75Var != null) {
-                        cn.g3(new e75(m75Var, (byte) 3));
-                        mebVar.P0 = true;
-                    }
-                    mebVar.dismiss();
-                    return;
-                }
+                peerConnection.lambda$dispose$47(mediaStream);
                 return;
         }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

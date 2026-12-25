@@ -1,55 +1,41 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-public final class orc extends aw4 implements RunnableFuture {
-    public volatile nrc n;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class orc {
+    public static final jpf a;
+    public static final tv6 b;
 
-    public orc(Callable callable) {
-        this.n = new nrc(this, callable);
-    }
-
-    @Override
-    public final void d() {
-        nrc nrcVar;
-        Object obj = this.a;
-        if ((obj instanceof h2) && ((h2) obj).a && (nrcVar = this.n) != null) {
-            rx rxVar = nrc.e;
-            rx rxVar2 = nrc.d;
-            Runnable runnable = (Runnable) nrcVar.get();
-            if (runnable instanceof Thread) {
-                p46 p46Var = new p46(nrcVar);
-                p46Var.a(Thread.currentThread());
-                if (nrcVar.compareAndSet(runnable, p46Var)) {
-                    try {
-                        ((Thread) runnable).interrupt();
-                    } finally {
-                        if (((Runnable) nrcVar.getAndSet(rxVar2)) == rxVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                    }
+    static {
+        bpf.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new jpf();
+        } else if (i >= 28) {
+            a = new rrc();
+        } else if (i >= 26) {
+            a = new rrc();
+        } else {
+            if (i >= 24) {
+                if (qrc.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+                } else {
+                    a = new jpf();
                 }
             }
+            a = new jpf();
         }
-        this.n = null;
+        b = new tv6(16);
+        Trace.endSection();
     }
 
-    @Override
-    public final String j() {
-        nrc nrcVar = this.n;
-        if (nrcVar != null) {
-            return "task=[" + nrcVar + "]";
-        }
-        return super.j();
+    public static android.graphics.Typeface a(android.content.Context r12, defpackage.xw4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.js r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.orc.a(android.content.Context, xw4, android.content.res.Resources, int, java.lang.String, int, int, js):android.graphics.Typeface");
     }
 
-    @Override
-    public final void run() {
-        nrc nrcVar = this.n;
-        if (nrcVar != null) {
-            nrcVar.run();
-        }
-        this.n = null;
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

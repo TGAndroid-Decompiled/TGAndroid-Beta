@@ -18,7 +18,7 @@ import java.util.Random;
 import java.util.TimeZone;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.PhotoViewer;
-public final class bh0 implements k2d {
+public final class bh0 implements y0d {
     public int a;
     public boolean b;
     public final Object c;
@@ -30,7 +30,7 @@ public final class bh0 implements k2d {
         boolean z;
         int glCreateProgram = GLES20.glCreateProgram();
         this.a = glCreateProgram;
-        q2e.d();
+        i1e.d();
         a(glCreateProgram, 35633, str);
         a(glCreateProgram, 35632, str2);
         GLES20.glLinkProgram(glCreateProgram);
@@ -41,12 +41,12 @@ public final class bh0 implements k2d {
         } else {
             z = false;
         }
-        q2e.e("Unable to link shader program: \n" + GLES20.glGetProgramInfoLog(glCreateProgram), z);
+        i1e.e("Unable to link shader program: \n" + GLES20.glGetProgramInfoLog(glCreateProgram), z);
         GLES20.glUseProgram(glCreateProgram);
         this.e = new HashMap();
         int[] iArr2 = new int[1];
         GLES20.glGetProgramiv(glCreateProgram, 35721, iArr2, 0);
-        this.c = new o95[iArr2[0]];
+        this.c = new m95[iArr2[0]];
         for (int i = 0; i < iArr2[0]; i++) {
             int i2 = this.a;
             int[] iArr3 = new int[1];
@@ -66,14 +66,14 @@ public final class bh0 implements k2d {
                 }
             }
             String str3 = new String(bArr, 0, i3);
-            o95 o95Var = new o95(str3, GLES20.glGetAttribLocation(i2, str3));
-            ((o95[]) this.c)[i] = o95Var;
-            ((HashMap) this.e).put(str3, o95Var);
+            m95 m95Var = new m95(str3, GLES20.glGetAttribLocation(i2, str3));
+            ((m95[]) this.c)[i] = m95Var;
+            ((HashMap) this.e).put(str3, m95Var);
         }
         this.f = new HashMap();
         int[] iArr4 = new int[1];
         GLES20.glGetProgramiv(this.a, 35718, iArr4, 0);
-        this.d = new p95[iArr4[0]];
+        this.d = new n95[iArr4[0]];
         for (int i5 = 0; i5 < iArr4[0]; i5++) {
             int i6 = this.a;
             int[] iArr5 = new int[1];
@@ -94,11 +94,11 @@ public final class bh0 implements k2d {
                 }
             }
             String str4 = new String(bArr2, 0, i7);
-            p95 p95Var = new p95(str4, GLES20.glGetUniformLocation(i6, str4), iArr6[0]);
-            ((p95[]) this.d)[i5] = p95Var;
-            ((HashMap) this.f).put(str4, p95Var);
+            n95 n95Var = new n95(str4, GLES20.glGetUniformLocation(i6, str4), iArr6[0]);
+            ((n95[]) this.d)[i5] = n95Var;
+            ((HashMap) this.f).put(str4, n95Var);
         }
-        q2e.d();
+        i1e.d();
     }
 
     public static void a(int i, int i2, String str) {
@@ -111,67 +111,67 @@ public final class bh0 implements k2d {
         if (iArr[0] == 1) {
             z = true;
         }
-        q2e.e(GLES20.glGetShaderInfoLog(glCreateShader) + ", source: \n" + str, z);
+        i1e.e(GLES20.glGetShaderInfoLog(glCreateShader) + ", source: \n" + str, z);
         GLES20.glAttachShader(i, glCreateShader);
         GLES20.glDeleteShader(glCreateShader);
-        q2e.d();
+        i1e.d();
     }
 
     public final void b() {
-        o95[] o95VarArr;
-        p95[] p95VarArr;
+        m95[] m95VarArr;
+        n95[] n95VarArr;
         int i;
-        for (o95 o95Var : (o95[]) this.c) {
-            FloatBuffer floatBuffer = o95Var.b;
-            alf.l(floatBuffer, "call setBuffer before bind");
+        for (m95 m95Var : (m95[]) this.c) {
+            FloatBuffer floatBuffer = m95Var.b;
+            tjf.l(floatBuffer, "call setBuffer before bind");
             GLES20.glBindBuffer(34962, 0);
-            GLES20.glVertexAttribPointer(o95Var.a, (int) o95Var.c, 5126, false, 0, (Buffer) floatBuffer);
-            GLES20.glEnableVertexAttribArray(o95Var.a);
-            q2e.d();
+            GLES20.glVertexAttribPointer(m95Var.a, (int) m95Var.c, 5126, false, 0, (Buffer) floatBuffer);
+            GLES20.glEnableVertexAttribArray(m95Var.a);
+            i1e.d();
         }
-        for (p95 p95Var : (p95[]) this.d) {
+        for (n95 n95Var : (n95[]) this.d) {
             boolean z = this.b;
-            int[] iArr = p95Var.d;
-            float[] fArr = p95Var.c;
-            int i2 = p95Var.a;
-            int i3 = p95Var.b;
+            int[] iArr = n95Var.d;
+            float[] fArr = n95Var.c;
+            int i2 = n95Var.a;
+            int i3 = n95Var.b;
             if (i3 != 5124) {
                 if (i3 != 5126) {
                     if (i3 != 35815 && i3 != 36198) {
                         switch (i3) {
                             case 35664:
                                 GLES20.glUniform2fv(i2, 1, fArr, 0);
-                                q2e.d();
+                                i1e.d();
                                 break;
                             case 35665:
                                 GLES20.glUniform3fv(i2, 1, fArr, 0);
-                                q2e.d();
+                                i1e.d();
                                 break;
                             case 35666:
                                 GLES20.glUniform4fv(i2, 1, fArr, 0);
-                                q2e.d();
+                                i1e.d();
                                 break;
                             case 35667:
                                 GLES20.glUniform2iv(i2, 1, iArr, 0);
-                                q2e.d();
+                                i1e.d();
                                 break;
                             case 35668:
                                 GLES20.glUniform3iv(i2, 1, iArr, 0);
-                                q2e.d();
+                                i1e.d();
                                 break;
                             case 35669:
                                 GLES20.glUniform4iv(i2, 1, iArr, 0);
-                                q2e.d();
+                                i1e.d();
                                 break;
                             default:
                                 switch (i3) {
                                     case 35675:
                                         GLES20.glUniformMatrix3fv(i2, 1, false, fArr, 0);
-                                        q2e.d();
+                                        i1e.d();
                                         break;
                                     case 35676:
                                         GLES20.glUniformMatrix4fv(i2, 1, false, fArr, 0);
-                                        q2e.d();
+                                        i1e.d();
                                         break;
                                     default:
                                         switch (i3) {
@@ -179,15 +179,15 @@ public final class bh0 implements k2d {
                                             case 35679:
                                                 break;
                                             default:
-                                                w5c.h(dg9.m(i3, "Unexpected uniform type: "));
+                                                qac.g(bxb.i(i3, "Unexpected uniform type: "));
                                                 return;
                                         }
                                 }
                         }
                     }
-                    if (p95Var.e != 0) {
-                        GLES20.glActiveTexture((p95Var.f ? 1 : 0) + 33984);
-                        q2e.d();
+                    if (n95Var.e != 0) {
+                        GLES20.glActiveTexture((n95Var.f ? 1 : 0) + 33984);
+                        i1e.d();
                         int i4 = 9729;
                         switch (i3) {
                             case 35678:
@@ -204,31 +204,31 @@ public final class bh0 implements k2d {
                                 i = 36197;
                                 break;
                             default:
-                                w5c.h(dg9.m(i3, "Unexpected sampler type: "));
+                                qac.g(bxb.i(i3, "Unexpected sampler type: "));
                                 return;
                         }
-                        q2e.b(i, p95Var.e, i4);
+                        i1e.b(i, n95Var.e, i4);
                         if (i3 == 35678) {
-                            if (p95Var.g == 9987) {
+                            if (n95Var.g == 9987) {
                                 GLES20.glGenerateMipmap(3553);
-                                q2e.d();
+                                i1e.d();
                             }
-                            GLES20.glTexParameteri(3553, 10241, p95Var.g);
-                            q2e.d();
+                            GLES20.glTexParameteri(3553, 10241, n95Var.g);
+                            i1e.d();
                         }
-                        GLES20.glUniform1i(i2, p95Var.f ? 1 : 0);
-                        q2e.d();
+                        GLES20.glUniform1i(i2, n95Var.f ? 1 : 0);
+                        i1e.d();
                     } else {
-                        w5c.h("No call to setSamplerTexId() before bind.");
+                        qac.g("No call to setSamplerTexId() before bind.");
                         return;
                     }
                 } else {
                     GLES20.glUniform1fv(i2, 1, fArr, 0);
-                    q2e.d();
+                    i1e.d();
                 }
             } else {
                 GLES20.glUniform1iv(i2, 1, iArr, 0);
-                q2e.d();
+                i1e.d();
             }
         }
     }
@@ -238,7 +238,7 @@ public final class bh0 implements k2d {
             return;
         }
         GLES20.glDeleteProgram(this.a);
-        q2e.d();
+        i1e.d();
     }
 
     public final void d() {
@@ -266,40 +266,40 @@ public final class bh0 implements k2d {
     }
 
     public final void f(String str, float[] fArr) {
-        o95 o95Var = (o95) ((HashMap) this.e).get(str);
-        o95Var.getClass();
-        o95Var.b = (FloatBuffer) ByteBuffer.allocateDirect(fArr.length << 2).order(ByteOrder.nativeOrder()).asFloatBuffer().put(fArr).flip();
-        o95Var.c = (byte) 4;
+        m95 m95Var = (m95) ((HashMap) this.e).get(str);
+        m95Var.getClass();
+        m95Var.b = (FloatBuffer) ByteBuffer.allocateDirect(fArr.length << 2).order(ByteOrder.nativeOrder()).asFloatBuffer().put(fArr).flip();
+        m95Var.c = (byte) 4;
     }
 
     public final void g(String str, float f) {
-        p95 p95Var = (p95) ((HashMap) this.f).get(str);
-        p95Var.getClass();
-        p95Var.c[0] = f;
+        n95 n95Var = (n95) ((HashMap) this.f).get(str);
+        n95Var.getClass();
+        n95Var.c[0] = f;
     }
 
     public final void h(String str, float[] fArr) {
-        p95 p95Var = (p95) ((HashMap) this.f).get(str);
-        p95Var.getClass();
-        System.arraycopy(fArr, 0, p95Var.c, 0, fArr.length);
+        n95 n95Var = (n95) ((HashMap) this.f).get(str);
+        n95Var.getClass();
+        System.arraycopy(fArr, 0, n95Var.c, 0, fArr.length);
     }
 
     public final void i(int i, String str) {
-        p95 p95Var = (p95) ((HashMap) this.f).get(str);
-        p95Var.getClass();
-        p95Var.d[0] = i;
+        n95 n95Var = (n95) ((HashMap) this.f).get(str);
+        n95Var.getClass();
+        n95Var.d[0] = i;
     }
 
     public final void j(int i, int i2, String str) {
-        p95 p95Var = (p95) ((HashMap) this.f).get(str);
-        p95Var.getClass();
-        p95Var.e = i;
-        p95Var.f = i2;
+        n95 n95Var = (n95) ((HashMap) this.f).get(str);
+        n95Var.getClass();
+        n95Var.e = i;
+        n95Var.f = i2;
     }
 
     @Override
-    public final void onError(m2d m2dVar, Exception exc) {
-        tk4.g(exc, true);
+    public final void onError(a1d a1dVar, Exception exc) {
+        rk4.g(exc, true);
     }
 
     @Override
@@ -325,7 +325,7 @@ public final class bh0 implements k2d {
         if (i2 != mediaController.q0) {
             return;
         }
-        mediaController.F0((fi7) this.c, (int[]) this.d, this.b, z, i);
+        mediaController.F0((qh7) this.c, (int[]) this.d, this.b, z, i);
     }
 
     @Override
@@ -341,7 +341,7 @@ public final class bh0 implements k2d {
     public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
         float f2;
         MediaController mediaController = (MediaController) this.f;
-        if (((l5a) this.e) == null && i2 != 0) {
+        if (((k4a) this.e) == null && i2 != 0) {
             f2 = (i * f) / i2;
         } else {
             f2 = 1.0f;
@@ -384,27 +384,27 @@ public final class bh0 implements k2d {
     }
 
     public bh0(Context context, int i, int i2) {
-        this(ayc.U(context, i), ayc.U(context, i2));
+        this(swc.U(context, i), swc.U(context, i2));
     }
 
-    public bh0(rn2 rn2Var, byte[] bArr) {
-        this.f = rn2Var;
-        this.a = rn2Var.e;
-        this.c = rn2Var.d;
-        this.d = rn2Var.f;
+    public bh0(pn2 pn2Var, byte[] bArr) {
+        this.f = pn2Var;
+        this.a = pn2Var.e;
+        this.c = pn2Var.d;
+        this.d = pn2Var.f;
         ?? obj = new Object();
         obj.a = 0L;
         obj.b = 0L;
         obj.c = 0;
-        if (m5f.a == null) {
-            synchronized (zxe.a) {
-                if (m5f.a == null) {
-                    m5f.a = new m5f[0];
+        if (d4f.a == null) {
+            synchronized (qwe.a) {
+                if (d4f.a == null) {
+                    d4f.a = new d4f[0];
                 }
             }
         }
-        obj.d = m5f.a;
-        byte[] bArr2 = qce.b;
+        obj.d = d4f.a;
+        byte[] bArr2 = obe.b;
         obj.e = bArr2;
         obj.f = bArr2;
         obj.h = "";
@@ -413,25 +413,25 @@ public final class bh0 implements k2d {
         obj.s = 180000L;
         obj.w = bArr2;
         obj.x = "";
-        obj.y = qce.a;
+        obj.y = obe.a;
         obj.H = false;
         this.e = obj;
         this.b = false;
-        obj.H = eyd.a(rn2Var.a);
-        rn2Var.h.getClass();
+        obj.H = vwd.a(pn2Var.a);
+        pn2Var.h.getClass();
         obj.a = System.currentTimeMillis();
-        rn2Var.h.getClass();
+        pn2Var.h.getClass();
         obj.b = SystemClock.elapsedRealtime();
         obj.s = TimeZone.getDefault().getOffset(obj.a) / 1000;
         obj.f = bArr;
     }
 
-    public bh0(MediaController mediaController, int i, fi7 fi7Var, int[] iArr, boolean z, l5a l5aVar) {
+    public bh0(MediaController mediaController, int i, qh7 qh7Var, int[] iArr, boolean z, k4a k4aVar) {
         this.f = mediaController;
         this.a = i;
-        this.c = fi7Var;
+        this.c = qh7Var;
         this.d = iArr;
         this.b = z;
-        this.e = l5aVar;
+        this.e = k4aVar;
     }
 }

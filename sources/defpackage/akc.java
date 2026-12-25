@@ -1,24 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class akc extends k66 {
-    public final long t2;
-    public final ckc u2;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
+public final class akc {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public xg8 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    public akc(ckc ckcVar, Context context, int i, mv6 mv6Var, long j, e eVar, long j2) {
-        super(context, i, mv6Var, j, eVar, null);
-        this.u2 = ckcVar;
-        this.t2 = j2;
+    public akc(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    @Override
-    public final boolean I0() {
-        TLRPC.Chat N0 = this.u2.b.getMessagesController().N0(Long.valueOf(this.t2));
-        if (N0 != null && hh2.y(3, N0)) {
-            return true;
+    public final synchronized ohc a() {
+        ohc ohcVar;
+        String U = this.b.U();
+        Pattern pattern = ohc.d;
+        ohcVar = null;
+        if (!TextUtils.isEmpty(U)) {
+            String[] split = U.split("!", -1);
+            if (split.length == 2) {
+                ohcVar = new ohc(split[0], split[1]);
+            }
         }
-        return false;
+        return ohcVar;
+    }
+
+    public final synchronized void b() {
+        this.b = xg8.C(this.a, this.c);
+    }
+
+    public final synchronized void c(ohc ohcVar) {
+        this.b.Y(ohcVar.c);
     }
 }

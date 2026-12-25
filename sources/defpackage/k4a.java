@@ -1,46 +1,59 @@
 package defpackage;
 
+import android.content.Context;
 import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_uploadRingtone;
-public final class k4a implements f38 {
-    public final int a;
-    public final String b;
-    public boolean c;
+public final class k4a implements k95 {
+    public volatile n6a a;
+    public volatile long b;
+    public final boolean c;
 
-    public k4a(String str, int i) {
-        this.a = i;
-        this.b = str;
-        j38.f(i).a(this, j38.W1);
-        j38.f(i).a(this, j38.X1);
-        ok4.I(i).k0(false, 50331648, str, true);
+    public k4a(n6a n6aVar, long j, boolean z) {
+        this.a = n6aVar;
+        this.b = j;
+        this.c = z;
     }
 
-    public final void a() {
-        int i = this.a;
-        j38.f(i).n(this, j38.W1);
-        j38.f(i).n(this, j38.X1);
+    public static k4a h(qh7 qh7Var, File file) {
+        long j;
+        long j2;
+        if (qh7Var != null && qh7Var.s4() && qh7Var.I0() != null) {
+            long j3 = qh7Var.I0().id;
+            n6a V1 = qh7Var.V1(m6a.a(j3));
+            if (V1 != null) {
+                long[] jArr = (long[]) m6a.a.get(Long.valueOf(j3));
+                if (jArr != null) {
+                    j = jArr[1];
+                    j2 = 0;
+                } else {
+                    j = 0;
+                    j2 = 0;
+                }
+                if (j <= j2) {
+                    j = (long) (qh7Var.P0() * 1000.0d);
+                }
+                k4a k4aVar = new k4a(V1, j, false);
+                if (m6a.a(j3) <= 0) {
+                    m6a.b(j3, file, new dp6(k4aVar, qh7Var, j3, (byte) 26));
+                }
+                return k4aVar;
+            }
+            return null;
+        }
+        return null;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == j38.W1) {
-            String str = (String) objArr[0];
-            if (!this.c && str.equals(this.b)) {
-                TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-                TLMethod_account_uploadRingtone tLMethod_account_uploadRingtone = new TLMethod_account_uploadRingtone();
-                tLMethod_account_uploadRingtone.file = inputFile;
-                tLMethod_account_uploadRingtone.file_name = inputFile.name;
-                String F = ok4.F(new File(inputFile.name));
-                tLMethod_account_uploadRingtone.mime_type = F;
-                if ("ogg".equals(F)) {
-                    tLMethod_account_uploadRingtone.mime_type = "audio/ogg";
-                } else {
-                    tLMethod_account_uploadRingtone.mime_type = "audio/mpeg";
-                }
-                ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_uploadRingtone, new uk5(this, (byte) 28));
-            }
-        }
+    public final boolean d(int i, int i2) {
+        return false;
+    }
+
+    @Override
+    public final r95 f(Context context, boolean z) {
+        return new j4a(this);
+    }
+
+    @Override
+    public final long g(long j) {
+        return j;
     }
 }

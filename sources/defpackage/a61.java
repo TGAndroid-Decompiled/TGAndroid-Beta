@@ -1,176 +1,82 @@
 package defpackage;
+public final class a61 {
+    public static final a61 H;
+    public static final a61 I;
+    public static final a61 J;
+    public static final a61 K;
+    public static final a61 L;
+    public static final a61 M;
+    public static final a61[] N;
+    public static final a61 e;
+    public static final a61 f;
+    public static final a61 h;
+    public static final a61 n;
+    public static final a61 r;
+    public static final a61 s;
+    public static final a61 w;
+    public static final a61 x;
+    public static final a61 y;
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final z51 d;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class a61 extends ClickableSpan {
-    public final byte a;
-    public final Object b;
-
-    public a61(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        z51 z51Var = z51.SAVED_TO_GALLERY;
+        a61 a61Var = new a61("PHOTO", 0, "PhotoSavedHint", 2131746829, z51Var);
+        e = a61Var;
+        a61 a61Var2 = new a61("PHOTOS", 1, "PhotosSavedHint", z51Var);
+        f = a61Var2;
+        a61 a61Var3 = new a61("VIDEO", 2, "VideoSavedHint", 2131743031, z51Var);
+        h = a61Var3;
+        a61 a61Var4 = new a61("VIDEOS", 3, "VideosSavedHint", z51Var);
+        n = a61Var4;
+        a61 a61Var5 = new a61("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748473, z51Var);
+        r = a61Var5;
+        a61 a61Var6 = new a61("LIVEPHOTOS", 5, "LivePhotosSavedHint", z51Var);
+        s = a61Var6;
+        a61 a61Var7 = new a61("MEDIA", 6, "MediaSavedHint", z51Var);
+        w = a61Var7;
+        z51 z51Var2 = z51.SAVED_TO_DOWNLOADS;
+        a61 a61Var8 = new a61("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746828, z51Var2);
+        x = a61Var8;
+        a61 a61Var9 = new a61("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743030, z51Var2);
+        y = a61Var9;
+        a61 a61Var10 = new a61("GIF", 9, "GifSavedHint", 2131750350, z51.SAVED_TO_GIFS);
+        H = a61Var10;
+        a61 a61Var11 = new a61("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750349, z51Var2);
+        I = a61Var11;
+        z51 z51Var3 = z51.SAVED_TO_MUSIC;
+        a61 a61Var12 = new a61("AUDIO", 11, "AudioSavedHint", 2131753862, z51Var3);
+        J = a61Var12;
+        a61 a61Var13 = new a61("AUDIOS", 12, "AudiosSavedHint", z51Var3);
+        K = a61Var13;
+        a61 a61Var14 = new a61("UNKNOWN", 13, "FileSavedHintLinked", 2131750751, z51Var2);
+        L = a61Var14;
+        a61 a61Var15 = new a61("UNKNOWNS", 14, "FilesSavedHintLinked", z51Var2);
+        M = a61Var15;
+        N = new a61[]{a61Var, a61Var2, a61Var3, a61Var4, a61Var5, a61Var6, a61Var7, a61Var8, a61Var9, a61Var10, a61Var11, a61Var12, a61Var13, a61Var14, a61Var15};
     }
 
-    @Override
-    public final void onClick(View view) {
-        fi7 fi7Var;
-        GroupCallMessage groupCallMessage;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((d61) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-            case 1:
-                yh1 yh1Var = (yh1) obj;
-                Context context = yh1Var.getContext();
-                m31.u(context, "https://fragment.com/username/" + ((zh1) yh1Var.Q).e.r);
-                return;
-            case 2:
-                ((aj1) obj).finishFragment();
-                return;
-            case 3:
-                ((ky0) obj).run();
-                return;
-            case 4:
-                t72 t72Var = (t72) obj;
-                ied.W0(t72Var.M, t72Var.c, t72Var.getContext());
-                return;
-            case 5:
-                xh4 xh4Var = (xh4) obj;
-                th4 th4Var = xh4Var.T;
-                if (th4Var != null && (fi7Var = xh4Var.U) != null) {
-                    x08 x08Var = (x08) th4Var;
-                    if (x08Var.q3 == 0) {
-                        j28 j28Var = x08Var.F3.t0;
-                        TLRPC.Message message = fi7Var.k;
-                        j28Var.getClass();
-                        String g = j28.g(message);
-                        HashSet hashSet = j28Var.h;
-                        if (!hashSet.remove(g)) {
-                            hashSet.add(g);
-                        }
-                        j28Var.b.a(message);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 6:
-                km5 km5Var = (km5) obj;
-                hm5 hm5Var = km5Var.M;
-                if (hm5Var != null && (groupCallMessage = km5Var.L) != null) {
-                    ((bk5) hm5Var).a(groupCallMessage);
-                    return;
-                }
-                return;
-            case 7:
-                ((ActionBarLayout) ((LaunchActivity) obj).O()).S(new PremiumPreviewFragment(0, "gift"));
-                return;
-            case 8:
-                rh6 rh6Var = ((jh6) obj).c;
-                cq0.z0(rh6Var.q1, rh6Var.K0, rh6Var.U1, null);
-                return;
-            case 9:
-                ((qt6) obj).p(false);
-                return;
-            case 10:
-                return;
-            case 11:
-                ((jvb) obj).V1.T();
-                return;
-            case 12:
-                thd thdVar = (thd) obj;
-                ied.W0(thd.l0(thdVar), thdVar.getResourceProvider(), thdVar.getParentActivity());
-                return;
-            default:
-                jid jidVar = (jid) obj;
-                ied.W0(jid.k0(jidVar), jidVar.getResourceProvider(), jidVar.getParentActivity());
-                return;
-        }
+    public a61(String str, int i, String str2, z51 z51Var) {
+        this.a = str2;
+        this.d = z51Var;
+        this.b = 0;
+        this.c = true;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 1:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 3:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 4:
-                textPaint.setColor(l8c.u0(l8c.xi, ((t72) obj).c));
-                textPaint.setUnderlineText(false);
-                return;
-            case 5:
-                textPaint.setColor(l8c.u0(l8c.D6, ((xh4) obj).b));
-                textPaint.setUnderlineText(false);
-                return;
-            case 6:
-                return;
-            case 7:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 8:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                int i = l8c.Rc;
-                rh6 rh6Var = ((jh6) obj).c;
-                int i2 = rh6.Q2;
-                textPaint.setColor(l8c.u0(i, rh6Var.K0));
-                return;
-            case 9:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            case 10:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                Integer num = ((n29) obj).o2;
-                if (num != null) {
-                    textPaint.setColor(num.intValue());
-                    return;
-                }
-                return;
-            case 11:
-                textPaint.setUnderlineText(false);
-                return;
-            case 12:
-                textPaint.setColor(((thd) obj).getThemedColor(l8c.xi));
-                textPaint.setUnderlineText(false);
-                return;
-            default:
-                textPaint.setColor(((jid) obj).getThemedColor(l8c.xi));
-                textPaint.setUnderlineText(false);
-                return;
-        }
+    public static a61 valueOf(String str) {
+        return (a61) Enum.valueOf(a61.class, str);
     }
 
-    private final void a(View view) {
+    public static a61[] values() {
+        return (a61[]) N.clone();
     }
 
-    private final void b(TextPaint textPaint) {
+    public a61(String str, int i, String str2, int i2, z51 z51Var) {
+        this.a = str2;
+        this.b = i2;
+        this.d = z51Var;
+        this.c = false;
     }
 }

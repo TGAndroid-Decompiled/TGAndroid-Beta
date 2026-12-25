@@ -22,7 +22,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
-public final class xg implements we, ny2, iyc, ow7, gyc, u57, c1c, NativeInstance.PayloadCallback {
+public final class xg implements we, ly2, axc, aw7, ywc, f57, vzb, NativeInstance.PayloadCallback {
     public final byte a;
     public final int b;
     public final Object c;
@@ -42,39 +42,39 @@ public final class xg implements we, ny2, iyc, ow7, gyc, u57, c1c, NativeInstanc
 
     @Override
     public final void b(Canvas canvas) {
-        s2a s2aVar = (s2a) this.c;
-        AtomicReference atomicReference = s2aVar.H;
-        StaticLayout staticLayout = s2aVar.b;
-        ArrayList arrayList = s2aVar.x;
-        y8b.g((View) this.d, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
-        i9b.a(canvas, s2aVar.b);
-        co.drawAnimatedEmojis(canvas, s2aVar.b, s2aVar.I, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
+        r1a r1aVar = (r1a) this.c;
+        AtomicReference atomicReference = r1aVar.H;
+        StaticLayout staticLayout = r1aVar.b;
+        ArrayList arrayList = r1aVar.x;
+        z7b.g((View) this.d, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
+        j8b.a(canvas, r1aVar.b);
+        co.drawAnimatedEmojis(canvas, r1aVar.b, r1aVar.I, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
     }
 
     @Override
     public final void c(String str, ArrayList arrayList) {
-        oob oobVar = (oob) this.c;
+        pnb pnbVar = (pnb) this.c;
         HashMap hashMap = (HashMap) this.d;
-        pob pobVar = oobVar.a;
-        int i = pobVar.T;
-        HashMap hashMap2 = pobVar.M;
+        qnb qnbVar = pnbVar.a;
+        int i = qnbVar.T;
+        HashMap hashMap2 = qnbVar.M;
         if (this.b == i) {
             int size = arrayList.size();
             boolean z = false;
             for (int i2 = 0; i2 < size; i2++) {
-                String str2 = ((t57) arrayList.get(i2)).a;
+                String str2 = ((e57) arrayList.get(i2)).a;
                 ArrayList arrayList2 = (ArrayList) hashMap.get(str2);
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    oobVar.a();
+                    pnbVar.a();
                     if (!hashMap2.containsKey(arrayList2)) {
                         hashMap2.put(arrayList2, str2);
-                        pobVar.N.add(arrayList2);
+                        qnbVar.N.add(arrayList2);
                         z = true;
                     }
                 }
             }
             if (z) {
-                pobVar.f();
+                qnbVar.f();
             }
         }
     }
@@ -85,15 +85,15 @@ public final class xg implements we, ny2, iyc, ow7, gyc, u57, c1c, NativeInstanc
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
         int i = this.b;
         String str = "😀";
-        String W = fi7.W(document, "😀", Integer.valueOf(i));
+        String W = qh7.W(document, "😀", Integer.valueOf(i));
         if (!TextUtils.isEmpty(W)) {
             str = W;
         }
         ef efVar = new ef(3, null, context);
         TLMethod_stickers_addStickerToSet tLMethod_stickers_addStickerToSet = new TLMethod_stickers_addStickerToSet();
-        tLMethod_stickers_addStickerToSet.stickerset = x57.c0(tL_messages_stickerSet.set);
-        tLMethod_stickers_addStickerToSet.sticker = x57.d0(document, str);
-        ConnectionsManager.getInstance(hwc.w0).sendRequest(tLMethod_stickers_addStickerToSet, new ax0(efVar, i, document, obj, tLMethod_stickers_addStickerToSet, (byte) 13));
+        tLMethod_stickers_addStickerToSet.stickerset = i57.c0(tL_messages_stickerSet.set);
+        tLMethod_stickers_addStickerToSet.sticker = i57.d0(document, str);
+        ConnectionsManager.getInstance(yuc.w0).sendRequest(tLMethod_stickers_addStickerToSet, new zw0(efVar, i, document, obj, tLMethod_stickers_addStickerToSet, (byte) 13));
         try {
             efVar.r(350L);
         } catch (Exception unused) {
@@ -103,12 +103,12 @@ public final class xg implements we, ny2, iyc, ow7, gyc, u57, c1c, NativeInstanc
     @Override
     public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         Integer num = (Integer) number;
-        ((c18) this.c).i1(this.b, (y08) this.d, (htc) obj, (View) obj2, (Float) serializable, (Float) serializable2);
+        ((o08) this.c).i1(this.b, (k08) this.d, (yrc) obj, (View) obj2, (Float) serializable, (Float) serializable2);
     }
 
     @Override
     public final Object n() {
-        ((b73) ((vc0) this.c).d).A((nd0) this.d, this.b + 1, false);
+        ((z63) ((vc0) this.c).d).A((nd0) this.d, this.b + 1, false);
         return null;
     }
 
@@ -127,24 +127,24 @@ public final class xg implements we, ny2, iyc, ow7, gyc, u57, c1c, NativeInstanc
         switch (b) {
             case 0:
                 dl dlVar = (dl) obj2;
-                ct7 ct7Var = (ct7) obj;
+                os7 os7Var = (os7) obj;
                 String trim = dlVar.getText().toString().trim();
                 if (trim.length() <= i3 && !trim.isEmpty()) {
-                    ct7Var.a(trim);
+                    os7Var.a(trim);
                     efVar.dismiss();
                     return;
                 }
                 cn.D3(dlVar);
                 return;
             case 1:
-                k71 k71Var = (k71) obj2;
+                i71 i71Var = (i71) obj2;
                 TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
-                String obj3 = k71Var.getText().toString();
+                String obj3 = i71Var.getText().toString();
                 if (obj3.length() > 32) {
-                    cn.D3(k71Var);
+                    cn.D3(i71Var);
                     return;
                 }
-                r71 d = r71.d(i3);
+                p71 d = p71.d(i3);
                 TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
                 if (c != null) {
                     TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
@@ -156,17 +156,17 @@ public final class xg implements we, ny2, iyc, ow7, gyc, u57, c1c, NativeInstanc
                 efVar.dismiss();
                 return;
             case 2:
-                yx1 yx1Var = (yx1) obj2;
+                wx1 wx1Var = (wx1) obj2;
                 boolean[] zArr = (boolean[]) obj;
                 boolean z = zArr[0];
-                yx1Var.getMessagesController().Q3(yx1Var.e, yx1Var.f, this.b, false, !zArr[1], z);
-                w51 B = d61.B(yx1Var, true, null, null, yx1Var.Ma);
+                wx1Var.getMessagesController().R3(wx1Var.e, wx1Var.f, this.b, false, !zArr[1], z);
+                u51 B = b61.B(wx1Var, true, null, null, wx1Var.Ma);
                 B.j();
-                a51 a51Var = B.e;
-                a51Var.postDelayed(new k41(a51Var, (byte) 2), 550L);
+                y41 y41Var = B.e;
+                y41Var.postDelayed(new i41(y41Var, (byte) 2), 550L);
                 return;
             case 3:
-                ((yx1) obj2).J9(i3, (fi7) obj);
+                ((wx1) obj2).K9(i3, (qh7) obj);
                 return;
             case 4:
             case 5:
@@ -179,10 +179,10 @@ public final class xg implements we, ny2, iyc, ow7, gyc, u57, c1c, NativeInstanc
                 return;
             case 6:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                yl5 yl5Var = ((vk5) obj2).q1.b;
-                yl5Var.S2.C(i3, editTextBoldCursor.getText().toString());
+                ul5 ul5Var = ((rk5) obj2).q1.b;
+                ul5Var.S2.C(i3, editTextBoldCursor.getText().toString());
                 cn.x1(editTextBoldCursor);
-                UndoView Y0 = yl5Var.Y0();
+                UndoView Y0 = ul5Var.Y0();
                 if (i3 == 0) {
                     i2 = 39;
                 } else {
@@ -197,33 +197,33 @@ public final class xg implements we, ny2, iyc, ow7, gyc, u57, c1c, NativeInstanc
             case 7:
                 LaunchActivity launchActivity = (LaunchActivity) obj2;
                 HashMap hashMap = (HashMap) obj;
-                String str = LaunchActivity.J1;
+                String str = LaunchActivity.I1;
                 ArrayList arrayList = launchActivity.h0;
                 if (!arrayList.isEmpty() && cn.L1((e) y50.g(1, arrayList))) {
-                    eq6 eq6Var = new eq6(0);
-                    eq6Var.P0 = new ri(hashMap, i3, (byte) 10);
-                    launchActivity.u0(eq6Var);
+                    bq6 bq6Var = new bq6(0);
+                    bq6Var.P0 = new ri(hashMap, i3, (byte) 10);
+                    launchActivity.u0(bq6Var);
                     return;
                 }
                 return;
             case 8:
-                ((eq6) obj2).Q0(900, i3, (TLRPC.User) obj);
+                ((bq6) obj2).Q0(900, i3, (TLRPC.User) obj);
                 return;
             case 11:
-                ied.W0(i3, (h8c) obj, (Context) obj2);
+                ycd.Y0(i3, (z6c) obj, (Context) obj2);
                 return;
             case 12:
-                ((PasscodeActivity) obj2).z0((h68) obj, i3);
+                ((PasscodeActivity) obj2).z0((t58) obj, i3);
                 return;
             case 15:
-                oea oeaVar = (oea) obj2;
+                oda odaVar = (oda) obj2;
                 TLRPC.Reaction reaction = (TLRPC.Reaction) obj;
-                String obj4 = oeaVar.getText().toString();
+                String obj4 = odaVar.getText().toString();
                 if (obj4.length() > 12) {
-                    cn.D3(oeaVar);
+                    cn.D3(odaVar);
                     return;
                 }
-                pq7.v1(i3).B4(pm9.d(reaction), obj4);
+                cq7.w1(i3).C4(pl9.d(reaction), obj4);
                 efVar.dismiss();
                 return;
             case 16:

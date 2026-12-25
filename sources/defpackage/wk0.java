@@ -5,37 +5,37 @@ public final class wk0 implements Runnable {
     public final byte a;
     public final AtomicInteger b;
     public final AtomicInteger c;
-    public final o57 d;
+    public final z47 d;
 
-    public wk0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, o57 o57Var, byte b) {
+    public wk0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, z47 z47Var, byte b) {
         this.a = b;
         this.b = atomicInteger;
         this.c = atomicInteger2;
-        this.d = o57Var;
+        this.d = z47Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        o57 o57Var = this.d;
+        z47 z47Var = this.d;
         AtomicInteger atomicInteger = this.c;
         AtomicInteger atomicInteger2 = this.b;
         switch (b) {
             case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && o57Var != null) {
-                    o57Var.run();
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && z47Var != null) {
+                    z47Var.run();
                     return;
                 }
                 return;
             case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && o57Var != null) {
-                    o57Var.run();
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && z47Var != null) {
+                    z47Var.run();
                     return;
                 }
                 return;
             default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && o57Var != null) {
-                    o57Var.run();
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && z47Var != null) {
+                    z47Var.run();
                     return;
                 }
                 return;

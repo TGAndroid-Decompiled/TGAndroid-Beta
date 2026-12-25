@@ -1,22 +1,37 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
 public abstract class rgf {
-    public static final void a(r4d r4dVar, pq pqVar, fg6 fg6Var) {
-        AutoCloseable autoCloseable;
-        pqVar.getClass();
-        fg6Var.getClass();
-        s4d s4dVar = r4dVar.a;
-        synchronized (s4dVar.a) {
-            autoCloseable = (AutoCloseable) s4dVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+    public static int a(Context context) {
+        boolean z;
+        int i;
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
+            z = true;
+        } else {
+            z = false;
         }
-        sba sbaVar = (sba) autoCloseable;
-        if (sbaVar != null && !sbaVar.c) {
-            sbaVar.a(pqVar, fg6Var);
-            eg6 eg6Var = ((pg6) fg6Var).b;
-            if (eg6Var != eg6.b && eg6Var.compareTo(eg6.d) < 0) {
-                fg6Var.a(new vh3(fg6Var, pqVar, (byte) 1));
-            } else {
-                pqVar.g();
-            }
+        TypedValue typedValue = new TypedValue();
+        Resources resources = context.getResources();
+        if (z) {
+            i = 2131165335;
+        } else {
+            i = 2131165334;
         }
+        resources.getValue(i, typedValue, true);
+        int i2 = typedValue.type;
+        if (i2 == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
+        } else if (i2 == 6) {
+            int i3 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i3, i3);
+        } else {
+            return -2;
+        }
+        return (int) fraction;
     }
 }

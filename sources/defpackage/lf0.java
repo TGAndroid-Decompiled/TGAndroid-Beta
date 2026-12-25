@@ -7,11 +7,11 @@ public class lf0 {
     public int c;
 
     public lf0(String str, String str2) {
-        int n = e6a.n(35633, str);
+        int n = d5a.n(35633, str);
         this.b = n;
-        int n2 = e6a.n(35632, str2);
+        int n2 = d5a.n(35632, str2);
         this.c = n2;
-        int m = e6a.m(n, n2);
+        int m = d5a.m(n, n2);
         this.a = m;
         int glGetUniformLocation = GLES20.glGetUniformLocation(m, "sTexture");
         GLES20.glUseProgram(m);

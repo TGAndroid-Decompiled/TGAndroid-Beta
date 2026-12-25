@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class u2g {
+public final class u2g extends pxf {
 }

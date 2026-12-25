@@ -1,81 +1,50 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
 import android.text.TextUtils;
-import java.math.BigDecimal;
-public final class k72 implements InputFilter {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class k72 implements vwc {
     public final byte a;
-    public final Object b;
+    public final r72 b;
 
-    public k72(Object obj, byte b) {
+    public k72(r72 r72Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = r72Var;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.b;
+        r72 r72Var = this.b;
         switch (b) {
             case 0:
-                return ((t72) obj).k0(charSequence, i, i2, spanned, i3, i4);
-            case 1:
-                px9 px9Var = (px9) obj;
-                if (!px9Var.q2 || px9Var.m2) {
-                    return null;
-                }
-                ox9 ox9Var = px9Var.i2;
-                if (ox9Var != null && charSequence != null && i2 > i && i3 == i4) {
-                    ox9Var.Y0(charSequence.subSequence(i, i2));
-                }
-                return spanned.subSequence(i3, i4);
-            case 2:
-                lob lobVar = (lob) obj;
-                if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
-                    if (TextUtils.isEmpty(lobVar.getText()) || i3 == 0) {
-                        return "";
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                String str = (String) obj2;
+                TLRPC.User user = r72Var.N;
+                if (!r72Var.c0) {
+                    r72Var.a0 = false;
+                    if (TextUtils.equals(str, "WALLET_USER_UNAVAILABLE")) {
+                        r72Var.b0 = true;
                     }
-                    return charSequence;
+                    if (walletuseraddress != null && walletuseraddress.user_id == user.id) {
+                        r72Var.V = walletuseraddress.address;
+                        r72Var.W = walletuseraddress.public_key;
+                    }
+                    r72Var.P.a(r72Var.V, user);
+                    r72Var.x0();
+                    r72Var.m0();
+                    return;
                 }
-                return charSequence;
+                return;
             default:
-                thd thdVar = (thd) obj;
-                String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
-                int i5 = 9;
-                BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
-                if (thdVar.o0) {
-                    BigDecimal q0 = thdVar.q0();
-                    valueOf = valueOf.multiply(q0);
-                    i5 = thd.p0(q0);
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (!r72Var.c0 && wallettransaction != null) {
+                    r72Var.v0 = wallettransaction.fee;
+                    r72Var.y0();
+                    return;
                 }
-                int max = Math.max(str.indexOf(46), str.indexOf(44));
-                if (max >= 0 && (str.length() - max) - 1 > i5) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (thd.C0(str).compareTo(valueOf) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i6 = 0; i6 < str.length(); i6++) {
-                    char charAt = str.charAt(i6);
-                    if (charAt == '.' || charAt == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
-                        z = true;
-                    }
-                }
-                if (i3 == 0 && (str.startsWith(".") || str.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                } else if (!str.startsWith("00")) {
-                    return null;
-                } else {
-                    return spanned.subSequence(i3, i4);
-                }
+                return;
         }
     }
 }

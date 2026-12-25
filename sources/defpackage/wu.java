@@ -4,7 +4,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class wu implements kyc {
+public final class wu implements cxc {
     public final byte a;
     public final o b;
 
@@ -38,20 +38,20 @@ public final class wu implements kyc {
                 String str2 = (String) obj;
                 if (oVar.P != null && str2 != null) {
                     oVar.l0.k(false);
-                    if (m31.g(Uri.parse(str2), false, null)) {
+                    if (k31.g(Uri.parse(str2), false, null)) {
                         sy syVar = oVar.O;
                         if (syVar != null) {
                             syVar.a(true);
                         }
-                        m31.m(oVar.P, str2, false, false, null);
+                        k31.m(oVar.P, str2, false, false, null);
                         return;
-                    } else if (!m31.n(oVar.P, str2, false)) {
+                    } else if (!k31.n(oVar.P, str2, false)) {
                         m mVar = oVar.y0[0];
                         if (mVar != null && mVar.getWebView() != null) {
                             oVar.y0[0].getWebView().loadUrl(str2);
                             return;
                         } else {
-                            m31.p(str2);
+                            k31.p(str2);
                             return;
                         }
                     } else {
@@ -60,15 +60,15 @@ public final class wu implements kyc {
                 }
                 return;
             default:
-                n31 n31Var = (n31) obj;
-                if (oVar.P != null && n31Var != null) {
+                l31 l31Var = (l31) obj;
+                if (oVar.P != null && l31Var != null) {
                     oVar.l0.k(false);
                     m mVar2 = oVar.y0[0];
                     if (mVar2 != null && mVar2.getWebView() != null) {
-                        oVar.y0[0].getWebView().d(n31Var.c, n31Var.d);
+                        oVar.y0[0].getWebView().d(l31Var.c, l31Var.d);
                         return;
                     } else {
-                        m31.p(n31Var.c);
+                        k31.p(l31Var.c);
                         return;
                     }
                 }

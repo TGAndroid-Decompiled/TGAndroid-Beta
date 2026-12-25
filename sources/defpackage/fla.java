@@ -1,20 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-public final class fla extends ola {
-    public final gla O;
+import org.telegram.tgnet.tl.TL_stories;
+public final class fla {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    public fla(gla glaVar, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.O = glaVar;
+    public fla(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int measuredHeight = getMeasuredHeight();
-        gla glaVar = this.O;
-        glaVar.j2 = cn.M(78.0f) + measuredHeight;
-        glaVar.i2.G();
+    public fla(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
+    }
+
+    public fla(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

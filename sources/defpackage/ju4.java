@@ -1,62 +1,59 @@
 package defpackage;
 
-import android.widget.ImageView;
-public final class ju4 implements Runnable {
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class ju4 extends FrameLayout {
     public final byte a;
-    public final su4 b;
+    public final qu4 b;
 
-    public ju4(su4 su4Var, byte b) {
+    public ju4(qu4 qu4Var, Activity activity, byte b) {
+        super(activity);
         this.a = b;
-        this.b = su4Var;
+        this.b = qu4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        su4 su4Var = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                ImageView imageView = su4Var.o;
-                if (imageView != null) {
-                    imageView.setVisibility(8);
-                    su4Var.o.setImageDrawable(null);
+                super.dispatchDraw(canvas);
+                qu4 qu4Var = this.b;
+                lga lgaVar = qu4Var.K;
+                if (lgaVar != null && lgaVar.a()) {
+                    qu4Var.K.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    qu4Var.K.draw(canvas);
                     return;
                 }
-                return;
-            case 1:
-                ImageView imageView2 = su4Var.o;
-                if (imageView2 != null) {
-                    imageView2.setVisibility(8);
-                    su4Var.o.setImageDrawable(null);
-                    return;
-                }
-                return;
-            case 2:
-                if (su4Var.b() && su4Var.c()) {
-                    float f = su4Var.T[0];
-                    if (f >= su4Var.B * 0.5f) {
-                        z = true;
-                    }
-                    if (su4Var.b.z(z, f, su4Var.K) && !su4Var.y) {
-                        su4Var.y = true;
-                        su4Var.q(true);
-                        if (!su4Var.A) {
-                            su4Var.A = true;
-                            cn.h3(su4Var.W, 1500L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                cn.g3(new ju4(su4Var, (byte) 0));
                 return;
             default:
-                su4Var.getClass();
-                cn.g3(new ju4(su4Var, (byte) 1));
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ju4.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                qu4 qu4Var = this.b;
+                hzc hzcVar = qu4Var.J;
+                if (hzcVar.j) {
+                    hzcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    hzcVar.draw(canvas);
+                }
+                canvas.save();
+                canvas.translate(getLeft(), getTop());
+                qu4Var.b.z0(canvas, getRight() - getLeft(), getBottom() - getTop());
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
                 return;
         }
     }

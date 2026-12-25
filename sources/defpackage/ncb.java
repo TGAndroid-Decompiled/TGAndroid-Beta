@@ -1,54 +1,65 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_payments_getUniqueStarGift;
-public final class ncb extends ClickableSpan {
-    public final boolean[] a;
-    public final int b;
-    public final Context c;
-    public final h8c d;
-    public final long e;
-    public final String f;
-    public final String h;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ncb extends View {
+    public final bdb a;
+    public final ImageReceiver b;
+    public final Drawable c;
 
-    public ncb(boolean[] zArr, int i, Context context, h8c h8cVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = h8cVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public ncb(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        bdb bdbVar = new bdb(this, starGift, 60, 0.27f);
+        this.a = bdbVar;
+        bdbVar.O = (byte) 3;
+        le0 le0Var = new le0((z6c) null);
+        le0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.p0(cn.M(30.0f));
+        imageReceiver.T(tLObject, le0Var, null);
+        Drawable mutate = context.getDrawable(2131231007).mutate();
+        this.c = mutate;
+        f8c.x(this, mutate, d7c.t6, null, PorterDuff.Mode.MULTIPLY);
+        mutate.setBounds(cn.M(-12.0f), cn.M(-12.0f), cn.M(12.0f), cn.M(12.0f));
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        int i = this.b;
-        e eVar = new e(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        String str = this.f;
-        if (i2 != 0) {
-            eVar.a(Long.valueOf(j), str);
-            return;
-        }
-        TLMethod_payments_getUniqueStarGift tLMethod_payments_getUniqueStarGift = new TLMethod_payments_getUniqueStarGift();
-        tLMethod_payments_getUniqueStarGift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getUniqueStarGift, new f4b(eVar, str, (byte) 5));
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (cn.M(156.0f) / 2);
+        int height = (getHeight() / 2) - cn.M(30.0f);
+        bdb bdbVar = this.a;
+        bdbVar.setBounds(width, height, cn.M(60.0f) + width, cn.M(60.0f) + height);
+        bdbVar.draw(canvas);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
+        this.c.draw(canvas);
+        canvas.restore();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(cn.M(96.0f) + width, height, cn.M(60.0f), cn.M(60.0f));
+        imageReceiver.g(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), 1073741824));
     }
 }

@@ -1,44 +1,32 @@
 package defpackage;
+public enum e59 {
+    d(2131231160, 2131232525, "MESSAGE"),
+    e(2131231161, 2131232526, "NOTIFICATION_MUTE"),
+    f(2131231167, 2131232531, "NOTIFICATION_UNMUTE"),
+    h(2131231160, 2131232525, "DISCUSS"),
+    n(2131231225, 2131231513, "GIFT"),
+    r(2131230863, 2131232378, "SHARE"),
+    s(2131231157, 2131232522, "CALL"),
+    w(2131231168, 2131232532, "VIDEO"),
+    x(2131231159, 2131232524, "JOIN"),
+    y(2131232706, 2131232348, "REPORT"),
+    H(2131231630, 2131231630, "LEAVE"),
+    I(2131231643, 2131231643, "VOICE_CHAT"),
+    J(2131231643, 2131231643, "STREAM"),
+    K(2131231166, 2131232530, "STORY"),
+    L(2131231165, 2131232529, "STOP"),
+    M(2131231162, 2131232527, "SET_PHOTO"),
+    EF16(2131231158, 2131232523, "EDIT_USERNAME"),
+    N(2131231158, 2131232523, "EDIT_INFO"),
+    O(2131231164, 2131232528, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.animation.ValueAnimator;
-public final class e59 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final k59 b;
-
-    public e59(k59 k59Var, byte b) {
-        this.a = b;
-        this.b = k59Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        k59 k59Var = this.b;
-        switch (b) {
-            case 0:
-                k59Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k59Var.invalidate();
-                return;
-            case 1:
-                k59Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = k59Var.M + cn.M(28.0f);
-                float M2 = k59Var.N + cn.M(52.0f);
-                float f = k59Var.H;
-                k59Var.K = M - (M * f);
-                k59Var.L = M2 - (f * M2);
-                k59Var.invalidate();
-                return;
-            case 2:
-                k59Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M3 = (cn.q.x - cn.M(36.0f)) - cn.M(52.0f);
-                h59 h59Var = k59Var.c;
-                h59Var.getLayoutParams().width = cn.M(52.0f) + ((int) (M3 * k59Var.I));
-                h59Var.requestLayout();
-                return;
-            default:
-                k59Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k59Var.e();
-                return;
-        }
+    e59(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

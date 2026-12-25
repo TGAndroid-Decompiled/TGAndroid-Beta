@@ -1,17 +1,22 @@
 package defpackage;
-public final class fce implements y68 {
-    public static final fce a = new Object();
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class fce extends fef {
+    public final TaskCompletionSource b;
+    public final nde c;
+
+    public fce(TaskCompletionSource taskCompletionSource, nde ndeVar) {
+        this.b = taskCompletionSource;
+        this.c = ndeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(dxe dxeVar) {
+        fnf.a(dxeVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

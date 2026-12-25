@@ -1,52 +1,65 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class rc2 extends kb {
-    public final wga x;
+import android.app.Activity;
+import android.text.SpannableString;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class rc2 extends xia {
+    public boolean i2;
+    public final tc2 j2;
 
-    public rc2(wga wgaVar, wga wgaVar2) {
-        super(wgaVar2);
-        this.x = wgaVar;
+    public rc2(tc2 tc2Var, tc2 tc2Var2, Activity activity, z6c z6cVar, int i) {
+        super(tc2Var2, activity, false, null, 6, false, z6cVar, 16, i);
+        this.j2 = tc2Var;
+        this.i2 = true;
+        setDrawBackground(false);
     }
 
     @Override
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        vc2 vc2Var = (vc2) this.x.c;
-        hx5 parentLayout = vc2Var.getParentLayout();
-        z = ((e) vc2Var).inPreviewMode;
-        if (!z && !cn.S1()) {
-            z2 = ((e) vc2Var).inBubbleMode;
-            if (!z2 && !cn.E && parentLayout != null) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e(float f, float f2, boolean z) {
-        vc2 vc2Var = (vc2) this.x.c;
-        if (vc2Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) vc2Var.getParentLayout()).n;
-        }
-    }
-
-    @Override
-    public final void g(boolean z) {
-        float f;
-        vc2 vc2Var = (vc2) this.x.c;
-        vc2Var.w.setVisibility(0);
-        ViewPropertyAnimator animate = vc2Var.w.animate();
-        if (!z) {
-            f = 1.0f;
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        tc2 tc2Var = this.j2;
+        int i = tc2Var.R;
+        ArrayList arrayList = tc2Var.M;
+        LinkedHashMap linkedHashMap = tc2Var.L;
+        if (linkedHashMap.containsKey(l)) {
+            arrayList.remove(l);
+            co coVar = (co) linkedHashMap.remove(l);
+            coVar.setRemoved(new a12(this, coVar, (byte) 24));
+            tc2Var.j0(coVar);
+            tc2Var.b.w(l, true);
+            tc2Var.l0(false);
+        } else if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
+            b61.b0(tc2Var).t(uo6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
         } else {
-            f = 0.0f;
+            try {
+                int editTextSelectionEnd = tc2Var.h.getEditTextSelectionEnd();
+                SpannableString spannableString = new SpannableString("b");
+                co e = sl9.e(document, l, tc2Var.h.getFontMetricsInt());
+                e.cacheType = rn.f();
+                e.setAdded();
+                arrayList.add(igf.b(editTextSelectionEnd, 0, arrayList.size()), l);
+                linkedHashMap.put(l, e);
+                spannableString.setSpan(e, 0, spannableString.length(), 33);
+                tc2Var.h.getText().insert(editTextSelectionEnd, spannableString);
+                tc2Var.h.setSelection(editTextSelectionEnd + spannableString.length());
+                tc2Var.b.w(l, true);
+                tc2Var.l0(true);
+                tc2Var.j0(e);
+            } catch (Exception e2) {
+                rk4.g(e2, true);
+            }
         }
-        animate.alpha(f).withEndAction(new gwc((byte) 10, this, z)).start();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.i2) {
+            this.i2 = false;
+            this.j2.b.q(null);
+        }
     }
 }

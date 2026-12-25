@@ -1,29 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class yk5 implements f38 {
-    public final long a;
-    public final LaunchActivity b;
-    public final k5 c;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class yk5 extends o8 {
+    public final ul5 p;
 
-    public yk5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    public yk5(ul5 ul5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = ul5Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        fh2 fh2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            j38.e().n(this, j38.w2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null && (fh2Var = sharedInstance.groupCall) != null && (groupCall = fh2Var.b) != null && groupCall.id == this.a && !this.b.isFinishing()) {
-                yl5.O0(this.b, this.c, null, null, false, null);
-            }
+    public final void dismiss() {
+        d(true);
+        ul5 ul5Var = this.p;
+        if (ul5Var.T4 != this) {
+            return;
         }
+        ul5Var.T4 = null;
+        AnimatorSet animatorSet = ul5Var.S4;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            ul5Var.S4 = null;
+        }
+        ul5Var.Q1.X = true;
+        ul5Var.S4 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ObjectAnimator.ofInt(ul5Var.K4, up.b, 0));
+        ul5Var.S4.playTogether(arrayList);
+        ul5Var.S4.setDuration(220L);
+        ul5Var.S4.addListener(new qo4(this, (byte) 8));
+        ul5Var.S4.start();
     }
 }

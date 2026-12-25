@@ -1,92 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class la1 extends r5d {
-    public o8 a;
-    public final Context b;
-    public final ka5 c;
-    public final e d;
-    public final s3b e;
-    public final ab1 f;
+public abstract class la1 extends ka1 {
+    public final ArrayList f;
+    public final ya1 h;
 
-    public la1(ab1 ab1Var, Context context, ka5 ka5Var, e eVar, s3b s3bVar) {
-        this.f = ab1Var;
-        this.b = context;
-        this.c = ka5Var;
-        this.d = eVar;
-        this.e = s3bVar;
+    public la1(ya1 ya1Var, int i) {
+        super(i);
+        this.h = ya1Var;
+        this.f = new ArrayList();
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        ab1 ab1Var = this.f;
-        uo9 a = ab1Var.a(view);
-        ArrayList arrayList = ab1Var.f;
-        a.setAdapter(((ya1) arrayList.get(i)).c);
-        if (((ya1) arrayList.get(i)).b != 1 && ((ya1) arrayList.get(i)).b != 4) {
-            view.getContext();
-            a.setLayoutManager(new di6());
-        } else {
-            view.getContext();
-            a.setLayoutManager(new ai5(3));
-        }
-        a.setTag(Integer.valueOf(((ya1) arrayList.get(i)).b));
-        view.setTag(Integer.valueOf(((ya1) arrayList.get(i)).b));
-        if (this.e != null) {
-            ((xo9) ab1Var.n).L(view);
-        }
+    public final boolean D(vo9 vo9Var) {
+        return !(this instanceof ta1);
     }
 
     @Override
-    public final View d(int i) {
-        Context context = this.b;
-        uo9 uo9Var = new uo9(context, null);
-        ka5 ka5Var = this.c;
-        if (ka5Var != null) {
-            ka5Var.b(uo9Var);
+    public void F() {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.f;
+        arrayList2.clear();
+        ArrayList arrayList3 = this.e;
+        arrayList2.addAll(arrayList3);
+        arrayList3.clear();
+        fa1 fa1Var = this.h.h;
+        if (fa1Var != null) {
+            byte b = this.d;
+            if (b == 1) {
+                arrayList = fa1Var.d;
+            } else if (b == 2) {
+                arrayList = fa1Var.e;
+            } else if (b == 3) {
+                arrayList = fa1Var.f;
+            } else if (b == 5) {
+                arrayList = fa1Var.g;
+            } else if (b == 4) {
+                arrayList = fa1Var.h;
+            } else {
+                arrayList = null;
+            }
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ?? naVar = new na(2, true);
+                    naVar.d = (ea1) arrayList.get(i);
+                    arrayList3.add(naVar);
+                }
+            }
         }
-        th3 th3Var = (th3) uo9Var.getItemAnimator();
-        th3Var.C = false;
-        th3Var.m = false;
-        uo9Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && ka5Var != null) {
-            uo9Var.setSections(false);
-        }
-        uo9Var.setCaptureSectionsDecoratorAllowed(true);
-        ab1 ab1Var = this.f;
-        if (i == 1) {
-            uo9Var.setPadding(cn.M(2.0f), 0, 0, ab1Var.w);
-        } else {
-            uo9Var.setPadding(0, 0, 0, ab1Var.w);
-        }
-        uo9Var.setOnItemClickListener(new ka1(this, uo9Var));
-        uo9Var.setOnItemLongClickListener(new eg(this, uo9Var, this.d, (byte) 9));
-        if (this.e == null) {
-            return uo9Var;
-        }
-        return new za1(uo9Var, context);
-    }
-
-    @Override
-    public final int e() {
-        return this.f.f.size();
-    }
-
-    @Override
-    public final int f(int i) {
-        return ((ya1) this.f.f.get(i)).b;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        return ((ya1) this.f.f.get(i)).a;
-    }
-
-    @Override
-    public final int h(int i) {
-        return ((ya1) this.f.f.get(i)).b;
+        E(arrayList2, arrayList3);
     }
 }

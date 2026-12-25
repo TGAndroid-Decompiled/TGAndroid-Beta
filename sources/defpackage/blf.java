@@ -1,17 +1,14 @@
 package defpackage;
-public final class blf implements y68 {
-    public static final blf a = new Object();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+public abstract class blf {
+    public static final tu9 a(Throwable th) {
+        th.getClass();
+        return new tu9(th);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+    public static final void b(Object obj) {
+        if (!(obj instanceof tu9)) {
+            return;
         }
-        throw new ClassCastException();
+        throw ((tu9) obj).a;
     }
 }

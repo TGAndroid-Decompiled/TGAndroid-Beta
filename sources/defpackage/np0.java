@@ -1,36 +1,31 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLRPC;
-public final class np0 implements kyc {
+import android.text.SpannableStringBuilder;
+public final class np0 implements Runnable {
     public final byte a;
-    public final AtomicBoolean b;
-    public final l31 c;
+    public final SpannableStringBuilder b;
 
-    public np0(AtomicBoolean atomicBoolean, l31 l31Var, byte b) {
+    public np0(SpannableStringBuilder spannableStringBuilder, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = l31Var;
+        this.b = spannableStringBuilder;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        l31 l31Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+        SpannableStringBuilder spannableStringBuilder = this.b;
         switch (b) {
             case 0:
-                if (!atomicBoolean.get()) {
-                    l31Var.b();
+                b61 Y = b61.Y();
+                if (Y != null) {
+                    Y.Q(2131624029, 30, spannableStringBuilder).j();
                     return;
                 }
                 return;
             default:
-                if (!atomicBoolean.get() && l31Var != null) {
-                    l31Var.b();
-                    return;
-                }
+                u51 I = j88.h().I(2131623990, uo6.M0(2131749427, null), spannableStringBuilder);
+                I.u = true;
+                I.j();
                 return;
         }
     }

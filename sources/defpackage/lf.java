@@ -24,8 +24,8 @@ public final class lf extends ef {
     public short w1;
     public final b1 x1;
 
-    public lf(int i, h8c h8cVar, Context context) {
-        super(i, h8cVar, context);
+    public lf(int i, z6c z6cVar, Context context) {
+        super(i, z6cVar, context);
         this.v1 = false;
         this.w1 = (short) 0;
         this.x1 = new b1(this, (byte) 13);
@@ -90,7 +90,7 @@ public final class lf extends ef {
         frameLayout.setOnClickListener(new j1(this, (byte) 9));
         View view = new View(getContext());
         this.s1 = view;
-        view.setBackgroundColor(l8c.q1(attributes.dimAmount, -16777216));
+        view.setBackgroundColor(d7c.q1(attributes.dimAmount, -16777216));
         frameLayout.addView(this.s1, new FrameLayout.LayoutParams(-1, -1));
         FrameLayout frameLayout2 = new FrameLayout(getContext());
         frameLayout2.addView(this.r1, new FrameLayout.LayoutParams(-1, -2, 17));
@@ -98,9 +98,9 @@ public final class lf extends ef {
         this.q1 = frameLayout;
         u().addView(this.q1);
         FrameLayout frameLayout3 = this.q1;
-        WeakHashMap weakHashMap = m4d.a;
-        c4d.c(frameLayout3);
-        e4d.i(this.q1, new gf(frameLayout2, (byte) 0));
+        WeakHashMap weakHashMap = b3d.a;
+        r2d.c(frameLayout3);
+        t2d.i(this.q1, new gf(frameLayout2, (byte) 0));
         this.q1.setVisibility(4);
         long j = this.w1;
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));

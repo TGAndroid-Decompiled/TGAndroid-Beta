@@ -1,26 +1,73 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerRewinder;
-public final class t2d implements Runnable {
-    public final byte a;
-    public final VideoPlayerRewinder b;
-
-    public t2d(VideoPlayerRewinder videoPlayerRewinder, byte b) {
-        this.a = b;
-        this.b = videoPlayerRewinder;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class t2d {
+    public static void a(WindowInsets windowInsets, View view) {
+        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(2131296700);
+        if (onApplyWindowInsetsListener != null) {
+            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerRewinder videoPlayerRewinder = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerRewinder.a(videoPlayerRewinder);
-                return;
-            default:
-                VideoPlayerRewinder.b(videoPlayerRewinder);
-                return;
+    public static ipd b(View view, ipd ipdVar, Rect rect) {
+        WindowInsets g = ipdVar.g();
+        if (g != null) {
+            return ipd.h(view, view.computeSystemWindowInsets(g, rect));
         }
+        rect.setEmpty();
+        return ipdVar;
+    }
+
+    public static ColorStateList c(View view) {
+        return view.getBackgroundTintList();
+    }
+
+    public static PorterDuff.Mode d(View view) {
+        return view.getBackgroundTintMode();
+    }
+
+    public static float e(View view) {
+        return view.getElevation();
+    }
+
+    public static void f(View view, ColorStateList colorStateList) {
+        view.setBackgroundTintList(colorStateList);
+    }
+
+    public static void g(View view, PorterDuff.Mode mode) {
+        view.setBackgroundTintMode(mode);
+    }
+
+    public static void h(View view, float f) {
+        view.setElevation(f);
+    }
+
+    public static void i(View view, a78 a78Var) {
+        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener;
+        if (a78Var != null) {
+            onApplyWindowInsetsListener = new s2d(view, a78Var);
+        } else {
+            onApplyWindowInsetsListener = null;
+        }
+        if (Build.VERSION.SDK_INT < 30) {
+            view.setTag(2131296689, onApplyWindowInsetsListener);
+        }
+        if (view.getTag(2131296688) != null) {
+            return;
+        }
+        if (onApplyWindowInsetsListener != null) {
+            view.setOnApplyWindowInsetsListener(onApplyWindowInsetsListener);
+        } else {
+            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(2131296700));
+        }
+    }
+
+    public static void j(View view) {
+        view.stopNestedScroll();
     }
 }

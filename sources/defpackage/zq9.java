@@ -1,54 +1,35 @@
 package defpackage;
+public final class zq9 implements Runnable {
+    public final byte a;
+    public final fr9 b;
 
-import j$.util.Objects;
-public final class zq9 extends b16 {
-    public static final zq9 e = new zq9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
-
-    public zq9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public zq9(fr9 fr9Var, byte b) {
+        this.a = b;
+        this.b = fr9Var;
     }
 
     @Override
-    public final int g(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        alf.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final Object[] h() {
-        return this.c;
-    }
-
-    @Override
-    public final int k() {
-        return this.d;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final void run() {
+        byte b = this.a;
+        fr9 fr9Var = this.b;
+        switch (b) {
+            case 0:
+                er9 er9Var = fr9Var.a;
+                if (er9Var != null) {
+                    er9Var.D();
+                    return;
+                }
+                return;
+            case 1:
+                fr9Var.c.a(fr9Var.r);
+                dr9 dr9Var = fr9Var.d;
+                dr9Var.getClass();
+                dr9Var.postRunnable(new cr9(dr9Var, (byte) 1));
+                fr9Var.d = null;
+                return;
+            default:
+                fr9Var.c.q(fr9Var.y);
+                return;
+        }
     }
 }

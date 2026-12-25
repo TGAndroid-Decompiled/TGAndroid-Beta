@@ -1,33 +1,40 @@
 package defpackage;
-public enum wfc extends rhc {
+public enum wfc extends hgc {
     public wfc() {
-        super("ScriptDataDoubleEscaped", 28);
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
     @Override
-    public final void c(bfc bfcVar, on1 on1Var) {
-        char i = on1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        bfcVar.h(on1Var.g('-', '<', 0));
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    cec cecVar = hgc.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            rdcVar.m(this);
+                            rdcVar.j();
+                            return;
+                        }
+                        rdcVar.l(this);
+                        rdcVar.j();
+                        rdcVar.c = cecVar;
                         return;
                     }
-                    bfcVar.l(this);
-                    bfcVar.c = rhc.a;
+                    rdcVar.m(this);
+                    rdcVar.j();
+                    rdcVar.c = cecVar;
                     return;
                 }
-                bfcVar.f(i);
-                bfcVar.a(rhc.Y);
+                rdcVar.m(this);
+                rdcVar.c = hgc.E0;
                 return;
             }
-            bfcVar.f(i);
-            bfcVar.a(rhc.W);
+            rdcVar.m(this);
+            rdcVar.c = hgc.D0;
             return;
         }
-        bfcVar.m(this);
-        on1Var.a();
-        bfcVar.f((char) 65533);
+        rdcVar.c = hgc.C0;
     }
 }

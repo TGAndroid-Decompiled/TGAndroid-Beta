@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.os.Trace;
-public final class z07 implements i3d {
-    public final k07 a;
-    public final int b;
-    public final c17 c;
+import org.telegram.messenger.a;
+public final class z07 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final float c;
 
-    public z07(c17 c17Var, k07 k07Var, int i, long j) {
-        this.c = c17Var;
-        this.a = k07Var;
-        this.b = i;
+    public z07(String str, float f, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = f;
     }
 
     @Override
-    public final void a(long j) {
-        this.c.S0(this.a, this.b, j);
-    }
-
-    @Override
-    public final void b() {
-        Trace.beginSection("dropVideoBuffer");
-        this.a.f(this.b);
-        Trace.endSection();
-        this.c.Y0(0, 1);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                return;
+            default:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                return;
+        }
     }
 }

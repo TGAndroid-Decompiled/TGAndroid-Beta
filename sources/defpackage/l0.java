@@ -14,18 +14,13 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tlgen.TLMethod_aicompose_deleteTone;
 import org.telegram.tlgen.TLMethod_bots_updateStarRefProgram;
 import org.telegram.ui.m;
-public final class l0 implements we, x78, m8, y23, jo9, iyc, sc, e68, f68, dk6, yga, s52, b06, txc, cl {
+public final class l0 implements we, a78, m8, w23, jn9, axc, sc, q58, r58, bk6, zfa, q52, xz5, lwc, cl {
     public final byte a;
     public final Object b;
 
     public l0(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-    }
-
-    @Override
-    public final defpackage.rqd A1(android.view.View r22, defpackage.rqd r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l0.A1(android.view.View, rqd):rqd");
     }
 
     @Override
@@ -54,13 +49,13 @@ public final class l0 implements we, x78, m8, y23, jo9, iyc, sc, e68, f68, dk6, 
     }
 
     @Override
-    public final void Z(float f) {
+    public final void Y(float f) {
         aw awVar = (aw) this.b;
-        fi7 fi7Var = awVar.Q;
-        if (fi7Var == null) {
+        qh7 qh7Var = awVar.Q;
+        if (qh7Var == null) {
             return;
         }
-        fi7Var.b0 = f;
+        qh7Var.b0 = f;
         MediaController.x().f0(awVar.Q, f);
     }
 
@@ -93,13 +88,13 @@ public final class l0 implements we, x78, m8, y23, jo9, iyc, sc, e68, f68, dk6, 
     }
 
     @Override
-    public final void g(h68 h68Var, int i) {
+    public final void g(t58 t58Var, int i) {
         nk nkVar = (nk) this.b;
         try {
             if (i == 0) {
-                nkVar.setText(xo6.M0(2131751357, null));
+                nkVar.setText(uo6.M0(2131751357, null));
             } else {
-                nkVar.setText(xo6.M0(2131745093, null));
+                nkVar.setText(uo6.M0(2131745096, null));
             }
         } catch (Exception unused) {
         }
@@ -132,19 +127,19 @@ public final class l0 implements we, x78, m8, y23, jo9, iyc, sc, e68, f68, dk6, 
     @Override
     public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         nc ncVar = (nc) this.b;
-        htc htcVar = (htc) obj;
+        yrc yrcVar = (yrc) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        if (!ncVar.k2 && htcVar.d == 1) {
-            Object obj3 = htcVar.H;
+        if (!ncVar.k2 && yrcVar.d == 1) {
+            Object obj3 = yrcVar.H;
             if (obj3 instanceof TL_agent.agentProvider) {
                 TL_agent.agentProvider agentprovider = (TL_agent.agentProvider) obj3;
                 ncVar.j2 = agentprovider;
                 ncVar.f2.setText("");
                 ncVar.Y0(false);
-                ncVar.i2.i(xo6.a0(null, null, 2131754282, agentprovider.title), false, true);
+                ncVar.i2.i(uo6.a0(null, null, 2131754282, agentprovider.title), false, true);
                 ncVar.Z0();
                 ncVar.a2.j3.O(false);
                 ncVar.Y1.b(1, true);
@@ -176,7 +171,7 @@ public final class l0 implements we, x78, m8, y23, jo9, iyc, sc, e68, f68, dk6, 
         switch (b) {
             case 0:
                 r0 r0Var = (r0) obj;
-                l31 h = efVar.h(-1, true, true);
+                j31 h = efVar.h(-1, true, true);
                 h.d();
                 TLMethod_aicompose_deleteTone tLMethod_aicompose_deleteTone = new TLMethod_aicompose_deleteTone();
                 tLMethod_aicompose_deleteTone.tone = TL_aicompose.InputAiComposeTone.from(r0Var.d2);
@@ -186,7 +181,7 @@ public final class l0 implements we, x78, m8, y23, jo9, iyc, sc, e68, f68, dk6, 
                 fc fcVar = (fc) obj;
                 fcVar.getClass();
                 TLMethod_bots_updateStarRefProgram tLMethod_bots_updateStarRefProgram = new TLMethod_bots_updateStarRefProgram();
-                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().r1(fcVar.V);
+                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().s1(fcVar.V);
                 tLMethod_bots_updateStarRefProgram.commission_permille = 0;
                 ef efVar2 = new ef(3, null, fcVar.getParentActivity());
                 efVar2.r(150L);
@@ -205,22 +200,27 @@ public final class l0 implements we, x78, m8, y23, jo9, iyc, sc, e68, f68, dk6, 
                 ((qg) obj).run();
                 return;
             case 15:
-                ((uk3) obj).run();
+                ((sk3) obj).run();
                 return;
             case 16:
-                ((y92) obj).run();
+                ((w92) obj).run();
                 efVar.dismiss();
                 return;
             case 18:
-                ((fj2) obj).run();
+                ((dj2) obj).run();
                 return;
             case 19:
-                ((om7) obj).run();
+                ((xl7) obj).run();
                 return;
             default:
                 ((m10) obj).run();
                 return;
         }
+    }
+
+    @Override
+    public final defpackage.ipd z1(android.view.View r22, defpackage.ipd r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l0.z1(android.view.View, ipd):ipd");
     }
 
     @Override
@@ -232,7 +232,7 @@ public final class l0 implements we, x78, m8, y23, jo9, iyc, sc, e68, f68, dk6, 
     }
 
     @Override
-    public final void H0(float f) {
+    public final void G0(float f) {
     }
 
     @Override

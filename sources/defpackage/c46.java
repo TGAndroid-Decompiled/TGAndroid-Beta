@@ -1,43 +1,20 @@
 package defpackage;
+public final class c46 implements fa6 {
+    public static final c46 a = new Object();
+    public static final u29 b = new u29("kotlin.Int", t29.d);
 
-import java.math.RoundingMode;
-public abstract class c46 {
-    public static final int[] a;
+    @Override
+    public final void b(u50 u50Var, Object obj) {
+        u50Var.d(((Number) obj).intValue());
+    }
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+    @Override
+    public final Object c(l7g l7gVar) {
+        return Integer.valueOf(l7gVar.d());
+    }
+
+    @Override
+    public final fqa d() {
+        return b;
     }
 }

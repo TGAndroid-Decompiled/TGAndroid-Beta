@@ -1,95 +1,90 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import android.content.Context;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_channels_editAdmin;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class go7 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class go7 implements RequestDelegate {
+    public final byte a = 2;
+    public final Object b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final long f;
+    public final boolean g;
     public final Object h;
 
-    public go7(pq7 pq7Var, TLRPC.TL_error tL_error, e eVar, TLMethod_channels_editAdmin tLMethod_channels_editAdmin, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = pq7Var;
-        this.f = tL_error;
-        this.d = eVar;
-        this.h = tLMethod_channels_editAdmin;
-        this.b = z;
-        this.c = z2;
+    public go7(cq7 cq7Var, long j, int i, int i2, long j2, boolean z, fq1 fq1Var) {
+        this.b = cq7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = j2;
+        this.g = z;
+        this.h = fq1Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
         Object obj = this.h;
-        Object obj2 = this.d;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                el.c0(((pq7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLMethod_channels_editAdmin) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
+                cq7 cq7Var = (cq7) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                long j = this.c;
+                if (j != 0) {
+                    cq7Var.getMessagesStorage().u1(j);
+                }
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    int i = tL_messages_affectedHistory.offset;
+                    long j2 = this.f;
+                    if (i > 0) {
+                        cq7Var.W(j2, 0, this.d, this.e, this.g, inputPeer, 0L);
+                    }
+                    cq7Var.c4(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    qs7 messagesStorage = cq7Var.getMessagesStorage();
+                    messagesStorage.a.b(new tr7(messagesStorage, j2, (byte) 4));
+                    return;
+                }
                 return;
             case 1:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
-                e eVar = (e) obj2;
-                e eVar2 = (e) obj;
-                Drawable drawable = ActionBarLayout.z1;
-                if (z2) {
-                    actionBarLayout.h = true;
-                    actionBarLayout.N = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                    actionBarLayout.e0 = false;
-                    actionBarLayout.s.setScaleX(1.0f);
-                    actionBarLayout.s.setScaleY(1.0f);
-                } else {
-                    actionBarLayout.V(eVar, z);
-                    actionBarLayout.s.setTranslationX(0.0f);
+                cq7 cq7Var2 = (cq7) obj2;
+                fq1 fq1Var = (fq1) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    cq7Var2.c4(tL_messages_affectedHistory2.pts, -1, tL_messages_affectedHistory2.pts_count);
+                    cq7Var2.getMessagesStorage().a.b(new qo7(cq7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, fq1Var));
+                    return;
                 }
-                if (eVar != null) {
-                    eVar.onTransitionAnimationEnd(false, false);
-                }
-                eVar2.onTransitionAnimationEnd(true, false);
-                eVar2.onBecomeFullyVisible();
-                return;
-            case 2:
-                ((h58) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                cn.g3(new r17(fq1Var, (byte) 12));
                 return;
             default:
-                ((TwoStepVerificationActivity) obj4).s0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
                 return;
         }
     }
 
-    public go7(f38 f38Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
-        this.a = b;
-        this.e = f38Var;
-        this.f = obj;
-        this.d = obj2;
-        this.b = z;
-        this.c = z2;
-        this.h = obj3;
+    public go7(cq7 cq7Var, long j, long j2, int i, int i2, boolean z, TLRPC.InputPeer inputPeer) {
+        this.b = cq7Var;
+        this.c = j;
+        this.f = j2;
+        this.d = i;
+        this.e = i2;
+        this.g = z;
+        this.h = inputPeer;
     }
 
-    public go7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
-        this.a = (byte) 1;
-        this.e = actionBarLayout;
-        this.b = z;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = z2;
-        this.d = eVar;
-        this.h = eVar2;
+    public go7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
+        this.d = i;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
+        this.g = z;
+        this.b = context;
+        this.h = str;
     }
 }

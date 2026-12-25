@@ -1,344 +1,310 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.TextureView;
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
+import android.util.LongSparseArray;
 import android.widget.FrameLayout;
-import java.io.Serializable;
+import j$.util.Comparator$CC;
 import java.util.ArrayList;
-import java.util.function.IntSupplier;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.webrtc.FrameDecryptor;
-import org.webrtc.FrameEncryptor;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class jk9 implements lk9, ko9, iyc, r04, yw9, aq3, we, yga, k3a, xi0, mo0, b06, NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, x78, ks9 {
-    public final byte a;
-    public final Object b;
+import org.telegram.tlgen.TLMethod_messages_getMessageReactionsList;
+public final class jk9 extends FrameLayout {
+    public hk9 H;
+    public ik9 I;
+    public ik9 J;
+    public gk9 K;
+    public final ArrayList L;
+    public final ArrayList M;
+    public mg7 N;
+    public final z6c O;
+    public int a;
+    public final int b;
+    public final qh7 c;
+    public final TLRPC.Reaction d;
+    public final bk9 e;
+    public final ck9 f;
+    public final ek9 h;
+    public final ArrayList n;
+    public final LongSparseArray r;
+    public String s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
 
-    public jk9(ml3 ml3Var, vq9 vq9Var) {
-        this.a = (byte) 3;
-        this.b = ml3Var;
+    public jk9(Context context, z6c z6cVar, int i, qh7 qh7Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(context);
+        TLRPC.Reaction reaction;
+        int i2;
+        int i3;
+        this.n = new ArrayList();
+        this.r = new LongSparseArray();
+        this.y = true;
+        ArrayList arrayList = new ArrayList();
+        this.L = arrayList;
+        this.M = new ArrayList();
+        this.b = i;
+        this.c = qh7Var;
+        if (reactionCount == null) {
+            reaction = null;
+        } else {
+            reaction = reactionCount.reaction;
+        }
+        this.d = reaction;
+        this.O = z6cVar;
+        if (reactionCount == null) {
+            i2 = 6;
+        } else {
+            i2 = reactionCount.count;
+        }
+        this.a = i2;
+        bk9 bk9Var = new bk9(this, context, z6cVar);
+        this.e = bk9Var;
+        bi6 bi6Var = new bi6();
+        bk9Var.setLayoutManager(bi6Var);
+        if (Build.VERSION.SDK_INT >= 29) {
+            bk9Var.setVerticalScrollbarThumbDrawable(new ColorDrawable(d7c.v0(null, d7c.c6, false)));
+        }
+        ck9 ck9Var = new ck9(this, i, context, z6cVar, z);
+        this.f = ck9Var;
+        bk9Var.setAdapter(ck9Var);
+        bk9Var.setOnItemClickListener(new nf9(this, (byte) 1));
+        bk9Var.setOnItemLongClickListener(new zj9(this, (byte) 0));
+        bk9Var.l(new dk9(this, bi6Var));
+        bk9Var.setVerticalScrollBarEnabled(true);
+        bk9Var.setAlpha(0.0f);
+        addView(bk9Var, eff.c(-1.0f, -1));
+        ek9 ek9Var = new ek9(this, context, z6cVar);
+        this.h = ek9Var;
+        ek9Var.e(d7c.A8, d7c.c6, -1);
+        ek9Var.setIsSingleCell(true);
+        ek9Var.setItemsCount(this.a);
+        addView(ek9Var, eff.c(-1.0f, -1));
+        if (reaction != null && (reaction instanceof TLRPC.TL_reactionCustomEmoji) && !cq7.w1(i).S3()) {
+            arrayList.clear();
+            arrayList.add(pl9.d(reaction));
+            e();
+        }
+        if (arrayList.isEmpty()) {
+            i3 = 16;
+        } else {
+            i3 = 23;
+        }
+        ek9Var.setViewType(i3);
     }
 
-    @Override
-    public final rqd A1(View view, rqd rqdVar) {
-        b36 J0 = cn.J0(rqdVar, false);
-        ((wga) this.b).setPadding(J0.a, J0.b, J0.c, J0.d);
-        return rqd.b;
+    public int getLoadCount() {
+        if (this.d == null) {
+            return 100;
+        }
+        return 50;
     }
 
-    @Override
-    public final boolean J() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void Z(float f) {
-        fi7 fi7Var = ((o1a) this.b).c0;
-        if (fi7Var == null) {
+    public final void b(TLObject tLObject) {
+        ArrayList arrayList;
+        if (tLObject instanceof TLRPC.TL_messages_messageReactionsList) {
+            TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList = (TLRPC.TL_messages_messageReactionsList) tLObject;
+            int i = this.b;
+            cq7.w1(i).p4(tL_messages_messageReactionsList.users, false);
+            cq7.w1(i).i4(tL_messages_messageReactionsList.chats, false);
+            HashSet hashSet = new HashSet();
+            int i2 = 0;
+            while (true) {
+                int size = tL_messages_messageReactionsList.reactions.size();
+                arrayList = this.n;
+                if (i2 >= size) {
+                    break;
+                }
+                arrayList.add(tL_messages_messageReactionsList.reactions.get(i2));
+                long F1 = qh7.F1(tL_messages_messageReactionsList.reactions.get(i2).peer_id);
+                LongSparseArray longSparseArray = this.r;
+                ArrayList arrayList2 = (ArrayList) longSparseArray.get(F1);
+                if (arrayList2 == null) {
+                    arrayList2 = new ArrayList();
+                }
+                int i3 = 0;
+                while (i3 < arrayList2.size()) {
+                    if (((TLRPC.MessagePeerReaction) arrayList2.get(i3)).reaction == null) {
+                        arrayList2.remove(i3);
+                        i3--;
+                    }
+                    i3++;
+                }
+                pl9 d = pl9.d(tL_messages_messageReactionsList.reactions.get(i2).reaction);
+                if (d.g != 0) {
+                    hashSet.add(d);
+                }
+                arrayList2.add(tL_messages_messageReactionsList.reactions.get(i2));
+                longSparseArray.put(F1, arrayList2);
+                i2++;
+            }
+            if (this.d == null) {
+                ArrayList arrayList3 = this.L;
+                arrayList3.clear();
+                arrayList3.addAll(hashSet);
+                e();
+            }
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new jo((byte) 12)));
+            this.f.f();
+            if (!this.x) {
+                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+                duration.setInterpolator(k93.f);
+                duration.addUpdateListener(new j69(this, (byte) 10));
+                duration.addListener(new k49(this, (byte) 6));
+                duration.start();
+                f();
+                this.x = true;
+            }
+            String str = tL_messages_messageReactionsList.next_offset;
+            this.s = str;
+            if (str == null) {
+                this.y = false;
+            }
+            this.w = false;
             return;
         }
-        fi7Var.b0 = f;
-        MediaController.x().f0(fi7Var, f);
+        this.w = false;
     }
 
-    public final void a(int i) {
-        mw9 mw9Var = (mw9) this.b;
-        mw9Var.c = i;
-        mw9Var.e(i);
+    public final void c() {
+        this.w = true;
+        int i = this.b;
+        cq7 w1 = cq7.w1(i);
+        TLMethod_messages_getMessageReactionsList tLMethod_messages_getMessageReactionsList = new TLMethod_messages_getMessageReactionsList();
+        qh7 qh7Var = this.c;
+        tLMethod_messages_getMessageReactionsList.peer = w1.n1(qh7.E0(qh7Var.k));
+        tLMethod_messages_getMessageReactionsList.id = qh7Var.i1();
+        tLMethod_messages_getMessageReactionsList.limit = getLoadCount();
+        tLMethod_messages_getMessageReactionsList.reaction = this.d;
+        tLMethod_messages_getMessageReactionsList.offset = this.s;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getMessageReactionsList, new qk5(this, (byte) 24), 64);
     }
 
-    public final void b(Canvas canvas) {
-        e9a e9aVar = (e9a) this.b;
-        Paint paint = e9aVar.N;
-        RectF rectF = e9aVar.d;
-        e9aVar.d(canvas);
-        f9a f9aVar = e9aVar.S;
-        FrameLayout frameLayout = f9aVar.h;
-        TextureView textureView = f9aVar.n;
-        if (frameLayout.getVisibility() == 0 && frameLayout.getWidth() > 0) {
-            canvas.save();
-            canvas.translate(frameLayout.getLeft(), frameLayout.getTop());
-            canvas.concat(frameLayout.getMatrix());
-            float M = (1.0f - f9aVar.X) * cn.M(12.0f);
-            rectF.set(0.0f, 0.0f, frameLayout.getWidth(), frameLayout.getHeight());
-            canvas.clipRect(rectF);
-            paint.setColor(-16777216);
-            canvas.drawRoundRect(rectF, M, M, paint);
-            if (textureView.isAvailable() && textureView.isAttachedToWindow()) {
-                canvas.translate(textureView.getLeft(), textureView.getTop());
-                canvas.concat(textureView.getMatrix());
-                textureView.draw(canvas);
+    public final void d(List list) {
+        ArrayList arrayList = this.n;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                vj9 vj9Var = (vj9) it.next();
+                TLObject tLObject = vj9Var.a;
+                if (vj9Var.c > 0) {
+                    int i = 0;
+                    while (true) {
+                        if (i < arrayList.size()) {
+                            TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) arrayList.get(i);
+                            if (messagePeerReaction != null && messagePeerReaction.date <= 0 && qh7.F1(messagePeerReaction.peer_id) == vj9Var.b) {
+                                messagePeerReaction.date = vj9Var.c;
+                                messagePeerReaction.dateIsSeen = true;
+                                break;
+                            }
+                            i++;
+                        } else {
+                            break;
+                        }
+                    }
+                }
             }
-            canvas.restore();
+        }
+        ArrayList arrayList2 = new ArrayList(list.size());
+        Iterator it2 = list.iterator();
+        while (it2.hasNext()) {
+            vj9 vj9Var2 = (vj9) it2.next();
+            long j = vj9Var2.b;
+            TLObject tLObject2 = vj9Var2.a;
+            LongSparseArray longSparseArray = this.r;
+            if (((ArrayList) longSparseArray.get(j)) == null) {
+                TLRPC.TL_messagePeerReaction tL_messagePeerReaction = new TLRPC.TL_messagePeerReaction();
+                tL_messagePeerReaction.reaction = null;
+                if (tLObject2 instanceof TLRPC.User) {
+                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                    tL_messagePeerReaction.peer_id = tL_peerUser;
+                    tL_peerUser.user_id = ((TLRPC.User) tLObject2).id;
+                } else if (tLObject2 instanceof TLRPC.Chat) {
+                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
+                    tL_messagePeerReaction.peer_id = tL_peerChat;
+                    tL_peerChat.chat_id = ((TLRPC.Chat) tLObject2).id;
+                }
+                tL_messagePeerReaction.date = vj9Var2.c;
+                tL_messagePeerReaction.dateIsSeen = true;
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(tL_messagePeerReaction);
+                longSparseArray.put(qh7.F1(tL_messagePeerReaction.peer_id), arrayList3);
+                arrayList2.add(tL_messagePeerReaction);
+            }
+        }
+        arrayList.isEmpty();
+        arrayList.addAll(arrayList2);
+        Collections.sort(arrayList, Comparator$CC.comparingInt(new jo((byte) 11)));
+        this.f.f();
+        f();
+    }
+
+    public final void e() {
+        int i;
+        ArrayList arrayList = this.M;
+        arrayList.clear();
+        ArrayList arrayList2 = new ArrayList();
+        HashSet hashSet = new HashSet();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList3 = this.L;
+            int size = arrayList3.size();
+            i = this.b;
+            if (i2 >= size) {
+                break;
+            }
+            TLRPC.InputStickerSet m1 = qh7.m1(rn.e(i, ((pl9) arrayList3.get(i2)).g));
+            if (m1 != null && !hashSet.contains(Long.valueOf(m1.id))) {
+                arrayList2.add(m1);
+                hashSet.add(Long.valueOf(m1.id));
+            }
+            i2++;
+        }
+        if (cq7.w1(i).S3()) {
+            return;
+        }
+        arrayList.addAll(arrayList2);
+        mg7 mg7Var = new mg7(this.b, 1, this.O, getContext(), arrayList2);
+        this.N = mg7Var;
+        mg7Var.O = false;
+    }
+
+    public final void f() {
+        if (this.H != null) {
+            int size = this.n.size();
+            if (size == 0) {
+                size = this.a;
+            }
+            int M = cn.M(size * 50);
+            mg7 mg7Var = this.N;
+            if (mg7Var != null) {
+                M = hd9.v(8.0f, mg7Var.getMeasuredHeight(), M);
+            }
+            bk9 bk9Var = this.e;
+            if (bk9Var.getMeasuredHeight() != 0) {
+                M = Math.min(bk9Var.getMeasuredHeight(), M);
+            }
+            this.H.k(this, M);
         }
     }
 
     @Override
-    public final g76 c(px9 px9Var) {
-        return g76.K((ly9) ((eg9) this.b).b, px9Var);
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$setParameters$4;
-        Boolean lambda$setDirection$5;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 22:
-                lambda$setParameters$4 = RtpSender.lambda$setParameters$4((RtpParameters) obj, j);
-                return lambda$setParameters$4;
-            default:
-                lambda$setDirection$5 = RtpTransceiver.lambda$setDirection$5((RtpTransceiver.RtpTransceiverDirection) obj, j);
-                return lambda$setDirection$5;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (!this.x && !this.w) {
+            c();
         }
     }
 
-    @Override
-    public final boolean d(int i, View view) {
-        il9 il9Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                jl9 jl9Var = (jl9) obj;
-                ArrayList arrayList = jl9Var.n;
-                if (jl9Var.f.d(i) == 0 && (il9Var = jl9Var.J) != null) {
-                    il9Var.h(fi7.F1(((TLRPC.MessagePeerReaction) arrayList.get(i)).peer_id), (TLRPC.MessagePeerReaction) arrayList.get(i));
-                }
-                return true;
-            default:
-                gea geaVar = (gea) obj;
-                j01 j01Var = geaVar.c;
-                fi7 E = j01Var.E(i);
-                gea geaVar2 = (gea) j01Var.d;
-                if (E == null) {
-                    return false;
-                }
-                if (!geaVar.M.r()) {
-                    geaVar.M.c();
-                    j01Var.m(0, geaVar2.r);
-                }
-                if (!geaVar.M.r()) {
-                    return true;
-                }
-                geaVar.M.g(E, view, 0);
-                if (!geaVar.M.r()) {
-                    j01Var.m(0, geaVar2.r);
-                }
-                op4 op4Var = geaVar.N;
-                int i1 = E.i1();
-                op4Var.a = fi7.E0(E.k);
-                op4Var.b = i1;
-                return true;
-        }
-    }
-
-    @Override
-    public final void dispose(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 23:
-                ((RtpSender) obj).lambda$dispose$8(j);
-                return;
-            default:
-                ((RtpTransceiver) obj).lambda$dispose$10(j);
-                return;
-        }
-    }
-
-    @Override
-    public final void k(long j, ye8 ye8Var) {
-        ake.a(j, ye8Var, ((yha) this.b).c);
-    }
-
-    @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 2:
-                ((uo9) obj3).V0(((Float) number).floatValue(), ((Float) serializable).floatValue(), ((Float) serializable2).floatValue(), (Canvas) obj, (RectF) obj2);
-                return;
-            case 3:
-            default:
-                htc htcVar = (htc) obj;
-                View view = (View) obj2;
-                Integer num = (Integer) number;
-                Float f = (Float) serializable;
-                Float f2 = (Float) serializable2;
-                if (((b0a[]) obj3)[0] != null && (view instanceof w3a)) {
-                    ((w3a) view).A();
-                    return;
-                }
-                return;
-            case 4:
-                ft9 ft9Var = (ft9) obj3;
-                htc htcVar2 = (htc) obj;
-                View view2 = (View) obj2;
-                Integer num2 = (Integer) number;
-                Float f3 = (Float) serializable;
-                Float f4 = (Float) serializable2;
-                gt9 gt9Var = ft9Var.w;
-                if (htcVar2.a == 30) {
-                    TLRPC.TL_channels_sponsoredMessageReportResultChooseOption tL_channels_sponsoredMessageReportResultChooseOption = ft9Var.b;
-                    if (tL_channels_sponsoredMessageReportResultChooseOption != null) {
-                        TLRPC.TL_sponsoredMessageReportOption tL_sponsoredMessageReportOption = tL_channels_sponsoredMessageReportResultChooseOption.options.get(htcVar2.d);
-                        if (tL_sponsoredMessageReportOption != null) {
-                            String str = tL_sponsoredMessageReportOption.text;
-                            byte[] bArr = tL_sponsoredMessageReportOption.option;
-                            int i = gt9.u1;
-                            gt9Var.G0(str, bArr, null);
-                            return;
-                        }
-                        return;
-                    }
-                    TLRPC.TL_reportResultChooseOption tL_reportResultChooseOption = ft9Var.c;
-                    if (tL_reportResultChooseOption != null) {
-                        TLRPC.TL_messageReportOption tL_messageReportOption = tL_reportResultChooseOption.options.get(htcVar2.d);
-                        if (tL_messageReportOption != null) {
-                            String str2 = tL_messageReportOption.text;
-                            byte[] bArr2 = tL_messageReportOption.option;
-                            int i2 = gt9.u1;
-                            gt9Var.G0(str2, bArr2, null);
-                            return;
-                        }
-                        return;
-                    }
-                    TLRPC.TL_reportResultAddComment tL_reportResultAddComment = ft9Var.d;
-                    if (tL_reportResultAddComment != null) {
-                        byte[] bArr3 = tL_reportResultAddComment.option;
-                        if (bArr3 != null) {
-                            int i3 = gt9.u1;
-                            gt9Var.G0(null, bArr3, null);
-                            return;
-                        }
-                        return;
-                    }
-                    CharSequence charSequence = htcVar2.m;
-                    int i4 = gt9.u1;
-                    gt9Var.G0(charSequence, null, null);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final int n(h8c h8cVar, boolean z) {
-        return ((IntSupplier) this.b).getAsInt();
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 20:
-                RtpReceiver.lambda$setFrameDecryptor$5((FrameDecryptor) obj, j);
-                return;
-            default:
-                RtpSender.lambda$setFrameEncryptor$7((FrameEncryptor) obj, j);
-                return;
-        }
-    }
-
-    @Override
-    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        h9a h9aVar = (h9a) this.b;
-        if (z && !z2) {
-            h9aVar.a();
-        }
-    }
-
-    @Override
-    public final boolean t(defpackage.gq3 r24, java.util.ArrayList r25, java.lang.CharSequence r26, boolean r27, boolean r28, int r29, int r30, defpackage.qkc r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jk9.t(gq3, java.util.ArrayList, java.lang.CharSequence, boolean, boolean, int, int, qkc):boolean");
-    }
-
-    @Override
-    public final void u() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 6:
-                dx9 dx9Var = (dx9) obj;
-                px9 px9Var = dx9Var.d;
-                nn0 nn0Var = dx9Var.f;
-                if (nn0Var != null) {
-                    nn0Var.s = true;
-                    nn0Var.r = px9Var.u2;
-                }
-                if (nn0Var != null) {
-                    TL_iv.PageBlock pageBlock = nn0Var.b;
-                    if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                        ((TL_iv.pageBlockDetails) pageBlock).title = y3a.f(px9Var.getText());
-                    }
-                }
-                kz9 kz9Var = dx9Var.h;
-                if (kz9Var != null && dx9Var.f != null) {
-                    kz9Var.a.e4();
-                    return;
-                }
-                return;
-            case 12:
-                ((b3a) obj).h();
-                return;
-            default:
-                j3a j3aVar = (j3a) obj;
-                nn0 nn0Var2 = j3aVar.a;
-                if (nn0Var2 != null) {
-                    nn0Var2.s = true;
-                    nn0Var2.r = j3aVar.r.u2;
-                }
-                j3aVar.w();
-                jz9 jz9Var = j3aVar.I;
-                if (jz9Var != null && j3aVar.a != null) {
-                    jz9Var.a.e4();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean v(gq3 gq3Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        ((sp7) this.b).run();
-    }
-
-    public jk9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void H0(float f) {
-    }
-
-    @Override
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void A(int i, Drawable drawable) {
+    public void setPredictiveCount(int i) {
+        this.a = i;
+        this.h.setItemsCount(i);
     }
 }

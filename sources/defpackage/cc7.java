@@ -1,40 +1,26 @@
 package defpackage;
+public final class cc7 implements kc7 {
+    public final byte a;
+    public final kc7 b;
 
-import android.os.Build;
-import android.text.TextUtils;
-public final class cc7 {
-    public gc7 a;
+    public cc7(kc7 kc7Var, byte b) {
+        this.a = b;
+        this.b = kc7Var;
+    }
 
-    public cc7(String str, int i, int i2) {
-        if (str != null) {
-            if (!TextUtils.isEmpty(str)) {
-                if (Build.VERSION.SDK_INT >= 28) {
-                    gc7 gc7Var = new gc7(str, i, i2);
-                    qf5.b(i, i2, str);
-                    this.a = gc7Var;
-                    return;
+    @Override
+    public final Object j(ta7 ta7Var, s97 s97Var, int i) {
+        byte b = this.a;
+        kc7 kc7Var = this.b;
+        switch (b) {
+            case 0:
+                if (ta7Var == null) {
+                    nc7.e(null, s97Var, i, kc7Var, new ri(s97Var, i, (byte) 14));
+                    throw null;
                 }
-                this.a = new gc7(str, i, i2);
-                return;
-            }
-            wo6.j("packageName should be nonempty");
-            throw null;
+                throw new ClassCastException();
+            default:
+                return nc7.e(ta7Var, s97Var, i, kc7Var, new xg(ta7Var, s97Var, i, (byte) 9));
         }
-        uod.j("package shouldn't be null");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cc7)) {
-            return false;
-        }
-        return this.a.equals(((cc7) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

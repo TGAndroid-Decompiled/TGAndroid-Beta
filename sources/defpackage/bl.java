@@ -9,8 +9,8 @@ public final class bl {
     public final int g;
     public final int h;
 
-    public bl(defpackage.h8c r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl.<init>(h8c):void");
+    public bl(defpackage.z6c r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl.<init>(z6c):void");
     }
 
     public bl(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {

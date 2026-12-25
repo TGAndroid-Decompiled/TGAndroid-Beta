@@ -1,41 +1,49 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.view.WindowInsets;
-public final class k33 implements pz4, x78 {
-    public final p33 a;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class k33 implements in9 {
+    public final z6c a;
+    public final Context b;
+    public final n33 c;
 
-    public k33(p33 p33Var) {
-        this.a = p33Var;
+    public k33(n33 n33Var, z6c z6cVar, Context context) {
+        this.c = n33Var;
+        this.a = z6cVar;
+        this.b = context;
     }
 
     @Override
-    public final rqd A1(View view, rqd rqdVar) {
-        boolean z;
-        WindowInsets g = rqdVar.g();
-        p33 p33Var = this.a;
-        p33Var.m0(g);
-        fp0 fp0Var = p33Var.S1;
-        if (rqdVar.a.f(8).d > 0) {
-            z = true;
+    public final void d(int i, View view) {
+        TLRPC.TL_help_country tL_help_country;
+        n33 n33Var = this.c;
+        qz4 qz4Var = n33Var.b2;
+        HashMap hashMap = n33Var.d2;
+        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) n33Var.X1.G(i - 1).H) == null) {
+            return;
+        }
+        boolean z = false;
+        if (hashMap.containsKey(tL_help_country.iso2)) {
+            qz4Var.c((hp5) hashMap.remove(tL_help_country.iso2));
         } else {
-            z = false;
+            int size = hashMap.size();
+            int i2 = n33Var.g2;
+            if (size >= i2) {
+                y50.w(uo6.a0(null, null, 2131746676, Integer.valueOf(i2)), new b61(n33Var.h2, this.a), 2131624084, 36);
+                return;
+            }
+            hp5 hp5Var = new hp5(this.b, tL_help_country);
+            hp5Var.setOnClickListener(new h33(n33Var, (byte) 4));
+            qz4Var.a(hp5Var);
+            hashMap.put(tL_help_country.iso2, hp5Var);
+            z = true;
         }
-        fp0Var.a(z, true);
-        return rqd.b;
-    }
-
-    @Override
-    public final void a(int i) {
-        int min = Math.min(i, cn.M(144.0f));
-        if (i > 0) {
-            min -= cn.M(8.0f);
+        if (view instanceof hka) {
+            ((hka) view).c(z, true);
         }
-        p33 p33Var = this.a;
-        if (p33Var.f2 != min) {
-            p33Var.f2 = min;
-            p33Var.R1.a(min);
-            p33Var.b2.postOnAnimation(new mg2(p33Var, (byte) 21));
-        }
+        n33Var.X1.O(true);
+        n33Var.Y1.c(hashMap.size(), true);
     }
 }

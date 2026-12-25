@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
-public final class af implements h8c {
+public final class af implements z6c {
     public final byte a;
     public final Object b;
 
@@ -23,18 +23,18 @@ public final class af implements h8c {
             case 1:
             case 2:
             default:
-                return l8c.I.o();
+                return d7c.I.o();
             case 3:
-                return ((dl8) obj).W;
+                return ((ck8) obj).W;
             case 4:
-                return ((dbc) obj).f.a.a();
+                return ((u9c) obj).f.a.a();
         }
     }
 
     @Override
     public final ColorFilter b() {
         byte b = this.a;
-        return l8c.p3;
+        return d7c.p3;
     }
 
     @Override
@@ -44,36 +44,36 @@ public final class af implements h8c {
             case 1:
             case 2:
             default:
-                return l8c.W0(str);
+                return d7c.W0(str);
             case 3:
-                return l8c.W0(str);
+                return d7c.W0(str);
             case 4:
-                return ((dbc) this.b).f.a.c(str);
+                return ((u9c) this.b).f.a.c(str);
         }
     }
 
     @Override
-    public final mra d() {
+    public final mqa d() {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             case 3:
             default:
-                return l8c.X;
+                return d7c.X;
             case 4:
-                iac iacVar = ((dbc) this.b).f.a;
-                if (iacVar != null) {
-                    return iacVar.c;
+                z8c z8cVar = ((u9c) this.b).f.a;
+                if (z8cVar != null) {
+                    return z8cVar.c;
                 }
-                return l8c.X;
+                return d7c.X;
         }
     }
 
     @Override
     public final boolean e() {
         byte b = this.a;
-        return yxa.B0;
+        return xwa.B0;
     }
 
     @Override
@@ -86,13 +86,13 @@ public final class af implements h8c {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((yx1) obj).getThemedColor(i);
+                return ((wx1) obj).getThemedColor(i);
             case 3:
                 return h(i);
             case 4:
-                return ((dbc) obj).f.a.h(i);
+                return ((u9c) obj).f.a.h(i);
             default:
-                return ((suc) obj).I(i);
+                return ((jtc) obj).I(i);
         }
     }
 
@@ -105,7 +105,7 @@ public final class af implements h8c {
             case 3:
                 return false;
             case 4:
-                return ((dbc) this.b).f.a.g();
+                return ((u9c) this.b).f.a.g();
             default:
                 return false;
         }
@@ -121,37 +121,37 @@ public final class af implements h8c {
             case 2:
                 return null;
             case 3:
-                dl8 dl8Var = (dl8) obj;
+                ck8 ck8Var = (ck8) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return dl8Var.x;
+                    return ck8Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return dl8Var.y;
+                    return ck8Var.y;
                 }
-                h8c h8cVar = dl8Var.s;
-                if (h8cVar != null) {
-                    return h8cVar.getDrawable(str);
+                z6c z6cVar = ck8Var.s;
+                if (z6cVar != null) {
+                    return z6cVar.getDrawable(str);
                 }
-                return l8c.R0(str);
+                return d7c.R0(str);
             case 4:
-                hbc hbcVar = ((dbc) obj).f;
+                y9c y9cVar = ((u9c) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return hbcVar.W;
+                    return y9cVar.W;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return hbcVar.X;
+                    return y9cVar.X;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return hbcVar.Y;
+                    return y9cVar.Y;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return hbcVar.Z;
+                    return y9cVar.Z;
                 }
-                iac iacVar = hbcVar.a;
-                if (iacVar != null) {
-                    return iacVar.getDrawable(str);
+                z8c z8cVar = y9cVar.a;
+                if (z8cVar != null) {
+                    return z8cVar.getDrawable(str);
                 }
-                return l8c.R0(str);
+                return d7c.R0(str);
             default:
                 return null;
         }
@@ -167,23 +167,23 @@ public final class af implements h8c {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((yx1) obj).getThemedColor(i);
+                return ((wx1) obj).getThemedColor(i);
             case 3:
-                dl8 dl8Var = (dl8) obj;
-                SparseIntArray sparseIntArray = dl8Var.w;
+                ck8 ck8Var = (ck8) obj;
+                SparseIntArray sparseIntArray = ck8Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                h8c h8cVar = dl8Var.s;
-                if (h8cVar != null) {
-                    return h8cVar.h(i);
+                z6c z6cVar = ck8Var.s;
+                if (z6cVar != null) {
+                    return z6cVar.h(i);
                 }
-                return l8c.v0(null, i, false);
+                return d7c.v0(null, i, false);
             case 4:
-                return ((dbc) obj).f.a.h(i);
+                return ((u9c) obj).f.a.h(i);
             default:
-                return ((suc) obj).I(i);
+                return ((jtc) obj).I(i);
         }
     }
 
@@ -202,13 +202,13 @@ public final class af implements h8c {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((yx1) obj).getThemedColor(i);
+                return ((wx1) obj).getThemedColor(i);
             case 3:
                 return h(i);
             case 4:
-                return ((dbc) obj).f.a.j(i);
+                return ((u9c) obj).f.a.j(i);
             default:
-                return ((suc) obj).I(i);
+                return ((jtc) obj).I(i);
         }
     }
 

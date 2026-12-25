@@ -1,17 +1,21 @@
 package defpackage;
-public final class ppf implements y68 {
-    public static final ppf a = new Object();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+public abstract class ppf {
+    public static final Object a(nba nbaVar, nba nbaVar2, o15 o15Var) {
+        Object pu2Var;
+        Object C;
+        try {
+            nrc.a(2, o15Var);
+            pu2Var = o15Var.invoke(nbaVar2, nbaVar);
+        } catch (Throwable th) {
+            pu2Var = new pu2(th, false);
         }
-        throw new ClassCastException();
+        r23 r23Var = r23.a;
+        if (pu2Var != r23Var && (C = nbaVar.C(pu2Var)) != w1e.b) {
+            if (!(C instanceof pu2)) {
+                return w1e.a(C);
+            }
+            throw ((pu2) C).a;
+        }
+        return r23Var;
     }
 }

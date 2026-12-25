@@ -1,111 +1,79 @@
 package defpackage;
 
-import android.media.MediaExtractor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.camera.Size;
-import org.telegram.ui.Components.AnimatedFileNative;
-import org.telegram.ui.PhotoViewer;
-public final class nt8 implements Runnable {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final PhotoViewer d;
+import android.webkit.JavascriptInterface;
+public final class nt8 {
+    public final ls8 a;
 
-    public nt8(PhotoViewer photoViewer, String str, long j, int i) {
-        this.d = photoViewer;
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public nt8(ls8 ls8Var) {
+        this.a = ls8Var;
     }
 
-    @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        if (this.d.H8 == this) {
-            int B = MediaController.B(this.a);
-            int[] iArr = new int[11];
-            AnimatedFileNative.d(this.a, iArr, this.b);
-            boolean z3 = false;
-            if (iArr[10] != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            PhotoViewer photoViewer = this.d;
-            if (iArr[0] != 0 && (!z || iArr[9] != 0)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            photoViewer.u8 = z2;
-            PhotoViewer photoViewer2 = this.d;
-            if (B == -1) {
-                B = iArr[3];
-            }
-            photoViewer2.q8 = B;
-            photoViewer2.r8 = B;
-            if (this.d.u8) {
-                PhotoViewer photoViewer3 = this.d;
-                int i = iArr[1];
-                photoViewer3.m8 = i;
-                photoViewer3.o8 = i;
-                PhotoViewer photoViewer4 = this.d;
-                int i2 = iArr[2];
-                photoViewer4.n8 = i2;
-                photoViewer4.p8 = i2;
-                PhotoViewer photoViewer5 = this.d;
-                int max = Math.max(photoViewer5.m8, this.d.n8);
-                if (max > 1280) {
-                    photoViewer5.j8 = 4;
-                } else if (max > 854) {
-                    photoViewer5.j8 = 3;
-                } else if (max > 640) {
-                    photoViewer5.j8 = 2;
-                } else {
-                    photoViewer5.j8 = 1;
-                }
-                PhotoViewer photoViewer6 = this.d;
-                int i3 = this.c;
-                if (i3 == -1) {
-                    i3 = photoViewer6.F1();
-                }
-                photoViewer6.i8 = i3;
-                PhotoViewer photoViewer7 = this.d;
-                if (photoViewer7.q8 != 0 && photoViewer7.g2 != 1) {
-                    Size i4 = photoViewer7.i();
-                    if (i4.getWidth() == photoViewer7.m8 && i4.getHeight() == photoViewer7.n8) {
-                        MediaController.q(i4.getWidth(), i4.getHeight(), photoViewer7.r8, false);
-                    } else {
-                        MediaController.q(i4.getWidth(), i4.getHeight(), MediaController.O(photoViewer7.n8, photoViewer7.m8, photoViewer7.r8, i4.getHeight(), i4.getWidth()), false);
-                    }
-                }
-                PhotoViewer photoViewer8 = this.d;
-                String str = this.a;
-                MediaExtractor mediaExtractor = new MediaExtractor();
-                try {
-                    try {
-                        mediaExtractor.setDataSource(str);
-                        int r = MediaController.r(mediaExtractor, false);
-                        if (r >= 0) {
-                            if (mediaExtractor.getTrackFormat(r).getString("mime").equals("video/avc")) {
-                                z3 = true;
-                            }
-                        }
-                    } catch (Exception e) {
-                        tk4.g(e, true);
-                    }
-                    mediaExtractor.release();
-                    photoViewer8.v8 = z3;
-                } catch (Throwable th) {
-                    mediaExtractor.release();
-                    throw th;
-                }
-            }
-            if (this.d.H8 != this) {
-                return;
-            }
-            cn.g3(new r98(this, this, iArr, (byte) 17));
+    @JavascriptInterface
+    public void onPlayerError(String str) {
+        cn.g3(new pr7(this, Integer.parseInt(str), (byte) 10));
+    }
+
+    @JavascriptInterface
+    public void onPlayerLoaded() {
+        cn.g3(new lt8(this, (byte) 0));
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyBufferedPosition(float f) {
+        this.a.N = f;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyCurrentPosition(int i) {
+        this.a.M = i * 1000;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyDuration(int i) {
+        ls8 ls8Var = this.a;
+        ls8Var.L = i * 1000;
+        String str = ls8Var.s;
+        if (str != null) {
+            ls8Var.g(str);
+            ls8Var.s = null;
         }
+    }
+
+    @JavascriptInterface
+    public void onPlayerStateChange(String str) {
+        boolean z;
+        int i;
+        int parseInt = Integer.parseInt(str);
+        ls8 ls8Var = this.a;
+        boolean z2 = ls8Var.K;
+        boolean z3 = false;
+        if (parseInt != 1 && parseInt != 3) {
+            z = false;
+        } else {
+            z = true;
+        }
+        ls8Var.K = z;
+        ls8Var.a(z2);
+        if (parseInt != 0) {
+            if (parseInt != 1) {
+                i = 2;
+                if (parseInt != 2) {
+                    if (parseInt != 3) {
+                        i = 1;
+                    }
+                } else {
+                    i = 3;
+                }
+            } else {
+                i = 3;
+            }
+            z3 = true;
+        } else {
+            i = 4;
+        }
+        if (i == 3 && ls8Var.h.getVisibility() != 4) {
+            cn.h3(new lt8(this, (byte) 1), 300L);
+        }
+        cn.g3(new s47(this, z3, i, (byte) 1));
     }
 }

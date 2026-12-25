@@ -1,153 +1,37 @@
 package defpackage;
 
-import android.app.PendingIntent;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 public final class vx2 extends c4 {
-    public final int a;
-    public final int b;
-    public final PendingIntent c;
-    public final String d;
-    public final Integer e;
-    public static final vx2 f = new vx2(0, null, null);
-    public static final Parcelable.Creator<vx2> CREATOR = new sxd((byte) 2);
+    public static final Parcelable.Creator<vx2> CREATOR = new w8f((byte) 24);
+    public final n3a a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
 
-    public vx2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
-        this.a = i;
-        this.b = i2;
-        this.c = pendingIntent;
-        this.d = str;
-        this.e = num;
-    }
-
-    public static String e(int i) {
-        if (i != 99) {
-            if (i != 1500) {
-                switch (i) {
-                    case -1:
-                        return "UNKNOWN";
-                    case 0:
-                        return "SUCCESS";
-                    case 1:
-                        return "SERVICE_MISSING";
-                    case 2:
-                        return "SERVICE_VERSION_UPDATE_REQUIRED";
-                    case 3:
-                        return "SERVICE_DISABLED";
-                    case 4:
-                        return "SIGN_IN_REQUIRED";
-                    case 5:
-                        return "INVALID_ACCOUNT";
-                    case 6:
-                        return "RESOLUTION_REQUIRED";
-                    case 7:
-                        return "NETWORK_ERROR";
-                    case 8:
-                        return "INTERNAL_ERROR";
-                    case 9:
-                        return "SERVICE_INVALID";
-                    case 10:
-                        return "DEVELOPER_ERROR";
-                    case 11:
-                        return "LICENSE_CHECK_FAILED";
-                    default:
-                        switch (i) {
-                            case 13:
-                                return "CANCELED";
-                            case 14:
-                                return "TIMEOUT";
-                            case 15:
-                                return "INTERRUPTED";
-                            case 16:
-                                return "API_UNAVAILABLE";
-                            case 17:
-                                return "SIGN_IN_FAILED";
-                            case 18:
-                                return "SERVICE_UPDATING";
-                            case 19:
-                                return "SERVICE_MISSING_PERMISSION";
-                            case 20:
-                                return "RESTRICTED_PROFILE";
-                            case 21:
-                                return "API_VERSION_UPDATE_REQUIRED";
-                            case 22:
-                                return "RESOLUTION_ACTIVITY_NOT_FOUND";
-                            case 23:
-                                return "API_DISABLED";
-                            case 24:
-                                return "API_DISABLED_FOR_CONNECTION";
-                            case 25:
-                                return "API_INSTALL_REQUIRED";
-                            default:
-                                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                                sb.append("UNKNOWN_ERROR_CODE(");
-                                sb.append(i);
-                                sb.append(")");
-                                return sb.toString();
-                        }
-                }
-            }
-            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
-        }
-        return "UNFINISHED";
-    }
-
-    public final boolean b() {
-        if (this.b != 0 && this.c != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.b == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vx2)) {
-            return false;
-        }
-        vx2 vx2Var = (vx2) obj;
-        if (this.b == vx2Var.b && tjf.a(this.c, vx2Var.c) && tjf.a(this.d, vx2Var.d) && tjf.a(this.e, vx2Var.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        ct4 ct4Var = new ct4(this);
-        ct4Var.b(e(this.b), "statusCode");
-        ct4Var.b(this.c, "resolution");
-        ct4Var.b(this.d, "message");
-        ct4Var.b(this.e, "clientMethodKey");
-        return ct4Var.toString();
+    public vx2(n3a n3aVar, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = n3aVar;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        umf.k(parcel, 3, this.c, i);
-        umf.l(parcel, 4, this.d);
-        umf.i(parcel, 5, this.e);
-        umf.s(parcel, r);
-    }
-
-    public vx2(int i, PendingIntent pendingIntent, String str) {
-        this(1, i, pendingIntent, str, null);
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        nlf.g(parcel, 4, this.d);
+        nlf.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        nlf.g(parcel, 6, this.f);
+        nlf.s(parcel, r);
     }
 }

@@ -1,38 +1,43 @@
 package defpackage;
-public final class i85 implements Runnable {
-    public final byte a;
-    public final c95 b;
-    public final kyc c;
 
-    public i85(c95 c95Var, kyc kycVar, byte b) {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class i85 implements cxc {
+    public final byte a;
+    public final e b;
+
+    public i85(e eVar, byte b) {
         this.a = b;
-        this.b = c95Var;
-        this.c = kycVar;
+        this.b = eVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        kyc kycVar = this.c;
-        c95 c95Var = this.b;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                if (kycVar != null) {
-                    kycVar.a(Boolean.FALSE);
-                }
-                c95Var.dismiss();
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
                 return;
             case 1:
-                if (kycVar != null) {
-                    kycVar.a(Boolean.FALSE);
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.m3(l.longValue()), true);
+                        return;
+                    } else {
+                        cn.g3(new sy6((byte) 16));
+                        return;
+                    }
                 }
-                c95Var.dismiss();
                 return;
             default:
-                if (kycVar != null) {
-                    kycVar.a(Boolean.FALSE);
+                if (((Integer) obj).intValue() == 1) {
+                    e3b.l0(eVar, new wd((byte) 10));
+                    return;
                 }
-                c95Var.dismiss();
                 return;
         }
     }

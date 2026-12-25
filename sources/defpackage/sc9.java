@@ -1,56 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class sc9 extends c5c {
-    public final ojb e0;
-    public final int f0;
-    public final h99 g0;
+import java.io.IOException;
+public final class sc9 implements caa {
+    public final int a;
+    public final boolean b;
+    public final uc9 c;
 
-    public sc9(int i, h8c h8cVar, Context context) {
-        super(context, h8cVar);
-        int i2;
-        this.e0 = new ojb(1, 15);
-        this.g0 = new h99(this, (byte) 4);
-        if (i == 1) {
-            i2 = l8c.Ok;
-        } else {
-            i2 = l8c.vk;
+    public sc9(uc9 uc9Var, int i, boolean z) {
+        this.c = uc9Var;
+        this.a = i;
+        this.b = z;
+    }
+
+    @Override
+    public final int a() {
+        if (this.b) {
+            return 4;
         }
-        this.f0 = i2;
+        return 0;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean e = ol6.e(131072);
-        h99 h99Var = this.g0;
-        if (e) {
-            ojb ojbVar = this.e0;
-            ojbVar.d();
-            ojbVar.a(canvas, l8c.v0(null, this.f0, false));
-            zl2.e().a(15, h99Var);
-        } else {
-            zl2.e().h(h99Var);
+    public final void g() {
+        int i = this.a;
+        uc9 uc9Var = this.c;
+        uc9Var.P[i].C();
+        ma7 ma7Var = uc9Var.y;
+        int g = uc9Var.d.g(uc9Var.Z);
+        IOException iOException = (IOException) ma7Var.d;
+        if (iOException == null) {
+            sn6 sn6Var = (sn6) ma7Var.c;
+            if (sn6Var != null) {
+                if (g == Integer.MIN_VALUE) {
+                    g = sn6Var.a;
+                }
+                IOException iOException2 = sn6Var.e;
+                if (iOException2 != null && sn6Var.f > g) {
+                    throw iOException2;
+                }
+                return;
+            }
+            return;
         }
-        super.dispatchDraw(canvas);
+        throw iOException;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        zl2.e().h(this.g0);
+    public final boolean j() {
+        uc9 uc9Var = this.c;
+        if (!uc9Var.D() && uc9Var.P[this.a].A(uc9Var.m0)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        yj9 yj9Var = this.e;
-        float width = (yj9Var.getWidth() / 2.0f) + yj9Var.getX();
-        float y = yj9Var.getY();
-        float height = ((yj9Var.getHeight() / 2.0f) + (y + yj9Var.getPaddingTop())) - cn.M(3.0f);
-        RectF rectF = cn.P;
-        rectF.set(width - cn.M(16.0f), height - cn.M(16.0f), width + cn.M(16.0f), height + cn.M(16.0f));
-        this.e0.g(rectF);
+    public final int o(long j) {
+        uc9 uc9Var = this.c;
+        if (uc9Var.D()) {
+            return 0;
+        }
+        int i = this.a;
+        uc9Var.y(i);
+        aaa aaaVar = uc9Var.P[i];
+        int x = aaaVar.x(j, uc9Var.m0);
+        aaaVar.L(x);
+        if (x == 0) {
+            uc9Var.z(i);
+        }
+        return x;
+    }
+
+    @Override
+    public final int r(yi4 yi4Var, ze3 ze3Var, int i) {
+        uc9 uc9Var = this.c;
+        if (uc9Var.D()) {
+            return -3;
+        }
+        int i2 = this.a;
+        uc9Var.y(i2);
+        int F = uc9Var.P[i2].F(yi4Var, ze3Var, i, uc9Var.m0);
+        if (F == -3) {
+            uc9Var.z(i2);
+        }
+        return F;
     }
 }

@@ -1,64 +1,124 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class vxb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public boolean f;
-    public long g;
-    public final kc0 h;
+import java.io.EOFException;
+public final class vxb implements llc {
+    public final llc a;
+    public final sxb b;
+    public uxb g;
+    public gx4 h;
+    public boolean i;
+    public int d = 0;
+    public int e = 0;
+    public byte[] f = swc.b;
+    public final yd8 c = new yd8();
 
-    public vxb(kc0 kc0Var, int i) {
-        this.h = kc0Var;
-        this.a = i;
+    public vxb(llc llcVar, sxb sxbVar) {
+        this.a = llcVar;
+        this.b = sxbVar;
     }
 
-    public final void a() {
-        Object l;
-        kc0 kc0Var = this.h;
-        h1c h1cVar = (h1c) kc0Var.f;
-        ae4 ae4Var = (ae4) kc0Var.a;
-        if (!ae4Var.g()) {
-            if (this.f) {
-                h1cVar.i(2);
-            }
-            this.f = false;
+    @Override
+    public final void a(long r6, int r8, int r9, int r10, defpackage.klc r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vxb.a(long, int, int, int, klc):void");
+    }
+
+    @Override
+    public final void b(yd8 yd8Var, int i, int i2) {
+        if (this.g == null) {
+            this.a.b(yd8Var, i, i2);
             return;
         }
-        wcc y0 = ae4Var.y0();
-        if (y0.p()) {
-            l = null;
+        h(i);
+        yd8Var.k(this.e, i, this.f);
+        this.e += i;
+    }
+
+    @Override
+    public final int c(cc3 cc3Var, int i, boolean z) {
+        if (this.g == null) {
+            return this.a.c(cc3Var, i, z);
+        }
+        h(i);
+        int read = cc3Var.read(this.f, this.e, i);
+        if (read == -1) {
+            if (z) {
+                return -1;
+            }
+            throw new EOFException();
+        }
+        this.e += read;
+        return read;
+    }
+
+    @Override
+    public final void e(int i, yd8 yd8Var) {
+        bxb.e(this, yd8Var, i);
+    }
+
+    @Override
+    public final int f(cc3 cc3Var, int i, boolean z) {
+        return c(cc3Var, i, z);
+    }
+
+    @Override
+    public final void g(gx4 gx4Var) {
+        boolean z;
+        uxb uxbVar;
+        gx4Var.t.getClass();
+        String str = gx4Var.t;
+        if (lt7.h(str) == 3) {
+            z = true;
         } else {
-            l = y0.l(ae4Var.A());
+            z = false;
         }
-        int k0 = ae4Var.k0();
-        int L = ae4Var.L();
-        long k = ae4Var.k();
-        if (l != null && k0 == -1) {
-            k -= ayc.n0(y0.g(l, (tcc) kc0Var.e).e);
-        }
-        ((f1c) kc0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.f;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
-            if (elapsedRealtime - this.g >= i) {
-                ((ud4) kc0Var.c).a.w1(new jd4(2, new yxb(2, i), 1003));
-                return;
+        tjf.f(z);
+        boolean equals = gx4Var.equals(this.h);
+        sxb sxbVar = this.b;
+        if (!equals) {
+            this.h = gx4Var;
+            if (sxbVar.t(gx4Var)) {
+                uxbVar = sxbVar.M(gx4Var);
+            } else {
+                uxbVar = null;
             }
+            this.g = uxbVar;
+        }
+        uxb uxbVar2 = this.g;
+        llc llcVar = this.a;
+        if (uxbVar2 == null) {
+            llcVar.g(gx4Var);
             return;
         }
-        this.f = true;
-        this.g = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        this.e = k;
-        h1cVar.i(2);
-        h1cVar.k(2, i);
+        fx4 a = gx4Var.a();
+        a.s = lt7.n("application/x-media3-cues");
+        a.k = str;
+        a.x = Long.MAX_VALUE;
+        a.T = sxbVar.V0(gx4Var);
+        bxb.t(a, llcVar);
+    }
+
+    public final void h(int i) {
+        byte[] bArr;
+        int length = this.f.length;
+        int i2 = this.e;
+        if (length - i2 >= i) {
+            return;
+        }
+        int i3 = i2 - this.d;
+        int max = Math.max(i3 << 1, i + i3);
+        byte[] bArr2 = this.f;
+        if (max <= bArr2.length) {
+            bArr = bArr2;
+        } else {
+            bArr = new byte[max];
+        }
+        System.arraycopy(bArr2, this.d, bArr, 0, i3);
+        this.d = 0;
+        this.e = i3;
+        this.f = bArr;
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

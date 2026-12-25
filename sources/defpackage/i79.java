@@ -1,45 +1,75 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
 import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class i79 extends th3 {
-    public int F = -1;
-    public final ProfileActivity G;
+public final class i79 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final ProfileActivity c;
 
-    public i79(ProfileActivity profileActivity) {
-        this.G = profileActivity;
+    public i79(ProfileActivity profileActivity, boolean z, byte b) {
+        this.a = b;
+        this.c = profileActivity;
+        this.b = z;
     }
 
     @Override
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override
-    public final void N() {
-        cn.g3(new aq8(this, (byte) 27));
-    }
-
-    @Override
-    public final void P(vp9 vp9Var) {
-        RectF rectF = ProfileActivity.o7;
-        this.G.g4();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new bm6(this, (byte) 29));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.j0 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        super.m();
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        eo5 eo5Var;
+        byte b = this.a;
+        boolean z = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.D4(z);
+                profileActivity.b0.setClickable(true);
+                if (z) {
+                    c4b c4bVar = profileActivity.X0;
+                    if (c4bVar.J.getWidth() != 0 && !c4bVar.e.isFocused()) {
+                        c4bVar.e.requestFocus();
+                        cn.I3(c4bVar.e);
+                    }
+                }
+                profileActivity.k3(true);
+                profileActivity.Z1 = null;
+                profileActivity.fragmentView.invalidate();
+                if (z) {
+                    profileActivity.g5 = true;
+                    profileActivity.G3();
+                    Activity parentActivity = profileActivity.getParentActivity();
+                    i = ((e) profileActivity).classGuid;
+                    cn.Z2(parentActivity, i);
+                    profileActivity.S.setPreventMoving(false);
+                    return;
+                }
+                return;
+            default:
+                if (profileActivity.j0 != null && (eo5Var = profileActivity.k0) != null) {
+                    if (!z) {
+                        eo5Var.setVisibility(4);
+                    }
+                    profileActivity.j0 = null;
+                    return;
+                }
+                return;
+        }
     }
 }

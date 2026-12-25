@@ -1,18 +1,11 @@
 package defpackage;
-
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
 public abstract class xrf {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            g3b.u(window);
-        } else if (i >= 30) {
-            g3b.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                pod.j(bxb.i(i2, "at index "));
+                return;
+            }
         }
     }
 }

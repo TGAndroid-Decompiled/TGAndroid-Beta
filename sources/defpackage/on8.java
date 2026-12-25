@@ -1,62 +1,88 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public final class on8 extends vmd {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public re d;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class on8 implements ep8 {
+    public final byte a;
+    public final HashMap b;
+    public final ArrayList c;
+    public final rn8 d;
 
-    public static byte[] a(byte[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.on8.a(byte[]):byte[]");
+    public on8(rn8 rn8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = rn8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i == 32768 || bArr.length < i) {
-            try {
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                Deflater deflater = new Deflater(-1, true);
-                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-                deflaterOutputStream.write(bArr, 0, bArr.length);
-                deflaterOutputStream.close();
-                deflater.end();
-                return a(byteArrayOutputStream.toByteArray());
-            } catch (Exception e2) {
-                throw new umd(42, y50.i("Failed to compress the message: ", e2.getMessage()), e2);
-            }
-        }
-        return bArr;
+    @Override
+    public final void I() {
+        byte b = this.a;
     }
 
-    public final byte[] c(byte[] bArr) {
-        re reVar = new re(bArr.length + 4, (byte) 3);
-        reVar.t0(bArr);
-        reVar.t0(e);
-        re reVar2 = this.d;
-        if (reVar2 == null) {
-            reVar2 = new re(0, (byte) 3);
-            this.d = reVar2;
+    @Override
+    public final void L(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        rn8 rn8Var = this.d;
+        switch (b) {
+            case 0:
+                rn8Var.removeSelfFromStack();
+                if (!z) {
+                    rn8Var.h0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
+            default:
+                rn8Var.removeSelfFromStack();
+                if (!z) {
+                    rn8Var.h0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
         }
-        int i = reVar2.b;
-        try {
-            ik3.a(reVar, reVar2);
-            re reVar3 = this.d;
-            byte[] y0 = reVar3.y0(i, reVar3.b);
-            re reVar4 = this.d;
-            if (((ByteBuffer) reVar4.c).capacity() > 0) {
-                int i2 = reVar4.b;
-                byte[] y02 = reVar4.y0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(y02);
-                reVar4.c = wrap;
-                wrap.position(y02.length);
-                reVar4.b = y02.length;
-            }
-            return y0;
-        } catch (Exception e2) {
-            throw new umd(43, y50.i("Failed to decompress the message: ", e2.getMessage()), e2);
+    }
+
+    @Override
+    public final boolean f() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final void n() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void s(Editable editable) {
+        byte b = this.a;
+        rn8 rn8Var = this.d;
+        switch (b) {
+            case 0:
+                e14 e14Var = rn8Var.S;
+                rn8Var.a = editable;
+                e14Var.setText(editable);
+                return;
+            default:
+                e14 e14Var2 = rn8Var.S;
+                rn8Var.a = editable;
+                e14Var2.setText(editable);
+                return;
         }
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

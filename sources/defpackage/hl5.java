@@ -1,83 +1,102 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import org.telegram.ui.LaunchActivity;
-public final class hl5 extends uo9 {
-    public final LongSparseIntArray i3;
-    public final yl5 j3;
+public final class hl5 extends Dialog {
+    public final dd a;
+    public final wb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public hl5(yl5 yl5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.j3 = yl5Var;
-        this.i3 = new LongSparseIntArray();
+    public hl5(LaunchActivity launchActivity, wb wbVar) {
+        super(launchActivity, 2131755352);
+        this.f = new Matrix();
+        this.b = wbVar;
+        wbVar.setVisibility(4);
+        cn.n2(new fe5(this, wbVar, (byte) 9), 14.0f);
+        dd ddVar = new dd(this, launchActivity, wbVar);
+        this.a = ddVar;
+        ddVar.setOnClickListener(new w75(this, (byte) 2));
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hl5.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.j3.L4) {
-            return false;
+    public final void a(float f, gl5 gl5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
         }
-        return super.drawChild(canvas, view, j);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new lh4(this, (byte) 18));
+        this.n.addListener(new it4(this, f, gl5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(k93.h);
+        this.n.start();
+    }
+
+    public final void b() {
+        super.dismiss();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        ol5 ol5Var = this.j3.P1;
-        HashSet hashSet = ol5Var.I;
-        yl5 yl5Var = ol5Var.L;
-        HashSet hashSet2 = ol5Var.H;
-        if (ol5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(ol5Var.q);
-            hashSet.clear();
-            hashSet.addAll(ol5Var.p);
-            ol5Var.J = 0.0f;
-            ol5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
-                return;
-            }
-            hl5 hl5Var = yl5Var.I1;
-            int childCount = hl5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = hl5Var.getChildAt(i6);
-                vp9 J = hl5Var.J(childAt);
-                if (J != null && (i5 = J.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(J)) {
-                    ol5Var.J = Math.max(ol5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    ol5Var.K = Math.min(ol5Var.K, Math.max(0.0f, childAt.getY()));
-                }
-            }
-            ol5Var.F = 0.0f;
-            hl5Var.invalidate();
+    public final void dismiss() {
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        a(0.0f, new gl5(this, (byte) 0));
+        try {
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof fm5) {
-                    fm5 fm5Var = (fm5) childAt;
-                    if (childAt.isAttachedToWindow() && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    this.j3.A0(fm5Var, z);
-                }
-            }
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = e41.a;
+        attributes.flags = i | (-2013060864);
+        cn.j2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
         }
-        super.setVisibility(i);
+        window.setAttributes(attributes);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        cn.h3(new gl5(this, (byte) 1), 16L);
     }
 }

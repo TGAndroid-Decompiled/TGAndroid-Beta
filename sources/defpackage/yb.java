@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class yb extends teb {
+public final class yb extends udb {
     public final byte r;
 
     public yb(Context context, byte b) {
@@ -14,77 +14,77 @@ public final class yb extends teb {
         switch (this.r) {
             case 0:
                 super.a();
-                seb sebVar = this.a;
-                sebVar.q = true;
-                sebVar.J = false;
-                sebVar.K = true;
-                sebVar.H = true;
-                sebVar.c();
+                tdb tdbVar = this.a;
+                tdbVar.q = true;
+                tdbVar.J = false;
+                tdbVar.K = true;
+                tdbVar.H = true;
+                tdbVar.c();
                 return;
             case 1:
                 super.a();
-                seb sebVar2 = this.a;
-                sebVar2.q = true;
-                sebVar2.J = false;
-                sebVar2.K = true;
-                sebVar2.H = true;
-                sebVar2.c();
+                tdb tdbVar2 = this.a;
+                tdbVar2.q = true;
+                tdbVar2.J = false;
+                tdbVar2.K = true;
+                tdbVar2.H = true;
+                tdbVar2.c();
                 return;
             case 2:
-                seb sebVar3 = this.a;
-                sebVar3.q = true;
-                sebVar3.J = false;
-                sebVar3.H = true;
-                sebVar3.I = true;
-                sebVar3.k = cn.M(-14.0f);
-                seb sebVar4 = this.a;
-                sebVar4.x = (short) 2000;
-                sebVar4.y = (short) 3000;
-                sebVar4.r = (byte) 16;
-                sebVar4.G = false;
-                sebVar4.N = 28;
-                sebVar4.P = l8c.vk;
-                sebVar4.c();
+                tdb tdbVar3 = this.a;
+                tdbVar3.q = true;
+                tdbVar3.J = false;
+                tdbVar3.H = true;
+                tdbVar3.I = true;
+                tdbVar3.k = cn.M(-14.0f);
+                tdb tdbVar4 = this.a;
+                tdbVar4.x = (short) 2000;
+                tdbVar4.y = (short) 3000;
+                tdbVar4.r = (byte) 16;
+                tdbVar4.G = false;
+                tdbVar4.N = 28;
+                tdbVar4.P = d7c.vk;
+                tdbVar4.c();
                 return;
             case 3:
-                seb sebVar5 = new seb(50);
-                this.a = sebVar5;
-                sebVar5.N = 100;
-                sebVar5.L = false;
-                sebVar5.G = false;
-                sebVar5.J = true;
-                sebVar5.H = true;
-                sebVar5.I = false;
-                sebVar5.r = (byte) 4;
-                sebVar5.w = 0.98f;
-                sebVar5.v = 0.98f;
-                sebVar5.u = 0.98f;
-                sebVar5.c();
+                tdb tdbVar5 = new tdb(50);
+                this.a = tdbVar5;
+                tdbVar5.N = 100;
+                tdbVar5.L = false;
+                tdbVar5.G = false;
+                tdbVar5.J = true;
+                tdbVar5.H = true;
+                tdbVar5.I = false;
+                tdbVar5.r = (byte) 4;
+                tdbVar5.w = 0.98f;
+                tdbVar5.v = 0.98f;
+                tdbVar5.u = 0.98f;
+                tdbVar5.c();
                 return;
             case 4:
-                seb sebVar6 = this.a;
-                sebVar6.q = true;
-                sebVar6.J = false;
-                sebVar6.H = true;
-                sebVar6.I = true;
-                sebVar6.k = cn.M(-14.0f);
-                seb sebVar7 = this.a;
-                sebVar7.x = (short) 2000;
-                sebVar7.y = (short) 3000;
-                sebVar7.r = (byte) 16;
-                sebVar7.G = false;
-                sebVar7.N = 28;
-                sebVar7.P = l8c.vk;
-                sebVar7.c();
+                tdb tdbVar6 = this.a;
+                tdbVar6.q = true;
+                tdbVar6.J = false;
+                tdbVar6.H = true;
+                tdbVar6.I = true;
+                tdbVar6.k = cn.M(-14.0f);
+                tdb tdbVar7 = this.a;
+                tdbVar7.x = (short) 2000;
+                tdbVar7.y = (short) 3000;
+                tdbVar7.r = (byte) 16;
+                tdbVar7.G = false;
+                tdbVar7.N = 28;
+                tdbVar7.P = d7c.vk;
+                tdbVar7.c();
                 return;
             default:
                 super.a();
-                seb sebVar8 = this.a;
-                sebVar8.q = true;
-                sebVar8.J = false;
-                sebVar8.K = true;
-                sebVar8.H = true;
-                sebVar8.c();
+                tdb tdbVar8 = this.a;
+                tdbVar8.q = true;
+                tdbVar8.J = false;
+                tdbVar8.K = true;
+                tdbVar8.H = true;
+                tdbVar8.c();
                 return;
         }
     }

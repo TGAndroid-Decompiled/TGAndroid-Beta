@@ -1,21 +1,20 @@
 package defpackage;
-public final class gv7 implements ot7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class gv7 implements at7 {
+    public final int a;
 
-    public gv7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public gv7(int i) {
+        boolean z;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        } else {
+            z = true;
+        }
+        tjf.e("Unsupported orientation", z);
+        this.a = i;
     }
 
     @Override
-    public final ix4 a() {
+    public final gx4 a() {
         return null;
     }
 
@@ -28,27 +27,21 @@ public final class gv7 implements ot7 {
         if (this == obj) {
             return true;
         }
-        if (obj != null && gv7.class == obj.getClass()) {
-            gv7 gv7Var = (gv7) obj;
-            if (this.a == gv7Var.a && this.b == gv7Var.b && this.c == gv7Var.c && this.d == gv7Var.d && this.e == gv7Var.e) {
-                return true;
-            }
+        if ((obj instanceof gv7) && this.a == ((gv7) obj).a) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        int b = ghf.b(this.b);
-        int b2 = ghf.b(this.c);
-        int b3 = ghf.b(this.d);
-        return ghf.b(this.e) + ((b3 + ((b2 + ((b + ((ghf.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+        return 527 + this.a;
     }
 
     public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+        return "Orientation= " + this.a;
     }
 
     @Override
-    public final void b(y67 y67Var) {
+    public final void b(j67 j67Var) {
     }
 }

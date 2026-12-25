@@ -1,18 +1,25 @@
 package defpackage;
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
-public final class os8 extends qmb {
-    public final PhotoViewer c;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class os8 implements LineHeightSpan {
+    public final byte a;
 
-    public os8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        this.c = photoViewer;
+    public os8(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.c.k0.invalidate();
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                fontMetricsInt.descent = cn.M(4.0f) + fontMetricsInt.descent;
+                fontMetricsInt.ascent = fontMetricsInt.ascent;
+                return;
+            default:
+                fontMetricsInt.ascent -= cn.M(2.0f);
+                fontMetricsInt.top -= cn.M(2.0f);
+                return;
+        }
     }
 }

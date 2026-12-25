@@ -1,30 +1,71 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vdb extends tdb {
-    public final Paint c;
-    public final Matrix d;
-    public final RadialGradient e;
-    public final int f;
-    public final int g;
-    public final int h;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class vdb extends nj9 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public vdb(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.a = stargiftattributebackdrop.name;
-        this.b = stargiftattributebackdrop.getRarityPermille();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new Matrix();
-        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, cn.M(200.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.e = radialGradient;
-        paint.setShader(radialGradient);
-        this.g = stargiftattributebackdrop.text_color | (-16777216);
-        int i = stargiftattributebackdrop.pattern_color;
-        this.h = i | (-16777216);
-        this.f = or2.f(0.25f, stargiftattributebackdrop.edge_color | (-16777216), i | (-16777216));
+    static {
+        String str = swc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public vdb(int i, float f) {
+        boolean z;
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        tjf.e("maxStars must be a positive integer", z);
+        if (f >= 0.0f && f <= i) {
+            z2 = true;
+        }
+        tjf.e("starRating is out of range [0, maxStars]", z2);
+        this.b = i;
+        this.c = f;
+    }
+
+    @Override
+    public final boolean b() {
+        if (this.c != -1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(nj9.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vdb)) {
+            return false;
+        }
+        vdb vdbVar = (vdb) obj;
+        if (this.b != vdbVar.b || this.c != vdbVar.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public vdb(int i) {
+        tjf.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

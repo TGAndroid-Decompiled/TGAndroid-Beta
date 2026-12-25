@@ -179,7 +179,7 @@ public final class xu implements View.OnClickListener {
                 if (ayVar != null) {
                     cn.g(ayVar.d.getText());
                     if (cn.G3()) {
-                        Toast.makeText(oVar.P, xo6.M0(2131743640, null), 0).show();
+                        Toast.makeText(oVar.P, uo6.M0(2131743643, null), 0).show();
                     }
                 }
                 o8 o8Var = oVar.L;

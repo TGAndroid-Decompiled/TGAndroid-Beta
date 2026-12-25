@@ -1,177 +1,102 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class n39 extends FrameLayout {
-    public View a;
-    public ArrayList b;
-    public m39 c;
-    public String d;
-    public boolean e;
-    public kyc f;
-    public boolean h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
+import android.util.SparseIntArray;
+import org.telegram.ui.PrivacyControlActivity;
+public final class n39 extends f6f {
+    public int a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final SparseIntArray c = new SparseIntArray();
+    public final PrivacyControlActivity d;
 
-    public final void a(int i, int i2, String str) {
-        l39 l39Var = new l39(this, getContext(), i, i2);
-        l39Var.setContentDescription(str);
-        this.b.add(l39Var);
-        addView(l39Var);
+    public n39(PrivacyControlActivity privacyControlActivity) {
+        this.d = privacyControlActivity;
     }
 
-    public final void b(boolean z, boolean z2) {
-        if (this.r == z) {
-            return;
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.r = z;
-        float f = 0.0f;
-        if (z2) {
-            float f2 = this.n;
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new bm6(this, (byte) 25));
-            boolean z3 = this.r;
-            ValueAnimator valueAnimator2 = this.s;
-            if (z3) {
-                valueAnimator2.setDuration(450L);
-                this.s.setInterpolator(new LinearInterpolator());
-            } else {
-                valueAnimator2.setDuration(350L);
-                this.s.setInterpolator(m93.h);
-            }
-            this.s.start();
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.n = f;
-        e();
     }
 
-    public final boolean c() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                break;
-            }
-            l39 l39Var = (l39) arrayList.get(i);
-            if (l39Var.a == 4) {
-                if (l39Var.getVisibility() == 0) {
-                    return true;
-                }
-            } else {
-                i++;
-            }
+    @Override
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        int i3 = this.b.get(i, -1);
+        if (i3 == this.c.get(i2, -1) && i3 >= 0) {
+            return true;
         }
         return false;
     }
 
-    public final void d(int i, boolean z) {
+    @Override
+    public final int c() {
+        return this.d.w0;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        int i;
         int i2;
-        ArrayList arrayList = this.b;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            l39 l39Var = (l39) arrayList.get(i3);
-            if (l39Var.a == i) {
-                if (z) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                l39Var.setVisibility(i2);
-            }
-        }
-    }
-
-    public final void e() {
-        View view = this.a;
-        view.setAlpha(this.n);
-        view.setTranslationY((1.0f - this.n) * cn.M(16.0f));
-        for (int i = 1; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            float f = this.n;
-            if (this.r) {
-                f = m93.h.getInterpolation(cn.s(f, i - 1, getChildCount() - 1, 3.0f));
-            }
-            childAt.setAlpha(f);
-            childAt.setTranslationY((1.0f - f) * cn.M(24.0f));
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        float f;
+        int i3;
+        int i4;
         int i5;
-        ArrayList arrayList = this.b;
-        int i6 = i3 - i;
-        int i7 = i4 - i2;
-        this.a.layout(0, 0, i6, i7);
-        m39 m39Var = this.c;
-        m39Var.layout(i6 - m39Var.getMeasuredWidth(), (i7 - this.c.getMeasuredHeight()) / 2, i6, (this.c.getMeasuredHeight() + i7) / 2);
-        int M2 = (i6 - cn.M(32.33f)) - this.c.getMeasuredWidth();
-        int i8 = 0;
-        for (int i9 = 0; i9 < arrayList.size(); i9++) {
-            if (((l39) arrayList.get(i9)).getVisibility() == 0) {
-                i8++;
-            }
-        }
-        if (i8 < 2) {
-            M = 0;
-        } else {
-            M = (M2 - (cn.M(40.0f) * i8)) / (i8 - 1);
-        }
-        if (c()) {
-            f = 20.0f;
-        } else {
-            f = 30.0f;
-        }
-        int min = Math.min(cn.M(f), M);
-        int E = j19.E(40.0f, i7, 2);
-        int M3 = (cn.M(40.0f) + i7) / 2;
-        int M4 = cn.M(12.33f);
-        if (!c()) {
-            i5 = ((M2 - (cn.M(40.0f) * i8)) - ((i8 - 1) * min)) / 2;
-        } else {
-            i5 = 0;
-        }
-        int i10 = M4 + i5;
-        for (int i11 = 0; i11 < arrayList.size(); i11++) {
-            if (((l39) arrayList.get(i11)).getVisibility() == 0) {
-                ((l39) arrayList.get(i11)).layout(i10, E, cn.M(40.0f) + i10, M3);
-                i10 = dg9.w(40.0f, min, i10);
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), 1073741824));
-    }
-
-    public void setOnClickListener(kyc kycVar) {
-        this.f = kycVar;
-    }
-
-    public void setShareEnabled(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            m39 m39Var = this.c;
-            m39Var.s = z;
-            m39Var.invalidate();
-        }
+        int i6;
+        int i7;
+        int i8;
+        sparseIntArray.clear();
+        PrivacyControlActivity privacyControlActivity = this.d;
+        f(1, privacyControlActivity.R, sparseIntArray);
+        f(2, privacyControlActivity.S, sparseIntArray);
+        i = privacyControlActivity.everybodyRow;
+        f(3, i, sparseIntArray);
+        f(4, privacyControlActivity.T, sparseIntArray);
+        i2 = privacyControlActivity.nobodyRow;
+        f(5, i2, sparseIntArray);
+        f(6, privacyControlActivity.l0, sparseIntArray);
+        f(7, privacyControlActivity.U, sparseIntArray);
+        f(8, privacyControlActivity.W, sparseIntArray);
+        f(9, privacyControlActivity.X, sparseIntArray);
+        f(10, privacyControlActivity.Y, sparseIntArray);
+        f(11, privacyControlActivity.Z, sparseIntArray);
+        f(12, privacyControlActivity.a0, sparseIntArray);
+        f(13, privacyControlActivity.b0, sparseIntArray);
+        f(14, privacyControlActivity.c0, sparseIntArray);
+        f(15, privacyControlActivity.d0, sparseIntArray);
+        i3 = privacyControlActivity.photoForRestRow;
+        f(16, i3, sparseIntArray);
+        i4 = privacyControlActivity.currentPhotoForRestRow;
+        f(17, i4, sparseIntArray);
+        f(18, privacyControlActivity.e0, sparseIntArray);
+        f(19, privacyControlActivity.f0, sparseIntArray);
+        f(20, privacyControlActivity.g0, sparseIntArray);
+        f(21, privacyControlActivity.h0, sparseIntArray);
+        i5 = privacyControlActivity.readRow;
+        f(22, i5, sparseIntArray);
+        f(23, privacyControlActivity.i0, sparseIntArray);
+        f(24, privacyControlActivity.j0, sparseIntArray);
+        f(25, privacyControlActivity.k0, sparseIntArray);
+        f(26, privacyControlActivity.m0, sparseIntArray);
+        i6 = privacyControlActivity.priceRow;
+        f(27, i6, sparseIntArray);
+        f(28, privacyControlActivity.o0, sparseIntArray);
+        i7 = privacyControlActivity.showGiftIconRow;
+        f(29, i7, sparseIntArray);
+        f(30, privacyControlActivity.p0, sparseIntArray);
+        i8 = privacyControlActivity.giftTypesHeaderRow;
+        f(31, i8, sparseIntArray);
+        f(32, privacyControlActivity.r0, sparseIntArray);
+        f(33, privacyControlActivity.q0, sparseIntArray);
+        f(34, privacyControlActivity.s0, sparseIntArray);
+        f(35, privacyControlActivity.t0, sparseIntArray);
+        f(36, privacyControlActivity.u0, sparseIntArray);
+        f(37, privacyControlActivity.v0, sparseIntArray);
     }
 }

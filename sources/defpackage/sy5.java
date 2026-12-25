@@ -1,135 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-public final class sy5 implements nz {
-    public final Context a;
-    public final q14 b;
-    public final oc3 c;
-    public final mz d;
-    public final boolean e;
-    public final ScheduledExecutorService f;
-    public uaa g;
-    public byte h;
-    public volatile byte i;
+import java.util.Arrays;
+public final class sy5 {
+    public final String a;
+    public final float b;
+    public final int c;
+    public final String d;
 
-    public sy5(Context context, q14 q14Var, mz mzVar, oc3 oc3Var, boolean z) {
-        boolean z2;
-        if (q14Var.d != -9223372036854775807L) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public sy5(float f, int i, String str, String str2) {
+        int i2 = j3f.a;
+        this.a = str == null ? "" : str;
+        this.b = f;
+        this.c = i;
+        this.d = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        alf.q(z2);
-        alf.q(q14Var.e != -2147483647);
-        this.a = context;
-        this.b = q14Var;
-        this.d = mzVar;
-        this.c = oc3Var;
-        this.e = z;
-        this.f = Executors.newSingleThreadScheduledExecutor();
-        this.h = (byte) 0;
-    }
-
-    public final void a(final Bitmap bitmap, final ix4 ix4Var) {
-        try {
-            uaa uaaVar = this.g;
-            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            if (uaaVar == null) {
-                this.g = this.d.d(ix4Var);
-                this.f.schedule(new Runnable(this) {
-                    public final sy5 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        byte b = r4;
-                        ix4 ix4Var2 = ix4Var;
-                        Bitmap bitmap2 = bitmap;
-                        sy5 sy5Var = this.b;
-                        switch (b) {
-                            case 0:
-                                sy5Var.a(bitmap2, ix4Var2);
-                                return;
-                            default:
-                                sy5Var.a(bitmap2, ix4Var2);
-                                return;
-                        }
-                    }
-                }, 10L, timeUnit);
-                return;
-            }
-            q14 q14Var = this.b;
-            int e = uaaVar.e(bitmap, new jy2(q14Var.e, 0, q14Var.d));
-            if (e != 1) {
-                if (e != 2) {
-                    if (e == 3) {
-                        this.i = (byte) 100;
-                        return;
-                    }
-                    throw new IllegalStateException();
-                }
-                this.f.schedule(new Runnable(this) {
-                    public final sy5 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        byte b = r4;
-                        ix4 ix4Var2 = ix4Var;
-                        Bitmap bitmap2 = bitmap;
-                        sy5 sy5Var = this.b;
-                        switch (b) {
-                            case 0:
-                                sy5Var.a(bitmap2, ix4Var2);
-                                return;
-                            default:
-                                sy5Var.a(bitmap2, ix4Var2);
-                                return;
-                        }
-                    }
-                }, 10L, timeUnit);
-                return;
-            }
-            this.i = (byte) 100;
-            this.g.f();
-        } catch (RuntimeException e2) {
-            this.d.a(xe4.a(1000, e2));
-        } catch (xe4 e3) {
-            this.d.a(e3);
+        if (!(obj instanceof sy5)) {
+            return false;
         }
-    }
-
-    @Override
-    public final int b(z50 z50Var) {
-        if (this.h == 2) {
-            z50Var.a = this.i;
+        sy5 sy5Var = (sy5) obj;
+        if (lif.a(this.a, sy5Var.a) && Float.compare(this.b, sy5Var.b) == 0 && this.c == sy5Var.c && lif.a(this.d, sy5Var.d)) {
+            return true;
         }
-        return this.h;
+        return false;
     }
 
-    @Override
-    public final f16 e() {
-        return er9.h;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
     }
 
-    @Override
-    public final void release() {
-        this.h = (byte) 0;
-        this.f.shutdownNow();
-    }
-
-    @Override
-    public final void start() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sy5.start():void");
+    public final String toString() {
+        x3e x3eVar = new x3e(sy5.class.getSimpleName(), (byte) 6);
+        x3e x3eVar2 = new x3e((byte) 3);
+        ((x3e) x3eVar.d).d = x3eVar2;
+        x3eVar.d = x3eVar2;
+        x3eVar2.c = this.a;
+        x3eVar2.b = "text";
+        String valueOf = String.valueOf(this.b);
+        x3e x3eVar3 = new x3e((byte) 3);
+        ((x3e) x3eVar.d).d = x3eVar3;
+        x3eVar.d = x3eVar3;
+        x3eVar3.c = valueOf;
+        x3eVar3.b = "confidence";
+        String valueOf2 = String.valueOf(this.c);
+        x3e x3eVar4 = new x3e((byte) 3);
+        ((x3e) x3eVar.d).d = x3eVar4;
+        x3eVar4.c = valueOf2;
+        x3eVar4.b = "index";
+        x3e x3eVar5 = new x3e((byte) 3);
+        x3eVar4.d = x3eVar5;
+        x3eVar.d = x3eVar5;
+        x3eVar5.c = this.d;
+        x3eVar5.b = "mid";
+        return x3eVar.toString();
     }
 }

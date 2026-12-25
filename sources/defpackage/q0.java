@@ -1,5 +1,5 @@
 package defpackage;
-public final class q0 extends oja {
+public final class q0 extends oia {
     public final r0 e;
 
     public q0(r0 r0Var, p0 p0Var) {

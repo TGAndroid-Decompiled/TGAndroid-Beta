@@ -1,69 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_deleteExportedChatInvite;
-import org.telegram.tlgen.TLMethod_messages_editExportedChatInvite;
-import org.telegram.ui.ActionBar.e;
-public final class u56 implements oi6 {
-    public final v56 a;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class u56 extends FrameLayout implements w6c {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
+    public int d;
+    public int e;
+    public final x56 f;
 
-    public u56(v56 v56Var) {
-        this.a = v56Var;
+    public u56(x56 x56Var, Context context) {
+        super(context);
+        this.f = x56Var;
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setBackground(d7c.J(46, d7c.v0(null, d7c.L7, false), d7c.v0(null, d7c.S7, false)));
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setImageResource(2131231619);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, eff.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        yw2.t(textView, 1, 16.0f);
+        f8c.X(textView, d7c.A6, null);
+        addView(textView, eff.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTextSize(1, 14.0f);
+        f8c.X(textView2, d7c.s6, null);
+        addView(textView2, eff.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void a() {
-        a66 a66Var = this.a.c;
-        e eVar = a66Var.N1;
-        if (eVar instanceof qx6) {
-            qx6 qx6Var = (qx6) eVar;
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = a66Var.k1;
-            cj6 cj6Var = new cj6(1, qx6Var.n);
-            cj6Var.W = qx6Var.w0;
-            cj6Var.k0(tL_chatInviteExported);
-            qx6Var.presentFragment(cj6Var);
-        } else {
-            cj6 cj6Var2 = new cj6(1, a66Var.Z1);
-            cj6Var2.k0(a66Var.k1);
-            cj6Var2.W = new t56(this);
-            a66Var.N1.presentFragment(cj6Var2);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(58.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int v0 = d7c.v0(null, d7c.L7, false);
+        int v02 = d7c.v0(null, d7c.S7, false);
+        ImageView imageView = this.a;
+        if (imageView != null) {
+            if (v0 != this.d || v02 != this.e) {
+                this.d = v0;
+                this.e = v02;
+                imageView.setBackground(d7c.J(46, v0, v02));
+                invalidate();
+            }
         }
-        a66Var.dismiss();
     }
 
     @Override
-    public final void d() {
-        a66 a66Var = this.a.c;
-        e eVar = a66Var.N1;
-        if (eVar instanceof qx6) {
-            ((qx6) eVar).q0(a66Var.k1);
-        } else {
-            TLMethod_messages_editExportedChatInvite tLMethod_messages_editExportedChatInvite = new TLMethod_messages_editExportedChatInvite();
-            tLMethod_messages_editExportedChatInvite.link = a66Var.k1.link;
-            tLMethod_messages_editExportedChatInvite.revoked = true;
-            tLMethod_messages_editExportedChatInvite.peer = pq7.v1(a66Var.a).m1(-a66Var.Z1);
-            ConnectionsManager.getInstance(a66Var.a).sendRequest(tLMethod_messages_editExportedChatInvite, new s56(this, (byte) 0));
-        }
-        a66Var.dismiss();
-    }
-
-    @Override
-    public final void f() {
-        a66 a66Var = this.a.c;
-        e eVar = a66Var.N1;
-        if (eVar instanceof qx6) {
-            ((qx6) eVar).l0(a66Var.k1);
-        } else {
-            TLMethod_messages_deleteExportedChatInvite tLMethod_messages_deleteExportedChatInvite = new TLMethod_messages_deleteExportedChatInvite();
-            tLMethod_messages_deleteExportedChatInvite.link = a66Var.k1.link;
-            tLMethod_messages_deleteExportedChatInvite.peer = pq7.v1(a66Var.a).m1(-a66Var.Z1);
-            ConnectionsManager.getInstance(a66Var.a).sendRequest(tLMethod_messages_deleteExportedChatInvite, new s56(this, (byte) 1));
-        }
-        a66Var.dismiss();
-    }
-
-    @Override
-    public final void e() {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

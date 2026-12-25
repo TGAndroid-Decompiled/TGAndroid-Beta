@@ -1,15 +1,35 @@
 package defpackage;
-public final class q5f implements y68 {
-    public static final q5f a = new Object();
-    public static final jj4 b = new jj4("maxLabels", y50.o(ide.h(bde.class, new tbe(1))));
-    public static final jj4 c = new jj4("confidenceThreshold", y50.o(ide.h(bde.class, new tbe(2))));
-    public static final jj4 d = new jj4("customLocalModelOptions", y50.o(ide.h(bde.class, new tbe(3))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, null);
-        z68Var.a(c, ((xpf) obj).a);
-        z68Var.a(d, null);
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+public abstract class q5f {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
+        }
+        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
+            Boolean bool2 = b;
+            if (bool2 == null) {
+                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+                b = bool2;
+            }
+            if (bool2.booleanValue()) {
+                if (!njf.a() || Build.VERSION.SDK_INT >= 30) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

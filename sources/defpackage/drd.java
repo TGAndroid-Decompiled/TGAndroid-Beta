@@ -1,3 +1,8 @@
 package defpackage;
-public enum drd extends erd {
+public abstract class drd {
+    public static final int a = 0;
+
+    static {
+        drd.class.getClassLoader();
+    }
 }

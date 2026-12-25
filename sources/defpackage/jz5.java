@@ -1,41 +1,59 @@
 package defpackage;
 
-import android.net.Uri;
 import android.os.AsyncTask;
-import java.net.HttpURLConnection;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
 public final class jz5 extends AsyncTask {
-    public final kz5 a;
-    public boolean b = true;
-    public HttpURLConnection c;
-    public final boolean d;
-    public final wz5 e;
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final sz5 i;
 
-    public jz5(wz5 wz5Var, kz5 kz5Var) {
-        this.e = wz5Var;
-        this.a = kz5Var;
-        this.d = Uri.parse(kz5Var.i.g).getQueryParameter("s") != null;
+    public jz5(sz5 sz5Var, String str, File file, String str2, int i) {
+        this.i = sz5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
+    }
+
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
+        }
+        this.g = elapsedRealtime;
+        Utilities.d.b(new iz5(this, j, j2, (byte) 0));
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.jz5.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
     @Override
     public final void onCancelled() {
-        this.e.s.b(new iz5(this, (byte) 0));
+        cn.g3(new hk4(this.i, this, 2, (byte) 4));
     }
 
     @Override
     public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        wz5 wz5Var = this.e;
-        pv3 pv3Var = wz5Var.s;
-        if (str != null) {
-            pv3Var.b(new ef5(this, str, (byte) 19));
-        } else if (this.b) {
-            pv3Var.b(new az5(wz5Var, this.a.e, (byte) 1));
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
         }
-        pv3Var.b(new iz5(this, (byte) 1));
+        cn.g3(new hk4(this.i, this, i, (byte) 4));
     }
 }

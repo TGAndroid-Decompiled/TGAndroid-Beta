@@ -1,13 +1,33 @@
 package defpackage;
-public final class df6 extends ps4 {
-    @Override
-    public final void b() {
-        setVisibility(8);
+
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+public final class df6 implements OnBackInvokedCallback {
+    public final LaunchActivity a;
+
+    public df6(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override
-    public final void c(boolean z) {
-        setVisibility(0);
-        super.c(z);
+    public final void onBackInvoked() {
+        boolean S1 = cn.S1();
+        LaunchActivity launchActivity = this.a;
+        if (S1) {
+            launchActivity.onBackPressed();
+        } else if (!launchActivity.e0(true)) {
+        } else {
+            ActionBarLayout actionBarLayout = launchActivity.s0;
+            if (actionBarLayout != null) {
+                if (!actionBarLayout.m1) {
+                    actionBarLayout.F();
+                    return;
+                }
+                actionBarLayout.m1 = false;
+                actionBarLayout.d(false);
+                return;
+            }
+            launchActivity.onBackPressed();
+        }
     }
 }

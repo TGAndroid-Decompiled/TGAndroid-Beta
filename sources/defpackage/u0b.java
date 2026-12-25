@@ -1,159 +1,248 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class u0b extends to9 {
+public class u0b extends cn9 {
     public final Context c;
-    public final wda e;
-    public t0b f;
-    public final TLRPC.Chat n;
-    public final a2b s;
-    public ArrayList d = new ArrayList();
-    public int h = 0;
-    public int r = 0;
+    public boolean d;
+    public ov2 e;
+    public final a1b f;
 
-    public u0b(a2b a2bVar, Context context) {
-        this.s = a2bVar;
+    public u0b(a1b a1bVar, Context context) {
+        this.f = a1bVar;
         this.c = context;
-        wda wdaVar = new wda(true);
-        this.e = wdaVar;
-        wdaVar.a = new s0b(this);
-        this.n = a2bVar.s1.e();
     }
 
     @Override
-    public final void A(vp9 vp9Var) {
-        View view = vp9Var.a;
-        if (view instanceof yw6) {
-            ((yw6) view).a();
-        }
+    public boolean D(vo9 vo9Var) {
+        return false;
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        return true;
-    }
-
-    public final TLObject E(int i) {
-        wda wdaVar = this.e;
-        int size = wdaVar.g.size();
-        if (i >= 0 && i < size) {
-            return (TLObject) wdaVar.g.get(i);
-        }
-        return null;
-    }
-
-    public final void F(String str, boolean z) {
-        long j;
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        this.d.clear();
-        this.e.f(null, null);
-        wda wdaVar = this.e;
-        if (hh2.T(this.n)) {
-            j = this.n.id;
-        } else {
-            j = 0;
-        }
-        wdaVar.g(null, true, false, true, false, j, false, 2, 0);
-        f();
-        int i = 0;
-        while (true) {
-            w0b[] w0bVarArr = this.s.b0;
-            if (i >= w0bVarArr.length) {
-                break;
+    public final boolean E(un9 un9Var) {
+        int i;
+        a1b a1bVar = this.f;
+        if (!a1bVar.w0()) {
+            int C1 = a1bVar.C1(this);
+            int[] iArr = a1bVar.f1;
+            if (C1 != -1) {
+                i = iArr[1];
+            } else {
+                i = iArr[0];
             }
-            if (w0bVarArr[i].y == 7 && !TextUtils.isEmpty(str)) {
-                this.s.b0[i].r.e(true, z);
+            int ceil = (int) Math.ceil(e() / i);
+            if (un9Var.getChildCount() != 0 && a1b.k1(un9Var) * ceil > un9Var.getMeasuredHeight()) {
+                return true;
             }
-            i++;
         }
-        if (!TextUtils.isEmpty(str)) {
-            pv3 pv3Var = Utilities.g;
-            t0b t0bVar = new t0b(this, str, (byte) 0);
-            this.f = t0bVar;
-            pv3Var.c(t0bVar, 300L);
-        }
+        return false;
     }
 
     @Override
-    public final int b() {
-        return this.h;
-    }
-
-    @Override
-    public final int d(int i) {
-        return 22;
-    }
-
-    @Override
-    public final void f() {
-        int size = this.e.g.size();
-        this.h = size;
-        if (size > 0) {
-            a2b a2bVar = this.s;
-            if (a2bVar.M0) {
-                w0b w0bVar = a2bVar.b0[0];
-                if (w0bVar.y == 7 && w0bVar.h.getAdapter() != this) {
-                    a2bVar.D1(false);
+    public String F(int i) {
+        ArrayList arrayList = this.f.i1[0].e;
+        if (!arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (i <= ((a0b) arrayList.get(i2)).b) {
+                    return ((a0b) arrayList.get(i2)).a;
                 }
             }
+            return ((a0b) y50.g(1, arrayList)).a;
         }
-        super.f();
+        return "";
     }
 
     @Override
-    public final void t(vp9 vp9Var, int i) {
-        TLRPC.User a2;
-        SpannableStringBuilder spannableStringBuilder;
-        a2b a2bVar = this.s;
-        e eVar = a2bVar.k1;
-        TLObject E = E(i);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            a2 = eVar.getMessagesController().a2(Long.valueOf(fi7.F1(((TLRPC.ChannelParticipant) E).peer)));
-        } else if (E instanceof TLRPC.ChatParticipant) {
-            a2 = eVar.getMessagesController().a2(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
+    public final void G(un9 un9Var, float f, int[] iArr) {
+        int i;
+        int k1 = a1b.k1(un9Var);
+        a1b a1bVar = this.f;
+        int C1 = a1bVar.C1(this);
+        int[] iArr2 = a1bVar.f1;
+        if (C1 != -1) {
+            i = iArr2[1];
         } else {
+            i = iArr2[0];
+        }
+        int ceil = (int) (Math.ceil(e() / i) * k1);
+        int measuredHeight = un9Var.getMeasuredHeight() - un9Var.getPaddingTop();
+        if (k1 == 0) {
+            iArr[1] = 0;
+            iArr[0] = 0;
             return;
         }
-        uwc.p(a2);
-        wda wdaVar = this.e;
-        wdaVar.g.size();
-        String str = wdaVar.n;
-        if (str != null) {
-            String r = uwc.r(a2);
-            spannableStringBuilder = new SpannableStringBuilder(r);
-            int C1 = cn.C1(r, str);
-            if (C1 != -1) {
-                spannableStringBuilder.setSpan(new fx4(l8c.k6, a2bVar.u1), C1, str.length() + C1, 33);
-            }
+        float f2 = f * (ceil - measuredHeight);
+        iArr[0] = ((int) (f2 / k1)) * i;
+        iArr[1] = ((int) f2) % k1;
+    }
+
+    @Override
+    public final float H(un9 un9Var) {
+        int i;
+        a1b a1bVar = this.f;
+        int C1 = a1bVar.C1(this);
+        int[] iArr = a1bVar.f1;
+        if (C1 != -1) {
+            i = iArr[1];
         } else {
-            spannableStringBuilder = null;
+            i = iArr[0];
         }
-        View view = vp9Var.a;
-        if (view instanceof yw6) {
-            yw6 yw6Var = (yw6) view;
-            yw6Var.setTag(Integer.valueOf(i));
-            yw6Var.c(a2, spannableStringBuilder, null, false);
+        int ceil = (int) Math.ceil(e() / i);
+        if (un9Var.getChildCount() != 0) {
+            int k1 = a1b.k1(un9Var);
+            View childAt = un9Var.getChildAt(0);
+            int U = RecyclerView.U(childAt);
+            if (U < 0) {
+                return 0.0f;
+            }
+            return (((U / i) * k1) - (childAt.getTop() - un9Var.getPaddingTop())) / ((ceil * k1) - (un9Var.getMeasuredHeight() - un9Var.getPaddingTop()));
+        }
+        return 0.0f;
+    }
+
+    @Override
+    public void I() {
+        this.f.t1(0, true);
+    }
+
+    @Override
+    public final void J(un9 un9Var) {
+        if (this.d) {
+            this.d = false;
+            int i = 0;
+            for (int i2 = 0; i2 < un9Var.getChildCount(); i2++) {
+                View childAt = un9Var.getChildAt(i2);
+                if (childAt instanceof d1b) {
+                    i = ((d1b) childAt).getMessageId();
+                }
+                if (i != 0) {
+                    break;
+                }
+            }
+            if (i == 0) {
+                this.f.N(0, un9Var, true);
+            }
         }
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        a2b a2bVar = this.s;
-        yw6 yw6Var = new yw6(9, 5, a2bVar.u1, this.c, true);
-        n9c.h(l8c.X5, a2bVar.u1, yw6Var);
-        yw6Var.setDelegate(new s0b(this));
-        return new vp9(yw6Var);
+    public final void K() {
+        this.d = true;
+        wza Q = this.f.Q(0);
+        if (Q != null) {
+            a1b.s1(Q, null, false);
+        }
+    }
+
+    public int L(int i) {
+        return this.f.i1[0].m + i;
+    }
+
+    @Override
+    public int b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u0b.b():int");
+    }
+
+    @Override
+    public int d(int i) {
+        p0b[] p0bVarArr = this.f.i1;
+        if (!this.d && p0bVarArr[0].a.size() == 0) {
+            p0b p0bVar = p0bVarArr[0];
+            if (!p0bVar.g && p0bVar.l) {
+                return 2;
+            }
+        }
+        p0b p0bVar2 = p0bVarArr[0];
+        int i2 = p0bVar2.m;
+        p0bVar2.a.size();
+        int i3 = p0bVarArr[0].m;
+        return 0;
+    }
+
+    @Override
+    public int e() {
+        return this.f.i1[0].c();
+    }
+
+    @Override
+    public void t(vo9 vo9Var, int i) {
+        int i2;
+        boolean z;
+        char c;
+        if (vo9Var.f == 0) {
+            a1b a1bVar = this.f;
+            p0b p0bVar = a1bVar.i1[0];
+            ArrayList arrayList = p0bVar.a;
+            int i3 = i - p0bVar.m;
+            View view = vo9Var.a;
+            if (view instanceof d1b) {
+                d1b d1bVar = (d1b) view;
+                int messageId = d1bVar.getMessageId();
+                int C1 = a1bVar.C1(this);
+                int[] iArr = a1bVar.f1;
+                boolean z2 = true;
+                if (C1 != -1) {
+                    i2 = iArr[1];
+                } else {
+                    i2 = iArr[0];
+                }
+                if (i3 >= 0 && i3 < arrayList.size()) {
+                    qh7 qh7Var = (qh7) arrayList.get(i3);
+                    if (qh7Var.i1() == messageId) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (a1bVar.r1) {
+                        SparseArray[] sparseArrayArr = a1bVar.S0;
+                        if (qh7.E0(qh7Var.k) == a1bVar.c1) {
+                            c = 0;
+                        } else {
+                            c = 1;
+                        }
+                        if (sparseArrayArr[c].indexOfKey(qh7Var.i1()) < 0) {
+                            z2 = false;
+                        }
+                        d1bVar.j(z2, z);
+                    } else {
+                        d1bVar.j(false, z);
+                    }
+                    d1bVar.k(i2, qh7Var, false);
+                    return;
+                }
+                d1bVar.k(i2, null, false);
+                d1bVar.j(false, false);
+            }
+        }
+    }
+
+    @Override
+    public vo9 x(ViewGroup viewGroup, int i) {
+        a1b a1bVar = this.f;
+        z6c z6cVar = a1bVar.u1;
+        Context context = this.c;
+        if (i != 0 && i != 19) {
+            xj G = a1b.G(0, a1bVar.c1, z6cVar, context);
+            G.setLayoutParams(new ho9(-1, -1));
+            return new vo9(G);
+        }
+        if (this.e == null) {
+            this.e = new ov2(viewGroup.getContext(), z6cVar);
+        }
+        d1b d1bVar = new d1b(context, this.e, a1bVar.k1.getCurrentAccount());
+        d1bVar.setSpaced(true);
+        if (i == 19) {
+            d1bVar.A0 = true;
+        }
+        d1bVar.setGradientView(a1bVar.b);
+        if (a1bVar.C1(this) != -1) {
+            d1bVar.h0 = true;
+        }
+        d1bVar.setLayoutParams(new ho9(-1, -2));
+        return new vo9(d1bVar);
     }
 }

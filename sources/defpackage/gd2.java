@@ -1,55 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class gd2 extends c5c {
-    public final byte e0 = 0;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class gd2 implements TextWatcher {
+    public final byte a = 0;
 
-    public gd2(e99 e99Var, Context context, h8c h8cVar) {
-        super(18, h8cVar, context, false, false);
+    public gd2() {
     }
 
     @Override
-    public final int e(int i) {
-        switch (this.e0) {
-            case 1:
-                RectF rectF = ProfileActivity.o7;
-                return i;
-            default:
-                return i;
-        }
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.e0) {
-            case 0:
-                if (xo6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = cn.M(20.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (xo6.a0) {
-                    i = cn.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, l8c.h0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public gd2(Context context) {
-        super(context);
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public gd2(lrc lrcVar) {
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,19 +1,76 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pp9 extends w1 {
-    public static final Parcelable.Creator<pp9> CREATOR = new v1((byte) 1);
-    public Parcelable c;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+public final class pp9 implements IBinder.DeathRecipient {
+    public final Messenger a;
+    public final de b;
+    public final Messenger c;
+    public int f;
+    public int h;
+    public final vp9 r;
+    public int d = 1;
+    public int e = 1;
+    public final SparseArray n = new SparseArray();
 
-    public pp9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? gp9.class.getClassLoader() : classLoader);
+    public pp9(vp9 vp9Var, Messenger messenger) {
+        this.r = vp9Var;
+        this.a = messenger;
+        de deVar = new de(this);
+        this.b = deVar;
+        this.c = new Messenger(deVar);
+    }
+
+    public final void a(int i) {
+        int i2 = this.d;
+        this.d = i2 + 1;
+        b(5, i2, i, null, null);
+    }
+
+    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
+        Message obtain = Message.obtain();
+        obtain.what = i;
+        obtain.arg1 = i2;
+        obtain.arg2 = i3;
+        obtain.obj = obj;
+        obtain.setData(bundle);
+        obtain.replyTo = this.c;
+        try {
+            this.a.send(obtain);
+            return true;
+        } catch (DeadObjectException unused) {
+            return false;
+        } catch (RemoteException e) {
+            if (i != 2) {
+                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
+                return false;
+            }
+            return false;
+        }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
+    public final void binderDied() {
+        this.r.s.post(new op9(this, (byte) 1));
+    }
+
+    public final void c(int i, int i2) {
+        Bundle i3 = hd9.i(i2, "volume");
+        int i4 = this.d;
+        this.d = i4 + 1;
+        b(7, i4, i, null, i3);
+    }
+
+    public final void d(int i, int i2) {
+        Bundle i3 = hd9.i(i2, "volume");
+        int i4 = this.d;
+        this.d = i4 + 1;
+        b(8, i4, i, null, i3);
     }
 }

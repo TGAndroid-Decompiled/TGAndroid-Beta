@@ -1,5 +1,5 @@
 package defpackage;
-public final class d implements hc6 {
+public final class d implements ec6 {
     public final byte a;
     public final a1 b;
 

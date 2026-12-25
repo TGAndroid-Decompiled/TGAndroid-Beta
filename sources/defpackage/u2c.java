@@ -1,56 +1,51 @@
 package defpackage;
-public final class u2c {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
 
-    public final int a(int i) {
-        float f;
-        if (i <= 0) {
-            return Integer.MAX_VALUE;
-        }
-        int i2 = 0;
-        for (float f2 : this.f) {
-            if (f2 <= i) {
-                i2++;
-            } else {
-                i2 += (int) Math.ceil((f2 * 1.12f) / f);
-            }
-        }
-        return Math.max(1, i2);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class u2c extends j5b {
+    public final z63 a0;
+    public final s2c b0;
+
+    public u2c(Context context, s2c s2cVar) {
+        super(context, null);
+        this.b0 = s2cVar;
+        this.a0 = new z63((byte) 13);
     }
 
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
-            }
+    @Override
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final boolean I() {
+        return false;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.b0) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.save();
+            RectF rectF = cn.P;
+            rectF.set(0.0f, 0.0f, cn.M(45.0f), getHeight());
+            this.a0.l(canvas, rectF, 0, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return drawChild;
         }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(cn.q.x, 1073741824);
+        s2c s2cVar = this.b0;
+        s2cVar.measure(makeMeasureSpec, i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), s2cVar.getMeasuredHeight() + cn.M(24.0f));
     }
 }

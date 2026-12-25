@@ -1,69 +1,59 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.messenger.a;
-public final class g8a implements Runnable {
-    public final byte a;
-    public final l8a b;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class g8a implements VideoSink {
+    public volatile ju8 a;
+    public volatile d8d b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final ov9 f = new ov9(this, (byte) 17);
+    public final j8a h;
 
-    public g8a(l8a l8aVar, byte b) {
-        this.a = b;
-        this.b = l8aVar;
+    public g8a(j8a j8aVar) {
+        this.h = j8aVar;
+    }
+
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (this.e < j) {
+            if (elapsedRealtime - j >= 700) {
+                return false;
+            }
+            return true;
+        } else if (elapsedRealtime - this.e >= 5000) {
+            return false;
+        } else {
+            return true;
+        }
     }
 
     @Override
-    public final void run() {
-        k8a k8aVar;
-        byte b = this.a;
-        l8a l8aVar = this.b;
-        switch (b) {
-            case 0:
-                l8aVar.T = null;
-                l8aVar.J();
-                return;
-            default:
-                boolean z = l8aVar.w;
-                if (!z) {
-                    s9a s9aVar = l8aVar.R;
-                    if (s9aVar != null) {
-                        if (l8aVar.S) {
-                            l8aVar.S = false;
-                            w21 w21Var = s9aVar.e;
-                            Objects.requireNonNull(w21Var);
-                            s9aVar.b.post(new f21(w21Var, (byte) 7));
-                            return;
-                        }
-                        return;
-                    }
-                    l8aVar.S = false;
-                    if (!z && s9aVar == null) {
-                        if (!l8aVar.J) {
-                            l8aVar.J = true;
-                            cn.g3(new dn6(l8aVar, (byte) 3));
-                        }
-                        s9a s9aVar2 = new s9a(l8aVar.e, l8aVar.f, l8aVar.k(), new j8a(l8aVar));
-                        l8aVar.R = s9aVar2;
-                        r9a r9aVar = l8aVar.X;
-                        if (r9aVar != null) {
-                            k8aVar = new k8a(l8aVar, r9aVar);
-                        } else {
-                            k8aVar = null;
-                        }
-                        l8aVar.Y = k8aVar;
-                        s9aVar2.l(k8aVar, null);
-                        s9a s9aVar3 = l8aVar.R;
-                        float f = l8aVar.K;
-                        s9aVar3.getClass();
-                        s9aVar3.b.post(new iv(s9aVar3, f, (byte) 6));
-                        l8aVar.R.k(a.o());
-                        s9a s9aVar4 = l8aVar.R;
-                        s9aVar4.getClass();
-                        s9aVar4.b.post(new i8a(s9aVar4, (byte) 3));
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.e > 5000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            cn.g3(this.f);
+        }
+        ju8 ju8Var = this.a;
+        d8d d8dVar = this.b;
+        if (ju8Var != null) {
+            ju8Var.onFrame(videoFrame);
+        }
+        if (d8dVar != null) {
+            d8dVar.onFrame(videoFrame);
         }
     }
 }

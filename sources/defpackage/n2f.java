@@ -1,44 +1,17 @@
 package defpackage;
-public final class n2f extends e3f {
-    public final int d;
-    public final int e;
+public final class n2f implements k68 {
+    public static final n2f a = new Object();
 
-    public n2f(byte[] bArr, int i, int i2) {
-        super(bArr);
-        e3f.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        bxb.w(bxb.o(syd.class, new rxd(1)));
     }
 
     @Override
-    public final byte c(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(dg9.m(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(y50.h(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
         }
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final byte g(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final int h() {
-        return this.d;
-    }
-
-    @Override
-    public final int k() {
-        return this.e;
-    }
-
-    @Override
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        throw new ClassCastException();
     }
 }

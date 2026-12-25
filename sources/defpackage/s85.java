@@ -1,21 +1,33 @@
 package defpackage;
+public final class s85 implements Runnable {
+    public final byte a;
+    public final u85 b;
+    public final boolean c;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class s85 extends pn {
-    public final t85 Q;
-
-    public s85(t85 t85Var, View view, int i) {
-        super(i, view);
-        this.Q = t85Var;
+    public s85(u85 u85Var, boolean z, byte b) {
+        this.a = b;
+        this.b = u85Var;
+        this.c = z;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        Drawable drawable = this.Q;
-        if (drawable.getCallback() != null) {
-            drawable.getCallback().invalidateDrawable(drawable);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        u85 u85Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    u85Var.K.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    u85Var.w.setVisibility(8);
+                    return;
+                }
+                return;
         }
     }
 }

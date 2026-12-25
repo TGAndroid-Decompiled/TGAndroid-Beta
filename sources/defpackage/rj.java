@@ -4,7 +4,7 @@ import android.content.Context;
 import android.os.Vibrator;
 import android.text.Spanned;
 import org.telegram.ui.Components.NumberTextView;
-public final class rj extends pp2 {
+public final class rj extends np2 {
     public final Context b;
     public final NumberTextView c;
 

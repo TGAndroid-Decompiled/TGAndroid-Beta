@@ -1,62 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-public final class wi9 extends TextView {
-    public final byte a;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class wi9 extends ImageReceiver {
+    public final yi9 Q1;
 
-    public wi9(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public wi9(yi9 yi9Var) {
+        super(null);
+        this.Q1 = yi9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - cn.M(2.5f)) / 2.0f, cn.M(10.0f), cn.M(2.5f), getPaint());
-                }
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.Q1.c();
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(cn.M(26.0f)), 1073741824));
-                return;
-            case 2:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-                return;
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 2:
-                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 3:
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-            case 4:
-                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-        }
+        return super.g0(drawable, str, i, z, i2);
     }
 }

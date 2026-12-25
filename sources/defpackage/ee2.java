@@ -1,335 +1,100 @@
 package defpackage;
+public final class ee2 {
+    public static final ee2 H;
+    public static final ee2 I;
+    public static final ee2 J;
+    public static final ee2 K;
+    public static final ee2 L;
+    public static final ee2 M;
+    public static final ee2 N;
+    public static final ee2 O;
+    public static final ee2[] P;
+    public static final ee2[] Q;
+    public static final ee2 a;
+    public static final ee2 b;
+    public static final ee2 c;
+    public static final ee2 d;
+    public static final ee2 e;
+    public static final ee2 f;
+    public static final ee2 h;
+    public static final ee2 n;
+    public static final ee2 r;
+    public static final ee2 s;
+    public static final ee2 w;
+    public static final ee2 x;
+    public static final ee2 y;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.RoundedCorner;
-import android.view.View;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class ee2 extends FrameLayout implements e8c {
-    public float H;
-    public boolean I;
-    public float J;
-    public float K;
-    public float L;
-    public int M;
-    public final Rect N;
-    public final RectF O;
-    public ro0 P;
-    public float Q;
-    public float R;
-    public int S;
-    public float T;
-    public boolean U;
-    public xqd a;
-    public final wb b;
-    public final FrameLayout c;
-    public final me d;
-    public boolean e;
-    public nt3 f;
-    public g31 h;
-    public g31 n;
-    public io0 r;
-    public io0 s;
-    private final Path w;
-    public int x;
-    public float y;
-
-    public ee2(Context context) {
-        super(context);
-        this.e = true;
-        this.w = new Path();
-        this.N = new Rect();
-        this.O = new RectF();
-        this.S = 255;
-        this.T = 1.0f;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        addView(frameLayout, mgf.e(-1, -2, 80));
-        me meVar = new me((byte) 13, context, this);
-        this.d = meVar;
-        addView(meVar, mgf.e(-1, -2, 80));
-        this.b = new wb((byte) 8, context, this);
+    static {
+        ?? r0 = new Enum("MESSAGE", 0);
+        a = r0;
+        ?? r1 = new Enum("ACTION", 1);
+        b = r1;
+        ?? r3 = new Enum("UNREAD", 2);
+        c = r3;
+        ?? r5 = new Enum("BOT_INFO", 3);
+        d = r5;
+        ?? r7 = new Enum("LOADING", 4);
+        e = r7;
+        ?? r9 = new Enum("SPACER", 5);
+        f = r9;
+        ?? r11 = new Enum("USER_INFO", 6);
+        h = r11;
+        ?? r13 = new Enum("USER_NAME_TIME", 7);
+        n = r13;
+        ?? r15 = new Enum("BOT_ASK", 8);
+        r = r15;
+        ?? r2 = new Enum("UNSUPPORTED", 9);
+        s = r2;
+        ?? r4 = new Enum("BACKGROUND_BUTTONS", 10);
+        w = r4;
+        ?? r6 = new Enum("MESSAGES_BUTTONS", 11);
+        x = r6;
+        ?? r8 = new Enum("HIDDEN", 12);
+        y = r8;
+        ?? r10 = new Enum("ACTION_GIFT", 13);
+        H = r10;
+        ?? r12 = new Enum("ACTION_OFFER", 14);
+        I = r12;
+        ?? r14 = new Enum("ACTION_NOTICE", 15);
+        J = r14;
+        ?? r02 = new Enum("ACTION_UNIQUE_GIFT", 16);
+        K = r02;
+        ?? r16 = new Enum("ACTION_WALLET", 17);
+        L = r16;
+        ?? r22 = new Enum("ACTION_BIRTHDAY", 18);
+        M = r22;
+        ?? r03 = new Enum("ACTION_PHOTO", 19);
+        N = r03;
+        ?? r17 = new Enum("ACTION_POST_APPROVAL", 20);
+        O = r17;
+        Q = new ee2[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22, r03, r17};
+        P = values();
     }
 
-    public final void a(boolean z) {
-        e();
-        int round = Math.round(this.y) + cn.M(9.0f) + this.M;
-        if (this.x == round && !z) {
-            return;
+    public static defpackage.ee2 a(defpackage.qh7 r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ee2.a(qh7):ee2");
+    }
+
+    public static ee2 c(qh7 qh7Var) {
+        ee2 ee2Var = qh7Var.U;
+        if (ee2Var == b) {
+            return a(qh7Var);
         }
-        this.x = round;
-        int M = cn.M(29.0f);
-        RectF rectF = this.O;
-        rectF.set(0.0f, getMeasuredHeight() - this.H, getMeasuredWidth(), getMeasuredHeight());
-        this.w.rewind();
-        float f = M;
-        this.w.addRoundRect(rectF, new float[]{f, f, f, f, 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CW);
-        this.w.close();
-        invalidate();
+        return ee2Var;
     }
 
-    public final void b() {
-        int i;
-        int measuredHeight;
-        ro0 ro0Var = this.P;
-        if (ro0Var != null && (i = ro0Var.getBounds().top) != (measuredHeight = getMeasuredHeight() - Math.round(this.Q))) {
-            this.P.setBounds(0, measuredHeight, getMeasuredWidth(), getMeasuredHeight());
-            this.b.invalidate(0, Math.max(0, Math.min(i, measuredHeight)), getMeasuredWidth(), getMeasuredHeight());
-            invalidate(0, Math.max(0, Math.min(i, measuredHeight)), getMeasuredWidth(), getMeasuredHeight());
+    public static ee2 valueOf(String str) {
+        return (ee2) Enum.valueOf(ee2.class, str);
+    }
+
+    public static ee2[] values() {
+        return (ee2[]) Q.clone();
+    }
+
+    public final boolean b() {
+        if (this != b && this != H && this != I && this != J && this != K && this != L && this != M && this != N && this != O) {
+            return false;
         }
-    }
-
-    public final void c() {
-        int i;
-        rqd rqdVar = ((zqd) this.a).r;
-        if (rqdVar != null) {
-            i = rqdVar.a.f(2).d;
-        } else {
-            i = 0;
-        }
-        float c = ((zqd) this.a).c();
-        me meVar = this.d;
-        int childCount = meVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = meVar.getChildAt(i2);
-            if (childAt instanceof r16) {
-                r16 r16Var = (r16) childAt;
-                r16Var.a(i);
-                r16Var.b(c);
-            }
-        }
-    }
-
-    public final void d() {
-        boolean z;
-        int i;
-        WindowInsets rootWindowInsets;
-        int i2;
-        this.y = ((zqd) this.a).d();
-        this.H = ((zqd) this.a).c();
-        int i3 = 0;
-        boolean z2 = true;
-        if (((zqd) this.a).s != 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.I = z;
-        me meVar = this.d;
-        if (meVar.getVisibility() != 0) {
-            z2 = false;
-        }
-        boolean z3 = this.I;
-        if (z2 != z3) {
-            if (z3) {
-                i2 = 0;
-            } else {
-                i2 = 8;
-            }
-            meVar.setVisibility(i2);
-        }
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) meVar.getLayoutParams();
-        int i4 = layoutParams.height;
-        int i5 = ((zqd) this.a).x;
-        if (i4 != i5) {
-            layoutParams.height = i5;
-            requestLayout();
-        }
-        a(false);
-        c();
-        if (this.s != null) {
-            if (Build.VERSION.SDK_INT >= 31 && (rootWindowInsets = getRootWindowInsets()) != null) {
-                RoundedCorner roundedCorner = rootWindowInsets.getRoundedCorner(3);
-                RoundedCorner roundedCorner2 = rootWindowInsets.getRoundedCorner(2);
-                if (roundedCorner == null) {
-                    i = 0;
-                } else {
-                    i = roundedCorner.getRadius();
-                }
-                if (roundedCorner2 != null) {
-                    i3 = roundedCorner2.getRadius();
-                }
-            } else {
-                i = 0;
-            }
-            this.s.u(cn.M(29.0f), cn.M(29.0f), i3, i, true);
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ee2.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean z;
-        if (view == this.d) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            canvas.save();
-            canvas.clipPath(this.s.m());
-        }
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (z) {
-            canvas.restore();
-        }
-        return drawChild;
-    }
-
-    public final void e() {
-        this.c.setTranslationY((-this.y) - cn.M(9.0f));
-        me meVar = this.d;
-        meVar.setTranslationY(meVar.getMeasuredHeight() - this.H);
-    }
-
-    public View getFadeView() {
-        return this.b;
-    }
-
-    public FrameLayout getInAppKeyboardBubbleContainer() {
-        return this.d;
-    }
-
-    public float getInputBubbleBottom() {
-        return (getMeasuredHeight() - this.y) - cn.M(9.0f);
-    }
-
-    public float getInputBubbleHeight() {
-        return this.L;
-    }
-
-    public float getInputBubbleTop() {
-        return getInputBubbleBottom() - getInputBubbleHeight();
-    }
-
-    public FrameLayout getInputIslandBubbleContainer() {
-        return this.c;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        e();
-        c();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        a(true);
-        b();
-        e();
-        c();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        io0 io0Var;
-        boolean z;
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            io0 io0Var2 = this.r;
-            if ((io0Var2 != null && io0Var2.c == 255 && io0Var2.getBounds().contains(x, y)) || ((io0Var = this.s) != null && io0Var.getBounds().contains(x, y))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.U = z;
-        }
-        if (action == 1 || action == 3) {
-            this.U = false;
-        }
-        return this.U;
-    }
-
-    public void setBackgroundWithFadeDrawable(ro0 ro0Var) {
-        this.P = ro0Var;
-    }
-
-    public void setBlurredBottomHeight(float f) {
-        if (this.Q != f) {
-            this.Q = f;
-            b();
-        }
-    }
-
-    public void setInputBubbleAlpha(int i) {
-        this.S = i;
-        io0 io0Var = this.r;
-        if (io0Var != null) {
-            io0Var.setAlpha((int) (i * this.T));
-        }
-    }
-
-    public void setInputBubbleExtraAlpha(float f) {
-        if (this.T != f) {
-            this.T = f;
-            io0 io0Var = this.r;
-            if (io0Var != null) {
-                io0Var.setAlpha((int) (this.S * f));
-            }
-            invalidate();
-        }
-    }
-
-    public void setInputBubbleHeight(float f) {
-        this.L = f;
-        this.M = Math.round(f);
-        a(false);
-    }
-
-    public void setInputBubbleTranslationY(float f) {
-        this.R = f;
-        invalidate();
-    }
-
-    public void setInputIslandBubbleDrawable(io0 io0Var) {
-        this.r = io0Var;
-        io0Var.r(cn.M(7.0f));
-        this.r.s(cn.M(22.0f));
-    }
-
-    public void setUnderKeyboardBackgroundDrawable(io0 io0Var) {
-        this.s = io0Var;
-        io0Var.X = true;
-        io0Var.t(cn.M(29.0f), cn.M(29.0f), 0.0f, 0.0f);
-        this.s.v(cn.M(32.0f));
-        io0 io0Var2 = this.s;
-        io0Var2.V.g = 0.4f;
-        io0Var2.o();
-    }
-
-    public void setWindowInsetsProvider(xqd xqdVar) {
-        this.a = xqdVar;
-    }
-
-    @Override
-    public final void updateColors() {
-        io0 io0Var = this.r;
-        if (io0Var != null) {
-            io0Var.updateColors();
-        }
-        io0 io0Var2 = this.s;
-        if (io0Var2 != null) {
-            io0Var2.updateColors();
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        return true;
     }
 }

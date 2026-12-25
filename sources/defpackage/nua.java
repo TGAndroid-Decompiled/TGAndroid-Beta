@@ -1,82 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class nua extends gtc {
-    static {
-        gtc.h(new gtc());
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
+public final class nua {
+    public int a;
+    public HashMap b;
+
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    public static htc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        htc M = htc.M(nua.class);
-        M.d = i;
-        M.k = i4;
-        M.m = charSequence;
-        M.n = charSequence2;
-        M.o = charSequence3;
-        M.C = (i3 << 32) | (i2 & 4294967295L);
-        return M;
+    public static gh9 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && e41.a) {
+            rk4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+        }
+        int i2 = iArr[0];
+        gh9 gh9Var = new gh9((byte) 5);
+        gh9Var.b = glCreateShader;
+        gh9Var.c = i2;
+        return gh9Var;
     }
 
-    @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        boolean z2;
-        int i;
-        float f;
-        long j = htcVar.C;
-        int i2 = (int) j;
-        int i3 = (int) (j >>> 32);
-        oua ouaVar = (oua) view;
-        int i4 = htcVar.k;
-        CharSequence charSequence = htcVar.m;
-        CharSequence charSequence2 = htcVar.n;
-        CharSequence charSequence3 = htcVar.o;
-        TextView textView = ouaVar.e;
-        TextView textView2 = ouaVar.f;
-        int i5 = 0;
-        if (i2 == 0 && i3 == 0) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
         }
-        ouaVar.n = z2;
-        FrameLayout frameLayout = ouaVar.c;
-        if (i4 != 0) {
-            i = 0;
-        } else {
-            i = 8;
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
         }
-        frameLayout.setVisibility(i);
-        float f2 = 0.0f;
-        if (i4 == 0) {
-            f = cn.M(2.0f);
-        } else {
-            f = 0.0f;
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
         }
-        textView.setTranslationX(f);
-        if (i4 == 0) {
-            f2 = cn.M(2.0f);
-        }
-        textView2.setTranslationX(f2);
-        ouaVar.b.b(i2, i3);
-        ouaVar.d.setImageResource(i4);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        ouaVar.r = !isEmpty;
-        if (isEmpty) {
-            i5 = 8;
-        }
-        textView2.setVisibility(i5);
-        textView2.setText(charSequence2);
-        ouaVar.setValue(charSequence3);
-        ouaVar.updateColors();
     }
 
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new oua(context, h8cVar);
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

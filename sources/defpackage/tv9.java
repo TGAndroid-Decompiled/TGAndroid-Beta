@@ -1,29 +1,60 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class tv9 implements Serializable {
-    public final Throwable a;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class tv9 implements p5c {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final vv9 d;
 
-    public tv9(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public tv9(vv9 vv9Var, Layout layout, int i, int i2) {
+        this.d = vv9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof tv9) {
-            if (q46.a(this.a, ((tv9) obj).a)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        TL_iv.PageBlock pageBlock;
+        TL_iv.PageCaption pageCaption;
+        TL_iv.RichText richText;
+        mn0 Z0 = this.d.c.Z0();
+        if (Z0 != null && (pageBlock = Z0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
+            return x2a.r(richText, null, true);
         }
-        return false;
+        return "";
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final int getX() {
+        return this.b;
     }
 
-    public final String toString() {
-        return "Failure(" + this.a + ')';
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

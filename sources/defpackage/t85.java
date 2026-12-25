@@ -1,184 +1,197 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_stars;
-public final class t85 extends Drawable {
-    public static a95 G = new a95();
-    public int A;
-    public Integer B;
-    public long C;
-    public Bitmap D;
-    public Paint E;
-    public int F;
-    public final View a;
-    public final h8c b;
-    public final Paint c;
-    public final Paint d;
-    public final RectF e;
-    private final Path f;
-    public final boolean g;
-    public TL_stars.starGiftAttributeBackdrop h;
-    public int i;
-    public RadialGradient j;
-    public final Matrix k;
-    public final s85 l;
-    public int[] m;
-    public LinearGradient n;
-    private final Path o;
-    public final Matrix p;
-    public boolean q;
-    public final Paint r;
-    public final io s;
-    public float t;
-    public boolean u;
-    public int v;
-    public boolean w;
-    public boolean x;
-    public int y;
-    public float z;
+public final class t85 extends xrc {
+    public static final int b = 0;
 
-    public t85(h8c h8cVar, View view, boolean z) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new RectF();
-        this.f = new Path();
-        this.k = new Matrix();
-        this.o = new Path();
-        this.p = new Matrix();
-        Paint paint3 = new Paint(1);
-        this.r = paint3;
-        this.s = new io(new dp4(this, (byte) 27), 320L, m93.h);
-        this.t = cn.M(11.0f);
-        this.w = true;
-        this.x = false;
-        int i = l8c.X5;
-        this.A = i;
-        this.a = view;
-        this.b = h8cVar;
-        s85 s85Var = new s85(this, view, cn.M(28.0f));
-        this.l = s85Var;
-        view.addOnAttachStateChangeListener(new ke(this, (byte) 10));
-        if (view.isAttachedToWindow()) {
-            s85Var.a();
-        }
-        this.g = z;
-        int u0 = l8c.u0(i, h8cVar);
-        this.y = u0;
-        paint.setColor(u0);
-        a(z);
-        Paint.Style style = Paint.Style.STROKE;
-        paint3.setStyle(style);
-        paint2.setStyle(style);
+    static {
+        xrc.h(new xrc());
     }
 
-    public final void a(boolean z) {
+    public static yrc i(int i, TL_stars.StarGift starGift, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        yrc M = yrc.M(t85.class);
+        M.v = 1;
+        M.A = i;
+        M.H = starGift;
+        M.e = z;
+        M.I = Boolean.valueOf(z2);
+        M.s = z4;
+        M.r = z3;
+        M.u = z5;
+        return M;
+    }
+
+    public static yrc j(TL_stars.SavedStarGift savedStarGift, boolean z, boolean z2) {
+        yrc M = yrc.M(t85.class);
+        M.v = 1;
+        M.A = 0;
+        M.H = savedStarGift;
+        M.r = true;
+        M.f = z;
+        M.s = z2;
+        return M;
+    }
+
+    @Override
+    public final void a(un9 un9Var, View view, yrc yrcVar) {
+        ((u85) view).e(yrcVar.h, false);
+    }
+
+    @Override
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        boolean z2;
+        float f;
         int i;
-        if (z) {
-            i = l8c.u0(l8c.U5, this.b);
+        u85 u85Var = (u85) view;
+        Object obj = yrcVar.H;
+        boolean z3 = false;
+        if (obj instanceof s75) {
+            s75 s75Var = (s75) obj;
+            me meVar = u85Var.N;
+            TextView textView = u85Var.M;
+            TextView textView2 = u85Var.L;
+            TextView textView3 = u85Var.Q;
+            r85 r85Var = u85Var.e;
+            yg0 yg0Var = u85Var.H;
+            TextView textView4 = u85Var.P;
+            int d = s75Var.d();
+            if (u85Var.o0 != s75Var) {
+                vgb o1 = eib.o1(yg0Var, yg0Var.getImageReceiver(), d);
+                u85Var.R = o1;
+                o1.run();
+                u85Var.R = null;
+            }
+            r85Var.d(null);
+            r85Var.e(null);
+            r85Var.g(null);
+            textView2.setText(uo6.G(d, "Gift2Months", new Object[0]));
+            textView.setText(uo6.M0(2131743679, null));
+            textView2.setVisibility(0);
+            textView.setVisibility(0);
+            yg0Var.setTranslationY(-cn.M(8.0f));
+            u85Var.n.setVisibility(8);
+            u85Var.J.setVisibility(8);
+            if (s75Var.c == null && s75Var.d == null) {
+                textView3.setVisibility(8);
+            } else {
+                if (d7c.I.o()) {
+                    i = -1333971;
+                } else {
+                    i = -2722014;
+                }
+                textView3.setTextColor(i);
+                textView3.setVisibility(0);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uo6.E(s75Var.g(), ','));
+                spannableStringBuilder.setSpan(new vrc(cn.o()), 0, spannableStringBuilder.length(), 33);
+                nr2[] nr2VarArr = new nr2[1];
+                textView3.setText(eib.j1(false, uo6.V(null, null, 2131746594, spannableStringBuilder), 0.48f, nr2VarArr));
+                nr2VarArr[0].K = 0.8f;
+            }
+            FrameLayout.LayoutParams layoutParams = u85Var.I;
+            layoutParams.gravity = 49;
+            yg0Var.setLayoutParams(layoutParams);
+            textView4.setPadding(cn.M(10.0f), 0, cn.M(10.0f), 0);
+            textView4.setTextSize(1, 12.0f);
+            textView4.setText(s75Var.c());
+            u85Var.x0 = (byte) 0;
+            u85Var.O.setBackground(d7c.Z(cn.M(13.0f), 422810068));
+            textView4.setTextColor(-13397548);
+            ((ViewGroup.MarginLayoutParams) meVar.getLayoutParams()).topMargin = cn.M(130.0f);
+            ((FrameLayout.LayoutParams) meVar.getLayoutParams()).gravity = 49;
+            u85Var.o0 = s75Var;
+            u85Var.p0 = null;
+            u85Var.f0 = s75Var;
+            u85Var.g0 = null;
+            u85Var.i0 = false;
+            u85Var.j0 = null;
+            u85Var.k0 = false;
+            u85Var.l0 = false;
+            u85Var.m0 = false;
+            u85Var.U = null;
+            u85Var.V = null;
+            u85Var.d(false, false);
+            u85Var.l();
+        } else if (obj instanceof TL_stars.StarGift) {
+            TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+            boolean z4 = yrcVar.e;
+            Object obj2 = yrcVar.I;
+            if (obj2 instanceof Boolean) {
+                z2 = ((Boolean) obj2).booleanValue();
+            } else {
+                z2 = false;
+            }
+            u85Var.h(starGift, z4, z2, yrcVar.r, yrcVar.s, yrcVar.u);
+        } else if (obj instanceof TL_stars.SavedStarGift) {
+            z3 = u85Var.i((TL_stars.SavedStarGift) obj, yrcVar.r, yrcVar.s);
+        }
+        if (yrcVar.f) {
+            u85Var.c(yrcVar.e, z3);
+        }
+        u85Var.e(yrcVar.h, z3);
+        FrameLayout frameLayout = u85Var.d;
+        float f2 = 1.0f;
+        if (yrcVar.g) {
+            f = 1.0f;
         } else {
-            i = 0;
+            f = 0.65f;
         }
-        if (this.u == z && (!z || this.v == i)) {
-            return;
+        frameLayout.setAlpha(f);
+        v85 v85Var = u85Var.f;
+        if (!yrcVar.g) {
+            f2 = 0.5f;
         }
-        this.u = z;
-        Paint paint = this.c;
-        if (z) {
-            this.v = i;
-            paint.setShadowLayer(cn.M(1.66f), 0.0f, cn.M(0.33f), i);
-            return;
-        }
-        paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
-    }
-
-    public final void b(android.graphics.Canvas r34, float r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t85.b(android.graphics.Canvas, float):void");
-    }
-
-    public final void c() {
-        this.a.invalidate();
-        if (getCallback() != null) {
-            getCallback().invalidateDrawable(this);
-        }
-    }
-
-    public final void d(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        if (this.h != stargiftattributebackdrop) {
-            this.j = null;
-        }
-        this.h = stargiftattributebackdrop;
-        c();
+        v85Var.setAlpha(f2);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        b(canvas, 0.0f);
-    }
-
-    public final void e(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.C = 0L;
-        s85 s85Var = this.l;
-        if (stargiftattributepattern == null) {
-            s85Var.g(null, false);
-            return;
-        }
-        s85Var.i(stargiftattributepattern.document, false);
-        TLRPC.Document document = stargiftattributepattern.document;
-        if (document != null) {
-            this.C = document.id;
-        }
-    }
-
-    public final void f(boolean z, boolean z2) {
-        if (this.q == z) {
-            return;
-        }
-        this.q = z;
-        if (!z2) {
-            this.s.a(z);
-        }
-        c();
-    }
-
-    public final void g(int[] iArr) {
-        if (this.m == iArr) {
-            return;
-        }
-        this.m = iArr;
-        this.n = null;
-        c();
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new u85(i, z6cVar, context);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        rect.set(cn.M(3.33f), cn.M(4.0f), cn.M(3.33f), cn.M(4.0f));
-        return true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean e(yrc yrcVar, yrc yrcVar2) {
+        if (yrcVar.r == yrcVar2.r) {
+            Object obj = yrcVar.H;
+            if (obj != null || yrcVar2.H != null) {
+                if (obj instanceof s75) {
+                    if (obj == yrcVar2.H) {
+                        return true;
+                    }
+                    return false;
+                }
+                if (obj instanceof TL_stars.StarGift) {
+                    Object obj2 = yrcVar2.H;
+                    if (obj2 instanceof TL_stars.StarGift) {
+                        if (((TL_stars.StarGift) obj).id == ((TL_stars.StarGift) obj2).id) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+                if (obj instanceof TL_stars.SavedStarGift) {
+                    Object obj3 = yrcVar2.H;
+                    if (obj3 instanceof TL_stars.SavedStarGift) {
+                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                        TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj3;
+                        if (savedStarGift.gift.id == savedStarGift2.gift.id && savedStarGift.date == savedStarGift2.date && savedStarGift.saved_id == savedStarGift2.saved_id) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+            }
+            if (yrcVar.A == yrcVar2.A && yrcVar.e == yrcVar2.e && yrcVar.C == yrcVar2.C && TextUtils.equals(yrcVar.m, yrcVar2.m)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

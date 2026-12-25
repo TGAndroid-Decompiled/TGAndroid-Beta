@@ -1,10 +1,28 @@
 package defpackage;
-public interface la9 {
-    void a();
+public final class la9 extends rh3 {
+    public final dya F;
 
-    void b(boolean z);
+    public la9(dya dyaVar) {
+        this.F = dyaVar;
+    }
 
-    void c();
+    @Override
+    public final void M() {
+        this.F.s();
+    }
 
-    void d();
+    @Override
+    public final void O() {
+        this.F.s();
+    }
+
+    @Override
+    public final void P(vo9 vo9Var) {
+        this.F.s();
+    }
+
+    @Override
+    public final void Q() {
+        this.F.s();
+    }
 }

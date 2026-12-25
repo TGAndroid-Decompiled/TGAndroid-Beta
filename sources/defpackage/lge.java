@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class lge {
+public final class lge extends lre {
 }

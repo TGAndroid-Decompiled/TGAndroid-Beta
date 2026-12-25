@@ -1,30 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class a82 implements cl {
-    public final byte a;
-    public final h82 b;
-    public final TLRPC.TL_messageMediaVenue c;
+import android.content.Context;
+import android.view.View;
+public final class a82 extends ci6 {
+    public final a62 r;
 
-    public a82(h82 h82Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
-        this.a = b;
-        this.b = h82Var;
-        this.c = tL_messageMediaVenue;
+    public a82(a62 a62Var, Context context) {
+        super(context);
+        this.r = a62Var;
     }
 
     @Override
-    public final void B(int i, int i2, boolean z) {
-        byte b = this.a;
-        h82 h82Var = this.b;
-        switch (b) {
-            case 0:
-                h82Var.I0.b(this.c, h82Var.J0, z, i, 0L);
-                h82Var.d.V(true);
-                return;
-            default:
-                h82Var.I0.b(this.c, h82Var.J0, z, i, 0L);
-                h82Var.d.V(true);
-                return;
-        }
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        f82 f82Var = (f82) this.r.V;
+        return k - (f82Var.j0.getPaddingTop() - (f82Var.L0 - f82Var.K0));
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 2;
     }
 }

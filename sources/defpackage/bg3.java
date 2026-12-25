@@ -1,89 +1,141 @@
 package defpackage;
 
-import java.io.IOException;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 public final class bg3 {
-    public final o61 a;
-    public final nt9 b;
-    public final sj0 c;
-    public final ob3 d;
-    public final long e;
+    public final wn6 a;
+    public final qqa b;
+    public final int[] c;
+    public final int d;
+    public final kc3 e;
     public final long f;
+    public final gw8 g;
+    public final zf3[] h;
+    public le4 i;
+    public cb3 j;
+    public int k;
+    public fk0 l;
+    public boolean m;
 
-    public bg3(long j, nt9 nt9Var, sj0 sj0Var, o61 o61Var, long j2, ob3 ob3Var) {
-        this.e = j;
-        this.b = nt9Var;
-        this.c = sj0Var;
-        this.f = j2;
-        this.a = o61Var;
-        this.d = ob3Var;
-    }
-
-    public final bg3 a(long j, nt9 nt9Var) {
-        long B0;
-        long j2;
-        ob3 b = this.b.b();
-        ob3 b2 = nt9Var.b();
-        if (b != null && b2 != null && b.w1() && b.W1(j) != 0 && b2.W1(j) != 0) {
-            long W1 = b.W1(j);
-            long O1 = b.O1();
-            long d = b.d(O1);
-            long j3 = W1 + O1;
-            long j4 = j3 - 1;
-            long l = b.l(j4, j) + b.d(j4);
-            long O12 = b2.O1();
-            long d2 = b2.d(O12);
-            int i = (l > d2 ? 1 : (l == d2 ? 0 : -1));
-            long j5 = this.f;
-            if (i == 0) {
-                j2 = (j3 - O12) + j5;
-            } else if (i >= 0) {
-                if (d2 < d) {
-                    B0 = j5 - (b2.B0(d, j) - O1);
+    public bg3(l61 l61Var, wn6 wn6Var, cb3 cb3Var, qqa qqaVar, int i, int[] iArr, le4 le4Var, int i2, kc3 kc3Var, long j, boolean z, zp9 zp9Var, gw8 gw8Var) {
+        int i3;
+        ns9 ns9Var;
+        zf3[] zf3VarArr;
+        rf4 l05Var;
+        gx4 gx4Var;
+        int i4;
+        m61 m61Var;
+        this.a = wn6Var;
+        this.j = cb3Var;
+        this.b = qqaVar;
+        this.c = iArr;
+        this.i = le4Var;
+        this.d = i2;
+        this.e = kc3Var;
+        this.k = i;
+        this.f = j;
+        gw8 gw8Var2 = gw8Var;
+        this.g = gw8Var2;
+        long d = cb3Var.d(i);
+        ArrayList a = a();
+        this.h = new zf3[le4Var.length()];
+        int i5 = 0;
+        int i6 = 0;
+        while (i6 < this.h.length) {
+            ns9 ns9Var2 = (ns9) a.get(le4Var.j(i6));
+            sj0 b0 = qqaVar.b0(ns9Var2.b);
+            zf3[] zf3VarArr2 = this.h;
+            sj0 sj0Var = b0 == null ? (sj0) ns9Var2.b.get(i5) : b0;
+            gx4 gx4Var2 = ns9Var2.a;
+            String str = gx4Var2.s;
+            if (lt7.l(str)) {
+                if (!l61Var.b) {
+                    m61Var = null;
+                    ns9Var = ns9Var2;
+                    zf3VarArr = zf3VarArr2;
+                    m61 m61Var2 = m61Var;
+                    long j2 = d;
+                    int i7 = i6;
+                    zf3VarArr[i7] = new zf3(j2, ns9Var, sj0Var, m61Var2, 0L, ns9Var.b());
+                    i6 = i7 + 1;
+                    gw8Var2 = gw8Var;
+                    d = j2;
+                    i5 = 0;
                 } else {
-                    B0 = (b.B0(d2, j) - O12) + j5;
+                    l05Var = new pxb(((ntf) l61Var.c).M(gx4Var2), gx4Var2);
                 }
-                j2 = B0;
             } else {
-                throw new IOException();
+                if (str == null || (!str.startsWith("video/webm") && !str.startsWith("audio/webm") && !str.startsWith("application/webm") && !str.startsWith("video/x-matroska") && !str.startsWith("audio/x-matroska") && !str.startsWith("application/x-matroska"))) {
+                    if (Objects.equals(str, "image/jpeg")) {
+                        l05Var = new es5(1, (byte) 1);
+                    } else if (Objects.equals(str, "image/png")) {
+                        l05Var = new yo0((byte) 1);
+                    } else {
+                        if (z) {
+                            i3 = 4;
+                        } else {
+                            i3 = 0;
+                        }
+                        ns9Var = ns9Var2;
+                        zf3VarArr = zf3VarArr2;
+                        l05Var = new l05((ntf) l61Var.c, (l61Var.b ? i3 : i3 | 32) | l05.g(3), null, zp9Var, gw8Var2);
+                        gx4Var = gx4Var2;
+                    }
+                } else {
+                    ns9Var = ns9Var2;
+                    gx4Var = gx4Var2;
+                    zf3VarArr = zf3VarArr2;
+                    if (!l61Var.b) {
+                        i4 = 3;
+                    } else {
+                        i4 = 1;
+                    }
+                    l05Var = new hz6((ntf) l61Var.c, i4);
+                }
+                m61Var = new m61(l05Var, i2, gx4Var);
+                m61 m61Var22 = m61Var;
+                long j22 = d;
+                int i72 = i6;
+                zf3VarArr[i72] = new zf3(j22, ns9Var, sj0Var, m61Var22, 0L, ns9Var.b());
+                i6 = i72 + 1;
+                gw8Var2 = gw8Var;
+                d = j22;
+                i5 = 0;
             }
-            return new bg3(j, nt9Var, this.c, this.a, j2, b2);
+            ns9Var = ns9Var2;
+            gx4Var = gx4Var2;
+            zf3VarArr = zf3VarArr2;
+            m61Var = new m61(l05Var, i2, gx4Var);
+            m61 m61Var222 = m61Var;
+            long j222 = d;
+            int i722 = i6;
+            zf3VarArr[i722] = new zf3(j222, ns9Var, sj0Var, m61Var222, 0L, ns9Var.b());
+            i6 = i722 + 1;
+            gw8Var2 = gw8Var;
+            d = j222;
+            i5 = 0;
         }
-        return new bg3(j, nt9Var, this.c, this.a, this.f, b2);
     }
 
-    public final long b(long j) {
-        ob3 ob3Var = this.d;
-        ob3Var.getClass();
-        long j2 = this.e;
-        ob3Var.getClass();
-        return (ob3Var.Y1(j2, j) + (ob3Var.u(j2, j) + this.f)) - 1;
-    }
-
-    public final long c() {
-        ob3 ob3Var = this.d;
-        ob3Var.getClass();
-        return ob3Var.W1(this.e);
-    }
-
-    public final long d(long j) {
-        long e = e(j);
-        ob3 ob3Var = this.d;
-        ob3Var.getClass();
-        return ob3Var.l(j - this.f, this.e) + e;
-    }
-
-    public final long e(long j) {
-        ob3 ob3Var = this.d;
-        ob3Var.getClass();
-        return ob3Var.d(j - this.f);
-    }
-
-    public final boolean f(long j, long j2) {
-        ob3 ob3Var = this.d;
-        ob3Var.getClass();
-        if (!ob3Var.w1() && j2 != -9223372036854775807L && d(j) > j2) {
-            return false;
+    public final ArrayList a() {
+        List list = this.j.b(this.k).c;
+        ArrayList arrayList = new ArrayList();
+        for (int i : this.c) {
+            arrayList.addAll(((ia) list.get(i)).c);
         }
-        return true;
+        return arrayList;
+    }
+
+    public final zf3 b(int i) {
+        zf3[] zf3VarArr = this.h;
+        zf3 zf3Var = zf3VarArr[i];
+        sj0 b0 = this.b.b0(zf3Var.b.b);
+        if (b0 != null && !b0.equals(zf3Var.c)) {
+            zf3 zf3Var2 = new zf3(zf3Var.e, zf3Var.b, b0, zf3Var.a, zf3Var.f, zf3Var.d);
+            zf3VarArr[i] = zf3Var2;
+            return zf3Var2;
+        }
+        return zf3Var;
     }
 }

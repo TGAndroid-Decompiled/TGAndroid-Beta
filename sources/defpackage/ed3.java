@@ -1,15 +1,20 @@
 package defpackage;
-public final class ed3 implements jv4 {
-    public final byte a;
-    public final Object b;
+public final class ed3 extends w13 {
+    public rd3 a;
+    public ix7 b;
+    public Object c;
+    public final rd3 d;
+    public int e;
 
-    public ed3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ed3(rd3 rd3Var, w13 w13Var) {
+        super(w13Var);
+        this.d = rd3Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r9, defpackage.x13 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed3.c(java.lang.Object, x13):java.lang.Object");
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.b(this);
     }
 }

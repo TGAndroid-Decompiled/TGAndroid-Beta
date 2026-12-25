@@ -1,87 +1,224 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class cu1 extends fo1 {
-    public final yx1 B0;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+public final class cu1 implements l13 {
+    public final wx1 a;
 
-    public cu1(yx1 yx1Var, h8c h8cVar, Context context) {
-        super(h8cVar, context, false);
-        this.B0 = yx1Var;
+    public cu1(wx1 wx1Var) {
+        this.a = wx1Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        yx1 yx1Var = this.B0;
-        if (yx1Var.Z8 == null) {
-            float y = ((yx1Var.E0.getY() + yx1Var.X9) - getY()) - cn.M(4.0f);
-            aVar = ((e) yx1Var).actionBar;
-            if (aVar.getVisibility() == 0 || yx1Var.La != null) {
-                y -= a.getCurrentActionBarHeight() / 2.0f;
+    public final qh7 B() {
+        return null;
+    }
+
+    @Override
+    public final boolean D() {
+        return false;
+    }
+
+    @Override
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final boolean G(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final String I(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final boolean M() {
+        return false;
+    }
+
+    @Override
+    public final d76 N(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        if (inputStickerSet != null) {
+            wx1 wx1Var = this.a;
+            if (wx1Var.getParentActivity() != null) {
+                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+                tL_inputStickerSetID.id = inputStickerSet.id;
+                jnb jnbVar = new jnb(wx1Var.getParentActivity(), wx1Var, tL_inputStickerSetID, null, wx1Var.e0, wx1Var.Ma);
+                boolean d8 = wx1Var.d8();
+                jnbVar.j0 = d8;
+                jnbVar.h = d8;
+                jnbVar.b2 = z;
+                wx1Var.showDialog(jnbVar);
             }
-            if (y > 0.0f) {
-                if (y < getMeasuredHeight()) {
-                    canvas.save();
-                    canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
-                    super.onDraw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            }
-            super.onDraw(canvas);
         }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            yx1 yx1Var = this.B0;
-            aVar = ((e) yx1Var).actionBar;
-            if (!aVar.D() && !yx1Var.i8()) {
-                return super.onInterceptTouchEvent(motionEvent);
-            }
-            return false;
+    public final boolean U(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean X(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean Z() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return this.a.p6;
+    }
+
+    @Override
+    public final boolean b() {
+        return this.a.S4();
+    }
+
+    @Override
+    public final boolean d() {
+        if (this.a.k4 == 1) {
+            return true;
         }
         return false;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            yx1 yx1Var = this.B0;
-            aVar = ((e) yx1Var).actionBar;
-            if (!aVar.D() && !yx1Var.i8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
-        }
+    public final TLRPC.TL_messageMediaPoll e() {
+        return null;
+    }
+
+    @Override
+    public final boolean f(TLRPC.Document document) {
         return false;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        int i;
-        super.setAlpha(f);
-        if (f > 0.0f) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        setVisibility(i);
+    public final boolean h() {
+        return false;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+    public final TLRPC.PollAnswer j() {
+        return null;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final boolean o(int i) {
+        return true;
+    }
+
+    @Override
+    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        this.a.e0.e(document, str, obj, null, true, z, i, i2);
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final void R() {
+    }
+
+    @Override
+    public final void S() {
+    }
+
+    @Override
+    public final void u() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void A(String str) {
+    }
+
+    @Override
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void H(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void O(xoa xoaVar) {
+    }
+
+    @Override
+    public final void V(String str) {
+    }
+
+    @Override
+    public final void q(String str) {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void t(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void w(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void x(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void m(CharSequence charSequence, String str, uw1 uw1Var) {
+    }
+
+    @Override
+    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

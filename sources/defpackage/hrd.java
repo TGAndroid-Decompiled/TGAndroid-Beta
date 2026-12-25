@@ -1,12 +1,4 @@
 package defpackage;
-
-import android.content.Intent;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class hrd {
-    public final Intent a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-
-    public hrd(Intent intent) {
-        this.a = intent;
-    }
+public abstract class hrd {
+    public static final bq a = new bq("Fpnv.API", new k46((byte) 1), new Object());
 }

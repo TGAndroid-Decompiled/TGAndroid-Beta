@@ -1,3 +1,3 @@
 package defpackage;
-public final class b1c extends RuntimeException {
+public abstract class b1c {
 }

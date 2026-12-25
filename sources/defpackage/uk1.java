@@ -1,41 +1,59 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class uk1 implements kyc {
-    public final byte a;
-    public final yk1 b;
+public final class uk1 extends tn9 {
+    public final int c;
+    public final z6c d;
+    public final wk1 e;
 
-    public uk1(yk1 yk1Var, byte b) {
-        this.a = b;
-        this.b = yk1Var;
+    public uk1(wk1 wk1Var, int i, z6c z6cVar) {
+        this.e = wk1Var;
+        this.c = i;
+        this.d = z6cVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final boolean D(vo9 vo9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.e.c.size();
+    }
+
+    @Override
+    public final void t(defpackage.vo9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk1.t(vo9, int):void");
+    }
+
+    @Override
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new vo9(new jac(this.c, 3, this.d, context));
+    }
+
+    @Override
+    public final void y(vo9 vo9Var) {
         TLRPC.WallPaper wallPaper;
-        byte b = this.a;
-        yk1 yk1Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                if (view instanceof sbc) {
-                    view.setBackgroundColor(l8c.u0(l8c.c5, yk1Var.b));
-                    return;
-                }
-                return;
-            default:
-                if (view instanceof sbc) {
-                    sbc sbcVar = (sbc) view;
-                    if (sbcVar.K.a.b) {
-                        wallPaper = null;
-                    } else {
-                        wallPaper = yk1Var.w;
-                    }
-                    sbcVar.setFallbackWallpaper(wallPaper);
-                    return;
-                }
-                return;
+        wk1 wk1Var = this.e;
+        ArrayList arrayList = wk1Var.c;
+        int b = vo9Var.b();
+        View view = vo9Var.a;
+        if (b >= 0 && b < arrayList.size()) {
+            zi2 zi2Var = (zi2) arrayList.get(b);
+            jac jacVar = (jac) view;
+            jacVar.h(zi2Var.d, false);
+            if (zi2Var.a.b) {
+                wallPaper = null;
+            } else {
+                wallPaper = wk1Var.w;
+            }
+            jacVar.setFallbackWallpaper(wallPaper);
         }
     }
 }

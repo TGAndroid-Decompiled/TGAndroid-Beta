@@ -1,131 +1,161 @@
 package defpackage;
 
+import java.util.concurrent.atomic.AtomicReferenceArray;
 import sun.misc.Unsafe;
-public abstract class fr6 {
-    public static final long a;
-    public static final long b;
-    public static final long c;
-    private volatile Object _next$volatile = this;
-    private volatile Object _prev$volatile = this;
-    private volatile Object _removedRef$volatile;
+public final class fr6 {
+    public static final a36 e;
+    public static final long f;
+    public static final long g;
+    private volatile Object _next$volatile;
+    private volatile long _state$volatile;
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final AtomicReferenceArray d;
 
     static {
         Unsafe unsafe = ez.a;
-        a = unsafe.objectFieldOffset(fr6.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(fr6.class.getDeclaredField("_prev$volatile"));
-        c = unsafe.objectFieldOffset(fr6.class.getDeclaredField("_removedRef$volatile"));
+        f = unsafe.objectFieldOffset(fr6.class.getDeclaredField("_next$volatile"));
+        g = unsafe.objectFieldOffset(fr6.class.getDeclaredField("_state$volatile"));
+        e = new a36("REMOVE_FROZEN", (byte) 2);
     }
 
-    public final boolean c(fr6 fr6Var, int i) {
-        fr6 fr6Var2;
-        fr6 fr6Var3;
-        while (true) {
-            fr6 h = this.h();
-            if (h instanceof mk6) {
-                if ((((mk6) h).d & i) == 0 && h.c(fr6Var, i)) {
-                    return true;
-                }
-                return false;
-            }
-            Unsafe unsafe = ez.a;
-            unsafe.putObjectVolatile(fr6Var, b, h);
-            long j = a;
-            unsafe.putObjectVolatile(fr6Var, j, this);
-            while (true) {
-                Unsafe unsafe2 = ez.a;
-                fr6Var2 = this;
-                fr6Var3 = fr6Var;
-                if (unsafe2.compareAndSwapObject(h, a, fr6Var2, fr6Var3)) {
-                    fr6Var3.e(fr6Var2);
-                    return true;
-                } else if (unsafe2.getObjectVolatile(h, j) != fr6Var2) {
-                    break;
-                } else {
-                    this = fr6Var2;
-                    fr6Var = fr6Var3;
-                }
-            }
-            this = fr6Var2;
-            fr6Var = fr6Var3;
-        }
-    }
-
-    public final defpackage.fr6 d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr6.d():fr6");
-    }
-
-    public final void e(fr6 fr6Var) {
-        fr6 fr6Var2;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = b;
-            fr6 fr6Var3 = (fr6) unsafe.getObjectVolatile(fr6Var, j);
-            if (this.f() != fr6Var) {
+    public fr6(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        int i2 = i - 1;
+        this.c = i2;
+        this.d = new AtomicReferenceArray(i);
+        if (i2 <= 1073741823) {
+            if ((i & i2) == 0) {
                 return;
             }
-            while (true) {
-                Unsafe unsafe2 = ez.a;
-                fr6Var2 = this;
-                fr6 fr6Var4 = fr6Var;
-                if (unsafe2.compareAndSwapObject(fr6Var4, b, fr6Var3, fr6Var2)) {
-                    if (fr6Var2.i()) {
-                        fr6Var4.d();
-                        return;
-                    }
-                    return;
+            qac.g("Check failed.");
+            throw null;
+        }
+        qac.g("Check failed.");
+        throw null;
+    }
+
+    public final int a(Runnable runnable) {
+        fr6 fr6Var = this;
+        while (true) {
+            Unsafe unsafe = ez.a;
+            long j = g;
+            long longVolatile = unsafe.getLongVolatile(fr6Var, j);
+            if ((3458764513820540928L & longVolatile) != 0) {
+                if ((longVolatile & 2305843009213693952L) != 0) {
+                    return 2;
                 }
-                fr6Var = fr6Var4;
-                if (unsafe2.getObjectVolatile(fr6Var4, j) != fr6Var3) {
+                return 1;
+            }
+            int i = (int) (1073741823 & longVolatile);
+            int i2 = (int) ((1152921503533105152L & longVolatile) >> 30);
+            int i3 = fr6Var.c;
+            if (((i2 + 2) & i3) != (i & i3)) {
+                boolean z = fr6Var.b;
+                AtomicReferenceArray atomicReferenceArray = fr6Var.d;
+                if (!z && atomicReferenceArray.get(i2 & i3) != null) {
+                    int i4 = fr6Var.a;
+                    if (i4 < 1024 || ((i2 - i) & 1073741823) > (i4 >> 1)) {
+                        return 1;
+                    }
+                } else {
+                    if (unsafe.compareAndSwapLong(fr6Var, g, longVolatile, ((-1152921503533105153L) & longVolatile) | (((i2 + 1) & 1073741823) << 30))) {
+                        atomicReferenceArray.set(i3 & i2, runnable);
+                        fr6 fr6Var2 = this;
+                        while ((ez.a.getLongVolatile(fr6Var2, j) & 1152921504606846976L) != 0) {
+                            fr6Var2 = fr6Var2.c();
+                            AtomicReferenceArray atomicReferenceArray2 = fr6Var2.d;
+                            int i5 = fr6Var2.c & i2;
+                            Object obj = atomicReferenceArray2.get(i5);
+                            if ((obj instanceof er6) && ((er6) obj).a == i2) {
+                                atomicReferenceArray2.set(i5, runnable);
+                                continue;
+                            } else {
+                                fr6Var2 = null;
+                                continue;
+                            }
+                            if (fr6Var2 == null) {
+                                return 0;
+                            }
+                        }
+                        return 0;
+                    }
+                    fr6Var = this;
+                }
+            } else {
+                return 1;
+            }
+        }
+    }
+
+    public final boolean b() {
+        while (true) {
+            long longVolatile = ez.a.getLongVolatile(this, g);
+            if ((longVolatile & 2305843009213693952L) != 0) {
+                return true;
+            }
+            if ((1152921504606846976L & longVolatile) != 0) {
+                return false;
+            }
+            fr6 fr6Var = this;
+            if (ez.a.compareAndSwapLong(fr6Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
+                return true;
+            }
+            this = fr6Var;
+        }
+    }
+
+    public final fr6 c() {
+        long j;
+        Unsafe unsafe;
+        while (true) {
+            Unsafe unsafe2 = ez.a;
+            long j2 = g;
+            long longVolatile = unsafe2.getLongVolatile(this, j2);
+            if ((longVolatile & 1152921504606846976L) != 0) {
+                j = longVolatile;
+                break;
+            }
+            j = 1152921504606846976L | longVolatile;
+            if (unsafe2.compareAndSwapLong(this, j2, longVolatile, j)) {
+                break;
+            }
+        }
+        while (true) {
+            Unsafe unsafe3 = ez.a;
+            long j3 = f;
+            fr6 fr6Var = (fr6) unsafe3.getObjectVolatile(this, j3);
+            if (fr6Var != null) {
+                return fr6Var;
+            }
+            fr6 fr6Var2 = new fr6(this.a << 1, this.b);
+            int i = (int) (1073741823 & j);
+            int i2 = (int) ((1152921503533105152L & j) >> 30);
+            while (true) {
+                int i3 = this.c;
+                int i4 = i & i3;
+                if (i4 == (i3 & i2)) {
                     break;
                 }
-                this = fr6Var2;
-            }
-            this = fr6Var2;
-        }
-    }
-
-    public final Object f() {
-        return ez.a.getObjectVolatile(this, a);
-    }
-
-    public final fr6 g() {
-        vr9 vr9Var;
-        Object f = f();
-        if (f instanceof vr9) {
-            vr9Var = (vr9) f;
-        } else {
-            vr9Var = null;
-        }
-        if (vr9Var != null) {
-            return vr9Var.a;
-        }
-        f.getClass();
-        return (fr6) f;
-    }
-
-    public final fr6 h() {
-        fr6 d = d();
-        if (d == null) {
-            Unsafe unsafe = ez.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            while (true) {
-                fr6 fr6Var = (fr6) objectVolatile;
-                if (!fr6Var.i()) {
-                    return fr6Var;
+                Object obj = this.d.get(i4);
+                if (obj == null) {
+                    obj = new er6(i);
                 }
-                objectVolatile = ez.a.getObjectVolatile(fr6Var, j);
+                fr6Var2.d.set(fr6Var2.c & i, obj);
+                i++;
             }
-        } else {
-            return d;
+            ez.a.putLongVolatile(fr6Var2, g, j & (-1152921504606846977L));
+            do {
+                unsafe = ez.a;
+                if (!unsafe.compareAndSwapObject(this, f, (Object) null, fr6Var2)) {
+                }
+            } while (unsafe.getObjectVolatile(this, j3) == null);
         }
     }
 
-    public boolean i() {
-        return f() instanceof vr9;
-    }
-
-    public String toString() {
-        return new ae9(this, qe3.class, "classSimpleName", "getClassSimpleName(Ljava/lang/Object;)Ljava/lang/String;", 1) + '@' + qe3.a(this);
+    public final java.lang.Object d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr6.d():java.lang.Object");
     }
 }

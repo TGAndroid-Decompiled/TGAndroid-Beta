@@ -25,7 +25,7 @@ public final class iq {
             return false;
         }
         iq iqVar = (iq) obj;
-        if (!tjf.a(this.b, iqVar.b) || !tjf.a(this.c, iqVar.c) || !tjf.a(this.d, iqVar.d)) {
+        if (!lif.a(this.b, iqVar.b) || !lif.a(this.c, iqVar.c) || !lif.a(this.d, iqVar.d)) {
             return false;
         }
         return true;

@@ -1,5 +1,5 @@
 package defpackage;
-public final class oc0 extends of4 {
+public final class oc0 extends mf4 {
     public final Integer a;
 
     public oc0(Integer num) {
@@ -10,11 +10,11 @@ public final class oc0 extends of4 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof of4)) {
+        if (!(obj instanceof mf4)) {
             return false;
         }
         Integer num = this.a;
-        oc0 oc0Var = (oc0) ((of4) obj);
+        oc0 oc0Var = (oc0) ((mf4) obj);
         if (num == null) {
             if (oc0Var.a == null) {
                 return true;

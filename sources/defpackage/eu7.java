@@ -1,16 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class eu7 extends ira {
-    public final ArrayList a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class eu7 extends c4 {
+    public static final Parcelable.Creator<eu7> CREATOR = new msd((byte) 5);
+    public final int a;
+    public final boolean b;
 
-    public eu7(java.lang.String r3, java.util.ArrayList r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eu7.<init>(java.lang.String, java.util.ArrayList):void");
+    public eu7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    public eu7(ArrayList arrayList, String str, eu7 eu7Var) {
-        super(str, eu7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        nlf.s(parcel, r);
     }
 }

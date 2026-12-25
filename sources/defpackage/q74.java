@@ -1,34 +1,26 @@
 package defpackage;
+public final class q74 extends zq {
+    public final n94 c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class q74 extends FrameLayout {
-    public final p94 a;
-
-    public q74(p94 p94Var, Context context) {
-        super(context);
-        this.a = p94Var;
+    public q74(n94 n94Var) {
+        this.c = n94Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        p94 p94Var = this.a;
-        v74 v74Var = p94Var.M;
-        r64 r64Var = p94Var.c0;
-        c84 c84Var = p94Var.T;
-        if (view != c84Var && view != r64Var) {
-            return super.drawChild(canvas, view, j);
+    public final int i(int i) {
+        n94 n94Var = this.c;
+        y74 y74Var = n94Var.V;
+        p74 p74Var = n94Var.U;
+        zn9 adapter = n94Var.T.getAdapter();
+        n84 n84Var = n94Var.W;
+        if (adapter == n84Var) {
+            int d = n84Var.d(i);
+            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
+                return p74Var.J;
+            }
+        } else if ((n94Var.h0 && i == 0) || i == y74Var.d || i == y74Var.c || i == y74Var.f || y74Var.r.indexOfKey(i) >= 0 || y74Var.w.indexOfKey(i) >= 0) {
+            return p74Var.J;
         }
-        canvas.save();
-        float y = v74Var.getY() + v74Var.getMeasuredHeight() + 1.0f;
-        if (view == c84Var && r64Var != null) {
-            y = Math.max(y, r64Var.getY() + r64Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (cn.M(16.0f) * p94Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        return 1;
     }
 }

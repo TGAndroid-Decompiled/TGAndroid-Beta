@@ -1,254 +1,30 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class qi9 extends FrameLayout {
-    public final le0 a;
-    public final ImageReceiver b;
-    public final e9b c;
-    public final fl2 d;
-    public final ImageView e;
-    public final h8c f;
-    public boolean h;
-    public final int[] n;
-    public boolean r;
-
-    public qi9(h8c h8cVar, Context context, boolean z) {
-        super(context);
-        int i;
-        float f;
-        int i2;
-        this.a = new le0((h8c) null);
-        this.b = new ImageReceiver(this);
-        this.n = new int[1];
-        this.f = h8cVar;
-        setWillNotDraw(false);
-        if (z) {
-            i = 42;
-        } else {
-            i = 16;
-        }
-        e9b e9bVar = new e9b(context);
-        this.c = e9bVar;
-        e9bVar.setLines(2);
-        e9bVar.setEllipsize(TextUtils.TruncateAt.END);
-        n9c.X(e9bVar, l8c.t6, h8cVar);
-        e9bVar.setTextSize(1, 14.0f);
-        boolean z2 = xo6.a0;
-        if (z2) {
-            f = i;
-        } else {
-            f = 64.0f;
-        }
-        addView(e9bVar, mgf.d(-1, -2.0f, 7, f, 7.0f, z2 ? 64.0f : i, 0.0f));
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.e = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setImageResource(2131231637);
-            n9c.s(imageView, l8c.Di, null, PorterDuff.Mode.MULTIPLY);
-            imageView.setAlpha(0.0f);
-            if (xo6.a0) {
-                i2 = 3;
-            } else {
-                i2 = 5;
-            }
-            addView(imageView, mgf.e(50, 50, i2 | 112));
-        } else {
-            this.e = null;
-        }
-        fl2 fl2Var = new fl2(21, h8cVar, getContext());
-        this.d = fl2Var;
-        fl2Var.b(-1, l8c.X5, l8c.e7);
-        fl2Var.setDrawUnchecked(false);
-        fl2Var.setDrawBackgroundAsArc(3);
-        addView(fl2Var, mgf.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
-    }
-
-    public final void a(ui9 ui9Var, String str, boolean z) {
-        boolean z2;
-        TLRPC.WebPage webPage;
-        TLRPC.Photo photo;
-        long j;
-        String str2;
-        xz5 xz5Var;
-        int[] iArr;
-        int length;
-        String str3 = str;
-        if (ui9Var != null) {
-            z2 = ui9Var.g;
-        } else {
-            z2 = false;
-        }
-        this.h = z2;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (str3 != null && str3.length() > 0 && !str3.startsWith("/")) {
-            str3 = "/".concat(str3);
-        }
-        spannableStringBuilder.append((CharSequence) "/").append((CharSequence) ui9Var.b);
-        spannableStringBuilder.setSpan(new etc(cn.o()), 0, spannableStringBuilder.length(), 33);
-        int i = l8c.A6;
-        h8c h8cVar = this.f;
-        spannableStringBuilder.setSpan(new fx4(i, h8cVar), 0, spannableStringBuilder.length(), 33);
-        if (str3 != null) {
-            fx4 fx4Var = new fx4(l8c.i6, h8cVar);
-            if (str3.length() <= 0) {
-                length = 1;
-            } else {
-                length = str3.length();
-            }
-            spannableStringBuilder.setSpan(fx4Var, 0, Math.min(length, spannableStringBuilder.length()), 33);
-        }
-        fi7 fi7Var = ui9Var.e;
-        e9b e9bVar = this.c;
-        if (fi7Var != null) {
-            spannableStringBuilder.append((CharSequence) " ");
-            CharSequence charSequence = ui9Var.e.z;
-            if (TextUtils.isEmpty(charSequence)) {
-                charSequence = ui9Var.e.v;
-            }
-            CharSequence m = u24.m(new SpannableStringBuilder(charSequence), e9bVar.getPaint().getFontMetricsInt(), false, null, 0);
-            TLRPC.Message message = ui9Var.e.k;
-            if (message != null) {
-                fi7.O5(m, message.entities, e9bVar.getPaint().getFontMetricsInt(), false);
-            }
-            spannableStringBuilder.append(m);
-        }
-        if (ui9Var.a() > 1) {
-            spannableStringBuilder.append((CharSequence) "  ");
-            int M = cn.q.x - cn.M(80.0f);
-            int i2 = s0.d;
-            SpannableString spannableString = new SpannableString("+");
-            s0 s0Var = new s0(ui9Var.a() - 1);
-            this.n[0] = (int) (s0Var.c.c + cn.M(10.0f));
-            spannableString.setSpan(s0Var, 0, spannableString.length(), 33);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(TextUtils.ellipsize(spannableStringBuilder, e9bVar.getPaint(), (M * 1.5f) - iArr[0], TextUtils.TruncateAt.END));
-            if (spannableStringBuilder2.length() > 0 && spannableStringBuilder2.charAt(spannableStringBuilder2.length() - 1) == 8230) {
-                spannableStringBuilder2.append((CharSequence) "  ");
-            }
-            spannableStringBuilder2.append((CharSequence) spannableString);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        e9bVar.setText(spannableStringBuilder);
-        int i3 = hwc.w0;
-        TLRPC.MessageMedia q1 = fi7.q1(ui9Var.e);
-        long j2 = 0;
-        ImageReceiver imageReceiver = this.b;
-        if (q1 != null) {
-            TLRPC.Photo photo2 = q1.photo;
-            if (photo2 != null) {
-                TLRPC.PhotoSize y = ok4.y(photo2.sizes, cn.M(36.0f), true, null, true);
-                xz5 f = xz5.f(y, q1.photo);
-                fi7 fi7Var2 = ui9Var.e;
-                BitmapDrawable bitmapDrawable = fi7Var2.I1;
-                if (y != null) {
-                    j2 = y.size;
-                }
-                imageReceiver.b0(f, "36_36", bitmapDrawable, j2, null, fi7Var2, 0);
-                imageReceiver.p0(cn.M(4.0f));
-            } else if (q1.document != null && (fi7.X4(ui9Var.e.k) || ui9Var.e.E4())) {
-                TLRPC.PhotoSize y2 = ok4.y(q1.document.thumbs, cn.M(36.0f), true, null, true);
-                TLRPC.Document document = q1.document;
-                if (y2 == null) {
-                    xz5 b = xz5.b(document);
-                    j = q1.document.size;
-                    xz5Var = b;
-                    str2 = "g";
-                } else {
-                    xz5 f2 = xz5.f(y2, document);
-                    j = y2.size;
-                    str2 = "36_36";
-                    xz5Var = f2;
-                }
-                long j3 = j;
-                fi7 fi7Var3 = ui9Var.e;
-                imageReceiver.b0(xz5Var, str2, fi7Var3.I1, j3, null, fi7Var3, 0);
-                imageReceiver.p0(cn.M(4.0f));
-            }
-            this.r = z;
-            invalidate();
-        }
-        if (q1 != null && (webPage = q1.webpage) != null && (photo = webPage.photo) != null) {
-            TLRPC.PhotoSize y3 = ok4.y(photo.sizes, cn.M(36.0f), true, null, true);
-            xz5 f3 = xz5.f(y3, q1.webpage.photo);
-            BitmapDrawable bitmapDrawable2 = ui9Var.e.I1;
-            if (y3 != null) {
-                j2 = y3.size;
-            }
-            imageReceiver.b0(f3, "36_36", bitmapDrawable2, j2, null, q1.webpage, 0);
-            imageReceiver.p0(cn.M(4.0f));
-        } else {
-            TLRPC.User f4 = hwc.h(i3).f();
-            le0 le0Var = this.a;
-            le0Var.q(f4);
-            imageReceiver.T(hwc.h(i3).f(), le0Var, null);
-            imageReceiver.p0(cn.M(36.0f));
-        }
-        this.r = z;
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        float f;
-        if (xo6.a0) {
-            M = getMeasuredWidth() - cn.M(51.0f);
-        } else {
-            M = cn.M(15.0f);
-        }
-        float f2 = M;
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(f2, cn.M(7.0f), cn.M(36.0f), cn.M(36.0f));
-        imageReceiver.g(canvas);
-        super.onDraw(canvas);
-        if (this.r) {
-            Paint V0 = l8c.V0(this.f);
-            if (V0 == null) {
-                V0 = l8c.h0;
-            }
-            Paint paint = V0;
-            float f3 = 64.0f;
-            if (xo6.a0) {
-                f = 0.0f;
-            } else {
-                f = 64.0f;
-            }
-            float M2 = cn.M(f);
-            float measuredHeight = getMeasuredHeight() - 1;
-            int width = getWidth();
-            if (!xo6.a0) {
-                f3 = 0.0f;
-            }
-            canvas.drawRect(M2, measuredHeight, width - cn.M(f3), getMeasuredHeight(), paint);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f) + (this.r ? 1 : 0), 1073741824));
-    }
-
-    public void setReorder(boolean z) {
-        float f;
-        ViewPropertyAnimator animate = this.e.animate();
-        if (z && !this.h) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animate.alpha(f).start();
-    }
+public abstract class qi9 {
+    public static final int[] a = {2130968630, 2130968632, 2130968633, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968747, 2130968756, 2130968757, 2130968777, 2130968802, 2130968803, 2130968804, 2130968805, 2130968806, 2130968813, 2130968818, 2130968849, 2130968883, 2130968899, 2130968902, 2130968903, 2130968945, 2130968948, 2130968976, 2130968985};
+    public static final int[] b = {16842931};
+    public static final int[] c = {16843071};
+    public static final int[] d = {2130968630, 2130968632, 2130968720, 2130968802, 2130968948, 2130968985};
+    public static final int[] e = {16842994, 2130968645, 2130968646, 2130968837, 2130968838, 2130968880, 2130968933, 2130968934};
+    public static final int[] f = {16843033, 2130968940, 2130968974, 2130968975};
+    public static final int[] g = {16843074, 2130968971, 2130968972, 2130968973};
+    public static final int[] h = {16842804, 16843117, 16843118, 16843119, 16843120, 16843666, 16843667};
+    public static final int[] i = {16842804, 2130968625, 2130968626, 2130968627, 2130968628, 2130968629, 2130968762, 2130968763, 2130968764, 2130968765, 2130968767, 2130968768, 2130968769, 2130968770, 2130968778, 2130968784, 2130968786, 2130968796, 2130968826, 2130968832, 2130968954, 2130968965};
+    public static final int[] j = {16842839, 16842926, 2130968576, 2130968577, 2130968578, 2130968579, 2130968580, 2130968581, 2130968582, 2130968583, 2130968584, 2130968585, 2130968586, 2130968587, 2130968588, 2130968590, 2130968591, 2130968592, 2130968593, 2130968594, 2130968595, 2130968596, 2130968597, 2130968598, 2130968599, 2130968600, 2130968601, 2130968602, 2130968603, 2130968604, 2130968605, 2130968606, 2130968607, 2130968608, 2130968611, 2130968612, 2130968613, 2130968614, 2130968615, 2130968624, 2130968637, 2130968638, 2130968639, 2130968640, 2130968641, 2130968642, 2130968648, 2130968649, 2130968716, 2130968717, 2130968724, 2130968725, 2130968726, 2130968727, 2130968728, 2130968729, 2130968730, 2130968731, 2130968732, 2130968734, 2130968744, 2130968753, 2130968754, 2130968755, 2130968758, 2130968760, 2130968772, 2130968773, 2130968774, 2130968775, 2130968776, 2130968804, 2130968812, 2130968833, 2130968834, 2130968835, 2130968836, 2130968839, 2130968840, 2130968841, 2130968842, 2130968843, 2130968844, 2130968845, 2130968846, 2130968847, 2130968892, 2130968893, 2130968894, 2130968898, 2130968900, 2130968907, 2130968908, 2130968909, 2130968910, 2130968918, 2130968924, 2130968925, 2130968926, 2130968937, 2130968938, 2130968952, 2130968955, 2130968956, 2130968957, 2130968958, 2130968959, 2130968960, 2130968961, 2130968962, 2130968963, 2130968964, 2130968987, 2130968988, 2130968990, 2130968991, 2130969010, 2130969018, 2130969019, 2130969020, 2130969021, 2130969022, 2130969023, 2130969024, 2130969025, 2130969026, 2130969027};
+    public static final int[] k = {2130968617};
+    public static final int[] l = {16843016, 2130968713, 2130968714, 2130968715};
+    public static final int[] m = {16843015, 2130968643, 2130968650, 2130968651};
+    public static final int[] n = {16842927, 16842948, 16843046, 16843047, 16843048, 2130968757, 2130968759, 2130968861, 2130968931};
+    public static final int[] o = {16843436, 16843437};
+    public static final int[] p = {16842766, 16842960, 16843156, 16843230, 16843231, 16843232};
+    public static final int[] q = {16842754, 16842766, 16842960, 16843014, 16843156, 16843230, 16843231, 16843233, 16843234, 16843235, 16843236, 16843237, 16843375, 2130968589, 2130968609, 2130968610, 2130968619, 2130968736, 2130968807, 2130968808, 2130968886, 2130968930, 2130968992};
+    public static final int[] r = {16842926, 16843052, 16843053, 16843054, 16843055, 16843056, 16843057, 2130968901, 2130968942};
+    public static final int[] s = {16843126, 16843465, 2130968887};
+    public static final int[] t = {2130968888, 2130968891};
+    public static final int[] u = {16842970, 16843039, 16843296, 16843364, 2130968719, 2130968735, 2130968752, 2130968801, 2130968809, 2130968831, 2130968904, 2130968905, 2130968915, 2130968916, 2130968943, 2130968949, 2130969011};
+    public static final int[] v = {16842930, 16843126, 16843131, 16843362, 2130968899};
+    public static final int[] w = {16842901, 16842902, 16842903, 16842904, 16842906, 16842907, 16843105, 16843106, 16843107, 16843108, 16843692, 16844165, 2130968786, 2130968796, 2130968954, 2130968965};
+    public static final int[] x = {16842927, 16843072, 2130968644, 2130968721, 2130968722, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968849, 2130968850, 2130968860, 2130968879, 2130968881, 2130968882, 2130968899, 2130968945, 2130968946, 2130968947, 2130968976, 2130968977, 2130968978, 2130968979, 2130968980, 2130968981, 2130968982, 2130968983, 2130968984};
+    public static final int[] y = {16842752, 16842970, 2130968889, 2130968890, 2130968966};
+    public static final int[] z = {16842964, 2130968634, 2130968635};
+    public static final int[] A = {16842960, 16842994, 16842995};
 }

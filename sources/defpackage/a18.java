@@ -1,27 +1,45 @@
 package defpackage;
+public final class a18 implements Runnable {
+    public final byte a;
+    public final d18 b;
+    public final qba c;
+    public final String d;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.Path;
-public final class a18 extends p89 implements d76 {
-    private final Path b;
-    public final Matrix c;
-
-    public a18(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = new Matrix();
+    public a18(d18 d18Var, qba qbaVar, String str, byte b) {
+        this.a = b;
+        this.b = d18Var;
+        this.c = qbaVar;
+        this.d = str;
     }
 
     @Override
-    public final void e(b76 b76Var) {
-        if (getAlpha() > 0.0f && (getBackground() instanceof io0)) {
-            float scaleX = getScaleX();
-            float scaleY = getScaleY();
-            Matrix matrix = this.c;
-            matrix.setScale(scaleX, scaleY);
-            ((io0) getBackground()).m().transform(matrix, this.b);
-            b76Var.a(this.b);
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        qba qbaVar = this.c;
+        d18 d18Var = this.b;
+        switch (b) {
+            case 0:
+                qbaVar.dismiss();
+                cn.g(str);
+                b61.b0(d18Var.a).i(uo6.M0(2131742645, null)).j();
+                return;
+            case 1:
+                d18Var.getClass();
+                qbaVar.dismiss();
+                cn.g("@".concat(str));
+                b61.b0(d18Var.a).i(uo6.M0(2131743114, null)).j();
+                return;
+            case 2:
+                qbaVar.dismiss();
+                cn.g(str);
+                b61.b0(d18Var.a).i(uo6.M0(2131752496, null)).j();
+                return;
+            default:
+                qbaVar.dismiss();
+                cn.g(str);
+                b61.b0(d18Var.a).i(uo6.M0(2131745899, null)).j();
+                return;
         }
     }
 }

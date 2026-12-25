@@ -22,7 +22,7 @@ public final class en extends FrameLayout {
         int i5;
         kp kpVar = this.d;
         kp kpVar2 = this.c;
-        int E = j19.E(42.0f, a.getCurrentActionBarHeight(), 2);
+        int E = k09.E(42.0f, a.getCurrentActionBarHeight(), 2);
         if (this.a) {
             i5 = cn.m;
         } else {

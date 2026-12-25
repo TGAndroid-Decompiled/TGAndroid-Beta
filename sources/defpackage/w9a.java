@@ -1,18 +1,33 @@
 package defpackage;
-public final class w9a {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
 
-    static {
-        String str = ayc.a;
-        c = "0";
-        d = "1";
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class w9a extends a2 {
+    public w9a() {
+        super("stsd");
     }
 
-    public w9a(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        odf.f(0, allocate);
+        odf.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
+    }
+
+    @Override
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 8 + b;
+        if (b + 16 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
+        }
+        return j + i;
     }
 }

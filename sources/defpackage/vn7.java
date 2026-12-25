@@ -1,23 +1,28 @@
 package defpackage;
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class vn7 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final cq7 a;
+    public final TLRPC.TL_messages_dialogs b;
+    public final ArrayList c;
+    public final TLRPC.TL_messages_dialogs d;
+    public final byte e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public final Runnable r;
 
-    public vn7(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn7.a():void");
-    }
-
-    private final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn7.b():void");
+    public vn7(cq7 cq7Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, ArrayList arrayList, TLRPC.TL_messages_dialogs tL_messages_dialogs2, int i, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, Runnable runnable) {
+        this.a = cq7Var;
+        this.b = tL_messages_dialogs;
+        this.c = arrayList;
+        this.d = tL_messages_dialogs2;
+        this.e = i;
+        this.f = arrayList2;
+        this.h = arrayList3;
+        this.n = arrayList4;
+        this.r = runnable;
     }
 
     @Override

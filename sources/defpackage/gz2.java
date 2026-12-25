@@ -1,32 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ContactsActivity;
-public final class gz2 extends pda {
-    public final ContactsActivity O;
+public final class gz2 extends lo9 {
+    public boolean a;
+    public boolean b;
+    public final ContactsActivity c;
 
-    public gz2(ContactsActivity contactsActivity, Context context, mv6 mv6Var, boolean z, boolean z2, boolean z3) {
-        this.O = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.L = new ArrayList();
-        this.c = context;
-        this.h = mv6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        wda wdaVar = new wda(true);
-        this.f = wdaVar;
-        wdaVar.a = new nda(this);
+    public gz2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
     @Override
-    public final void F() {
-        if (!this.H && !this.f.e() && b() == 0) {
-            this.O.c.e(false, true);
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            ContactsActivity contactsActivity = this.c;
+            if (contactsActivity.H && contactsActivity.y) {
+                cn.x1(contactsActivity.getParentActivity().getCurrentFocus());
+            }
+            this.b = true;
+            return;
+        }
+        this.b = false;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s != null && !contactsActivity.H) {
+            if (i2 > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (i2 != 0 && this.a && (z || this.b)) {
+                contactsActivity.w = !z;
+                contactsActivity.l0();
+            }
+            this.a = true;
         }
     }
 }

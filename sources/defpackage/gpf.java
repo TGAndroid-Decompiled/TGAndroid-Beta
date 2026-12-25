@@ -1,17 +1,37 @@
 package defpackage;
-public final class gpf implements y68 {
-    public static final gpf a = new Object();
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
+import java.util.Map;
+public abstract class gpf {
+    public static oqc a(oqc oqcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (oqcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (oqc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                oqc oqcVar2 = new oqc();
+                int length = strArr.length;
+                while (i < length) {
+                    oqcVar2.a((oqc) map.get(strArr[i]));
+                    i++;
+                }
+                return oqcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                oqcVar.a((oqc) map.get(strArr[0]));
+                return oqcVar;
+            } else if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    oqcVar.a((oqc) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
-        throw new ClassCastException();
+        return oqcVar;
     }
 }

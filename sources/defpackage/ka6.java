@@ -1,13 +1,10 @@
 package defpackage;
 public final class ka6 {
-    public static final ka6[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
-    ka6 EF5;
+    public final c8 a;
+    public final byte b;
 
-    public static ka6 valueOf(String str) {
-        return (ka6) Enum.valueOf(ka6.class, str);
-    }
-
-    public static ka6[] values() {
-        return (ka6[]) a.clone();
+    public ka6(c8 c8Var, int i) {
+        this.a = c8Var;
+        this.b = i;
     }
 }

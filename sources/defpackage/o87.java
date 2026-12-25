@@ -1,107 +1,63 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-public final class o87 {
-    public final Bundle a;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+public final class o87 extends j87 {
+    public final ImageView A;
+    public final ProgressBar B;
+    public final TextView C;
+    public final RelativeLayout D;
+    public final CheckBox E;
+    public final float F;
+    public final int G;
+    public final h6 H;
+    public final p87 I;
+    public final View z;
 
-    public o87(Bundle bundle) {
-        this.a = bundle;
+    public o87(defpackage.p87 r4, android.view.View r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o87.<init>(p87, android.view.View):void");
     }
 
-    public final HashSet a() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("allowedPackages")) {
-            return new HashSet();
+    public final boolean v(e97 e97Var) {
+        int i;
+        if (!e97Var.g()) {
+            ci3 b = this.I.x.r.b(e97Var);
+            if (b != null) {
+                t87 t87Var = (t87) b.a;
+                if (t87Var != null) {
+                    i = t87Var.b;
+                } else {
+                    i = 1;
+                }
+                if (i != 3) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
         }
-        return new HashSet(bundle.getStringArrayList("allowedPackages"));
+        return true;
     }
 
-    public final ArrayList b() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("controlFilters")) {
-            return new ArrayList();
+    public final void w(boolean z, boolean z2) {
+        CheckBox checkBox = this.E;
+        int i = 0;
+        checkBox.setEnabled(false);
+        this.z.setEnabled(false);
+        checkBox.setChecked(z);
+        if (z) {
+            this.A.setVisibility(4);
+            this.B.setVisibility(0);
         }
-        return new ArrayList(bundle.getParcelableArrayList("controlFilters"));
-    }
-
-    public final ArrayList c() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("groupMemberIds")) {
-            return new ArrayList();
+        if (z2) {
+            if (z) {
+                i = this.G;
+            }
+            this.I.D(i, this.D);
         }
-        return new ArrayList(bundle.getStringArrayList("groupMemberIds"));
-    }
-
-    public final String d() {
-        return this.a.getString("id");
-    }
-
-    public final boolean e() {
-        if (!TextUtils.isEmpty(d()) && !TextUtils.isEmpty(this.a.getString("name")) && !b().contains(null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        Uri parse;
-        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
-        sb.append(d());
-        sb.append(", groupMemberIds=");
-        sb.append(c());
-        sb.append(", name=");
-        Bundle bundle = this.a;
-        sb.append(bundle.getString("name"));
-        sb.append(", description=");
-        sb.append(bundle.getString("status"));
-        sb.append(", iconUri=");
-        String string = bundle.getString("iconUri");
-        if (string == null) {
-            parse = null;
-        } else {
-            parse = Uri.parse(string);
-        }
-        sb.append(parse);
-        sb.append(", isEnabled=");
-        sb.append(bundle.getBoolean("enabled", true));
-        sb.append(", isSystemRoute=");
-        sb.append(bundle.getBoolean("isSystemRoute", false));
-        sb.append(", connectionState=");
-        sb.append(bundle.getInt("connectionState", 0));
-        sb.append(", controlFilters=");
-        sb.append(Arrays.toString(b().toArray()));
-        sb.append(", playbackType=");
-        sb.append(bundle.getInt("playbackType", 1));
-        sb.append(", playbackStream=");
-        sb.append(bundle.getInt("playbackStream", -1));
-        sb.append(", deviceType=");
-        sb.append(bundle.getInt("deviceType"));
-        sb.append(", volume=");
-        sb.append(bundle.getInt("volume"));
-        sb.append(", volumeMax=");
-        sb.append(bundle.getInt("volumeMax"));
-        sb.append(", volumeHandling=");
-        sb.append(bundle.getInt("volumeHandling", 0));
-        sb.append(", presentationDisplayId=");
-        sb.append(bundle.getInt("presentationDisplayId", -1));
-        sb.append(", extras=");
-        sb.append(bundle.getBundle("extras"));
-        sb.append(", isValid=");
-        sb.append(e());
-        sb.append(", minClientVersion=");
-        sb.append(bundle.getInt("minClientVersion", 1));
-        sb.append(", maxClientVersion=");
-        sb.append(bundle.getInt("maxClientVersion", Integer.MAX_VALUE));
-        sb.append(", isVisibilityPublic=");
-        sb.append(bundle.getBoolean("isVisibilityPublic", true));
-        sb.append(", allowedPackages=");
-        sb.append(Arrays.toString(a().toArray()));
-        sb.append(" }");
-        return sb.toString();
     }
 }

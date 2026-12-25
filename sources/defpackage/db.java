@@ -5,7 +5,7 @@ import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
 public final class db extends Drawable {
     public final byte a;
-    public final z4c b;
+    public final t3c b;
     public final fb c;
 
     public db(fb fbVar, String str, byte b) {
@@ -13,11 +13,11 @@ public final class db extends Drawable {
         switch (b) {
             case 1:
                 this.c = fbVar;
-                this.b = new z4c(str, 14.0f, cn.o());
+                this.b = new t3c(str, 14.0f, cn.o());
                 return;
             default:
                 this.c = fbVar;
-                this.b = new z4c(str, 14.0f, cn.o());
+                this.b = new t3c(str, 14.0f, cn.o());
                 return;
         }
     }
@@ -26,15 +26,15 @@ public final class db extends Drawable {
     public final void draw(Canvas canvas) {
         byte b = this.a;
         fb fbVar = this.c;
-        z4c z4cVar = this.b;
+        t3c t3cVar = this.b;
         switch (b) {
             case 0:
                 int i = fbVar.s;
-                this.b.c(getBounds().centerX() - (z4cVar.c / 2.0f), getBounds().centerY(), 1.0f, i, canvas);
+                this.b.c(getBounds().centerX() - (t3cVar.c / 2.0f), getBounds().centerY(), 1.0f, i, canvas);
                 return;
             default:
                 int i2 = fbVar.s;
-                this.b.c(getBounds().centerX() - (z4cVar.c / 2.0f), getBounds().centerY(), 1.0f, i2, canvas);
+                this.b.c(getBounds().centerX() - (t3cVar.c / 2.0f), getBounds().centerY(), 1.0f, i2, canvas);
                 return;
         }
     }

@@ -1,27 +1,53 @@
 package defpackage;
 
-import android.view.View;
-public final class fea implements View.OnClickListener {
-    public final j01 a;
+import android.app.Activity;
+public final class fea extends plb {
+    public final byte O;
+    public final lp3 P;
 
-    public fea(j01 j01Var) {
-        this.a = j01Var;
+    public fea(lp3 lp3Var, Activity activity, nt4 nt4Var, byte b) {
+        super(activity, nt4Var, 1, null);
+        this.O = b;
+        this.P = lp3Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        gea geaVar = (gea) this.a.d;
-        for (int i = 0; i < geaVar.e.size(); i++) {
-            fi7 fi7Var = (fi7) geaVar.e.get(i);
-            boolean z = geaVar.L;
-            int i2 = hwc.w0;
-            if (z) {
-                ok4.I(k5.a(i2).a).g(fi7Var.I0());
-            } else {
-                ok4.I(k5.a(i2).a).a0(fi7Var.I0(), fi7Var, 0, 0);
-                ix3.q(geaVar.d).y();
-            }
+    public final void setVisibility(int i) {
+        byte b = this.O;
+        lp3 lp3Var = this.P;
+        switch (b) {
+            case 0:
+                if (lp3Var.S0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            case 1:
+                if (lp3Var.S0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            case 2:
+                if (lp3Var.S0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            default:
+                if (lp3Var.S0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
         }
-        geaVar.d(true);
     }
 }

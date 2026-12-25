@@ -1,36 +1,47 @@
 package defpackage;
-public final class tsd {
-    public final byte a;
-    public final long b;
 
-    public tsd(int i, long j) {
-        this.a = i;
-        this.b = j;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+public final class tsd implements bc5, cc5 {
+    public final usd a;
+
+    public tsd(usd usdVar) {
+        this.a = usdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof tsd) {
-                tsd tsdVar = (tsd) obj;
-                if (this.a == tsdVar.a && this.b == tsdVar.b) {
-                    return true;
-                }
-                return false;
+    @Override
+    public final void onConnected(Bundle bundle) {
+        usd usdVar = this.a;
+        rjf.h(usdVar.L);
+        t2b t2bVar = usdVar.w;
+        rjf.h(t2bVar);
+        t2bVar.B(new ssd(usdVar));
+    }
+
+    @Override
+    public final void onConnectionFailed(tx2 tx2Var) {
+        boolean z;
+        usd usdVar = this.a;
+        ReentrantLock reentrantLock = usdVar.b;
+        reentrantLock.lock();
+        try {
+            if (usdVar.x && !tx2Var.b()) {
+                z = true;
+            } else {
+                z = false;
             }
-            return false;
+            if (z) {
+                usdVar.g();
+                usdVar.a();
+            } else {
+                usdVar.h(tx2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
-        return true;
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return yz6.p(sb, this.b, "}");
+    @Override
+    public final void onConnectionSuspended(int i) {
     }
 }

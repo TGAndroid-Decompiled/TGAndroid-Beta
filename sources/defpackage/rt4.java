@@ -1,6 +1,8 @@
 package defpackage;
-public abstract class rt4 {
-    public abstract float a(Object obj);
+public final class rt4 {
+    public float a;
 
-    public abstract void b(Object obj, float f);
+    public rt4(float f) {
+        this.a = f;
+    }
 }

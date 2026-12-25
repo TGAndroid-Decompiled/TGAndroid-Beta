@@ -18,8 +18,8 @@ public final class nn {
 
     public static boolean a() {
         if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            boolean z = g41.a;
-            tk4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+            boolean z = e41.a;
+            rk4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
             return false;
         }
         return true;
@@ -75,7 +75,7 @@ public final class nn {
             if (document == null) {
                 return null;
             }
-            return fi7.m1(document);
+            return qh7.m1(document);
         }
     }
 

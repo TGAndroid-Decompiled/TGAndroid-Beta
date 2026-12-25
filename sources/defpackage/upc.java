@@ -1,24 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class upc implements hc6, gc6 {
-    public final hqc a;
-    public final TL_stories.StoryItem b;
-    public final fqc c;
+import org.telegram.tgnet.TLRPC;
+public final class upc implements gnb {
+    public final aqc a;
 
-    public upc(hqc hqcVar, TL_stories.StoryItem storyItem, fqc fqcVar) {
-        this.a = hqcVar;
-        this.b = storyItem;
-        this.c = fqcVar;
+    public upc(aqc aqcVar) {
+        this.a = aqcVar;
     }
 
     @Override
-    public final void a(String str) {
-        cn.g3(new bbb(this.a, this.b, str, this.c, (byte) 20));
+    public final boolean b() {
+        return this.a.b.a();
     }
 
     @Override
-    public final void j(Exception exc) {
-        cn.g3(new fpb(this.a, this.b, this.c, (byte) 21));
+    public final boolean d() {
+        return this.a.b.c();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document, String str, Object obj, mh7 mh7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

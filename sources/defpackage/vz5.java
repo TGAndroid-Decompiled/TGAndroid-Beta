@@ -1,118 +1,59 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-public final class vz5 implements Runnable {
-    public final File a;
-    public final byte b;
-    public final uz5 c;
-    public final wz5 d;
+import android.graphics.drawable.Drawable;
+public final class vz5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
 
-    public vz5(wz5 wz5Var, int i, File file, uz5 uz5Var) {
-        this.d = wz5Var;
-        this.b = i;
-        this.a = file;
-        this.c = uz5Var;
+    public vz5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            sz5.z().D(this.a);
+        }
     }
 
     public final void a() {
-        this.d.s.b(new ef5(this, ok4.t(null, this.c.a), (byte) 21));
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
+            }
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        boolean l = sz5.z().l(this.a);
+        if (!sz5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof vi9) {
+                        ((vi9) drawable).y(false);
+                    } else if (drawable instanceof ho) {
+                        ((ho) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
+                }
+            }
+        }
+        this.a = null;
+        this.c = null;
+        this.d = null;
     }
 
-    @Override
-    public final void run() {
-        int min;
-        int i;
-        Bitmap createScaledBitmap;
-        File file = this.a;
-        uz5 uz5Var = this.c;
-        try {
-            String str = "q_" + uz5Var.a.dc_id + "_" + uz5Var.a.id;
-            File file2 = new File(ok4.B(4), str.concat(".jpg"));
-            try {
-                if (!file2.exists() && file.exists()) {
-                    if (uz5Var.e) {
-                        Point point = cn.q;
-                        min = Math.max(point.x, point.y);
-                    } else {
-                        Point point2 = cn.q;
-                        min = Math.min(180, Math.min(point2.x, point2.y) / 4);
-                    }
-                    byte b = this.b;
-                    Bitmap bitmap = null;
-                    if (b == 0) {
-                        float f = min;
-                        bitmap = wz5.H(file.toString(), null, f, f, false);
-                    } else {
-                        int i2 = 2;
-                        if (b == 2) {
-                            String file3 = file.toString();
-                            if (!uz5Var.e) {
-                                i2 = 1;
-                            }
-                            bitmap = eqa.q(i2, file3);
-                        } else if (b == 3) {
-                            String lowerCase = file.toString().toLowerCase();
-                            if (lowerCase.endsWith("mp4")) {
-                                String file4 = file.toString();
-                                if (!uz5Var.e) {
-                                    i2 = 1;
-                                }
-                                bitmap = eqa.q(i2, file4);
-                            } else if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
-                                float f2 = min;
-                                bitmap = wz5.H(lowerCase, null, f2, f2, false);
-                            }
-                        }
-                    }
-                    if (bitmap == null) {
-                        a();
-                        return;
-                    }
-                    int width = bitmap.getWidth();
-                    int height = bitmap.getHeight();
-                    if (width != 0 && height != 0) {
-                        float f3 = width;
-                        float f4 = min;
-                        float f5 = height;
-                        float min2 = Math.min(f3 / f4, f5 / f4);
-                        if (min2 > 1.0f && (createScaledBitmap = Bitmap.createScaledBitmap(bitmap, (int) (f3 / min2), (int) (f5 / min2), true)) != bitmap) {
-                            bitmap.recycle();
-                            bitmap = createScaledBitmap;
-                        }
-                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                        Bitmap.CompressFormat compressFormat = Bitmap.CompressFormat.JPEG;
-                        if (uz5Var.e) {
-                            i = 83;
-                        } else {
-                            i = 60;
-                        }
-                        bitmap.compress(compressFormat, i, fileOutputStream);
-                        try {
-                            fileOutputStream.close();
-                        } catch (Exception e) {
-                            tk4.g(e, true);
-                        }
-                        cn.g3(new p75(this, str, new ArrayList(uz5Var.c), new BitmapDrawable(bitmap), new ArrayList(uz5Var.d), (byte) 10));
-                        return;
-                    }
-                    a();
-                    return;
-                }
-                a();
-            } catch (Throwable th) {
-                th = th;
-                tk4.g(th, true);
-                a();
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            tk4.g(th, true);
-            a();
-        }
+    public vz5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
     }
 }

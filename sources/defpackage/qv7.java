@@ -1,36 +1,27 @@
 package defpackage;
+public final class qv7 implements Runnable {
+    public final byte a;
+    public final wv7 b;
 
-import j$.util.Objects;
-public final class qv7 {
-    public final nmc a;
-    public final wmc b;
-    public final vmc c;
-    public final mrc d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public ix4 h;
+    public qv7(wv7 wv7Var, byte b) {
+        this.a = b;
+        this.b = wv7Var;
+    }
 
-    public qv7(nmc nmcVar, wmc wmcVar, vmc vmcVar) {
-        boolean z;
-        mrc mrcVar;
-        this.a = nmcVar;
-        this.b = wmcVar;
-        this.c = vmcVar;
-        int i = nmcVar.b;
-        ix4 ix4Var = nmcVar.g;
-        if (i == 2) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wv7 wv7Var = this.b;
+        switch (b) {
+            case 0:
+                wv7Var.dismiss();
+                return;
+            case 1:
+                wv7Var.X0(true, false);
+                return;
+            default:
+                wv7Var.X0(true, false);
+                return;
         }
-        this.e = z;
-        this.f = Objects.equals(ix4Var.t, "application/x-itut-t35");
-        if ("audio/true-hd".equals(ix4Var.t)) {
-            mrcVar = new mrc();
-        } else {
-            mrcVar = null;
-        }
-        this.d = mrcVar;
     }
 }

@@ -1,31 +1,22 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
 import org.telegram.ui.PhotoViewer;
-public final class dr8 implements dyc {
-    public final byte a;
+public final class dr8 extends d6 {
+    public final z6c a;
     public final PhotoViewer b;
 
-    public dr8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
+    public dr8(PhotoViewer photoViewer, z6c z6cVar) {
         this.b = photoViewer;
+        this.a = z6cVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.c1((ClickableSpan) obj, (TextView) obj2);
-                return;
-            default:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer.z(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
-                return;
-        }
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dr8.a():boolean");
+    }
+
+    @Override
+    public final void b(int r37) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dr8.b(int):void");
     }
 }

@@ -1,21 +1,16 @@
 package defpackage;
-public final class uxc implements Runnable {
-    public final byte a;
-    public final vxc b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
 
-    public uxc(vxc vxcVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = vxcVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
+import org.telegram.messenger.ImageReceiver;
+public final class uxc extends ImageReceiver {
+    public final vxc Q1;
+
+    public uxc(vxc vxcVar) {
+        super(null);
+        this.Q1 = vxcVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uxc.run():void");
+    public final void invalidate() {
+        this.Q1.invalidate();
     }
 }

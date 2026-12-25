@@ -1,49 +1,45 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-public final class nlc extends BroadcastReceiver {
-    public olc a;
-    public final olc b;
+import java.util.Collections;
+import java.util.List;
+public final class nlc {
+    public static final String c;
+    public static final String d;
+    public final hlc a;
+    public final x06 b;
 
-    public nlc(olc olcVar, olc olcVar2) {
-        this.b = olcVar;
-        this.a = olcVar2;
+    static {
+        String str = swc.a;
+        c = "0";
+        d = "1";
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
+    public nlc(hlc hlcVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= hlcVar.a)) {
+            throw new IndexOutOfBoundsException();
         }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
+        this.a = hlcVar;
+        this.b = x06.q(list);
     }
 
-    @Override
-    public final synchronized void onReceive(Context context, Intent intent) {
-        boolean z;
-        olc olcVar = this.a;
-        if (olcVar == null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (!olcVar.d()) {
-            return;
+        if (obj != null && nlc.class == obj.getClass()) {
+            nlc nlcVar = (nlc) obj;
+            if (this.a.equals(nlcVar.a) && this.b.equals(nlcVar.b)) {
+                return true;
+            }
         }
-        if (!Log.isLoggable("FirebaseMessaging", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3))) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-        }
-        olc olcVar2 = this.a;
-        olcVar2.d.e.schedule(olcVar2, 0L, TimeUnit.SECONDS);
-        context.unregisterReceiver(this);
-        this.a = null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public nlc(hlc hlcVar, int i) {
+        this(hlcVar, x06.u(Integer.valueOf(i)));
     }
 }

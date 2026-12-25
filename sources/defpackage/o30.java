@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
-public final class o30 implements dyc {
+public final class o30 implements vwc {
     public final byte a;
     public final a50 b;
 

@@ -1,44 +1,21 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class ugf {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+import java.io.Serializable;
+public enum ugf {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(x9f.class, x9f.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length >= 0) {
-                if (length <= Integer.MAX_VALUE) {
-                    return;
-                }
-                throw thf.a();
-            }
-            throw thf.b();
-        } catch (thf e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static bgf b(Object obj, Object obj2) {
-        bgf bgfVar = (bgf) ((e6f) obj);
-        xff xffVar = (xff) bgfVar.d(5);
-        xffVar.a(bgfVar);
-        e6f e6fVar = (e6f) obj2;
-        if (xffVar.a.getClass().isInstance(e6fVar)) {
-            xffVar.a((bgf) e6fVar);
-            return xffVar.e();
-        }
-        wo6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    ugf(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

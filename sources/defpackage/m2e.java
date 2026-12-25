@@ -1,18 +1,10 @@
 package defpackage;
+public abstract class m2e {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final a36 c = new a36("NO_OWNER", (byte) 2);
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class m2e extends c4 {
-    public static final Parcelable.Creator<m2e> CREATOR = new d2e((byte) 4);
-    public String a;
-    public Bundle b;
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.b(parcel, 3, this.b);
-        umf.s(parcel, r);
+    public static synchronized java.lang.ClassLoader a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m2e.a():java.lang.ClassLoader");
     }
 }

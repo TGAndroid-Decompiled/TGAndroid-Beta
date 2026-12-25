@@ -1,11 +1,4 @@
 package defpackage;
-
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class s28 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+public interface s28 {
+    void a();
 }

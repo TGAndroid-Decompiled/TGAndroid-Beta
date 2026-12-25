@@ -8,7 +8,7 @@ import org.telegram.tgnet.Vector;
 public class TLMethod_contacts_getStatuses extends TLMethod<Vector<TLRPC.TL_contactStatus>> {
     @Override
     public Vector<TLRPC.TL_contactStatus> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 1));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 1));
     }
 
     @Override

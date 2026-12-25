@@ -38,7 +38,7 @@ public class VoIPDebugToSend {
     }
 
     public void lambda$done$1(File file, TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug) {
-        ok4.I(this.currentAccount).i0(new vh9(this, tLMethod_phone_saveCallDebug, (byte) 29), file.getAbsolutePath());
+        mk4.I(this.currentAccount).i0(new ut9(this, tLMethod_phone_saveCallDebug, (byte) 28), file.getAbsolutePath());
     }
 
     public void lambda$done$2(Data data, File file, TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug) {
@@ -55,20 +55,20 @@ public class VoIPDebugToSend {
                 } else {
                     gZIPOutputStream.close();
                     bufferedInputStream.close();
-                    cn.g3(new d0d(this, file, tLMethod_phone_saveCallDebug, (byte) 7));
+                    cn.g3(new l1d(this, file, tLMethod_phone_saveCallDebug, (byte) 4));
                     return;
                 }
             }
         } catch (FileNotFoundException e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         } catch (IOException e2) {
-            tk4.g(e2, true);
+            rk4.g(e2, true);
         }
     }
 
     public void lambda$done$3(final Data data, final TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (g41.a) {
-            tk4.b("Sent debug logs, response = " + tLObject);
+        if (e41.a) {
+            rk4.b("Sent debug logs, response = " + tLObject);
         }
         if ((tLObject instanceof TLRPC.TL_boolFalse) && !TextUtils.isEmpty(data.logPath)) {
             final File file = new File(y50.k(new StringBuilder(), data.logPath, ".gzip"));
@@ -104,7 +104,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(d8d.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(t6d.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }

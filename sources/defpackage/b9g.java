@@ -1,3 +1,4 @@
 package defpackage;
-public interface b9g {
+public abstract class b9g extends oqd implements xwd {
+    public static final int b = 0;
 }

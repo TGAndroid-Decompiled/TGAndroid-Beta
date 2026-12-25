@@ -1,67 +1,67 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-public final class b87 implements Animation.AnimationListener {
-    public final byte a;
-    public final l87 b;
+import android.os.Bundle;
+public final class b87 {
+    public final Bundle a;
+    public y87 b;
 
-    public b87(l87 l87Var, byte b) {
-        this.a = b;
-        this.b = l87Var;
+    public b87(y87 y87Var, boolean z) {
+        if (y87Var != null) {
+            Bundle bundle = new Bundle();
+            this.a = bundle;
+            this.b = y87Var;
+            bundle.putBundle("selector", y87Var.a);
+            bundle.putBoolean("activeScan", z);
+            return;
+        }
+        to6.k("selector must not be null");
+        throw null;
     }
 
-    @Override
-    public final void onAnimationEnd(Animation animation) {
-        switch (this.a) {
-            case 0:
-                this.b.j(true);
-                return;
-            default:
-                return;
+    public final void a() {
+        if (this.b == null) {
+            y87 b = y87.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = y87.c;
+            }
         }
     }
 
-    @Override
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
     }
 
-    @Override
-    public final void onAnimationStart(Animation animation) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                l87 l87Var = this.b;
-                OverlayListView overlayListView = l87Var.Y;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    cb8 cb8Var = (cb8) obj;
-                    if (!cb8Var.j) {
-                        cb8Var.i = overlayListView.getDrawingTime();
-                        cb8Var.j = true;
-                    }
-                }
-                l87Var.Y.postDelayed(l87Var.I0, l87Var.B0);
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof b87) {
+            b87 b87Var = (b87) obj;
+            a();
+            y87 y87Var = this.b;
+            b87Var.a();
+            if (y87Var.equals(b87Var.b) && b() == b87Var.b()) {
+                return true;
+            }
         }
+        return false;
     }
 
-    private final void a(Animation animation) {
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ b();
     }
 
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        y87 y87Var = this.b;
+        y87Var.a();
+        sb.append(!y87Var.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

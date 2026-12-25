@@ -1,43 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getEmojiGroups;
-import org.telegram.tlgen.TLMethod_messages_getEmojiProfilePhotoGroups;
-import org.telegram.tlgen.TLMethod_messages_getEmojiStatusGroups;
-import org.telegram.tlgen.TLMethod_messages_getEmojiStickerGroups;
-public final class gmb extends fa1 {
-    @Override
-    public final void e(int i, Object obj, dyc dycVar) {
-        et7.a0(i).a.b(new s89(i, (Integer) obj, (e) dycVar, (byte) 19));
+import android.content.Context;
+import android.view.View;
+public final class gmb extends xrc {
+    public static final int b = 0;
+
+    static {
+        xrc.h(new xrc());
     }
 
     @Override
-    public final void f(int i, Object obj, long j, ea1 ea1Var) {
-        TLMethod_messages_getEmojiGroups tLMethod_messages_getEmojiGroups;
-        Integer num = (Integer) obj;
-        if (num.intValue() == 1) {
-            TLMethod_messages_getEmojiStatusGroups tLMethod_messages_getEmojiStatusGroups = new TLMethod_messages_getEmojiStatusGroups();
-            tLMethod_messages_getEmojiStatusGroups.hash = (int) j;
-            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiStatusGroups;
-        } else if (num.intValue() == 2) {
-            TLMethod_messages_getEmojiProfilePhotoGroups tLMethod_messages_getEmojiProfilePhotoGroups = new TLMethod_messages_getEmojiProfilePhotoGroups();
-            tLMethod_messages_getEmojiProfilePhotoGroups.hash = (int) j;
-            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiProfilePhotoGroups;
-        } else if (num.intValue() == 3) {
-            TLMethod_messages_getEmojiStickerGroups tLMethod_messages_getEmojiStickerGroups = new TLMethod_messages_getEmojiStickerGroups();
-            tLMethod_messages_getEmojiStickerGroups.hash = (int) j;
-            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiStickerGroups;
+    public final void a(un9 un9Var, View view, yrc yrcVar) {
+        boolean z;
+        hmb hmbVar = (hmb) view;
+        boolean z2 = false;
+        if (yrcVar != null && yrcVar.e) {
+            z = true;
         } else {
-            TLMethod_messages_getEmojiGroups tLMethod_messages_getEmojiGroups2 = new TLMethod_messages_getEmojiGroups();
-            tLMethod_messages_getEmojiGroups2.hash = (int) j;
-            tLMethod_messages_getEmojiGroups = tLMethod_messages_getEmojiGroups2;
+            z = false;
         }
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getEmojiGroups, new lp7(ea1Var, (byte) 2));
+        hmbVar.b(z, true);
+        if ((un9Var instanceof ptc) && ((ptc) un9Var).n3) {
+            z2 = true;
+        }
+        hmbVar.c(z2);
     }
 
     @Override
-    public final void g(int i, Object obj, Object obj2) {
-        et7.a0(i).a.b(new s89(i, (TLRPC.TL_messages_emojiGroups) obj2, (Integer) obj, (byte) 20));
+    public final void b(android.view.View r4, defpackage.yrc r5, boolean r6, defpackage.jtc r7, defpackage.ptc r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gmb.b(android.view.View, yrc, boolean, jtc, ptc):void");
+    }
+
+    @Override
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        hmb hmbVar = new hmb(context, 1);
+        if (un9Var instanceof ptc) {
+            hmbVar.setOnReorderButtonTouchListener(new h8((ptc) un9Var, hmbVar, (byte) 7));
+        }
+        return hmbVar;
     }
 }

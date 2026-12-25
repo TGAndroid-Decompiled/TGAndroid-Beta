@@ -1,22 +1,50 @@
 package defpackage;
-public enum ay5 {
-    c(-15431455, "BLUE"),
-    EF4(-15497247, "BLUE_ALT"),
-    d(-13276952, "BLUE_DEEP"),
-    e(-15431455, "BLUE_LIGHT"),
-    f(-1996271, "ORANGE"),
-    h(-1940716, "ORANGE_DEEP"),
-    n(-14175180, "GREEN"),
-    r(-2148011, "RED"),
-    s(-14836538, "CYAN"),
-    w(-6335009, "PURPLE"),
-    x(-9534569, "GRAY");
-    
-    public final int a;
-    public final int b;
 
-    ay5(int i, String str) {
-        this.a = r2;
-        this.b = i;
+import java.util.Arrays;
+public final class ay5 implements at7 {
+    public final byte[] a;
+    public final String b;
+    public final String c;
+
+    public ay5(byte[] bArr, String str, String str2) {
+        this.a = bArr;
+        this.b = str;
+        this.c = str2;
+    }
+
+    @Override
+    public final gx4 a() {
+        return null;
+    }
+
+    @Override
+    public final void b(j67 j67Var) {
+        String str = this.b;
+        if (str != null) {
+            j67Var.a = str;
+        }
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ay5.class == obj.getClass()) {
+            return Arrays.equals(this.a, ((ay5) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return bxb.j(bxb.m("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
     }
 }

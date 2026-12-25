@@ -1,146 +1,63 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.widget.ImageView;
 public final class u32 extends FrameLayout {
-    public final byte a;
-    public final a52 b;
+    private final Path a;
+    public final z63 b;
+    public int c;
+    public final y42 d;
 
-    public u32(a52 a52Var, Context context, byte b) {
+    public u32(y42 y42Var, Context context) {
         super(context);
-        this.a = b;
-        this.b = a52Var;
+        this.d = y42Var;
+        this.a = new Path();
+        this.b = new z63((byte) 13);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                canvas.save();
-                canvas.clipRect(0.0f, this.b.c3, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+        y42 y42Var = this.d;
+        ho0 ho0Var = y42Var.N1;
+        if (ho0Var != null) {
+            ho0Var.setBounds(0, (int) y42Var.c3, getMeasuredWidth(), getMeasuredHeight());
+            ho0Var.draw(canvas);
         }
+        float M = cn.M(20.0f);
+        int M2 = cn.M(7.0f);
+        int M3 = cn.M(7.0f);
+        RectF rectF = cn.P;
+        float f = M2;
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, 255, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), cn.M(6.0f) + M2);
+        z63 z63Var = this.b;
+        z63Var.l(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - M3) - cn.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
+        z63Var.l(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                a52 a52Var = this.b;
-                if (a52Var.O1.getAlpha() > 0.0f) {
-                    int top = a52Var.P1.getTop() + a52Var.r3.a;
-                    float f = a52Var.d3;
-                    if (f != 0.0f) {
-                        float f2 = top;
-                        if (f != f2 + f) {
-                            ValueAnimator valueAnimator = a52Var.e3;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                            }
-                            float f3 = a52Var.d3 - (f2 + a52Var.c3);
-                            a52Var.c3 = f3;
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
-                            a52Var.e3 = ofFloat;
-                            ofFloat.addUpdateListener(new cv1(this, (byte) 4));
-                            a52Var.e3.setInterpolator(m93.f);
-                            a52Var.e3.setDuration(200L);
-                            a52Var.e3.start();
-                            a52Var.d3 = 0.0f;
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 2:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                a52 a52Var = this.b;
-                o42 o42Var = a52Var.K1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = a52Var.s1;
-                if (o42Var == chatAttachAlertPhotoLayout) {
-                    accessibilityNodeInfo.setText(xo6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
-                } else {
-                    g72 g72Var = a52Var.y1;
-                    if (o42Var == g72Var) {
-                        accessibilityNodeInfo.setText(xo6.G(g72Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
-                    } else {
-                        k52 k52Var = a52Var.u1;
-                        if (o42Var == k52Var) {
-                            accessibilityNodeInfo.setText(xo6.G(k52Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
-                        }
-                    }
-                }
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                a52 a52Var = this.b;
-                if (a52Var.L0 && a52Var.M0 != 0) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), cn.M(36.0f) + (cn.M(80.0f) * Integer.bitCount(a52Var.M0))), 1073741824), i2);
-                    return;
-                }
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 1:
-                super.setAlpha(f);
-                invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 0:
-                super.setTranslationY(f);
-                this.b.K1.t();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        ImageView imageView = this.d.F0;
+        int top = i5 - imageView.getTop();
+        super.onLayout(z, i, i2, i3, i4);
+        this.c = getHeight();
+        if (imageView.getVisibility() == 0 && getHeight() - imageView.getTop() != top) {
+            imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
+            imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(k93.h).start();
         }
     }
 }

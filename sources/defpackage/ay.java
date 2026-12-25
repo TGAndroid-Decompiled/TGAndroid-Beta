@@ -11,7 +11,7 @@ import java.util.Stack;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class ay implements w6c, nw7, c3c {
+public final class ay implements p5c, zv7, w1c {
     public SpannableStringBuilder H;
     public int I = -1;
     public int J = -1;
@@ -21,13 +21,13 @@ public final class ay implements w6c, nw7, c3c {
     public Stack N;
     public AtomicReference O;
     public View P;
-    public final iv5 a;
+    public final ev5 a;
     public View b;
     public boolean c;
     public StaticLayout d;
-    public lj6 e;
-    public lj6 f;
-    public lj6 h;
+    public jj6 e;
+    public jj6 f;
+    public jj6 h;
     public TL_iv.PageBlock n;
     public TL_iv.RichText r;
     public int s;
@@ -35,8 +35,8 @@ public final class ay implements w6c, nw7, c3c {
     public int x;
     public CharSequence y;
 
-    public ay(iv5 iv5Var) {
-        this.a = iv5Var;
+    public ay(ev5 ev5Var) {
+        this.a = ev5Var;
     }
 
     @Override
@@ -61,20 +61,20 @@ public final class ay implements w6c, nw7, c3c {
         TL_iv.RichText richText;
         this.c = true;
         this.b = view;
-        iv5 iv5Var = this.a;
+        ev5 ev5Var = this.a;
         float f = 0.0f;
-        if (!iv5Var.I.isEmpty()) {
-            oy oyVar = (oy) iv5Var.I.get(iv5Var.K);
+        if (!ev5Var.I.isEmpty()) {
+            oy oyVar = (oy) ev5Var.I.get(ev5Var.K);
             if (oyVar.c == this.n && ((obj = oyVar.b) == (richText = this.r) || ((obj instanceof String) && richText == null))) {
                 if (-1 != oyVar.a) {
-                    lj6 lj6Var = new lj6(true);
-                    this.h = lj6Var;
-                    lj6Var.n = false;
-                    lj6Var.d(this.d, oyVar.a, 0.0f);
+                    jj6 jj6Var = new jj6(true);
+                    this.h = jj6Var;
+                    jj6Var.n = false;
+                    jj6Var.d(this.d, oyVar.a, 0.0f);
                     this.h.o = 0;
                     StaticLayout staticLayout = this.d;
                     int i = oyVar.a;
-                    staticLayout.getSelectionPath(i, iv5Var.J.length() + i, this.h);
+                    staticLayout.getSelectionPath(i, ev5Var.J.length() + i, this.h);
                     this.h.n = true;
                 }
             } else {
@@ -83,22 +83,22 @@ public final class ay implements w6c, nw7, c3c {
         } else {
             this.h = null;
         }
-        lj6 lj6Var2 = this.h;
-        if (lj6Var2 != null) {
-            canvas.drawPath(lj6Var2, o.D1);
+        jj6 jj6Var2 = this.h;
+        if (jj6Var2 != null) {
+            canvas.drawPath(jj6Var2, o.D1);
         }
-        lj6 lj6Var3 = this.e;
-        if (lj6Var3 != null) {
-            canvas.drawPath(lj6Var3, o.C1);
+        jj6 jj6Var3 = this.e;
+        if (jj6Var3 != null) {
+            canvas.drawPath(jj6Var3, o.C1);
         }
-        lj6 lj6Var4 = this.f;
-        if (lj6Var4 != null) {
-            canvas.drawPath(lj6Var4, o.E1);
+        jj6 jj6Var4 = this.f;
+        if (jj6Var4 != null) {
+            canvas.drawPath(jj6Var4, o.E1);
         }
-        if (iv5Var.c.h(canvas, this)) {
+        if (ev5Var.c.h(canvas, this)) {
             view.invalidate();
         }
-        if (iv5Var.d == this && iv5Var.b == null && iv5Var.h) {
+        if (ev5Var.d == this && ev5Var.b == null && ev5Var.h) {
             int lineCount = this.d.getLineCount();
             StaticLayout staticLayout2 = this.d;
             if (lineCount == 1) {
@@ -111,7 +111,7 @@ public final class ay implements w6c, nw7, c3c {
         }
         ArrayList arrayList = this.M;
         if (arrayList != null && !arrayList.isEmpty()) {
-            y8b.g(view, false, this.d.getPaint().getColor(), 0, this.O, 0, this.d, this.M, canvas, false);
+            z7b.g(view, false, this.d.getPaint().getColor(), 0, this.O, 0, this.d, this.M, canvas, false);
         } else {
             this.d.draw(canvas);
         }

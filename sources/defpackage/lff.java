@@ -1,24 +1,44 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lff extends c4 {
-    public static final Parcelable.Creator<lff> CREATOR = new faf((byte) 17);
-    public Bundle a;
-    public pg4[] b;
-    public int c;
-    public xx2 d;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class lff {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.b(parcel, 1, this.a);
-        umf.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        umf.k(parcel, 4, this.d, i);
-        umf.s(parcel, r);
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw kgf.a();
+            }
+            throw kgf.b();
+        } catch (kgf e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static sef b(Object obj, Object obj2) {
+        sef sefVar = (sef) ((v4f) obj);
+        oef oefVar = (oef) sefVar.d(5);
+        oefVar.a(sefVar);
+        v4f v4fVar = (v4f) obj2;
+        if (oefVar.a.getClass().isInstance(v4fVar)) {
+            oefVar.a((sef) v4fVar);
+            return oefVar.e();
+        }
+        to6.k("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

@@ -1,212 +1,77 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.WindowManager;
-public final class pu4 extends r45 {
-    public float a;
-    public float b;
-    public final int c;
-    public final su4 d;
+import android.view.ViewGroup;
+public final class pu4 extends ViewGroup {
+    public final qu4 a;
 
-    public pu4(su4 su4Var, int i) {
-        this.d = su4Var;
-        this.c = i;
+    public pu4(qu4 qu4Var, Activity activity) {
+        super(activity);
+        this.a = qu4Var;
     }
 
-    @Override
-    public final boolean a() {
-        su4 su4Var = this.d;
-        if (!su4Var.d && !su4Var.O && !su4Var.L && su4Var.c()) {
-            return true;
+    public final int a() {
+        if (this.a.d) {
+            return cn.M(3.0f);
         }
-        return false;
+        return 0;
     }
 
     @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        boolean z;
+    public final void dispatchDraw(Canvas canvas) {
         int i;
-        su4 su4Var = this.d;
-        t0d t0dVar = su4Var.J;
-        iv8 iv8Var = su4Var.b;
-        if (su4Var.b() && su4Var.c()) {
-            if (motionEvent.getX() >= su4Var.B * 0.5f) {
-                z = true;
-            } else {
-                z = false;
+        qu4 qu4Var = this.a;
+        if (qu4Var.e && d7c.e3 != null) {
+            o5a s0 = qu4Var.b.s0();
+            if (s0 != null) {
+                int a = a();
+                d7c.e3.setAlpha(255);
+                float f = a;
+                d7c.e3.a(canvas, s0.d(f, f, qu4Var.B - (a << 1), cn.M(2.0f)));
             }
-            long duration = iv8Var.getDuration();
-            long k = iv8Var.k();
-            if (z) {
-                i = 10000;
-            } else {
-                i = -10000;
-            }
-            long j = i + k;
-            if (j > duration) {
-                j = duration;
-            } else if (j < 0) {
-                if (j >= -9000) {
-                    j = 0;
-                }
-                return true;
-            }
-            if (k != j) {
-                t0dVar.c(true);
-                t0dVar.b(!z);
-                long j2 = t0dVar.o + 10000;
-                t0dVar.o = j2;
-                t0dVar.p = xo6.G((int) (j2 / 1000), "Seconds", new Object[0]);
-                iv8Var.c(j);
-                t0dVar.e(0L);
-                su4Var.M = ((float) j) / ((float) duration);
-                dd ddVar = su4Var.r;
-                if (ddVar != null) {
-                    ddVar.invalidate();
-                }
-                lu4 lu4Var = su4Var.p;
-                if (lu4Var != null) {
-                    lu4Var.invalidate();
-                }
-                if (!su4Var.y) {
-                    su4Var.y = true;
-                    su4Var.q(true);
-                    if (!su4Var.A) {
-                        su4Var.A = true;
-                        cn.h3(su4Var.W, 2500L);
-                    }
-                }
-                return true;
+        } else if (qu4Var.d && d7c.e3 != null) {
+            int a2 = a();
+            d7c.e3.setAlpha(255);
+            d7c.e3.setBounds(a2 - cn.M(2.0f), a2 - cn.M(1.0f), cn.M(2.0f) + (qu4Var.B - a2), cn.M(2.0f) + (qu4Var.C - a2));
+            d7c.e3.draw(canvas);
+            Paint paint = d7c.Q1;
+            if (paint != null) {
+                paint.setColor(d7c.v0(null, d7c.la, false));
+                canvas.drawCircle(qu4Var.B / 2.0f, qu4Var.C / 2.0f, ((i - (a2 << 1)) / 2.0f) - cn.M(0.5f), d7c.Q1);
             }
         }
-        return false;
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        su4 su4Var = this.d;
-        if (su4Var.y) {
-            for (int i = 1; i < su4Var.l.getChildCount(); i++) {
-                View childAt = su4Var.l.getChildAt(i);
-                if (childAt.dispatchTouchEvent(motionEvent)) {
-                    su4Var.x = childAt;
-                    return true;
-                }
-            }
+    public final void draw(Canvas canvas) {
+        qu4 qu4Var = this.a;
+        if (qu4Var.d) {
+            super.draw(canvas);
+            return;
         }
-        this.a = su4Var.F;
-        this.b = su4Var.G;
-        return true;
+        canvas.save();
+        canvas.scale(qu4Var.B / qu4Var.l.getWidth(), qu4Var.C / qu4Var.l.getHeight());
+        super.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        float f4;
-        boolean z;
-        boolean z2;
-        su4 su4Var = this.d;
-        if (su4Var.d && su4Var.v && su4Var.h() > 0.0f && Math.abs(f) > cn.M(800.0f)) {
-            if (f < 0.0f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((su4Var.B / 2.0f) + su4Var.F < cn.q.x / 2.0f) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z == z2) {
-                su4Var.o();
-                return true;
-            }
-        }
-        if (!su4Var.v || su4Var.w) {
-            return false;
-        }
-        g9b g9bVar = su4Var.H;
-        g9bVar.a = f;
-        g9bVar.b = su4Var.F;
-        g9bVar.c = true;
-        g9bVar.m.i = su4.p((f / 7.0f) + f3, su4Var.B);
-        su4Var.H.h();
-        g9b g9bVar2 = su4Var.I;
-        g9bVar2.a = f2;
-        g9bVar2.b = su4Var.G;
-        g9bVar2.c = true;
-        g9bVar2.m.i = su4.e((f2 / 10.0f) + f4, su4Var.C);
-        su4Var.I.h();
-        return true;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int a = a();
+        qu4 qu4Var = this.a;
+        qu4Var.l.layout(a, a, qu4Var.B - a, qu4Var.C - a);
     }
 
     @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        su4 su4Var = this.d;
-        WindowManager.LayoutParams layoutParams = su4Var.g;
-        if (!su4Var.v && su4Var.z == null && !su4Var.w) {
-            float abs = Math.abs(f);
-            float f3 = this.c;
-            if (abs >= f3 || Math.abs(f2) >= f3) {
-                su4Var.v = true;
-                su4Var.H.d();
-                su4Var.I.d();
-                su4Var.S = false;
-                su4Var.b.W();
-                cn.r(su4Var.U);
-            }
-        }
-        if (su4Var.v && motionEvent != null) {
-            float rawX = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            float rawY = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            su4Var.G = rawY;
-            g9b g9bVar = su4Var.H;
-            if (g9bVar.f) {
-                g9bVar.m.i = rawX;
-            } else {
-                su4Var.F = rawX;
-                layoutParams.x = (int) rawX;
-            }
-            layoutParams.y = (int) rawY;
-            su4Var.v();
-            if (su4Var.d) {
-                su4Var.k.setAlpha(1.0f - (qhf.a(su4Var.h() / (su4Var.B / 2.0f), 0.0f, 1.0f) * 0.5f));
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        su4 su4Var = this.d;
-        mu4 mu4Var = su4Var.W;
-        if (su4Var.d) {
-            su4Var.r();
-            return true;
-        }
-        if (su4Var.z == null) {
-            if (su4Var.A) {
-                cn.r(mu4Var);
-                su4Var.A = false;
-            }
-            boolean z = !su4Var.y;
-            su4Var.y = z;
-            su4Var.q(z);
-            if (su4Var.y) {
-                cn.h3(mu4Var, 2500L);
-                su4Var.A = true;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        if (!a()) {
-            onSingleTapConfirmed(motionEvent);
-            return true;
-        }
-        return super.onSingleTapUp(motionEvent);
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int a = a();
+        qu4 qu4Var = this.a;
+        int i3 = a << 1;
+        qu4Var.l.measure(View.MeasureSpec.makeMeasureSpec(qu4Var.B - i3, 1073741824), View.MeasureSpec.makeMeasureSpec(qu4Var.C - i3, 1073741824));
     }
 }

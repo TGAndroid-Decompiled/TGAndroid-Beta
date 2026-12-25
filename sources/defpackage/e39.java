@@ -1,42 +1,36 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class e39 extends to9 {
-    public final t19 c;
+import java.util.Arrays;
+public final class e39 extends ey5 {
+    public final String b;
+    public final byte[] c;
 
-    public e39(t19 t19Var) {
-        this.c = t19Var;
+    public e39(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
     }
 
-    @Override
-    public final boolean D(vp9 vp9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return Integer.MAX_VALUE;
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        t19 t19Var = this.c;
-        ArrayList arrayList = t19Var.i3;
-        if (arrayList.isEmpty()) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && e39.class == obj.getClass()) {
+                e39 e39Var = (e39) obj;
+                if (this.b.equals(e39Var.b) && Arrays.equals(this.c, e39Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        g39 g39Var = (g39) vp9Var.a;
-        g39Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        g39Var.s = true;
-        g39Var.a(!t19Var.n3, false, false);
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + yw2.k(527, 31, this.b);
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        g39 g39Var = new g39(this.c, viewGroup.getContext());
-        g39Var.setLayoutParams(new hp9(-1, -2));
-        return new vp9(g39Var);
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

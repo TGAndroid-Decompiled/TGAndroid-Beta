@@ -1,29 +1,73 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
-public final class xs8 extends g3d {
-    public final PhotoViewer l0;
+public final class xs8 extends ImageView {
+    public static final int r = 0;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public a1d e;
+    public final k93 f;
+    public ValueAnimator h;
+    public final PhotoViewer n;
 
-    public xs8(PhotoViewer photoViewer, Context context, cr8 cr8Var) {
-        super(context, cr8Var);
-        this.l0 = photoViewer;
+    public xs8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.n = photoViewer;
+        this.a = 0;
+        this.b = false;
+        this.c = false;
+        this.d = false;
+        this.f = k93.i;
+        setAlpha(0.0f);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.i9;
-        this.l0.S2();
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.i9;
-            this.l0.S2();
+    public final void a() {
+        PhotoViewer photoViewer = this.n;
+        a1d a1dVar = photoViewer.J2;
+        if (a1dVar != null && a1dVar.U() != -9223372036854775807L) {
+            long max = Math.max(0L, photoViewer.J2.U() - photoViewer.J2.S());
+            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
+            if (max2 <= 0.0f) {
+                ValueAnimator valueAnimator = this.h;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.h = null;
+                }
+                setAlpha(0.0f);
+                return;
+            }
+            boolean c0 = photoViewer.J2.c0();
+            ValueAnimator valueAnimator2 = this.h;
+            if (c0) {
+                if (valueAnimator2 == null) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new qg6(this, (byte) 21));
+                    this.h.setDuration(max);
+                    this.h.setInterpolator(this.f);
+                    this.h.start();
+                    setAlpha(max2);
+                    return;
+                }
+                return;
+            }
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.h = null;
+            }
+            setAlpha(max2);
+            return;
         }
+        ValueAnimator valueAnimator3 = this.h;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+            this.h = null;
+        }
+        setAlpha(0.0f);
     }
 }

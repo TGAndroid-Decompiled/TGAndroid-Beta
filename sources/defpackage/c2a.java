@@ -1,110 +1,114 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
 import org.telegram.tgnet.tl.TL_iv;
-public final class c2a extends b2a {
-    public final TL_iv.pageBlockPhoto w0;
-    public final TLRPC.Photo x0;
-    public final TLRPC.PhotoSize y0;
-    public final TLRPC.TL_photoStrippedSize z0;
+public final class c2a implements ow9 {
+    public final l2a a;
+    public final i2a b;
 
-    public c2a(t2a t2aVar, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
-        super(t2aVar, rect, i, z);
-        int i2;
-        int i3;
-        this.w0 = pageblockphoto;
-        TLRPC.Photo u = t2aVar.u(pageblockphoto.photo_id);
-        this.x0 = u;
-        TLRPC.PhotoSize photoSize = null;
-        if (u != null) {
-            photoSize = ok4.y(u.sizes, cn.b1(false), false, null, false);
-            this.y0 = photoSize;
-            this.z0 = ok4.T(u.sizes);
-        } else {
-            this.y0 = null;
-            this.z0 = null;
-        }
-        if (photoSize != null) {
-            i2 = photoSize.w;
-            i3 = photoSize.h;
-        } else {
-            i2 = 100;
-            i3 = 100;
-        }
-        int i4 = this.c;
-        int max = (int) ((i4 / Math.max(1, i2)) * i3);
-        Point point = cn.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
-            max = max2;
-        }
-        this.h0 = i4;
-        this.i0 = max;
-        n0();
+    public c2a(i2a i2aVar, l2a l2aVar) {
+        this.b = i2aVar;
+        this.a = l2aVar;
     }
 
     @Override
-    public final void k0(boolean z) {
-        TLRPC.PhotoSize photoSize;
-        xz5 xz5Var;
-        TLRPC.Photo photo = this.x0;
-        if (photo != null && (photoSize = this.y0) != null) {
-            TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.z0;
-            if (tL_photoStrippedSize != null) {
-                xz5Var = xz5.i(tL_photoStrippedSize, photo);
-            } else {
-                xz5Var = null;
-            }
-            xz5 xz5Var2 = xz5Var;
-            xz5 i = xz5.i(photoSize, photo);
-            ImageReceiver imageReceiver = this.d0;
-            imageReceiver.R = i;
-            t2a t2aVar = this.a;
-            if (z) {
-                imageReceiver.X(null, null, xz5.i(photoSize, photo), null, xz5Var2, "b1", null, photoSize.size, null, t2aVar.b, 1);
-            } else {
-                imageReceiver.X(null, null, null, null, xz5Var2, "b1", null, photoSize.size, null, t2aVar.b, 1);
-            }
+    public final boolean L(pw9 pw9Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean N1(boolean z) {
+        return this.b.u(this.a, z);
+    }
+
+    @Override
+    public final void X0(CharSequence charSequence) {
+        hy9 hy9Var = this.b.I;
+        if (hy9Var != null && charSequence != null && charSequence.length() > 0) {
+            hy9Var.a.D4(charSequence.toString());
         }
     }
 
     @Override
-    public final boolean m0() {
-        TLRPC.PhotoSize photoSize = this.y0;
-        if (photoSize != null) {
-            t2a t2aVar = this.a;
-            ok4.I(t2aVar.a);
-            File M = ok4.M(photoSize, null, true, true);
-            ok4.I(t2aVar.a);
-            File M2 = ok4.M(photoSize, null, false, true);
-            if (!M.exists() && (M2 == null || !M2.exists())) {
-                return false;
-            }
+    public final void a(pw9 pw9Var) {
+        hy9 hy9Var = this.b.I;
+        if (hy9Var != null) {
+            az9 az9Var = hy9Var.a;
+            az9Var.r4(pw9Var);
+            az9Var.s3.B(pw9Var, true);
         }
-        return true;
     }
 
     @Override
-    public final TL_iv.PageBlock o0() {
-        return this.w0;
-    }
-
-    @Override
-    public final String p0() {
-        return ok4.t(null, this.y0);
-    }
-
-    @Override
-    public final boolean s0() {
-        TL_iv.pageBlockPhoto pageblockphoto = this.w0;
-        if (pageblockphoto != null && pageblockphoto.spoiler) {
-            return true;
+    public final boolean g() {
+        i2a i2aVar = this.b;
+        hy9 hy9Var = i2aVar.I;
+        if (hy9Var != null && i2aVar.a != null) {
+            return hy9Var.a.e5();
         }
         return false;
+    }
+
+    @Override
+    public final void t(int i, int i2) {
+        ox9 ox9Var;
+        i2a i2aVar = this.b;
+        hy9 hy9Var = i2aVar.I;
+        if (hy9Var != null && i2aVar.a != null && (ox9Var = hy9Var.a.U3) != null) {
+            ox9Var.f(i, i2);
+        }
+    }
+
+    @Override
+    public final boolean u0(pw9 pw9Var) {
+        return false;
+    }
+
+    @Override
+    public final void u1(Editable editable) {
+        TL_iv.pageTableCell pagetablecell = this.a.b;
+        if (pagetablecell != null) {
+            f2c.d(pagetablecell, editable);
+        }
+        i2a i2aVar = this.b;
+        i2aVar.w.requestLayout();
+        hy9 hy9Var = i2aVar.I;
+        if (hy9Var != null && i2aVar.a != null) {
+            hy9Var.a();
+        }
+    }
+
+    @Override
+    public final void x(final pw9 pw9Var, final int i, final int i2) {
+        hy9 hy9Var;
+        final f5c textSelectionHelper;
+        final int l;
+        i2a i2aVar = this.b;
+        if (!i2aVar.K && i != i2 && (hy9Var = i2aVar.I) != null && (textSelectionHelper = hy9Var.a.getTextSelectionHelper()) != null) {
+            if ((!textSelectionHelper.w() || textSelectionHelper.W != i2aVar) && (l = i2aVar.l(this.a.b)) >= 0) {
+                i2aVar.post(new Runnable() {
+                    @Override
+                    public final void run() {
+                        i2a i2aVar2 = c2a.this.b;
+                        pw9 pw9Var2 = pw9Var;
+                        int length = pw9Var2.length();
+                        int i3 = i2;
+                        if (length >= i3 && pw9Var2.getSelectionStart() != pw9Var2.getSelectionEnd() && textSelectionHelper.i0(i2aVar2, l, i, i3)) {
+                            i2aVar2.K = true;
+                            pw9Var2.setSelection(i3);
+                            i2aVar2.K = false;
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    @Override
+    public final void v0() {
+    }
+
+    @Override
+    public final void E1(pw9 pw9Var) {
     }
 }

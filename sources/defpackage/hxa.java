@@ -1,171 +1,130 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.os.Bundle;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-public final class hxa extends to9 {
-    public final Context c;
-    public boolean d;
-    public boolean e;
-    public ArrayList f;
-    public final jxa h;
+import java.util.Collections;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
+public final class hxa implements sy4, os7, yp3 {
+    public final a1b a;
 
-    public hxa(jxa jxaVar, Context context) {
-        this.h = jxaVar;
-        this.c = context;
+    public hxa(a1b a1bVar) {
+        this.a = a1bVar;
     }
 
     @Override
-    public final boolean D(vp9 vp9Var) {
-        if (vp9Var.f != 1) {
-            return true;
-        }
+    public final boolean J() {
         return false;
     }
 
-    public final TLRPC.TL_forumTopic E(int i) {
-        int i2 = i - 1;
-        if (this.d) {
-            i2 = i - 2;
+    @Override
+    public final void a(String str) {
+        this.a.C0(str);
+    }
+
+    public final void b(boolean z) {
+        a1b a1bVar = this.a;
+        if (!z) {
+            a1bVar.requestLayout();
         }
-        ArrayList arrayList = this.f;
-        if (arrayList != null && i2 >= 0 && i2 < arrayList.size()) {
-            return (TLRPC.TL_forumTopic) this.f.get(i2);
-        }
-        return null;
+        a1bVar.setVisibleHeight(a1bVar.D1);
     }
 
     @Override
-    public final int b() {
-        int i;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            i = arrayList.size() + 1;
-        } else {
-            i = 0;
-        }
-        return i + (this.d ? 1 : 0);
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(vp9 vp9Var, int i) {
-        boolean z;
-        long j;
-        int M;
-        if (vp9Var.f == 0) {
-            uxa uxaVar = (uxa) vp9Var.a;
-            if (i == 1 && this.d) {
-                uxaVar.setAsNewBotForumTopic(this.e);
-            } else if (this.f != null) {
-                TLRPC.TL_forumTopic E = E(i);
-                jxa jxaVar = this.h;
-                TLRPC.Dialog dialog = jxaVar.w2;
-                if (E != null && jxaVar.O1.h(E.id) >= 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                kxa kxaVar = uxaVar.b;
-                int i2 = uxaVar.f;
-                yg0 yg0Var = uxaVar.a;
-                TextView textView = uxaVar.c;
-                if (dialog != null) {
-                    TLRPC.Chat N0 = pq7.v1(i2).N0(Long.valueOf(-dialog.id));
-                    String str = "";
-                    if (dialog.id > 0) {
-                        textView.setText(E.title);
-                        j = 0;
-                    } else if (N0 != null) {
-                        if (N0.monoforum) {
-                            j = 0;
-                            textView.setText(pq7.v1(i2).D1(km3.n(E.from_id), false));
-                        } else {
-                            j = 0;
-                            textView.setText(E.title);
-                        }
-                    } else {
-                        j = 0;
-                        textView.setText("");
-                    }
-                    if (hh2.p0(N0)) {
-                        yg0Var.setAnimatedEmojiDrawable(null);
-                        yg0Var.setImageDrawable(null);
-                        long n = km3.n(E.from_id);
-                        if (km3.D(n)) {
-                            TLRPC.User a2 = pq7.v1(i2).a2(Long.valueOf(n));
-                            n9c.X(textView, l8c.d5, uxaVar.h);
-                            kxaVar.q(a2);
-                            if (a2 != null) {
-                                textView.setText(j03.m(0, a2.first_name, a2.last_name));
-                            } else {
-                                textView.setText("");
-                            }
-                            yg0Var.g(a2, kxaVar);
-                            yg0Var.setRoundRadius(cn.M(28.0f));
-                        } else {
-                            TLRPC.Chat N02 = pq7.v1(i2).N0(Long.valueOf(n));
-                            if (N02 != null) {
-                                textView.setText(N02.title);
-                            } else {
-                                textView.setText("");
-                            }
-                            kxaVar.p(N02);
-                            yg0Var.g(N0, kxaVar);
-                        }
-                    } else if (E.icon_emoji_id != j) {
-                        yg0Var.setImageDrawable(null);
-                        yg0Var.setAnimatedEmojiDrawable(new rn(13, hwc.w0, E.icon_emoji_id));
-                    } else {
-                        yg0Var.setAnimatedEmojiDrawable(null);
-                        mx4 mx4Var = new mx4(E.icon_color);
-                        xf6 xf6Var = new xf6(1, null);
-                        String upperCase = E.title.trim().toUpperCase();
-                        if (upperCase.length() >= 1) {
-                            str = upperCase.substring(0, 1);
-                        }
-                        xf6Var.a(str);
-                        xf6Var.i = 1.8f;
-                        sr2 sr2Var = new sr2(mx4Var, xf6Var, 0, 0);
-                        sr2Var.x = true;
-                        yg0Var.setImageDrawable(sr2Var);
-                    }
-                    if (N0 != null && N0.forum && !z) {
-                        M = cn.M(16.0f);
-                    } else {
-                        M = cn.M(28.0f);
-                    }
-                    yg0Var.setRoundRadius(M);
-                    uxaVar.d = dialog.id;
-                    uxaVar.e = E.id;
+    public final boolean t(eq3 eq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, gjc gjcVar) {
+        UndoView undoView;
+        a1b a1bVar = this.a;
+        SparseArray[] sparseArrayArr = a1bVar.S0;
+        e eVar = a1bVar.k1;
+        ArrayList arrayList2 = new ArrayList();
+        boolean z3 = true;
+        int i3 = 1;
+        while (true) {
+            int i4 = 0;
+            if (i3 < 0) {
+                break;
+            }
+            ArrayList arrayList3 = new ArrayList();
+            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
+                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
+            }
+            Collections.sort(arrayList3);
+            int size = arrayList3.size();
+            while (i4 < size) {
+                Object obj = arrayList3.get(i4);
+                i4++;
+                Integer num = (Integer) obj;
+                if (num.intValue() > 0) {
+                    arrayList2.add((qh7) sparseArrayArr[i3].get(num.intValue()));
                 }
             }
+            sparseArrayArr[i3].clear();
+            i3--;
         }
+        a1bVar.T0 = 0;
+        a1bVar.r1(false);
+        l0b l0bVar = a1bVar.K;
+        if (l0bVar != null) {
+            l0bVar.x.clear();
+        }
+        UndoView undoView2 = null;
+        if (arrayList.size() <= 1 && ((ps7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
+            long j = ((ps7) arrayList.get(0)).a;
+            Bundle m = yw2.m("scrollToTopOnResume", true);
+            if (im3.B(j)) {
+                m.putInt("enc_id", (int) (j & 4294967295L));
+            } else {
+                if (im3.D(j)) {
+                    m.putLong("user_id", j);
+                } else {
+                    m.putLong("chat_id", -j);
+                }
+                if (!eVar.getMessagesController().C(m, eq3Var, null, null)) {
+                    return true;
+                }
+            }
+            eVar.getNotificationCenter().k(v28.s, new Object[0]);
+            wx1 wx1Var = new wx1(m);
+            nx4.a(wx1Var, (ps7) arrayList.get(0));
+            eq3Var.presentFragment(wx1Var, true);
+            wx1Var.oc(arrayList2);
+            return true;
+        }
+        a1bVar.O1(true);
+        int i6 = 0;
+        while (i6 < arrayList.size()) {
+            long j2 = ((ps7) arrayList.get(i6)).a;
+            if (charSequence != null) {
+                eVar.getSendMessagesHelper().q0(cpa.b(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
+            }
+            eVar.getSendMessagesHelper().p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
+            i6++;
+            z3 = z3;
+            undoView2 = undoView2;
+        }
+        boolean z4 = z3;
+        UndoView undoView3 = undoView2;
+        eq3Var.finishFragment();
+        if (eVar instanceof ProfileActivity) {
+            undoView = ((ProfileActivity) eVar).P;
+        } else {
+            undoView = undoView3;
+        }
+        if (undoView != null) {
+            if (arrayList.size() == z4) {
+                undoView.m(((ps7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
+                return z4;
+            }
+            undoView.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
+            return z4;
+        }
+        return z4;
     }
 
     @Override
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i != 0 && i != 2) {
-            view = new View(context);
-            view.setLayoutParams(new hp9(-1, a.getCurrentActionBarHeight()));
-        } else {
-            uxa uxaVar = new uxa(context, this.h.K0);
-            uxaVar.setLayoutParams(new hp9(-1, cn.M(100.0f)));
-            view = uxaVar;
-        }
-        return new vp9(view);
+    public final boolean v(eq3 eq3Var) {
+        return false;
     }
 }

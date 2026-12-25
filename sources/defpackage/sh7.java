@@ -1,85 +1,69 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class sh7 {
-    public static final char[] a;
+import android.util.LongSparseArray;
+import android.util.SparseBooleanArray;
+import java.util.ArrayList;
+public final class sh7 {
+    public final Boolean a;
+    public final byte b;
+    public final long c;
+    public final ArrayList e;
+    public final SparseBooleanArray g;
+    public final boolean i;
+    public final boolean j;
+    public final uh7 k;
+    public final LongSparseArray d = new LongSparseArray();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public sh7(defpackage.uh7 r21, java.lang.Boolean r22, int r23, java.util.ArrayList r24, long r25, android.util.SparseBooleanArray r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh7.<init>(uh7, java.lang.Boolean, int, java.util.ArrayList, long, android.util.SparseBooleanArray):void");
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
+    public final sh7 a(ArrayList arrayList) {
+        ArrayList arrayList2 = this.e;
+        if (arrayList2 != null && arrayList2.size() <= 1 && arrayList != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList2.size(); i++) {
+                qh7 qh7Var = (qh7) arrayList2.get(i);
+                if (qh7Var != null) {
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= arrayList.size()) {
+                            break;
+                        }
+                        qh7 qh7Var2 = (qh7) arrayList.get(i2);
+                        if (qh7Var2 != null && qh7Var.i1() == qh7Var2.i1() && qh7.E0(qh7Var.k) == qh7.E0(qh7Var2.k)) {
+                            arrayList2.set(i, qh7Var2);
+                            z = true;
+                            break;
+                        }
+                        i2++;
                     }
-                    sb2.append(Character.toLowerCase(charAt));
                 }
-                str = sb2.toString();
             }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                q81 q81Var = q81.c;
-                sb.append(ipf.a(new q81(((String) obj).getBytes(l46.a))));
-                sb.append('\"');
-            } else if (obj instanceof q81) {
-                sb.append(": \"");
-                sb.append(ipf.a((q81) obj));
-                sb.append('\"');
-            } else if (obj instanceof h45) {
-                sb.append(" {");
-                c((h45) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
+            if (z) {
+                return new sh7(this.k, this.a, this.b, arrayList2, this.c, null);
             }
+            return null;
         }
+        return null;
     }
 
-    public static void c(defpackage.h45 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh7.c(h45, java.lang.StringBuilder, int):void");
+    public final void b(ArrayList arrayList) {
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i < arrayList2.size()) {
+                qh7 qh7Var = (qh7) arrayList2.get(i);
+                if (this.g.get(qh7Var.i1(), false)) {
+                    arrayList.add(qh7Var);
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

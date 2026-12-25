@@ -1,70 +1,65 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class mt2 extends FrameLayout {
-    public final io a;
-    public float b;
-    private final Path c;
-    public final qt2 d;
+import org.telegram.ui.ActionBar.a;
+public abstract class mt2 extends FrameLayout {
+    public a a;
+    public final n22 b;
+    public final FrameLayout c;
+    public ptc d;
+    public boolean e;
+    public final ot2 f;
 
-    public mt2(qt2 qt2Var, Context context) {
+    public mt2(ot2 ot2Var, Context context) {
         super(context);
-        this.d = qt2Var;
-        this.a = new io(250L, this, m93.h);
-        this.c = new Path();
+        this.f = ot2Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, eff.e(-1, -1, 119));
+        n22 n22Var = new n22(getContext());
+        this.b = n22Var;
+        n22Var.setupColorKey(d7c.U6);
+        n22Var.setFadeZoneBottom(cn.M(72.0f) + cn.n);
+        n22Var.setFadeHeightBottom(cn.M(24.0f));
+        n22Var.setFadeZoneTop(cn.M(64.0f) + cn.m);
+        n22Var.a.b(-cn.M(20.0f), false);
+        frameLayout.addView(n22Var, eff.g());
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        qt2 qt2Var = this.d;
-        View[] viewPages = qt2Var.m1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                ot2 ot2Var = (ot2) view;
-                this.b = (ot2Var.b() * Utilities.i(1.0f - Math.abs(ot2Var.getTranslationX() / ot2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (ot2Var.getVisibility() == 0) {
-                    ot2Var.c();
+    public final void a() {
+        this.d.l(new zs2(this, (byte) 2));
+        lt2 lt2Var = new lt2(this);
+        lt2Var.n(350L);
+        lt2Var.o(k93.h);
+        lt2Var.C = false;
+        lt2Var.m = false;
+        this.d.setItemAnimator(lt2Var);
+    }
+
+    public float b() {
+        float f = cn.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            vo9 W = this.d.W(childAt);
+            if (W != null) {
+                yrc G = this.d.j3.G(W.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
                 }
             }
         }
-        if (this.b <= cn.m) {
-            f = 1.0f;
-        }
-        float f2 = this.a.f(false, f);
-        float max = (Math.max(cn.m, this.b) - (cn.m * f2)) - (cn.M(10.0f) * Math.max(qt2Var.k1.e, qt2Var.l1.e));
-        this.b = max;
-        RectF rectF = cn.P;
-        rectF.set(qt2Var.v0, max, getWidth() - qt2Var.v0, cn.M(8.0f) + getHeight());
-        float Y1 = cn.Y1(f2, cn.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, Y1, Y1, qt2Var.I1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        return f;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.d.dismiss();
-            return true;
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(cn.m, b));
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

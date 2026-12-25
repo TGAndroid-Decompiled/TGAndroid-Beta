@@ -1,19 +1,4 @@
 package defpackage;
-public final class r3e extends i6e {
-    public static final r3e a = new Object();
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+public abstract class r3e {
+    public static final fqa[] a = new fqa[0];
 }

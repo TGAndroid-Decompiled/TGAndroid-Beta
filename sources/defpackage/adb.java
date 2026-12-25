@@ -1,20 +1,41 @@
 package defpackage;
-public final class adb implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public adb(v34 v34Var, int i) {
-        this.a = (byte) 13;
-        this.b = v34Var;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class adb extends Drawable {
+    public final float a;
+    public final Paint b;
+
+    public adb(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.adb.run():void");
+    public final void draw(Canvas canvas) {
+        RectF rectF = cn.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        cn.Q(canvas, rectF, f);
     }
 
-    public adb(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

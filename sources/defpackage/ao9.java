@@ -1,50 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class ao9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final View b;
-    final Path c;
-    public final RectF d;
-    public final uo9 e;
-
-    public ao9(uo9 uo9Var, View view, Path path, RectF rectF) {
-        this.e = uo9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+import android.database.Observable;
+public final class ao9 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int u0 = l8c.u0(l8c.X5, this.e.r2);
-        Paint paint = this.a;
-        paint.setColor(or2.p(u0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bo9) ((Observable) this).mObservers.get(size)).a();
+        }
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bo9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bo9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bo9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((bo9) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

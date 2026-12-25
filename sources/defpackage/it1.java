@@ -1,30 +1,122 @@
 package defpackage;
-public final class it1 extends o8 {
-    public final yx1 p;
 
-    public it1(yx1 yx1Var, gt1 gt1Var) {
-        super(gt1Var, -2, -2);
-        this.p = yx1Var;
+import org.telegram.ui.ActionBar.e;
+public final class it1 extends ao0 {
+    public final byte s;
+    public final wx1 w;
+
+    public it1(wx1 wx1Var, z6c z6cVar, int i, byte b) {
+        super(i, z6cVar);
+        this.s = b;
+        this.w = wx1Var;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        yx1 yx1Var = this.p;
-        if (yx1Var.o9 == this) {
-            yx1Var.o9 = null;
-            yx1Var.t9 = null;
-            yx1Var.s9 = null;
-            yx1Var.G0.R = true;
-            if (yx1Var.p9) {
-                yx1Var.E6(false, true, 0.0f);
-            } else {
-                yx1Var.p9 = true;
-            }
-            lu1 lu1Var = yx1Var.e0;
-            if (lu1Var != null && lu1Var.getEditField() != null) {
-                yx1Var.e0.getEditField().setAllowDrawCursor(true);
-            }
+    public final int A1() {
+        switch (this.s) {
+            case 2:
+                return e().A1();
+            default:
+                return super.A1();
+        }
+    }
+
+    @Override
+    public final int E0() {
+        switch (this.s) {
+            case 1:
+                return 0;
+            case 2:
+                return e().E0();
+            default:
+                return super.E0();
+        }
+    }
+
+    public final ao0 e() {
+        ux1 ux1Var;
+        boolean z = xwa.B0;
+        wx1 wx1Var = this.w;
+        if (z && (ux1Var = wx1Var.Ma) != null && ux1Var.a()) {
+            return wx1Var.x;
+        }
+        return wx1Var.y;
+    }
+
+    @Override
+    public final int i() {
+        int i;
+        int i2;
+        byte b = this.s;
+        wx1 wx1Var = this.w;
+        switch (b) {
+            case 0:
+                i = ((e) wx1Var).currentAccount;
+                if (!che.d(i, wx1Var.Ma)) {
+                    return d7c.E(mr2.p(wx1Var.getThemedColor(d7c.De), 255), wx1Var.Ma);
+                }
+                ux1 ux1Var = wx1Var.Ma;
+                if (ux1Var != null && !ux1Var.a()) {
+                    a();
+                    return mr2.p(this.d, 216);
+                }
+                a();
+                return d7c.E(this.d, wx1Var.Ma);
+            case 1:
+                return wx1Var.x.i();
+            case 2:
+                return e().i();
+            default:
+                i2 = ((e) wx1Var).currentAccount;
+                if (!che.d(i2, wx1Var.Ma)) {
+                    return mr2.p(wx1Var.getThemedColor(d7c.X5), 255);
+                }
+                ux1 ux1Var2 = wx1Var.Ma;
+                if (ux1Var2 != null && !ux1Var2.a()) {
+                    a();
+                    return mr2.p(this.d, 216);
+                }
+                a();
+                return this.d;
+        }
+    }
+
+    @Override
+    public final int j0() {
+        ux1 ux1Var;
+        switch (this.s) {
+            case 0:
+                int j0 = super.j0();
+                if (j0 != 0 && (ux1Var = this.w.Ma) != null && ux1Var.a()) {
+                    return 385875967;
+                }
+                return j0;
+            case 1:
+                return 0;
+            case 2:
+                return e().j0();
+            default:
+                return super.j0();
+        }
+    }
+
+    @Override
+    public final int l1() {
+        switch (this.s) {
+            case 2:
+                return e().l1();
+            default:
+                return super.l1();
+        }
+    }
+
+    @Override
+    public final int x0() {
+        switch (this.s) {
+            case 2:
+                return e().x0();
+            default:
+                return super.x0();
         }
     }
 }

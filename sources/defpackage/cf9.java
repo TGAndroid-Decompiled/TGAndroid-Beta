@@ -1,27 +1,54 @@
 package defpackage;
 
-import android.content.ClipboardManager;
-import org.telegram.ui.ActionBar.e;
-public final class cf9 implements ClipboardManager.OnPrimaryClipChangedListener {
-    public final byte a;
-    public final e b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class cf9 extends FrameLayout {
+    public final byte a = 1;
+    public float b;
+    public final ImageView c;
+    public final KeyEvent.Callback d;
 
-    public cf9(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public cf9(Context context) {
+        super(context);
+        this.b = 12.0f;
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, eff.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTypeface(cn.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        addView(textView, eff.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
+    }
+
+    public final void a(int i, CharSequence charSequence, boolean z) {
+        ImageView imageView = this.c;
+        if (z) {
+            cn.P3(imageView, i);
+        } else {
+            imageView.setImageResource(i);
+        }
+        ((TextView) this.d).setText(charSequence);
+        requestLayout();
     }
 
     @Override
-    public final void onPrimaryClipChanged() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ((gf9) eVar).j0();
-                return;
-            default:
-                ((cid) eVar).r0(true);
-                return;
-        }
+    public final void onMeasure(int r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cf9.onMeasure(int, int):void");
+    }
+
+    public cf9(df9 df9Var, Context context, b71 b71Var) {
+        super(context);
+        this.d = df9Var;
+        this.c = b71Var;
     }
 }

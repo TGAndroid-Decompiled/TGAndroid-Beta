@@ -1,30 +1,22 @@
 package defpackage;
+public interface u67 extends zpa {
+    long b(long j);
 
-import android.os.Bundle;
-public final class u67 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+    long d(le4[] le4VarArr, boolean[] zArr, caa[] caaVarArr, boolean[] zArr2, long j);
 
-    static {
-        String str = ayc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-    }
+    void e();
 
-    public static u67 a(Bundle bundle) {
-        Bundle p = ayc.p(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (p == null) {
-            p = Bundle.EMPTY;
-        }
-        ?? obj = new Object();
-        new Bundle(p);
-        return obj;
-    }
+    long i(long j, jga jgaVar);
+
+    void k();
+
+    long m(long j);
+
+    void n(long j);
+
+    long p();
+
+    void q(t67 t67Var, long j);
+
+    ilc s();
 }

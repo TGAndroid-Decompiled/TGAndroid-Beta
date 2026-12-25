@@ -1,7 +1,8 @@
 package defpackage;
 
+import android.content.DialogInterface;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class wm4 implements we {
+public final class wm4 implements DialogInterface.OnShowListener {
     public final byte a;
     public final EditTextBoldCursor b;
 
@@ -11,27 +12,24 @@ public final class wm4 implements we {
     }
 
     @Override
-    public final void y(ef efVar, int i) {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                cn.x1(editTextBoldCursor);
+                cn.g3(new k(editTextBoldCursor, (byte) 1));
                 return;
             case 1:
-                cn.x1(editTextBoldCursor);
+                editTextBoldCursor.requestFocus();
+                cn.I3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
                 return;
             case 2:
-                cn.x1(editTextBoldCursor);
-                return;
-            case 3:
-                cn.x1(editTextBoldCursor);
-                return;
-            case 4:
-                cn.x1(editTextBoldCursor);
+                editTextBoldCursor.requestFocus();
+                cn.I3(editTextBoldCursor);
                 return;
             default:
-                cn.x1(editTextBoldCursor);
+                cn.g3(new k(editTextBoldCursor, (byte) 7));
                 return;
         }
     }

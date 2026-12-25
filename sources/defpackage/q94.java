@@ -1,22 +1,42 @@
 package defpackage;
-public final class q94 extends lw6 {
-    public final byte g;
+
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public abstract class q94 implements Application.ActivityLifecycleCallbacks {
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
 
     @Override
-    public final void a(lee leeVar) {
-        switch (this.g) {
-            case 0:
-                leeVar.e(this);
-                return;
-            case 1:
-                leeVar.r(this);
-                return;
-            case 2:
-                leeVar.t(this);
-                return;
-            default:
-                leeVar.u(this);
-                return;
-        }
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

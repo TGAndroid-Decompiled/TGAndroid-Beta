@@ -1,25 +1,17 @@
 package defpackage;
 
-import org.telegram.ui.ProfileActivity;
-public final class d89 extends wt8 {
-    public final ProfileActivity a;
+import android.content.Context;
+import android.view.View;
+public final class d89 extends View {
+    public final int a;
 
-    public d89(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public d89(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
     @Override
-    public final void F() {
-        this.a.i0.getImageReceiver().u0(true, true);
-    }
-
-    @Override
-    public final defpackage.du8 M(defpackage.fi7 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d89.M(fi7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):du8");
-    }
-
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.u0.p(str, str2, z);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 }

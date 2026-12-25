@@ -1,98 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-public abstract class bzd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final xh8 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile nyd e = null;
+import android.util.Log;
+public final class bzd extends sxd {
+    public final byte i;
 
-    public bzd(xh8 xh8Var, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) xh8Var.b) != null) {
-            this.a = xh8Var;
-            String valueOf = String.valueOf((String) xh8Var.c);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) xh8Var.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
-            return;
-        }
-        wo6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
-        throw null;
+    public bzd(xg8 xg8Var, String str, Object obj, byte b) {
+        super(xg8Var, str, obj);
+        this.i = b;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
+    @Override
+    public final Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (t8g.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
                 }
-                if (g != context) {
-                    h = null;
+                if (t8g.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
                 }
-                g = context;
-            }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
         }
     }
-
-    public static Object c(b1e b1eVar) {
-        try {
-            return b1eVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return b1eVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
-    }
-
-    public static boolean e() {
-        String str;
-        if (h == null) {
-            Context context = g;
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
-            }
-            if (gkf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-        }
-        return h.booleanValue();
-    }
-
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bzd.a():java.lang.Object");
-    }
-
-    public abstract Object d(String str);
 }

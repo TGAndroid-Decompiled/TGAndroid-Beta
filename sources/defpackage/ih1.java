@@ -1,177 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class ih1 extends Drawable {
+import android.opengl.EGLDisplay;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
+public final class ih1 implements nzc {
     public final byte a;
-    public float b;
-    public final Drawable c;
-    public final Object d;
+    public final Object b;
+    public final Object c;
 
-    public ih1(Context context, int i) {
-        this.a = (byte) 2;
-        this.b = 0.75f;
-        this.c = y50.e(context, 2131231180);
-        z4c z4cVar = new z4c(String.valueOf(i), 8.0f, cn.r1("fonts/num.otf"));
-        this.d = z4cVar;
-        z4cVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public ih1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float min;
-        byte b = this.a;
-        Drawable drawable = this.c;
-        Object obj = this.d;
-        switch (b) {
+    public final void run() {
+        boolean z = false;
+        switch (this.a) {
             case 0:
-                jh1 jh1Var = (jh1) obj;
-                int i = jh1Var.e;
-                Matrix matrix = jh1Var.i;
-                jh1Var.f = getBounds().width();
-                RectF rectF = cn.P;
-                rectF.set(getBounds());
-                jh1Var.a(this.b, canvas, rectF, null);
-                q0c q0cVar = (q0c) drawable;
-                if (q0cVar != null) {
-                    q0cVar.c = jh1Var.a;
-                    int i2 = jh1Var.f;
-                    float f = (((i << 1) + i2) * jh1Var.g) - i;
-                    int i3 = (int) (i2 * 0.5f);
-                    int width = getBounds().width();
-                    int height = getBounds().height();
-                    float f2 = width / q0cVar.d;
-                    float f3 = height / q0cVar.e;
-                    if (q0cVar.r) {
-                        min = Math.max(f2, f3);
-                    } else {
-                        min = Math.min(f2, f3);
-                    }
-                    matrix.reset();
-                    matrix.setScale(1.0f / min, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - q0cVar.getBounds().left) - (i / min), 0.0f);
-                    jh1Var.b.setLocalMatrix(matrix);
-                    int i4 = i3 / 2;
-                    q0cVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    q0cVar.draw(canvas);
+                ((r95) ((ma7) this.b).b).d((s95) this.c);
+                return;
+            case 1:
+                ((yj3) this.b).b((xj3) this.c, true);
+                return;
+            case 2:
+                qf4 qf4Var = (qf4) this.b;
+                if (((oi3) this.c) == qf4Var.e) {
+                    qf4Var.y++;
+                    qf4Var.v();
+                    return;
                 }
-                jh1Var.o.invalidate();
                 return;
-            case 1:
-                float f4 = this.b;
-                canvas.drawRoundRect(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, f4, f4, (Paint) obj);
-                yx3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), cn.M(36.0f), cn.M(36.0f), 17);
-                drawable.draw(canvas);
+            case 3:
+                qq4 qq4Var = (qq4) this.b;
+                yyb yybVar = (yyb) this.c;
+                if (qq4Var.o == null && !Objects.equals(qq4Var.z, yybVar)) {
+                    yyb yybVar2 = qq4Var.z;
+                    if (yybVar2 != null && (yybVar == null || !yybVar2.a.equals(yybVar.a))) {
+                        Executor executor = qq4Var.i;
+                        EGLDisplay eGLDisplay = qq4Var.d;
+                        if (qq4Var.B != null) {
+                            try {
+                                try {
+                                    try {
+                                        oi3 oi3Var = qq4Var.s;
+                                        if (oi3Var != null) {
+                                            oi3Var.release();
+                                            qq4Var.s = null;
+                                        }
+                                        i1e.m(eGLDisplay, qq4Var.e, qq4Var.f, 1, 1);
+                                        i1e.l(eGLDisplay, qq4Var.B);
+                                    } catch (u95 e) {
+                                        executor.execute(new jn4(qq4Var, e, (byte) 10));
+                                    }
+                                } catch (jzc e2) {
+                                    executor.execute(new jn4(qq4Var, e2, (byte) 11));
+                                }
+                            } finally {
+                                qq4Var.B = null;
+                            }
+                        }
+                    }
+                    yyb yybVar3 = qq4Var.z;
+                    if (yybVar3 == null || yybVar == null || yybVar3.b != yybVar.b || yybVar3.c != yybVar.c || yybVar3.d != yybVar.d) {
+                        z = true;
+                    }
+                    qq4Var.y = z;
+                    qq4Var.z = yybVar;
+                    return;
+                }
                 return;
-            default:
-                Rect bounds = getBounds();
-                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                ((z4c) obj).c(bounds.centerX() - (((z4c) obj).c / 2.0f), cn.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
-                canvas.restore();
+            case 4:
+                rlc rlcVar = (rlc) this.b;
+                gbc gbcVar = (gbc) this.c;
+                ((r95) rlcVar.d).c((l95) rlcVar.c, gbcVar.a, gbcVar.b);
                 return;
-        }
-    }
-
-    @Override
-    public final int getAlpha() {
-        switch (this.a) {
-            case 2:
-                return this.c.getAlpha();
-            default:
-                return super.getAlpha();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicHeight() * this.b);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicWidth() * this.b);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return -3;
-            default:
-                return -2;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                jh1 jh1Var = (jh1) this.d;
-                jh1Var.a.setAlpha(i);
-                jh1Var.c.setAlpha(i);
-                return;
-            case 1:
+            case 5:
+                ow7 ow7Var = ((s3c) this.b).e;
+                ow7Var.getClass();
+                int i = ((s95) this.c).a;
+                i1e.j();
+                rw7 rw7Var = ow7Var.a;
+                SparseArray sparseArray = rw7Var.j;
+                String str = swc.a;
+                if (sparseArray.indexOfKey(i) >= 0) {
+                    z = true;
+                }
+                tjf.q(z);
+                pw7 pw7Var = (pw7) sparseArray.get(i);
+                pw7Var.a.a(pw7Var.b);
+                sparseArray.remove(i);
+                rw7Var.b();
                 return;
             default:
-                this.c.setAlpha(i);
+                ozc ozcVar = (ozc) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                synchronized (ozcVar.e) {
+                    ozcVar.g = false;
+                }
+                countDownLatch.countDown();
                 return;
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            default:
-                this.c.setColorFilter(colorFilter);
-                return;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    public ih1(jh1 jh1Var, q0c q0cVar) {
-        this.a = (byte) 0;
-        this.d = jh1Var;
-        this.c = q0cVar;
-    }
-
-    public ih1(Context context, float f) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.c = context.getResources().getDrawable(2131232163);
-        paint.setColor(l8c.q1(0.1552f, -16777216));
-        this.b = f;
     }
 }

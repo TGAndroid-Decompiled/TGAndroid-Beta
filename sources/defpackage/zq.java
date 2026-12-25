@@ -29,18 +29,18 @@ public abstract class zq {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (menuItem instanceof d0c) {
-            d0c d0cVar = (d0c) menuItem;
-            f5b f5bVar = (f5b) this.b;
-            if (f5bVar == null) {
-                f5bVar = new f5b(0);
-                this.b = f5bVar;
+        if (menuItem instanceof wyb) {
+            wyb wybVar = (wyb) menuItem;
+            f4b f4bVar = (f4b) this.b;
+            if (f4bVar == null) {
+                f4bVar = new f4b(0);
+                this.b = f4bVar;
             }
-            MenuItem menuItem2 = (MenuItem) f5bVar.get(d0cVar);
+            MenuItem menuItem2 = (MenuItem) f4bVar.get(wybVar);
             if (menuItem2 == null) {
-                yf7 yf7Var = new yf7((Context) this.a, d0cVar);
-                ((f5b) this.b).put(d0cVar, yf7Var);
-                return yf7Var;
+                jf7 jf7Var = new jf7((Context) this.a, wybVar);
+                ((f4b) this.b).put(wybVar, jf7Var);
+                return jf7Var;
             }
             return menuItem2;
         }

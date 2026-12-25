@@ -1,17 +1,26 @@
 package defpackage;
-public final class b1f implements y68 {
-    public static final b1f a = new Object();
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class b1f extends c4 {
+    public static final Parcelable.Creator<b1f> CREATOR = new xpe((byte) 15);
+    public final String a;
+    public final String b;
+    public final long c;
+
+    public b1f(long j, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            z68 z68Var = (z68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.l(parcel, 3, this.b);
+        nlf.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        nlf.s(parcel, r);
     }
 }

@@ -7,7 +7,7 @@ public interface vi0 {
 
     void b(boolean z);
 
-    View d();
+    View mo25d();
 
     void dismiss();
 
@@ -19,7 +19,7 @@ public interface vi0 {
 
     boolean h();
 
-    d61 j();
+    b61 j();
 
     void m(Runnable runnable);
 

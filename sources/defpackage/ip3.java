@@ -1,73 +1,51 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class ip3 extends UndoView {
-    public final gq3 n0;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
+public final class ip3 implements cl, lz4 {
+    public final eq3 a;
 
-    public ip3(gq3 gq3Var, Activity activity) {
-        super(activity);
-        this.n0 = gq3Var;
+    public ip3(eq3 eq3Var) {
+        this.a = eq3Var;
     }
 
     @Override
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            fq3[] fq3VarArr = this.n0.i0;
-            if (i < fq3VarArr.length) {
-                if (fq3VarArr[i].y.k()) {
-                    return false;
-                }
-                i++;
-            } else {
-                return true;
+    public final void B(int i, int i2, boolean z) {
+        eq3 eq3Var = this.a;
+        ArrayList arrayList = eq3Var.N2;
+        eq3Var.P2 = i;
+        eq3Var.Q2 = i2;
+        eq3Var.R2 = false;
+        if (eq3Var.H2 != null && !arrayList.isEmpty()) {
+            ArrayList arrayList2 = new ArrayList();
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                arrayList2.add(ps7.a(((Long) eq3Var.N2.get(i3)).longValue(), 0L));
             }
+            eq3Var.H2.t(eq3Var, arrayList2, eq3Var.G1.getFieldText(), false, z, i, i2, null);
         }
     }
 
-    @Override
-    public final void g(int i, long j) {
-        if (i != 1 && i != 27) {
+    public final void a(lq4 lq4Var) {
+        eq3 eq3Var = this.a;
+        if (!eq3Var.v3) {
             return;
         }
-        gq3 gq3Var = this.n0;
-        gq3Var.c5(true, true);
-        if (gq3Var.W1 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < gq3Var.W1.size()) {
-                    if (((TLRPC.Dialog) gq3Var.W1.get(i2)).id == j) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    i2 = -1;
-                    break;
-                }
+        lp3 lp3Var = eq3Var.G0;
+        if (lp3Var != null) {
+            lp3Var.G0.remove(lq4Var);
+            lp3 lp3Var2 = eq3Var.G0;
+            String obj = eq3Var.n0.getSearchField().getText().toString();
+            View currentView = lp3Var2.getCurrentView();
+            boolean z = true;
+            boolean z2 = !lp3Var2.k0;
+            if (!TextUtils.isEmpty(lp3Var2.Q0)) {
+                z = z2;
             }
-            if (i2 >= 0) {
-                gq3Var.i0[0].d.f();
-                cn.g3(new us7(this, i2, (TLRPC.Dialog) gq3Var.W1.remove(i2), (byte) 18));
-            } else {
-                gq3Var.c5(false, true);
-            }
+            lp3Var2.Q0 = obj;
+            lp3Var2.P(currentView, lp3Var2.getCurrentPosition(), obj, z);
         }
-        gq3Var.P2();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        gq3 gq3Var = this.n0;
-        UndoView[] undoViewArr = gq3Var.C0;
-        if (this == undoViewArr[0]) {
-            UndoView undoView = undoViewArr[1];
-            if (undoView == null || undoView.getVisibility() != 0) {
-                gq3Var.z1 = Math.max(0.0f, (cn.M(8.0f) + getMeasuredHeight()) - f);
-                gq3Var.C5();
-            }
-        }
+        eq3Var.B5(true, null, null, false, true);
+        eq3Var.c0.a.l(eq3Var.b0.r);
     }
 }

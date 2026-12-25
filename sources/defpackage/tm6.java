@@ -1,29 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class tm6 extends gtc {
-    public static final int b = 0;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+public final class tm6 {
+    public int a;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
 
-    static {
-        gtc.h(new gtc());
-    }
-
-    @Override
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((um6) view).set((wm6) htcVar.H);
-    }
-
-    @Override
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new um6(context);
-    }
-
-    @Override
-    public final boolean e(htc htcVar, htc htcVar2) {
-        if (htcVar.H == htcVar2.H) {
-            return true;
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            sm6 sm6Var = (sm6) obj;
+            if (sm6Var.g > 0) {
+                i = Math.min(i, sm6Var.d);
+                i2 = Math.max(i2, ls5.b(this.a, (int) sm6Var.g, 0) + sm6Var.d);
+            }
         }
-        return false;
+        Typeface typeface = cn.a;
+        return (currentTime - i2) / (i - i2);
+    }
+
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            sm6 sm6Var = (sm6) obj;
+            long j = sm6Var.g;
+            if (j > 0 && currentTime - sm6Var.d <= ls5.b(this.a, (int) j, 0)) {
+                i += (int) sm6Var.g;
+            }
+        }
+        this.d = Math.max(this.d, i);
+        return i;
+    }
+
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sm6 sm6Var = (sm6) obj;
+            if (sm6Var.g > 0) {
+                currentTime = Math.min(currentTime, sm6Var.d);
+            }
+        }
+        this.c = currentTime;
     }
 }

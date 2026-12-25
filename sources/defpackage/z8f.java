@@ -1,5 +1,10 @@
 package defpackage;
-public final class z8f {
-    public static final z8f b = new z8f();
-    public final m7e a = new m7e(new Object());
+public final class z8f extends oqd {
+    public final g3f b;
+
+    public z8f(g3f g3fVar) {
+        super((byte) 5, false);
+        this.b = g3fVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    }
 }

@@ -1,90 +1,73 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.View;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.web.HttpGetFileTask;
-public final class zu0 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import java.io.File;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+public final class zu0 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final TLObject f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
+    public final Object s;
 
-    public zu0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zu0(ef efVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File[] fileArr, z6c z6cVar, ww0 ww0Var, o oVar) {
+        this.d = efVar;
+        this.e = context;
+        this.c = i;
+        this.b = j;
+        this.f = tL_messages_preparedInlineMessage;
+        this.h = fileArr;
+        this.n = z6cVar;
+        this.r = ww0Var;
+        this.s = oVar;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((us7) obj).run();
-                return;
-            case 1:
-                ((HttpGetFileTask) obj).cancel(true);
-                return;
-            case 2:
-                yx1 yx1Var = (yx1) obj;
-                yx1Var.B9 = true;
-                yx1Var.z9 = 0;
-                yx1Var.zc = 0;
-                yx1Var.f5 = 0;
-                yx1Var.V7();
-                yx1Var.Ac(false);
-                return;
-            case 3:
-                ((a52) obj).D0();
-                return;
-            case 4:
-                ((View) obj).setTag(null);
-                return;
-            case 5:
-                ((va2) obj).d.D0();
-                return;
-            case 6:
-                jd2 jd2Var = (jd2) obj;
-                jd2Var.R0 = false;
-                jd2Var.b = null;
-                jd2Var.S0 = false;
-                return;
-            case 7:
-                ((te2) obj).n = null;
-                return;
-            case 8:
-                yt2 yt2Var = (yt2) obj;
-                ConnectionsManager.getInstance(yt2Var.d).cancelRequest(yt2Var.r, true);
-                yt2Var.q = null;
-                yt2Var.r = 0;
-                return;
-            case 9:
-                ((d93) obj).M = false;
-                return;
-            case 10:
-                ((uf5) obj).c("AUTH_CANCELED");
-                return;
-            case 11:
-                ((kj6) obj).b();
-                return;
-            case 12:
-                ((CancellationTokenSource) obj).cancel();
-                return;
-            case 13:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                ((AtomicBoolean) obj).set(true);
-                return;
-            case 14:
-                w17 w17Var = (w17) obj;
-                w17Var.f = true;
-                w17Var.x.set(true);
-                return;
-            default:
-                ((a9d) obj).run();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zu0.run():void");
+    }
+
+    public zu0(ef efVar, TLObject tLObject, k5 k5Var, y86 y86Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
+        this.d = efVar;
+        this.f = tLObject;
+        this.h = k5Var;
+        this.n = y86Var;
+        this.b = j;
+        this.e = context;
+        this.r = eVar;
+        this.c = i;
+        this.s = peer;
+    }
+
+    public zu0(bh5 bh5Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, ue5 ue5Var, String str, byte[] bArr, cj2 cj2Var, long j, int i) {
+        this.d = bh5Var;
+        this.e = tonconnectpending;
+        this.f = tonconnectrequest;
+        this.h = ue5Var;
+        this.n = str;
+        this.r = bArr;
+        this.s = cj2Var;
+        this.b = j;
+        this.c = i;
+    }
+
+    public zu0(cxc cxcVar, TLObject tLObject, int i, Context context, z6c z6cVar, b61 b61Var, Boolean bool, long j, t88 t88Var) {
+        this.d = cxcVar;
+        this.f = tLObject;
+        this.c = i;
+        this.e = context;
+        this.n = z6cVar;
+        this.h = b61Var;
+        this.r = bool;
+        this.b = j;
+        this.s = t88Var;
     }
 }

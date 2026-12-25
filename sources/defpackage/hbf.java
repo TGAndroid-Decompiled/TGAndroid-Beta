@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class hbf {
-    public static final java.lang.Object a(defpackage.jv4 r8, defpackage.x59 r9, boolean r10, defpackage.y13 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hbf.a(jv4, x59, boolean, y13):java.lang.Object");
+public final class hbf implements k68 {
+    public static final hbf a = new Object();
+
+    static {
+        bxb.w(u9e.h(o9e.class, new j7e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            l68 l68Var = (l68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

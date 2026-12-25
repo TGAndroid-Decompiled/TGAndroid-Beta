@@ -1,90 +1,90 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Path;
 import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Field;
-public final class v19 extends j5d {
-    public long A0;
-    public boolean B0;
-    public final u19 C0;
-    public final z19 D0;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class v19 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final FrameLayout c;
+    public final vg4 d;
+    public final s19 e;
+    public boolean f;
+    public boolean h;
+    public final PremiumPreviewFragment n;
 
-    public v19(z19 z19Var, Context context) {
+    public v19(PremiumPreviewFragment premiumPreviewFragment, Context context) {
         super(context);
-        this.D0 = z19Var;
-        try {
-            Field declaredField = j5d.class.getDeclaredField("r");
-            declaredField.setAccessible(true);
-            u19 u19Var = new u19(this, getContext());
-            this.C0 = u19Var;
-            declaredField.set(this, u19Var);
-        } catch (Exception e) {
-            tk4.g(e, true);
+        int i;
+        int i2;
+        int i3;
+        this.n = premiumPreviewFragment;
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        boolean z = premiumPreviewFragment.k0;
+        if (z) {
+            i = 175;
+        } else {
+            i = 190;
         }
+        addView(frameLayout, eff.r(i, i, 1));
+        boolean z2 = premiumPreviewFragment.l0;
+        if (z) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        vg4 vg4Var = new vg4(this, context, z2 ? 1 : 0, i2, context);
+        this.d = vg4Var;
+        frameLayout.addView(vg4Var, eff.c(-1.0f, -1));
+        frameLayout.setClipChildren(false);
+        setClipChildren(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 22.0f);
+        textView.setTypeface(cn.o());
+        textView.setGravity(1);
+        if (z) {
+            i3 = 8;
+        } else {
+            i3 = 20;
+        }
+        addView(textView, eff.q(-2, -2, 0.0f, 1, 16, i3, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setLineSpacing(cn.M(2.0f), 1.0f);
+        textView2.setGravity(1);
+        addView(textView2, eff.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
+        s19 s19Var = new s19(this, context);
+        this.e = s19Var;
+        s19Var.setOverScrollMode(2);
+        s19Var.setLayoutManager(new bi6());
+        s19Var.setAdapter(new u19(this, context));
+        s19Var.setOnItemClickListener(new cp4(this, (byte) 24));
+        s19Var.setSelectorTransformer(new wx0(this, new Path(), new float[8], (byte) 2));
+        setClipChildren(false);
+        setClipToPadding(false);
+        addView(s19Var, eff.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
+        a();
+        b();
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        u19 u19Var;
-        if (motionEvent.getAction() == 0) {
-            this.A0 = System.currentTimeMillis();
-            return true;
-        }
-        if (motionEvent.getAction() == 1) {
-            if (System.currentTimeMillis() - this.A0 <= ViewConfiguration.getTapTimeout() && (u19Var = this.C0) != null && u19Var.isFinished()) {
-                this.B0 = true;
-                int i = (motionEvent.getX() > (getWidth() * 0.45f) ? 1 : (motionEvent.getX() == (getWidth() * 0.45f) ? 0 : -1));
-                z19 z19Var = this.D0;
-                int i2 = z19Var.z1;
-                if (i > 0) {
-                    if (i2 + 1 < z19Var.m1.size()) {
-                        x(z19Var.z1 + 1, true);
-                    }
-                } else {
-                    int i3 = i2 - 1;
-                    if (i3 >= 0) {
-                        x(i3, true);
-                    }
-                }
-                this.B0 = false;
-                return false;
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.A0 = -1L;
-        }
-        return false;
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v19.a():void");
+    }
+
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v19.b():void");
     }
 
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        try {
-            A(motionEvent);
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (Exception unused) {
-            return false;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M = cn.M(100.0f);
-        if (getChildCount() > 0) {
-            getChildAt(0).measure(i, 0);
-            M = getChildAt(0).getMeasuredHeight();
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.D0.E1, 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.D0.u1) {
-            boolean A = A(motionEvent);
-            if (!super.onTouchEvent(motionEvent) && !A) {
-                return false;
-            }
-            return true;
-        }
-        return false;
+        return true;
     }
 }

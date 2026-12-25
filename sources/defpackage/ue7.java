@@ -1,15 +1,15 @@
 package defpackage;
-public final class ue7 extends fr {
-    public final cf7 h;
 
-    public ue7(cf7 cf7Var, te7 te7Var) {
-        super(te7Var);
-        this.h = cf7Var;
-    }
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public interface ue7 {
+    Paint.FontMetricsInt E();
 
-    @Override
-    public final void o() {
-        super.o();
-        this.h.D0 = null;
-    }
+    void J(TLRPC.TL_document tL_document, String str, Object obj);
+
+    void W(int i, int i2, CharSequence charSequence, boolean z);
+
+    void X(String str);
+
+    void t(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
 }

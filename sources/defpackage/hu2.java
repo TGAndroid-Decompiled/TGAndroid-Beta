@@ -1,40 +1,51 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class hu2 extends iu2 {
-    public final int d;
+import android.hardware.GeomagneticField;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.location.Location;
+public final class hu2 implements SensorEventListener {
+    public float H;
+    public boolean I;
+    public float J;
+    public boolean K;
+    public long L;
+    public final jp6 a;
+    public SensorManager b;
+    public Sensor c;
+    public Sensor d;
+    public Sensor e;
+    public boolean f;
+    public final float[] h = new float[9];
+    public final float[] n = new float[9];
+    public final float[] r = new float[4];
+    public final float[] s = new float[3];
+    public final float[] w = new float[3];
+    public boolean x;
+    public float y;
 
-    public hu2(int i) {
-        this.d = i;
+    public hu2(jp6 jp6Var) {
+        this.a = jp6Var;
+    }
+
+    public final void a(Location location) {
+        if (location == null) {
+            return;
+        }
+        try {
+            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
     }
 
     @Override
-    public final int f() {
-        return this.d;
+    public final void onSensorChanged(android.hardware.SensorEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hu2.onSensorChanged(android.hardware.SensorEvent):void");
     }
 
     @Override
-    public final iu2 a(int i, int i2) {
-        return this;
-    }
-
-    @Override
-    public final iu2 b(long j, long j2) {
-        return this;
-    }
-
-    @Override
-    public final iu2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override
-    public final iu2 e(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override
-    public final iu2 c(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

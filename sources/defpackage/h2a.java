@@ -1,37 +1,37 @@
 package defpackage;
 
-import android.text.Layout;
+import android.content.Context;
 import android.view.View;
-public final class h2a implements nw7 {
-    public final i2a a;
-    public final d3c b;
+import android.view.ViewGroup;
+public final class h2a extends ViewGroup {
+    public final int a;
+    public final i2a b;
 
-    public h2a(i2a i2aVar, d3c d3cVar) {
-        this.a = i2aVar;
-        this.b = d3cVar;
+    public h2a(i2a i2aVar, Context context) {
+        super(context);
+        this.b = i2aVar;
+        this.a = cn.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final Layout a() {
-        c3c c3cVar = this.b.b;
-        if (c3cVar == null) {
-            return null;
-        }
-        return c3cVar.a();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        k2a k2aVar = this.b.w;
+        int measuredWidth = k2aVar.getMeasuredWidth();
+        int measuredHeight = k2aVar.getMeasuredHeight();
+        int i5 = this.a;
+        k2aVar.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
     @Override
-    public final boolean e() {
-        return this.a.Q;
-    }
-
-    @Override
-    public final View f() {
-        return null;
-    }
-
-    @Override
-    public final String g() {
-        return this.a.P;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        k2a k2aVar = this.b.w;
+        k2aVar.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), i2);
+        int measuredWidth = k2aVar.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), k2aVar.getMeasuredHeight());
     }
 }

@@ -33,7 +33,7 @@ public final class ch implements DialogInterface.OnDismissListener {
         e lastFragment;
         HashMap hashMap;
         HashMap hashMap2;
-        thd thdVar;
+        kgd kgdVar;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -43,9 +43,9 @@ public final class ch implements DialogInterface.OnDismissListener {
                 cn.x1((EditText) obj);
                 return;
             case 1:
-                oy2 oy2Var = (oy2) obj;
+                my2 my2Var = (my2) obj;
                 if (!((AtomicBoolean) obj2).get()) {
-                    oy2Var.accept(Boolean.FALSE);
+                    my2Var.accept(Boolean.FALSE);
                     return;
                 }
                 return;
@@ -72,33 +72,33 @@ public final class ch implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 4:
-                yx9 yx9Var = (yx9) obj;
+                t5a t5aVar = (t5a) obj;
                 if (!((AtomicBoolean) obj2).get()) {
-                    yx9Var.run();
+                    t5aVar.run();
                     return;
                 }
                 return;
             case 5:
                 boolean[] zArr = (boolean[]) obj2;
-                gx0 gx0Var = (gx0) obj;
+                fx0 fx0Var = (fx0) obj;
                 if (!zArr[0]) {
-                    gx0Var.a(Boolean.FALSE);
+                    fx0Var.a(Boolean.FALSE);
                     zArr[0] = true;
                     return;
                 }
                 return;
             case 6:
                 boolean[] zArr2 = (boolean[]) obj2;
-                dx0 dx0Var = (dx0) obj;
+                cx0 cx0Var = (cx0) obj;
                 if (!zArr2[0]) {
                     zArr2[0] = true;
-                    dx0Var.a(null);
+                    cx0Var.a(null);
                     return;
                 }
                 return;
             case 7:
                 ((Runnable) obj).run();
-                ((my0) obj2).g0 = null;
+                ((ly0) obj2).g0 = null;
                 return;
             case 8:
                 boolean[] zArr3 = (boolean[]) obj2;
@@ -118,7 +118,7 @@ public final class ch implements DialogInterface.OnDismissListener {
             case 10:
                 LaunchActivity launchActivity = (LaunchActivity) obj2;
                 ef efVar = (ef) obj;
-                String str = LaunchActivity.J1;
+                String str = LaunchActivity.I1;
                 if (efVar == launchActivity.J0) {
                     ActionBarLayout actionBarLayout = launchActivity.s0;
                     if (actionBarLayout == null) {
@@ -127,70 +127,70 @@ public final class ch implements DialogInterface.OnDismissListener {
                         lastFragment = actionBarLayout.getLastFragment();
                     }
                     try {
-                        String str2 = xo6.D0().B.c;
+                        String str2 = uo6.D0().B.c;
                         if (lastFragment != null) {
-                            d61 b0 = d61.b0(lastFragment);
+                            b61 b0 = b61.b0(lastFragment);
                             if (str2.equals("en")) {
                                 hashMap2 = launchActivity.M0;
                             } else {
                                 hashMap2 = launchActivity.L0;
                             }
-                            w51 Q = b0.Q(2131624122, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", hashMap2));
+                            u51 Q = b0.Q(2131624122, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", hashMap2));
                             Q.j = 5000;
                             Q.j();
                         } else {
-                            d61 d61Var = new d61(p41.a(launchActivity), null);
+                            b61 b61Var = new b61(n41.a(launchActivity), null);
                             if (str2.equals("en")) {
                                 hashMap = launchActivity.M0;
                             } else {
                                 hashMap = launchActivity.L0;
                             }
-                            w51 Q2 = d61Var.Q(2131624122, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", hashMap));
+                            u51 Q2 = b61Var.Q(2131624122, 36, LaunchActivity.U(2131752488, "ChangeLanguageLater", hashMap));
                             Q2.j = 5000;
                             Q2.j();
                         }
                     } catch (Exception e) {
-                        tk4.g(e, true);
+                        rk4.g(e, true);
                     }
                     launchActivity.J0 = null;
                 } else if (efVar == launchActivity.H0) {
-                    pq7.f1();
-                    SharedPreferences.Editor edit = pq7.f1().edit();
+                    cq7.g1();
+                    SharedPreferences.Editor edit = cq7.g1().edit();
                     edit.putBoolean("proxy_enabled", false);
                     edit.commit();
                     ConnectionsManager.setProxySettings(false, null);
-                    j38.e().k(287, new Object[0]);
+                    v28.e().k(287, new Object[0]);
                     launchActivity.H0 = null;
                 }
                 launchActivity.G0.remove(efVar);
                 return;
             case 11:
-                cf7 cf7Var = (cf7) obj2;
+                ne7 ne7Var = (ne7) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    cf7Var.Q();
+                    ne7Var.Q();
                     return;
                 }
                 return;
             case 12:
-                xo1 xo1Var = (xo1) obj;
+                vo1 vo1Var = (vo1) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    xo1Var.run();
+                    vo1Var.run();
                     return;
                 }
                 return;
             case 13:
-                bk8 bk8Var = (bk8) obj;
+                zi8 zi8Var = (zi8) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    bk8Var.a(Boolean.FALSE);
+                    zi8Var.a(Boolean.FALSE);
                     return;
                 }
                 return;
             case 14:
-                nia niaVar = (nia) obj2;
+                mha mhaVar = (mha) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    niaVar.a(true);
+                    mhaVar.a(true);
                 }
-                niaVar.x = null;
+                mhaVar.x = null;
                 return;
             case 15:
                 ((boolean[]) obj2)[0] = true;
@@ -201,16 +201,16 @@ public final class ch implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 16:
-                cna cnaVar = (cna) obj2;
+                cma cmaVar = (cma) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    cnaVar.a(Boolean.FALSE, null);
+                    cmaVar.a(Boolean.FALSE, null);
                     return;
                 }
                 return;
             case 17:
-                r7d r7dVar = (r7d) obj2;
+                h6d h6dVar = (h6d) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    r7dVar.x0.b();
+                    h6dVar.x0.b();
                     return;
                 }
                 return;
@@ -220,12 +220,12 @@ public final class ch implements DialogInterface.OnDismissListener {
                 e T = LaunchActivity.T();
                 if (T != null) {
                     if (user != null) {
-                        thdVar = new thd(user);
+                        kgdVar = new kgd(user);
                     } else {
-                        thdVar = new thd(wallettransactionpeeruser.address);
-                        thdVar.I0(wallettransactionpeeruser.domain);
+                        kgdVar = new kgd(wallettransactionpeeruser.address);
+                        kgdVar.I0(wallettransactionpeeruser.domain);
                     }
-                    T.presentFragment(thdVar);
+                    T.presentFragment(kgdVar);
                     return;
                 }
                 return;

@@ -52,7 +52,7 @@ public final class fe {
         de deVar = new de();
         deVar.b = new WeakReference(ffVar);
         this.z = deVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, qj9.e, 2130968614, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, qi9.e, 2130968614, 0);
         this.u = obtainStyledAttributes.getResourceId(0, 0);
         obtainStyledAttributes.getResourceId(2, 0);
         this.v = obtainStyledAttributes.getResourceId(4, 0);

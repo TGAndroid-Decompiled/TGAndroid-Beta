@@ -18,8 +18,8 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class xw extends FrameLayout implements l6c {
-    public final iv5 a;
+public final class xw extends FrameLayout implements e5c {
+    public final ev5 a;
     public final dz b;
     public Drawable c;
     public ay d;
@@ -33,9 +33,9 @@ public final class xw extends FrameLayout implements l6c {
     public int x;
     public TL_iv.pageBlockMap y;
 
-    public xw(Activity activity, iv5 iv5Var, dz dzVar) {
+    public xw(Activity activity, ev5 ev5Var, dz dzVar) {
         super(activity);
-        this.a = iv5Var;
+        this.a = ev5Var;
         this.b = dzVar;
         setWillNotDraw(false);
         this.f = new ImageReceiver(this);
@@ -84,15 +84,15 @@ public final class xw extends FrameLayout implements l6c {
         if (this.y == null) {
             return;
         }
-        Paint paint = l8c.Q1;
-        int i = l8c.af;
-        iv5 iv5Var = this.a;
-        ((o) iv5Var).getClass();
-        paint.setColor(l8c.t0(i));
+        Paint paint = d7c.Q1;
+        int i = d7c.af;
+        ev5 ev5Var = this.a;
+        ((o) ev5Var).getClass();
+        paint.setColor(d7c.t0(i));
         ImageReceiver imageReceiver = this.f;
-        canvas.drawRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), imageReceiver.w(), l8c.Q1);
+        canvas.drawRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), imageReceiver.w(), d7c.Q1);
         float q = imageReceiver.q();
-        Drawable[] drawableArr = l8c.M4;
+        Drawable[] drawableArr = d7c.M4;
         int i2 = 0;
         int intrinsicWidth = (int) (q - (drawableArr[0].getIntrinsicWidth() / 2));
         int r = (int) (imageReceiver.r() - (drawableArr[0].getIntrinsicHeight() / 2));
@@ -108,7 +108,7 @@ public final class xw extends FrameLayout implements l6c {
             }
             int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
             int intrinsicHeight = (int) (this.c.getIntrinsicHeight() * 0.8f);
-            int x = (int) ds1.x(imageReceiver.Q0, intrinsicWidth2, 2.0f, imageReceiver.O0);
+            int x = (int) bs1.x(imageReceiver.Q0, intrinsicWidth2, 2.0f, imageReceiver.O0);
             int i3 = (int) (((imageReceiver.R0 / 2.0f) - intrinsicHeight) + imageReceiver.P0);
             this.c.setAlpha((int) (imageReceiver.l1 * 255.0f));
             this.c.setBounds(x, i3, intrinsicWidth2 + x, intrinsicHeight + i3);
@@ -117,7 +117,7 @@ public final class xw extends FrameLayout implements l6c {
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.n, this.r);
-            o.s(iv5Var, canvas, this, 0);
+            o.s(ev5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
             i2 = 1;
@@ -125,18 +125,18 @@ public final class xw extends FrameLayout implements l6c {
         if (this.e != null) {
             canvas.save();
             canvas.translate(this.n, this.r + this.s);
-            o.s(iv5Var, canvas, this, i2);
+            o.s(ev5Var, canvas, this, i2);
             this.e.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, iv5Var, this.y, getMeasuredHeight());
+        o.r(canvas, ev5Var, this.y, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(xo6.M0(2131748326, null));
+        StringBuilder sb = new StringBuilder(uo6.M0(2131748329, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -161,7 +161,7 @@ public final class xw extends FrameLayout implements l6c {
             if (pageblockmap.level > 0) {
                 i5 = cn.M(18.0f) + cn.M(i4 * 14);
                 this.n = i5;
-                i6 = j19.C(18.0f, i5, size);
+                i6 = k09.C(18.0f, i5, size);
                 M = i6;
             } else {
                 this.n = cn.M(18.0f);
@@ -199,12 +199,12 @@ public final class xw extends FrameLayout implements l6c {
             String f0 = cn.f0(i9, d, d2, (int) (f3 / f5), (int) (f4 / f5), true, 15, -1);
             TLRPC.GeoPoint geoPoint2 = this.y.geo;
             float f6 = cn.p;
-            kld b = kld.b(geoPoint2, (int) (f3 / f6), (int) (f4 / f6), 15, Math.min(2, (int) Math.ceil(f6)));
-            int i10 = pq7.v1(i9).k3;
+            bkd b = bkd.b(geoPoint2, (int) (f3 / f6), (int) (f4 / f6), 15, Math.min(2, (int) Math.ceil(f6)));
+            int i10 = cq7.w1(i9).k3;
             this.x = i10;
             dz dzVar = this.b;
             if (i10 == 2) {
-                xz5 p = xz5.p(b);
+                tz5 p = tz5.p(b);
                 if (dzVar != null) {
                     webPage = dzVar.I;
                 } else {
@@ -222,7 +222,7 @@ public final class xw extends FrameLayout implements l6c {
             if (m != null) {
                 int height = this.d.d.getHeight() + cn.M(4.0f);
                 this.s = height;
-                i7 = dg9.w(4.0f, height, i7);
+                i7 = hd9.v(4.0f, height, i7);
                 ay ayVar = this.d;
                 ayVar.s = this.n;
                 ayVar.w = this.r;
@@ -231,7 +231,7 @@ public final class xw extends FrameLayout implements l6c {
             TL_iv.pageBlockMap pageblockmap5 = this.y;
             TL_iv.RichText richText = pageblockmap5.caption.credit;
             if (dzVar != null && dzVar.K) {
-                alignment = ekb.a();
+                alignment = fjb.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
@@ -268,7 +268,7 @@ public final class xw extends FrameLayout implements l6c {
                 Context context = getContext();
                 context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         } else if (motionEvent.getAction() == 3) {
             this.w = false;

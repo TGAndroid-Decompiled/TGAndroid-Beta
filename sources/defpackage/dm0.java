@@ -12,18 +12,18 @@ public final class dm0 {
         String str;
         boolean z;
         if (!TextUtils.isEmpty(this.a)) {
-            if (sge.c(this.d)) {
+            if (mfe.c(this.d)) {
                 byte b = this.d;
                 if (b != 0) {
-                    z = sge.b(b);
+                    z = mfe.b(b);
                 } else {
                     z = false;
                 }
                 if (TextUtils.isEmpty(this.c) && !z) {
-                    wo6.j("Negative text must be set and non-empty.");
+                    to6.k("Negative text must be set and non-empty.");
                     return null;
                 } else if (!TextUtils.isEmpty(this.c) && z) {
-                    wo6.j("Negative text must not be set if device credential authentication is allowed.");
+                    to6.k("Negative text must not be set if device credential authentication is allowed.");
                     return null;
                 } else {
                     String str2 = this.a;
@@ -66,7 +66,7 @@ public final class dm0 {
             sb.append(str);
             throw new IllegalArgumentException(sb.toString());
         }
-        wo6.j("Title must be set and non-empty.");
+        to6.k("Title must be set and non-empty.");
         return null;
     }
 }

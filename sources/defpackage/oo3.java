@@ -1,73 +1,118 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class oo3 extends ChatActivityEnterView {
-    public final gq3 A9;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.ui.PhotoViewer;
+public final class oo3 extends e22 {
+    public final byte C0 = 0;
+    public final Object D0;
 
-    public oo3(gq3 gq3Var, Activity activity, zp3 zp3Var) {
-        super(activity, zp3Var, null, false, null);
-        this.A9 = gq3Var;
+    public oo3(fz9 fz9Var, Context context, z6c z6cVar) {
+        super(2131232725, z6cVar, context, true);
+        this.D0 = fz9Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            gq3 gq3Var = this.A9;
-            Activity parentActivity = gq3Var.getParentActivity();
-            i = ((e) gq3Var).classGuid;
-            cn.Z2(parentActivity, i);
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((kx9) this.D0).p0();
+            default:
+                return super.b();
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final int getMessagesCount() {
-        CharSequence fieldText;
-        gq3 gq3Var = this.A9;
-        int i = gq3Var.X0;
-        oo3 oo3Var = gq3Var.G1;
-        if (oo3Var == null) {
-            fieldText = "";
-        } else {
-            fieldText = oo3Var.getFieldText();
+    public final boolean f() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 0:
+            case 1:
+                return true;
+            case 2:
+                if (!((kx9) obj).P0 && this.w <= 0) {
+                    return false;
+                }
+                return true;
+            case 3:
+                if (!((fz9) obj).d0 && this.w <= 0) {
+                    return false;
+                }
+                return true;
+            default:
+                return true;
         }
-        return Math.max(1, i + (!TextUtils.isEmpty(fieldText) ? 1 : 0));
     }
 
     @Override
-    public final long getStarsPrice() {
-        gq3 gq3Var = this.A9;
-        ArrayList arrayList = gq3Var.N2;
-        if (arrayList == null) {
-            return 0L;
+    public final int getFillColor() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 1:
+                int i = d7c.ig;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return ((PhotoViewer) obj).z0(i);
+            case 4:
+                return d7c.u0(d7c.M5, ((jwa) obj).K0);
+            default:
+                return super.getFillColor();
         }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long P1 = gq3Var.getMessagesController().P1(longValue);
-            if (P1 <= 0 && longValue > 0) {
-                P1 = km3.j(gq3Var.getMessagesController().S2(longValue));
-            }
-            j += P1;
-        }
-        return j;
     }
 
     @Override
-    public final void l1(float f) {
-        gq3 gq3Var = this.A9;
-        gq3Var.D1.setInputBubbleHeight(f);
-        gq3Var.V2();
-        gq3Var.W2();
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.C0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(uo6.G(((eq3) this.D0).N2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    public oo3(kx9 kx9Var, Context context, int i, z6c z6cVar) {
+        super(i, z6cVar, context, true);
+        this.D0 = kx9Var;
+    }
+
+    public oo3(jwa jwaVar, Context context, z6c z6cVar) {
+        super(2131232725, z6cVar, context, false);
+        this.D0 = jwaVar;
+    }
+
+    public oo3(eq3 eq3Var, Context context, z6c z6cVar) {
+        super(2131232725, z6cVar, context, false);
+        this.D0 = eq3Var;
+    }
+
+    public oo3(PhotoViewer photoViewer, Context context, z6c z6cVar) {
+        super(2131232725, z6cVar, context, false);
+        this.D0 = photoViewer;
     }
 }

@@ -1,18 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class e96 extends FrameLayout {
-    public View a;
-    public TextView b;
+import android.content.DialogInterface;
+public final class e96 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final i96 b;
+    public final boolean c;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), 1073741824));
+    public e96(i96 i96Var, boolean z, byte b) {
+        this.a = b;
+        this.b = i96Var;
+        this.c = z;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.c;
+        i96 i96Var = this.b;
+        switch (b) {
+            case 0:
+                i96.A0(i96Var.getContext(), i96Var.m1, i96Var.r1, z);
+                return;
+            default:
+                i96.A0(i96Var.getContext(), i96Var.m1, i96Var.r1, z);
+                return;
+        }
     }
 }

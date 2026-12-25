@@ -1,30 +1,28 @@
 package defpackage;
+public final class g0e extends ryd {
+    public static final g0e n = new g0e(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class g0e extends c4 {
-    public static final Parcelable.Creator<g0e> CREATOR = new sxd((byte) 20);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
+    public g0e(Object obj, Object[] objArr, int i) {
+        super((byte) 0);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
 
-    public g0e(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+    public static defpackage.g0e c(int r19, java.lang.Object[] r20, defpackage.lr r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g0e.c(int, java.lang.Object[], lr):g0e");
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        umf.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        umf.s(parcel, r);
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g0e.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

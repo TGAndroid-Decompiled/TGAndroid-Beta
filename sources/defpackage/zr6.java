@@ -1,84 +1,45 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zr6 implements RequestDelegate {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class zr6 implements Runnable {
     public final byte a;
-    public final ev6 b;
-    public final TLRPC.auth_SentCode c;
-    public final Bundle d;
-    public final boolean e;
+    public final nt6 b;
 
-    public zr6(byte b, ev6 ev6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, boolean z) {
+    public zr6(nt6 nt6Var, byte b) {
         this.a = b;
-        this.b = ev6Var;
-        this.c = auth_sentcode;
-        this.d = bundle;
-        this.e = z;
+        this.b = nt6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        nt6 nt6Var = this.b;
+        switch (b) {
             case 0:
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                final ev6 ev6Var = this.b;
-                final TLRPC.auth_SentCode auth_sentcode = this.c;
-                final Bundle bundle = this.d;
-                if (z) {
-                    ev6Var.O1(false, true);
-                    ev6Var.x0 = false;
-                    auth_sentcode.type.verifiedFirebase = true;
-                    final boolean z2 = this.e;
-                    cn.g3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            switch (r1) {
-                                case 0:
-                                    ev6Var.F1(bundle, auth_sentcode, z2);
-                                    return;
-                                default:
-                                    ev6Var.F1(bundle, auth_sentcode, z2);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                ev6Var.getClass();
-                tk4.b("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
-                ev6Var.Y1(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
+                nt6Var.R.m();
+                return;
+            case 1:
+                nt6Var.S = null;
+                nt6Var.T = null;
+                nt6Var.o(true);
+                nt6Var.e.m(null, null, nt6Var.f, null);
+                fl1 fl1Var = nt6Var.n;
+                vi9 vi9Var = nt6Var.O;
+                fl1Var.setAnimation(vi9Var);
+                vi9Var.I(0);
+                nt6Var.Q = true;
+                return;
+            case 2:
+                nt6Var.Q = true;
                 return;
             default:
-                boolean z3 = tLObject instanceof TLRPC.TL_boolTrue;
-                final ev6 ev6Var2 = this.b;
-                final TLRPC.auth_SentCode auth_sentcode2 = this.c;
-                final Bundle bundle2 = this.d;
-                if (z3) {
-                    ev6Var2.O1(false, true);
-                    ev6Var2.x0 = false;
-                    auth_sentcode2.type.verifiedFirebase = true;
-                    final boolean z4 = this.e;
-                    cn.g3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            switch (r1) {
-                                case 0:
-                                    ev6Var2.F1(bundle2, auth_sentcode2, z4);
-                                    return;
-                                default:
-                                    ev6Var2.F1(bundle2, auth_sentcode2, z4);
-                                    return;
-                            }
-                        }
-                    });
+                EditTextBoldCursor editTextBoldCursor = nt6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    cn.I3(editTextBoldCursor);
                     return;
                 }
-                ev6Var2.getClass();
-                tk4.b("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
-                ev6Var2.Y1(bundle2, auth_sentcode2, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
                 return;
         }
     }

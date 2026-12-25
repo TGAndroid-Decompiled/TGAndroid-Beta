@@ -1,50 +1,19 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class wbe extends dbe {
-    public final ece s;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class wbe extends fef {
+    public final TaskCompletionSource b;
 
-    public wbe(ece eceVar) {
-        super((byte) 4);
-        this.s = eceVar;
+    public wbe(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final oae B() {
-        return new qbe(this);
+    public final void t(dxe dxeVar) {
+        fnf.a(dxeVar.a, Boolean.TRUE, this.b);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object obj2 = this.s.get(entry.getKey());
-            if (obj2 != null && obj2.equals(entry.getValue())) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return juf.a(this.s.entrySet());
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override
-    public final fvc u() {
-        return A().listIterator(0);
+    public final void zze() {
     }
 }

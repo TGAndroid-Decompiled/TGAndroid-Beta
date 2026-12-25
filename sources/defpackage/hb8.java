@@ -1,32 +1,10 @@
 package defpackage;
-public final class hb8 implements ym2 {
-    public final Class a;
+public interface hb8 {
+    void a();
 
-    public hb8(Class cls) {
-        cls.getClass();
-        this.a = cls;
-    }
+    void s(t31 t31Var);
 
-    @Override
-    public final Class a() {
-        return this.a;
-    }
+    vm8 w();
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof hb8) {
-            if (q46.a(this.a, ((hb8) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
-    }
+    void z();
 }

@@ -1,41 +1,60 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class jub implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final svb b;
+import android.app.Activity;
+import android.graphics.Matrix;
+import android.view.View;
+public final class jub extends s29 {
+    public final uub G0;
 
-    public jub(svb svbVar, byte b) {
-        this.a = b;
-        this.b = svbVar;
+    public jub(uub uubVar, Activity activity, so0 so0Var, g30 g30Var) {
+        super(activity, so0Var, g30Var);
+        this.G0 = uubVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        svb svbVar = this.b;
-        switch (b) {
-            case 0:
-                svbVar.Q0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                svbVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 2:
-                svbVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                svbVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                svbVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                svbVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                svbVar.m();
-                svbVar.r.invalidate();
-                svbVar.n.invalidate();
-                return;
+    public final void a() {
+        crb crbVar = this.d;
+        if (crbVar != null && !crbVar.u) {
+            if (this.n != null) {
+                Matrix matrix = crbVar.n0;
+                Matrix matrix2 = this.d0;
+                matrix2.set(matrix);
+                float width = 1.0f / getWidth();
+                int i = this.d.k0;
+                if (i < 0) {
+                    i = this.f;
+                }
+                float f = width * i;
+                float height = 1.0f / getHeight();
+                int i2 = this.d.l0;
+                if (i2 < 0) {
+                    i2 = this.h;
+                }
+                matrix2.preScale(f, height * i2);
+                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
+                Matrix matrix3 = this.n0;
+                matrix3.reset();
+                this.m0.invert(matrix3);
+                this.n.setTransform(matrix2);
+                this.n.invalidate();
+            }
+            invalidate();
+        }
+        this.G0.h();
+    }
+
+    @Override
+    public final void h() {
+        ytb ytbVar;
+        uub uubVar = this.G0;
+        crb crbVar = uubVar.O1;
+        if (crbVar != null && crbVar.u && crbVar.K && (ytbVar = uubVar.z1) != null && ytbVar.v0 != null) {
+            for (int i = 0; i < uubVar.z1.v0.getChildCount(); i++) {
+                View childAt = uubVar.z1.v0.getChildAt(i);
+                if (childAt instanceof ah7) {
+                    ((ah7) childAt).s();
+                }
+            }
         }
     }
 }

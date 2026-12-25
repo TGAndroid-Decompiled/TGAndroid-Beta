@@ -1,14 +1,28 @@
 package defpackage;
-public final class j9c {
-    public final int a;
-    public final int b;
-    public final byte c;
-    public final float d;
+public final class j9c implements q9c {
+    public boolean a;
+    public final wx1 b;
 
-    public j9c(int i, int i2, float f, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
+    public j9c(wx1 wx1Var, boolean z) {
+        this.b = wx1Var;
+        this.a = z;
+    }
+
+    @Override
+    public final boolean a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean o() {
+        return true;
+    }
+
+    @Override
+    public final void u(boolean z) {
+        boolean z2 = !this.a;
+        this.a = z2;
+        ux1 ux1Var = this.b.Ma;
+        ux1Var.s(ux1Var.f, ux1Var.g, z, Boolean.valueOf(z2), false);
     }
 }

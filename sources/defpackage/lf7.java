@@ -1,148 +1,93 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Rect;
+import android.view.MenuItem;
 import android.view.View;
-public final class lf7 extends uo9 {
-    public boolean i3;
-    public boolean j3;
-    public int k3;
-    public int l3;
-    public final mf7 m3;
+import android.widget.AdapterView;
+import android.widget.FrameLayout;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+public abstract class lf7 implements i2b, vf7, AdapterView.OnItemClickListener {
+    public Rect a;
 
-    public lf7(mf7 mf7Var, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.m3 = mf7Var;
-        setOnScrollListener(new bt2(this, (byte) 27));
-        i(new kf7(this));
+    public static int m(ListAdapter listAdapter, Context context, int i) {
+        int count = listAdapter.getCount();
+        FrameLayout frameLayout = null;
+        View view = null;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < count; i4++) {
+            int itemViewType = listAdapter.getItemViewType(i4);
+            if (itemViewType != i3) {
+                view = null;
+                i3 = itemViewType;
+            }
+            if (frameLayout == null) {
+                frameLayout = new FrameLayout(context);
+            }
+            view = listAdapter.getView(i4, view, frameLayout);
+            view.measure(0, 0);
+            int measuredWidth = view.getMeasuredWidth();
+            if (measuredWidth >= i) {
+                return i;
+            }
+            if (measuredWidth > i2) {
+                i2 = measuredWidth;
+            }
+        }
+        return i2;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        mf7 mf7Var = this.m3;
-        cf7 cf7Var = mf7Var.f;
-        lb8 lb8Var = mf7Var.e;
-        boolean z2 = mf7Var.c.t;
-        boolean z3 = this.j3;
-        if (!z2 ? z3 || lb8Var == null || lb8Var.e == null || !lb8Var.f || motionEvent.getY() >= lb8Var.e.getBottom() : z3 || lb8Var == null || lb8Var.e == null || !lb8Var.f || motionEvent.getY() <= lb8Var.e.getTop()) {
-            if (!this.i3 && p13.e().h(motionEvent, mf7Var.b, null, this.r2)) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (((cf7Var.N() && motionEvent.getAction() == 0) || motionEvent.getAction() == 2) && cf7Var.N()) {
-                if (cf7Var.r0 == null) {
-                    j74 j74Var = new j74(cf7Var, cf7Var.f, cf7Var.n, cf7Var.r, (byte) 1);
-                    cf7Var.r0 = j74Var;
-                    j74Var.a();
-                }
-                cf7Var.r0.b();
-            }
-            if (super.onInterceptTouchEvent(motionEvent) || z) {
-                return true;
-            }
-        }
+    public final boolean e(ff7 ff7Var) {
         return false;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M0;
-        int i5;
-        int i6;
-        int i7 = i3 - i;
-        int i8 = i4 - i2;
-        mf7 mf7Var = this.m3;
-        boolean g = mf7Var.g();
-        di6 currentLayoutManager = mf7Var.getCurrentLayoutManager();
-        if (g) {
-            M0 = currentLayoutManager.K0();
+    public final boolean i(ff7 ff7Var) {
+        return false;
+    }
+
+    public abstract void n(View view);
+
+    public abstract void o(boolean z);
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        ye7 ye7Var;
+        int i2;
+        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
+        if (listAdapter instanceof HeaderViewListAdapter) {
+            ye7Var = (ye7) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter();
         } else {
-            M0 = currentLayoutManager.M0();
+            ye7Var = (ye7) listAdapter;
         }
-        View m = currentLayoutManager.m(M0);
-        if (m != null) {
-            int top = m.getTop();
-            if (g) {
-                i6 = 0;
-            } else {
-                i6 = this.l3 - i8;
-            }
-            i5 = top - i6;
+        bf7 bf7Var = ye7Var.a;
+        MenuItem menuItem = (MenuItem) listAdapter.getItem(i);
+        if (!(this instanceof ig1)) {
+            i2 = 0;
         } else {
-            i5 = 0;
+            i2 = 4;
         }
-        super.onLayout(z, i, i2, i3, i4);
-        if (mf7Var.M) {
-            mf7Var.L = true;
-            currentLayoutManager.g1(0, 100000);
-            super.onLayout(false, i, i2, i3, i4);
-            mf7Var.L = false;
-            mf7Var.M = false;
-        } else if (M0 != -1 && i7 == this.k3 && i8 - this.l3 != 0) {
-            mf7Var.L = true;
-            currentLayoutManager.h1(M0, i5, false);
-            super.onLayout(false, i, i2, i3, i4);
-            mf7Var.L = false;
-        }
-        this.l3 = i8;
-        this.k3 = i7;
+        bf7Var.q(menuItem, this, i2);
+    }
+
+    public abstract void p(int i);
+
+    public abstract void q(int i);
+
+    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
+
+    public abstract void s(boolean z);
+
+    public abstract void t(int i);
+
+    public void l(bf7 bf7Var) {
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        mf7 mf7Var = this.m3;
-        lb8 lb8Var = mf7Var.e;
-        if (lb8Var != null) {
-            lb8Var.d = Integer.valueOf(size);
-            wb wbVar = lb8Var.e;
-            if (wbVar != null) {
-                wbVar.requestLayout();
-            }
-        }
-        float min = (int) Math.min(cn.M(126.0f), cn.q.y * 0.22f);
-        mf7Var.w = min;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size + ((int) min), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        mf7 mf7Var = this.m3;
-        lb8 lb8Var = mf7Var.e;
-        boolean z = mf7Var.c.t;
-        boolean z2 = this.j3;
-        if (z) {
-            if (!z2 && lb8Var != null && lb8Var.e != null && lb8Var.f && motionEvent.getY() > lb8Var.e.getTop()) {
-                return false;
-            }
-        } else if (!z2 && lb8Var != null && lb8Var.e != null && lb8Var.f && motionEvent.getY() < lb8Var.e.getBottom()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void q0(int i) {
-        mf7 mf7Var = this.m3;
-        mf7Var.invalidate();
-        mf7Var.b();
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.m3.L) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        mf7 mf7Var = this.m3;
-        mf7Var.invalidate();
-        mf7Var.b();
+    public final void k(Context context, bf7 bf7Var) {
     }
 }

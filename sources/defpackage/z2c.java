@@ -1,25 +1,18 @@
 package defpackage;
+public final class z2c {
+    public iq9 a;
+    public boolean b;
+    public ng4[] c;
+    public char d;
 
-import android.util.Pair;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class z2c extends ArrayList {
-    public final Class a;
-    public final Class b;
-
-    public z2c(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
-    }
-
-    public final xh8 c() {
-        int size = size();
-        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
-        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
-        for (int i = 0; i < size; i++) {
-            objArr[i] = ((Pair) get(i)).first;
-            objArr2[i] = ((Pair) get(i)).second;
+    public final utd a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return new xh8(objArr, objArr2);
+        rjf.a("execute parameter required", z);
+        return new utd(this, this.c, this.b, this.d);
     }
 }

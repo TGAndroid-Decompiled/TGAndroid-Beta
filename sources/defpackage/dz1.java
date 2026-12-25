@@ -1,69 +1,95 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import java.math.BigDecimal;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class dz1 implements InputFilter {
+import org.telegram.ui.Wallet.c;
+public final class dz1 implements xwc {
     public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public dz1(byte b) {
+    public dz1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        StringBuilder sb = null;
-        switch (this.a) {
+    public final void a(Object obj, Object obj2, Object obj3) {
+        byte b = this.a;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        Object obj7 = this.b;
+        switch (b) {
             case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
+                boolean[] zArr = (boolean[]) obj6;
+                k9d k9dVar = (k9d) obj5;
+                String str = (String) obj4;
+                Boolean bool = (Boolean) obj;
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
                 float f = ChatActivityEnterView.s9;
-                for (int i5 = i; i5 < i2; i5++) {
-                    char charAt = charSequence.charAt(i5);
-                    if (charAt == '\n' || charAt == '\r') {
-                        sb = new StringBuilder(i2 - i);
-                        while (i < i2) {
-                            char charAt2 = charSequence.charAt(i);
-                            if (charAt2 != '\n' && charAt2 != '\r') {
-                                sb.append(charAt2);
-                            }
-                            i++;
-                        }
-                        return sb;
-                    }
-                }
-                return sb;
-            default:
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(spanned.subSequence(0, i3).toString());
-                sb2.append((Object) charSequence.subSequence(i, i2));
-                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
-                String sb3 = sb2.toString();
-                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
-                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (jid.t0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
+                ky1 ky1Var = chatActivityEnterView.r6;
                 boolean z = false;
-                for (int i6 = 0; i6 < sb3.length(); i6++) {
-                    char charAt3 = sb3.charAt(i6);
-                    if (charAt3 == '.' || charAt3 == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    chatActivityEnterView.Q0 = System.currentTimeMillis();
+                    k9dVar.run();
+                    long q3 = chatActivityEnterView.q3(str, new br1(chatActivityEnterView, bool, num, num2, (byte) 4));
+                    if (num.intValue() == 0) {
                         z = true;
                     }
+                    chatActivityEnterView.q6 = z;
+                    cn.r(ky1Var);
+                    cn.h3(ky1Var, q3 + 500);
+                    return;
                 }
-                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                } else if (!sb3.startsWith("00")) {
-                    return null;
+                return;
+            case 1:
+                c cVar = (c) obj7;
+                cxc cxcVar = (cxc) obj6;
+                byte[] bArr = (byte[]) obj5;
+                ue5 ue5Var = (ue5) obj4;
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
+                int i = cVar.a;
+                if (tL_error != null) {
+                    if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        String str2 = tL_error.text;
+                        if (str2 == null) {
+                            str2 = "NULL_ERROR";
+                        }
+                        cxcVar.a(str2);
+                        return;
+                    }
+                    return;
+                }
+                cVar.G0(walletState);
+                new lf5(i, c.E(), cVar.A()).q(yuc.h(i).e(), bArr, ue5Var, cxcVar);
+                cVar.f0();
+                return;
+            default:
+                tgd tgdVar = (tgd) obj7;
+                c cVar2 = (c) obj6;
+                TLRPC.User user = (TLRPC.User) obj5;
+                String str3 = (String) obj4;
+                String str4 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                cxc cxcVar2 = (cxc) obj3;
+                if (!c.b(tgdVar.f, cVar2.A())) {
+                    cxcVar2.a("WALLET_CHANGED");
+                    return;
                 } else {
-                    return spanned.subSequence(i3, i4);
+                    cVar2.u0(user, str3, 0L, str4, null, tgdVar.e, null, new gfd(tgdVar, cxcVar2, (byte) 2), null);
+                    return;
                 }
         }
     }

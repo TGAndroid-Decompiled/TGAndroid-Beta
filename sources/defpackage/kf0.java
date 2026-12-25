@@ -1,19 +1,19 @@
 package defpackage;
-public class kf0 implements iha {
+public class kf0 implements iga {
     public final byte a;
     public final long b;
     public final Object c;
 
     public kf0(long j, long j2) {
-        kha khaVar;
+        kga kgaVar;
         this.a = (byte) 2;
         this.b = j;
         if (j2 == 0) {
-            khaVar = kha.c;
+            kgaVar = kga.c;
         } else {
-            khaVar = new kha(0L, j2);
+            kgaVar = new kga(0L, j2);
         }
-        this.c = new hha(khaVar, khaVar);
+        this.c = new hga(kgaVar, kgaVar);
     }
 
     @Override
@@ -34,7 +34,7 @@ public class kf0 implements iha {
     }
 
     @Override
-    public final hha f(long j) {
+    public final hga f(long j) {
         long j2;
         long j3;
         byte b = this.a;
@@ -43,11 +43,11 @@ public class kf0 implements iha {
         switch (b) {
             case 0:
                 mf0 mf0Var = (mf0) obj;
-                hha b2 = mf0Var.i[0].b(j);
+                hga b2 = mf0Var.i[0].b(j);
                 while (true) {
-                    km2[] km2VarArr = mf0Var.i;
-                    if (i < km2VarArr.length) {
-                        hha b3 = km2VarArr[i].b(j);
+                    im2[] im2VarArr = mf0Var.i;
+                    if (i < im2VarArr.length) {
+                        hga b3 = im2VarArr[i].b(j);
                         if (b3.a.b < b2.a.b) {
                             b2 = b3;
                         }
@@ -57,12 +57,12 @@ public class kf0 implements iha {
                     }
                 }
             case 1:
-                dt4 dt4Var = (dt4) obj;
-                dt4Var.k.getClass();
-                ct4 ct4Var = dt4Var.k;
-                long[] jArr = (long[]) ct4Var.b;
-                long[] jArr2 = (long[]) ct4Var.c;
-                int f = ayc.f(jArr, ayc.k((dt4Var.e * j) / 1000000, 0L, dt4Var.j - 1), false);
+                bt4 bt4Var = (bt4) obj;
+                bt4Var.k.getClass();
+                at4 at4Var = bt4Var.k;
+                long[] jArr = (long[]) at4Var.b;
+                long[] jArr2 = (long[]) at4Var.c;
+                int f = swc.f(jArr, swc.k((bt4Var.e * j) / 1000000, 0L, bt4Var.j - 1), false);
                 if (f == -1) {
                     j3 = 0;
                     j2 = 0;
@@ -70,17 +70,17 @@ public class kf0 implements iha {
                     j2 = jArr[f];
                     j3 = jArr2[f];
                 }
-                int i2 = dt4Var.e;
+                int i2 = bt4Var.e;
                 long j4 = (j2 * 1000000) / i2;
                 long j5 = this.b;
-                kha khaVar = new kha(j4, j3 + j5);
+                kga kgaVar = new kga(j4, j3 + j5);
                 if (j4 != j && f != jArr.length - 1) {
                     int i3 = f + 1;
-                    return new hha(khaVar, new kha((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                    return new hga(kgaVar, new kga((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
                 }
-                return new hha(khaVar, khaVar);
+                return new hga(kgaVar, kgaVar);
             default:
-                return (hha) obj;
+                return (hga) obj;
         }
     }
 
@@ -90,7 +90,7 @@ public class kf0 implements iha {
             case 0:
                 return this.b;
             case 1:
-                return ((dt4) this.c).b();
+                return ((bt4) this.c).b();
             default:
                 return this.b;
         }

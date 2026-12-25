@@ -1,28 +1,26 @@
 package defpackage;
+public abstract class vza extends un9 implements apb {
+    public int i3;
+    public int j3;
+    public int k3;
+    public int l3;
+    public boolean m3;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class vza extends FragmentContextView {
-    public final a2b a1;
-
-    public vza(a2b a2bVar, Context context, e eVar, a2b a2bVar2, h8c h8cVar) {
-        super(context, eVar, a2bVar2, false, h8cVar);
-        this.a1 = a2bVar;
+    @Override
+    public final void b(int[] iArr) {
+        if (this.m3) {
+            iArr[0] = getPaddingTop() - cn.M(2.0f);
+            iArr[1] = getMeasuredHeight() - getPaddingBottom();
+            return;
+        }
+        iArr[0] = (getPaddingTop() - cn.M(2.0f)) - this.k3;
+        iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.l3;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        a2b a2bVar = this.a1;
-        jq3 jq3Var = a2bVar.G0;
-        FrameLayout frameLayout = a2bVar.H0;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        jq3Var.j(frameLayout, z, true);
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.i3 = i2;
+        this.j3 = i4;
+        super.setPadding(i, i2, i3, i4);
     }
 }

@@ -1,85 +1,93 @@
 package defpackage;
-public final class ao2 implements cba {
-    public final cba a;
-    public final boolean b;
-    public boolean c;
-    public final bo2 d;
+public final class ao2 extends tx4 {
+    public final long f;
+    public final long g;
+    public final long h;
+    public final boolean i;
 
-    public ao2(bo2 bo2Var, cba cbaVar, boolean z) {
-        this.d = bo2Var;
-        this.a = cbaVar;
-        this.b = z;
-    }
-
-    @Override
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.s != Long.MIN_VALUE) {
-            a |= 1;
+    public ao2(lbc lbcVar, long j, long j2, boolean z) {
+        super(lbcVar);
+        long max;
+        int i = (j2 > Long.MIN_VALUE ? 1 : (j2 == Long.MIN_VALUE ? 0 : -1));
+        if (i != 0 && j2 < j) {
+            throw new bo2(j, 2, j2);
         }
-        if (this.b) {
-            return (a & (-3)) | 4;
-        }
-        return a;
-    }
-
-    @Override
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override
-    public final boolean j() {
-        if (!this.d.a() && this.a.j()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int o(long j) {
-        if (this.d.a()) {
-            return -3;
-        }
-        return this.a.o(j);
-    }
-
-    @Override
-    public final int r(aj4 aj4Var, bf3 bf3Var, int i) {
-        bo2 bo2Var = this.d;
-        if (bo2Var.a()) {
-            return -3;
-        }
-        boolean z = bo2Var.x;
-        cba cbaVar = this.a;
-        if (z) {
-            int r = cbaVar.r(aj4Var, bf3Var, i);
-            if (r == -5) {
-                bo2.g(aj4Var, bo2Var.r, bo2Var.s);
-                return -5;
+        boolean z2 = false;
+        if (lbcVar.h() == 1) {
+            kbc m = lbcVar.m(0, new kbc(), 0L);
+            long max2 = Math.max(0L, j);
+            if (!z && !m.j && max2 != 0 && !m.g) {
+                throw new bo2(1);
             }
-            return r;
-        } else if (this.c) {
-            bf3Var.setFlags(4);
-            return -4;
-        } else {
-            long v = bo2Var.v();
-            int r2 = cbaVar.r(aj4Var, bf3Var, i);
-            if (bo2Var.n != -9223372036854775807L && r2 != -3) {
-                bo2Var.n = -9223372036854775807L;
+            if (i == 0) {
+                max = m.l;
+            } else {
+                max = Math.max(0L, j2);
             }
-            if (r2 == -5) {
-                bo2.g(aj4Var, bo2Var.r, bo2Var.s);
-                return -5;
+            long j3 = m.l;
+            int i2 = (j3 > (-9223372036854775807L) ? 1 : (j3 == (-9223372036854775807L) ? 0 : -1));
+            if (i2 != 0) {
+                max = max > j3 ? j3 : max;
+                if (max2 > max) {
+                    max2 = max;
+                }
             }
-            long j = bo2Var.s;
-            if (j != Long.MIN_VALUE && ((r2 == -4 && bf3Var.e >= j) || (r2 == -3 && v == Long.MIN_VALUE && !bf3Var.d))) {
-                bf3Var.clear();
-                bf3Var.setFlags(4);
-                this.c = true;
-                return -4;
+            this.f = max2;
+            this.g = max;
+            int i3 = (max > (-9223372036854775807L) ? 1 : (max == (-9223372036854775807L) ? 0 : -1));
+            this.h = i3 != 0 ? max - max2 : -9223372036854775807L;
+            if (m.h && (i3 == 0 || (i2 != 0 && max == j3))) {
+                z2 = true;
             }
-            return r2;
+            this.i = z2;
+            return;
         }
+        throw new bo2(0);
+    }
+
+    @Override
+    public final ibc f(int i, ibc ibcVar, boolean z) {
+        this.e.f(0, ibcVar, z);
+        long j = ibcVar.e - this.f;
+        long j2 = this.h;
+        long j3 = -9223372036854775807L;
+        if (j2 != -9223372036854775807L) {
+            j3 = j2 - j;
+        }
+        Object obj = ibcVar.a;
+        Object obj2 = ibcVar.b;
+        ha haVar = ha.c;
+        ibcVar.h(obj, obj2, 0, j3, j, ibcVar.f);
+        return ibcVar;
+    }
+
+    @Override
+    public final kbc m(int i, kbc kbcVar, long j) {
+        this.e.m(0, kbcVar, 0L);
+        long j2 = kbcVar.o;
+        long j3 = this.f;
+        kbcVar.o = j2 + j3;
+        kbcVar.l = this.h;
+        kbcVar.h = this.i;
+        long j4 = kbcVar.k;
+        if (j4 != -9223372036854775807L) {
+            long max = Math.max(j4, j3);
+            kbcVar.k = max;
+            long j5 = this.g;
+            if (j5 != -9223372036854775807L) {
+                max = Math.min(max, j5);
+            }
+            kbcVar.k = max - j3;
+        }
+        long n0 = swc.n0(j3);
+        long j6 = kbcVar.d;
+        if (j6 != -9223372036854775807L) {
+            kbcVar.d = j6 + n0;
+        }
+        long j7 = kbcVar.e;
+        if (j7 != -9223372036854775807L) {
+            kbcVar.e = j7 + n0;
+        }
+        return kbcVar;
     }
 }

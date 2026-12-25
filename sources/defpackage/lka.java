@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class lka extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final nka d;
+import java.util.ArrayList;
+public final class lka extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ArrayList b;
+    public final mka c;
 
-    public lka(nka nkaVar, Context context) {
-        super(context);
-        this.d = nkaVar;
-        this.a = new Paint(1);
-        this.b = l8c.u0(l8c.b5, nkaVar.K0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(68.0f), new int[]{l8c.q1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public lka(mka mkaVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = mkaVar;
+        this.b = arrayList;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int u0 = l8c.u0(l8c.b5, this.d.K0);
-        if (u0 != this.b) {
-            this.b = u0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, cn.M(68.0f), new int[]{l8c.q1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        mka mkaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    mkaVar.removeView((View) arrayList.get(i));
+                }
+                mkaVar.getClass();
+                mkaVar.h.clear();
+                mkaVar.b = null;
+                mkaVar.c = false;
+                ((nka) mkaVar.n).b.setAllowDrawCursor(true);
+                return;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    mkaVar.removeView((View) arrayList.get(i2));
+                }
+                mkaVar.h.clear();
+                mkaVar.b = null;
+                mkaVar.c = false;
+                ((nka) mkaVar.n).b.setAllowDrawCursor(true);
+                return;
         }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

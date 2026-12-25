@@ -1,49 +1,42 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-public final class yu2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final mv2 f;
-    public final Set g;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class yu2 implements xaa {
+    public final byte a;
+    public final Object b;
 
-    public yu2(String str, Set set, Set set2, int i, int i2, mv2 mv2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = mv2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
+    public yu2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static xu2 a(ei9 ei9Var) {
-        return new xu2(ei9Var, new ei9[0]);
-    }
-
-    public static xu2 b(Class cls) {
-        return new xu2(cls, new Class[0]);
-    }
-
-    public static yu2 c(Object obj, Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(ei9.a(cls));
-        for (Class cls2 : clsArr) {
-            clf.a(cls2, "Null interface");
-            hashSet.add(ei9.a(cls2));
+    @Override
+    public final Bundle c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bundle bundle = new Bundle();
+                av2 av2Var = ((gv2) obj).x;
+                av2Var.getClass();
+                HashMap hashMap = av2Var.b;
+                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(av2Var.d));
+                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) av2Var.g.clone());
+                return bundle;
+            case 1:
+                fy4 fy4Var = (fy4) obj;
+                do {
+                } while (fy4.u(fy4Var.s()));
+                fy4Var.O.e(ag6.ON_STOP);
+                return new Bundle();
+            case 2:
+                return ((fz4) obj).Y();
+            default:
+                return raa.a((raa) obj);
         }
-        return new yu2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new wu2(obj, (byte) 0), hashSet3);
-    }
-
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
     }
 }

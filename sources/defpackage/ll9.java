@@ -1,179 +1,127 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class ll9 extends FrameLayout implements e8c {
-    public final Paint a;
-    private Path b;
-    public final RectF c;
-    public final float d;
-    public final yg0 e;
-    public final ImageView f;
-    public final TextView h;
-    public final View n;
+public final class ll9 {
+    public static ll9 B;
+    public static ll9 C;
+    public static int D;
+    public static long E;
+    public boolean A;
+    public final int a;
+    public final jl9 b;
+    public final jl9 c;
+    public final jl9 d;
+    public final FrameLayout e;
+    public final ll9 f;
+    public float g;
+    public float h;
+    public final il9 i;
+    public WindowManager k;
+    public boolean l;
+    public float m;
+    public final int n;
+    public final long o;
+    public final pl9 p;
+    public float q;
     public float r;
-    public final Drawable s;
-    public int w;
-    public pm9 x;
+    public boolean s;
+    public final zk9 t;
+    public boolean u;
+    public final View v;
+    public boolean w;
+    public long y;
+    public boolean z;
+    public final int[] j = new int[2];
+    public final ArrayList x = new ArrayList();
 
-    public ll9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = cn.M(32.0f);
-        View view = new View(context);
-        this.n = view;
-        addView(view, mgf.c(-1.0f, -1));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        Drawable mutate = context.getDrawable(2131232341).mutate();
-        this.s = mutate;
-        imageView.setImageDrawable(mutate);
-        addView(imageView, mgf.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
-        yg0 yg0Var = new yg0(context);
-        this.e = yg0Var;
-        addView(yg0Var, mgf.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setImportantForAccessibility(2);
-        textView.setTextColor(l8c.v0(null, l8c.h8, false));
-        textView.setTypeface(cn.o());
-        addView(textView, mgf.i(-1.0f, -2.0f, 8388627, 40.0f, 0.0f, 8.0f, 0.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.M(1.0f));
-        setWillNotDraw(false);
-        setOutlineProgress(this.r);
+    public ll9(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.bl9 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.pl9 r41, int r42, int r43, boolean r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ll9.<init>(android.content.Context, org.telegram.ui.ActionBar.e, bl9, android.view.View, android.view.View, float, float, pl9, int, int, boolean):void");
     }
 
-    public final void a(int i, TLRPC.ReactionCount reactionCount) {
-        int i2 = reactionCount.count;
-        this.w = i2;
-        this.h.setText(xo6.S(null, i2));
-        pm9 d = pm9.d(reactionCount.reaction);
-        this.x = d;
-        String str = d.f;
-        ImageView imageView = this.f;
-        yg0 yg0Var = this.e;
-        if (str != null) {
-            ArrayList arrayList = x57.e0(i).h;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) obj;
-                if (tL_availableReaction.reaction.equals(this.x.f)) {
-                    yg0Var.o(xz5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", "webp", hw3.f(tL_availableReaction.static_icon, l8c.U6, 1.0f, null), tL_availableReaction);
-                    yg0Var.setVisibility(0);
-                    imageView.setVisibility(8);
-                    return;
+    public static String a() {
+        return e() + "_" + e() + "_nolimit_pcache";
+    }
+
+    public static void b(boolean z) {
+        ll9 ll9Var;
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                ll9Var = B;
+            } else {
+                ll9Var = C;
+            }
+            if (ll9Var != null) {
+                if (z) {
+                    ll9Var.c();
+                } else {
+                    ll9Var.l = true;
                 }
+            }
+        }
+        C = null;
+        B = null;
+    }
+
+    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.bl9 r15, defpackage.di0 r16, android.view.View r17, float r18, float r19, defpackage.pl9 r20, int r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ll9.d(org.telegram.ui.ActionBar.e, bl9, di0, android.view.View, float, float, pl9, int, int):void");
+    }
+
+    public static int e() {
+        return (int) ((cn.M(40.0f) * 2.0f) / cn.p);
+    }
+
+    public static void f() {
+        ll9 ll9Var = B;
+        if (ll9Var != null) {
+            ll9Var.s = true;
+            ll9Var.y = System.currentTimeMillis();
+            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                B.v.performHapticFeedback(3);
+                return;
             }
             return;
         }
-        yg0Var.setAnimatedEmojiDrawable(new rn(0, i, this.x.g));
-        yg0Var.setVisibility(0);
-        imageView.setVisibility(8);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.nk));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        float f = this.d;
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-        accessibilityNodeInfo.setClickable(true);
-        if (this.r > 0.5d) {
-            accessibilityNodeInfo.setSelected(true);
-        }
-        pm9 pm9Var = this.x;
-        int i = this.w;
-        if (pm9Var != null) {
-            accessibilityNodeInfo.setText(xo6.G(i, "AccDescrNumberOfPeopleReactions", pm9Var));
-        } else {
-            accessibilityNodeInfo.setText(xo6.G(i, "ReactionsCount", new Object[0]));
-        }
-    }
-
-    public void setCounter(int i) {
-        this.w = i;
-        this.h.setText(xo6.S(null, i));
-        this.f.setVisibility(0);
-        this.e.setVisibility(8);
-    }
-
-    public void setOutlineProgress(float f) {
-        this.r = f;
-        int i = l8c.lk;
-        int v0 = l8c.v0(null, i, false);
-        int p = or2.p(l8c.v0(null, i, false), 16);
-        int i2 = l8c.ok;
-        int f2 = or2.f(f, l8c.v0(null, l8c.nk, false), l8c.v0(null, i2, false));
-        this.a.setColor(or2.f(f, p, v0));
-        this.h.setTextColor(f2);
-        this.s.setColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.MULTIPLY));
-        int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        float f3 = this.d;
-        View view = this.n;
-        if (i3 == 0) {
-            int i4 = (int) f3;
-            int p2 = or2.p(l8c.v0(null, i2, false), 76);
-            n9c.R(view, l8c.h0(i4, i4, i4, i4, 0, p2, p2), null, n9c.g(i2, 76), null);
-        } else if (f == 0.0f) {
-            int i5 = (int) f3;
-            int p3 = or2.p(v0, 76);
-            n9c.R(view, l8c.h0(i5, i5, i5, i5, 0, p3, p3), null, n9c.g(i, 76), null);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        TextView textView;
-        Drawable drawable;
-        Paint paint = this.a;
-        if (paint != null && (textView = this.h) != null && (drawable = this.s) != null) {
-            try {
-                int v0 = l8c.v0(null, l8c.lk, false);
-                int p = or2.p(v0, 16);
-                int f = or2.f(this.r, l8c.v0(null, l8c.nk, false), l8c.v0(null, l8c.ok, false));
-                paint.setColor(or2.f(this.r, p, v0));
-                if (textView.getCurrentTextColor() != f) {
-                    textView.setTextColor(f);
-                    drawable.setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.MULTIPLY));
-                }
-                invalidate();
-            } catch (Exception e) {
-                tk4.g(e, true);
+        g();
+        ll9 ll9Var2 = C;
+        if (ll9Var2 != null) {
+            View view = ll9Var2.v;
+            if (view instanceof dg2) {
+                ((dg2) view).R.b(ll9Var2.p);
+            } else if (view instanceof do1) {
+                ((do1) view).d0.b(ll9Var2.p);
             }
+        }
+    }
+
+    public static void g() {
+        ll9 ll9Var = C;
+        if (ll9Var != null && !ll9Var.s) {
+            ll9Var.s = true;
+            ll9Var.y = System.currentTimeMillis();
+            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                View view = C.v;
+                if (view != null) {
+                    view.performHapticFeedback(3);
+                }
+            }
+        }
+    }
+
+    public final void c() {
+        try {
+            boolean z = this.w;
+            il9 il9Var = this.i;
+            if (z) {
+                this.k.removeView(il9Var);
+            } else {
+                cn.F2(il9Var);
+            }
+        } catch (Exception unused) {
         }
     }
 }

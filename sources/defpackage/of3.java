@@ -1,34 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.BitmapFactory;
-import android.graphics.ColorSpace;
-import android.media.metrics.LogSessionId;
-import android.os.Build;
-import java.util.concurrent.Executors;
+import java.nio.ByteBuffer;
 public final class of3 {
-    public final Context a;
-    public final j73 b;
-    public final oc3 c;
-    public final LogSessionId d;
-    public ct4 e;
-    public md4 f;
+    public long a;
+    public final d50 b;
+    public final ql1 c;
+    public final pf3 d;
 
-    public of3(Context context, j73 j73Var, LogSessionId logSessionId) {
-        BitmapFactory.Options options;
-        this.a = context.getApplicationContext();
-        this.b = j73Var;
-        this.d = logSessionId;
-        if (Build.VERSION.SDK_INT >= 26) {
-            options = new BitmapFactory.Options();
-            options.inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB);
+    public of3(pf3 pf3Var, d50 d50Var, ql1 ql1Var, long j) {
+        this.d = pf3Var;
+        this.b = d50Var;
+        this.a = j;
+        this.c = ql1Var;
+    }
+
+    public final void a(long j, ByteBuffer byteBuffer) {
+        boolean z;
+        if (j >= this.a) {
+            z = true;
         } else {
-            options = null;
+            z = false;
         }
-        u8g u8gVar = new u8g(context);
-        u8gVar.c = oif.a(Executors.newSingleThreadExecutor());
-        u8gVar.d = options;
-        u8gVar.a = 4096;
-        this.c = new oc3(u8gVar);
+        tjf.f(z);
+        byteBuffer.position((((int) (j - this.a)) * this.b.d) + byteBuffer.position());
+        this.a = j;
     }
 }

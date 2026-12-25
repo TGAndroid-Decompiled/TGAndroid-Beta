@@ -1,11 +1,6 @@
 package defpackage;
 
-import android.app.Activity;
-public final class gg6 {
-    public final Activity a;
-
-    public gg6(Activity activity) {
-        zkf.i(activity, "Activity must not be null");
-        this.a = activity;
-    }
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class gg6 {
+    public static final AtomicBoolean a = new AtomicBoolean(false);
 }

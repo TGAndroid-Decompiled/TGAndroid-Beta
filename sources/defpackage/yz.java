@@ -1,5 +1,5 @@
 package defpackage;
-public final class yz implements fe9 {
+public final class yz implements fd9 {
     public final byte a;
 
     public yz(int i) {
@@ -8,15 +8,15 @@ public final class yz implements fe9 {
 
     @Override
     public final Class annotationType() {
-        return fe9.class;
+        return fd9.class;
     }
 
     @Override
     public final boolean equals(Object obj) {
         if (this != obj) {
-            if (obj instanceof fe9) {
-                fe9 fe9Var = (fe9) obj;
-                if (this.a == fe9Var.tag() && ee9.a.equals(fe9Var.intEncoding())) {
+            if (obj instanceof fd9) {
+                fd9 fd9Var = (fd9) obj;
+                if (this.a == fd9Var.tag() && ed9.a.equals(fd9Var.intEncoding())) {
                     return true;
                 }
                 return false;
@@ -28,12 +28,12 @@ public final class yz implements fe9 {
 
     @Override
     public final int hashCode() {
-        return (this.a ^ 14552422) + (ee9.a.hashCode() ^ 2041407134);
+        return (this.a ^ 14552422) + (ed9.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final ee9 intEncoding() {
-        return ee9.a;
+    public final ed9 intEncoding() {
+        return ed9.a;
     }
 
     @Override
@@ -43,6 +43,6 @@ public final class yz implements fe9 {
 
     @Override
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ee9.a + ')';
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ed9.a + ')';
     }
 }

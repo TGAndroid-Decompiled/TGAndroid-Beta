@@ -1,50 +1,16 @@
 package defpackage;
+public final class wee extends oqd {
+    public dj0 b;
+    public final int c;
 
-import android.os.Parcel;
-import com.google.android.gms.location.LocationAvailability;
-import com.google.android.gms.location.LocationResult;
-public final class wee extends xrd implements n3g {
-    public static final int c = 0;
-    public final tz b;
-
-    public wee(tz tzVar) {
-        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
-        this.b = tzVar;
-    }
-
-    public final void T() {
-        this.b.k().a(new jxd(this, (byte) 4));
-    }
-
-    public final void U(gl6 gl6Var) {
-        tz tzVar = this.b;
-        synchronized (tzVar) {
-            gl6 gl6Var2 = (gl6) tzVar.c;
-            if (gl6Var2 != gl6Var) {
-                gl6Var2.b = null;
-                tzVar.c = gl6Var;
-            }
-        }
+    public wee(dj0 dj0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = dj0Var;
+        this.c = i;
     }
 
     @Override
-    public final boolean e(Parcel parcel, int i) {
-        tz tzVar = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    return false;
-                }
-                T();
-                return true;
-            }
-            LocationAvailability locationAvailability = (LocationAvailability) i9e.a(parcel, LocationAvailability.CREATOR);
-            i9e.b(parcel);
-            tzVar.k().a(new kod((byte) 2));
-            return true;
-        }
-        i9e.b(parcel);
-        tzVar.k().a(new hee((LocationResult) i9e.a(parcel, LocationResult.CREATOR), (byte) 0));
-        return true;
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wee.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }
